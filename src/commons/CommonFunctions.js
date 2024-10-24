@@ -1,0 +1,93 @@
+class CommonFunctions {
+    
+    getReadableDateTime(timeStamp) {
+        var date = new Date(timeStamp * 1000);
+        var hours = date.getHours();
+        // Minutes part from the timestamp
+        var minutes = "0" + date.getMinutes();
+        // Seconds part from the timestamp
+        var seconds = "0" + date.getSeconds();
+
+        // Will display time in 10:30:23 format
+        var formattedDateTime =
+            date.toLocaleDateString() +
+            " " +
+            hours +
+            ":" +
+            minutes.substr(-2) +
+            ":" +
+            seconds.substr(-2);
+
+        return formattedDateTime;
+    }
+
+    underScoreRemove(word) {
+        if (word != '' && typeof word != 'undefined') {
+            word = word.replaceAll("_", " ");
+            return word;
+        }
+    }
+
+    capitalizeAndFormatProperty(string) {
+        return string
+            .replace(/(_|-)/g, " ")
+            .trim()
+            .replace(/\w\S*/g, function (str) {
+                return str.charAt(0).toUpperCase() + str.substr(1);
+            })
+            .replace(/([a-z])([A-Z])/g, "$1 $2")
+            .replace(/([A-Z])([A-Z][a-z])/g, "$1 $2")
+            .trim();
+    }
+
+    hasPropertyValue(inputArray, searchProperty, searchValue) {
+        var available = false;
+        for (let index = 0; index < inputArray.length; index++) {
+            if (inputArray[index][searchProperty] == searchValue) {
+                available = true;
+                break;
+            } else {
+                available = false;
+            }
+        }
+        return available;
+    }
+
+    getArrayAsCommaSeperatedString(array, property) {
+        var str = "";
+        var idx = 1;
+        array.forEach((element) => {
+            str = str + element[property];
+            if (array.length != idx) {
+                str = str + " , ";
+            }
+            idx++;
+        });
+        return str;
+    }
+
+    hasPropertyCheck(inputObj, property){
+        return Object.prototype.hasOwnProperty.call(inputObj, property);
+    }
+
+    checkUserPermissions(user, permission) {
+
+        const getUserRoles = user != null ? user.roles  ? user.roles : [] : [];
+
+  
+        let isPermission = false;
+  
+        for (let i = 0; i < permission.length; i++) {
+          if(getUserRoles.includes(permission[i])){
+            isPermission = true;
+            break;
+          } else {
+            isPermission = false;
+          }
+        }
+        return isPermission;
+      }
+
+}
+export default new CommonFunctions();
+

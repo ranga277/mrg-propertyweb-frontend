@@ -1,0 +1,79 @@
+import { createRouter, createWebHashHistory } from 'vue-router';
+import DashBoardPage from '../views/DashBoardPage.vue';
+import LoginPage from "../views/LoginPage.vue";
+// import store from "../store";
+import PageNotFoundPage from "../views/PageNotFoundPage.vue";
+import SellersPage from "../views/SellersPage.vue";
+import BuyersPage from "../views/BuyersPage.vue";
+import PropertiesPage from "../views/PropertiesPage.vue";
+import AgentsPage from "../views/AgentsPage.vue";
+import StaffPage from "../views/StaffPage.vue";
+import UserManagementPage from "../views/UserManagementPage.vue";
+
+const routes = [
+  {
+    path: '/',
+    name: 'DashBoardPage',
+    component: DashBoardPage
+  },
+  {
+    path: '/login',
+    name: 'LoginPage',
+    component: LoginPage
+  },
+  {
+    path: "/sellers",
+    name: "Sellers",
+    component: SellersPage
+  },
+  {
+    path: "/buyers",
+    name: "Buyers",
+    component: BuyersPage
+  },
+  {
+    path: "/properties",
+    name: "Properties",
+    component: PropertiesPage
+  },
+  {
+    path: "/agents",
+    name: "Agents",
+    component: AgentsPage
+  },
+  {
+    path: "/staff",
+    name: "Staff",
+    component: StaffPage
+  },
+  {
+    path: "/user_management",
+    name: "User Management",
+    component: UserManagementPage
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'PageNotFoundPage',
+    component: PageNotFoundPage
+  },
+  
+
+  
+];
+
+const router = createRouter({
+  history: createWebHashHistory(process.env.BASE_URL),
+  routes
+});
+
+export default router;
+
+// router.beforeEach(async (to) => {
+//   // redirect to login page if not logged in and trying to access a restricted page
+//   const publicPages = ['/login'];
+//   const authRequired = !publicPages.includes(to.path);
+  
+//   if (authRequired && store.getters.getUser == null) {
+//       return '/login';
+//   }
+// });

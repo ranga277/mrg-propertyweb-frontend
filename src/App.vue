@@ -1,0 +1,311 @@
+<template>
+  <v-app>
+    <NotificationAlerts />
+    <v-navigation-drawer
+      v-model="drawer"
+      permanent
+      width="306"
+      v-if="getUser != null"
+    >
+      <div
+        style="display: flex; justify-content: center; padding: 20px 50px"
+        class="flash-container"
+      >
+        <v-img src="@/assets/bimsaraLogo.svg" class="image-flash"></v-img>
+        <div class="flash-overlay"></div>
+      </div>
+
+      <v-divider class="mb-3"></v-divider>
+
+      <v-list density="compact" nav v-model="selectedNav">
+        <div v-for="(item, idx) in navigationItems" :key="idx">
+          <v-list-item
+            style="
+              border-left: 8px solid #001d5a;
+              border-top: 1px solid #cbcbcb;
+              border-right: 1px solid #cbcbcb;
+              border-bottom: 1px solid #cbcbcb;
+            "
+            class="mb-3"
+            v-if="checkUserPermissions(item.permission)"
+            @click="navigationItemSelected(item)"
+            :active="item.value == selectedNav ? true : false"
+            :prepend-icon="item.prependIcon"
+            :title="item.title"
+            :value="item.value"
+            :append-icon="item.appendIcon"
+            :color="item.activeColor"
+            :base-color="item.baseColor"
+          >
+            <template v-slot:title="props">
+              <span style="font-size: 17px; font-weight: bold">{{
+                props.title
+              }}</span>
+            </template>
+          </v-list-item>
+        </div>
+      </v-list>
+      <template v-slot:append>
+        <div style="display: flex; justify-content: center">
+          <div
+            class="pa-2 mb-4"
+            style="
+              display: flex;
+              justify-content: center;
+              gap: 15px;
+              background-color: #001d5a;
+              width: 80%;
+              align-items: center;
+              color: white;
+              border-radius: 10px;
+            "
+          >
+            <v-avatar @click="targetGroupSet()">
+              <v-img
+                alt="Avatar"
+                src="https://avatars0.githubusercontent.com/u/9064066?v=4&s=460"
+              ></v-img>
+            </v-avatar>
+            <div>
+              <div>User Profile</div>
+              <div>{{ getUser != null ? getUser.name : "---" }}</div>
+            </div>
+            <v-icon>mdi-dots-vertical</v-icon>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: center" class="mb-4">
+          <v-btn
+            width="80%"
+            color="#001d5a"
+            variant="outlined"
+            @click="signOutClicked"
+            >Sign Out</v-btn
+          >
+        </div>
+      </template>
+    </v-navigation-drawer>
+    <v-main>
+      <!-- <v-container> -->
+      <div class="router-wrapper">
+        <v-overlay
+          :model-value="isProcessing"
+          class="align-center justify-center"
+          persistent
+        >
+          <v-progress-circular
+            color="#001d5a"
+            indeterminate
+            size="64"
+          ></v-progress-circular>
+        </v-overlay>
+        <router-view :key="this.$route.path" />
+      </div>
+      <!-- <SetTargetGroupDialog
+        :showSetTargetGroup="showSetTargetGroup"
+        @close-dialog-set-target-group="targetGroupDialogClose"
+      /> -->
+    </v-main>
+  </v-app>
+</template>
+<script>
+// import HelloWorld from './components/HelloWorld.vue'
+import NotificationAlerts from "./components/alerts/NotificationAlerts.vue";
+// import SetTargetGroupDialog from "./components/alerts/SetTargetGroupDialog.vue";
+import { mapGetters, mapActions } from "vuex";
+import EventBus from "./commons/EventBus";
+import { UserRoleEnums } from "./commons/enums";
+import CommonFunctions from "./commons/CommonFunctions";
+
+export default {
+  name: "App",
+
+  components: {
+    // HelloWorld,
+    NotificationAlerts,
+    // SetTargetGroupDialog,
+  },
+
+  data: () => ({
+    drawer: true,
+    rail: false,
+    selectedNav: "Dashboard",
+    showSetTargetGroup: false,
+    navigationItems: [
+      {
+        title: "Dashboard",
+        value: "Dashboard",
+        prependIcon: "mdi-view-dashboard",
+        appendIcon: "mdi-chevron-right",
+        activeColor: "#5D3FD3",
+        baseColor: "#0B2F74",
+        redirect: "/",
+        permission: [UserRoleEnums.ADA_ADMIN]
+      },
+      {
+        title: "Sellers",
+        value: "Sellers",
+        prependIcon: "mdi-arrow-right-bold-circle-outline",
+        appendIcon: "mdi-chevron-right",
+        activeColor: "#5D3FD3",
+        baseColor: "#0B2F74",
+        redirect: "/sellers",
+         permission: [UserRoleEnums.ADA_ADMIN]
+      },
+      {
+        title: "Buyers",
+        value: "Buyers",
+        prependIcon: "mdi-check-decagram-outline",
+        appendIcon: "mdi-chevron-right",
+        activeColor: "#5D3FD3",
+        baseColor: "#0B2F74",
+        redirect: "/buyers",
+         permission: [UserRoleEnums.ADA_ADMIN]
+      },
+      {
+        title: "Properties",
+        value: "Properties",
+        prependIcon: "mdi-account-group",
+        appendIcon: "mdi-chevron-right",
+        activeColor: "#5D3FD3",
+        baseColor: "#0B2F74",
+        redirect: "/properties",
+        permission: [UserRoleEnums.ADA_ADMIN]
+      },
+      {
+        title: "Agents",
+        value: "Agents",
+        prependIcon: "mdi-shield-account",
+        appendIcon: "mdi-chevron-right",
+        activeColor: "#5D3FD3",
+        baseColor: "#0B2F74",
+        redirect: "/agents",
+         permission: [UserRoleEnums.ADA_ADMIN]
+      },
+      {
+        title: "Staff",
+        value: "Staff",
+        prependIcon: "mdi-card-account-details",
+        appendIcon: "mdi-chevron-right",
+        activeColor: "#5D3FD3",
+        baseColor: "#0B2F74",
+        redirect: "/staff",
+         permission: [UserRoleEnums.ADA_ADMIN]
+      },
+      {
+        title: "User Management",
+        value: "User Management",
+        prependIcon: "mdi-file-chart-outline",
+        appendIcon: "mdi-chevron-right",
+        activeColor: "#5D3FD3",
+        baseColor: "#0B2F74",
+        redirect: "/user_management",
+        permission: [UserRoleEnums.ADA_ADMIN]
+      },
+    ],
+    //
+  }),
+  computed: {
+    ...mapGetters([
+      "getUser",
+      "isProcessing",
+      "getAccessToken",
+      "getRefreshToken",
+    ]),
+  },
+  methods: {
+    ...mapActions([
+      "setProcessing",
+      "setAccessToken",
+      "setUser",
+      "setRefreshToken",
+    ]),
+    signOutClicked() {
+      this.setUser(null);
+      this.setAccessToken("");
+      this.setRefreshToken("");
+      this.selectedNav = "Dashboard";
+      window.sessionStorage.setItem(
+        "selectedTab",
+        JSON.stringify(this.selectedNav)
+      );
+      this.$router.push("/login");
+    },
+    navigationItemSelected(item) {
+      this.selectedNav = item.value;
+      window.sessionStorage.setItem(
+        "selectedTab",
+        JSON.stringify(this.selectedNav)
+      );
+      this.$router.push(item.redirect);
+    },
+    targetGroupSet() {
+      this.showSetTargetGroup = true;
+    },
+    targetGroupDialogClose() {
+      this.showSetTargetGroup = false;
+    },
+    goToDefaultRoute() {
+      this.selectedNav = "Dashboard";
+      window.sessionStorage.setItem("selectedTab", JSON.stringify("Dashboard"));
+      this.$router.push("/");
+    },
+
+    checkUserPermissions(permission){
+      return CommonFunctions.checkUserPermissions(this.getUser,permission);
+    }
+  },
+
+  mounted() {
+    EventBus.on("redirect-to-dashbaord-by-default", this.goToDefaultRoute);
+  },
+
+  beforeUnmount() {
+    // this.removeWebsocketConnection();
+    EventBus.off("redirect-to-dashbaord-by-default", this.goToDefaultRoute);
+  },
+
+  created() {
+    this.setProcessing(true);
+    var isAuthenticated = false;
+    if (
+      this.getUser != null &&
+      this.getAccessToken != "" &&
+      this.getRefreshToken != ""
+    ) {
+      isAuthenticated = true;
+      this.setProcessing(false);
+    } else {
+      isAuthenticated = false;
+      this.setProcessing(false);
+      this.$router.push("/login");
+    }
+    if (isAuthenticated) {
+      if (window.sessionStorage.getItem("selectedTab")) {
+        this.selectedNav = JSON.parse(
+          window.sessionStorage.getItem("selectedTab")
+        );
+      } else {
+        this.selectedNav = "Dashboard";
+        window.sessionStorage.setItem(
+          "selectedTab",
+          JSON.stringify(this.selectedNav)
+        );
+      }
+    }
+  },
+};
+</script>
+<style>
+@import "~vuetify/dist/vuetify.min.css";
+
+.profile-btn {
+  border: 1px solid #e0e0e0;
+  border-radius: 25px;
+  /* padding-left: 8px;
+  padding-right: 8px; */
+}
+</style>
+
+<style lang="scss">
+@import "./assets/styles/theme.scss";
+</style>

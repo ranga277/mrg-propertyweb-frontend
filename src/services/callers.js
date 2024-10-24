@@ -1,0 +1,174 @@
+import axios from 'axios';
+import globals from '../globals';
+import Alert from "../commons/Alert.js";
+import store from "../store";
+import router from '../router';
+
+// const interceptor = axios.interceptors.response.use((response) => {
+//     return response
+// }, async function (error) {
+//     const originalRequest = error.config;
+//     console.log("error error", error);
+//     if (error.response.data.code === 401 && !originalRequest._retry) {
+//         originalRequest._retry = true;
+//         await refreshToken((response) => {
+//             store.dispatch('setAccessToken', response.data.accessToken);
+//             axios.defaults.headers.common['Authorization'] = "Bearer " + response.data.accessToken;
+//             originalRequest.headers['Authorization'] = "Bearer " + response.data.accessToken;
+//             return axios(originalRequest);
+//         }, (error) => {
+//             if (error.response.status == 400) {
+//                 Alert.warning("Session expired!", false);
+//                 console.log("redirect to login");
+//                 store.dispatch('user', null);
+//                 store.dispatch('setAccessToken', "");
+//                 store.dispatch('setRefreshToken', "");
+//                 router.push("/login");
+//             }
+//         });
+//     }
+//     return Promise.reject(error);
+// });
+
+// axios.interceptors.request.eject(interceptor);
+
+async function refreshToken(callback, errorCallback) {
+    var authOptions = {};
+    authOptions.data = {
+        refreshToken: store.getters.getRefreshToken
+    }
+    authOptions.url = "/users/refresh";
+    authOptions.method = "POST";
+    const url = globals.API_URL + authOptions.url;
+    axios(url, authOptions)
+        .then(function (response) {
+            callback(response);
+        })
+        .catch(function (error) {
+            errorCallback(error);
+        });
+}
+
+class CALLERS {
+    // api caller
+
+    caller(options, callback, errorCallback) {
+        const url = globals.API_URL + options.url;
+        options.headers = { "Authorization": 'Bearer ' + store.getters.getAccessToken, "content-type": "text/plain" }
+
+        axios(url, options)
+            .then(function (response) {
+                callback(response);
+            })
+            .catch(async function (error) {
+                if (error.response && error.response.data && error.response.data.fault && (error.response.data.fault.code == 511 || error.response.data.fault.code == 513)) {
+                    Alert.error("Something went wrong !", true);
+                } else {
+                    const originalRequest = error.config;
+                    if (error.response.status == 401 && !originalRequest._retry) {
+                        originalRequest._retry = true;
+                        await refreshToken((response) => {
+                            store.dispatch('setAccessToken', response.data.accessToken);
+                            axios.defaults.headers.common['Authorization'] = "Bearer " + response.data.accessToken;
+                            originalRequest.headers['Authorization'] = "Bearer " + response.data.accessToken;
+
+                            axios(originalRequest).then(function (response) {
+                                callback(response);
+                            })
+                                .catch(function (error) {
+                                    errorCallback(error);
+                                });
+                        }, (error) => {
+                            if (error.response.status == 400) {
+                                Alert.warning("Session expired!", false);
+                                store.dispatch('setUser', null);
+                                store.dispatch('setAccessToken', "");
+                                store.dispatch('setRefreshToken', "");
+                                router.push("/login");
+                                window.sessionStorage.setItem(
+                                    "selectedTab",
+                                    JSON.stringify("Dashboard")
+                                );
+                            }
+                        });
+                    } else {
+                        errorCallback(error);
+                    }
+
+                }
+            });
+        // axios.interceptors.request.eject(interceptor);
+
+    }
+
+    callerWithFormData(options, callback, errorCallback) {
+        const url = globals.API_URL + options.url;
+        options.headers = { "Authorization": 'Bearer ' + store.getters.getAccessToken, "content-type": "multipart/form-data" }
+
+        axios(url, options)
+            .then(function (response) {
+                callback(response);
+            })
+            .catch(async function (error) {
+                if (error.response && error.response.data && error.response.data.fault && (error.response.data.fault.code == 511 || error.response.data.fault.code == 513)) {
+                    Alert.error("Something went wrong !", true);
+                } else {
+                    const originalRequest = error.config;
+                    if (error.response.status == 401 && !originalRequest._retry) {
+                        originalRequest._retry = true;
+                        await refreshToken((response) => {
+                            store.dispatch('setAccessToken', response.data.accessToken);
+                            axios.defaults.headers.common['Authorization'] = "Bearer " + response.data.accessToken;
+                            originalRequest.headers['Authorization'] = "Bearer " + response.data.accessToken;
+
+                            axios(originalRequest).then(function (response) {
+                                callback(response);
+                            })
+                                .catch(function (error) {
+                                    errorCallback(error);
+                                });
+                        }, (error) => {
+                            if (error.response.status == 400) {
+                                Alert.warning("Session expired!", false);
+                                store.dispatch('setUser', null);
+                                store.dispatch('setAccessToken', "");
+                                store.dispatch('setRefreshToken', "");
+                                router.push("/login");
+                                window.sessionStorage.setItem(
+                                    "selectedTab",
+                                    JSON.stringify("Dashboard")
+                                );
+                            }
+                        });
+                    } else {
+                        errorCallback(error);
+                    }
+
+                }
+            });
+        // axios.interceptors.request.eject(interceptor);
+
+    }
+
+    callerWithoutToken(options, callback, errorCallback) {
+        const url = globals.API_URL + options.url;
+        options.headers = { "content-type": "text/plain" }
+
+        axios(url, options)
+            .then(function (response) {
+                callback(response);
+            })
+            .catch(function (error) {
+                if (error.response.data.fault.code == 511 || error.response.data.fault.code == 513) {
+                    Alert.error("Something went wrong !", true);
+                } else {
+                    errorCallback(error);
+                }
+            });
+
+    }
+
+
+}
+
+export default new CALLERS;
