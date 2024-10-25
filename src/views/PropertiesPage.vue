@@ -440,8 +440,6 @@ export default {
     };
   },
   created() {
-    this.getUserCount();
-    this.getUserList(this.currentPage, this.itemsPerPage);
   },
   computed: {
     ...mapGetters(["getUser"]),
@@ -464,26 +462,18 @@ export default {
     prevPage() {
       if (this.currentPage > 1) {
         this.currentPage--;
-        this.getUserCount();
-        this.getUserList(this.currentPage, this.itemsPerPage);
       }
     },
     nextPage() {
       if (this.currentPage < this.totalPages) {
         this.currentPage++;
-        this.getUserCount();
-        this.getUserList(this.currentPage, this.itemsPerPage);
       }
     },
     firstPage() {
       this.currentPage = 1;
-      this.getUserCount();
-      this.getUserList(this.currentPage, this.itemsPerPage);
     },
     lastPage() {
       this.currentPage = this.totalPages;
-      this.getUserCount();
-      this.getUserList(this.currentPage, this.itemsPerPage);
     },
     goToNewClientPage() {
       this.$router.push("/business_account/x");
@@ -566,11 +556,9 @@ export default {
     editUser(click, val) {
       click;
       console.log(val.item.id);
-    //   this.$router.push("/business_account/" + val.item.id);
+    //   this.$router.push("/property_details/" + val.item.id);
     },
     reloadList() {
-      this.getUserCount();
-      this.getUserList(this.currentPage, this.itemsPerPage);
     },
   },
 };
