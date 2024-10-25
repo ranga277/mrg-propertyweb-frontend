@@ -1,8 +1,8 @@
 <template>
-    <div class="content-wrap">
-        <v-row class="rowContainerWrapper" style="flex: 0">
-            <v-col cols="12" class="colContainerWrapper px-3 pb-0">
-                <div
+  <div class="content-wrap">
+    <v-row class="rowContainerWrapper" style="flex: 0">
+      <v-col cols="12" class="colContainerWrapper px-3 pb-0">
+        <div
           style="
             display: flex;
             justify-content: space-between;
@@ -39,58 +39,97 @@
             </div> -->
         </div>
 
-                <div class="mt-2">
-                    <h2>Seller List</h2>
-                </div>
+        
+        <div
+          class="pt-2"
+          style="display: flex; justify-content: flex-start"
+        >
+          <v-btn
+            class="pa-3"
+            variant="outlined"
+            style="
+              color: #0b2f74;
+              font-weight: 600;
+              font-size: 20px;
+              display: flex;
+              background-color: white;
+            "
+            hide-details
+          >
+            <v-icon class="mr-3">mdi-plus-box</v-icon>
+            Add New Seller
+          </v-btn>
+        </div>
+        <div class="mt-4">
+          <h3>Sellers List</h3>
+        </div>
+      </v-col>
+    </v-row>
+    <v-row class="rowContainerWrapper pb-3 px-3" style="flex: 0">
+      <v-spacer></v-spacer>
+      <div class="mt-2">
+        <div
+          style="
+            display: flex;
+            flex-direction: row;
+            border-radius: 5px;
+            background-color: white;
+            width: fit-content;
+          "
+          class="pa-2"
+        >
+          <div
+            class="pr-2"
+            style="
+              border-right: 1px solid #cbcbcb;
+              display: flex;
+              align-items: center;
+            "
+          >
+            <div
+              style="display: flex; align-items: center; font-weight: 700"
+              variant="text"
+            >
+              <v-icon style="color: #0b2f74" class="pr-2"
+                >mdi-filter-outline</v-icon
+              >Filter by
+            </div>
+          </div>
 
-                
-
-
-            </v-col>
-        </v-row>
-        <v-row class="rowContainerWrapper pb-3 px-3" style="flex: 0;">
-                    <v-spacer></v-spacer>
-                    <div class="mt-2">
-                        <div style="
-                  display: flex;
-                  flex-direction: row;
-                  border-radius: 5px;
-                  background-color: white;
-                  width: fit-content;
-                " class="pa-2">
-                            <div class="pr-2" style="
-                    border-right: 1px solid #cbcbcb;
-                    display: flex;
-                    align-items: center;
-                  ">
-                                <div style="display: flex; align-items: center; font-weight: 700" variant="text">
-                                    <v-icon style="color: #0b2f74" class="pr-2">mdi-filter-outline</v-icon>Filter by
-                                </div>
-                            </div>
-
-                            <div class="px-2" style="border-right: 1px solid #cbcbcb">
-                                <v-text-field min-width="300" variant="plain" density="compact" hide-details
-                                    v-model="searchStr" @keydown.enter="searchEnterClicked"
-                                    @click:append-inner="searchEnterClicked" placeholder="Mobile Number | Seller name"
-                                    append-inner-icon="mdi-magnify">
-                                </v-text-field>
-                            </div>
-                            <!-- <div class="px-2" style="border-right: 1px solid #cbcbcb">
+          <div class="px-2" style="border-right: 1px solid #cbcbcb">
+            <v-text-field
+              min-width="300"
+              variant="plain"
+              density="compact"
+              hide-details
+              v-model="searchStr"
+              @keydown.enter="searchEnterClicked"
+              @click:append-inner="searchEnterClicked"
+              placeholder="Mobile Number | Seller name"
+              append-inner-icon="mdi-magnify"
+            >
+            </v-text-field>
+          </div>
+          <!-- <div class="px-2" style="border-right: 1px solid #cbcbcb">
                                 <v-select min-width="130" variant="plain" density="compact" hide-details
                                     label="Type"></v-select>
                             </div> -->
-                            <div class="pl-2" style="display: flex; align-items: center">
-                                <v-btn style="color: #ea0234; font-weight: 700" variant="text"
-                                    @click="resetFilter"><v-icon style="color: #ea0234"
-                                        class="pr-2">mdi-replay</v-icon>Reset Filter</v-btn>
-                            </div>
-                        </div>
-                    </div>
-                    <v-spacer></v-spacer>
-                </v-row>
+          <div class="pl-2" style="display: flex; align-items: center">
+            <v-btn
+              style="color: #ea0234; font-weight: 700"
+              variant="text"
+              @click="resetFilter"
+              ><v-icon style="color: #ea0234" class="pr-2">mdi-replay</v-icon
+              >Reset Filter</v-btn
+            >
+          </div>
+        </div>
+      </div>
+      <v-spacer></v-spacer>
+    </v-row>
 
-                <v-row class="rowContainerWrapper pb-3 px-3">
-                    <div
+    <v-row class="rowContainerWrapper pb-3 px-3">
+      <div
         style="
           display: flex;
           flex-direction: column;
@@ -121,90 +160,134 @@
               color: #001d5a;
             "
           >
-                    <v-data-table style="flex: 1 0 auto; height: 200px; overflow-y: auto" :headers="headers"
-                        :loading="loading" :items="items" :fixed-header="true" :items-per-page="itemsPerPage"
-                        @click:row="openSelectedRowDialog" class="elevation-1 custom-table mt-2" hide-default-footer>
-                    </v-data-table>
+            <v-data-table
+              style="flex: 1 0 auto; height: 200px; overflow-y: auto"
+              :headers="headers"
+              :loading="loading"
+              :items="items"
+              :fixed-header="true"
+              :items-per-page="itemsPerPage"
+              @click:row="openSelectedRowDialog"
+              class="elevation-1 custom-table"
+              hide-default-footer
+            >
+            </v-data-table>
 
-                <!-- <v-row> -->
-                    <div style="
+            <!-- <v-row> -->
+            <div
+              style="
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
-              ">
-                        <div>
-                            <v-btn density="compact" style="min-width: 0; padding: 0; margin: 5px">
-                                <v-icon style="min-width: 0; padding: 0">mdi-tune</v-icon>
-                            </v-btn>
+              "
+            >
+              <div>
+                <v-btn
+                  density="compact"
+                  style="min-width: 0; padding: 0; margin: 5px"
+                >
+                  <v-icon style="min-width: 0; padding: 0">mdi-tune</v-icon>
+                </v-btn>
 
-                            <v-btn density="compact" style="min-width: 0; padding: 0; margin: 5px" @click="reloadList">
-                                <v-icon style="min-width: 0; padding: 0">mdi-refresh</v-icon>
-                            </v-btn>
-                        </div>
+                <v-btn
+                  density="compact"
+                  style="min-width: 0; padding: 0; margin: 5px"
+                  @click="reloadList"
+                >
+                  <v-icon style="min-width: 0; padding: 0">mdi-refresh</v-icon>
+                </v-btn>
+              </div>
 
-                        <div>
-                            <div class="pagination">
-                                <v-btn variant="text" @click="firstPage" :disabled="currentPage === 1">
-                                    <v-icon>mdi-page-first</v-icon>
-                                </v-btn>
-                                <v-btn variant="text" @click="prevPage" :disabled="currentPage === 1">
-                                    <v-icon>mdi-chevron-left</v-icon>
-                                </v-btn>
-                                <span> {{ currentPage }} of {{ totalPages }}</span>
-                                <v-btn variant="text" @click="nextPage" :disabled="currentPage === totalPages">
-                                    <v-icon>mdi-chevron-right</v-icon>
-                                </v-btn>
-                                <v-btn variant="text" @click="lastPage" :disabled="currentPage === totalPages">
-                                    <v-icon>mdi-page-last</v-icon>
-                                </v-btn>
-                            </div>
-                        </div>
-                    </div>
+              <div>
+                <div class="pagination">
+                  <v-btn
+                    variant="text"
+                    @click="firstPage"
+                    :disabled="currentPage === 1"
+                  >
+                    <v-icon>mdi-page-first</v-icon>
+                  </v-btn>
+                  <v-btn
+                    variant="text"
+                    @click="prevPage"
+                    :disabled="currentPage === 1"
+                  >
+                    <v-icon>mdi-chevron-left</v-icon>
+                  </v-btn>
+                  <span> {{ currentPage }} of {{ totalPages }}</span>
+                  <v-btn
+                    variant="text"
+                    @click="nextPage"
+                    :disabled="currentPage === totalPages"
+                  >
+                    <v-icon>mdi-chevron-right</v-icon>
+                  </v-btn>
+                  <v-btn
+                    variant="text"
+                    @click="lastPage"
+                    :disabled="currentPage === totalPages"
+                  >
+                    <v-icon>mdi-page-last</v-icon>
+                  </v-btn>
                 </div>
-            </v-card>
-        </div>
-            </v-row>
-                <!-- </v-row> -->
+              </div>
+            </div>
+          </div>
+        </v-card>
+      </div>
+    </v-row>
+    <!-- </v-row> -->
 
+    <v-row class="rowContainerWrapper px-3" style="flex: 0">
+      <div>State of Seller</div>
+    </v-row>
 
-                <v-row class="rowContainerWrapper px-3" style="flex:0;">
-                    <div>
-                        State of Seller
-                    </div>
-                </v-row>
+    <v-row class="rowContainerWrapper px-3 mb-2" style="flex: 0">
+      <div
+        class="mt-1 d-flex align-center justify-space-between"
+        style="width: 450px"
+      >
+        <v-btn>Register</v-btn>
+        <v-btn>Active</v-btn>
+        <v-btn>Active Seller</v-btn>
+        <v-btn>Inactive</v-btn>
+      </div>
+    </v-row>
 
-                <v-row class="rowContainerWrapper px-3 mb-2" style="flex:0;">
-                    <div class="mt-1 d-flex align-center justify-space-between" style="width: 450px;">
-                        <v-btn>Register</v-btn>
-                        <v-btn>Active</v-btn>
-                        <v-btn>Active Seller</v-btn>
-                        <v-btn>Inactive</v-btn>
-                    </div>
-                </v-row>
-
-                <v-row class="rowContainerWrapper px-3 mb-3" style="flex:0;">
-                    <div>
-                        Special Note:
-                    <ol class="px-5">
-                        <li>Only CEO and managers can see the ALL SELLERs list</li>
-                        <li>Agents can see ONLY the sellers ASSIGNED TO THEM by the company/sellers who are introduced
-                            to the
-                            company by the agent (primary agents)</li>
-                        <li>Even for the staff members cant just view the seller details if they don’t have the access
-                            to it.</li>
-                        <li>Access to the all seller list is very crucial and handled only by the CEO/management.</li>
-                        <li>Adding sellers and making them active is possible to the authorised staff members and all
-                            agents.</li>
-                        <li>Still CEO is notified when a seller’s state is changed to ‘active’.</li>
-                        <li>When at least one of the seller’s properties is moved to the state of “sale in progress”
-                            then,
-                            seller’s state will become ‘ACTIVE SELLER'.</li>
-                    </ol>
-
-                    </div>
-
-                </v-row>
-    </div>
+    <v-row class="rowContainerWrapper px-3 mb-3" style="flex: 0">
+      <div>
+        Special Note:
+        <ol class="px-5">
+          <li>Only CEO and managers can see the ALL SELLERs list</li>
+          <li>
+            Agents can see ONLY the sellers ASSIGNED TO THEM by the
+            company/sellers who are introduced to the company by the agent
+            (primary agents)
+          </li>
+          <li>
+            Even for the staff members cant just view the seller details if they
+            don’t have the access to it.
+          </li>
+          <li>
+            Access to the all seller list is very crucial and handled only by
+            the CEO/management.
+          </li>
+          <li>
+            Adding sellers and making them active is possible to the authorised
+            staff members and all agents.
+          </li>
+          <li>
+            Still CEO is notified when a seller’s state is changed to ‘active’.
+          </li>
+          <li>
+            When at least one of the seller’s properties is moved to the state
+            of “sale in progress” then, seller’s state will become ‘ACTIVE
+            SELLER'.
+          </li>
+        </ol>
+      </div>
+    </v-row>
+  </div>
 </template>
 
 <script>
