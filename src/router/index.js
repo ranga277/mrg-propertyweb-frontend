@@ -9,6 +9,8 @@ import PropertiesPage from "../views/PropertiesPage.vue";
 import AgentsPage from "../views/AgentsPage.vue";
 import StaffPage from "../views/StaffPage.vue";
 import UserManagementPage from "../views/UserManagementPage.vue";
+import CreateNewSellerPage from "../views/CreateNewSellersPage.vue"
+import SellerDetailsPage from '@/views/SellerDetailsPage.vue';
 
 const routes = [
   {
@@ -55,6 +57,16 @@ const routes = [
     path: '/:pathMatch(.*)*',
     name: 'PageNotFoundPage',
     component: PageNotFoundPage
+  },
+  {
+    path: "/sellers/create",
+    name: "CreateSellers",
+    component: CreateNewSellerPage
+  },
+  {
+    path: "/sellers/:id",
+    name: "SellerDetails",
+    component: SellerDetailsPage
   },
   
 
