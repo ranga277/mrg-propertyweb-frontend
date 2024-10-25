@@ -39,11 +39,7 @@
             </div> -->
         </div>
 
-        
-        <div
-          class="pt-2"
-          style="display: flex; justify-content: flex-start"
-        >
+        <div class="pt-2" style="display: flex; justify-content: flex-start">
           <v-btn
             class="pa-3"
             variant="outlined"
@@ -55,6 +51,7 @@
               background-color: white;
             "
             hide-details
+            @click="addNew"
           >
             <v-icon class="mr-3">mdi-plus-box</v-icon>
             Add New Seller
@@ -318,6 +315,9 @@ export default {
     },
   },
   methods: {
+    addNew() {
+      this.$router.push("/sellers/create");
+    },
     openSelectedRowDialog() {},
     searchEnterClicked() {
       console.log("searchStr", this.searchStr);
