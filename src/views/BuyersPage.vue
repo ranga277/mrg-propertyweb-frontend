@@ -1,7 +1,134 @@
 <template>
-    <h1>Buyers Page</h1>
+    <div class="content-wrap">
+        <v-row class="rowContainerWrapper" style="flex: 0">
+            <v-col cols="12" class="colContainerWrapper px-3 pb-0 mx-3">
+                <div class="mb-2 py-3" style="display: flex; flex-direction: column; flex: 1 0 auto">
+                    <v-row>
+                        <h1>Buyers</h1>
+                    </v-row>
+
+                    <v-row>
+                        <v-btn>
+                            <v-img src="@/assets/addIcon.svg" width="25px" height="25px" style="
+                        filter: brightness(0) saturate(100%) invert(13%)
+                          sepia(38%) saturate(4580%) hue-rotate(212deg)
+                          brightness(96%) contrast(99%);
+                          margin-right: 2px;
+                      "></v-img>
+                            Add New Seller
+                        </v-btn>
+                    </v-row>
+                </div>
+
+                <v-row class="mt-2">
+                    <h2>Buyers List</h2>
+                </v-row>
+
+                <v-row>
+                    <div class="mt-2">
+                        <div style="
+                  display: flex;
+                  flex-direction: row;
+                  border-radius: 5px;
+                  background-color: white;
+                  width: fit-content;
+                " class="pa-2">
+                            <div class="pr-2" style="
+                    border-right: 1px solid #cbcbcb;
+                    display: flex;
+                    align-items: center;
+                  ">
+                                <div style="display: flex; align-items: center; font-weight: 700" variant="text">
+                                    <v-icon style="color: #0b2f74" class="pr-2">mdi-filter-outline</v-icon>Filter by
+                                </div>
+                            </div>
+
+                            <div class="px-2" style="border-right: 1px solid #cbcbcb">
+                                <v-text-field min-width="300" variant="plain" density="compact" hide-details
+                                    placeholder="ID | Advertiser | Campaign name" append-inner-icon="mdi-magnify">
+                                </v-text-field>
+                            </div>
+                            <div class="px-2" style="border-right: 1px solid #cbcbcb">
+                                <v-select min-width="130" variant="plain" density="compact" hide-details
+                                    label="Type"></v-select>
+                            </div>
+                            <div class="pl-2" style="display: flex; align-items: center">
+                                <v-btn style="color: #ea0234; font-weight: 700" variant="text"><v-icon
+                                        style="color: #ea0234" class="pr-2">mdi-replay</v-icon>Reset Filter</v-btn>
+                            </div>
+                        </div>
+                    </div>
+                </v-row>
+
+                <v-row>
+
+                    <v-data-table style="flex: 1 0 auto; height: 200px; overflow-y: auto" :headers="headers"
+                        :loading="loading" :items="items" :fixed-header="true" :items-per-page="itemsPerPage"
+                        @click:row="openSelectedRowDialog" class="elevation-1 custom-table mt-2" hide-default-footer>
+                    </v-data-table>
+                </v-row>
+
+
+                <v-row>
+                    <div class="mt-2">
+                        State of Seller
+                    </div>
+                </v-row>
+
+                <v-row>
+                    <p class="px-3">
+                        Special Note:
+                    <ol>
+                        <li>Only CEO and managers can see the ALL SELLERs list</li>
+                        <li>Agents can see ONLY the sellers ASSIGNED TO THEM by the company/sellers who are introduced
+                            to the
+                            company by the agent (primary agents)</li>
+                        <li>Even for the staff members cant just view the seller details if they don’t have the access
+                            to it.</li>
+                        <li>Access to the all seller list is very crucial and handled only by the CEO/management.</li>
+                        <li>Adding sellers and making them active is possible to the authorised staff members and all
+                            agents.</li>
+                        <li>Still CEO is notified when a seller’s state is changed to ‘active’.</li>
+                        <li>When at least one of the seller’s properties is moved to the state of “sale in progress”
+                            then,
+                            seller’s state will become ‘ACTIVE SELLER'.</li>
+                    </ol>
+
+                    </p>
+
+                </v-row>
+
+
+            </v-col>
+        </v-row>
+    </div>
 </template>
 
 <script>
 
+export default {
+    data() {
+        return {
+            items: [],
+            loading: false,
+            itemsPerPage: 10,
+            headers: [
+                { title: 'Name', key: 'name' },
+                { title: 'WhatsApp', key: 'whatsapp' },
+                { title: 'Mobile', key: 'mobile' },
+                { title: 'City', key: 'city' },
+                { title: 'Address', key: 'address' },
+                { title: 'Email', key: 'email' },
+                { title: 'No Of Properties', key: 'noOfProperties' },
+                { title: 'State', key: 'state' },
+            ],
+        }
+
+    },
+    methods: {
+        openSelectedRowDialog() {
+
+        }
+    }
+}
 </script>
