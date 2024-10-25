@@ -51,6 +51,7 @@
               background-color: white;
             "
             hide-details
+            @click="goToAddNewAgentsPage"
           >
             <v-icon class="mr-3">mdi-plus-box</v-icon>
             Add New Agent
@@ -317,6 +318,9 @@ export default {
     },
     lastPage() {
       console.log("lastPage");
+    },
+    goToAddNewAgentsPage() {
+      this.$router.push("/add-agent");
     },
   },
 };

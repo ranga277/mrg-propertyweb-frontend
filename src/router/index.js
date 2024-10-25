@@ -11,6 +11,7 @@ import StaffPage from "../views/StaffPage.vue";
 import UserManagementPage from "../views/UserManagementPage.vue";
 import CreateNewSellerPage from "../views/CreateNewSellersPage.vue"
 import SellerDetailsPage from '@/views/SellerDetailsPage.vue';
+import AddNewAgentPage from '@/views/AddNewAgentPage.vue';
 
 const routes = [
   {
@@ -67,6 +68,11 @@ const routes = [
     path: "/sellers/:id",
     name: "SellerDetails",
     component: SellerDetailsPage
+  },
+  {
+    path: "/add-agent",
+    name: "AddNewAgent",
+    component: AddNewAgentPage
   },
   
 
