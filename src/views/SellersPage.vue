@@ -25,6 +25,7 @@
                 </v-row>
 
                 <v-row>
+                    <v-spacer></v-spacer>
                     <div class="mt-2">
                         <div style="
                   display: flex;
@@ -45,19 +46,23 @@
 
                             <div class="px-2" style="border-right: 1px solid #cbcbcb">
                                 <v-text-field min-width="300" variant="plain" density="compact" hide-details
-                                    placeholder="ID | Advertiser | Campaign name" append-inner-icon="mdi-magnify">
+                                    v-model="searchStr" @keydown.enter="searchEnterClicked"
+                                    @click:append-inner="searchEnterClicked" placeholder="Mobile Number | Seller name"
+                                    append-inner-icon="mdi-magnify">
                                 </v-text-field>
                             </div>
-                            <div class="px-2" style="border-right: 1px solid #cbcbcb">
+                            <!-- <div class="px-2" style="border-right: 1px solid #cbcbcb">
                                 <v-select min-width="130" variant="plain" density="compact" hide-details
                                     label="Type"></v-select>
-                            </div>
+                            </div> -->
                             <div class="pl-2" style="display: flex; align-items: center">
-                                <v-btn style="color: #ea0234; font-weight: 700" variant="text"><v-icon
-                                        style="color: #ea0234" class="pr-2">mdi-replay</v-icon>Reset Filter</v-btn>
+                                <v-btn style="color: #ea0234; font-weight: 700" variant="text"
+                                    @click="resetFilter"><v-icon style="color: #ea0234"
+                                        class="pr-2">mdi-replay</v-icon>Reset Filter</v-btn>
                             </div>
                         </div>
                     </div>
+                    <v-spacer></v-spacer>
                 </v-row>
 
                 <v-row>
@@ -66,6 +71,42 @@
                         :loading="loading" :items="items" :fixed-header="true" :items-per-page="itemsPerPage"
                         @click:row="openSelectedRowDialog" class="elevation-1 custom-table mt-2" hide-default-footer>
                     </v-data-table>
+                </v-row>
+
+                <v-row>
+                    <div style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              ">
+                        <div>
+                            <v-btn density="compact" style="min-width: 0; padding: 0; margin: 5px">
+                                <v-icon style="min-width: 0; padding: 0">mdi-tune</v-icon>
+                            </v-btn>
+
+                            <v-btn density="compact" style="min-width: 0; padding: 0; margin: 5px" @click="reloadList">
+                                <v-icon style="min-width: 0; padding: 0">mdi-refresh</v-icon>
+                            </v-btn>
+                        </div>
+
+                        <div>
+                            <div class="pagination">
+                                <v-btn variant="text" @click="firstPage" :disabled="currentPage === 1">
+                                    <v-icon>mdi-page-first</v-icon>
+                                </v-btn>
+                                <v-btn variant="text" @click="prevPage" :disabled="currentPage === 1">
+                                    <v-icon>mdi-chevron-left</v-icon>
+                                </v-btn>
+                                <span> {{ currentPage }} of {{ totalPages }}</span>
+                                <v-btn variant="text" @click="nextPage" :disabled="currentPage === totalPages">
+                                    <v-icon>mdi-chevron-right</v-icon>
+                                </v-btn>
+                                <v-btn variant="text" @click="lastPage" :disabled="currentPage === totalPages">
+                                    <v-icon>mdi-page-last</v-icon>
+                                </v-btn>
+                            </div>
+                        </div>
+                    </div>
                 </v-row>
 
 
@@ -131,13 +172,44 @@ export default {
                 { title: 'No Of Properties', key: 'noOfProperties' },
                 { title: 'State', key: 'state' },
             ],
+            searchStr: '',
+            currentPage: 1,
+            totalCount: 0
+
         }
 
+    },
+    computed: {
+        totalPages() {
+        return Math.ceil(this.totalCount / this.itemsPerPage);
+        },
     },
     methods: {
         openSelectedRowDialog() {
 
+        },
+        searchEnterClicked() {
+            console.log('searchStr', this.searchStr)
+        },
+        resetFilter() {
+            this.searchStr = ''
+        },
+        reloadList() {
+            console.log('reloadList')
+        },
+        firstPage() {
+            console.log('firstPage')
+        },
+        prevPage() {
+            console.log('prevPage')
+        },
+        nextPage() {
+            console.log('nextPage')
+        },
+        lastPage() {
+            console.log('lastPage')
         }
+
     }
 }
 

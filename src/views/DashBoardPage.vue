@@ -26,12 +26,12 @@
           ">
 
           <div class="d-flex align-center justify-space-between pa-3">
-            <div>Performance</div>
+            <div >Performance</div>
             <div class="d-flex align-center" style="gap: 5px;">
-              <div>June, 25,20204</div>
+              <div class="pa-1" style="background-color: gainsboro; border-radius: 5px;" >June, 25,20204</div>
               <span>To</span>
-              <div>September, 25,20204</div>
-              <div></div>
+              <div class="pa-1" style="background-color: gainsboro; border-radius: 5px;" >September, 25,20204</div>
+              <v-icon>mdi-calendar-range</v-icon>
             </div>
           </div>
 
