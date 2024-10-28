@@ -22,7 +22,7 @@
             >
           </div>
         </v-row>
-        <v-row class="rowContainerWrapper">
+        <v-row class="rowContainerWrapper" style="overflow-y: scroll; height: 90vh;">
           <v-col class="pa-0">
             <v-row
               class="rowContainerWrapper pa-2"
@@ -194,14 +194,24 @@
                 </v-card-item>
               </v-card>
             </v-row>
+
+            
+              <PropertyInfo />
+
+
+
           </v-col>
         </v-row>
+
       </v-col>
     </v-row>
   </div>
 </template>
 
 <script>
+
+import PropertyInfo from "@/components/PropertyInfo.vue";
+
 export default {
   data () {
     return {
@@ -232,8 +242,36 @@ export default {
           minWidth: "150px",
         },
       ],
+      itemsPerPage: 10,
+      loading: false,
+      items: [],
+      currentPage: 1,
+      totalPages: 1,
     }
-  }
+  },
+
+  components: {
+    PropertyInfo,
+  },
+
+  methods: {
+    openSelectedRowDialog (item) {
+      console.log(item);
+    },
+    firstPage () {
+      this.currentPage = 1;
+    },
+    prevPage () {
+      this.currentPage--;
+    },
+    nextPage () {
+      this.currentPage++;
+    },
+    lastPage () {
+      this.currentPage = this.totalPages;
+    },
+  },
+
 };
 </script>
 
