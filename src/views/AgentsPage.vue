@@ -296,6 +296,10 @@ export default {
       return Math.ceil(this.totalCount / this.itemsPerPage);
     },
   },
+  created() {
+    this.getAgentsList();
+    this.getAgentsCount();
+  },
   methods: {
     openSelectedRowDialog() {},
     searchEnterClicked() {
@@ -321,6 +325,58 @@ export default {
     },
     goToAddNewAgentsPage() {
       this.$router.push("/agents/create");
+    },
+    getAgentsList() {
+      this.loading = true;
+      setTimeout(() => {
+        this.items = [
+          {
+            name: "John Doe",
+            whatsapp: "1234567890",
+            mobile: "1234567890",
+            city: "Bangalore",
+            address: "Bangalore",
+            email: "",
+            noOfProperties: 10,
+            state: "Active",
+          },
+            {
+                name: "John Doe",
+                whatsapp: "1234567890",
+                mobile: "1234567890",
+                city: "Bangalore",
+                address: "Bangalore",
+                email: "",
+                noOfProperties: 10,
+                state: "Active",
+            },
+            {
+                name: "John Doe",
+                whatsapp: "1234567890",
+                mobile: "1234567890",
+                city: "Bangalore",
+                address: "Bangalore",
+                email: "",
+                noOfProperties: 10,
+                state: "Active",
+            },
+            {
+                name: "John Doe",
+                whatsapp: "1234567890",
+                mobile: "1234567890",
+                city: "Bangalore",
+                address: "Bangalore",
+                email: "",
+                noOfProperties: 10,
+                state: "Active",
+            },
+        ];
+        this.loading = false;
+        }, 1000);
+
+    },
+    getAgentsCount() {
+      this.totalCount = 100;
     },
   },
 };

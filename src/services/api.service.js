@@ -13,6 +13,105 @@ class APIService {
         options.method = Methods.POST;
         CALLERS.callerWithoutToken(options, callback, errorCallback);
     }
+
+    // Sellers
+
+    getSellersCount(options, callback, errorCallback) {
+        options.url = `/sellers/count`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getSellersList(options, callback, errorCallback) {
+        options.url = `/sellers/list`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getSeller(options, callback, errorCallback) {
+        options.url = `/sellers/${options.sellerId}`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    createSeller(options, callback, errorCallback) {
+        options.url = `/sellers/`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    updateSeller(options, callback, errorCallback) {
+        options.url = `/sellers/${options.sellerId}`;
+        options.method = Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+
+    // Buyers
+
+    getBuyersCount(options, callback, errorCallback) {
+        options.url = `/buyers/count`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getBuyersList(options, callback, errorCallback) {
+        options.url = `/buyers/list`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getBuyer(options, callback, errorCallback) {
+        options.url = `/buyers/${options.buyerId}`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    createBuyer(options, callback, errorCallback) {
+        options.url = `/buyers/`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    updateBuyer(options, callback, errorCallback) {
+        options.url = `/buyers/${options.buyerId}`;
+        options.method = Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    // Agents
+
+    getAgentsCount(options, callback, errorCallback) {
+        options.url = `/agents/count`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getAgentsList(options, callback, errorCallback) {
+        options.url = `/agents/list`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getAgent(options, callback, errorCallback) {
+        options.url = `/agents/${options.agentId}`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    createAgent(options, callback, errorCallback) {
+        options.url = `/agents/`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    updateAgent(options, callback, errorCallback) {
+        options.url = `/agents/${options.agentId}`;
+        options.method = Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    
     
 }
 
