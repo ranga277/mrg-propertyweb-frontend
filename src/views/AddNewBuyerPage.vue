@@ -18,7 +18,7 @@
                 border-radius: 15px;
                 background-color: transparent;
               "
-              @click="goToAgentsPage"
+              @click="goToBuyersPage"
             >
               <v-icon style="color: #001d5a; font-weight: bold">
                 mdi-chevron-left
@@ -385,8 +385,8 @@ export default {
     };
   },
   methods: {
-    goToAgentsPage() {
-      this.$router.push("/agents");
+    goToBuyersPage() {
+      this.$router.push("/buyers");
     },
     openAddAllocatedAreasDialog() {
       this.showAllocaredAreasDialog = true;
