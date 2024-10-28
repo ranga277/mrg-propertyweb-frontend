@@ -1,6 +1,6 @@
 <template>
   <div class="content-wrap">
-    <v-row class="rowContainerWrapper" style="flex: 0">
+    <v-row class="rowContainerWrapper">
       <v-col cols="12" class="colContainerWrapper px-3 pb-0">
         <v-row
           class="rowContainerWrapper px-2 pb-2"
@@ -25,11 +25,11 @@
         </v-row>
         <div
           style="
-            display: flex;
-            flex-direction: column;
+            height: 100px;
             overflow-y: auto;
-            flex: 1;
+            flex: 1 0 auto;
           "
+          class="mb-2"
         >
           <v-row class="rowContainerWrapper">
             <v-col>
