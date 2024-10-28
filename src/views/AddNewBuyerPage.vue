@@ -1,5 +1,5 @@
 <template>
-  <div class="content-wrap pr-16" style="background-color: white">
+  <div class="content-wrap" style="background-color: white">
     <v-row class="rowContainerWrapper" style="flex: 0">
       <v-col cols="12" class="colContainerWrapper px-3 pb-0">
         <div
@@ -40,8 +40,8 @@
         class="colContainerWrapper"
         style="flex: 1 0 auto; height: 100px; overflow-y: auto"
       >
-        <v-container class="fill-height">
-          <v-row align="center" justify="center">
+        <!-- <v-container class="fill-height"> -->
+          <v-row justify="center">
             <v-col class="colContainerWrapper">
               <v-card class="pa-2" style="border-radius: 5px; border: 1px solid #9D9393;">
                 <div
@@ -265,7 +265,7 @@
               </v-card>
             </v-col>
           </v-row>
-        </v-container>
+        <!-- </v-container> -->
       </v-col>
     </v-row>
     <!-- <v-dialog v-model="showAllocaredAreasDialog" max-width="900">

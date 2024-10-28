@@ -31,9 +31,24 @@ const routes = [
     component: SellersPage
   },
   {
+    path: "/sellers/create",
+    name: "CreateSellers",
+    component: CreateNewSellerPage
+  },
+  {
+    path: "/sellers/:id",
+    name: "SellerDetails",
+    component: SellerDetailsPage
+  },
+  {
     path: "/buyers",
     name: "Buyers",
     component: BuyersPage
+  },
+  {
+    path: "/buyers/create",
+    name: "AddNewBuyer",
+    component: AddNewBuyerPage
   },
   {
     path: "/properties",
@@ -44,6 +59,11 @@ const routes = [
     path: "/agents",
     name: "Agents",
     component: AgentsPage
+  },
+  {
+    path: "/agents/create",
+    name: "AddNewAgent",
+    component: AddNewAgentPage
   },
   {
     path: "/staff",
@@ -59,28 +79,7 @@ const routes = [
     path: '/:pathMatch(.*)*',
     name: 'PageNotFoundPage',
     component: PageNotFoundPage
-  },
-  {
-    path: "/sellers/create",
-    name: "CreateSellers",
-    component: CreateNewSellerPage
-  },
-  {
-    path: "/sellers/:id",
-    name: "SellerDetails",
-    component: SellerDetailsPage
-  },
-  {
-    path: "/add-agent",
-    name: "AddNewAgent",
-    component: AddNewAgentPage
-  },
-  {
-    path: "/add-buyer",
-    name: "AddNewBuyer",
-    component: AddNewBuyerPage
-  },
-
+  }, 
   
 ];
 

@@ -320,7 +320,7 @@ export default {
       console.log("lastPage");
     },
     goToAddNewAgentsPage() {
-      this.$router.push("/add-agent");
+      this.$router.push("/agents/create");
     },
   },
 };

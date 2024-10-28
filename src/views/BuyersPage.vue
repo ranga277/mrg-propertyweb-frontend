@@ -55,6 +55,7 @@
                 background-color: white;
               "
               hide-details
+              @click="addNewBuyer"
             >
               <v-icon class="mr-3">mdi-plus-box</v-icon>
               Add New Buyer
@@ -322,6 +323,9 @@
       lastPage() {
         console.log("lastPage");
       },
+      addNewBuyer() {
+        this.$router.push("/buyers/create");
+      }
     },
   };
   </script>
