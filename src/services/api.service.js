@@ -9,7 +9,7 @@ const Methods = Object.freeze({
 
 class APIService {
     login(options, callback, errorCallback) {
-        options.url = `/users/login`;
+        options.url = `/accounts/login`;
         options.method = Methods.POST;
         CALLERS.callerWithoutToken(options, callback, errorCallback);
     }

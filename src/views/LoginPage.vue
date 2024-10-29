@@ -85,7 +85,7 @@
 </template>
 
 <script>
-// import Service from "../services/api.service";
+import Service from "../services/api.service";
 import { mapActions } from "vuex";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 
@@ -101,46 +101,30 @@ export default {
   methods: {
     ...mapActions(["setProcessing", "setAccessToken", "setUser", "setRefreshToken"]),
     submit() {
-      const user = {
-        "id": "f7ec7cfd-bc2b-4c09-b97f-f17f31536e4a",
-        "name": "Property Admin",
-        "mobileNo": "+94777346348",
-        "email": "prp@gmail1.com",
-        "username": "PropertyAdmin",
-        "roles": [
-          "ADA_ADMIN"
-        ],
-        "createdAt": 1723519413,
-        "status": "ACTIVE",
-        "clientId": ""
+      const options = {
+        data: {
+          username: this.userName,
+          password: this.password,
+        },
       };
-      this.setUser(user);
-      this.$router.push("/");
-      // const options = {
-      //   data: {
-      //     username: this.userName,
-      //     password: this.password,
-      //     admin: true
-      //   },
-      // };
-      // Service.login(
-      //   options,
-      //   (response) => {
-      //     if (response.status == 200) {
-      //       this.errorMsg = false;
-      //       this.setAccessToken(response.data.accessToken);
-      //       this.setUser(response.data.user);
-      //       this.setRefreshToken(response.data.refreshToken);
-      //       this.$router.push("/");
-      //       this.Alert.success("Welcome to Admin Portal!", false);
-      //     }
-      //   },
-      //   (error) => {
-      //     if (error) {
-      //       this.errorMsg = true;
-      //     }
-      //   }
-      // );
+      Service.login(
+        options,
+        (response) => {
+          if (response.status == 200) {
+            this.errorMsg = false;
+            this.setAccessToken(response.data.accessToken);
+            this.setUser(response.data.account);
+            this.setRefreshToken(response.data.refreshToken);
+            this.$router.push("/");
+            this.Alert.success("Welcome to Bimsara User Portal!", false);
+          }
+        },
+        (error) => {
+          if (error) {
+            this.errorMsg = true;
+          }
+        }
+      );
     },
   },
 };

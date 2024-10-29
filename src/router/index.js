@@ -1,7 +1,7 @@
 import { createRouter, createWebHashHistory } from 'vue-router';
 import DashBoardPage from '../views/DashBoardPage.vue';
 import LoginPage from "../views/LoginPage.vue";
-// import store from "../store";
+import store from "../store";
 import PageNotFoundPage from "../views/PageNotFoundPage.vue";
 import SellersPage from "../views/SellersPage.vue";
 import BuyersPage from "../views/BuyersPage.vue";
@@ -90,12 +90,12 @@ const router = createRouter({
 
 export default router;
 
-// router.beforeEach(async (to) => {
-//   // redirect to login page if not logged in and trying to access a restricted page
-//   const publicPages = ['/login'];
-//   const authRequired = !publicPages.includes(to.path);
+router.beforeEach(async (to) => {
+  // redirect to login page if not logged in and trying to access a restricted page
+  const publicPages = ['/login'];
+  const authRequired = !publicPages.includes(to.path);
   
-//   if (authRequired && store.getters.getUser == null) {
-//       return '/login';
-//   }
-// });
+  if (authRequired && store.getters.getUser == null) {
+      return '/login';
+  }
+});
