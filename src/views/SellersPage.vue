@@ -287,6 +287,8 @@
 </template>
 
 <script>
+import Service from '@/services/api.service';
+
 export default {
   data() {
     return {
@@ -294,18 +296,19 @@ export default {
       loading: false,
       itemsPerPage: 10,
       headers: [
-        { title: "Name", key: "name" },
-        { title: "WhatsApp", key: "whatsapp" },
-        { title: "Mobile", key: "mobile" },
+        { title: "Name", key: "fullName" },
+        { title: "WhatsApp", key: "whatsAppNumber" },
+        { title: "Mobile", key: "mobileNumber" },
         { title: "City", key: "city" },
         { title: "Address", key: "address" },
         { title: "Email", key: "email" },
         { title: "No Of Properties", key: "noOfProperties" },
-        { title: "State", key: "state" },
+        { title: "Status", key: "status" },
       ],
-      searchStr: "",
       currentPage: 1,
       totalCount: 0,
+      
+      searchStr: "",
     };
   },
   computed: {
@@ -313,32 +316,123 @@ export default {
       return Math.ceil(this.totalCount / this.itemsPerPage);
     },
   },
+  created() {
+    this.getSellersCount();
+    this.getSellersList(this.currentPage, this.itemsPerPage);
+  },
   methods: {
     addNew() {
       this.$router.push("/sellers/create");
     },
     openSelectedRowDialog() {},
     searchEnterClicked() {
-      console.log("searchStr", this.searchStr);
+      this.getSellersCount();
+      this.getSellersList(this.currentPage, this.itemsPerPage);
     },
     resetFilter() {
       this.searchStr = "";
     },
     reloadList() {
-      console.log("reloadList");
+      this.getSellersCount();
+      this.getSellersList(this.currentPage, this.itemsPerPage);
     },
     firstPage() {
-      console.log("firstPage");
+      this.currentPage = 1;
+      this.getSellersCount();
+      this.getSellersList(this.currentPage, this.itemsPerPage);
     },
     prevPage() {
-      console.log("prevPage");
+      if (this.currentPage > 1) {
+        this.currentPage--;
+        this.getSellersList(this.currentPage, this.itemsPerPage);
+        this.getSellersCount();
+      }
     },
     nextPage() {
-      console.log("nextPage");
+      if (this.currentPage < this.totalPages) {
+        this.currentPage++;
+        this.getSellersCount();
+        this.getSellersList(this.currentPage, this.itemsPerPage);
+      }
     },
     lastPage() {
+      this.currentPage = this.totalPages;
+      this.getSellersCount();
+      this.getSellersList(this.currentPage, this.itemsPerPage);
       console.log("lastPage");
     },
+
+    getSellersCount() {
+      
+      const options = {
+        data: {
+          filterData: [
+          {
+              property: "fullName",
+              value: this.searchStr,
+              operator: "CONTAINS",
+            },
+            {
+              property: "mobileNumber",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+            },
+          ],
+        }
+      } 
+
+      Service.getSellersCount(
+        options,
+        (response) => {
+          console.log("response", response);
+          this.totalCount = response.data.count;
+        },
+        (error) => {
+          console.log("error", error);
+        }
+      )
+
+    },
+
+    getSellersList(currentPage, itemsPerPage) {
+      this.loading = true;
+      const options = {
+        data: {
+          skip: (currentPage - 1) * itemsPerPage, // 1-> 0-10 , 2-> 10-20
+          limit: itemsPerPage,
+          descending: false,
+          filterData: [
+            {
+              property: "fullName",
+              value: this.searchStr,
+              operator: "CONTAINS",
+            },
+            {
+              property: "mobileNumber",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+            },
+          ],
+          orderFields: ["created_at desc"],
+        }
+      };
+
+      Service.getSellersList(
+        options,
+        (response) => {
+          console.log("response", response);
+          this.items = response.data;
+          this.loading = false;
+        },
+        (error) => {
+          console.log("error", error);
+          this.loading = false;
+        }
+      );
+    },
+
   },
 };
 </script>

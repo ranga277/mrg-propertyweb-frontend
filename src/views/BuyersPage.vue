@@ -1,18 +1,16 @@
 <template>
-    <div class="content-wrap">
-      <v-row class="rowContainerWrapper" style="flex: 0">
-        <v-col cols="12" class="colContainerWrapper px-3 pb-0">
-          <div
-            style="
+  <div class="content-wrap">
+    <v-row class="rowContainerWrapper" style="flex: 0">
+      <v-col cols="12" class="colContainerWrapper px-3 pb-0">
+        <div style="
               display: flex;
               justify-content: space-between;
               align-items: center;
-            "
-          >
-            <div style="font-size: 30px; font-weight: bold;" class="main-txt-color-class">
-              Buyers
-            </div>
-            <!-- <div style="display: flex; gap: 20px">
+            ">
+          <div style="font-size: 30px; font-weight: bold;" class="main-txt-color-class">
+            Buyers
+          </div>
+          <!-- <div style="display: flex; gap: 20px">
                 <div
                   style="
                     background-color: rgba(228, 238, 255, 1);
@@ -37,294 +35,312 @@
                   ></v-img>
                 </div>
               </div> -->
-          </div>
-  
-          
-          <div
-            class="pt-2"
-            style="display: flex; justify-content: flex-start"
-          >
-            <v-btn
-              class="pa-3 main-txt-color-class"
-              variant="outlined"
-              style="
+        </div>
+
+
+        <div class="pt-2" style="display: flex; justify-content: flex-start">
+          <v-btn class="pa-3 main-txt-color-class" variant="outlined" style="
                 font-weight: 600;
                 font-size: 20px;
                 display: flex;
                 background-color: white;
-              "
-              hide-details
-              @click="addNewBuyer"
-            >
-              <v-icon class="mr-3">mdi-plus-box</v-icon>
-              Add New Buyer
-            </v-btn>
-          </div>
-          <div class="mt-4">
-            <h3>Buyers List</h3>
-          </div>
-        </v-col>
-      </v-row>
-      <v-row class="rowContainerWrapper pb-3 px-3" style="flex: 0">
-        <v-spacer></v-spacer>
-        <div class="mt-2">
-          <div
-            style="
+              " hide-details @click="addNewBuyer">
+            <v-icon class="mr-3">mdi-plus-box</v-icon>
+            Add New Buyer
+          </v-btn>
+        </div>
+        <div class="mt-4">
+          <h3>Buyers List</h3>
+        </div>
+      </v-col>
+    </v-row>
+    <v-row class="rowContainerWrapper pb-3 px-3" style="flex: 0">
+      <v-spacer></v-spacer>
+      <div class="mt-2">
+        <div style="
               display: flex;
               flex-direction: row;
               border-radius: 5px;
               background-color: white;
               width: fit-content;
-            "
-            class="pa-2"
-          >
-            <div
-              class="pr-2"
-              style="
+            " class="pa-2">
+          <div class="pr-2" style="
                 border-right: 1px solid #cbcbcb;
                 display: flex;
                 align-items: center;
-              "
-            >
-              <div
-                style="display: flex; align-items: center; font-weight: 700"
-                variant="text"
-              >
-                <v-icon style="color: #0b2f74" class="pr-2"
-                  >mdi-filter-outline</v-icon
-                >Filter by
-              </div>
+              ">
+            <div style="display: flex; align-items: center; font-weight: 700" variant="text">
+              <v-icon style="color: #0b2f74" class="pr-2">mdi-filter-outline</v-icon>Filter by
             </div>
-  
-            <div class="px-2" style="border-right: 1px solid #cbcbcb">
-              <v-text-field
-                min-width="300"
-                variant="plain"
-                density="compact"
-                hide-details
-                v-model="searchStr"
-                @keydown.enter="searchEnterClicked"
-                @click:append-inner="searchEnterClicked"
-                placeholder="Mobile Number | Seller name"
-                append-inner-icon="mdi-magnify"
-              >
-              </v-text-field>
-            </div>
-            <!-- <div class="px-2" style="border-right: 1px solid #cbcbcb">
+          </div>
+
+          <div class="px-2" style="border-right: 1px solid #cbcbcb">
+            <v-text-field min-width="300" variant="plain" density="compact" hide-details v-model="searchStr"
+              @keydown.enter="searchEnterClicked" @click:append-inner="searchEnterClicked"
+              placeholder="Mobile Number | Seller name" append-inner-icon="mdi-magnify">
+            </v-text-field>
+          </div>
+          <!-- <div class="px-2" style="border-right: 1px solid #cbcbcb">
                                   <v-select min-width="130" variant="plain" density="compact" hide-details
                                       label="Type"></v-select>
                               </div> -->
-            <div class="pl-2" style="display: flex; align-items: center">
-              <v-btn
-                style="color: #ea0234; font-weight: 700"
-                variant="text"
-                @click="resetFilter"
-                ><v-icon style="color: #ea0234" class="pr-2">mdi-replay</v-icon
-                >Reset Filter</v-btn
-              >
-            </div>
+          <div class="pl-2" style="display: flex; align-items: center">
+            <v-btn style="color: #ea0234; font-weight: 700" variant="text" @click="resetFilter"><v-icon
+                style="color: #ea0234" class="pr-2">mdi-replay</v-icon>Reset Filter</v-btn>
           </div>
         </div>
-        <v-spacer></v-spacer>
-      </v-row>
-  
-      <v-row class="rowContainerWrapper pb-3 px-3">
-        <div
-          style="
+      </div>
+      <v-spacer></v-spacer>
+    </v-row>
+
+    <v-row class="rowContainerWrapper pb-3 px-3">
+      <div style="
             display: flex;
             flex-direction: column;
             flex: 1 0 auto;
             width: 100%;
-          "
-        >
-          <!-- <div> -->
-  
-          <!-- </div> -->
-          <!-- <v-row class="rowContainerWrapper pr-4 pb-4"> -->
-          <v-card
-            variant="outlined"
-            color="#cbcbcb"
-            rounded="lg"
-            style="
+          ">
+        <!-- <div> -->
+
+        <!-- </div> -->
+        <!-- <v-row class="rowContainerWrapper pr-4 pb-4"> -->
+        <v-card variant="outlined" color="#cbcbcb" rounded="lg" style="
               background-color: white;
               display: flex;
               flex-direction: column;
               flex: 1 0 auto;
-            "
-          >
-            <div
-              style="
+            ">
+          <div style="
                 display: flex;
                 flex-direction: column;
                 flex: 1 0 auto;
-              "
-              class="main-txt-color-class"
-            >
-              <v-data-table
-                style="flex: 1 0 auto; height: 200px; overflow-y: auto"
-                :headers="headers"
-                :loading="loading"
-                :items="items"
-                :fixed-header="true"
-                :items-per-page="itemsPerPage"
-                @click:row="openSelectedRowDialog"
-                class="elevation-1 custom-table"
-                hide-default-footer
-              >
-              </v-data-table>
-  
-              <!-- <v-row> -->
-              <div
-                style="
+              " class="main-txt-color-class">
+            <v-data-table style="flex: 1 0 auto; height: 200px; overflow-y: auto" :headers="headers" :loading="loading"
+              :items="items" :fixed-header="true" :items-per-page="itemsPerPage" @click:row="openSelectedRowDialog"
+              class="elevation-1 custom-table" hide-default-footer>
+            </v-data-table>
+
+            <!-- <v-row> -->
+            <div style="
                   display: flex;
                   justify-content: space-between;
                   align-items: center;
-                "
-              >
-                <div>
-                  <v-btn
-                    density="compact"
-                    style="min-width: 0; padding: 0; margin: 5px"
-                  >
-                    <v-icon style="min-width: 0; padding: 0">mdi-tune</v-icon>
+                ">
+              <div>
+                <v-btn density="compact" style="min-width: 0; padding: 0; margin: 5px">
+                  <v-icon style="min-width: 0; padding: 0">mdi-tune</v-icon>
+                </v-btn>
+
+                <v-btn density="compact" style="min-width: 0; padding: 0; margin: 5px" @click="reloadList">
+                  <v-icon style="min-width: 0; padding: 0">mdi-refresh</v-icon>
+                </v-btn>
+              </div>
+
+              <div>
+                <div class="pagination">
+                  <v-btn variant="text" @click="firstPage" :disabled="currentPage === 1">
+                    <v-icon>mdi-page-first</v-icon>
                   </v-btn>
-  
-                  <v-btn
-                    density="compact"
-                    style="min-width: 0; padding: 0; margin: 5px"
-                    @click="reloadList"
-                  >
-                    <v-icon style="min-width: 0; padding: 0">mdi-refresh</v-icon>
+                  <v-btn variant="text" @click="prevPage" :disabled="currentPage === 1">
+                    <v-icon>mdi-chevron-left</v-icon>
                   </v-btn>
-                </div>
-  
-                <div>
-                  <div class="pagination">
-                    <v-btn
-                      variant="text"
-                      @click="firstPage"
-                      :disabled="currentPage === 1"
-                    >
-                      <v-icon>mdi-page-first</v-icon>
-                    </v-btn>
-                    <v-btn
-                      variant="text"
-                      @click="prevPage"
-                      :disabled="currentPage === 1"
-                    >
-                      <v-icon>mdi-chevron-left</v-icon>
-                    </v-btn>
-                    <span> {{ currentPage }} of {{ totalPages }}</span>
-                    <v-btn
-                      variant="text"
-                      @click="nextPage"
-                      :disabled="currentPage === totalPages"
-                    >
-                      <v-icon>mdi-chevron-right</v-icon>
-                    </v-btn>
-                    <v-btn
-                      variant="text"
-                      @click="lastPage"
-                      :disabled="currentPage === totalPages"
-                    >
-                      <v-icon>mdi-page-last</v-icon>
-                    </v-btn>
-                  </div>
+                  <span> {{ currentPage }} of {{ totalPages }}</span>
+                  <v-btn variant="text" @click="nextPage" :disabled="currentPage === totalPages">
+                    <v-icon>mdi-chevron-right</v-icon>
+                  </v-btn>
+                  <v-btn variant="text" @click="lastPage" :disabled="currentPage === totalPages">
+                    <v-icon>mdi-page-last</v-icon>
+                  </v-btn>
                 </div>
               </div>
             </div>
-          </v-card>
-        </div>
-      </v-row>
-  
-      <v-row class="rowContainerWrapper px-3 mb-3" style="flex: 0">
-        <div>
-          Special Note:
-          <ol class="px-5">
-            <li>Only CEO and managers can see the ALL BUYERs list</li>
-            <li>
-                Agents can see ONLY the buyers ASSIGNED TO THEM by the company.
-            </li>
-            <li>
-                When the properties are advertised in online platforms, agent’s contacts are published along with it.
-            </li>
-            <li>
-                When new inquiries are received, those buyer information can be added to the system by  tha particular agent. That agent has access to view those buyer details.
-            </li>
-            <li>
-                Agent need to notify the manager to set the “active” state to that registered buyer. This step ensures the attention from CEO/management to every buyer.
-            </li>
-            <li>
-                When buyer is in active state agent can send short listed property list link, then the buyer’s state will be changed to “ACTIVE BUYER”.
-            </li>
-            <li>
-                Even for the staff members cant just view all Buyer details if they don’t have the access to it. 
-            </li>
-            <li>
-                Access to the all Buyer list  is very crucial and handled only by the CEO/management.
-            </li>
-            <li>
-                Adding a Buyer is possible for the authorised staff members and all agents.
-            </li>
-          </ol>
-        </div>
-      </v-row>
-    </div>
-  </template>
-  
-  <script>
-  export default {
-    data() {
-      return {
-        items: [],
-        loading: false,
-        itemsPerPage: 10,
-        headers: [
-          { title: "Name", key: "name" },
-          { title: "WhatsApp", key: "whatsapp" },
-          { title: "Mobile", key: "mobile" },
-          { title: "City", key: "city" },
-          { title: "Address", key: "address" },
-          { title: "Email", key: "email" },
-          { title: "No Of Properties", key: "noOfProperties" },
-          { title: "State", key: "state" },
-        ],
-        searchStr: "",
-        currentPage: 1,
-        totalCount: 0,
-      };
+          </div>
+        </v-card>
+      </div>
+    </v-row>
+
+    <v-row class="rowContainerWrapper px-3 mb-3" style="flex: 0">
+      <div>
+        Special Note:
+        <ol class="px-5">
+          <li>Only CEO and managers can see the ALL BUYERs list</li>
+          <li>
+            Agents can see ONLY the buyers ASSIGNED TO THEM by the company.
+          </li>
+          <li>
+            When the properties are advertised in online platforms, agent’s contacts are published along with it.
+          </li>
+          <li>
+            When new inquiries are received, those buyer information can be added to the system by tha particular agent.
+            That agent has access to view those buyer details.
+          </li>
+          <li>
+            Agent need to notify the manager to set the “active” state to that registered buyer. This step ensures the
+            attention from CEO/management to every buyer.
+          </li>
+          <li>
+            When buyer is in active state agent can send short listed property list link, then the buyer’s state will be
+            changed to “ACTIVE BUYER”.
+          </li>
+          <li>
+            Even for the staff members cant just view all Buyer details if they don’t have the access to it.
+          </li>
+          <li>
+            Access to the all Buyer list is very crucial and handled only by the CEO/management.
+          </li>
+          <li>
+            Adding a Buyer is possible for the authorised staff members and all agents.
+          </li>
+        </ol>
+      </div>
+    </v-row>
+  </div>
+</template>
+
+<script>
+import Service from '@/services/api.service';
+
+export default {
+  data() {
+    return {
+      items: [],
+      loading: false,
+      itemsPerPage: 10,
+      headers: [
+        { title: "Name", key: "fullName" },
+        { title: "WhatsApp", key: "whatsAppNumber" },
+        { title: "Mobile", key: "mobileNumber" },
+        { title: "City", key: "city" },
+        { title: "Address", key: "address" },
+        { title: "Email", key: "email" },
+        { title: "No Of Properties", key: "noOfProperties" },
+        { title: "Status", key: "status" },
+      ],
+      searchStr: "",
+      currentPage: 1,
+      totalCount: 0,
+    };
+  },
+  computed: {
+    totalPages() {
+      return Math.ceil(this.totalCount / this.itemsPerPage);
     },
-    computed: {
-      totalPages() {
-        return Math.ceil(this.totalCount / this.itemsPerPage);
-      },
+  },
+  created() {
+    this.getBuyersCount();
+    this.getBuyersList(this.currentPage, this.itemsPerPage);
+  },
+  methods: {
+    openSelectedRowDialog() { },
+    searchEnterClicked() {
+      this.getBuyersCount();
+      this.getBuyersList(this.currentPage, this.itemsPerPage);
     },
-    methods: {
-      openSelectedRowDialog() {},
-      searchEnterClicked() {
-        console.log("searchStr", this.searchStr);
-      },
-      resetFilter() {
-        this.searchStr = "";
-      },
-      reloadList() {
-        console.log("reloadList");
-      },
-      firstPage() {
-        console.log("firstPage");
-      },
-      prevPage() {
-        console.log("prevPage");
-      },
-      nextPage() {
-        console.log("nextPage");
-      },
-      lastPage() {
-        console.log("lastPage");
-      },
-      addNewBuyer() {
-        this.$router.push("/buyers/create");
+    resetFilter() {
+      this.searchStr = "";
+    },
+    reloadList() {
+      this.getBuyersCount();
+      this.getBuyersList(this.currentPage, this.itemsPerPage);
+    },
+    firstPage() {
+      this.currentPage = 1;
+      this.getBuyersCount();
+      this.getBuyersList(this.currentPage, this.itemsPerPage);
+    },
+    prevPage() {
+      if (this.currentPage > 1) {
+        this.currentPage--;
+        this.getBuyersCount();
+        this.getBuyersList(this.currentPage, this.itemsPerPage);
       }
     },
-  };
-  </script>
+    nextPage() {
+      if (this.currentPage < this.totalPages) {
+        this.currentPage++;
+        this.getBuyersCount();
+        this.getBuyersList(this.currentPage, this.itemsPerPage);
+      }
+    },
+    lastPage() {
+      this.currentPage = this.totalPages;
+      this.getBuyersCount();
+      this.getBuyersList(this.currentPage, this.itemsPerPage);
+    },
+    addNewBuyer() {
+      this.$router.push("/buyers/create");
+    },
+    getBuyersCount() {
+      const options = {
+        data: {
+          filterData: [
+            {
+              property: "fullName",
+              value: this.searchStr,
+              operator: "CONTAINS",
+            },
+            {
+              property: "mobileNumber",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+            },
+          ],
+        }
+      }
+
+      Service.getBuyersCount(
+        options,
+        (response) => {
+          console.log("response", response);
+        },
+        (error) => {
+          console.log("error", error);
+        }
+      )
+
+    },
+
+    getBuyersList(currentPage, itemsPerPage) {
+      this.loading = true;
+      const options = {
+        data: {
+          // page: currentPage,
+          skip: (currentPage - 1) * itemsPerPage,
+          limit: itemsPerPage,
+          descending: false,
+          filterData: [
+          {
+              property: "fullName",
+              value: this.searchStr,
+              operator: "CONTAINS",
+            },
+            {
+              property: "mobileNumber",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+            },
+          ],
+          orderFields: ["created_at desc"],
+        }
+      };
+
+      Service.getBuyersList(
+        options,
+        (response) => {
+          console.log("response", response);
+          this.items = response.data;
+          this.loading = false;
+        },
+        (error) => {
+          console.log("error", error);
+          this.loading = false;
+        }
+      )
+    }
+
+
+  },
+};
+</script>

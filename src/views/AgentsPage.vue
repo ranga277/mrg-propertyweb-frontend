@@ -269,6 +269,8 @@
 </template>
   
   <script>
+    import Service from '@/services/api.service';
+
 export default {
   data() {
     return {
@@ -276,14 +278,14 @@ export default {
       loading: false,
       itemsPerPage: 10,
       headers: [
-        { title: "Name", key: "name" },
-        { title: "WhatsApp", key: "whatsapp" },
-        { title: "Mobile", key: "mobile" },
+        { title: "Name", key: "fullName" },
+        { title: "WhatsApp", key: "whatsAppNumber" },
+        { title: "Mobile", key: "mobileNumber" },
         { title: "City", key: "city" },
         { title: "Address", key: "address" },
         { title: "Email", key: "email" },
         { title: "No Of Properties", key: "noOfProperties" },
-        { title: "State", key: "state" },
+        { title: "Status", key: "status" },
       ],
       searchStr: "",
       currentPage: 1,
@@ -297,85 +299,117 @@ export default {
   },
   created() {
     this.getAgentsList();
-    this.getAgentsCount();
+    this.getAgentsCount(this.currentPage, this.itemsPerPage);
   },
   methods: {
     openSelectedRowDialog() {},
     searchEnterClicked() {
-      console.log("searchStr", this.searchStr);
+      this.getAgentsCount();
+      this.getAgentsList(this.currentPage, this.itemsPerPage);
     },
     resetFilter() {
       this.searchStr = "";
     },
     reloadList() {
-      console.log("reloadList");
+      this.getAgentsCount();
+      this.getAgentsList(this.currentPage, this.itemsPerPage);
     },
     firstPage() {
-      console.log("firstPage");
+      this.currentPage = 1;
+      this.getAgentsCount();
+      this.getAgentsList(this.currentPage, this.itemsPerPage);
     },
     prevPage() {
-      console.log("prevPage");
+      if (this.currentPage > 1) {
+        this.currentPage--;
+        this.getAgentsCount();
+        this.getAgentsList(this.currentPage, this.itemsPerPage);
+      }
     },
     nextPage() {
-      console.log("nextPage");
+      if (this.currentPage < this.totalPages) {
+        this.currentPage++;
+        this.getAgentsCount();
+        this.getAgentsList(this.currentPage, this.itemsPerPage);
+      }
     },
     lastPage() {
-      console.log("lastPage");
+      this.currentPage = this.totalPages;
+      this.getAgentsCount();
+      this.getAgentsList(this.currentPage, this.itemsPerPage);
     },
     goToAddNewAgentsPage() {
       this.$router.push("/agents/create");
     },
-    getAgentsList() {
+    getAgentsList(currentPage, itemsPerPage) {
       this.loading = true;
-      setTimeout(() => {
-        this.items = [
+      const options = {
+        data: {
+          page: currentPage,
+          limit: itemsPerPage,
+          descending: false,
+          filterData: [
           {
-            name: "John Doe",
-            whatsapp: "1234567890",
-            mobile: "1234567890",
-            city: "Bangalore",
-            address: "Bangalore",
-            email: "",
-            noOfProperties: 10,
-            state: "Active",
-          },
-            {
-                name: "John Doe",
-                whatsapp: "1234567890",
-                mobile: "1234567890",
-                city: "Bangalore",
-                address: "Bangalore",
-                email: "",
-                noOfProperties: 10,
-                state: "Active",
+              property: "fullName",
+              value: this.searchStr,
+              operator: "CONTAINS",
             },
             {
-                name: "John Doe",
-                whatsapp: "1234567890",
-                mobile: "1234567890",
-                city: "Bangalore",
-                address: "Bangalore",
-                email: "",
-                noOfProperties: 10,
-                state: "Active",
+              property: "mobileNumber",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
             },
-            {
-                name: "John Doe",
-                whatsapp: "1234567890",
-                mobile: "1234567890",
-                city: "Bangalore",
-                address: "Bangalore",
-                email: "",
-                noOfProperties: 10,
-                state: "Active",
-            },
-        ];
-        this.loading = false;
-        }, 1000);
+          ],
+          orderFields: ["created_at desc"],
+        }
+      };
+
+      Service.getAgentsList(
+        options,
+        (response) => {
+          console.log("response", response);
+          this.items = response.data;
+          this.loading = false;
+        },
+        (error) => {
+          console.log("error", error);
+          this.loading = false;
+        }
+      );
 
     },
     getAgentsCount() {
-      this.totalCount = 100;
+      const options = {
+        data: {
+          filterData: [
+          {
+              property: "fullName",
+              value: this.searchStr,
+              operator: "CONTAINS",
+            },
+            {
+              property: "mobileNumber",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+            },
+          ]
+        }
+      }
+
+      Service.getAgentsCount(
+        options,
+        (response) => {
+          console.log("response", response);
+          this.totalCount = response.data.count;
+        },
+        (error) => {
+          console.log("error", error);
+        }
+      )
+
+
     },
   },
 };

@@ -15,7 +15,6 @@ class APIService {
     }
 
     // Sellers
-
     getSellersCount(options, callback, errorCallback) {
         options.url = `/sellers/count`;
         options.method = Methods.POST;
@@ -111,7 +110,7 @@ class APIService {
         CALLERS.caller(options, callback, errorCallback);
     }
 
-    
+
     
 }
 
