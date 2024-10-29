@@ -9,7 +9,7 @@
               align-items: center;
             "
           >
-            <div style="font-size: 30px; font-weight: bold; color: #001d5a">
+            <div style="font-size: 30px; font-weight: bold;" class="main-txt-color-class">
               Buyers
             </div>
             <!-- <div style="display: flex; gap: 20px">
@@ -45,10 +45,9 @@
             style="display: flex; justify-content: flex-start"
           >
             <v-btn
-              class="pa-3"
+              class="pa-3 main-txt-color-class"
               variant="outlined"
               style="
-                color: #0b2f74;
                 font-weight: 600;
                 font-size: 20px;
                 display: flex;
@@ -158,8 +157,8 @@
                 display: flex;
                 flex-direction: column;
                 flex: 1 0 auto;
-                color: #001d5a;
               "
+              class="main-txt-color-class"
             >
               <v-data-table
                 style="flex: 1 0 auto; height: 200px; overflow-y: auto"

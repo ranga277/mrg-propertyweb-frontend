@@ -11,10 +11,9 @@
         >
           <div style="display: flex; align-items: center">
             <v-btn
-              class="mr-2"
+              class="mr-2 main-border-color-class"
               icon
               style="
-                border: 2px solid #001d5a;
                 border-radius: 15px;
                 background-color: transparent;
               "
@@ -24,7 +23,7 @@
                 mdi-chevron-left
               </v-icon>
             </v-btn>
-            <div style="font-size: 30px; font-weight: bold; color: #001d5a">
+            <div style="font-size: 30px; font-weight: bold;" class="main-txt-color-class">
               Buyers > Add New Buyer
             </div>
           </div>

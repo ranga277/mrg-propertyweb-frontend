@@ -12,7 +12,7 @@
             border-bottom: 1px solid black;
           "
         >
-          <div class="Header">Create Seller</div>
+          <div class="Header main-txt-color-class">Create Seller</div>
           <div>
             <v-btn class="mr-2" color="error">
               <v-icon class="mr-2"> mdi-close </v-icon>

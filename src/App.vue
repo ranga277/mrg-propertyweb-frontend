@@ -20,13 +20,7 @@
       <v-list density="compact" nav v-model="selectedNav">
         <div v-for="(item, idx) in navigationItems" :key="idx">
           <v-list-item
-            style="
-              border-left: 8px solid #001d5a;
-              border-top: 1px solid #cbcbcb;
-              border-right: 1px solid #cbcbcb;
-              border-bottom: 1px solid #cbcbcb;
-            "
-            class="mb-3"
+            class="mb-3 sidebar-item-border-class"
             v-if="checkUserPermissions(item.permission)"
             @click="navigationItemSelected(item)"
             :active="item.value == selectedNav ? true : false"
@@ -48,19 +42,19 @@
       <template v-slot:append>
         <div style="display: flex; justify-content: center">
           <div
-            class="pa-2 mb-4"
+            class="pa-2 mb-4 main-bg-color-class"
             style="
               display: flex;
               justify-content: center;
               gap: 15px;
-              background-color: #001d5a;
               width: 80%;
-              align-items: center;
               color: white;
+              align-items: center;
               border-radius: 10px;
+              cursor: pointer;
             "
           >
-            <v-avatar @click="targetGroupSet()">
+            <v-avatar>
               <v-img
                 alt="Avatar"
                 src="https://avatars0.githubusercontent.com/u/9064066?v=4&s=460"
@@ -76,7 +70,7 @@
         <div style="display: flex; justify-content: center" class="mb-4">
           <v-btn
             width="80%"
-            color="#001d5a"
+            :color="primaryBtnColor"
             variant="outlined"
             @click="signOutClicked"
             >Sign Out</v-btn
@@ -115,6 +109,7 @@ import { mapGetters, mapActions } from "vuex";
 import EventBus from "./commons/EventBus";
 import { UserRoleEnums } from "./commons/enums";
 import CommonFunctions from "./commons/CommonFunctions";
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 
 export default {
   name: "App",
@@ -126,6 +121,7 @@ export default {
   },
 
   data: () => ({
+    primaryBtnColor: ColorVariables.mainTxtColor,
     drawer: true,
     rail: false,
     selectedNav: "Dashboard",
@@ -136,70 +132,70 @@ export default {
         value: "Dashboard",
         prependIcon: "mdi-view-dashboard",
         appendIcon: "mdi-chevron-right",
-        activeColor: "#5D3FD3",
+        activeColor: "#19CAD0",
         baseColor: "#0B2F74",
         redirect: "/",
-        permission: [UserRoleEnums.ADA_ADMIN]
+        permission: [UserRoleEnums.ADA_ADMIN],
       },
       {
         title: "Sellers",
         value: "Sellers",
         prependIcon: "mdi-arrow-right-bold-circle-outline",
         appendIcon: "mdi-chevron-right",
-        activeColor: "#5D3FD3",
+        activeColor: "#19CAD0",
         baseColor: "#0B2F74",
         redirect: "/sellers",
-         permission: [UserRoleEnums.ADA_ADMIN]
+        permission: [UserRoleEnums.ADA_ADMIN],
       },
       {
         title: "Buyers",
         value: "Buyers",
         prependIcon: "mdi-check-decagram-outline",
         appendIcon: "mdi-chevron-right",
-        activeColor: "#5D3FD3",
+        activeColor: "#19CAD0",
         baseColor: "#0B2F74",
         redirect: "/buyers",
-         permission: [UserRoleEnums.ADA_ADMIN]
+        permission: [UserRoleEnums.ADA_ADMIN],
       },
       {
         title: "Properties",
         value: "Properties",
         prependIcon: "mdi-account-group",
         appendIcon: "mdi-chevron-right",
-        activeColor: "#5D3FD3",
+        activeColor: "#19CAD0",
         baseColor: "#0B2F74",
         redirect: "/properties",
-        permission: [UserRoleEnums.ADA_ADMIN]
+        permission: [UserRoleEnums.ADA_ADMIN],
       },
       {
         title: "Agents",
         value: "Agents",
         prependIcon: "mdi-shield-account",
         appendIcon: "mdi-chevron-right",
-        activeColor: "#5D3FD3",
+        activeColor: "#19CAD0",
         baseColor: "#0B2F74",
         redirect: "/agents",
-         permission: [UserRoleEnums.ADA_ADMIN]
+        permission: [UserRoleEnums.ADA_ADMIN],
       },
       {
         title: "Staff",
         value: "Staff",
         prependIcon: "mdi-card-account-details",
         appendIcon: "mdi-chevron-right",
-        activeColor: "#5D3FD3",
+        activeColor: "#19CAD0",
         baseColor: "#0B2F74",
         redirect: "/staff",
-         permission: [UserRoleEnums.ADA_ADMIN]
+        permission: [UserRoleEnums.ADA_ADMIN],
       },
       {
         title: "User Management",
         value: "User Management",
         prependIcon: "mdi-file-chart-outline",
         appendIcon: "mdi-chevron-right",
-        activeColor: "#5D3FD3",
+        activeColor: "#19CAD0",
         baseColor: "#0B2F74",
         redirect: "/user_management",
-        permission: [UserRoleEnums.ADA_ADMIN]
+        permission: [UserRoleEnums.ADA_ADMIN],
       },
     ],
     //
@@ -250,9 +246,9 @@ export default {
       this.$router.push("/");
     },
 
-    checkUserPermissions(permission){
-      return CommonFunctions.checkUserPermissions(this.getUser,permission);
-    }
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
   },
 
   mounted() {

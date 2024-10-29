@@ -7,7 +7,7 @@
             justify-content: space-between;
             align-items: center;
           ">
-          <div style="font-size: 30px; font-weight: bold; color: #001d5a">
+          <div style="font-size: 30px; font-weight: bold;" class="main-txt-color-class">
             Dashboard
           </div>
 
@@ -38,10 +38,9 @@
           <!-- :is-loading="true" -->
           <div style="
               flex: 1 0 auto;
-              color: #001d5a;
               height: 100px;
               overflow-y: auto;
-            " class="pa-2">
+            " class="pa-2 main-txt-color-class">
             <!-- <div> -->
             <div class="mb-10">
               <Line :data="datacollection" :options="options" />
@@ -65,8 +64,7 @@
               flex-direction: column;
               row-gap: 5%;
               flex: 1 0 auto;
-              color: #001d5a;
-            " class="pa-2">
+            " class="pa-2 main-txt-color-class">
             <!-- <div> -->
 
             <div style="flex: 1 0 auto; height: 100px; overflow-y: auto">
@@ -75,9 +73,8 @@
                   justify-content: space-between;
                   align-items: center;
                   padding: 3%;
-                  border: 1px solid #001d5a;
                   border-radius: 10px;
-                " class="mb-4">
+                " class="mb-4 main-border-color-class">
                 <div style="font-weight: bold; font-size: 20px">
                   {{ item.name }}
                 </div>

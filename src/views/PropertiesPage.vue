@@ -9,7 +9,7 @@
             align-items: center;
           "
         >
-          <div style="font-size: 30px; font-weight: bold; color: #001d5a">
+          <div style="font-size: 30px; font-weight: bold;" class="main-txt-color-class">
             Properties
           </div>
           <!-- <div style="display: flex; gap: 20px">
@@ -42,10 +42,9 @@
     </v-row>
     <div class="pt-5 px-3" style="display: flex; justify-content: flex-start">
       <v-btn
-        class="pa-3"
+        class="pa-3 main-txt-color-class"
         variant="outlined"
         style="
-          color: #0b2f74;
           font-weight: 600;
           font-size: 20px;
           display: flex;
@@ -118,8 +117,8 @@
               display: flex;
               flex-direction: column;
               flex: 1 0 auto;
-              color: #001d5a;
             "
+            class="main-txt-color-class"
           >
             <v-data-table
               style="flex: 1 0 auto; height: 100px; overflow-y: auto"
@@ -564,9 +563,11 @@ export default {
 };
 </script>
   
-  <style scoped>
+  <style lang="scss" scoped>
+  @import '@/assets/styles/common-scss-variables.scss';
+
 .selectedTab {
-  background-color: #0b2f74 !important;
+  background-color: $main-txt-color !important;
   /* border: 1px solid #0b2f74 !important; */
   border-radius: 10px !important;
   color: white;

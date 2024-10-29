@@ -1,11 +1,11 @@
 <template>
-  <div class="content-wrap" style="background-color: #001d5a">
+  <div class="content-wrap main-bg-color-class">
     <v-row class="rowContainerWrapper content-section">
       <v-col cols="12" class="colContainerWrapper">
         <v-row style="display: flex" align="center" justify="center">
           <v-col cols="7">
-            <v-card height="600" class="elevation-5 pa-4" rounded="xl"
-              style="display: flex; flex-direction: column; flex: 1 0 auto; color:#001d5a">
+            <v-card height="600" class="elevation-5 pa-4 main-txt-color-class" rounded="xl"
+              style="display: flex; flex-direction: column; flex: 1 0 auto;">
               <v-row>
                 <v-col style="display: flex; flex-direction: column; align-items: center;">
                   <div class="header-container">
@@ -41,7 +41,7 @@
                     <div>Forget Password?</div>
                   </div>
                   <div style="text-align: center;width: 70%;" class="mb-5 pa-3">
-                    <v-btn width="100%" @click="submit" rounded color="#0B2F74" class="elevation-5">Log In</v-btn>
+                    <v-btn width="100%" @click="submit" rounded :color="primaryBtnColor" class="elevation-5 main-btn-txt-color-class">Log In</v-btn>
                   </div>
                   <div style="text-align: center" class="mt-3" v-if="errorMsg">
                     <div style="color: red; font-size: 15px">
@@ -53,7 +53,7 @@
                   </div>
                 </v-col>
                 <v-col style="display: flex; flex-direction: column">
-                  <v-card class="pa-4" color="#0B2F74" rounded="xl" style="
+                  <v-card class="pa-4 main-btn-txt-color-class" :color="primaryBtnColor" rounded="xl" style="
                       flex: 1 0 auto;
                       display: flex;
                       flex-direction: column;
@@ -87,10 +87,12 @@
 <script>
 // import Service from "../services/api.service";
 import { mapActions } from "vuex";
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 
 export default {
   data() {
     return {
+      primaryBtnColor: ColorVariables.mainTxtColor,
       userName: "",
       password: "",
       errorMsg: false,

@@ -11,8 +11,24 @@
             align-items: center;
           "
         >
-          <div class="Header" style="color: #aa0011">
-            Seller > Seller Details
+          <div style="display: flex; align-items: center" class="Header main-txt-color-class">
+            <v-btn
+              class="mr-2 main-border-color-class"
+              icon
+              style="
+                border-radius: 15px;
+                background-color: transparent;
+              "
+              @click="goToSellersPage"
+            >
+              <v-icon style="color: #001d5a; font-weight: bold">
+                mdi-chevron-left
+              </v-icon>
+            </v-btn>
+            <div style="font-size: 30px; font-weight: bold;" class="main-txt-color-class">
+              Seller > Seller Details
+            </div>
+            
           </div>
           <div>
             <v-btn
@@ -270,6 +286,9 @@ export default {
     lastPage () {
       this.currentPage = this.totalPages;
     },
+    goToSellersPage() {
+      this.$router.push("/sellers");
+    }
   },
 
 };

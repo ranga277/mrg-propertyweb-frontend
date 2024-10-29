@@ -1,0 +1,148 @@
+[data-theme="dark"] {
+    --main-bg-color1: #686868;
+    --main-txt-color: white;
+}
+
+[data-theme="light"] {
+    --main-bg-color1: #F4F5F9;
+    --main-txt-color: #0F7C80;
+}
+
+
+
+//theme colors
+
+$main-background-color: var(--main-bg-color1);
+$main-txt-color: var(--main-txt-color);
+$main-btn-txt-color: #FFFFFF;
+$main-table-head-background-color: #CEE6E7;
+$side-bar-left-pill-color: #E6312C;
+$secondary-txt-color: #cbcbcb;
+$color-green: #06b022;
+$color-gray: #D1D1D1;
+$color-warning: #c09c0a;
+$color-white: #FFFFFF;
+$color-red: red;
+$color-cancel: #c24444;
+$color-discard: #8B2F2F;
+
+
+
+//border radius
+$main-border-radius: 25px;
+$main-btn-inner-border-radius: 22px;
+$secondary-border-radius: 15px;
+$medium-border-radius: 18px;
+$circle-border-radius: 50%;
+$header-border-radius: 20px;
+
+
+//common embous start
+$box-shadow-embous: -10px -10px 20px 1px rgba(251, 253, 255, 1), 10px 10px 20px 1px rgba(14, 34, 80, 0.16), inset 20px 20px 50px rgba(224, 235, 249, 0.87);
+//common embous end
+
+$box-shadow-embous-inner: inset 5px 5px 6px 1px rgba(251, 253, 255, 1), inset -5px -5px 6px rgba(14, 34, 80, 0.16), 0px 0px 3px rgba(14, 34, 80, 0.3);
+//box shadow variables
+
+$box-shadow-type-1: $box-shadow-embous;
+// $box-shadow-selected-hover: -10px -10px 20px 1px rgba(251, 253, 255, 1), 10px 10px 20px 1px rgba(14, 34, 80, 0.16);
+$box-shadow-selected-hover: inset 5px 5px 6px #20518317;
+$box-shadow-selected-hover-secondary: -5px -5px 10px 1px rgba(251, 253, 255, 1), 5px 5px 12px 1px rgba(14, 34, 80, 0.16), inset 5px 5px 6px #20518317;
+
+
+$box-shadow-for-selected-operation-setup: -10px -10px 20px 1px rgba(251, 253, 255, 1), 10px 10px 20px 1px rgba(14, 34, 80, 0.16), inset 20px 20px 50px rgba(224, 235, 249, 0.87), -10px -10px 25px #FBFDFF;
+$box-shadow-normal-outline: inset 5px 5px 6px #F9FCFF, 0px 0px 3px #0E22504D;
+$box-shadow-normal-outline-on-hover: inset 5px 5px 6px #20518317, 0px 0px 3px #0E22504D;
+$box-shadow-operation-setup-selected-inset: inset -3px -3px 10px #1B457A38, inset 3px 3px 10px #1B457A38, -3px -3px 10px #FBFDFFE8;
+$box-shadow-col-grid: $box-shadow-embous;
+$box-shadow-for-tab: -5px -5px 10px 1px white, 5px 5px 15px 1px rgb(177, 177, 177), inset -5px -5px 6px #20518317, 0px 0px 3px #0E22504D;
+$box-shadow-for-tab-hover: -5px -5px 10px 1px white, 5px 5px 15px 1px rgb(177, 177, 177), inset 5px 5px 6px #20518317;
+$box-shadow-adjudication-select-radio-btns: $box-shadow-embous-inner;
+$box-shadow-count-update-view-box: $box-shadow-embous;
+$box-shadow-four-side-black: -5px -5px 10px 1px rgb(177, 177, 177), 5px 5px 15px 1px rgb(177, 177, 177), inset -5px -5px 6px #20518317, 0px 0px 3px #0E22504D;
+
+
+
+
+
+$box-shadow-main-header: $box-shadow-embous;
+$box-shadow-for-header-menu-collapse: -10px 5px 10px 0px rgba(251, 253, 255, 1), 10px 14px 12px 1px rgba(14, 34, 80, 0.16), inset 20px -20px 50px rgb(224 235 249 / 87%);
+$box-shadow-footer-image-block: -5px -5px 10px 1px white, 5px 5px 12px 1px rgb(211, 211, 211), inset -10px -10px 10px #F9FCFF, inset 3px 3px 10px 1px rgb(202, 202, 202);
+$box-shadow-outline: 0px 0px 3px #0E22504D;
+
+//modals box shadow variables
+
+$box-shadow-modal-outline: $box-shadow-embous;
+$box-shadow-image-block: $box-shadow-operation-setup-selected-inset;
+$box-shadow-plus-minus: 5px 5px 12px 1px rgb(211, 211, 211), inset 0px 0px 25px #F6FAFF, -10px -10px 25px #FBFDFF;
+
+
+
+//font families
+$Roboto-Regular: "Roboto-Regular";
+$Roboto-Medium: "Roboto-Medium";
+$Roboto-Light: "Roboto-Light";
+$Inter-Regular: "Inter-Regular";
+$SpaceGrotesk-Regular: "SpaceGrotesk-Regular";
+$SpaceGrotesk-Bold: "SpaceGrotesk-Bold";
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: white;
+    border-radius: 15px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: $main-txt-color;
+    border-radius: 15px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: $main-txt-color;
+}
+
+@font-face {
+    font-family: $Roboto-Regular;
+    src: local("Roboto-Regular"), url(@/assets/fonts/Roboto/Roboto-Regular.ttf) format("truetype");
+}
+
+@font-face {
+    font-family: $Roboto-Medium;
+    src: local("Roboto-Medium"),
+        url(@/assets/fonts/Roboto/Roboto-Medium.ttf) format("truetype");
+}
+
+@font-face {
+    font-family: $Roboto-Light;
+    src: local("Roboto-Light"),
+        url(@/assets/fonts/Roboto/Roboto-Light.ttf) format("truetype");
+}
+
+@font-face {
+    font-family: $Inter-Regular;
+    src: local("Inter-Regular"),
+        url(@/assets/fonts/Inter/Inter-Regular.ttf) format("truetype");
+}
+
+@font-face {
+    font-family: $SpaceGrotesk-Regular;
+    src: local("SpaceGrotesk-Regular"),
+        url(@/assets/fonts/SpaceGrotesk/SpaceGrotesk-Regular.ttf) format("truetype");
+}
+
+@font-face {
+    font-family: $SpaceGrotesk-Bold;
+    src: local("SpaceGrotesk-Bold"),
+        url(@/assets/fonts/SpaceGrotesk/SpaceGrotesk-Bold.ttf) format("truetype");
+}
+
+
+
+//button hover colors
+// $bgcolor-btn-hover: #D0E1F7; previous hover color
+$bgcolor-btn-hover: #97ADCA;
+$bgcolor-opt-hover: #b1caeb;
