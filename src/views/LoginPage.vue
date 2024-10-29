@@ -4,11 +4,11 @@
       <v-col cols="12" class="colContainerWrapper">
         <v-row style="display: flex" align="center" justify="center">
           <v-col cols="7">
-            <v-card height="600" class="elevation-5 pa-4 main-txt-color-class" rounded="xl"
+            <v-card height="600" class="elevation-5 pa-4" rounded="xl"
               style="display: flex; flex-direction: column; flex: 1 0 auto;">
               <v-row>
                 <v-col style="display: flex; flex-direction: column; align-items: center;">
-                  <div class="header-container">
+                  <div class="header-container main-txt-color-class">
                     <v-row class="my-5" justify="center" style="font-size: 35px; font-weight: bold">
                       Login
                     </v-row>

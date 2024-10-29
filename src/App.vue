@@ -62,7 +62,7 @@
             </v-avatar>
             <div>
               <div>User Profile</div>
-              <div>{{ getUser != null ? getUser.name : "---" }}</div>
+              <div>{{ getUser != null ? getUser.username : "---" }}</div>
             </div>
             <v-icon>mdi-dots-vertical</v-icon>
           </div>

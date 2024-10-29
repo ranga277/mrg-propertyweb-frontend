@@ -162,7 +162,7 @@ export default {
         datasets: [
           {
             label: "Data One",
-            borderColor: "#00008B",
+            borderColor: "grey",
             backgroundColor: "#CCCCFF",
             data: [40, 39, 10, 40, 39, 80, 40],
             fill: false,
@@ -186,7 +186,7 @@ export default {
             label: "Sample Data",
             data: [300, 250, 200, 150, 100, 50],
             borderWidth: 2,
-            borderColor: "#00008B",
+            borderColor: "grey",
             backgroundColor: "#CCCCFF",
             barThickness: 10,
           },
