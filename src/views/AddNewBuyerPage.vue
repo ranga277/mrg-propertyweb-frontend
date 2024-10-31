@@ -230,12 +230,22 @@
               </div>
               <v-row class="my-0 mx-0">
                 <div class="d-flex align-center">
-                  <v-checkbox value="Buy" hide-details density="compact"></v-checkbox>
+                  <v-checkbox
+                    v-model="requriement"
+                    value="Buy"
+                    hide-details
+                    density="compact"
+                  ></v-checkbox>
                   <div>Buy</div>
                 </div>
 
                 <div class="d-flex align-center ml-10">
-                  <v-checkbox value="Rent" hide-details density="compact"></v-checkbox>
+                  <v-checkbox
+                    v-model="requriement"
+                    value="Rent"
+                    hide-details
+                    density="compact"
+                  ></v-checkbox>
                   <div>Rent</div>
                 </div>
               </v-row>
@@ -255,8 +265,32 @@
                       class="mr-3">mdi-plus-box</v-icon>Add</v-btn>
                 </v-col>
                 <v-col cols="9">
-                  <v-textarea label="Selected 10 locations displayed as labels here" type="text" variant="outlined"
-                    density="compact" persistent-counter placeholder="" bg-color="white" hide-details></v-textarea>
+                  <v-card
+                class="pt-0 mt-0"
+                style="border-radius: 5px; border: 1px solid #dbdcde"
+              >
+                <v-row class="pa-2">
+                  <div v-if="addedLocations.length === 0" class="pa-2 pb-10" style="color:#86868D" >Selected 10 locations displayed as labels here</div>
+                  <div
+                    v-for="(item, idx) in addedLocations"
+                    :key="idx"
+                    style=""
+                  >
+                    <v-btn
+                      class="pa-2 ma-2"
+                      style="
+                        background-color: #e4eeff;
+                        border-radius: 10px;
+                        color: black;
+                        font-weight: 600;
+                        font-size: 12px;
+                      "
+                    >
+                      {{ item }}
+                    </v-btn>
+                  </div>
+                </v-row>
+              </v-card>
                 </v-col>
               </v-row>
               <div class="pt-2" style="
@@ -276,8 +310,16 @@
                     <div style="color: red">*</div>
                   </div>
                   <div class="mb-5">
-                    <v-select min-width="200px" placeholder="Select from the list" :items="apartmentList" hide-details
-                      density="compact" variant="outlined" bg-color="white"></v-select>
+                    <v-select
+                      v-model="preferredApartment"
+                      min-width="200px"
+                      placeholder="Select from the list"
+                      :items="apartmentList"
+                      hide-details
+                      density="compact"
+                      variant="outlined"
+                      bg-color="white"
+                    ></v-select>
                   </div>
                 </div>
                 <div class="ml-4">
@@ -291,8 +333,17 @@
                     <div style="color: red">*</div>
                   </div>
                   <div class="mb-5">
-                    <v-text-field type="number" label="Number" variant="outlined" density="compact" persistent-counter
-                      placeholder="" bg-color="white" hide-details></v-text-field>
+                    <v-text-field
+                      v-model="noOfRooms"
+                      type="number"
+                      label="Number"
+                      variant="outlined"
+                      density="compact"
+                      persistent-counter
+                      placeholder=""
+                      bg-color="white"
+                      hide-details
+                    ></v-text-field>
                   </div>
                 </div>
                 <div class="ml-4">
@@ -306,8 +357,17 @@
                     <div style="color: red">*</div>
                   </div>
                   <div class="mb-5">
-                    <v-text-field type="number" label="Value" variant="outlined" density="compact" persistent-counter
-                      placeholder="" bg-color="white" hide-details></v-text-field>
+                    <v-text-field
+                      v-model="rent"
+                      type="number"
+                      label="Value"
+                      variant="outlined"
+                      density="compact"
+                      persistent-counter
+                      placeholder=""
+                      bg-color="white"
+                      hide-details
+                    ></v-text-field>
                   </div>
                 </div>
               </div>
@@ -322,11 +382,21 @@
               </div>
               <v-row class="mx-0 mb-2">
                 <div class="d-flex align-center">
-                  <v-checkbox value="Furnished" hide-details density="compact"></v-checkbox>
+                  <v-checkbox
+                  v-model="furnishingType"
+                    value="Furnished"
+                    hide-details
+                    density="compact"
+                  ></v-checkbox>
                   <div>Furnished</div>
                 </div>
                 <div class="d-flex align-center ml-10">
-                  <v-checkbox value="Semi Furnished" hide-details density="compact"></v-checkbox>
+                  <v-checkbox
+                    v-model="furnishingType"
+                    value="Semi Furnished"
+                    hide-details
+                    density="compact"
+                  ></v-checkbox>
                   <div>Semi Furnished</div>
                 </div>
                 <div class="d-flex align-center ml-10">
@@ -351,8 +421,17 @@
                     <div style="color: red">*</div>
                   </div>
                   <div class="mb-10">
-                    <v-text-field type="text" label="Value" variant="outlined" density="compact" persistent-counter
-                      placeholder="" bg-color="white" hide-details></v-text-field>
+                    <v-text-field
+                      v-model="sqftArea"
+                      type="text"
+                      label="Value"
+                      variant="outlined"
+                      density="compact"
+                      persistent-counter
+                      placeholder=""
+                      bg-color="white"
+                      hide-details
+                    ></v-text-field>
                   </div>
                 </div>
                 <div class="mx-4">
@@ -366,18 +445,34 @@
                     <div style="color: red">*</div>
                   </div>
                   <div class="mb-10">
-                    <v-text-field type="text" label="Default 01" variant="outlined" density="compact" persistent-counter
-                      placeholder="" bg-color="white" hide-details></v-text-field>
+                    <v-text-field
+                    v-model="noOfParking"
+                      type="text"
+                      label="Default 01"
+                      variant="outlined"
+                      density="compact"
+                      persistent-counter
+                      placeholder=""
+                      bg-color="white"
+                      hide-details
+                    ></v-text-field>
                   </div>
                 </div>
               </div>
-              <v-row class="rowContainerWrapper d-flex align-center justify-center pt-2" style="flex: 0">
-                <v-btn color="white" class="active-button pl-8 pr-8 ma-2">Create</v-btn>
+              <v-row
+                class="rowContainerWrapper d-flex align-center justify-center pt-2"
+                style="flex: 0"
+              >
+                <v-btn
+                  color="white"
+                  class="active-button pl-8 pr-8 ma-2"
+                  @click="openBuyerRequirmentsDialog"
+                  >Create {{selectedProperty}}</v-btn
+                >
               </v-row>
             </v-card>
           </v-col>
         </v-row>
-        <!-- </v-container> -->
       </v-col>
     </v-row>
     <v-dialog v-model="showLoactionsDialog" max-width="900">
@@ -451,75 +546,247 @@
         </div>
       </v-card>
     </v-dialog>
-    <v-dialog v-model="showLoactionsDialog" max-width="900">
-      <v-card class="pa-2" style="border-radius: 5px; background-color: #f7fbff">
-        <v-row style="display: flex; justify-content: space-between" class="rowContainerWrapper">
-          <v-card-title style="font-weight: bold">Add Locations</v-card-title>
+    <v-dialog v-model="showBuyerRequirementsDialog" max-width="1500">
+      <v-card class="pa-2" style="border-radius: 5px">
+        <v-row
+          style="display: flex; justify-content: space-between"
+          class="rowContainerWrapper"
+        >
+          <v-card-title style="font-weight: bold">{{ selectedProperty }}</v-card-title>
           <v-spacer></v-spacer>
-          <v-icon style="color: #0b2f74" @click="closeAddLocationsDialog">mdi-close</v-icon>
+          <v-icon style="color: #0b2f74" @click="closeBuyerRequirmentsDialog"
+            >mdi-close</v-icon
+          >
         </v-row>
-        <div class="pa-2" style="
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr 1fr;
-            row-gap: 5px;
-            column-gap: 5px;
-          ">
-          <div class="mx-4">
-            <div style="display: flex; font-weight: bold">
-              District
-              <div style="color: red">*</div>
-            </div>
-            <v-text-field placeholder="Gampaha" density="compact" variant="outlined" bg-color="white"
-              autocomplete="new-username"></v-text-field>
-          </div>
-          <div class="mx-4">
-            <div style="display: flex; font-weight: bold">
-              City
-              <div style="color: red">*</div>
-            </div>
-            <v-text-field placeholder="Negombo" variant="outlined" density="compact" bg-color="white"
-              autocomplete="new-email"></v-text-field>
-          </div>
-          <div class="mx-4">
-            <div style="display: flex; font-weight: bold">
-              Area
-              <div style="color: red">*</div>
-            </div>
-            <v-text-field placeholder="Kurana" variant="outlined" density="compact" bg-color="white"
-              autocomplete="new-password" :rules="passwordRules" :type="text" required></v-text-field>
-          </div>
-          <div style="
+        <v-card
+          class="px-3 py-2"
+          style="border-radius: 5px; border: 1px solid #9d9393; font-size: 12px"
+        >
+          <div
+            style="
+              font-size: 18px;
+              font-weight: bold;
+              padding-bottom: 5px;
               display: flex;
-              flex-direction: column;
-              justify-content: flex-end;
-            ">
-            <v-btn color="white" class="active-button pl-8 pr-8 mb-6">
-              <v-icon class="mr-3">mdi-plus-box</v-icon>Add
-            </v-btn>
+            "
+          >
+            Buyer Requirments
           </div>
-        </div>
-        <v-col cols="9" class="px-6">
-          Note: When you type the area name, city and district will be
-          automatically updated in the corresponding boxes
-        </v-col>
-        <div style="display: flex; font-weight: bold" class="pa-6 pb-1">
-          Already Added
-        </div>
-        <div class="pa-6 mb-10">
-          <v-row>
-            <div v-for="(item, idx) in addedLocations" :key="idx" style="">
-              <v-btn class="pa-2 ma-2" style="
-                  background-color: #e4eeff;
-                  border-radius: 10px;
-                  color: black;
-                  font-weight: 600;
-                  font-size: 18px;
-                ">
-                {{ item }}
-              </v-btn>
+          <div
+            style="
+              font-size: 12px;
+              font-weight: bold;
+              padding-bottom: 5px;
+              display: flex;
+            "
+          >
+            Requriement
+            <div style="color: red">*</div>
+          </div>
+          <v-row class="my-0 mx-0">
+            <div class="d-flex align-center">
+              <v-checkbox
+                v-model="requriement"
+                value="Buy"
+                hide-details
+                density="compact"
+              ></v-checkbox>
+              <div>Buy</div>
+            </div>
+
+            <div class="d-flex align-center ml-10">
+              <v-checkbox
+                v-model="requriement"
+                value="Rent"
+                hide-details
+                density="compact"
+              ></v-checkbox>
+              <div>Rent</div>
             </div>
           </v-row>
-        </div>
+
+          <v-row class="pb-2 pt-0">
+            <v-col cols="3">
+              <div
+                style="
+                  font-size: 12px;
+                  font-weight: bold;
+                  padding-bottom: 5px;
+                  display: flex;
+                "
+              >
+                Acceptable Locations
+                <div style="color: red">*</div>
+              </div>
+            </v-col>
+            <v-col cols="9">
+              <v-card
+                class="pt-0 mt-0"
+                style="border-radius: 5px; border: 1px solid #dbdcde"
+              >
+                <v-row class="pa-2">
+                  <div
+                    v-for="(item, idx) in addedLocations"
+                    :key="idx"
+                    style=""
+                  >
+                    <v-btn
+                      class="pa-2 ma-2"
+                      style="
+                        background-color: #e4eeff;
+                        border-radius: 10px;
+                        color: black;
+                        font-weight: 600;
+                        font-size: 12px;
+                      "
+                    >
+                      {{ item }}
+                    </v-btn>
+                  </div>
+                </v-row>
+              </v-card>
+            </v-col>
+          </v-row>
+          <div
+            class="pt-2"
+            style="
+              display: grid;
+              grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+              row-gap: 5px;
+              column-gap: 5px;
+            "
+          >
+            <div>
+              <div
+                style="
+                  font-size: 12px;
+                  font-weight: bold;
+                  padding-bottom: 5px;
+                  display: flex;
+                "
+              >
+                Preferred Apartment
+              </div>
+              <div
+                class="mb-5"
+                style="font-size: 18px; padding-bottom: 5px; display: flex"
+              >
+                {{ preferredApartment }}
+              </div>
+            </div>
+            <div class="ml-4">
+              <div
+                style="font-weight: bold; padding-bottom: 5px; display: flex"
+              >
+                Number of Rooms
+              </div>
+              <div
+                class="mb-5"
+                style="font-size: 18px; padding-bottom: 5px; display: flex"
+              >
+                {{ noOfRooms }}
+              </div>
+            </div>
+            <div class="ml-4">
+              <div
+                style="font-weight: bold; padding-bottom: 5px; display: flex"
+              >
+                Rent
+              </div>
+              <div
+                class="mb-5"
+                style="font-size: 18px; padding-bottom: 5px; display: flex"
+              >
+                {{ rent }}
+              </div>
+            </div>
+            <div class="ml-4">
+              <div
+                style="font-weight: bold; padding-bottom: 5px; display: flex"
+              >
+                Sq.ft Area
+              </div>
+              <div
+                class="mb-5"
+                style="font-size: 18px; padding-bottom: 5px; display: flex"
+              >
+                {{ sqftArea }}
+              </div>
+            </div>
+            <div class="ml-4">
+              <div
+                style="font-weight: bold; padding-bottom: 5px; display: flex"
+              >
+                Number of Parking
+              </div>
+              <div
+                class="mb-5"
+                style="font-size: 18px; padding-bottom: 5px; display: flex"
+              >
+                {{ noOfParking }}
+              </div>
+            </div>
+            <div class="ml-4">
+              <div
+                style="font-weight: bold; padding-bottom: 5px; display: flex"
+              >
+                Furnishing
+              </div>
+              <div
+                class="mb-5"
+                style="font-size: 18px; padding-bottom: 5px; display: flex"
+              >
+                {{ furnishingType }}
+              </div>
+            </div>
+          </div>
+        </v-card>
+        <v-col
+          v-if="!buyerRequirementsConfirmed"
+          class="colContainerWrapper d-flex align-center justify-center pt-2"
+          style="flex: 0"
+        >
+          <div
+            class="mb-5"
+            style="font-size: 18px; display: flex"
+          >
+            Please confirm above details are correct
+          </div>
+          <v-row
+            class="rowContainerWrapper d-flex align-center justify-center"
+            style="flex: 0"
+          >
+            <v-btn color="white" class="warning-button pl-8 pr-8 mx-2" @click="closeBuyerRequirmentsDialog">
+              Cancel
+            </v-btn>
+            <v-btn color="white" class="active-button pl-8 pr-8 mx-2" @click="buyerRequirementsConfirmed = 'true'">
+              Create
+            </v-btn>
+          </v-row>
+        </v-col>
+        <v-col
+          v-if="buyerRequirementsConfirmed"
+          class="colContainerWrapper d-flex align-center justify-center pt-2"
+          style="flex: 0"
+        >
+          <div
+            class="mb-5"
+            style="font-size: 18px; display: flex"
+          >
+            Do you want to create a property list based on above requirements?
+          </div>
+          <v-row
+            class="rowContainerWrapper d-flex align-center justify-center"
+            style="flex: 0"
+          >
+            <v-btn color="white" class="warning-button pl-8 pr-8 mx-2" @click="closeBuyerRequirmentsDialog">
+              Cancel
+            </v-btn>
+            <v-btn color="white" class="active-button pl-8 pr-8 mx-2" @click="closeBuyerRequirmentsDialog">
+              Create
+            </v-btn>
+          </v-row>
+        </v-col>
       </v-card>
     </v-dialog>
   </div>
@@ -549,12 +816,23 @@ export default {
         "Jaela, Gampaha, Gampaha District ",
       ],
       propertyList: ["Property 1", "Property 2"],
+      selectedProperty: "Property 1",
       tabValue: "Apartments",
       tabs: [
         { name: "Land", value: "Land" },
         { name: "Houses", value: "Houses" },
         { name: "Apartments", value: "Apartments" },
       ],
+      requriement: "Rent",
+      preferredApartment: "A",
+      apartmentList: ["A", "B"],
+      noOfRooms: 0,
+      rent: 0,
+      sqftArea: 0,
+      noOfParking: 0,
+      furnishingType: "Furnished",
+      showBuyerRequirementsDialog: false,
+      buyerRequirementsConfirmed: false,
     };
   },
   methods: {
@@ -592,7 +870,13 @@ export default {
         }
       )
 
-    }
+    },
+    openBuyerRequirmentsDialog() {
+      this.showBuyerRequirementsDialog = true;
+    },
+    closeBuyerRequirmentsDialog() {
+      this.showBuyerRequirementsDialog = false;
+    },
   },
 };
 </script>
@@ -601,6 +885,14 @@ export default {
 .active-button {
   background-color: white !important;
   color: #0b2f74 !important;
+  border-radius: 10px;
+  margin: 5px;
+  font-weight: bold;
+}
+
+.warning-button {
+  background-color: white !important;
+  color: #AA0011 !important;
   border-radius: 10px;
   margin: 5px;
   font-weight: bold;
