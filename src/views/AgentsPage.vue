@@ -56,83 +56,141 @@
             Add New Agent
           </v-btn>
         </div>
-        <div class="mt-4">
-          <h3>Agents List</h3>
-        </div>
       </v-col>
     </v-row>
-    <v-row class="rowContainerWrapper pb-3 px-3" style="flex: 0">
-      <v-spacer></v-spacer>
-      <div class="mt-2">
-        <div
-          style="
-            display: flex;
-            flex-direction: row;
-            border-radius: 5px;
-            background-color: white;
-            width: fit-content;
-          "
-          class="pa-2"
-        >
-          <div
-            class="pr-2"
-            style="
-              border-right: 1px solid #cbcbcb;
-              display: flex;
-              align-items: center;
-            "
-          >
-            <div
-              style="display: flex; align-items: center; font-weight: 700"
-              variant="text"
-            >
-              <v-icon style="color: #0b2f74" class="pr-2"
-                >mdi-filter-outline</v-icon
-              >Filter by
-            </div>
-          </div>
-
-          <div class="px-2" style="border-right: 1px solid #cbcbcb">
-            <v-text-field
-              min-width="300"
-              variant="plain"
-              density="compact"
-              hide-details
-              v-model="searchStr"
-              @keydown.enter="searchEnterClicked"
-              @click:append-inner="searchEnterClicked"
-              placeholder="Mobile Number | Seller name"
-              append-inner-icon="mdi-magnify"
-            >
-            </v-text-field>
-          </div>
-          <!-- <div class="px-2" style="border-right: 1px solid #cbcbcb">
-                                  <v-select min-width="130" variant="plain" density="compact" hide-details
-                                      label="Type"></v-select>
-                              </div> -->
-          <div class="pl-2" style="display: flex; align-items: center">
-            <v-btn
-              style="color: #ea0234; font-weight: 700"
-              variant="text"
-              @click="resetFilter"
-              ><v-icon style="color: #ea0234" class="pr-2">mdi-replay</v-icon
-              >Reset Filter</v-btn
-            >
-          </div>
-        </div>
-      </div>
-      <v-spacer></v-spacer>
-    </v-row>
-
-    <v-row class="rowContainerWrapper pb-3 px-3">
-      <div
+    <v-row class="rowContainerWrapper pb-3 px-3 mt-4">
+      <v-card
         style="
           display: flex;
           flex-direction: column;
           flex: 1 0 auto;
           width: 100%;
+          background-color: #f2fbfc;
         "
+        variant="outlined"
+        color="#cbcbcb"
+        rounded="lg"
       >
+        <div
+          style="display: grid; grid-template-columns: 50% 50%"
+          class="px-3 pt-4"
+        >
+          <div style="font-size: 20px; font-weight: 600; color: black">
+            Manage Agents
+          </div>
+          <div style="display: flex; gap: 5px; align-items: center">
+            <v-date-input
+              v-model="date1"
+              label="Select a date"
+              prepend-icon=""
+              variant="solo"
+              density="compact"
+              append-inner-icon="$calendar"
+              hide-details
+              :hide-actions="true"
+              class="main-border-color-class"
+              style="font-weight: bold; border-radius: 5px"
+              @update:modelValue="dateInputChanged('From', date1)"
+            ></v-date-input>
+            to
+            <v-date-input
+              v-model="date2"
+              label="Select a date"
+              prepend-icon=""
+              append-inner-icon="$calendar"
+              variant="solo"
+              density="compact"
+              hide-details
+              :hide-actions="true"
+              class="main-border-color-class"
+              style="font-weight: bold; border-radius: 5px"
+              @update:modelValue="dateInputChanged('To', date2)"
+            ></v-date-input>
+          </div>
+        </div>
+        <div
+          class="pb-4 px-3 pt-2"
+          style="display: flex; justify-content: center"
+        >
+          <div
+            class="mt-2"
+            style="border: 2px solid #cbcbcb; border-radius: 10px; width: 60%"
+          >
+            <div
+              style="
+                display: flex;
+                flex-direction: row;
+                border-radius: 5px;
+                background-color: white;
+                width: 100%;
+                border-radius: 10px;
+                color: black;
+              "
+              class="pa-2"
+            >
+              <div
+                class="pr-2"
+                style="
+                  border-right: 1px solid #cbcbcb;
+                  display: flex;
+                  align-items: center;
+                "
+              >
+                <div
+                  style="display: flex; align-items: center; font-weight: 700"
+                  variant="text"
+                >
+                  <v-icon style="color: #0b2f74" class="pr-2"
+                    >mdi-filter-outline</v-icon
+                  >Filter by
+                </div>
+              </div>
+              <div class="px-2" style="border-right: 1px solid #cbcbcb">
+                <v-select
+                  :items="statuses"
+                  min-width="130"
+                  variant="plain"
+                  density="compact"
+                  hide-details
+                  label="State"
+                  v-model="filteredStatus"
+                  @update:modelValue="filterStatusValueChanged"
+                ></v-select>
+              </div>
+
+              <div
+                class="px-2"
+                style="border-right: 1px solid #cbcbcb; flex: 1 0 auto"
+              >
+                <v-text-field
+                  variant="plain"
+                  density="compact"
+                  hide-details
+                  v-model="searchStr"
+                  @keydown.enter="searchEnterClicked"
+                  @click:append-inner="searchEnterClicked"
+                  placeholder="Name | Whatsapp Number | Mobile Number | Email"
+                  append-inner-icon="mdi-magnify"
+                >
+                </v-text-field>
+              </div>
+              <!-- <div class="px-2" style="border-right: 1px solid #cbcbcb">
+                                <v-select min-width="130" variant="plain" density="compact" hide-details
+                                    label="Type"></v-select>
+                            </div> -->
+              <div class="pl-2" style="display: flex; align-items: center">
+                <v-btn
+                  style="color: #ea0234; font-weight: 700"
+                  variant="text"
+                  @click="resetFilter"
+                  ><v-icon style="color: #ea0234" class="pr-2"
+                    >mdi-replay</v-icon
+                  >Reset Filter</v-btn
+                >
+              </div>
+            </div>
+          </div>
+        </div>
         <!-- <div> -->
 
         <!-- </div> -->
@@ -140,20 +198,16 @@
         <v-card
           variant="outlined"
           color="#cbcbcb"
-          rounded="lg"
           style="
             background-color: white;
             display: flex;
             flex-direction: column;
             flex: 1 0 auto;
           "
+          rounded="lg"
         >
           <div
-            style="
-              display: flex;
-              flex-direction: column;
-              flex: 1 0 auto;
-            "
+            style="display: flex; flex-direction: column; flex: 1 0 auto"
             class="main-txt-color-class"
           >
             <v-data-table
@@ -230,10 +284,10 @@
             </div>
           </div>
         </v-card>
-      </div>
+      </v-card>
     </v-row>
 
-    <v-row class="rowContainerWrapper px-3 mb-3" style="flex: 0">
+    <!-- <v-row class="rowContainerWrapper px-3 mb-3" style="flex: 0">
       <div>
         Special Note:
         <ol class="px-5">
@@ -264,7 +318,7 @@
           </li>
         </ol>
       </div>
-    </v-row>
+    </v-row> -->
   </div>
 </template>
   
