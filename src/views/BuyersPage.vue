@@ -2,14 +2,20 @@
   <div class="content-wrap">
     <v-row class="rowContainerWrapper" style="flex: 0">
       <v-col cols="12" class="colContainerWrapper px-3 pb-0">
-        <div style="
-              display: flex;
-              justify-content: space-between;
-              align-items: center;
-            ">
-          <div style="font-size: 30px; font-weight: bold;" class="main-txt-color-class">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <div
+            style="font-size: 30px; font-weight: bold"
+            class="main-txt-color-class"
+          >
             Buyers
           </div>
+          <v-btn @click="openPropertyList"> property list </v-btn>
           <!-- <div style="display: flex; gap: 20px">
                 <div
                   style="
@@ -37,14 +43,19 @@
               </div> -->
         </div>
 
-
         <div class="pt-2" style="display: flex; justify-content: flex-start">
-          <v-btn class="pa-3 main-txt-color-class" variant="outlined" style="
-                font-weight: 600;
-                font-size: 20px;
-                display: flex;
-                background-color: white;
-              " hide-details @click="addNewBuyer">
+          <v-btn
+            class="pa-3 main-txt-color-class"
+            variant="outlined"
+            style="
+              font-weight: 600;
+              font-size: 20px;
+              display: flex;
+              background-color: white;
+            "
+            hide-details
+            @click="addNewBuyer"
+          >
             <v-icon class="mr-3">mdi-plus-box</v-icon>
             Add New Buyer
           </v-btn>
@@ -289,38 +300,48 @@
             Agents can see ONLY the buyers ASSIGNED TO THEM by the company.
           </li>
           <li>
-            When the properties are advertised in online platforms, agent’s contacts are published along with it.
+            When the properties are advertised in online platforms, agent’s
+            contacts are published along with it.
           </li>
           <li>
-            When new inquiries are received, those buyer information can be added to the system by tha particular agent.
-            That agent has access to view those buyer details.
+            When new inquiries are received, those buyer information can be
+            added to the system by tha particular agent. That agent has access
+            to view those buyer details.
           </li>
           <li>
-            Agent need to notify the manager to set the “active” state to that registered buyer. This step ensures the
-            attention from CEO/management to every buyer.
+            Agent need to notify the manager to set the “active” state to that
+            registered buyer. This step ensures the attention from
+            CEO/management to every buyer.
           </li>
           <li>
-            When buyer is in active state agent can send short listed property list link, then the buyer’s state will be
-            changed to “ACTIVE BUYER”.
+            When buyer is in active state agent can send short listed property
+            list link, then the buyer’s state will be changed to “ACTIVE BUYER”.
           </li>
           <li>
-            Even for the staff members cant just view all Buyer details if they don’t have the access to it.
+            Even for the staff members cant just view all Buyer details if they
+            don’t have the access to it.
           </li>
           <li>
-            Access to the all Buyer list is very crucial and handled only by the CEO/management.
+            Access to the all Buyer list is very crucial and handled only by the
+            CEO/management.
           </li>
           <li>
-            Adding a Buyer is possible for the authorised staff members and all agents.
+            Adding a Buyer is possible for the authorised staff members and all
+            agents.
           </li>
         </ol>
       </div>
     </v-row> -->
   </div>
+  <PropertyList
+    :showPropertyListDialog="showPropertyList"
+    @close-dialog-property-list="closePropertyList"
+  />
 </template>
 
 <script>
-import Service from '@/services/api.service';
-
+import Service from "@/services/api.service";
+import PropertyList from "@/components/PropertyListDialog.vue";
 export default {
   data() {
     return {
@@ -340,6 +361,7 @@ export default {
       searchStr: "",
       currentPage: 1,
       totalCount: 0,
+      showPropertyList: false,
     };
   },
   computed: {
@@ -351,8 +373,11 @@ export default {
     this.getBuyersCount();
     this.getBuyersList(this.currentPage, this.itemsPerPage);
   },
+  components: {
+    PropertyList,
+  },
   methods: {
-    openSelectedRowDialog() { },
+    openSelectedRowDialog() {},
     searchEnterClicked() {
       this.getBuyersCount();
       this.getBuyersList(this.currentPage, this.itemsPerPage);
@@ -409,8 +434,8 @@ export default {
               groupingOperator: "OR",
             },
           ],
-        }
-      }
+        },
+      };
 
       Service.getBuyersCount(
         options,
@@ -420,8 +445,7 @@ export default {
         (error) => {
           console.log("error", error);
         }
-      )
-
+      );
     },
 
     getBuyersList(currentPage, itemsPerPage) {
@@ -433,7 +457,7 @@ export default {
           limit: itemsPerPage,
           descending: false,
           filterData: [
-          {
+            {
               property: "fullName",
               value: this.searchStr,
               operator: "CONTAINS",
@@ -446,7 +470,7 @@ export default {
             },
           ],
           orderFields: ["created_at desc"],
-        }
+        },
       };
 
       Service.getBuyersList(
@@ -460,10 +484,14 @@ export default {
           console.log("error", error);
           this.loading = false;
         }
-      )
-    }
-
-
+      );
+    },
+    openPropertyList() {
+      this.showPropertyList = true;
+    },
+    closePropertyList() {
+      this.showPropertyList = false;
+    },
   },
 };
 </script>
