@@ -21,6 +21,7 @@
     "vue-router": "^4.3.3",
     "vuetify": "^3.6.14",
     "vuex": "^4.1.0",
+    "vue3-toastify": "^0.2.3",
     "webfontloader": "^1.0.0"
   },
   "devDependencies": {

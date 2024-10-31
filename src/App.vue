@@ -107,9 +107,11 @@ import NotificationAlerts from "./components/alerts/NotificationAlerts.vue";
 // import SetTargetGroupDialog from "./components/alerts/SetTargetGroupDialog.vue";
 import { mapGetters, mapActions } from "vuex";
 import EventBus from "./commons/EventBus";
+import "vue3-toastify/dist/index.css";
 import { UserRoleEnums } from "./commons/enums";
 import CommonFunctions from "./commons/CommonFunctions";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+import NotificationToast from "@/commons/NotificationToast";
 
 export default {
   name: "App",
@@ -126,6 +128,7 @@ export default {
     rail: false,
     selectedNav: "Dashboard",
     showSetTargetGroup: false,
+    notificationToast: new NotificationToast,
     navigationItems: [
       {
         title: "Dashboard",
@@ -252,11 +255,13 @@ export default {
   },
 
   mounted() {
+    this.notificationToast.startListenToast();
     EventBus.on("redirect-to-dashbaord-by-default", this.goToDefaultRoute);
   },
 
   beforeUnmount() {
     // this.removeWebsocketConnection();
+    this.notificationToast.stopListenToast();
     EventBus.off("redirect-to-dashbaord-by-default", this.goToDefaultRoute);
   },
 

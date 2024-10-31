@@ -2,25 +2,17 @@
   <div class="content-wrap">
     <v-row class="rowContainerWrapper" style="flex: 0">
       <v-col cols="12" class="colContainerWrapper px-3 pb-0">
-        <v-row
-          class="rowContainerWrapper px-2 pb-2"
-          style="
+        <v-row class="rowContainerWrapper px-2 pb-2" style="
             display: flex;
             flex: 0;
             justify-content: space-between;
             align-items: center;
-          "
-        >
+          ">
           <div style="display: flex; align-items: center" class="Header main-txt-color-class">
-            <v-btn
-              class="mr-2 main-border-color-class"
-              icon
-              style="
+            <v-btn class="mr-2 main-border-color-class" icon style="
                 border-radius: 15px;
                 background-color: transparent;
-              "
-              @click="goToSellersPage"
-            >
+              " @click="goToSellersPage">
               <v-icon style="color: #001d5a; font-weight: bold">
                 mdi-chevron-left
               </v-icon>
@@ -28,88 +20,80 @@
             <div style="font-size: 30px; font-weight: bold;" class="main-txt-color-class">
               Seller > Seller Details
             </div>
-            
+
           </div>
           <div>
-            <v-btn
-              ><div style="color: #0b2f74; font-weight: bold">
+            <v-btn>
+              <div style="color: #0b2f74; font-weight: bold">
                 Edit Seller
-              </div></v-btn
-            >
+              </div>
+            </v-btn>
           </div>
         </v-row>
         <v-row class="rowContainerWrapper" style="overflow-y: scroll; height: 90vh;">
           <v-col class="pa-0">
-            <v-row
-              class="rowContainerWrapper pa-2"
-              style="
+            <v-row class="rowContainerWrapper pa-2" style="
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-              "
-            >
+              ">
               <div style="font-weight: bold">Seller Information</div>
-              <div
-                style="
+              <div style="
                   background-color: #e4eeff;
                   border-radius: 5px;
                   cursor: pointer;
-                "
-              >
+                ">
                 <v-icon size="40" color="#0b2f74">mdi-menu-down-outline</v-icon>
               </div>
             </v-row>
             <v-row class="rowContainerWrapper">
               <v-col>
-                <v-row class="rowContainerWrapper"
-                  ><div class="info-header">Name</div></v-row
-                >
                 <v-row class="rowContainerWrapper">
-                  <div class="info-text">John Doe</div>
+                  <div class="info-header">Name</div>
+                </v-row>
+                <v-row class="rowContainerWrapper">
+                  <div class="info-text">{{sellerObj.fullName}}</div>
                 </v-row>
               </v-col>
               <v-col>
-                <v-row class="rowContainerWrapper"
-                  ><div class="info-header">Mobile Number</div></v-row
-                >
                 <v-row class="rowContainerWrapper">
-                  <div class="info-text">0773344556</div>
+                  <div class="info-header">Mobile Number</div>
+                </v-row>
+                <v-row class="rowContainerWrapper">
+                  <div class="info-text">{{ sellerObj.whatsAppNumber }}</div>
                 </v-row>
               </v-col>
               <v-col>
-                <v-row class="rowContainerWrapper"
-                  ><div class="info-header">Whatsapp</div></v-row
-                >
                 <v-row class="rowContainerWrapper">
-                  <div class="info-text">0773344556</div>
+                  <div class="info-header">Whatsapp</div>
+                </v-row>
+                <v-row class="rowContainerWrapper">
+                  <div class="info-text">{{ sellerObj.whatsAppNumber }}</div>
                 </v-row>
               </v-col>
               <v-col>
-                <v-row class="rowContainerWrapper"
-                  ><div class="info-header">State</div></v-row
-                >
                 <v-row class="rowContainerWrapper">
-                  <div class="info-text">Active Seller</div>
+                  <div class="info-header">State</div>
+                </v-row>
+                <v-row class="rowContainerWrapper">
+                  <div class="info-text">{{ sellerObj.status }}</div>
                 </v-row>
               </v-col>
               <v-col>
-                <v-row class="rowContainerWrapper"
-                  ><div class="info-header">Agent</div></v-row
-                >
+                <v-row class="rowContainerWrapper">
+                  <div class="info-header">Agent</div>
+                </v-row>
                 <v-row class="rowContainerWrapper">
                   <div class="info-text">Sam Smith| 0772233445</div>
                 </v-row>
               </v-col>
             </v-row>
-            <v-row
-              class="rowContainerWrapper py-2"
-              style="
+            <v-row class="rowContainerWrapper py-2" style="
                 padding-left: 100px;
                 padding-right: 100px;
                 align-items: center;
                 justify-content: center;
-              "
-            >
+              ">
               <v-card class="pa-2" style="flex: 1; border: 1px solid #86868D;">
                 <v-card-item>
                   <v-card-title style="font-weight: bold">
@@ -117,41 +101,26 @@
                   </v-card-title>
                 </v-card-item>
                 <v-card-item>
-                  <v-data-table
-                    style="flex: 1 0 auto; height: 100px; overflow-y: auto"
-                    :headers="clientAccountHeaders"
-                    :loading="loading"
-                    :items="items"
-                    :fixed-header="true"
-                    item-value="adGroupID"
-                    :items-per-page="itemsPerPage"
-                    class="elevation-1 custom-table"
-                    @click:row="openSelectedRowDialog"
-                    hide-default-footer
-                  >
+                  <v-data-table style="flex: 1 0 auto; height: 100px; overflow-y: auto" :headers="clientAccountHeaders"
+                    :loading="loading" :items="items" :fixed-header="true" item-value="adGroupID"
+                    :items-per-page="itemsPerPage" class="elevation-1 custom-table" @click:row="openSelectedRowDialog"
+                    hide-default-footer>
                   </v-data-table>
                   <!-- Advanced Features Section -->
-                  <div
-                    style="
+                  <div style="
                       display: flex;
                       justify-content: space-between;
                       align-items: center;
                       padding-top: 5px;
-                    "
-                  >
+                    ">
                     <div>
-                      <v-btn
-                        class="pa-3"
-                        variant="outlined"
-                        style="
+                      <v-btn class="pa-3" variant="outlined" style="
                           color: #0b2f74;
                           font-weight: 600;
                           font-size: 14px;
                           display: flex;
                           background-color: white;
-                        "
-                        hide-details
-                      >
+                        " hide-details>
                         <v-icon class="mr-3">mdi-plus-box</v-icon>
                         Add new property
                       </v-btn>
@@ -175,33 +144,17 @@
 
                     <div>
                       <div class="pagination">
-                        <v-btn
-                          variant="text"
-                          @click="firstPage"
-                          :disabled="currentPage === 1"
-                        >
+                        <v-btn variant="text" @click="firstPage" :disabled="currentPage === 1">
                           <v-icon>mdi-page-first</v-icon>
                         </v-btn>
-                        <v-btn
-                          variant="text"
-                          @click="prevPage"
-                          :disabled="currentPage === 1"
-                        >
+                        <v-btn variant="text" @click="prevPage" :disabled="currentPage === 1">
                           <v-icon>mdi-chevron-left</v-icon>
                         </v-btn>
                         <span> {{ currentPage }} of {{ totalPages }}</span>
-                        <v-btn
-                          variant="text"
-                          @click="nextPage"
-                          :disabled="currentPage === totalPages"
-                        >
+                        <v-btn variant="text" @click="nextPage" :disabled="currentPage === totalPages">
                           <v-icon>mdi-chevron-right</v-icon>
                         </v-btn>
-                        <v-btn
-                          variant="text"
-                          @click="lastPage"
-                          :disabled="currentPage === totalPages"
-                        >
+                        <v-btn variant="text" @click="lastPage" :disabled="currentPage === totalPages">
                           <v-icon>mdi-page-last</v-icon>
                         </v-btn>
                       </div>
@@ -211,8 +164,8 @@
               </v-card>
             </v-row>
 
-            
-              <PropertyInfo />
+
+            <PropertyInfo />
 
 
 
@@ -226,11 +179,31 @@
 
 <script>
 
+import EventBus from "../commons/EventBus";
 import PropertyInfo from "@/components/PropertyInfo.vue";
+import Service from "@/services/api.service";
 
 export default {
-  data () {
+  data() {
     return {
+
+      sellerId: null,
+      sellerObj: {
+        id : "",
+        fullName : "",
+        email : "",
+        contactNumbers : "",
+        whatsAppNumber : "",
+        address : "",
+        overseasNumber : "",
+        secondEmail : "",
+        sourceType : "",
+        dateOfAdvertisement : "",
+        status : "",
+        createdAt : "",
+        updatedAt : ""
+      },
+
       clientAccountHeaders: [
         {
           title: "Date",
@@ -270,24 +243,63 @@ export default {
     PropertyInfo,
   },
 
+  created() {
+
+    let sellerId = this.$route.params.id;
+
+    if (sellerId && sellerId !== "x") {
+      this.sellerId = sellerId;
+      this.getSeller();
+    } else {
+      EventBus.emit("showToast", {
+        type: 'error',
+        message: "Seller ID not found",
+        toastId: '00001',
+      });
+    }
+
+  },
+
   methods: {
-    openSelectedRowDialog (item) {
+    openSelectedRowDialog(item) {
       console.log(item);
     },
-    firstPage () {
+    firstPage() {
       this.currentPage = 1;
     },
-    prevPage () {
+    prevPage() {
       this.currentPage--;
     },
-    nextPage () {
+    nextPage() {
       this.currentPage++;
     },
-    lastPage () {
+    lastPage() {
       this.currentPage = this.totalPages;
     },
     goToSellersPage() {
       this.$router.push("/sellers");
+    },
+    getSeller() {
+
+      const options = {
+        sellerId: this.sellerId,
+        data: {}
+      };
+
+      Service.getSeller(
+        options,
+        (response) => {
+          this.sellerObj = response.data;
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: 'error',
+            message: error,
+            toastId: '00002',
+          })
+        }
+      )
+
     }
   },
 
@@ -299,13 +311,16 @@ export default {
   font-size: 24px;
   font-weight: bold;
 }
+
 .info-header {
   font-size: 12px;
   font-weight: bold;
 }
+
 .info-text {
   font-size: 14px;
 }
+
 .advertisement-note {
   background-color: rgb(252, 200, 69);
   padding: 5px;

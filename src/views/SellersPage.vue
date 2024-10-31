@@ -221,9 +221,10 @@
               :items="items"
               :fixed-header="true"
               :items-per-page="itemsPerPage"
-              @click:row="openSelectedRowDialog"
+              @click:row="openSeller"
               class="elevation-1 custom-table"
               hide-default-footer
+              return-object
             >
             </v-data-table>
 
@@ -294,9 +295,9 @@
 
     <!-- <v-row class="rowContainerWrapper px-3" style="flex: 0">
       <div>State of Seller</div>
-    </v-row>
+    </v-row> -->
 
-    <v-row class="rowContainerWrapper px-3 mb-2" style="flex: 0">
+    <!-- <v-row class="rowContainerWrapper px-3 mb-2" style="flex: 0">
       <div
         class="mt-1 d-flex align-center justify-space-between"
         style="width: 450px"
@@ -306,9 +307,9 @@
         <v-btn>Active Seller</v-btn>
         <v-btn>Inactive</v-btn>
       </div>
-    </v-row>
+    </v-row> -->
 
-    <v-row class="rowContainerWrapper px-3 mb-3" style="flex: 0">
+    <!-- <v-row class="rowContainerWrapper px-3 mb-3" style="flex: 0">
       <div>
         Special Note:
         <ol class="px-5">
@@ -345,7 +346,8 @@
 </template>
 
 <script>
-import Service from "@/services/api.service";
+import Service from '@/services/api.service';
+import EventBus from '@/commons/EventBus';
 
 export default {
   data() {
@@ -383,13 +385,18 @@ export default {
     addNew() {
       this.$router.push("/sellers/create");
     },
-    openSelectedRowDialog() {},
+    openSeller(event, row) {
+      event;
+      this.$router.push("/sellers/" + row.item.id);
+    },
     searchEnterClicked() {
       this.getSellersCount();
       this.getSellersList(this.currentPage, this.itemsPerPage);
     },
     resetFilter() {
       this.searchStr = "";
+      this.getSellersCount();
+      this.getSellersList(this.currentPage, this.itemsPerPage);
     },
     reloadList() {
       this.getSellersCount();
@@ -443,7 +450,6 @@ export default {
       Service.getSellersCount(
         options,
         (response) => {
-          console.log("response", response);
           this.totalCount = response.data.count;
         },
         (error) => {
@@ -479,11 +485,15 @@ export default {
       Service.getSellersList(
         options,
         (response) => {
-          console.log("response", response);
           this.items = response.data;
           this.loading = false;
         },
         (error) => {
+          EventBus.emit("showToast", {
+            type: 'error',
+            message: error,
+            toastId: '00001',
+          })
           console.log("error", error);
           this.loading = false;
         }

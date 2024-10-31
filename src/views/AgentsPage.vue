@@ -363,6 +363,8 @@ export default {
     },
     resetFilter() {
       this.searchStr = "";
+      this.getAgentsCount();
+      this.getAgentsList(this.currentPage, this.itemsPerPage);
     },
     reloadList() {
       this.getAgentsCount();

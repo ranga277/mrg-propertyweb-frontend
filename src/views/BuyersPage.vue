@@ -359,6 +359,8 @@ export default {
     },
     resetFilter() {
       this.searchStr = "";
+      this.getBuyersCount();
+      this.getBuyersList(this.currentPage, this.itemsPerPage);
     },
     reloadList() {
       this.getBuyersCount();

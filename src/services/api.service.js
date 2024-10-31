@@ -29,7 +29,7 @@ class APIService {
 
     getSeller(options, callback, errorCallback) {
         options.url = `/sellers/${options.sellerId}`;
-        options.method = Methods.POST;
+        options.method = Methods.GET;
         CALLERS.caller(options, callback, errorCallback);
     }
 
