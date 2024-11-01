@@ -794,6 +794,7 @@
 
 <script>
 import Service from '@/services/api.service';
+import EventBus from "../commons/EventBus";
 
 export default {
   data() {
@@ -855,7 +856,12 @@ export default {
           email: this.email,
           address: this.address,
           city: this.city,
-          country: this.country
+          country: this.country,
+          documents: [
+            {
+              documentId:"31a4f76f-3b66-4a55-baf2-4329fbaf22d0",
+            }
+          ],
         }
       };
 
@@ -867,6 +873,11 @@ export default {
         },
         (error) => {
           console.log(error);
+          EventBus.emit("showToast", {
+            type: 'error',
+            message: error.response.data.fault.description,
+            toastId: '00002',
+          })
         }
       )
 

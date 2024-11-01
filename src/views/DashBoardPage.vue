@@ -226,6 +226,8 @@ export default {
         maintainAspectRatio: false,
       },
       viewAccountDetails: false,
+      date1:'',
+      date2:'',
     };
   },
   components: {

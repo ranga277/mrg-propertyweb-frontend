@@ -4,17 +4,14 @@ import "vue3-toastify/dist/index.css";
 
 class NotificationToast {
   startListenToast() {
-    console.log("startListenToast");
     EventBus.on("showToast", this.showToast);
   }
 
   stopListenToast() {
-    console.log("stopListenToast");
     EventBus.off("showToast", this.showToast);
   }
 
   showToast(toastOptions) {
-    console.log("toastOptions", toastOptions);
     if (toastOptions) {
       switch (toastOptions.type) {
         case "loading":

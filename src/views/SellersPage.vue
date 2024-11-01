@@ -362,7 +362,7 @@ export default {
       headers: [
         { title: "Name", key: "fullName" },
         { title: "WhatsApp", key: "whatsAppNumber" },
-        { title: "Mobile", key: "mobileNumber" },
+        { title: "Primary Mobile", key: "primaryContactNumber" },
         { title: "City", key: "city" },
         { title: "Address", key: "address" },
         { title: "Email", key: "email" },
@@ -371,9 +371,14 @@ export default {
       ],
       currentPage: 1,
       totalCount: 0,
+      date1: new Date(),
+      date2: new Date(),
+      filteredStatus: "",
+
 
       searchStr: "",
       statuses: ["DRAFT", "RUNNING", "APPROVED"],
+
     };
   },
   computed: {
@@ -391,7 +396,7 @@ export default {
     },
     openSeller(event, row) {
       event;
-      this.$router.push("/sellers/" + row.item.id);
+      this.$router.push("/sellers/" + row.item.sellerId);
     },
     searchEnterClicked() {
       this.getSellersCount();
@@ -457,7 +462,11 @@ export default {
           this.totalCount = response.data.count;
         },
         (error) => {
-          console.log("error", error);
+          EventBus.emit("showToast", {
+            type: 'error',
+            message: error,
+            toastId: '00001',
+          })
         }
       );
     },
@@ -477,6 +486,12 @@ export default {
             },
             {
               property: "mobileNumber",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+            },
+            {
+              property: "primaryContactNumber",
               value: this.searchStr,
               operator: "CONTAINS",
               groupingOperator: "OR",
@@ -502,6 +517,11 @@ export default {
           this.loading = false;
         }
       );
+    },
+
+    filterStatusValueChanged() {
+      // this.getSellersCount();
+      // this.getSellersList(this.currentPage, this.itemsPerPage);
     },
   },
 };

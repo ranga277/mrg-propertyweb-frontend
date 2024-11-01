@@ -3,6 +3,7 @@ import globals from '../globals';
 import Alert from "../commons/Alert.js";
 import store from "../store";
 import router from '../router';
+import EventBus from "../commons/EventBus";
 
 // const interceptor = axios.interceptors.response.use((response) => {
 //     return response
@@ -62,7 +63,12 @@ class CALLERS {
             })
             .catch(async function (error) {
                 if (error.response && error.response.data && error.response.data.fault && (error.response.data.fault.code == 511 || error.response.data.fault.code == 513)) {
-                    Alert.error("Something went wrong !", true);
+                    // Alert.error("Something went wrong !", true);
+                    EventBus.emit("showToast", {
+                        type: 'error',
+                        message: "Something went wrong !",
+                        toastId: '00001',
+                      })
                 } else {
                     const originalRequest = error.config;
                     if (error.response.status == 401 && !originalRequest._retry) {

@@ -44,16 +44,36 @@
               <v-row class="rowContainerWrapper">
                 <v-col>
                   <div class="pb-2">Seller Name *</div>
-                  <v-text-field placeholder="Seller Name" density="compact" variant="outlined" bg-color="white"
+                  <v-text-field class="pb-2" placeholder="Seller Name" density="compact" variant="outlined" bg-color="white"
                     v-model="sellerName" hide-details></v-text-field>
+                  <div class="d-flex align-center">
+                    <span class="d-flex align-center"><v-checkbox v-model="directContact" hide-details density="compact" ></v-checkbox> Direct Contact *</span>
+                  </div>
                 </v-col>
                 <v-col>
-                  <div class="pb-2">Date of Advertsement *</div>
-                  <v-date-input placeholder="Date of Advertsement" density="compact" variant="outlined" bg-color="white"
-                    v-model="dateOfAdvertisement" prepend-icon="" append-inner-icon="$calendar"
-                    hide-details></v-date-input>
+                  <div v-if="!directContact" >
+                    <div class="pb-2">Date of Advertsement *</div>
+                    <v-date-input placeholder="Date of Advertsement" density="compact" variant="outlined" bg-color="white"
+                      v-model="dateOfAdvertisement" prepend-icon="" append-inner-icon="$calendar"
+                      hide-details></v-date-input>
+                  </div>
+                  <div v-else>
+                    <div class="pb-2">Note *</div>
+                    <v-text-field placeholder="Note" density="compact" variant="outlined" bg-color="white" v-model="note"
+                      hide-details></v-text-field>
+                  </div>
                 </v-col>
               </v-row>
+
+              <!-- <v-row class="rowContainerWrapper">
+                <v-col>
+                  
+                  
+                </v-col>
+                <v-col>
+                </v-col>
+              </v-row> -->
+              
               <v-row class="rowContainerWrapper">
                 <v-col>
                   <div class="pb-2" style="
@@ -61,7 +81,7 @@
                       justify-content: space-between;
                       align-items: center;
                     ">
-                    <div>Contact Number</div>
+                    <div>Contact Numbers</div>
                     <v-icon color="primary" style="cursor: pointer;">mdi-plus</v-icon>
                   </div>
                   <div v-for="(item, index) in contactNumbers" :key="index">
@@ -72,10 +92,18 @@
 
                 </v-col>
                 <v-col>
-                  <div class="pb-2">Type *</div>
-                  <v-select placeholder="Type" density="compact" variant="outlined" bg-color="white"
+                  <div v-if="!directContact" class="pb-2">Type *</div>
+                  <v-select v-if="!directContact" v-model="sourceType" :items="['source']" placeholder="Type" density="compact" variant="outlined" bg-color="white"
                     hide-details></v-select>
                 </v-col>
+              </v-row>
+              <v-row class="rowContainerWrapper">
+                <v-col>
+                  <div class="pb-2">Primary Contact Number *</div>
+                  <v-text-field placeholder="Primary Contact" density="compact" variant="outlined" bg-color="white"
+                    v-model="primaryContact" hide-details></v-text-field>
+                </v-col>
+                <v-col></v-col>
               </v-row>
               <v-row class="rowContainerWrapper">
                 <v-col cols="6">
@@ -94,6 +122,7 @@
                   <div class="py-2">Second Email</div>
                   <v-text-field v-model="secondEmail" placeholder="Second Email" density="compact" variant="outlined" bg-color="white"
                     hide-details></v-text-field>
+                  
                 </v-col>
                 <!-- <v-col class="pt-0" cols="6">
                   <div class="advertisement-note">
@@ -121,12 +150,14 @@
 <script>
 
 import Service from '@/services/api.service';
+import EventBus from "../commons/EventBus";
 
 export default {
   data() {
     return {
       sellerName: "",
       dateOfAdvertisement: null,
+      primaryContact: "",
       contactNumbers: [
         null,
         null
@@ -136,6 +167,11 @@ export default {
       ownersAddress: "",
       ownersOverseasNumber: "",
       secondEmail: "",
+      sourceType: "",
+      
+      note: "",
+      remark: "",
+      directContact: true,
     };
 
   },
@@ -147,22 +183,49 @@ export default {
       const options = {
         data: {
           fullName: this.sellerName,
-          mobileNumber: "",
+          primaryContactNumber: this.primaryContact,
           whatsAppNumber: this.whatsAppNumber,
-          contactNumbers: this.contactNumbers,
+          otherContactNumbers: this.contactNumbers,
           email: this.email,
           address: this.ownersAddress,
-          sourceType: "source1",
+          sourceType: this.sourceType,
           dateOfAdvertisement: dateEpoch,
           overseasNumber: this.ownersOverseasNumber,
-          secondEmail: this.secondEmail
+          secondEmail: this.secondEmail,
+          directContact: true,
+          note: this.note,
+          remark: this.remark,
+          documents: [
+            {
+              documentId:"31a4f76f-3b66-4a55-baf2-4329fbaf22d0",
+            }
+          ],
         }
       };
 
       Service.createSeller(
         options,
         (response) => {
-          this.sellerName = "";
+          this.resetData();
+          
+          this.$router.back();
+          console.log(response);
+        },
+        (error) => {
+          console.log('error', error);
+          EventBus.emit("showToast", {
+            type: 'error',
+            message: error.response.data.fault.description,
+            toastId: '00002',
+          })
+        }
+      )
+
+
+    },
+
+    resetData(){
+      this.sellerName = "";
           this.dateOfAdvertisement = "";
           this.contactNumbers = [];
           this.whatsAppNumber = "";
@@ -170,16 +233,8 @@ export default {
           this.ownersAddress = "";
           this.ownersOverseasNumber = "";
           this.secondEmail = "";
-          
-          this.$router.back();
-          console.log(response);
-        },
-        (error) => {
-          console.log(error);
-        }
-      )
-
-
+          this.sourceType = "";
+         
     }
   }
 };

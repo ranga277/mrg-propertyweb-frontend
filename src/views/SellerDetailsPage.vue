@@ -52,7 +52,14 @@
                   <div class="info-header">Name</div>
                 </v-row>
                 <v-row class="rowContainerWrapper">
+                  <v-progress-circular
+                    color="#0F7C80"
+                    indeterminate
+                     :size="25"
+                    v-if="loadingData"
+                  ></v-progress-circular>
                   <div class="info-text">{{sellerObj.fullName}}</div>
+                
                 </v-row>
               </v-col>
               <v-col>
@@ -60,6 +67,12 @@
                   <div class="info-header">Mobile Number</div>
                 </v-row>
                 <v-row class="rowContainerWrapper">
+                  <v-progress-circular
+                    color="#0F7C80"
+                    indeterminate
+                     :size="25"
+                    v-if="loadingData"
+                  ></v-progress-circular>
                   <div class="info-text">{{ sellerObj.whatsAppNumber }}</div>
                 </v-row>
               </v-col>
@@ -68,6 +81,12 @@
                   <div class="info-header">Whatsapp</div>
                 </v-row>
                 <v-row class="rowContainerWrapper">
+                  <v-progress-circular
+                    color="#0F7C80"
+                    indeterminate
+                     :size="25"
+                    v-if="loadingData"
+                  ></v-progress-circular>
                   <div class="info-text">{{ sellerObj.whatsAppNumber }}</div>
                 </v-row>
               </v-col>
@@ -76,6 +95,12 @@
                   <div class="info-header">State</div>
                 </v-row>
                 <v-row class="rowContainerWrapper">
+                  <v-progress-circular
+                    color="#0F7C80"
+                    indeterminate
+                    :size="25"
+                    v-if="loadingData"
+                  ></v-progress-circular>
                   <div class="info-text">{{ sellerObj.status }}</div>
                 </v-row>
               </v-col>
@@ -233,6 +258,7 @@ export default {
       ],
       itemsPerPage: 10,
       loading: false,
+      loadingData: false,
       items: [],
       currentPage: 1,
       totalPages: 1,
@@ -280,7 +306,7 @@ export default {
       this.$router.push("/sellers");
     },
     getSeller() {
-
+      this.loadingData = true;
       const options = {
         sellerId: this.sellerId,
         data: {}
@@ -289,9 +315,11 @@ export default {
       Service.getSeller(
         options,
         (response) => {
+          this.loadingData = false;
           this.sellerObj = response.data;
         },
         (error) => {
+          this.loadingData = false;
           EventBus.emit("showToast", {
             type: 'error',
             message: error,

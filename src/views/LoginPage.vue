@@ -88,6 +88,7 @@
 import Service from "../services/api.service";
 import { mapActions } from "vuex";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+import EventBus from "../commons/EventBus";
 
 export default {
   data() {
@@ -116,7 +117,11 @@ export default {
             this.setUser(response.data.account);
             this.setRefreshToken(response.data.refreshToken);
             this.$router.push("/");
-            this.Alert.success("Welcome to Bimsara User Portal!", false);
+            EventBus.emit("showToast", {
+              type: 'success',
+              message: 'Welcome to Bimsara User Portal!',
+              toastId: '00001',
+            })
           }
         },
         (error) => {
