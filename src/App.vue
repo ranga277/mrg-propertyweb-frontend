@@ -70,7 +70,7 @@
         <div style="display: flex; justify-content: center" class="mb-4">
           <v-btn
             width="80%"
-            :color="primaryBtnColor"
+            :color="secondaryBtnColor"
             variant="outlined"
             @click="signOutClicked"
             >Sign Out</v-btn
@@ -124,6 +124,7 @@ export default {
 
   data: () => ({
     primaryBtnColor: ColorVariables.mainTxtColor,
+    secondaryBtnColor: ColorVariables.sidebarColor,
     drawer: true,
     rail: false,
     selectedNav: "Dashboard",
@@ -136,7 +137,7 @@ export default {
         prependIcon: "mdi-view-dashboard",
         appendIcon: "mdi-chevron-right",
         activeColor: "#19CAD0",
-        baseColor: "#0B2F74",
+        baseColor: "#3A3A3A",
         redirect: "/",
         permission: [UserRoleEnums.ADA_ADMIN],
       },
@@ -146,7 +147,7 @@ export default {
         prependIcon: "mdi-arrow-right-bold-circle-outline",
         appendIcon: "mdi-chevron-right",
         activeColor: "#19CAD0",
-        baseColor: "#0B2F74",
+        baseColor: "#3A3A3A",
         redirect: "/sellers",
         permission: [UserRoleEnums.ADA_ADMIN],
       },
@@ -156,7 +157,7 @@ export default {
         prependIcon: "mdi-check-decagram-outline",
         appendIcon: "mdi-chevron-right",
         activeColor: "#19CAD0",
-        baseColor: "#0B2F74",
+        baseColor: "#3A3A3A",
         redirect: "/buyers",
         permission: [UserRoleEnums.ADA_ADMIN],
       },
@@ -166,7 +167,7 @@ export default {
         prependIcon: "mdi-account-group",
         appendIcon: "mdi-chevron-right",
         activeColor: "#19CAD0",
-        baseColor: "#0B2F74",
+        baseColor: "#3A3A3A",
         redirect: "/properties",
         permission: [UserRoleEnums.ADA_ADMIN],
       },
@@ -176,7 +177,7 @@ export default {
         prependIcon: "mdi-shield-account",
         appendIcon: "mdi-chevron-right",
         activeColor: "#19CAD0",
-        baseColor: "#0B2F74",
+        baseColor: "#3A3A3A",
         redirect: "/agents",
         permission: [UserRoleEnums.ADA_ADMIN],
       },
@@ -186,7 +187,7 @@ export default {
         prependIcon: "mdi-card-account-details",
         appendIcon: "mdi-chevron-right",
         activeColor: "#19CAD0",
-        baseColor: "#0B2F74",
+        baseColor: "#3A3A3A",
         redirect: "/staff",
         permission: [UserRoleEnums.ADA_ADMIN],
       },
@@ -196,7 +197,7 @@ export default {
         prependIcon: "mdi-file-chart-outline",
         appendIcon: "mdi-chevron-right",
         activeColor: "#19CAD0",
-        baseColor: "#0B2F74",
+        baseColor: "#3A3A3A",
         redirect: "/user_management",
         permission: [UserRoleEnums.ADA_ADMIN],
       },

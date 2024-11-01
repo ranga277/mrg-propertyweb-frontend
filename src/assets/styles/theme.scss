@@ -160,6 +160,16 @@ canvas.custom-canvas {
   width: 100% !important;
 }
 
+.v-list-item--active {
+  background-color: $side-bar-active-list-item-color !important;
+}
+
+.v-list-item--active .v-list-item-title,
+.v-list-item--active .v-list-item__prepend,
+.v-list-item--active .v-list-item__append {
+  color: $sidebar-txt-color !important;
+}
+
 .main-bg-color-class {
   background-color: $main-txt-color;
 }
@@ -172,8 +182,20 @@ canvas.custom-canvas {
   border: 2px solid $main-txt-color;
 }
 
+.main-v-card-border-color-class {
+  border: 1px solid $secondary-txt-color;
+}
+
+.v-card-calendar-border {
+  border: 2px solid $secondary-txt-color;
+}
+
 .main-btn-txt-color-class {
   color: $main-btn-txt-color !important;
+}
+
+.v-card-content-txt-color {
+  color: $sidebar-txt-color !important;
 }
 
 .sidebar-item-border-class {

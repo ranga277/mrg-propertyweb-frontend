@@ -130,7 +130,6 @@
               flex-direction: column;
               flex: 1 0 auto;
             "
-            class="main-txt-color-class"
           >
             <div
               style="

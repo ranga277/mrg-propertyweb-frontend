@@ -79,10 +79,10 @@
           style="display: grid; grid-template-columns: 50% 50%"
           class="px-3 pt-4"
         >
-          <div style="font-size: 20px; font-weight: 600; color: black">
+          <div style="font-size: 20px; font-weight: 600;" class="v-card-content-txt-color">
             Manage Sellers
           </div>
-          <div style="display: flex; gap: 5px; align-items: center">
+          <div style="display: flex; gap: 5px; align-items: center;" class="v-card-content-txt-color">
             <v-date-input
               v-model="date1"
               label="Select a date"
@@ -92,11 +92,14 @@
               append-inner-icon="$calendar"
               hide-details
               :hide-actions="true"
-              class="main-border-color-class"
+              class="v-card-calendar-border"
               style="font-weight: bold; border-radius: 5px"
               @update:modelValue="dateInputChanged('From', date1)"
             ></v-date-input>
-            to
+            <div style="color:black;">
+              to
+            </div>
+            
             <v-date-input
               v-model="date2"
               label="Select a date"
@@ -106,7 +109,7 @@
               density="compact"
               hide-details
               :hide-actions="true"
-              class="main-border-color-class"
+              class="v-card-calendar-border"
               style="font-weight: bold; border-radius: 5px"
               @update:modelValue="dateInputChanged('To', date2)"
             ></v-date-input>
@@ -128,9 +131,8 @@
                 background-color: white;
                 width: 100%;
                 border-radius: 10px;
-                color: black;
               "
-              class="pa-2"
+              class="pa-2 v-card-content-txt-color"
             >
               <div
                 class="pr-2"
@@ -208,6 +210,7 @@
             flex-direction: column;
             flex: 1 0 auto;
           "
+          class="mx-3"
           rounded="lg"
         >
           <div
@@ -229,66 +232,67 @@
             </v-data-table>
 
             <!-- <v-row> -->
-            <div
-              style="
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-              "
-            >
-              <div>
-                <v-btn
-                  density="compact"
-                  style="min-width: 0; padding: 0; margin: 5px"
-                >
-                  <v-icon style="min-width: 0; padding: 0">mdi-tune</v-icon>
-                </v-btn>
-
-                <v-btn
-                  density="compact"
-                  style="min-width: 0; padding: 0; margin: 5px"
-                  @click="reloadList"
-                >
-                  <v-icon style="min-width: 0; padding: 0">mdi-refresh</v-icon>
-                </v-btn>
-              </div>
-
-              <div>
-                <div class="pagination">
-                  <v-btn
-                    variant="text"
-                    @click="firstPage"
-                    :disabled="currentPage === 1"
-                  >
-                    <v-icon>mdi-page-first</v-icon>
-                  </v-btn>
-                  <v-btn
-                    variant="text"
-                    @click="prevPage"
-                    :disabled="currentPage === 1"
-                  >
-                    <v-icon>mdi-chevron-left</v-icon>
-                  </v-btn>
-                  <span> {{ currentPage }} of {{ totalPages }}</span>
-                  <v-btn
-                    variant="text"
-                    @click="nextPage"
-                    :disabled="currentPage === totalPages"
-                  >
-                    <v-icon>mdi-chevron-right</v-icon>
-                  </v-btn>
-                  <v-btn
-                    variant="text"
-                    @click="lastPage"
-                    :disabled="currentPage === totalPages"
-                  >
-                    <v-icon>mdi-page-last</v-icon>
-                  </v-btn>
-                </div>
-              </div>
-            </div>
           </div>
         </v-card>
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+          class="main-txt-color-class"
+        >
+          <div>
+            <v-btn
+              density="compact"
+              style="min-width: 0; padding: 0; margin: 5px"
+            >
+              <v-icon style="min-width: 0; padding: 0">mdi-tune</v-icon>
+            </v-btn>
+
+            <v-btn
+              density="compact"
+              style="min-width: 0; padding: 0; margin: 5px"
+              @click="reloadList"
+            >
+              <v-icon style="min-width: 0; padding: 0">mdi-refresh</v-icon>
+            </v-btn>
+          </div>
+
+          <div>
+            <div class="pagination">
+              <v-btn
+                variant="text"
+                @click="firstPage"
+                :disabled="currentPage === 1"
+              >
+                <v-icon>mdi-page-first</v-icon>
+              </v-btn>
+              <v-btn
+                variant="text"
+                @click="prevPage"
+                :disabled="currentPage === 1"
+              >
+                <v-icon>mdi-chevron-left</v-icon>
+              </v-btn>
+              <span> {{ currentPage }} of {{ totalPages }}</span>
+              <v-btn
+                variant="text"
+                @click="nextPage"
+                :disabled="currentPage === totalPages"
+              >
+                <v-icon>mdi-chevron-right</v-icon>
+              </v-btn>
+              <v-btn
+                variant="text"
+                @click="lastPage"
+                :disabled="currentPage === totalPages"
+              >
+                <v-icon>mdi-page-last</v-icon>
+              </v-btn>
+            </div>
+          </div>
+        </div>
       </v-card>
     </v-row>
     <!-- </v-row> -->
@@ -346,8 +350,8 @@
 </template>
 
 <script>
-import Service from '@/services/api.service';
-import EventBus from '@/commons/EventBus';
+import Service from "@/services/api.service";
+import EventBus from "@/commons/EventBus";
 
 export default {
   data() {
@@ -490,10 +494,10 @@ export default {
         },
         (error) => {
           EventBus.emit("showToast", {
-            type: 'error',
+            type: "error",
             message: error,
-            toastId: '00001',
-          })
+            toastId: "00001",
+          });
           console.log("error", error);
           this.loading = false;
         }
