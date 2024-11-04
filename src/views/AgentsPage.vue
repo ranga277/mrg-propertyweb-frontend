@@ -345,6 +345,9 @@ export default {
       searchStr: "",
       currentPage: 1,
       totalCount: 0,
+      date1: null,
+      date2: null,
+      filteredStatus: null,
     };
   },
   computed: {

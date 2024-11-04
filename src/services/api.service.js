@@ -62,7 +62,7 @@ class APIService {
 
     getBuyer(options, callback, errorCallback) {
         options.url = `/buyers/${options.buyerId}`;
-        options.method = Methods.POST;
+        options.method = Methods.GET;
         CALLERS.caller(options, callback, errorCallback);
     }
 

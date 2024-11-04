@@ -13,6 +13,7 @@ import CreateNewSellerPage from "../views/CreateNewSellersPage.vue"
 import SellerDetailsPage from '@/views/SellerDetailsPage.vue';
 import AddNewAgentPage from '@/views/AddNewAgentPage.vue';
 import AddNewBuyerPage from '@/views/AddNewBuyerPage.vue';
+import BuyersDetailsPage from '@/views/BuyerDetailsPage.vue'
 
 const routes = [
   {
@@ -49,6 +50,11 @@ const routes = [
     path: "/buyers/create",
     name: "AddNewBuyer",
     component: AddNewBuyerPage
+  },
+  {
+    path: "/buyers/:id",
+    name: "BuyersDetails",
+    component: BuyersDetailsPage
   },
   {
     path: "/properties",

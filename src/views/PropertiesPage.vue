@@ -665,6 +665,7 @@ export default {
       isLoaded: false,
       tabs: [
         { name: "Lands", value: "Lands" },
+        { name: "Commercial Properties", value: "Commercial Properties" },
         { name: "Houses", value: "Houses" },
         { name: "Apartments", value: "Apartments" },
       ],

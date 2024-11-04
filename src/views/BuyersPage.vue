@@ -221,7 +221,7 @@
               :items="items"
               :fixed-header="true"
               :items-per-page="itemsPerPage"
-              @click:row="openSelectedRowDialog"
+              @click:row="openBuyer"
               class="elevation-1 custom-table"
               hide-default-footer
             >
@@ -363,6 +363,9 @@ export default {
       currentPage: 1,
       totalCount: 0,
       showPropertyList: false,
+      date1: null,
+      date2: null,
+      filteredStatus: null,
     };
   },
   computed: {
@@ -379,6 +382,10 @@ export default {
   },
   methods: {
     openSelectedRowDialog() {},
+    openBuyer(event, row) {
+      event;
+      this.$router.push("/buyers/" + row.item.buyerId);
+    },
     searchEnterClicked() {
       this.getBuyersCount();
       this.getBuyersList(this.currentPage, this.itemsPerPage);

@@ -371,9 +371,9 @@ export default {
       ],
       currentPage: 1,
       totalCount: 0,
-      date1: new Date(),
-      date2: new Date(),
-      filteredStatus: "",
+      date1: null,
+      date2: null,
+      filteredStatus: null,
 
 
       searchStr: "",
