@@ -100,6 +100,7 @@
         </div>
       </div>
       <div v-if="activeTab === tabType.PROPERTY_INFO">
+        <v-row>
         <v-col cols="6">
           <v-card
             class="pa-2"
@@ -413,7 +414,7 @@
                             display: grid;
                             grid-template-columns: 1fr 1fr 1fr;
                             row-gap: 5px;
-                            align-items:center;
+                            align-items: center;
                             margin-bottom: 0px;
                           "
                         >
@@ -431,33 +432,47 @@
                             <div>Uncovered</div>
                           </div>
                         </div>
-                        <div class="mb-5">
-                          <v-text-field
-                            type="text"
-                            label="Slot number"
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                          ></v-text-field>
-                        </div>
+                        <div
+                              style="
+                                display: flex;
+                                justify-content: space-between;
+                                align-items: center;
+                              "
+                              class="mb-5"
+                            >
+                              <v-text-field
+                                placeholder="Parking"
+                                density="compact"
+                                variant="outlined"
+                                bg-color="white"
+                                hide-details
+                              ></v-text-field>
+                              <v-icon color="primary" style="cursor: pointer"
+                                >mdi-plus</v-icon
+                              >
+                            </div>
                         <div
                           style="
                             display: grid;
-                            grid-template-columns: 1fr 1fr 1fr;
+                            grid-template-columns: 1fr 1fr;
                             row-gap: 5px;
-                            align-items:center;
-                            margin-bottom: 10px;
+                            align-items: center;
                           "
+                          class="mb-5"
                         >
                           <div style="font-weight: bold; display: flex">
                             Layout of Unit
                           </div>
-                          <v-spacer></v-spacer>
-                          <div style="align-items:right; justify-content: right;">
-                          <v-icon>mdi-upload</v-icon>
+
+                          <div
+                            style="
+                              display: grid;
+                              align-items: right;
+                              justify-content: right;
+                            "
+                          >
+                            <v-spacer></v-spacer>
+                            <v-icon>mdi-upload</v-icon>
                           </div>
                         </div>
                         <div
@@ -469,7 +484,7 @@
                         >
                           Number of A/C
                         </div>
-                        <div class="mb-10">
+                        <div class="mb-5">
                           <v-text-field
                             type="text"
                             label=""
@@ -486,20 +501,164 @@
                             display: grid;
                             grid-template-columns: 1fr 1fr;
                             row-gap: 5px;
-                            align-items:center;
-                            margin-bottom: 0px;
+                            align-items: center;
+                            margin-bottom: 10px;
                           "
                         >
                           <div style="font-weight: bold; display: flex">
                             Foreigners Only
                           </div>
-                          <v-spacer></v-spacer>
-                          <div class="d-flex align-center">
-                            <v-checkbox
-                              value="foreignersOnly"
+
+                          <div
+                            style="
+                              display: grid;
+                              align-items: right;
+                              justify-content: right;
+                            "
+                          >
+                            <v-spacer></v-spacer>
+                            <div class="d-flex align-center">
+                              <v-checkbox
+                                value="foreignersOnly"
+                                hide-details
+                                density="compact"
+                              ></v-checkbox>
+                            </div>
+                          </div>
+                        </div>
+                        <div
+                          style="
+                            display: grid;
+                            grid-template-columns: 1fr 1fr;
+                            row-gap: 5px;
+                            align-items: center;
+                            margin-bottom: 10px;
+                          "
+                        >
+                          <div style="font-weight: bold; display: flex">
+                            Minimum Term
+                          </div>
+                          <div>
+                            <v-select
+                              v-model="preferredApartment"
+                              min-width="200px"
+                              placeholder="Select from the list"
+                              :items="apartmentList"
                               hide-details
                               density="compact"
-                            ></v-checkbox>
+                              variant="outlined"
+                              bg-color="white"
+                            ></v-select>
+                          </div>
+                        </div>
+                        <div
+                          style="
+                            display: grid;
+                            grid-template-columns: 1fr 1fr;
+                            row-gap: 5px;
+                            align-items: center;
+                            margin-bottom: 10px;
+                          "
+                        >
+                          <div style="font-weight: bold; display: flex">
+                            Rent in Advance
+                          </div>
+
+                          <div
+                            class="d-flex align-center justify-space-between"
+                          >
+                            <v-spacer></v-spacer>
+                            <div>
+                              <v-text-field
+                                type="number"
+                                label=""
+                                variant="outlined"
+                                density="compact"
+                                persistent-counter
+                                placeholder=""
+                                bg-color="white"
+                                hide-details
+                              ></v-text-field>
+                            </div>
+                            <div class="ml-1">Months</div>
+                          </div>
+                        </div>
+                        <div
+                          style="
+                            display: grid;
+                            grid-template-columns: 1fr 1fr;
+                            row-gap: 5px;
+                            align-items: center;
+                            margin-bottom: 10px;
+                          "
+                        >
+                          <div style="font-weight: bold; display: flex">
+                            Security Deposit
+                          </div>
+                          <div>
+                            <div>
+                              <v-text-field
+                                type="number"
+                                label="amount"
+                                variant="outlined"
+                                density="compact"
+                                persistent-counter
+                                placeholder=""
+                                bg-color="white"
+                                hide-details
+                              ></v-text-field>
+                            </div>
+                          </div>
+                        </div>
+                        <div
+                          style="
+                            display: grid;
+                            grid-template-columns: 1fr 1fr;
+                            row-gap: 5px;
+                            align-items: center;
+                            margin-bottom: 10px;
+                          "
+                        >
+                          <div style="font-weight: bold; display: flex">
+                            Rent
+                          </div>
+                          <div>
+                            <div>
+                              <v-text-field
+                                type="number"
+                                label="amount"
+                                variant="outlined"
+                                density="compact"
+                                persistent-counter
+                                placeholder=""
+                                bg-color="white"
+                                hide-details
+                              ></v-text-field>
+                            </div>
+                          </div>
+                        </div>
+                        <div
+                          style="
+                            display: grid;
+                            grid-template-columns: 1fr 1fr;
+                            row-gap: 5px;
+                            align-items: center;
+                            margin-bottom: 10px;
+                          "
+                        >
+                          <div style="font-weight: bold; display: flex">
+                            Attach Photos
+                          </div>
+
+                          <div
+                            style="
+                              display: grid;
+                              align-items: right;
+                              justify-content: right;
+                            "
+                          >
+                            <v-spacer></v-spacer>
+                            <v-icon>mdi-upload</v-icon>
                           </div>
                         </div>
                       </v-col>
@@ -511,7 +670,12 @@
             </v-row>
           </v-card>
         </v-col>
-        <v-col cols="6"> </v-col>
+        <v-col cols="6">
+          <v-carousel show-arrows="hover">
+            <v-carousel-item :src="image" cover></v-carousel-item>
+          </v-carousel>
+        </v-col>
+        </v-row>
       </div>
       <div v-if="activeTab === tabType.COMMUNICATION_TRAIL" class="mt-3">
         <div style="display: grid; grid-template-columns: 0.5fr 1fr; gap: 2px">
@@ -746,6 +910,8 @@ export default {
       newEntryUserType: null,
       furnishingType: "Furnished",
       UncoveredStatus: "Covered",
+      image:
+        "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-1.webp",
     };
   },
 
