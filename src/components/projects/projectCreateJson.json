@@ -1,0 +1,146 @@
+{
+    "type": "Apartment", 
+    "name": "Bimsara projects",
+    "company": "BMK Holdings",
+    "contractor": "dsdssd",
+    "address": "No. 12, Negombo",
+    "locationLatitude": "7.212587760298923",
+    "locationLongitude": "79.85030936492338",
+    "additionalNotes": "This is test note",
+    "landmarks": [
+      {
+        "name": "Koppara Junction",
+        "distance": 23.5
+      },
+      {
+        "name": "Agurukaramulla Temple",
+        "distance": 13.4
+      }
+    ],
+    "towns": [
+      {
+        "name": "Negombo",
+        "distance": 20.4
+      },
+      {
+        "name": "Kochchikade",
+        "distance": 13.3
+      }
+    ],
+    "busStops": [
+      {
+        "name": "Bus Stop 1",
+        "distance": 232.5
+      },
+      {
+        "name": "Bus Stop 2",
+        "distance": 132.4
+      }
+    ],
+    "railwayStations": [
+      {
+        "name": "Negombo",
+        "distance": 12.2
+      },
+      {
+        "name": "kochchikade",
+        "distance": 25.2
+      }
+    ],
+    "metroStations": [
+      {
+        "name": "Negombo",
+        "distance": 232.7
+      },
+      {
+        "name": "Kurana",
+        "distance": 132.2
+      }
+    ],
+    "standByGenerator": "FULL",
+    "parking": [
+      {
+        "name": "Common",
+        "selected": false
+      },
+      {
+        "name": "Assigned",
+        "selected": true
+      }
+    ],
+    "towers": [
+      {
+        "name": "tower 1",
+        "noOfFloors": 2,
+        "unitsPerFloor": 2,
+        "noOfelevators": 2
+      },
+      {
+        "name": "tower 2",
+        "noOfFloors": 2,
+        "unitsPerFloor": 2,
+        "noOfelevators": 2
+      }
+    ],
+    "commonFacilities": [
+      {
+        "name": "Swimming pool",
+        "selected": false,
+        "checkBoxVisible": true 
+      },
+      {
+        "name": "Gym",
+        "selected": true,
+        "checkBoxVisible": true 
+      },
+      {
+        "name": "Meeting room",
+        "selected": false,
+        "checkBoxVisible": true 
+      },
+      {
+        "name": "Coffee shop",
+        "selected": true,
+        "checkBoxVisible": true 
+      },
+      {
+        "name": "ATM",
+        "selected": false,
+        "checkBoxVisible": true 
+      },
+      {
+        "name": "Kids play area",
+        "selected": true,
+        "checkBoxVisible": true 
+      }
+    ],
+    "additionalFeatures": [
+      {
+        "name": "Receation space",
+        "selected": true,
+        "checkBoxVisible": true 
+      },
+      {
+        "name": "Banquet room",
+        "selected": false,
+        "checkBoxVisible": true 
+      },
+      {
+        "name": "Club house",
+        "selected": true,
+        "checkBoxVisible": true 
+      }
+    ],
+    "deeds": [
+      {
+        "name": "Club house",
+        "selected": false,
+        "checkBoxVisible": true 
+      },
+      {
+        "name": "CMAC available",
+        "selected": true,
+        "checkBoxVisible": false 
+      }
+    ]
+  }
