@@ -57,6 +57,8 @@
         "distance": 132.2
       }
     ],
+    "waterSump": false,
+    "pressurePump": false,
     "standByGenerator": "FULL",
     "parking": [
       {
@@ -73,13 +75,13 @@
         "name": "tower 1",
         "noOfFloors": 2,
         "unitsPerFloor": 2,
-        "noOfelevators": 2
+        "noOfElevators": 2
       },
       {
         "name": "tower 2",
         "noOfFloors": 2,
         "unitsPerFloor": 2,
-        "noOfelevators": 2
+        "noOfElevators": 2
       }
     ],
     "commonFacilities": [

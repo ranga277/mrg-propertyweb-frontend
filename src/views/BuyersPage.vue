@@ -63,17 +63,15 @@
       </v-col>
     </v-row>
     <v-row class="rowContainerWrapper pb-3 px-3 mt-4">
-      <v-card
+      <div
         style="
           display: flex;
           flex-direction: column;
           flex: 1 0 auto;
           width: 100%;
-          background-color: #f2fbfc;
+          border-radius:10px;
         "
-        variant="outlined"
-        color="#cbcbcb"
-        rounded="lg"
+        class="main-v-card-border-color-class list-wrapper-background-color"
       >
         <div
           style="display: grid; grid-template-columns: 50% 50%"
@@ -289,7 +287,7 @@
             </div>
           </div>
         </div>
-      </v-card>
+      </div>
     </v-row>
 
     <!-- <v-row class="rowContainerWrapper px-3 mb-3" style="flex: 0">

@@ -198,6 +198,10 @@ canvas.custom-canvas {
   color: $sidebar-txt-color !important;
 }
 
+.list-wrapper-background-color {
+  background-color: $list-wrapper-background-color;
+}
+
 .sidebar-item-border-class {
   border-left: 8px solid $side-bar-left-pill-color;
   border-top: 1px solid $secondary-txt-color;

@@ -1,5 +1,5 @@
 export const UserRoleEnums = {
-    ADA_ADMIN : "BUYER",
+    ADA_ADMIN : "SELLER",
 };
 
 

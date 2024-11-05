@@ -9,84 +9,238 @@
             align-items: center;
           "
         >
-          <div style="font-size: 30px; font-weight: bold;" class="main-txt-color-class">
+          <div
+            style="font-size: 30px; font-weight: bold"
+            class="main-txt-color-class"
+          >
             Properties
           </div>
           <!-- <div style="display: flex; gap: 20px">
-              <div
-                style="
-                  background-color: rgba(228, 238, 255, 1);
-                  border-radius: 8px;
-                  display: flex;
-                  gap: 20px;
-                  align-items: center;
-                "
-                class="px-4 py-2"
-              >
-                <v-img
-                  style="background-color: white; border-radius: 50px"
-                  src="@/assets/img/lightModeIcon.svg"
-                  width="30px"
-                  height="30px"
-                ></v-img>
-                <v-img
-                  style="background-color: white; border-radius: 50px"
-                  src="@/assets/img/darkModeIcon.svg"
-                  width="30px"
-                  height="30px"
-                ></v-img>
-              </div>
-            </div> -->
+                <div
+                  style="
+                    background-color: rgba(228, 238, 255, 1);
+                    border-radius: 8px;
+                    display: flex;
+                    gap: 20px;
+                    align-items: center;
+                  "
+                  class="px-4 py-2"
+                >
+                  <v-img
+                    style="background-color: white; border-radius: 50px"
+                    src="@/assets/img/lightModeIcon.svg"
+                    width="30px"
+                    height="30px"
+                  ></v-img>
+                  <v-img
+                    style="background-color: white; border-radius: 50px"
+                    src="@/assets/img/darkModeIcon.svg"
+                    width="30px"
+                    height="30px"
+                  ></v-img>
+                </div>
+              </div> -->
+        </div>
+
+        <div class="pt-2" style="display: flex; justify-content: flex-start; gap: 3%;">
+          <div
+            style="
+              display: grid;
+              grid-template-columns: 1fr 1fr 1fr;
+              align-items: center;
+              border-radius: 10px;
+            "
+            class="main-v-card-border-color-class pa-3 list-wrapper-background-color"
+          >
+            <div
+              class="v-card-content-txt-color"
+              style="font-size: 20px; font-weight: 600"
+            >
+              Add New
+            </div>
+            <v-btn
+              class="pa-3 main-txt-color-class"
+              variant="outlined"
+              style="
+                font-weight: 600;
+                font-size: 18px;
+                display: flex;
+                background-color: white;
+              "
+              hide-details
+              @click="goToAddNewAgentsPage"
+            >
+              <v-icon class="mr-3">mdi-plus-box</v-icon>
+              Property
+            </v-btn>
+            <v-btn
+              class="pa-3 main-txt-color-class ml-3"
+              variant="outlined"
+              style="
+                font-weight: 600;
+                font-size: 18px;
+                display: flex;
+                background-color: white;
+              "
+              hide-details
+              @click="goToAddNewAgentsPage"
+            >
+              <v-icon class="mr-3">mdi-plus-box</v-icon>
+              Project
+            </v-btn>
+          </div>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              align-items: center;
+              border-radius: 10px;
+            "
+            class="main-v-card-border-color-class pa-3 list-wrapper-background-color"
+          >
+            <div
+              class="v-card-content-txt-color"
+              style="font-size: 20px; font-weight: 600"
+            >
+              Edit / View
+            </div>
+            <v-btn
+              class="pa-3 main-txt-color-class"
+              variant="outlined"
+              style="
+                font-weight: 600;
+                font-size: 18px;
+                display: flex;
+                background-color: white;
+              "
+              hide-details
+              @click="goToAddNewAgentsPage"
+            >
+              <v-icon class="mr-3">mdi-eye</v-icon>
+              Projects
+            </v-btn>
+          </div>
         </div>
       </v-col>
     </v-row>
-    <div class="pt-5 px-3" style="display: flex; justify-content: flex-start">
-      <v-btn
-        class="pa-3 main-txt-color-class"
-        variant="outlined"
+    <v-row class="rowContainerWrapper pb-3 px-3 mt-4">
+      <div
         style="
-          font-weight: 600;
-          font-size: 20px;
           display: flex;
-          background-color: white;
-        "
-        hide-details
-        @click="goToNewClientPage"
-      >
-        <v-icon class="mr-3">mdi-plus-box</v-icon>
-        Add New Property
-      </v-btn>
-    </div>
-    <v-row class="rowContainerWrapper mb-5" style="flex: 0">
-      <v-spacer></v-spacer>
-      <v-tabs
-        style="
-          background-color: rgba(228, 238, 255, 1);
-          border: solid 1px rgba(170, 191, 255, 1);
+          flex-direction: column;
+          flex: 1 0 auto;
+          width: 100%;
           border-radius: 10px;
         "
-        v-model="tabValue"
-        :items="tabs"
-        selectedClass="selectedTab"
+        class="main-v-card-border-color-class list-wrapper-background-color"
       >
-        <template v-slot:tab="{ item }">
-          <v-tab
-            :value="item.value"
-            @click="tabValueChanged(item.value)"
-            style="
-              background-color: rgba(228, 238, 255, 1);
-              border: solid 1px rgba(228, 238, 255, 1);
-              border-radius: 10px;
-            "
-            selectedClass="selectedTab"
+        <div
+          style="display: grid; grid-template-columns: 50% 50%"
+          class="px-3 pt-4"
+        >
+          <div
+            style="font-size: 20px; font-weight: 600"
+            class="v-card-content-txt-color"
           >
-            <div class="d-flex flex-column">
-              <span>{{ item.name }}</span>
+            Recently Added
+          </div>
+        </div>
+        <!-- <div> -->
+
+        <!-- </div> -->
+        <!-- <v-row class="rowContainerWrapper pr-4 pb-4"> -->
+        <v-card
+          variant="outlined"
+          color="#cbcbcb"
+          style="
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            flex: 1 0 auto;
+          "
+          rounded="lg"
+          class="mx-3 mt-3"
+        >
+          <div
+            style="display: flex; flex-direction: column; flex: 1 0 auto"
+            class="main-txt-color-class"
+          >
+            <v-data-table
+              style="flex: 1 0 auto; height: 200px; overflow-y: auto"
+              :headers="headers"
+              :loading="loading"
+              :items="items"
+              :fixed-header="true"
+              :items-per-page="itemsPerPage"
+              @click:row="openSelectedRowDialog"
+              class="elevation-1 custom-table"
+              hide-default-footer
+            >
+            </v-data-table>
+
+            <!-- <v-row> -->
+          </div>
+        </v-card>
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+          class="main-txt-color-class"
+        >
+          <div>
+            <v-btn
+              density="compact"
+              style="min-width: 0; padding: 0; margin: 5px"
+            >
+              <v-icon style="min-width: 0; padding: 0">mdi-tune</v-icon>
+            </v-btn>
+
+            <v-btn
+              density="compact"
+              style="min-width: 0; padding: 0; margin: 5px"
+              @click="reloadList"
+            >
+              <v-icon style="min-width: 0; padding: 0">mdi-refresh</v-icon>
+            </v-btn>
+          </div>
+
+          <div>
+            <div class="pagination">
+              <v-btn
+                variant="text"
+                @click="firstPage"
+                :disabled="currentPage === 1"
+              >
+                <v-icon>mdi-page-first</v-icon>
+              </v-btn>
+              <v-btn
+                variant="text"
+                @click="prevPage"
+                :disabled="currentPage === 1"
+              >
+                <v-icon>mdi-chevron-left</v-icon>
+              </v-btn>
+              <span> {{ currentPage }} of {{ totalPages }}</span>
+              <v-btn
+                variant="text"
+                @click="nextPage"
+                :disabled="currentPage === totalPages"
+              >
+                <v-icon>mdi-chevron-right</v-icon>
+              </v-btn>
+              <v-btn
+                variant="text"
+                @click="lastPage"
+                :disabled="currentPage === totalPages"
+              >
+                <v-icon>mdi-page-last</v-icon>
+              </v-btn>
             </div>
-          </v-tab>
-        </template>
-      </v-tabs>
-      <v-spacer></v-spacer>
+          </div>
+        </div>
+      </div>
     </v-row>
     <v-row class="rowContainerWrapper pb-3 px-3">
       <div
@@ -95,8 +249,135 @@
           flex-direction: column;
           flex: 1 0 auto;
           width: 100%;
+          border-radius: 10px;
         "
+        class="main-v-card-border-color-class list-wrapper-background-color"
       >
+        <div
+          style="display: grid; grid-template-columns: 50% 50%;"
+          class="px-3 pt-4"
+        >
+          <div
+            style="font-size: 20px; font-weight: 600"
+            class="v-card-content-txt-color"
+          >
+            Property List
+          </div>
+        </div>
+        <div
+          class="pb-4 px-3 pt-2"
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <div>
+            <v-tabs
+              style="
+                background-color: rgba(228, 238, 255, 1);
+                border: solid 1px rgba(170, 191, 255, 1);
+                border-radius: 10px;
+              "
+              v-model="tabValue"
+              :items="tabs"
+              selectedClass="selectedTab"
+            >
+              <template v-slot:tab="{ item }">
+                <v-tab
+                  :value="item.value"
+                  @click="tabValueChanged(item.value)"
+                  style="
+                    background-color: rgba(228, 238, 255, 1);
+                    border: solid 1px rgba(228, 238, 255, 1);
+                    border-radius: 10px;
+                  "
+                  selectedClass="selectedTab"
+                >
+                  <div class="d-flex flex-column">
+                    <span>{{ item.name }}</span>
+                  </div>
+                </v-tab>
+              </template>
+            </v-tabs>
+          </div>
+          <div
+            style="border: 2px solid #cbcbcb; border-radius: 10px; width: 60%"
+          >
+            <div
+              style="
+                display: flex;
+                flex-direction: row;
+                border-radius: 5px;
+                background-color: white;
+                width: 100%;
+                border-radius: 10px;
+              "
+              class="pa-2 v-card-content-txt-color"
+            >
+              <div
+                class="pr-2"
+                style="
+                  border-right: 1px solid #cbcbcb;
+                  display: flex;
+                  align-items: center;
+                "
+              >
+                <div
+                  style="display: flex; align-items: center; font-weight: 700"
+                  variant="text"
+                >
+                  <v-icon style="color: #0b2f74" class="pr-2"
+                    >mdi-filter-outline</v-icon
+                  >Filter by
+                </div>
+              </div>
+              <!-- <div class="px-2" style="border-right: 1px solid #cbcbcb">
+                <v-select
+                  :items="statuses"
+                  min-width="130"
+                  variant="plain"
+                  density="compact"
+                  hide-details
+                  label="State"
+                  v-model="filteredStatus"
+                  @update:modelValue="filterStatusValueChanged"
+                ></v-select>
+              </div> -->
+
+              <div
+                class="px-2"
+                style="border-right: 1px solid #cbcbcb; flex: 1 0 auto"
+              >
+                <v-text-field
+                  variant="plain"
+                  density="compact"
+                  hide-details
+                  v-model="searchStr"
+                  @keydown.enter="searchEnterClicked"
+                  @click:append-inner="searchEnterClicked"
+                  placeholder="Name | Whatsapp Number | Mobile Number | Email"
+                  append-inner-icon="mdi-magnify"
+                >
+                </v-text-field>
+              </div>
+              <!-- <div class="px-2" style="border-right: 1px solid #cbcbcb">
+                                <v-select min-width="130" variant="plain" density="compact" hide-details
+                                    label="Type"></v-select>
+                            </div> -->
+              <div class="pl-2" style="display: flex; align-items: center">
+                <v-btn
+                  style="color: #ea0234; font-weight: 700"
+                  variant="text"
+                  @click="resetFilter"
+                  ><v-icon style="color: #ea0234" class="pr-2"
+                    >mdi-replay</v-icon
+                  >Reset Filter</v-btn
+                >
+              </div>
+            </div>
+          </div>
+        </div>
         <!-- <div> -->
 
         <!-- </div> -->
@@ -104,852 +385,295 @@
         <v-card
           variant="outlined"
           color="#cbcbcb"
-          rounded="lg"
           style="
             background-color: white;
             display: flex;
             flex-direction: column;
             flex: 1 0 auto;
           "
+          rounded="lg"
+          class="mx-3"
         >
+          <div
+            style="display: flex; flex-direction: column; flex: 1 0 auto"
+            class="main-txt-color-class"
+          >
+            <v-data-table
+              style="flex: 1 0 auto; height: 200px; overflow-y: auto"
+              :headers="headers"
+              :loading="loading"
+              :items="items"
+              :fixed-header="true"
+              :items-per-page="itemsPerPage"
+              @click:row="openSelectedRowDialog"
+              class="elevation-1 custom-table"
+              hide-default-footer
+            >
+            </v-data-table>
+
+            <!-- <v-row> -->
+          </div>
+        </v-card>
         <div
           style="
             display: flex;
-            flex-direction: column;
-            flex: 1 0 auto;
-            width: 100%;
+            justify-content: space-between;
+            align-items: center;
           "
+          class="main-txt-color-class"
         >
-          <v-card
-            variant="outlined"
-            color="#cbcbcb"
-            rounded="lg"
-            style="
-              background-color: white;
-              display: flex;
-              flex-direction: column;
-              flex: 1 0 auto;
-            "
-          >
-            <div
-              style="
-                display: flex;
-                flex-direction: column;
-                flex: 1 0 auto;
-                color: #001d5a;
-              "
+          <div>
+            <v-btn
+              density="compact"
+              style="min-width: 0; padding: 0; margin: 5px"
             >
-              <v-data-table
-                style="flex: 1 0 auto; height: 100px; overflow-y: auto"
-                v-model:expanded="expanded"
-                :headers="headers"
-                :loading="loading"
-                :items="items"
-                :fixed-header="true"
-                item-value="id"
-                return-object
-                :items-per-page="itemsPerPage"
-                @click:row="editUser"
-                class="elevation-1 custom-table py-1"
-                hide-default-footer
-                hide-default-header
-                show-expand
+              <v-icon style="min-width: 0; padding: 0">mdi-tune</v-icon>
+            </v-btn>
+
+            <v-btn
+              density="compact"
+              style="min-width: 0; padding: 0; margin: 5px"
+              @click="reloadList"
+            >
+              <v-icon style="min-width: 0; padding: 0">mdi-refresh</v-icon>
+            </v-btn>
+          </div>
+
+          <div>
+            <div class="pagination">
+              <v-btn
+                variant="text"
+                @click="firstPage"
+                :disabled="currentPage === 1"
               >
-                <template v-slot:[`item.image`]="{ item }">
-                  <!-- <img :src="item.image" style="width: 50px; height: 50px" /> -->
-
-                  <v-img
-                    class="my-3 mx-0"
-                    style="border-radius: 15px"
-                    :src="item.image"
-                    lazy-src="../assets/placeholder.png"
-                    max-height="100"
-                    max-width="200"
-                    min-height="48"
-                    min-width="48"
-                    cover
-                    @load="test"
-                    @error="test1"
-                  >
-                    <template v-slot:placeholder>
-                      <v-row
-                        class="fill-height ma-0"
-                        align="center"
-                        justify="center"
-                      >
-                        <v-progress-circular
-                          v-if="!isLoaded"
-                          size="20"
-                          width="2"
-                          indeterminate
-                          color="blue-grey darken-1"
-                        ></v-progress-circular>
-                      </v-row>
-                    </template>
-
-                    <v-icon
-                      v-if="item.imageError"
-                      color="error"
-                      depressed
-                      style="
-                        position: absolute;
-                        right: 0;
-                        bottom: 0;
-                        background-color: #ffffff;
-                        border-radius: 50%;
-                      "
-                      >mdi-alert-circle</v-icon
-                    >
-                  </v-img>
-                </template>
-                <template v-slot:[`item.propertyItemCol`]="{ item }">
-                  <h2 class="mb-0">
-                    {{ "City - " + item.propertyItemCol.city }}
-                  </h2>
-                  <h4 class="mb-0">
-                    {{ "Project - " + item.propertyItemCol.project }}
-                  </h4>
-                  <h4 class="mb-0">{{ item.propertyItemCol.revenue }}</h4>
-                </template>
-                <template v-slot:[`item.otherDetails`]="{ item }">
-                  <h3 class="mb-0">
-                    {{
-                      item.otherDetails.username +
-                      " - " +
-                      item.otherDetails.phoneNo
-                    }}
-                  </h3>
-                </template>
-                <template v-slot:[`item.action`]="{ item }"
-                  ><v-btn v-if="item" variant="outlined" hide-details>
-                    Request Permission
-                  </v-btn>
-                </template>
-                <!-- <template v-slot:[`item.data-table-expand`]="{ item }">
-                  <v-btn
-                    v-if="item"
-                    elevation="2"
-                    style="cursor: pointer; padding: 5px"
-                  >
-                    <v-icon variant="outlined" hide-details>
-                      mdi-arrow-down
-                    </v-icon>
-                  </v-btn>
-                </template> -->
-                <template v-slot:expanded-row="{ columns, item }">
-                  <tr v-if="item">
-                    <td :colspan="columns.length">
-                      <v-row
-                        class="rowContainerWrapper py-2"
-                        style="padding-left: 2%; padding-right: 2%"
-                      >
-                        <v-col>
-                          <v-carousel show-arrows="hover">
-                            <v-carousel-item
-                              :src="item.image"
-                              cover
-                            ></v-carousel-item>
-                          </v-carousel>
-                        </v-col>
-                        <v-col
-                          style="
-                            border-right: 1px solid black;
-                            display: flex;
-                            flex-direction: column;
-                            gap: 8px;
-                          "
-                        >
-                          <div>
-                            <div class="pb-2">Unit number</div>
-                            <v-text-field
-                              placeholder="Unit number"
-                              density="compact"
-                              variant="outlined"
-                              bg-color="white"
-                              hide-details
-                            ></v-text-field>
-                          </div>
-                          <div>
-                            <div class="pb-2">Tower number</div>
-                            <v-text-field
-                              placeholder="Tower number"
-                              density="compact"
-                              variant="outlined"
-                              bg-color="white"
-                              hide-details
-                            ></v-text-field>
-                          </div>
-                          <div>
-                            <div class="pb-2">Floor number</div>
-                            <v-text-field
-                              placeholder="Floor number"
-                              density="compact"
-                              variant="outlined"
-                              bg-color="white"
-                              hide-details
-                            ></v-text-field>
-                          </div>
-                          <div>
-                            <div class="pb-2">Inspection person name</div>
-                            <v-text-field
-                              placeholder="Inspection person name"
-                              density="compact"
-                              variant="outlined"
-                              bg-color="white"
-                              hide-details
-                            ></v-text-field>
-                          </div>
-                          <div>
-                            <div class="pb-2">Inspection person contact</div>
-                            <v-text-field
-                              placeholder="Inspection person contact"
-                              density="compact"
-                              variant="outlined"
-                              bg-color="white"
-                              hide-details
-                            ></v-text-field>
-                          </div>
-                          <div>
-                            <div class="pb-2">No.of units on the floor</div>
-                            <v-text-field
-                              placeholder="No.of units on the floor"
-                              density="compact"
-                              variant="outlined"
-                              bg-color="white"
-                              hide-details
-                            ></v-text-field>
-                          </div>
-                          <div>
-                            <div>Furnished</div>
-                            <v-row class="rowContainerWrapper">
-                              <v-col cols="6" class="pa-0">
-                                <v-checkbox
-                                  density="compact"
-                                  hide-details
-                                  label="Furnished"
-                                ></v-checkbox>
-                              </v-col>
-                              <v-col cols="6" class="pa-0">
-                                <v-checkbox
-                                  density="compact"
-                                  hide-details
-                                  label="Semi furnished"
-                                ></v-checkbox>
-                              </v-col>
-                            </v-row>
-                          </div>
-                          <div>
-                            <div class="pb-2">No.of units</div>
-                            <v-text-field
-                              placeholder="No.of units"
-                              density="compact"
-                              variant="outlined"
-                              bg-color="white"
-                              hide-details
-                            ></v-text-field>
-                          </div>
-                        </v-col>
-                        <v-col
-                          style="
-                            display: flex;
-                            flex-direction: column;
-                            gap: 8px;
-                          "
-                        >
-                          <v-row class="rowContainerWrapper">
-                            <v-col class="py-0 pl-0">
-                              <div class="pb-2">Attached bathrooms</div>
-                              <v-text-field
-                                placeholder="Unit number"
-                                density="compact"
-                                variant="outlined"
-                                bg-color="white"
-                                hide-details
-                              ></v-text-field>
-                            </v-col>
-                            <v-col class="py-0 pr-0">
-                              <div class="pb-2">Common bathrooms</div>
-                              <v-text-field
-                                placeholder="Unit number"
-                                density="compact"
-                                variant="outlined"
-                                bg-color="white"
-                                hide-details
-                              ></v-text-field>
-                            </v-col>
-                          </v-row>
-                          <v-row class="rowContainerWrapper">
-                            <v-col class="py-0 pl-0">
-                              <div class="pb-2">Square feet area</div>
-                              <v-text-field
-                                placeholder="Square feet area"
-                                density="compact"
-                                variant="outlined"
-                                bg-color="white"
-                                hide-details
-                              ></v-text-field>
-                            </v-col>
-                            <v-col class="py-0 pr-0">
-                              <div class="pb-2">Balconies</div>
-                              <v-text-field
-                                placeholder="Balconies"
-                                density="compact"
-                                variant="outlined"
-                                bg-color="white"
-                                hide-details
-                              ></v-text-field>
-                            </v-col>
-                          </v-row>
-                          <div>
-                            <div
-                              
-                              style="
-                                display: flex;
-                                justify-content: space-between;
-                                align-items: center;
-                              "
-                            >
-                              Parking
-                              <div>
-                                <v-checkbox
-                                  density="compact"
-                                  hide-details
-                                  label="Uncovered"
-                                ></v-checkbox>
-                              </div>
-                            </div>
-                            <div
-                              style="
-                                display: flex;
-                                justify-content: space-between;
-                                align-items: center;
-                              "
-                            >
-                              <v-text-field
-                                placeholder="Parking"
-                                density="compact"
-                                variant="outlined"
-                                bg-color="white"
-                                hide-details
-                              ></v-text-field>
-                              <v-icon color="primary" style="cursor: pointer"
-                                >mdi-plus</v-icon
-                              >
-                            </div>
-                          </div>
-
-                          <div
-                            style="
-                              display: flex;
-                              justify-content: space-between;
-                              align-items: center;
-                            "
-                          >
-                            Layout of unit
-                            <v-icon color="primary" style="cursor: pointer"
-                              >mdi-upload</v-icon
-                            >
-                          </div>
-                          <div>
-                            <div class="pb-2">No.of A/C</div>
-                            <v-text-field
-                              placeholder="No.of A/C"
-                              density="compact"
-                              variant="outlined"
-                              bg-color="white"
-                              hide-details
-                            ></v-text-field>
-                          </div>
-
-                          <div
-                            style="
-                              display: flex;
-                              justify-content: space-between;
-                              align-items: center;
-                            "
-                          >
-                            Foreigners only
-                            <v-checkbox
-                              density="compact"
-                              hide-details
-                            ></v-checkbox>
-                          </div>
-                          <v-row
-                            class="rowContainerWrapper"
-                            style="
-                              display: flex;
-                              justify-content: space-between;
-                              align-items: center;
-                            "
-                          >
-                            <v-col class="py-0 pl-0">Minimum term</v-col>
-                            <v-col class="py-0 pr-0">
-                              <v-text-field
-                                placeholder="Minimum term"
-                                density="compact"
-                                variant="outlined"
-                                bg-color="white"
-                                hide-details
-                              ></v-text-field
-                            ></v-col>
-                          </v-row>
-                          <v-row
-                            class="rowContainerWrapper"
-                            style="
-                              display: flex;
-                              justify-content: space-between;
-                              align-items: center;
-                            "
-                          >
-                            <v-col class="py-0 pl-0">Rent in advance</v-col>
-                            <v-col class="py-0 pr-0"
-                              ><div style="display: flex; align-items: center">
-                                <v-text-field
-                                  class="pr-2"
-                                  placeholder="Rent in advance"
-                                  density="compact"
-                                  variant="outlined"
-                                  bg-color="white"
-                                  hide-details
-                                ></v-text-field>
-                                Months
-                              </div></v-col
-                            >
-                          </v-row>
-                          <v-row
-                            class="rowContainerWrapper"
-                            style="
-                              display: flex;
-                              justify-content: space-between;
-                              align-items: center;
-                            "
-                          >
-                            <v-col class="py-0 pl-0">Security Deposit</v-col>
-                            <v-col class="py-0 pr-0"
-                              ><v-text-field
-                                placeholder="Security Deposit"
-                                density="compact"
-                                variant="outlined"
-                                bg-color="white"
-                                hide-details
-                              ></v-text-field>
-                            </v-col>
-                          </v-row>
-                          <v-row
-                            class="rowContainerWrapper"
-                            style="
-                              display: flex;
-                              justify-content: space-between;
-                              align-items: center;
-                            "
-                          >
-                            <v-col class="py-0 pl-0">Rent</v-col>
-                            <v-col class="py-0 pr-0"
-                              ><v-text-field
-                                placeholder="Rent"
-                                density="compact"
-                                variant="outlined"
-                                bg-color="white"
-                                hide-details
-                              ></v-text-field>
-                            </v-col>
-                          </v-row>
-                          <div
-                            style="
-                              display: flex;
-                              justify-content: space-between;
-                              align-items: center;
-                            "
-                          >
-                            Attach photos
-                            <v-icon color="primary" style="cursor: pointer"
-                              >mdi-upload</v-icon
-                            >
-                          </div>
-                        </v-col>
-                      </v-row>
-                    </td>
-                  </tr>
-                </template>
-                <!-- <template v-slot:[`item.check`]="{ item }"
-                  ><v-checkbox-btn
-                    v-if="item"
-                    v-model="selectedItems"
-                    :value="item"
-                    density="compact"
-                    hide-details
-                  >
-                  </v-checkbox-btn>
-                </template> -->
-              </v-data-table>
-              <!-- Advanced Features Section -->
-              <div
-                style="
-                  display: flex;
-                  justify-content: space-between;
-                  align-items: center;
-                "
+                <v-icon>mdi-page-first</v-icon>
+              </v-btn>
+              <v-btn
+                variant="text"
+                @click="prevPage"
+                :disabled="currentPage === 1"
               >
-                <div>
-                  <v-btn
-                    density="compact"
-                    style="min-width: 0; padding: 0; margin: 5px"
-                  >
-                    <v-icon style="min-width: 0; padding: 0">mdi-tune</v-icon>
-                  </v-btn>
-
-                  <v-btn
-                    density="compact"
-                    style="min-width: 0; padding: 0; margin: 5px"
-                    @click="reloadList"
-                  >
-                    <v-icon style="min-width: 0; padding: 0"
-                      >mdi-refresh</v-icon
-                    >
-                  </v-btn>
-                </div>
-
-                <div>
-                  <div class="pagination">
-                    <v-btn
-                      variant="text"
-                      @click="firstPage"
-                      :disabled="currentPage === 1"
-                    >
-                      <v-icon>mdi-page-first</v-icon>
-                    </v-btn>
-                    <v-btn
-                      variant="text"
-                      @click="prevPage"
-                      :disabled="currentPage === 1"
-                    >
-                      <v-icon>mdi-chevron-left</v-icon>
-                    </v-btn>
-                    <span> {{ currentPage }} of {{ totalPages }}</span>
-                    <v-btn
-                      variant="text"
-                      @click="nextPage"
-                      :disabled="currentPage === totalPages"
-                    >
-                      <v-icon>mdi-chevron-right</v-icon>
-                    </v-btn>
-                    <v-btn
-                      variant="text"
-                      @click="lastPage"
-                      :disabled="currentPage === totalPages"
-                    >
-                      <v-icon>mdi-page-last</v-icon>
-                    </v-btn>
-                  </div>
-                </div>
-              </div>
+                <v-icon>mdi-chevron-left</v-icon>
+              </v-btn>
+              <span> {{ currentPage }} of {{ totalPages }}</span>
+              <v-btn
+                variant="text"
+                @click="nextPage"
+                :disabled="currentPage === totalPages"
+              >
+                <v-icon>mdi-chevron-right</v-icon>
+              </v-btn>
+              <v-btn
+                variant="text"
+                @click="lastPage"
+                :disabled="currentPage === totalPages"
+              >
+                <v-icon>mdi-page-last</v-icon>
+              </v-btn>
             </div>
-          </v-card>
+          </div>
         </div>
-        </v-card>
-
-        <!-- </v-row> -->
       </div>
     </v-row>
+
+    <!-- <v-row class="rowContainerWrapper px-3 mb-3" style="flex: 0">
+      <div>
+        Special Note:
+        <ol class="px-5">
+          <li>Only CEO and managers can see the ALL Agents list</li>
+          <li>
+            Agents can see ONLY the Agents ASSIGNED TO THEM by the
+            company/Agents who are introduced to the company by the agent
+            (primary agents)
+          </li>
+          <li>
+            Even for the staff members cant just view the Agent details if they
+            don’t have the access to it.
+          </li>
+          <li>
+            Access to the all Agent list is very crucial and handled only by the
+            CEO/management.
+          </li>
+          <li>
+            Adding Agents and making them active is possible to the authorised
+            staff members and all agents.
+          </li>
+          <li>
+            Still CEO is notified when a Agent’s state is changed to ‘active’.
+          </li>
+          <li>
+            When at least one of the Agent’s properties is moved to the state of
+            “sale in progress” then, Agent’s state will become ‘ACTIVE Agent'.
+          </li>
+        </ol>
+      </div>
+    </v-row> -->
   </div>
 </template>
   
   <script>
-import Service from "../services/api.service";
-import CommonFunctions from "@/commons/CommonFunctions";
-import { mapGetters } from "vuex";
+import Service from "@/services/api.service";
+
 export default {
   data() {
     return {
+      items: [],
+      loading: false,
+      itemsPerPage: 10,
+      headers: [
+        { title: "Name", key: "fullName" },
+        { title: "WhatsApp", key: "whatsAppNumber" },
+        { title: "Mobile", key: "mobileNumber" },
+        { title: "City", key: "city" },
+        { title: "Address", key: "address" },
+        { title: "Email", key: "email" },
+        { title: "No Of Properties", key: "noOfProperties" },
+        { title: "Status", key: "status" },
+      ],
+      searchStr: "",
+      currentPage: 1,
+      totalCount: 0,
+      date1: null,
+      date2: null,
+      filteredStatus: null,
       tabValue: "Lands",
-      isLoaded: false,
       tabs: [
         { name: "Lands", value: "Lands" },
         { name: "Commercial Properties", value: "Commercial Properties" },
         { name: "Houses", value: "Houses" },
         { name: "Apartments", value: "Apartments" },
       ],
-      selected: [],
-      expanded: [],
-      headers: [
-        {
-          title: "Image",
-          key: "image",
-          //   minWidth: "200px",
-        },
-        {
-          title: "Property Item",
-          key: "propertyItemCol",
-          minWidth: "200px",
-        },
-        {
-          title: "Other Details",
-          key: "otherDetails",
-          minWidth: "200px",
-        },
-        {
-          title: "",
-          key: "data-table-expand",
-          // minWidth: "200px",
-        },
-        {
-          title: "Action",
-          key: "action",
-          minWidth: "200px",
-        },
-      ],
-      loading: false,
-      items: [
-        {
-          image:
-            "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-1.webp",
-          propertyItemCol: {
-            city: "Colombo 03",
-            project: "Alfred Garden",
-            revenue: "100K/month",
-          },
-          otherDetails: {
-            username: "John Doe",
-            phoneNo: "0773256787",
-          },
-        },
-        {
-          image:
-            "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-1.webp",
-          propertyItemCol: {
-            city: "Colombo 04",
-            project: "Shangrila",
-            revenue: "300K/month",
-          },
-          otherDetails: {
-            username: "John Doe",
-            phoneNo: "0773256787",
-          },
-        },
-        {
-          image:
-            "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-1.webp",
-          propertyItemCol: {
-            city: "Colombo 07",
-            project: "Altair",
-            revenue: "200K/month",
-          },
-          otherDetails: {
-            username: "Atif",
-            phoneNo: "0773256787",
-          },
-        },
-        {
-          image:
-            "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-1.webp",
-          propertyItemCol: {
-            city: "Colombo 03",
-            project: "Alfred Garden",
-            revenue: "100K/month",
-          },
-          otherDetails: {
-            username: "John Doe",
-            phoneNo: "0773256787",
-          },
-        },
-        {
-          image:
-            "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-1.webp",
-          propertyItemCol: {
-            city: "Colombo 04",
-            project: "Shangrila",
-            revenue: "300K/month",
-          },
-          otherDetails: {
-            username: "John Doe",
-            phoneNo: "0773256787",
-          },
-        },
-        {
-          image:
-            "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-1.webp",
-          propertyItemCol: {
-            city: "Colombo 07",
-            project: "Altair",
-            revenue: "200K/month",
-          },
-          otherDetails: {
-            username: "Atif",
-            phoneNo: "0773256787",
-          },
-        },
-        {
-          image:
-            "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-1.webp",
-          propertyItemCol: {
-            city: "Colombo 03",
-            project: "Alfred Garden",
-            revenue: "100K/month",
-          },
-          otherDetails: {
-            username: "John Doe",
-            phoneNo: "0773256787",
-          },
-        },
-        {
-          image:
-            "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-1.webp",
-          propertyItemCol: {
-            city: "Colombo 04",
-            project: "Shangrila",
-            revenue: "300K/month",
-          },
-          otherDetails: {
-            username: "John Doe",
-            phoneNo: "0773256787",
-          },
-        },
-        {
-          image:
-            "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-1.webp",
-          propertyItemCol: {
-            city: "Colombo 07",
-            project: "Altair",
-            revenue: "200K/month",
-          },
-          otherDetails: {
-            username: "Atif",
-            phoneNo: "0773256787",
-          },
-        },
-      ],
-      itemsPerPage: 25,
-      currentPage: 1,
-      totalCount: 0,
     };
   },
-  created() {
-  },
   computed: {
-    ...mapGetters(["getUser"]),
     totalPages() {
       return Math.ceil(this.totalCount / this.itemsPerPage);
     },
   },
+  created() {
+    this.getAgentsList();
+    this.getAgentsCount(this.currentPage, this.itemsPerPage);
+  },
   methods: {
-    test1() {
-      this.isLoaded = true;
-    },
-    test() {
-      this.isLoaded = true;
-    },
     tabValueChanged(value) {
       this.tabValue = value;
       this.searchStr = "";
       this.currentPage = 1;
     },
+    openSelectedRowDialog() {},
+    searchEnterClicked() {
+      this.getAgentsCount();
+      this.getAgentsList(this.currentPage, this.itemsPerPage);
+    },
+    resetFilter() {
+      this.searchStr = "";
+      this.getAgentsCount();
+      this.getAgentsList(this.currentPage, this.itemsPerPage);
+    },
+    reloadList() {
+      this.getAgentsCount();
+      this.getAgentsList(this.currentPage, this.itemsPerPage);
+    },
+    firstPage() {
+      this.currentPage = 1;
+      this.getAgentsCount();
+      this.getAgentsList(this.currentPage, this.itemsPerPage);
+    },
     prevPage() {
       if (this.currentPage > 1) {
         this.currentPage--;
+        this.getAgentsCount();
+        this.getAgentsList(this.currentPage, this.itemsPerPage);
       }
     },
     nextPage() {
       if (this.currentPage < this.totalPages) {
         this.currentPage++;
+        this.getAgentsCount();
+        this.getAgentsList(this.currentPage, this.itemsPerPage);
       }
-    },
-    firstPage() {
-      this.currentPage = 1;
     },
     lastPage() {
       this.currentPage = this.totalPages;
+      this.getAgentsCount();
+      this.getAgentsList(this.currentPage, this.itemsPerPage);
     },
-    goToNewClientPage() {
-      this.$router.push("/business_account/x");
-      //   this.$router.push("/client/x");
+    goToAddNewAgentsPage() {
+      this.$router.push("/agents/create");
     },
-    getUserList(page, limit) {
+    getAgentsList(currentPage, itemsPerPage) {
+      this.loading = true;
       const options = {
         data: {
-          page: page,
-          limit: limit,
+          page: currentPage,
+          limit: itemsPerPage,
+          descending: false,
           filterData: [
             {
-              property: "id",
-              value: this.getUser.id,
-              operator: "NOT_EQUAL",
+              property: "fullName",
+              value: this.searchStr,
+              operator: "CONTAINS",
             },
-            // {
-            //   property: "roles",
-            //   value: "USER",
-            //   operator: "EQUAL",
-            //   groupingOperator: "AND",
-            // },
+            {
+              property: "mobileNumber",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+            },
           ],
           orderFields: ["created_at desc"],
         },
       };
 
-      Service.getBusinessAccountList(
+      Service.getAgentsList(
         options,
-        (res) => {
-          console.log(res.data);
-          res.data.forEach((element) => {
-            element.createdAtReadable = CommonFunctions.getReadableDateTime(
-              element.createdAt
-            );
-          });
-          this.items = res.data;
+        (response) => {
+          console.log("response", response);
+          this.items = response.data;
           this.loading = false;
         },
-        (err) => {
-          console.log(err);
+        (error) => {
+          console.log("error", error);
           this.loading = false;
         }
       );
     },
-    getUserCount(page, limit) {
-      this.loading = true;
+    getAgentsCount() {
       const options = {
         data: {
-          page: page,
-          limit: limit,
           filterData: [
             {
-              property: "id",
-              value: this.getUser.id,
-              operator: "NOT_EQUAL",
+              property: "fullName",
+              value: this.searchStr,
+              operator: "CONTAINS",
             },
-            // {
-            //   property: "role",
-            //   value: "USER",
-            //   operator: "EQUAL",
-            //   groupingOperator: "AND",
-            // },
+            {
+              property: "mobileNumber",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+            },
           ],
         },
       };
 
-      Service.getBusinessAccountCount(
+      Service.getAgentsCount(
         options,
-        (res) => {
-          console.log(res.data);
-          this.totalCount = res.data.count;
+        (response) => {
+          console.log("response", response);
+          this.totalCount = response.data.count;
         },
-        (err) => {
-          console.log(err);
-          this.loading = false;
+        (error) => {
+          console.log("error", error);
         }
       );
-    },
-    editUser(click, val) {
-      click;
-      console.log(val.item.id);
-    //   this.$router.push("/property_details/" + val.item.id);
-    },
-    reloadList() {
     },
   },
 };
 </script>
-  
-  <style lang="scss" scoped>
-  @import '@/assets/styles/common-scss-variables.scss';
+
+<style lang="scss" scoped>
+@import "@/assets/styles/common-scss-variables.scss";
 
 .selectedTab {
   background-color: $main-txt-color !important;
