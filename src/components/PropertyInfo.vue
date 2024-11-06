@@ -742,17 +742,19 @@
               <div class="font-weight-black">New Entry</div>
 
               <div class="d-flex align-center justify-center">
-                <v-btn
+                <v-btn class="mx-2"
+                :class="newEntryUserType == CommunicationTrailStateEnums.SELLER ? 'selectedNewEntryUserType' : ''"
                   @click="
                     newEntryUserType = CommunicationTrailStateEnums.SELLER
                   "
                   >Seller</v-btn
                 >
-                <v-btn
+                <v-btn class="mx-2"
                   @click="newEntryUserType = CommunicationTrailStateEnums.BUYER"
+                  :class="newEntryUserType == CommunicationTrailStateEnums.BUYER ? 'selectedNewEntryUserType' : ''"
                   >Buyer</v-btn
                 >
-                <v-btn @click="newEntryUserType = 'State Change'"
+                <v-btn class="mx-2" @click="newEntryUserType = 'State Change'" :class="newEntryUserType == 'State Change' ? 'selectedNewEntryUserType' : ''"
                   >State Change</v-btn
                 >
               </div>
@@ -801,6 +803,157 @@
                   <span class="font-weight-black"> States </span>
                   <span> Select one state update </span>
                 </div>
+                <v-row
+                  class="rowContainerWrapper"
+                  style="display: flex; align-items: center"
+                >
+                  <v-col cols="3">
+                    <div style="font-weight: bold">Seller: John Doe</div>
+                  </v-col>
+                  <v-col cols="3">
+                    <div style="display: flex; align-items: center">
+                      <div style="font-weight: bold; padding-right: 5px">
+                        Buyer:
+                      </div>
+                      <v-select
+                        density="compact"
+                        hide-details
+                        variant="outlined"
+                      ></v-select>
+                    </div>
+                  </v-col>
+                  <v-col cols="6">
+                    <div style="font-weight: bold">Property: City-Kandy</div>
+                  </v-col>
+                </v-row>
+                <v-row class="rowContainerWrapper">
+                  <v-col cols="3" class="py-0">
+                    <div
+                      style="
+                        display: flex;
+                        flex-direction: column;
+                        border-radius: 10px;
+                        padding: 10px;
+                        border: 1px solid #d0d0d0;
+                      "
+                    >
+                      <div style="font-weight: 500">Current State</div>
+                      <v-btn hide-details style="background-color: #77CC2C;">Active seller</v-btn>
+                    </div>
+                  </v-col>
+                  <v-col cols="3" class="py-0">
+                    <div
+                      style="
+                        display: flex;
+                        flex-direction: column;
+                        border-radius: 10px;
+                        padding: 10px;
+                        border: 1px solid #d0d0d0;
+                      "
+                    >
+                      <div style="font-weight: 500">Current State</div>
+                      <v-btn hide-details style="background-color: #77CC2C;">Buyer Engaged</v-btn>
+                    </div>
+                  </v-col>
+                  <v-col cols="6" class="py-0">
+                    <div
+                      style="
+                        display: flex;
+                        flex-direction: column;
+                        border-radius: 10px;
+                        padding: 10px;
+                        border: 1px solid #d0d0d0;
+                        width: 50%;
+                      "
+                    >
+                      <div style="font-weight: 500">Current State</div>
+                      <v-btn hide-details style="background-color: #6191F2;">Ready to sell</v-btn>
+                    </div>
+                  </v-col>
+                </v-row>
+                <v-row class="rowContainerWrapper">
+                  <v-col cols="3">
+                    <div class="mb-2" style="font-weight: bold">
+                      Change state to:
+                    </div>
+                    <div
+                      style="
+                        display: flex;
+                        flex-direction: column;
+                        border-radius: 10px;
+                        padding: 10px;
+                        border: 1px solid #d0d0d0;
+                      "
+                    >
+                      <div class="mb-2" style="font-weight: 500">
+                        Current State
+                      </div>
+                      <v-btn class="mb-2" hide-details style="background-color: #C0C0C0;">Register</v-btn>
+                      <v-btn class="mb-2" hide-details style="background-color: #C0C0C0;">Active</v-btn>
+                      <v-btn class="mb-2" hide-details style="background-color: #C0C0C0;">Active seller</v-btn>
+                      <v-btn class="mb-2" hide-details style="background-color: #E6312C;">Inactive</v-btn>
+                    </div>
+                  </v-col>
+                  <v-col cols="3">
+                    <div class="mb-2" style="font-weight: bold">
+                      Change state to:
+                    </div>
+                    <div
+                      style="
+                        display: flex;
+                        flex-direction: column;
+                        border-radius: 10px;
+                        padding: 10px;
+                        border: 1px solid #d0d0d0;
+                      "
+                    >
+                      <div class="mb-2" style="font-weight: 500">
+                        Current State
+                      </div>
+                      <v-btn class="mb-2" hide-details style="background-color: #C0C0C0;">Register</v-btn>
+                      <v-btn class="mb-2" hide-details style="background-color: #C0C0C0;">Active</v-btn>
+                      <v-btn class="mb-2" hide-details style="background-color: #C0C0C0;">Buyer engaged</v-btn>
+                      <v-btn class="mb-2" hide-details style="background-color: #E6312C;">Inactive</v-btn>
+                    </div>
+                  </v-col>
+                  <v-col cols="6">
+                    <div class="mb-2" style="font-weight: bold">
+                      Change state to:
+                    </div>
+                    <div
+                      style="
+                        display: flex;
+                        flex-direction: column;
+                        border-radius: 10px;
+                        padding: 10px;
+                        border: 1px solid #d0d0d0;
+                      "
+                    >
+                      <div class="mb-2" style="font-weight: 500">
+                        Current State
+                      </div>
+                      <v-row class="rowContainerWrapper">
+                        <v-col
+                          class="pa-0"
+                          style="display: flex; flex-direction: column"
+                        >
+                          <v-btn class="mb-2" hide-details style="background-color: #F9C05D;">Pending</v-btn>
+                          <v-btn class="mb-2" hide-details style="background-color: #C0C0C0;">Ready to sell</v-btn>
+                          <v-btn class="mb-2" hide-details style="background-color: #BFFF88;">Sale confirm</v-btn>
+                        </v-col>
+                        <v-col
+                          class="pa-0 pl-2"
+                          style="display: flex; flex-direction: column"
+                        >
+                          <v-btn class="mb-2" hide-details style="background-color: #FFD829;">Trans - Pending</v-btn>
+                          <v-btn class="mb-2" hide-details style="background-color: #0C6E2B;">Trans - Completed</v-btn>
+                          <v-btn class="mb-2" hide-details style="background-color: #C0C0C0;">Register</v-btn>
+                          <v-btn class="mb-2" hide-details style="background-color: #CDF8F9;">Register - Under buyer</v-btn>
+                        </v-col>
+                      </v-row>
+                    </div>
+                  </v-col>
+                </v-row>
               </div>
             </div>
             <div v-else>
@@ -907,7 +1060,7 @@ export default {
 
       selectedCommunicationTrailEntry: null,
       newCommunicationTrailEntry: null,
-      newEntryUserType: null,
+      newEntryUserType: CommunicationTrailStateEnums.SELLER,
       furnishingType: "Furnished",
       UncoveredStatus: "Covered",
       image:
@@ -984,4 +1137,9 @@ export default {
   border-radius: 10px !important;
   color: black;
 }
+.selectedNewEntryUserType{
+    background-color: #008B8B;
+    color: white;
+}
+
 </style>
