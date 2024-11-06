@@ -143,10 +143,10 @@
                 </template> -->
                 <template v-slot:expanded-row="{ columns, item }">
                   <tr v-if="item">
-                    <td :colspan="columns.length">
-                      <v-row
-                        class="rowContainerWrapper py-2"
-                        style="padding-left: 2%; padding-right: 2%"
+                    <td :colspan="columns.length" style="padding-left: 3%; padding-right: 3%">
+                      <propertyListComponent :item="item" />
+                      <!-- <v-row
+                        class="rowContainerWrapper py-2"                       
                       >
                         <v-col>
                           <v-carousel
@@ -501,7 +501,7 @@
                             >
                           </div>
                         </v-col>
-                      </v-row>
+                      </v-row> -->
                     </td>
                   </tr>
                 </template>
@@ -635,6 +635,7 @@
 </template>
 
 <script>
+import propertyListComponent from './propertyListComponent.vue';
 export default {
   data() {
     return {
@@ -849,6 +850,9 @@ export default {
       selectedImage: 0,
     };
   },
+  components: {
+    propertyListComponent,
+  },
 
   props: {
     showPropertyListDialog: Boolean,
@@ -875,7 +879,5 @@ export default {
 </script>
 
 <style scoped>
-.selectedSlideClass {
-  border: 2px solid yellow;
-}
+
 </style>
