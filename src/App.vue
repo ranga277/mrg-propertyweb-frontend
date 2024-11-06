@@ -139,7 +139,7 @@ export default {
         activeColor: "#19CAD0",
         baseColor: "#3A3A3A",
         redirect: "/",
-        permission: [UserRoleEnums.ADA_ADMIN],
+        permission: [UserRoleEnums.SUPER_ADMIN],
       },
       {
         title: "Sellers",
@@ -149,7 +149,7 @@ export default {
         activeColor: "#19CAD0",
         baseColor: "#3A3A3A",
         redirect: "/sellers",
-        permission: [UserRoleEnums.ADA_ADMIN],
+        permission: [UserRoleEnums.SUPER_ADMIN],
       },
       {
         title: "Buyers",
@@ -159,7 +159,7 @@ export default {
         activeColor: "#19CAD0",
         baseColor: "#3A3A3A",
         redirect: "/buyers",
-        permission: [UserRoleEnums.ADA_ADMIN],
+        permission: [UserRoleEnums.SUPER_ADMIN],
       },
       {
         title: "Properties",
@@ -169,7 +169,7 @@ export default {
         activeColor: "#19CAD0",
         baseColor: "#3A3A3A",
         redirect: "/properties",
-        permission: [UserRoleEnums.ADA_ADMIN],
+        permission: [UserRoleEnums.SUPER_ADMIN],
       },
       {
         title: "Agents",
@@ -179,7 +179,7 @@ export default {
         activeColor: "#19CAD0",
         baseColor: "#3A3A3A",
         redirect: "/agents",
-        permission: [UserRoleEnums.ADA_ADMIN],
+        permission: [UserRoleEnums.SUPER_ADMIN],
       },
       {
         title: "Staff",
@@ -189,7 +189,7 @@ export default {
         activeColor: "#19CAD0",
         baseColor: "#3A3A3A",
         redirect: "/staff",
-        permission: [UserRoleEnums.ADA_ADMIN],
+        permission: [UserRoleEnums.SUPER_ADMIN],
       },
       {
         title: "User Management",
@@ -199,7 +199,7 @@ export default {
         activeColor: "#19CAD0",
         baseColor: "#3A3A3A",
         redirect: "/user_management",
-        permission: [UserRoleEnums.ADA_ADMIN],
+        permission: [UserRoleEnums.SUPER_ADMIN],
       },
     ],
     //
