@@ -14,6 +14,7 @@ import SellerDetailsPage from '@/views/SellerDetailsPage.vue';
 import AddNewAgentPage from '@/views/AddNewAgentPage.vue';
 import AddNewBuyerPage from '@/views/AddNewBuyerPage.vue';
 import BuyersDetailsPage from '@/views/BuyerDetailsPage.vue'
+import AddProjectPage from '../views/AddProjectPage.vue'
 
 const routes = [
   {
@@ -85,6 +86,11 @@ const routes = [
     path: '/:pathMatch(.*)*',
     name: 'PageNotFoundPage',
     component: PageNotFoundPage
+  },
+  {
+    path: "/properties/add_project",
+    name: "AddNewProject",
+    component: AddProjectPage
   }, 
   
 ];

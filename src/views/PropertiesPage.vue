@@ -83,7 +83,7 @@
                 background-color: white;
               "
               hide-details
-              @click="goToAddNewAgentsPage"
+              @click="goToAddNewProjectPage"
             >
               <v-icon class="mr-3">mdi-plus-box</v-icon>
               Project
@@ -667,6 +667,14 @@ export default {
           console.log("error", error);
         }
       );
+    },
+    editUser(click, val) {
+      click;
+      console.log(val.item.id);
+    //   this.$router.push("/property_details/" + val.item.id);
+    },
+    goToAddNewProjectPage() {
+      this.$router.push("/properties/add_project");
     },
   },
 };
