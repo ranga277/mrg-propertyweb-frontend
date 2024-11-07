@@ -19,7 +19,7 @@
               class="mr-2 main-border-color-class"
               icon
               style="border-radius: 15px; background-color: transparent"
-              @click="goToSellersPage"
+              @click="goToBuyersPage"
             >
               <v-icon style="color: #001d5a; font-weight: bold">
                 mdi-chevron-left
@@ -623,8 +623,8 @@ export default {
     lastPage() {
       this.currentPage = this.totalPages;
     },
-    goToSellersPage() {
-      this.$router.push("/sellers");
+    goToBuyersPage() {
+      this.$router.push("/buyers");
     },
     getSeller() {
       this.loadingData = true;
