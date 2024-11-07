@@ -110,6 +110,11 @@ class APIService {
         CALLERS.caller(options, callback, errorCallback);
     }
 
+    createApartmentProject(options, callback, errorCallback) {
+        options.url = `/apartment_projects/`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
 
     
 }
