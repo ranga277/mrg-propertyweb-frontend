@@ -68,7 +68,7 @@
                 background-color: white;
               "
               hide-details
-              @click="goToAddNewAgentsPage"
+              @click="goToAddPropertyPage"
             >
               <v-icon class="mr-3">mdi-plus-box</v-icon>
               Property
@@ -675,6 +675,9 @@ export default {
     },
     goToAddNewProjectPage() {
       this.$router.push("/properties/add_project");
+    },
+    goToAddPropertyPage() {
+      this.$router.push("/properties/create_property");
     },
   },
 };

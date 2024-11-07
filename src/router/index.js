@@ -15,6 +15,7 @@ import AddNewAgentPage from '@/views/AddNewAgentPage.vue';
 import AddNewBuyerPage from '@/views/AddNewBuyerPage.vue';
 import BuyersDetailsPage from '@/views/BuyerDetailsPage.vue'
 import AddProjectPage from '../views/AddProjectPage.vue'
+import AddNewPropertyPage from '@/views/AddNewPropertyPage.vue';
 
 const routes = [
   {
@@ -91,8 +92,13 @@ const routes = [
     path: "/properties/add_project",
     name: "AddNewProject",
     component: AddProjectPage
-  }, 
-  
+  },
+  {
+    path: "/properties/create_property",
+    name: "CreateProperty",
+    component: AddNewPropertyPage
+  },
+
 ];
 
 const router = createRouter({
@@ -106,8 +112,8 @@ router.beforeEach(async (to) => {
   // redirect to login page if not logged in and trying to access a restricted page
   const publicPages = ['/login'];
   const authRequired = !publicPages.includes(to.path);
-  
+
   if (authRequired && store.getters.getUser == null) {
-      return '/login';
+    return '/login';
   }
 });
