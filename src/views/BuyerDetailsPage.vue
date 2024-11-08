@@ -233,7 +233,7 @@
                   </div>
                 </v-row>
                 <div
-                  class="mx-16 mt-4 mb-0"
+                  class="mx-0 mt-4 mb-0"
                   style="font-size: 20px; font-weight: bold"
                 >
                   Interested Property List of Buyer: Ravi
@@ -248,7 +248,7 @@
                     flex: 1 0 auto;
                   "
                   rounded="lg"
-                  class="mx-16 mt-0 mb-3"
+                  class="mx-0 mt-0 mb-3"
                 >
                   <div
                     style="
