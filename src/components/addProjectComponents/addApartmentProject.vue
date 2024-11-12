@@ -156,7 +156,7 @@
                     <div>
                       <div class="mb-0">
                         <v-text-field
-                          v-model="item.distance"
+                          v-model.number="item.distance"
                           type="text"
                           label="Auto generate"
                           variant="outlined"
@@ -230,7 +230,7 @@
                     </div>
                     <div class="mb-0">
                       <v-text-field
-                        v-model="item.distance"
+                        v-model.number="item.distance"
                         type="text"
                         label="Auto generate"
                         variant="outlined"
@@ -305,7 +305,7 @@
                     </div>
                     <div class="mb-0">
                       <v-text-field
-                        v-model="item.distance"
+                        v-model.number="item.distance"
                         type="text"
                         label="Auto generate"
                         variant="outlined"
@@ -384,7 +384,7 @@
                     </div>
                     <div class="mb-0">
                       <v-text-field
-                        v-model="item.distance"
+                        v-model.number="item.distance"
                         type="text"
                         label="Auto generate"
                         variant="outlined"
@@ -462,7 +462,7 @@
                     </div>
                     <div class="mb-0">
                       <v-text-field
-                        v-model="item.distance"
+                        v-model.number="item.distance"
                         type="text"
                         label="Auto generate"
                         variant="outlined"
@@ -600,7 +600,7 @@
                         <div class="mb-0 mr-4">
                           <v-text-field
                             type="number"
-                            v-model="item.noOfFloors"
+                            v-model.number="item.noOfFloors"
                             label=""
                             variant="outlined"
                             density="compact"
@@ -627,7 +627,7 @@
                         <div>
                           <div class="mb-0 mr-4">
                             <v-text-field
-                              v-model="item.unitsPerFloor"
+                              v-model.number="item.unitsPerFloor"
                               type="number"
                               label=""
                               variant="outlined"
@@ -656,7 +656,7 @@
                         <div>
                           <div class="mb-0 mr-4">
                             <v-text-field
-                              v-model="item.noOfElevators"
+                              v-model.number="item.noOfElevators"
                               type="number"
                               label=""
                               variant="outlined"
