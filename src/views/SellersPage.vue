@@ -69,7 +69,7 @@
           flex-direction: column;
           flex: 1 0 auto;
           width: 100%;
-          border-radius:10px;
+          border-radius: 10px;
         "
         class="main-v-card-border-color-class list-wrapper-background-color"
       >
@@ -77,10 +77,16 @@
           style="display: grid; grid-template-columns: 50% 50%"
           class="px-3 pt-4"
         >
-          <div style="font-size: 20px; font-weight: 600;" class="v-card-content-txt-color">
+          <div
+            style="font-size: 20px; font-weight: 600"
+            class="v-card-content-txt-color"
+          >
             Manage Sellers
           </div>
-          <div style="display: flex; gap: 5px; align-items: center;" class="v-card-content-txt-color">
+          <div
+            style="display: flex; gap: 5px; align-items: center"
+            class="v-card-content-txt-color"
+          >
             <v-date-input
               v-model="date1"
               label="Select a date"
@@ -94,10 +100,8 @@
               style="font-weight: bold; border-radius: 5px"
               @update:modelValue="dateInputChanged('From', date1)"
             ></v-date-input>
-            <div style="color:black;">
-              to
-            </div>
-            
+            <div style="color: black">to</div>
+
             <v-date-input
               v-model="date2"
               label="Select a date"
@@ -350,6 +354,7 @@
 <script>
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
+import CommonFunctions from "@/commons/CommonFunctions";
 
 export default {
   data() {
@@ -366,6 +371,7 @@ export default {
         { title: "Email", key: "email" },
         { title: "No Of Properties", key: "noOfProperties" },
         { title: "Status", key: "status" },
+        { title: "createdAt", key: "createdAtReadable" },
       ],
       currentPage: 1,
       totalCount: 0,
@@ -373,10 +379,8 @@ export default {
       date2: null,
       filteredStatus: null,
 
-
       searchStr: "",
       statuses: ["DRAFT", "RUNNING", "APPROVED"],
-
     };
   },
   computed: {
@@ -390,7 +394,7 @@ export default {
   },
   methods: {
     addNew() {
-      this.$router.push("/sellers/create");
+      this.$router.push("/sellers/modify/x");
     },
     openSeller(event, row) {
       event;
@@ -461,10 +465,10 @@ export default {
         },
         (error) => {
           EventBus.emit("showToast", {
-            type: 'error',
+            type: "error",
             message: error,
-            toastId: '00001',
-          })
+            toastId: "00001",
+          });
         }
       );
     },
@@ -495,13 +499,20 @@ export default {
               groupingOperator: "OR",
             },
           ],
-          orderFields: ["created_at desc"],
+          orderFields: ["createdAt desc"],
         },
       };
 
       Service.getSellersList(
         options,
         (response) => {
+          if (response.data.length > 0) {
+            response.data.forEach((element) => {
+              element.createdAtReadable = CommonFunctions.getReadableDateTime(
+                element.createdAt
+              );
+            });
+          }
           this.items = response.data;
           this.loading = false;
         },

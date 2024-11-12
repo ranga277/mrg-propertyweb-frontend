@@ -9,7 +9,10 @@
             align-items: center;
           "
         >
-          <div style="font-size: 30px; font-weight: bold;" class="main-txt-color-class">
+          <div
+            style="font-size: 30px; font-weight: bold"
+            class="main-txt-color-class"
+          >
             Agents
           </div>
           <!-- <div style="display: flex; gap: 20px">
@@ -65,7 +68,7 @@
           flex-direction: column;
           flex: 1 0 auto;
           width: 100%;
-          border-radius:10px;
+          border-radius: 10px;
         "
         class="main-v-card-border-color-class list-wrapper-background-color"
       >
@@ -73,10 +76,16 @@
           style="display: grid; grid-template-columns: 50% 50%"
           class="px-3 pt-4"
         >
-          <div style="font-size: 20px; font-weight: 600;" class="v-card-content-txt-color">
+          <div
+            style="font-size: 20px; font-weight: 600"
+            class="v-card-content-txt-color"
+          >
             Manage Agents
           </div>
-          <div style="display: flex; gap: 5px; align-items: center" class="v-card-content-txt-color">
+          <div
+            style="display: flex; gap: 5px; align-items: center"
+            class="v-card-content-txt-color"
+          >
             <v-date-input
               v-model="date1"
               label="Select a date"
@@ -322,7 +331,8 @@
 </template>
   
   <script>
-    import Service from '@/services/api.service';
+import Service from "@/services/api.service";
+import CommonFunctions from "@/commons/CommonFunctions";
 
 export default {
   data() {
@@ -339,6 +349,7 @@ export default {
         { title: "Email", key: "email" },
         { title: "No Of Properties", key: "noOfProperties" },
         { title: "Status", key: "status" },
+        { title: "createdAt", key: "createdAtReadable" },
       ],
       searchStr: "",
       currentPage: 1,
@@ -346,6 +357,7 @@ export default {
       date1: null,
       date2: null,
       filteredStatus: null,
+      statuses: ["DRAFT", "RUNNING", "APPROVED"],
     };
   },
   computed: {
@@ -397,17 +409,17 @@ export default {
       this.getAgentsList(this.currentPage, this.itemsPerPage);
     },
     goToAddNewAgentsPage() {
-      this.$router.push("/agents/create");
+      this.$router.push("/agents/modify/x");
     },
     getAgentsList(currentPage, itemsPerPage) {
       this.loading = true;
       const options = {
         data: {
-          page: currentPage,
+          skip: (currentPage - 1) * itemsPerPage,
           limit: itemsPerPage,
           descending: false,
           filterData: [
-          {
+            {
               property: "fullName",
               value: this.searchStr,
               operator: "CONTAINS",
@@ -419,14 +431,21 @@ export default {
               groupingOperator: "OR",
             },
           ],
-          orderFields: ["created_at desc"],
-        }
+          orderFields: ["createdAt desc"],
+        },
       };
 
       Service.getAgentsList(
         options,
         (response) => {
           console.log("response", response);
+          if (response.data.length > 0) {
+            response.data.forEach((element) => {
+              element.createdAtReadable = CommonFunctions.getReadableDateTime(
+                element.createdAt
+              );
+            });
+          }
           this.items = response.data;
           this.loading = false;
         },
@@ -435,13 +454,12 @@ export default {
           this.loading = false;
         }
       );
-
     },
     getAgentsCount() {
       const options = {
         data: {
           filterData: [
-          {
+            {
               property: "fullName",
               value: this.searchStr,
               operator: "CONTAINS",
@@ -452,9 +470,9 @@ export default {
               operator: "CONTAINS",
               groupingOperator: "OR",
             },
-          ]
-        }
-      }
+          ],
+        },
+      };
 
       Service.getAgentsCount(
         options,
@@ -465,9 +483,11 @@ export default {
         (error) => {
           console.log("error", error);
         }
-      )
-
-
+      );
+    },
+    filterStatusValueChanged() {
+      // this.getSellersCount();
+      // this.getSellersList(this.currentPage, this.itemsPerPage);
     },
   },
 };

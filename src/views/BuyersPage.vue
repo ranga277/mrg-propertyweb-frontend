@@ -341,6 +341,7 @@
 <script>
 import Service from "@/services/api.service";
 import PropertyList from "@/components/PropertyListDialog.vue";
+import CommonFunctions from "@/commons/CommonFunctions";
 export default {
   data() {
     return {
@@ -356,6 +357,7 @@ export default {
         { title: "Email", key: "email" },
         { title: "No Of Properties", key: "noOfProperties" },
         { title: "Status", key: "status" },
+        { title: "createdAt", key: "createdAtReadable" },
       ],
       searchStr: "",
       currentPage: 1,
@@ -364,6 +366,7 @@ export default {
       date1: null,
       date2: null,
       filteredStatus: null,
+      statuses: ["DRAFT", "RUNNING", "APPROVED"],
     };
   },
   computed: {
@@ -422,7 +425,7 @@ export default {
       this.getBuyersList(this.currentPage, this.itemsPerPage);
     },
     addNewBuyer() {
-      this.$router.push("/buyers/create");
+      this.$router.push("/buyers/modify/x");
     },
     getBuyersCount() {
       const options = {
@@ -446,6 +449,7 @@ export default {
       Service.getBuyersCount(
         options,
         (response) => {
+          this.totalCount = response.data.count;
           console.log("response", response);
         },
         (error) => {
@@ -475,7 +479,7 @@ export default {
               groupingOperator: "OR",
             },
           ],
-          orderFields: ["created_at desc"],
+          orderFields: ["createdAt desc"],
         },
       };
 
@@ -483,6 +487,13 @@ export default {
         options,
         (response) => {
           console.log("response", response);
+          if (response.data.length > 0) {
+            response.data.forEach((element) => {
+              element.createdAtReadable = CommonFunctions.getReadableDateTime(
+                element.createdAt
+              );
+            });
+          }
           this.items = response.data;
           this.loading = false;
         },
@@ -497,6 +508,10 @@ export default {
     },
     closePropertyList() {
       this.showPropertyList = false;
+    },
+    filterStatusValueChanged() {
+      // this.getSellersCount();
+      // this.getSellersList(this.currentPage, this.itemsPerPage);
     },
   },
 };

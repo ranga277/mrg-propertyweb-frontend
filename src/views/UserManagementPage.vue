@@ -1,7 +1,14 @@
 <template>
-    <h1>User Management Page</h1>
+    <PageNotFoundPage />
 </template>
 
 <script>
-
+import PageNotFoundPage from './PageNotFoundPage.vue';
+export default {
+  methods: {
+  },
+  components: {
+    PageNotFoundPage
+  }
+};
 </script>

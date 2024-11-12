@@ -28,7 +28,7 @@ class APIService {
     }
 
     getSeller(options, callback, errorCallback) {
-        options.url = `/sellers/${options.sellerId}`;
+        options.url = `/sellers/${options.id}`;
         options.method = Methods.GET;
         CALLERS.caller(options, callback, errorCallback);
     }
@@ -40,7 +40,7 @@ class APIService {
     }
 
     updateSeller(options, callback, errorCallback) {
-        options.url = `/sellers/${options.sellerId}`;
+        options.url = `/sellers/`;
         options.method = Methods.PUT;
         CALLERS.caller(options, callback, errorCallback);
     }
@@ -61,7 +61,7 @@ class APIService {
     }
 
     getBuyer(options, callback, errorCallback) {
-        options.url = `/buyers/${options.buyerId}`;
+        options.url = `/buyers/${options.id}`;
         options.method = Methods.GET;
         CALLERS.caller(options, callback, errorCallback);
     }
@@ -73,7 +73,7 @@ class APIService {
     }
 
     updateBuyer(options, callback, errorCallback) {
-        options.url = `/buyers/${options.buyerId}`;
+        options.url = `/buyers/`;
         options.method = Methods.PUT;
         CALLERS.caller(options, callback, errorCallback);
     }
@@ -93,8 +93,8 @@ class APIService {
     }
 
     getAgent(options, callback, errorCallback) {
-        options.url = `/agents/${options.agentId}`;
-        options.method = Methods.POST;
+        options.url = `/agents/${options.id}`;
+        options.method = Methods.GET;
         CALLERS.caller(options, callback, errorCallback);
     }
 
@@ -105,8 +105,60 @@ class APIService {
     }
 
     updateAgent(options, callback, errorCallback) {
-        options.url = `/agents/${options.agentId}`;
+        options.url = `/agents/`;
         options.method = Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    // Staff
+
+    getStaffCount(options, callback, errorCallback) {
+        options.url = `/staffs/count`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getStaffList(options, callback, errorCallback) {
+        options.url = `/staffs/list`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getStaff(options, callback, errorCallback) {
+        options.url = `/staffs/${options.id}`;
+        options.method = Methods.GET;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    createStaff(options, callback, errorCallback) {
+        options.url = `/staffs/`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    updateStaff(options, callback, errorCallback) {
+        options.url = `/staffs/`;
+        options.method = Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    //Apartment Projects
+
+    getApartmentProjectCount(options, callback, errorCallback) {
+        options.url = `/apartment_projects/count`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getApartmentProjectList(options, callback, errorCallback) {
+        options.url = `/apartment_projects/list`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getApartmentProject(options, callback, errorCallback) {
+        options.url = `/apartment_projects/${options.id}`;
+        options.method = Methods.GET;
         CALLERS.caller(options, callback, errorCallback);
     }
 
@@ -116,21 +168,29 @@ class APIService {
         CALLERS.caller(options, callback, errorCallback);
     }
 
-    createApartment(options, callback, errorCallback) {
-        options.url = `/apartment_units/`;
-        options.method = Methods.POST;
-        CALLERS.caller(options, callback, errorCallback);
-    }
-    
-    getApartmentProject(options, callback, errorCallback) {
-        options.url = `/apartment_projects/${options.projectId}`;
-        options.method = Methods.GET;
-        CALLERS.caller(options, callback, errorCallback);
-    }
-
     updateApartmentProject(options, callback, errorCallback) {
         options.url = `/apartment_projects/`;
         options.method = Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    //Apartment units
+
+    getApartmentsCount(options, callback, errorCallback) {
+        options.url = `/apartment_units/count`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getApartmentsList(options, callback, errorCallback) {
+        options.url = `/apartment_units/list`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    createApartment(options, callback, errorCallback) {
+        options.url = `/apartment_units/`;
+        options.method = Methods.POST;
         CALLERS.caller(options, callback, errorCallback);
     }
 

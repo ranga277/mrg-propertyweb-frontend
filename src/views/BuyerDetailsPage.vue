@@ -593,11 +593,11 @@ export default {
   components: {},
 
   created() {
-    let sellerId = this.$route.params.id;
+    let buyerId = this.$route.params.id;
 
-    if (sellerId && sellerId !== "x") {
-      this.sellerId = sellerId;
-      this.getSeller();
+    if (buyerId && buyerId !== "x") {
+      this.buyerId = buyerId;
+      this.getBuyer();
     } else {
       EventBus.emit("showToast", {
         type: "error",
@@ -626,18 +626,18 @@ export default {
     goToBuyersPage() {
       this.$router.push("/buyers");
     },
-    getSeller() {
+    getBuyer() {
       this.loadingData = true;
       const options = {
-        sellerId: this.sellerId,
+        id: this.buyerId,
         data: {},
       };
 
-      Service.getSeller(
+      Service.getBuyer(
         options,
         (response) => {
           this.loadingData = false;
-          this.sellerObj = response.data;
+          this.buyerObj = response.data;
         },
         (error) => {
           this.loadingData = false;

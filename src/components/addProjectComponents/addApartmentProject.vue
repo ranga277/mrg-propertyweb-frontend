@@ -976,7 +976,7 @@ export default {
     getProjectDetails(id) {
       // this.setProcessing(true);
       const options = {
-        projectId: id,
+        id: id,
         data: {},
       };
       Service.getApartmentProject(

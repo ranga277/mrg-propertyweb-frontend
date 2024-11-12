@@ -9,13 +9,15 @@ import PropertiesPage from "../views/PropertiesPage.vue";
 import AgentsPage from "../views/AgentsPage.vue";
 import StaffPage from "../views/StaffPage.vue";
 import UserManagementPage from "../views/UserManagementPage.vue";
-import CreateNewSellerPage from "../views/CreateNewSellersPage.vue"
+import ModifySellersPage from "../components/sellers/ModifySellersPage.vue"
 import SellerDetailsPage from '@/views/SellerDetailsPage.vue';
-import AddNewAgentPage from '@/views/AddNewAgentPage.vue';
-import AddNewBuyerPage from '@/views/AddNewBuyerPage.vue';
+import ModifyAgentPage from '@/components/agents/ModifyAgentPage.vue';
+import ModifyBuyerPage from '@/components/buyers/ModifyBuyerPage.vue';
 import BuyersDetailsPage from '@/views/BuyerDetailsPage.vue'
 import AddProjectPage from '../views/AddProjectPage.vue'
 import AddNewPropertyPage from '@/views/AddNewPropertyPage.vue';
+import ProjectsPage from "../views/ProjectsPage.vue";
+import ModifyStaffPage from '@/components/staff/ModifyStaffPage.vue'; 
 
 const routes = [
   {
@@ -34,9 +36,9 @@ const routes = [
     component: SellersPage
   },
   {
-    path: "/sellers/create",
-    name: "CreateSellers",
-    component: CreateNewSellerPage
+    path: "/sellers/modify/:id",
+    name: "ModifySellersPage",
+    component: ModifySellersPage
   },
   {
     path: "/sellers/:id",
@@ -49,9 +51,9 @@ const routes = [
     component: BuyersPage
   },
   {
-    path: "/buyers/create",
+    path: "/buyers/modify/:id",
     name: "AddNewBuyer",
-    component: AddNewBuyerPage
+    component: ModifyBuyerPage
   },
   {
     path: "/buyers/:id",
@@ -69,14 +71,9 @@ const routes = [
     component: AgentsPage
   },
   {
-    path: "/agents/create",
-    name: "AddNewAgent",
-    component: AddNewAgentPage
-  },
-  {
-    path: "/staff",
-    name: "Staff",
-    component: StaffPage
+    path: "/agents/modify/:id",
+    name: "ModifyAgentPage",
+    component: ModifyAgentPage
   },
   {
     path: "/user_management",
@@ -98,7 +95,21 @@ const routes = [
     name: "CreateProperty",
     component: AddNewPropertyPage
   },
-
+  {
+    path: "/properties/projects",
+    name: "ProjectsPage",
+    component: ProjectsPage
+  },
+  {
+    path: "/staff",
+    name: "StaffPage",
+    component: StaffPage
+  },
+  {
+    path: "/staff/modify/:id",
+    name: "ModifyStaffPage",
+    component: ModifyStaffPage
+  },
 ];
 
 const router = createRouter({

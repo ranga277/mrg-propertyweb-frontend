@@ -42,7 +42,10 @@
               </div> -->
         </div>
 
-        <div class="pt-2" style="display: flex; justify-content: flex-start; gap: 3%;">
+        <div
+          class="pt-2"
+          style="display: flex; justify-content: flex-start; gap: 3%"
+        >
           <div
             style="
               display: grid;
@@ -114,7 +117,7 @@
                 background-color: white;
               "
               hide-details
-              @click="goToAddNewAgentsPage"
+              @click="goToProjectsPage"
             >
               <v-icon class="mr-3">mdi-eye</v-icon>
               Projects
@@ -254,7 +257,7 @@
         class="main-v-card-border-color-class list-wrapper-background-color"
       >
         <div
-          style="display: grid; grid-template-columns: 50% 50%;"
+          style="display: grid; grid-template-columns: 50% 50%"
           class="px-3 pt-4"
         >
           <div
@@ -521,13 +524,27 @@ export default {
       loading: false,
       itemsPerPage: 10,
       headers: [
-        { title: "Name", key: "fullName" },
-        { title: "WhatsApp", key: "whatsAppNumber" },
-        { title: "Mobile", key: "mobileNumber" },
-        { title: "City", key: "city" },
-        { title: "Address", key: "address" },
-        { title: "Email", key: "email" },
-        { title: "No Of Properties", key: "noOfProperties" },
+        { title: "Seller Name", key: "sellerName", minWidth: "200px" },
+        { title: "Project Name", key: "projectName",  minWidth: "200px" },
+        { title: "Ownership", key: "ownership",  minWidth: "200px" },
+        { title: "Owners", key: "owners" },
+        { title: "Note", key: "note" },
+        { title: "Unit No", key: "unitNo", minWidth: "200px" },
+        { title: "No of Units on Floor", key: "noOfUnitsOnFloor",  minWidth: "300px" },
+        { title: "Tower No / Name", key: "towerNoOrName",  minWidth: "200px" },
+        { title: "Floor No", key: "floorNo",  minWidth: "200px" },
+        { title: "No of Rooms", key: "noOfRooms", minWidth: "200px" },
+        { title: "No of ACs", key: "noOfACs",  minWidth: "200px" },
+        { title: "No of Attached Bathrooms", key: "noOfAttachedBathrooms", minWidth: "300px" },
+        { title: "No of Common Bathrooms", key: "noOfCommonBathrooms",  minWidth: "300px" },
+        { title: "Unit Area Sqft", key: "unitAreaSqft",  minWidth: "200px" },
+        { title: "No of Balconies", key: "noOfBalconies",  minWidth: "200px" },
+        { title: "Furniture", key: "furniture" },
+        { title: "No of Parkings", key: "noOfParkings",  minWidth: "200px" },
+        { title: "Inspection Person Name", key: "inspectionPersonName",  minWidth: "300px" },
+        { title: "Inspection Person Contact", key: "inspectionPersonContact",  minWidth: "300px" },
+        { title: "Management Fee", key: "managementFee", minWidth: "200px" },
+        { title: "Rent / Sell", key: "rentOrSell",  minWidth: "200px" },
         { title: "Status", key: "status" },
       ],
       searchStr: "",
@@ -536,7 +553,7 @@ export default {
       date1: null,
       date2: null,
       filteredStatus: null,
-      tabValue: "Lands",
+      tabValue: "Apartments",
       tabs: [
         { name: "Lands", value: "Lands" },
         { name: "Commercial Properties", value: "Commercial Properties" },
@@ -551,8 +568,8 @@ export default {
     },
   },
   created() {
-    this.getAgentsList();
-    this.getAgentsCount(this.currentPage, this.itemsPerPage);
+    this.getApartmentsList();
+    this.getApartmentsCount(this.currentPage, this.itemsPerPage);
   },
   methods: {
     tabValueChanged(value) {
@@ -562,50 +579,50 @@ export default {
     },
     openSelectedRowDialog() {},
     searchEnterClicked() {
-      this.getAgentsCount();
-      this.getAgentsList(this.currentPage, this.itemsPerPage);
+      this.getApartmentsCount();
+      this.getApartmentsList(this.currentPage, this.itemsPerPage);
     },
     resetFilter() {
       this.searchStr = "";
-      this.getAgentsCount();
-      this.getAgentsList(this.currentPage, this.itemsPerPage);
+      this.getApartmentsCount();
+      this.getApartmentsList(this.currentPage, this.itemsPerPage);
     },
     reloadList() {
-      this.getAgentsCount();
-      this.getAgentsList(this.currentPage, this.itemsPerPage);
+      this.getApartmentsCount();
+      this.getApartmentsList(this.currentPage, this.itemsPerPage);
     },
     firstPage() {
       this.currentPage = 1;
-      this.getAgentsCount();
-      this.getAgentsList(this.currentPage, this.itemsPerPage);
+      this.getApartmentsCount();
+      this.getApartmentsList(this.currentPage, this.itemsPerPage);
     },
     prevPage() {
       if (this.currentPage > 1) {
         this.currentPage--;
-        this.getAgentsCount();
-        this.getAgentsList(this.currentPage, this.itemsPerPage);
+        this.getApartmentsCount();
+        this.getApartmentsList(this.currentPage, this.itemsPerPage);
       }
     },
     nextPage() {
       if (this.currentPage < this.totalPages) {
         this.currentPage++;
-        this.getAgentsCount();
-        this.getAgentsList(this.currentPage, this.itemsPerPage);
+        this.getApartmentsCount();
+        this.getApartmentsList(this.currentPage, this.itemsPerPage);
       }
     },
     lastPage() {
       this.currentPage = this.totalPages;
-      this.getAgentsCount();
-      this.getAgentsList(this.currentPage, this.itemsPerPage);
+      this.getApartmentsCount();
+      this.getApartmentsList(this.currentPage, this.itemsPerPage);
     },
     goToAddNewAgentsPage() {
       this.$router.push("/agents/create");
     },
-    getAgentsList(currentPage, itemsPerPage) {
+    getApartmentsList(currentPage, itemsPerPage) {
       this.loading = true;
       const options = {
         data: {
-          page: currentPage,
+          skip: (currentPage - 1) * itemsPerPage, // 1-> 0-10 , 2-> 10-20
           limit: itemsPerPage,
           descending: false,
           filterData: [
@@ -625,7 +642,7 @@ export default {
         },
       };
 
-      Service.getAgentsList(
+      Service.getApartmentsList(
         options,
         (response) => {
           console.log("response", response);
@@ -638,7 +655,7 @@ export default {
         }
       );
     },
-    getAgentsCount() {
+    getApartmentsCount() {
       const options = {
         data: {
           filterData: [
@@ -657,7 +674,7 @@ export default {
         },
       };
 
-      Service.getAgentsCount(
+      Service.getApartmentsCount(
         options,
         (response) => {
           console.log("response", response);
@@ -671,13 +688,16 @@ export default {
     editUser(click, val) {
       click;
       console.log(val.item.id);
-    //   this.$router.push("/property_details/" + val.item.id);
+      //   this.$router.push("/property_details/" + val.item.id);
     },
     goToAddNewProjectPage() {
       this.$router.push("/properties/add_project/x");
     },
     goToAddPropertyPage() {
       this.$router.push("/properties/create_property/x");
+    },
+    goToProjectsPage() {
+      this.$router.push("/properties/projects");
     },
   },
 };

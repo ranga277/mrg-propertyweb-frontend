@@ -1169,6 +1169,7 @@ export default {
       UncoveredStatus: "Covered",
       image:
         "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-1.webp",
+        apartmentList: ["A", "B"],
     };
   },
 

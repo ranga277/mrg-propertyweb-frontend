@@ -986,7 +986,7 @@
 
 <script>
 import Service from "@/services/api.service";
-import EventBus from "../commons/EventBus";
+import EventBus from "../../commons/EventBus";
 
 export default {
   data() {
@@ -1059,7 +1059,7 @@ export default {
         options,
         (response) => {
           console.log(response);
-          this.$router.back();
+          this.$router.push("/buyers");
         },
         (error) => {
           console.log(error);

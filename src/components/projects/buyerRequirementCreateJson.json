@@ -1,0 +1,27 @@
+{
+  "name": "Property RQ 1",
+  "type": "Apartment",
+  "requirement": "Buy",
+  "acceptableLocations": [
+    {
+      "latitude": 7.86483648368436483,
+      "longitude": 7.86483648368436488,
+      "radius": 4.53535
+    },
+    {
+      "latitude": 7.86483648368436483,
+      "longitude": 7.86483648368436488,
+      "radius": 4.53535
+    } 
+  ],
+  "preferedProjectId": "dsds",
+  "lookForOther": false,
+  "noOfRooms": 1,
+  "rentOrBuyingCostMin": 10000.40,
+  "rentOrBuyingCostMax": 40000.55,
+  "noOfAttachedBathrooms": 2,
+  "furnishing": ["Furnished", "Semi Furnished", "Unfurnished"] ,
+  "sqftAreaMin": 20.3,
+  "sqftAreaMax": 40.3,
+  "noOfParkings": 3
+}

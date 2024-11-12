@@ -33,7 +33,7 @@
             </div>
           </div>
           <div>
-            <v-btn>
+            <v-btn @click="editSeller">
               <div style="color: #008B8B; font-weight: bold">Edit Seller</div>
             </v-btn>
           </div>
@@ -345,6 +345,9 @@ export default {
   },
 
   methods: {
+    editSeller(){
+      this.$router.push("/sellers/modify/" + this.$route.params.id);
+    },
     openSelectedRowDialog(item) {
       console.log(item);
     },
@@ -366,8 +369,8 @@ export default {
     getSeller() {
       this.loadingData = true;
       const options = {
-        sellerId: this.sellerId,
-        data: {},
+        id: this.sellerId,
+        data: {}
       };
 
       Service.getSeller(

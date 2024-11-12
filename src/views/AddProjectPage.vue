@@ -11,7 +11,18 @@
             align-items: center;
           "
         >
-          <div class="Header main-txt-color-class">{{
+          <div class="Header main-txt-color-class">
+            <v-btn
+              class="mr-2 main-border-color-class"
+              icon
+              style="border-radius: 15px; background-color: transparent"
+              @click="goToProjectsPage"
+            >
+              <v-icon style="color: #001d5a; font-weight: bold">
+                mdi-chevron-left
+              </v-icon>
+            </v-btn>
+          {{
                 $route.params.id != "x" ? "Update Project" : "Add New Project"
               }}</div>
         </v-row>
@@ -70,6 +81,9 @@ export default {
     addApartmentProject,
   },
   methods: {
+    goToProjectsPage() {
+      this.$router.push("/properties/projects");
+    },
     tabValueChanged(value) {
       this.tabValue = value;
     },

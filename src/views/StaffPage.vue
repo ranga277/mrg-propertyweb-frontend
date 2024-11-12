@@ -1,7 +1,496 @@
 <template>
-    <h1>Staff Page</h1>
+  <div class="content-wrap">
+    <v-row class="rowContainerWrapper" style="flex: 0">
+      <v-col cols="12" class="colContainerWrapper px-3 pb-0">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <div
+            style="font-size: 30px; font-weight: bold"
+            class="main-txt-color-class"
+          >
+            Staff
+          </div>
+          <!-- <div style="display: flex; gap: 20px">
+                <div
+                  style="
+                    background-color: rgba(228, 238, 255, 1);
+                    border-radius: 8px;
+                    display: flex;
+                    gap: 20px;
+                    align-items: center;
+                  "
+                  class="px-4 py-2"
+                >
+                  <v-img
+                    style="background-color: white; border-radius: 50px"
+                    src="@/assets/img/lightModeIcon.svg"
+                    width="30px"
+                    height="30px"
+                  ></v-img>
+                  <v-img
+                    style="background-color: white; border-radius: 50px"
+                    src="@/assets/img/darkModeIcon.svg"
+                    width="30px"
+                    height="30px"
+                  ></v-img>
+                </div>
+              </div> -->
+        </div>
+
+        <div class="pt-2" style="display: flex; justify-content: flex-start">
+          <v-btn
+            class="pa-3 main-txt-color-class"
+            variant="outlined"
+            style="
+              font-weight: 600;
+              font-size: 20px;
+              display: flex;
+              background-color: white;
+            "
+            hide-details
+            @click="goToAddNewStaffsPage"
+          >
+            <v-icon class="mr-3">mdi-plus-box</v-icon>
+            Add New Member
+          </v-btn>
+        </div>
+      </v-col>
+    </v-row>
+    <v-row class="rowContainerWrapper pb-3 px-3 mt-4">
+      <div
+        style="
+          display: flex;
+          flex-direction: column;
+          flex: 1 0 auto;
+          width: 100%;
+          border-radius: 10px;
+        "
+        class="main-v-card-border-color-class list-wrapper-background-color"
+      >
+        <div
+          style="display: grid; grid-template-columns: 50% 50%"
+          class="px-3 pt-4"
+        >
+          <div
+            style="font-size: 20px; font-weight: 600"
+            class="v-card-content-txt-color"
+          >
+            Manage Staff
+          </div>
+          <div
+            style="display: flex; gap: 5px; align-items: center"
+            class="v-card-content-txt-color"
+          >
+            <v-date-input
+              v-model="date1"
+              label="Select a date"
+              prepend-icon=""
+              variant="solo"
+              density="compact"
+              append-inner-icon="$calendar"
+              hide-details
+              :hide-actions="true"
+              class="v-card-calendar-border"
+              style="font-weight: bold; border-radius: 5px"
+              @update:modelValue="dateInputChanged('From', date1)"
+            ></v-date-input>
+            to
+            <v-date-input
+              v-model="date2"
+              label="Select a date"
+              prepend-icon=""
+              append-inner-icon="$calendar"
+              variant="solo"
+              density="compact"
+              hide-details
+              :hide-actions="true"
+              class="v-card-calendar-border"
+              style="font-weight: bold; border-radius: 5px"
+              @update:modelValue="dateInputChanged('To', date2)"
+            ></v-date-input>
+          </div>
+        </div>
+        <div
+          class="pb-4 px-3 pt-2"
+          style="display: flex; justify-content: center"
+        >
+          <div
+            class="mt-2"
+            style="border: 2px solid #cbcbcb; border-radius: 10px; width: 60%"
+          >
+            <div
+              style="
+                display: flex;
+                flex-direction: row;
+                border-radius: 5px;
+                background-color: white;
+                width: 100%;
+                border-radius: 10px;
+              "
+              class="pa-2 v-card-content-txt-color"
+            >
+              <div
+                class="pr-2"
+                style="
+                  border-right: 1px solid #cbcbcb;
+                  display: flex;
+                  align-items: center;
+                "
+              >
+                <div
+                  style="display: flex; align-items: center; font-weight: 700"
+                  variant="text"
+                >
+                  <v-icon style="color: #0b2f74" class="pr-2"
+                    >mdi-filter-outline</v-icon
+                  >Filter by
+                </div>
+              </div>
+              <div class="px-2" style="border-right: 1px solid #cbcbcb">
+                <v-select
+                  :items="statuses"
+                  min-width="130"
+                  variant="plain"
+                  density="compact"
+                  hide-details
+                  label="State"
+                  v-model="filteredStatus"
+                  @update:modelValue="filterStatusValueChanged"
+                ></v-select>
+              </div>
+
+              <div
+                class="px-2"
+                style="border-right: 1px solid #cbcbcb; flex: 1 0 auto"
+              >
+                <v-text-field
+                  variant="plain"
+                  density="compact"
+                  hide-details
+                  v-model="searchStr"
+                  @keydown.enter="searchEnterClicked"
+                  @click:append-inner="searchEnterClicked"
+                  placeholder="Name | Whatsapp Number | Mobile Number | Email"
+                  append-inner-icon="mdi-magnify"
+                >
+                </v-text-field>
+              </div>
+              <!-- <div class="px-2" style="border-right: 1px solid #cbcbcb">
+                                <v-select min-width="130" variant="plain" density="compact" hide-details
+                                    label="Type"></v-select>
+                            </div> -->
+              <div class="pl-2" style="display: flex; align-items: center">
+                <v-btn
+                  style="color: #ea0234; font-weight: 700"
+                  variant="text"
+                  @click="resetFilter"
+                  ><v-icon style="color: #ea0234" class="pr-2"
+                    >mdi-replay</v-icon
+                  >Reset Filter</v-btn
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- <div> -->
+
+        <!-- </div> -->
+        <!-- <v-row class="rowContainerWrapper pr-4 pb-4"> -->
+        <v-card
+          variant="outlined"
+          color="#cbcbcb"
+          style="
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            flex: 1 0 auto;
+          "
+          rounded="lg"
+          class="mx-3"
+        >
+          <div
+            style="display: flex; flex-direction: column; flex: 1 0 auto"
+            class="main-txt-color-class"
+          >
+            <v-data-table
+              style="flex: 1 0 auto; height: 200px; overflow-y: auto"
+              :headers="headers"
+              :loading="loading"
+              :items="items"
+              :fixed-header="true"
+              :items-per-page="itemsPerPage"
+              @click:row="openSelectedRow"
+              class="elevation-1 custom-table"
+              hide-default-footer
+            >
+            </v-data-table>
+
+            <!-- <v-row> -->
+          </div>
+        </v-card>
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+          class="main-txt-color-class"
+        >
+          <div>
+            <v-btn
+              density="compact"
+              style="min-width: 0; padding: 0; margin: 5px"
+            >
+              <v-icon style="min-width: 0; padding: 0">mdi-tune</v-icon>
+            </v-btn>
+
+            <v-btn
+              density="compact"
+              style="min-width: 0; padding: 0; margin: 5px"
+              @click="reloadList"
+            >
+              <v-icon style="min-width: 0; padding: 0">mdi-refresh</v-icon>
+            </v-btn>
+          </div>
+
+          <div>
+            <div class="pagination">
+              <v-btn
+                variant="text"
+                @click="firstPage"
+                :disabled="currentPage === 1"
+              >
+                <v-icon>mdi-page-first</v-icon>
+              </v-btn>
+              <v-btn
+                variant="text"
+                @click="prevPage"
+                :disabled="currentPage === 1"
+              >
+                <v-icon>mdi-chevron-left</v-icon>
+              </v-btn>
+              <span> {{ currentPage }} of {{ totalPages }}</span>
+              <v-btn
+                variant="text"
+                @click="nextPage"
+                :disabled="currentPage === totalPages"
+              >
+                <v-icon>mdi-chevron-right</v-icon>
+              </v-btn>
+              <v-btn
+                variant="text"
+                @click="lastPage"
+                :disabled="currentPage === totalPages"
+              >
+                <v-icon>mdi-page-last</v-icon>
+              </v-btn>
+            </div>
+          </div>
+        </div>
+      </div>
+    </v-row>
+
+    <!-- <v-row class="rowContainerWrapper px-3 mb-3" style="flex: 0">
+      <div>
+        Special Note:
+        <ol class="px-5">
+          <li>Only CEO and managers can see the ALL Agents list</li>
+          <li>
+            Agents can see ONLY the Agents ASSIGNED TO THEM by the
+            company/Agents who are introduced to the company by the agent
+            (primary agents)
+          </li>
+          <li>
+            Even for the staff members cant just view the Agent details if they
+            don’t have the access to it.
+          </li>
+          <li>
+            Access to the all Agent list is very crucial and handled only by the
+            CEO/management.
+          </li>
+          <li>
+            Adding Agents and making them active is possible to the authorised
+            staff members and all agents.
+          </li>
+          <li>
+            Still CEO is notified when a Agent’s state is changed to ‘active’.
+          </li>
+          <li>
+            When at least one of the Agent’s properties is moved to the state of
+            “sale in progress” then, Agent’s state will become ‘ACTIVE Agent'.
+          </li>
+        </ol>
+      </div>
+    </v-row> -->
+  </div>
 </template>
+  
+  <script>
+import Service from "@/services/api.service";
+import CommonFunctions from "../commons/CommonFunctions";
 
-<script>
+export default {
+  data() {
+    return {
+      items: [],
+      loading: false,
+      itemsPerPage: 10,
+      headers: [
+        { title: "Name", key: "fullName" },
+        { title: "WhatsApp", key: "whatsAppNumber" },
+        { title: "Mobile", key: "mobileNumber" },
+        { title: "Address", key: "address" },
+        { title: "Email", key: "email" },
+        { title: "Status", key: "status" },
+        { title: "createdAt", key: "createdAtReadable" },
+      ],
+      searchStr: "",
+      currentPage: 1,
+      totalCount: 0,
+      date1: null,
+      date2: null,
+      filteredStatus: null,
+      statuses: ["DRAFT", "RUNNING", "APPROVED"],
+    };
+  },
+  computed: {
+    totalPages() {
+      return Math.ceil(this.totalCount / this.itemsPerPage);
+    },
+  },
+  created() {
+    this.getStaffList();
+    this.getStaffCount(this.currentPage, this.itemsPerPage);
+  },
+  methods: {
+    openSelectedRow(event, row) {
+      event;
+      this.$router.push("/staff/modify/" + row.item.id);
+    },
+    searchEnterClicked() {
+      this.getStaffCount();
+      this.getStaffList(this.currentPage, this.itemsPerPage);
+    },
+    resetFilter() {
+      this.searchStr = "";
+      this.getStaffCount();
+      this.getStaffList(this.currentPage, this.itemsPerPage);
+    },
+    reloadList() {
+      this.getStaffCount();
+      this.getStaffList(this.currentPage, this.itemsPerPage);
+    },
+    firstPage() {
+      this.currentPage = 1;
+      this.getStaffCount();
+      this.getStaffList(this.currentPage, this.itemsPerPage);
+    },
+    prevPage() {
+      if (this.currentPage > 1) {
+        this.currentPage--;
+        this.getStaffCount();
+        this.getStaffList(this.currentPage, this.itemsPerPage);
+      }
+    },
+    nextPage() {
+      if (this.currentPage < this.totalPages) {
+        this.currentPage++;
+        this.getStaffCount();
+        this.getStaffList(this.currentPage, this.itemsPerPage);
+      }
+    },
+    lastPage() {
+      this.currentPage = this.totalPages;
+      this.getStaffCount();
+      this.getStaffList(this.currentPage, this.itemsPerPage);
+    },
+    goToAddNewStaffsPage() {
+      this.$router.push("/staff/modify/x");
+    },
+    getStaffList(currentPage, itemsPerPage) {
+      this.loading = true;
+      const options = {
+        data: {
+          skip: (currentPage - 1) * itemsPerPage,
+          limit: itemsPerPage,
+          descending: false,
+          filterData: [
+            {
+              property: "fullName",
+              value: this.searchStr,
+              operator: "CONTAINS",
+            },
+            {
+              property: "mobileNumber",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+            },
+          ],
+          orderFields: ["createdAt desc"],
+        },
+      };
 
+      Service.getStaffList(
+        options,
+        (response) => {
+          console.log("response", response);
+          if (response.data.length > 0) {
+            response.data.forEach((element) => {
+              element.createdAtReadable = CommonFunctions.getReadableDateTime(
+                element.createdAt
+              );
+            });
+          }
+
+          this.items = response.data;
+          this.loading = false;
+        },
+        (error) => {
+          console.log("error", error);
+          this.loading = false;
+        }
+      );
+    },
+    getStaffCount() {
+      const options = {
+        data: {
+          filterData: [
+            {
+              property: "fullName",
+              value: this.searchStr,
+              operator: "CONTAINS",
+            },
+            {
+              property: "mobileNumber",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+            },
+          ],
+        },
+      };
+
+      Service.getStaffCount(
+        options,
+        (response) => {
+          console.log("response", response);
+          this.totalCount = response.data.count;
+        },
+        (error) => {
+          console.log("error", error);
+        }
+      );
+    },
+    filterStatusValueChanged() {
+      // this.getSellersCount();
+      // this.getSellersList(this.currentPage, this.itemsPerPage);
+    },
+  },
+};
 </script>
