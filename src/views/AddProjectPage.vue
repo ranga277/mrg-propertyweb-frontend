@@ -11,7 +11,9 @@
             align-items: center;
           "
         >
-          <div class="Header main-txt-color-class">Add New Project</div>
+          <div class="Header main-txt-color-class">{{
+                $route.params.id != "x" ? "Update Project" : "Add New Project"
+              }}</div>
         </v-row>
         <v-row class="rowContainerWrapper mb-5" style="flex: 0">
           <v-spacer></v-spacer>
@@ -44,7 +46,7 @@
           </v-tabs>
           <v-spacer></v-spacer>
         </v-row>
-        <addApartmentProject v-if="tabValue == 'Apartment'" :type="tabValue"/>
+        <addApartmentProject v-if="tabValue == 'Apartment'" :type="tabValue" :id="$route.params.id" />
       </v-col>
     </v-row>
   </div>
@@ -55,7 +57,7 @@ import addApartmentProject from '@/components/addProjectComponents/addApartmentP
 export default {
   data() {
     return {
-      tabValue: "Land",
+      tabValue: "Apartment",
       tabs: [
         { name: "Land", value: "Land" },
         { name: "Commercial Property", value: "CommercialProperty" },

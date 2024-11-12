@@ -116,6 +116,36 @@ class APIService {
         CALLERS.caller(options, callback, errorCallback);
     }
 
+    createApartment(options, callback, errorCallback) {
+        options.url = `/apartment_units/`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+    
+    getApartmentProject(options, callback, errorCallback) {
+        options.url = `/apartment_projects/${options.projectId}`;
+        options.method = Methods.GET;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    updateApartmentProject(options, callback, errorCallback) {
+        options.url = `/apartment_projects/`;
+        options.method = Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getApartment(options, callback, errorCallback) {
+        options.url = `/apartment_units/${options.apartmentId}`;
+        options.method = Methods.GET;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    updateApartment(options, callback, errorCallback) {
+        options.url = `/apartment_units/`;
+        options.method = Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
     
 }
 

@@ -807,7 +807,7 @@
           <v-spacer></v-spacer>
           <v-btn
             class="main-txt-color-class font-weight-bold pl-8 pr-8 ma-2"
-            @click="save"
+            @click="actionButtonClicked"
             >Save</v-btn
           >
           <v-spacer></v-spacer>
@@ -859,10 +859,14 @@ export default {
   },
   props: {
     type: String,
+    id: String,
   },
   created() {
     this.setNoOfTowers();
     this.setType();
+    if (this.id != "x") {
+      this.getProjectDetails(this.id);
+    }
   },
   watch: {
     type: function () {
@@ -948,6 +952,7 @@ export default {
     setType() {
       this.requestObj.type = this.type;
     },
+    
     save() {
       //   this.setProcessing(true);
       const options = {
@@ -967,6 +972,53 @@ export default {
           //   this.setProcessing(false);
         }
       );
+    },
+    getProjectDetails(id) {
+      // this.setProcessing(true);
+      const options = {
+        projectId: id,
+        data: {},
+      };
+      Service.getApartmentProject(
+        options,
+        (res) => {
+          console.log(res.data);
+          this.requestObj = res.data;
+          this.setNoOfTowers();
+          // this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          // this.setProcessing(false);
+        }
+      );
+    },
+    update() {
+      //   this.setProcessing(true);
+      const options = {
+        data: this.requestObj,
+      };
+
+      Service.updateApartmentProject(
+        options,
+        (res) => {
+          console.log(res.data);
+          this.Alert.success("Apartment project updated!", true);
+          this.$router.back();
+          //   this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          //   this.setProcessing(false);
+        }
+      );
+    },
+    actionButtonClicked() {
+      if (this.id != "x") {
+        this.update();
+      } else {
+        this.save();
+      }
     },
   },
 };

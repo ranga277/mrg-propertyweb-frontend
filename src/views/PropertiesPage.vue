@@ -674,10 +674,10 @@ export default {
     //   this.$router.push("/property_details/" + val.item.id);
     },
     goToAddNewProjectPage() {
-      this.$router.push("/properties/add_project");
+      this.$router.push("/properties/add_project/x");
     },
     goToAddPropertyPage() {
-      this.$router.push("/properties/create_property");
+      this.$router.push("/properties/create_property/x");
     },
   },
 };

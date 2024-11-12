@@ -89,12 +89,12 @@ const routes = [
     component: PageNotFoundPage
   },
   {
-    path: "/properties/add_project",
+    path: "/properties/add_project/:id",
     name: "AddNewProject",
     component: AddProjectPage
   },
   {
-    path: "/properties/create_property",
+    path: "/properties/create_property/:id",
     name: "CreateProperty",
     component: AddNewPropertyPage
   },
