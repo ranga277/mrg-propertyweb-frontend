@@ -577,7 +577,10 @@ export default {
       this.searchStr = "";
       this.currentPage = 1;
     },
-    openSelectedRowDialog() {},
+    openSelectedRowDialog(event, row) {
+      event;
+      this.$router.push("/properties/create_property/"+row.item.pid);
+    },
     searchEnterClicked() {
       this.getApartmentsCount();
       this.getApartmentsList(this.currentPage, this.itemsPerPage);

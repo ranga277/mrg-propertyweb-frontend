@@ -32,14 +32,8 @@
         </template>
       </v-tabs>
     </div>
-    <v-row class="rowContainerWrapper d-flex align-center px-2" style="flex: 0;width: 50%;">
-        <div class="mr-2">
-          Seller Name:
-        </div>
-        <v-text-field hide-details density="compact" variant="outlined" v-model="sellerName">
-        </v-text-field>
-    </v-row>
-    <AddNewAppartment v-if="activeTab == 'Apartment'" :type="activeTab" :sellerName="sellerName" />
+    
+    <AddNewAppartment v-if="activeTab == 'SELL_APARTMENT'" :type="activeTab" :id="$route.params.id" />
     <AddNewCommercialProperty v-if="activeTab == 'Commercial Property'" :type="activeTab" />
     <AddNewHouse v-if="activeTab == 'House'" :type="activeTab" />
     <AddNewLand v-if="activeTab == 'Land'" :type="activeTab" />
@@ -54,7 +48,7 @@ import AddNewLand from '@/components/addPropertyComponents/AddNewLand.vue';
 export default {
   data() {
     return {
-      activeTab: "Apartment",
+      activeTab: "SELL_APARTMENT",
       sellerName: "",
       tabs: [
         {
@@ -71,7 +65,7 @@ export default {
         },
         {
           name: "Apartment",
-          value: "Apartment",
+          value: "SELL_APARTMENT",
         },
       ],
     };

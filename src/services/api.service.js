@@ -195,7 +195,7 @@ class APIService {
     }
 
     getApartment(options, callback, errorCallback) {
-        options.url = `/apartment_units/${options.apartmentId}`;
+        options.url = `/apartment_units/${options.id}`;
         options.method = Methods.GET;
         CALLERS.caller(options, callback, errorCallback);
     }
