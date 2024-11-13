@@ -10,7 +10,7 @@
         "
       >
         <v-spacer></v-spacer>
-        <v-icon @click="closeDrawer"> mdi-close </v-icon>
+        <v-icon @click="$emit('close')"> mdi-close </v-icon>
       </v-row>
   <v-card class="pa-2" style="flex: 1" flat color="transparent">
     <div class="d-flex align-center justify-space-between">
@@ -144,7 +144,7 @@
                           </div>
                           <div class="mb-5">
                             <v-row class="rowContainerWrapper">
-                              <div class="info-text">{{}}</div>
+                              <div class="info-text">A</div>
                             </v-row>
                           </div>
                           <div
@@ -157,16 +157,9 @@
                             Tower Number
                           </div>
                           <div class="mb-5">
-                            <v-text-field
-                              type="number"
-                              label="Tower Number"
-                              variant="outlined"
-                              density="compact"
-                              persistent-counter
-                              placeholder=""
-                              bg-color="white"
-                              hide-details
-                            ></v-text-field>
+                            <v-row class="rowContainerWrapper">
+                              <div class="info-text">123</div>
+                            </v-row>
                           </div>
                           <div
                             style="
@@ -178,16 +171,9 @@
                             Floor Number
                           </div>
                           <div class="mb-5">
-                            <v-text-field
-                              type="text"
-                              label="Floor Number"
-                              variant="outlined"
-                              density="compact"
-                              persistent-counter
-                              placeholder=""
-                              bg-color="white"
-                              hide-details
-                            ></v-text-field>
+                            <v-row class="rowContainerWrapper">
+                              <div class="info-text">3</div>
+                            </v-row>
                           </div>
                           <div
                             style="
@@ -199,16 +185,9 @@
                             Inspection Person Name
                           </div>
                           <div class="mb-5">
-                            <v-text-field
-                              type="text"
-                              label="Name"
-                              variant="outlined"
-                              density="compact"
-                              persistent-counter
-                              placeholder=""
-                              bg-color="white"
-                              hide-details
-                            ></v-text-field>
+                            <v-row class="rowContainerWrapper">
+                              <div class="info-text">Soanso</div>
+                            </v-row>
                           </div>
                           <div
                             style="
@@ -220,16 +199,9 @@
                             Inspection Person Contact
                           </div>
                           <div class="mb-5">
-                            <v-text-field
-                              type="text"
-                              label="Contact number"
-                              variant="outlined"
-                              density="compact"
-                              persistent-counter
-                              placeholder=""
-                              bg-color="white"
-                              hide-details
-                            ></v-text-field>
+                            <v-row class="rowContainerWrapper">
+                              <div class="info-text">+94771234567</div>
+                            </v-row>
                           </div>
                           <div
                             style="
@@ -241,16 +213,9 @@
                             Number of Units on the Floor
                           </div>
                           <div class="mb-5">
-                            <v-text-field
-                              type="text"
-                              label="Number of units on the floor"
-                              variant="outlined"
-                              density="compact"
-                              persistent-counter
-                              placeholder=""
-                              bg-color="white"
-                              hide-details
-                            ></v-text-field>
+                            <v-row class="rowContainerWrapper">
+                              <div class="info-text">4</div>
+                            </v-row>
                           </div>
                           <div
                             style="
@@ -291,16 +256,9 @@
                             Number of Rooms
                           </div>
                           <div class="mb-5">
-                            <v-text-field
-                              type="text"
-                              label="Number of rooms"
-                              variant="outlined"
-                              density="compact"
-                              persistent-counter
-                              placeholder=""
-                              bg-color="white"
-                              hide-details
-                            ></v-text-field>
+                            <v-row class="rowContainerWrapper">
+                              <div class="info-text">1</div>
+                            </v-row>
                           </div>
                         </v-col>
                         <v-col style="border-left: 1px solid #cbcbcb" cols="6">
@@ -323,16 +281,9 @@
                                 Attached Bathrooms
                               </div>
                               <div class="mb-5">
-                                <v-text-field
-                                  type="text"
-                                  label="Auto generate"
-                                  variant="outlined"
-                                  density="compact"
-                                  persistent-counter
-                                  placeholder=""
-                                  bg-color="white"
-                                  hide-details
-                                ></v-text-field>
+                                <v-row class="rowContainerWrapper">
+                              <div class="info-text">1</div>
+                            </v-row>
                               </div>
                             </div>
                             <div>
@@ -346,16 +297,9 @@
                                 Common bathrooms
                               </div>
                               <div class="mb-0">
-                                <v-text-field
-                                  type="text"
-                                  label="Auto generate"
-                                  variant="outlined"
-                                  density="compact"
-                                  persistent-counter
-                                  placeholder=""
-                                  bg-color="white"
-                                  hide-details
-                                ></v-text-field>
+                                <v-row class="rowContainerWrapper">
+                              <div class="info-text">1</div>
+                            </v-row>
                               </div>
                             </div>
                           </div>
@@ -379,16 +323,9 @@
                                 Balconies
                               </div>
                               <div class="mb-5">
-                                <v-text-field
-                                  type="text"
-                                  label="Auto generate"
-                                  variant="outlined"
-                                  density="compact"
-                                  persistent-counter
-                                  placeholder=""
-                                  bg-color="white"
-                                  hide-details
-                                ></v-text-field>
+                                <v-row class="rowContainerWrapper">
+                              <div class="info-text">1</div>
+                            </v-row>
                               </div>
                             </div>
                             <div>
@@ -402,16 +339,9 @@
                                 Square Feet Area
                               </div>
                               <div class="mb-5">
-                                <v-text-field
-                                  type="text"
-                                  label="Auto generate"
-                                  variant="outlined"
-                                  density="compact"
-                                  persistent-counter
-                                  placeholder=""
-                                  bg-color="white"
-                                  hide-details
-                                ></v-text-field>
+                                <v-row class="rowContainerWrapper">
+                              <div class="info-text">300</div>
+                            </v-row>
                               </div>
                             </div>
                           </div>
@@ -446,13 +376,9 @@
                             "
                             class="mb-5"
                           >
-                            <v-text-field
-                              placeholder="Parking"
-                              density="compact"
-                              variant="outlined"
-                              bg-color="white"
-                              hide-details
-                            ></v-text-field>
+                            <v-row class="rowContainerWrapper">
+                              <div class="info-text">A</div>
+                            </v-row>
                             <v-icon color="primary" style="cursor: pointer"
                               >mdi-plus</v-icon
                             >
@@ -491,16 +417,9 @@
                             Number of A/C
                           </div>
                           <div class="mb-5">
-                            <v-text-field
-                              type="text"
-                              label=""
-                              variant="outlined"
-                              density="compact"
-                              persistent-counter
-                              placeholder=""
-                              bg-color="white"
-                              hide-details
-                            ></v-text-field>
+                            <v-row class="rowContainerWrapper">
+                              <div class="info-text">4</div>
+                            </v-row>
                           </div>
                           <div
                             style="
@@ -545,16 +464,9 @@
                               Minimum Term
                             </div>
                             <div>
-                              <v-select
-                                v-model="preferredApartment"
-                                min-width="200px"
-                                placeholder="Select from the list"
-                                :items="apartmentList"
-                                hide-details
-                                density="compact"
-                                variant="outlined"
-                                bg-color="white"
-                              ></v-select>
+                              <v-row class="rowContainerWrapper">
+                              <div class="info-text">A</div>
+                            </v-row>
                             </div>
                           </div>
                           <div
@@ -575,16 +487,9 @@
                             >
                               <v-spacer></v-spacer>
                               <div>
-                                <v-text-field
-                                  type="number"
-                                  label=""
-                                  variant="outlined"
-                                  density="compact"
-                                  persistent-counter
-                                  placeholder=""
-                                  bg-color="white"
-                                  hide-details
-                                ></v-text-field>
+                                <v-row class="rowContainerWrapper">
+                              <div class="info-text">6</div>
+                            </v-row>
                               </div>
                               <div class="ml-1">Months</div>
                             </div>
@@ -603,16 +508,9 @@
                             </div>
                             <div>
                               <div>
-                                <v-text-field
-                                  type="number"
-                                  label="amount"
-                                  variant="outlined"
-                                  density="compact"
-                                  persistent-counter
-                                  placeholder=""
-                                  bg-color="white"
-                                  hide-details
-                                ></v-text-field>
+                                <v-row class="rowContainerWrapper">
+                              <div class="info-text">10000000</div>
+                            </v-row>
                               </div>
                             </div>
                           </div>
@@ -630,16 +528,9 @@
                             </div>
                             <div>
                               <div>
-                                <v-text-field
-                                  type="number"
-                                  label="amount"
-                                  variant="outlined"
-                                  density="compact"
-                                  persistent-counter
-                                  placeholder=""
-                                  bg-color="white"
-                                  hide-details
-                                ></v-text-field>
+                                <v-row class="rowContainerWrapper">
+                              <div class="info-text">300000</div>
+                            </v-row>
                               </div>
                             </div>
                           </div>
@@ -1233,6 +1124,7 @@ export default {
     },
     
   },
+  emits: ['close'],
 };
 </script>
 
