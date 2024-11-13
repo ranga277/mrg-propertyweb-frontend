@@ -1,0 +1,325 @@
+<template>
+  <v-navigation-drawer
+    v-model="drawer"
+    permanent
+    width="306"
+    v-if="getUser != null"
+  >
+    <div
+      style="display: flex; justify-content: center; padding: 20px 50px"
+      class="flash-container"
+    >
+      <v-img src="@/assets/bimsaraLogo.svg" class="image-flash"></v-img>
+      <div class="flash-overlay"></div>
+    </div>
+
+    <v-divider class="mb-3"></v-divider>
+    <v-list density="compact" nav>
+      <div v-for="(item, i) in navigationItems" :key="i">
+        <v-list-item
+          class="mb-3 sidebar-item-border-class"
+          v-if="checkUserPermissions(item.permission) && !item.subLinks"
+          @click="navigationItemSelected(item)"
+          :active="item.value == selectedNav ? true : false"
+          :prepend-icon="item.prependIcon"
+          :title="item.title"
+          :value="item.value"
+          :append-icon="item.appendIcon"
+          :color="item.activeColor"
+          :base-color="item.baseColor"
+        >
+          <template v-slot:title="props">
+            <span style="font-size: 17px; font-weight: bold">{{
+              props.title
+            }}</span>
+          </template></v-list-item
+        >
+        <v-list-group
+          v-else-if="checkUserPermissions(item.permission) && item.subLinks"
+          class="mb-3 sidebar-item-border-class"
+        >
+          <template v-slot:activator="{ props }">
+            <v-list-item
+              v-bind="props"
+              :active="item.value == selectedNav ? true : false"
+              :prepend-icon="item.prependIcon"
+              :title="item.title"
+              :value="item.value"
+              :color="item.activeColor"
+              :base-color="item.baseColor"
+              :collapse-icon="item.collapseIcon"
+              :expand-icon="item.expandIcon"
+            >
+              <template v-slot:title="props">
+                <span style="font-size: 17px; font-weight: bold">{{
+                  props.title
+                }}</span>
+              </template>
+            </v-list-item>
+          </template>
+          <v-list-item-title
+            v-for="itemdetail in item.subLinks"
+            :key="itemdetail.title"
+          >
+            <template v-if="itemdetail">
+              <v-list-item
+                :active="itemdetail.value == selectedNav ? true : false"
+                @click="navigationItemSelected(itemdetail)"
+                :prepend-icon="itemdetail.prependIcon"
+                :title="itemdetail.title"
+                :value="itemdetail.value"
+                :append-icon="itemdetail.appendIcon"
+                :color="itemdetail.activeColor"
+                :base-color="itemdetail.baseColor"
+              >
+                <template v-slot:title="props">
+                  <span style="font-size: 17px; font-weight: bold">{{
+                    props.title
+                  }}</span>
+                </template>
+              </v-list-item>
+            </template>
+          </v-list-item-title>
+        </v-list-group>
+      </div>
+    </v-list>
+
+    <template v-slot:append>
+      <div style="display: flex; justify-content: center">
+        <div
+          class="pa-2 mb-4 main-bg-color-class"
+          style="
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            width: 80%;
+            color: white;
+            align-items: center;
+            border-radius: 10px;
+            cursor: pointer;
+          "
+        >
+          <v-avatar>
+            <v-img
+              alt="Avatar"
+              src="https://avatars0.githubusercontent.com/u/9064066?v=4&s=460"
+            ></v-img>
+          </v-avatar>
+          <div>
+            <div>User Profile</div>
+            <div>{{ getUser != null ? getUser.username : "---" }}</div>
+          </div>
+          <v-icon>mdi-dots-vertical</v-icon>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: center" class="mb-4">
+        <v-btn
+          width="80%"
+          :color="secondaryBtnColor"
+          variant="outlined"
+          @click="signOutClicked"
+          >Sign Out</v-btn
+        >
+      </div>
+    </template>
+  </v-navigation-drawer>
+</template>
+
+<script>
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+import { UserRoleEnums } from "@/commons/enums";
+import { mapGetters, mapActions } from "vuex";
+import CommonFunctions from "@/commons/CommonFunctions";
+import EventBus from "@/commons/EventBus";
+
+export default {
+  data() {
+    return {
+      primaryBtnColor: ColorVariables.mainTxtColor,
+      secondaryBtnColor: ColorVariables.sidebarColor,
+      drawer: true,
+      rail: false,
+      navigationItems: [
+        {
+          title: "Dashboard",
+          value: "Dashboard",
+          prependIcon: "mdi-view-dashboard",
+          appendIcon: "mdi-chevron-right",
+          activeColor: "#19CAD0",
+          baseColor: "#3A3A3A",
+          redirect: "/",
+          permission: [UserRoleEnums.SUPER_ADMIN],
+        },
+        {
+          title: "Sellers",
+          value: "Sellers",
+          prependIcon: "mdi-arrow-right-bold-circle-outline",
+          appendIcon: "mdi-chevron-right",
+          activeColor: "#19CAD0",
+          baseColor: "#3A3A3A",
+          redirect: "/sellers",
+          permission: [UserRoleEnums.SUPER_ADMIN],
+        },
+        {
+          title: "Buyers",
+          value: "Buyers",
+          prependIcon: "mdi-check-decagram-outline",
+          appendIcon: "mdi-chevron-right",
+          activeColor: "#19CAD0",
+          baseColor: "#3A3A3A",
+          redirect: "/buyers",
+          permission: [UserRoleEnums.SUPER_ADMIN],
+        },
+        {
+          title: "Properties",
+          value: "Properties",
+          prependIcon: "mdi-ballot",
+          appendIcon: "mdi-chevron-right",
+          activeColor: "#19CAD0",
+          baseColor: "#3A3A3A",
+          redirect: "/properties",
+          permission: [UserRoleEnums.SUPER_ADMIN],
+          collapseIcon: "mdi-account-up",
+          expandIcon: "mdi-chevron-down",
+          subLinks: [
+            {
+              title: "List",
+              value: "List",
+              prependIcon: "mdi-clipboard-list",
+              appendIcon: "mdi-chevron-right",
+              activeColor: "#19CAD0",
+              baseColor: "#3A3A3A",
+              redirect: "/properties",
+              permission: [UserRoleEnums.SUPER_ADMIN],
+            },
+            {
+              title: "Projects",
+              value: "Projects",
+              prependIcon: "mdi-text-box-multiple-outline",
+              appendIcon: "mdi-chevron-right",
+              activeColor: "#19CAD0",
+              baseColor: "#3A3A3A",
+              redirect: "/properties/projects",
+              permission: [UserRoleEnums.SUPER_ADMIN],
+            },
+          ],
+        },
+        {
+          title: "Agents",
+          value: "Agents",
+          prependIcon: "mdi-shield-account",
+          appendIcon: "mdi-chevron-right",
+          activeColor: "#19CAD0",
+          baseColor: "#3A3A3A",
+          redirect: "/agents",
+          permission: [UserRoleEnums.SUPER_ADMIN],
+        },
+        {
+          title: "Staff",
+          value: "Staff",
+          prependIcon: "mdi-card-account-details",
+          appendIcon: "mdi-chevron-right",
+          activeColor: "#19CAD0",
+          baseColor: "#3A3A3A",
+          redirect: "/staff",
+          permission: [UserRoleEnums.SUPER_ADMIN],
+        },
+        {
+          title: "User Management",
+          value: "User Management",
+          prependIcon: "mdi-file-chart-outline",
+          appendIcon: "mdi-chevron-right",
+          activeColor: "#19CAD0",
+          baseColor: "#3A3A3A",
+          redirect: "/user_management",
+          permission: [UserRoleEnums.SUPER_ADMIN],
+        },
+      ],
+      selectedNav: "Dashboard",
+    };
+  },
+  computed: {
+    ...mapGetters([
+      "getUser",
+      "isProcessing",
+      "getAccessToken",
+      "getRefreshToken",
+    ]),
+  },
+  methods: {
+    ...mapActions([
+      "setProcessing",
+      "setAccessToken",
+      "setUser",
+      "setRefreshToken",
+    ]),
+    signOutClicked() {
+      this.setUser(null);
+      this.setAccessToken("");
+      this.setRefreshToken("");
+      this.selectedNav = "Dashboard";
+      window.sessionStorage.setItem(
+        "selectedTab",
+        JSON.stringify(this.selectedNav)
+      );
+      this.$router.push("/login");
+    },
+    navigationItemSelected(item) {
+      this.selectedNav = item.value;
+      window.sessionStorage.setItem(
+        "selectedTab",
+        JSON.stringify(this.selectedNav)
+      );
+      this.$router.push(item.redirect);
+    },
+    goToDefaultRoute() {
+      this.selectedNav = "Dashboard";
+      window.sessionStorage.setItem("selectedTab", JSON.stringify("Dashboard"));
+      this.$router.push("/");
+    },
+
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
+  },
+  mounted() {
+    EventBus.on("redirect-to-dashbaord-by-default", this.goToDefaultRoute);
+  },
+
+  beforeUnmount() {
+    EventBus.off("redirect-to-dashbaord-by-default", this.goToDefaultRoute);
+  },
+  created() {
+    this.setProcessing(true);
+    var isAuthenticated = false;
+    if (
+      this.getUser != null &&
+      this.getAccessToken != "" &&
+      this.getRefreshToken != ""
+    ) {
+      isAuthenticated = true;
+      this.setProcessing(false);
+    } else {
+      isAuthenticated = false;
+      this.setProcessing(false);
+      this.$router.push("/login");
+    }
+    if (isAuthenticated) {
+      if (window.sessionStorage.getItem("selectedTab")) {
+        this.selectedNav = JSON.parse(
+          window.sessionStorage.getItem("selectedTab")
+        );
+      } else {
+        this.selectedNav = "Dashboard";
+        window.sessionStorage.setItem(
+          "selectedTab",
+          JSON.stringify(this.selectedNav)
+        );
+      }
+    }
+  },
+};
+</script>
+
+<style>
+</style>

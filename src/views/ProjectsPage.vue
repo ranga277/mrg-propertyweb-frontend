@@ -13,7 +13,7 @@
             style="font-size: 30px; font-weight: bold"
             class="main-txt-color-class"
           >
-            <v-btn
+            <!-- <v-btn
               class="mr-2 main-border-color-class"
               icon
               style="border-radius: 15px; background-color: transparent"
@@ -22,7 +22,7 @@
               <v-icon style="color: #001d5a; font-weight: bold">
                 mdi-chevron-left
               </v-icon>
-            </v-btn>
+            </v-btn> -->
             Projects
           </div>
           <!-- <div style="display: flex; gap: 20px">
@@ -50,6 +50,42 @@
                 ></v-img>
               </div>
             </div> -->
+        </div>
+        <div
+          class="pt-2"
+          style="display: flex; justify-content: flex-start; gap: 3%"
+        >
+          <div
+            style="
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              align-items: center;
+              border-radius: 10px;
+            "
+            class="main-v-card-border-color-class pa-3 list-wrapper-background-color"
+          >
+            <div
+              class="v-card-content-txt-color"
+              style="font-size: 20px; font-weight: 600"
+            >
+              Add New
+            </div>
+            <v-btn
+              class="pa-3 main-txt-color-class"
+              variant="outlined"
+              style="
+                font-weight: 600;
+                font-size: 18px;
+                display: flex;
+                background-color: white;
+              "
+              hide-details
+              @click="goToAddNewProjectPage"
+            >
+              <v-icon class="mr-3">mdi-plus-box</v-icon>
+              Project
+            </v-btn>
+          </div>
         </div>
       </v-col>
     </v-row>
@@ -565,6 +601,9 @@ export default {
     },
     goToProperties() {
       this.$router.push("/properties");
+    },
+    goToAddNewProjectPage() {
+      this.$router.push("/properties/add_project/x");
     },
   },
 };

@@ -49,7 +49,7 @@
           <div
             style="
               display: grid;
-              grid-template-columns: 1fr 1fr 1fr;
+              grid-template-columns: 1fr 1fr;
               align-items: center;
               border-radius: 10px;
             "
@@ -76,23 +76,8 @@
               <v-icon class="mr-3">mdi-plus-box</v-icon>
               Property
             </v-btn>
-            <v-btn
-              class="pa-3 main-txt-color-class ml-3"
-              variant="outlined"
-              style="
-                font-weight: 600;
-                font-size: 18px;
-                display: flex;
-                background-color: white;
-              "
-              hide-details
-              @click="goToAddNewProjectPage"
-            >
-              <v-icon class="mr-3">mdi-plus-box</v-icon>
-              Project
-            </v-btn>
           </div>
-          <div
+          <!-- <div
             style="
               display: grid;
               grid-template-columns: 1fr 1fr;
@@ -122,130 +107,11 @@
               <v-icon class="mr-3">mdi-eye</v-icon>
               Projects
             </v-btn>
-          </div>
+          </div> -->
         </div>
       </v-col>
     </v-row>
     <v-row class="rowContainerWrapper pb-3 px-3 mt-3">
-      <div
-        style="
-          display: flex;
-          flex-direction: column;
-          flex: 1 0 auto;
-          width: 100%;
-          border-radius: 10px;
-        "
-        class="main-v-card-border-color-class list-wrapper-background-color"
-      >
-        <div
-          style="display: grid; grid-template-columns: 50% 50%"
-          class="px-3 pt-4"
-        >
-          <div
-            style="font-size: 20px; font-weight: 600"
-            class="v-card-content-txt-color"
-          >
-            Recently Added
-          </div>
-        </div>
-        <!-- <div> -->
-
-        <!-- </div> -->
-        <!-- <v-row class="rowContainerWrapper pr-4 pb-4"> -->
-        <v-card
-          variant="outlined"
-          color="#cbcbcb"
-          style="
-            background-color: white;
-            display: flex;
-            flex-direction: column;
-            flex: 1 0 auto;
-          "
-          rounded="lg"
-          class="mx-3 mt-3"
-        >
-          <div
-            style="display: flex; flex-direction: column; flex: 1 0 auto"
-            class="main-txt-color-class"
-          >
-            <v-data-table
-              style="flex: 1 0 auto; height: 200px; overflow-y: auto"
-              :headers="headers"
-              :loading="loading"
-              :items="items"
-              :fixed-header="true"
-              :items-per-page="itemsPerPage"
-              @click:row="openSelectedRowDialog"
-              class="elevation-1 custom-table"
-              hide-default-footer
-            >
-            </v-data-table>
-
-            <!-- <v-row> -->
-          </div>
-        </v-card>
-        <div
-          style="
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-          "
-          class="main-txt-color-class"
-        >
-          <div>
-            <v-btn
-              density="compact"
-              style="min-width: 0; padding: 0; margin: 5px"
-            >
-              <v-icon style="min-width: 0; padding: 0">mdi-tune</v-icon>
-            </v-btn>
-
-            <v-btn
-              density="compact"
-              style="min-width: 0; padding: 0; margin: 5px"
-              @click="reloadList"
-            >
-              <v-icon style="min-width: 0; padding: 0">mdi-refresh</v-icon>
-            </v-btn>
-          </div>
-
-          <div>
-            <div class="pagination">
-              <v-btn
-                variant="text"
-                @click="firstPage"
-                :disabled="currentPage === 1"
-              >
-                <v-icon>mdi-page-first</v-icon>
-              </v-btn>
-              <v-btn
-                variant="text"
-                @click="prevPage"
-                :disabled="currentPage === 1"
-              >
-                <v-icon>mdi-chevron-left</v-icon>
-              </v-btn>
-              <span> {{ currentPage }} of {{ totalPages }}</span>
-              <v-btn
-                variant="text"
-                @click="nextPage"
-                :disabled="currentPage === totalPages"
-              >
-                <v-icon>mdi-chevron-right</v-icon>
-              </v-btn>
-              <v-btn
-                variant="text"
-                @click="lastPage"
-                :disabled="currentPage === totalPages"
-              >
-                <v-icon>mdi-page-last</v-icon>
-              </v-btn>
-            </div>
-          </div>
-        </div>
-      </div>
-    </v-row>
-    <v-row class="rowContainerWrapper pb-3 px-3">
       <div
         style="
           display: flex;
