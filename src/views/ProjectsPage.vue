@@ -9,22 +9,12 @@
             align-items: center;
           "
         >
-          <div
+          <!-- <div
             style="font-size: 30px; font-weight: bold"
             class="main-txt-color-class"
           >
-            <!-- <v-btn
-              class="mr-2 main-border-color-class"
-              icon
-              style="border-radius: 15px; background-color: transparent"
-              @click="goToProperties"
-            >
-              <v-icon style="color: #001d5a; font-weight: bold">
-                mdi-chevron-left
-              </v-icon>
-            </v-btn> -->
             Projects
-          </div>
+          </div> -->
           <!-- <div style="display: flex; gap: 20px">
               <div
                 style="
@@ -55,7 +45,22 @@
           class="pt-2"
           style="display: flex; justify-content: flex-start; gap: 3%"
         >
-          <div
+        <v-btn
+              class="pa-3 main-btn-theme-class"
+              variant="outlined"
+              style="
+                font-weight: 600;
+                font-size: 18px;
+                display: flex;
+                background-color: white;
+              "
+              hide-details
+              @click="goToAddNewProjectPage"
+            >
+              <v-icon class="mr-3">mdi-plus-box</v-icon>
+              New Project
+            </v-btn>
+          <!-- <div
             style="
               display: grid;
               grid-template-columns: 1fr 1fr;
@@ -85,7 +90,7 @@
               <v-icon class="mr-3">mdi-plus-box</v-icon>
               Project
             </v-btn>
-          </div>
+          </div> -->
         </div>
       </v-col>
     </v-row>
@@ -120,7 +125,7 @@
       </v-tabs>
       <v-spacer></v-spacer>
     </v-row>
-    <v-row class="rowContainerWrapper pb-3 px-3 mt-2">
+    <v-row class="rowContainerWrapper pb-3 px-3">
       <div
         style="
           display: flex;
@@ -131,7 +136,7 @@
         "
         class="main-v-card-border-color-class list-wrapper-background-color"
       >
-        <div
+        <!-- <div
           style="display: grid; grid-template-columns: 50% 50%"
           class="px-3 pt-4"
         >
@@ -174,7 +179,7 @@
               @update:modelValue="dateInputChanged('To', date2)"
             ></v-date-input>
           </div>
-        </div>
+        </div> -->
         <div
           class="pb-4 px-3 pt-2"
           style="display: flex; justify-content: center"
@@ -300,7 +305,7 @@
             justify-content: space-between;
             align-items: center;
           "
-          class="main-txt-color-class"
+          class="main-btn-theme-class"
         >
           <div>
             <v-btn

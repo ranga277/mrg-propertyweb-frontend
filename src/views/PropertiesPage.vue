@@ -9,12 +9,12 @@
             align-items: center;
           "
         >
-          <div
+          <!-- <div
             style="font-size: 30px; font-weight: bold"
             class="main-txt-color-class"
           >
             Properties
-          </div>
+          </div> -->
           <!-- <div style="display: flex; gap: 20px">
                 <div
                   style="
@@ -46,7 +46,22 @@
           class="pt-2"
           style="display: flex; justify-content: flex-start; gap: 3%"
         >
-          <div
+          <v-btn
+            class="pa-3 main-btn-theme-class"
+            variant="outlined"
+            style="
+              font-weight: 600;
+              font-size: 18px;
+              display: flex;
+              background-color: white;
+            "
+            hide-details
+            @click="goToAddPropertyPage"
+          >
+            <v-icon class="mr-3">mdi-plus-box</v-icon>
+            New Property
+          </v-btn>
+          <!-- <div
             style="
               display: grid;
               grid-template-columns: 1fr 1fr;
@@ -76,7 +91,7 @@
               <v-icon class="mr-3">mdi-plus-box</v-icon>
               Property
             </v-btn>
-          </div>
+          </div> -->
           <!-- <div
             style="
               display: grid;
@@ -111,7 +126,38 @@
         </div>
       </v-col>
     </v-row>
-    <v-row class="rowContainerWrapper pb-3 px-3 mt-3">
+    <v-row class="rowContainerWrapper mb-5" style="flex: 0">
+      <v-spacer></v-spacer>
+      <v-tabs
+        style="
+          background-color: rgba(228, 238, 255, 1);
+          border: solid 1px rgba(170, 191, 255, 1);
+          border-radius: 10px;
+        "
+        v-model="tabValue"
+        :items="tabs"
+        selectedClass="selectedTab"
+      >
+        <template v-slot:tab="{ item }">
+          <v-tab
+            :value="item.value"
+            @click="tabValueChanged(item.value)"
+            style="
+              background-color: rgba(228, 238, 255, 1);
+              border: solid 1px rgba(228, 238, 255, 1);
+              border-radius: 10px;
+            "
+            selectedClass="selectedTab"
+          >
+            <div class="d-flex flex-column">
+              <span>{{ item.name }}</span>
+            </div>
+          </v-tab>
+        </template>
+      </v-tabs>
+      <v-spacer></v-spacer>
+    </v-row>
+    <v-row class="rowContainerWrapper pb-3 px-3">
       <div
         style="
           display: flex;
@@ -122,7 +168,7 @@
         "
         class="main-v-card-border-color-class list-wrapper-background-color"
       >
-        <div
+        <!-- <div
           style="display: grid; grid-template-columns: 50% 50%"
           class="px-3 pt-4"
         >
@@ -132,44 +178,16 @@
           >
             Property List
           </div>
-        </div>
+        </div> -->
         <div
-          class="pb-4 px-3 pt-2"
+          class="py-4 px-3"
           style="
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
           "
         >
-          <div>
-            <v-tabs
-              style="
-                background-color: rgba(228, 238, 255, 1);
-                border: solid 1px rgba(170, 191, 255, 1);
-                border-radius: 10px;
-              "
-              v-model="tabValue"
-              :items="tabs"
-              selectedClass="selectedTab"
-            >
-              <template v-slot:tab="{ item }">
-                <v-tab
-                  :value="item.value"
-                  @click="tabValueChanged(item.value)"
-                  style="
-                    background-color: rgba(228, 238, 255, 1);
-                    border: solid 1px rgba(228, 238, 255, 1);
-                    border-radius: 10px;
-                  "
-                  selectedClass="selectedTab"
-                >
-                  <div class="d-flex flex-column">
-                    <span>{{ item.name }}</span>
-                  </div>
-                </v-tab>
-              </template>
-            </v-tabs>
-          </div>
+     
           <div
             style="border: 2px solid #cbcbcb; border-radius: 10px; width: 60%"
           >
@@ -278,6 +296,53 @@
               class="elevation-1 custom-table"
               hide-default-footer
             >
+            <template v-slot:[`item.image`]="{ item }">
+                  <!-- <img :src="item.image" style="width: 50px; height: 50px" /> -->
+
+                  <v-img
+                    class="my-3 mx-0"
+                    style="border-radius: 15px"
+                    :src="item.image"
+                    lazy-src="../assets/placeholder.png"
+                    max-height="100"
+                    max-width="200"
+                    min-height="48"
+                    min-width="48"
+                    cover
+                    @load="test"
+                    @error="test1"
+                  >
+                    <template v-slot:placeholder>
+                      <v-row
+                        class="fill-height ma-0"
+                        align="center"
+                        justify="center"
+                      >
+                        <v-progress-circular
+                          v-if="!isLoaded"
+                          size="20"
+                          width="2"
+                          indeterminate
+                          color="blue-grey darken-1"
+                        ></v-progress-circular>
+                      </v-row>
+                    </template>
+
+                    <v-icon
+                      v-if="item.imageError"
+                      color="error"
+                      depressed
+                      style="
+                        position: absolute;
+                        right: 0;
+                        bottom: 0;
+                        background-color: #ffffff;
+                        border-radius: 50%;
+                      "
+                      >mdi-alert-circle</v-icon
+                    >
+                  </v-img>
+                </template>
             </v-data-table>
 
             <!-- <v-row> -->
@@ -289,7 +354,7 @@
             justify-content: space-between;
             align-items: center;
           "
-          class="main-txt-color-class"
+          class="main-btn-theme-class"
         >
           <div>
             <v-btn
@@ -391,26 +456,46 @@ export default {
       itemsPerPage: 10,
       headers: [
         { title: "Seller Name", key: "sellerName", minWidth: "200px" },
-        { title: "Project Name", key: "projectName",  minWidth: "200px" },
-        { title: "Ownership", key: "ownership",  minWidth: "200px" },
+        { title: "Project Name", key: "projectName", minWidth: "200px" },
+        { title: "Ownership", key: "ownership", minWidth: "200px" },
         { title: "Owners", key: "owners" },
         { title: "Note", key: "note" },
         { title: "Unit No", key: "unitNo", minWidth: "200px" },
-        { title: "No of Units on Floor", key: "noOfUnitsOnFloor",  minWidth: "300px" },
-        { title: "Tower No / Name", key: "towerNoOrName",  minWidth: "200px" },
-        { title: "Floor No", key: "floorNo",  minWidth: "200px" },
+        {
+          title: "No of Units on Floor",
+          key: "noOfUnitsOnFloor",
+          minWidth: "300px",
+        },
+        { title: "Tower No / Name", key: "towerNoOrName", minWidth: "200px" },
+        { title: "Floor No", key: "floorNo", minWidth: "200px" },
         { title: "No of Rooms", key: "noOfRooms", minWidth: "200px" },
-        { title: "No of ACs", key: "noOfACs",  minWidth: "200px" },
-        { title: "No of Attached Bathrooms", key: "noOfAttachedBathrooms", minWidth: "300px" },
-        { title: "No of Common Bathrooms", key: "noOfCommonBathrooms",  minWidth: "300px" },
-        { title: "Unit Area Sqft", key: "unitAreaSqft",  minWidth: "200px" },
-        { title: "No of Balconies", key: "noOfBalconies",  minWidth: "200px" },
+        { title: "No of ACs", key: "noOfACs", minWidth: "200px" },
+        {
+          title: "No of Attached Bathrooms",
+          key: "noOfAttachedBathrooms",
+          minWidth: "300px",
+        },
+        {
+          title: "No of Common Bathrooms",
+          key: "noOfCommonBathrooms",
+          minWidth: "300px",
+        },
+        { title: "Unit Area Sqft", key: "unitAreaSqft", minWidth: "200px" },
+        { title: "No of Balconies", key: "noOfBalconies", minWidth: "200px" },
         { title: "Furniture", key: "furniture" },
-        { title: "No of Parkings", key: "noOfParkings",  minWidth: "200px" },
-        { title: "Inspection Person Name", key: "inspectionPersonName",  minWidth: "300px" },
-        { title: "Inspection Person Contact", key: "inspectionPersonContact",  minWidth: "300px" },
+        { title: "No of Parkings", key: "noOfParkings", minWidth: "200px" },
+        {
+          title: "Inspection Person Name",
+          key: "inspectionPersonName",
+          minWidth: "300px",
+        },
+        {
+          title: "Inspection Person Contact",
+          key: "inspectionPersonContact",
+          minWidth: "300px",
+        },
         { title: "Management Fee", key: "managementFee", minWidth: "200px" },
-        { title: "Rent / Sell", key: "rentOrSell",  minWidth: "200px" },
+        { title: "Rent / Sell", key: "rentOrSell", minWidth: "200px" },
         { title: "Status", key: "status" },
       ],
       searchStr: "",
@@ -426,6 +511,7 @@ export default {
         { name: "Houses", value: "Houses" },
         { name: "Apartments", value: "Apartments" },
       ],
+      isLoaded: false
     };
   },
   computed: {
@@ -438,6 +524,12 @@ export default {
     this.getApartmentsCount(this.currentPage, this.itemsPerPage);
   },
   methods: {
+    test1() {
+      this.isLoaded = true;
+    },
+    test() {
+      this.isLoaded = true;
+    },
     tabValueChanged(value) {
       this.tabValue = value;
       this.searchStr = "";
@@ -445,7 +537,7 @@ export default {
     },
     openSelectedRowDialog(event, row) {
       event;
-      this.$router.push("/properties/create_property/"+row.item.pid);
+      this.$router.push("/properties/create_property/" + row.item.pid);
     },
     searchEnterClicked() {
       this.getApartmentsCount();

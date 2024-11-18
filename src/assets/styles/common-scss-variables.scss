@@ -5,7 +5,7 @@
 
 [data-theme="light"] {
     --main-bg-color1: #F4F5F9;
-    --main-txt-color: #0F7C80;
+    --main-txt-color: #B12721;
 }
 
 
@@ -15,11 +15,11 @@
 $main-background-color: var(--main-bg-color1);
 $main-txt-color: var(--main-txt-color);
 $main-btn-txt-color: #FFFFFF;
-$main-table-head-background-color: #CEE6E7;
+$main-table-head-background-color: #F9FAFC;
 $sidebar-txt-color: #3A3A3A;
-$list-wrapper-background-color: #f2fbfc;
-$side-bar-left-pill-color: #E6312C;
-$side-bar-active-list-item-color: #19CAD0;
+$list-wrapper-background-color: #f0f0f0;
+$side-bar-left-pill-color: #3A4750;
+$side-bar-active-list-item-color: #F3A2A0;
 $secondary-txt-color: #cbcbcb;
 $color-green: #06b022;
 $color-gray: #D1D1D1;
@@ -28,6 +28,7 @@ $color-white: #FFFFFF;
 $color-red: red;
 $color-cancel: #c24444;
 $color-discard: #8B2F2F;
+$carousel-active-border-color: rgb(119, 119, 119);
 
 
 
@@ -100,12 +101,12 @@ $SpaceGrotesk-Bold: "SpaceGrotesk-Bold";
 }
 
 ::-webkit-scrollbar-thumb {
-    background: $main-txt-color;
+    background: $side-bar-left-pill-color;
     border-radius: 15px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: $main-txt-color;
+    background: $side-bar-left-pill-color;
 }
 
 @font-face {

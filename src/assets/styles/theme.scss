@@ -154,6 +154,7 @@
   background-color: $main-table-head-background-color !important;
   font-weight: bold !important;
   font-size: 16px !important;
+  color: $sidebar-txt-color !important;
 }
 
 canvas.custom-canvas {
@@ -176,6 +177,10 @@ canvas.custom-canvas {
 
 .main-txt-color-class {
   color: $main-txt-color !important;
+}
+
+.main-btn-theme-class {
+  color: $sidebar-txt-color !important;
 }
 
 .main-border-color-class {
@@ -212,6 +217,16 @@ canvas.custom-canvas {
   border-right: 1px solid $secondary-txt-color;
   border-bottom: 1px solid $secondary-txt-color;
 }
+
+.sidebar-subitem-border-class {
+  border-top: 1px solid $secondary-txt-color;
+  border-right: 1px solid $secondary-txt-color;
+  border-bottom: 1px solid $secondary-txt-color;
+}
+
+// .v-list-group__items .v-list-item {
+//   padding-inline-start: 10% !important; 
+// }
 
 .row-pointer1 {
   background-color: #d6d5d5 !important;

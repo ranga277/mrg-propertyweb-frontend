@@ -9,12 +9,12 @@
             align-items: center;
           "
         >
-          <div
+          <!-- <div
             style="font-size: 30px; font-weight: bold"
             class="main-txt-color-class"
           >
             Agents
-          </div>
+          </div> -->
           <!-- <div style="display: flex; gap: 20px">
                 <div
                   style="
@@ -44,7 +44,7 @@
 
         <div class="pt-2" style="display: flex; justify-content: flex-start">
           <v-btn
-            class="pa-3 main-txt-color-class"
+            class="pa-3 main-btn-theme-class"
             variant="outlined"
             style="
               font-weight: 600;
@@ -56,7 +56,7 @@
             @click="goToAddNewAgentsPage"
           >
             <v-icon class="mr-3">mdi-plus-box</v-icon>
-            Add New Agent
+            New Agent
           </v-btn>
         </div>
       </v-col>
@@ -72,7 +72,7 @@
         "
         class="main-v-card-border-color-class list-wrapper-background-color"
       >
-        <div
+        <!-- <div
           style="display: grid; grid-template-columns: 50% 50%"
           class="px-3 pt-4"
         >
@@ -114,7 +114,7 @@
               @update:modelValue="dateInputChanged('To', date2)"
             ></v-date-input>
           </div>
-        </div>
+        </div> -->
         <div
           class="pb-4 px-3 pt-2"
           style="display: flex; justify-content: center"
@@ -239,7 +239,7 @@
             justify-content: space-between;
             align-items: center;
           "
-          class="main-txt-color-class"
+          class="main-btn-theme-class"
         >
           <div>
             <v-btn
@@ -349,7 +349,7 @@ export default {
         { title: "Email", key: "email" },
         { title: "No Of Properties", key: "noOfProperties" },
         { title: "Status", key: "status" },
-        { title: "createdAt", key: "createdAtReadable" },
+        { title: "Created At", key: "createdAtReadable" },
       ],
       searchStr: "",
       currentPage: 1,

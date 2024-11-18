@@ -672,20 +672,4 @@ export default {
   background-color: rgb(252, 200, 69);
   padding: 5px;
 }
-
-.active-button {
-  background-color: white !important;
-  color: #0b2f74 !important;
-  border-radius: 10px;
-  margin: 5px;
-  font-weight: bold;
-}
-
-.warning-button {
-  background-color: white !important;
-  color: #aa0011 !important;
-  border-radius: 10px;
-  margin: 5px;
-  font-weight: bold;
-}
 </style>

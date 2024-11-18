@@ -14,7 +14,7 @@
     </div>
 
     <v-divider class="mb-3"></v-divider>
-    <v-list density="compact" nav>
+    <v-list density="compact" nav v-model:opened="openedGroups">
       <div v-for="(item, i) in navigationItems" :key="i">
         <v-list-item
           class="mb-3 sidebar-item-border-class"
@@ -37,6 +37,7 @@
         <v-list-group
           v-else-if="checkUserPermissions(item.permission) && item.subLinks"
           class="mb-3 sidebar-item-border-class"
+          :value="item.value"
         >
           <template v-slot:activator="{ props }">
             <v-list-item
@@ -63,6 +64,7 @@
           >
             <template v-if="itemdetail">
               <v-list-item
+                class="mt-1 sidebar-subitem-border-class"
                 :active="itemdetail.value == selectedNav ? true : false"
                 @click="navigationItemSelected(itemdetail)"
                 :prepend-icon="itemdetail.prependIcon"
@@ -82,6 +84,7 @@
           </v-list-item-title>
         </v-list-group>
       </div>
+      <!-- {{ openedGroups }} -->
     </v-list>
 
     <template v-slot:append>
@@ -236,6 +239,7 @@ export default {
         },
       ],
       selectedNav: "Dashboard",
+      openedGroups: [],
     };
   },
   computed: {
@@ -276,6 +280,12 @@ export default {
       this.selectedNav = "Dashboard";
       window.sessionStorage.setItem("selectedTab", JSON.stringify("Dashboard"));
       this.$router.push("/");
+    },
+    isActiveGroup(item) {
+      return item.subLinks.some((sublink) => this.isActiveLink(sublink.route));
+    },
+    isActiveLink(routeName) {
+      return this.currentRoute === routeName;
     },
 
     checkUserPermissions(permission) {
