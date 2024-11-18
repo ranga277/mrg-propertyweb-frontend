@@ -34,13 +34,13 @@
         </v-row>
         <div
           style="height: 100px; overflow-y: auto; flex: 1 0 auto"
-          class="mb-2"
+          class="my-2"
         >
           <v-row
             class="rowContainerWrapper secondary-txt-color"
             style="font-weight: bold; font-size: 18px"
           >
-            <v-col class="px-0">
+            <v-col class="pa-0">
               <!-- <v-row class="rowContainerWrapper">
                 <v-col style="display: flex; align-items: center">
                   <v-icon size="60" class="mr-2">
@@ -244,6 +244,70 @@
               </v-row>
             </v-col>
           </v-row>
+          <v-row
+            class="rowContainerWrapper px-3"
+            style="font-size: 18px; font-weight: bold"
+          >
+            NIC*
+          </v-row>
+          <v-row class="rowContainerWrapper px-3">
+            <div>
+              <v-col class="pa-0">
+                <input
+                  type="file"
+                  ref="nicFrontUpload"
+                  accept="image/*"
+                  style="display: none"
+                  @change="(event) => handelFileUpload(event, 'FRONT')"
+                />
+                <v-btn
+                  v-if="nicFrontUrl == ''"
+                  style="
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    cursor: pointer;
+                  "
+                  @click="$refs.nicFrontUpload.click()"
+                >
+                  <div style="text-align: center">
+                    <v-icon> mdi-upload </v-icon>
+                    Front
+                  </div>
+                </v-btn>
+                <v-img v-else :src="nicFrontUrl" height="200" width="200">
+                </v-img>
+              </v-col>
+            </div>
+            <div class="ml-2">
+              <v-col class="pa-0">
+                <input
+                  type="file"
+                  ref="nicBackUpload"
+                  accept="image/*"
+                  style="display: none"
+                  @change="(event) => handelFileUpload(event, 'BACK')"
+                />
+                <v-btn
+                  v-if="nicFrontUrl == ''"
+                  style="
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    cursor: pointer;
+                  "
+                  @click="$refs.nicBackUpload.click()"
+                >
+                  <div style="text-align: center">
+                    <v-icon> mdi-upload </v-icon>
+                    Back
+                  </div>
+                </v-btn>
+                <v-img v-else :src="nicBackUrl" height="200" width="200">
+                </v-img>
+              </v-col>
+            </div>
+          </v-row>
           <v-row class="rowContainerWrapper px-3">
             <v-icon color="primary" class="mr-2" style="cursor: pointer"
               >mdi-plus</v-icon
@@ -293,6 +357,9 @@ export default {
       note: "",
       remark: "",
       directContact: true,
+      documents: [],
+      nicFrontUrl: "",
+      nicBackUrl: "",
     };
   },
   created() {
@@ -406,11 +473,11 @@ export default {
           directContact: true,
           note: this.note,
           remark: this.remark,
-          documents: [
-            {
-              documentId: "31a4f76f-3b66-4a55-baf2-4329fbaf22d0",
-            },
-          ],
+          // documents: [
+          //   {
+          //     documentId: "31a4f76f-3b66-4a55-baf2-4329fbaf22d0",
+          //   },
+          // ],
         },
       };
 
@@ -456,6 +523,22 @@ export default {
         this.$router.push("/sellers/" + this.$route.params.id);
       } else {
         this.$router.push("/sellers");
+      }
+    },
+    handelFileUpload(e, side) {
+      var files = e.target.files || e.dataTransfer.files;
+
+      if (!files.length) return;
+
+      if (side == "FRONT") {
+        this.documents.push(files);
+        const src = URL.createObjectURL(files);
+        this.nicFrontUrl = src;
+      }
+      if (side == "BACK") {
+        this.documents.push(files);
+        const src = URL.createObjectURL(files);
+        this.nicBackUrl = src;
       }
     },
   },
