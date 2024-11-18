@@ -57,7 +57,7 @@
           </v-tabs>
           <v-spacer></v-spacer>
         </v-row>
-        <addApartmentProject v-if="tabValue == 'Apartment'" :type="tabValue" :id="$route.params.id" />
+        <addApartmentProject v-if="tabValue == PropertyTypeEnums.APPARTMENT" :type="tabValue" :id="$route.params.id" />
       </v-col>
     </v-row>
   </div>
@@ -65,15 +65,17 @@
 
 <script>
 import addApartmentProject from '@/components/addProjectComponents/addApartmentProject.vue';
+import { PropertyTypeEnums } from "@/commons/enums";
 export default {
   data() {
     return {
-      tabValue: "Apartment",
+      PropertyTypeEnums,
+      tabValue: PropertyTypeEnums.APPARTMENT,
       tabs: [
-        { name: "Land", value: "Land" },
-        { name: "Commercial Property", value: "CommercialProperty" },
-        { name: "House", value: "House" },
-        { name: "Apartment", value: "Apartment" },
+        { name: "Land", value: PropertyTypeEnums.LAND },
+        { name: "Commercial Property", value: PropertyTypeEnums.COMMERCIAL_PROPERTY },
+        { name: "House", value: PropertyTypeEnums.HOUSE },
+        { name: "Apartment", value: PropertyTypeEnums.APPARTMENT },
       ],
     };
   },

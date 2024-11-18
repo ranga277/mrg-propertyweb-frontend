@@ -33,10 +33,10 @@
       </v-tabs>
     </div>
     
-    <AddNewAppartment v-if="activeTab == 'SELL_APARTMENT'" :type="activeTab" :id="$route.params.id" />
-    <AddNewCommercialProperty v-if="activeTab == 'Commercial Property'" :type="activeTab" />
-    <AddNewHouse v-if="activeTab == 'House'" :type="activeTab" />
-    <AddNewLand v-if="activeTab == 'Land'" :type="activeTab" />
+    <AddNewAppartment v-if="activeTab == PropertyTypeEnums.APPARTMENT" :type="activeTab" :id="$route.params.id" />
+    <AddNewCommercialProperty v-if="activeTab == PropertyTypeEnums.COMMERCIAL_PROPERTY" :type="activeTab" />
+    <AddNewHouse v-if="activeTab == PropertyTypeEnums.HOUSE" :type="activeTab" />
+    <AddNewLand v-if="activeTab == PropertyTypeEnums.LAND" :type="activeTab" />
   </div>
 </template>
 
@@ -45,27 +45,29 @@ import AddNewAppartment from '@/components/addPropertyComponents/AddNewAppartmen
 import AddNewCommercialProperty from '@/components/addPropertyComponents/AddNewCommercialProperty.vue';
 import AddNewHouse from '@/components/addPropertyComponents/AddNewHouse.vue';
 import AddNewLand from '@/components/addPropertyComponents/AddNewLand.vue';
+import { PropertyTypeEnums } from "@/commons/enums";
 export default {
   data() {
     return {
-      activeTab: "SELL_APARTMENT",
+      PropertyTypeEnums,
+      activeTab: PropertyTypeEnums.APPARTMENT,
       sellerName: "",
       tabs: [
         {
           name: "Land",
-          value: "Land",
+          value: PropertyTypeEnums.LAND,
         },
         {
           name: "Commercial Property",
-          value: "Commercial Property",
+          value: PropertyTypeEnums.COMMERCIAL_PROPERTY,
         },
         {
           name: "House",
-          value: "House",
+          value: PropertyTypeEnums.HOUSE,
         },
         {
           name: "Apartment",
-          value: "SELL_APARTMENT",
+          value: PropertyTypeEnums.APPARTMENT,
         },
       ],
     };

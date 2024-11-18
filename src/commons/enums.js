@@ -16,3 +16,10 @@ export const CommunicationTrailStateEnums = {
     PROMO: "Promo",
 }
 
+export const PropertyTypeEnums = {
+    LAND: "LAND",
+    HOUSE: "HOUSE",
+    COMMERCIAL_PROPERTY: "COMMERCIAL_PROPERTY",
+    APPARTMENT: "APPARTMENT"
+}
+
