@@ -887,12 +887,11 @@ export default {
   data() {
     return {
       requestObj: {
-        sellerId: "6481d8a9-3544-4d44-abbb-4f108385971d",
+        sellerId: "",
         ownership: "",
         owners: "",
         note: "",
-        projectId: "4221a236-cc38-4595-bcf3-bf0485b39c8e",
-        pType: "SELL_APARTMENT",
+        projectId: "",
         type: "",
         unitNo: "",
         noOfUnitsOnFloor: 0,

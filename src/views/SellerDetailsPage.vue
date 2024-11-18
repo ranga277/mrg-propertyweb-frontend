@@ -254,7 +254,20 @@
           </v-col>
         </v-row>
         <v-navigation-drawer v-model="drawer" location="right" temporary width="1500">
-          <PropertyInfo />
+          <v-row
+            class="rowContainerWrapper"
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              flex: 0;
+              font-weight: bold;
+            "
+          >
+            <v-spacer></v-spacer>
+            <v-icon @click="closeNaviationDrawer"> mdi-close </v-icon>
+          </v-row>
+          <PropertyDetailsComponent />
         </v-navigation-drawer>
       </v-col>
     </v-row>
@@ -263,7 +276,7 @@
 
 <script>
 import EventBus from "../commons/EventBus";
-import PropertyInfo from "@/components/PropertyInfo.vue";
+import PropertyDetailsComponent from "@/components/properties/PropertyDetailsComponent.vue";
 import Service from "@/services/api.service";
 
 export default {
@@ -326,7 +339,7 @@ export default {
   },
 
   components: {
-    PropertyInfo,
+    PropertyDetailsComponent,
   },
 
   created() {
@@ -389,6 +402,9 @@ export default {
         }
       );
     },
+    closeNaviationDrawer(){
+      this.drawer = false;
+    }
   },
 };
 </script>
