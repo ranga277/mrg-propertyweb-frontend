@@ -3,6 +3,7 @@ FROM node:18-alpine as build-stage
 
 ENV HOME_DIR=/home/mrg
 WORKDIR ${HOME_DIR}
+
 COPY . ${HOME_DIR}
 
 RUN apk update && \
