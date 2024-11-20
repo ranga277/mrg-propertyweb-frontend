@@ -16,10 +16,10 @@ RUN groupadd -g 1005 grp-mrg \
 RUN ls -al
 
 # Install dependencies
-RUN npm install
+RUN npm ci
 
 # Fix any dependency issues
-RUN npm audit fix --force
+#RUN npm audit fix --force
 
 # Build the Vue.js application
 RUN npm run build
