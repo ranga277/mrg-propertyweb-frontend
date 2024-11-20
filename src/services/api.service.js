@@ -1,4 +1,5 @@
 import CALLERS from "./callers.js";
+import globals from '@/globals';
 
 const Methods = Object.freeze({
     POST: "POST",
@@ -206,6 +207,64 @@ class APIService {
         CALLERS.caller(options, callback, errorCallback);
     }
 
+    // Documents
+    getDocumentsCount(options, callback, errorCallback) {
+        options.url = `/documents/count`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getDocumentsList(options, callback, errorCallback) {
+        options.url = `/documents/list`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getDocument(options, callback, errorCallback) {
+        options.url = `/documents/${options.id}`;
+        options.method = Methods.GET;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    createDocument(options, callback, errorCallback) {
+        options.url = `/documents/`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    updateDocument(options, callback, errorCallback) {
+        options.url = `/documents/`;
+        options.method = Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    acceptDocument(options, callback, errorCallback) {
+        options.url = `/documents/${options.id}/accept`;
+        options.method = Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    rejectDocument(options, callback, errorCallback) {
+        options.url = `/documents/${options.id}/accept`;
+        options.method = Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    deleteDocument(options, callback, errorCallback) {
+        options.url = `/documents/${options.id}`;
+        options.method = Methods.DELETE;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    uploadForExistDocument(options, callback, errorCallback) {
+        options.url = `/documents/${options.id}/upload`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getMedia(options) {
+        return globals.API_URL + `/media?thumb=${options.isThumb}&mediaId=${options.id}`
+    }
     
 }
 
