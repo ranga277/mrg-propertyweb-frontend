@@ -12,6 +12,8 @@ RUN npm install
 RUN npm run build
 
 RUN node -v > /home/mrg/node_version.txt
+RUN ls -al /home/mrg/
+RUN cat /home/mrg/node_version.txt
 
 # Step 2: Serve the Vue.js app using nginx
 FROM nginx:alpine as production-stage
