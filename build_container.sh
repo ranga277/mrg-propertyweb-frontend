@@ -1,3 +1,2 @@
 set -x
-IMG_TAG=$1
-sudo docker build -t $IMG_TAG .
+sudo docker build  --build-arg project=propertyweb-frontend -t $1 .
