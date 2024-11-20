@@ -29,12 +29,12 @@ EXPOSE 8080
 
 USER usr-mrg
 
-CMD [ "npm", "start" ]
+#CMD [ "npm", "start" ]
 
 
 # ngnx if required
-# FROM nginx:stable-alpine as top_layer
-# WORKDIR ${HOME_DIR}
-# COPY --from=build-stage dist /usr/share/nginx/html
-# EXPOSE 80
-# CMD ["nginx", "-g", "daemon off;"]
+FROM nginx:stable-alpine as top_layer
+WORKDIR ${HOME_DIR}
+COPY --from=build-stage dist /usr/share/nginx/html
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
