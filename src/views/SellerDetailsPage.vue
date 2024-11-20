@@ -1,6 +1,6 @@
 <template>
   <div class="content-wrap">
-    <v-row class="rowContainerWrapper" style="flex: 0">
+    <v-row class="rowContainerWrapper">
       <v-col cols="12" class="colContainerWrapper px-3 pb-0">
         <v-row
           class="rowContainerWrapper px-2 pb-2"
@@ -34,167 +34,290 @@
           </div>
           <div>
             <v-btn @click="editSeller">
-              <div style="color: #008B8B; font-weight: bold">Edit Seller</div>
+              <div style="color: #008b8b; font-weight: bold">Edit Seller</div>
             </v-btn>
           </div>
         </v-row>
-        <v-row
-          class="rowContainerWrapper"
-          style="overflow-y: scroll; height: 90vh"
-        >
-          <v-col class="pa-0">
+        <v-row class="rowContainerWrapper">
+          <v-col class="pa-0" style="display: flex; flex-direction: column">
             <v-row
-              class="rowContainerWrapper pa-2"
+              class="rowContainerWrapper px-3"
               style="
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
+                flex: 0;
               "
             >
               <div style="font-weight: bold">Seller Information</div>
-              <div
-                style="
-                  background-color: white;
-                  border-radius: 5px;
-                  cursor: pointer;
-                "
+              <v-icon
+                v-if="showDetails"
+                style="border-radius: 5px; cursor: pointer"
+                size="30"
+                @click="toggleDetails"
+                >mdi-chevron-up</v-icon
               >
-                <v-icon size="40" color="#008B8B">mdi-menu-down-outline</v-icon>
-              </div>
+              <v-icon
+                v-if="!showDetails"
+                style="border-radius: 5px; cursor: pointer"
+                size="30"
+                @click="toggleDetails"
+                >mdi-chevron-down</v-icon
+              >
             </v-row>
-            <v-row class="rowContainerWrapper">
-              <v-col>
-                <v-row class="rowContainerWrapper">
-                  <div class="info-header">Name</div>
-                </v-row>
-                <v-row class="rowContainerWrapper">
-                  <v-progress-circular
-                    color="#0F7C80"
-                    indeterminate
-                    :size="25"
-                    v-if="loadingData"
-                  ></v-progress-circular>
-                  <div class="info-text">{{ sellerObj.fullName }}</div>
-                </v-row>
-              </v-col>
-              <v-col>
-                <v-row class="rowContainerWrapper">
-                  <div class="info-header">Mobile Number</div>
-                </v-row>
-                <v-row class="rowContainerWrapper">
-                  <v-progress-circular
-                    color="#0F7C80"
-                    indeterminate
-                    :size="25"
-                    v-if="loadingData"
-                  ></v-progress-circular>
-                  <div class="info-text">{{ sellerObj.whatsAppNumber }}</div>
-                </v-row>
-              </v-col>
-              <v-col>
-                <v-row class="rowContainerWrapper">
-                  <div class="info-header">Whatsapp</div>
-                </v-row>
-                <v-row class="rowContainerWrapper">
-                  <v-progress-circular
-                    color="#0F7C80"
-                    indeterminate
-                    :size="25"
-                    v-if="loadingData"
-                  ></v-progress-circular>
-                  <div class="info-text">{{ sellerObj.whatsAppNumber }}</div>
-                </v-row>
-              </v-col>
-              <v-col>
-                <v-row class="rowContainerWrapper">
-                  <div class="info-header">State</div>
-                </v-row>
-                <v-row class="rowContainerWrapper">
-                  <v-progress-circular
-                    color="#0F7C80"
-                    indeterminate
-                    :size="25"
-                    v-if="loadingData"
-                  ></v-progress-circular>
-                  <div class="info-text">{{ sellerObj.status }}</div>
-                </v-row>
-              </v-col>
-              <v-col>
-                <v-row class="rowContainerWrapper">
-                  <div class="info-header">Agent</div>
-                </v-row>
-                <v-row class="rowContainerWrapper">
-                  <div class="info-text">Sam Smith| 0772233445</div>
-                </v-row>
-              </v-col>
-            </v-row>
-            <v-row
-              class="rowContainerWrapper py-2"
-              style="
-                align-items: center;
-                justify-content: center;
-              "
-            >
-              <v-card class="pa-2" style="flex: 1; border: 1px solid #86868d">
-                <v-card-item>
-                  <div
+            <div v-if="showDetails" style="flex: 0">
+              <v-row class="rowContainerWrapper">
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Name</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <v-progress-circular
+                      color="#0F7C80"
+                      indeterminate
+                      :size="25"
+                      v-if="loadingData"
+                    ></v-progress-circular>
+                    <div class="info-text">{{ sellerObj.fullName }}</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Email</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <v-progress-circular
+                      color="#0F7C80"
+                      indeterminate
+                      :size="25"
+                      v-if="loadingData"
+                    ></v-progress-circular>
+                    <div class="info-text">{{ sellerObj.email }}</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Mobile Number</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <v-progress-circular
+                      color="#0F7C80"
+                      indeterminate
+                      :size="25"
+                      v-if="loadingData"
+                    ></v-progress-circular>
+                    <div class="info-text">{{ sellerObj.whatsAppNumber }}</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Whatsapp Number</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <v-progress-circular
+                      color="#0F7C80"
+                      indeterminate
+                      :size="25"
+                      v-if="loadingData"
+                    ></v-progress-circular>
+                    <div class="info-text">{{ sellerObj.whatsAppNumber }}</div>
+                  </v-row>
+                </v-col>
+              </v-row>
+              <v-row
+                class="rowContainerWrapper"
+                style="display: flex; align-items: center"
+              >
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Address</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <v-progress-circular
+                      color="#0F7C80"
+                      indeterminate
+                      :size="25"
+                      v-if="loadingData"
+                    ></v-progress-circular>
+                    <div class="info-text">{{ sellerObj.address }}</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Country</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <v-progress-circular
+                      color="#0F7C80"
+                      indeterminate
+                      :size="25"
+                      v-if="loadingData"
+                    ></v-progress-circular>
+                    <div class="info-text">{{ sellerObj.whatsAppNumber }}</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Agent</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <v-progress-circular
+                      color="#0F7C80"
+                      indeterminate
+                      :size="25"
+                      v-if="loadingData"
+                    ></v-progress-circular>
+                    <div class="info-text">Agent</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row
+                    class="rowContainerWrapper"
                     style="
                       display: flex;
                       justify-content: space-between;
                       align-items: center;
-                      padding-top: 5px;
                     "
                   >
-                    <v-card-title style="font-weight: bold">
-                    Property list
-                  </v-card-title>
-                    <div>
-                      <v-btn
-                        class="pa-3"
-                        variant="outlined"
-                        style="
-                          color: #008B8B;
-                          font-weight: 600;
-                          font-size: 14px;
-                          display: flex;
-                          background-color: white;
-                        "
-                        hide-details
-                      >
-                        <v-icon class="mr-3">mdi-plus-box</v-icon>
-                        Add new property
-                      </v-btn>
-                      
+                    <div class="info-header">NIC</div>
+                    <div
+                      :disabled="loadingData"
+                      style="
+                        cursor: pointer;
+                        text-decoration: underline;
+                        color: #366bfd;
+                        font-size: 14px;
+                      "
+                    >
+                      view
                     </div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <v-progress-circular
+                      color="#0F7C80"
+                      indeterminate
+                      :size="25"
+                      v-if="loadingData"
+                    ></v-progress-circular>
+                    <div class="info-text">Agent</div>
+                  </v-row>
+                </v-col>
+              </v-row>
+            </div>
+            <v-row class="rowContainerWrapper">
+              <v-col style="display: flex; flex-direction: column">
+                <v-row
+                  class="rowContainerWrapper pb-2"
+                  style="padding-top: 5px; font-weight: bold; flex: 0"
+                >
+                  Property list
+                </v-row>
+                <v-row class="rowContainerWrapper pb-2" style="flex: 0">
+                  <v-btn
+                    class="pa-3"
+                    variant="outlined"
+                    style="
+                      color: #008b8b;
+                      font-weight: 600;
+                      font-size: 14px;
+                      display: flex;
+                      background-color: white;
+                    "
+                    hide-details
+                  >
+                    <v-icon class="mr-3">mdi-plus-box</v-icon>
+                    Add new property
+                  </v-btn>
+                </v-row>
+                <v-card
+                  variant="outlined"
+                  color="#cbcbcb"
+                  style="
+                    background-color: white;
+                    display: flex;
+                    flex-direction: column;
+                    flex: 1 0 auto;
+                  "
+                  rounded="lg"
+                >
+                  <div
+                    style="
+                      display: flex;
+                      flex-direction: column;
+                      flex: 1 0 auto;
+                    "
+                    class="main-txt-color-class"
+                  >
+                    <v-data-table
+                      style="flex: 1 0 auto; overflow-y: auto; height: 200px"
+                      :headers="clientAccountHeaders"
+                      :loading="loading"
+                      :items="items"
+                      :fixed-header="true"
+                      item-value="adGroupID"
+                      :items-per-page="itemsPerPage"
+                      class="elevation-1 custom-table"
+                      @click:row="openSelectedRowDialog"
+                      @click.stop="drawer = !drawer"
+                      hide-default-footer
+                    >
+                    </v-data-table>
+
+                    <!-- <v-row> -->
+                  </div>
+                </v-card>
+                <!-- <v-row class="rowContainerWrapper" style="flex: 1">
+                  <div
+                    style="
+                      display: flex;
+                      flex-direction: column;
+                      flex: 1 0 auto;
+                    "
+                    class="main-txt-color-class"
+                  >
+                    <v-data-table
+                      style="flex: 1 0 auto; overflow-y: auto; height: 200px"
+                      :headers="clientAccountHeaders"
+                      :loading="loading"
+                      :items="items"
+                      :fixed-header="true"
+                      item-value="adGroupID"
+                      :items-per-page="itemsPerPage"
+                      class="elevation-1 custom-table"
+                      @click:row="openSelectedRowDialog"
+                      @click.stop="drawer = !drawer"
+                      hide-default-footer
+                    >
+                    </v-data-table>
                   </div>
                   
-                </v-card-item>
-                <v-card-item>
-                  <v-data-table
-                    style="flex: 1 0 auto; overflow-y: auto"
-                    :headers="clientAccountHeaders"
-                    :loading="loading"
-                    :items="items"
-                    :fixed-header="true"
-                    item-value="adGroupID"
-                    :items-per-page="itemsPerPage"
-                    class="elevation-1 custom-table"
-                    @click:row="openSelectedRowDialog"
-                    @click.stop="drawer = !drawer"
-                    hide-default-footer
-                  >
-                  </v-data-table>
-                  <!-- Advanced Features Section -->
-                  <div
-                    style="
-                      display: flex;
-                      justify-content: space-between;
-                      align-items: center;
-                      padding-top: 5px;
-                    "
-                  >
-                    <v-spacer></v-spacer>
-                      <!-- <v-btn
+                </v-row> -->
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding-top: 5px;
+                  "
+                >
+                  <v-spacer></v-spacer>
+                  <!-- <v-btn
                     density="compact"
                     style="min-width: 0; padding: 0; margin: 5px"
                   >
@@ -210,62 +333,66 @@
                       >mdi-refresh</v-icon
                     >
                   </v-btn> -->
-                    
 
-                    <div>
-                      <div class="pagination">
-                        <v-btn
-                          variant="text"
-                          @click="firstPage"
-                          :disabled="currentPage === 1"
-                        >
-                          <v-icon>mdi-page-first</v-icon>
-                        </v-btn>
-                        <v-btn
-                          variant="text"
-                          @click="prevPage"
-                          :disabled="currentPage === 1"
-                        >
-                          <v-icon>mdi-chevron-left</v-icon>
-                        </v-btn>
-                        <span> {{ currentPage }} of {{ totalPages }}</span>
-                        <v-btn
-                          variant="text"
-                          @click="nextPage"
-                          :disabled="currentPage === totalPages"
-                        >
-                          <v-icon>mdi-chevron-right</v-icon>
-                        </v-btn>
-                        <v-btn
-                          variant="text"
-                          @click="lastPage"
-                          :disabled="currentPage === totalPages"
-                        >
-                          <v-icon>mdi-page-last</v-icon>
-                        </v-btn>
-                      </div>
+                  <div>
+                    <div class="pagination">
+                      <v-btn
+                        variant="text"
+                        @click="firstPage"
+                        :disabled="currentPage === 1"
+                      >
+                        <v-icon>mdi-page-first</v-icon>
+                      </v-btn>
+                      <v-btn
+                        variant="text"
+                        @click="prevPage"
+                        :disabled="currentPage === 1"
+                      >
+                        <v-icon>mdi-chevron-left</v-icon>
+                      </v-btn>
+                      <span> {{ currentPage }} of {{ totalPages }}</span>
+                      <v-btn
+                        variant="text"
+                        @click="nextPage"
+                        :disabled="currentPage === totalPages"
+                      >
+                        <v-icon>mdi-chevron-right</v-icon>
+                      </v-btn>
+                      <v-btn
+                        variant="text"
+                        @click="lastPage"
+                        :disabled="currentPage === totalPages"
+                      >
+                        <v-icon>mdi-page-last</v-icon>
+                      </v-btn>
                     </div>
                   </div>
-                </v-card-item>
-              </v-card>
-            </v-row>
+                </div>
 
-            
+                <!-- Advanced Features Section -->
+              </v-col>
+            </v-row>
           </v-col>
         </v-row>
-        <v-navigation-drawer v-model="drawer" location="right" temporary width="1500">
+        <v-navigation-drawer
+          v-model="drawer"
+          location="right"
+          temporary
+          width="1500"
+          style="display: flex;flex-direction: column;"
+        >
           <v-row
             class="rowContainerWrapper"
             style="
               display: flex;
-              justify-content: space-between;
-              align-items: center;
+              gap: 10px;
               flex: 0;
+              align-items: center;
               font-weight: bold;
             "
           >
-            <v-spacer></v-spacer>
             <v-icon @click="closeNaviationDrawer"> mdi-close </v-icon>
+            <div class="font-weight-black" style="font-size: 18px;">Property Details</div>
           </v-row>
           <PropertyDetailsComponent />
         </v-navigation-drawer>
@@ -330,11 +457,35 @@ export default {
       loading: false,
       loadingData: false,
       items: [
-        {date: "2024.10.23", city: "Negombo", address: "AAA", state: "", },
+        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
+        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
+        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
+        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
+        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
+        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
+        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
+        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
+        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
+        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
+        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
+        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
+        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
+        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
+        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
+        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
+        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
+        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
+        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
+        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
+        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
+        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
+        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
+        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
       ],
       currentPage: 1,
       totalPages: 1,
       drawer: null,
+      showDetails: true,
     };
   },
 
@@ -358,7 +509,7 @@ export default {
   },
 
   methods: {
-    editSeller(){
+    editSeller() {
       this.$router.push("/sellers/modify/" + this.$route.params.id);
     },
     openSelectedRowDialog(item) {
@@ -383,7 +534,7 @@ export default {
       this.loadingData = true;
       const options = {
         id: this.sellerId,
-        data: {}
+        data: {},
       };
 
       Service.getSeller(
@@ -402,9 +553,12 @@ export default {
         }
       );
     },
-    closeNaviationDrawer(){
+    closeNaviationDrawer() {
       this.drawer = false;
-    }
+    },
+    toggleDetails() {
+      this.showDetails = !this.showDetails;
+    },
   },
 };
 </script>
@@ -427,5 +581,11 @@ export default {
 .advertisement-note {
   background-color: rgb(252, 200, 69);
   padding: 5px;
+}
+
+.v-navigation-drawer__content{
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 !important;
 }
 </style>

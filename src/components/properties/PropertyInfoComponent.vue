@@ -1,6 +1,6 @@
 <template>
-  <div v-if="activeTab === tabType.PROPERTY_INFO">
-    <v-row>
+  <div v-if="activeTab === tabType.INFO">
+    <v-row class="rowContainerWrapper">
       <v-col cols="6">
         <v-card
           class="pa-2"
