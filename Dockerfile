@@ -27,6 +27,7 @@ RUN apk add --no-cache \
     bash  # Add bash here
 
 COPY --from=build-stage /home/mrg/dist /usr/share/nginx/html
+COPY --from=build-stage /home/mrg/node_version.txt /usr/share/nginx/html/node_version.txt
 
 EXPOSE 80
 
