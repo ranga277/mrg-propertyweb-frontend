@@ -780,7 +780,7 @@ export default {
         "description",
         side == "FRONT" ? "NIC Front" : "NIC Back"
       );
-      formData.append("file", image);
+      if(image) formData.append("file", image);
       formData.append("type", "NIC");
       const options = {
         data: formData,
@@ -821,7 +821,7 @@ export default {
         "description",
         side == "FRONT" ? "NIC Front" : "NIC Back"
       );
-      formData.append("file", image);
+      if(image) formData.append("file", image);
       formData.append("type", "NIC");
       const options = {
         data: formData,
