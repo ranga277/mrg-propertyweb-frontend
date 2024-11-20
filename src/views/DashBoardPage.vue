@@ -1,247 +1,536 @@
 <template>
-  <div class="content-wrap">
+  <div class="content-wrap" style="background-color: white">
     <v-row class="rowContainerWrapper" style="flex: 0">
       <v-col cols="12" class="colContainerWrapper px-3 pb-0">
-        <div style="
+        <div
+          style="
             display: flex;
             justify-content: space-between;
             align-items: center;
-          ">
-          <div style="font-size: 30px; font-weight: bold;" class="main-txt-color-class">
-            Dashboard
+          "
+        >
+          <v-spacer></v-spacer>
+          <div
+            style="
+              font-size: 15px;
+              border: solid 1px #d3d3d3;
+              color: #666666;
+              border-radius: 20px;
+              width: 400px;
+            "
+            class="pa-2"
+          >
+            Search Properties..
           </div>
-
+          <v-btn color="white" class="active-button pl-8 pr-8 ma-2"
+            >Set on map
+          </v-btn>
+          <v-spacer></v-spacer>
         </div>
       </v-col>
     </v-row>
 
-    <v-row class="rowContainerWrapper content-section">
-      <v-col cols="8" class="colContainerWrapper">
-        <v-card rounded="lg" variant="outlined"  style="
+    <v-row class="rowContainerWrapper pb-3 px-3">
+      <div
+        style="
+          display: flex;
+          flex-direction: column;
+          flex: 1 0 auto;
+          width: 100%;
+        "
+      >
+        <div style="font-size: 14px; font-weight: bold">Recently Added</div>
+        <v-slide-group v-model="model" class="pa-4" center-active show-arrows>
+          <v-slide-group-item
+            v-for="item in items"
+            :key="item.id"
+            v-slot="{ isSelected, toggle }"
+          >
+            <v-card
+              style="background-color: #eae0d566"
+              class="ma-0"
+              width="200"
+              @click="toggle"
+            >
+              <div style="display:flex;">
+                <v-img
+                  class="my-1 mx-1"
+                  style="border-radius: 15px"
+                  :src="item.image"
+                  lazy-src="../assets/placeholder.png"
+                  max-height="90"
+                  max-width="90"
+                  min-height="90"
+                  min-width="90"
+                  cover
+                  @load="test"
+                  @error="test1"
+                >
+                  <template v-slot:placeholder>
+                    <v-row
+                      class="fill-height ma-0"
+                      align="center"
+                      justify="center"
+                    >
+                      <v-progress-circular
+                        v-if="!isLoaded"
+                        size="20"
+                        width="2"
+                        indeterminate
+                        color="blue-grey darken-1"
+                      ></v-progress-circular>
+                    </v-row>
+                  </template>
+
+                  <v-icon
+                    v-if="item.imageError"
+                    color="error"
+                    depressed
+                    style="
+                      position: absolute;
+                      right: 0;
+                      bottom: 0;
+                      background-color: #ffffff;
+                      border-radius: 50%;
+                    "
+                    >mdi-alert-circle</v-icon
+                  >
+                </v-img>
+                <div class="ma-1">
+                    <div style="font-weight: bold">
+                      {{ item.propertyItemCol.propertyItem }}
+                    </div>
+                    <div>
+                      {{ item.propertyItemCol.city }}
+                    </div>
+                  </div>
+              </div>
+              <div class="d-flex fill-height align-center justify-center">
+                <v-scale-transition>
+                  <v-icon
+                    v-if="isSelected"
+                    color="white"
+                    icon="mdi-close-circle-outline"
+                    size="48"
+                  ></v-icon>
+                </v-scale-transition>
+              </div>
+            </v-card>
+          </v-slide-group-item>
+        </v-slide-group>
+        <div style="font-size: 16px; font-weight: bold">
+          Recently Engaged Properties
+        </div>
+        <v-card
+          rounded="lg"
+          style="
             background-color: white;
             display: flex;
             flex-direction: column;
             flex: 1 0 auto;
-            border-color: #cbcbcb;
-          ">
-
-          <div class="d-flex align-center justify-space-between pa-3">
-            <div >Performance</div>
-            <div class="d-flex align-center" style="gap: 5px;">
-              <div class="pa-1" style="background-color: gainsboro; border-radius: 5px;" >June, 25,20204</div>
-              <span>To</span>
-              <div class="pa-1" style="background-color: gainsboro; border-radius: 5px;" >September, 25,20204</div>
-              <v-icon>mdi-calendar-range</v-icon>
-            </div>
-          </div>
-
-          <!-- :is-loading="true" -->
-          <div style="
-              flex: 1 0 auto;
-              height: 100px;
-              overflow-y: auto;
-            " class="pa-2 main-txt-color-class">
-            <!-- <div> -->
-            <div class="mb-10">
-              <Line :data="datacollection" :options="options" />
-            </div>
-            <div>
-              <Bar id="my-chart-id" :options="chartOptions" :data="chartData" />
-            </div>
-            <!-- </div> -->
-          </div>
-        </v-card>
-      </v-col>
-      <v-col cols="4" class="colContainerWrapper px-3" style="">
-        <v-card rounded="lg" variant="outlined" color="#cbcbcb" style="
-            background-color: white;
-            display: flex;
-            flex-direction: column;
-            flex: 1 0 auto;
-          ">
-          <div style="
+          "
+        >
+          <div
+            style="
               display: flex;
               flex-direction: column;
-              row-gap: 5%;
               flex: 1 0 auto;
-            " class="pa-2 main-txt-color-class">
-            <!-- <div> -->
-
-            <div style="flex: 1 0 auto; height: 100px; overflow-y: auto">
-              <div v-for="(item, idx) in summaryList" :key="idx" style="
+              width: 100%;
+            "
+          >
+            <v-card
+              rounded="lg"
+              style="
+                background-color: white;
+                display: flex;
+                flex-direction: column;
+                flex: 1 0 auto;
+              "
+            >
+              <div
+                style="
                   display: flex;
-                  justify-content: space-between;
-                  align-items: center;
-                  padding: 3%;
-                  border-radius: 10px;
-                " class="mb-4 main-border-color-class">
-                <div style="font-weight: bold; font-size: 20px">
-                  {{ item.name }}
-                </div>
-                <div style="font-weight: bold; font-size: 20px">
-                  {{ item.value }}
+                  flex-direction: column;
+                  flex: 1 0 auto;
+                  color: #001d5a;
+                "
+              >
+                <v-data-table
+                  style="flex: 1 0 auto; height: 100px; overflow-y: auto"
+                  v-model:expanded="expanded"
+                  :headers="headers"
+                  :loading="loading"
+                  :items="items"
+                  :fixed-header="true"
+                  item-value="id"
+                  return-object
+                  :items-per-page="itemsPerPage"
+                  @click:row="editUser"
+                  class="elevation-1 custom-table py-1"
+                  hide-default-footer
+                  hide-default-header
+                >
+                  <template v-slot:[`item.image`]="{ item }">
+                    <!-- <img :src="item.image" style="width: 50px; height: 50px" /> -->
+
+                    <v-img
+                      class="my-3 mx-0"
+                      style="border-radius: 15px"
+                      :src="item.image"
+                      lazy-src="../assets/placeholder.png"
+                      max-height="100"
+                      max-width="200"
+                      min-height="48"
+                      min-width="48"
+                      cover
+                      @load="test"
+                      @error="test1"
+                    >
+                      <template v-slot:placeholder>
+                        <v-row
+                          class="fill-height ma-0"
+                          align="center"
+                          justify="center"
+                        >
+                          <v-progress-circular
+                            v-if="!isLoaded"
+                            size="20"
+                            width="2"
+                            indeterminate
+                            color="blue-grey darken-1"
+                          ></v-progress-circular>
+                        </v-row>
+                      </template>
+
+                      <v-icon
+                        v-if="item.imageError"
+                        color="error"
+                        depressed
+                        style="
+                          position: absolute;
+                          right: 0;
+                          bottom: 0;
+                          background-color: #ffffff;
+                          border-radius: 50%;
+                        "
+                        >mdi-alert-circle</v-icon
+                      >
+                    </v-img>
+                  </template>
+                  <template v-slot:[`item.propertyItemCol`]="{ item }">
+                    <div style="font-weight: bold">
+                      {{ item.propertyItemCol.propertyItem }}
+                    </div>
+                    <div>
+                      {{ item.propertyItemCol.city }}
+                    </div>
+                    <!-- <h2 class="mb-0">
+                      {{ item.propertyItemCol.propertyItem }}
+                    </h2>
+                    <h4 class="mb-0">
+                      {{ item.propertyItemCol.city }}
+                    </h4> -->
+                  </template>
+                  <template v-slot:[`item.status`]="{ item }">
+                    <div
+                      style="font-size: 15px; border-radius: 20px; width: 140px"
+                      class="pa-2 ready-to-sell-status-preview"
+                    >
+                      <v-icon>mdi-circle-small</v-icon>
+                      {{ item.status }}
+                    </div>
+                    <!-- <h3 class="mb-0">
+                      {{ "Created on " + item.otherDetails.createdOn }}
+                    </h3> -->
+                  </template>
+                  <template v-slot:[`item.otherDetails`]="{ item }">
+                    <div>Created on</div>
+                    <div>
+                      {{ item.otherDetails.createdOn }}
+                    </div>
+                    <!-- <h3 class="mb-0">
+                      {{ "Created on " + item.otherDetails.createdOn }}
+                    </h3> -->
+                  </template>
+                  <template v-slot:[`item.action`]="{ item }">
+                    <v-col
+                      style="display: flex; font-weight: bold"
+                      class="align-center justify-center"
+                      ><div>Actions</div></v-col
+                    >
+                    <v-col
+                      style="display: flex"
+                      class="align-center justify-center"
+                    >
+                      <v-btn
+                        v-if="item"
+                        color="white"
+                        class="active-button pl-8 pr-8 ma-2"
+                        >Inactive
+                      </v-btn>
+                      <v-btn
+                        v-if="item"
+                        color="white"
+                        class="active-button pl-8 pr-8 ma-2"
+                        >Archive
+                      </v-btn>
+                    </v-col>
+                  </template>
+                </v-data-table>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  "
+                >
+                  <div>
+                    <v-btn
+                      density="compact"
+                      style="min-width: 0; padding: 0; margin: 5px"
+                    >
+                      <v-icon style="min-width: 0; padding: 0">mdi-tune</v-icon>
+                    </v-btn>
+
+                    <v-btn
+                      density="compact"
+                      style="min-width: 0; padding: 0; margin: 5px"
+                      @click="reloadList"
+                    >
+                      <v-icon style="min-width: 0; padding: 0"
+                        >mdi-refresh</v-icon
+                      >
+                    </v-btn>
+                  </div>
+
+                  <div>
+                    <div class="pagination">
+                      <v-btn
+                        variant="text"
+                        @click="firstPage"
+                        :disabled="currentPage === 1"
+                      >
+                        <v-icon>mdi-page-first</v-icon>
+                      </v-btn>
+                      <v-btn
+                        variant="text"
+                        @click="prevPage"
+                        :disabled="currentPage === 1"
+                      >
+                        <v-icon>mdi-chevron-left</v-icon>
+                      </v-btn>
+                      <span> {{ currentPage }} of {{ totalPages }}</span>
+                      <v-btn
+                        variant="text"
+                        @click="nextPage"
+                        :disabled="currentPage === totalPages"
+                      >
+                        <v-icon>mdi-chevron-right</v-icon>
+                      </v-btn>
+                      <v-btn
+                        variant="text"
+                        @click="lastPage"
+                        :disabled="currentPage === totalPages"
+                      >
+                        <v-icon>mdi-page-last</v-icon>
+                      </v-btn>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-            <div>
-              <Doughnut :data="doughnutData" :options="doughnutOptions" />
-            </div>
-            <!-- </div> -->
+            </v-card>
           </div>
-          <!-- {{ value }} -->
         </v-card>
-      </v-col>
+
+        <!-- </v-row> -->
+      </div>
     </v-row>
   </div>
 </template>
 
 <script>
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend,
-  ArcElement,
-} from "chart.js";
-import { Line } from "vue-chartjs";
-import { Bar } from "vue-chartjs";
-import { Doughnut } from "vue-chartjs";
-import globals from "@/globals";
-
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend,
-  ArcElement
-);
-
 export default {
   data() {
     return {
-      globals,
-      summaryList: [
-        {
-          name: "Sellers Registered",
-          value: 3,
-        },
-        {
-          name: "Properties(Pending)",
-          value: 1,
-        },
-        {
-          name: "Agent(franchises/L1)",
-          value: 1,
-        },
-
+      mediaList: [
+        "1",
+        "2",
+        "3",
+        "1",
+        "2",
+        "3",
+        "1",
+        "2",
+        "3",
+        "1",
+        "2",
+        "3",
+        "1",
+        "2",
+        "3",
+        "1",
+        "2",
+        "3",
+        "1",
+        "2",
+        "3",
+        "1",
+        "2",
+        "3",
       ],
-      datacollection: {
-        labels: [
-          "January",
-          "February",
-          "March",
-          "April",
-          "May",
-          "June",
-          "July",
-          "August",
-          "September",
-          "October",
-          "November",
-          "December",
-        ],
-        datasets: [
-          {
-            label: "Data One",
-            borderColor: "grey",
-            backgroundColor: "#CCCCFF",
-            data: [40, 39, 10, 40, 39, 80, 40],
-            fill: false,
+      headers: [
+        {
+          title: "Image",
+          key: "image",
+          //   minWidth: "200px",
+        },
+        {
+          title: "Property Item",
+          key: "propertyItemCol",
+          minWidth: "200px",
+        },
+        {
+          title: "Status",
+          key: "status",
+          minWidth: "200px",
+        },
+        {
+          title: "Other Details",
+          key: "otherDetails",
+          minWidth: "200px",
+        },
+        // {
+        //   title: "",
+        //   key: "data-table-expand",
+        //   // minWidth: "200px",
+        // },
+        {
+          title: "Action",
+          key: "action",
+          minWidth: "200px",
+        },
+      ],
+      loading: false,
+      items: [
+        {
+          image:
+            "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-1.webp",
+          propertyItemCol: {
+            propertyItem: "sell 232134",
+            city: "Colombo 03",
           },
-        ],
-      },
-      options: {
-        responsive: true,
-      },
-      chartData: {
-        labels: [
-          "Label 1",
-          "Label 2",
-          "Label 3",
-          "Label 4",
-          "Label 5",
-          "Label 6",
-        ],
-        datasets: [
-          {
-            label: "Sample Data",
-            data: [300, 250, 200, 150, 100, 50],
-            borderWidth: 2,
-            borderColor: "grey",
-            backgroundColor: "#CCCCFF",
-            barThickness: 10,
-          },
-        ],
-      },
-      chartOptions: {
-        scales: {
-          y: {
-            beginAtZero: true,
-            grid: {
-              color: "#E0E0E0",
-            },
-          },
-          x: {
-            grid: {
-              display: false,
-            },
+          status: "Ready to Sell",
+          otherDetails: {
+            createdOn: "11/11/2024",
           },
         },
-        plugins: {
-          legend: {
-            display: false,
+        {
+          image:
+            "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-1.webp",
+          propertyItemCol: {
+            propertyItem: "sell 232134",
+            city: "Colombo 03",
+          },
+          status: "Ready to Sell",
+          otherDetails: {
+            createdOn: "11/11/2024",
           },
         },
-      },
-      doughnutData: {
-        labels: ["Label 1", "Label 2", "Label 3", "Label 4"],
-        datasets: [
-          {
-            backgroundColor: ["#41B883", "#E46651", "#00D8FF", "#DD1B16"],
-            data: [40, 20, 80, 10],
+        {
+          image:
+            "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-1.webp",
+          propertyItemCol: {
+            propertyItem: "sell 232134",
+            city: "Colombo 03",
           },
-        ],
-      },
-      doughnutOptions: {
-        responsive: true,
-        maintainAspectRatio: false,
-      },
-      viewAccountDetails: false,
-      date1:'',
-      date2:'',
+          status: "Ready to Sell",
+          otherDetails: {
+            createdOn: "11/11/2024",
+          },
+        },
+        {
+          image:
+            "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-1.webp",
+          propertyItemCol: {
+            propertyItem: "sell 232134",
+            city: "Colombo 03",
+          },
+          status: "Ready to Sell",
+          otherDetails: {
+            createdOn: "11/11/2024",
+          },
+        },
+        {
+          image:
+            "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-1.webp",
+          propertyItemCol: {
+            propertyItem: "sell 232134",
+            city: "Colombo 03",
+          },
+          status: "Ready to Sell",
+          otherDetails: {
+            createdOn: "11/11/2024",
+          },
+        },
+        {
+          image:
+            "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-1.webp",
+          propertyItemCol: {
+            propertyItem: "sell 232134",
+            city: "Colombo 03",
+          },
+          status: "Ready to Sell",
+          otherDetails: {
+            createdOn: "11/11/2024",
+          },
+        },
+        {
+          image:
+            "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-1.webp",
+          propertyItemCol: {
+            propertyItem: "sell 232134",
+            city: "Colombo 03",
+          },
+          status: "Ready to Sell",
+          otherDetails: {
+            createdOn: "11/11/2024",
+          },
+        },
+        {
+          image:
+            "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-1.webp",
+          propertyItemCol: {
+            propertyItem: "sell 232134",
+            city: "Colombo 03",
+          },
+          status: "Ready to Sell",
+          otherDetails: {
+            createdOn: "11/11/2024",
+          },
+        },
+        {
+          image:
+            "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-1.webp",
+          propertyItemCol: {
+            propertyItem: "sell 232134",
+            city: "Colombo 03",
+          },
+          status: "Ready to Sell",
+          otherDetails: {
+            createdOn: "11/11/2024",
+          },
+        },
+      ],
+      itemsPerPage: 25,
+      currentPage: 1,
+      totalCount: 0,
     };
   },
-  components: {
-    Line,
-    Bar,
-    Doughnut,
-  },
-  created() { },
+  components: {},
+  created() {},
   methods: {
     gotoShoppingCart() {
       // this.$router.push("/client");
-    },
-    closeAccountDetails() {
-      this.viewAccountDetails = false;
     },
   },
 };
@@ -250,5 +539,22 @@ export default {
 <style>
 canvas.custom-canvas {
   width: 100% !important;
+}
+.ready-to-sell-status-preview {
+  background-color: #6191f24d;
+  color: #2b6ef6 !important;
+  font-weight: 700;
+}
+.pending-status-preview {
+  background-color: #f9c05d4d;
+  color: #e19511 !important;
+  font-weight: 700;
+}
+.media-scroller {
+  display: grid;
+  grid-auto-flow: column;
+  /* grid-auto-columns: 15%; */
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
 }
 </style>
