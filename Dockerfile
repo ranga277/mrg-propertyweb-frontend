@@ -25,9 +25,9 @@ RUN npm ci
 RUN npm run build
 
 # access port
-EXPOSE 8080
+#EXPOSE 8080
 
-USER usr-mrg
+#USER usr-mrg
 
 #CMD [ "npm", "start" ]
 
