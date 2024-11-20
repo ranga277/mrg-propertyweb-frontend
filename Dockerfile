@@ -19,7 +19,7 @@ RUN ls -al
 RUN npm install
 
 # Fix any dependency issues
-# RUN npm audit fix
+RUN npm audit fix
 
 # Build the Vue.js application
 RUN npm run build
