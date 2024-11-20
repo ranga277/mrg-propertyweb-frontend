@@ -25,17 +25,17 @@ RUN npm ci
 # Build the Vue.js application
 RUN npm run build
 
-# access port
+ access port
 #EXPOSE 8080
 
-#USER usr-mrg
+USER usr-mrg
 
-#CMD [ "npm", "start" ]
+CMD [ "npm", "start" ]
 
 
 # ngnx if required
-FROM nginx:stable-alpine as production-stage
-WORKDIR ${HOME_DIR}
-COPY --from=build-stage /home/mrg/dist /usr/share/nginx/html
-EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
+# FROM nginx:stable-alpine as production-stage
+# WORKDIR ${HOME_DIR}
+# COPY --from=build-stage /home/mrg/dist /usr/share/nginx/html
+# EXPOSE 80
+# CMD ["nginx", "-g", "daemon off;"]
