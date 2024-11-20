@@ -1,4 +1,4 @@
-FROM node:18-alpine as base_layer
+FROM node:18-alpine as build-stage
 
 
 ENV HOME_DIR=/home/mrg
