@@ -32,6 +32,11 @@
               Buyer > Buyer Details
             </div>
           </div>
+          <div>
+            <v-btn @click="editBuyer">
+              <div style="color: #008b8b; font-weight: bold">Edit Buyer</div>
+            </v-btn>
+          </div>
         </v-row>
         <v-row
           class="rowContainerWrapper"
@@ -39,142 +44,185 @@
         >
           <v-col class="pa-0">
             <v-row
-              class="rowContainerWrapper pa-2"
+              class="rowContainerWrapper"
               style="
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
+                flex: 0;
               "
             >
+              <div style="font-weight: bold">Buyer Information</div>
+              <v-icon
+                v-if="showDetails"
+                style="border-radius: 5px; cursor: pointer"
+                size="30"
+                @click="toggleDetails"
+                >mdi-chevron-up</v-icon
+              >
+              <v-icon
+                v-if="!showDetails"
+                style="border-radius: 5px; cursor: pointer"
+                size="30"
+                @click="toggleDetails"
+                >mdi-chevron-down</v-icon
+              >
             </v-row>
-            <div
-              style="
-                display: grid;
-                grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
-                row-gap: 5px;
-                column-gap: 5px;
-              "
-            >
-              <v-col>
-                <v-row class="rowContainerWrapper">
-                  <div class="info-header">Name</div>
-                </v-row>
-                <v-row class="rowContainerWrapper">
-                  <v-progress-circular
-                    color="#0F7C80"
-                    indeterminate
-                    :size="25"
-                    v-if="loadingData"
-                  ></v-progress-circular>
-                  <div class="info-text"></div>
-                </v-row>
-              </v-col>
-              <v-col>
-                <v-row class="rowContainerWrapper">
-                  <div class="info-header">Mobile Number</div>
-                </v-row>
-                <v-row class="rowContainerWrapper">
-                  <v-progress-circular
-                    color="#0F7C80"
-                    indeterminate
-                    :size="25"
-                    v-if="loadingData"
-                  ></v-progress-circular>
-                  <div class="info-text"></div>
-                </v-row>
-              </v-col>
-              <v-col>
-                <v-row class="rowContainerWrapper">
-                  <div class="info-header">Whatsapp</div>
-                </v-row>
-                <v-row class="rowContainerWrapper">
-                  <v-progress-circular
-                    color="#0F7C80"
-                    indeterminate
-                    :size="25"
-                    v-if="loadingData"
-                  ></v-progress-circular>
-                  <div class="info-text"></div>
-                </v-row>
-              </v-col>
-              <v-col>
-                <v-row class="rowContainerWrapper">
-                  <div class="info-header">State</div>
-                </v-row>
-                <v-row class="rowContainerWrapper">
-                  <v-progress-circular
-                    color="#0F7C80"
-                    indeterminate
-                    :size="25"
-                    v-if="loadingData"
-                  ></v-progress-circular>
-                  <div class="info-text"></div>
-                </v-row>
-              </v-col>
-              <v-col>
-                <v-row class="rowContainerWrapper">
-                  <div class="info-header">Agent</div>
-                </v-row>
-                <v-row class="rowContainerWrapper">
-                  <div class="info-text">Sam Smith| 0772233445</div>
-                </v-row>
-              </v-col>
-              <v-col>
-                <v-row class="rowContainerWrapper">
-                  <div class="info-header">Address</div>
-                </v-row>
-                <v-row class="rowContainerWrapper">
-                  <v-progress-circular
-                    color="#0F7C80"
-                    indeterminate
-                    :size="25"
-                    v-if="loadingData"
-                  ></v-progress-circular>
-                  <div class="info-text">123, ABC Road, XYZ</div>
-                </v-row>
-              </v-col>
-              <v-col>
-                <v-row class="rowContainerWrapper">
-                  <div class="info-header">City</div>
-                </v-row>
-                <v-row class="rowContainerWrapper">
-                  <v-progress-circular
-                    color="#0F7C80"
-                    indeterminate
-                    :size="25"
-                    v-if="loadingData"
-                  ></v-progress-circular>
-                  <div class="info-text">Colombo 02</div>
-                </v-row>
-              </v-col>
-              <v-col>
-                <v-row class="rowContainerWrapper">
-                  <div class="info-header">Country</div>
-                </v-row>
-                <v-row class="rowContainerWrapper">
-                  <v-progress-circular
-                    color="#0F7C80"
-                    indeterminate
-                    :size="25"
-                    v-if="loadingData"
-                  ></v-progress-circular>
-                  <div class="info-text">Sri Lanka</div>
-                </v-row>
-              </v-col>
-              <v-col>
-                <v-row class="rowContainerWrapper">
-                  <div class="info-header">NIC</div>
-                </v-row>
-                <v-row class="rowContainerWrapper">
-                  <v-progress-circular
-                    color="#0F7C80"
-                    indeterminate
-                    :size="25"
-                    v-if="loadingData"
-                  ></v-progress-circular>
-                  <div class="info-text">83456782903V</div>
-                </v-row>
-              </v-col>
+
+            <div v-if="showDetails" style="flex: 0">
+              <v-row class="rowContainerWrapper">
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Name</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <v-progress-circular
+                      color="#0F7C80"
+                      indeterminate
+                      :size="25"
+                      v-if="loadingData"
+                    ></v-progress-circular>
+                    <div class="info-text">{{ buyerObj.fullName }}</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Email</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <v-progress-circular
+                      color="#0F7C80"
+                      indeterminate
+                      :size="25"
+                      v-if="loadingData"
+                    ></v-progress-circular>
+                    <div class="info-text">{{ buyerObj.email }}</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Mobile Number</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <v-progress-circular
+                      color="#0F7C80"
+                      indeterminate
+                      :size="25"
+                      v-if="loadingData"
+                    ></v-progress-circular>
+                    <div class="info-text">{{ buyerObj.mobileNumber }}</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Whatsapp Number</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <v-progress-circular
+                      color="#0F7C80"
+                      indeterminate
+                      :size="25"
+                      v-if="loadingData"
+                    ></v-progress-circular>
+                    <div class="info-text">{{ buyerObj.whatsAppNumber }}</div>
+                  </v-row>
+                </v-col>
+              </v-row>
+              <v-row
+                class="rowContainerWrapper"
+                style="display: flex; align-items: center"
+              >
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Address</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <v-progress-circular
+                      color="#0F7C80"
+                      indeterminate
+                      :size="25"
+                      v-if="loadingData"
+                    ></v-progress-circular>
+                    <div class="info-text">{{ buyerObj.address }}</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">City</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <v-progress-circular
+                      color="#0F7C80"
+                      indeterminate
+                      :size="25"
+                      v-if="loadingData"
+                    ></v-progress-circular>
+                    <div class="info-text">{{ buyerObj.city }}</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Country</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <v-progress-circular
+                      color="#0F7C80"
+                      indeterminate
+                      :size="25"
+                      v-if="loadingData"
+                    ></v-progress-circular>
+                    <div class="info-text">{{ buyerObj.country }}</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row
+                    class="rowContainerWrapper"
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      align-items: center;
+                    "
+                  >
+                    <div class="info-header">NIC</div>
+                    <div
+                      :disabled="loadingData"
+                      style="
+                        cursor: pointer;
+                        text-decoration: underline;
+                        color: #366bfd;
+                        font-size: 14px;
+                      "
+                    >
+                      view
+                    </div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <v-progress-circular
+                      color="#0F7C80"
+                      indeterminate
+                      :size="25"
+                      v-if="loadingData"
+                    ></v-progress-circular>
+                    <div class="info-text">{{ buyerObj.idNumber }}</div>
+                  </v-row>
+                </v-col>
+              </v-row>
             </div>
             <v-row
               class="rowContainerWrapper py-2 content-section"
@@ -587,6 +635,7 @@ export default {
         "Jaela, Gampaha, Gampaha District ",
       ],
       propertyList: ["Property 1", "Property 2"],
+      showDetails: true,
     };
   },
 
@@ -608,6 +657,12 @@ export default {
   },
 
   methods: {
+    toggleDetails() {
+      this.showDetails = !this.showDetails;
+    },
+    editBuyer() {
+      this.$router.push("/buyers/modify/" + this.$route.params.id);
+    },
     openSelectedRowDialog(item) {
       console.log(item);
     },

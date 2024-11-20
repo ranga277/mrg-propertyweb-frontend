@@ -46,7 +46,7 @@
         >
           <v-row
             class="rowContainerWrapper secondary-txt-color"
-            style="font-weight: bold; font-size: 18px"
+            style="font-weight: bold; font-size: 16px"
           >
             <v-col class="px-3 py-0">
               <v-row
@@ -169,16 +169,17 @@
                     Address
                     <div style="color: red">*</div>
                   </div>
-                  <v-text-field
+                  <v-textarea
                     v-model="ownersAddress"
                     placeholder="Address"
                     density="compact"
+                    rows="2"
                     variant="outlined"
                     bg-color="white"
                     hide-details
-                  ></v-text-field>
+                  ></v-textarea>
                 </v-col>
-                <v-col cols="6" class="pb-0">
+                <v-col cols="4" class="pb-0">
                   <div class="pb-2" style="display: flex; gap: 5px">
                     City
                     <div style="color: red">*</div>
@@ -192,7 +193,7 @@
                     hide-details
                   ></v-text-field>
                 </v-col>
-                <v-col cols="6" class="pb-0">
+                <v-col cols="4" class="pb-0">
                   <div class="pb-2" style="display: flex; gap: 5px">
                     Country
                     <div style="color: red">*</div>
@@ -200,6 +201,20 @@
                   <v-text-field
                     v-model="country"
                     placeholder="Country"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
+                    hide-details
+                  ></v-text-field>
+                </v-col>
+                <v-col cols="4" class="pb-0">
+                  <div class="pb-2" style="display: flex; gap: 5px">
+                    NIC / Passport Number
+                    <div style="color: red">*</div>
+                  </div>
+                  <v-text-field
+                    v-model="idNumber"
+                    placeholder="NIC / Passport Number"
                     density="compact"
                     variant="outlined"
                     bg-color="white"
@@ -323,12 +338,18 @@
               style="border-radius: 10px"
             >
               <div
+                style="font-size: 18px; font-weight: bold"
+                class="secondary-txt-color mb-2"
+              >
+                Related Documents
+              </div>
+              <div
                 class="pb-2"
                 style="
                   display: flex;
                   gap: 5px;
                   font-weight: bold;
-                  font-size: 18px;
+                  font-size: 16px;
                 "
               >
                 NIC
@@ -543,6 +564,7 @@ export default {
       nicBackObj: {},
       city: "",
       country: "",
+      idNumber: "",
     };
   },
   created() {
@@ -595,7 +617,6 @@ export default {
       Service.getSeller(
         options,
         (res) => {
-          console.log(res.data);
           this.sellerName = res.data.fullName;
           this.primaryContact = res.data.primaryContactNumber;
           this.whatsAppNumber = res.data.whatsAppNumber;
@@ -615,16 +636,18 @@ export default {
           this.remark = res.data.remark;
           this.city = res.data.city;
           this.country = res.data.country;
+          this.idNumber = res.data.idNumber;
           if (res.data.documents.length > 0) {
             res.data.documents.forEach((element) => {
               const options = {
                 isThumb: true,
                 id: element.documentId,
               };
-              element.documentUrl = Service.getMedia(options) + "&random=" + Math.random();
-              if (element.name == "NIC Front") {
+              element.documentUrl =
+                Service.getMedia(options) + "&random=" + Math.random();
+              if (element.name == "Seller NIC Front") {
                 this.nicFrontObj = element;
-              } else if (element.name == "NIC Back") {
+              } else if (element.name == "Seller NIC Back") {
                 this.nicBackObj = element;
               }
             });
@@ -660,6 +683,7 @@ export default {
           remark: this.remark,
           city: this.city,
           country: this.country,
+          idNumber: this.idNumber,
           documents: this.documents,
         },
       };
@@ -700,6 +724,7 @@ export default {
           note: this.note,
           city: this.city,
           country: this.country,
+          idNumber: this.idNumber,
           remark: this.remark,
           documents: this.documents,
         },
@@ -743,6 +768,7 @@ export default {
       this.sourceType = "";
       this.city = "";
       this.country = "";
+      this.idNumber = "";
       this.documents = [];
       this.primaryContact = "";
       this.directContact = true;
@@ -775,12 +801,12 @@ export default {
     uploadImage(image, side) {
       this.setProcessing(true);
       let formData = new FormData();
-      formData.append("name", side == "FRONT" ? "NIC Front" : "NIC Back");
+      formData.append("name", side == "FRONT" ? "Seller NIC Front" : "Seller NIC Back");
       formData.append(
         "description",
-        side == "FRONT" ? "NIC Front" : "NIC Back"
+        side == "FRONT" ? "Seller NIC Front" : "Seller NIC Back"
       );
-      if(image) formData.append("file", image);
+      if (image) formData.append("file", image);
       formData.append("type", "NIC");
       const options = {
         data: formData,
@@ -794,7 +820,8 @@ export default {
               isThumb: true,
               id: response.data.documentId,
             };
-            obj.documentUrl = Service.getMedia(options) + "&random=" + Math.random();
+            obj.documentUrl =
+              Service.getMedia(options) + "&random=" + Math.random();
             if (side == "FRONT") this.nicFrontObj = obj;
             else this.nicBackObj = obj;
             this.documents.push(obj);
@@ -816,12 +843,12 @@ export default {
     replaceImage(image, side) {
       this.setProcessing(true);
       let formData = new FormData();
-      formData.append("name", side == "FRONT" ? "NIC Front" : "NIC Back");
+      formData.append("name", side == "FRONT" ? "Seller NIC Front" : "Seller NIC Back");
       formData.append(
         "description",
-        side == "FRONT" ? "NIC Front" : "NIC Back"
+        side == "FRONT" ? "Seller NIC Front" : "Seller NIC Back"
       );
-      if(image) formData.append("file", image);
+      if (image) formData.append("file", image);
       formData.append("type", "NIC");
       const options = {
         data: formData,
@@ -839,7 +866,8 @@ export default {
               isThumb: true,
               id: response.data.documentId,
             };
-            obj.documentUrl = Service.getMedia(options) + "&random=" + Math.random();
+            obj.documentUrl =
+              Service.getMedia(options) + "&random=" + Math.random();
             if (side == "FRONT") this.nicFrontObj = obj;
             else this.nicBackObj = obj;
             var index = this.documents.findIndex(

@@ -350,12 +350,12 @@ export default {
       itemsPerPage: 10,
       headers: [
         { title: "Name", key: "fullName" },
+        { title: "NIC / Passport Number", key: "idNumber" },
         { title: "WhatsApp", key: "whatsAppNumber" },
         { title: "Mobile", key: "mobileNumber" },
         { title: "City", key: "city" },
         { title: "Address", key: "address" },
         { title: "Email", key: "email" },
-        { title: "No Of Properties", key: "noOfProperties" },
         { title: "Status", key: "status" },
         { title: "Created At", key: "createdAtReadable" },
       ],

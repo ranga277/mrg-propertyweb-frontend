@@ -101,7 +101,7 @@
                 </v-col>
                 <v-col>
                   <v-row class="rowContainerWrapper">
-                    <div class="info-header">Mobile Number</div>
+                    <div class="info-header">Primary Contact Number</div>
                   </v-row>
                 </v-col>
                 <v-col>
@@ -112,7 +112,7 @@
                       :size="25"
                       v-if="loadingData"
                     ></v-progress-circular>
-                    <div class="info-text">{{ sellerObj.whatsAppNumber }}</div>
+                    <div class="info-text">{{ sellerObj.primaryContactNumber }}</div>
                   </v-row>
                 </v-col>
                 <v-col>
@@ -154,6 +154,22 @@
                 </v-col>
                 <v-col>
                   <v-row class="rowContainerWrapper">
+                    <div class="info-header">City</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
+                    <v-progress-circular
+                      color="#0F7C80"
+                      indeterminate
+                      :size="25"
+                      v-if="loadingData"
+                    ></v-progress-circular>
+                    <div class="info-text">{{ sellerObj.city }}</div>
+                  </v-row>
+                </v-col>
+                <v-col>
+                  <v-row class="rowContainerWrapper">
                     <div class="info-header">Country</div>
                   </v-row>
                 </v-col>
@@ -165,23 +181,7 @@
                       :size="25"
                       v-if="loadingData"
                     ></v-progress-circular>
-                    <div class="info-text">{{ sellerObj.whatsAppNumber }}</div>
-                  </v-row>
-                </v-col>
-                <v-col>
-                  <v-row class="rowContainerWrapper">
-                    <div class="info-header">Agent</div>
-                  </v-row>
-                </v-col>
-                <v-col>
-                  <v-row class="rowContainerWrapper">
-                    <v-progress-circular
-                      color="#0F7C80"
-                      indeterminate
-                      :size="25"
-                      v-if="loadingData"
-                    ></v-progress-circular>
-                    <div class="info-text">Agent</div>
+                    <div class="info-text">{{ sellerObj.country }}</div>
                   </v-row>
                 </v-col>
                 <v-col>
@@ -215,7 +215,7 @@
                       :size="25"
                       v-if="loadingData"
                     ></v-progress-circular>
-                    <div class="info-text">Agent</div>
+                    <div class="info-text">{{ sellerObj.idNumber }}</div>
                   </v-row>
                 </v-col>
               </v-row>
