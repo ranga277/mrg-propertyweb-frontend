@@ -25,8 +25,8 @@ RUN npm ci
 # Build the Vue.js application
 RUN npm run build
 
- access port
-#EXPOSE 8080
+#access port
+EXPOSE 8080
 
 USER usr-mrg
 
