@@ -1,41 +1,31 @@
-FROM node:18-alpine as build-stage
+# Step 1: Build the Vue.js app
+FROM node:16 as build-stage
 
+WORKDIR /home/mrg
 
-ENV HOME_DIR=/home/mrg
-WORKDIR ${HOME_DIR}
+#COPY package*.json ./
 
-COPY . ${HOME_DIR}
+COPY . /home/mrg
 
-RUN apk update && \
-    apk add --no-cache net-tools curl bind-tools htop procps vim iputils shadow
+RUN npm install
 
-RUN groupadd -g 1005 grp-mrg \
-    && useradd --uid 1006 --gid 1005 --shell /bin/sh --home-dir ${HOME_DIR}/users usr-mrg \
-    && echo "usr-mrg ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers \
-    && chown -R usr-mrg:grp-mrg ${HOME_DIR}
-
-RUN ls -al
-
-# Install dependencies
-RUN npm ci
-
-# Fix any dependency issues
-#RUN npm audit fix --force
-
-# Build the Vue.js application
 RUN npm run build
 
-#access port
-EXPOSE 8080
+# Step 2: Serve the Vue.js app using nginx
+FROM nginx:alpine as production-stage
 
-USER usr-mrg
+RUN apk add --no-cache \
+    sudo \
+    git \
+    vim \
+    openssh-client \
+    procps \
+    coreutils \
+    curl \
+    bash  # Add bash here
 
-CMD [ "npm", "start" ]
+COPY --from=build-stage /home/mrg/dist /usr/share/nginx/html
 
+EXPOSE 80
 
-# ngnx if required
-# FROM nginx:stable-alpine as production-stage
-# WORKDIR ${HOME_DIR}
-# COPY --from=build-stage /home/mrg/dist /usr/share/nginx/html
-# EXPOSE 80
-# CMD ["nginx", "-g", "daemon off;"]
+CMD ["nginx", "-g", "daemon off;"]
