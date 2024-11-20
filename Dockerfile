@@ -33,8 +33,8 @@ USER usr-mrg
 
 
 # ngnx if required
-FROM nginx:stable-alpine as top_layer
+FROM nginx:stable-alpine as production-stage
 WORKDIR ${HOME_DIR}
-COPY --from=build-stage dist /usr/share/nginx/html
+COPY --from=build-stage /home/mrg/dist /usr/share/nginx/html
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
