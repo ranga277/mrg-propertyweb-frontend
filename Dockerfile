@@ -8,7 +8,8 @@ COPY . ${HOME_DIR}
 RUN apk update && \
     apk add --no-cache net-tools curl bind-tools htop procps vim iputils
 
-RUN groupadd -g 1005 grp-mrg \
+RUN apk add --no-cache shadow sudo \
+    groupadd -g 1005 grp-mrg \
     && useradd --uid 1006 --gid 1005 --shell /bin/sh --home-dir ${HOME_DIR}/users usr-mrg \
     && echo "usr-mrg ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers \
     && chown -R usr-mrg:grp-mrg ${HOME_DIR}
