@@ -12,20 +12,40 @@
           <v-spacer></v-spacer>
           <div
             style="
+              display: flex;
               font-size: 15px;
               border: solid 1px #d3d3d3;
               color: #666666;
               border-radius: 20px;
               width: 400px;
+              justify-content: space-between;
             "
             class="pa-2"
           >
-            Search Properties..
+            <div>Search Properties..</div>
+
+            <v-icon>mdi-map-search-outline</v-icon>
           </div>
-          <v-btn color="white" class="active-button pl-8 pr-8 ma-2"
-            >Set on map
+          <v-btn color="white" class="active-button pl-8 pr-8 ma-2">
+            <v-icon>mdi-map-search-outline</v-icon>
+            <div style="text-decoration: underline">Set on map</div>
           </v-btn>
           <v-spacer></v-spacer>
+          <v-btn
+            color="#F5F5F5"
+            class="active-button pl-8 pr-8 rounded-bottom-left"
+            @click.stop="drawer = !drawer"
+          >
+            <v-img
+              src="@/assets/img/notificationIcon.svg"
+              height="16"
+              width="16"
+            >
+            </v-img>
+            <div style="color: #4caf50; font-weight: bold; margin-left: 5px">
+              Notifications
+            </div>
+          </v-btn>
         </div>
       </v-col>
     </v-row>
@@ -47,12 +67,19 @@
             v-slot="{ isSelected, toggle }"
           >
             <v-card
-              style="background-color: #eae0d566"
-              class="ma-0"
-              width="200"
+              style="background-color: #eae0d566; border-radius: 0"
+              class="ma-0 pa-1"
+              elevation="0"
               @click="toggle"
             >
-              <div style="display:flex;">
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  border-right: 1px solid #d3d3d3;
+                  padding: 10px;
+                "
+              >
                 <v-img
                   class="my-1 mx-1"
                   style="border-radius: 15px"
@@ -96,14 +123,14 @@
                     >mdi-alert-circle</v-icon
                   >
                 </v-img>
-                <div class="ma-1">
-                    <div style="font-weight: bold">
-                      {{ item.propertyItemCol.propertyItem }}
-                    </div>
-                    <div>
-                      {{ item.propertyItemCol.city }}
-                    </div>
+                <div class="ma-1" style="font-size: 12px">
+                  <div style="font-weight: bold">
+                    {{ item.propertyItemCol.propertyItem }}
                   </div>
+                  <div>
+                    {{ item.propertyItemCol.city }}
+                  </div>
+                </div>
               </div>
               <div class="d-flex fill-height align-center justify-center">
                 <v-scale-transition>
@@ -118,6 +145,7 @@
             </v-card>
           </v-slide-group-item>
         </v-slide-group>
+
         <div style="font-size: 16px; font-weight: bold">
           Recently Engaged Properties
         </div>
@@ -346,11 +374,17 @@
       </div>
     </v-row>
   </div>
+  <NotificationDrawer :showNotificationDrawer="drawer"/>
 </template>
 
 <script>
+import NotificationDrawer from "@/components/NotificationDrawer.vue"
 export default {
+  components: { 
+    NotificationDrawer
+  },
   data() {
+    
     return {
       mediaList: [
         "1",
@@ -524,9 +558,9 @@ export default {
       itemsPerPage: 25,
       currentPage: 1,
       totalCount: 0,
+      drawer: false,
     };
   },
-  components: {},
   created() {},
   methods: {
     gotoShoppingCart() {
@@ -556,5 +590,12 @@ canvas.custom-canvas {
   /* grid-auto-columns: 15%; */
   overflow-x: auto;
   overscroll-behavior-inline: contain;
+}
+.rounded-bottom-left {
+  border-radius: 0 0 0 8px;
+  position: fixed;
+  top: 0px;
+  right: 0px;
+  z-index: 1000;
 }
 </style>
