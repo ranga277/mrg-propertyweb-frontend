@@ -17,7 +17,8 @@ import BuyersDetailsPage from '@/views/BuyerDetailsPage.vue'
 import AddProjectPage from '../views/AddProjectPage.vue'
 import AddNewPropertyPage from '@/views/AddNewPropertyPage.vue';
 import ProjectsPage from "../views/ProjectsPage.vue";
-import ModifyStaffPage from '@/components/staff/ModifyStaffPage.vue'; 
+import ModifyStaffPage from '@/components/staff/ModifyStaffPage.vue';
+import AgentDetailsPage from '@/views/AgentDetailsPage.vue';
 
 const routes = [
   {
@@ -32,7 +33,7 @@ const routes = [
   },
   {
     path: "/sellers",
-    name: "Sellers",
+    name: "SellersPage",
     component: SellersPage
   },
   {
@@ -42,7 +43,7 @@ const routes = [
   },
   {
     path: "/sellers/:id",
-    name: "SellerDetails",
+    name: "SellerDetailsPage",
     component: SellerDetailsPage
   },
   {
@@ -52,22 +53,22 @@ const routes = [
   },
   {
     path: "/buyers/modify/:id",
-    name: "AddNewBuyer",
+    name: "ModifyBuyerPage",
     component: ModifyBuyerPage
   },
   {
     path: "/buyers/:id",
-    name: "BuyersDetails",
+    name: "BuyersDetailsPage",
     component: BuyersDetailsPage
   },
   {
     path: "/properties",
-    name: "Properties",
+    name: "PropertiesPage",
     component: PropertiesPage
   },
   {
     path: "/agents",
-    name: "Agents",
+    name: "AgentsPage",
     component: AgentsPage
   },
   {
@@ -76,8 +77,13 @@ const routes = [
     component: ModifyAgentPage
   },
   {
+    path: "/agents/:id",
+    name: "AgentDetailsPage",
+    component: AgentDetailsPage
+  },
+  {
     path: "/user_management",
-    name: "User Management",
+    name: "UserManagementPage",
     component: UserManagementPage
   },
   {
@@ -87,12 +93,12 @@ const routes = [
   },
   {
     path: "/properties/add_project/:id",
-    name: "AddNewProject",
+    name: "AddProjectPage",
     component: AddProjectPage
   },
   {
     path: "/properties/create_property/:id",
-    name: "CreateProperty",
+    name: "AddNewPropertyPage",
     component: AddNewPropertyPage
   },
   {

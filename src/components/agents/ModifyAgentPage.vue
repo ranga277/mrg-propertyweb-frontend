@@ -1,5 +1,5 @@
 <template>
-  <div class="content-wrap" style="background-color: white">
+  <div class="content-wrap">
     <v-row class="rowContainerWrapper" style="flex: 0">
       <v-col cols="12" class="colContainerWrapper px-3 pb-0">
         <div
@@ -10,475 +10,600 @@
           "
         >
           <div style="display: flex; align-items: center">
-            <v-btn
-              class="mr-2 main-border-color-class"
-              icon
-              style="border-radius: 15px; background-color: transparent"
+            <v-icon
+              class="mr-3 pa-4 main-txt-color-class main-border-color-class"
               @click="goToAgentsPage"
+              size="30"
+              style="border-radius: 8px"
             >
-              <v-icon style="color: #001d5a; font-weight: bold">
-                mdi-chevron-left
-              </v-icon>
-            </v-btn>
+              mdi-chevron-left
+            </v-icon>
             <div
-              style="font-size: 30px; font-weight: bold"
+              style="font-size: 23px; font-weight: bold"
               class="main-txt-color-class"
             >
-              Agents > Add New Agent
+              {{ $route.params.id != "x" ? "Update Agent" : "Add New Agent" }}
             </div>
           </div>
         </div>
       </v-col>
     </v-row>
-    <v-row
-      class="rowContainerWrapper content-section"
-      style="display: flex; flex-direction: column; flex: 1"
-    >
-      <v-col
-        cols="12"
-        class="colContainerWrapper"
-        style="flex: 1 0 auto; height: 100px; overflow-y: auto"
+    <div style="height: 100px; overflow-y: auto; flex: 1 0 auto" class="my-2">
+      <v-row
+        class="rowContainerWrapper secondary-txt-color"
+        style="font-weight: bold; font-size: 16px"
       >
-        <!-- <v-container class="fill-height"> -->
-        <v-row justify="center">
-          <v-col class="colContainerWrapper">
-            <v-row>
-              <v-col cols="6">
-                <div
-                  style="
-                    font-size: 20px;
-                    font-weight: bold;
-                    padding-bottom: 5px;
-                    display: flex;
-                  "
-                >
-                  Name
-                  <div style="color: red">*</div>
-                </div>
-                <div class="mb-10">
-                  <v-text-field
-                    v-model="name"
-                    type="text"
-                    label="First Name Last Name"
-                    variant="outlined"
-                    density="compact"
-                    persistent-counter
-                    placeholder=""
-                    bg-color="white"
-                    hide-details
-                  ></v-text-field>
-                </div>
-                <div
-                  style="
-                    font-size: 20px;
-                    font-weight: bold;
-                    padding-bottom: 5px;
-                    display: flex;
-                  "
-                >
-                  Mobile Number
-                  <div style="color: red">*</div>
-                </div>
-                <div class="mb-10">
-                  <v-text-field
-                    v-model="mobileNumber"
-                    type="number"
-                    label="Mobile Number"
-                    variant="outlined"
-                    density="compact"
-                    persistent-counter
-                    placeholder=""
-                    bg-color="white"
-                    hide-details
-                  ></v-text-field>
-                </div>
-                <div
-                  style="
-                    font-size: 20px;
-                    font-weight: bold;
-                    padding-bottom: 5px;
-                    display: flex;
-                  "
-                >
-                  NIC/Passport Number
-                  <div style="color: red">*</div>
-                </div>
-                <div>
-                  <v-text-field
-                    v-model="nicPassportNumber"
-                    type="text"
-                    label="NIC/Passport Number"
-                    variant="outlined"
-                    density="compact"
-                    persistent-counter
-                    placeholder=""
-                    bg-color="white"
-                    hide-details
-                  ></v-text-field>
-                </div>
-              </v-col>
-              <v-col cols="6">
-                <div
-                  style="
-                    font-size: 20px;
-                    font-weight: bold;
-                    padding-bottom: 5px;
-                    display: flex;
-                  "
-                >
-                  Email
-                  <div style="color: red">*</div>
-                </div>
-                <div class="mb-10">
-                  <v-text-field
-                    v-model="email"
-                    type="text"
-                    label="Email"
-                    variant="outlined"
-                    density="compact"
-                    persistent-counter
-                    placeholder=""
-                    bg-color="white"
-                    hide-details
-                  ></v-text-field>
-                </div>
-                <div
-                  style="
-                    font-size: 20px;
-                    font-weight: bold;
-                    padding-bottom: 5px;
-                    display: flex;
-                  "
-                >
-                  WhatsApp Number
-                  <div style="color: red">*</div>
-                </div>
-                <div class="mb-10">
-                  <v-text-field
-                    v-model="whatsAppNumber"
-                    type="number"
-                    label="WhatsApp Number"
-                    variant="outlined"
-                    density="compact"
-                    persistent-counter
-                    placeholder=""
-                    bg-color="white"
-                    hide-details
-                  ></v-text-field>
-                </div>
-                <div
-                  style="
-                    font-size: 20px;
-                    font-weight: bold;
-                    padding-bottom: 5px;
-                    display: flex;
-                  "
-                >
-                  Address
-                  <div style="color: red">*</div>
-                </div>
-                <div>
-                  <v-text-field
-                    v-model="address"
-                    type="text"
-                    label="Address"
-                    variant="outlined"
-                    density="compact"
-                    persistent-counter
-                    placeholder=""
-                    bg-color="white"
-                    hide-details
-                  ></v-text-field>
-                </div>
-              </v-col>
-            </v-row>
-            <v-row>
-              <v-col cols="3">
-                <div
-                  style="
-                    font-size: 20px;
-                    font-weight: bold;
-                    padding-bottom: 5px;
-                    display: flex;
-                  "
-                >
-                  Allocated Areas
-                  <div style="color: red">*</div>
-                </div>
-                <v-btn
-                  color="white"
-                  class="active-button pl-8 pr-8 ma-1"
-                  @click="openAddAllocatedAreasDialog"
-                  ><v-icon class="mr-3">mdi-plus-box</v-icon>Add</v-btn
-                >
-              </v-col>
-              <v-col cols="9">
-                <div
-                  class="pa-3"
-                  style="
-                    border: gray solid 1px;
-                    border-radius: 7px;
-                    height: 100px;
-                  "
-                >
-                  <v-chip
-                    class="mr-1"
-                    v-for="(item, idx) in allocatedAreasArray"
-                    :key="idx"
-                  >
-                    {{ item.area }}
-                  </v-chip>
-                </div>
-                <!-- <v-textarea label="Allocated areas displayed as labels here" type="text" variant="outlined"
-                  density="compact" persistent-counter placeholder="" bg-color="white" hide-details></v-textarea> -->
-              </v-col>
-            </v-row>
-            <v-row>
-              <v-col cols="3">
-                <div
-                  style="
-                    font-size: 20px;
-                    font-weight: bold;
-                    padding-bottom: 5px;
-                    display: flex;
-                  "
-                >
-                  Property Class
-                  <div style="color: red">*</div>
-                </div>
-              </v-col>
-              <v-col cols="9">
-                <div class="mb-10">
-                  <v-text-field
-                    type="text"
-                    label="Houses/ Apartments/ etc"
-                    variant="outlined"
-                    density="compact"
-                    persistent-counter
-                    placeholder=""
-                    bg-color="white"
-                    hide-details
-                  ></v-text-field>
-                </div>
-              </v-col>
-            </v-row>
-            <v-row>
-              <v-col cols="3">
-                <div
-                  style="
-                    font-size: 20px;
-                    font-weight: bold;
-                    padding-bottom: 5px;
-                    display: flex;
-                  "
-                >
-                  Transaction Type
-                  <div style="color: red">*</div>
-                </div>
-              </v-col>
-              <v-col cols="9">
-                <div class="mb-10">
-                  <v-text-field
-                    type="text"
-                    label="Rent/ Sell"
-                    variant="outlined"
-                    density="compact"
-                    persistent-counter
-                    placeholder=""
-                    bg-color="white"
-                    hide-details
-                  ></v-text-field>
-                </div>
-              </v-col>
-            </v-row>
-            <v-row>
-              <v-col cols="3">
-                <div
-                  style="
-                    font-size: 20px;
-                    font-weight: bold;
-                    padding-bottom: 5px;
-                    display: flex;
-                  "
-                >
-                  Documents
-                  <div style="color: red">*</div>
-                </div>
-                <v-btn color="white" class="active-button pl-8 pr-8 ma-1"
-                  ><v-icon class="mr-3">mdi-plus-box</v-icon>Add</v-btn
-                >
-              </v-col>
-              <v-col cols="9">
-                <v-textarea
-                  label="Uploaded docs displayed here"
-                  type="text"
-                  variant="outlined"
-                  density="compact"
-                  persistent-counter
-                  placeholder=""
-                  bg-color="white"
-                  hide-details
-                ></v-textarea>
-              </v-col>
-            </v-row>
-            <v-row
-              class="rowContainerWrapper d-flex align-center justify-center pt-2"
-              style="flex: 0"
-            >
-              <v-btn
-                @click="createAgent()"
-                color="white"
-                class="active-button pl-8 pr-8 ma-2"
-                >Create Agent</v-btn
-              >
-            </v-row>
-          </v-col>
-        </v-row>
-        <!-- </v-container> -->
-      </v-col>
-    </v-row>
-    <v-dialog v-model="showAllocaredAreasDialog" max-width="900">
-      <v-card class="pa-2" style="border-radius: 5px">
-        <v-row
-          style="
-            display: flex;
-            justify-content: space-between;
-            border-bottom: 1px solid #dbdcde;
-          "
-          class="rowContainerWrapper"
-        >
-          <v-card-title style="font-weight: bold">Allocate Area</v-card-title>
-          <v-spacer></v-spacer>
-          <v-icon style="color: #0b2f74" @click="closeAddAllocatedAreasDialog"
-            >mdi-close</v-icon
+        <v-col class="px-3 py-0">
+          <v-row
+            class="rowContainerWrapper main-v-card-border-color-class"
+            style="border-radius: 10px"
           >
-        </v-row>
-        <v-row class="px-4">
-          <v-col>
-            <div style="font-weight: bold; margin-bottom: 10px">
-              Can set up to 10 pins
-            </div>
-            <div>Radius</div>
-            <div class="my-2">
+            <v-col cols="12" class="pb-0">
+              <div class="pb-2" style="display: flex; gap: 5px">
+                Name
+                <div style="color: red">*</div>
+              </div>
               <v-text-field
+                v-model="fullName"
+                type="text"
+                variant="outlined"
+                density="compact"
+                persistent-counter
+                placeholder="First Name Last Name"
+                bg-color="white"
                 hide-details
+              ></v-text-field>
+            </v-col>
+            <v-col cols="4" class="pb-0">
+              <div class="pb-2">Mobile Number</div>
+              <v-text-field
+                v-model="mobileNumber"
+                type="number"
+                variant="outlined"
+                density="compact"
+                persistent-counter
+                placeholder="Mobile Number"
+                bg-color="white"
+                hide-details
+              ></v-text-field>
+            </v-col>
+            <v-col cols="4" class="pb-0">
+              <div class="pb-2" style="display: flex; gap: 5px">
+                Email
+                <div style="color: red">*</div>
+              </div>
+              <v-text-field
+                v-model="email"
+                placeholder="Email"
                 density="compact"
                 variant="outlined"
+                bg-color="white"
+                hide-details
               ></v-text-field>
-            </div>
+            </v-col>
 
-            <div>Select Location</div>
-
-            <div>
+            <v-col cols="4" class="pb-0">
+              <div class="pb-2" style="display: flex; gap: 5px">
+                Whatsapp Number
+                <div style="color: red">*</div>
+              </div>
+              <v-text-field
+                v-model="whatsAppNumber"
+                placeholder="Whatsapp Number"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
+                hide-details
+              ></v-text-field>
+            </v-col>
+            <v-col cols="12" class="pb-0">
+              <div class="pb-2" style="display: flex; gap: 5px">
+                Address
+                <div style="color: red">*</div>
+              </div>
+              <v-textarea
+                v-model="address"
+                placeholder="Address"
+                rows="2"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
+                hide-details
+              ></v-textarea>
+            </v-col>
+            <!-- <v-col cols="4" class="pb-3">
+              <div class="pb-2" style="display: flex; gap: 5px">
+                City
+                <div style="color: red">*</div>
+              </div>
+              <v-text-field
+                v-model="city"
+                placeholder="City"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
+                hide-details
+              ></v-text-field>
+            </v-col>
+            <v-col cols="4" class="pb-3">
+              <div class="pb-2" style="display: flex; gap: 5px">
+                Country
+                <div style="color: red">*</div>
+              </div>
+              <v-text-field
+                v-model="country"
+                placeholder="Country"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
+                hide-details
+              ></v-text-field>
+            </v-col> -->
+            <v-col cols="4" class="pb-0">
+              <div class="pb-2" style="display: flex; gap: 5px">
+                NIC / Passport Number
+                <div style="color: red">*</div>
+              </div>
+              <v-text-field
+                v-model="idNumber"
+                placeholder="NIC / Passport Number"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
+                hide-details
+              ></v-text-field>
+            </v-col>
+            <v-col cols="4" class="pb-0">
+              <div class="pb-2" style="display: flex; gap: 5px">
+                Property Class
+                <div style="color: red">*</div>
+              </div>
+              <v-select
+                v-model="propertyClass"
+                type="text"
+                item-title="name"
+                item-value="value"
+                :items="propertyClasses"
+                variant="outlined"
+                density="compact"
+                persistent-counter
+                placeholder="Houses/ Apartments/ etc"
+                bg-color="white"
+                hide-details
+              ></v-select>
+            </v-col>
+            <v-col cols="4" class="pb-0">
+              <div class="pb-2" style="display: flex; gap: 5px">
+                Transaction Type
+                <div style="color: red">*</div>
+              </div>
+              <v-select
+                v-model="transactionType"
+                type="text"
+                :items="transactionTypes"
+                item-title="name"
+                item-value="value"
+                variant="outlined"
+                density="compact"
+                persistent-counter
+                placeholder="Rent/ Sell"
+                bg-color="white"
+                hide-details
+              ></v-select>
+            </v-col>
+            <v-col cols="3" class="pb-3 pt-5">
               <div
                 style="
-                  border: 1px dotted rgba(11, 47, 116, 1);
-                  height: 450px;
-                  width: 100%;
-                  border-radius: 10px;
-                  background-color: rgba(228, 238, 255, 1);
+                  font-size: 16px;
+                  font-weight: bold;
+                  padding-bottom: 5px;
                   display: flex;
-                  justify-content: center;
-                  align-items: center;
-                  flex-direction: column;
+                  gap: 5px;
                 "
               >
-                <v-icon>mdi-navigation</v-icon>
-                <div style="align-content: center">| WORLD MAP |</div>
+                Allocated Areas
+                <div style="color: red">*</div>
               </div>
-            </div>
-
-            <div class="pt-3" style="text-align: center">
-              <v-row
-                class="rowContainerWrapper d-flex align-center justify-center"
-                style="flex: 0"
+              <v-btn
+                variant="outlined"
+                style="font-weight: bold"
+                class="main-btn-color-class px-5"
+                @click="openAddLocationsDialog"
+                ><v-icon class="mr-3">mdi-plus-box</v-icon
+                >{{
+                  allocatedAreasArray.length > 0 ? "Add / Change" : "Add"
+                }}</v-btn
               >
-                <v-btn color="white" class="warning-button pl-8 pr-8 mx-2">
-                  Reset
-                </v-btn>
-                <v-btn color="white" class="active-button pl-8 pr-8 mx-2">
-                  Create
-                </v-btn>
-              </v-row>
+            </v-col>
+            <v-col cols="9" class="pb-3 pt-5">
+              <div
+                class="pa-3"
+                style="
+                  border: gray solid 1px;
+                  border-radius: 7px;
+                  height: 100px;
+                  background-color: white;
+                  overflow-y: auto;
+                  display: flex;
+                  flex-wrap: wrap;
+                  gap: 3%;
+                "
+              >
+                <v-chip v-for="(item, idx) in allocatedAreasArray" :key="idx">
+                  {{
+                    "Area " +
+                    (idx + 1) +
+                    " >>> " +
+                    "Latitude: " +
+                    item.lat +
+                    " , Longitude: " +
+                    item.lng +
+                    " , Radius: " +
+                    item.radius
+                  }}
+                </v-chip>
+              </div>
+            </v-col>
+          </v-row>
+        </v-col>
+      </v-row>
+      <v-row class="rowContainerWrapper px-3 pt-3 pb-1">
+        <v-col
+          cols="12"
+          class="main-v-card-border-color-class"
+          style="border-radius: 10px"
+        >
+          <div
+            style="font-size: 18px; font-weight: bold"
+            class="secondary-txt-color mb-2"
+          >
+            Related Documents
+          </div>
+          <div
+            class="pb-2"
+            style="display: flex; gap: 5px; font-weight: bold; font-size: 16px"
+          >
+            NIC
+            <div style="color: red">*</div>
+          </div>
+          <div
+            style="display: flex; flex-wrap: wrap; align-items: center; gap: 5%"
+          >
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+              "
+            >
+              <input
+                type="file"
+                ref="nicFrontUpload"
+                accept="image/*"
+                style="display: none"
+                @change="
+                  (event) =>
+                    handleFileUpload(
+                      event,
+                      'FRONT',
+                      Object.keys(nicFrontObj).length > 0 ? 'REPLACE' : 'UPLOAD'
+                    )
+                "
+              />
+              <v-img
+                class="main-v-card-border-color-class"
+                style="border-radius: 10px; position: relative"
+                :src="nicFrontObj.documentUrl ? nicFrontObj.documentUrl : ''"
+                lazy-src="@/assets/placeholder.png"
+                height="200"
+                width="200"
+                background-color="white"
+              >
+                <div
+                  v-if="Object.keys(nicFrontObj).length > 0"
+                  class="pa-1"
+                  style="
+                    background-color: #b12721de;
+                    position: absolute;
+                    top: 3%;
+                    right: 3%;
+                    border-radius: 50%;
+                  "
+                >
+                  <v-icon size="30" @click="removeFront" :color="'white'"
+                    >mdi-close</v-icon
+                  >
+                </div>
+              </v-img>
+              <v-btn
+                class="mt-3"
+                style="
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  cursor: pointer;
+                "
+                variant="outlined"
+                :color="btnColor"
+                @click="$refs.nicFrontUpload.click()"
+              >
+                <div style="text-align: center">
+                  <v-icon> mdi-upload </v-icon>
+                  {{
+                    Object.keys(nicFrontObj).length > 0
+                      ? "Replace Front"
+                      : "Upload Front"
+                  }}
+                </div>
+              </v-btn>
             </div>
-          </v-col>
-        </v-row>
-      </v-card>
-    </v-dialog>
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+              "
+            >
+              <input
+                type="file"
+                ref="nicBackUpload"
+                accept="image/*"
+                style="display: none"
+                @change="
+                  (event) =>
+                    handleFileUpload(
+                      event,
+                      'BACK',
+                      Object.keys(nicBackObj).length > 0 ? 'REPLACE' : 'UPLOAD'
+                    )
+                "
+              />
+              <v-img
+                class="main-v-card-border-color-class"
+                style="border-radius: 10px; position: relative"
+                :src="nicBackObj.documentUrl ? nicBackObj.documentUrl : ''"
+                lazy-src="@/assets/placeholder.png"
+                height="200"
+                width="200"
+                background-color="white"
+              >
+                <div
+                  v-if="Object.keys(nicBackObj).length > 0"
+                  class="pa-1"
+                  style="
+                    background-color: #b12721de;
+                    position: absolute;
+                    top: 3%;
+                    right: 3%;
+                    border-radius: 50%;
+                  "
+                >
+                  <v-icon @click="removeBack" size="30" :color="'white'"
+                    >mdi-close</v-icon
+                  >
+                </div>
+              </v-img>
+              <v-btn
+                class="mt-3"
+                style="
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  cursor: pointer;
+                "
+                :color="btnColor"
+                variant="outlined"
+                @click="$refs.nicBackUpload.click()"
+              >
+                <div style="text-align: center">
+                  <v-icon> mdi-upload </v-icon>
+                  {{
+                    Object.keys(nicBackObj).length > 0
+                      ? "Replace Back"
+                      : "Upload Back"
+                  }}
+                </div>
+              </v-btn>
+            </div>
+          </div>
+        </v-col>
+      </v-row>
+    </div>
+    <v-row
+      class="rowContainerWrapper d-flex align-center justify-center py-3 list-wrapper-background-color"
+      style="flex: 0"
+    >
+      <v-btn
+        @click="actionButtonClicked"
+        :color="primaryColor"
+        variant="outlined"
+        style="font-weight: bold"
+        >{{ $route.params.id != "x" ? "Update Agent" : "Create Agent" }}</v-btn
+      >
+    </v-row>
+    <SetAcceptableLocation
+      :title="'Set Allocated Areas'"
+      :locationSelectTopic="'Select Locations'"
+      :isRadiusInputAvailable="true"
+      :showLoactionsDialog="showLoactionsDialog"
+      :allocatedAreas="allocatedAreasArray"
+      @close-dialog-set-location="closeAddLocationsDialog"
+      @set-locations-emitted="setLocationsTriggered"
+    />
   </div>
 </template>
 
 <script>
 import Service from "@/services/api.service";
 import EventBus from "../../commons/EventBus";
+import { mapActions } from "vuex";
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
+import { PropertyTypeEnums } from "@/commons/enums";
 
 export default {
   data() {
     return {
-      showAllocaredAreasDialog: false,
-
-      allocatedDistrict: "",
-      allocatedCity: "",
-      allocatedArea: "",
-
-      name: "",
+      primaryColor: ColorVariables.mainTxtColor,
+      btnColor: ColorVariables.mainBtnColor,
+      showLoactionsDialog: false,
+      fullName: "",
       mobileNumber: "",
       email: "",
       whatsAppNumber: "",
       address: "",
-      nicPassportNumber: "",
+      idNumber: "",
       allocatedAreasArray: [],
       documents: [],
+      nicFrontObj: {},
+      nicBackObj: {},
+      transactionType: "",
+      propertyClass: "",
+      transactionTypes: [
+        {
+          name: "Rent",
+          value: "RENT",
+        },
+        {
+          name: "Sell",
+          value: "SELL",
+        },
+      ],
+      propertyClasses: [
+        {
+          name: "Land",
+          value: PropertyTypeEnums.LAND,
+        },
+        {
+          name: "Commercial Property",
+          value: PropertyTypeEnums.COMMERCIAL_PROPERTY,
+        },
+        {
+          name: "House",
+          value: PropertyTypeEnums.HOUSE,
+        },
+        {
+          name: "Apartment",
+          value: "Apartment",
+        },
+      ],
     };
   },
+  components: {
+    SetAcceptableLocation,
+  },
+  created() {
+    if (this.$route.params.id != "x") {
+      this.getAgent(this.$route.params.id);
+    }
+  },
   methods: {
-    goToAgentsPage() {
-      this.$router.push("/agents");
-    },
-    openAddAllocatedAreasDialog() {
-      this.showAllocaredAreasDialog = true;
-    },
-    closeAddAllocatedAreasDialog() {
-      this.showAllocaredAreasDialog = false;
-    },
-    addAllocatedArea() {
-      const area = {
-        district: this.allocatedDistrict,
-        city: this.allocatedCity,
-        area: this.allocatedArea,
+    ...mapActions(["setProcessing"]),
+    getAgent(id) {
+      this.setProcessing(true);
+      const options = {
+        id: id,
+        data: {},
       };
-
-      this.allocatedAreasArray.push(area);
-
-      this.allocatedDistrict = "";
-      this.allocatedCity = "";
-      this.allocatedArea = "";
-
-      this.closeAddAllocatedAreasDialog();
+      Service.getAgent(
+        options,
+        (res) => {
+          this.fullName = res.data.fullName;
+          this.whatsAppNumber = res.data.whatsAppNumber;
+          this.email = res.data.email;
+          this.address = res.data.address;
+          this.mobileNumber = res.data.mobileNumber;
+          this.propertyClass = res.data.propertyClass;
+          this.transactionType = res.data.transactionType;
+          this.idNumber = res.data.idNumber;
+          if (res.data.documents.length > 0) {
+            res.data.documents.forEach((element) => {
+              const options = {
+                isThumb: true,
+                id: element.documentId,
+              };
+              element.documentUrl =
+                Service.getMedia(options) + "&random=" + Math.random();
+              if (element.name == "Agent NIC Front") {
+                this.nicFrontObj = element;
+              } else if (element.name == "Agent NIC Back") {
+                this.nicBackObj = element;
+              }
+            });
+          }
+          this.documents = res.data.documents;
+          this.allocatedAreasArray = [];
+          if (res.data.allocateAreas.length > 0) {
+            res.data.allocateAreas.forEach((element) => {
+              element.lat = element.latitude;
+              element.lng = element.longitude;
+              this.allocatedAreasArray.push(element);
+            });
+          }
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+        }
+      );
+    },
+    actionButtonClicked() {
+      if (this.$route.params.id != "x") {
+        this.updateAgent();
+      } else {
+        this.createAgent();
+      }
+    },
+    goToAgentsPage() {
+      if (this.$route.params.id != "x") {
+        this.$router.push("/agents/" + this.$route.params.id);
+      } else {
+        this.$router.push("/agents");
+      }
+    },
+    openAddLocationsDialog() {
+      this.showLoactionsDialog = true;
+    },
+    closeAddLocationsDialog() {
+      this.showLoactionsDialog = false;
+    },
+    setLocationsTriggered(items) {
+      this.allocatedAreasArray = [];
+      if (items.length > 0) {
+        items.forEach((element) => {
+          element.latitude = element.lat;
+          element.longitude = element.lng;
+          this.allocatedAreasArray.push(element);
+        });
+      }
+      this.allocatedAreasArray = items;
     },
     createAgent() {
+      this.setProcessing(true);
       const options = {
         data: {
-          fullName: this.name,
+          fullName: this.fullName,
           mobileNumber: this.mobileNumber,
           whatsAppNumber: this.whatsAppNumber,
           email: this.email,
           address: this.address,
-          idNumber: this.nicPassportNumber,
+          idNumber: this.idNumber,
           allocateAreas: this.allocatedAreasArray,
-          documents: [
-            {
-              documentId: "31a4f76f-3b66-4a55-baf2-4329fbaf22d0",
-            },
-          ],
+          documents: this.documents,
+          propertyClass: this.propertyClass,
+          transactionType: this.transactionType,
         },
       };
 
       Service.createAgent(
         options,
         (response) => {
-          response;
-          this.$router.push("/agents");
+          this.$router.push("/agents/" + response.data.agentId);
+          this.resetData();
+          this.setProcessing(false);
         },
         (error) => {
           console.log(error);
@@ -487,8 +612,181 @@ export default {
             message: error.response.data.fault.description,
             toastId: "00002",
           });
+          this.setProcessing(false);
         }
       );
+    },
+    updateAgent() {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          agentId: this.$route.params.id,
+          fullName: this.fullName,
+          mobileNumber: this.mobileNumber,
+          whatsAppNumber: this.whatsAppNumber,
+          email: this.email,
+          address: this.address,
+          idNumber: this.idNumber,
+          allocateAreas: this.allocatedAreasArray,
+          documents: this.documents,
+          propertyClass: this.propertyClass,
+          transactionType: this.transactionType,
+        },
+      };
+
+      Service.updateAgent(
+        options,
+        (response) => {
+          this.$router.push("/agents/" + response.data.agentId);
+          this.resetData();
+          this.setProcessing(false);
+        },
+        (error) => {
+          console.log(error);
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error.response.data.fault.description,
+            toastId: "00002",
+          });
+          this.setProcessing(false);
+        }
+      );
+    },
+    resetData() {
+      this.fullName = "";
+      this.whatsAppNumber = "";
+      this.email = "";
+      this.address = "";
+      this.mobileNumber = "";
+      this.transactionType = "";
+      this.propertyClass = "";
+      this.country = "";
+      this.idNumber = "";
+      this.documents = [];
+      this.nicFrontObj = {};
+      this.nicBackObj = {};
+      this.allocatedAreasArray = [];
+    },
+    handleFileUpload(e, side, type) {
+      var files = e.target.files || e.dataTransfer.files;
+
+      if (!files.length) return;
+      const element = files[0];
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (type == "UPLOAD") this.uploadImage(element, side);
+        else if (type == "REPLACE") this.replaceImage(element, side);
+      };
+      reader.readAsDataURL(element);
+      if (side == "FRONT") this.$refs.nicFrontUpload.value = null;
+      else if (side == "BACK") this.$refs.nicBackUpload.value = null;
+    },
+    uploadImage(image, side) {
+      this.setProcessing(true);
+      let formData = new FormData();
+      formData.append(
+        "name",
+        side == "FRONT" ? "Agent NIC Front" : "Agent NIC Back"
+      );
+      formData.append(
+        "description",
+        side == "FRONT" ? "Agent NIC Front" : "Agent NIC Back"
+      );
+      if (image) formData.append("file", image);
+      formData.append("type", "NIC");
+      const options = {
+        data: formData,
+      };
+      Service.createDocument(
+        options,
+        (response) => {
+          if (response.status === 200) {
+            var obj = response.data;
+            const options = {
+              isThumb: true,
+              id: response.data.documentId,
+            };
+            obj.documentUrl =
+              Service.getMedia(options) + "&random=" + Math.random();
+            if (side == "FRONT") this.nicFrontObj = obj;
+            else this.nicBackObj = obj;
+            this.documents.push(obj);
+            this.setProcessing(false);
+            obj = {};
+          }
+        },
+        (error) => {
+          this.setProcessing(false);
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    replaceImage(image, side) {
+      this.setProcessing(true);
+      let formData = new FormData();
+      formData.append(
+        "name",
+        side == "FRONT" ? "Agent NIC Front" : "Agent NIC Back"
+      );
+      formData.append(
+        "description",
+        side == "FRONT" ? "Agent NIC Front" : "Agent NIC Back"
+      );
+      if (image) formData.append("file", image);
+      formData.append("type", "NIC");
+      const options = {
+        data: formData,
+        id:
+          side == "FRONT"
+            ? this.nicFrontObj.documentId
+            : this.nicBackObj.documentId,
+      };
+      Service.uploadForExistDocument(
+        options,
+        (response) => {
+          if (response.status === 200) {
+            var obj = response.data;
+            const options = {
+              isThumb: true,
+              id: response.data.documentId,
+            };
+            obj.documentUrl =
+              Service.getMedia(options) + "&random=" + Math.random();
+            if (side == "FRONT") this.nicFrontObj = obj;
+            else this.nicBackObj = obj;
+            var index = this.documents.findIndex(
+              (x) => x.documentId == options.id
+            );
+            if (index != -1) {
+              this.documents[index].documentUrl = obj.documentUrl;
+            }
+            this.setProcessing(false);
+            obj = {};
+          }
+        },
+        (error) => {
+          this.setProcessing(false);
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    removeBack() {
+      this.nicBackObj = {};
+      this.$refs.nicBackUpload.value = null;
+    },
+    removeFront() {
+      this.nicFrontObj = {};
+      this.$refs.nicFrontUpload.value = null;
     },
   },
 };

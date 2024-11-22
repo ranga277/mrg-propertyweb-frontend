@@ -61,7 +61,7 @@
         </div>
       </v-col>
     </v-row>
-    <v-row class="rowContainerWrapper pb-3 px-3 mt-4">
+    <v-row class="mt-4 rowContainerWrapper pb-3 px-3">
       <div
         style="
           display: flex;
@@ -224,7 +224,7 @@
               :items="items"
               :fixed-header="true"
               :items-per-page="itemsPerPage"
-              @click:row="openSelectedRowDialog"
+              @click:row="openAgent"
               class="elevation-1 custom-table"
               hide-default-footer
             >
@@ -370,7 +370,10 @@ export default {
     this.getAgentsCount(this.currentPage, this.itemsPerPage);
   },
   methods: {
-    openSelectedRowDialog() {},
+    openAgent(event, row) {
+      event;
+      this.$router.push("/agents/" + row.item.agentId);
+    },
     searchEnterClicked() {
       this.getAgentsCount();
       this.getAgentsList(this.currentPage, this.itemsPerPage);

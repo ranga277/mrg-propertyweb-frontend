@@ -393,11 +393,6 @@
                     :src="
                       nicFrontObj.documentUrl ? nicFrontObj.documentUrl : ''
                     "
-                    :key="
-                      nicFrontObj.refreshKey
-                        ? nicFrontObj.refreshKey
-                        : Math.random()
-                    "
                     lazy-src="@/assets/placeholder.png"
                     height="200"
                     width="200"
@@ -801,7 +796,10 @@ export default {
     uploadImage(image, side) {
       this.setProcessing(true);
       let formData = new FormData();
-      formData.append("name", side == "FRONT" ? "Seller NIC Front" : "Seller NIC Back");
+      formData.append(
+        "name",
+        side == "FRONT" ? "Seller NIC Front" : "Seller NIC Back"
+      );
       formData.append(
         "description",
         side == "FRONT" ? "Seller NIC Front" : "Seller NIC Back"
@@ -843,7 +841,10 @@ export default {
     replaceImage(image, side) {
       this.setProcessing(true);
       let formData = new FormData();
-      formData.append("name", side == "FRONT" ? "Seller NIC Front" : "Seller NIC Back");
+      formData.append(
+        "name",
+        side == "FRONT" ? "Seller NIC Front" : "Seller NIC Back"
+      );
       formData.append(
         "description",
         side == "FRONT" ? "Seller NIC Front" : "Seller NIC Back"

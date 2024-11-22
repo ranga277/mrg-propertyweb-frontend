@@ -62,7 +62,7 @@
         </div>
       </v-col>
     </v-row>
-    <v-row class="rowContainerWrapper pb-3 px-3 mt-4">
+    <v-row class="mt-4 rowContainerWrapper pb-3 px-3">
       <div
         style="
           display: flex;

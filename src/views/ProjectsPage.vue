@@ -94,7 +94,7 @@
         </div>
       </v-col>
     </v-row>
-    <v-row class="rowContainerWrapper mb-5" style="flex: 0">
+    <v-row class="mb-5 rowContainerWrapper" style="flex: 0">
       <v-spacer></v-spacer>
       <v-tabs
         style="

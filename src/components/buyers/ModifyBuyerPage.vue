@@ -1,5 +1,5 @@
 <template>
-  <div class="content-wrap" style="background-color: white">
+  <div class="content-wrap">
     <v-row class="rowContainerWrapper" style="flex: 0">
       <v-col cols="12" class="colContainerWrapper px-3 pb-0">
         <div
@@ -203,11 +203,6 @@
                 class="main-v-card-border-color-class"
                 style="border-radius: 10px; position: relative"
                 :src="nicFrontObj.documentUrl ? nicFrontObj.documentUrl : ''"
-                :key="
-                  nicFrontObj.refreshKey
-                    ? nicFrontObj.refreshKey
-                    : Math.random()
-                "
                 lazy-src="@/assets/placeholder.png"
                 height="200"
                 width="200"
@@ -357,7 +352,6 @@ export default {
       address: "",
       city: "",
       country: "",
-      nicFiles: "",
       nicFrontObj: {},
       nicBackObj: {},
       idNumber: "",
@@ -439,7 +433,6 @@ export default {
       Service.createBuyer(
         options,
         (response) => {
-          console.log(response);
           this.$router.push("/buyers/" + response.data.buyerId);
           this.resetData();
           this.setProcessing(false);
@@ -475,7 +468,6 @@ export default {
       Service.updateBuyer(
         options,
         (response) => {
-          console.log(response);
           this.$router.push("/buyers/" + response.data.buyerId);
           this.resetData();
           this.setProcessing(false);
