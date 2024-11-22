@@ -399,6 +399,36 @@
                   class="rowContainerWrapper"
                   style="display: flex; align-items: center"
                 >
+                  <v-col class="pa-0 pr-3"> Unit direction </v-col>
+                  <v-col class="pa-0 pl-3">
+                    <v-select density="compact" variant="outlined" hide-details>
+                    </v-select>
+                  </v-col>
+                </v-row>
+                <v-row
+                  class="rowContainerWrapper"
+                  style="display: flex; align-items: center"
+                >
+                  <v-col class="pa-0 pr-3"> Condition </v-col>
+                  <v-col class="pa-0 pl-3">
+                    <v-select density="compact" variant="outlined" hide-details>
+                    </v-select>
+                  </v-col>
+                </v-row>
+                <v-row
+                  class="rowContainerWrapper"
+                  style="display: flex; align-items: center"
+                >
+                  <v-col class="pa-0 pr-3"> Views </v-col>
+                  <v-col class="pa-0 pl-3">
+                    <v-select density="compact" variant="outlined" hide-details>
+                    </v-select>
+                  </v-col>
+                </v-row>
+                <v-row
+                  class="rowContainerWrapper"
+                  style="display: flex; align-items: center"
+                >
                   <v-col class="pa-0 pr-3"> Furniture </v-col>
                   <v-col class="pa-0 pl-3">
                     <v-radio-group
@@ -425,6 +455,30 @@
                         ></v-radio>
                       </div>
                     </v-radio-group>
+                  </v-col>
+                </v-row>
+
+                <v-row
+                  class="rowContainerWrapper"
+                  style="display: flex; align-items: center"
+                >
+                  <v-col class="pa-0 pr-3">
+                    <v-checkbox
+                      class="mr-4"
+                      hide-details
+                      density="compact"
+                      label="Maid room"
+                    >
+                    </v-checkbox>
+                  </v-col>
+                  <v-col class="pa-0 pl-3">
+                    <v-checkbox
+                      class="mr-4"
+                      hide-details
+                      density="compact"
+                      label="Maid Toilet & Bath"
+                    >
+                    </v-checkbox>
                   </v-col>
                 </v-row>
                 <v-row
@@ -513,6 +567,16 @@
                     >mdi-upload</v-icon
                   >
                 </v-row>
+                <v-row
+                  class="rowContainerWrapper"
+                  style="display: flex; align-items: center"
+                >
+                  <v-col class="pa-0 pr-3"> Occupation </v-col>
+                  <v-col class="pa-0 pl-3">
+                    <v-select density="compact" variant="outlined" hide-details>
+                    </v-select>
+                  </v-col>
+                </v-row>
               </div>
               <v-row
                 class="rowContainerWrapper my-2"
@@ -548,17 +612,16 @@
                     v-model.number="requestObj.managementFee"
                     density="compact"
                     hide-details
-                    
                   ></v-text-field>
                 </div>
-                <div style="display: flex; align-items: center;">
+                <div style="display: flex; align-items: center">
                   <v-checkbox
                     class="mr-4"
                     hide-details
                     v-model="rent"
                     density="compact"
                     label="Rent"
-                    @update:model-value="setRentAndSell('Rent',rent)"
+                    @update:model-value="setRentAndSell('Rent', rent)"
                   >
                   </v-checkbox>
                   <v-checkbox
@@ -566,7 +629,7 @@
                     v-model="sell"
                     density="compact"
                     label="Sell"
-                    @update:model-value="setRentAndSell('Sell',sell)"
+                    @update:model-value="setRentAndSell('Sell', sell)"
                   >
                   </v-checkbox>
                   <!-- <v-radio-group
@@ -588,6 +651,33 @@
                   Property rent information
                 </v-row>
                 <div style="display: flex; flex-direction: column; gap: 10px">
+                  <v-row
+                    class="rowContainerWrapper"
+                    style="display: flex; align-items: center"
+                  >
+                    <v-col class="pa-0 pr-3"> Status of payment </v-col>
+                    <v-col class="pa-0 pl-3">
+                      <v-radio-group inline hide-details density="compact">
+                        <div
+                          style="
+                            display: flex;
+                            justify-content: flex-end;
+                            gap: 10px;
+                            flex: 1;
+                          "
+                        >
+                          <v-radio
+                            label="Balance to be paid"
+                            value="Balance to be paid"
+                          ></v-radio>
+                          <v-radio
+                            label="Fully paid"
+                            value="Fully paid"
+                          ></v-radio>
+                        </div>
+                      </v-radio-group>
+                    </v-col>
+                  </v-row>
                   <v-row
                     class="rowContainerWrapper"
                     style="
@@ -696,21 +786,21 @@
                     <v-col class="pa-0 pr-3">
                       <v-row
                         class="rowContainerWrapper"
-                        style="
-                          display: flex;
-                          align-items: center;
-                          justify-content: space-between;
-                        "
+                        style="display: flex; align-items: center"
                       >
-                        <div>Rent</div>
-                        <v-checkbox
-                          v-model="
-                            requestObj.rentInformation.includeManagementFee
-                          "
-                          density="compact"
-                          hide-details
-                          label="Including management fee"
-                        ></v-checkbox>
+                        <v-col class="pa-0 pr-2" cols="8">
+                          <div>Rent</div>
+                        </v-col>
+                        <v-col class="pa-0 pl-2" cols="4">
+                          <v-checkbox
+                            v-model="
+                              requestObj.rentInformation.includeManagementFee
+                            "
+                            density="compact"
+                            hide-details
+                            label="Including management fee"
+                          ></v-checkbox>
+                        </v-col>
                       </v-row>
                     </v-col>
                     <v-col class="pa-0 pl-3">
@@ -729,14 +819,73 @@
                     class="rowContainerWrapper"
                     style="display: flex; align-items: center"
                   >
+                    <v-col class="pa-0 pr-3"> </v-col>
+                    <v-col class="pa-0 pl-3">
+                      <v-radio-group inline hide-details density="compact">
+                        <div
+                          style="
+                            display: flex;
+                            justify-content: flex-end;
+                            gap: 10px;
+                            flex: 1;
+                          "
+                        >
+                          <v-radio
+                            label="Negotiable"
+                            value="Negotiable"
+                          ></v-radio>
+                          <v-radio
+                            label="Not Negotiable"
+                            value="Not Negotiable"
+                          ></v-radio>
+                        </div>
+                      </v-radio-group>
+                    </v-col>
+                  </v-row>
+                  <v-row
+                    class="rowContainerWrapper"
+                    style="display: flex; align-items: center"
+                  >
                     <v-col class="pa-0 pr-3">
-                      <div>Management fee</div>
+                      <v-row
+                        class="rowContainerWrapper"
+                        style="display: flex; align-items: center"
+                      >
+                        <v-col class="pa-0 pr-2" cols="8">
+                          <div>Management Fee</div>
+                        </v-col>
+                        <v-col class="pa-0 pl-2" cols="4">
+                          <v-checkbox
+                            density="compact"
+                            hide-details
+                            label="Including Sinking fund "
+                          ></v-checkbox>
+                        </v-col>
+                      </v-row>
                     </v-col>
                     <v-col class="pa-0 pl-3">
                       <v-text-field
                         v-model.number="
                           requestObj.rentInformation.managementFee
                         "
+                        density="compact"
+                        hide-details
+                        type="number"
+                        min="0"
+                        variant="outlined"
+                      >
+                      </v-text-field>
+                    </v-col>
+                  </v-row>
+                  <v-row
+                    class="rowContainerWrapper"
+                    style="display: flex; align-items: center"
+                  >
+                    <v-col class="pa-0 pr-3">
+                      <div>Including Sinking fund</div>
+                    </v-col>
+                    <v-col class="pa-0 pl-3">
+                      <v-text-field
                         density="compact"
                         hide-details
                         type="number"
@@ -846,13 +995,45 @@
                     style="display: flex; align-items: center"
                   >
                     <v-col class="pa-0 pr-3">
-                      <div>Management fee</div>
+                      <v-row
+                        class="rowContainerWrapper"
+                        style="display: flex; align-items: center"
+                      >
+                        <v-col class="pa-0 pr-2" cols="8">
+                          <div>Management Fee</div>
+                        </v-col>
+                        <v-col class="pa-0 pl-2" cols="4">
+                          <v-checkbox
+                            density="compact"
+                            hide-details
+                            label="Including Sinking fund "
+                          ></v-checkbox>
+                        </v-col>
+                      </v-row>
                     </v-col>
                     <v-col class="pa-0 pl-3">
                       <v-text-field
                         v-model.number="
                           requestObj.sellInformation.managementFee
                         "
+                        density="compact"
+                        hide-details
+                        type="number"
+                        min="0"
+                        variant="outlined"
+                      >
+                      </v-text-field>
+                    </v-col>
+                  </v-row>
+                  <v-row
+                    class="rowContainerWrapper"
+                    style="display: flex; align-items: center"
+                  >
+                    <v-col class="pa-0 pr-3">
+                      <div>Including Sinking fund</div>
+                    </v-col>
+                    <v-col class="pa-0 pl-3">
+                      <v-text-field
                         density="compact"
                         hide-details
                         type="number"
@@ -1011,7 +1192,7 @@ export default {
         (res) => {
           console.log(res.data);
           this.requestObj = res.data;
-          this.setRentAndSell("Get",this.requestObj.rentOrSell);
+          this.setRentAndSell("Get", this.requestObj.rentOrSell);
           // this.setProcessing(false);
         },
         (err) => {
@@ -1137,7 +1318,7 @@ export default {
         }
       );
     },
-    setRentAndSell(label,val){
+    setRentAndSell(label, val) {
       switch (label) {
         case "Get":
           if (val == "RENT") {
@@ -1149,7 +1330,7 @@ export default {
             this.sell = true;
           }
           break;
-        
+
         case "Rent":
           if (val == true) {
             if (this.sell == true) {
@@ -1181,12 +1362,11 @@ export default {
             }
           }
           break;
-      
+
         default:
           break;
       }
-
-    }
+    },
   },
 };
 </script>
