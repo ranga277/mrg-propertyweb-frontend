@@ -70,7 +70,7 @@
         </div>
       </div>
 
-      <v-row class="rowContainerWrapper" style="background-color: #f9fafc; flex: 0;">
+      <v-row class="rowContainerWrapper mt-2" style="background-color: #f9fafc; flex: 0;">
         <v-col class="pb-2">
           <span class="font-weight-black pr-2"> City/State </span>
           <span> Kandy </span>
@@ -84,7 +84,7 @@
           <span> Register </span>
         </v-col>
       </v-row>
-      <v-row class="rowContainerWrapper" style="background-color: #f9fafc; flex: 0;">
+      <v-row class="rowContainerWrapper mb-2" style="background-color: #f9fafc; flex: 0;">
         <v-col class="pt-0">
           <span class="font-weight-black pr-2"> Property Type </span>
           <span> House </span>
