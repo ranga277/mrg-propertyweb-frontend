@@ -33,7 +33,7 @@
       </v-tabs>
     </div>
     
-    <AddNewAppartment v-if="activeTab == PropertyTypeEnums.APPARTMENT" :type="activeTab" :id="$route.params.id" />
+    <AddNewAppartment v-if="activeTab == PropertyTypeEnums.APARTMENT" :type="activeTab" :id="$route.params.id" />
     <AddNewCommercialProperty v-if="activeTab == PropertyTypeEnums.COMMERCIAL_PROPERTY" :type="activeTab" />
     <AddNewHouse v-if="activeTab == PropertyTypeEnums.HOUSE" :type="activeTab" />
     <AddNewLand v-if="activeTab == PropertyTypeEnums.LAND" :type="activeTab" />
@@ -50,7 +50,7 @@ export default {
   data() {
     return {
       PropertyTypeEnums,
-      activeTab: PropertyTypeEnums.APPARTMENT,
+      activeTab: PropertyTypeEnums.APARTMENT,
       sellerName: "",
       tabs: [
         {
@@ -67,7 +67,7 @@ export default {
         },
         {
           name: "Apartment",
-          value: PropertyTypeEnums.APPARTMENT,
+          value: PropertyTypeEnums.APARTMENT,
         },
       ],
     };

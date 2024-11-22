@@ -486,7 +486,7 @@ export default {
         },
         {
           name: "Apartment",
-          value: "Apartment",
+          value: PropertyTypeEnums.APARTMENT,
         },
       ],
     };
