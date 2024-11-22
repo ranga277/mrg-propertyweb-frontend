@@ -375,6 +375,7 @@
           </v-col>
         </v-row>
         <v-navigation-drawer
+          class="customNavigationDrawer"
           v-model="drawer"
           location="right"
           temporary
@@ -582,8 +583,9 @@ export default {
   background-color: rgb(252, 200, 69);
   padding: 5px;
 }
-
-.v-navigation-drawer__content{
+</style>
+<style>
+.customNavigationDrawer .v-navigation-drawer__content{
   display: flex !important;
   flex-direction: column !important;
   flex: 1 !important;
