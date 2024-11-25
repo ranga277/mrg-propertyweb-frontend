@@ -207,6 +207,10 @@ canvas.custom-canvas {
   color: $sidebar-txt-color !important;
 }
 
+.custom-selectedTab {
+  background-color: $side-bar-active-list-item-color !important;
+}
+
 .list-wrapper-background-color {
   background-color: $list-wrapper-background-color;
 }
@@ -277,4 +281,4 @@ canvas.custom-canvas {
   background-color: #0F7C80
 }
 
-.Toastify__toast-icon {}
+// .Toastify__toast-icon {}

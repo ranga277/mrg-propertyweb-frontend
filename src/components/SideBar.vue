@@ -208,8 +208,8 @@ export default {
           ],
         },
         {
-          title: "Agents",
-          value: "Agents",
+          title: "Franchisees",
+          value: "Franchisees",
           prependIcon: "mdi-shield-account",
           appendIcon: "mdi-chevron-right",
           activeColor: "#19CAD0",

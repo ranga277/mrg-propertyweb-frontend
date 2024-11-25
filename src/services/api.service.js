@@ -262,10 +262,26 @@ class APIService {
         CALLERS.caller(options, callback, errorCallback);
     }
 
+    //get media
+
     getMedia(options) {
         return globals.API_URL + `/media?thumb=${options.isThumb}&mediaId=${options.id}`
     }
-    
+
+    //properties
+
+    getPropertiesCount(options, callback, errorCallback) {
+        options.url = `/properties/count`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getPropertiesList(options, callback, errorCallback) {
+        options.url = `/properties/list`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
 }
 
 export default new APIService();

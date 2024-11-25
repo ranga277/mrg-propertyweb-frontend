@@ -42,7 +42,7 @@
               </div> -->
         </div>
 
-        <div class="pt-2" style="display: flex; justify-content: space-between">
+        <div style="display: flex; justify-content: space-between">
           <v-btn
             class="pa-3 main-btn-theme-class"
             variant="outlined"
@@ -69,7 +69,7 @@
           flex-direction: column;
           flex: 1 0 auto;
           width: 100%;
-          border-radius:10px;
+          border-radius: 10px;
         "
         class="main-v-card-border-color-class list-wrapper-background-color"
       >
@@ -432,14 +432,20 @@ export default {
         data: {
           filterData: [
             {
+              property: "status",
+              value: "DELETED",
+              operator: this.FilteringOperators.STRING_NOT_EQUAL,
+            },
+            {
               property: "fullName",
               value: this.searchStr,
-              operator: "CONTAINS",
+              operator: this.FilteringOperators.CONTAINS,
+              groupingOperator: "AND",
             },
             {
               property: "mobileNumber",
               value: this.searchStr,
-              operator: "CONTAINS",
+              operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
             },
           ],
@@ -468,14 +474,20 @@ export default {
           descending: false,
           filterData: [
             {
+              property: "status",
+              value: "DELETED",
+              operator: this.FilteringOperators.STRING_NOT_EQUAL,
+            },
+            {
               property: "fullName",
               value: this.searchStr,
-              operator: "CONTAINS",
+              operator: this.FilteringOperators.CONTAINS,
+              groupingOperator: "AND",
             },
             {
               property: "mobileNumber",
               value: this.searchStr,
-              operator: "CONTAINS",
+              operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
             },
           ],

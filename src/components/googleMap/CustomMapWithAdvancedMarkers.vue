@@ -1,52 +1,52 @@
 <template>
-  <div>
-    <!-- <label for="country">Select Country:</label>
+  <!-- <div> -->
+  <!-- <label for="country">Select Country:</label>
     <select v-model="selectedCountry" @change="focusMapOnCountry">
       <option v-for="(country, code) in countries" :key="code" :value="code">
         {{ country.name }}
       </option>
     </select> -->
-    <div v-if="isRadiusInputAvailable">Radius (Km)</div>
-    <div class="my-2" v-if="isRadiusInputAvailable">
-      <v-text-field
-        hide-details
-        density="compact"
-        variant="outlined"
-        type="number"
-        v-model.number="radius"
-        id="radius"
-        placeholder="Enter radius in km"
-        @update:modelValue="changeRadius"
-        min="0"
-      ></v-text-field>
-    </div>
+  <div v-if="isRadiusInputAvailable">Radius (Km)</div>
+  <div class="my-2" v-if="isRadiusInputAvailable">
+    <v-text-field
+      hide-details
+      density="compact"
+      variant="outlined"
+      type="number"
+      v-model.number="radius"
+      id="radius"
+      placeholder="Enter radius in km"
+      @update:modelValue="changeRadius"
+      min="0"
+    ></v-text-field>
+  </div>
 
-    <div class="mb-2">{{ locationSelectTopic }}</div>
-    <GoogleMap
-      :api-key="Globals.GOOGLE_MAP_API_KEY"
-      :map-id="Globals.GOOGLE_MAP_ID"
-      style="width: 100%; height: 500px"
-      :center="mapCenter"
-      :zoom="mapZoom"
-      @click="addPin"
-    >
-      <MarkerCluster>
-        <AdvancedMarker
-          v-for="(location, i) in locations"
-          :key="i"
-          :options="{ position: location }"
-          :pin-options="pinOptions"
-          @click="removePin(i)"
-        />
-        <Circle
-          v-for="(circle, i) in circles"
-          :key="i + refreshKey"
-          :options="circle"
-        />
-      </MarkerCluster>
-    </GoogleMap>
+  <div class="mb-2">{{ locationSelectTopic }}</div>
+  <GoogleMap
+    :api-key="Globals.GOOGLE_MAP_API_KEY"
+    :map-id="Globals.GOOGLE_MAP_ID"
+    style="width: 100%; flex: 1 0 auto"
+    :center="mapCenter"
+    :zoom="mapZoom"
+    @click="addPin"
+  >
+    <MarkerCluster>
+      <AdvancedMarker
+        v-for="(location, i) in locations"
+        :key="i"
+        :options="{ position: location }"
+        :pin-options="pinOptions"
+        @click="removePin(i)"
+      />
+      <Circle
+        v-for="(circle, i) in circles"
+        :key="i + refreshKey"
+        :options="circle"
+      />
+    </MarkerCluster>
+  </GoogleMap>
 
-    <!-- <div v-if="nearbyCities.length">
+  <!-- <div v-if="nearbyCities.length">
       <h3>Nearby Cities</h3>
       <ul>
         <li v-for="(city, index) in nearbyCities" :key="index">
@@ -54,12 +54,12 @@
         </li>
       </ul>
     </div> -->
-    <!-- <div v-if="nearestCity">
+  <!-- <div v-if="nearestCity">
       <h3>Nearest City</h3>
       <p>{{ nearestCity.name }} - {{ nearestCity.distance }} km away</p>
     </div> -->
-    <!-- {{ locations }} -->
-  </div>
+  <!-- {{ locations }} -->
+  <!-- </div> -->
 </template>
 
 <script>

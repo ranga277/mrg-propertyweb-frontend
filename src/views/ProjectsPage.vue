@@ -41,25 +41,22 @@
               </div>
             </div> -->
         </div>
-        <div
-          class="pt-2"
-          style="display: flex; justify-content: flex-start; gap: 3%"
-        >
-        <v-btn
-              class="pa-3 main-btn-theme-class"
-              variant="outlined"
-              style="
-                font-weight: 600;
-                font-size: 18px;
-                display: flex;
-                background-color: white;
-              "
-              hide-details
-              @click="goToAddNewProjectPage"
-            >
-              <v-icon class="mr-3">mdi-plus-box</v-icon>
-              New Project
-            </v-btn>
+        <div style="display: flex; justify-content: flex-start; gap: 3%">
+          <v-btn
+            class="pa-3 main-btn-theme-class"
+            variant="outlined"
+            style="
+              font-weight: 600;
+              font-size: 18px;
+              display: flex;
+              background-color: white;
+            "
+            hide-details
+            @click="goToAddNewProjectPage"
+          >
+            <v-icon class="mr-3">mdi-plus-box</v-icon>
+            New Project
+          </v-btn>
           <!-- <div
             style="
               display: grid;
@@ -96,28 +93,10 @@
     </v-row>
     <v-row class="mb-5 rowContainerWrapper" style="flex: 0">
       <v-spacer></v-spacer>
-      <v-tabs
-        style="
-          background-color: rgba(228, 238, 255, 1);
-          border: solid 1px rgba(170, 191, 255, 1);
-          border-radius: 10px;
-        "
-        v-model="tabValue"
-        :items="tabs"
-        selectedClass="selectedTab"
-      >
+      <v-tabs v-model="tabValue" :items="tabs" :color="primaryColor" style="background-color: white; border-radius: 10px;">
         <template v-slot:tab="{ item }">
-          <v-tab
-            :value="item.value"
-            @click="tabValueChanged(item.value)"
-            style="
-              background-color: rgba(228, 238, 255, 1);
-              border: solid 1px rgba(228, 238, 255, 1);
-              border-radius: 10px;
-            "
-            selectedClass="selectedTab"
-          >
-            <div class="d-flex flex-column">
+          <v-tab :value="item.value" @click="tabValueChanged(item.value)">
+            <div class="d-flex flex-column" style="font-weight: bold">
               <span>{{ item.name }}</span>
             </div>
           </v-tab>
@@ -418,10 +397,13 @@
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
 import CommonFunctions from "@/commons/CommonFunctions";
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+import { PropertyTypeEnums } from "@/commons/enums";
 
 export default {
   data() {
     return {
+      primaryColor: ColorVariables.mainTxtColor,
       items: [],
       loading: false,
       itemsPerPage: 10,
@@ -441,12 +423,24 @@ export default {
 
       searchStr: "",
       statuses: ["DRAFT", "RUNNING", "APPROVED"],
-      tabValue: "Apartments",
+      tabValue: PropertyTypeEnums.APARTMENT,
       tabs: [
-        { name: "Lands", value: "Lands" },
-        { name: "Commercial Properties", value: "Commercial Properties" },
-        { name: "Houses", value: "Houses" },
-        { name: "Apartments", value: "Apartments" },
+        {
+          name: "Land",
+          value: PropertyTypeEnums.LAND,
+        },
+        {
+          name: "Commercial Property",
+          value: PropertyTypeEnums.COMMERCIAL_PROPERTY,
+        },
+        {
+          name: "House",
+          value: PropertyTypeEnums.HOUSE,
+        },
+        {
+          name: "Apartment",
+          value: PropertyTypeEnums.APARTMENT,
+        },
       ],
     };
   },

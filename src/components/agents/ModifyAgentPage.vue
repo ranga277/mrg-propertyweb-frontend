@@ -22,7 +22,11 @@
               style="font-size: 23px; font-weight: bold"
               class="main-txt-color-class"
             >
-              {{ $route.params.id != "x" ? "Update Agent" : "Add New Agent" }}
+              {{
+                $route.params.id != "x"
+                  ? "Update Franchisee"
+                  : "Add New Franchisee"
+              }}
             </div>
           </div>
         </div>
@@ -54,7 +58,7 @@
                 hide-details
               ></v-text-field>
             </v-col>
-            <v-col cols="4" class="pb-0">
+            <v-col cols="6" class="pb-0">
               <div class="pb-2">Mobile Number</div>
               <v-text-field
                 v-model="mobileNumber"
@@ -67,7 +71,35 @@
                 hide-details
               ></v-text-field>
             </v-col>
-            <v-col cols="4" class="pb-0">
+            <v-col cols="6" class="pb-0">
+              <div class="pb-2" style="display: flex; gap: 5px">
+                NIC / Passport Number
+                <div style="color: red">*</div>
+              </div>
+              <v-text-field
+                v-model="idNumber"
+                placeholder="NIC / Passport Number"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
+                hide-details
+              ></v-text-field>
+            </v-col>
+            <v-col cols="6" class="pb-0">
+              <div class="pb-2" style="display: flex; gap: 5px">
+                Whatsapp Number
+                <div style="color: red">*</div>
+              </div>
+              <v-text-field
+                v-model="whatsAppNumber"
+                placeholder="Whatsapp Number"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
+                hide-details
+              ></v-text-field>
+            </v-col>
+            <v-col cols="6" class="pb-0">
               <div class="pb-2" style="display: flex; gap: 5px">
                 Email
                 <div style="color: red">*</div>
@@ -82,20 +114,6 @@
               ></v-text-field>
             </v-col>
 
-            <v-col cols="4" class="pb-0">
-              <div class="pb-2" style="display: flex; gap: 5px">
-                Whatsapp Number
-                <div style="color: red">*</div>
-              </div>
-              <v-text-field
-                v-model="whatsAppNumber"
-                placeholder="Whatsapp Number"
-                density="compact"
-                variant="outlined"
-                bg-color="white"
-                hide-details
-              ></v-text-field>
-            </v-col>
             <v-col cols="12" class="pb-0">
               <div class="pb-2" style="display: flex; gap: 5px">
                 Address
@@ -139,57 +157,56 @@
                 hide-details
               ></v-text-field>
             </v-col> -->
-            <v-col cols="4" class="pb-0">
-              <div class="pb-2" style="display: flex; gap: 5px">
-                NIC / Passport Number
-                <div style="color: red">*</div>
-              </div>
-              <v-text-field
-                v-model="idNumber"
-                placeholder="NIC / Passport Number"
-                density="compact"
-                variant="outlined"
-                bg-color="white"
-                hide-details
-              ></v-text-field>
-            </v-col>
-            <v-col cols="4" class="pb-0">
+
+            <v-col cols="6" class="pb-0">
               <div class="pb-2" style="display: flex; gap: 5px">
                 Property Class
                 <div style="color: red">*</div>
               </div>
-              <v-select
-                v-model="propertyClass"
-                type="text"
-                item-title="name"
-                item-value="value"
-                :items="propertyClasses"
-                variant="outlined"
-                density="compact"
-                persistent-counter
-                placeholder="Houses/ Apartments/ etc"
-                bg-color="white"
-                hide-details
-              ></v-select>
+              <v-radio-group inline hide-details v-model="propertyClass">
+                <div
+                  style="
+                    display: flex;
+                    gap: 5px;
+                    flex-wrap: wrap;
+                    align-items: center;
+                  "
+                  v-for="(item, idx) in propertyClasses"
+                  :key="idx"
+                >
+                  <v-radio
+                    :color="primaryColor"
+                    :value="item.value"
+                    hide-details
+                  ></v-radio>
+                  {{ item.name }}
+                </div>
+              </v-radio-group>
             </v-col>
-            <v-col cols="4" class="pb-0">
+            <v-col cols="6" class="pb-0">
               <div class="pb-2" style="display: flex; gap: 5px">
                 Transaction Type
                 <div style="color: red">*</div>
               </div>
-              <v-select
-                v-model="transactionType"
-                type="text"
-                :items="transactionTypes"
-                item-title="name"
-                item-value="value"
-                variant="outlined"
-                density="compact"
-                persistent-counter
-                placeholder="Rent/ Sell"
-                bg-color="white"
-                hide-details
-              ></v-select>
+              <v-radio-group inline hide-details v-model="transactionType">
+                <div
+                  style="
+                    display: flex;
+                    gap: 5px;
+                    flex-wrap: wrap;
+                    align-items: center;
+                  "
+                  v-for="(item, idx) in transactionTypes"
+                  :key="idx"
+                >
+                  <v-radio
+                    :color="primaryColor"
+                    :value="item.value"
+                    hide-details
+                  ></v-radio>
+                  {{ item.name }}
+                </div>
+              </v-radio-group>
             </v-col>
             <v-col cols="3" class="pb-3 pt-5">
               <div
@@ -420,7 +437,9 @@
         :color="primaryColor"
         variant="outlined"
         style="font-weight: bold"
-        >{{ $route.params.id != "x" ? "Update Agent" : "Create Agent" }}</v-btn
+        >{{
+          $route.params.id != "x" ? "Update Franchisee" : "Create Franchisee"
+        }}</v-btn
       >
     </v-row>
     <SetAcceptableLocation
@@ -428,6 +447,7 @@
       :locationSelectTopic="'Select Locations'"
       :isRadiusInputAvailable="true"
       :showLoactionsDialog="showLoactionsDialog"
+      :locationPinsLimit="1"
       :allocatedAreas="allocatedAreasArray"
       @close-dialog-set-location="closeAddLocationsDialog"
       @set-locations-emitted="setLocationsTriggered"
@@ -459,8 +479,8 @@ export default {
       documents: [],
       nicFrontObj: {},
       nicBackObj: {},
-      transactionType: "",
-      propertyClass: "",
+      transactionType: "RENT",
+      propertyClass: PropertyTypeEnums.APARTMENT,
       transactionTypes: [
         {
           name: "Rent",
@@ -658,8 +678,8 @@ export default {
       this.email = "";
       this.address = "";
       this.mobileNumber = "";
-      this.transactionType = "";
-      this.propertyClass = "";
+      this.transactionType = "RENT";
+      this.propertyClass = PropertyTypeEnums.APARTMENT;
       this.country = "";
       this.idNumber = "";
       this.documents = [];

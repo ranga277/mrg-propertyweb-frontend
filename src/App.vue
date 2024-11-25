@@ -22,7 +22,7 @@
           persistent
         >
           <v-progress-circular
-            color="#001d5a"
+            :color="primaryBtnColor"
             indeterminate
             size="64"
           ></v-progress-circular>
@@ -44,6 +44,7 @@ import "vue3-toastify/dist/index.css";
 import NotificationToast from "@/commons/NotificationToast";
 import SideBar from "./components/SideBar.vue";
 import { mapGetters } from "vuex";
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 
 export default {
   name: "App",
@@ -56,6 +57,7 @@ export default {
   },
 
   data: () => ({
+    primaryBtnColor: ColorVariables.mainTxtColor,
     showSetTargetGroup: false,
     notificationToast: new NotificationToast(),
 

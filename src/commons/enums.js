@@ -1,10 +1,10 @@
 export const UserRoleEnums = {
-    SUPER_ADMIN : "SUPER_ADMIN",
+    SUPER_ADMIN: "SUPER_ADMIN",
 };
 
 
 export const CommunicationTrailStateEnums = {
-    SELLER : "Seller",
+    SELLER: "Seller",
     BUYER: "Buyer",
 
     CLOSE: "Close",
@@ -23,3 +23,17 @@ export const PropertyTypeEnums = {
     APARTMENT: "APARTMENT"
 }
 
+export const FilteringOperators = {
+    CONTAINS: 'CONTAINS',
+    EQUAL: 'EQUAL',
+    NOT_EQUAL: 'NOT_EQUAL',
+    STRING_EQUAL: 'STRING_EQUAL',
+    STRING_NOT_EQUAL: 'STRING_NOT_EQUAL',
+    LESS_THAN: 'LESS_THAN',
+    GREATER_THAN: 'GREATER_THAN'
+}
+
+export const StaffTypesEnums = {
+    BDE: 'BDE',
+    TRANS_COORDINATOR: 'TRANS_COORDINATOR',
+}

@@ -42,7 +42,7 @@
             </div> -->
         </div>
 
-        <div class="pt-2" style="display: flex; justify-content: flex-start">
+        <div style="display: flex; justify-content: flex-start">
           <v-btn
             class="pa-3 main-btn-theme-class"
             variant="outlined"
@@ -444,14 +444,26 @@ export default {
         data: {
           filterData: [
             {
+              property: "status",
+              value: "DELETED",
+              operator: this.FilteringOperators.STRING_NOT_EQUAL,
+            },
+            {
               property: "fullName",
               value: this.searchStr,
-              operator: "CONTAINS",
+              operator: this.FilteringOperators.CONTAINS,
+              groupingOperator: "AND",
             },
             {
               property: "mobileNumber",
               value: this.searchStr,
-              operator: "CONTAINS",
+              operator: this.FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+            },
+            {
+              property: "primaryContactNumber",
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
             },
           ],
@@ -482,20 +494,26 @@ export default {
           descending: false,
           filterData: [
             {
+              property: "status",
+              value: "DELETED",
+              operator: this.FilteringOperators.STRING_NOT_EQUAL,
+            },
+            {
               property: "fullName",
               value: this.searchStr,
-              operator: "CONTAINS",
+              operator: this.FilteringOperators.CONTAINS,
+              groupingOperator: "AND",
             },
             {
               property: "mobileNumber",
               value: this.searchStr,
-              operator: "CONTAINS",
+              operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
             },
             {
               property: "primaryContactNumber",
               value: this.searchStr,
-              operator: "CONTAINS",
+              operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
             },
           ],

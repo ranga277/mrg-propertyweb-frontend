@@ -42,7 +42,7 @@
               </div> -->
         </div>
 
-        <div class="pt-2" style="display: flex; justify-content: flex-start">
+        <div style="display: flex; justify-content: flex-start">
           <v-btn
             class="pa-3 main-btn-theme-class"
             variant="outlined"
@@ -56,7 +56,7 @@
             @click="goToAddNewStaffsPage"
           >
             <v-icon class="mr-3">mdi-plus-box</v-icon>
-            New Member
+            New Staff Member
           </v-btn>
         </div>
       </v-col>
@@ -347,7 +347,7 @@ export default {
         { title: "Address", key: "address" },
         { title: "Email", key: "email" },
         { title: "Status", key: "status" },
-        { title: "createdAt", key: "createdAtReadable" },
+        { title: "Created At", key: "createdAtReadable" },
       ],
       searchStr: "",
       currentPage: 1,
@@ -370,7 +370,7 @@ export default {
   methods: {
     openSelectedRow(event, row) {
       event;
-      this.$router.push("/staff/modify/" + row.item.id);
+      this.$router.push("/staff/" + row.item.staffId);
     },
     searchEnterClicked() {
       this.getStaffCount();
@@ -421,14 +421,20 @@ export default {
           descending: false,
           filterData: [
             {
+              property: "status",
+              value: "DELETED",
+              operator: this.FilteringOperators.STRING_NOT_EQUAL,
+            },
+            {
               property: "fullName",
               value: this.searchStr,
-              operator: "CONTAINS",
+              operator: this.FilteringOperators.CONTAINS,
+              groupingOperator: "AND",
             },
             {
               property: "mobileNumber",
               value: this.searchStr,
-              operator: "CONTAINS",
+              operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
             },
           ],
@@ -462,14 +468,20 @@ export default {
         data: {
           filterData: [
             {
+              property: "status",
+              value: "DELETED",
+              operator: this.FilteringOperators.STRING_NOT_EQUAL,
+            },
+            {
               property: "fullName",
               value: this.searchStr,
-              operator: "CONTAINS",
+              operator: this.FilteringOperators.CONTAINS,
+              groupingOperator: "AND",
             },
             {
               property: "mobileNumber",
               value: this.searchStr,
-              operator: "CONTAINS",
+              operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
             },
           ],
