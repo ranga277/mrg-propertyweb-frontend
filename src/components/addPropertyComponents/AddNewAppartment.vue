@@ -401,7 +401,22 @@
                 >
                   <v-col class="pa-0 pr-3"> Unit direction </v-col>
                   <v-col class="pa-0 pl-3">
-                    <v-select density="compact" variant="outlined" hide-details>
+                    <v-select
+                      density="compact"
+                      variant="outlined"
+                      hide-details
+                      v-model="requestObj.unitDirection"
+                      :items="[
+                        'North',
+                        'West',
+                        'East',
+                        'South',
+                        'North East',
+                        'North West',
+                        'South East',
+                        'South West',
+                      ]"
+                    >
                     </v-select>
                   </v-col>
                 </v-row>
@@ -411,7 +426,13 @@
                 >
                   <v-col class="pa-0 pr-3"> Condition </v-col>
                   <v-col class="pa-0 pl-3">
-                    <v-select density="compact" variant="outlined" hide-details>
+                    <v-select
+                      density="compact"
+                      variant="outlined"
+                      hide-details
+                      v-model="requestObj.condition"
+                      :items="['New', 'Used']"
+                    >
                     </v-select>
                   </v-col>
                 </v-row>
@@ -421,7 +442,13 @@
                 >
                   <v-col class="pa-0 pr-3"> Views </v-col>
                   <v-col class="pa-0 pl-3">
-                    <v-select density="compact" variant="outlined" hide-details>
+                    <v-select
+                      density="compact"
+                      variant="outlined"
+                      hide-details
+                      v-model="requestObj.views"
+                      :items="['View 1', 'View 2']"
+                    >
                     </v-select>
                   </v-col>
                 </v-row>
@@ -573,7 +600,13 @@
                 >
                   <v-col class="pa-0 pr-3"> Occupation </v-col>
                   <v-col class="pa-0 pl-3">
-                    <v-select density="compact" variant="outlined" hide-details>
+                    <v-select
+                      density="compact"
+                      variant="outlined"
+                      hide-details
+                      v-model="requestObj.occupation"
+                      :items="['test 1', 'test 2']"
+                    >
                     </v-select>
                   </v-col>
                 </v-row>
@@ -657,7 +690,12 @@
                   >
                     <v-col class="pa-0 pr-3"> Status of payment </v-col>
                     <v-col class="pa-0 pl-3">
-                      <v-radio-group inline hide-details density="compact">
+                      <v-radio-group
+                        inline
+                        hide-details
+                        density="compact"
+                        v-model="requestObj.rentInformation.paymentStatus"
+                      >
                         <div
                           style="
                             display: flex;
@@ -821,7 +859,7 @@
                   >
                     <v-col class="pa-0 pr-3"> </v-col>
                     <v-col class="pa-0 pl-3">
-                      <v-radio-group inline hide-details density="compact">
+                      <v-radio-group inline hide-details density="compact" v-model="requestObj.rentInformation.negotiable">
                         <div
                           style="
                             display: flex;
@@ -856,6 +894,7 @@
                         </v-col>
                         <v-col class="pa-0 pl-2" cols="4">
                           <v-checkbox
+                            v-model="requestObj.rentInformation.includingSinkingFund"
                             density="compact"
                             hide-details
                             label="Including Sinking fund "
@@ -882,10 +921,11 @@
                     style="display: flex; align-items: center"
                   >
                     <v-col class="pa-0 pr-3">
-                      <div>Including Sinking fund</div>
+                      <div>Sinking fund</div>
                     </v-col>
                     <v-col class="pa-0 pl-3">
                       <v-text-field
+                        v-model="requestObj.rentInformation.sinkingFund"
                         density="compact"
                         hide-details
                         type="number"
@@ -1004,6 +1044,7 @@
                         </v-col>
                         <v-col class="pa-0 pl-2" cols="4">
                           <v-checkbox
+                            v-model="requestObj.sellInformation.includingSinkingFund"
                             density="compact"
                             hide-details
                             label="Including Sinking fund "
@@ -1034,6 +1075,7 @@
                     </v-col>
                     <v-col class="pa-0 pl-3">
                       <v-text-field
+                        v-model="requestObj.sellInformation.sinkingFund"
                         density="compact"
                         hide-details
                         type="number"
@@ -1069,6 +1111,10 @@ export default {
     return {
       requestObj: {
         sellerId: "",
+        locationLatitude: 7.78,
+        locationLongitude: 7.98,
+        rentAgentId: "",
+        sellAgentId: "",
         ownership: "",
         owners: "",
         note: "",
@@ -1085,6 +1131,9 @@ export default {
         unitAreaSqft: 0,
         noOfBalconies: 0,
         furniture: "",
+        unitDirection: "North East",
+        condition: "Used",
+        views: "Used",
         noOfParkings: 0,
         parkings: [],
         unitLayouts: [],
@@ -1092,8 +1141,10 @@ export default {
         inspectionPersonName: "",
         inspectionPersonContact: "",
         managementFee: 0,
+        occupation: "Vacant",
         rentOrSell: "",
         rentInformation: {
+          paymentStatus: "Fully paid",
           exclusive: false,
           onlyForeigners: false,
           minimumTermMonths: 0,
@@ -1102,12 +1153,17 @@ export default {
           rentFee: 0,
           includeManagementFee: false,
           managementFee: 0,
+          negotiable: false,
+          includingSinkingFund: false,
+          sinkingFund: 0,
         },
         sellInformation: {
           exclusive: false,
           paymentStatus: "",
           deedStatus: "",
           managementFee: 0,
+          includingSinkingFund: false,
+          sinkingFund: 0,
         },
       },
       projectsList: [],
