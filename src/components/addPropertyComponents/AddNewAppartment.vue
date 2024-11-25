@@ -1082,7 +1082,7 @@
                     style="display: flex; align-items: center"
                   >
                     <v-col class="pa-0 pr-3">
-                      <div>Including Sinking fund</div>
+                      <div>Sinking fund</div>
                     </v-col>
                     <v-col class="pa-0 pl-3">
                       <v-text-field
