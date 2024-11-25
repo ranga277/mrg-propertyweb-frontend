@@ -491,6 +491,7 @@
                 >
                   <v-col class="pa-0 pr-3">
                     <v-checkbox
+                      v-model="requestObj.maidRoom"
                       class="mr-4"
                       hide-details
                       density="compact"
@@ -500,6 +501,7 @@
                   </v-col>
                   <v-col class="pa-0 pl-3">
                     <v-checkbox
+                      v-model="requestObj.maidToiletAndBathroom"
                       class="mr-4"
                       hide-details
                       density="compact"
@@ -859,7 +861,12 @@
                   >
                     <v-col class="pa-0 pr-3"> </v-col>
                     <v-col class="pa-0 pl-3">
-                      <v-radio-group inline hide-details density="compact" v-model="requestObj.rentInformation.negotiable">
+                      <v-radio-group
+                        inline
+                        hide-details
+                        density="compact"
+                        v-model="requestObj.rentInformation.negotiable"
+                      >
                         <div
                           style="
                             display: flex;
@@ -894,7 +901,9 @@
                         </v-col>
                         <v-col class="pa-0 pl-2" cols="4">
                           <v-checkbox
-                            v-model="requestObj.rentInformation.includingSinkingFund"
+                            v-model="
+                              requestObj.rentInformation.includingSinkingFund
+                            "
                             density="compact"
                             hide-details
                             label="Including Sinking fund "
@@ -1044,7 +1053,9 @@
                         </v-col>
                         <v-col class="pa-0 pl-2" cols="4">
                           <v-checkbox
-                            v-model="requestObj.sellInformation.includingSinkingFund"
+                            v-model="
+                              requestObj.sellInformation.includingSinkingFund
+                            "
                             density="compact"
                             hide-details
                             label="Including Sinking fund "
@@ -1143,6 +1154,8 @@ export default {
         managementFee: 0,
         occupation: "Vacant",
         rentOrSell: "",
+        maidRoom: false,
+        maidToiletAndBathroom: false,
         rentInformation: {
           paymentStatus: "Fully paid",
           exclusive: false,
