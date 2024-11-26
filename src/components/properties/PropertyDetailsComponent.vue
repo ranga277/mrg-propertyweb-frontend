@@ -9,25 +9,14 @@
       <div class="d-flex align-center justify-center">
         <div>
           <v-tabs
-            style="
-              background-color: rgba(228, 238, 255, 1);
-              border: solid 1px rgba(170, 191, 255, 1);
-              border-radius: 10px;
-            "
             v-model="activeTab"
             :items="tabs"
-            selectedClass="selectedTab"
+            :color="primaryColor"
           >
             <template v-slot:tab="{ item }">
               <v-tab
                 :value="item.value"
                 @click="changeTab(item.value)"
-                style="
-                  background-color: rgba(228, 238, 255, 1);
-                  border: solid 1px rgba(228, 238, 255, 1);
-                  border-radius: 10px;
-                "
-                selectedClass="selectedTab"
               >
                 <div class="d-flex flex-column">
                   <span>{{ item.name }}</span>
@@ -41,25 +30,14 @@
         <div>
           <v-tabs
             v-if="activeTab != tabType.COMMUNICATION_TRAIL"
-            style="
-              background-color: rgba(228, 238, 255, 1);
-              border: solid 1px rgba(170, 191, 255, 1);
-              border-radius: 10px;
-            "
+            :color="primaryColor"
             v-model="activeSubTab"
             :items="subTabs"
-            selectedClass="selectedTab"
           >
             <template v-slot:tab="{ item }">
               <v-tab
                 :value="item.value"
                 @click="changeSubTab(item.value)"
-                style="
-                  background-color: rgba(228, 238, 255, 1);
-                  border: solid 1px rgba(228, 238, 255, 1);
-                  border-radius: 10px;
-                "
-                selectedClass="selectedTab"
               >
                 <div class="d-flex flex-column">
                   <span>{{ item.name }}</span>
@@ -120,6 +98,7 @@ import PropertyDocsPredefinedComponent from "./PropertyDocsPredefinedComponent.v
 import CommunicationTrailComponent from "./CommunicationTrailComponent.vue";
 import PropertyImagesComponent from "./PropertyImagesComponent.vue";
 import PropertyDocsAdditonalComponent from "./PropertyDocsAdditonalComponent.vue";
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 
 export default {
   data() {
@@ -150,6 +129,7 @@ export default {
       ],
       activeSubTab: "",
       subTabs: [],
+      primaryColor: ColorVariables.mainTxtColor,
     };
   },
 
