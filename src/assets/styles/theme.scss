@@ -30,6 +30,10 @@
   margin: 0;
 }
 
+.navigation-drawer-background-class {
+  background-color: $main-background-color !important;
+}
+
 .flash-container {
   position: relative;
   display: inline-block;

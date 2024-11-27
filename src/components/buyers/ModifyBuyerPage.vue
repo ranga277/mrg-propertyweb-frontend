@@ -339,6 +339,7 @@ import Service from "@/services/api.service";
 import EventBus from "../../commons/EventBus";
 import { mapActions } from "vuex";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+import CommonFunctions from "@/commons/CommonFunctions";
 
 export default {
   data() {
@@ -510,12 +511,22 @@ export default {
       const element = files[0];
       const reader = new FileReader();
       reader.onload = () => {
-        if (type == "UPLOAD") this.uploadImage(element, side);
-        else if (type == "REPLACE") this.replaceImage(element, side);
+        if (CommonFunctions.isAllowedMediaType(element, "IMAGE_DOCUMENT")) {
+          if (type == "UPLOAD") this.uploadImage(element, side);
+          else if (type == "REPLACE") this.replaceImage(element, side);
+        } else {
+          this.Alert.error(
+            "Only support for ( image/png, image/jpg, image/jpeg )",
+            true
+          );
+        }
       };
       reader.readAsDataURL(element);
       if (side == "FRONT") this.$refs.nicFrontUpload.value = null;
       else if (side == "BACK") this.$refs.nicBackUpload.value = null;
+    },
+    getMediaType(file) {
+      return CommonFunctions.getMediaType(file);
     },
     uploadImage(image, side) {
       this.setProcessing(true);
@@ -528,7 +539,10 @@ export default {
         "description",
         side == "FRONT" ? "Buyer NIC Front" : "Buyer NIC Back"
       );
-      if (image) formData.append("file", image);
+      if (image) {
+        formData.append("file", image);
+        formData.append("mediaType", this.getMediaType(image));
+      } 
       formData.append("type", "NIC");
       const options = {
         data: formData,
@@ -573,7 +587,10 @@ export default {
         "description",
         side == "FRONT" ? "Buyer NIC Front" : "Buyer NIC Back"
       );
-      if (image) formData.append("file", image);
+      if (image) {
+        formData.append("file", image);
+        formData.append("mediaType", this.getMediaType(image));
+      } 
       formData.append("type", "NIC");
       const options = {
         data: formData,

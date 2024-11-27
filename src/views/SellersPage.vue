@@ -227,7 +227,7 @@
               :fixed-header="true"
               :items-per-page="itemsPerPage"
               @click:row="openSeller"
-              class="elevation-1 custom-table"
+              class="custom-table"
               hide-default-footer
               return-object
             >

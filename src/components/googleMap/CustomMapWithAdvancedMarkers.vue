@@ -6,6 +6,18 @@
         {{ country.name }}
       </option>
     </select> -->
+  <div class="mt-2">
+    Enter the city where you will select the pin location on the map
+  </div>
+  <div class="my-2">
+    <v-text-field
+      hide-details
+      density="compact"
+      variant="outlined"
+      v-model="city"
+      placeholder="Enter city"
+    ></v-text-field>
+  </div>
   <div v-if="isRadiusInputAvailable">Radius (Km)</div>
   <div class="my-2" v-if="isRadiusInputAvailable">
     <v-text-field
@@ -45,6 +57,9 @@
       />
     </MarkerCluster>
   </GoogleMap>
+  <div class="mt-2" style="color: #95530e; font-weight: bold">
+    <li>To remove a pin you have selected on the map, simply click on the pin.</li>
+  </div>
 
   <!-- <div v-if="nearbyCities.length">
       <h3>Nearby Cities</h3>
@@ -80,6 +95,7 @@ export default {
       selectedCountry: "LK",
       mapZoom: 8,
       radius: 0, // default radius in kilometers
+      city: "",
       mapCenter: { lat: 7.8731, lng: 80.7718 }, // Center of the map (example: Sri Lanka)
       locations: [
         // Add more locations here
@@ -105,7 +121,7 @@ export default {
     locationPinsLimit: Number,
     isRadiusInputAvailable: Boolean,
     locationSelectTopic: String,
-    allocatedAreas: Array,
+    selectedLocationObj: Object,
   },
   components: {
     GoogleMap,
@@ -123,7 +139,10 @@ export default {
     },
   },
   created() {
-    this.initiateLocations(this.allocatedAreas);
+    var allocatedAreas = [];
+    if(Object.keys(this.selectedLocationObj).length > 0) allocatedAreas.push(this.selectedLocationObj);
+    else allocatedAreas = [];
+    this.initiateLocations(allocatedAreas);
   },
   mounted() {
     EventBus.on("reset-locations-called", this.resetLocationsTriggered);
@@ -137,10 +156,12 @@ export default {
     },
     initiateLocations(items) {
       this.radius = 0;
+      this.city = "";
       this.circles = [];
       this.locations = items;
       if (this.locations.length > 0) {
         this.radius = this.locations[0].radius;
+        this.city = this.locations[0].cities[0];
         for (let index = 0; index < this.locations.length; index++) {
           const element = this.locations[index];
           const lat = element.lat;
@@ -171,21 +192,30 @@ export default {
       this.circles.push(obj);
     },
     addPin(event) {
-      const lat = event.latLng.lat();
-      const lng = event.latLng.lng();
-      const radius = this.radius;
-      if (this.locationPinsLimit) {
-        if (this.locations.length < this.locationPinsLimit) {
+      if (this.city) {
+        const lat = event.latLng.lat();
+        const lng = event.latLng.lng();
+        const radius = this.radius;
+        const cities = [];
+        cities.push(this.city);
+        if (this.locationPinsLimit) {
+          if (this.locations.length < this.locationPinsLimit) {
+            if (this.isRadiusInputAvailable)
+              this.locations.push({ lat, lng, radius, cities });
+            else this.locations.push({ lat, lng, cities });
+            this.setCircles({ lat, lng }, this.radius);
+          }
+        } else {
           if (this.isRadiusInputAvailable)
-            this.locations.push({ lat, lng, radius });
-          else this.locations.push({ lat, lng });
+            this.locations.push({ lat, lng, radius, cities });
+          else this.locations.push({ lat, lng, cities });
           this.setCircles({ lat, lng }, this.radius);
         }
       } else {
-        if (this.isRadiusInputAvailable)
-          this.locations.push({ lat, lng, radius });
-        else this.locations.push({ lat, lng });
-        this.setCircles({ lat, lng }, this.radius);
+        this.Alert.info(
+          "Please enter the city where you will select the pin location on the map.",
+          true
+        );
       }
     },
     removePin(index) {

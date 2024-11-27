@@ -38,13 +38,13 @@
           {{ subTitle }}
         </div>
 
-        <div style="display: flex; flex-direction: column; flex: 1 0 auto;">
+        <div style="display: flex; flex-direction: column; flex: 1 0 auto">
           <CustomMapWithAdvancedMarkers
             @locations-items-emitted="locationsChanged"
             :locationPinsLimit="locationPinsLimit"
             :isRadiusInputAvailable="isRadiusInputAvailable"
             :locationSelectTopic="locationSelectTopic"
-            :allocatedAreas="locations"
+            :selectedLocationObj="selectedLocationObj"
           />
         </div>
       </div>
@@ -99,8 +99,8 @@ export default {
     subTitle: String,
     isRadiusInputAvailable: Boolean,
     locationSelectTopic: String,
-    allocatedAreas: Array,
-    locationPinsLimit: Number
+    selectedLocationObj: Object,
+    locationPinsLimit: Number,
   },
   emits: ["close-dialog-set-location", "set-locations-emitted"],
   methods: {
@@ -108,20 +108,53 @@ export default {
       this.locations = items;
     },
     openAddLocationsDialog() {
-      this.locations = JSON.parse(JSON.stringify(this.allocatedAreas));
+      this.locations = [];
+      if (Object.keys(this.selectedLocationObj).length > 0) {
+        var selectedLocationObj = JSON.parse(
+          JSON.stringify(this.selectedLocationObj)
+        );
+        this.locations.push(selectedLocationObj);
+      } else this.locations = [];
       this.dialog = true;
     },
     closeAddLocationsDialog() {
       this.$emit("close-dialog-set-location");
+      this.locations = [];
       this.dialog = false;
     },
     resetLocations() {
-      this.locations = JSON.parse(JSON.stringify(this.allocatedAreas));
+      this.locations = [];
+      if (Object.keys(this.selectedLocationObj).length > 0) {
+        var selectedLocationObj = JSON.parse(
+          JSON.stringify(this.selectedLocationObj)
+        );
+        var findIndex = this.locations.findIndex(
+          (x) => JSON.stringify(x) == JSON.stringify(selectedLocationObj)
+        );
+        if (findIndex != -1) {
+          this.locations[findIndex] = selectedLocationObj;
+        } else {
+          this.locations.push(selectedLocationObj);
+        }
+      } else this.locations = [];
       EventBus.emit("reset-locations-called", this.locations);
     },
     addLocations() {
-      this.$emit("set-locations-emitted", this.locations);
-      this.closeAddLocationsDialog();
+      if (this.locations.length > 0) {
+        var selectedLocationObj = JSON.parse(
+          JSON.stringify(this.selectedLocationObj)
+        );
+        this.$emit("set-locations-emitted", {
+          locations: this.locations,
+          selectedLocationObj: selectedLocationObj,
+        });
+        this.closeAddLocationsDialog();
+      }else {
+        this.Alert.info(
+          "Add location to continue",
+          true
+        );
+      }
     },
   },
 };

@@ -208,7 +208,7 @@
                 </div>
               </v-radio-group>
             </v-col>
-            <v-col cols="3" class="pb-3 pt-5">
+            <v-col cols="12" class="pb-3 pt-5">
               <div
                 style="
                   font-size: 16px;
@@ -221,44 +221,63 @@
                 Allocated Areas
                 <div style="color: red">*</div>
               </div>
-              <v-btn
+              <v-card
+                class="pa-3 mb-3"
                 variant="outlined"
-                style="font-weight: bold"
-                class="main-btn-color-class px-5"
-                @click="openAddLocationsDialog"
-                ><v-icon class="mr-3">mdi-plus-box</v-icon
-                >{{
-                  allocatedAreasArray.length > 0 ? "Add / Change" : "Add"
-                }}</v-btn
+                color="#cbcbcb"
+                rounded="lg"
+                v-if="allocatedAreasArray.length > 0"
               >
-            </v-col>
-            <v-col cols="9" class="pb-3 pt-5">
-              <div
-                class="pa-3"
-                style="
-                  border: gray solid 1px;
-                  border-radius: 7px;
-                  height: 100px;
-                  background-color: white;
-                  overflow-y: auto;
-                  display: flex;
-                  flex-wrap: wrap;
-                  gap: 3%;
-                "
-              >
-                <v-chip v-for="(item, idx) in allocatedAreasArray" :key="idx">
-                  {{
-                    "Area " +
-                    (idx + 1) +
-                    " >>> " +
-                    "Latitude: " +
-                    item.lat +
-                    " , Longitude: " +
-                    item.lng +
-                    " , Radius: " +
-                    item.radius
-                  }}
-                </v-chip>
+                <v-data-table
+                  density="compact"
+                  :headers="headers"
+                  :items="allocatedAreasArray"
+                  :fixed-header="true"
+                  class="custom-table"
+                  hide-default-footer
+                >
+                  <template v-slot:[`item.cities`]="props">
+                    {{ props.item.cities.join(",") }}
+                  </template>
+                  <template v-slot:[`item.action`]="props">
+                    <div
+                      v-if="props"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        gap: 5%;
+                        flex-wrap: wrap;
+                      "
+                    >
+                      <v-btn
+                        @click.stop="openAddLocationsDialog('VIEW', props.item)"
+                        density="compact"
+                        variant="outlined"
+                        :color="btnColor"
+                        >View</v-btn
+                      >
+                      <v-btn
+                        @click.stop="removeSelectedArea(props.item)"
+                        density="compact"
+                        variant="outlined"
+                        :color="btnColor"
+                        >Remove</v-btn
+                      >
+                    </div>
+                  </template>
+                </v-data-table>
+              </v-card>
+
+              <div style="display: flex; gap: 1%; align-items: center">
+                <div v-if="allocatedAreasArray.length > 0">Add More</div>
+                <v-btn
+                  variant="outlined"
+                  style="font-weight: bold"
+                  class="main-btn-color-class px-5"
+                  @click="openAddLocationsDialog('ADD')"
+                  ><v-icon class="mr-3">mdi-plus-box</v-icon>
+                  Locations
+                </v-btn>
               </div>
             </v-col>
           </v-row>
@@ -448,10 +467,20 @@
       :isRadiusInputAvailable="true"
       :showLoactionsDialog="showLoactionsDialog"
       :locationPinsLimit="1"
-      :allocatedAreas="allocatedAreasArray"
+      :selectedLocationObj="selectedLocationObj"
       @close-dialog-set-location="closeAddLocationsDialog"
       @set-locations-emitted="setLocationsTriggered"
     />
+    <!-- <SetAcceptableLocationOld
+      :title="'Set Allocated Areas'"
+      :locationSelectTopic="'Select Locations'"
+      :isRadiusInputAvailable="true"
+      :showLoactionsDialog="showLoactionsDialog"
+      :locationPinsLimit="1"
+      :allocatedAreas="allocatedAreasArray"
+      @close-dialog-set-location="closeAddLocationsDialog"
+      @set-locations-emitted="setLocationsTriggered"
+    /> -->
   </div>
 </template>
 
@@ -462,6 +491,7 @@ import { mapActions } from "vuex";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
 import { PropertyTypeEnums } from "@/commons/enums";
+import CommonFunctions from "@/commons/CommonFunctions";
 
 export default {
   data() {
@@ -508,6 +538,14 @@ export default {
           name: "Apartment",
           value: PropertyTypeEnums.APARTMENT,
         },
+      ],
+      selectedLocationObj: {},
+      headers: [
+        { title: "Cities", key: "cities" },
+        { title: "Latitude", key: "latitude" },
+        { title: "Longitude", key: "longitude" },
+        { title: "Radius", key: "radius" },
+        { title: "Action", key: "action" },
       ],
     };
   },
@@ -556,9 +594,10 @@ export default {
           this.documents = res.data.documents;
           this.allocatedAreasArray = [];
           if (res.data.allocateAreas.length > 0) {
-            res.data.allocateAreas.forEach((element) => {
+            res.data.allocateAreas.forEach((element, index) => {
               element.lat = element.latitude;
               element.lng = element.longitude;
+              element.sortIndex = index;
               this.allocatedAreasArray.push(element);
             });
           }
@@ -584,22 +623,50 @@ export default {
         this.$router.push("/agents");
       }
     },
-    openAddLocationsDialog() {
+    openAddLocationsDialog(mode, item) {
+      if (mode == "VIEW") this.selectedLocationObj = item;
+      else this.selectedLocationObj = {};
       this.showLoactionsDialog = true;
     },
     closeAddLocationsDialog() {
       this.showLoactionsDialog = false;
+      this.selectedLocationObj = {};
     },
-    setLocationsTriggered(items) {
-      this.allocatedAreasArray = [];
-      if (items.length > 0) {
-        items.forEach((element) => {
-          element.latitude = element.lat;
-          element.longitude = element.lng;
-          this.allocatedAreasArray.push(element);
-        });
+    removeSelectedArea(item) {
+      console.log(item, this.allocatedAreasArray);
+      var allocatedAreasArray = JSON.parse(
+        JSON.stringify(this.allocatedAreasArray)
+      );
+      var findIndex = allocatedAreasArray.findIndex(
+        (x) => x.sortIndex == item.sortIndex
+      );
+      if (findIndex != -1) {
+        this.allocatedAreasArray.splice(findIndex, 1);
       }
-      this.allocatedAreasArray = items;
+    },
+    setLocationsTriggered(item) {
+      if (item.locations.length > 0) {
+        if (Object.keys(item.selectedLocationObj).length == 0) {
+          item.locations.forEach((element) => {
+            element.latitude = element.lat;
+            element.longitude = element.lng;
+            element.sortIndex = this.allocatedAreasArray.length;
+            this.allocatedAreasArray.push(element);
+          });
+        } else {
+          item.locations.forEach((element) => {
+            element.latitude = element.lat;
+            element.longitude = element.lng;
+            element.sortIndex = item.selectedLocationObj.sortIndex;
+            var findIndex = this.allocatedAreasArray.findIndex(
+              (x) => x.sortIndex == item.selectedLocationObj.sortIndex
+            );
+            if (findIndex != -1) {
+              this.allocatedAreasArray[findIndex] = element;
+            }
+          });
+        }
+      }
     },
     createAgent() {
       this.setProcessing(true);
@@ -694,12 +761,22 @@ export default {
       const element = files[0];
       const reader = new FileReader();
       reader.onload = () => {
-        if (type == "UPLOAD") this.uploadImage(element, side);
-        else if (type == "REPLACE") this.replaceImage(element, side);
+        if (CommonFunctions.isAllowedMediaType(element, "IMAGE_DOCUMENT")) {
+          if (type == "UPLOAD") this.uploadImage(element, side);
+          else if (type == "REPLACE") this.replaceImage(element, side);
+        } else {
+          this.Alert.error(
+            "Only support for ( image/png, image/jpg, image/jpeg )",
+            true
+          );
+        }
       };
       reader.readAsDataURL(element);
       if (side == "FRONT") this.$refs.nicFrontUpload.value = null;
       else if (side == "BACK") this.$refs.nicBackUpload.value = null;
+    },
+    getMediaType(file) {
+      return CommonFunctions.getMediaType(file);
     },
     uploadImage(image, side) {
       this.setProcessing(true);
@@ -712,8 +789,12 @@ export default {
         "description",
         side == "FRONT" ? "Agent NIC Front" : "Agent NIC Back"
       );
-      if (image) formData.append("file", image);
+      if (image) {
+        formData.append("file", image);
+        formData.append("mediaType", this.getMediaType(image));
+      }
       formData.append("type", "NIC");
+
       const options = {
         data: formData,
       };
@@ -757,7 +838,10 @@ export default {
         "description",
         side == "FRONT" ? "Agent NIC Front" : "Agent NIC Back"
       );
-      if (image) formData.append("file", image);
+      if (image) {
+        formData.append("file", image);
+        formData.append("mediaType", this.getMediaType(image));
+      }
       formData.append("type", "NIC");
       const options = {
         data: formData,

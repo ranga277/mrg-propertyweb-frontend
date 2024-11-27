@@ -433,9 +433,8 @@
                       :fixed-header="true"
                       item-value="adGroupID"
                       :items-per-page="itemsPerPage"
-                      class="elevation-1 custom-table"
+                      class="custom-table"
                       @click:row="openSelectedRowDialog"
-                      @click.stop="drawer = !drawer"
                       hide-default-footer
                     >
                     </v-data-table>
@@ -508,34 +507,38 @@
             </v-row>
           </v-col>
         </v-row>
-        <v-navigation-drawer
-          class="customNavigationDrawer"
-          v-model="drawer"
-          location="right"
-          temporary
-          width="1500"
-          style="display: flex; flex-direction: column"
-        >
-          <v-row
-            class="rowContainerWrapper"
-            style="
-              display: flex;
-              gap: 10px;
-              flex: 0;
-              align-items: center;
-              font-weight: bold;
-            "
-          >
-            <v-icon @click="closeNaviationDrawer"> mdi-close </v-icon>
-            <div class="font-weight-black" style="font-size: 18px">
-              Property Details
-            </div>
-          </v-row>
-          <PropertyDetailsComponent />
-        </v-navigation-drawer>
       </v-col>
     </v-row>
   </div>
+  <NewDocumentUploadNavigationDrawer />
+  <v-navigation-drawer
+    class="customNavigationDrawer navigation-drawer-background-class"
+    v-model="drawer"
+    location="right"
+    app
+    temporary
+    persistent
+    width="1500"
+    style="display: flex; flex-direction: column"
+  >
+    <v-row
+      class="rowContainerWrapper px-1 pt-2 pb-0"
+      style="
+        display: flex;
+        gap: 10px;
+        flex: 0;
+        align-items: center;
+        font-weight: bold;
+      "
+    >
+      <v-icon @click="closeNaviationDrawer"> mdi-close </v-icon>
+      <div class="main-txt-color-class" style="font-size: 18px">
+        Property Details
+      </div>
+    </v-row>
+    <PropertyDetailsComponent :selectedProperty="selectedProperty" />
+  </v-navigation-drawer>
+  
 </template>
 
 <script>
@@ -544,6 +547,7 @@ import PropertyDetailsComponent from "@/components/properties/PropertyDetailsCom
 import Service from "@/services/api.service";
 import { mapActions } from "vuex";
 import CommonFunctions from "@/commons/CommonFunctions";
+import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNavigationDrawer.vue";
 
 export default {
   data() {
@@ -605,11 +609,13 @@ export default {
       showDetails: true,
       searchStr: "",
       totalCount: 0,
+      selectedProperty: {},
     };
   },
 
   components: {
     PropertyDetailsComponent,
+    NewDocumentUploadNavigationDrawer
   },
 
   created() {
@@ -678,8 +684,10 @@ export default {
     editSeller() {
       this.$router.push("/sellers/modify/" + this.$route.params.id);
     },
-    openSelectedRowDialog(item) {
-      console.log(item);
+    openSelectedRowDialog(event, row) {
+      event;
+      this.selectedProperty = row.item;
+      this.drawer = true;
     },
     getPropertiesCount() {
       const options = {
@@ -796,6 +804,8 @@ export default {
     },
     closeNaviationDrawer() {
       this.drawer = false;
+      EventBus.emit("close-property-detail-navigation-drawer");
+      this.selectedProperty = {};
     },
     toggleDetails() {
       this.showDetails = !this.showDetails;

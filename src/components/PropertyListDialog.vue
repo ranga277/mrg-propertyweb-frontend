@@ -54,7 +54,7 @@
                 return-object
                 :items-per-page="itemsPerPage"
                 @click:row="editUser"
-                class="elevation-1 custom-table py-1"
+                class="custom-table py-1"
                 hide-default-footer
                 hide-default-header
                 show-expand

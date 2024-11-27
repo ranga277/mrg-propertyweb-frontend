@@ -1,7 +1,7 @@
 <template>
   <v-navigation-drawer
     v-model="drawer"
-    permanent
+    app
     width="306"
     v-if="getUser != null"
   >

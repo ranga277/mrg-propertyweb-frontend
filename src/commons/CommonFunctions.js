@@ -1,5 +1,6 @@
+import { PropertyTypeEnums } from "@/commons/enums";
 class CommonFunctions {
-    
+
     getReadableDateTime(timeStamp) {
         var date = new Date(timeStamp * 1000);
         var hours = date.getHours();
@@ -66,27 +67,104 @@ class CommonFunctions {
         return str;
     }
 
-    hasPropertyCheck(inputObj, property){
+    hasPropertyCheck(inputObj, property) {
         return Object.prototype.hasOwnProperty.call(inputObj, property);
     }
 
     checkUserPermissions(user, permission) {
 
-        const getUserRoles = user != null ? user.roles  ? user.roles : [] : [];
+        const getUserRoles = user != null ? user.roles ? user.roles : [] : [];
 
-  
+
         let isPermission = false;
-  
+
         for (let i = 0; i < permission.length; i++) {
-          if(getUserRoles.includes(permission[i])){
-            isPermission = true;
-            break;
-          } else {
-            isPermission = false;
-          }
+            if (getUserRoles.includes(permission[i])) {
+                isPermission = true;
+                break;
+            } else {
+                isPermission = false;
+            }
         }
         return isPermission;
-      }
+    }
+
+    getMediaType(file) {
+        var returnType = "";
+        switch (file.type) {
+            case "application/pdf":
+                returnType = "pdf";
+                break;
+            case "image/png":
+            case "image/jpg":
+            case "image/jpeg":
+                returnType = "image";
+                break;
+
+            default:
+                break;
+        }
+        return returnType;
+    }
+
+    getDocumentType(detailObj) {
+        var returnType = "";
+        if (detailObj && detailObj.propertyClass == PropertyTypeEnums.APARTMENT) {
+            switch (detailObj.rentOrSell) {
+                case "SELL":
+                    returnType = PropertyTypeEnums.APARTMENT + "_SELL";
+                    break;
+                case "RENT":
+                    returnType = PropertyTypeEnums.APARTMENT + "_RENT";
+                    break;
+                case "BOTH":
+                    returnType = PropertyTypeEnums.APARTMENT + "_BOTH_RENT_SELL";
+                    break;
+
+                default:
+                    break;
+            }
+        }
+        return returnType;
+    }
+
+    isAllowedMediaType(element, documentClass) {
+        var returnVal = false;
+        switch (documentClass) {
+            case 'PROPERTY_DOCUMENT':
+                switch (element.type) {
+                    case 'image/png':
+                    case 'image/jpg':
+                    case 'image/jpeg':
+                    case 'application/pdf':
+                        returnVal = true;
+                        break;
+
+                    default:
+                        break;
+                }
+                break;
+            case 'IMAGE_DOCUMENT':
+                switch (element.type) {
+                    case 'image/png':
+                    case 'image/jpg':
+                    case 'image/jpeg':
+                        returnVal = true;
+                        break;
+
+                    default:
+                        break;
+                }
+                break;
+
+
+
+            default:
+                break;
+        }
+
+        return returnVal;
+    }
 
 }
 export default new CommonFunctions();

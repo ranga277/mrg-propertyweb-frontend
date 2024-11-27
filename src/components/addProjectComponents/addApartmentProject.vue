@@ -831,6 +831,7 @@ export default {
         address: "",
         locationLatitude: "7.212587760298923",
         locationLongitude: "79.85030936492338",
+        locationCity: "Negombo",
         additionalNotes: "",
         landmarks: [],
         towns: [],

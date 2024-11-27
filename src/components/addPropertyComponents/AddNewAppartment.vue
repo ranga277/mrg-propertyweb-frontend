@@ -46,7 +46,7 @@
                       >
                         project
                       </v-select>
-                      <div
+                      <!-- <div
                         class="ml-2"
                         style="display: flex; justify-content: flex-start"
                       >
@@ -64,7 +64,7 @@
                           <v-icon class="mr-3">mdi-plus-box</v-icon>
                           New Project
                         </v-btn>
-                      </div>
+                      </div> -->
                     </v-row>
                   </v-col>
                 </v-row>
@@ -1267,6 +1267,7 @@ export default {
         sellerId: "",
         locationLatitude: 7.212587760298923,
         locationLongitude: 79.85030936492338,
+        locationCity: "Negombo",
         rentAgentId: "",
         sellAgentId: "",
         ownership: "",

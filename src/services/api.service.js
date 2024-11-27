@@ -286,6 +286,14 @@ class APIService {
         CALLERS.caller(options, callback, errorCallback);
     }
 
+    getPropertyPredefinedList(options, callback, errorCallback) {
+        options.url = `/properties/preferred_document/`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+
+
 }
 
 export default new APIService();

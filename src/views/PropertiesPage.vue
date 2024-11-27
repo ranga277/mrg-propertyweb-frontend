@@ -267,7 +267,7 @@
               :fixed-header="true"
               :items-per-page="itemsPerPage"
               @click:row="openSelectedRowDialog"
-              class="elevation-1 custom-table"
+              class="custom-table"
               hide-default-footer
             >
               <template v-slot:[`item.image`]="{ item }">

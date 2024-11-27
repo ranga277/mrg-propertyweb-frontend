@@ -19,6 +19,7 @@ import AddNewPropertyPage from '@/views/AddNewPropertyPage.vue';
 import ProjectsPage from "../views/ProjectsPage.vue";
 import ModifyStaffPage from '@/components/staff/ModifyStaffPage.vue';
 import AgentDetailsPage from '@/views/AgentDetailsPage.vue';
+import StaffDetailsPage from "@/views/StaffDetailsPage.vue";
 
 const routes = [
   {
@@ -116,6 +117,13 @@ const routes = [
     name: "ModifyStaffPage",
     component: ModifyStaffPage
   },
+
+  {
+    path: "/staff/:id",
+    name: "StaffDetailsPage",
+    component: StaffDetailsPage
+  },
+
 ];
 
 const router = createRouter({

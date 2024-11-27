@@ -169,7 +169,7 @@
               Look for other projects as well
             </div>
           </v-col>
-          <v-col cols="3" class="pb-0">
+          <v-col cols="12" class="pb-3 pt-5">
             <div
               style="
                 font-size: 16px;
@@ -179,47 +179,66 @@
                 gap: 5px;
               "
             >
-              Acceptable Locations
+              Allocated Areas
               <div style="color: red">*</div>
             </div>
-            <v-btn
+            <v-card
+              class="pa-3 mb-3"
               variant="outlined"
-              style="font-weight: bold"
-              class="main-btn-color-class px-5"
-              @click="openAddLocationsDialog"
-              ><v-icon class="mr-3">mdi-plus-box</v-icon
-              >{{
-                allocatedAreasArray.length > 0 ? "Add / Change" : "Add"
-              }}</v-btn
+              color="#cbcbcb"
+              rounded="lg"
+              v-if="allocatedAreasArray.length > 0"
             >
-          </v-col>
-          <v-col cols="9" class="pb-0">
-            <div
-              class="pa-3"
-              style="
-                border: gray solid 1px;
-                border-radius: 7px;
-                height: 100px;
-                background-color: white;
-                overflow-y: auto;
-                display: flex;
-                flex-wrap: wrap;
-                gap: 3%;
-              "
-            >
-              <v-chip v-for="(item, idx) in allocatedAreasArray" :key="idx">
-                {{
-                  "Area " +
-                  (idx + 1) +
-                  " >>> " +
-                  "Latitude: " +
-                  item.lat +
-                  " , Longitude: " +
-                  item.lng +
-                  " , Radius: " +
-                  item.radius
-                }}
-              </v-chip>
+              <v-data-table
+                density="compact"
+                :headers="headers"
+                :items="allocatedAreasArray"
+                :fixed-header="true"
+                class="custom-table"
+                hide-default-footer
+              >
+                <template v-slot:[`item.cities`]="props">
+                  {{ props.item.cities.join(",") }}
+                </template>
+                <template v-slot:[`item.action`]="props">
+                  <div
+                    v-if="props"
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 5%;
+                      flex-wrap: wrap;
+                    "
+                  >
+                    <v-btn
+                      @click.stop="openAddLocationsDialog('VIEW', props.item)"
+                      density="compact"
+                      variant="outlined"
+                      :color="btnColor"
+                      >View</v-btn
+                    >
+                    <v-btn
+                      @click.stop="removeSelectedArea(props.item)"
+                      density="compact"
+                      variant="outlined"
+                      :color="btnColor"
+                      >Remove</v-btn
+                    >
+                  </div>
+                </template>
+              </v-data-table>
+            </v-card>
+
+            <div style="display: flex; gap: 1%; align-items: center">
+              <div v-if="allocatedAreasArray.length > 0">Add More</div>
+              <v-btn
+                variant="outlined"
+                style="font-weight: bold"
+                class="main-btn-color-class px-5"
+                @click="openAddLocationsDialog('ADD')"
+                ><v-icon class="mr-3">mdi-plus-box</v-icon>
+                Locations
+              </v-btn>
             </div>
           </v-col>
           <v-col cols="6" class="pb-0 pt-4">
@@ -503,6 +522,17 @@
   </div>
 
   <SetAcceptableLocation
+      :title="'Set Acceptable Locations'"
+      :locationSelectTopic="'Select Locations'"
+      :isRadiusInputAvailable="true"
+      :showLoactionsDialog="showLoactionsDialog"
+      :locationPinsLimit="1"
+      :selectedLocationObj="selectedLocationObj"
+      @close-dialog-set-location="closeAddLocationsDialog"
+      @set-locations-emitted="setLocationsTriggered"
+    />
+
+  <!-- <SetAcceptableLocation
     :title="'Set Acceptable Locations'"
     :subTitle="'Can set up to 10 pins'"
     :isRadiusInputAvailable="true"
@@ -512,7 +542,7 @@
     :allocatedAreas="allocatedAreasArray"
     @close-dialog-set-location="closeAddLocationsDialog"
     @set-locations-emitted="setLocationsTriggered"
-  />
+  /> -->
   <v-dialog v-model="showBuyerRequirementsDialog" max-width="1500">
     <v-card class="pa-2" style="border-radius: 5px">
       <v-row
@@ -833,28 +863,64 @@ export default {
         },
       ],
       allocatedAreasArray: [],
+      selectedLocationObj: {},
+      headers: [
+        { title: "Cities", key: "cities" },
+        { title: "Latitude", key: "latitude" },
+        { title: "Longitude", key: "longitude" },
+        { title: "Radius", key: "radius" },
+        { title: "Action", key: "action" },
+      ],
     };
   },
   components: {
     SetAcceptableLocation,
   },
   methods: {
-    setLocationsTriggered(items) {
-      this.allocatedAreasArray = [];
-      if (items.length > 0) {
-        items.forEach((element) => {
-          element.latitude = element.lat;
-          element.longitude = element.lng;
-          this.allocatedAreasArray.push(element);
-        });
-      }
-      this.allocatedAreasArray = items;
-    },
-    openAddLocationsDialog() {
+    openAddLocationsDialog(mode, item) {
+      if (mode == "VIEW") this.selectedLocationObj = item;
+      else this.selectedLocationObj = {};
       this.showLoactionsDialog = true;
     },
     closeAddLocationsDialog() {
       this.showLoactionsDialog = false;
+      this.selectedLocationObj = {};
+    },
+    removeSelectedArea(item) {
+      console.log(item, this.allocatedAreasArray);
+      var allocatedAreasArray = JSON.parse(
+        JSON.stringify(this.allocatedAreasArray)
+      );
+      var findIndex = allocatedAreasArray.findIndex(
+        (x) => x.sortIndex == item.sortIndex
+      );
+      if (findIndex != -1) {
+        this.allocatedAreasArray.splice(findIndex, 1);
+      }
+    },
+    setLocationsTriggered(item) {
+      if (item.locations.length > 0) {
+        if (Object.keys(item.selectedLocationObj).length == 0) {
+          item.locations.forEach((element) => {
+            element.latitude = element.lat;
+            element.longitude = element.lng;
+            element.sortIndex = this.allocatedAreasArray.length;
+            this.allocatedAreasArray.push(element);
+          });
+        } else {
+          item.locations.forEach((element) => {
+            element.latitude = element.lat;
+            element.longitude = element.lng;
+            element.sortIndex = item.selectedLocationObj.sortIndex;
+            var findIndex = this.allocatedAreasArray.findIndex(
+              (x) => x.sortIndex == item.selectedLocationObj.sortIndex
+            );
+            if (findIndex != -1) {
+              this.allocatedAreasArray[findIndex] = element;
+            }
+          });
+        }
+      }
     },
     openBuyerRequirmentsDialog() {
       this.showBuyerRequirementsDialog = true;
