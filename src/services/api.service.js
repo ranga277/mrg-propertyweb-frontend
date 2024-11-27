@@ -262,7 +262,11 @@ class APIService {
         CALLERS.caller(options, callback, errorCallback);
     }
 
-    //get media
+    getClosestAgent(options, callback, errorCallback) {
+        options.url = `/properties/get_closest_agent`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
 
     getMedia(options) {
         return globals.API_URL + `/media?thumb=${options.isThumb}&mediaId=${options.id}`

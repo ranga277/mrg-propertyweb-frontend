@@ -91,19 +91,86 @@
                     >
                   </v-col>
                 </v-row>
-                <v-row class="rowContainerWrapper" style="flex: 0">
-                  <v-col class="pa-0 pr-3" cols="6">
-                    <v-row class="rowContainerWrapper d-flex align-center">
-                      <div class="mr-2">Franchisee:</div>
-                      <v-text-field
-                        label="Auto Genarated"
-                        readonly
+                <v-row
+                  class="rowContainerWrapper d-flex align-center"
+                  style="flex: 0"
+                >
+                  <v-col class="pa-0" cols="4">
+                    <div style="display: flex; align-items: center">
+                      <v-checkbox
+                        class="mr-4"
                         hide-details
-                        variant="outlined"
+                        v-model="rent"
                         density="compact"
+                        label="Rent"
+                        @update:model-value="setRentAndSell('Rent', rent)"
                       >
-                      </v-text-field>
-                    </v-row>
+                      </v-checkbox>
+                      <v-checkbox
+                        hide-details
+                        v-model="sell"
+                        density="compact"
+                        label="Sell"
+                        @update:model-value="setRentAndSell('Sell', sell)"
+                      >
+                      </v-checkbox>
+                    </div>
+                  </v-col>
+                  <v-col class="pa-0" cols="8">
+                    <div style="display: flex; align-items: center; gap: 10px">
+                      <v-row
+                        v-if="sell"
+                        class="rowContainerWrapper d-flex align-center"
+                        style="justify-content: flex-end"
+                      >
+                        <v-text-field
+                          class="mr-2"
+                          label="Sell agent"
+                          readonly
+                          hide-details
+                          variant="outlined"
+                          density="compact"
+                          max-width="400px"
+                        >
+                        </v-text-field>
+                        <div
+                          style="
+                            text-decoration: underline;
+                            color: #366bfd;
+                            cursor: pointer;
+                          "
+                          @click="openDrawer"
+                        >
+                          Change {{ sellAgent }}
+                        </div>
+                      </v-row>
+                      <v-row
+                        class="rowContainerWrapper d-flex align-center"
+                        v-if="rent"
+                        style="justify-content: flex-end"
+                      >
+                        <v-text-field
+                          class="mr-2"
+                          label="Rent agent"
+                          readonly
+                          hide-details
+                          variant="outlined"
+                          density="compact"
+                          max-width="400px"
+                        >
+                        </v-text-field>
+                        <div
+                          style="
+                            text-decoration: underline;
+                            color: #366bfd;
+                            cursor: pointer;
+                          "
+                          @click="openDrawer"
+                        >
+                          Change {{ rentAgent }}
+                        </div>
+                      </v-row>
+                    </div>
                   </v-col>
                 </v-row>
               </div>
@@ -649,34 +716,6 @@
                     hide-details
                   ></v-text-field>
                 </div>
-                <div style="display: flex; align-items: center">
-                  <v-checkbox
-                    class="mr-4"
-                    hide-details
-                    v-model="rent"
-                    density="compact"
-                    label="Rent"
-                    @update:model-value="setRentAndSell('Rent', rent)"
-                  >
-                  </v-checkbox>
-                  <v-checkbox
-                    hide-details
-                    v-model="sell"
-                    density="compact"
-                    label="Sell"
-                    @update:model-value="setRentAndSell('Sell', sell)"
-                  >
-                  </v-checkbox>
-                  <!-- <v-radio-group
-                    v-model="requestObj.rentOrSell"
-                    inline
-                    hide-details
-                    density="compact"
-                  >
-                    <v-radio label="Rent" value="Rent"></v-radio>
-                    <v-radio label="Sell" value="Sell"></v-radio>
-                  </v-radio-group> -->
-                </div>
               </div>
               <div v-if="rent">
                 <v-row
@@ -826,21 +865,21 @@
                     <v-col class="pa-0 pr-3">
                       <v-row
                         class="rowContainerWrapper"
-                        style="display: flex; align-items: center"
+                        style="
+                          display: flex;
+                          align-items: center;
+                          justify-content: space-between;
+                        "
                       >
-                        <v-col class="pa-0 pr-2" cols="8">
-                          <div>Rent</div>
-                        </v-col>
-                        <v-col class="pa-0 pl-2" cols="4">
-                          <v-checkbox
-                            v-model="
-                              requestObj.rentInformation.includeManagementFee
-                            "
-                            density="compact"
-                            hide-details
-                            label="Including management fee"
-                          ></v-checkbox>
-                        </v-col>
+                        <div>Rent</div>
+                        <v-checkbox
+                          v-model="
+                            requestObj.rentInformation.includeManagementFee
+                          "
+                          density="compact"
+                          hide-details
+                          label="Including management fee"
+                        ></v-checkbox>
                       </v-row>
                     </v-col>
                     <v-col class="pa-0 pl-3">
@@ -894,21 +933,21 @@
                     <v-col class="pa-0 pr-3">
                       <v-row
                         class="rowContainerWrapper"
-                        style="display: flex; align-items: center"
+                        style="
+                          display: flex;
+                          align-items: center;
+                          justify-content: space-between;
+                        "
                       >
-                        <v-col class="pa-0 pr-2" cols="8">
-                          <div>Management Fee</div>
-                        </v-col>
-                        <v-col class="pa-0 pl-2" cols="4">
-                          <v-checkbox
-                            v-model="
-                              requestObj.rentInformation.includingSinkingFund
-                            "
-                            density="compact"
-                            hide-details
-                            label="Including Sinking fund "
-                          ></v-checkbox>
-                        </v-col>
+                        <div>Management Fee</div>
+                        <v-checkbox
+                          v-model="
+                            requestObj.rentInformation.includingSinkingFund
+                          "
+                          density="compact"
+                          hide-details
+                          label="Including Sinking fund "
+                        ></v-checkbox>
                       </v-row>
                     </v-col>
                     <v-col class="pa-0 pl-3">
@@ -1046,21 +1085,21 @@
                     <v-col class="pa-0 pr-3">
                       <v-row
                         class="rowContainerWrapper"
-                        style="display: flex; align-items: center"
+                        style="
+                          display: flex;
+                          align-items: center;
+                          justify-content: space-between;
+                        "
                       >
-                        <v-col class="pa-0 pr-2" cols="8">
-                          <div>Management Fee</div>
-                        </v-col>
-                        <v-col class="pa-0 pl-2" cols="4">
-                          <v-checkbox
-                            v-model="
-                              requestObj.sellInformation.includingSinkingFund
-                            "
-                            density="compact"
-                            hide-details
-                            label="Including Sinking fund "
-                          ></v-checkbox>
-                        </v-col>
+                        <div>Management Fee</div>
+                        <v-checkbox
+                          v-model="
+                            requestObj.sellInformation.includingSinkingFund
+                          "
+                          density="compact"
+                          hide-details
+                          label="Including Sinking fund "
+                        ></v-checkbox>
                       </v-row>
                     </v-col>
                     <v-col class="pa-0 pl-3">
@@ -1111,6 +1150,110 @@
         Save
       </v-btn>
     </v-row>
+    <v-navigation-drawer
+      class="customNavigationDrawer"
+      v-model="drawer"
+      temporary
+      :scrim="false"
+      location="right"
+      width="500"
+      style="display: flex; flex-direction: column"
+      elevation="2"
+    >
+      <v-row
+        class="rowContainerWrapper pa-2"
+        style="
+          display: flex;
+          gap: 10px;
+          flex: 0;
+          align-items: center;
+          font-weight: bold;
+          border-bottom: 1px solid black;
+        "
+      >
+        <v-icon @click="closeNaviationDrawer"> mdi-close </v-icon>
+        <div style="font-size: 18px">Change Franchisee</div>
+      </v-row>
+      <v-row class="rowContainerWrapper" style="flex: 0">
+        <v-col style="display: flex; flex-direction: column; gap: 10px">
+          <div style="font-weight: bold">Franchisee (auto allocated):</div>
+          <div style="display: flex; align-items: center; gap: 10px">
+            <v-avatar
+              :image="require('@/assets/placeholder.png')"
+              size="40"
+              color="black"
+            ></v-avatar>
+            name
+          </div>
+        </v-col>
+      </v-row>
+      <v-row
+        class="rowContainerWrapper pa-2"
+        style="
+          display: flex;
+          gap: 10px;
+          flex: 0;
+          align-items: center;
+          font-weight: bold;
+        "
+      >
+        <div>Change Franchisee</div>
+      </v-row>
+      <v-col
+        style="
+          display: flex;
+          flex-direction: column;
+          flex: 1 0 auto;
+          background-color: #f9fafc;
+          border-radius: 10px;
+        "
+      >
+        <v-row class="rowContainerWrapper" style="flex: 1">
+          <v-col style="display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; justify-content: space-between">
+              <div style="font-weight: bold">BDE Officers:</div>
+              <div style="text-decoration: underline; cursor: pointer;">see more</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px">
+              <v-avatar
+                :image="require('@/assets/placeholder.png')"
+                size="40"
+                color="black"
+              ></v-avatar>
+              name
+            </div>
+          </v-col>
+        </v-row>
+        <v-row class="rowContainerWrapper" style="flex: 1">
+          <v-col style="display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; justify-content: space-between">
+              <div style="font-weight: bold">Franchisee Officers:</div>
+              <div style="text-decoration: underline; cursor: pointer;">see more</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px">
+              <v-avatar
+                :image="require('@/assets/placeholder.png')"
+                size="40"
+                color="black"
+              ></v-avatar>
+              name
+            </div>
+          </v-col>
+        </v-row>
+      </v-col>
+
+      <v-row
+        class="rowContainerWrapper pa-3"
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex: 0;
+        "
+      >
+        <v-btn> Save Changes </v-btn>
+      </v-row>
+    </v-navigation-drawer>
   </div>
 </template>
 
@@ -1122,8 +1265,8 @@ export default {
     return {
       requestObj: {
         sellerId: "",
-        locationLatitude: 7.78,
-        locationLongitude: 7.98,
+        locationLatitude: 7.212587760298923,
+        locationLongitude: 79.85030936492338,
         rentAgentId: "",
         sellAgentId: "",
         ownership: "",
@@ -1142,9 +1285,9 @@ export default {
         unitAreaSqft: 0,
         noOfBalconies: 0,
         furniture: "",
-        unitDirection: "North East",
-        condition: "Used",
-        views: "Used",
+        unitDirection: "",
+        condition: "",
+        views: "",
         noOfParkings: 0,
         parkings: [],
         unitLayouts: [],
@@ -1152,12 +1295,12 @@ export default {
         inspectionPersonName: "",
         inspectionPersonContact: "",
         managementFee: 0,
-        occupation: "Vacant",
+        occupation: "",
         rentOrSell: "",
         maidRoom: false,
         maidToiletAndBathroom: false,
         rentInformation: {
-          paymentStatus: "Fully paid",
+          paymentStatus: "",
           exclusive: false,
           onlyForeigners: false,
           minimumTermMonths: 0,
@@ -1183,6 +1326,9 @@ export default {
       sellerList: [],
       rent: false,
       sell: false,
+      sellAgent: "",
+      rentAgent: "",
+      drawer: false,
     };
   },
   watch: {
@@ -1328,6 +1474,7 @@ export default {
         options,
         (response) => {
           this.projectsList = response.data;
+          this.projectsList.push("No project");
         },
         (error) => {
           EventBus.emit("showToast", {
@@ -1392,11 +1539,35 @@ export default {
         case "Get":
           if (val == "RENT") {
             this.rent = true;
+            this.getClosestAgent(
+              this.requestObj.propertyClass,
+              val,
+              this.requestObj.locationLongitude,
+              this.requestObj.locationLatitude
+            );
           } else if (val == "SELL") {
             this.sell = true;
+            this.getClosestAgent(
+              this.requestObj.propertyClass,
+              val,
+              this.requestObj.locationLongitude,
+              this.requestObj.locationLatitude
+            );
           } else if (val == "BOTH") {
             this.rent = true;
             this.sell = true;
+            this.getClosestAgent(
+              this.requestObj.propertyClass,
+              "RENT",
+              this.requestObj.locationLongitude,
+              this.requestObj.locationLatitude
+            );
+            this.getClosestAgent(
+              this.requestObj.propertyClass,
+              "SELL",
+              this.requestObj.locationLongitude,
+              this.requestObj.locationLatitude
+            );
           }
           break;
 
@@ -1435,6 +1606,42 @@ export default {
         default:
           break;
       }
+    },
+    getClosestAgent(pClass, tType, lng, lat) {
+      const options = {
+        data: {
+          propertyClass: pClass,
+          transactionType: tType,
+          longitude: lng,
+          latitude: lat,
+          filterData: [],
+        },
+      };
+
+      Service.getClosestAgent(
+        options,
+        (response) => {
+          if (tType == "RENT") {
+            this.rentAgent = response.data;
+          }
+          if (tType == "SELL") {
+            this.sellAgent = response.data;
+          }
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00001",
+          });
+        }
+      );
+    },
+    closeNaviationDrawer() {
+      this.drawer = false;
+    },
+    openDrawer() {
+      this.drawer = true;
     },
   },
 };
