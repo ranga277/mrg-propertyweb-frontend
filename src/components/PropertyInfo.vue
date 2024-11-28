@@ -85,7 +85,7 @@
             :fixed-header="true"
             item-value="adGroupID"
             :items-per-page="itemsPerPage"
-            class="elevation-1 custom-table"
+            class="custom-table"
             @click:row="selectedRow"
             hide-default-footer
           >

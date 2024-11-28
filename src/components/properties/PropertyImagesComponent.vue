@@ -1,20 +1,192 @@
 <template>
-  <div v-if="activeTab === tabType.IMAGES" style="display: flex">
-    <div style="width: 100px; height: 100%; flex: 1 0 auto">
-      <ImageSliderComponent :galleryHeight="200" :thumbnailHeight="130" />
+  <div
+    v-if="activeTab === tabType.IMAGES"
+    style="display: flex; flex-direction: column; flex: 1 0 auto"
+  >
+    <!-- <div style="width: 100px; height: 100%; flex: 1 0 auto" class="mt-2"> -->
+    <div style="display: flex; justify-content: flex-end; align-items: center">
+      <v-btn
+        v-if="items.length > 0"
+        variant="outlined"
+        :color="btnColor"
+        class="px-4"
+        style="background-color: white; font-weight: bold"
+        @click="changeImageOrder"
+        ><v-icon class="mr-3">mdi-pencil</v-icon>Change Image Order</v-btn
+      >
+      <v-btn
+        variant="outlined"
+        :color="btnColor"
+        class="px-4 ml-3"
+        style="background-color: white; font-weight: bold"
+        @click="addMoreImages"
+        ><v-icon class="mr-3">mdi-plus-box</v-icon
+        >{{
+          items
+            ? items.length > 0
+              ? "Add More Images"
+              : "Add Images"
+            : "Add Images"
+        }}</v-btn
+      >
     </div>
+    <div
+      v-if="items.length > 0"
+      style="
+        flex: 1 0 auto;
+        overflow-y: auto;
+        height: 100px;
+        border-radius: 10px;
+      "
+      class="main-v-card-border-color-class list-wrapper-background-color mt-3"
+    >
+      <ImageSliderComponent
+        :galleryHeight="200"
+        :thumbnailHeight="120"
+        :galleryWidth="'35%'"
+        :images="items"
+      />
+    </div>
+    <div
+      v-else
+      style="
+        flex: 1 0 auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+        font-size: 20px;
+        font-weight: bold;
+      "
+      class="main-v-card-border-color-class list-wrapper-background-color mt-3"
+    >
+      Images not found
+    </div>
+
+    <!-- </div> -->
   </div>
 </template>
 
 <script>
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+import { mapActions } from "vuex";
 import ImageSliderComponent from "@/components/ImageSliderComponent.vue";
+import EventBus from "@/commons/EventBus";
+import Service from "@/services/api.service";
+
 export default {
+  data() {
+    return {
+      btnColor: ColorVariables.mainBtnColor,
+      loading: false,
+      items: [],
+      selectedItem: {},
+    };
+  },
   props: {
     activeTab: String,
     tabType: Object,
+    propertyDetailObj: Object,
   },
   components: {
     ImageSliderComponent,
+  },
+  watch: {
+    propertyDetailObj: function (val) {
+      if (Object.keys(val).length > 0) {
+        // console.log("propertyDetailObj images: ", val);
+        this.getDocumentItems(val.attachedPhotos);
+      }
+    },
+  },
+  methods: {
+    ...mapActions(["setProcessing"]),
+    imageUploadEmit(items) {
+      if (items.length > 0) {
+        for (let index = 0; index < items.length; index++) {
+          var element = items[index];
+          const options = {
+            isThumb: true,
+            id: element.documentId,
+          };
+          const optionsOriginal = {
+            isThumb: false,
+            id: element.documentId,
+          };
+          element.documentUrl = element.received
+            ? Service.getMedia(options) + "&random=" + Math.random()
+            : "";
+          element.documentUrlOriginal = element.received
+            ? Service.getMedia(optionsOriginal) + "&random=" + Math.random()
+            : "";
+          if (this.items.length > 0) {
+            var findIndex = this.items.findIndex(
+              (x) => x.documentId == element.documentId
+            );
+            if (findIndex != -1) {
+              this.items[findIndex] = element;
+            } else {
+              this.items.push(element);
+            }
+          } else {
+            this.items.push(element);
+          }
+        }
+        this.getDocumentItems(this.items);
+      }
+    },
+    closeNavigationDrawer() {
+      this.items = [];
+      this.selectedItem = {};
+    },
+    changeImageOrder() {
+      EventBus.emit("open-drawer-change-image-order", this.propertyDetailObj);
+    },
+    addMoreImages() {
+      EventBus.emit("open-drawer-new-image-upload", this.propertyDetailObj);
+    },
+    getDocumentItems(items) {
+      this.loading = true;
+      var tempArr = [];
+      if (items && items.length > 0) {
+        tempArr = items;
+        tempArr.forEach((element) => {
+          const options = {
+            isThumb: true,
+            id: element.documentId,
+          };
+          const optionsOriginal = {
+            isThumb: false,
+            id: element.documentId,
+          };
+          element.documentUrl = element.received
+            ? Service.getMedia(options) + "&random=" + Math.random()
+            : "";
+          element.documentUrlOriginal = element.received
+            ? Service.getMedia(optionsOriginal) + "&random=" + Math.random()
+            : "";
+        });
+        tempArr.sort(function (a, b) {
+          return a.sortIndex - b.sortIndex;
+        });
+      }
+      this.items = tempArr;
+      this.loading = false;
+    },
+  },
+  mounted() {
+    EventBus.on(
+      "close-property-detail-navigation-drawer",
+      this.closeNavigationDrawer
+    );
+    EventBus.on("image-upload-data-emitted", this.imageUploadEmit);
+  },
+  beforeUnmount() {
+    EventBus.off(
+      "close-property-detail-navigation-drawer",
+      this.closeNavigationDrawer
+    );
+    EventBus.off("image-upload-data-emitted", this.imageUploadEmit);
   },
 };
 </script>

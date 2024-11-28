@@ -243,7 +243,12 @@
                 <v-icon>mdi-circle-small</v-icon>
                 Ready to Sell
               </div>
-              <v-btn color="white" class="pl-8 pr-8 ma-4" @click.stop="showStateChangeDrawer = !showStateChangeDrawer">Change </v-btn>
+              <v-btn
+                color="white"
+                class="pl-8 pr-8 ma-4"
+                @click.stop="showStateChangeDrawer = !showStateChangeDrawer"
+                >Change
+              </v-btn>
             </v-row>
             <v-row
               class="rowContainerWrapper pb-2 px-3 my-2 main-v-card-border-color-class"
@@ -531,6 +536,8 @@
     </v-row>
   </div>
   <NewDocumentUploadNavigationDrawer />
+  <ImageUploadNavigationDrawer />
+  <ImageChangeOrderNavigationDrawer />
   <v-navigation-drawer
     class="customNavigationDrawer navigation-drawer-background-class"
     v-model="drawer"
@@ -558,7 +565,7 @@
     </v-row>
     <PropertyDetailsComponent :selectedProperty="selectedProperty" />
   </v-navigation-drawer>
-  <StateChangeDrawer :showStateChangeDrawer="showStateChangeDrawer"/>
+  <StateChangeDrawer :showStateChangeDrawer="showStateChangeDrawer" />
 </template>
 
 <script>
@@ -567,8 +574,10 @@ import PropertyDetailsComponent from "@/components/properties/PropertyDetailsCom
 import Service from "@/services/api.service";
 import { mapActions } from "vuex";
 import CommonFunctions from "@/commons/CommonFunctions";
-// import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNavigationDrawer.vue";
-import StateChangeDrawer from "@/components/StateChangeDrawer.vue"
+import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNavigationDrawer.vue";
+import StateChangeDrawer from "@/components/StateChangeDrawer.vue";
+import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
+import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavigationDrawer.vue";
 
 export default {
   data() {
@@ -637,8 +646,10 @@ export default {
 
   components: {
     PropertyDetailsComponent,
-    // NewDocumentUploadNavigationDrawer,
+    NewDocumentUploadNavigationDrawer,
     StateChangeDrawer,
+    ImageUploadNavigationDrawer,
+    ImageChangeOrderNavigationDrawer,
   },
 
   created() {

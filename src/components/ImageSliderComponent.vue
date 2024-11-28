@@ -1,45 +1,52 @@
 <template>
-  <Carousel id="gallery-slider" v-bind="galleryConfig" v-model="currentSlide">
-    <Slide v-for="(image, idx) in images" :key="idx">
-      <div style="width: 40%">
-        <v-img
-          :src="image.src"
-          lazy-src="@/assets/placeholder.png"
-          class="carousel__item"
-          :style="{ 'min-height': galleryHeight + 'px' }"
-        >
-        </v-img>
-      </div>
-    </Slide>
-  </Carousel>
+  <div style="display: flex; flex-direction: column; flex: 1 0 auto">
+    <Carousel id="gallery-slider" v-bind="galleryConfig" v-model="currentSlide">
+      <Slide v-for="(image, idx) in images" :key="idx">
+        <div :style="{ width: galleryWidth ? galleryWidth : '40%' }">
+          <v-img
+            :src="image.documentUrl"
+            lazy-src="@/assets/placeholder.png"
+            height="350"
+            class="carousel__item"
+            :style="{ 'min-height': galleryHeight + 'px' }"
+          >
+          </v-img>
+        </div>
+      </Slide>
+    </Carousel>
 
-  <Carousel class="mt-5"
-    id="thumbnails-slider"
-    v-bind="thumbnailsConfig"
-    v-model="currentSlide"
-  >
-    <Slide
-      v-for="(image, idx) in images"
-      :key="idx"
-      :style="{ height: (thumbnailHeight + 10) + 'px' }"
+    <Carousel
+      class="mt-5"
+      id="thumbnails-slider"
+      v-bind="thumbnailsConfig"
+      v-model="currentSlide"
     >
-      <v-img
-        class="carousel__item"
-        :style="{ 'min-height': thumbnailHeight + 'px' }"
-        :src="image.src"
-        lazy-src="@/assets/placeholder.png"
-        cover
-        @click="slideTo(idx)"
+      <Slide
+        v-for="(image, idx) in images"
+        :key="idx"
+        :style="{ height: thumbnailHeight + 10 + 'px' }"
       >
-        {{ idx + 1 }}
-      </v-img>
-    </Slide>
+        <v-img
+          class="carousel__item"
+          :style="{ 'min-height': thumbnailHeight + 'px' }"
+          :src="image.documentUrl"
+          lazy-src="@/assets/placeholder.png"
+          cover
+          @click="slideTo(idx)"
+        >
+          {{ idx + 1 }}
+        </v-img>
+      </Slide>
 
-    <template #addons>
-      <Navigation />
-      <Pagination />
-    </template>
-  </Carousel>
+      <template #addons>
+        <Navigation />
+        <Pagination />
+      </template>
+    </Carousel>
+    <!-- <div v-for="item in images" :key="item.documentId">
+      {{ item.documentId }}
+    </div> -->
+  </div>
 </template>
 
 <script>
@@ -54,41 +61,17 @@ export default {
         // autoplay: 5000,
         wrapAround: true,
         pauseAutoplayOnHover: true,
-        gap: 10,
+        // gap: 10,
+        mouseDrag: false,
+        touchDrag: false,
       },
       galleryConfig: {
         itemsToShow: 1,
         mouseDrag: false,
         touchDrag: false,
-        wrapAround: false,
+        wrapAround: true,
       },
       currentSlide: 0,
-      images: [
-        {
-          src: "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-1.webp",
-        },
-        {
-          src: "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-2.webp",
-        },
-        {
-          src: "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-3.webp",
-        },
-        {
-          src: "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-4.webp",
-        },
-        {
-          src: "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-5.webp",
-        },
-        {
-          src: "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-6.webp",
-        },
-        {
-          src: "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-7.webp",
-        },
-        {
-          src: "https://www.oppeinhome.com/upload/images/ueditor/20230912/top-kitchen-design-ideas-that-inspire-you-8.webp",
-        },
-      ],
     };
   },
   components: {
@@ -100,6 +83,8 @@ export default {
   props: {
     galleryHeight: Number,
     thumbnailHeight: Number,
+    galleryWidth: String,
+    images: Array,
   },
   methods: {
     slideTo(nextSlide) {

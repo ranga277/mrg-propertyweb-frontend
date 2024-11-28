@@ -1,19 +1,21 @@
 <template>
   <div v-if="activeTab === tabType.INFO" style="display: flex; flex: 1 0 auto">
-    <v-row class="rowContainerWrapper" style="overflow-y: auto">
+    <v-row class="rowContainerWrapper mt-2" style="overflow-y: auto">
       <v-col
         class="pa-0"
         style="display: flex; flex-direction: column; gap: 10px; flex: 1 0 auto"
       >
         <v-row
-          class="rowContainerWrapper pa-2"
+          class="rowContainerWrapper pa-2 main-v-card-border-color-class"
           style="
             border-radius: 10px;
             background-color: #f5f5f5;
             display: flex;
             justify-content: space-between;
             flex: 0;
+            cursor: pointer;
           "
+          @click="toggleProjectDetails"
         >
           <div>Project Details</div>
           <v-icon v-if="showProjectDetails" @click="toggleProjectDetails">
@@ -26,7 +28,11 @@
         <v-row
           v-if="showProjectDetails"
           class="rowContainerWrapper"
-          style="overflow-y: auto"
+          style="
+            overflow-y: auto;
+            border-radius: 10px;
+            border: 1px solid #d3d3d3;
+          "
         >
           <v-col
             class="pa-0"
@@ -39,13 +45,7 @@
             "
           >
             <v-row class="rowContainerWrapper">General Details</v-row>
-            <div
-              style="
-                border-radius: 10px;
-                border: 1px solid #d3d3d3;
-                padding: 10px;
-              "
-            >
+            <div style="padding: 10px">
               <v-row class="rowContainerWrapper">
                 <v-col class="pa-0 pr-3">
                   <v-row class="rowContainerWrapper">
@@ -328,11 +328,13 @@
                   hide-details
                   density="compact"
                   label="Water Sump"
+                  :color="primaryColor"
                 ></v-checkbox>
                 <v-checkbox
                   hide-details
                   density="compact"
                   label="Pressure Pump"
+                  :color="primaryColor"
                 ></v-checkbox>
                 <div style="display: flex; gap: 10px">
                   <div>Standby Generator</div>
@@ -345,12 +347,14 @@
                     hide-details
                     density="compact"
                     label="Common"
+                    :color="primaryColor"
                   ></v-checkbox>
                   <v-checkbox
                     v-model="projectRequestObj.parking[1].selected"
                     hide-details
                     density="compact"
                     label="Assigned"
+                    :color="primaryColor"
                   ></v-checkbox>
                 </div>
               </v-row>
@@ -424,6 +428,7 @@
                     v-model="item.selected"
                     hide-details
                     density="compact"
+                    :color="primaryColor"
                   ></v-checkbox>
                   <div>{{ item.name }}</div>
                 </div>
@@ -455,6 +460,7 @@
                     v-model="item.selected"
                     hide-details
                     density="compact"
+                    :color="primaryColor"
                   ></v-checkbox>
                   <div>{{ item.name }}</div>
                 </div>
@@ -488,6 +494,7 @@
                     v-model="item.selected"
                     hide-details
                     density="compact"
+                    :color="primaryColor"
                   ></v-checkbox>
                 </div>
               </div>
@@ -495,14 +502,16 @@
           </v-col>
         </v-row>
         <v-row
-          class="rowContainerWrapper pa-2"
+          class="rowContainerWrapper pa-2 main-v-card-border-color-class"
           style="
             border-radius: 10px;
             background-color: #f5f5f5;
             display: flex;
             justify-content: space-between;
             flex: 0;
+            cursor: pointer;
           "
+          @click="toggleApartmentDetails"
         >
           <div>Unit Details</div>
           <v-icon v-if="showApartmentDetails" @click="toggleApartmentDetails">
@@ -542,7 +551,7 @@
                   >
                     <div class="mr-2">Seller Name:</div>
                     <div>
-                      {{ apartmentRequestObj.sellerId }}
+                      {{ apartmentRequestObj.sellerName }}
                     </div>
                     <v-radio-group
                       v-model="apartmentRequestObj.ownership"
@@ -550,19 +559,23 @@
                       inline
                       hide-details
                       density="compact"
+                      :color="primaryColor"
                     >
                       <div style="display: flex; gap: 10px">
                         <v-radio
                           label="Absolute Owner"
                           value="Absolute Owner"
+                          :color="primaryColor"
                         ></v-radio>
                         <v-radio
                           label="One of Owners"
                           value="One of Owners"
+                          :color="primaryColor"
                         ></v-radio>
                         <v-radio
                           label="Power of attorney"
                           value="Power of attorney"
+                          :color="primaryColor"
                         ></v-radio>
                       </div>
                     </v-radio-group>
@@ -817,6 +830,7 @@
                     inline
                     hide-details
                     density="compact"
+                    :color="primaryColor"
                   >
                     <div
                       style="
@@ -828,11 +842,17 @@
                       <v-radio
                         label="Unfurnished"
                         value="Unfurnished"
+                        :color="primaryColor"
                       ></v-radio>
-                      <v-radio label="Furnished" value="Furnished"></v-radio>
+                      <v-radio
+                        label="Furnished"
+                        value="Furnished"
+                        :color="primaryColor"
+                      ></v-radio>
                       <v-radio
                         label="Semi Furnished"
                         value="Semi_Furnished"
+                        :color="primaryColor"
                       ></v-radio>
                     </div>
                   </v-radio-group>
@@ -851,6 +871,7 @@
                     hide-details
                     density="compact"
                     label="Maid room"
+                    :color="primaryColor"
                   >
                   </v-checkbox>
                 </v-col>
@@ -862,6 +883,7 @@
                     hide-details
                     density="compact"
                     label="Maid Toilet & Bath"
+                    :color="primaryColor"
                   >
                   </v-checkbox>
                 </v-col>
@@ -891,9 +913,18 @@
                       inline
                       hide-details
                       density="compact"
+                      :color="primaryColor"
                     >
-                      <v-radio label="Covered" value="Covered"></v-radio>
-                      <v-radio label="Uncovered" value="Uncovered"></v-radio>
+                      <v-radio
+                        label="Covered"
+                        value="Covered"
+                        :color="primaryColor"
+                      ></v-radio>
+                      <v-radio
+                        label="Uncovered"
+                        value="Uncovered"
+                        :color="primaryColor"
+                      ></v-radio>
                     </v-radio-group>
                   </v-col>
                   <v-col class="pa-0 pl-3">
@@ -910,6 +941,7 @@
                           variant="outlined"
                           hide-details
                           density="compact"
+                          readonly
                         ></v-text-field>
                       </v-col>
                     </v-row>
@@ -998,6 +1030,7 @@
                       v-model="
                         apartmentRequestObj.rentInformation.paymentStatus
                       "
+                      :color="primaryColor"
                     >
                       <div
                         style="
@@ -1010,10 +1043,12 @@
                         <v-radio
                           label="Balance to be paid"
                           value="Balance to be paid"
+                          :color="primaryColor"
                         ></v-radio>
                         <v-radio
                           label="Fully paid"
                           value="Fully paid"
+                          :color="primaryColor"
                         ></v-radio>
                       </div>
                     </v-radio-group>
@@ -1035,6 +1070,7 @@
                         hide-details
                         v-model="apartmentRequestObj.rentInformation.exclusive"
                         density="compact"
+                        :color="primaryColor"
                       ></v-checkbox>
                     </v-row>
                   </v-col>
@@ -1055,6 +1091,7 @@
                           apartmentRequestObj.rentInformation.onlyForeigners
                         "
                         density="compact"
+                        :color="primaryColor"
                       ></v-checkbox>
                     </v-row>
                   </v-col>
@@ -1145,15 +1182,18 @@
                         hide-details
                         density="compact"
                         v-model="apartmentRequestObj.rentInformation.negotiable"
+                        :color="primaryColor"
                       >
                         <div style="display: flex; gap: 10px; flex: 1">
                           <v-radio
                             label="Negotiable"
                             value="Negotiable"
+                            :color="primaryColor"
                           ></v-radio>
                           <v-radio
                             label="Not Negotiable"
                             value="Not Negotiable"
+                            :color="primaryColor"
                           ></v-radio>
                         </div>
                       </v-radio-group>
@@ -1166,6 +1206,7 @@
                         density="compact"
                         hide-details
                         label="Including management fee"
+                        :color="primaryColor"
                       ></v-checkbox>
                     </v-row>
                   </v-col>
@@ -1223,6 +1264,7 @@
                         density="compact"
                         hide-details
                         label="Including sinking fund"
+                        :color="primaryColor"
                       ></v-checkbox>
                     </v-row>
                   </v-col>
@@ -1262,6 +1304,7 @@
                         hide-details
                         v-model="apartmentRequestObj.sellInformation.exclusive"
                         density="compact"
+                        :color="primaryColor"
                       ></v-checkbox>
                     </v-row>
                   </v-col>
@@ -1283,6 +1326,7 @@
                         inline
                         hide-details
                         density="compact"
+                        :color="primaryColor"
                       >
                         <div
                           style="
@@ -1295,10 +1339,12 @@
                           <v-radio
                             label="Balance to be paid"
                             value="Balance to be paid"
+                            :color="primaryColor"
                           ></v-radio>
                           <v-radio
                             label="Fully paid"
                             value="Fully paid"
+                            :color="primaryColor"
                           ></v-radio>
                         </div>
                       </v-radio-group>
@@ -1314,6 +1360,7 @@
                       density="compact"
                       inline
                       hide-details
+                      :color="primaryColor"
                     >
                       <div
                         style="
@@ -1326,19 +1373,27 @@
                         <v-radio
                           label="Deeds ready"
                           value="Deeds ready"
+                          :color="primaryColor"
                         ></v-radio>
-                        <v-radio label="In hand" value="In hand"></v-radio>
+                        <v-radio
+                          label="In hand"
+                          value="In hand"
+                          :color="primaryColor"
+                        ></v-radio>
                         <v-radio
                           label="COC available"
                           value="COC available"
+                          :color="primaryColor"
                         ></v-radio>
                         <v-radio
                           label="CMAC available"
                           value="CMAC available"
+                          :color="primaryColor"
                         ></v-radio>
                         <v-radio
                           label="CDD available"
                           value="CDD available"
+                          :color="primaryColor"
                         ></v-radio>
                       </div>
                     </v-radio-group>
@@ -1396,6 +1451,7 @@
                         "
                         density="compact"
                         hide-details
+                        :color="primaryColor"
                         label="Including sinking fund"
                       ></v-checkbox>
                     </v-row>
@@ -1412,10 +1468,13 @@
 </template>
 
 <script>
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+
 export default {
   data() {
     return {
-      showProjectDetails: true,
+      primaryColor: ColorVariables.mainTxtColor,
+      showProjectDetails: false,
       showApartmentDetails: true,
       projectRequestObj: {
         type: "",
@@ -1449,77 +1508,31 @@ export default {
         additionalFeatures: [],
         deeds: [],
       },
-      apartmentRequestObj: {
-        sellerId: "",
-        locationLatitude: 0,
-        locationLongitude: 0,
-        rentAgentId: "",
-        sellAgentId: "",
-        ownership: "",
-        owners: "",
-        note: "",
-        projectId: "",
-        type: "",
-        unitNo: "",
-        noOfUnitsOnFloor: 0,
-        towerNoOrName: "",
-        floorNo: 0,
-        noOfRooms: 0,
-        noOfACs: 0,
-        noOfAttachedBathrooms: 0,
-        noOfCommonBathrooms: 0,
-        unitAreaSqft: 0,
-        noOfBalconies: 0,
-        furniture: "",
-        unitDirection: "",
-        condition: "",
-        views: "",
-        noOfParkings: 0,
-        parkings: [],
-        unitLayouts: [],
-        attachedPhotos: [],
-        inspectionPersonName: "",
-        inspectionPersonContact: "",
-        managementFee: 0,
-        occupation: "",
-        rentOrSell: "",
-        maidRoom: false,
-        maidToiletAndBathroom: false,
-        rentInformation: {
-          paymentStatus: "",
-          exclusive: false,
-          onlyForeigners: false,
-          minimumTermMonths: 0,
-          rentInAdvanceMonth: 0,
-          securityDeposit: 0,
-          rentFee: 0,
-          includeManagementFee: false,
-          managementFee: 0,
-          negotiable: false,
-          includingSinkingFund: false,
-          sinkingFund: 0,
-        },
-        sellInformation: {
-          exclusive: false,
-          paymentStatus: "",
-          deedStatus: "",
-          managementFee: 0,
-          includingSinkingFund: false,
-          sinkingFund: 0,
-        },
-      },
+      apartmentRequestObj: {},
     };
   },
   props: {
     activeTab: String,
     tabType: Object,
+    propertyDetailObj: Object,
   },
+  watch: {
+    propertyDetailObj: function (val) {
+      if (Object.keys(val).length > 0) {
+        // console.log("propertyDetailObj info: ", val);
+        this.apartmentRequestObj = val;
+      }
+    },
+  },
+
   methods: {
     toggleProjectDetails() {
       this.showProjectDetails = !this.showProjectDetails;
+      this.showApartmentDetails = !this.showApartmentDetails;
     },
     toggleApartmentDetails() {
       this.showApartmentDetails = !this.showApartmentDetails;
+      this.showProjectDetails = !this.showProjectDetails;
     },
   },
 };

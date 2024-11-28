@@ -37,3 +37,9 @@ export const StaffTypesEnums = {
     BDE: 'BDE',
     TRANS_COORDINATOR: 'TRANS_COORDINATOR',
 }
+
+export const DocumentStatusEnums = {
+    NEW: 'NEW',
+    ACCEPTED: 'ACCEPTED',
+    REJECTED: 'REJECTED'
+}

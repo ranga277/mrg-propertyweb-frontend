@@ -245,7 +245,7 @@ class APIService {
     }
 
     rejectDocument(options, callback, errorCallback) {
-        options.url = `/documents/${options.id}/accept`;
+        options.url = `/documents/${options.id}/reject`;
         options.method = Methods.PUT;
         CALLERS.caller(options, callback, errorCallback);
     }

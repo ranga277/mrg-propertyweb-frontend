@@ -1,54 +1,18 @@
 <template>
-  <v-row class="rowContainerWrapper">
+  <v-row
+    class="rowContainerWrapper"
+    style="display: flex; flex-direction: column; flex: 1 0 auto"
+  >
     <v-card
       class="pa-2"
       style="display: flex; flex-direction: column; flex: 1 0 auto"
       flat
       color="transparent"
     >
-      <div class="d-flex align-center justify-center">
-        <div>
-          <v-tabs
-            v-model="activeTab"
-            :items="tabs"
-            :color="primaryColor"
-          >
-            <template v-slot:tab="{ item }">
-              <v-tab
-                :value="item.value"
-                @click="changeTab(item.value)"
-              >
-                <div class="d-flex flex-column">
-                  <span>{{ item.name }}</span>
-                </div>
-              </v-tab>
-            </template>
-          </v-tabs>
-        </div>
-      </div>
-      <div class="d-flex align-center justify-center">
-        <div>
-          <v-tabs
-            v-if="activeTab != tabType.COMMUNICATION_TRAIL"
-            :color="primaryColor"
-            v-model="activeSubTab"
-            :items="subTabs"
-          >
-            <template v-slot:tab="{ item }">
-              <v-tab
-                :value="item.value"
-                @click="changeSubTab(item.value)"
-              >
-                <div class="d-flex flex-column">
-                  <span>{{ item.name }}</span>
-                </div>
-              </v-tab>
-            </template>
-          </v-tabs>
-        </div>
-      </div>
-
-      <v-row class="rowContainerWrapper mt-2" style="background-color: #f9fafc; flex: 0;">
+      <!-- <v-row
+        class="rowContainerWrapper mt-2"
+        style="background-color: #f9fafc; flex: 0"
+      >
         <v-col class="pb-2">
           <span class="font-weight-black pr-2"> City/State </span>
           <span> Kandy </span>
@@ -62,7 +26,10 @@
           <span> Register </span>
         </v-col>
       </v-row>
-      <v-row class="rowContainerWrapper mb-2" style="background-color: #f9fafc; flex: 0;">
+      <v-row
+        class="rowContainerWrapper mb-2"
+        style="background-color: #f9fafc; flex: 0"
+      >
         <v-col class="pt-0">
           <span class="font-weight-black pr-2"> Property Type </span>
           <span> House </span>
@@ -75,19 +42,231 @@
           <span class="font-weight-black pr-2"> Price </span>
           <span> 100k/month </span>
         </v-col>
-      </v-row>
+      </v-row> -->
+      <div
+        class="main-v-card-border-color-class"
+        style="border-radius: 10px; background-color: white"
+      >
+        <v-row
+          class="rowContainerWrapper"
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex: 0;
+          "
+        >
+          <div
+            style="font-weight: bold"
+            class="px-3 pt-3"
+            :class="!showDetails ? 'pb-3' : ''"
+          >
+            Property Information
+          </div>
+          <v-icon
+            v-if="showDetails"
+            style="border-radius: 5px; cursor: pointer"
+            size="30"
+            @click="toggleDetails"
+            class="pr-3"
+            >mdi-chevron-up</v-icon
+          >
+          <v-icon
+            v-if="!showDetails"
+            style="border-radius: 5px; cursor: pointer"
+            size="30"
+            class="pr-3"
+            @click="toggleDetails"
+            >mdi-chevron-down</v-icon
+          >
+        </v-row>
+        <div v-if="showDetails" style="flex: 0">
+          <v-row class="rowContainerWrapper">
+            <v-col cols="4">
+              <div style="display: flex; gap: 3%; align-items: center">
+                <div class="info-header">City / Town :</div>
+                <div class="info-text">
+                  {{
+                    propertyDetailObj.locationCity
+                      ? propertyDetailObj.locationCity
+                      : "---"
+                  }}
+                </div>
+              </div>
+            </v-col>
+            <v-col cols="4">
+              <div
+                style="
+                  display: flex;
+                  gap: 3%;
+                  align-items: center;
+                  flex-wrap: wrap;
+                "
+              >
+                <div class="info-header">Location/map :</div>
+                <div class="info-text">
+                  {{
+                    propertyDetailObj.email ? propertyDetailObj.email : "---"
+                  }}
+                </div>
+              </div>
+            </v-col>
+            <v-col cols="4">
+              <div
+                style="
+                  display: flex;
+                  gap: 3%;
+                  align-items: center;
+                  flex-wrap: wrap;
+                "
+              >
+                <div class="info-header">State :</div>
+                <div class="info-text">
+                  {{
+                    propertyDetailObj.status ? propertyDetailObj.status : "---"
+                  }}
+                </div>
+              </div>
+            </v-col>
+            <v-col cols="4" class="pt-0">
+              <div
+                style="
+                  display: flex;
+                  gap: 3%;
+                  align-items: center;
+                  flex-wrap: wrap;
+                "
+              >
+                <div class="info-header">Property Type :</div>
+                <div class="info-text">
+                  {{
+                    propertyDetailObj.propertyClass
+                      ? propertyDetailObj.propertyClass
+                      : "---"
+                  }}
+                </div>
+              </div>
+            </v-col>
+            <v-col cols="4" class="pt-0">
+              <div
+                style="
+                  display: flex;
+                  gap: 3%;
+                  align-items: center;
+                  flex-wrap: wrap;
+                "
+              >
+                <div class="info-header">Transaction Type :</div>
+                <div class="info-text">
+                  {{
+                    propertyDetailObj.rentOrSell
+                      ? propertyDetailObj.rentOrSell == "BOTH"
+                        ? "BOTH RENT AND SELL"
+                        : propertyDetailObj.rentOrSell
+                      : "---"
+                  }}
+                </div>
+              </div>
+            </v-col>
+            <v-col cols="4" class="pt-0">
+              <div
+                style="
+                  display: flex;
+                  gap: 3%;
+                  align-items: center;
+                  flex-wrap: wrap;
+                "
+              >
+                <div class="info-header">Price :</div>
+                <div class="info-text">
+                  {{ propertyDetailObj.city ? propertyDetailObj.city : "---" }}
+                </div>
+              </div>
+            </v-col>
+          </v-row>
+        </div>
+      </div>
+      <!-- {{ selectedProperty }} -->
+      <div
+        class="main-v-card-border-color-class pa-2 mt-2"
+        style="
+          border-radius: 10px;
+          background-color: white;
+          display: flex;
+          flex-direction: column;
+          flex: 1 0 auto;
+        "
+      >
+        <div
+          style="display: flex; justify-content: center; align-items: center"
+        >
+          <div>
+            <v-tabs v-model="activeTab" :items="tabs" :color="primaryColor">
+              <template v-slot:tab="{ item }">
+                <v-tab :value="item.value" @click="changeTab(item.value)">
+                  <div class="d-flex flex-column">
+                    <span>{{ item.name }}</span>
+                  </div>
+                </v-tab>
+              </template>
+            </v-tabs>
+          </div>
+        </div>
+        <div
+          style="display: flex; justify-content: center; align-items: center"
+          v-if="
+            activeTab != tabType.COMMUNICATION_TRAIL &&
+            activeTab != tabType.STATE_CHANGE
+          "
+        >
+          <div>
+            <v-tabs
+              :color="primaryColor"
+              v-model="activeSubTab"
+              :items="subTabs"
+            >
+              <template v-slot:tab="{ item }">
+                <v-tab :value="item.value" @click="changeSubTab(item.value)">
+                  <div class="d-flex flex-column">
+                    <span>{{ item.name }}</span>
+                  </div>
+                </v-tab>
+              </template>
+            </v-tabs>
+          </div>
+        </div>
 
-      <PropertyDocsPredefinedComponent
-        :activeTab="activeSubTab"
-        :tabType="tabType"
-      />
-      <PropertyInfoComponent :activeTab="activeSubTab" :tabType="tabType" />
-      <CommunicationTrailComponent :activeTab="activeTab" :tabType="tabType" />
-      <PropertyImagesComponent :activeTab="activeSubTab" :tabType="tabType" />
-      <PropertyDocsAdditonalComponent
-        :activeTab="activeSubTab"
-        :tabType="tabType"
-      />
+        <PropertyDocsPredefinedComponent
+          :activeTab="activeSubTab"
+          :tabType="tabType"
+          :propertyDetailObj="propertyDetailObj"
+        />
+        <PropertyInfoComponent
+          :activeTab="activeSubTab"
+          :tabType="tabType"
+          :propertyDetailObj="propertyDetailObj"
+        />
+        <CommunicationTrailComponent
+          :activeTab="activeTab"
+          :tabType="tabType"
+          :propertyDetailObj="propertyDetailObj"
+        />
+        <PropertyImagesComponent
+          :activeTab="activeSubTab"
+          :tabType="tabType"
+          :propertyDetailObj="propertyDetailObj"
+        />
+        <PropertyDocsAdditonalComponent
+          :activeTab="activeSubTab"
+          :tabType="tabType"
+          :propertyDetailObj="propertyDetailObj"
+        />
+        <PropertyStateChangeComponent
+          :activeTab="activeTab"
+          :tabType="tabType"
+          :propertyDetailObj="propertyDetailObj"
+        />
+      </div>
     </v-card>
   </v-row>
 </template>
@@ -98,11 +277,17 @@ import PropertyDocsPredefinedComponent from "./PropertyDocsPredefinedComponent.v
 import CommunicationTrailComponent from "./CommunicationTrailComponent.vue";
 import PropertyImagesComponent from "./PropertyImagesComponent.vue";
 import PropertyDocsAdditonalComponent from "./PropertyDocsAdditonalComponent.vue";
+import PropertyStateChangeComponent from "./PropertyStateChangeComponent.vue";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+import EventBus from "@/commons/EventBus";
+import { mapActions } from "vuex";
+import Service from "@/services/api.service";
 
 export default {
   data() {
     return {
+      propertyDetailObj: {},
+      showDetails: true,
       activeTab: "COMMUNICATION_TRAIL",
       tabType: {
         PROPERTY_DOCS: "PROPERTY_DOCS",
@@ -112,8 +297,13 @@ export default {
         ADDITIONAL: "ADDITIONAL",
         INFO: "INFO",
         IMAGES: "IMAGES",
+        STATE_CHANGE: "STATE_CHANGE",
       },
       tabs: [
+        {
+          name: "Communication Trail",
+          value: "COMMUNICATION_TRAIL",
+        },
         {
           name: "Property Docs",
           value: "PROPERTY_DOCS",
@@ -123,8 +313,8 @@ export default {
           value: "PROPERTY_INFO",
         },
         {
-          name: "Communication Trail",
-          value: "COMMUNICATION_TRAIL",
+          name: "State Change",
+          value: "STATE_CHANGE",
         },
       ],
       activeSubTab: "",
@@ -139,9 +329,74 @@ export default {
     CommunicationTrailComponent,
     PropertyImagesComponent,
     PropertyDocsAdditonalComponent,
+    PropertyStateChangeComponent,
+  },
+  props: {
+    selectedProperty: Object,
+  },
+  created() {},
+  mounted() {
+    EventBus.on(
+      "close-property-detail-navigation-drawer",
+      this.closeNavigationDrawer
+    );
+  },
+  beforeUnmount() {
+    EventBus.off(
+      "close-property-detail-navigation-drawer",
+      this.closeNavigationDrawer
+    );
+  },
+  watch: {
+    selectedProperty: function (val) {
+      if (Object.keys(val).length > 0) {
+        switch (val.propertyClass) {
+          case "APARTMENT":
+            this.getApartment(val.pid);
+            break;
+
+          default:
+            break;
+        }
+      }
+    },
   },
 
   methods: {
+    ...mapActions(["setProcessing"]),
+    closeNavigationDrawer() {
+      this.activeTab = "COMMUNICATION_TRAIL";
+      this.activeSubTab = "";
+      this.subTabs = [];
+      this.propertyDetailObj = {};
+      this.showDetails = true;
+    },
+    getApartment(id) {
+      // this.setProcessing(true);
+      const options = {
+        id: id,
+        data: {},
+      };
+
+      Service.getApartment(
+        options,
+        (response) => {
+          this.propertyDetailObj = response.data;
+          // this.setProcessing(false);
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00002",
+          });
+          // this.setProcessing(false);
+        }
+      );
+    },
+    toggleDetails() {
+      this.showDetails = !this.showDetails;
+    },
     changeTab(type) {
       // console.log("type", type);
       this.activeTab = type;
@@ -179,6 +434,11 @@ export default {
           this.activeSubTab = "";
           break;
 
+        case "STATE_CHANGE":
+          this.subTabs = [];
+          this.activeSubTab = "";
+          break;
+
         default:
           break;
       }
@@ -201,6 +461,24 @@ export default {
 .selectedNewEntryUserType {
   background-color: #008b8b;
   color: white;
+}
+.Header {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.info-header {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.info-text {
+  font-size: 14px;
+}
+
+.advertisement-note {
+  background-color: rgb(252, 200, 69);
+  padding: 5px;
 }
 </style>
     

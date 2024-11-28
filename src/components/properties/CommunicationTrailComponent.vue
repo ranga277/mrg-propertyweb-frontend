@@ -39,17 +39,16 @@
           </v-btn>
         </v-card-title>
       </v-card>
-      
 
-    <div></div>
+      <div></div>
 
       <v-card outlined class="mb-4 px-4 py-3">
         <v-row>
           <v-col cols="12">
             <strong>21/10/2024</strong>
           </v-col>
-        </v-row> 
-         <v-row align="center">
+        </v-row>
+        <v-row align="center">
           <v-col cols="auto">
             <strong>State</strong>
           </v-col>
@@ -85,7 +84,7 @@
             </v-btn>
           </v-col>
         </v-row>
-      </v-card>   
+      </v-card>
       <div class="pa-3" style="border: gainsboro solid 1px">
         <div
           v-if="
@@ -472,6 +471,14 @@ export default {
   props: {
     activeTab: String,
     tabType: Object,
+    propertyDetailObj: Object,
+  },
+  watch: {
+    propertyDetailObj: function (val) {
+      if (Object.keys(val).length > 0) {
+        console.log("propertyDetailObj communication trail: ", val);
+      }
+    },
   },
   methods: {
     addNewCommunicationTrailEntry() {

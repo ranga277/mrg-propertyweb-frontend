@@ -7,12 +7,25 @@
       class="rowContainerWrapper mb-2"
       style="display: flex; justify-content: flex-end; flex: 0"
     >
-      <v-btn @click="openDrawer">
-        <v-icon class="mr-2">mdi-upload</v-icon>
-        Upload new document
+      <v-btn
+        @click="openDrawerNavigation"
+        class="main-btn-theme-class"
+        variant="outlined"
+        style="font-weight: 600; display: flex; background-color: white"
+      >
+        <v-icon class="mr-3">mdi-upload</v-icon>
+        Upload New document
       </v-btn>
     </v-row>
-    <div style="display: flex; flex-direction: column; flex: 1 0 auto">
+    <div
+      style="
+        display: flex;
+        flex-direction: column;
+        flex: 1 0 auto;
+        border-radius: 10px;
+      "
+      class="main-v-card-border-color-class mt-2"
+    >
       <v-data-table
         style="flex: 1 0 auto; overflow-y: auto; height: 200px"
         :headers="propertyDocsTableHeaders"
@@ -21,7 +34,7 @@
         :fixed-header="true"
         item-value="adGroupID"
         :items-per-page="itemsPerPage"
-        class="elevation-1 custom-table"
+        class="custom-table"
         @click:row="selectedRow"
         hide-default-footer
       >
@@ -31,386 +44,366 @@
           </div>
         </template> -->
         <template v-slot:[`item.docIcon`]="props">
-          <div>
-            {{ props.item.docIcon }}
-          </div>
+          <v-img
+            width="50"
+            v-if="props.item.status == 'NEW' && props.item.received == false"
+            src="@/assets/img/docIcon.svg"
+          ></v-img>
+          <v-img width="50" v-else src="@/assets/img/pdfIcon.svg"></v-img>
+        </template>
+        <template v-slot:[`item.remark`]="props">
+          {{ props.item.remark ? props.item.remark : "---" }}
         </template>
         <template v-slot:[`item.action`]="props">
-          <v-btn @click="uploadDocument(props)">Upload</v-btn>
+          <div
+            v-if="props"
+            style="display: flex; align-items: center; gap: 5%; flex-wrap: wrap"
+          >
+            <v-btn
+              v-if="
+                (props.item.status == DocumentStatusEnums.NEW &&
+                  props.item.received == false) ||
+                (props.item.status == DocumentStatusEnums.REJECTED &&
+                  props.item.received == true)
+              "
+              rounded
+              variant="outlined"
+              :color="btnColor"
+              @click="uploadDocument(props.item)"
+              width="100px"
+              >Upload</v-btn
+            >
+            <v-btn
+              v-if="
+                (props.item.status == DocumentStatusEnums.NEW &&
+                  props.item.received == true) ||
+                (props.item.status == DocumentStatusEnums.REJECTED &&
+                  props.item.received == true) ||
+                (props.item.status == DocumentStatusEnums.ACCEPTED &&
+                  props.item.received == true)
+              "
+              rounded
+              variant="outlined"
+              :color="btnColor"
+              width="100px"
+              >View</v-btn
+            >
+            <v-btn
+              rounded
+              variant="outlined"
+              :color="btnColor"
+              width="100px"
+              v-if="
+                props.item.status == DocumentStatusEnums.NEW &&
+                props.item.received == true
+              "
+              @click="acceptDocument(props.item)"
+              >Verify</v-btn
+            >
+            <v-btn
+              rounded
+              variant="outlined"
+              :color="primaryColor"
+              width="100px"
+              v-if="
+                props.item.status == DocumentStatusEnums.NEW &&
+                props.item.received == true
+              "
+              @click="rejectDocument(props.item)"
+              >Reject</v-btn
+            >
+          </div>
         </template>
-        <!-- <template v-slot:[`item.accepted`]="props">
-          <v-checkbox
-            :hide-details="true"
-            v-model="props.item.accepted"
-          ></v-checkbox>
-        </template>
-        <template v-slot:[`item.recieved`]="props">
-          <v-checkbox
-            :hide-details="true"
-            v-model="props.item.recieved"
-          ></v-checkbox>
-        </template> -->
       </v-data-table>
     </div>
-    <v-navigation-drawer
-      class="customNavigationDrawer"
-      v-model="drawer"
-      scrim="false"
-      location="right"
-      width="500"
-      style="display: flex;flex-direction: column;"
-      elevation="2"
-    >
-      
-        <v-row
-          class="rowContainerWrapper"
-          style="
-            display: flex;
-            gap: 10px;
-            flex: 0;
-            align-items: center;
-            font-weight: bold;
-          "
-        >
-          <v-icon @click="closeNaviationDrawer"> mdi-close </v-icon>
-          <div class="font-weight-black" style="font-size: 18px">
-            Upload New Documents
-          </div>
-        </v-row>
-        <v-row class="rowContainerWrapper" style="flex: 0;">
-          <v-col style="display: flex; flex-direction: column; gap: 10px">
-            <div>Document Type</div>
-            <v-text-field
-              placeholder="Document Type"
-              density="compact"
-              variant="outlined"
-              hide-details
-            ></v-text-field>
-            <div>Document Description</div>
-            <v-text-field
-              placeholder="Document Description"
-              density="compact"
-              variant="outlined"
-              hide-details
-            ></v-text-field>
-          </v-col>
-        </v-row>
-        <v-row class="rowContainerWrapper" style="flex: 0;">
-          <v-col>
-            <div class="py-0 text-center upload-area">
-              <div
-                class="file-drop-area"
-                :class="{ dragging: dragging }"
-                @dragover.prevent="onDragOver"
-                @dragleave.prevent="onDragLeave"
-                @drop.prevent="onDrop"
-              >
-                <v-progress-circular
-                  v-if="loading"
-                  size="60"
-                  color="#0b7a89"
-                  indeterminate
-                ></v-progress-circular>
-                <div
-                  v-else
-                  class="drop-message"
-                  style="
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-                  "
-                >
-                  <v-icon size="60"> mdi-upload </v-icon>
-                  <p>Drag and drop files here</p>
-                  <v-btn @click="selectFiles">Browse</v-btn>
-                  <input
-                    ref="fileInput"
-                    type="file"
-                    style="display: none"
-                    multiple
-                    @change="onFileChange"
-                  />
-                </div>
-              </div>
-            </div>
-          </v-col>
-        </v-row>
-        <v-spacer></v-spacer>
-        <v-row
-          class="rowContainerWrapper px-3"
-          style="display: flex; align-items: center; justify-content: center; flex: 1;"
-        >
-          <v-btn> Add Document </v-btn>
-        </v-row>
-    </v-navigation-drawer>
+    <input
+      type="file"
+      ref="existAdditionalDocUpload"
+      accept="application/pdf,image/jpg,image/jpeg,image/png"
+      style="display: none"
+      @change="(event) => handleFileUpload(event)"
+    />
   </div>
 </template>
 
 <script>
+import EventBus from "@/commons/EventBus";
+import Service from "@/services/api.service";
+import CommonFunctions from "@/commons/CommonFunctions";
+import { DocumentStatusEnums } from "@/commons/enums";
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+import { mapActions } from "vuex";
+
 export default {
   data() {
     return {
+      DocumentStatusEnums,
       itemsPerPage: -1,
-
+      primaryColor: ColorVariables.mainTxtColor,
+      btnColor: ColorVariables.mainBtnColor,
       loading: false,
       items: [],
       propertyDocsTableHeaders: [
         {
           title: "",
           key: "docIcon",
+          width: "5px",
         },
         {
           title: "Type",
-          key: "type",
+          key: "name",
+        },
+        {
+          title: "Description",
+          key: "description",
+          width: "300px",
         },
         {
           title: "State",
-          key: "state",
+          key: "status",
         },
         {
           title: "Remarks",
-          key: "remarks",
+          key: "remark",
+          minWidth: "300px",
         },
         {
           title: "Action",
           key: "action",
         },
-        {
-          title: "Description",
-          key: "description",
-        },
       ],
-      drawer: false,
-      dragging: false,
+      selectedItem: {},
     };
   },
-  created() {
-    this.getDocumentItems();
+  created() {},
+  watch: {
+    propertyDetailObj: function (val) {
+      if (Object.keys(val).length > 0) {
+        // console.log("propertyDetailObj additional: ", val);
+        this.getDocumentItems(val.documents);
+      }
+    },
   },
   props: {
     activeTab: String,
     tabType: Object,
+    propertyDetailObj: Object,
+  },
+  mounted() {
+    EventBus.on("new-document-upload-data-emitted", this.newDocAdded);
+    EventBus.on(
+      "close-property-detail-navigation-drawer",
+      this.closeNavigationDrawer
+    );
+  },
+  beforeUnmount() {
+    EventBus.off("new-document-upload-data-emitted", this.newDocAdded);
+    EventBus.off(
+      "close-property-detail-navigation-drawer",
+      this.closeNavigationDrawer
+    );
   },
 
   methods: {
+    ...mapActions(["setProcessing"]),
+    closeNavigationDrawer() {
+      this.items = [];
+      this.selectedItem = {};
+    },
+    rejectDocument(document) {
+      this.setProcessing(true);
+      const options = {
+        id: document.documentId,
+        data: {
+          remark: "not clear",
+        },
+      };
+
+      Service.rejectDocument(
+        options,
+        (res) => {
+          if (res.data) {
+            this.Alert.success("Document rejected successfully!", false);
+            var index = this.items.findIndex((x) => x.documentId == options.id);
+            if (index != -1) {
+              this.items[index].accepted = false;
+              this.items[index].status = DocumentStatusEnums.REJECTED;
+              this.items[index].remark = options.data.remark;
+            }
+            this.setProcessing(false);
+          }
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    acceptDocument(document) {
+      this.setProcessing(true);
+      const options = {
+        id: document.documentId,
+        data: {},
+      };
+
+      Service.acceptDocument(
+        options,
+        (res) => {
+          if (res.data) {
+            this.Alert.success("Document accepted successfully!", false);
+            var index = this.items.findIndex((x) => x.documentId == options.id);
+            if (index != -1) {
+              this.items[index].accepted = true;
+              this.items[index].status = DocumentStatusEnums.ACCEPTED;
+            }
+            this.setProcessing(false);
+          }
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    getMediaType(file) {
+      return CommonFunctions.getMediaType(file);
+    },
+    uploadDocument(item) {
+      this.selectedItem = item;
+      this.$refs.existAdditionalDocUpload.click();
+    },
+
+    handleFileUpload(e) {
+      var files = e.target.files || e.dataTransfer.files;
+
+      if (!files.length) return;
+      const element = files[0];
+      const reader = new FileReader();
+      reader.onload = () => {
+        console.log(element);
+        if (CommonFunctions.isAllowedMediaType(element, "PROPERTY_DOCUMENT"))
+          this.replaceImage(element, this.selectedItem);
+        else
+          this.Alert.error(
+            "Only support for ( image/png, image/jpg, image/jpeg, application/pdf )",
+            true
+          );
+      };
+      reader.readAsDataURL(element);
+      this.$refs.existAdditionalDocUpload.value = null;
+    },
+    replaceImage(document, selectedItem) {
+      this.setProcessing(true);
+      let formData = new FormData();
+      if (document) {
+        formData.append("file", document);
+        formData.append("mediaType", this.getMediaType(document));
+      }
+      const options = {
+        data: formData,
+        id: selectedItem.documentId,
+      };
+      Service.uploadForExistDocument(
+        options,
+        (response) => {
+          if (response.status === 200) {
+            this.Alert.success("Document uploaded successfully!", false);
+            var obj = response.data;
+            const options = {
+              isThumb: true,
+              id: response.data.documentId,
+            };
+            const optionsOriginal = {
+              isThumb: false,
+              id: response.data.documentId,
+            };
+            obj.documentUrl =
+              Service.getMedia(options) + "&random=" + Math.random();
+            obj.documentUrlOriginal =
+              Service.getMedia(optionsOriginal) + "&random=" + Math.random();
+
+            var index = this.items.findIndex((x) => x.documentId == options.id);
+            if (index != -1) {
+              this.items[index] = obj;
+            }
+            this.selectedItem = {};
+            this.setProcessing(false);
+            obj = {};
+          }
+        },
+        (error) => {
+          this.setProcessing(false);
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    newDocAdded(item) {
+      var element = item;
+      const options = {
+        isThumb: true,
+        id: element.documentId,
+      };
+      const optionsOriginal = {
+        isThumb: false,
+        id: element.documentId,
+      };
+      element.documentUrl = element.received
+        ? Service.getMedia(options) + "&random=" + Math.random()
+        : "";
+      element.documentUrlOriginal = element.received
+        ? Service.getMedia(optionsOriginal) + "&random=" + Math.random()
+        : "";
+      this.items.push(element);
+      this.getDocumentItems(this.items);
+      element = {};
+    },
+    openDrawerNavigation() {
+      EventBus.emit("open-drawer-new-document-upload", this.propertyDetailObj);
+    },
     selectedRow() {
       console.log("selectedRow");
     },
-    uploadDocument(documentType) {
-      console.log("uploadDocument", documentType);
-    },
-    getDocumentItems() {
+    getDocumentItems(items) {
       this.loading = true;
-      setTimeout(() => {
-        this.items = [
-          {
-            type: "Doc 1",
-            state: "state",
-            remarks: "Remarks",
-            docLink: ["Link 1", "Link 2"],
-            upload: "Upload",
-            description: "Description",
-          },
-          {
-            type: "Doc 1",
-            state: "state",
-            remarks: "Remarks",
-            docLink: ["Link"],
-            upload: "Upload",
-            description: "Description",
-          },
-          {
-            type: "Doc 1",
-            state: "state",
-            remarks: "Remarks",
-            docLink: ["Link"],
-            upload: "Upload",
-            description: "Description",
-          },
-          {
-            type: "Doc 1",
-            state: "state",
-            remarks: "Remarks",
-            docLink: ["Link 1", "Link 2"],
-            upload: "Upload",
-            description: "Description",
-          },
-          {
-            type: "Doc 1",
-            state: "state",
-            remarks: "Remarks",
-            docLink: ["Link"],
-            upload: "Upload",
-            description: "Description",
-          },
-          {
-            type: "Doc 1",
-            state: "state",
-            remarks: "Remarks",
-            docLink: ["Link"],
-            upload: "Upload",
-            description: "Description",
-          },
-          {
-            type: "Doc 1",
-            state: "state",
-            remarks: "Remarks",
-            docLink: ["Link 1", "Link 2"],
-            upload: "Upload",
-            description: "Description",
-          },
-          {
-            type: "Doc 1",
-            state: "state",
-            remarks: "Remarks",
-            docLink: ["Link"],
-            upload: "Upload",
-            description: "Description",
-          },
-          {
-            type: "Doc 1",
-            state: "state",
-            remarks: "Remarks",
-            docLink: ["Link"],
-            upload: "Upload",
-            description: "Description",
-          },
-          {
-            type: "Doc 1",
-            state: "state",
-            remarks: "Remarks",
-            docLink: ["Link 1", "Link 2"],
-            upload: "Upload",
-            description: "Description",
-          },
-          {
-            type: "Doc 1",
-            state: "state",
-            remarks: "Remarks",
-            docLink: ["Link"],
-            upload: "Upload",
-            description: "Description",
-          },
-          {
-            type: "Doc 1",
-            state: "state",
-            remarks: "Remarks",
-            docLink: ["Link"],
-            upload: "Upload",
-            description: "Description",
-          },
-          {
-            type: "Doc 1",
-            state: "state",
-            remarks: "Remarks",
-            docLink: ["Link 1", "Link 2"],
-            upload: "Upload",
-            description: "Description",
-          },
-          {
-            type: "Doc 1",
-            state: "state",
-            remarks: "Remarks",
-            docLink: ["Link"],
-            upload: "Upload",
-            description: "Description",
-          },
-          {
-            type: "Doc 1",
-            state: "state",
-            remarks: "Remarks",
-            docLink: ["Link"],
-            upload: "Upload",
-            description: "Description",
-          },
-          {
-            type: "Doc 1",
-            state: "state",
-            remarks: "Remarks",
-            docLink: ["Link 1", "Link 2"],
-            upload: "Upload",
-            description: "Description",
-          },
-          {
-            type: "Doc 1",
-            state: "state",
-            remarks: "Remarks",
-            docLink: ["Link"],
-            upload: "Upload",
-            description: "Description",
-          },
-          {
-            type: "Doc 1",
-            state: "state",
-            remarks: "Remarks",
-            docLink: ["Link"],
-            upload: "Upload",
-            description: "Description",
-          },
-        ];
-
-        this.loading = false;
-      }, 1000);
-    },
-    closeNaviationDrawer() {
-      this.drawer = false;
-    },
-    openDrawer() {
-      this.drawer = true;
-    },
-    onDragOver() {
-      this.dragging = true;
-    },
-    onDragLeave() {
-      this.dragging = false;
-    },
-    onDrop(event) {
-      this.dragging = false;
-      const droppedFiles = Array.from(event.dataTransfer.files);
-      var files = [];
-      files = [...files, ...droppedFiles];
-      this.handleFileUpload(files);
-    },
-    selectFiles() {
-      // console.log("Select file");
-      this.$refs.fileInput.click();
-    },
-    async onFileChange(event) {
-      const selectedFiles = Array.from(event.target.files);
-      var files = [];
-      files = [...files, ...selectedFiles];
-
-      // const file = event.target.files[0];
-      // this.convertToBlob(file);
-
-      // this.base64Image = await this.convertToBase64(file);
-
-      //this.getCropHints();
-      this.handleFileUpload(files);
-    },
-    handleFileUpload(files) {
-      var lastImgIndex = 0;
-      if (this.images.length > 0) {
-        lastImgIndex = this.images.length;
+      var tempArr = [];
+      if (items && items.length > 0) {
+        tempArr = items.filter((x) => x.predefined == false);
+        tempArr.forEach((element) => {
+          const options = {
+            isThumb: true,
+            id: element.documentId,
+          };
+          const optionsOriginal = {
+            isThumb: false,
+            id: element.documentId,
+          };
+          element.documentUrl = element.received
+            ? Service.getMedia(options) + "&random=" + Math.random()
+            : "";
+          element.documentUrlOriginal = element.received
+            ? Service.getMedia(optionsOriginal) + "&random=" + Math.random()
+            : "";
+        });
       }
-      this.loading = true;
-      for (let index = 0; index < files.length; index++) {
-        this.validateImageToBatch(
-          files[index],
-          index,
-          files.length,
-          lastImgIndex
-        );
-      }
-      // const files = event.target.files;
-      // this.readFiles(this.files)
-      //   .then((dataUrls) => {
-      //     this.images = dataUrls;
-      //     this.showUploadPopup = false;
-      //   })
-      //   .catch((error) => {
-      //     console.error("Error reading files:", error);
-      //   });
+      this.items = tempArr;
+      this.loading = false;
     },
   },
 };
@@ -439,7 +432,7 @@ export default {
 }
 </style>
 <style>
-.customNavigationDrawer .v-navigation-drawer__content{
+.customNavigationDrawer .v-navigation-drawer__content {
   display: flex !important;
   flex-direction: column !important;
   flex: 1 !important;
