@@ -222,7 +222,26 @@
                 </v-row>
               </div>
             </div>
-
+            <v-row
+              class="rowContainerWrapper pb-2 px-3 my-2 main-v-card-border-color-class align-center"
+              style="
+                padding-top: 5px;
+                font-weight: bold;
+                flex: 0;
+                border-radius: 10px;
+                background-color: white;
+              "
+            >
+              State
+              <div
+                style="font-size: 15px; border-radius: 20px; width: 140px"
+                class="pa-2 ma-4 ready-to-sell-status-preview align-center justify-center"
+              >
+                <v-icon>mdi-circle-small</v-icon>
+                Ready to Sell
+              </div>
+              <v-btn color="white" class="pl-8 pr-8 ma-4" @click.stop="showStateChangeDrawer = !showStateChangeDrawer">Change </v-btn>
+            </v-row>
             <!-- <v-row
               class="rowContainerWrapper pb-2 px-3 my-2 main-v-card-border-color-class"
               style="
@@ -254,6 +273,7 @@
       </v-col>
     </v-row>
   </div>
+  <StateChangeDrawer :showStateChangeDrawer="showStateChangeDrawer"/>
 </template>
 
 <script>
@@ -261,6 +281,7 @@ import EventBus from "../commons/EventBus";
 import Service from "@/services/api.service";
 import { mapActions } from "vuex";
 import BuyerRequirement from "@/components/buyers/BuyerRequirement.vue";
+import StateChangeDrawer from "@/components/StateChangeDrawer.vue"
 
 export default {
   data() {
@@ -352,11 +373,13 @@ export default {
         { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
         { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
       ],
+      showStateChangeDrawer: false,
     };
   },
 
   components: {
     BuyerRequirement,
+    StateChangeDrawer,
   },
   computed: {
     totalPages() {

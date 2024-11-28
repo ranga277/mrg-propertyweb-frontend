@@ -226,6 +226,26 @@
             </div>
 
             <v-row
+              class="rowContainerWrapper pb-2 px-3 my-2 main-v-card-border-color-class align-center"
+              style="
+                padding-top: 5px;
+                font-weight: bold;
+                flex: 0;
+                border-radius: 10px;
+                background-color: white;
+              "
+            >
+              State
+              <div
+                style="font-size: 15px; border-radius: 20px; width: 140px"
+                class="pa-2 ma-4 ready-to-sell-status-preview align-center justify-center"
+              >
+                <v-icon>mdi-circle-small</v-icon>
+                Ready to Sell
+              </div>
+              <v-btn color="white" class="pl-8 pr-8 ma-4" @click.stop="showStateChangeDrawer = !showStateChangeDrawer">Change </v-btn>
+            </v-row>
+            <v-row
               class="rowContainerWrapper pb-2 px-3 my-2 main-v-card-border-color-class"
               style="
                 padding-top: 5px;
@@ -538,7 +558,7 @@
     </v-row>
     <PropertyDetailsComponent :selectedProperty="selectedProperty" />
   </v-navigation-drawer>
-  
+  <StateChangeDrawer :showStateChangeDrawer="showStateChangeDrawer"/>
 </template>
 
 <script>
@@ -547,7 +567,8 @@ import PropertyDetailsComponent from "@/components/properties/PropertyDetailsCom
 import Service from "@/services/api.service";
 import { mapActions } from "vuex";
 import CommonFunctions from "@/commons/CommonFunctions";
-import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNavigationDrawer.vue";
+// import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNavigationDrawer.vue";
+import StateChangeDrawer from "@/components/StateChangeDrawer.vue"
 
 export default {
   data() {
@@ -610,12 +631,14 @@ export default {
       searchStr: "",
       totalCount: 0,
       selectedProperty: {},
+      showStateChangeDrawer: false,
     };
   },
 
   components: {
     PropertyDetailsComponent,
-    NewDocumentUploadNavigationDrawer
+    // NewDocumentUploadNavigationDrawer,
+    StateChangeDrawer,
   },
 
   created() {
@@ -839,5 +862,15 @@ export default {
   display: flex !important;
   flex-direction: column !important;
   flex: 1 !important;
+}
+.ready-to-sell-status-preview {
+  background-color: #6191f24d;
+  color: #2b6ef6 !important;
+  font-weight: 700;
+}
+.pending-status-preview {
+  background-color: #f9c05d4d;
+  color: #e19511 !important;
+  font-weight: 700;
 }
 </style>
