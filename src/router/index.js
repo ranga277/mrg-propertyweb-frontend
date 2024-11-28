@@ -20,6 +20,7 @@ import ProjectsPage from "../views/ProjectsPage.vue";
 import ModifyStaffPage from '@/components/staff/ModifyStaffPage.vue';
 import AgentDetailsPage from '@/views/AgentDetailsPage.vue';
 import StaffDetailsPage from "@/views/StaffDetailsPage.vue";
+import PublicURLPage from '@/views/PublicURLPage.vue';
 
 const routes = [
   {
@@ -124,6 +125,11 @@ const routes = [
     component: StaffDetailsPage
   },
 
+  {
+    path: '/public_url',
+    name: 'PublicURLPage',
+    component: PublicURLPage
+  },
 ];
 
 const router = createRouter({
