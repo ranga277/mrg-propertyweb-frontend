@@ -210,6 +210,10 @@ export default {
               this.items[index].accepted = false;
               this.items[index].status = DocumentStatusEnums.REJECTED;
               this.items[index].remark = options.data.remark;
+              EventBus.emit(
+                "transfer-document-updation-details-to-other-property-detail-component",
+                this.items
+              );
             }
             this.setProcessing(false);
           }
@@ -242,6 +246,10 @@ export default {
             if (index != -1) {
               this.items[index].accepted = true;
               this.items[index].status = DocumentStatusEnums.ACCEPTED;
+              EventBus.emit(
+                "transfer-document-updation-details-to-other-property-detail-component",
+                this.items
+              );
             }
             this.setProcessing(false);
           }
@@ -314,6 +322,10 @@ export default {
             var index = this.items.findIndex((x) => x.documentId == options.id);
             if (index != -1) {
               this.items[index] = obj;
+              EventBus.emit(
+                "transfer-document-updation-details-to-other-property-detail-component",
+                this.items
+              );
             }
             this.selectedItem = {};
             this.setProcessing(false);

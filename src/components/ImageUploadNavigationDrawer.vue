@@ -113,7 +113,7 @@ export default {
         this.setProcessing(true);
         for (let index = 0; index < this.images.length; index++) {
           const element = this.images[index];
-          console.log("new: ",element);
+          console.log("new: ", element);
           await this.createDocument(
             element.file,
             element.sortIndex,
