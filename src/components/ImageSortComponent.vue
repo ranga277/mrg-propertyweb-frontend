@@ -13,10 +13,11 @@
       @end="onEnd"
     >
       <div class="image-container" v-for="item in images" :key="item.sortIndex">
-        <img
+        <v-img
           :src="item.documentUrl"
           alt="Uploaded image"
           class="image-preview"
+          lazy-src="@/assets/placeholder.png"
         />
       </div>
     </VueDraggable>

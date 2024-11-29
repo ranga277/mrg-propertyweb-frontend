@@ -464,7 +464,7 @@ export default {
     },
     openProject(event, row) {
       event;
-      this.$router.push("/properties/add_project/" + row.item.projectId);
+      this.$router.push("/properties/projects/modify/" + row.item.projectId);
     },
     searchEnterClicked() {
       this.getApartmentProjectCount();
@@ -602,7 +602,7 @@ export default {
       this.$router.push("/properties");
     },
     goToAddNewProjectPage() {
-      this.$router.push("/properties/add_project/x");
+      this.$router.push("/properties/projects/modify/x");
     },
   },
 };

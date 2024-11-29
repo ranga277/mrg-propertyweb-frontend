@@ -3,11 +3,10 @@
     <div class="d-flex align-center justify-center py-3">
       <v-tabs
         style="
-          background-color: #2CE1E620;
-          border: solid 1px #2CE1E6;
+          background-color: #2ce1e620;
+          border: solid 1px #2ce1e6;
           border-radius: 10px;
-          color: #15ACB1;
-          
+          color: #15acb1;
         "
         v-model="activeTab"
         :items="tabs"
@@ -18,8 +17,8 @@
             :value="item.value"
             @click="changeTab(item.value)"
             style="
-              background-color: #2CE1E620;
-              border: solid 1px #D0D0D0;
+              background-color: #2ce1e620;
+              border: solid 1px #d0d0d0;
               /* border-radius: 10px; */
               font-weight: bold;
             "
@@ -32,20 +31,31 @@
         </template>
       </v-tabs>
     </div>
-    
-    <AddNewAppartment v-if="activeTab == PropertyTypeEnums.APARTMENT" :type="activeTab" :id="$route.params.id" />
-    <AddNewCommercialProperty v-if="activeTab == PropertyTypeEnums.COMMERCIAL_PROPERTY" :type="activeTab" />
-    <AddNewHouse v-if="activeTab == PropertyTypeEnums.HOUSE" :type="activeTab" />
-    <AddNewLand v-if="activeTab == PropertyTypeEnums.LAND" :type="activeTab" />
+
+    <AppartmentProperty
+      v-if="activeTab == PropertyTypeEnums.APARTMENT"
+      :type="activeTab"
+      :id="$route.params.id"
+    />
+    <CommercialProperty
+      v-if="activeTab == PropertyTypeEnums.COMMERCIAL_PROPERTY"
+      :type="activeTab"
+    />
+    <HouseProperty
+      v-if="activeTab == PropertyTypeEnums.HOUSE"
+      :type="activeTab"
+    />
+    <LandProperty v-if="activeTab == PropertyTypeEnums.LAND" :type="activeTab" />
   </div>
 </template>
 
 <script>
-import AddNewAppartment from '@/components/addPropertyComponents/AddNewAppartment.vue';
-import AddNewCommercialProperty from '@/components/addPropertyComponents/AddNewCommercialProperty.vue';
-import AddNewHouse from '@/components/addPropertyComponents/AddNewHouse.vue';
-import AddNewLand from '@/components/addPropertyComponents/AddNewLand.vue';
+import AppartmentProperty from "@/components/propertyComponents/AppartmentProperty.vue";
+import CommercialProperty from "@/components/propertyComponents/CommercialProperty.vue";
+import HouseProperty from "@/components/propertyComponents/HouseProperty.vue";
+import LandProperty from "@/components/propertyComponents/LandProperty.vue";
 import { PropertyTypeEnums } from "@/commons/enums";
+
 export default {
   data() {
     return {
@@ -73,10 +83,10 @@ export default {
     };
   },
   components: {
-    AddNewAppartment,
-    AddNewCommercialProperty,
-    AddNewHouse,
-    AddNewLand,
+    AppartmentProperty,
+    CommercialProperty,
+    HouseProperty,
+    LandProperty,
   },
   methods: {
     changeTab(type) {
@@ -92,7 +102,7 @@ export default {
   background-color: white !important;
   /* border: 1px solid #0b2f74 !important; */
   border-radius: 10px !important;
-  color: #15ACB1;
+  color: #15acb1;
   font-weight: bold;
 }
 </style>

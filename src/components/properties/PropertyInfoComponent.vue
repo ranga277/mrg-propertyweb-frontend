@@ -1469,6 +1469,7 @@
 
 <script>
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+import EventBus from "@/commons/EventBus";
 
 export default {
   data() {
@@ -1477,37 +1478,38 @@ export default {
       showProjectDetails: false,
       showApartmentDetails: true,
       projectRequestObj: {
-        type: "",
-        name: "",
-        company: "",
-        contractor: "",
-        address: "",
-        locationLatitude: "",
-        locationLongitude: "",
-        additionalNotes: "",
-        landmarks: [],
-        towns: [],
-        busStops: [],
-        railwayStations: [],
-        metroStations: [],
-        waterSump: false,
-        pressurePump: false,
-        standByGenerator: "",
-        parking: [
-          {
-            name: "Common",
-            selected: false,
-          },
-          {
-            name: "Assigned",
-            selected: false,
-          },
-        ],
-        towers: [],
-        commonFacilities: [],
-        additionalFeatures: [],
-        deeds: [],
+        //   type: "",
+        //   name: "",
+        //   company: "",
+        //   contractor: "",
+        //   address: "",
+        //   locationLatitude: "",
+        //   locationLongitude: "",
+        //   additionalNotes: "",
+        //   landmarks: [],
+        //   towns: [],
+        //   busStops: [],
+        //   railwayStations: [],
+        //   metroStations: [],
+        //   waterSump: false,
+        //   pressurePump: false,
+        //   standByGenerator: "",
+        //   parking: [
+        //     {
+        //       name: "Common",
+        //       selected: false,
+        //     },
+        //     {
+        //       name: "Assigned",
+        //       selected: false,
+        //     },
+        //   ],
+        //   towers: [],
+        //   commonFacilities: [],
+        //   additionalFeatures: [],
+        //   deeds: [],
       },
+
       apartmentRequestObj: {},
     };
   },
@@ -1515,6 +1517,7 @@ export default {
     activeTab: String,
     tabType: Object,
     propertyDetailObj: Object,
+    propertyProjectDetailObj: Object,
   },
   watch: {
     propertyDetailObj: function (val) {
@@ -1523,9 +1526,33 @@ export default {
         this.apartmentRequestObj = val;
       }
     },
+    propertyProjectDetailObj: function (val) {
+      if (Object.keys(val).length > 0) {
+        // console.log("propertyDetailObj info: ", val);
+        this.projectRequestObj = val;
+      }
+    },
+  },
+  mounted() {
+    EventBus.on(
+      "close-property-detail-navigation-drawer",
+      this.closeNavigationDrawer
+    );
+  },
+  beforeUnmount() {
+    EventBus.off(
+      "close-property-detail-navigation-drawer",
+      this.closeNavigationDrawer
+    );
   },
 
   methods: {
+    closeNavigationDrawer() {
+      this.showProjectDetails = false;
+      this.showApartmentDetails = true;
+      this.projectRequestObj = {};
+      this.apartmentRequestObj = {};
+    },
     toggleProjectDetails() {
       this.showProjectDetails = !this.showProjectDetails;
       this.showApartmentDetails = !this.showApartmentDetails;

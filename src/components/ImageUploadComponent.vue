@@ -29,7 +29,12 @@
         v-for="(item, index) in images"
         :key="item.sortIndex"
       >
-        <img :src="item.url" alt="Uploaded image" class="image-preview" />
+        <v-img
+          :src="item.url"
+          alt="Uploaded image"
+          class="image-preview"
+          lazy-src="@/assets/placeholder.png"
+        />
         <div class="image-details pa-2">
           <span>Image: {{ index + 1 }}</span>
           <v-icon color="white" @click="removeImage(index)">mdi-close</v-icon>

@@ -125,7 +125,12 @@
     </v-row>
     <v-row class="mb-5 rowContainerWrapper" style="flex: 0">
       <v-spacer></v-spacer>
-      <v-tabs v-model="tabValue" :items="tabs" :color="primaryColor" style="background-color: white; border-radius: 10px;">
+      <v-tabs
+        v-model="tabValue"
+        :items="tabs"
+        :color="primaryColor"
+        style="background-color: white; border-radius: 10px"
+      >
         <template v-slot:tab="{ item }">
           <v-tab :value="item.value" @click="tabValueChanged(item.value)">
             <div class="d-flex flex-column" style="font-weight: bold">
@@ -423,6 +428,7 @@
 import Service from "@/services/api.service";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import { PropertyTypeEnums } from "@/commons/enums";
+import CommonFunctions from "@/commons/CommonFunctions";
 
 export default {
   data() {
@@ -474,6 +480,7 @@ export default {
         { title: "Management Fee", key: "managementFee", minWidth: "200px" },
         { title: "Rent / Sell", key: "rentOrSell", minWidth: "200px" },
         { title: "Status", key: "status" },
+        { title: "Created At", key: "createdAtReadable", minWidth: "200px" },
       ],
       searchStr: "",
       currentPage: 1,
@@ -509,8 +516,8 @@ export default {
     },
   },
   created() {
-    this.getApartmentsList();
-    this.getApartmentsCount(this.currentPage, this.itemsPerPage);
+    this.getApartmentsCount();
+    this.getApartmentsList(this.currentPage, this.itemsPerPage);
   },
   methods: {
     test1() {
@@ -526,7 +533,9 @@ export default {
     },
     openSelectedRowDialog(event, row) {
       event;
-      this.$router.push("/properties/create_property/" + row.item.pid);
+      this.$router.push(
+        "/properties/" + row.item.pid + "/" + row.item.propertyClass
+      );
     },
     searchEnterClicked() {
       this.getApartmentsCount();
@@ -588,14 +597,21 @@ export default {
               groupingOperator: "OR",
             },
           ],
-          orderFields: ["created_at desc"],
+          orderFields: ["createdAt desc"],
         },
       };
 
       Service.getApartmentsList(
         options,
         (response) => {
-          console.log("response", response);
+          // console.log("response", response);
+          if (response.data.length > 0) {
+            response.data.forEach((element) => {
+              element.createdAtReadable = CommonFunctions.getReadableDateTime(
+                element.createdAt
+              );
+            });
+          }
           this.items = response.data;
           this.loading = false;
         },
@@ -627,7 +643,7 @@ export default {
       Service.getApartmentsCount(
         options,
         (response) => {
-          console.log("response", response);
+          // console.log("response", response);
           this.totalCount = response.data.count;
         },
         (error) => {
@@ -641,10 +657,10 @@ export default {
       //   this.$router.push("/property_details/" + val.item.id);
     },
     goToAddNewProjectPage() {
-      this.$router.push("/properties/add_project/x");
+      this.$router.push("/properties/projects/modify/x");
     },
     goToAddPropertyPage() {
-      this.$router.push("/properties/create_property/x");
+      this.$router.push("/properties/modify/x");
     },
     goToProjectsPage() {
       this.$router.push("/properties/projects");

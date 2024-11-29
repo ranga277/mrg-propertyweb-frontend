@@ -13,7 +13,7 @@
                   class="rowContainerWrapper"
                   style="display: flex; align-items: center; flex: 0"
                 >
-                  <v-col class="pa-0 pr-3">
+                  <v-col class="pa-0" v-if="!this.$route.query.id">
                     <v-row
                       class="rowContainerWrapper d-flex align-center"
                       style=""
@@ -31,7 +31,7 @@
                       </v-select>
                     </v-row>
                   </v-col>
-                  <v-col class="pa-0 pl-3">
+                  <v-col class="pa-0">
                     <v-row class="rowContainerWrapper d-flex align-center">
                       <v-select
                         hide-details
@@ -70,7 +70,7 @@
                 </v-row>
                 <v-row
                   class="rowContainerWrapper"
-                  v-if="requestObj.projectId == 'No project'"
+                  v-if="requestObj.projectId == 'No Project'"
                 >
                   <v-col
                     class="pa-0"
@@ -1212,7 +1212,9 @@
           <v-col style="display: flex; flex-direction: column; gap: 10px">
             <div style="display: flex; justify-content: space-between">
               <div style="font-weight: bold">BDE Officers:</div>
-              <div style="text-decoration: underline; cursor: pointer;">see more</div>
+              <div style="text-decoration: underline; cursor: pointer">
+                see more
+              </div>
             </div>
             <div style="display: flex; align-items: center; gap: 10px">
               <v-avatar
@@ -1228,7 +1230,9 @@
           <v-col style="display: flex; flex-direction: column; gap: 10px">
             <div style="display: flex; justify-content: space-between">
               <div style="font-weight: bold">Franchisee Officers:</div>
-              <div style="text-decoration: underline; cursor: pointer;">see more</div>
+              <div style="text-decoration: underline; cursor: pointer">
+                see more
+              </div>
             </div>
             <div style="display: flex; align-items: center; gap: 10px">
               <v-avatar
@@ -1351,6 +1355,10 @@ export default {
     this.getSellersCount();
     if (this.id != "x") {
       this.getApartmentDetails(this.id);
+    } else {
+      if (this.$route.query.id) {
+        this.requestObj.sellerId = this.$route.query.id;
+      }
     }
   },
   methods: {
@@ -1379,6 +1387,8 @@ export default {
     },
     save() {
       //   this.setProcessing(true);
+      var obj = JSON.parse(JSON.stringify(this.requestObj));
+      if (obj.projectId == "No Project") obj.projectId = "";
       const options = {
         data: this.requestObj,
       };
@@ -1475,7 +1485,7 @@ export default {
         options,
         (response) => {
           this.projectsList = response.data;
-          this.projectsList.push("No project");
+          this.projectsList.push("No Project");
         },
         (error) => {
           EventBus.emit("showToast", {

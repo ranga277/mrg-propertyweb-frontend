@@ -1,26 +1,28 @@
 import { createRouter, createWebHashHistory } from 'vue-router';
-import DashBoardPage from '../views/DashBoardPage.vue';
-import LoginPage from "../views/LoginPage.vue";
-import store from "../store";
-import PageNotFoundPage from "../views/PageNotFoundPage.vue";
-import SellersPage from "../views/SellersPage.vue";
-import BuyersPage from "../views/BuyersPage.vue";
-import PropertiesPage from "../views/PropertiesPage.vue";
-import AgentsPage from "../views/AgentsPage.vue";
-import StaffPage from "../views/StaffPage.vue";
-import UserManagementPage from "../views/UserManagementPage.vue";
-import ModifySellersPage from "../components/sellers/ModifySellersPage.vue"
+import DashBoardPage from '@/views/DashBoardPage.vue';
+import LoginPage from "@/views/LoginPage.vue";
+import store from "@/store";
+import PageNotFoundPage from "@/views/PageNotFoundPage.vue";
+import SellersPage from "@/views/SellersPage.vue";
+import BuyersPage from "@/views/BuyersPage.vue";
+import PropertiesPage from "@/views/PropertiesPage.vue";
+import AgentsPage from "@/views/AgentsPage.vue";
+import StaffPage from "@/views/StaffPage.vue";
+import UserManagementPage from "@/views/UserManagementPage.vue";
+import ModifySellersPage from "@/components/sellers/ModifySellersPage.vue"
 import SellerDetailsPage from '@/views/SellerDetailsPage.vue';
 import ModifyAgentPage from '@/components/agents/ModifyAgentPage.vue';
 import ModifyBuyerPage from '@/components/buyers/ModifyBuyerPage.vue';
 import BuyersDetailsPage from '@/views/BuyerDetailsPage.vue'
-import AddProjectPage from '../views/AddProjectPage.vue'
-import AddNewPropertyPage from '@/views/AddNewPropertyPage.vue';
-import ProjectsPage from "../views/ProjectsPage.vue";
+import ModifyProjectPage from '@/components/projectComponents/ModifyProjectPage.vue'
+import ModifyPropertyPage from '@/components/propertyComponents/ModifyPropertyPage.vue';
+import ProjectsPage from "@/views/ProjectsPage.vue";
+import ComponentTestPage from "@/views/ComponentTestPage.vue";
 import ModifyStaffPage from '@/components/staff/ModifyStaffPage.vue';
 import AgentDetailsPage from '@/views/AgentDetailsPage.vue';
 import StaffDetailsPage from "@/views/StaffDetailsPage.vue";
 import PublicURLPage from '@/views/PublicURLPage.vue';
+import PropertiesDetailsPage from '@/views/PropertiesDetailsPage.vue';
 
 const routes = [
   {
@@ -94,14 +96,19 @@ const routes = [
     component: PageNotFoundPage
   },
   {
-    path: "/properties/add_project/:id",
-    name: "AddProjectPage",
-    component: AddProjectPage
+    path: "/properties/projects/modify/:id",
+    name: "ModifyProjectPage",
+    component: ModifyProjectPage
   },
   {
-    path: "/properties/create_property/:id",
-    name: "AddNewPropertyPage",
-    component: AddNewPropertyPage
+    path: "/properties/modify/:id",
+    name: "ModifyPropertyPage",
+    component: ModifyPropertyPage
+  },
+  {
+    path: "/properties/:id/:class",
+    name: "PropertiesDetailsPage",
+    component: PropertiesDetailsPage
   },
   {
     path: "/properties/projects",
@@ -130,6 +137,13 @@ const routes = [
     name: 'PublicURLPage',
     component: PublicURLPage
   },
+  {
+    path: "/test",
+    name: "ComponentTestPage",
+    component: ComponentTestPage
+  },
+
+
 ];
 
 const router = createRouter({
@@ -141,7 +155,7 @@ export default router;
 
 router.beforeEach(async (to) => {
   // redirect to login page if not logged in and trying to access a restricted page
-  const publicPages = ['/login'];
+  const publicPages = ['/login', '/public_url'];
   const authRequired = !publicPages.includes(to.path);
 
   if (authRequired && store.getters.getUser == null) {

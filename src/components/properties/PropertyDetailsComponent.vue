@@ -245,6 +245,7 @@
           :activeTab="activeSubTab"
           :tabType="tabType"
           :propertyDetailObj="propertyDetailObj"
+          :propertyProjectDetailObj="propertyProjectDetailObj"
         />
         <CommunicationTrailComponent
           :activeTab="activeTab"
@@ -287,6 +288,7 @@ export default {
   data() {
     return {
       propertyDetailObj: {},
+      propertyProjectDetailObj: {},
       showDetails: true,
       activeTab: "COMMUNICATION_TRAIL",
       tabType: {
@@ -334,7 +336,18 @@ export default {
   props: {
     selectedProperty: Object,
   },
-  created() {},
+  created() {
+    if (Object.keys(this.selectedProperty).length > 0) {
+      switch (this.selectedProperty.propertyClass) {
+        case "APARTMENT":
+          this.getApartment(this.selectedProperty.pid);
+          break;
+
+        default:
+          break;
+      }
+    }
+  },
   mounted() {
     EventBus.on(
       "close-property-detail-navigation-drawer",
@@ -369,10 +382,11 @@ export default {
       this.activeSubTab = "";
       this.subTabs = [];
       this.propertyDetailObj = {};
+      this.propertyProjectDetailObj = {};
       this.showDetails = true;
     },
     getApartment(id) {
-      // this.setProcessing(true);
+      this.setProcessing(true);
       const options = {
         id: id,
         data: {},
@@ -382,6 +396,30 @@ export default {
         options,
         (response) => {
           this.propertyDetailObj = response.data;
+          this.getApartmentProject(this.propertyDetailObj.projectId);
+          this.setProcessing(false);
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00002",
+          });
+          this.setProcessing(false);
+        }
+      );
+    },
+    getApartmentProject(id) {
+      // this.setProcessing(true);
+      const options = {
+        id: id,
+        data: {},
+      };
+
+      Service.getApartmentProject(
+        options,
+        (response) => {
+          this.propertyProjectDetailObj = response.data;
           // this.setProcessing(false);
         },
         (error) => {

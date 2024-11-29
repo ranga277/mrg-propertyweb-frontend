@@ -22,9 +22,8 @@
                 mdi-chevron-left
               </v-icon>
             </v-btn>
-          {{
-                $route.params.id != "x" ? "Update Project" : "Add New Project"
-              }}</div>
+            {{ $route.params.id != "x" ? "Update Project" : "Add New Project" }}
+          </div>
         </v-row>
         <v-row class="rowContainerWrapper mb-5" style="flex: 0">
           <v-spacer></v-spacer>
@@ -57,14 +56,18 @@
           </v-tabs>
           <v-spacer></v-spacer>
         </v-row>
-        <addApartmentProject v-if="tabValue == PropertyTypeEnums.APARTMENT" :type="tabValue" :id="$route.params.id" />
+        <ApartmentProject
+          v-if="tabValue == PropertyTypeEnums.APARTMENT"
+          :type="tabValue"
+          :id="$route.params.id"
+        />
       </v-col>
     </v-row>
   </div>
 </template>
 
 <script>
-import addApartmentProject from '@/components/addProjectComponents/addApartmentProject.vue';
+import ApartmentProject from "@/components/projectComponents/ApartmentProject.vue";
 import { PropertyTypeEnums } from "@/commons/enums";
 export default {
   data() {
@@ -73,14 +76,17 @@ export default {
       tabValue: PropertyTypeEnums.APARTMENT,
       tabs: [
         { name: "Land", value: PropertyTypeEnums.LAND },
-        { name: "Commercial Property", value: PropertyTypeEnums.COMMERCIAL_PROPERTY },
+        {
+          name: "Commercial Property",
+          value: PropertyTypeEnums.COMMERCIAL_PROPERTY,
+        },
         { name: "House", value: PropertyTypeEnums.HOUSE },
         { name: "Apartment", value: PropertyTypeEnums.APARTMENT },
       ],
     };
   },
   components: {
-    addApartmentProject,
+    ApartmentProject,
   },
   methods: {
     goToProjectsPage() {

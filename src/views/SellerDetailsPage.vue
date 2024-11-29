@@ -333,6 +333,7 @@
                       display: flex;
                       background-color: white;
                     "
+                    @click="addNewProperty"
                   >
                     <v-icon class="mr-3">mdi-plus-box</v-icon>
                     Add New Property
@@ -674,6 +675,12 @@ export default {
 
   methods: {
     ...mapActions(["setProcessing"]),
+    addNewProperty() {
+      this.$router.push({
+        path: "/properties/modify/x",
+        query: { id: this.$route.params.id, last: "s_d" },
+      });
+    },
     searchEnterClicked() {
       this.getPropertiesCount();
       this.getPropertiesList(this.currentPage, this.itemsPerPage);

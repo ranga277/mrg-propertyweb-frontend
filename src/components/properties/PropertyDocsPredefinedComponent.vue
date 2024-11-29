@@ -359,6 +359,9 @@ export default {
             ? Service.getMedia(optionsOriginal) + "&random=" + Math.random()
             : "";
         });
+        tempArr.sort(function (a, b) {
+          return b.createdAt - a.createdAt;
+        });
       }
       this.items = tempArr;
       this.loading = false;

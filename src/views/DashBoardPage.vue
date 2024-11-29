@@ -60,7 +60,7 @@
         "
       >
         <div style="font-size: 14px; font-weight: bold">Recently Added</div>
-        <v-slide-group v-model="model" class="pa-4" center-active show-arrows>
+        <v-slide-group class="pa-4" center-active show-arrows>
           <v-slide-group-item
             v-for="item in items"
             :key="item.id"
@@ -374,18 +374,18 @@
       </div>
     </v-row>
   </div>
-  <NotificationDrawer :showNotificationDrawer="drawer"/>
+  <NotificationDrawer :showNotificationDrawer="drawer" />
 </template>
 
 <script>
-import NotificationDrawer from "@/components/NotificationDrawer.vue"
+import NotificationDrawer from "@/components/NotificationDrawer.vue";
 export default {
-  components: { 
-    NotificationDrawer
+  components: {
+    NotificationDrawer,
   },
   data() {
-    
     return {
+      isLoaded: false,
       mediaList: [
         "1",
         "2",
@@ -559,10 +559,61 @@ export default {
       currentPage: 1,
       totalCount: 0,
       drawer: false,
+      expanded: [],
     };
   },
   created() {},
+  computed: {
+    totalPages() {
+      return Math.ceil(this.totalCount / this.itemsPerPage);
+    },
+  },
   methods: {
+    editUser() {},
+    searchEnterClicked() {
+      // this.getApartmentProjectCount();
+      // this.getApartmentProjectList(this.currentPage, this.itemsPerPage);
+    },
+    resetFilter() {
+      this.searchStr = "";
+      // this.getApartmentProjectCount();
+      // this.getApartmentProjectList(this.currentPage, this.itemsPerPage);
+    },
+    reloadList() {
+      // this.getApartmentProjectCount();
+      // this.getApartmentProjectList(this.currentPage, this.itemsPerPage);
+    },
+    firstPage() {
+      this.currentPage = 1;
+      // this.getApartmentProjectCount();
+      // this.getApartmentProjectList(this.currentPage, this.itemsPerPage);
+    },
+    prevPage() {
+      if (this.currentPage > 1) {
+        this.currentPage--;
+        // this.getApartmentProjectList(this.currentPage, this.itemsPerPage);
+        // this.getApartmentProjectCount();
+      }
+    },
+    nextPage() {
+      if (this.currentPage < this.totalPages) {
+        this.currentPage++;
+        // this.getApartmentProjectCount();
+        // this.getApartmentProjectList(this.currentPage, this.itemsPerPage);
+      }
+    },
+    lastPage() {
+      this.currentPage = this.totalPages;
+      // this.getApartmentProjectCount();
+      // this.getApartmentProjectList(this.currentPage, this.itemsPerPage);
+      // console.log("lastPage");
+    },
+    test1() {
+      this.isLoaded = true;
+    },
+    test() {
+      this.isLoaded = true;
+    },
     gotoShoppingCart() {
       // this.$router.push("/client");
     },

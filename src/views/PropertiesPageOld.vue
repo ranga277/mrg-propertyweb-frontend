@@ -881,7 +881,7 @@ export default {
             //   groupingOperator: "AND",
             // },
           ],
-          orderFields: ["created_at desc"],
+          orderFields: ["createdAt desc"],
         },
       };
 
