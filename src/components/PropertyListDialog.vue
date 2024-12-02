@@ -1,5 +1,5 @@
 <template>
-  <v-dialog v-model="dialog" max-width="1400" height="80%" persistent>
+  <v-dialog v-model="dialog" max-width="1870" height="80%" persistent>
     <v-card class="pa-2" style="flex: 1">
       <v-row
         class="rowContainerWrapper"
@@ -11,126 +11,594 @@
           font-weight: bold;
         "
       >
-        <div>Propertylist</div>
+        <div>PropertyList</div>
         <v-icon @click="closePopup"> mdi-close </v-icon>
       </v-row>
       <v-row class="rowContainerWrapper pt-2">
-        <div
-          style="
-            display: flex;
-            flex-direction: column;
-            flex: 1 0 auto;
-            width: 100%;
-          "
-        >
-          <v-card
-            variant="outlined"
-            color="#cbcbcb"
-            rounded="lg"
+        <v-col cols="4" class="rowContainerWrapper">
+          <v-row class="rowContainerWrapper" align="center">
+            <v-col cols="5" class="pb-0 pt-0">
+              <div style="font-size: 16px; display: flex;">Name</div>
+            </v-col>
+            <v-col cols="7" class="pb-0 pt-0">
+              <div style="font-size: 16px; display: flex;">Name</div>
+            </v-col>
+            <v-col cols="12" class="pb-0">
+              <div
+                style="
+                  font-size: 16px;
+                  font-weight: bold;
+                  display: flex;
+                  gap: 5px;
+                "
+              >
+                Property Class
+                <div style="color: red">*</div>
+              </div>
+            </v-col>
+            <v-col cols="12" class="pb-0">
+              <v-radio-group inline hide-details>
+                <div
+                  style="
+                    display: flex;
+                    gap: 5px;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    font-size: 15px;
+                  "
+                  v-for="(item, idx) in propertyClasses"
+                  :key="idx"
+                >
+                  <v-radio
+                    :color="primaryBtnColor"
+                    :value="item.value"
+                    hide-details
+                  ></v-radio>
+                  {{ item.name }}
+                </div>
+              </v-radio-group>
+            </v-col>
+            <v-col cols="12" class="pb-0">
+              <div
+                style="
+                  font-size: 16px;
+                  font-weight: bold;
+                  display: flex;
+                  gap: 5px;
+                "
+              >
+                Transaction Type
+                <div style="color: red">*</div>
+              </div>
+            </v-col>
+            <v-col cols="12" class="pb-1">
+              <v-radio-group inline hide-details>
+                <div
+                  style="
+                    display: flex;
+                    gap: 5px;
+                    flex-wrap: wrap;
+                    align-items: center;
+                  "
+                  v-for="(item, idx) in transactionTypes"
+                  :key="idx"
+                >
+                  <v-radio
+                    :color="primaryBtnColor"
+                    :value="item.value"
+                    hide-details
+                  ></v-radio>
+                  {{ item.name }}
+                </div>
+              </v-radio-group>
+            </v-col>
+            <v-col cols="12" class="pb-0">
+              <div style="display: flex; gap: 3%; align-items: center">
+                <div
+                  style="
+                    font-size: 16px;
+                    font-weight: bold;
+                    padding-bottom: 5px;
+                    display: flex;
+                    gap: 5px;
+                  "
+                >
+                  Preferred Project
+                  <div style="color: red">*</div>
+                </div>
+                <div style="flex: 1 0 auto">
+                  <v-autocomplete
+                    v-model="preferredApartment"
+                    min-width="200px"
+                    placeholder="Select from the list"
+                    :items="apartmentList"
+                    hide-details
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
+                  ></v-autocomplete>
+                </div>
+              </div>
+            </v-col>
+            <v-col cols="12" class="pb-2">
+              <div
+                style="
+                  display: flex;
+                  gap: 5px;
+                  flex-wrap: wrap;
+                  align-items: center;
+                "
+              >
+                <v-checkbox
+                  v-model="furnishingType"
+                  :color="primaryBtnColor"
+                  hide-details
+                  density="compact"
+                ></v-checkbox>
+                Look for other projects as well
+              </div>
+            </v-col>
+            <v-col cols="12" class="pb-3 pt-5">
+              <div
+                style="
+                  font-size: 16px;
+                  font-weight: bold;
+                  padding-bottom: 5px;
+                  display: flex;
+                  gap: 5px;
+                "
+              >
+                Acceptable Locations
+                <div style="color: red">*</div>
+                <div style="color: #366bfd; text-decoration: underline">
+                  Set Pins
+                </div>
+                <div style="color: #366bfd; text-decoration: underline">
+                  Show Pins
+                </div>
+              </div>
+              <v-card
+                class="pa-3 mb-3"
+                variant="outlined"
+                color="#cbcbcb"
+                rounded="lg"
+                v-if="allocatedAreasArray.length > 0"
+              >
+                <v-data-table
+                  density="compact"
+                  :headers="headers"
+                  :items="allocatedAreasArray"
+                  :fixed-header="true"
+                  class="custom-table"
+                  hide-default-footer
+                >
+                  <template v-slot:[`item.cities`]="props">
+                    {{ props.item.cities.join(",") }}
+                  </template>
+                  <template v-slot:[`item.action`]="props">
+                    <div
+                      v-if="props"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        gap: 5%;
+                        flex-wrap: wrap;
+                      "
+                    >
+                      <v-btn
+                        @click.stop="openAddLocationsDialog('VIEW', props.item)"
+                        density="compact"
+                        variant="outlined"
+                        :color="btnColor"
+                        >View</v-btn
+                      >
+                      <v-btn
+                        @click.stop="removeSelectedArea(props.item)"
+                        density="compact"
+                        variant="outlined"
+                        :color="btnColor"
+                        >Remove</v-btn
+                      >
+                    </div>
+                  </template>
+                </v-data-table>
+              </v-card>
+
+              <div style="display: flex; gap: 1%; align-items: center">
+                <div v-if="allocatedAreasArray.length > 0">Add More</div>
+                <v-btn
+                  variant="outlined"
+                  style="font-weight: bold"
+                  class="main-btn-color-class px-5"
+                  @click="openAddLocationsDialog('ADD')"
+                  ><v-icon class="mr-3">mdi-plus-box</v-icon>
+                  Locations
+                </v-btn>
+              </div>
+            </v-col>
+            <v-col cols="6" class="pb-0 pt-4">
+              <!-- <div style="display: flex; gap: 3%; align-items: center"> -->
+              <div
+                style="
+                  font-size: 16px;
+                  font-weight: bold;
+                  padding-bottom: 5px;
+                  display: flex;
+                  gap: 5px;
+                "
+              >
+                No of Rooms
+                <div style="color: red">*</div>
+              </div>
+              <div style="flex: 1 0 auto">
+                <v-text-field
+                  v-model="noOfRooms"
+                  type="number"
+                  variant="outlined"
+                  density="compact"
+                  persistent-counter
+                  placeholder="Number"
+                  bg-color="white"
+                  hide-details
+                ></v-text-field>
+              </div>
+              <!-- </div> -->
+            </v-col>
+            <v-col cols="6" class="pb-0 pt-4">
+              <!-- <div style="display: flex; gap: 3%; align-items: center"> -->
+              <div
+                style="
+                  font-size: 16px;
+                  font-weight: bold;
+                  padding-bottom: 5px;
+                  display: flex;
+                  gap: 5px;
+                "
+              >
+                No of Parkings
+                <div style="color: red">*</div>
+              </div>
+              <div style="flex: 1 0 auto">
+                <v-text-field
+                  v-model="noOfParking"
+                  type="text"
+                  variant="outlined"
+                  density="compact"
+                  persistent-counter
+                  placeholder="Number"
+                  bg-color="white"
+                  hide-details
+                ></v-text-field>
+              </div>
+              <!-- </div> -->
+            </v-col>
+            <v-col cols="12" class="pb-2 pt-6">
+              <div
+                style="
+                  font-size: 16px;
+                  font-weight: bold;
+                  display: flex;
+                  gap: 5px;
+                "
+              >
+                Square Feet Area
+                <div style="color: red">*</div>
+              </div>
+            </v-col>
+            <v-col cols="4" class="pb-2 pt-6">
+              <v-range-slider
+                v-model="sqftArea"
+                step="10"
+                :color="primaryBtnColor"
+                thumb-label="always"
+                hide-details
+              ></v-range-slider>
+            </v-col>
+            <v-col cols="8">
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: 1fr 1fr;
+                  column-gap: 5%;
+                "
+              >
+                <div>
+                  <div
+                    style="
+                      font-size: 16px;
+                      padding-bottom: 5px;
+                      display: flex;
+                      gap: 5px;
+                    "
+                  >
+                    Minimum
+                    <div style="color: red">*</div>
+                  </div>
+                  <div style="flex: 1 0 auto">
+                    <v-text-field
+                      v-model="noOfParking"
+                      type="text"
+                      variant="outlined"
+                      density="compact"
+                      persistent-counter
+                      placeholder="Number"
+                      bg-color="white"
+                      hide-details
+                    ></v-text-field>
+                  </div>
+                </div>
+                <div>
+                  <div
+                    style="
+                      font-size: 16px;
+                      padding-bottom: 5px;
+                      display: flex;
+                      gap: 5px;
+                    "
+                  >
+                    Maximum
+                    <div style="color: red">*</div>
+                  </div>
+                  <div style="flex: 1 0 auto">
+                    <v-text-field
+                      v-model="noOfParking"
+                      type="text"
+                      variant="outlined"
+                      density="compact"
+                      persistent-counter
+                      placeholder="Number"
+                      bg-color="white"
+                      hide-details
+                    ></v-text-field>
+                  </div>
+                </div>
+              </div>
+            </v-col>
+            <v-col cols="12" class="pb-0">
+              <div
+                style="
+                  font-size: 16px;
+                  font-weight: bold;
+                  display: flex;
+                  gap: 5px;
+                "
+              >
+                Furnishing
+                <div style="color: red">*</div>
+                
+              </div>
+              <div style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px;">
+                  <div
+                    v-for="(item, idx) in furnishingTypes"
+                    :key="idx"
+                    style="
+                      display: flex;
+                      gap: 10px;
+                      align-items: center;
+                      width: fit-content;
+                    "
+                  >
+                    <v-checkbox
+                      :color="primaryBtnColor"
+                      v-model="furnishingType"
+                      :value="item.value"
+                      hide-details
+                    ></v-checkbox>
+                    <div style="width: 100%">
+                      {{ item.name }}
+                    </div>
+                  </div>
+                </div>
+            </v-col>
+
+            <v-col cols="12" class="pb-2 pt-6">
+              <div
+                style="
+                  font-size: 16px;
+                  font-weight: bold;
+                  display: flex;
+                  gap: 5px;
+                "
+              >
+                Budget
+                <div style="color: red">*</div>
+              </div>
+            </v-col>
+            <v-col cols="4" class="pb-2 pt-6">
+              <v-range-slider
+                v-model="sqftArea"
+                step="10"
+                thumb-label="always"
+                :color="primaryBtnColor"
+                hide-details
+              ></v-range-slider>
+            </v-col>
+            <v-col cols="8">
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: 1fr 1fr;
+                  column-gap: 5%;
+                "
+              >
+                <div>
+                  <div
+                    style="
+                      font-size: 16px;
+                      font-weight: bold;
+                      padding-bottom: 5px;
+                      display: flex;
+                      gap: 5px;
+                    "
+                  >
+                    Minimum
+                    <div style="color: red">*</div>
+                  </div>
+                  <div style="flex: 1 0 auto">
+                    <v-text-field
+                      v-model="noOfParking"
+                      type="text"
+                      variant="outlined"
+                      density="compact"
+                      persistent-counter
+                      placeholder="Number"
+                      bg-color="white"
+                      hide-details
+                    ></v-text-field>
+                  </div>
+                </div>
+                <div>
+                  <div
+                    style="
+                      font-size: 16px;
+                      font-weight: bold;
+                      padding-bottom: 5px;
+                      display: flex;
+                      gap: 5px;
+                    "
+                  >
+                    Maximum
+                    <div style="color: red">*</div>
+                  </div>
+                  <div style="flex: 1 0 auto">
+                    <v-text-field
+                      v-model="noOfParking"
+                      type="text"
+                      variant="outlined"
+                      density="compact"
+                      persistent-counter
+                      placeholder="Number"
+                      bg-color="white"
+                      hide-details
+                    ></v-text-field>
+                  </div>
+                </div>
+              </div>
+            </v-col>
+          </v-row>
+          <v-row class="rowContainerWrapper py-2"
+      style="flex: 0"
+      justify="center"
+      align="center">
+          <v-btn  hide-details>Search</v-btn>
+          </v-row>
+        </v-col>
+        <v-col cols="8"  class="rowContainerWrapper">
+          <div
             style="
-              background-color: white;
               display: flex;
               flex-direction: column;
               flex: 1 0 auto;
+              width: 100%;
             "
           >
-            <div
+            <v-card
+              variant="outlined"
+              color="#cbcbcb"
+              rounded="lg"
               style="
+                background-color: white;
                 display: flex;
                 flex-direction: column;
                 flex: 1 0 auto;
-                color: #001d5a;
               "
             >
-              <v-data-table
-                style="flex: 1 0 auto; height: 100px; overflow-y: auto"
-                v-model="selected"
-                v-model:expanded="expanded"
-                :headers="headers"
-                :loading="loading"
-                :items="items"
-                :fixed-header="true"
-                item-value="id"
-                return-object
-                :items-per-page="itemsPerPage"
-                @click:row="editUser"
-                class="custom-table py-1"
-                hide-default-footer
-                hide-default-header
-                show-expand
-                show-select
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  flex: 1 0 auto;
+                  color: #001d5a;
+                "
               >
-                <template v-slot:[`item.image`]="{ item }">
-                  <!-- <img :src="item.image" style="width: 50px; height: 50px" /> -->
+                <v-data-table
+                  v-model="selected"
+                  v-model:expanded="expanded"
+                  :headers="headers"
+                  :loading="loading"
+                  :items="items"
+                  :fixed-header="true"
+                  item-value="id"
+                  return-object
+                  :items-per-page="itemsPerPage"
+                  @click:row="editUser"
+                  class="custom-table py-1"
+                  hide-default-footer
+                  hide-default-header
+                  show-expand
+                  show-select
+                >
+                  <template v-slot:[`item.image`]="{ item }">
+                    <!-- <img :src="item.image" style="width: 50px; height: 50px" /> -->
 
-                  <v-img
-                    class="my-3 mx-0"
-                    style="border-radius: 15px"
-                    :src="item.images[0].src"
-                    lazy-src="../assets/placeholder.png"
-                    max-height="100"
-                    max-width="200"
-                    min-height="48"
-                    min-width="48"
-                    cover
-                    @load="test"
-                    @error="test1"
-                  >
-                    <template v-slot:placeholder>
-                      <v-row
-                        class="fill-height ma-0"
-                        align="center"
-                        justify="center"
-                      >
-                        <v-progress-circular
-                          v-if="!isLoaded"
-                          size="20"
-                          width="2"
-                          indeterminate
-                          color="blue-grey darken-1"
-                        ></v-progress-circular>
-                      </v-row>
-                    </template>
-
-                    <v-icon
-                      v-if="item.imageError"
-                      color="error"
-                      depressed
-                      style="
-                        position: absolute;
-                        right: 0;
-                        bottom: 0;
-                        background-color: #ffffff;
-                        border-radius: 50%;
-                      "
-                      >mdi-alert-circle</v-icon
+                    <v-img
+                      class="my-3 mx-0"
+                      style="border-radius: 15px"
+                      :src="item.images[0].src"
+                      lazy-src="../assets/placeholder.png"
+                      max-height="100"
+                      max-width="200"
+                      min-height="48"
+                      min-width="48"
+                      cover
+                      @load="test"
+                      @error="test1"
                     >
-                  </v-img>
-                </template>
-                <template v-slot:[`item.propertyItemCol`]="{ item }">
-                  <h2 class="mb-0">
-                    {{ "City - " + item.propertyItemCol.city }}
-                  </h2>
-                  <h4 class="mb-0">
-                    {{ "Project - " + item.propertyItemCol.project }}
-                  </h4>
-                  <h4 class="mb-0">{{ item.propertyItemCol.revenue }}</h4>
-                </template>
-                <template v-slot:[`item.otherDetails`]="{ item }">
-                  <h3 class="mb-0">
-                    {{
-                      item.otherDetails.username +
-                      " - " +
-                      item.otherDetails.phoneNo
-                    }}
-                  </h3>
-                </template>
-                <template v-slot:[`item.action`]="{ item }"
-                  ><v-btn v-if="item" variant="outlined" hide-details>
-                    Request Permission
-                  </v-btn>
-                </template>
-                <!-- <template v-slot:[`item.data-table-expand`]="{ item }">
+                      <template v-slot:placeholder>
+                        <v-row
+                          class="fill-height ma-0"
+                          align="center"
+                          justify="center"
+                        >
+                          <v-progress-circular
+                            v-if="!isLoaded"
+                            size="20"
+                            width="2"
+                            indeterminate
+                            color="blue-grey darken-1"
+                          ></v-progress-circular>
+                        </v-row>
+                      </template>
+
+                      <v-icon
+                        v-if="item.imageError"
+                        color="error"
+                        depressed
+                        style="
+                          position: absolute;
+                          right: 0;
+                          bottom: 0;
+                          background-color: #ffffff;
+                          border-radius: 50%;
+                        "
+                        >mdi-alert-circle</v-icon
+                      >
+                    </v-img>
+                  </template>
+                  <template v-slot:[`item.propertyItemCol`]="{ item }">
+                    <h2 class="mb-0">
+                      {{ "City - " + item.propertyItemCol.city }}
+                    </h2>
+                    <h4 class="mb-0">
+                      {{ "Project - " + item.propertyItemCol.project }}
+                    </h4>
+                    <h4 class="mb-0">{{ item.propertyItemCol.revenue }}</h4>
+                  </template>
+                  <template v-slot:[`item.otherDetails`]="{ item }">
+                    <h3 class="mb-0">
+                      {{
+                        item.otherDetails.username +
+                        " - " +
+                        item.otherDetails.phoneNo
+                      }}
+                    </h3>
+                  </template>
+                  <template v-slot:[`item.action`]="{ item }"
+                    ><v-btn v-if="item" variant="outlined" hide-details>
+                      Request Permission
+                    </v-btn>
+                  </template>
+                  <!-- <template v-slot:[`item.data-table-expand`]="{ item }">
                   <v-btn
                     v-if="item"
                     elevation="2"
@@ -141,11 +609,14 @@
                     </v-icon>
                   </v-btn>
                 </template> -->
-                <template v-slot:expanded-row="{ columns, item }">
-                  <tr v-if="item">
-                    <td :colspan="columns.length" style="padding-left: 3%; padding-right: 3%">
-                      <propertyListComponent :item="item" />
-                      <!-- <v-row
+                  <template v-slot:expanded-row="{ columns, item }">
+                    <tr v-if="item">
+                      <td
+                        :colspan="columns.length"
+                        style="padding-left: 3%; padding-right: 3%"
+                      >
+                        <propertyListComponent :item="item" />
+                        <!-- <v-row
                         class="rowContainerWrapper py-2"                       
                       >
                         <v-col>
@@ -502,10 +973,10 @@
                           </div>
                         </v-col>
                       </v-row> -->
-                    </td>
-                  </tr>
-                </template>
-                <!-- <template v-slot:[`item.check`]="{ item }"
+                      </td>
+                    </tr>
+                  </template>
+                  <!-- <template v-slot:[`item.check`]="{ item }"
                   ><v-checkbox-btn
                     v-if="item"
                     v-model="selectedItems"
@@ -515,71 +986,72 @@
                   >
                   </v-checkbox-btn>
                 </template> -->
-              </v-data-table>
-              <!-- Advanced Features Section -->
-              <div
-                style="
-                  display: flex;
-                  justify-content: space-between;
-                  align-items: center;
-                "
-              >
-                <div>
-                  <v-btn
-                    density="compact"
-                    style="min-width: 0; padding: 0; margin: 5px"
-                  >
-                    <v-icon style="min-width: 0; padding: 0">mdi-tune</v-icon>
-                  </v-btn>
+                </v-data-table>
+                <!-- Advanced Features Section -->
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  "
+                >
+                  <div>
+                    <v-btn
+                      density="compact"
+                      style="min-width: 0; padding: 0; margin: 5px"
+                    >
+                      <v-icon style="min-width: 0; padding: 0">mdi-tune</v-icon>
+                    </v-btn>
 
-                  <v-btn
-                    density="compact"
-                    style="min-width: 0; padding: 0; margin: 5px"
-                    @click="reloadList"
-                  >
-                    <v-icon style="min-width: 0; padding: 0"
-                      >mdi-refresh</v-icon
+                    <v-btn
+                      density="compact"
+                      style="min-width: 0; padding: 0; margin: 5px"
+                      @click="reloadList"
                     >
-                  </v-btn>
-                </div>
+                      <v-icon style="min-width: 0; padding: 0"
+                        >mdi-refresh</v-icon
+                      >
+                    </v-btn>
+                  </div>
 
-                <div>
-                  <div class="pagination">
-                    <v-btn
-                      variant="text"
-                      @click="firstPage"
-                      :disabled="currentPage === 1"
-                    >
-                      <v-icon>mdi-page-first</v-icon>
-                    </v-btn>
-                    <v-btn
-                      variant="text"
-                      @click="prevPage"
-                      :disabled="currentPage === 1"
-                    >
-                      <v-icon>mdi-chevron-left</v-icon>
-                    </v-btn>
-                    <span> {{ currentPage }} of {{ totalPages }}</span>
-                    <v-btn
-                      variant="text"
-                      @click="nextPage"
-                      :disabled="currentPage === totalPages"
-                    >
-                      <v-icon>mdi-chevron-right</v-icon>
-                    </v-btn>
-                    <v-btn
-                      variant="text"
-                      @click="lastPage"
-                      :disabled="currentPage === totalPages"
-                    >
-                      <v-icon>mdi-page-last</v-icon>
-                    </v-btn>
+                  <div>
+                    <div class="pagination">
+                      <v-btn
+                        variant="text"
+                        @click="firstPage"
+                        :disabled="currentPage === 1"
+                      >
+                        <v-icon>mdi-page-first</v-icon>
+                      </v-btn>
+                      <v-btn
+                        variant="text"
+                        @click="prevPage"
+                        :disabled="currentPage === 1"
+                      >
+                        <v-icon>mdi-chevron-left</v-icon>
+                      </v-btn>
+                      <span> {{ currentPage }} of {{ totalPages }}</span>
+                      <v-btn
+                        variant="text"
+                        @click="nextPage"
+                        :disabled="currentPage === totalPages"
+                      >
+                        <v-icon>mdi-chevron-right</v-icon>
+                      </v-btn>
+                      <v-btn
+                        variant="text"
+                        @click="lastPage"
+                        :disabled="currentPage === totalPages"
+                      >
+                        <v-icon>mdi-page-last</v-icon>
+                      </v-btn>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </v-card>
-        </div>
+            </v-card>
+          </div>
+        </v-col>
       </v-row>
       <v-row
         class="rowContainerWrapper"
@@ -635,10 +1107,13 @@
 </template>
 
 <script>
-import propertyListComponent from './propertyListComponent.vue';
+import propertyListComponent from "./propertyListComponent.vue";
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+
 export default {
   data() {
     return {
+      primaryBtnColor: ColorVariables.mainTxtColor,
       dialog: false,
       selected: [],
       expanded: [],
@@ -848,6 +1323,59 @@ export default {
       totalCount: 0,
       selectedItems: [],
       selectedImage: 0,
+      requirement: "Rent",
+      preferredApartment: "A",
+      apartmentList: ["A", "B"],
+      noOfRooms: 0,
+      rent: 0,
+      sqftArea: [0, 0],
+      noOfParking: 0,
+      furnishingType: [],
+      showBuyerRequirementsDialog: false,
+      buyerRequirementsConfirmed: false,
+      propertyClasses: [
+        {
+          name: "Land",
+          value: "LAND",
+        },
+        {
+          name: "Commercial Property",
+          value: "COMMERCIAL_PROPERTY",
+        },
+        {
+          name: "House",
+          value: "HOUSE",
+        },
+        {
+          name: "Apartment",
+          value: "APARTMENT",
+        },
+      ],
+      transactionTypes: [
+        {
+          name: "Rent",
+          value: "RENT",
+        },
+        {
+          name: "Sell",
+          value: "SELL",
+        },
+      ],
+      furnishingTypes: [
+        {
+          name: "Furnished",
+          value: "Furnished",
+        },
+        {
+          name: "Semi Furnished",
+          value: "Semi Furnished",
+        },
+        {
+          name: "Unfurnished",
+          value: "Unfurnished",
+        },
+      ],
+      allocatedAreasArray: [],
     };
   },
   components: {
@@ -878,6 +1406,4 @@ export default {
 };
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>
