@@ -294,6 +294,26 @@ class APIService {
 
 
 
+    //Communication Trail
+
+    createCommunicationTrail(options, callback, errorCallback) {
+        options.url = '/communication_trails/';
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getCommunicationTrailsList(options, callback, errorCallback) {
+        options.url = '/communication_trails/list';
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+    
+    getCommunicationTrailsCount(options, callback, errorCallback) {
+        options.url = '/communication_trails/count';
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+    
 }
 
 export default new APIService();
