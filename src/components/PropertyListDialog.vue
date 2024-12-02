@@ -18,10 +18,10 @@
         <v-col cols="4" class="rowContainerWrapper">
           <v-row class="rowContainerWrapper" align="center">
             <v-col cols="5" class="pb-0 pt-0">
-              <div style="font-size: 16px; display: flex;">Name</div>
+              <div style="font-size: 16px; display: flex">Name</div>
             </v-col>
             <v-col cols="7" class="pb-0 pt-0">
-              <div style="font-size: 16px; display: flex;">Name</div>
+              <div style="font-size: 16px; display: flex">Name</div>
             </v-col>
             <v-col cols="12" class="pb-0">
               <div
@@ -365,30 +365,36 @@
               >
                 Furnishing
                 <div style="color: red">*</div>
-                
               </div>
-              <div style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px;">
-                  <div
-                    v-for="(item, idx) in furnishingTypes"
-                    :key="idx"
-                    style="
-                      display: flex;
-                      gap: 10px;
-                      align-items: center;
-                      width: fit-content;
-                    "
-                  >
-                    <v-checkbox
-                      :color="primaryBtnColor"
-                      v-model="furnishingType"
-                      :value="item.value"
-                      hide-details
-                    ></v-checkbox>
-                    <div style="width: 100%">
-                      {{ item.name }}
-                    </div>
+              <div
+                style="
+                  display: flex;
+                  gap: 5px;
+                  flex-wrap: wrap;
+                  font-size: 15px;
+                "
+              >
+                <div
+                  v-for="(item, idx) in furnishingTypes"
+                  :key="idx"
+                  style="
+                    display: flex;
+                    gap: 10px;
+                    align-items: center;
+                    width: fit-content;
+                  "
+                >
+                  <v-checkbox
+                    :color="primaryBtnColor"
+                    v-model="furnishingType"
+                    :value="item.value"
+                    hide-details
+                  ></v-checkbox>
+                  <div style="width: 100%">
+                    {{ item.name }}
                   </div>
                 </div>
+              </div>
             </v-col>
 
             <v-col cols="12" class="pb-2 pt-6">
@@ -476,14 +482,8 @@
               </div>
             </v-col>
           </v-row>
-          <v-row class="rowContainerWrapper py-2"
-      style="flex: 0"
-      justify="center"
-      align="center">
-          <v-btn  hide-details>Search</v-btn>
-          </v-row>
         </v-col>
-        <v-col cols="8"  class="rowContainerWrapper">
+        <v-col cols="8" class="rowContainerWrapper">
           <div
             style="
               display: flex;
@@ -1050,64 +1050,89 @@
                 </div>
               </div>
             </v-card>
+            <v-row
+              class="rowContainerWrapper"
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex: 0;
+              "
+            >
+              <div style="display: flex; flex-direction: column">
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    flex: 0;
+                  "
+                >
+                  <div class="pr-2">Total items:</div>
+                  <div>12</div>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    flex: 0;
+                  "
+                >
+                  <div class="pr-2">Selected items:</div>
+                  <div>3</div>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    flex: 0;
+                  "
+                >
+                  <div class="pr-2">Already shared:</div>
+                  <div>0</div>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center">
+                <div class="pr-2">link is shown here</div>
+                <v-btn hide-details>Share</v-btn>
+              </div>
+            </v-row>
+            
           </div>
         </v-col>
       </v-row>
       <v-row
-        class="rowContainerWrapper"
-        style="
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          flex: 0;
-        "
+        class="rowContainerWrapper py-2"
+        style="flex: 0;"
+        justify="center"
+        align="center"
       >
-        <div style="display: flex; flex-direction: column">
-          <div
-            style="
-              display: flex;
-              justify-content: space-between;
-              align-items: center;
-              flex: 0;
-            "
-          >
-            <div class="pr-2">Total items:</div>
-            <div>12</div>
-          </div>
-          <div
-            style="
-              display: flex;
-              justify-content: space-between;
-              align-items: center;
-              flex: 0;
-            "
-          >
-            <div class="pr-2">Selected items:</div>
-            <div>3</div>
-          </div>
-          <div
-            style="
-              display: flex;
-              justify-content: space-between;
-              align-items: center;
-              flex: 0;
-            "
-          >
-            <div class="pr-2">Already shared:</div>
-            <div>0</div>
-          </div>
-        </div>
-        <div style="display: flex; align-items: center">
-          <div class="pr-2">link is shown here</div>
-          <v-btn hide-details>Share link</v-btn>
-        </div>
+        <v-col cols="4" justify="center" align="center">
+          <v-btn> Search </v-btn>
+        </v-col>
+        <v-col cols="8" justify="center" align="center">
+          <v-btn> Save Req 1 </v-btn>
+        </v-col>
       </v-row>
     </v-card>
   </v-dialog>
+  <SetAcceptableLocation
+    :title="'Set Acceptable Locations'"
+    :locationSelectTopic="'Select Locations'"
+    :isRadiusInputAvailable="true"
+    :showLoactionsDialog="showLoactionsDialog"
+    :locationPinsLimit="1"
+    :selectedLocationObj="selectedLocationObj"
+    @close-dialog-set-location="closeAddLocationsDialog"
+    @set-locations-emitted="setLocationsTriggered"
+  />
 </template>
 
 <script>
 import propertyListComponent from "./propertyListComponent.vue";
+import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 
 export default {
@@ -1331,7 +1356,6 @@ export default {
       sqftArea: [0, 0],
       noOfParking: 0,
       furnishingType: [],
-      showBuyerRequirementsDialog: false,
       buyerRequirementsConfirmed: false,
       propertyClasses: [
         {
@@ -1376,10 +1400,12 @@ export default {
         },
       ],
       allocatedAreasArray: [],
+      showLoactionsDialog: false,
     };
   },
   components: {
     propertyListComponent,
+    SetAcceptableLocation,
   },
 
   props: {
@@ -1401,6 +1427,15 @@ export default {
     },
     selectImage(key) {
       this.selectedImage = key;
+    },
+    openAddLocationsDialog(mode, item) {
+      if (mode == "VIEW") this.selectedLocationObj = item;
+      else this.selectedLocationObj = {};
+      this.showLoactionsDialog = true;
+    },
+    closeAddLocationsDialog() {
+      this.showLoactionsDialog = false;
+      this.selectedLocationObj = {};
     },
   },
 };
