@@ -6,6 +6,7 @@ export const UserRoleEnums = {
 export const CommunicationTrailStateEnums = {
     SELLER: "Seller",
     BUYER: "Buyer",
+    SELF:"Self",
 
     CLOSE: "Close",
     LINK: "Link",
