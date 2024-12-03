@@ -80,7 +80,7 @@ export default {
       btnColor: ColorVariables.mainBtnColor,
       loading: false,
       items: [],
-      selectedItem: {},
+      detailObj: {},
     };
   },
   props: {
@@ -95,8 +95,9 @@ export default {
     propertyDetailObj: function (val) {
       if (Object.keys(val).length > 0) {
         // console.log("propertyDetailObj images: ", val);
+        this.detailObj = val;
         this.getDocumentItems(val.attachedPhotos);
-      }
+      } else this.detailObj = {};
     },
   },
   methods: {
@@ -133,17 +134,23 @@ export default {
           }
         }
         this.getDocumentItems(this.items);
+        EventBus.emit(
+          "transfer-images-updation-details-to-other-property-detail-component",
+          this.items
+        );
       }
     },
     closeNavigationDrawer() {
       this.items = [];
-      this.selectedItem = {};
+      this.detailObj = {};
     },
     changeImageOrder() {
-      EventBus.emit("open-drawer-change-image-order", this.propertyDetailObj);
+      var obj = JSON.parse(JSON.stringify(this.detailObj));
+      obj.attachedPhotos = this.items;
+      EventBus.emit("open-drawer-change-image-order", obj);
     },
     addMoreImages() {
-      EventBus.emit("open-drawer-new-image-upload", this.propertyDetailObj);
+      EventBus.emit("open-drawer-new-image-upload", this.detailObj);
     },
     getDocumentItems(items) {
       this.loading = true;
@@ -173,6 +180,24 @@ export default {
       this.items = tempArr;
       this.loading = false;
     },
+    updationDone(items) {
+      console.log("here 2: ", items);
+      if (items.length > 0 && this.detailObj.documents.length > 0) {
+        for (let index = 0; index < items.length; index++) {
+          const element = items[index];
+          var findIndex = this.detailObj.documents.findIndex(
+            (x) => x.documentId == element.documentId
+          );
+          if (findIndex != -1) this.detailObj.documents[findIndex] = element;
+          else this.detailObj.documents.push(element);
+        }
+      } else {
+        for (let index = 0; index < items.length; index++) {
+          const element = items[index];
+          this.detailObj.documents.push(element);
+        }
+      }
+    },
   },
   mounted() {
     EventBus.on(
@@ -180,6 +205,10 @@ export default {
       this.closeNavigationDrawer
     );
     EventBus.on("image-upload-data-emitted", this.imageUploadEmit);
+    EventBus.on(
+      "transfer-document-updation-details-to-other-property-detail-component",
+      this.updationDone
+    );
   },
   beforeUnmount() {
     EventBus.off(
@@ -187,6 +216,10 @@ export default {
       this.closeNavigationDrawer
     );
     EventBus.off("image-upload-data-emitted", this.imageUploadEmit);
+    EventBus.off(
+      "transfer-document-updation-details-to-other-property-detail-component",
+      this.updationDone
+    );
   },
 };
 </script>

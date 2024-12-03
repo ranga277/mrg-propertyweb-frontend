@@ -200,6 +200,9 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    updationDone(items) {
+      this.detailObj.attachedPhotos = items;
+    },
     addDocument() {
       if (this.documentName && this.description) this.createDocument(this.file);
       else this.Alert.error("Document name, description required!", true);
@@ -306,6 +309,7 @@ export default {
             if (this.detailObj.propertyClass == PropertyTypeEnums.APARTMENT)
               this.updateApartment(this.detailObj, response.data);
             //here need to add update requests for types as well
+            console.log("event send");
             EventBus.emit("new-document-upload-data-emitted", response.data);
             this.setProcessing(false);
             this.resetData();
@@ -346,9 +350,17 @@ export default {
   },
   mounted() {
     EventBus.on("open-drawer-new-document-upload", this.openDrawer);
+    EventBus.on(
+      "transfer-images-updation-details-to-other-property-detail-component",
+      this.updationDone
+    );
   },
   beforeUnmount() {
     EventBus.off("open-drawer-new-document-upload", this.openDrawer);
+    EventBus.off(
+      "transfer-images-updation-details-to-other-property-detail-component",
+      this.updationDone
+    );
   },
 };
 </script>

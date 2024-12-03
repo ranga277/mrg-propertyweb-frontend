@@ -6,6 +6,7 @@ export const UserRoleEnums = {
 export const CommunicationTrailStateEnums = {
     SELLER: "Seller",
     BUYER: "Buyer",
+    SELF:"Self",
 
     CLOSE: "Close",
     LINK: "Link",
@@ -39,6 +40,42 @@ export const StaffTypesEnums = {
 }
 
 export const DocumentStatusEnums = {
+    NEW: 'NEW',
+    ACCEPTED: 'ACCEPTED',
+    REJECTED: 'REJECTED'
+}
+
+export const SellerStatusEnums = {
+    REGISTERED: 'REGISTERED',
+    ACTIVE: 'ACTIVE',
+    ACTIVE_SELLER: 'ACTIVE_SELLER',
+    INACTIVE: 'INACTIVE',
+    DELETED: 'DELETED'
+}
+
+export const BuyerStatusEnums = {
+    REGISTERED: 'REGISTERED',
+    ACTIVE: 'ACTIVE',
+    BUYER_ENGAGED: 'BUYER_ENGAGED',
+    INACTIVE: 'INACTIVE',
+    DELETED: 'DELETED'
+}
+
+export const AgentStatusEnums = {
+    REGISTERED: 'REGISTERED',
+    ACTIVE: 'ACTIVE',
+    INACTIVE: 'INACTIVE',
+    DELETED: 'DELETED'
+}
+
+export const StaffStatusEnums = {
+    REGISTERED: 'REGISTERED',
+    ACCEPTED: 'ACCEPTED',
+    INACTIVE: 'INACTIVE',
+    DELETED: 'DELETED'
+}
+
+export const PropertyStatusEnums = {
     NEW: 'NEW',
     ACCEPTED: 'ACCEPTED',
     REJECTED: 'REJECTED'

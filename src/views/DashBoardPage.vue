@@ -627,7 +627,7 @@ canvas.custom-canvas {
 }
 .ready-to-sell-status-preview {
   background-color: #6191f24d;
-  color: #2b6ef6 !important;
+  color: #2b6ef6;
   font-weight: 700;
 }
 .pending-status-preview {

@@ -1,53 +1,201 @@
 <template>
-    <v-navigation-drawer v-model="drawer" temporary location="right" style="border-radius: 12px 0 12px 0;" width="450">
-    <v-list-item>
-      <div style="display: flex;align-items: center;">
-        <v-icon>mdi-close</v-icon>
-        <div style="font-weight: bold; margin-left: 5px">
-          Change State
-        </div>
+  <v-navigation-drawer
+    v-model="drawer"
+    temporary
+    persistent
+    location="right"
+    class="customNavigationDrawer navigation-drawer-background-class"
+    width="400"
+    style="display: flex; flex-direction: column"
+  >
+    <v-row
+      class="rowContainerWrapper pa-2"
+      style="
+        display: flex;
+        gap: 10px;
+        flex: 0;
+        align-items: center;
+        font-weight: bold;
+        border-bottom: 1px solid #cbcbcb;
+      "
+    >
+      <v-icon @click="closeNavigation"> mdi-close </v-icon>
+      <div class="main-txt-color-class" style="font-size: 18px">
+        Change State
       </div>
-    </v-list-item>
-    <v-divider></v-divider>
-    <div class="pa-4">
-    <div style="
-    margin-left: 5px">
-          Current State:
-        </div>
-                    
-                    <div
-                      style="font-size: 15px; border-radius: 20px; width: 140px"
-                      class="pa-2 ready-to-sell-status-preview"
-                    >
-                      <v-icon>mdi-circle-small</v-icon>
-                      Registered
-                    </div>
-        <div style="
-    margin-left: 5px">
-          Change State to:
-        </div>
+    </v-row>
+    <v-divider style="flex: 0"></v-divider>
+    <div class="pa-4" style="flex: 1 0 auto; overflow-y: auto; height: 100px">
+      <div class="mb-2" style="font-weight: bold">Current State:</div>
+      <v-card
+        style="font-size: 18px; border-radius: 20px"
+        class="px-2 py-1 mb-2 ready-to-sell-status-preview"
+      >
+        <v-icon>mdi-circle-small</v-icon>
+        {{
+          Object.keys(statusObj).length > 0
+            ? statusObj.currentStatus.label
+            : "---"
+        }}
+      </v-card>
+      <div class="mb-2" style="font-weight: bold">Change State to:</div>
+      <div
+        v-if="
+          Object.keys(statusObj).length > 0 &&
+          statusObj.otherStatuses.length > 0
+        "
+      >
+        <v-card
+          :disabled="!item.hasPermission"
+          v-for="(item, idx) in statusObj.otherStatuses"
+          :key="idx"
+          style="font-size: 18px; border-radius: 20px"
+          class="px-2 py-1 ready-to-sell-status-preview mb-3"
+          :class="
+            !item.hasPermission
+              ? 'disabled-class'
+              : selectedStatus &&
+                JSON.stringify(selectedStatus) == JSON.stringify(item)
+              ? 'selected-status-class'
+              : ''
+          "
+          @click="statusSelectedFunc(item)"
+        >
+          <v-icon>mdi-circle-small</v-icon>
+          {{ item.label }}
+        </v-card>
+      </div>
     </div>
+    <div
+      class="pa-3 list-wrapper-background-color"
+      style="border-top: 1px solid #cbcbcb"
+    >
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          height: 100%;
+          gap: 5%;
+        "
+      >
+        <v-btn
+          variant="outlined"
+          :color="btnColor"
+          width="200px"
+          style="background-color: white; font-weight: bold"
+          :disabled="Object.keys(selectedStatus).length == 0"
+          @click="saveChanges"
+          >Save Changes</v-btn
+        >
+      </div>
+    </div>
+    <!-- {{ selectedStatus }} -->
   </v-navigation-drawer>
 </template>
 
 <script>
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+import Service from "@/services/api.service";
+import EventBus from "@/commons/EventBus";
+
 export default {
-    data() {
-        return {
-            drawer:false,
-        }
-        
-    },
-    props: {
+  data() {
+    return {
+      drawer: false,
+      btnColor: ColorVariables.mainBtnColor,
+      selectedStatus: {},
+    };
+  },
+  props: {
     showStateChangeDrawer: Boolean,
+    statusObj: Object,
+    stateChangeType: String,
   },
   watch: {
     showStateChangeDrawer: function (val) {
       if (val) {
+        this.selectedStatus = {};
         this.drawer = true;
       }
     },
   },
+  emits: ["close-navigation-drawer-emitted", "refresh-statuses-emitted"],
+  methods: {
+    saveChanges() {
+      switch (this.stateChangeType) {
+        case "SELLERS":
+          this.setSellerStatus();
+          break;
 
-}
+        case "BUYERS":
+          this.setBuyerStatus();
+          break;
+
+        default:
+          break;
+      }
+    },
+    setSellerStatus() {
+      const options = {
+        id: this.$route.params.id,
+        data: {
+          status: this.selectedStatus.value,
+        },
+      };
+
+      Service.setSellerStatus(
+        options,
+        (response) => {
+          if (response) {
+            this.$emit("refresh-statuses-emitted");
+            this.Alert.success("Status changed successfully!", false);
+            this.closeNavigation();
+          }
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00002",
+          });
+        }
+      );
+    },
+    setBuyerStatus() {
+      const options = {
+        id: this.$route.params.id,
+        data: {
+          status: this.selectedStatus.value,
+        },
+      };
+
+      Service.setBuyerStatus(
+        options,
+        (response) => {
+          if (response) {
+            this.$emit("refresh-statuses-emitted");
+            this.Alert.success("Status changed successfully!", false);
+            this.closeNavigation();
+          }
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00002",
+          });
+        }
+      );
+    },
+    statusSelectedFunc(item) {
+      this.selectedStatus = item;
+    },
+    closeNavigation() {
+      this.drawer = false;
+      this.selectedStatus = {};
+      this.$emit("close-navigation-drawer-emitted", this.drawer);
+    },
+  },
+};
 </script>
