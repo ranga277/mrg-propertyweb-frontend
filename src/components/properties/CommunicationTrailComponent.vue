@@ -114,9 +114,7 @@
           <div>
             <v-row class="d-flex align-start pa-0">
               <v-col cols="auto" class="pr-0 ma-1">
-                <span>{{ CommonFunctions.getReadableDateTime(
-                selectedCommunicationTrailEntry.createdAt
-              )}}</span>
+                <span>{{ selectedCommunicationTrailEntry.createdAt }}</span>
               </v-col>
               <v-col md="4">
                 <v-row class="d-flex align-center pa-0 ma-1">
