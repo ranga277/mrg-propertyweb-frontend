@@ -1,5 +1,5 @@
 <template>
-  <div v-if="activeTab === tabType.COMMUNICATION_TRAIL" style="flex: 1 0 auto;overflow-y: auto; height: 100px">
+  <div v-if="activeTab === tabType.COMMUNICATION_TRAIL">
     <div style="display: grid; grid-template-columns: 0.5fr 1fr; gap: 2px">
       <!-- <v-card>
         <div class="pa-3" style="border: gainsboro solid 1px">
@@ -114,7 +114,9 @@
           <div>
             <v-row class="d-flex align-start pa-0">
               <v-col cols="auto" class="pr-0 ma-1">
-                <span>{{ selectedCommunicationTrailEntry.createdAt }}</span>
+                <span>{{ CommonFunctions.getReadableDateTime(
+                selectedCommunicationTrailEntry.createdAt
+              )}}</span>
               </v-col>
               <v-col md="4">
                 <v-row class="d-flex align-center pa-0 ma-1">
@@ -169,10 +171,11 @@
           </div>
           <div class="pa-2 rounded-lg mt-2 ml-5" style="
               border: gainsboro solid 1px;
-              height: 100px;
+              min-height: 100px;
               width: 600px;
               font-size: 12px;
             ">
+            
             <div v-if="attachment == 'audio'">
               <div v-for="audio in audios" :key="audio">
                 {{ audio }}
@@ -272,8 +275,9 @@
                       {{ buyerItem.type }}
                     </v-chip>
                   </v-col>
-                  <v-col>
-                    <input type="date" id="start" name="start" v-model="currentDate" />
+                  <v-col cols="4" class="d-flex align-center">
+                    <input type="date" id="date" name="date" v-model="currentDate" class="mr-3" style="width:120px" />
+                    <v-text-field label="comment" variant="underlined" class="ma-1" ></v-text-field>
                     <v-icon class="ml-2" @click="removeBuyerItem(index)" > mdi-close</v-icon>
                   </v-col>
 
@@ -311,14 +315,14 @@
                   @click=" addSellerItem('Called', 'pink')">Called</v-chip>
 
 
-                <v-chip color="pink lighten-3 ma-1" prepend-icon="mdi-plus"  @click="addSellerItem('Link Shared', 'pink')">Link Shared </v-chip>
+                
                 <v-chip color="orange lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSellerItem('Offer decline', 'orange')">Offer decline</v-chip>
                 <v-chip color="orange lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSellerItem('Close', 'orange')">Close</v-chip>
                 <v-chip color="blue lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSellerItem('Visit', 'blue')">Visit</v-chip>
-                <v-chip color="orange lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSellerItem('Non Exculusive Agreed', 'orange')">Non Exculusive Agreed</v-chip>
-                <v-chip color="orange lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSellerItem('Exculusive Agreed', 'orange')">Exculusive Agreed</v-chip>
+                <v-chip color="orange lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSellerItem('Non Exclusive Agreed', 'orange')">Non Exculusive Agreed</v-chip>
+                <v-chip color="orange lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSellerItem('Exclusive Agreed', 'orange')">Exculusive Agreed</v-chip>
                 <v-chip color="orange lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSellerItem('Terms shared', 'orange')">Terms shared</v-chip>
-                <v-chip color="yellow lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSellerItem('Document shared', 'yellow')">Document shared</v-chip>
+                <v-chip color="yellow lighten-83ma-1" prepend-icon="mdi-plus" @click="addSellerItem('Document shared', 'yellow')">Document shared</v-chip>
 
                 
                 
@@ -335,8 +339,9 @@
                       {{ sellerItem.type }}
                     </v-chip>
                   </v-col>
-                  <v-col>
-                    <input type="date" id="start" name="start" v-model="currentDate" />
+                  <v-col cols="4" class="d-flex align-center ">
+                    <input type="date" id="date" name="date" v-model="currentDate" class="mr-3" style="width:120px"/>
+                    <v-text-field label="comment" variant="underlined" class="ma-1" ></v-text-field>
                     <v-icon class="ml-2" @click="removeSellerItem(index)" > mdi-close</v-icon>
                   </v-col>
 
@@ -370,13 +375,14 @@
               <!-- Tags -->
               <div class="d-flex flex-wrap mt-4">
 
-                <v-chip color="pink lighten-3 ma-1" prepend-icon="mdi-plus"
-                  @click="addSelfItem('Called', 'pink')">Called</v-chip>
+           
 
                   <v-chip color="blue lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSelfItem('Inspection', 'blue')">Inspection</v-chip>
                   <v-chip color="blue lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSelfItem('Call Seller', 'blue')">Call Seller</v-chip>
                   <v-chip color="orange lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSelfItem('Document Collected', 'orange')">Document Collected</v-chip>
                   <v-chip color="green lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSelfItem('Promo', 'green')">Promo</v-chip>
+                  <v-chip color="blue lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSelfItem('Call Buyer', 'blue')">Call Buyer</v-chip>
+                  <v-chip color="orange lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSelfItem('Document Requested', 'orange')">Document Requested</v-chip>
                   <v-chip color="orange lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSelfItem('Inspection Requested', 'orange')">Inspection Requested</v-chip>
                   <v-chip color="orange lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSelfItem('Terms shared', 'orange')">Terms shared</v-chip>
     
@@ -392,8 +398,9 @@
                       {{ selfItem.type }}
                     </v-chip>
                   </v-col>
-                  <v-col>
-                    <input type="date" id="start" name="start" v-model="currentDate" />
+                  <v-col cols="4" class="d-flex align-center ">
+                    <input type="date" id="date" name="date" v-model="currentDate" class="mr-3" style="width:120px"/>
+                    <v-text-field label="comment" variant="underlined" class="ma-1" ></v-text-field>
                     <v-icon class="ml-2" @click="removeSelfItem(index)" > mdi-close</v-icon>
                   </v-col>
 
@@ -774,6 +781,12 @@ export default {
         },
       ],
       images: [
+        "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
+        "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
+        "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
+        "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
+        "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
+        "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
         "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
         "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
         "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
