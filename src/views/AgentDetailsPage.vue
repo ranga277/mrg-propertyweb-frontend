@@ -24,7 +24,7 @@
               style="font-size: 23px; font-weight: bold"
               class="main-txt-color-class"
             >
-            Franchisee Details
+              Franchisee Details
             </div>
           </div>
           <div>
@@ -59,7 +59,7 @@
                   class="px-3 pt-3"
                   :class="!showDetails ? 'pb-3' : ''"
                 >
-                Franchisee Information
+                  Franchisee Information
                 </div>
                 <v-icon
                   v-if="showDetails"
@@ -230,26 +230,11 @@
                 </v-row>
               </div>
             </div>
-            <v-row
-              class="rowContainerWrapper pb-2 px-3 my-2 main-v-card-border-color-class align-center"
-              style="
-                padding-top: 5px;
-                font-weight: bold;
-                flex: 0;
-                border-radius: 10px;
-                background-color: white;
-              "
-            >
-              State
-              <div
-                style="font-size: 15px; border-radius: 20px; width: 140px"
-                class="pa-2 ma-4 ready-to-sell-status-preview align-center justify-center"
-              >
-                <v-icon>mdi-circle-small</v-icon>
-                Ready to Sell
-              </div>
-              <v-btn color="white" class="pl-8 pr-8 ma-4" @click.stop="showStateChangeDrawer = !showStateChangeDrawer">Change </v-btn>
-            </v-row>
+            <StateChangeComponent
+              stateChangeType="AGENTS"
+              :item="agentObj"
+              @refresh-status-changes-emitted="refreshStatusChanges"
+            />
             <v-row
               class="rowContainerWrapper pb-2 px-3 my-2 main-v-card-border-color-class"
               style="
@@ -535,7 +520,6 @@
       </v-col>
     </v-row>
   </div>
-  <StateChangeDrawer :showStateChangeDrawer="showStateChangeDrawer"/>
 </template>
 
 <script>
@@ -543,7 +527,7 @@ import EventBus from "../commons/EventBus";
 import { mapActions } from "vuex";
 import Service from "@/services/api.service";
 import CommonFunctions from "@/commons/CommonFunctions";
-import StateChangeDrawer from "@/components/StateChangeDrawer.vue"
+import StateChangeComponent from "@/components/StateChangeComponent.vue";
 
 export default {
   data() {
@@ -582,12 +566,12 @@ export default {
         },
         {
           title: "Area / City",
-          key: "city",
+          key: "locationCity",
           minWidth: "150px",
         },
         {
           title: "State",
-          key: "state",
+          key: "status",
           minWidth: "150px",
         },
         // {
@@ -605,12 +589,11 @@ export default {
       showDetails: true,
       searchStr: "",
       totalCount: 0,
-      showStateChangeDrawer: false,
     };
   },
 
   components: {
-    StateChangeDrawer
+    StateChangeComponent,
   },
   computed: {
     totalPages() {
@@ -619,22 +602,28 @@ export default {
   },
 
   created() {
-    let agentId = this.$route.params.id;
-
-    if (agentId && agentId !== "x") {
-      this.agentId = agentId;
-      this.getAgent();
-    } else {
-      EventBus.emit("showToast", {
-        type: "error",
-        message: "Agent ID not found",
-        toastId: "00001",
-      });
-    }
+    this.setData();
   },
 
   methods: {
     ...mapActions(["setProcessing"]),
+    setData() {
+      let agentId = this.$route.params.id;
+
+      if (agentId && agentId !== "x") {
+        this.agentId = agentId;
+        this.getAgent();
+      } else {
+        EventBus.emit("showToast", {
+          type: "error",
+          message: "Agent ID not found",
+          toastId: "00001",
+        });
+      }
+    },
+    refreshStatusChanges() {
+      this.setData();
+    },
     searchEnterClicked() {
       this.getPropertiesCount();
       this.getPropertiesList(this.currentPage, this.itemsPerPage);

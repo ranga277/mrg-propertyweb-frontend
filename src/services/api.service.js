@@ -8,7 +8,7 @@ const Methods = Object.freeze({
     PUT: "PUT",
 });
 
-class APIService {
+class Service {
     login(options, callback, errorCallback) {
         options.url = `/accounts/login`;
         options.method = Methods.POST;
@@ -46,6 +46,18 @@ class APIService {
         CALLERS.caller(options, callback, errorCallback);
     }
 
+    getSellerPermissionStatuses(options, callback, errorCallback) {
+        options.url = `/sellers/${options.id}/get_status`;
+        options.method = Methods.GET;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    setSellerStatus(options, callback, errorCallback) {
+        options.url = `/sellers/${options.id}/set_status`;
+        options.method = Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    } 
+
 
     // Buyers
 
@@ -78,6 +90,18 @@ class APIService {
         options.method = Methods.PUT;
         CALLERS.caller(options, callback, errorCallback);
     }
+
+    getBuyerPermissionStatuses(options, callback, errorCallback) {
+        options.url = `/buyers/${options.id}/get_status`;
+        options.method = Methods.GET;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    setBuyerStatus(options, callback, errorCallback) {
+        options.url = `/buyers/${options.id}/set_status`;
+        options.method = Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    } 
 
     // Agents
 
@@ -307,13 +331,13 @@ class APIService {
         options.method = Methods.POST;
         CALLERS.caller(options, callback, errorCallback);
     }
-    
+
     getCommunicationTrailsCount(options, callback, errorCallback) {
         options.url = '/communication_trails/count';
         options.method = Methods.POST;
         CALLERS.caller(options, callback, errorCallback);
     }
-    
+
 }
 
-export default new APIService();
+export default new Service();
