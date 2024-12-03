@@ -1,0 +1,161 @@
+<template>
+  <v-row
+    class="mx-0 mb-0 px-3 mt-2 py-2 main-v-card-border-color-class align-center"
+    style="
+      padding-top: 5px;
+      font-weight: bold;
+      flex: 0;
+      border-radius: 10px;
+      background-color: white;
+    "
+  >
+    <div
+      style="
+        display: grid;
+        grid-template-columns: 25% 10%;
+        gap: 3%;
+        width: 100%;
+      "
+    >
+      <div style="display: flex; gap: 3%; align-items: center">
+        <div>State</div>
+        <div>:</div>
+        <div
+          style="
+            font-size: 15px;
+            border-radius: 10px;
+            min-width: 40%;
+            text-align: center;
+          "
+          class="py-1 px-3 ready-to-sell-status-preview"
+        >
+          <v-icon>mdi-circle-small</v-icon>
+          {{
+            Object.keys(statusObj).length > 0
+              ? statusObj.currentStatus.label
+              : "---"
+          }}
+        </div>
+      </div>
+      <v-btn
+        variant="outlined"
+        style="
+          font-weight: 600;
+          display: flex;
+          background-color: #556b78;
+          color: white;
+          border-radius: 10px;
+        "
+        @click.stop="showStateChangeDrawer = !showStateChangeDrawer"
+        >Change
+      </v-btn>
+    </div>
+  </v-row>
+  <StateChangeDrawer
+    :showStateChangeDrawer="showStateChangeDrawer"
+    :statusObj="statusObj"
+    :stateChangeType="stateChangeType"
+    @close-navigation-drawer-emitted="closeNavigation"
+    @refresh-statuses-emitted="refreshStatuses"
+  />
+</template>
+
+<script>
+import StateChangeDrawer from "@/components/StateChangeDrawer.vue";
+import EventBus from "@/commons/EventBus";
+import Service from "@/services/api.service";
+
+export default {
+  data() {
+    return {
+      showStateChangeDrawer: false,
+      statusObj: {},
+    };
+  },
+  components: {
+    StateChangeDrawer,
+  },
+  emits: ["refresh-status-changes-emitted"],
+  props: {
+    stateChangeType: String,
+    item: Object,
+  },
+  //   watch: {
+  //     item: function (val) {
+  //       if (Object.keys(val).length > 0) {
+  //         console.log(val);
+  //       }
+  //     },
+  //   },
+  methods: {
+    closeNavigation() {
+      this.showStateChangeDrawer = false;
+    //   this.statusObj = {};
+    },
+    refreshStatuses() {
+      this.getData();
+      this.$emit("refresh-status-changes-emitted");
+    },
+    getSellerPermissionStatuses() {
+      const options = {
+        id: this.$route.params.id,
+        data: {},
+      };
+
+      Service.getSellerPermissionStatuses(
+        options,
+        (response) => {
+          this.statusObj = response.data;
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00002",
+          });
+        }
+      );
+    },
+    getBuyerPermissionStatuses() {
+      const options = {
+        id: this.$route.params.id,
+        data: {},
+      };
+
+      Service.getBuyerPermissionStatuses(
+        options,
+        (response) => {
+          this.statusObj = response.data;
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00002",
+          });
+        }
+      );
+    },
+    getData() {
+      switch (this.stateChangeType) {
+        case "SELLERS":
+          this.getSellerPermissionStatuses();
+          break;
+
+        case "BUYERS":
+          this.getBuyerPermissionStatuses();
+          break;
+
+        default:
+          break;
+      }
+    },
+  },
+  created() {
+    this.getData();
+  },
+};
+</script>
+
+<style>
+</style>

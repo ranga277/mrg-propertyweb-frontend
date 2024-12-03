@@ -165,7 +165,18 @@ canvas.custom-canvas {
   width: 100% !important;
 }
 
-.v-list-item--active {
+.disabled-class {
+  cursor: not-allowed !important;
+  background-color: rgba(0, 0, 0, 0.096) !important;
+  opacity: 0.7;
+  color: rgba(0, 0, 0, 0.459) !important;
+}
+
+.selected-status-class {
+  border: 3px solid rgb(97, 97, 97) !important;
+}
+
+.v-list-item--active.main-item-active-class {
   background-color: $side-bar-active-list-item-color !important;
 }
 
@@ -173,6 +184,10 @@ canvas.custom-canvas {
 .v-list-item--active .v-list-item__prepend,
 .v-list-item--active .v-list-item__append {
   color: $sidebar-txt-color !important;
+}
+
+.v-list-item--active.sub-item-active-class {
+  background-color: $side-bar-active-list-sub-item-color !important;
 }
 
 .main-bg-color-class {

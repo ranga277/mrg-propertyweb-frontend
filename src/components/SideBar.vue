@@ -1,10 +1,5 @@
 <template>
-  <v-navigation-drawer
-    v-model="drawer"
-    app
-    width="306"
-    v-if="getUser != null"
-  >
+  <v-navigation-drawer v-model="drawer" app  width="306" v-if="getUser != null">
     <div
       style="display: flex; justify-content: center; padding: 20px 50px"
       class="flash-container"
@@ -20,13 +15,12 @@
           class="mb-3 sidebar-item-border-class"
           v-if="checkUserPermissions(item.permission) && !item.subLinks"
           @click="navigationItemSelected(item)"
-          :active="item.value == selectedNav ? true : false"
+          :active="item.value == selectedNav.name ? true : false"
           :prepend-icon="item.prependIcon"
+          active-class="main-item-active-class"
           :title="item.title"
           :value="item.value"
           :append-icon="item.appendIcon"
-          :color="item.activeColor"
-          :base-color="item.baseColor"
         >
           <template v-slot:title="props">
             <span style="font-size: 17px; font-weight: bold">{{
@@ -38,18 +32,19 @@
           v-else-if="checkUserPermissions(item.permission) && item.subLinks"
           class="mb-3 sidebar-item-border-class"
           :value="item.value"
+          active-class="main-item-active-class"
         >
           <template v-slot:activator="{ props }">
-            <v-list-item
+            <v-list-item class="ma-0"
               v-bind="props"
-              :active="item.value == selectedNav ? true : false"
+              :active="item.value == selectedNav.sublink ? true : false"
+              active-class="main-item-active-class"
               :prepend-icon="item.prependIcon"
               :title="item.title"
               :value="item.value"
-              :color="item.activeColor"
-              :base-color="item.baseColor"
               :collapse-icon="item.collapseIcon"
               :expand-icon="item.expandIcon"
+              variant="tonal"
             >
               <template v-slot:title="props">
                 <span style="font-size: 17px; font-weight: bold">{{
@@ -65,14 +60,13 @@
             <template v-if="itemdetail">
               <v-list-item
                 class="mt-1 sidebar-subitem-border-class"
-                :active="itemdetail.value == selectedNav ? true : false"
-                @click="navigationItemSelected(itemdetail)"
+                :active="itemdetail.value == selectedNav.name ? true : false"
+                @click="navigationItemSelected(itemdetail, item.value)"
                 :prepend-icon="itemdetail.prependIcon"
+                active-class="sub-item-active-class"
                 :title="itemdetail.title"
                 :value="itemdetail.value"
                 :append-icon="itemdetail.appendIcon"
-                :color="itemdetail.activeColor"
-                :base-color="itemdetail.baseColor"
               >
                 <template v-slot:title="props">
                   <span style="font-size: 17px; font-weight: bold">{{
@@ -238,7 +232,10 @@ export default {
           permission: [UserRoleEnums.SUPER_ADMIN],
         },
       ],
-      selectedNav: "Dashboard",
+      selectedNav: {
+        name: "Dashboard",
+        sublink: "",
+      },
       openedGroups: [],
     };
   },
@@ -261,15 +258,22 @@ export default {
       this.setUser(null);
       this.setAccessToken("");
       this.setRefreshToken("");
-      this.selectedNav = "Dashboard";
+      this.openedGroups = [];
+      this.selectedNav = {
+        name: "Dashboard",
+        sublink: "",
+      };
       window.sessionStorage.setItem(
         "selectedTab",
         JSON.stringify(this.selectedNav)
       );
       this.$router.push("/login");
     },
-    navigationItemSelected(item) {
-      this.selectedNav = item.value;
+    navigationItemSelected(item, sublink = "") {
+      this.selectedNav = {
+        name: item.value,
+        sublink: sublink,
+      };
       window.sessionStorage.setItem(
         "selectedTab",
         JSON.stringify(this.selectedNav)
@@ -277,8 +281,15 @@ export default {
       this.$router.push(item.redirect);
     },
     goToDefaultRoute() {
-      this.selectedNav = "Dashboard";
-      window.sessionStorage.setItem("selectedTab", JSON.stringify("Dashboard"));
+      this.openedGroups = [];
+      this.selectedNav = {
+        name: "Dashboard",
+        sublink: "",
+      };
+      window.sessionStorage.setItem(
+        "selectedTab",
+        JSON.stringify(this.selectedNav)
+      );
       this.$router.push("/");
     },
     isActiveGroup(item) {
@@ -319,8 +330,15 @@ export default {
         this.selectedNav = JSON.parse(
           window.sessionStorage.getItem("selectedTab")
         );
+        if(this.selectedNav.sublink) {
+          this.openedGroups.push(this.selectedNav.sublink);
+        }else this.openedGroups = [];
       } else {
-        this.selectedNav = "Dashboard";
+        this.openedGroups = [];
+        this.selectedNav = {
+          name: "Dashboard",
+          sublink: "",
+        };
         window.sessionStorage.setItem(
           "selectedTab",
           JSON.stringify(this.selectedNav)

@@ -1,8 +1,11 @@
 <template>
-  <v-dialog v-model="dialog" max-width="1870" height="80%" persistent>
-    <v-card class="pa-2" style="flex: 1">
+  <v-dialog v-model="dialog" max-width="1870" height="100vh" persistent>
+    <v-card
+      class="pa-2"
+      style="display: flex; flex-direction: column; flex: 1 0 auto"
+    >
       <v-row
-        class="rowContainerWrapper"
+        class="rowContainerWrapper px-3"
         style="
           display: flex;
           justify-content: space-between;
@@ -11,17 +14,37 @@
           font-weight: bold;
         "
       >
-        <div>PropertyList</div>
+        <div style="font-size: 18px" class="main-txt-color-class">Property List</div>
         <v-icon @click="closePopup"> mdi-close </v-icon>
       </v-row>
-      <v-row class="rowContainerWrapper pt-2">
-        <v-col cols="4" class="rowContainerWrapper">
-          <v-row class="rowContainerWrapper" align="center">
-            <v-col cols="5" class="pb-0 pt-0">
-              <div style="font-size: 16px; display: flex">Name</div>
-            </v-col>
-            <v-col cols="7" class="pb-0 pt-0">
-              <div style="font-size: 16px; display: flex">Name</div>
+      <v-row class="rowContainerWrapper pt-2" style="flex: 1 0 auto">
+        <v-col
+          cols="4"
+          class="rowContainerWrapper py-0"
+          style="display: flex; flex-direction: column; flex: 1 0 auto"
+        >
+          <v-row
+            class="rowContainerWrapper py-3 main-v-card-border-color-class"
+            align="center"
+            style="
+              flex: 1 0 auto;
+              overflow-y: auto;
+              height: 100px;
+              border-radius: 10px;
+            "
+          >
+            <v-col cols="12" class="pb-0 pt-0">
+              <div
+                style="
+                  font-size: 16px;
+                  display: flex;
+                  align-items: center;
+                  gap: 5px;
+                "
+              >
+                <div style="font-weight: bold">Name:</div>
+                <div>Ravishan</div>
+              </div>
             </v-col>
             <v-col cols="12" class="pb-0">
               <div
@@ -35,8 +58,6 @@
                 Property Class
                 <div style="color: red">*</div>
               </div>
-            </v-col>
-            <v-col cols="12" class="pb-0">
               <v-radio-group inline hide-details>
                 <div
                   style="
@@ -70,8 +91,6 @@
                 Transaction Type
                 <div style="color: red">*</div>
               </div>
-            </v-col>
-            <v-col cols="12" class="pb-1">
               <v-radio-group inline hide-details>
                 <div
                   style="
@@ -216,7 +235,7 @@
                 </v-btn>
               </div>
             </v-col>
-            <v-col cols="6" class="pb-0 pt-4">
+            <v-col cols="6" class="pb-0 pt-2">
               <!-- <div style="display: flex; gap: 3%; align-items: center"> -->
               <div
                 style="
@@ -244,7 +263,7 @@
               </div>
               <!-- </div> -->
             </v-col>
-            <v-col cols="6" class="pb-0 pt-4">
+            <v-col cols="6" class="pb-0 pt-2">
               <!-- <div style="display: flex; gap: 3%; align-items: center"> -->
               <div
                 style="
@@ -272,7 +291,7 @@
               </div>
               <!-- </div> -->
             </v-col>
-            <v-col cols="12" class="pb-2 pt-6">
+            <v-col cols="12" class="pb-0 pt-4">
               <div
                 style="
                   font-size: 16px;
@@ -285,7 +304,7 @@
                 <div style="color: red">*</div>
               </div>
             </v-col>
-            <v-col cols="4" class="pb-2 pt-6">
+            <v-col cols="4" class="pb-0 pt-4">
               <v-range-slider
                 v-model="sqftArea"
                 step="10"
@@ -397,7 +416,7 @@
               </div>
             </v-col>
 
-            <v-col cols="12" class="pb-2 pt-6">
+            <v-col cols="12" class="pb-0 pt-4">
               <div
                 style="
                   font-size: 16px;
@@ -482,8 +501,26 @@
               </div>
             </v-col>
           </v-row>
+          <v-row
+            class="mx-0 mt-2 mb-0 py-2 main-v-card-border-color-class list-wrapper-background-color"
+            style="flex: 0; border-radius: 10px"
+            justify="center"
+            align="center"
+          >
+            <v-btn
+              class="main-btn-theme-class"
+              variant="outlined"
+              style="font-weight: 600; display: flex; background-color: white"
+              @click="openBuyerRequirmentsDialog"
+              >Search</v-btn
+            >
+          </v-row>
         </v-col>
-        <v-col cols="8" class="rowContainerWrapper">
+        <v-col
+          cols="8"
+          class="rowContainerWrapper py-0"
+          style="display: flex; flex-direction: column; flex: 1 0 auto"
+        >
           <div
             style="
               display: flex;
@@ -512,6 +549,7 @@
                 "
               >
                 <v-data-table
+                  style="flex: 1 0 auto; height: 100px; overflow-y: auto"
                   v-model="selected"
                   v-model:expanded="expanded"
                   :headers="headers"
@@ -616,379 +654,12 @@
                         style="padding-left: 3%; padding-right: 3%"
                       >
                         <propertyListComponent :item="item" />
-                        <!-- <v-row
-                        class="rowContainerWrapper py-2"                       
-                      >
-                        <v-col>
-                          <v-carousel
-                            v-model="selectedImage"
-                            show-arrows="hover"
-                            hide-delimiters
-                          >
-                            <v-carousel-item
-                              v-for="(image, img) in item.images"
-                              :key="img"
-                              :src="image.src"
-                              cover
-                              ></v-carousel-item
-                            >
-                          </v-carousel>
-                          <div style="display: flex; flex: 0; max-width: 600px">
-                            <v-slide-group
-                              v-model="selectedImage"
-                              selected-class="selectedSlideClass"
-                              mandatory
-                              show-arrows
-                            >
-                              <v-slide-group-item
-                                v-for="(image, img) in item.images"
-                                :key="img"
-                                v-slot="{ selectedClass }"
-                              >
-                                <v-img
-                                  :class="['ma-4', selectedClass]"
-                                  :src="image.src"
-                                  max-height="200"
-                                  width="100"
-                                  @click="selectImage(img)"
-                                >
-                                </v-img>
-                              </v-slide-group-item>
-                            </v-slide-group>
-                          </div>
-                        </v-col>
-                        <v-col
-                          style="
-                            border-right: 1px solid black;
-                            display: flex;
-                            flex-direction: column;
-                            gap: 8px;
-                          "
-                        >
-                          <div>
-                            <div class="pb-2">Unit number</div>
-                            <v-text-field
-                              placeholder="Unit number"
-                              density="compact"
-                              variant="outlined"
-                              bg-color="white"
-                              hide-details
-                            ></v-text-field>
-                          </div>
-                          <div>
-                            <div class="pb-2">Tower number</div>
-                            <v-text-field
-                              placeholder="Tower number"
-                              density="compact"
-                              variant="outlined"
-                              bg-color="white"
-                              hide-details
-                            ></v-text-field>
-                          </div>
-                          <div>
-                            <div class="pb-2">Floor number</div>
-                            <v-text-field
-                              placeholder="Floor number"
-                              density="compact"
-                              variant="outlined"
-                              bg-color="white"
-                              hide-details
-                            ></v-text-field>
-                          </div>
-                          <div>
-                            <div class="pb-2">Inspection person name</div>
-                            <v-text-field
-                              placeholder="Inspection person name"
-                              density="compact"
-                              variant="outlined"
-                              bg-color="white"
-                              hide-details
-                            ></v-text-field>
-                          </div>
-                          <div>
-                            <div class="pb-2">Inspection person contact</div>
-                            <v-text-field
-                              placeholder="Inspection person contact"
-                              density="compact"
-                              variant="outlined"
-                              bg-color="white"
-                              hide-details
-                            ></v-text-field>
-                          </div>
-                          <div>
-                            <div class="pb-2">No.of units on the floor</div>
-                            <v-text-field
-                              placeholder="No.of units on the floor"
-                              density="compact"
-                              variant="outlined"
-                              bg-color="white"
-                              hide-details
-                            ></v-text-field>
-                          </div>
-                          <div>
-                            <div>Furnished</div>
-                            <v-row class="rowContainerWrapper">
-                              <v-col cols="6" class="pa-0">
-                                <v-checkbox
-                                  density="compact"
-                                  hide-details
-                                  label="Furnished"
-                                ></v-checkbox>
-                              </v-col>
-                              <v-col cols="6" class="pa-0">
-                                <v-checkbox
-                                  density="compact"
-                                  hide-details
-                                  label="Semi furnished"
-                                ></v-checkbox>
-                              </v-col>
-                            </v-row>
-                          </div>
-                          <div>
-                            <div class="pb-2">No.of units</div>
-                            <v-text-field
-                              placeholder="No.of units"
-                              density="compact"
-                              variant="outlined"
-                              bg-color="white"
-                              hide-details
-                            ></v-text-field>
-                          </div>
-                        </v-col>
-                        <v-col
-                          style="
-                            display: flex;
-                            flex-direction: column;
-                            gap: 8px;
-                          "
-                        >
-                          <v-row class="rowContainerWrapper">
-                            <v-col class="py-0 pl-0">
-                              <div class="pb-2">Attached bathrooms</div>
-                              <v-text-field
-                                placeholder="Unit number"
-                                density="compact"
-                                variant="outlined"
-                                bg-color="white"
-                                hide-details
-                              ></v-text-field>
-                            </v-col>
-                            <v-col class="py-0 pr-0">
-                              <div class="pb-2">Common bathrooms</div>
-                              <v-text-field
-                                placeholder="Unit number"
-                                density="compact"
-                                variant="outlined"
-                                bg-color="white"
-                                hide-details
-                              ></v-text-field>
-                            </v-col>
-                          </v-row>
-                          <v-row class="rowContainerWrapper">
-                            <v-col class="py-0 pl-0">
-                              <div class="pb-2">Square feet area</div>
-                              <v-text-field
-                                placeholder="Square feet area"
-                                density="compact"
-                                variant="outlined"
-                                bg-color="white"
-                                hide-details
-                              ></v-text-field>
-                            </v-col>
-                            <v-col class="py-0 pr-0">
-                              <div class="pb-2">Balconies</div>
-                              <v-text-field
-                                placeholder="Balconies"
-                                density="compact"
-                                variant="outlined"
-                                bg-color="white"
-                                hide-details
-                              ></v-text-field>
-                            </v-col>
-                          </v-row>
-                          <div>
-                            <div
-                              style="
-                                display: flex;
-                                justify-content: space-between;
-                                align-items: center;
-                              "
-                            >
-                              Parking
-                              <div>
-                                <v-checkbox
-                                  density="compact"
-                                  hide-details
-                                  label="Uncovered"
-                                ></v-checkbox>
-                              </div>
-                            </div>
-                            <div
-                              style="
-                                display: flex;
-                                justify-content: space-between;
-                                align-items: center;
-                              "
-                            >
-                              <v-text-field
-                                placeholder="Parking"
-                                density="compact"
-                                variant="outlined"
-                                bg-color="white"
-                                hide-details
-                              ></v-text-field>
-                              <v-icon color="primary" style="cursor: pointer"
-                                >mdi-plus</v-icon
-                              >
-                            </div>
-                          </div>
-
-                          <div
-                            style="
-                              display: flex;
-                              justify-content: space-between;
-                              align-items: center;
-                            "
-                          >
-                            Layout of unit
-                            <v-icon color="primary" style="cursor: pointer"
-                              >mdi-upload</v-icon
-                            >
-                          </div>
-                          <div>
-                            <div class="pb-2">No.of A/C</div>
-                            <v-text-field
-                              placeholder="No.of A/C"
-                              density="compact"
-                              variant="outlined"
-                              bg-color="white"
-                              hide-details
-                            ></v-text-field>
-                          </div>
-
-                          <div
-                            style="
-                              display: flex;
-                              justify-content: space-between;
-                              align-items: center;
-                            "
-                          >
-                            Foreigners only
-                            <v-checkbox
-                              density="compact"
-                              hide-details
-                            ></v-checkbox>
-                          </div>
-                          <v-row
-                            class="rowContainerWrapper"
-                            style="
-                              display: flex;
-                              justify-content: space-between;
-                              align-items: center;
-                            "
-                          >
-                            <v-col class="py-0 pl-0">Minimum term</v-col>
-                            <v-col class="py-0 pr-0">
-                              <v-text-field
-                                placeholder="Minimum term"
-                                density="compact"
-                                variant="outlined"
-                                bg-color="white"
-                                hide-details
-                              ></v-text-field
-                            ></v-col>
-                          </v-row>
-                          <v-row
-                            class="rowContainerWrapper"
-                            style="
-                              display: flex;
-                              justify-content: space-between;
-                              align-items: center;
-                            "
-                          >
-                            <v-col class="py-0 pl-0">Rent in advance</v-col>
-                            <v-col class="py-0 pr-0"
-                              ><div style="display: flex; align-items: center">
-                                <v-text-field
-                                  class="pr-2"
-                                  placeholder="Rent in advance"
-                                  density="compact"
-                                  variant="outlined"
-                                  bg-color="white"
-                                  hide-details
-                                ></v-text-field>
-                                Months
-                              </div></v-col
-                            >
-                          </v-row>
-                          <v-row
-                            class="rowContainerWrapper"
-                            style="
-                              display: flex;
-                              justify-content: space-between;
-                              align-items: center;
-                            "
-                          >
-                            <v-col class="py-0 pl-0">Security Deposit</v-col>
-                            <v-col class="py-0 pr-0"
-                              ><v-text-field
-                                placeholder="Security Deposit"
-                                density="compact"
-                                variant="outlined"
-                                bg-color="white"
-                                hide-details
-                              ></v-text-field>
-                            </v-col>
-                          </v-row>
-                          <v-row
-                            class="rowContainerWrapper"
-                            style="
-                              display: flex;
-                              justify-content: space-between;
-                              align-items: center;
-                            "
-                          >
-                            <v-col class="py-0 pl-0">Rent</v-col>
-                            <v-col class="py-0 pr-0"
-                              ><v-text-field
-                                placeholder="Rent"
-                                density="compact"
-                                variant="outlined"
-                                bg-color="white"
-                                hide-details
-                              ></v-text-field>
-                            </v-col>
-                          </v-row>
-                          <div
-                            style="
-                              display: flex;
-                              justify-content: space-between;
-                              align-items: center;
-                            "
-                          >
-                            Attach photos
-                            <v-icon color="primary" style="cursor: pointer"
-                              >mdi-upload</v-icon
-                            >
-                          </div>
-                        </v-col>
-                      </v-row> -->
                       </td>
                     </tr>
                   </template>
-                  <!-- <template v-slot:[`item.check`]="{ item }"
-                  ><v-checkbox-btn
-                    v-if="item"
-                    v-model="selectedItems"
-                    :value="item"
-                    density="compact"
-                    hide-details
-                  >
-                  </v-checkbox-btn>
-                </template> -->
                 </v-data-table>
                 <!-- Advanced Features Section -->
-                <div
+                <!-- <div
                   style="
                     display: flex;
                     justify-content: space-between;
@@ -1047,7 +718,7 @@
                       </v-btn>
                     </div>
                   </div>
-                </div>
+                </div> -->
               </div>
             </v-card>
             <v-row
@@ -1099,11 +770,24 @@
                 <v-btn hide-details>Share</v-btn>
               </div>
             </v-row>
-            
+            <v-row
+              class="rowContainerWrapper py-2 main-v-card-border-color-class list-wrapper-background-color"
+              style="flex: 0; border-radius: 10px"
+              justify="center"
+              align="center"
+            >
+              <v-btn
+                class="main-btn-theme-class"
+                variant="outlined"
+                style="font-weight: 600; display: flex; background-color: white"
+                @click="openBuyerRequirmentsDialog"
+                >Save {{ selectedProperty }}</v-btn
+              >
+            </v-row>
           </div>
         </v-col>
       </v-row>
-      <v-row
+      <!-- <v-row
         class="rowContainerWrapper py-2"
         style="flex: 0;"
         justify="center"
@@ -1115,7 +799,7 @@
         <v-col cols="8" justify="center" align="center">
           <v-btn> Save Req 1 </v-btn>
         </v-col>
-      </v-row>
+      </v-row> -->
     </v-card>
   </v-dialog>
   <SetAcceptableLocation

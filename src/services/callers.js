@@ -38,7 +38,7 @@ async function refreshToken(callback, errorCallback) {
     authOptions.data = {
         refreshToken: store.getters.getRefreshToken
     }
-    authOptions.url = "/acounts/refresh";
+    authOptions.url = "/acounts/refresh_token";
     authOptions.method = "POST";
     const url = globals.API_URL + authOptions.url;
     axios(url, authOptions)
@@ -62,46 +62,55 @@ class CALLERS {
                 callback(response);
             })
             .catch(async function (error) {
-                if (error.response && error.response.data && error.response.data.fault && (error.response.data.fault.code == 511 || error.response.data.fault.code == 513)) {
-                    // Alert.error("Something went wrong !", true);
-                    EventBus.emit("showToast", {
-                        type: 'error',
-                        message: "Something went wrong !",
-                        toastId: '00001',
-                      })
-                } else {
-                    const originalRequest = error.config;
-                    if (error.response.status == 401 && !originalRequest._retry) {
-                        originalRequest._retry = true;
-                        await refreshToken((response) => {
-                            store.dispatch('setAccessToken', response.data.accessToken);
-                            axios.defaults.headers.common['Authorization'] = "Bearer " + response.data.accessToken;
-                            originalRequest.headers['Authorization'] = "Bearer " + response.data.accessToken;
-
-                            axios(originalRequest).then(function (response) {
-                                callback(response);
-                            })
-                                .catch(function (error) {
-                                    errorCallback(error);
-                                });
-                        }, (error) => {
-                            if (error.response.status == 400) {
-                                Alert.warning("Session expired!", false);
-                                store.dispatch('setUser', null);
-                                store.dispatch('setAccessToken', "");
-                                store.dispatch('setRefreshToken', "");
-                                router.push("/login");
-                                window.sessionStorage.setItem(
-                                    "selectedTab",
-                                    JSON.stringify("Dashboard")
-                                );
-                            }
-                        });
+                try {
+                    if (error.response && error.response.data && error.response.data.fault && (error.response.data.fault.code == 511 || error.response.data.fault.code == 513)) {
+                        // Alert.error("Something went wrong !", true);
+                        EventBus.emit("showToast", {
+                            type: 'error',
+                            message: "Something went wrong !",
+                            toastId: '00001',
+                        })
                     } else {
-                        errorCallback(error);
+                        const originalRequest = error.config;
+                        if (error.response.status == 401 && !originalRequest._retry) {
+                            originalRequest._retry = true;
+                            await refreshToken((response) => {
+                                store.dispatch('setAccessToken', response.data.accessToken);
+                                axios.defaults.headers.common['Authorization'] = "Bearer " + response.data.accessToken;
+                                originalRequest.headers['Authorization'] = "Bearer " + response.data.accessToken;
+
+                                axios(originalRequest).then(function (response) {
+                                    callback(response);
+                                })
+                                    .catch(function (error) {
+                                        errorCallback(error);
+                                    });
+                            }, (error) => {
+                                if (error.response.status == 400) {
+                                    Alert.warning("Session expired!", false);
+                                    store.dispatch('setUser', null);
+                                    store.dispatch('setAccessToken', "");
+                                    store.dispatch('setRefreshToken', "");
+                                    router.push("/login");
+                                    window.sessionStorage.setItem(
+                                        "selectedTab",
+                                        JSON.stringify("Dashboard")
+                                    );
+                                }
+                            });
+                        } else {
+                            errorCallback(error);
+                        }
+
+                    }
+                } catch (err) {
+                    if (err) {
+                        console.log("Server Access Failed!");
+                        Alert.error("Something went wrong !", true);
                     }
 
                 }
+
             });
         // axios.interceptors.request.eject(interceptor);
 
@@ -116,40 +125,47 @@ class CALLERS {
                 callback(response);
             })
             .catch(async function (error) {
-                if (error.response && error.response.data && error.response.data.fault && (error.response.data.fault.code == 511 || error.response.data.fault.code == 513)) {
-                    Alert.error("Something went wrong !", true);
-                } else {
-                    const originalRequest = error.config;
-                    if (error.response.status == 401 && !originalRequest._retry) {
-                        originalRequest._retry = true;
-                        await refreshToken((response) => {
-                            store.dispatch('setAccessToken', response.data.accessToken);
-                            axios.defaults.headers.common['Authorization'] = "Bearer " + response.data.accessToken;
-                            originalRequest.headers['Authorization'] = "Bearer " + response.data.accessToken;
-
-                            axios(originalRequest).then(function (response) {
-                                callback(response);
-                            })
-                                .catch(function (error) {
-                                    errorCallback(error);
-                                });
-                        }, (error) => {
-                            if (error.response.status == 400) {
-                                Alert.warning("Session expired!", false);
-                                store.dispatch('setUser', null);
-                                store.dispatch('setAccessToken', "");
-                                store.dispatch('setRefreshToken', "");
-                                router.push("/login");
-                                window.sessionStorage.setItem(
-                                    "selectedTab",
-                                    JSON.stringify("Dashboard")
-                                );
-                            }
-                        });
+                try {
+                    if (error.response && error.response.data && error.response.data.fault && (error.response.data.fault.code == 511 || error.response.data.fault.code == 513)) {
+                        Alert.error("Something went wrong !", true);
                     } else {
-                        errorCallback(error);
-                    }
+                        const originalRequest = error.config;
+                        if (error.response.status == 401 && !originalRequest._retry) {
+                            originalRequest._retry = true;
+                            await refreshToken((response) => {
+                                store.dispatch('setAccessToken', response.data.accessToken);
+                                axios.defaults.headers.common['Authorization'] = "Bearer " + response.data.accessToken;
+                                originalRequest.headers['Authorization'] = "Bearer " + response.data.accessToken;
 
+                                axios(originalRequest).then(function (response) {
+                                    callback(response);
+                                })
+                                    .catch(function (error) {
+                                        errorCallback(error);
+                                    });
+                            }, (error) => {
+                                if (error.response.status == 400) {
+                                    Alert.warning("Session expired!", false);
+                                    store.dispatch('setUser', null);
+                                    store.dispatch('setAccessToken', "");
+                                    store.dispatch('setRefreshToken', "");
+                                    router.push("/login");
+                                    window.sessionStorage.setItem(
+                                        "selectedTab",
+                                        JSON.stringify("Dashboard")
+                                    );
+                                }
+                            });
+                        } else {
+                            errorCallback(error);
+                        }
+
+                    }
+                } catch (err) {
+                    if (err) {
+                        console.log("Server Access Failed!");
+                        Alert.error("Something went wrong !", true);
+                    }
                 }
             });
         // axios.interceptors.request.eject(interceptor);
@@ -165,10 +181,17 @@ class CALLERS {
                 callback(response);
             })
             .catch(function (error) {
-                if (error.response.data.fault.code == 511 || error.response.data.fault.code == 513) {
-                    Alert.error("Something went wrong !", true);
-                } else {
-                    errorCallback(error);
+                try {
+                    if (error.response.data.fault.code == 511 || error.response.data.fault.code == 513) {
+                        Alert.error("Something went wrong !", true);
+                    } else {
+                        errorCallback(error);
+                    }
+                } catch (err) {
+                    if (err) {
+                        console.log("Server Access Failed!");
+                        Alert.error("Something went wrong !", true);
+                    }
                 }
             });
 
