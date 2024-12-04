@@ -34,10 +34,16 @@
 
       <!-- change the Communication Trail card -->
       <v-card class="mb-4" elevation="2">
-        <v-card-title class="d-flex justify-space-between align-center bg-brown-lighten-4">
+        <v-card-title
+          class="d-flex justify-space-between align-center bg-brown-lighten-4"
+        >
           <span>Communication Trail</span>
 
-          <v-btn @click="addNewCommunicationTrailEntry" size="25" class="rounded-lg">
+          <v-btn
+            @click="addNewCommunicationTrailEntry"
+            size="25"
+            class="rounded-lg"
+          >
             <v-icon color="grey-1">mdi-plus</v-icon>
           </v-btn>
         </v-card-title>
@@ -60,18 +66,25 @@
             <strong label class="ma-1">Transaction pending</strong>
           </v-col>
         </v-row>
-        <v-row class="align-top mb-3 bg-blue-lighten-5" v-for="(item, index) in communicationTrailData" :key="index"
+        <v-row
+          class="align-top mb-3 bg-blue-lighten-5"
+          v-for="(item, index) in communicationTrailData"
+          :key="index"
           @click="
             selectedCommunicationTrailEntry = item;
-          newCommunicationTrailEntry = null;
-          ">
+            newCommunicationTrailEntry = null;
+          "
+        >
           <v-col cols="auto">
             <strong>21/10/2024</strong>
           </v-col>
 
           <v-col>
             <v-row class="d-flex align-center">
-              <v-col cols="auto" style="display: flex; align-items: center; gap: 4px">
+              <v-col
+                cols="auto"
+                style="display: flex; align-items: center; gap: 4px"
+              >
                 <v-chip color="red lighten-4" text-color="red darken-2">{{
                   item.type
                 }}</v-chip>
@@ -81,34 +94,38 @@
 
             <v-row class="d-flex align-center">
               <v-col cols="auto">
-                <v-chip color="amber lighten-4" text-color="amber darken-2">Close</v-chip>
+                <v-chip color="amber lighten-4" text-color="amber darken-2"
+                  >{{item.action}}</v-chip
+                >
               </v-col>
-              <v-col cols="auto">Agreed. 95k/month</v-col>
+              <v-col cols="auto">{{ item.text }}</v-col>
             </v-row>
 
-            <v-row class="d-flex align-center">
+            <!-- <v-row class="d-flex align-center">
               <v-col cols="auto">
                 <v-chip color="red lighten-4" text-color="red darken-2">{{
                   item.action
                 }}</v-chip>
               </v-col>
-
-              <v-col>{{ item.text }}</v-col>
-            </v-row>
+            </v-row> -->
           </v-col>
 
           <v-col cols="auto">
             <v-icon color="green" size="large">mdi-headphones</v-icon>
             <v-icon color="green" size="large" class="ml-4">mdi-image</v-icon>
-            <v-icon color="green" size="large" class="ml-4">mdi-link-variant</v-icon>
+            <v-icon color="green" size="large" class="ml-4"
+              >mdi-link-variant</v-icon
+            >
           </v-col>
         </v-row>
       </v-card>
       <div class="pa-3" style="border: gainsboro solid 1px">
-        <div v-if="
-          selectedCommunicationTrailEntry != null &&
-          newCommunicationTrailEntry == null
-        ">
+        <div
+          v-if="
+            selectedCommunicationTrailEntry != null &&
+            newCommunicationTrailEntry == null
+          "
+        >
           <span class="font-weight-black"> Preview </span>
 
           <div>
@@ -118,13 +135,20 @@
               </v-col>
               <v-col md="4">
                 <v-row class="d-flex align-center pa-0 ma-1">
-                  <v-chip color="red lighten-4 mr-1" text-color="red darken-2">{{ selectedCommunicationTrailEntry.type
-                    }}</v-chip>
+                  <v-chip
+                    color="red lighten-4 mr-1"
+                    text-color="red darken-2"
+                    >{{ selectedCommunicationTrailEntry.type }}</v-chip
+                  >
                   <span>Jhon</span>
                 </v-row>
                 <v-row class="d-flex align-center pa-0 ma-1">
-                  <v-chip color="amber lighten-4 mr-1" text-color="amber darken-2">Close</v-chip>
-                  <span>Agreed. 95k/month</span>
+                  <v-chip
+                    color="amber lighten-4 mr-1"
+                    text-color="amber darken-2"
+                    >{{ selectedCommunicationTrailEntry.action }}</v-chip
+                  >
+                  <span>{{ selectedCommunicationTrailEntry.text }}</span>
                 </v-row>
               </v-col>
 
@@ -138,14 +162,17 @@
               </v-row>
             </v-row>
 
-            <v-row style="margin-left: 110px">
+            <!-- <v-row style="margin-left: 110px">
               <v-col>
-                <div class="pa-2 rounded-lg" style="border: gainsboro solid 1px; height: 100px">
+                <div
+                  class="pa-2 rounded-lg"
+                  style="border: gainsboro solid 1px; height: 100px"
+                >
                   Attachment will be uploaded here. Upload status can be seen in
                   this area.
                 </div>
               </v-col>
-            </v-row>
+            </v-row> -->
           </div>
 
           <span class="font-weight-black text-caption">Attachments</span>
@@ -158,22 +185,28 @@
             </div>
             <v-btn size="45px" class="ma-1">
               <div>
-                <v-icon class="mr-1" size="45" @click="attachment = 'image'">mdi-image-multiple-outline</v-icon>
+                <v-icon class="mr-1" size="45" @click="attachment = 'image'"
+                  >mdi-image-multiple-outline</v-icon
+                >
               </div>
             </v-btn>
             <v-btn size="45px" class="ma-1">
               <div>
-                <v-icon class="mr-1" size="45" @click="attachment = 'link'">mdi-link-variant</v-icon>
+                <v-icon class="mr-1" size="45" @click="attachment = 'link'"
+                  >mdi-link-variant</v-icon
+                >
               </div>
             </v-btn>
           </div>
-          <div class="pa-2 rounded-lg mt-2 ml-5" style="
+          <div
+            class="pa-2 rounded-lg mt-2 ml-5"
+            style="
               border: gainsboro solid 1px;
               min-height: 100px;
               width: 600px;
               font-size: 12px;
-            ">
-            
+            "
+          >
             <div v-if="attachment == 'audio'">
               <div v-for="audio in audios" :key="audio">
                 {{ audio }}
@@ -187,33 +220,57 @@
             <div v-if="attachment == 'image'">
               <v-row>
                 <v-col v-for="(image, index) in images" :key="index" cols="2">
-                  <v-img :src="image" aspect-ratio="1.5" class="rounded-lg"></v-img>
+                  <v-img
+                    :src="image"
+                    aspect-ratio="1.5"
+                    class="rounded-lg"
+                  ></v-img>
                 </v-col>
               </v-row>
             </div>
           </div>
         </div>
 
-        <div v-else-if="
-          selectedCommunicationTrailEntry == null &&
-          newCommunicationTrailEntry != null
-        ">
+        <div
+          v-else-if="
+            selectedCommunicationTrailEntry == null &&
+            newCommunicationTrailEntry != null
+          "
+        >
           <!-- change New Entry -->
           <div class="font-weight-black">New Entry</div>
           {{ propertyDetailObj.projectId }}
           <div class="d-flex align-center justify-left pt-2">
-            <v-btn class="mx-1" :class="newEntryUserType == CommunicationTrailStateEnums.SELLER
-                ? 'selectedNewEntryUserType'
-                : ''
-              " @click="newEntryUserType = CommunicationTrailStateEnums.SELLER">Seller</v-btn>
-            <v-btn class="mx-1" @click="newEntryUserType = CommunicationTrailStateEnums.BUYER" :class="newEntryUserType == CommunicationTrailStateEnums.BUYER
-                ? 'selectedNewEntryUserType'
-                : ''
-              ">Buyer</v-btn>
-               <v-btn class="mx-1" @click="newEntryUserType = CommunicationTrailStateEnums.SELF" :class="newEntryUserType == CommunicationTrailStateEnums.SELF
-                ? 'selectedNewEntryUserType'
-                : ''
-              ">Self</v-btn> 
+            <v-btn
+              class="mx-1"
+              :class="
+                newEntryUserType == CommunicationTrailStateEnums.SELLER
+                  ? 'selectedNewEntryUserType'
+                  : ''
+              "
+              @click="newEntryUserType = CommunicationTrailStateEnums.SELLER"
+              >Seller</v-btn
+            >
+            <v-btn
+              class="mx-1"
+              @click="newEntryUserType = CommunicationTrailStateEnums.BUYER"
+              :class="
+                newEntryUserType == CommunicationTrailStateEnums.BUYER
+                  ? 'selectedNewEntryUserType'
+                  : ''
+              "
+              >Buyer</v-btn
+            >
+            <v-btn
+              class="mx-1"
+              @click="newEntryUserType = CommunicationTrailStateEnums.SELF"
+              :class="
+                newEntryUserType == CommunicationTrailStateEnums.SELF
+                  ? 'selectedNewEntryUserType'
+                  : ''
+              "
+              >Self</v-btn
+            >
             <!-- <v-btn
               class="mx-2"
               @click="newEntryUserType = 'State Change'"
@@ -227,190 +284,339 @@
           </div>
 
           <div v-if="newEntryUserType != 'State Change'">
-            <div  v-if="newEntryUserType == 'Buyer'">
-            <!-- Date and Contact Info -->
-            <v-row class="d-flex align-cente mt-4">
-              <v-col cols="3" class="ma-0 pr-0 no-gutters">
-                <strong>21/10/2024</strong>
-               
-                <v-chip color="blue lighten-4 ma-1" text-color="red darken-2">
-                  buyer
-                </v-chip>
-              </v-col>
+            <div v-if="newEntryUserType == 'Buyer'">
+              <!-- Date and Contact Info -->
+              <v-row class="d-flex align-cente mt-4">
+                <v-col cols="3" class="ma-0 pr-0 no-gutters">
+                  <strong>21/10/2024</strong>
 
-           
-            </v-row>
+                  <v-chip color="blue lighten-4 ma-1" text-color="red darken-2">
+                    buyer
+                  </v-chip>
+                </v-col>
+              </v-row>
 
-            <!-- Appointment -->
-            <v-btn class="ma-1">
-              <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon>
-              Appointment
-            </v-btn>
-            <div class="pa-2 rounded-lg ma-1" style="border: gainsboro solid 1px">
-              <!-- Tags -->
-              <div class="d-flex flex-wrap mt-4">
+              <!-- Appointment -->
+              <v-btn class="ma-1">
+                <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon>
+                Appointment
+              </v-btn>
+              <div
+                class="pa-2 rounded-lg ma-1"
+                style="border: gainsboro solid 1px"
+              >
+                <!-- Tags -->
+                <div class="d-flex flex-wrap mt-4">
+                  <v-chip
+                    color="pink lighten-3 ma-1"
+                    prepend-icon="mdi-plus"
+                    @click="addBuyerItem('Called', 'pink')"
+                    >Called</v-chip
+                  >
 
-                <v-chip color="pink lighten-3 ma-1" prepend-icon="mdi-plus"
-                  @click="addBuyerItem('Called', 'pink')">Called</v-chip>
+                  <v-chip
+                    color="pink lighten-3 ma-1"
+                    prepend-icon="mdi-plus"
+                    @click="addBuyerItem('Link Shared', 'pink')"
+                    >Link Shared
+                  </v-chip>
+                  <v-chip
+                    color="blue lighten-3 ma-1"
+                    prepend-icon="mdi-plus"
+                    @click="addBuyerItem('Visit', 'blue')"
+                    >Visit</v-chip
+                  >
+                  <v-chip
+                    color="red lighten-4 ma-1"
+                    prepend-icon="mdi-plus"
+                    @click="addBuyerItem('No interest', 'red')"
+                    >No interest</v-chip
+                  >
+                  <v-chip
+                    color="green lighten-3 ma-1"
+                    prepend-icon="mdi-plus"
+                    @click="addBuyerItem('Offer', 'green')"
+                    >Offer</v-chip
+                  >
+                  <v-chip
+                    color="green lighten-3 ma-1"
+                    prepend-icon="mdi-plus"
+                    @click="addBuyerItem('Agreed to buy', 'green')"
+                    >Agreed to buy</v-chip
+                  >
+                  <v-chip
+                    color="orange lighten-3 ma-1"
+                    prepend-icon="mdi-plus"
+                    @click="addBuyerItem('Declined', 'orange')"
+                    >Declined</v-chip
+                  >
+                  <v-chip
+                    color="red lighten-4 ma-1"
+                    prepend-icon="mdi-plus"
+                    @click="addBuyerItem('Complained', 'red')"
+                    >Complained</v-chip
+                  >
+                </div>
 
+                <!-- Inputs Section -->
 
-                <v-chip color="pink lighten-3 ma-1" prepend-icon="mdi-plus"  @click="addBuyerItem('Link Shared', 'pink')">Link Shared </v-chip>
-                <v-chip color="blue lighten-3 ma-1" prepend-icon="mdi-plus" @click="addBuyerItem('Visit', 'blue')">Visit</v-chip>
-                <v-chip color="red lighten-4 ma-1" prepend-icon="mdi-plus" @click="addBuyerItem('No interest', 'red')">No interest</v-chip>
-                <v-chip color="green lighten-3 ma-1" prepend-icon="mdi-plus" @click="addBuyerItem('Offer', 'green')">Offer</v-chip>
-                <v-chip color="green lighten-3 ma-1" prepend-icon="mdi-plus" @click="addBuyerItem('Agreed to buy', 'green')">Agreed to buy</v-chip>
-                <v-chip color="orange lighten-3 ma-1" prepend-icon="mdi-plus" @click="addBuyerItem('Declined', 'orange')">Declined</v-chip>
-                <v-chip color="red lighten-4 ma-1" prepend-icon="mdi-plus" @click="addBuyerItem('Complained', 'red')">Complained</v-chip>
-
+                <div v-for="(buyerItem, index) in buyerItems" :key="index">
+                  <v-row class="mt-4">
+                    <v-col cols="3" class="d-flex align-center mb-3">
+                      <v-chip
+                        :color="buyerItem.color"
+                        text-color="white"
+                        small
+                        class="mr-2"
+                      >
+                        {{ buyerItem.type }}
+                      </v-chip>
+                    </v-col>
+                    <v-col cols="4" class="d-flex align-center">
+                      <input
+                        type="date"
+                        id="date"
+                        name="date"
+                        v-model="currentDate"
+                        class="mr-3"
+                        style="width: 120px"
+                      />
+                      <v-text-field
+                        label="comment"
+                        variant="underlined"
+                        class="ma-1"
+                      ></v-text-field>
+                     
+                        <v-icon class="mr-1" size="30" color="green" v-if="buyerItem.type == 'Called'">mdi-headphones</v-icon>
+                     
+                      <v-icon class="ml-2" @click="removeBuyerItem(index)">
+                        mdi-close</v-icon
+                      >
+                    </v-col>
+                  </v-row>
+                </div>
               </div>
-
-              <!-- Inputs Section -->
-
-              <div v-for="(buyerItem, index) in buyerItems" :key="index">
-                <v-row class="mt-4">
-                  <v-col cols="3" class="d-flex align-center mb-3">
-                    <v-chip :color="buyerItem.color" text-color="white" small class="mr-2">
-                      {{ buyerItem.type }}
-                    </v-chip>
-                  </v-col>
-                  <v-col cols="4" class="d-flex align-center">
-                    <input type="date" id="date" name="date" v-model="currentDate" class="mr-3" style="width:120px" />
-                    <v-text-field label="comment" variant="underlined" class="ma-1" ></v-text-field>
-                    <v-icon class="ml-2" @click="removeBuyerItem(index)" > mdi-close</v-icon>
-                  </v-col>
-
-                </v-row>
-              </div>
-
-            </div>       
-            
             </div>
 
+            <div v-if="newEntryUserType == 'Seller'">
+              <!-- Date and Contact Info -->
+              <v-row class="d-flex align-cente mt-4">
+                <v-col cols="3" class="ma-0 pr-0 no-gutters">
+                  <strong>21/10/2024</strong>
 
-            <div  v-if="newEntryUserType == 'Seller'">
-            <!-- Date and Contact Info -->
-            <v-row class="d-flex align-cente mt-4">
-              <v-col cols="3" class="ma-0 pr-0 no-gutters">
-                <strong>21/10/2024</strong>
-              
-                <v-chip color="red lighten-4 ma-1" text-color="red darken-2">
-                  Seller
-                </v-chip>
-              </v-col>
+                  <v-chip color="red lighten-4 ma-1" text-color="red darken-2">
+                    Seller
+                  </v-chip>
+                </v-col>
+              </v-row>
 
-            </v-row>
+              <!-- Appointment -->
+              <v-btn class="ma-1">
+                <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon>
+                Appointment
+              </v-btn>
+              <div
+                class="pa-2 rounded-lg ma-1"
+                style="border: gainsboro solid 1px"
+              >
+                <!-- Tags -->
+                <div class="d-flex flex-wrap mt-4">
+                  <v-chip
+                    color="pink lighten-3 ma-1"
+                    prepend-icon="mdi-plus"
+                    @click="addSellerItem('Called', 'pink')"
+                    >Called</v-chip
+                  >
 
-            <!-- Appointment -->
-            <v-btn class="ma-1">
-              <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon>
-              Appointment
-            </v-btn>
-            <div class="pa-2 rounded-lg ma-1" style="border: gainsboro solid 1px">
-              <!-- Tags -->
-              <div class="d-flex flex-wrap mt-4">
+                  <v-chip
+                    color="orange lighten-3 ma-1"
+                    prepend-icon="mdi-plus"
+                    @click="addSellerItem('Offer decline', 'orange')"
+                    >Offer decline</v-chip
+                  >
+                  <v-chip
+                    color="orange lighten-3 ma-1"
+                    prepend-icon="mdi-plus"
+                    @click="addSellerItem('Close', 'orange')"
+                    >Close</v-chip
+                  >
+                  <v-chip
+                    color="blue lighten-3 ma-1"
+                    prepend-icon="mdi-plus"
+                    @click="addSellerItem('Visit', 'blue')"
+                    >Visit</v-chip
+                  >
+                  <v-chip
+                    color="orange lighten-3 ma-1"
+                    prepend-icon="mdi-plus"
+                    @click="addSellerItem('Non Exclusive Agreed', 'orange')"
+                    >Non Exculusive Agreed</v-chip
+                  >
+                  <v-chip
+                    color="orange lighten-3 ma-1"
+                    prepend-icon="mdi-plus"
+                    @click="addSellerItem('Exclusive Agreed', 'orange')"
+                    >Exculusive Agreed</v-chip
+                  >
+                  <v-chip
+                    color="orange lighten-3 ma-1"
+                    prepend-icon="mdi-plus"
+                    @click="addSellerItem('Terms shared', 'orange')"
+                    >Terms shared</v-chip
+                  >
+                  <v-chip
+                    color="yellow lighten-83ma-1"
+                    prepend-icon="mdi-plus"
+                    @click="addSellerItem('Document shared', 'yellow')"
+                    >Document shared</v-chip
+                  >
+                </div>
 
-                <v-chip color="pink lighten-3 ma-1" prepend-icon="mdi-plus"
-                  @click=" addSellerItem('Called', 'pink')">Called</v-chip>
+                <!-- Inputs Section -->
 
-
-                
-                <v-chip color="orange lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSellerItem('Offer decline', 'orange')">Offer decline</v-chip>
-                <v-chip color="orange lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSellerItem('Close', 'orange')">Close</v-chip>
-                <v-chip color="blue lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSellerItem('Visit', 'blue')">Visit</v-chip>
-                <v-chip color="orange lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSellerItem('Non Exclusive Agreed', 'orange')">Non Exculusive Agreed</v-chip>
-                <v-chip color="orange lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSellerItem('Exclusive Agreed', 'orange')">Exculusive Agreed</v-chip>
-                <v-chip color="orange lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSellerItem('Terms shared', 'orange')">Terms shared</v-chip>
-                <v-chip color="yellow lighten-83ma-1" prepend-icon="mdi-plus" @click="addSellerItem('Document shared', 'yellow')">Document shared</v-chip>
-
-                
-                
-              
-
+                <div v-for="(sellerItem, index) in sellerItems" :key="index">
+                  <v-row class="mt-4">
+                    <v-col cols="3" class="d-flex align-center mb-3">
+                      <v-chip
+                        :color="sellerItem.color"
+                        text-color="white"
+                        small
+                        class="mr-2"
+                      >
+                        {{ sellerItem.type }}
+                      </v-chip>
+                    </v-col>
+                    <v-col cols="4" class="d-flex align-center">
+                      <input
+                        type="date"
+                        id="date"
+                        name="date"
+                        v-model="currentDate"
+                        class="mr-3"
+                        style="width: 120px"
+                      />
+                      <v-text-field
+                        label="comment"
+                        variant="underlined"
+                        class="ma-1"
+                      ></v-text-field>
+                      <v-icon class="ml-2" @click="removeSellerItem(index)">
+                        mdi-close</v-icon
+                      >
+                    </v-col>
+                  </v-row>
+                </div>
               </div>
-
-              <!-- Inputs Section -->
-
-              <div v-for="(sellerItem, index) in sellerItems" :key="index">
-                <v-row class="mt-4">
-                  <v-col cols="3" class="d-flex align-center mb-3">
-                    <v-chip :color="sellerItem.color" text-color="white" small class="mr-2">
-                      {{ sellerItem.type }}
-                    </v-chip>
-                  </v-col>
-                  <v-col cols="4" class="d-flex align-center ">
-                    <input type="date" id="date" name="date" v-model="currentDate" class="mr-3" style="width:120px"/>
-                    <v-text-field label="comment" variant="underlined" class="ma-1" ></v-text-field>
-                    <v-icon class="ml-2" @click="removeSellerItem(index)" > mdi-close</v-icon>
-                  </v-col>
-
-                </v-row>
-              </div>
-
-            </div>       
-            
-            </div>
-           
-            <div  v-if="newEntryUserType == 'Self'">
-            <!-- Date and Contact Info -->
-            <v-row class="d-flex align-cente mt-4">
-              <v-col cols="3" class="ma-0 pr-0 no-gutters">
-                <strong>21/10/2024</strong>
-                <v-chip  color="blue lighten-4 ma-1" text-color="red darken-2">
-                  Franchisee
-                </v-chip>
-              
-              </v-col>
-
-             
-            </v-row>
-
-            <!-- Appointment -->
-            <v-btn class="ma-1">
-              <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon>
-              Appointment
-            </v-btn>
-            <div class="pa-2 rounded-lg ma-1" style="border: gainsboro solid 1px">
-              <!-- Tags -->
-              <div class="d-flex flex-wrap mt-4">
-
-           
-
-                  <v-chip color="blue lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSelfItem('Inspection', 'blue')">Inspection</v-chip>
-                  <v-chip color="blue lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSelfItem('Call Seller', 'blue')">Call Seller</v-chip>
-                  <v-chip color="orange lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSelfItem('Document Collected', 'orange')">Document Collected</v-chip>
-                  <v-chip color="green lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSelfItem('Promo', 'green')">Promo</v-chip>
-                  <v-chip color="blue lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSelfItem('Call Buyer', 'blue')">Call Buyer</v-chip>
-                  <v-chip color="orange lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSelfItem('Document Requested', 'orange')">Document Requested</v-chip>
-                  <v-chip color="orange lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSelfItem('Inspection Requested', 'orange')">Inspection Requested</v-chip>
-                  <v-chip color="orange lighten-3 ma-1" prepend-icon="mdi-plus" @click="addSelfItem('Terms shared', 'orange')">Terms shared</v-chip>
-    
-
-              </div>
-
-              <!-- Inputs Section -->
-
-              <div v-for="(selfItem, index) in selfItems" :key="index">
-                <v-row class="mt-4">
-                  <v-col cols="3" class="d-flex align-center mb-3">
-                    <v-chip :color="selfItem.color" text-color="white" small class="mr-2">
-                      {{ selfItem.type }}
-                    </v-chip>
-                  </v-col>
-                  <v-col cols="4" class="d-flex align-center ">
-                    <input type="date" id="date" name="date" v-model="currentDate" class="mr-3" style="width:120px"/>
-                    <v-text-field label="comment" variant="underlined" class="ma-1" ></v-text-field>
-                    <v-icon class="ml-2" @click="removeSelfItem(index)" > mdi-close</v-icon>
-                  </v-col>
-
-                </v-row>
-              </div>
-
-            </div>       
-            
             </div>
 
+            <div v-if="newEntryUserType == 'Self'">
+              <!-- Date and Contact Info -->
+              <v-row class="d-flex align-cente mt-4">
+                <v-col cols="3" class="ma-0 pr-0 no-gutters">
+                  <strong>21/10/2024</strong>
+                  <v-chip color="blue lighten-4 ma-1" text-color="red darken-2">
+                    Franchisee
+                  </v-chip>
+                </v-col>
+              </v-row>
 
+              <!-- Appointment -->
+              <v-btn class="ma-1">
+                <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon>
+                Appointment
+              </v-btn>
+              <div
+                class="pa-2 rounded-lg ma-1"
+                style="border: gainsboro solid 1px"
+              >
+                <!-- Tags -->
+                <div class="d-flex flex-wrap mt-4">
+                  <v-chip
+                    color="blue lighten-3 ma-1"
+                    prepend-icon="mdi-plus"
+                    @click="addSelfItem('Inspection', 'blue')"
+                    >Inspection</v-chip
+                  >
+                  <v-chip
+                    color="blue lighten-3 ma-1"
+                    prepend-icon="mdi-plus"
+                    @click="addSelfItem('Call Seller', 'blue')"
+                    >Call Seller</v-chip
+                  >
+                  <v-chip
+                    color="orange lighten-3 ma-1"
+                    prepend-icon="mdi-plus"
+                    @click="addSelfItem('Document Collected', 'orange')"
+                    >Document Collected</v-chip
+                  >
+                  <v-chip
+                    color="green lighten-3 ma-1"
+                    prepend-icon="mdi-plus"
+                    @click="addSelfItem('Promo', 'green')"
+                    >Promo</v-chip
+                  >
+                  <v-chip
+                    color="blue lighten-3 ma-1"
+                    prepend-icon="mdi-plus"
+                    @click="addSelfItem('Call Buyer', 'blue')"
+                    >Call Buyer</v-chip
+                  >
+                  <v-chip
+                    color="orange lighten-3 ma-1"
+                    prepend-icon="mdi-plus"
+                    @click="addSelfItem('Document Requested', 'orange')"
+                    >Document Requested</v-chip
+                  >
+                  <v-chip
+                    color="orange lighten-3 ma-1"
+                    prepend-icon="mdi-plus"
+                    @click="addSelfItem('Inspection Requested', 'orange')"
+                    >Inspection Requested</v-chip
+                  >
+                  <v-chip
+                    color="orange lighten-3 ma-1"
+                    prepend-icon="mdi-plus"
+                    @click="addSelfItem('Terms shared', 'orange')"
+                    >Terms shared</v-chip
+                  >
+                </div>
 
+                <!-- Inputs Section -->
+
+                <div v-for="(selfItem, index) in selfItems" :key="index">
+                  <v-row class="mt-4">
+                    <v-col cols="3" class="d-flex align-center mb-3">
+                      <v-chip
+                        :color="selfItem.color"
+                        text-color="white"
+                        small
+                        class="mr-2"
+                      >
+                        {{ selfItem.type }}
+                      </v-chip>
+                    </v-col>
+                    <v-col cols="4" class="d-flex align-center">
+                      <input
+                        type="date"
+                        id="date"
+                        name="date"
+                        v-model="currentDate"
+                        class="mr-3"
+                        style="width: 120px"
+                      />
+                      <v-text-field
+                        label="comment"
+                        variant="underlined"
+                        class="ma-1"
+                      ></v-text-field>
+                      <v-icon class="ml-2" @click="removeSelfItem(index)">
+                        mdi-close</v-icon
+                      >
+                    </v-col>
+                  </v-row>
+                </div>
+              </div>
+            </div>
 
             <!-- Attachments -->
             <h4 class="mt-6">Attachments</h4>
@@ -420,29 +626,49 @@
                 <v-btn icon @click="triggerFileInput('audioUploader')">
                   <v-icon color="red" size="25">mdi-headphones</v-icon>
                 </v-btn>
-                <input ref="audioUploader" type="file" accept="audio/*" style="display: none"
-                  @change="handleFileUpload($event, 'audio')" />
+                <input
+                  ref="audioUploader"
+                  type="file"
+                  accept="audio/*"
+                  style="display: none"
+                  @change="handleFileUpload($event, 'audio')"
+                />
               </div>
               <div class="mr-3">
                 <v-btn icon @click="triggerFileInput('imageUploader')">
-                  <v-icon color="red" size="25">mdi-image-multiple-outline</v-icon>
+                  <v-icon color="red" size="25"
+                    >mdi-image-multiple-outline</v-icon
+                  >
                 </v-btn>
-                <input ref="imageUploader" type="file" accept="image/*" style="display: none"
-                  @change="handleFileUpload($event, 'image')" />
+                <input
+                  ref="imageUploader"
+                  type="file"
+                  accept="image/*"
+                  style="display: none"
+                  @change="handleFileUpload($event, 'image')"
+                />
               </div>
               <div class="mr-3">
                 <v-btn icon @click="triggerFileInput('linkUploader')">
                   <v-icon color="red" size="25">mdi-link-variant</v-icon>
                 </v-btn>
-                <input ref="linkUploader" type="file" accept=".url,.webloc" style="display: none"
-                  @change="handleFileUpload($event, 'link')" />
+                <input
+                  ref="linkUploader"
+                  type="file"
+                  accept=".url,.webloc"
+                  style="display: none"
+                  @change="handleFileUpload($event, 'link')"
+                />
               </div>
-              <div class="pa-2 rounded-lg" style="
+              <div
+                class="pa-2 rounded-lg"
+                style="
                   border: gainsboro solid 1px;
                   height: 60px;
                   width: 250px;
                   font-size: 12px;
-                ">
+                "
+              >
                 Attachment will be uploaded here. Upload status can be seen in
                 this area.
               </div>
@@ -851,27 +1077,21 @@ export default {
 
     addBuyerItem(type, color) {
       this.buyerItems.push({ type, color });
-
     },
     removeBuyerItem(index) {
       this.buyerItems.splice(index, 1);
-
     },
     addSellerItem(type, color) {
       this.sellerItems.push({ type, color });
-
     },
     removeSellerItem(index) {
       this.sellerItems.splice(index, 1);
-
     },
     addSelfItem(type, color) {
       this.selfItems.push({ type, color });
-
     },
     removeSelfItem(index) {
       this.selfItems.splice(index, 1);
-
     },
     formatDate(date) {
       const options = { year: "numeric", month: "short", day: "numeric" };
