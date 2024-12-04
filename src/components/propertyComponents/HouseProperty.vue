@@ -106,6 +106,88 @@
                     </v-row>
                   </v-col>
                 </v-row>
+                <v-row
+                  class="rowContainerWrapper d-flex align-center"
+                  style="flex: 0"
+                >
+                  <v-col class="pa-0" cols="4">
+                    <div style="display: flex; align-items: center">
+                      <v-checkbox
+                        class="mr-4"
+                        hide-details
+                        v-model="rent"
+                        density="compact"
+                        label="Rent"
+                        @update:model-value="setRentAndSell('Rent', rent)"
+                      >
+                      </v-checkbox>
+                      <v-checkbox
+                        hide-details
+                        v-model="sell"
+                        density="compact"
+                        label="Sell"
+                        @update:model-value="setRentAndSell('Sell', sell)"
+                      >
+                      </v-checkbox>
+                    </div>
+                  </v-col>
+                  <v-col class="pa-0" cols="8">
+                    <div style="display: flex; align-items: center; gap: 10px">
+                      <v-row
+                        v-if="sell"
+                        class="rowContainerWrapper d-flex align-center"
+                        style="justify-content: flex-end"
+                      >
+                        <v-text-field
+                          class="mr-2"
+                          label="Sell agent"
+                          readonly
+                          hide-details
+                          variant="outlined"
+                          density="compact"
+                          max-width="400px"
+                        >
+                        </v-text-field>
+                        <div
+                          style="
+                            text-decoration: underline;
+                            color: #366bfd;
+                            cursor: pointer;
+                          "
+                          @click="openDrawer"
+                        >
+                          Change {{ sellAgent }}
+                        </div>
+                      </v-row>
+                      <v-row
+                        class="rowContainerWrapper d-flex align-center"
+                        v-if="rent"
+                        style="justify-content: flex-end"
+                      >
+                        <v-text-field
+                          class="mr-2"
+                          label="Rent agent"
+                          readonly
+                          hide-details
+                          variant="outlined"
+                          density="compact"
+                          max-width="400px"
+                        >
+                        </v-text-field>
+                        <div
+                          style="
+                            text-decoration: underline;
+                            color: #366bfd;
+                            cursor: pointer;
+                          "
+                          @click="openDrawer"
+                        >
+                          Change {{ rentAgent }}
+                        </div>
+                      </v-row>
+                    </div>
+                  </v-col>
+                </v-row>
               </div>
 
               <v-row
@@ -116,226 +198,196 @@
                 <!-- {{ requestObj }} -->
               </v-row>
               <v-row class="rowContainerWrapper">
-              <v-col class="pa-0">
-                <v-col>
-                  <div class="pb-2">Name</div>
-                  <v-text-field
-                    class="pb-2"
-                    placeholder="First name Last name"
-                    density="compact"
-                    variant="outlined"
-                    bg-color="white"
-                    hide-details
-                  ></v-text-field>
-                </v-col>
-                <v-col>
-                  <div class="pb-2">House Address</div>
-                  <v-text-field
-                    class="pb-2"
-                    placeholder="Address of the project location"
-                    density="compact"
-                    variant="outlined"
-                    bg-color="white"
-                    hide-details
-                  ></v-text-field>
-                </v-col>
-                <v-col>
-                  <div class="pb-2">Location Pin</div>
-                  <v-row
-                    class="rowContainerWrapper"
-                    style="padding-bottom: 5px"
-                  >
+                <v-col class="pa-0">
+                  <v-col>
+                    <div class="pb-2">Name</div>
                     <v-text-field
                       class="pb-2"
-                      placeholder="Location pin"
+                      placeholder="First name Last name"
                       density="compact"
                       variant="outlined"
                       bg-color="white"
                       hide-details
-                    ></v-text-field
-                    ><v-icon color="primary" size="40" style="cursor: pointer"
-                      >mdi-map-marker-outline</v-icon
-                    ></v-row
-                  >
-                </v-col>
-                <v-col>
-                  <div class="pb-2">Description</div>
-                  <v-text-field
-                    v-model="requestObj.additionalNotes"
-                    class="pb-2"
-                    placeholder="Description"
-                    density="compact"
-                    variant="outlined"
-                    bg-color="white"
-                    hide-details
-                  ></v-text-field>
-                </v-col>
-                <v-col>
-                  <div
-                    style="
-                      display: grid;
-                      grid-template-columns: 1fr 1fr;
-                      row-gap: 5px;
-                      column-gap: 5px;
-                    "
-                  >
-                    <div>
-                      <div style="display: flex">Unit Direction</div>
-                    </div>
-                    <div>
-                      <div class="mb-0">
-                        <v-select
-                        hide-details
-                        density="compact"
-                        variant="outlined"
-                        :items="directionList"
-                        item-title="fullName"
-                        item-value="sellerId"
-                      >
-                      </v-select>
-                      </div>
-                    </div>
-                  </div>
-                </v-col>
-                <v-col>
-                  <div
-                    style="
-                      display: grid;
-                      grid-template-columns: 1fr 1fr;
-                      row-gap: 5px;
-                      column-gap: 5px;
-                    "
-                  >
-                    <div>
-                      <div style="display: flex">Condition</div>
-                    </div>
-                    <div>
-                      <div class="mb-0">
-                        <v-select
-                        hide-details
-                        density="compact"
-                        variant="outlined"
-                        :items="conditionList"
-                        item-title="fullName"
-                        item-value="sellerId"
-                      >
-                      </v-select>
-                      </div>
-                    </div>
-                  </div>
-                </v-col>
-                <v-col>
-                  <div
-                    style="
-                      display: grid;
-                      grid-template-columns: 1fr 1fr;
-                      row-gap: 5px;
-                      column-gap: 5px;
-                    "
-                  >
-                    <div>
-                      <div style="display: flex">Views</div>
-                    </div>
-                    <div>
-                      <div class="mb-0">
-                        <v-select
-                        hide-details
-                        density="compact"
-                        variant="outlined"
-                        :items="viewsList"
-                        item-title="fullName"
-                        item-value="sellerId"
-                      >
-                      </v-select>
-                      </div>
-                    </div>
-                  </div>
-                </v-col>
-                <v-row
-                  class="rowContainerWrapper"
-                  style="display: flex; align-items: center"
-                >
-                  <v-col class="pa-0 pr-3">
-                    <v-checkbox
-                      class="mr-4"
-                      hide-details
-                      density="compact"
-                      label="Maid room"
-                    >
-                    </v-checkbox>
+                    ></v-text-field>
                   </v-col>
-                  <v-col class="pa-0 pl-3">
-                    <v-checkbox
-                      class="mr-4"
-                      hide-details
+                  <v-col>
+                    <div class="pb-2">House Address</div>
+                    <v-text-field
+                      class="pb-2"
+                      placeholder="Address of the project location"
                       density="compact"
-                      label="Maid Toilet & Bath"
-                    >
-                    </v-checkbox>
+                      variant="outlined"
+                      bg-color="white"
+                      hide-details
+                    ></v-text-field>
                   </v-col>
-                </v-row>
-                <v-col style="">
-                  <div
-                    style="
-                      display: grid;
-                      grid-template-columns: 1fr 0.5fr;
-                      row-gap: 5px;
-                      column-gap: 5px;
-                    "
-                  >
-                    <div>
-                      <div style="display: flex">Landmark</div>
-                    </div>
-                    <div>
-                      <v-row class="rowContainerWrapper">
-                        <div style="display: flex">Distance</div>
-                        <v-spacer></v-spacer>
-                        <v-row
-                          class="rowContainerWrapper"
-                          @click="addNewItem('landmark')"
-                        >
-                          <v-spacer></v-spacer>
-                          <v-icon
-                            color="primary"
-                            class="mr-2"
-                            style="cursor: pointer"
-                            >mdi-plus</v-icon
-                          >
-                          <div style="color: #1867c0; cursor: pointer">
-                            Landmark
-                          </div>
-                        </v-row>
-                      </v-row>
-                    </div>
-                  </div>
-                </v-col>
-                <v-col
-                  v-for="(item, idx) in requestObj.landmarks"
-                  :key="idx"
-                  style=""
-                >
-                  <div
-                    style="
-                      display: grid;
-                      grid-template-columns: 1fr 0.5fr;
-                      row-gap: 5px;
-                      column-gap: 5px;
-                    "
-                  >
-                    <div class="mb-5">
+                  <v-col>
+                    <div class="pb-2">Location Pin</div>
+                    <v-row
+                      class="rowContainerWrapper"
+                      style="padding-bottom: 5px"
+                    >
                       <v-text-field
-                        v-model="item.name"
-                        type="text"
-                        label="Auto generate"
-                        variant="outlined"
+                        class="pb-2"
+                        placeholder="Location pin"
                         density="compact"
-                        persistent-counter
-                        placeholder=""
+                        variant="outlined"
                         bg-color="white"
                         hide-details
-                      ></v-text-field>
+                      ></v-text-field
+                      ><v-icon color="primary" size="40" style="cursor: pointer"
+                        >mdi-map-marker-outline</v-icon
+                      ></v-row
+                    >
+                  </v-col>
+                  <v-col>
+                    <div class="pb-2">Description</div>
+                    <v-text-field
+                      v-model="requestObj.additionalNotes"
+                      class="pb-2"
+                      placeholder="Description"
+                      density="compact"
+                      variant="outlined"
+                      bg-color="white"
+                      hide-details
+                    ></v-text-field>
+                  </v-col>
+                  <v-col style="">
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: 1fr 0.5fr;
+                        row-gap: 5px;
+                        column-gap: 5px;
+                      "
+                    >
+                      <div>
+                        <div style="display: flex">Landmark</div>
+                      </div>
+                      <div>
+                        <v-row class="rowContainerWrapper">
+                          <div style="display: flex">Distance</div>
+                          <v-spacer></v-spacer>
+                          <v-row
+                            class="rowContainerWrapper"
+                            @click="addNewItem('landmark')"
+                          >
+                            <v-spacer></v-spacer>
+                            <v-icon
+                              color="primary"
+                              class="mr-2"
+                              style="cursor: pointer"
+                              >mdi-plus</v-icon
+                            >
+                            <div style="color: #1867c0; cursor: pointer">
+                              Landmark
+                            </div>
+                          </v-row>
+                        </v-row>
+                      </div>
                     </div>
-                    <div>
+                  </v-col>
+                  <v-col
+                    v-for="(item, idx) in requestObj.landmarks"
+                    :key="idx"
+                    style=""
+                  >
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: 1fr 0.5fr;
+                        row-gap: 5px;
+                        column-gap: 5px;
+                      "
+                    >
+                      <div class="mb-5">
+                        <v-text-field
+                          v-model="item.name"
+                          type="text"
+                          label="Auto generate"
+                          variant="outlined"
+                          density="compact"
+                          persistent-counter
+                          placeholder=""
+                          bg-color="white"
+                          hide-details
+                        ></v-text-field>
+                      </div>
+                      <div>
+                        <div class="mb-0">
+                          <v-text-field
+                            v-model.number="item.distance"
+                            type="text"
+                            label="Auto generate"
+                            variant="outlined"
+                            density="compact"
+                            persistent-counter
+                            placeholder=""
+                            bg-color="white"
+                            hide-details
+                          ></v-text-field>
+                        </div>
+                      </div>
+                    </div>
+                  </v-col>
+                  <v-col>
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: 1fr 0.5fr;
+                        row-gap: 5px;
+                        column-gap: 5px;
+                      "
+                    >
+                      <div style="padding-bottom: 5px; display: flex">Town</div>
+                      <div>
+                        <v-row
+                          class="rowContainerWrapper"
+                          style="padding-bottom: 5px"
+                        >
+                          <div style="display: flex">Distance</div>
+                          <v-spacer></v-spacer>
+                          <v-row
+                            class="rowContainerWrapper"
+                            @click="addNewItem('town')"
+                          >
+                            <v-spacer></v-spacer>
+                            <v-icon
+                              color="primary"
+                              class="mr-2"
+                              style="cursor: pointer"
+                              >mdi-plus</v-icon
+                            >
+                            <div style="color: #1867c0; cursor: pointer">
+                              Town
+                            </div>
+                          </v-row>
+                        </v-row>
+                      </div>
+                    </div>
+                  </v-col>
+                  <v-col v-for="(item, idx) in requestObj.towns" :key="idx">
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: 1fr 0.5fr;
+                        row-gap: 5px;
+                        column-gap: 5px;
+                      "
+                    >
+                      <div class="mb-5">
+                        <v-text-field
+                          v-model="item.name"
+                          type="text"
+                          label="Auto generate"
+                          variant="outlined"
+                          density="compact"
+                          persistent-counter
+                          placeholder=""
+                          bg-color="white"
+                          hide-details
+                        ></v-text-field>
+                      </div>
                       <div class="mb-0">
                         <v-text-field
                           v-model.number="item.distance"
@@ -350,374 +402,370 @@
                         ></v-text-field>
                       </div>
                     </div>
-                  </div>
-                </v-col>
-                <v-col>
-                  <div
-                    style="
-                      display: grid;
-                      grid-template-columns: 1fr 0.5fr;
-                      row-gap: 5px;
-                      column-gap: 5px;
-                    "
-                  >
-                    <div style="padding-bottom: 5px; display: flex">Town</div>
-                    <div>
-                      <v-row
-                        class="rowContainerWrapper"
-                        style="padding-bottom: 5px"
-                      >
-                        <div style="display: flex">Distance</div>
-                        <v-spacer></v-spacer>
+                  </v-col>
+                  <v-col>
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: 1fr 0.5fr;
+                        row-gap: 5px;
+                        column-gap: 5px;
+                      "
+                    >
+                      <div style="padding-bottom: 5px; display: flex">
+                        Bus busStop
+                      </div>
+                      <div>
                         <v-row
                           class="rowContainerWrapper"
-                          @click="addNewItem('town')"
+                          style="padding-bottom: 5px"
                         >
+                          <div style="display: flex">Distance</div>
                           <v-spacer></v-spacer>
-                          <v-icon
-                            color="primary"
-                            class="mr-2"
-                            style="cursor: pointer"
-                            >mdi-plus</v-icon
+                          <v-row
+                            class="rowContainerWrapper"
+                            @click="addNewItem('busStop')"
                           >
-                          <div style="color: #1867c0; cursor: pointer">
-                            Town
-                          </div>
+                            <v-spacer></v-spacer>
+                            <v-icon
+                              color="primary"
+                              class="mr-2"
+                              style="cursor: pointer"
+                              >mdi-plus</v-icon
+                            >
+                            <div style="color: #1867c0; cursor: pointer">
+                              Bus stop
+                            </div>
+                          </v-row>
                         </v-row>
-                      </v-row>
+                      </div>
                     </div>
-                  </div>
-                </v-col>
-                <v-col v-for="(item, idx) in requestObj.towns" :key="idx">
-                  <div
-                    style="
-                      display: grid;
-                      grid-template-columns: 1fr 0.5fr;
-                      row-gap: 5px;
-                      column-gap: 5px;
-                    "
-                  >
-                    <div class="mb-5">
-                      <v-text-field
-                        v-model="item.name"
-                        type="text"
-                        label="Auto generate"
-                        variant="outlined"
-                        density="compact"
-                        persistent-counter
-                        placeholder=""
-                        bg-color="white"
-                        hide-details
-                      ></v-text-field>
+                  </v-col>
+                  <v-col v-for="(item, idx) in requestObj.busStops" :key="idx">
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: 1fr 0.5fr;
+                        row-gap: 5px;
+                        column-gap: 5px;
+                      "
+                    >
+                      <div class="mb-5">
+                        <v-text-field
+                          v-model="item.name"
+                          type="text"
+                          label="Auto generate"
+                          variant="outlined"
+                          density="compact"
+                          persistent-counter
+                          placeholder=""
+                          bg-color="white"
+                          hide-details
+                        ></v-text-field>
+                      </div>
+                      <div class="mb-0">
+                        <v-text-field
+                          v-model.number="item.distance"
+                          type="text"
+                          label="Auto generate"
+                          variant="outlined"
+                          density="compact"
+                          persistent-counter
+                          placeholder=""
+                          bg-color="white"
+                          hide-details
+                        ></v-text-field>
+                      </div>
                     </div>
-                    <div class="mb-0">
-                      <v-text-field
-                        v-model.number="item.distance"
-                        type="text"
-                        label="Auto generate"
-                        variant="outlined"
-                        density="compact"
-                        persistent-counter
-                        placeholder=""
-                        bg-color="white"
-                        hide-details
-                      ></v-text-field>
-                    </div>
-                  </div>
-                </v-col>
-                <v-col>
-                  <div
-                    style="
-                      display: grid;
-                      grid-template-columns: 1fr 0.5fr;
-                      row-gap: 5px;
-                      column-gap: 5px;
-                    "
-                  >
-                    <div style="padding-bottom: 5px; display: flex">
-                      Bus busStop
-                    </div>
-                    <div>
-                      <v-row
-                        class="rowContainerWrapper"
-                        style="padding-bottom: 5px"
-                      >
-                        <div style="display: flex">Distance</div>
-                        <v-spacer></v-spacer>
-                        <v-row
-                          class="rowContainerWrapper"
-                          @click="addNewItem('busStop')"
-                        >
-                          <v-spacer></v-spacer>
-                          <v-icon
-                            color="primary"
-                            class="mr-2"
-                            style="cursor: pointer"
-                            >mdi-plus</v-icon
-                          >
-                          <div style="color: #1867c0; cursor: pointer">
-                            Bus stop
-                          </div>
-                        </v-row>
-                      </v-row>
-                    </div>
-                  </div>
-                </v-col>
-                <v-col v-for="(item, idx) in requestObj.busStops" :key="idx">
-                  <div
-                    style="
-                      display: grid;
-                      grid-template-columns: 1fr 0.5fr;
-                      row-gap: 5px;
-                      column-gap: 5px;
-                    "
-                  >
-                    <div class="mb-5">
-                      <v-text-field
-                        v-model="item.name"
-                        type="text"
-                        label="Auto generate"
-                        variant="outlined"
-                        density="compact"
-                        persistent-counter
-                        placeholder=""
-                        bg-color="white"
-                        hide-details
-                      ></v-text-field>
-                    </div>
-                    <div class="mb-0">
-                      <v-text-field
-                        v-model.number="item.distance"
-                        type="text"
-                        label="Auto generate"
-                        variant="outlined"
-                        density="compact"
-                        persistent-counter
-                        placeholder=""
-                        bg-color="white"
-                        hide-details
-                      ></v-text-field>
-                    </div>
-                  </div>
-                </v-col>
-                <v-col>
-                  <div
-                    style="
-                      display: grid;
-                      grid-template-columns: 1fr 0.5fr;
-                      row-gap: 5px;
-                      column-gap: 5px;
-                    "
-                  >
-                    <div style="padding-bottom: 5px; display: flex">
-                      Railway station
-                    </div>
+                  </v-col>
+                  <v-col>
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: 1fr 0.5fr;
+                        row-gap: 5px;
+                        column-gap: 5px;
+                      "
+                    >
+                      <div style="padding-bottom: 5px; display: flex">
+                        Railway station
+                      </div>
 
-                    <div>
-                      <v-row
-                        class="rowContainerWrapper"
-                        style="padding-bottom: 5px"
-                      >
-                        <div style="display: flex">Distance</div>
-                        <v-spacer></v-spacer>
+                      <div>
                         <v-row
                           class="rowContainerWrapper"
-                          @click="addNewItem('railwayStation')"
+                          style="padding-bottom: 5px"
                         >
+                          <div style="display: flex">Distance</div>
                           <v-spacer></v-spacer>
-                          <v-icon
-                            color="primary"
-                            class="mr-2"
-                            style="cursor: pointer"
-                            >mdi-plus</v-icon
+                          <v-row
+                            class="rowContainerWrapper"
+                            @click="addNewItem('railwayStation')"
                           >
-                          <div style="color: #1867c0; cursor: pointer">
-                            Railway station
-                          </div>
+                            <v-spacer></v-spacer>
+                            <v-icon
+                              color="primary"
+                              class="mr-2"
+                              style="cursor: pointer"
+                              >mdi-plus</v-icon
+                            >
+                            <div style="color: #1867c0; cursor: pointer">
+                              Railway station
+                            </div>
+                          </v-row>
                         </v-row>
-                      </v-row>
+                      </div>
                     </div>
-                  </div>
-                </v-col>
-                <v-col
-                  v-for="(item, idx) in requestObj.railwayStations"
-                  :key="idx"
-                >
-                  <div
-                    style="
-                      display: grid;
-                      grid-template-columns: 1fr 0.5fr;
-                      row-gap: 5px;
-                      column-gap: 5px;
-                    "
+                  </v-col>
+                  <v-col
+                    v-for="(item, idx) in requestObj.railwayStations"
+                    :key="idx"
                   >
-                    <div class="mb-5">
-                      <v-text-field
-                        v-model="item.name"
-                        type="text"
-                        label="Auto generate"
-                        variant="outlined"
-                        density="compact"
-                        persistent-counter
-                        placeholder=""
-                        bg-color="white"
-                        hide-details
-                      ></v-text-field>
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: 1fr 0.5fr;
+                        row-gap: 5px;
+                        column-gap: 5px;
+                      "
+                    >
+                      <div class="mb-5">
+                        <v-text-field
+                          v-model="item.name"
+                          type="text"
+                          label="Auto generate"
+                          variant="outlined"
+                          density="compact"
+                          persistent-counter
+                          placeholder=""
+                          bg-color="white"
+                          hide-details
+                        ></v-text-field>
+                      </div>
+                      <div class="mb-0">
+                        <v-text-field
+                          v-model.number="item.distance"
+                          type="text"
+                          label="Auto generate"
+                          variant="outlined"
+                          density="compact"
+                          persistent-counter
+                          placeholder=""
+                          bg-color="white"
+                          hide-details
+                        ></v-text-field>
+                      </div>
                     </div>
-                    <div class="mb-0">
-                      <v-text-field
-                        v-model.number="item.distance"
-                        type="text"
-                        label="Auto generate"
-                        variant="outlined"
-                        density="compact"
-                        persistent-counter
-                        placeholder=""
-                        bg-color="white"
-                        hide-details
-                      ></v-text-field>
-                    </div>
-                  </div>
-                </v-col>
-                <v-col>
-                  <div
-                    style="
-                      display: grid;
-                      grid-template-columns: 1fr 0.5fr;
-                      row-gap: 5px;
-                      column-gap: 5px;
-                    "
-                  >
-                    <div style="padding-bottom: 5px; display: flex">
-                      Metro station
-                    </div>
-                    <div>
-                      <v-row
-                        class="rowContainerWrapper"
-                        style="padding-bottom: 5px"
-                      >
-                        <div style="display: flex">Distance</div>
-                        <v-spacer></v-spacer>
+                  </v-col>
+                  <v-col>
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: 1fr 0.5fr;
+                        row-gap: 5px;
+                        column-gap: 5px;
+                      "
+                    >
+                      <div style="padding-bottom: 5px; display: flex">
+                        Metro station
+                      </div>
+                      <div>
                         <v-row
                           class="rowContainerWrapper"
-                          @click="addNewItem('metroStation')"
+                          style="padding-bottom: 5px"
                         >
+                          <div style="display: flex">Distance</div>
                           <v-spacer></v-spacer>
-                          <v-icon
-                            color="primary"
-                            class="mr-2"
-                            style="cursor: pointer"
-                            >mdi-plus</v-icon
+                          <v-row
+                            class="rowContainerWrapper"
+                            @click="addNewItem('metroStation')"
                           >
-                          <div style="color: #1867c0; cursor: pointer">
-                            Metro station
-                          </div>
+                            <v-spacer></v-spacer>
+                            <v-icon
+                              color="primary"
+                              class="mr-2"
+                              style="cursor: pointer"
+                              >mdi-plus</v-icon
+                            >
+                            <div style="color: #1867c0; cursor: pointer">
+                              Metro station
+                            </div>
+                          </v-row>
                         </v-row>
-                      </v-row>
+                      </div>
                     </div>
-                  </div>
-                </v-col>
-                <v-col
-                  v-for="(item, idx) in requestObj.metroStations"
-                  :key="idx"
-                >
-                  <div
-                    style="
-                      display: grid;
-                      grid-template-columns: 1fr 0.5fr;
-                      row-gap: 5px;
-                      column-gap: 5px;
-                    "
+                  </v-col>
+                  <v-col
+                    v-for="(item, idx) in requestObj.metroStations"
+                    :key="idx"
                   >
-                    <div class="mb-5">
-                      <v-text-field
-                        v-model="item.name"
-                        type="text"
-                        label="Auto generate"
-                        variant="outlined"
-                        density="compact"
-                        persistent-counter
-                        placeholder=""
-                        bg-color="white"
-                        hide-details
-                      ></v-text-field>
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: 1fr 0.5fr;
+                        row-gap: 5px;
+                        column-gap: 5px;
+                      "
+                    >
+                      <div class="mb-5">
+                        <v-text-field
+                          v-model="item.name"
+                          type="text"
+                          label="Auto generate"
+                          variant="outlined"
+                          density="compact"
+                          persistent-counter
+                          placeholder=""
+                          bg-color="white"
+                          hide-details
+                        ></v-text-field>
+                      </div>
+                      <div class="mb-0">
+                        <v-text-field
+                          v-model.number="item.distance"
+                          type="text"
+                          label="Auto generate"
+                          variant="outlined"
+                          density="compact"
+                          persistent-counter
+                          placeholder=""
+                          bg-color="white"
+                          hide-details
+                        ></v-text-field>
+                      </div>
                     </div>
-                    <div class="mb-0">
-                      <v-text-field
-                        v-model.number="item.distance"
-                        type="text"
-                        label="Auto generate"
-                        variant="outlined"
-                        density="compact"
-                        persistent-counter
-                        placeholder=""
-                        bg-color="white"
-                        hide-details
-                      ></v-text-field>
+                  </v-col>
+                  <!-- <v-col v-for="(item, idx) in requestObj.towers" :key="idx">
+                    <div
+                      style="
+                        display: flex;
+                        border-bottom: 1px solid black;
+                        font-size: 18px;
+                        margin-bottom: 10px;
+                      "
+                    >
+                      Tower No: {{ item.name }} - Details
                     </div>
-                  </div>
-                </v-col>
-                
-                <v-col v-for="(item, idx) in requestObj.towers" :key="idx">
-                  <div
-                    style="
-                      display: flex;
-                      border-bottom: 1px solid black;
-                      font-size: 18px;
-                      margin-bottom: 10px;
-                    "
-                  >
-                    Tower No: {{ item.name }} - Details
-                  </div>
-                  <div
-                    style="
-                      display: grid;
-                      grid-template-columns: 1fr 1fr 1fr;
-                      row-gap: 5px;
-                      column-gap: 5px;
-                    "
-                  >
-                    <div>
-                      <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 0.5fr 1fr;
-                          row-gap: 5px;
-                          column-gap: 5px;
-                        "
-                      >
-                        <div style="display: flex">Number of Floors</div>
-                        <div class="mb-0 mr-4">
-                          <v-text-field
-                            type="number"
-                            v-model.number="item.noOfFloors"
-                            label=""
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                          ></v-text-field>
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: 1fr 1fr 1fr;
+                        row-gap: 5px;
+                        column-gap: 5px;
+                      "
+                    >
+                      <div>
+                        <div
+                          style="
+                            display: grid;
+                            grid-template-columns: 0.5fr 1fr;
+                            row-gap: 5px;
+                            column-gap: 5px;
+                          "
+                        >
+                          <div style="display: flex">Number of Floors</div>
+                          <div class="mb-0 mr-4">
+                            <v-text-field
+                              type="number"
+                              v-model.number="item.noOfFloors"
+                              label=""
+                              variant="outlined"
+                              density="compact"
+                              persistent-counter
+                              placeholder=""
+                              bg-color="white"
+                              hide-details
+                            ></v-text-field>
+                          </div>
+                        </div>
+                      </div>
+                      <div>
+                        <div
+                          style="
+                            display: grid;
+                            grid-template-columns: 0.5fr 1fr;
+                            row-gap: 5px;
+                            column-gap: 5px;
+                          "
+                        >
+                          <div>
+                            <div style="display: flex">Units Per Floor</div>
+                          </div>
+                          <div>
+                            <div class="mb-0 mr-4">
+                              <v-text-field
+                                v-model.number="item.unitsPerFloor"
+                                type="number"
+                                label=""
+                                variant="outlined"
+                                density="compact"
+                                persistent-counter
+                                placeholder=""
+                                bg-color="white"
+                                hide-details
+                              ></v-text-field>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div>
+                        <div
+                          style="
+                            display: grid;
+                            grid-template-columns: 0.5fr 1fr;
+                            row-gap: 5px;
+                            column-gap: 5px;
+                          "
+                        >
+                          <div>
+                            <div style="display: flex">Elevators</div>
+                          </div>
+                          <div>
+                            <div class="mb-0 mr-4">
+                              <v-text-field
+                                v-model.number="item.noOfElevators"
+                                type="number"
+                                label=""
+                                variant="outlined"
+                                density="compact"
+                                persistent-counter
+                                placeholder=""
+                                bg-color="white"
+                                hide-details
+                              ></v-text-field>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
-                    <div>
-                      <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 0.5fr 1fr;
-                          row-gap: 5px;
-                          column-gap: 5px;
-                        "
-                      >
-                        <div>
-                          <div style="display: flex">Units Per Floor</div>
-                        </div>
-                        <div>
+                  </v-col> -->
+                  <v-row
+                    class="rowContainerWrapper my-2"
+                    style="font-size: 20px; border-bottom: 1px solid black"
+                  >
+                    House Details
+                  </v-row>
+                  <v-col>
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: 1fr 1fr;
+                        row-gap: 5px;
+                        column-gap: 5px;
+                      "
+                    >
+                      <div>
+                        <div
+                          style="
+                            display: grid;
+                            grid-template-columns: 0.5fr 1fr;
+                            row-gap: 5px;
+                            column-gap: 5px;
+                          "
+                        >
+                          <div style="display: flex">House area sqft</div>
                           <div class="mb-0 mr-4">
                             <v-text-field
-                              v-model.number="item.unitsPerFloor"
                               type="number"
                               label=""
                               variant="outlined"
@@ -730,167 +778,502 @@
                           </div>
                         </div>
                       </div>
+                      <div>
+                        <div
+                          style="
+                            display: grid;
+                            grid-template-columns: 0.5fr 1fr;
+                            row-gap: 5px;
+                            column-gap: 5px;
+                          "
+                        >
+                          <div>
+                            <div style="display: flex">Land area perches</div>
+                          </div>
+                          <div>
+                            <div class="mb-0 mr-4">
+                              <v-text-field
+                                type="number"
+                                label=""
+                                variant="outlined"
+                                density="compact"
+                                persistent-counter
+                                placeholder=""
+                                bg-color="white"
+                                hide-details
+                              ></v-text-field>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                    <div>
+                  </v-col>
+                  <v-col>
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: 1fr;
+                        row-gap: 5px;
+                        column-gap: 5px;
+                      "
+                    >
                       <div
                         style="
                           display: grid;
-                          grid-template-columns: 0.5fr 1fr;
+                          grid-template-columns: 1fr 1fr;
                           row-gap: 5px;
                           column-gap: 5px;
                         "
                       >
                         <div>
-                          <div style="display: flex">Elevators</div>
+                          <div style="display: flex">House Direction</div>
                         </div>
                         <div>
                           <div class="mb-0 mr-4">
-                            <v-text-field
-                              v-model.number="item.noOfElevators"
-                              type="number"
-                              label=""
-                              variant="outlined"
-                              density="compact"
-                              persistent-counter
-                              placeholder=""
-                              bg-color="white"
+                            <v-select
                               hide-details
-                            ></v-text-field>
+                              density="compact"
+                              variant="outlined"
+                              :items="directionList"
+                              item-title="North"
+                              item-value="sellerId"
+                            >
+                            </v-select>
                           </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                </v-col>
-                <v-col>
-                  <div
-                    style="
-                      display: flex;
-                      border-bottom: 1px solid black;
-                      font-size: 18px;
-                    "
-                  >
-                    Common Facilities
-                    <v-spacer></v-spacer>
-                    <v-icon color="primary" class="mr-2" style="cursor: pointer"
-                      >mdi-plus</v-icon
-                    >
+                  </v-col>
+                  <v-col>
                     <div
-                      style="color: #1867c0; cursor: pointer"
-                      @click="addNewItem('commonFacility')"
+                      style="
+                        display: flex;
+                        border-bottom: 1px solid black;
+                        font-size: 18px;
+                      "
                     >
-                      Add New
-                    </div>
-                  </div>
-                  <div
-                    style="
-                      display: grid;
-                      grid-template-columns: 1fr 1fr 1fr 1fr;
-                      row-gap: 5px;
-                      column-gap: 5px;
-                    "
-                  >
-                    <div
-                      v-for="(item, idx) in requestObj.commonFacilities"
-                      :key="idx"
-                      class="d-flex align-center"
-                    >
-                      <v-checkbox
-                        v-model="item.selected"
-                        hide-details
-                        density="compact"
-                      ></v-checkbox>
-                      <div>{{ item.name }}</div>
-                    </div>
-                  </div>
-                </v-col>
-                <v-col>
-                  <div
-                    style="
-                      display: flex;
-                      border-bottom: 1px solid black;
-                      font-size: 18px;
-                    "
-                  >
-                    Additional Features
-                    <v-spacer></v-spacer>
-                    <v-icon color="primary" class="mr-2" style="cursor: pointer"
-                      >mdi-plus</v-icon
-                    >
-                    <div
-                      style="color: #1867c0; cursor: pointer"
-                      @click="addNewItem('additonalFeature')"
-                    >
-                      Add New
-                    </div>
-                  </div>
-                  <div
-                    style="
-                      display: grid;
-                      grid-template-columns: 1fr 1fr 1fr 1fr;
-                      row-gap: 5px;
-                      column-gap: 5px;
-                    "
-                  >
-                    <div
-                      v-for="(item, idx) in requestObj.additionalFeatures"
-                      :key="idx"
-                      class="d-flex align-center"
-                    >
-                      <v-checkbox
-                        v-model="item.selected"
-                        hide-details
-                        density="compact"
-                      ></v-checkbox>
-                      <div>{{ item.name }}</div>
-                    </div>
-                  </div>
-                </v-col>
-                <v-col>
-                  <div
-                    style="
-                      display: flex;
-                      border-bottom: 1px solid black;
-                      font-size: 18px;
-                    "
-                  >
-                    Deeds
-                    <v-spacer></v-spacer>
-                    <v-icon color="primary" class="mr-2" style="cursor: pointer"
-                      >mdi-plus</v-icon
-                    >
-                    <div
-                      style="color: #1867c0; cursor: pointer"
-                      @click="addNewItem('deed')"
-                    >
-                      Add New
-                    </div>
-                  </div>
-                  <div
-                    style="
-                      display: grid;
-                      grid-template-columns: 1fr 1fr 1fr;
-                      row-gap: 5px;
-                      column-gap: 5px;
-                    "
-                  >
-                    <div
-                      v-for="(item, idx) in requestObj.deeds"
-                      :key="idx"
-                      class="d-flex align-center mr-10"
-                    >
-                      <div class="">{{ item.name }}</div>
+                      Ground
                       <v-spacer></v-spacer>
-                      <v-checkbox
-                        v-model="item.selected"
+                      <v-select
                         hide-details
+                        max-width="160px"
                         density="compact"
-                      ></v-checkbox>
+                        :items="Ground"
+                        item-title=""
+                        item-value=""
+                      >
+                      </v-select>
                     </div>
-                  </div>
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: 1fr 1fr 1fr;
+                        row-gap: 5px;
+                        column-gap: 5px;
+                      "
+                    >
+                      <div>
+                        <div
+                          style="display: grid; row-gap: 5px; column-gap: 5px"
+                        >
+                          <div style="display: flex">Number of bed rooms</div>
+                          <div class="mb-0 mr-4">
+                            <v-text-field
+                              type="number"
+                              label=""
+                              variant="outlined"
+                              density="compact"
+                              persistent-counter
+                              placeholder=""
+                              bg-color="white"
+                              hide-details
+                            ></v-text-field>
+                          </div>
+                        </div>
+                      </div>
+                      <div>
+                        <div
+                          style="display: grid; row-gap: 5px; column-gap: 5px"
+                        >
+                          <div>
+                            <div style="display: flex">Attached bath rooms</div>
+                          </div>
+                          <div>
+                            <div class="mb-0 mr-4">
+                              <v-text-field
+                                type="number"
+                                label=""
+                                variant="outlined"
+                                density="compact"
+                                persistent-counter
+                                placeholder=""
+                                bg-color="white"
+                                hide-details
+                              ></v-text-field>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div>
+                        <div
+                          style="display: grid; row-gap: 5px; column-gap: 5px"
+                        >
+                          <div>
+                            <div style="display: flex">Number of A/C</div>
+                          </div>
+                          <div>
+                            <div class="mb-0 mr-4">
+                              <v-text-field
+                                type="number"
+                                label=""
+                                variant="outlined"
+                                density="compact"
+                                persistent-counter
+                                placeholder=""
+                                bg-color="white"
+                                hide-details
+                              ></v-text-field>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </v-col>
+                  <v-col>
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: 1fr;
+                        row-gap: 5px;
+                        column-gap: 5px;
+                      "
+                    >
+                      <div
+                        style="
+                          display: grid;
+                          grid-template-columns: 1fr 1fr;
+                          row-gap: 5px;
+                          column-gap: 5px;
+                        "
+                      >
+                        <div>
+                          <div style="display: flex">Other bath rooms</div>
+                        </div>
+                        <div>
+                          <div class="mb-0 mr-4">
+                            <v-select
+                              hide-details
+                              density="compact"
+                              variant="outlined"
+                              :items="directionList"
+                              item-title=""
+                              item-value=""
+                            >
+                            </v-select>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </v-col>
+                  <v-col>
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: 1fr 1fr;
+                        row-gap: 5px;
+                        column-gap: 5px;
+                      "
+                    >
+                      <div>
+                        <div
+                          style="
+                            display: grid;
+                            grid-template-columns: 0.5fr 1fr;
+                            row-gap: 5px;
+                            column-gap: 5px;
+                          "
+                        >
+                          <div style="display: flex">Parking covered</div>
+                          <div class="mb-0 mr-4">
+                            <v-text-field
+                              type="number"
+                              label=""
+                              variant="outlined"
+                              density="compact"
+                              persistent-counter
+                              placeholder=""
+                              bg-color="white"
+                              hide-details
+                            ></v-text-field>
+                          </div>
+                        </div>
+                      </div>
+                      <div>
+                        <div
+                          style="
+                            display: grid;
+                            grid-template-columns: 0.5fr 1fr;
+                            row-gap: 5px;
+                            column-gap: 5px;
+                          "
+                        >
+                          <div>
+                            <div style="display: flex">Parking uncovered</div>
+                          </div>
+                          <div>
+                            <div class="mb-0 mr-4">
+                              <v-text-field
+                                type="number"
+                                label=""
+                                variant="outlined"
+                                density="compact"
+                                persistent-counter
+                                placeholder=""
+                                bg-color="white"
+                                hide-details
+                              ></v-text-field>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </v-col>
+                  <v-col>
+                    <v-row
+                      class="rowContainerWrapper"
+                      style="display: flex; align-items: center"
+                    >
+                      <v-col class="pa-0 pr-3"> Furnished </v-col>
+                      <v-col class="pa-0 pl-3">
+                        <v-radio-group
+                          v-model="requestObj.furniture"
+                          inline
+                          hide-details
+                          density="compact"
+                        >
+                          <div
+                            style="
+                              display: flex;
+                              justify-content: space-between;
+                              flex: 1;
+                            "
+                          >
+                            <v-radio
+                              label="Unfurnished"
+                              value="Unfurnished"
+                            ></v-radio>
+                            <v-radio
+                              label="Furnished"
+                              value="Furnished"
+                            ></v-radio>
+                            <v-radio
+                              label="Semi Furnished"
+                              value="Semi_Furnished"
+                            ></v-radio>
+                          </div>
+                        </v-radio-group>
+                      </v-col>
+                    </v-row>
+                  </v-col>
+                  <v-col>
+                    <v-row
+                      class="rowContainerWrapper"
+                      style="display: flex; align-items: center"
+                    >
+                      <v-col class="pa-0 pr-3"> Hot Water </v-col>
+                      <v-spacer></v-spacer>
+                      <v-col class="pa-0 pl-3">
+                        <v-radio-group
+                          v-model="requestObj.furniture"
+                          inline
+                          hide-details
+                          density="compact"
+                        >
+                          <div
+                            style="
+                              display: flex;
+                              justify-content: space-between;
+                              flex: 1;
+                            "
+                          >
+                            <v-radio label="Geyser" value="Geyser"></v-radio>
+                            <v-radio label="Solar" value="Solar"></v-radio>
+                          </div>
+                        </v-radio-group>
+                      </v-col>
+                    </v-row>
+                  </v-col>
+                  <v-col>
+                    <v-row
+                      class="rowContainerWrapper"
+                      style="display: flex; align-items: center"
+                    >
+                      <v-col class="pa-0 pr-3"> Hot Water </v-col>
+                      <v-spacer></v-spacer>
+                      <v-col class="pa-0 pl-3">
+                        <v-radio-group
+                          v-model="requestObj.furniture"
+                          inline
+                          hide-details
+                          density="compact"
+                        >
+                          <div
+                            style="
+                              display: flex;
+                              justify-content: space-between;
+                              flex: 1;
+                            "
+                          >
+                            <v-radio
+                              label="3- Phase"
+                              value="3- Phase"
+                            ></v-radio>
+                            <v-radio
+                              label="Single Phase"
+                              value="Single Phase"
+                            ></v-radio>
+                          </div>
+                        </v-radio-group>
+                      </v-col>
+                    </v-row>
+                  </v-col>
+                  <v-col>
+                    <div
+                      style="
+                        display: flex;
+                        border-bottom: 1px solid black;
+                        font-size: 18px;
+                      "
+                    >
+                      Indoor Features
+                      <v-spacer></v-spacer>
+                      <v-icon
+                        color="primary"
+                        class="mr-2"
+                        style="cursor: pointer"
+                        >mdi-plus</v-icon
+                      >
+                      <div
+                        style="color: #1867c0; cursor: pointer"
+                        @click="addNewItem('commonFacility')"
+                      >
+                        Add New
+                      </div>
+                    </div>
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: 1fr 1fr 1fr 1fr;
+                        row-gap: 5px;
+                        column-gap: 5px;
+                      "
+                    >
+                      <div
+                        v-for="(item, idx) in indoorFeatures"
+                        :key="idx"
+                        class="d-flex align-center"
+                      >
+                        <v-checkbox
+                          v-model="item.selected"
+                          hide-details
+                          density="compact"
+                        ></v-checkbox>
+                        <div>{{ item.name }}</div>
+                      </div>
+                    </div>
+                  </v-col>
+                  <v-col>
+                    <div
+                      style="
+                        display: flex;
+                        border-bottom: 1px solid black;
+                        font-size: 18px;
+                      "
+                    >
+                      Other Amenities
+                      <v-spacer></v-spacer>
+                      <v-icon
+                        color="primary"
+                        class="mr-2"
+                        style="cursor: pointer"
+                        >mdi-plus</v-icon
+                      >
+                      <div
+                        style="color: #1867c0; cursor: pointer"
+                        @click="addNewItem('commonFacility')"
+                      >
+                        Add New
+                      </div>
+                    </div>
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: 1fr 1fr 1fr 1fr;
+                        row-gap: 5px;
+                        column-gap: 5px;
+                      "
+                    >
+                      <div
+                        v-for="(item, idx) in otherAmenities"
+                        :key="idx"
+                        class="d-flex align-center"
+                      >
+                        <v-checkbox
+                          v-model="item.selected"
+                          hide-details
+                          density="compact"
+                        ></v-checkbox>
+                        <div>{{ item.name }}</div>
+                      </div>
+                    </div>
+                  </v-col>
+                  <v-col>
+                    <div
+                      style="
+                        display: flex;
+                        border-bottom: 1px solid black;
+                        font-size: 18px;
+                      "
+                    >
+                      Sporting and Recreatinal
+                      <v-spacer></v-spacer>
+                      <v-icon
+                        color="primary"
+                        class="mr-2"
+                        style="cursor: pointer"
+                        >mdi-plus</v-icon
+                      >
+                      <div
+                        style="color: #1867c0; cursor: pointer"
+                        @click="addNewItem('commonFacility')"
+                      >
+                        Add New
+                      </div>
+                    </div>
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: 1fr 1fr 1fr 1fr;
+                        row-gap: 5px;
+                        column-gap: 5px;
+                      "
+                    >
+                      <div
+                        v-for="(item, idx) in sportingRecreational"
+                        :key="idx"
+                        class="d-flex align-center"
+                      >
+                        <v-checkbox
+                          v-model="item.selected"
+                          hide-details
+                          density="compact"
+                        ></v-checkbox>
+                        <div>{{ item.name }}</div>
+                      </div>
+                    </div>
+                  </v-col>
                 </v-col>
-              </v-col>
-            </v-row>
+              </v-row>
               <v-row
                 class="rowContainerWrapper my-2"
                 style="font-size: 20px; border-bottom: 1px solid black"
@@ -922,7 +1305,6 @@
                     type="number"
                     density="compact"
                     hide-details
-                    
                   ></v-text-field>
                 </div>
               </div>
@@ -1149,44 +1531,6 @@
                       </v-radio-group>
                     </v-col>
                   </v-row>
-                  <div>
-                    <v-row class="rowContainerWrapper">Deed status</v-row>
-                    <v-row class="rowContainerWrapper">
-                      <v-radio-group
-                        v-model="requestObj.sellInformation.deedStatus"
-                        density="compact"
-                        inline
-                        hide-details
-                      >
-                        <div
-                          style="
-                            display: flex;
-                            justify-content: space-between;
-                            flex: 1;
-                            gap: 10px;
-                          "
-                        >
-                          <v-radio
-                            label="Deeds ready"
-                            value="Deeds ready"
-                          ></v-radio>
-                          <v-radio label="In hand" value="In hand"></v-radio>
-                          <v-radio
-                            label="COC available"
-                            value="COC available"
-                          ></v-radio>
-                          <v-radio
-                            label="CMAC available"
-                            value="CMAC available"
-                          ></v-radio>
-                          <v-radio
-                            label="CDD available"
-                            value="CDD available"
-                          ></v-radio>
-                        </div>
-                      </v-radio-group>
-                    </v-row>
-                  </div>
                   <v-row
                     class="rowContainerWrapper"
                     style="display: flex; align-items: center"
@@ -1283,7 +1627,14 @@ export default {
       conditionList: ["item 1", "item 2"],
       viewsList: ["item 1", "item 2"],
       houseDirectionList: ["item 1", "item 2"],
-
+      indoorFeatures: [
+        { name: "Maid's Room" },
+        { name: "Maid's Toilet" },
+        { name: "Driver's Room" },
+        { name: "Driver's Toilet" },
+        { name: "Store Room" },
+        { name: "Laundry Room" },
+      ],
     };
   },
   watch: {
@@ -1362,7 +1713,7 @@ export default {
         (res) => {
           console.log(res.data);
           this.requestObj = res.data;
-          this.setRentAndSell("Get",this.requestObj.rentOrSell);
+          this.setRentAndSell("Get", this.requestObj.rentOrSell);
           // this.setProcessing(false);
         },
         (err) => {
@@ -1488,7 +1839,7 @@ export default {
         }
       );
     },
-    setRentAndSell(label,val){
+    setRentAndSell(label, val) {
       switch (label) {
         case "Get":
           if (val == "RENT") {
@@ -1500,7 +1851,7 @@ export default {
             this.sell = true;
           }
           break;
-        
+
         case "Rent":
           if (val == true) {
             if (this.sell == true) {
@@ -1532,15 +1883,13 @@ export default {
             }
           }
           break;
-      
+
         default:
           break;
       }
-
-    }
+    },
   },
 };
 </script>
 
-<style>
-</style>
+<style></style>

@@ -275,52 +275,8 @@
               class="custom-table"
               hide-default-footer
             >
-              <template v-slot:[`item.image`]="{ item }">
-                <!-- <img :src="item.image" style="width: 50px; height: 50px" /> -->
-
-                <v-img
-                  class="my-3 mx-0"
-                  style="border-radius: 15px"
-                  :src="item.image"
-                  lazy-src="../assets/placeholder.png"
-                  max-height="100"
-                  max-width="200"
-                  min-height="48"
-                  min-width="48"
-                  cover
-                  @load="test"
-                  @error="test1"
-                >
-                  <template v-slot:placeholder>
-                    <v-row
-                      class="fill-height ma-0"
-                      align="center"
-                      justify="center"
-                    >
-                      <v-progress-circular
-                        v-if="!isLoaded"
-                        size="20"
-                        width="2"
-                        indeterminate
-                        color="blue-grey darken-1"
-                      ></v-progress-circular>
-                    </v-row>
-                  </template>
-
-                  <v-icon
-                    v-if="item.imageError"
-                    color="error"
-                    depressed
-                    style="
-                      position: absolute;
-                      right: 0;
-                      bottom: 0;
-                      background-color: #ffffff;
-                      border-radius: 50%;
-                    "
-                    >mdi-alert-circle</v-icon
-                  >
-                </v-img>
+              <template v-slot:[`item.imageUrl`]="{ item }">
+                <TableThumbnailImageComponent :item="item" />
               </template>
             </v-data-table>
 
@@ -429,6 +385,8 @@ import Service from "@/services/api.service";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import { PropertyTypeEnums } from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
+import globals from "@/globals";
+import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
 
 export default {
   data() {
@@ -438,6 +396,7 @@ export default {
       loading: false,
       itemsPerPage: 10,
       headers: [
+        { title: "Image", key: "imageUrl", width: "120px" },
         { title: "Seller Name", key: "sellerName", minWidth: "200px" },
         { title: "Project Name", key: "projectName", minWidth: "200px" },
         { title: "Ownership", key: "ownership", minWidth: "200px" },
@@ -507,8 +466,10 @@ export default {
           value: PropertyTypeEnums.APARTMENT,
         },
       ],
-      isLoaded: false,
     };
+  },
+  components: {
+    TableThumbnailImageComponent,
   },
   computed: {
     totalPages() {
@@ -520,12 +481,6 @@ export default {
     this.getApartmentsList(this.currentPage, this.itemsPerPage);
   },
   methods: {
-    test1() {
-      this.isLoaded = true;
-    },
-    test() {
-      this.isLoaded = true;
-    },
     tabValueChanged(value) {
       this.tabValue = value;
       this.searchStr = "";
@@ -610,6 +565,8 @@ export default {
               element.createdAtReadable = CommonFunctions.getReadableDateTime(
                 element.createdAt
               );
+              if (element.previewImageUrl)
+                element.imageUrl = globals.API_URL + element.previewImageUrl;
             });
           }
           this.items = response.data;

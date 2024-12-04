@@ -70,7 +70,7 @@ export const AgentStatusEnums = {
 
 export const StaffStatusEnums = {
     REGISTERED: 'REGISTERED',
-    ACCEPTED: 'ACCEPTED',
+    ACTIVE: 'ACTIVE',
     INACTIVE: 'INACTIVE',
     DELETED: 'DELETED'
 }

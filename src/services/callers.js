@@ -38,7 +38,7 @@ async function refreshToken(callback, errorCallback) {
     authOptions.data = {
         refreshToken: store.getters.getRefreshToken
     }
-    authOptions.url = "/acounts/refresh_token";
+    authOptions.url = "/accounts/refresh_token";
     authOptions.method = "POST";
     const url = globals.API_URL + authOptions.url;
     axios(url, authOptions)
