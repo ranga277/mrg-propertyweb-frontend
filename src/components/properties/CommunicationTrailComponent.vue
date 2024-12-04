@@ -76,7 +76,7 @@
           "
         >
           <v-col cols="auto">
-            <strong>21/10/2024</strong>
+            <strong>{{getReadableDateTime(item.createdAt)}}</strong>
           </v-col>
 
           <v-col>
@@ -131,7 +131,7 @@
           <div>
             <v-row class="d-flex align-start pa-0">
               <v-col cols="auto" class="pr-0 ma-1">
-                <span>{{ selectedCommunicationTrailEntry.createdAt }}</span>
+                <span>{{ getReadableDateTime(selectedCommunicationTrailEntry.createdAt) }}</span>
               </v-col>
               <v-col md="4">
                 <v-row class="d-flex align-center pa-0 ma-1">
@@ -970,6 +970,7 @@
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
 import { CommunicationTrailStateEnums } from "@/commons/enums";
+import CommonFunctions from "@/commons/CommonFunctions";
 import { mapActions } from "vuex";
 export default {
   data() {
@@ -1048,11 +1049,16 @@ export default {
       }
     },
   },
+ 
   created() {
     this.getCommunicationTrailsCount();
   },
   methods: {
     ...mapActions(["setProcessing"]),
+      getReadableDateTime(timestamp) {
+      // const commonFunctions = new CommonFunctions();
+      return CommonFunctions.getReadableDateTime(timestamp);
+    },
     addNewCommunicationTrailEntry() {
       this.selectedCommunicationTrailEntry = null;
       this.newCommunicationTrailEntry = {
