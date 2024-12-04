@@ -1,5 +1,6 @@
 <template>
-  <v-navigation-drawer v-model="drawer" app  width="306" v-if="getUser != null">
+  <!-- rail permanent -->
+  <v-navigation-drawer v-model="drawer" app  width="306" v-if="getUser != null" >
     <div
       style="display: flex; justify-content: center; padding: 20px 50px"
       class="flash-container"
