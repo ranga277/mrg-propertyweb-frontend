@@ -1,5 +1,5 @@
 <template>
-  <div v-if="activeTab === tabType.COMMUNICATION_TRAIL">
+  <div v-if="activeTab === tabType.COMMUNICATION_TRAIL" style="flex: 1 0 auto;overflow-y: auto; height: 100px">
     <div style="display: grid; grid-template-columns: 0.5fr 1fr; gap: 2px">
       <!-- <v-card>
         <div class="pa-3" style="border: gainsboro solid 1px">
@@ -290,7 +290,8 @@
                   height: 60px;
                   width: 250px;
                   font-size: 12px;
-                ">
+                "
+                >
                 Attachment will be uploaded here. Upload status can be seen in
                 this area.
               </div>

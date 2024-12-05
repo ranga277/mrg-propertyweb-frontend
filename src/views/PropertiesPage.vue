@@ -278,6 +278,15 @@
               <template v-slot:[`item.imageUrl`]="{ item }">
                 <TableThumbnailImageComponent :item="item" />
               </template>
+              <template v-slot:[`item.projectName`]="{ item }">
+                {{ item.projectName ? item.projectName : "--- No Project ---" }}
+              </template>
+              <template v-slot:[`item.note`]="{ item }">
+                {{ item.note ? item.note : "---" }}
+              </template>
+              <template v-slot:[`item.owners`]="{ item }">
+                {{ item.owners ? item.owners : "---" }}
+              </template>
             </v-data-table>
 
             <!-- <v-row> -->

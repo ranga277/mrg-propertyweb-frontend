@@ -134,7 +134,7 @@ const routes = [
   },
 
   {
-    path: '/public_url',
+    path: '/public/:id',
     name: 'PublicURLPage',
     component: PublicURLPage
   },
@@ -164,6 +164,6 @@ router.beforeEach(async (to) => {
   const authRequired = !publicPages.includes(to.path);
 
   if (authRequired && store.getters.getUser == null) {
-    return '/login';
+    if(to.name != "PublicURLPage") return '/login';
   }
 });

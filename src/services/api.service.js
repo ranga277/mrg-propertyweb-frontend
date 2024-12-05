@@ -56,7 +56,7 @@ class Service {
         options.url = `/sellers/${options.id}/set_status`;
         options.method = Methods.PUT;
         CALLERS.caller(options, callback, errorCallback);
-    } 
+    }
 
 
     // Buyers
@@ -101,7 +101,27 @@ class Service {
         options.url = `/buyers/${options.id}/set_status`;
         options.method = Methods.PUT;
         CALLERS.caller(options, callback, errorCallback);
-    } 
+    }
+
+    //buyer requirement
+
+    getBuyerRequirementList(options, callback, errorCallback) {
+        options.url = `/buyer_requirement/list`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getBuyerRequirement(options, callback, errorCallback) {
+        options.url = `/buyer_requirement/${options.id}/${options.type}`;
+        options.method = Methods.GET;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getBuyerRequirementShareList(options, callback, errorCallback) {
+        options.url = `/buyer_requirement/${options.id}/share/list`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
 
     // Agents
 

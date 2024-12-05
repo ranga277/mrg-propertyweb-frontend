@@ -194,7 +194,7 @@
                 style="font-size: 20px; border-bottom: 1px solid black"
               >
                 Unit Details
-                {{ requestObj }}
+                <!-- {{ requestObj }} -->
               </v-row>
               <div style="display: flex; flex-direction: column; gap: 10px">
                 <v-row class="rowContainerWrapper">

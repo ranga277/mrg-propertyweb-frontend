@@ -250,7 +250,7 @@
                 "
                 class="main-v-card-border-color-class list-wrapper-background-color"
               >
-                <BuyerRequirement />
+                <BuyerRequirement :buyerId="$route.params.id" />
               </div>
             </v-row>
           </v-col>

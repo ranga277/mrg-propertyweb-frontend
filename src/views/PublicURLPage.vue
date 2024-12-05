@@ -57,7 +57,6 @@
                 hide-default-footer
                 hide-default-header
                 show-expand
-                show-select
               >
                 <template v-slot:[`item.image`]="{ item }">
                   <!-- <img :src="item.image" style="width: 50px; height: 50px" /> -->

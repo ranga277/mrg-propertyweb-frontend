@@ -396,7 +396,8 @@ export default {
         options,
         (response) => {
           this.propertyDetailObj = response.data;
-          this.getApartmentProject(this.propertyDetailObj.projectId);
+          if (this.propertyDetailObj.projectId)
+            this.getApartmentProject(this.propertyDetailObj.projectId);
           this.setProcessing(false);
         },
         (error) => {
