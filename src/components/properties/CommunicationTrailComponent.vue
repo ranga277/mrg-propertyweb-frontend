@@ -319,24 +319,7 @@
                     >{{ action.action }}</v-chip
                   >
 
-                  <!-- <v-chip color="pink lighten-3 ma-1" prepend-icon="mdi-plus"
-                    @click="addBuyerItem('Called', 'pink')"  :disabled="isBuyerItemSelected">Called</v-chip>
-
-                  <v-chip color="pink lighten-3 ma-1" prepend-icon="mdi-plus"
-                    @click="addBuyerItem('Link Shared', 'pink')">Link Shared
-                  </v-chip>
-                  <v-chip color="blue lighten-3 ma-1" prepend-icon="mdi-plus"
-                    @click="addBuyerItem('Visit', 'blue')">Visit</v-chip>
-                  <v-chip color="red lighten-4 ma-1" prepend-icon="mdi-plus"
-                    @click="addBuyerItem('No interest', 'red')">No interest</v-chip>
-                  <v-chip color="green lighten-3 ma-1" prepend-icon="mdi-plus"
-                    @click="addBuyerItem('Offer', 'green')">Offer</v-chip>
-                  <v-chip color="green lighten-3 ma-1" prepend-icon="mdi-plus"
-                    @click="addBuyerItem('Agreed to buy', 'green')">Agreed to buy</v-chip>
-                  <v-chip color="orange lighten-3 ma-1" prepend-icon="mdi-plus"
-                    @click="addBuyerItem('Declined', 'orange')">Declined</v-chip>
-                  <v-chip color="red lighten-4 ma-1" prepend-icon="mdi-plus"
-                    @click="addBuyerItem('Complained', 'red')">Complained</v-chip> -->
+          
                 </div>
 
                 <!-- Inputs Section -->
@@ -397,56 +380,17 @@
                 style="border: gainsboro solid 1px"
               >
                 <!-- Tags -->
-                <div class="d-flex flex-wrap mt-4" v-if="!isSellerItemSelected">
+                
+                  <div class="d-flex flex-wrap mt-4">
                   <v-chip
-                    color="pink lighten-3 ma-1"
+                    v-for="action of sellerActions"
+                    :key="action.action"
+                    :color="action.color + ' lighten-3 ma-1'"
                     prepend-icon="mdi-plus"
-                    @click="addSellerItem('Called', 'pink')"
-                    >Called</v-chip
-                  >
-
-                  <v-chip
-                    color="orange lighten-3 ma-1"
-                    prepend-icon="mdi-plus"
-                    @click="addSellerItem('Offer decline', 'orange')"
-                    >Offer decline</v-chip
-                  >
-                  <v-chip
-                    color="orange lighten-3 ma-1"
-                    prepend-icon="mdi-plus"
-                    @click="addSellerItem('Close', 'orange')"
-                    >Close</v-chip
-                  >
-                  <v-chip
-                    color="blue lighten-3 ma-1"
-                    prepend-icon="mdi-plus"
-                    @click="addSellerItem('Visit', 'blue')"
-                    >Visit</v-chip
-                  >
-                  <v-chip
-                    color="orange lighten-3 ma-1"
-                    prepend-icon="mdi-plus"
-                    @click="addSellerItem('Non Exclusive Agreed', 'orange')"
-                    >Non Exculusive Agreed</v-chip
-                  >
-                  <v-chip
-                    color="orange lighten-3 ma-1"
-                    prepend-icon="mdi-plus"
-                    @click="addSellerItem('Exclusive Agreed', 'orange')"
-                    >Exculusive Agreed</v-chip
-                  >
-                  <v-chip
-                    color="orange lighten-3 ma-1"
-                    prepend-icon="mdi-plus"
-                    @click="addSellerItem('Terms shared', 'orange')"
-                    >Terms shared</v-chip
-                  >
-                  <v-chip
-                    color="yellow-darken-2  ma-1"
-                    prepend-icon="mdi-plus"
-                    @click="addSellerItem('Document shared', 'yellow-darken-2')"
-                    >Document shared</v-chip
-                  >
+                    @click="addSellerItem(action.action, action.color)"
+                    :disabled="isSellerItemSelected"
+                    >{{ action.action }}</v-chip>
+             
                 </div>
 
                 <!-- Inputs Section -->
@@ -506,61 +450,24 @@
                 style="border: gainsboro solid 1px"
               >
                 <!-- Tags -->
-                <div class="d-flex flex-wrap mt-4" v-if="!isSelferItemSelected">
+                <!-- <div class="d-flex flex-wrap mt-4" v-if="!isSelferItemSelected"> -->
+                  <div class="d-flex flex-wrap mt-4">
                   <v-chip
-                    color="blue lighten-3 ma-1"
+                    v-for="action of selfActions"
+                    :key="action.action"
+                    :color="action.color + ' lighten-3 ma-1'"
                     prepend-icon="mdi-plus"
-                    @click="addSelfItem('Inspection', 'blue')"
-                    >Inspection</v-chip
+                    @click="addSelfItem(action.action, action.color)"
+                    :disabled="isSelfItemSelected"
+                    >{{ action.action }}</v-chip
                   >
-                  <v-chip
-                    color="blue lighten-3 ma-1"
-                    prepend-icon="mdi-plus"
-                    @click="addSelfItem('Call Seller', 'blue')"
-                    >Call Seller</v-chip
-                  >
-                  <v-chip
-                    color="orange lighten-3 ma-1"
-                    prepend-icon="mdi-plus"
-                    @click="addSelfItem('Document Collected', 'orange')"
-                    >Document Collected</v-chip
-                  >
-                  <v-chip
-                    color="green lighten-3 ma-1"
-                    prepend-icon="mdi-plus"
-                    @click="addSelfItem('Promo', 'green')"
-                    >Promo</v-chip
-                  >
-                  <v-chip
-                    color="blue lighten-3 ma-1"
-                    prepend-icon="mdi-plus"
-                    @click="addSelfItem('Call Buyer', 'blue')"
-                    >Call Buyer</v-chip
-                  >
-                  <v-chip
-                    color="orange lighten-3 ma-1"
-                    prepend-icon="mdi-plus"
-                    @click="addSelfItem('Document Requested', 'orange')"
-                    >Document Requested</v-chip
-                  >
-                  <v-chip
-                    color="orange lighten-3 ma-1"
-                    prepend-icon="mdi-plus"
-                    @click="addSelfItem('Inspection Requested', 'orange')"
-                    >Inspection Requested</v-chip
-                  >
-                  <v-chip
-                    color="orange lighten-3 ma-1"
-                    prepend-icon="mdi-plus"
-                    @click="addSelfItem('Terms shared', 'orange')"
-                    >Terms shared</v-chip
-                  >
+                
                 </div>
 
                 <!-- Inputs Section -->
 
                 <div
-                  v-if="isSelferItemSelected"
+                  v-if="isSelfItemSelected"
                   class="d-flex align-center mb-3"
                 >
                   <v-chip
@@ -1007,10 +914,30 @@ export default {
         { action: "Declined", color: "orange" },
         { action: "Complained", color: "red" },
       ],
+      sellerActions: [
+        { action: "Called", color: "pink" },
+        { action: "Offer decline", color: "orange" },
+        { action: "Close", color: "orange" },
+        { action: "Visit", color: "blue" },
+        { action: "Non Exclusive Agreed", color: "orange" },
+        { action: "Exclusive Agreed", color: "orange" },
+        { action: "Terms shared", color: "orange" },
+        { action: "Document shared", color: "yellow-darken-2" },
+      ],
+      selfActions: [
+        { action: "Inspection", color: "blue" },
+        { action: "Call Seller", color: "blue" },
+        { action: "Document Collected", color: "green" },
+        { action: "Promo", color: "pink" },
+        { action: "Call Buyer", color: "blue" },
+        { action: "Document Requested", color: "orange" },
+        { action: "Inspection Requested", color: "orange" },
+        { action: "Terms shared", color: "orange" },
+      ],
 
       isBuyerItemSelected: false,
       isSellerItemSelected: false,
-      isSelferItemSelected: false,
+      isSelfItemSelected: false,
 
       selectedCommunicationTrailEntry: null,
       newCommunicationTrailEntry: null,
@@ -1088,11 +1015,11 @@ export default {
     },
     addSelfItem(type, color) {
       this.selfItem = { type, color };
-      this.isSelferItemSelected = true;
+      this.isSelfItemSelected = true;
     },
     removeSelfItem() {
       this.selfItem = null;
-      this.isSelferItemSelected = false;
+      this.isSelfItemSelected = false;
     },
     formatDate(date) {
       const options = { year: "numeric", month: "short", day: "numeric" };
