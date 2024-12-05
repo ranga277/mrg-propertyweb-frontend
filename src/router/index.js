@@ -23,6 +23,7 @@ import AgentDetailsPage from '@/views/AgentDetailsPage.vue';
 import StaffDetailsPage from "@/views/StaffDetailsPage.vue";
 import PublicURLPage from '@/views/PublicURLPage.vue';
 import PropertiesDetailsPage from '@/views/PropertiesDetailsPage.vue';
+import PopupTestPage from "@/views/PopupTestPage.vue";
 
 const routes = [
   {
@@ -142,7 +143,11 @@ const routes = [
     name: "ComponentTestPage",
     component: ComponentTestPage
   },
-
+  {
+    path: "/popup_test",
+    name: "PopupTestPage",
+    component: PopupTestPage
+  },
 
 ];
 
