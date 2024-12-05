@@ -13,25 +13,7 @@
                   class="rowContainerWrapper"
                   style="display: flex; align-items: center; flex: 0"
                 >
-                  <v-col class="pa-0" v-if="!this.$route.query.id">
-                    <v-row
-                      class="rowContainerWrapper d-flex align-center"
-                      style=""
-                    >
-                      <div class="mr-2">Seller Name:</div>
-                      <v-select
-                        hide-details
-                        density="compact"
-                        variant="outlined"
-                        :items="sellerList"
-                        v-model="requestObj.sellerId"
-                        item-title="fullName"
-                        item-value="sellerId"
-                      >
-                      </v-select>
-                    </v-row>
-                  </v-col>
-                  <v-col class="pa-0">
+                  <v-col class="pa-0" cols="4">
                     <v-row class="rowContainerWrapper d-flex align-center">
                       <v-select
                         hide-details
@@ -40,6 +22,7 @@
                         label="Project"
                         placeholder="Select Project"
                         v-model="requestObj.projectId"
+                        @update:modelValue="changeProject"
                         :items="projectsList"
                         item-title="name"
                         item-value="projectId"
@@ -67,36 +50,14 @@
                       </div> -->
                     </v-row>
                   </v-col>
-                </v-row>
-                <v-row
-                  class="rowContainerWrapper"
-                  v-if="requestObj.projectId == 'No Project'"
-                >
-                  <v-col
-                    class="pa-0"
-                    style="display: flex; flex-direction: column; gap: 10px"
-                  >
-                    <div class="mr-2">Location Pin:</div>
-                    <v-row class="rowContainerWrapper">
-                      <v-text-field
-                        placeholder="Location pin"
-                        density="compact"
-                        variant="outlined"
-                        bg-color="white"
-                        hide-details
-                      ></v-text-field
-                      ><v-icon color="primary" size="40" style="cursor: pointer"
-                        >mdi-map-marker-outline</v-icon
-                      ></v-row
+                  <v-col class="pa-0" cols="2">
+                    <div
+                      style="
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                      "
                     >
-                  </v-col>
-                </v-row>
-                <v-row
-                  class="rowContainerWrapper d-flex align-center"
-                  style="flex: 0"
-                >
-                  <v-col class="pa-0" cols="4">
-                    <div style="display: flex; align-items: center">
                       <v-checkbox
                         class="mr-4"
                         hide-details
@@ -116,7 +77,7 @@
                       </v-checkbox>
                     </div>
                   </v-col>
-                  <v-col class="pa-0" cols="8">
+                  <v-col class="pa-0" cols="6">
                     <div style="display: flex; align-items: center; gap: 10px">
                       <v-row
                         v-if="sell"
@@ -126,6 +87,9 @@
                         <v-text-field
                           class="mr-2"
                           label="Sell agent"
+                          :model-value="
+                            sellAgent.agentId ? sellAgent.fullName : ''
+                          "
                           readonly
                           hide-details
                           variant="outlined"
@@ -141,7 +105,7 @@
                           "
                           @click="openDrawer"
                         >
-                          Change {{ sellAgent }}
+                          Change
                         </div>
                       </v-row>
                       <v-row
@@ -152,6 +116,9 @@
                         <v-text-field
                           class="mr-2"
                           label="Rent agent"
+                          :model-value="
+                            rentAgent.agentId ? rentAgent.fullName : ''
+                          "
                           readonly
                           hide-details
                           variant="outlined"
@@ -167,10 +134,57 @@
                           "
                           @click="openDrawer"
                         >
-                          Change {{ rentAgent }}
+                          Change
                         </div>
                       </v-row>
                     </div>
+                  </v-col>
+                </v-row>
+                <v-row
+                  class="rowContainerWrapper"
+                  v-if="requestObj.projectId == ''"
+                >
+                  <v-col
+                    class="pa-0"
+                    style="display: flex; flex-direction: column; gap: 10px"
+                  >
+                    <div class="mr-2">Location Pin:</div>
+                    <v-row class="rowContainerWrapper">
+                      <v-text-field
+                        v-model="requestObj.locationCity"
+                        placeholder="City"
+                        density="compact"
+                        variant="outlined"
+                        bg-color="white"
+                        hide-details
+                        readonly
+                      ></v-text-field>
+                      <v-text-field
+                        v-model="requestObj.locationLatitude"
+                        placeholder="Latitude"
+                        density="compact"
+                        variant="outlined"
+                        bg-color="white"
+                        hide-details
+                        readonly
+                      ></v-text-field>
+                      <v-text-field
+                        v-model="requestObj.locationLongitude"
+                        placeholder="Longitude"
+                        density="compact"
+                        variant="outlined"
+                        bg-color="white"
+                        hide-details
+                        readonly
+                      ></v-text-field>
+                      <v-icon
+                        color="primary"
+                        size="40"
+                        style="cursor: pointer"
+                        @click="onClickLocationPin"
+                        >mdi-map-marker-outline</v-icon
+                      ></v-row
+                    >
                   </v-col>
                 </v-row>
               </div>
@@ -180,41 +194,57 @@
                 style="font-size: 20px; border-bottom: 1px solid black"
               >
                 Unit Details
-                <!-- {{ requestObj }} -->
+                {{ requestObj }}
               </v-row>
               <div style="display: flex; flex-direction: column; gap: 10px">
                 <v-row class="rowContainerWrapper">
-                  <v-col class="pa-0 pr-3">
-                    <div>Ownership</div>
+                  <v-col class="pa-0 pr-3" v-if="!this.$route.query.id">
+                    <v-row
+                      class="rowContainerWrapper d-flex align-center"
+                      style=""
+                    >
+                      <div class="mr-2">Seller Name:</div>
+                      <v-select
+                        hide-details
+                        density="compact"
+                        variant="outlined"
+                        :items="sellerList"
+                        v-model="requestObj.sellerId"
+                        item-title="fullName"
+                        item-value="sellerId"
+                      >
+                      </v-select>
+                    </v-row>
                   </v-col>
                   <v-col class="pa-0 pl-3">
-                    <v-radio-group
-                      v-model="requestObj.ownership"
-                      inline
-                      hide-details
-                      density="compact"
+                    <v-row
+                      class="rowContainerWrapper"
+                      style="display: flex; justify-content: space-between"
                     >
-                      <div
-                        style="
-                          display: flex;
-                          justify-content: space-between;
-                          flex: 1;
-                        "
+                      <div>Ownership</div>
+                      <v-radio-group
+                        v-model="requestObj.ownership"
+                        inline
+                        hide-details
+                        density="compact"
+                        style="display: flex; justify-content: flex-end"
                       >
-                        <v-radio
-                          label="Absolute Owner"
-                          value="Absolute Owner"
-                        ></v-radio>
-                        <v-radio
-                          label="One of Owners"
-                          value="One of Owners"
-                        ></v-radio>
-                        <v-radio
-                          label="Power of attorney"
-                          value="Power of attorney"
-                        ></v-radio>
-                      </div>
-                    </v-radio-group>
+                        <div style="display: flex; gap: 10px">
+                          <v-radio
+                            label="Absolute Owner"
+                            value="Absolute Owner"
+                          ></v-radio>
+                          <v-radio
+                            label="One of Owners"
+                            value="One of Owners"
+                          ></v-radio>
+                          <v-radio
+                            label="Power of attorney"
+                            value="Power of attorney"
+                          ></v-radio>
+                        </div>
+                      </v-radio-group>
+                    </v-row>
                   </v-col>
                 </v-row>
                 <v-row
@@ -466,117 +496,170 @@
                   class="rowContainerWrapper"
                   style="display: flex; align-items: center"
                 >
-                  <v-col class="pa-0 pr-3"> Unit direction </v-col>
-                  <v-col class="pa-0 pl-3">
-                    <v-select
-                      density="compact"
-                      variant="outlined"
-                      hide-details
-                      v-model="requestObj.unitDirection"
-                      :items="[
-                        'North',
-                        'West',
-                        'East',
-                        'South',
-                        'North East',
-                        'North West',
-                        'South East',
-                        'South West',
-                      ]"
+                  <v-col class="pa-0 pr-3">
+                    <v-row
+                      class="rowContainerWrapper"
+                      style="display: flex; align-items: center"
                     >
-                    </v-select>
+                      <v-col class="pa-0 pr-2" cols="5"> Unit direction </v-col>
+                      <v-col class="pa-0 pl-2" cols="7">
+                        <v-select
+                          density="compact"
+                          variant="outlined"
+                          hide-details
+                          v-model="requestObj.unitDirection"
+                          :items="[
+                            'North',
+                            'West',
+                            'East',
+                            'South',
+                            'North East',
+                            'North West',
+                            'South East',
+                            'South West',
+                          ]"
+                        >
+                        </v-select>
+                      </v-col>
+                    </v-row>
+                  </v-col>
+                  <v-col class="pa-0 pl-3">
+                    <v-row
+                      class="rowContainerWrapper"
+                      style="display: flex; align-items: center"
+                    >
+                      <v-col class="pa-0 pr-2" cols="5">
+                        <v-checkbox
+                          v-model="requestObj.maidRoom"
+                          hide-details
+                          density="compact"
+                          label="Maid room"
+                        >
+                        </v-checkbox>
+                      </v-col>
+                      <v-col class="pa-0 pl-2" cols="7">
+                        <v-checkbox
+                          v-model="requestObj.maidToiletAndBathroom"
+                          hide-details
+                          density="compact"
+                          label="Maid Toilet & Bath"
+                        >
+                        </v-checkbox>
+                      </v-col>
+                    </v-row>
                   </v-col>
                 </v-row>
-                <v-row
-                  class="rowContainerWrapper"
-                  style="display: flex; align-items: center"
-                >
-                  <v-col class="pa-0 pr-3"> Condition </v-col>
-                  <v-col class="pa-0 pl-3">
-                    <v-select
-                      density="compact"
-                      variant="outlined"
-                      hide-details
-                      v-model="requestObj.condition"
-                      :items="['New', 'Used']"
-                    >
-                    </v-select>
-                  </v-col>
-                </v-row>
-                <v-row
-                  class="rowContainerWrapper"
-                  style="display: flex; align-items: center"
-                >
-                  <v-col class="pa-0 pr-3"> Views </v-col>
-                  <v-col class="pa-0 pl-3">
-                    <v-select
-                      density="compact"
-                      variant="outlined"
-                      hide-details
-                      v-model="requestObj.views"
-                      :items="['View 1', 'View 2']"
-                    >
-                    </v-select>
-                  </v-col>
-                </v-row>
-                <v-row
-                  class="rowContainerWrapper"
-                  style="display: flex; align-items: center"
-                >
-                  <v-col class="pa-0 pr-3"> Furniture </v-col>
-                  <v-col class="pa-0 pl-3">
-                    <v-radio-group
-                      v-model="requestObj.furniture"
-                      inline
-                      hide-details
-                      density="compact"
-                    >
-                      <div
-                        style="
-                          display: flex;
-                          justify-content: space-between;
-                          flex: 1;
-                        "
-                      >
-                        <v-radio
-                          label="Unfurnished"
-                          value="Unfurnished"
-                        ></v-radio>
-                        <v-radio label="Furnished" value="Furnished"></v-radio>
-                        <v-radio
-                          label="Semi Furnished"
-                          value="Semi_Furnished"
-                        ></v-radio>
-                      </div>
-                    </v-radio-group>
-                  </v-col>
-                </v-row>
-
                 <v-row
                   class="rowContainerWrapper"
                   style="display: flex; align-items: center"
                 >
                   <v-col class="pa-0 pr-3">
-                    <v-checkbox
-                      v-model="requestObj.maidRoom"
-                      class="mr-4"
-                      hide-details
-                      density="compact"
-                      label="Maid room"
+                    <v-row
+                      class="rowContainerWrapper"
+                      style="display: flex; align-items: center"
                     >
-                    </v-checkbox>
+                      <v-col class="pa-0 pr-2" cols="5"> Condition </v-col>
+                      <v-col class="pa-0 pl-2" cols="7">
+                        <v-select
+                          density="compact"
+                          variant="outlined"
+                          hide-details
+                          v-model="requestObj.condition"
+                          :items="['New', 'Used']"
+                        >
+                        </v-select>
+                      </v-col>
+                    </v-row>
                   </v-col>
                   <v-col class="pa-0 pl-3">
-                    <v-checkbox
-                      v-model="requestObj.maidToiletAndBathroom"
-                      class="mr-4"
-                      hide-details
-                      density="compact"
-                      label="Maid Toilet & Bath"
+                    <v-row
+                      class="rowContainerWrapper"
+                      style="display: flex; align-items: center"
                     >
-                    </v-checkbox>
+                      <v-col class="pa-0 pr-2" cols="5"> Views </v-col>
+                      <v-col class="pa-0 pl-2" cols="7">
+                        <v-select
+                          density="compact"
+                          variant="outlined"
+                          hide-details
+                          v-model="requestObj.views"
+                          :items="['View 1', 'View 2']"
+                        >
+                        </v-select>
+                      </v-col>
+                    </v-row>
                   </v-col>
                 </v-row>
+                <v-row
+                  class="rowContainerWrapper"
+                  style="display: flex; align-items: center"
+                >
+                  <v-col class="pa-0 pr-3">
+                    <v-row
+                      class="rowContainerWrapper"
+                      style="display: flex; align-items: center"
+                    >
+                      <v-col class="pa-0 pr-2" cols="5"> Occupation </v-col>
+                      <v-col class="pa-0 pl-2" cols="7">
+                        <v-select
+                          density="compact"
+                          variant="outlined"
+                          hide-details
+                          v-model="requestObj.occupation"
+                          :items="['test 1', 'test 2']"
+                        >
+                        </v-select>
+                      </v-col>
+                    </v-row>
+                  </v-col>
+                  <v-col class="pa-0 pl-3">
+                    <v-row
+                      class="rowContainerWrapper"
+                      style="display: flex; justify-content: space-between"
+                    >
+                      <div>Furniture</div>
+                      <v-radio-group
+                        v-model="requestObj.furniture"
+                        inline
+                        hide-details
+                        density="compact"
+                        style="display: flex; justify-content: flex-end"
+                      >
+                        <div style="display: flex; gap: 10px">
+                          <v-radio
+                            label="Unfurnished"
+                            value="Unfurnished"
+                          ></v-radio>
+                          <v-radio
+                            label="Furnished"
+                            value="Furnished"
+                          ></v-radio>
+                          <v-radio
+                            label="Semi Furnished"
+                            value="Semi_Furnished"
+                          ></v-radio>
+                        </div>
+                      </v-radio-group>
+                    </v-row>
+                  </v-col>
+                </v-row>
+                <v-row
+                  class="rowContainerWrapper"
+                  style="display: flex; align-items: center"
+                >
+                  <v-col class="pa-0 pr-3"> </v-col>
+                  <v-col class="pa-0 pl-3">
+                    <v-row class="rowContainerWrapper">
+                      <v-checkbox
+                        hide-details
+                        v-model="requestObj.exclusive"
+                        density="compact"
+                        label="Exclusive"
+                      ></v-checkbox>
+                    </v-row>
+                  </v-col>
+                </v-row>
+
                 <v-row
                   class="rowContainerWrapper"
                   style="display: flex; align-items: center"
@@ -637,7 +720,7 @@
                     </v-col>
                   </v-row>
                 </div>
-                <v-row
+                <!-- <v-row
                   class="rowContainerWrapper"
                   style="
                     display: flex;
@@ -649,36 +732,7 @@
                   <v-icon color="primary" style="cursor: pointer"
                     >mdi-upload</v-icon
                   >
-                </v-row>
-                <v-row
-                  class="rowContainerWrapper"
-                  style="
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-between;
-                  "
-                >
-                  Attach photos
-                  <v-icon color="primary" style="cursor: pointer"
-                    >mdi-upload</v-icon
-                  >
-                </v-row>
-                <v-row
-                  class="rowContainerWrapper"
-                  style="display: flex; align-items: center"
-                >
-                  <v-col class="pa-0 pr-3"> Occupation </v-col>
-                  <v-col class="pa-0 pl-3">
-                    <v-select
-                      density="compact"
-                      variant="outlined"
-                      hide-details
-                      v-model="requestObj.occupation"
-                      :items="['test 1', 'test 2']"
-                    >
-                    </v-select>
-                  </v-col>
-                </v-row>
+                </v-row> -->
               </div>
               <v-row
                 class="rowContainerWrapper my-2"
@@ -757,21 +811,7 @@
                       </v-radio-group>
                     </v-col>
                   </v-row>
-                  <v-row
-                    class="rowContainerWrapper"
-                    style="
-                      display: flex;
-                      align-items: center;
-                      justify-content: space-between;
-                    "
-                  >
-                    <div>Exclusive</div>
-                    <v-checkbox
-                      hide-details
-                      v-model="requestObj.rentInformation.exclusive"
-                      density="compact"
-                    ></v-checkbox>
-                  </v-row>
+
                   <v-row
                     class="rowContainerWrapper"
                     style="
@@ -993,21 +1033,6 @@
                   Property sell information
                 </v-row>
                 <div style="display: flex; flex-direction: column; gap: 10px">
-                  <v-row
-                    class="rowContainerWrapper"
-                    style="
-                      display: flex;
-                      align-items: center;
-                      justify-content: space-between;
-                    "
-                  >
-                    <div>Exclusive</div>
-                    <v-checkbox
-                      hide-details
-                      v-model="requestObj.sellInformation.exclusive"
-                      density="compact"
-                    ></v-checkbox>
-                  </v-row>
                   <v-row
                     class="rowContainerWrapper"
                     style="display: flex; align-items: center"
@@ -1258,26 +1283,38 @@
         <v-btn> Save Changes </v-btn>
       </v-row>
     </v-navigation-drawer>
+    <SetAcceptableLocation
+      :title="'Set Acceptable Location'"
+      :locationSelectTopic="'Select Location'"
+      :isRadiusInputAvailable="false"
+      :showLoactionsDialog="showLoactionsDialog"
+      :locationPinsLimit="1"
+      :selectedLocationObj="selectedLocationObj"
+      @close-dialog-set-location="closeAddLocationsDialog"
+      @set-locations-emitted="setLocationsTriggered"
+    />
   </div>
 </template>
 
 <script>
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
+import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
+import { PropertyTypeEnums } from "@/commons/enums";
 export default {
   data() {
     return {
       requestObj: {
         sellerId: "",
-        locationLatitude: 7.212587760298923,
-        locationLongitude: 79.85030936492338,
-        locationCity: "Negombo",
+        locationLatitude: null,
+        locationLongitude: null,
+        locationCity: "",
         rentAgentId: "",
         sellAgentId: "",
-        ownership: "",
+        ownership: "Absolute Owner",
         owners: "",
         note: "",
-        projectId: "",
+        projectId: null,
         type: "",
         unitNo: "",
         noOfUnitsOnFloor: 0,
@@ -1289,7 +1326,7 @@ export default {
         noOfCommonBathrooms: 0,
         unitAreaSqft: 0,
         noOfBalconies: 0,
-        furniture: "",
+        furniture: "Unfurnished",
         unitDirection: "",
         condition: "",
         views: "",
@@ -1304,42 +1341,17 @@ export default {
         rentOrSell: "",
         maidRoom: false,
         maidToiletAndBathroom: false,
-        rentInformation: {
-          paymentStatus: "",
-          exclusive: false,
-          onlyForeigners: false,
-          minimumTermMonths: 0,
-          rentInAdvanceMonth: 0,
-          securityDeposit: 0,
-          rentFee: 0,
-          includeManagementFee: false,
-          managementFee: 0,
-          negotiable: false,
-          includingSinkingFund: false,
-          sinkingFund: 0,
-        },
-        sellInformation: {
-          exclusive: false,
-          paymentStatus: "",
-          deedStatus: "",
-          managementFee: 0,
-          includingSinkingFund: false,
-          sinkingFund: 0,
-        },
       },
       projectsList: [],
       sellerList: [],
       rent: false,
       sell: false,
-      sellAgent: "",
-      rentAgent: "",
+      sellAgent: {},
+      rentAgent: {},
       drawer: false,
+      showLoactionsDialog: false,
+      selectedLocationObj: {},
     };
-  },
-  watch: {
-    type: function () {
-      this.requestObj.type = this.type;
-    },
   },
   computed: {
     // getParkings(){
@@ -1348,6 +1360,9 @@ export default {
   props: {
     type: String,
     id: String,
+  },
+  components: {
+    SetAcceptableLocation,
   },
   created() {
     this.setType();
@@ -1367,7 +1382,7 @@ export default {
         var num = val - this.requestObj.parkings.length;
         for (let index = 0; index < num; index++) {
           this.requestObj.parkings.push({
-            covered: "",
+            covered: "Covered",
             identification: "",
           });
         }
@@ -1376,7 +1391,7 @@ export default {
       }
     },
     setType() {
-      this.requestObj.type = this.type;
+      this.requestObj.type = PropertyTypeEnums.APARTMENT;
     },
     actionButtonClicked() {
       if (this.id != "x") {
@@ -1398,7 +1413,7 @@ export default {
         (res) => {
           console.log(res.data);
           this.Alert.success("Apartment created!", true);
-          this.$router.back();
+          this.$router.push("/properties");
           //   this.setProcessing(false);
         },
         (err) => {
@@ -1408,7 +1423,6 @@ export default {
       );
     },
     getApartmentDetails(id) {
-      // this.setProcessing(true);
       const options = {
         id: id,
         data: {},
@@ -1419,11 +1433,28 @@ export default {
           console.log(res.data);
           this.requestObj = res.data;
           this.setRentAndSell("Get", this.requestObj.rentOrSell);
-          // this.setProcessing(false);
+          if (
+            this.requestObj.rentOrSell &&
+            this.requestObj.locationCity &&
+            this.requestObj.locationLatitude &&
+            this.requestObj.locationLongitude &&
+            !this.requestObj.rentAgentId &&
+            !this.requestObj.sellAgentId
+          ) {
+            this.getNearestAgentFunction(this.requestObj);
+          } else {
+            if (this.requestObj.rentOrSell == "SELL") {
+              this.getAgent(this.requestObj.sellAgentId, "SELL");
+            } else if (this.requestObj.rentOrSell == "RENT") {
+              this.getAgent(this.requestObj.rentAgentId, "RENT");
+            } else if (this.requestObj.rentOrSell == "BOTH") {
+              this.getAgent(this.requestObj.sellAgentId, "SELL");
+              this.getAgent(this.requestObj.rentAgentId, "RENT");
+            }
+          }
         },
         (err) => {
           console.log(err);
-          // this.setProcessing(false);
         }
       );
     },
@@ -1438,7 +1469,7 @@ export default {
         (res) => {
           console.log(res.data);
           this.Alert.success("Apartment updated!", true);
-          this.$router.back();
+          this.$router.push("/properties");
           //   this.setProcessing(false);
         },
         (err) => {
@@ -1485,7 +1516,7 @@ export default {
         options,
         (response) => {
           this.projectsList = response.data;
-          this.projectsList.push("No Project");
+          this.projectsList.push({ name: "No Project", projectId: "" });
         },
         (error) => {
           EventBus.emit("showToast", {
@@ -1545,53 +1576,102 @@ export default {
         }
       );
     },
+    getNearestAgentFunction(obj) {
+      if (obj.rentOrSell == "RENT") {
+        this.getClosestAgent(
+          PropertyTypeEnums.APARTMENT,
+          obj.rentOrSell,
+          this.requestObj.locationLongitude,
+          this.requestObj.locationLatitude
+        );
+      } else if (obj.rentOrSell == "SELL") {
+        this.getClosestAgent(
+          PropertyTypeEnums.APARTMENT,
+          obj.rentOrSell,
+          this.requestObj.locationLongitude,
+          this.requestObj.locationLatitude
+        );
+      } else if (obj.rentOrSell == "BOTH") {
+        this.getClosestAgent(
+          PropertyTypeEnums.APARTMENT,
+          "RENT",
+          this.requestObj.locationLongitude,
+          this.requestObj.locationLatitude
+        );
+        this.getClosestAgent(
+          PropertyTypeEnums.APARTMENT,
+          "SELL",
+          this.requestObj.locationLongitude,
+          this.requestObj.locationLatitude
+        );
+      }
+    },
+    getAgent(id, val) {
+      const options = {
+        id: id,
+        data: {},
+      };
+      Service.getAgent(
+        options,
+        (res) => {
+          if (val == "SELL") {
+            this.sellAgent = res.data;
+          } else if (val == "RENT") {
+            this.rentAgent = res.data;
+          }
+        },
+        (err) => {
+          console.log(err);
+        }
+      );
+    },
+
     setRentAndSell(label, val) {
+      this.rentAgent = {};
+      this.sellAgent = {};
+
       switch (label) {
         case "Get":
           if (val == "RENT") {
             this.rent = true;
-            this.getClosestAgent(
-              this.requestObj.propertyClass,
-              val,
-              this.requestObj.locationLongitude,
-              this.requestObj.locationLatitude
-            );
           } else if (val == "SELL") {
             this.sell = true;
-            this.getClosestAgent(
-              this.requestObj.propertyClass,
-              val,
-              this.requestObj.locationLongitude,
-              this.requestObj.locationLatitude
-            );
           } else if (val == "BOTH") {
             this.rent = true;
             this.sell = true;
-            this.getClosestAgent(
-              this.requestObj.propertyClass,
-              "RENT",
-              this.requestObj.locationLongitude,
-              this.requestObj.locationLatitude
-            );
-            this.getClosestAgent(
-              this.requestObj.propertyClass,
-              "SELL",
-              this.requestObj.locationLongitude,
-              this.requestObj.locationLatitude
-            );
           }
           break;
 
         case "Rent":
           if (val == true) {
+            this.defaultRentInformation();
             if (this.sell == true) {
               this.requestObj.rentOrSell = "BOTH";
             } else {
               this.requestObj.rentOrSell = "RENT";
             }
+            if (
+              this.requestObj.rentOrSell &&
+              this.requestObj.locationCity &&
+              this.requestObj.locationLatitude &&
+              this.requestObj.locationLongitude
+            ) {
+              this.getNearestAgentFunction(this.requestObj);
+            }
           } else {
+            if (this.requestObj.rentInformation) {
+              delete this.requestObj.rentInformation;
+            }
             if (this.sell == true) {
               this.requestObj.rentOrSell = "SELL";
+              if (
+                this.requestObj.rentOrSell &&
+                this.requestObj.locationCity &&
+                this.requestObj.locationLatitude &&
+                this.requestObj.locationLongitude
+              ) {
+                this.getNearestAgentFunction(this.requestObj);
+              }
             } else {
               this.requestObj.rentOrSell = "";
             }
@@ -1599,15 +1679,35 @@ export default {
           break;
 
         case "Sell":
+          this.defaultSellInformation();
           if (val == true) {
             if (this.rent == true) {
               this.requestObj.rentOrSell = "BOTH";
             } else {
               this.requestObj.rentOrSell = "SELL";
             }
+            if (
+              this.requestObj.rentOrSell &&
+              this.requestObj.locationCity &&
+              this.requestObj.locationLatitude &&
+              this.requestObj.locationLongitude
+            ) {
+              this.getNearestAgentFunction(this.requestObj);
+            }
           } else {
+            if (this.requestObj.sellInformation) {
+              delete this.requestObj.sellInformation;
+            }
             if (this.rent == true) {
               this.requestObj.rentOrSell = "RENT";
+              if (
+                this.requestObj.rentOrSell &&
+                this.requestObj.locationCity &&
+                this.requestObj.locationLatitude &&
+                this.requestObj.locationLongitude
+              ) {
+                this.getNearestAgentFunction(this.requestObj);
+              }
             } else {
               this.requestObj.rentOrSell = "";
             }
@@ -1617,6 +1717,31 @@ export default {
         default:
           break;
       }
+    },
+
+    defaultRentInformation() {
+      this.requestObj.rentInformation = {
+        paymentStatus: "Balance to be paid",
+        onlyForeigners: false,
+        minimumTermMonths: 0,
+        rentInAdvanceMonth: 0,
+        securityDeposit: 0,
+        rentFee: 0,
+        includeManagementFee: false,
+        managementFee: 0,
+        negotiable: false,
+        includingSinkingFund: false,
+        sinkingFund: 0,
+      };
+    },
+    defaultSellInformation() {
+      this.requestObj.sellInformation = {
+        paymentStatus: "Balance to be paid",
+        deedStatus: "",
+        managementFee: 0,
+        includingSinkingFund: false,
+        sinkingFund: 0,
+      };
     },
     getClosestAgent(pClass, tType, lng, lat) {
       const options = {
@@ -1633,10 +1758,22 @@ export default {
         options,
         (response) => {
           if (tType == "RENT") {
-            this.rentAgent = response.data;
+            if (response.data.agentId) {
+              this.rentAgent = response.data;
+              this.requestObj.rentAgentId = response.data.agentId;
+            } else {
+              this.rentAgent = {};
+              this.requestObj.rentAgentId = "";
+            }
           }
           if (tType == "SELL") {
-            this.sellAgent = response.data;
+            if (response.data.agentId) {
+              this.sellAgent = response.data;
+              this.requestObj.sellAgentId = response.data.agentId;
+            } else {
+              this.sellAgent = {};
+              this.requestObj.sellAgentId = "";
+            }
           }
         },
         (error) => {
@@ -1653,6 +1790,84 @@ export default {
     },
     openDrawer() {
       this.drawer = true;
+    },
+    openAddLocationsDialog(mode, item) {
+      if (mode == "VIEW") this.selectedLocationObj = item;
+      else this.selectedLocationObj = {};
+      this.showLoactionsDialog = true;
+    },
+    closeAddLocationsDialog() {
+      this.showLoactionsDialog = false;
+      this.selectedLocationObj = {};
+    },
+    setLocationsTriggered(item) {
+      if (item.locations.length > 0) {
+        this.requestObj.locationCity = item.locations[0].cities[0];
+        this.requestObj.locationLatitude = item.locations[0].lat;
+        this.requestObj.locationLongitude = item.locations[0].lng;
+        if (
+          this.requestObj.rentOrSell &&
+          this.requestObj.locationCity &&
+          this.requestObj.locationLatitude &&
+          this.requestObj.locationLongitude
+        ) {
+          this.getNearestAgentFunction(this.requestObj);
+        }
+      }
+    },
+    onClickLocationPin() {
+      if (
+        this.requestObj.locationCity &&
+        this.requestObj.locationLatitude &&
+        this.requestObj.locationLongitude
+      ) {
+        var obj = {};
+        // cities: ["colombo"];
+        // lat: 6.891734636993747;
+        // latitude: 6.891734636993747;
+        // lng: 79.8775086912936;
+        // longitude: 79.8775086912936;
+        // radius: 0;
+        // sortIndex: 0;
+        obj.lat = parseFloat(this.requestObj.locationLatitude);
+        obj.latitude = parseFloat(this.requestObj.locationLatitude);
+        obj.lng = parseFloat(this.requestObj.locationLongitude);
+        obj.longitude = parseFloat(this.requestObj.locationLongitude);
+        obj.cities = [];
+        obj.cities.push(this.requestObj.locationCity);
+        obj.sortIndex = 0;
+        this.openAddLocationsDialog("VIEW", obj);
+      } else {
+        this.openAddLocationsDialog("ADD");
+      }
+    },
+    changeProject() {
+      if (this.requestObj.projectId && this.projectsList.length > 0) {
+        var findObj = this.projectsList.find(
+          (obj) => obj.projectId == this.requestObj.projectId
+        );
+        this.requestObj.locationCity = findObj.locationCity;
+        this.requestObj.locationLatitude = findObj.locationLatitude;
+        this.requestObj.locationLongitude = findObj.locationLongitude;
+        if (
+          this.requestObj.rentOrSell &&
+          this.requestObj.locationCity &&
+          this.requestObj.locationLatitude &&
+          this.requestObj.locationLongitude
+        ) {
+          this.getNearestAgentFunction(this.requestObj);
+        }
+
+        // console.log(findObj);
+      } else {
+        this.requestObj.locationLatitude = null;
+        this.requestObj.locationLongitude = null;
+        this.requestObj.locationCity = "";
+        this.rentAgent = {};
+        this.requestObj.rentAgentId = "";
+        this.sellAgent = {};
+        this.requestObj.sellAgentId = "";
+      }
     },
   },
 };

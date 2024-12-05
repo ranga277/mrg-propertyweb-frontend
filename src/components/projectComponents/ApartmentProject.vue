@@ -1,6 +1,6 @@
 <template>
   <div class="content-wrap">
-    <!-- {{ requestObj }} -->
+    {{ requestObj }}
     <v-row class="rowContainerWrapper" style="overflow-y: auto">
       <v-col
         class="pa-0"
@@ -68,14 +68,37 @@
                     style="padding-bottom: 5px"
                   >
                     <v-text-field
-                      class="pb-2"
-                      placeholder="Location pin"
+                      v-model="requestObj.locationCity"
+                      placeholder="City"
                       density="compact"
                       variant="outlined"
                       bg-color="white"
                       hide-details
+                      readonly
+                    ></v-text-field>
+                    <v-text-field
+                      v-model="requestObj.locationLatitude"
+                      placeholder="Latitude"
+                      density="compact"
+                      variant="outlined"
+                      bg-color="white"
+                      hide-details
+                      readonly
+                    ></v-text-field>
+                    <v-text-field
+                      v-model="requestObj.locationLongitude"
+                      placeholder="Longitude"
+                      density="compact"
+                      variant="outlined"
+                      bg-color="white"
+                      hide-details
+                      readonly
                     ></v-text-field
-                    ><v-icon color="primary" size="40" style="cursor: pointer"
+                    ><v-icon
+                      color="primary"
+                      size="40"
+                      style="cursor: pointer"
+                      @click="onClickLocationPin"
                       >mdi-map-marker-outline</v-icon
                     ></v-row
                   >
@@ -803,22 +826,36 @@
             </v-row>
           </v-card>
         </div>
-        <v-row class="rowContainerWrapper mb-5" style="flex: 0">
-          <v-spacer></v-spacer>
-          <v-btn
-            class="main-txt-color-class font-weight-bold pl-8 pr-8 ma-2"
-            @click="actionButtonClicked"
-            >Save</v-btn
-          >
-          <v-spacer></v-spacer>
-        </v-row>
       </v-col>
     </v-row>
+    <v-row class="rowContainerWrapper pa-3" style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex: 0;
+        ">
+      <v-btn
+        class="main-txt-color-class font-weight-bold pl-8 pr-8 ma-2"
+        @click="actionButtonClicked"
+        >Save</v-btn
+      >
+    </v-row>
+    <SetAcceptableLocation
+      :title="'Set Acceptable Location'"
+      :locationSelectTopic="'Select Location'"
+      :isRadiusInputAvailable="false"
+      :showLoactionsDialog="showLoactionsDialog"
+      :locationPinsLimit="1"
+      :selectedLocationObj="selectedLocationObj"
+      @close-dialog-set-location="closeAddLocationsDialog"
+      @set-locations-emitted="setLocationsTriggered"
+    />
   </div>
 </template>
 
 <script>
 import Service from "@/services/api.service";
+import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
 export default {
   data() {
     return {
@@ -829,9 +866,9 @@ export default {
         company: "",
         contractor: "",
         address: "",
-        locationLatitude: "7.212587760298923",
-        locationLongitude: "79.85030936492338",
-        locationCity: "Negombo",
+        locationLatitude: null,
+        locationLongitude: null,
+        locationCity: "",
         additionalNotes: "",
         landmarks: [],
         towns: [],
@@ -856,11 +893,16 @@ export default {
         additionalFeatures: [],
         deeds: [],
       },
+      showLoactionsDialog: false,
+      selectedLocationObj: {},
     };
   },
   props: {
     type: String,
     id: String,
+  },
+  components: {
+    SetAcceptableLocation,
   },
   created() {
     this.setNoOfTowers();
@@ -953,7 +995,7 @@ export default {
     setType() {
       this.requestObj.type = this.type;
     },
-    
+
     save() {
       //   this.setProcessing(true);
       const options = {
@@ -1019,6 +1061,56 @@ export default {
         this.update();
       } else {
         this.save();
+      }
+    },
+    openAddLocationsDialog(mode, item) {
+      if (mode == "VIEW") this.selectedLocationObj = item;
+      else this.selectedLocationObj = {};
+      this.showLoactionsDialog = true;
+    },
+    closeAddLocationsDialog() {
+      this.showLoactionsDialog = false;
+      this.selectedLocationObj = {};
+    },
+    onClickLocationPin() {
+      if (
+        this.requestObj.locationCity &&
+        this.requestObj.locationLatitude &&
+        this.requestObj.locationLongitude
+      ) {
+        var obj = {};
+        // cities: ["colombo"];
+        // lat: 6.891734636993747;
+        // latitude: 6.891734636993747;
+        // lng: 79.8775086912936;
+        // longitude: 79.8775086912936;
+        // radius: 0;
+        // sortIndex: 0;
+        obj.lat = parseFloat(this.requestObj.locationLatitude);
+        obj.latitude = parseFloat(this.requestObj.locationLatitude);
+        obj.lng = parseFloat(this.requestObj.locationLongitude);
+        obj.longitude = parseFloat(this.requestObj.locationLongitude);
+        obj.cities = [];
+        obj.cities.push(this.requestObj.locationCity);
+        obj.sortIndex = 0;
+        this.openAddLocationsDialog("VIEW", obj);
+      } else {
+        this.openAddLocationsDialog("ADD");
+      }
+    },
+    setLocationsTriggered(item) {
+      if (item.locations.length > 0) {
+        this.requestObj.locationCity = item.locations[0].cities[0];
+        this.requestObj.locationLatitude = item.locations[0].lat;
+        this.requestObj.locationLongitude = item.locations[0].lng;
+        if (
+          this.requestObj.rentOrSell &&
+          this.requestObj.locationCity &&
+          this.requestObj.locationLatitude &&
+          this.requestObj.locationLongitude
+        ) {
+          this.getNearestAgentFunction(this.requestObj);
+        }
       }
     },
   },

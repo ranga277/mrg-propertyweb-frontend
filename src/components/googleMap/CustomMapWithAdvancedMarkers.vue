@@ -15,6 +15,7 @@
       density="compact"
       variant="outlined"
       v-model="city"
+      @input="changeCity"
       placeholder="Enter city"
     ></v-text-field>
   </div>
@@ -159,6 +160,7 @@ export default {
       this.city = "";
       this.circles = [];
       this.locations = items;
+      console.log("location",this.locations);
       if (this.locations.length > 0) {
         this.radius = this.locations[0].radius;
         this.city = this.locations[0].cities[0];
@@ -227,6 +229,12 @@ export default {
       if (country) {
         this.mapCenter = { lat: country.lat, lng: country.lng };
         this.mapZoom = country.zoom;
+      }
+    },
+    changeCity(){
+      // console.log(this.city);
+      if (this.city && this.locations.length > 0 && this.locations[0].cities && this.locations[0].cities.length > 0) {
+        this.locations[0].cities[0] = this.city;
       }
     },
     async getNearbyCities(position) {
