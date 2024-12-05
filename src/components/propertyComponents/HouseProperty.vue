@@ -847,18 +847,59 @@
                   <v-col>
                     <div
                       style="
+                        display: grid;
+                        grid-template-columns: 1fr;
+                        row-gap: 5px;
+                        column-gap: 5px;
+                      "
+                    >
+                      <div
+                        style="
+                          display: grid;
+                          grid-template-columns: 1fr 1fr;
+                          row-gap: 5px;
+                          column-gap: 5px;
+                        "
+                      >
+                        <div>
+                          <div style="display: flex">No of Floors</div>
+                        </div>
+                        <div>
+                          <div class="mb-0 mr-4">
+                            <v-text-field
+                              type="number"
+                              label=""
+                              v-model="requestObj.noOfFloors"
+                              variant="outlined"
+                              density="compact"
+                              persistent-counter
+                              placeholder=""
+                              bg-color="white"
+                              hide-details
+                              @update:model-value="
+                                changeNoOfFloors(requestObj.noOfFloors)
+                              "
+                            ></v-text-field>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </v-col>
+                  <v-col v-for="(item, idx) in requestObj.floors" :key="idx">
+                    <div
+                      style="
                         display: flex;
                         border-bottom: 1px solid black;
                         font-size: 18px;
                       "
                     >
-                      Ground
+                      Ground +{{ idx + 1 }}
                       <v-spacer></v-spacer>
                       <v-select
                         hide-details
                         max-width="160px"
                         density="compact"
-                        :items="Ground"
+                        :items="ground"
                         item-title=""
                         item-value=""
                       >
@@ -1108,7 +1149,7 @@
                       class="rowContainerWrapper"
                       style="display: flex; align-items: center"
                     >
-                      <v-col class="pa-0 pr-3"> Hot Water </v-col>
+                      <v-col class="pa-0 pr-3"> Electricity </v-col>
                       <v-spacer></v-spacer>
                       <v-col class="pa-0 pl-3">
                         <v-radio-group
@@ -1584,7 +1625,8 @@ export default {
         projectId: "",
         type: "",
         unitNo: "",
-        noOfUnitsOnFloor: 0,
+        noOfFloors: 0,
+        floors: [],
         towerNoOrName: "",
         floorNo: 0,
         noOfRooms: 0,
@@ -1610,7 +1652,6 @@ export default {
           securityDeposit: 0,
           rentFee: 0,
           includeManagementFee: false,
-          managementFee: 0,
         },
         sellInformation: {
           exclusive: false,
@@ -1627,6 +1668,7 @@ export default {
       conditionList: ["item 1", "item 2"],
       viewsList: ["item 1", "item 2"],
       houseDirectionList: ["item 1", "item 2"],
+      ground: ["Cut Cement", "Terrazzo"],
       indoorFeatures: [
         { name: "Maid's Room" },
         { name: "Maid's Toilet" },
@@ -1886,6 +1928,14 @@ export default {
 
         default:
           break;
+      }
+    },
+    changeNoOfFloors(noOfFloors) {
+      if (noOfFloors) {
+        this.requestObj.floors = [];
+        for (let i = 0; i < noOfFloors; i++) {
+          this.requestObj.floors.push({ landmark: "", distance: "" });
+        }
       }
     },
   },
