@@ -1,5 +1,11 @@
 <template>
-  <v-navigation-drawer v-model="drawer" app  width="306" v-if="getUser != null">
+  <!-- rail permanent -->
+  <v-navigation-drawer
+    v-model="drawer"
+    app
+    width="306"
+    v-if="getUser != null && $route.name && $route.name != 'PublicURLPage'"
+  >
     <div
       style="display: flex; justify-content: center; padding: 20px 50px"
       class="flash-container"
@@ -35,7 +41,8 @@
           active-class="main-item-active-class"
         >
           <template v-slot:activator="{ props }">
-            <v-list-item class="ma-0"
+            <v-list-item
+              class="ma-0"
               v-bind="props"
               :active="item.value == selectedNav.sublink ? true : false"
               active-class="main-item-active-class"
@@ -202,6 +209,16 @@ export default {
           ],
         },
         {
+          title: "Promotions",
+          value: "Promotions",
+          prependIcon: "mdi-wallet-giftcard",
+          appendIcon: "mdi-chevron-right",
+          activeColor: "#19CAD0",
+          baseColor: "#3A3A3A",
+          redirect: "/promotions",
+          permission: [UserRoleEnums.SUPER_ADMIN],
+        },
+        {
           title: "Franchisees",
           value: "Franchisees",
           prependIcon: "mdi-shield-account",
@@ -229,6 +246,16 @@ export default {
           activeColor: "#19CAD0",
           baseColor: "#3A3A3A",
           redirect: "/user_management",
+          permission: [UserRoleEnums.SUPER_ADMIN],
+        },
+        {
+          title: "Calendar",
+          value: "Calendar",
+          prependIcon: "mdi-calendar-month",
+          appendIcon: "mdi-chevron-right",
+          activeColor: "#19CAD0",
+          baseColor: "#3A3A3A",
+          redirect: "/calendar",
           permission: [UserRoleEnums.SUPER_ADMIN],
         },
       ],
@@ -323,16 +350,16 @@ export default {
     } else {
       isAuthenticated = false;
       this.setProcessing(false);
-      this.$router.push("/login");
+      if (this.$route.name != "PublicURLPage") this.$router.push("/login");
     }
     if (isAuthenticated) {
       if (window.sessionStorage.getItem("selectedTab")) {
         this.selectedNav = JSON.parse(
           window.sessionStorage.getItem("selectedTab")
         );
-        if(this.selectedNav.sublink) {
+        if (this.selectedNav.sublink) {
           this.openedGroups.push(this.selectedNav.sublink);
-        }else this.openedGroups = [];
+        } else this.openedGroups = [];
       } else {
         this.openedGroups = [];
         this.selectedNav = {

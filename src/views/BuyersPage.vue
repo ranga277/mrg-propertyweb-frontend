@@ -58,7 +58,6 @@
             <v-icon class="mr-3">mdi-plus-box</v-icon>
             New Buyer
           </v-btn>
-          <v-btn @click="openPropertyList"> property list </v-btn>
         </div>
       </v-col>
     </v-row>
@@ -332,15 +331,10 @@
       </div>
     </v-row> -->
   </div>
-  <PropertyList
-    :showPropertyListDialog="showPropertyList"
-    @close-dialog-property-list="closePropertyList"
-  />
 </template>
 
 <script>
 import Service from "@/services/api.service";
-import PropertyList from "@/components/PropertyListDialog.vue";
 import CommonFunctions from "@/commons/CommonFunctions";
 export default {
   data() {
@@ -379,7 +373,6 @@ export default {
     this.getBuyersList(this.currentPage, this.itemsPerPage);
   },
   components: {
-    PropertyList,
   },
   methods: {
     openSelectedRowDialog() {},
@@ -514,12 +507,6 @@ export default {
           this.loading = false;
         }
       );
-    },
-    openPropertyList() {
-      this.showPropertyList = true;
-    },
-    closePropertyList() {
-      this.showPropertyList = false;
     },
     filterStatusValueChanged() {
       // this.getSellersCount();

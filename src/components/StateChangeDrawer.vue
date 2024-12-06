@@ -47,7 +47,7 @@
       >
         <v-card
           :disabled="!item.hasPermission"
-          v-for="(item, idx) in statusObj.otherStatuses"
+          v-for="(item, idx) in getStatusesWithoutCurrentState(statusObj.otherStatuses, statusObj.currentStatus)"
           :key="idx"
           style="font-size: 18px; border-radius: 20px"
           class="px-2 py-1 ready-to-sell-status-preview mb-3"
@@ -122,6 +122,13 @@ export default {
   },
   emits: ["close-navigation-drawer-emitted", "refresh-statuses-emitted"],
   methods: {
+    getStatusesWithoutCurrentState(states, currentState) {
+      var filteredData = [];
+      if(states.length > 0) {
+        filteredData = states.filter(x=> x.label != currentState.label);
+      }
+      return filteredData;
+    },
     saveChanges() {
       switch (this.stateChangeType) {
         case "SELLERS":

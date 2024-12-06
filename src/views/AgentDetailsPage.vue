@@ -447,6 +447,9 @@
                       @click:row="openSelectedRowDialog"
                       hide-default-footer
                     >
+                      <template v-slot:[`item.imageUrl`]="{ item }">
+                        <TableThumbnailImageComponent :item="item" />
+                      </template>
                     </v-data-table>
 
                     <!-- <v-row> -->
@@ -523,11 +526,13 @@
 </template>
 
 <script>
-import EventBus from "../commons/EventBus";
+import EventBus from "@/commons/EventBus";
 import { mapActions } from "vuex";
 import Service from "@/services/api.service";
 import CommonFunctions from "@/commons/CommonFunctions";
 import StateChangeComponent from "@/components/StateChangeComponent.vue";
+import globals from "@/globals";
+import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
 
 export default {
   data() {
@@ -553,6 +558,7 @@ export default {
       },
 
       headers: [
+        { title: "Image", key: "imageUrl", width: "120px" },
         { title: "Date", key: "createdAtReadable" },
         {
           title: "Property Class",
@@ -594,6 +600,7 @@ export default {
 
   components: {
     StateChangeComponent,
+    TableThumbnailImageComponent,
   },
   computed: {
     totalPages() {
@@ -772,6 +779,8 @@ export default {
               element.createdAtReadable = CommonFunctions.getReadableDateTime(
                 element.createdAt
               );
+              if (element.previewImageUrl)
+                element.imageUrl = globals.API_URL + element.previewImageUrl;
             });
           }
           this.items = response.data;

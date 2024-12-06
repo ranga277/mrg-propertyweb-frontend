@@ -23,6 +23,9 @@ import AgentDetailsPage from '@/views/AgentDetailsPage.vue';
 import StaffDetailsPage from "@/views/StaffDetailsPage.vue";
 import PublicURLPage from '@/views/PublicURLPage.vue';
 import PropertiesDetailsPage from '@/views/PropertiesDetailsPage.vue';
+import PopupTestPage from "@/views/PopupTestPage.vue";
+import PromotionsPage from '@/views/PromotionsPage.vue';
+import CalendarPage from '@/views/CalendarPage.vue';
 
 const routes = [
   {
@@ -133,7 +136,7 @@ const routes = [
   },
 
   {
-    path: '/public_url',
+    path: '/public/:id',
     name: 'PublicURLPage',
     component: PublicURLPage
   },
@@ -142,7 +145,21 @@ const routes = [
     name: "ComponentTestPage",
     component: ComponentTestPage
   },
-
+  {
+    path: "/popup_test",
+    name: "PopupTestPage",
+    component: PopupTestPage
+  },
+  {
+    path: "/calendar",
+    name: "CalendarPage",
+    component: CalendarPage
+  },
+  {
+    path: "/promotions",
+    name: "PromotionsPage",
+    component: PromotionsPage
+  },
 
 ];
 
@@ -159,6 +176,6 @@ router.beforeEach(async (to) => {
   const authRequired = !publicPages.includes(to.path);
 
   if (authRequired && store.getters.getUser == null) {
-    return '/login';
+    if(to.name != "PublicURLPage") return '/login';
   }
 });
