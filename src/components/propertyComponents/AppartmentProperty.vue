@@ -578,14 +578,20 @@
                     >
                       <v-col class="pa-0 pr-2" cols="5"> Views </v-col>
                       <v-col class="pa-0 pl-2" cols="7">
-                        <v-select
+                        <v-combobox
                           density="compact"
                           variant="outlined"
                           hide-details
+                          multiple
+                          label="Combobox"
                           v-model="requestObj.views"
-                          :items="['View 1', 'View 2']"
-                        >
-                        </v-select>
+                          :items="[
+                            'Sea View',
+                            'Mountain View',
+                            'River View',
+                            'Paddy Field View',
+                          ]"
+                        ></v-combobox>
                       </v-col>
                     </v-row>
                   </v-col>
@@ -1329,7 +1335,7 @@ export default {
         furniture: "Unfurnished",
         unitDirection: "",
         condition: "",
-        views: "",
+        views: [],
         noOfParkings: 0,
         parkings: [],
         unitLayouts: [],
@@ -1351,6 +1357,7 @@ export default {
       drawer: false,
       showLoactionsDialog: false,
       selectedLocationObj: {},
+      agentList: [],
     };
   },
   computed: {
@@ -1473,7 +1480,11 @@ export default {
         (res) => {
           console.log(res.data);
           this.Alert.success("Apartment updated!", true);
-          this.$router.push("/properties");
+          if (this.$route.query.last == "s_d") {
+            this.$router.push("/sellers/" + this.$route.query.id);
+          } else {
+            this.$router.push("/properties");
+          }
           //   this.setProcessing(false);
         },
         (err) => {
@@ -1623,6 +1634,20 @@ export default {
           } else if (val == "RENT") {
             this.rentAgent = res.data;
           }
+        },
+        (err) => {
+          console.log(err);
+        }
+      );
+    },
+    getAgentList() {
+      const options = {
+        data: {},
+      };
+      Service.getAgentsList(
+        options,
+        (res) => {
+          this.agentList = res.data;
         },
         (err) => {
           console.log(err);
