@@ -150,7 +150,9 @@ export default {
       EventBus.emit("open-drawer-change-image-order", obj);
     },
     addMoreImages() {
-      EventBus.emit("open-drawer-new-image-upload", this.detailObj);
+      var obj = JSON.parse(JSON.stringify(this.detailObj));
+      obj.attachedPhotos = this.items;
+      EventBus.emit("open-drawer-new-image-upload", obj);
     },
     getDocumentItems(items) {
       this.loading = true;

@@ -1413,7 +1413,11 @@ export default {
         (res) => {
           console.log(res.data);
           this.Alert.success("Apartment created!", true);
-          this.$router.push("/properties");
+          if (this.$route.query.last == "s_d") {
+            this.$router.push("/sellers/" + this.$route.query.id);
+          } else {
+            this.$router.push("/properties");
+          }
           //   this.setProcessing(false);
         },
         (err) => {

@@ -33,10 +33,11 @@
               overflow-y: auto;
               height: 100px;
               border-radius: 10px;
+              align-content: flex-start;
+              background-color: white;
             "
           >
-          <v-col cols="12" class="pb-0 pt-0">
-              <!-- <div style="display: flex; gap: 3%; align-items: center"> -->
+          <!-- <v-col cols="12" class="pb-0 pt-0">
               <div
                 style="
                   font-size: 16px;
@@ -58,9 +59,8 @@
                   hide-details
                 ></v-text-field>
               </div>
-              <!-- </div> -->
-            </v-col>
-            <v-col cols="12" class="pb-0">
+            </v-col> -->
+            <v-col cols="12" class="pb-0 pt-0">
               <div
                 style="
                   font-size: 16px;
@@ -70,7 +70,7 @@
                 "
               >
                 Property Class
-                <div style="color: red">*</div>
+                <!-- <div style="color: red">*</div> -->
               </div>
               <v-radio-group inline hide-details>
                 <div
@@ -93,7 +93,7 @@
                 </div>
               </v-radio-group>
             </v-col>
-            <v-col cols="12" class="pb-0 pt-0">
+            <v-col cols="12" class="pb-0">
               <div
                 style="
                   font-size: 16px;
@@ -103,7 +103,7 @@
                 "
               >
                 Transaction Type
-                <div style="color: red">*</div>
+                <!-- <div style="color: red">*</div> -->
               </div>
               <v-radio-group inline hide-details>
                 <div
@@ -125,7 +125,7 @@
                 </div>
               </v-radio-group>
             </v-col>
-            <v-col cols="12" class="pb-0 pt-0">
+            <v-col cols="12" class="pb-0">
               <div style="display: flex; gap: 3%; align-items: center">
                 <div
                   style="
@@ -137,7 +137,7 @@
                   "
                 >
                   Preferred Project
-                  <div style="color: red">*</div>
+                  <!-- <div style="color: red">*</div> -->
                 </div>
                 <div style="flex: 1 0 auto">
                   <v-autocomplete
@@ -153,7 +153,7 @@
                 </div>
               </div>
             </v-col>
-            <v-col cols="12" class="pb-0 pt-0">
+            <v-col cols="12" class="pb-0">
               <div
                 style="
                   display: flex;
@@ -171,7 +171,7 @@
                 Look for other projects as well
               </div>
             </v-col>
-            <v-col cols="12" class="pb-3 pt-0">
+            <v-col cols="12" class="pb-2">
               <div
                 style="
                   font-size: 16px;
@@ -182,7 +182,7 @@
                 "
               >
                 Acceptable Locations
-                <div style="color: red">*</div>
+                <!-- <div style="color: red">*</div> -->
                 <!-- <div style="color: #366bfd; text-decoration: underline">
                   Set Pins
                 </div>
@@ -237,7 +237,7 @@
                 </v-data-table>
               </v-card>
 
-              <div style="display: flex; gap: 1%; align-items: center">
+              <div style="display: flex; gap: 3%; align-items: center">
                 <div v-if="allocatedAreasArray.length > 0">Add More</div>
                 <v-btn
                   variant="outlined"
@@ -249,7 +249,7 @@
                 </v-btn>
               </div>
             </v-col>
-            <v-col cols="12" class="pb-0 pt-0">
+            <v-col cols="12" class="pb-0">
               <div
                 style="
                   font-size: 16px;
@@ -259,7 +259,7 @@
                 "
               >
                 Square Feet Area
-                <div style="color: red">*</div>
+                <!-- <div style="color: red">*</div> -->
               </div>
             </v-col>
             <!-- <v-col cols="4" class="pb-0 pt-4">
@@ -271,7 +271,7 @@
                 hide-details
               ></v-range-slider>
             </v-col> -->
-            <v-col cols="12" class="pb-2 pt-0">
+            <v-col cols="12" class="pb-2 pt-1">
               <div
                 style="
                   display: grid;
@@ -289,7 +289,7 @@
                     "
                   >
                     Minimum
-                    <div style="color: red">*</div>
+                    <!-- <div style="color: red">*</div> -->
                   </div>
                   <div style="flex: 1 0 auto">
                     <v-text-field
@@ -314,7 +314,7 @@
                     "
                   >
                     Maximum
-                    <div style="color: red">*</div>
+                    <!-- <div style="color: red">*</div> -->
                   </div>
                   <div style="flex: 1 0 auto">
                     <v-text-field
@@ -331,7 +331,7 @@
                 </div>
               </div>
             </v-col>
-            <v-col cols="12" class="pb-0 pt-0">
+            <v-col cols="12" class="pb-0">
               <div
                 style="
                   font-size: 16px;
@@ -341,7 +341,7 @@
                 "
               >
                 Budget
-                <div style="color: red">*</div>
+                <!-- <div style="color: red">*</div> -->
               </div>
             </v-col>
             <!-- <v-col cols="4" class="pb-2 pt-6">
@@ -353,7 +353,7 @@
                 hide-details
               ></v-range-slider>
             </v-col> -->
-            <v-col cols="12" class="pb-2 pt-0">
+            <v-col cols="12" class="pb-2 pt-1">
               <div
                 style="
                   display: grid;
@@ -371,7 +371,7 @@
                     "
                   >
                     Minimum
-                    <div style="color: red">*</div>
+                    <!-- <div style="color: red">*</div> -->
                   </div>
                   <div style="flex: 1 0 auto">
                     <v-text-field
@@ -396,7 +396,7 @@
                     "
                   >
                     Maximum
-                    <div style="color: red">*</div>
+                    <!-- <div style="color: red">*</div> -->
                   </div>
                   <div style="flex: 1 0 auto">
                     <v-text-field
@@ -413,7 +413,7 @@
                 </div>
               </div>
             </v-col>
-            <v-col cols="6" class="pb-0 pt-2">
+            <v-col cols="6" class="pb-0">
               <!-- <div style="display: flex; gap: 3%; align-items: center"> -->
               <div
                 style="
@@ -425,7 +425,7 @@
                 "
               >
                 No of Rooms
-                <div style="color: red">*</div>
+                <!-- <div style="color: red">*</div> -->
               </div>
               <div style="flex: 1 0 auto">
                 <v-text-field
@@ -441,7 +441,7 @@
               </div>
               <!-- </div> -->
             </v-col>
-            <v-col cols="6" class="pb-0 pt-2">
+            <v-col cols="6" class="pb-0">
               <!-- <div style="display: flex; gap: 3%; align-items: center"> -->
               <div
                 style="
@@ -453,7 +453,7 @@
                 "
               >
                 No of Parkings
-                <div style="color: red">*</div>
+                <!-- <div style="color: red">*</div> -->
               </div>
               <div style="flex: 1 0 auto">
                 <v-text-field
@@ -469,6 +469,25 @@
               </div>
               <!-- </div> -->
             </v-col>
+
+            <v-col cols="12" class="pb-0">
+              <div
+                style="
+                  display: flex;
+                  gap: 5px;
+                  flex-wrap: wrap;
+                  align-items: center;
+                "
+              >
+                <v-checkbox
+                  v-model="furnishingType"
+                  :color="primaryBtnColor"
+                  hide-details
+                  density="compact"
+                ></v-checkbox>
+                Foreigners Only
+              </div>
+            </v-col>
             
             <v-col cols="12" class="pb-0">
               <div
@@ -480,7 +499,7 @@
                 "
               >
                 Furnishing
-                <div style="color: red">*</div>
+                <!-- <div style="color: red">*</div> -->
               </div>
               <div
                 style="
@@ -505,6 +524,7 @@
                     v-model="furnishingType"
                     :value="item.value"
                     hide-details
+                    density="compact"
                   ></v-checkbox>
                   <div style="width: 100%">
                     {{ item.name }}
@@ -608,11 +628,11 @@
                       }}
                     </h3>
                   </template>
-                  <template v-slot:[`item.action`]="{ item }"
+                  <!-- <template v-slot:[`item.action`]="{ item }"
                     ><v-btn v-if="item" variant="outlined" hide-details>
                       Request Permission
                     </v-btn>
-                  </template>
+                  </template> -->
                   <!-- <template v-slot:[`item.data-table-expand`]="{ item }">
                   <v-btn
                     v-if="item"

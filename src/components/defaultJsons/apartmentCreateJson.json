@@ -1,66 +1,61 @@
 {
-    "sellerId": "cddf",
-    "ownership": "Absolute Owner",
-    "owners": "sddsds",
-    "note": "sffdfdf",
-    "projectId": "cddf",
-    "type": "Apartment", 
-    "unitNo": "14/3S",
-    "noOfUnitsOnFloor": 2,
-    "towerNoOrName": "Tower 1",
-    "floorNo": 2,
-    "noOfRooms": 1,
-    "noOfACs": 4,
-    "noOfAttachedBathrooms": 2,
-    "noOfCommonBathrooms": 3,
-    "unitAreaSqft": 3000,
-    "noOfBalconies": 2,
-    "furniture": "Furnished",
-    "noOfParkings": 3,
-    "parkings": [
-      {
-        "covered": "COVERED",
-        "identification": "Park A"
-      }
-    ],
-    "unitLayouts": [
-      {
-        "name": "doc 1",
-        "url": "https://docs.pexels.com/photos/674010/pexels-photo-674010.jpeg?cs=srgb"
-      },
-      {
-        "name": "doc 2",
-        "url": "https://docs.pexels.com/photos/674010/pexels-photo-674010.jpeg?cs=srgb"
-      }
-    ],
-    "attachedPhotos": [
-      {
-        "name": "Bedroom",
-        "url": "https://images.pexels.com/photos/674010/pexels-photo-674010.jpeg?cs=srgb&dl=pexels-anjana-c-169994-674010.jpg&fm=jpg"
-      },
-      {
-        "name": "Wash Room",
-        "url": "https://images.pexels.com/photos/674010/pexels-photo-674010.jpeg?cs=srgb&dl=pexels-anjana-c-169994-674010.jpg&fm=jpg"
-      }
-    ],
-    "inspectionPersonName": "Isuru",
-    "inspectionPersonContact": "0783457890",
-    "managementFee": 10000,
-    "rentOrSell": "SELL",
-    "rentInformation": {
-      "exclusive": false,
-      "onlyForeigners": true,
-      "minimumTermMonths": 10,
-      "rentInAdvanceMonth": 4,
-      "securityDeposit": 10000,
-      "rentFee": 100000,
-      "includeManagementFee": true,
-      "managementFee": 20000
-    },
-    "sellInformation": {
-      "exclusive": false,
-      "paymentStatus": "Fully paid",
-      "deedStatus": "In hand",
-      "managementFee": 40000
-    }    
+  "sellerId": "",
+  "locationLatitude": null,
+  "locationLongitude": null,
+  "locationCity": "",
+  "rentAgentId": "",
+  "sellAgentId": "",
+  "ownership": "Absolute Owner",
+  "owners": "",
+  "note": "",
+  "projectId": null,
+  "unitNo": "",
+  "noOfUnitsOnFloor": 0,
+  "towerNoOrName": "",
+  "floorNo": 0,
+  "noOfRooms": 0,
+  "noOfACs": 0,
+  "noOfAttachedBathrooms": 0,
+  "noOfCommonBathrooms": 0,
+  "unitAreaSqft": 0,
+  "noOfBalconies": 0,
+  "furniture": "Unfurnished",
+  "unitDirection": "",
+  "condition": "",
+  "views": ["Sea View"],
+  "noOfParkings": 0,
+  "parkings": [],
+  "maidRoom": false,
+  "maidToiletAndBathroom": false,
+  "unitLayouts": [],
+  "attachedPhotos": [],
+  "inspectionPersonName": "",
+  "inspectionPersonContact": "",
+  "inspectionInstruction": "",
+  "managementFee": 0,
+  "occupation": "",
+  "rentOrSell": "",
+  "rentInformation": {
+    "paymentStatus": "Fully paid",
+    "onlyForeigners": true,
+    "minimumTermMonths": 10,
+    "rentInAdvanceMonth": 4,
+    "securityDeposit": 10000,
+    "rentFee": 100000,
+    "includeManagementFee": true,
+    "managementFee": 0,
+    "negotiable": false,
+    "includingSinkingFund": false,
+    "sinkingFund": 0
+  },
+  "sellInformation": {
+    "paymentStatus": "Fully paid",
+    "deedStatus": "",
+    "price": 100000,
+    "includeManagementFee": true,
+    "managementFee": 40000,
+    "negotiable": false,
+    "includingSinkingFund": false,
+    "sinkingFund": 0
   }
+}

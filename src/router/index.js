@@ -24,6 +24,8 @@ import StaffDetailsPage from "@/views/StaffDetailsPage.vue";
 import PublicURLPage from '@/views/PublicURLPage.vue';
 import PropertiesDetailsPage from '@/views/PropertiesDetailsPage.vue';
 import PopupTestPage from "@/views/PopupTestPage.vue";
+import PromotionsPage from '@/views/PromotionsPage.vue';
+import CalendarPage from '@/views/CalendarPage.vue';
 
 const routes = [
   {
@@ -147,6 +149,16 @@ const routes = [
     path: "/popup_test",
     name: "PopupTestPage",
     component: PopupTestPage
+  },
+  {
+    path: "/calendar",
+    name: "CalendarPage",
+    component: CalendarPage
+  },
+  {
+    path: "/promotions",
+    name: "PromotionsPage",
+    component: PromotionsPage
   },
 
 ];

@@ -1,471 +1,480 @@
 {
-    "sellerId": "27ebbc5f-14f0-43a6-a2da-ca15f960d18c",
-    "rentAgentId": "27ebbc5f-14f0-43a6-a2da-ca15f96",
-    "sellAgentId": "27ebbc5f-14f0-43a6-a2da-ca15f",
-    "ownership": "27ebbc5f-14f0-43a6-a2da",
-    "owners": "",
-    "note": "",
-    "rentOrSell": "RENT",
-    "exclusive": false,
-    "name": "House in Nugegoda",
-    "locationLatitude": 7.78,
-    "locationLongitude": 7.98,
-    "locationCity": "",
-    "address": "Nugegoda",
-    "description": "House in Nugegoda",
-    "landmarks": [
-      {
-        "name": "Koppara Junction",
-        "distance": 23.5
-      },
-      {
-        "name": "Agurukaramulla Temple",
-        "distance": 13.4
-      }
-    ],
-    "towns": [
-      {
-        "name": "Negombo",
-        "distance": 20.4
-      },
-      {
-        "name": "Kochchikade",
-        "distance": 13.3
-      }
-    ],
-    "busStops": [
-      {
-        "name": "Bus Stop 1",
-        "distance": 232.5
-      },
-      {
-        "name": "Bus Stop 2",
-        "distance": 132.4
-      }
-    ],
-    "railwayStations": [
-      {
-        "name": "Negombo",
-        "distance": 12.2
-      },
-      {
-        "name": "kochchikade",
-        "distance": 25.2
-      }
-    ],
-    "metroStations": [
-      {
-        "name": "Negombo",
-        "distance": 232.7
-      },
-      {
-        "name": "Kurana",
-        "distance": 132.2
-      }
-    ],
-    "houseAreaSqft": 2000.0,
-    "landAreaPerch": 10.0,
-    "houseDirection": "East",
-    "noOfFloors": 2,
-    "floors": [
-      {
-        "name": "Ground",
-        "ground": "Cut Cement",
-        "noOfBedRooms": 2,
-        "noOfAttachedBathrooms": 2,
-        "noOfACs": 1
-      }
-    ],
-    "noOfOtherBathrooms": 2,
-    "noOfCoveredParkings": 1,
-    "noOfUnCoveredParkings": 1,
-    "furnishing": [
-      "Unfurnished"
-    ],
-    "hotWater": "Geyser",
-    "Electricity": "3- Phase",
-    "IndoorFeatures": [
-      {
-        "name": "Maid's Room",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Maid's Toilet",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Driver's Room",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Driver's Toilet",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Store Room",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Laundry Room",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Office Room",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "TV Launge",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Inner Court Yard",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Build in Wardrobes",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Intercom",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Black Kitchen",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Pay TV",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Internet",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Cable TV",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Burglar Alarm System",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Pantry",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Microwave",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Dish Washer",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Hob",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Oven",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Refrigerator",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Dryer",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Jacuzzi",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Bathtub",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Shower Cubicles",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Grid Tied Solar Electricity",
-        "selected": true,
-        "checkBoxVisible": true
-      }
-    ],
-    "otherAmenities": [
-      {
-        "name": "Backup Generator",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Basement",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Central Air Conditioning",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Designated parking",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Fire Alarm",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Fire Extinguisher",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Gate & Parapet Wall",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Gated Access",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Handicapped Access",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Hill View",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "H Owners Association",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Laundry Facilities",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Main Line Water",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Mountain View",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Ocean View",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Over Head Tank",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Parapet Wall",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Pets Allowed",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Pipe Bourne Water",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "River View",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Roller Door",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Roof Top",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Roof Top Entertainment",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Scenic Place",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "CCTV",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Well Water",
-        "selected": false,
-        "checkBoxVisible": true
-      }
-    ],
-    "sportingAndRecreational": [
-      {
-        "name": "Badminton Court",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Basket Ball",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Club House",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Garden",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Gym",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Jogging Track",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Kids Play Area",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Play Ground",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Pool Table",
-        "selected": false,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Putting Green/Golf",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Salon",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Sauna",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "SPA",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Squash",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Swimming Pool",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Table Tennis",
-        "selected": true,
-        "checkBoxVisible": true
-      },
-      {
-        "name": "Tennis Court",
-        "selected": true,
-        "checkBoxVisible": true
-      }
-    ],
-    "attachedPhotos": [
-      {
-        "documentId": "e8a5062c-8e46-4ca2-b133-1feecc1d7270"
-      }
-    ],
-    "inspectionPersonName": "Isuru",
-    "inspectionPersonContact": "0783457890",
-    "inspectionInstruction": "",
-    "rentInformation": {
-      "paymentStatus": "Fully paid",
-      "onlyForeigners": true,
-      "minimumTermMonths": 10,
-      "rentInAdvanceMonth": 4,
-      "securityDeposit": 10000,
-      "rentFee": 100000,
-      "includeManagementFee": true,
-      "managementFee": 0,
-      "negotiable": false,
-      "includingSinkingFund": false,
-      "sinkingFund": 0
+  "sellerId": "27ebbc5f-14f0-43a6-a2da-ca15f960d18c",
+  "rentAgentId": "27ebbc5f-14f0-43a6-a2da-ca15f96",
+  "sellAgentId": "27ebbc5f-14f0-43a6-a2da-ca15f",
+  "ownership": "27ebbc5f-14f0-43a6-a2da",
+  "owners": "",
+  "note": "",
+  "rentOrSell": "RENT",
+  "exclusive": false,
+  "name": "House in Nugegoda",
+  "locationLatitude": 7.78,
+  "locationLongitude": 7.98,
+  "locationCity": "",
+  "address": "Nugegoda",
+  "description": "House in Nugegoda",
+  "localAuthorityArea": "gampaha",
+  "landmarks": [
+    {
+      "name": "Koppara Junction",
+      "distance": 23.5
     },
-    "sellInformation": {
-      "paymentStatus": "Fully paid",
-      "deedStatus": "In hand",
-      "managementFee": 40000,
-      "includingSinkingFund": false,
-      "sinkingFund": 0
+    {
+      "name": "Agurukaramulla Temple",
+      "distance": 13.4
     }
+  ],
+  "towns": [
+    {
+      "name": "Negombo",
+      "distance": 20.4
+    },
+    {
+      "name": "Kochchikade",
+      "distance": 13.3
+    }
+  ],
+  "busStops": [
+    {
+      "name": "Bus Stop 1",
+      "distance": 232.5
+    },
+    {
+      "name": "Bus Stop 2",
+      "distance": 132.4
+    }
+  ],
+  "railwayStations": [
+    {
+      "name": "Negombo",
+      "distance": 12.2
+    },
+    {
+      "name": "kochchikade",
+      "distance": 25.2
+    }
+  ],
+  "metroStations": [
+    {
+      "name": "Negombo",
+      "distance": 232.7
+    },
+    {
+      "name": "Kurana",
+      "distance": 132.2
+    }
+  ],
+  "houseAreaSqft": 2000.0,
+  "landAreaPerch": 10.0,
+  "houseDirection": "East",
+  "condition": "Used",
+  "accessRoad": "Cement",
+  "roadWidth": 10.5,
+  "application": "Residential",
+  "views": [
+    "sea view"
+  ],
+  "noOfFloors": 2,
+  "floors": [
+    {
+      "name": "Ground",
+      "ground": "Cut Cement",
+      "noOfBedRooms": 2,
+      "noOfAttachedBathrooms": 2,
+      "noOfACs": 1
+    }
+  ],
+  "noOfOtherBathrooms": 2,
+  "noOfCoveredParkings": 1,
+  "noOfUnCoveredParkings": 1,
+  "furniture": "Unfurnished",
+  "hotWater": "Geyser",
+  "electricity": "3- Phase",
+  "indoorFeatures": [
+    {
+      "name": "Maid's Room",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Maid's Toilet",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Driver's Room",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Driver's Toilet",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Store Room",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Laundry Room",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Office Room",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "TV Launge",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Inner Court Yard",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Build in Wardrobes",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Intercom",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Black Kitchen",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Pay TV",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Internet",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Cable TV",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Burglar Alarm System",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Pantry",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Microwave",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Dish Washer",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Hob",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Oven",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Refrigerator",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Dryer",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Jacuzzi",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Bathtub",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Shower Cubicles",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Grid Tied Solar Electricity",
+      "selected": true,
+      "checkBoxVisible": true
+    }
+  ],
+  "otherAmenities": [
+    {
+      "name": "Backup Generator",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Basement",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Central Air Conditioning",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Designated parking",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Fire Alarm",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Fire Extinguisher",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Gate & Parapet Wall",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Gated Access",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Handicapped Access",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Hill View",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "H Owners Association",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Laundry Facilities",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Main Line Water",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Mountain View",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Ocean View",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Over Head Tank",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Parapet Wall",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Pets Allowed",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Pipe Bourne Water",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "River View",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Roller Door",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Roof Top",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Roof Top Entertainment",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Scenic Place",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "CCTV",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Well Water",
+      "selected": false,
+      "checkBoxVisible": true
+    }
+  ],
+  "sportingAndRecreational": [
+    {
+      "name": "Badminton Court",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Basket Ball",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Club House",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Garden",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Gym",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Jogging Track",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Kids Play Area",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Play Ground",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Pool Table",
+      "selected": false,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Putting Green/Golf",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Salon",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Sauna",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "SPA",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Squash",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Swimming Pool",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Table Tennis",
+      "selected": true,
+      "checkBoxVisible": true
+    },
+    {
+      "name": "Tennis Court",
+      "selected": true,
+      "checkBoxVisible": true
+    }
+  ],
+  "attachedPhotos": [
+    {
+      "documentId": "e8a5062c-8e46-4ca2-b133-1feecc1d7270"
+    }
+  ],
+  "inspectionPersonName": "Isuru",
+  "inspectionPersonContact": "0783457890",
+  "inspectionInstruction": "",
+  "rentInformation": {
+    "paymentStatus": "Fully paid",
+    "onlyForeigners": true,
+    "minimumTermMonths": 10,
+    "rentInAdvanceMonth": 4,
+    "securityDeposit": 10000,
+    "rentFee": 100000,
+    "includeManagementFee": true,
+    "managementFee": 0,
+    "negotiable": false,
+    "includingSinkingFund": false,
+    "sinkingFund": 0
+  },
+  "sellInformation": {
+    "paymentStatus": "Fully paid",
+    "deedStatus": "",
+    "price": 100000,
+    "includeManagementFee": true,
+    "managementFee": 40000,
+    "negotiable": false,
+    "includingSinkingFund": false,
+    "sinkingFund": 0
   }
+}

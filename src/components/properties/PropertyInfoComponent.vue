@@ -6,6 +6,7 @@
         style="display: flex; flex-direction: column; gap: 10px; flex: 1 0 auto"
       >
         <v-row
+          v-if="Object.keys(projectRequestObj).length > 0"
           class="rowContainerWrapper pa-2 main-v-card-border-color-class"
           style="
             border-radius: 10px;
@@ -26,7 +27,7 @@
           </v-icon>
         </v-row>
         <v-row
-          v-if="showProjectDetails"
+          v-if="showProjectDetails && Object.keys(projectRequestObj).length > 0"
           class="rowContainerWrapper"
           style="
             overflow-y: auto;
@@ -1477,39 +1478,7 @@ export default {
       primaryColor: ColorVariables.mainTxtColor,
       showProjectDetails: false,
       showApartmentDetails: true,
-      projectRequestObj: {
-        //   type: "",
-        //   name: "",
-        //   company: "",
-        //   contractor: "",
-        //   address: "",
-        //   locationLatitude: "",
-        //   locationLongitude: "",
-        //   additionalNotes: "",
-        //   landmarks: [],
-        //   towns: [],
-        //   busStops: [],
-        //   railwayStations: [],
-        //   metroStations: [],
-        //   waterSump: false,
-        //   pressurePump: false,
-        //   standByGenerator: "",
-        //   parking: [
-        //     {
-        //       name: "Common",
-        //       selected: false,
-        //     },
-        //     {
-        //       name: "Assigned",
-        //       selected: false,
-        //     },
-        //   ],
-        //   towers: [],
-        //   commonFacilities: [],
-        //   additionalFeatures: [],
-        //   deeds: [],
-      },
-
+      projectRequestObj: {},
       apartmentRequestObj: {},
     };
   },
