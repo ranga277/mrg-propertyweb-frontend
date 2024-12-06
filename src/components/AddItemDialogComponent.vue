@@ -1,0 +1,112 @@
+<template>
+  <!-- <v-row justify="center"> -->
+  <v-dialog
+    :key="key"
+    :retain-focus="false"
+    v-model="dialog"
+    persistent
+    max-width="500"
+  >
+    <v-card>
+      <v-toolbar color="#0B7A89" density="compact" :flat="true">
+        <v-toolbar-title
+          >Add {{ addItemObj.title ? addItemObj.title : "" }}</v-toolbar-title
+        >
+        <v-spacer></v-spacer>
+        <v-btn icon="mdi-close" @click="cancel"></v-btn>
+        <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
+      </v-toolbar>
+      <v-card-text class="mt-4 pb-0">
+        <v-container>
+          <div>Name</div>
+          <v-text-field
+            hide-details
+            variant="outlined"
+            density="compact"
+            v-model="inputMsg"
+            placeholder="Enter name"
+          >
+          </v-text-field>
+          <div v-if="addItemObj.showDistance">
+            <div class="pt-2">Distance (KM)</div>
+            <v-text-field
+              hide-details
+              variant="outlined"
+              density="compact"
+              v-model.number="distance"
+              placeholder="Enter distance"
+            >
+            </v-text-field>
+          </div>
+        </v-container>
+      </v-card-text>
+
+      <v-card-actions class="px-9 pb-4 mt-5">
+        <v-btn
+          color="#0B7A89"
+          width="200px"
+          class="px-4"
+          variant="outlined"
+          rounded
+          @click="cancel"
+        >
+          Cancel
+        </v-btn>
+        <v-spacer></v-spacer>
+        <v-btn
+          color="#0B7A89"
+          class="px-4"
+          width="200px"
+          variant="flat"
+          rounded
+          @click="confirm"
+        >
+          Add
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+  <!-- </v-row> -->
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      dialog: false,
+      key: Math.random(),
+      inputMsg: "",
+      distance: 0,
+    };
+  },
+  watch: {
+    viewDialog: function (val) {
+      if (val) {
+        this.key = Math.random();
+        this.dialog = true;
+      }
+    },
+  },
+  props: {
+    addItemObj: Object,
+    viewDialog: Boolean,
+  },
+  methods: {
+    cancel() {
+      this.dialog = false;
+      this.$emit("cancel-clicked");
+      this.inputMsg = "";
+      this.distance = 0;
+    },
+    confirm() {
+      this.dialog = false;
+      this.$emit("confirm-clicked", this.inputMsg, this.addItemObj, this.distance);
+      this.inputMsg = "";
+      this.distance = 0;
+    },
+  },
+  created() {
+    this.key = Math.random();
+  },
+};
+</script>

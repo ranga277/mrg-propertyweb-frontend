@@ -155,6 +155,18 @@ class Service {
         CALLERS.caller(options, callback, errorCallback);
     }
 
+    getAgentPermissionStatuses(options, callback, errorCallback) {
+        options.url = `/agents/${options.id}/get_status`;
+        options.method = Methods.GET;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    setAgentStatus(options, callback, errorCallback) {
+        options.url = `/agents/${options.id}/set_status`;
+        options.method = Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
     // Staff
 
     getStaffCount(options, callback, errorCallback) {
@@ -183,6 +195,18 @@ class Service {
 
     updateStaff(options, callback, errorCallback) {
         options.url = `/staffs/`;
+        options.method = Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getStaffPermissionStatuses(options, callback, errorCallback) {
+        options.url = `/staffs/${options.id}/get_status`;
+        options.method = Methods.GET;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    setStaffStatus(options, callback, errorCallback) {
+        options.url = `/staffs/${options.id}/set_status`;
         options.method = Methods.PUT;
         CALLERS.caller(options, callback, errorCallback);
     }

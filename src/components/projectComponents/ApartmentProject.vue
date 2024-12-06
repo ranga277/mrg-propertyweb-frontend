@@ -133,7 +133,7 @@
                         <v-spacer></v-spacer>
                         <v-row
                           class="rowContainerWrapper"
-                          @click="addNewItem('landmark')"
+                          @click="addNewItem('Landmark', true)"
                         >
                           <v-spacer></v-spacer>
                           <v-icon
@@ -167,7 +167,6 @@
                       <v-text-field
                         v-model="item.name"
                         type="text"
-                        label="Auto generate"
                         variant="outlined"
                         density="compact"
                         persistent-counter
@@ -181,7 +180,6 @@
                         <v-text-field
                           v-model.number="item.distance"
                           type="text"
-                          label="Auto generate"
                           variant="outlined"
                           density="compact"
                           persistent-counter
@@ -212,7 +210,7 @@
                         <v-spacer></v-spacer>
                         <v-row
                           class="rowContainerWrapper"
-                          @click="addNewItem('town')"
+                          @click="addNewItem('Town', true)"
                         >
                           <v-spacer></v-spacer>
                           <v-icon
@@ -242,7 +240,6 @@
                       <v-text-field
                         v-model="item.name"
                         type="text"
-                        label="Auto generate"
                         variant="outlined"
                         density="compact"
                         persistent-counter
@@ -255,7 +252,6 @@
                       <v-text-field
                         v-model.number="item.distance"
                         type="text"
-                        label="Auto generate"
                         variant="outlined"
                         density="compact"
                         persistent-counter
@@ -287,7 +283,7 @@
                         <v-spacer></v-spacer>
                         <v-row
                           class="rowContainerWrapper"
-                          @click="addNewItem('busStop')"
+                          @click="addNewItem('Bus Stop', true)"
                         >
                           <v-spacer></v-spacer>
                           <v-icon
@@ -317,7 +313,6 @@
                       <v-text-field
                         v-model="item.name"
                         type="text"
-                        label="Auto generate"
                         variant="outlined"
                         density="compact"
                         persistent-counter
@@ -330,7 +325,6 @@
                       <v-text-field
                         v-model.number="item.distance"
                         type="text"
-                        label="Auto generate"
                         variant="outlined"
                         density="compact"
                         persistent-counter
@@ -363,7 +357,7 @@
                         <v-spacer></v-spacer>
                         <v-row
                           class="rowContainerWrapper"
-                          @click="addNewItem('railwayStation')"
+                          @click="addNewItem('Railway Station', true)"
                         >
                           <v-spacer></v-spacer>
                           <v-icon
@@ -396,7 +390,6 @@
                       <v-text-field
                         v-model="item.name"
                         type="text"
-                        label="Auto generate"
                         variant="outlined"
                         density="compact"
                         persistent-counter
@@ -409,7 +402,6 @@
                       <v-text-field
                         v-model.number="item.distance"
                         type="text"
-                        label="Auto generate"
                         variant="outlined"
                         density="compact"
                         persistent-counter
@@ -441,7 +433,7 @@
                         <v-spacer></v-spacer>
                         <v-row
                           class="rowContainerWrapper"
-                          @click="addNewItem('metroStation')"
+                          @click="addNewItem('Metro Station', true)"
                         >
                           <v-spacer></v-spacer>
                           <v-icon
@@ -474,7 +466,6 @@
                       <v-text-field
                         v-model="item.name"
                         type="text"
-                        label="Auto generate"
                         variant="outlined"
                         density="compact"
                         persistent-counter
@@ -487,7 +478,6 @@
                       <v-text-field
                         v-model.number="item.distance"
                         type="text"
-                        label="Auto generate"
                         variant="outlined"
                         density="compact"
                         persistent-counter
@@ -541,22 +531,72 @@
                       <v-spacer></v-spacer>
                       <v-row class="mx-0 mb-2">
                         <v-spacer></v-spacer>
-                        <div class="d-flex align-center">
-                          <div>Common</div>
+
+                        <div
+                          class="d-flex align-center"
+                          v-for="(item, idx) in requestObj.parking"
+                          :key="idx"
+                        >
+                          <div>{{ item.name }}</div>
                           <v-checkbox
-                            v-model="requestObj.parking[0].selected"
+                            v-model="item.selected"
                             hide-details
                             density="compact"
                           ></v-checkbox>
                         </div>
-                        <div class="d-flex align-center ml-10">
-                          <div>Assigned</div>
-                          <v-checkbox
-                            v-model="requestObj.parking[1].selected"
+                      </v-row>
+                    </v-row>
+                    <v-row
+                      class="rowContainerWrapper"
+                      style="padding-bottom: 5px"
+                    >
+                      <div style="display: flex">Garbage Collection</div>
+                      <v-spacer></v-spacer>
+                      <v-row>
+                        <v-spacer></v-spacer>
+                        <v-radio-group
+                          v-model="requestObj.garbageCollection"
+                          inline
+                          hide-details
+                        >
+                          <v-radio
+                            label="Shoot"
+                            value="Shoot"
                             hide-details
-                            density="compact"
-                          ></v-checkbox>
-                        </div>
+                          ></v-radio>
+                          <v-radio
+                            label="Door to door collection"
+                            value="Door to door collection"
+                            hide-details
+                          ></v-radio>
+                          <v-radio
+                            label="Ground floor"
+                            value="Ground floor"
+                            hide-details
+                          ></v-radio>
+                        </v-radio-group>
+                      </v-row>
+                    </v-row>
+                    <v-row
+                      class="rowContainerWrapper"
+                      style="padding-bottom: 5px"
+                    >
+                      <div style="display: flex">Pet Friendly</div>
+                      <v-spacer></v-spacer>
+                      <v-row>
+                        <v-spacer></v-spacer>
+                        <v-radio-group
+                          v-model="requestObj.petFriendly"
+                          inline
+                          hide-details
+                        >
+                          <v-radio
+                            label="Yes"
+                            value="Yes"
+                            hide-details
+                          ></v-radio>
+                          <v-radio label="No" value="No" hide-details></v-radio>
+                        </v-radio-group>
                       </v-row>
                     </v-row>
                   </div>
@@ -578,7 +618,6 @@
                         <v-text-field
                           v-model="noOfTowers"
                           type="number"
-                          label="Auto generate"
                           variant="outlined"
                           density="compact"
                           persistent-counter
@@ -710,7 +749,7 @@
                     >
                     <div
                       style="color: #1867c0; cursor: pointer"
-                      @click="addNewItem('commonFacility')"
+                      @click="addNewItem('Common Facility')"
                     >
                       Add New
                     </div>
@@ -752,7 +791,7 @@
                     >
                     <div
                       style="color: #1867c0; cursor: pointer"
-                      @click="addNewItem('additonalFeature')"
+                      @click="addNewItem('Additonal Feature')"
                     >
                       Add New
                     </div>
@@ -794,7 +833,7 @@
                     >
                     <div
                       style="color: #1867c0; cursor: pointer"
-                      @click="addNewItem('deed')"
+                      @click="addNewItem('Deed')"
                     >
                       Add New
                     </div>
@@ -828,12 +867,15 @@
         </div>
       </v-col>
     </v-row>
-    <v-row class="rowContainerWrapper pa-3" style="
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          flex: 0;
-        ">
+    <v-row
+      class="rowContainerWrapper pa-3"
+      style="
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0;
+      "
+    >
       <v-btn
         class="main-txt-color-class font-weight-bold pl-8 pr-8 ma-2"
         @click="actionButtonClicked"
@@ -850,12 +892,19 @@
       @close-dialog-set-location="closeAddLocationsDialog"
       @set-locations-emitted="setLocationsTriggered"
     />
+    <AddItemDialog
+      :addItemObj="addItemObj"
+      :viewDialog="viewDialog"
+      @cancel-clicked="closeAddItem"
+      @confirm-clicked="pushAddItem"
+    />
   </div>
 </template>
 
 <script>
 import Service from "@/services/api.service";
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
+import AddItemDialog from "@/components/AddItemDialogComponent.vue";
 export default {
   data() {
     return {
@@ -887,7 +936,13 @@ export default {
             name: "Assigned",
             selected: false,
           },
+          {
+            name: "Visitor Parking",
+            selected: false,
+          },
         ],
+        garbageCollection: "",
+        petFriendly: "",
         towers: [],
         commonFacilities: [],
         additionalFeatures: [],
@@ -895,6 +950,9 @@ export default {
       },
       showLoactionsDialog: false,
       selectedLocationObj: {},
+      dialogTitle: "",
+      viewDialog: false,
+      addItemObj: {},
     };
   },
   props: {
@@ -903,6 +961,7 @@ export default {
   },
   components: {
     SetAcceptableLocation,
+    AddItemDialog,
   },
   created() {
     this.setNoOfTowers();
@@ -917,62 +976,75 @@ export default {
     },
   },
   methods: {
-    addNewItem(addOption) {
-      if (addOption) {
-        switch (addOption) {
-          case "landmark":
-            this.requestObj.landmarks.push({
-              name: "",
-              distance: 0,
-            });
-            break;
-          case "town":
-            this.requestObj.towns.push({
-              name: "",
-              distance: 0,
-            });
-            break;
-          case "busStop":
-            this.requestObj.busStops.push({
-              name: "",
-              distance: 0,
-            });
-            break;
-          case "railwayStation":
-            this.requestObj.railwayStations.push({
-              name: "",
-              distance: 0,
-            });
-            break;
-          case "metroStation":
-            this.requestObj.metroStations.push({
-              name: "",
-              distance: 0,
-            });
-            break;
-          case "commonFacility":
-            this.requestObj.commonFacilities.push({
-              name: "name",
-              selected: false,
-              checkBoxVisible: true,
-            });
-            break;
-          case "additonalFeature":
-            this.requestObj.additionalFeatures.push({
-              name: "name",
-              selected: false,
-              checkBoxVisible: true,
-            });
-            break;
-          case "deed":
-            this.requestObj.deeds.push({
-              name: "name",
-              selected: false,
-              checkBoxVisible: true,
-            });
-            break;
-        }
+    addNewItem(type, isDistanceAvailable = false) {
+      this.addItemObj.title = type;
+      this.addItemObj.showDistance = isDistanceAvailable;
+      this.viewDialog = true;
+    },
+    pushAddItem(val, obj, dst) {
+      switch (obj.title) {
+        case "Common Facility":
+          this.requestObj.commonFacilities.push({
+            name: val,
+            selected: true,
+            checkBoxVisible: true,
+          });
+
+          break;
+        case "Additonal Feature":
+          this.requestObj.additionalFeatures.push({
+            name: val,
+            selected: true,
+            checkBoxVisible: true,
+          });
+          break;
+
+        case "Deed":
+          this.requestObj.deeds.push({
+            name: val,
+            selected: true,
+            checkBoxVisible: true,
+          });
+          break;
+        case "Landmark":
+          this.requestObj.landmarks.push({
+            name: val,
+            distance: dst,
+          });
+          break;
+        case "Town":
+          this.requestObj.towns.push({
+            name: val,
+            distance: dst,
+          });
+          break;
+        case "Bus Stop":
+          this.requestObj.busStops.push({
+            name: val,
+            distance: dst,
+          });
+          break;
+        case "Railway Station":
+          this.requestObj.railwayStations.push({
+            name: val,
+            distance: dst,
+          });
+          break;
+        case "Metro Station":
+          this.requestObj.metroStations.push({
+            name: val,
+            distance: dst,
+          });
+          break;
+        default:
+          break;
       }
+      this.closeAddItem();
+    },
+
+    closeAddItem() {
+      this.viewDialog = false;
+      this.addItemObj = {};
     },
     changeNoOfTowers(val) {
       if (val > this.requestObj.towers.length) {
@@ -1007,7 +1079,7 @@ export default {
         (res) => {
           console.log(res.data);
           this.Alert.success("Apartment project created!", true);
-          this.$router.back();
+          this.$router.push('/projects');
           //   this.setProcessing(false);
         },
         (err) => {
@@ -1047,7 +1119,7 @@ export default {
         (res) => {
           console.log(res.data);
           this.Alert.success("Apartment project updated!", true);
-          this.$router.back();
+          this.$router.push('/projects');
           //   this.setProcessing(false);
         },
         (err) => {

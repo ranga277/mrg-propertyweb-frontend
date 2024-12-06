@@ -840,6 +840,7 @@ export default {
       this.drawer = false;
       EventBus.emit("close-property-detail-navigation-drawer");
       this.selectedProperty = {};
+      this.reloadList();
     },
     toggleDetails() {
       this.showDetails = !this.showDetails;

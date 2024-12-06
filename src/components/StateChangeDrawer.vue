@@ -47,7 +47,10 @@
       >
         <v-card
           :disabled="!item.hasPermission"
-          v-for="(item, idx) in getStatusesWithoutCurrentState(statusObj.otherStatuses, statusObj.currentStatus)"
+          v-for="(item, idx) in getStatusesWithoutCurrentState(
+            statusObj.otherStatuses,
+            statusObj.currentStatus
+          )"
           :key="idx"
           style="font-size: 18px; border-radius: 20px"
           class="px-2 py-1 ready-to-sell-status-preview mb-3"
@@ -124,8 +127,8 @@ export default {
   methods: {
     getStatusesWithoutCurrentState(states, currentState) {
       var filteredData = [];
-      if(states.length > 0) {
-        filteredData = states.filter(x=> x.label != currentState.label);
+      if (states.length > 0) {
+        filteredData = states.filter((x) => x.label != currentState.label);
       }
       return filteredData;
     },
@@ -137,6 +140,12 @@ export default {
 
         case "BUYERS":
           this.setBuyerStatus();
+          break;
+        case "AGENTS":
+          this.setAgentStatus();
+          break;
+        case "STAFF":
+          this.setStaffStatus();
           break;
 
         default:
@@ -178,6 +187,58 @@ export default {
       };
 
       Service.setBuyerStatus(
+        options,
+        (response) => {
+          if (response) {
+            this.$emit("refresh-statuses-emitted");
+            this.Alert.success("Status changed successfully!", false);
+            this.closeNavigation();
+          }
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00002",
+          });
+        }
+      );
+    },
+    setAgentStatus() {
+      const options = {
+        id: this.$route.params.id,
+        data: {
+          status: this.selectedStatus.value,
+        },
+      };
+
+      Service.setAgentStatus(
+        options,
+        (response) => {
+          if (response) {
+            this.$emit("refresh-statuses-emitted");
+            this.Alert.success("Status changed successfully!", false);
+            this.closeNavigation();
+          }
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00002",
+          });
+        }
+      );
+    },
+    setStaffStatus() {
+      const options = {
+        id: this.$route.params.id,
+        data: {
+          status: this.selectedStatus.value,
+        },
+      };
+
+      Service.setStaffStatus(
         options,
         (response) => {
           if (response) {
