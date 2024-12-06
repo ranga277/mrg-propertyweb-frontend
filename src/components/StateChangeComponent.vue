@@ -90,7 +90,7 @@ export default {
   methods: {
     closeNavigation() {
       this.showStateChangeDrawer = false;
-    //   this.statusObj = {};
+      //   this.statusObj = {};
     },
     refreshStatuses() {
       this.getData();
@@ -136,6 +136,46 @@ export default {
         }
       );
     },
+    getAgentPermissionStatuses() {
+      const options = {
+        id: this.$route.params.id,
+        data: {},
+      };
+
+      Service.getAgentPermissionStatuses(
+        options,
+        (response) => {
+          this.statusObj = response.data;
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00002",
+          });
+        }
+      );
+    },
+    getStaffPermissionStatuses() {
+      const options = {
+        id: this.$route.params.id,
+        data: {},
+      };
+
+      Service.getStaffPermissionStatuses(
+        options,
+        (response) => {
+          this.statusObj = response.data;
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00002",
+          });
+        }
+      );
+    },
     getData() {
       switch (this.stateChangeType) {
         case "SELLERS":
@@ -144,6 +184,13 @@ export default {
 
         case "BUYERS":
           this.getBuyerPermissionStatuses();
+          break;
+        case "AGENTS":
+          this.getAgentPermissionStatuses();
+          break;
+
+        case "STAFF":
+          this.getStaffPermissionStatuses();
           break;
 
         default:
