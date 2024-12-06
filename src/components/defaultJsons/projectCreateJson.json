@@ -6,6 +6,7 @@
     "address": "No. 12, Negombo",
     "locationLatitude": "7.212587760298923",
     "locationLongitude": "79.85030936492338",
+    "locationCity": "Negombo",
     "additionalNotes": "This is test note",
     "landmarks": [
       {
@@ -68,8 +69,14 @@
       {
         "name": "Assigned",
         "selected": true
+      },
+      {
+        "name": "Visitor Parking",
+        "selected": true
       }
     ],
+    "garbageCollection": "fd",
+    "petFriendly": "fd",
     "towers": [
       {
         "name": "tower 1",
