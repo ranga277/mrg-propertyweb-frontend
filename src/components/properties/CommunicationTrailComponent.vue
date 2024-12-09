@@ -76,7 +76,7 @@
                   item.type
                 }}</v-chip>
               </v-col>
-              <v-col cols="auto">John</v-col>
+              <v-col cols="auto">{{item.ownerName}}</v-col>
             </v-row>
 
             <v-row class="d-flex align-center">
@@ -122,7 +122,7 @@
                 <v-row class="d-flex align-center pa-0 ma-1">
                   <v-chip color="red lighten-4 mr-1" text-color="red darken-2">{{ selectedCommunicationTrailEntry.type
                     }}</v-chip>
-                  <span>Jhon</span>
+                  <span>{{selectedCommunicationTrailEntry.ownerName}}</span>
                 </v-row>
                 <v-row class="d-flex align-center pa-0 ma-1">
                   <v-chip color="amber lighten-4 mr-1" text-color="amber darken-2">{{
@@ -192,8 +192,8 @@
             </div>
             <div v-if="attachment == 'image'">
               <v-row>
-                <v-col v-for="(image, index) in images" :key="index" cols="2">
-                  <v-img :src="image" aspect-ratio="1.5" class="rounded-lg"></v-img>
+                <v-col v-for="(document, index) in selectedCommunicationTrailEntry.attachments" :key="index" cols="2">
+                  <v-img :src="getMedia(document.documentId)" aspect-ratio="1.5" class="rounded-lg"></v-img>
                 </v-col>
               </v-row>
             </div>
@@ -960,7 +960,19 @@ export default {
         }
       );
     },
+    
+    getMedia(docId){
+    const options = {
+              isThumb: true,
+              id: docId,
+            };
+            
+             return  Service.getMedia(options) + "&random=" + Math.random();
+
   },
+
+  },
+
 
 };
 </script>
