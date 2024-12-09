@@ -372,6 +372,12 @@ class Service {
         return globals.API_URL + `/media?thumb=${options.isThumb}&mediaId=${options.id}`
     }
 
+    getPdfData(options, callback, errorCallback) {
+        options.url = `/media?thumb=${options.isThumb}&mediaId=${options.id}`;
+        options.method = Methods.GET;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
     //properties
 
     getPropertiesCount(options, callback, errorCallback) {
@@ -389,6 +395,18 @@ class Service {
     getPropertyPredefinedList(options, callback, errorCallback) {
         options.url = `/properties/preferred_document/`;
         options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getPropertyPermissionStatuses(options, callback, errorCallback) {
+        options.url = `/properties/${options.id}/get_status`;
+        options.method = Methods.GET;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    setPropertyStatus(options, callback, errorCallback) {
+        options.url = `/properties/${options.id}/set_status`;
+        options.method = Methods.PUT;
         CALLERS.caller(options, callback, errorCallback);
     }
 

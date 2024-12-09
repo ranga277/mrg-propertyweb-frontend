@@ -1,31 +1,184 @@
 <template>
-  <div v-if="activeTab === tabType.STATE_CHANGE">
-    <div style="display: grid; grid-template-columns: 0.5fr 1fr; gap: 2px">
-      To be Developed
+  <div
+    v-if="activeTab === tabType.STATE_CHANGE"
+    style="display: flex; flex-direction: column; flex: 1 0 auto"
+  >
+    <div class="pa-4" style="flex: 1 0 auto; overflow-y: auto; height: 100px">
+      <div class="mb-2" style="font-weight: bold">Current State:</div>
+      <v-card
+        style="font-size: 18px; border-radius: 20px"
+        class="px-2 py-1 mb-2 ready-to-sell-status-preview"
+      >
+        <v-icon>mdi-circle-small</v-icon>
+        {{
+          Object.keys(statusObj).length > 0
+            ? statusObj.currentStatus.label
+            : "---"
+        }}
+      </v-card>
+      <div class="mb-2" style="font-weight: bold">Change State to:</div>
+      <div
+        v-if="
+          Object.keys(statusObj).length > 0 &&
+          statusObj.otherStatuses.length > 0
+        "
+      >
+        <v-card
+          :disabled="!item.hasPermission"
+          v-for="(item, idx) in getStatusesWithoutCurrentState(
+            statusObj.otherStatuses,
+            statusObj.currentStatus
+          )"
+          :key="idx"
+          style="font-size: 18px; border-radius: 20px"
+          class="px-2 py-1 ready-to-sell-status-preview mb-3"
+          :class="
+            !item.hasPermission
+              ? 'disabled-class'
+              : selectedStatus &&
+                JSON.stringify(selectedStatus) == JSON.stringify(item)
+              ? 'selected-status-class'
+              : ''
+          "
+          @click="statusSelectedFunc(item)"
+        >
+          <v-icon>mdi-circle-small</v-icon>
+          {{ item.label }}
+        </v-card>
+      </div>
+    </div>
+    <div
+      class="pa-3 list-wrapper-background-color"
+      style="border-top: 1px solid #cbcbcb"
+    >
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          height: 100%;
+          gap: 5%;
+        "
+      >
+        <v-btn
+          variant="outlined"
+          :color="btnColor"
+          width="200px"
+          style="background-color: white; font-weight: bold"
+          :disabled="Object.keys(selectedStatus).length == 0"
+          @click="saveChanges"
+          >Save Changes</v-btn
+        >
+      </div>
     </div>
   </div>
 </template>
 
 <script>
+import Service from "@/services/api.service";
+import EventBus from "@/commons/EventBus";
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+
 export default {
   data() {
     return {
-     
+      btnColor: ColorVariables.mainBtnColor,
+      selectedStatus: {},
+      statusObj: {},
     };
   },
   props: {
     activeTab: String,
     tabType: Object,
-    propertyDetailObj: Object
+    propertyDetailObj: Object,
   },
   watch: {
     propertyDetailObj: function (val) {
       if (Object.keys(val).length > 0) {
-        console.log("propertyDetailObj state change: ", val);
+        this.getPropertyPermissionStatuses(val.pid);
       }
     },
   },
+  mounted() {
+    EventBus.on(
+      "close-property-detail-navigation-drawer",
+      this.closeNavigationDrawer
+    );
+  },
+  beforeUnmount() {
+    EventBus.off(
+      "close-property-detail-navigation-drawer",
+      this.closeNavigationDrawer
+    );
+  },
   methods: {
+    closeNavigationDrawer() {
+      this.selectedStatus = {};
+      this.statusObj = {};
+    },
+    statusSelectedFunc(item) {
+      this.selectedStatus = item;
+    },
+    getStatusesWithoutCurrentState(states, currentState) {
+      var filteredData = [];
+      if (states.length > 0) {
+        filteredData = states.filter((x) => x.label != currentState.label);
+      }
+      return filteredData;
+    },
+    saveChanges() {
+      this.setPropertyStatus();
+    },
+    setPropertyStatus() {
+      const options = {
+        id: this.propertyDetailObj.pid,
+        data: {
+          status: this.selectedStatus.value,
+        },
+      };
+
+      Service.setPropertyStatus(
+        options,
+        (response) => {
+          if (response) {
+            this.Alert.success("Status changed successfully!", false);
+            this.getPropertyPermissionStatuses(this.propertyDetailObj.pid);
+            EventBus.emit(
+              "property-status-change-emitted",
+              this.selectedStatus.value
+            );
+            this.selectedStatus = {};
+          }
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00002",
+          });
+        }
+      );
+    },
+    getPropertyPermissionStatuses(id) {
+      const options = {
+        id: id,
+        data: {},
+      };
+
+      Service.getPropertyPermissionStatuses(
+        options,
+        (response) => {
+          this.statusObj = response.data;
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00002",
+          });
+        }
+      );
+    },
   },
 };
 </script>

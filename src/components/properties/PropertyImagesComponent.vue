@@ -102,6 +102,9 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    statusChanged(status) {
+      this.detailObj.status = status;
+    },
     imageUploadEmit(items) {
       if (items.length > 0) {
         for (let index = 0; index < items.length; index++) {
@@ -202,6 +205,7 @@ export default {
     },
   },
   mounted() {
+    EventBus.on("property-status-change-emitted", this.statusChanged);
     EventBus.on(
       "close-property-detail-navigation-drawer",
       this.closeNavigationDrawer
@@ -213,6 +217,7 @@ export default {
     );
   },
   beforeUnmount() {
+    EventBus.off("property-status-change-emitted", this.statusChanged);
     EventBus.off(
       "close-property-detail-navigation-drawer",
       this.closeNavigationDrawer

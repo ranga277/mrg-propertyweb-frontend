@@ -27,9 +27,7 @@
         class="ma-0 main-v-card-border-color-class"
         style="flex: 1 0 auto; height: 100px"
       >
-        <PDF
-          src="https://s28.q4cdn.com/392171258/files/doc_downloads/test.pdf"
-        />
+        <PDF v-if="srcUrl" :src="viewItem.documentUrlOriginal ? srcUrl : ''" />
       </div>
     </v-card>
   </v-dialog>
@@ -37,11 +35,13 @@
 
 <script>
 import PDF from "pdf-vue3";
+import Service from "@/services/api.service";
 
 export default {
   data() {
     return {
       dialog: false,
+      srcUrl: ""
     };
   },
   watch: {
@@ -59,14 +59,48 @@ export default {
     showDialog: Boolean,
     title: String,
     subTitle: String,
+    viewItem: Object,
   },
   methods: {
+    getPdf(item) {
+      this.getPdfData(item);
+    },
+    getPdfData(document) {
+      const options = {
+        isThumb: false,
+        id: document.documentId,
+      };
+
+      Service.getPdfData(
+        options,
+        (res) => {
+          if (res.data) {
+            // const blob = new Blob([res.data], {
+            //   type: "application/pdf",
+            // });
+            // const url = URL.createObjectURL(res.data);
+            this.srcUrl = res.data;
+          }
+        },
+        (err) => {
+          console.log(err);
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
     openDialog() {
       this.dialog = true;
+      this.getPdf(this.viewItem);
     },
     closeDialog() {
       this.$emit("close-dialog");
       this.dialog = false;
+      this.srcUrl = "";
     },
   },
 };

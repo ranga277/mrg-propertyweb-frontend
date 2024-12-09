@@ -183,6 +183,8 @@ export default {
         // console.log("propertyDetailObj additional: ", val);
         this.detailObj = val;
         this.getDocumentItems(val.documents);
+      }else {
+        this.detailObj = {};
       }
     },
   },
@@ -201,6 +203,7 @@ export default {
       "transfer-images-updation-details-to-other-property-detail-component",
       this.updationDone
     );
+    EventBus.on("property-status-change-emitted", this.statusChanged);
   },
   beforeUnmount() {
     EventBus.off("new-document-upload-data-emitted", this.newDocAdded);
@@ -212,10 +215,14 @@ export default {
       "transfer-images-updation-details-to-other-property-detail-component",
       this.updationDone
     );
+    EventBus.off("property-status-change-emitted", this.statusChanged);
   },
 
   methods: {
     ...mapActions(["setProcessing"]),
+    statusChanged(status) {
+      this.detailObj.status = status;
+    },
     updationDone(items) {
       this.detailObj.attachedPhotos = items;
     },
