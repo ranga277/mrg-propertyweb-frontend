@@ -173,6 +173,7 @@ export default {
         },
       ],
       selectedItem: {},
+      detailObj: {},
     };
   },
   created() {},
@@ -180,6 +181,7 @@ export default {
     propertyDetailObj: function (val) {
       if (Object.keys(val).length > 0) {
         // console.log("propertyDetailObj additional: ", val);
+        this.detailObj = val;
         this.getDocumentItems(val.documents);
       }
     },
@@ -195,6 +197,10 @@ export default {
       "close-property-detail-navigation-drawer",
       this.closeNavigationDrawer
     );
+    EventBus.on(
+      "transfer-images-updation-details-to-other-property-detail-component",
+      this.updationDone
+    );
   },
   beforeUnmount() {
     EventBus.off("new-document-upload-data-emitted", this.newDocAdded);
@@ -202,13 +208,21 @@ export default {
       "close-property-detail-navigation-drawer",
       this.closeNavigationDrawer
     );
+    EventBus.off(
+      "transfer-images-updation-details-to-other-property-detail-component",
+      this.updationDone
+    );
   },
 
   methods: {
     ...mapActions(["setProcessing"]),
+    updationDone(items) {
+      this.detailObj.attachedPhotos = items;
+    },
     closeNavigationDrawer() {
       this.items = [];
       this.selectedItem = {};
+      this.detailObj = {};
     },
     rejectDocument(document) {
       this.setProcessing(true);
@@ -393,7 +407,8 @@ export default {
       element = {};
     },
     openDrawerNavigation() {
-      EventBus.emit("open-drawer-new-document-upload", this.propertyDetailObj);
+      var obj = JSON.parse(JSON.stringify(this.detailObj));
+      EventBus.emit("open-drawer-new-document-upload", obj);
     },
     selectedRow() {
       console.log("selectedRow");

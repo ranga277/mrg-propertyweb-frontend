@@ -108,13 +108,13 @@ export default {
     imagesEmitted(items) {
       this.images = items;
     },
-    async saveImages() {
+    saveImages() {
       if (this.images.length > 0) {
         this.setProcessing(true);
         for (let index = 0; index < this.images.length; index++) {
           const element = this.images[index];
           console.log("new: ", element);
-          await this.createDocument(
+          this.createDocument(
             element.file,
             element.sortIndex,
             element.name,
@@ -207,7 +207,7 @@ export default {
     getDocumentType(detailObj) {
       return CommonFunctions.getDocumentType(detailObj);
     },
-    async createDocument(file, sortIndex, name, imagesLength, index) {
+    createDocument(file, sortIndex, name, imagesLength, index) {
       const startIndex = this.detailObj.attachedPhotos.length;
       let formData = new FormData();
       formData.append("referenceId", this.detailObj.pid);
@@ -225,8 +225,9 @@ export default {
       };
       Service.createDocument(
         options,
-        async (response) => {
+        (response) => {
           if (response.status === 200) {
+            console.log("response.data: ", response.data, index, imagesLength);
             this.detailObj.attachedPhotos.push(response.data);
             if (imagesLength - 1 == index) this.successComplete();
           }
@@ -243,6 +244,7 @@ export default {
       );
     },
     successComplete() {
+      console.log("success called");
       this.Alert.success("Images uploaded successfully!", false);
       if (this.detailObj.propertyClass == PropertyTypeEnums.APARTMENT) {
         EventBus.emit(
