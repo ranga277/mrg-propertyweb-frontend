@@ -60,10 +60,12 @@ export default {
         itemsToShow: 7,
         // autoplay: 5000,
         wrapAround: true,
+        // itemsToScroll: 2,
         pauseAutoplayOnHover: true,
         // gap: 10,
         mouseDrag: false,
         touchDrag: false,
+        // snapAlign: 'start'
       },
       galleryConfig: {
         itemsToShow: 1,

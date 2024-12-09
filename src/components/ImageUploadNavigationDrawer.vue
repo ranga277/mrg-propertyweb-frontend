@@ -95,6 +95,7 @@ export default {
       detailObj: {},
       refreshKey: Math.random(),
       images: [],
+      step: -1
     };
   },
   components: {
@@ -203,6 +204,7 @@ export default {
       this.url = "";
       this.detailObj = {};
       this.images = [];
+      this.step = -1;
     },
     getDocumentType(detailObj) {
       return CommonFunctions.getDocumentType(detailObj);
@@ -227,12 +229,13 @@ export default {
         options,
         (response) => {
           if (response.status === 200) {
-            console.log("response.data: ", response.data, index, imagesLength);
+            console.log("response.data: ", response.data, index, imagesLength, this.step);
             this.detailObj.attachedPhotos.push(response.data);
-            if (imagesLength - 1 == index) this.successComplete();
+            this.step = this.step + 1;
+            if (imagesLength - 1 == this.step) this.successComplete();
           }
         },
-        async (error) => {
+        (error) => {
           this.setProcessing(false);
           this.Alert.error(
             error.response
@@ -252,6 +255,12 @@ export default {
           this.detailObj.attachedPhotos
         );
         this.updateApartment(this.detailObj);
+      }else if (this.detailObj.propertyClass == PropertyTypeEnums.HOUSE) {
+        EventBus.emit(
+          "image-upload-data-emitted",
+          this.detailObj.attachedPhotos
+        );
+        this.updateHouse(this.detailObj);
       }
       //here need to add update requests for types as well
       this.setProcessing(false);
@@ -263,6 +272,25 @@ export default {
       };
 
       Service.updateApartment(
+        options,
+        () => {},
+        (err) => {
+          console.log(err);
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    updateHouse(requestObj) {
+      const options = {
+        data: requestObj,
+      };
+
+      Service.updateHouse(
         options,
         () => {},
         (err) => {

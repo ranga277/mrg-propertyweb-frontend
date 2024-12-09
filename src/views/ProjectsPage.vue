@@ -93,7 +93,12 @@
     </v-row>
     <v-row class="mb-5 rowContainerWrapper" style="flex: 0">
       <v-spacer></v-spacer>
-      <v-tabs v-model="tabValue" :items="tabs" :color="primaryColor" style="background-color: white; border-radius: 10px;">
+      <v-tabs
+        v-model="tabValue"
+        :items="tabs"
+        :color="primaryColor"
+        style="background-color: white; border-radius: 10px"
+      >
         <template v-slot:tab="{ item }">
           <v-tab :value="item.value" @click="tabValueChanged(item.value)">
             <div class="d-flex flex-column" style="font-weight: bold">
@@ -450,14 +455,64 @@ export default {
     },
   },
   created() {
-    this.getApartmentProjectCount();
-    this.getApartmentProjectList(this.currentPage, this.itemsPerPage);
+    this.getListData(this.tabValue);
   },
   methods: {
     tabValueChanged(value) {
+      this.items = [];
       this.tabValue = value;
       this.searchStr = "";
       this.currentPage = 1;
+      this.setListDataHeaders(this.tabValue);
+      this.getListData(this.tabValue);
+    },
+    getListData(tabValue) {
+      switch (tabValue) {
+        case PropertyTypeEnums.APARTMENT:
+        this.getApartmentProjectCount();
+        this.getApartmentProjectList(this.currentPage, this.itemsPerPage);
+          break;
+        case PropertyTypeEnums.LAND:
+          break;
+        case PropertyTypeEnums.COMMERCIAL_PROPERTY:
+          break;
+        case PropertyTypeEnums.HOUSE:
+          break;
+
+        default:
+          break;
+      }
+    },
+    setListDataHeaders(tabValue) {
+      switch (tabValue) {
+        case PropertyTypeEnums.APARTMENT:
+          this.headers = [
+            { title: "Name", key: "name" },
+            { title: "Contractor", key: "contractor" },
+            { title: "Company", key: "company" },
+            { title: "Address", key: "address" },
+            { title: "Status", key: "status" },
+            { title: "Created At", key: "createdAtReadable" },
+          ];
+          break;
+        case PropertyTypeEnums.LAND:
+          break;
+        case PropertyTypeEnums.COMMERCIAL_PROPERTY:
+          break;
+        case PropertyTypeEnums.HOUSE:
+          this.headers = [
+            { title: "Name", key: "name" },
+            { title: "Contractor", key: "contractor" },
+            { title: "Company", key: "company" },
+            { title: "Address", key: "address" },
+            { title: "Status", key: "status" },
+            { title: "Created At", key: "createdAtReadable" },
+          ];
+          break;
+
+        default:
+          break;
+      }
     },
     addNew() {
       this.$router.push("/sellers/create");
@@ -467,42 +522,34 @@ export default {
       this.$router.push("/properties/projects/modify/" + row.item.projectId);
     },
     searchEnterClicked() {
-      this.getApartmentProjectCount();
-      this.getApartmentProjectList(this.currentPage, this.itemsPerPage);
+      this.getListData(this.tabValue);
     },
     resetFilter() {
       this.searchStr = "";
-      this.getApartmentProjectCount();
-      this.getApartmentProjectList(this.currentPage, this.itemsPerPage);
+      this.getListData(this.tabValue);
     },
     reloadList() {
-      this.getApartmentProjectCount();
-      this.getApartmentProjectList(this.currentPage, this.itemsPerPage);
+      this.getListData(this.tabValue);
     },
     firstPage() {
       this.currentPage = 1;
-      this.getApartmentProjectCount();
-      this.getApartmentProjectList(this.currentPage, this.itemsPerPage);
+      this.getListData(this.tabValue);
     },
     prevPage() {
       if (this.currentPage > 1) {
         this.currentPage--;
-        this.getApartmentProjectList(this.currentPage, this.itemsPerPage);
-        this.getApartmentProjectCount();
+        this.getListData(this.tabValue);
       }
     },
     nextPage() {
       if (this.currentPage < this.totalPages) {
         this.currentPage++;
-        this.getApartmentProjectCount();
-        this.getApartmentProjectList(this.currentPage, this.itemsPerPage);
+        this.getListData(this.tabValue);
       }
     },
     lastPage() {
       this.currentPage = this.totalPages;
-      this.getApartmentProjectCount();
-      this.getApartmentProjectList(this.currentPage, this.itemsPerPage);
-      console.log("lastPage");
+      this.getListData(this.tabValue);
     },
 
     getApartmentProjectCount() {

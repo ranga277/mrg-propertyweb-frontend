@@ -61,7 +61,6 @@
   
 <script>
 import { VueDraggable } from "vue-draggable-plus";
-import Service from "@/services/api.service";
 import CommonFunctions from "@/commons/CommonFunctions";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import EventBus from "@/commons/EventBus";
@@ -152,34 +151,6 @@ export default {
     },
     getMediaType(file) {
       return CommonFunctions.getMediaType(file);
-    },
-    uploadImage(image) {
-      this.setProcessing(true);
-      let formData = new FormData();
-      formData.append("file", image);
-      formData.append("mediaType", this.getMediaType(image));
-      const options = {
-        data: formData,
-        id: this.batchDetails.id,
-      };
-      Service.createDocument(
-        options,
-        (response) => {
-          if (response.status === 200) {
-            this.documents.push(response.data);
-            this.setProcessing(false);
-          }
-        },
-        (error) => {
-          this.setProcessing(false);
-          this.Alert.error(
-            error.response
-              ? error.response.data.fault.description
-              : "Something went wrong !",
-            true
-          );
-        }
-      );
     },
   },
 };

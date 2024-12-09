@@ -1,5 +1,5 @@
 <template>
-  <div v-if="activeTab === tabType.COMMUNICATION_TRAIL" style="flex: 1 0 auto;overflow-y: auto; height: 100px">
+  <div v-if="activeTab === tabType.COMMUNICATION_TRAIL">
     <div style="display: grid; grid-template-columns: 0.5fr 1fr; gap: 2px">
       <!-- <v-card>
         <div class="pa-3" style="border: gainsboro solid 1px">
@@ -155,9 +155,9 @@
           </div>
 
           <span class="font-weight-black text-caption">Attachments</span>
-          
+
           <div class="d-flex align-center">
-            
+
             <div>
               <v-btn size="45px" class="ma-1" @click="attachment = 'audio'">
                 <v-icon class="mr-1" size="45">mdi-headphones </v-icon>
@@ -251,11 +251,8 @@
             </v-row>
 
             <!-- Appointment -->
-            <v-btn class="ma-1">
-              <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon>
-              Appointment
-            </v-btn>
-
+        
+            <AddAppoinment></AddAppoinment>
             <!-- Add -->
             <AddAction :newEntryUserType=newEntryUserType />
 
@@ -290,8 +287,7 @@
                   height: 60px;
                   width: 250px;
                   font-size: 12px;
-                "
-                >
+                ">
                 Attachment will be uploaded here. Upload status can be seen in
                 this area.
               </div>
@@ -596,10 +592,12 @@ import { CommunicationTrailStateEnums } from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { mapActions } from "vuex";
 import AddAction from "./CommunicationTrail/AddAction.vue";
+import AddAppoinment from "./CommunicationTrail/AddAppoinment.vue";
 
 export default {
   components: {
     AddAction,
+    AddAppoinment,
 
   },
   data() {
@@ -648,7 +646,11 @@ export default {
       links: ["link1", "link2", "link3"],
       audios: ["audio1", " audio2", " audio3"],
       attachment: null,
-      
+      action: null,
+      comment: '',
+      actionTime: null,
+      selectedLocation:'',
+
 
       selectedCommunicationTrailEntry: null,
       newCommunicationTrailEntry: null,
@@ -661,7 +663,8 @@ export default {
 
       selectedBuyer: "0778866554",
       txtComments: "",
-      currentDate: new Date().toISOString().slice(0, 16),
+      currentDate: new Date().toISOString().slice(0, 10),
+      currentTime: new Date().toISOString().slice(11, 16),
     };
   },
   props: {
@@ -679,6 +682,9 @@ export default {
 
   created() {
     this.getCommunicationTrailsCount();
+    EventBus.on('actionEvent', this.handleAction);
+    EventBus.on('commentSubmitted', this.handleComment);
+    EventBus.on('actionTimeSubmitted', this.handleActionTime);
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -708,19 +714,30 @@ export default {
       this.createCommunicationTrail();
     },
 
-  
+    handleAction(action) {
+      this.action = action;
+    },
+    handleComment(comment) {
+      this.comment = comment;
+    },
+    handleActionTime(actionTime) {
+
+      this.actionTime = actionTime;
+
+    },
+
 
     createCommunicationTrail() {
       this.setProcessing(true);
       const options = {
         data: {
-          propertyId: "AU_0000000004",
-          type: "Seller",
+          propertyId: this.propertyDetailObj.pid,
+          type: this.newEntryUserType,
           ownerId: "202f48dd-c92d-478c-a087-835df7d9a130",
           ownerName: "Ravi",
-          action: "Visit",
-          comment: "Ok",
-          actionAt: 1733296201,
+          action: this.action.type,
+          comment: this.comment,
+          actionAt: new Date(this.actionTime).getTime(),
           attachments: [
             {
               documentId: "ad4d7dba-12db-49f4-a76b-46cbe5ee8cbf",
@@ -736,7 +753,7 @@ export default {
 
         },
       };
-console.log(options.data);
+      console.log(options.data);
       // Service.createCommunicationTrail(
       //   options,
       //   (response) => {
@@ -754,6 +771,11 @@ console.log(options.data);
       //   }
       // );
 
+    },
+    beforeUnmount() {
+      EventBus.off('actionEvent', this.handleAction);
+      EventBus.off('commentSubmitted', this.handleComment);
+      EventBus.off('actionTimeSubmitted', this.handleActionTime);
     },
 
     //API calls
@@ -807,7 +829,8 @@ console.log(options.data);
       );
     },
   },
+
 };
 </script>
 
-<style></style>
+<style scoped></style>

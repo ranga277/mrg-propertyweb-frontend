@@ -125,6 +125,9 @@ export default {
       if (this.detailObj.propertyClass == PropertyTypeEnums.APARTMENT) {
         this.detailObj.attachedPhotos = items;
         this.updateApartment(this.detailObj);
+      } else if (this.detailObj.propertyClass == PropertyTypeEnums.HOUSE) {
+        this.detailObj.attachedPhotos = items;
+        this.updateHouse(this.detailObj);
       }
       //here need to add update requests for types as well
     },
@@ -134,6 +137,36 @@ export default {
       };
 
       Service.updateApartment(
+        options,
+        (res) => {
+          if (res.data) {
+            this.Alert.success("Images order successfully changed!", false);
+            EventBus.emit(
+              "image-upload-data-emitted",
+              this.detailObj.attachedPhotos
+            );
+            this.setProcessing(false);
+            this.closeNaviationdrawer();
+          }
+        },
+        (err) => {
+          console.log(err);
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+          this.setProcessing(false);
+        }
+      );
+    },
+    updateHouse(requestObj) {
+      const options = {
+        data: requestObj,
+      };
+
+      Service.updateHouse(
         options,
         (res) => {
           if (res.data) {

@@ -275,6 +275,38 @@ class Service {
         CALLERS.caller(options, callback, errorCallback);
     }
 
+    //Houses
+
+    getHousesCount(options, callback, errorCallback) {
+        options.url = `/houses/count`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getHousesList(options, callback, errorCallback) {
+        options.url = `/houses/list`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    creategetHouse(options, callback, errorCallback) {
+        options.url = `/houses/`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getHouse(options, callback, errorCallback) {
+        options.url = `/houses/${options.id}`;
+        options.method = Methods.GET;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    updateHouse(options, callback, errorCallback) {
+        options.url = `/houses/`;
+        options.method = Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
     // Documents
     getDocumentsCount(options, callback, errorCallback) {
         options.url = `/documents/count`;
