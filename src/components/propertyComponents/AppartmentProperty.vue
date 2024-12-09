@@ -595,7 +595,7 @@
                           variant="outlined"
                           hide-details
                           v-model="requestObj.condition"
-                          :items="['New', 'Used']"
+                          :items="['Brand New', 'Refurbished', 'Used']"
                         >
                         </v-select>
                       </v-col>
@@ -903,7 +903,7 @@
                           justify-content: space-between;
                         "
                       >
-                        <div>Rent</div>
+                        <div>Monthly Rent</div>
                         <v-checkbox
                           v-model="
                             requestObj.rentInformation.includeManagementFee
@@ -917,7 +917,7 @@
                       </v-row>
                     </v-col>
                     <v-col class="pa-0 pl-3">
-                      <v-text-field
+                      <!-- <v-text-field
                         v-model.number="requestObj.rentInformation.rentFee"
                         density="compact"
                         hide-details
@@ -925,10 +925,35 @@
                         min="0"
                         variant="outlined"
                       >
-                      </v-text-field>
+                      </v-text-field> -->
+                      <v-row
+                        class="rowContainerWrapper"
+                        style="
+                          display: flex;
+                          align-items: center;
+                          justify-content: space-between;
+                        "
+                      >
+                        <v-text-field
+                          v-model.number="requestObj.rentInformation.rentFee"
+                          density="compact"
+                          hide-details
+                          type="number"
+                          min="0"
+                          variant="outlined"
+                        >
+                        </v-text-field>
+                        <v-checkbox
+                          v-model="requestObj.rentInformation.negotiable"
+                          density="compact"
+                          hide-details
+                          label="Negotiable"
+                          :color="primaryBtnColor"
+                        ></v-checkbox>
+                      </v-row>
                     </v-col>
                   </v-row>
-                  <v-row
+                  <!-- <v-row
                     class="rowContainerWrapper"
                     style="display: flex; align-items: center"
                   >
@@ -957,7 +982,7 @@
                         </div>
                       </v-radio-group>
                     </v-col>
-                  </v-row>
+                  </v-row> -->
                   <v-row
                     class="rowContainerWrapper"
                     style="display: flex; align-items: center"
@@ -1827,7 +1852,7 @@ export default {
               property: "status",
               value: "ACTIVE_F_L1",
               operator: FilteringOperators.STRING_EQUAL,
-              group: "status"
+              group: "status",
             },
             {
               property: "status",
