@@ -37,7 +37,7 @@
               background-color: white;
             "
           >
-          <!-- <v-col cols="12" class="pb-0 pt-0">
+            <!-- <v-col cols="12" class="pb-0 pt-0">
               <div
                 style="
                   font-size: 16px;
@@ -488,7 +488,7 @@
                 Foreigners Only
               </div>
             </v-col>
-            
+
             <v-col cols="12" class="pb-0">
               <div
                 style="
@@ -650,7 +650,9 @@
                         :colspan="columns.length"
                         style="padding-left: 3%; padding-right: 3%"
                       >
-                        <propertyListComponent :item="item" />
+                        <PropertyDetailsComponent
+                          :selectedProperty="selectedProperty"
+                        />
                       </td>
                     </tr>
                   </template>
@@ -811,7 +813,7 @@
 </template>
 
 <script>
-import propertyListComponent from "./propertyListComponent.vue";
+import PropertyDetailsComponent from "@/components/properties/PropertyDetailsComponent.vue";
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
@@ -1093,7 +1095,7 @@ export default {
     };
   },
   components: {
-    propertyListComponent,
+    PropertyDetailsComponent,
     SetAcceptableLocation,
     TableThumbnailImageComponent,
   },

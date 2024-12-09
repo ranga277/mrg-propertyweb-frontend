@@ -621,7 +621,7 @@ export default {
       loadingData: false,
       items: [],
       currentPage: 1,
-      drawer: null,
+      drawer: false,
       showDetails: true,
       searchStr: "",
       totalCount: 0,

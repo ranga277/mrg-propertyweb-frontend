@@ -523,6 +523,36 @@
       </v-col>
     </v-row>
   </div>
+  <NewDocumentUploadNavigationDrawer />
+  <ImageUploadNavigationDrawer />
+  <ImageChangeOrderNavigationDrawer />
+  <v-navigation-drawer
+    class="customNavigationDrawer navigation-drawer-background-class"
+    v-model="drawer"
+    location="right"
+    app
+    temporary
+    persistent
+    width="1500"
+    style="display: flex; flex-direction: column"
+  >
+    <v-row
+      class="rowContainerWrapper px-1 pt-2 pb-0"
+      style="
+        display: flex;
+        gap: 10px;
+        flex: 0;
+        align-items: center;
+        font-weight: bold;
+      "
+    >
+      <v-icon @click="closeNaviationDrawer"> mdi-close </v-icon>
+      <div class="main-txt-color-class" style="font-size: 18px">
+        Property Details
+      </div>
+    </v-row>
+    <PropertyDetailsComponent :selectedProperty="selectedProperty" />
+  </v-navigation-drawer>
 </template>
 
 <script>
@@ -533,6 +563,10 @@ import CommonFunctions from "@/commons/CommonFunctions";
 import StateChangeComponent from "@/components/StateChangeComponent.vue";
 import globals from "@/globals";
 import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
+import PropertyDetailsComponent from "@/components/properties/PropertyDetailsComponent.vue";
+import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNavigationDrawer.vue";
+import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
+import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavigationDrawer.vue";
 
 export default {
   data() {
@@ -591,16 +625,21 @@ export default {
       loadingData: false,
       items: [],
       currentPage: 1,
-      drawer: null,
+      drawer: false,
       showDetails: true,
       searchStr: "",
       totalCount: 0,
+      selectedProperty: {},
     };
   },
 
   components: {
     StateChangeComponent,
     TableThumbnailImageComponent,
+    PropertyDetailsComponent,
+    NewDocumentUploadNavigationDrawer,
+    ImageUploadNavigationDrawer,
+    ImageChangeOrderNavigationDrawer,
   },
   computed: {
     totalPages() {
@@ -675,8 +714,10 @@ export default {
     editStaff() {
       this.$router.push("/staff/modify/" + this.$route.params.id);
     },
-    openSelectedRowDialog(item) {
-      console.log(item);
+    openSelectedRowDialog(event, row) {
+      event;
+      this.selectedProperty = row.item;
+      this.drawer = true;
     },
     goToStaffPage() {
       this.$router.push("/staff");
@@ -799,6 +840,9 @@ export default {
     },
     closeNaviationDrawer() {
       this.drawer = false;
+      EventBus.emit("close-property-detail-navigation-drawer");
+      this.selectedProperty = {};
+      this.reloadList();
     },
     toggleDetails() {
       this.showDetails = !this.showDetails;

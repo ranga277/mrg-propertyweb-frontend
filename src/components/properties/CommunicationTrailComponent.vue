@@ -76,7 +76,7 @@
                   item.type
                 }}</v-chip>
               </v-col>
-              <v-col cols="auto">{{item.ownerName}}</v-col>
+              <v-col cols="auto">{{ item.ownerName }}</v-col>
             </v-row>
 
             <v-row class="d-flex align-center">
@@ -98,9 +98,22 @@
           </v-col>
 
           <v-col cols="auto">
-            <v-icon color="green" size="large">mdi-headphones</v-icon>
+            <v-icon v-for="(count, mediaType) in groupAttachments(item.attachments)" :key="mediaType" color="green"
+              size="large">
+              {{
+                mediaType === "audio"
+                  ? "mdi-headphones"
+                  : mediaType === "image"
+                    ? "mdi-image"
+                    : "mdi-link-variant"
+              }}
+              <span v-if="count > 1">({{ count }})</span>
+            </v-icon>
+
+
+            <!-- <v-icon color="green" size="large">mdi-headphones</v-icon>
             <v-icon color="green" size="large" class="ml-4">mdi-image</v-icon>
-            <v-icon color="green" size="large" class="ml-4">mdi-link-variant</v-icon>
+            <v-icon color="green" size="large" class="ml-4">mdi-link-variant</v-icon> -->
           </v-col>
         </v-row>
       </v-card>
@@ -122,7 +135,7 @@
                 <v-row class="d-flex align-center pa-0 ma-1">
                   <v-chip color="red lighten-4 mr-1" text-color="red darken-2">{{ selectedCommunicationTrailEntry.type
                     }}</v-chip>
-                  <span>{{selectedCommunicationTrailEntry.ownerName}}</span>
+                  <span>{{ selectedCommunicationTrailEntry.ownerName }}</span>
                 </v-row>
                 <v-row class="d-flex align-center pa-0 ma-1">
                   <v-chip color="amber lighten-4 mr-1" text-color="amber darken-2">{{
@@ -157,7 +170,6 @@
           <span class="font-weight-black text-caption">Attachments</span>
 
           <div class="d-flex align-center">
-
             <div>
               <v-btn size="45px" class="ma-1" @click="attachment = 'audio'">
                 <v-icon class="mr-1" size="45">mdi-headphones </v-icon>
@@ -192,7 +204,9 @@
             </div>
             <div v-if="attachment == 'image'">
               <v-row>
-                <v-col v-for="(document, index) in selectedCommunicationTrailEntry.attachments" :key="index" cols="2">
+                <v-col v-for="(
+                    document, index
+                  ) in selectedCommunicationTrailEntry.attachments" :key="index" cols="2">
                   <v-img :src="getMedia(document.documentId)" aspect-ratio="1.5" class="rounded-lg"></v-img>
                 </v-col>
               </v-row>
@@ -233,7 +247,6 @@
           </div>
 
           <div v-if="newEntryUserType != 'State Change'">
-
             <v-row class="d-flex align-cente mt-4">
               <v-col cols="3" class="ma-0 pr-0 no-gutters">
                 <strong>21/10/2024</strong>
@@ -251,11 +264,10 @@
             </v-row>
 
             <!-- Appointment -->
-        
+
             <AddAppoinment></AddAppoinment>
             <!-- Add -->
-            <AddAction :newEntryUserType=newEntryUserType />
-
+            <AddAction :newEntryUserType="newEntryUserType" :resetKey="resetKey" />
 
             <!-- Attachments -->
             <h4 class="mt-6">Attachments</h4>
@@ -273,9 +285,7 @@
                   <v-icon color="red" size="25">mdi-image-multiple-outline</v-icon>
                 </v-btn>
                 <input ref="imageUploader" type="file" accept="image/*" style="display: none"
-                  @change="handleFileUpload($event, 'image')"
-                  
-                  />
+                  @change="handleFileUpload($event, 'image')" />
               </div>
               <div class="mr-3">
                 <v-btn icon @click="triggerFileInput('linkUploader')">
@@ -600,7 +610,6 @@ export default {
   components: {
     AddAction,
     AddAppoinment,
-
   },
   data() {
     return {
@@ -634,31 +643,32 @@ export default {
           updatedAt: 0,
         },
       ],
-      images: [
-        "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
-        "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
-        "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
-        "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
-        "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
-        "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
-        "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
-        "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
-        "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
-      ],
+      // images: [
+      //   "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
+      //   "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
+      //   "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
+      //   "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
+      //   "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
+      //   "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
+      //   "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
+      //   "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
+      //   "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
+      // ],
       links: ["link1", "link2", "link3"],
       audios: ["audio1", " audio2", " audio3"],
       attachment: null,
       action: null,
-      comment: '',
+      comment: "",
       actionTime: null,
-      selectedLocation:'',
-      attachments:[],
+      selectedLocation: "",
+      attachments: [],
+      resetKey: 0,
 
 
       selectedCommunicationTrailEntry: null,
       newCommunicationTrailEntry: null,
       newEntryUserType: CommunicationTrailStateEnums.SELLER,
-      selectedTab: "buyer",
+
       buyers: [
         { name: "Rohan", phone: "0778866554" },
         { name: "Ravi", phone: "0771234567" },
@@ -685,12 +695,22 @@ export default {
 
   created() {
     this.getCommunicationTrailsCount();
-    EventBus.on('actionEvent', this.handleAction);
-    EventBus.on('commentSubmitted', this.handleComment);
-    EventBus.on('actionTimeSubmitted', this.handleActionTime);
+    EventBus.on("actionEvent", this.handleAction);
+    EventBus.on("commentSubmitted", this.handleComment);
+    EventBus.on("actionTimeSubmitted", this.handleActionTime);
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    groupAttachments(attachments) {
+      if (!attachments || attachments.length === 0) {
+        // Return an empty object if attachments is null/undefined or empty
+        return {};
+      }
+      return attachments.reduce((acc, att) => {
+        acc[att.mediaType] = (acc[att.mediaType] || 0) + 1;
+        return acc;
+      }, {});
+    },
     getReadableDateTime(timestamp) {
       // const commonFunctions = new CommonFunctions();
       return CommonFunctions.getReadableDateTime(timestamp);
@@ -702,6 +722,7 @@ export default {
         message: `${CommunicationTrailStateEnums.PROMO} - 1`,
       };
     },
+
 
     triggerFileInput(refName) {
       this.$refs[refName].click();
@@ -715,6 +736,21 @@ export default {
     // },
     handleAdd() {
       this.createCommunicationTrail();
+      this.clearDocumnts();
+
+    },
+    clearDocumnts() {
+      this.resetKey += 1;
+      this.attachment = null;
+      this.action = null;
+      this.comment = '';
+      this.actionTime = null;
+      this.selectedLocation = '';
+      this.attachments = [];
+      this.newEntryUserType = CommunicationTrailStateEnums.SELLER;
+
+
+
     },
 
     handleAction(action) {
@@ -724,11 +760,8 @@ export default {
       this.comment = comment;
     },
     handleActionTime(actionTime) {
-
       this.actionTime = actionTime;
-
     },
-
 
     createCommunicationTrail() {
       this.setProcessing(true);
@@ -741,7 +774,7 @@ export default {
           action: this.action.type,
           comment: this.comment,
           actionAt: new Date(this.actionTime).getTime(),
-          attachments:this.attachments,
+          attachments: this.attachments,
           //  [
           //   {
           //     documentId: "ad4d7dba-12db-49f4-a76b-46cbe5ee8cbf",
@@ -754,7 +787,6 @@ export default {
           //     sortIndex: 0
           //   }
           // ],
-
         },
       };
       // console.log(options.data);
@@ -777,14 +809,12 @@ export default {
           this.setProcessing(false);
         }
       );
-
     },
     beforeUnmount() {
-      EventBus.off('actionEvent', this.handleAction);
-      EventBus.off('commentSubmitted', this.handleComment);
-      EventBus.off('actionTimeSubmitted', this.handleActionTime);
+      EventBus.off("actionEvent", this.handleAction);
+      EventBus.off("commentSubmitted", this.handleComment);
+      EventBus.off("actionTimeSubmitted", this.handleActionTime);
     },
- 
 
     //API calls
 
@@ -835,10 +865,9 @@ export default {
           console.log("error", error);
         }
       );
-    },  
+    },
 
-  handleFileUpload(e,mediaType,type='UPLOAD') {
-
+    handleFileUpload(e, mediaType, type = "UPLOAD") {
       var files = e.target.files || e.dataTransfer.files;
 
       if (!files.length) return;
@@ -846,8 +875,8 @@ export default {
       const reader = new FileReader();
       reader.onload = () => {
         // if (CommonFunctions.isAllowedMediaType(element, "IMAGE_DOCUMENT")) {
-          if (type == "UPLOAD") this.uploadImage(element,mediaType );
-          else if (type == "REPLACE") this.replaceImage(element, mediaType);
+        if (type == "UPLOAD") this.uploadImage(element, mediaType);
+        else if (type == "REPLACE") this.replaceImage(element, mediaType);
         // } else {
         //   this.Alert.error(
         //     "Only support for ( image/png, image/jpg, image/jpeg )",
@@ -856,7 +885,6 @@ export default {
         // }
       };
       reader.readAsDataURL(element);
-
     },
     getMediaType(file) {
       return CommonFunctions.getMediaType(file);
@@ -864,18 +892,12 @@ export default {
     uploadImage(image, mediaType) {
       this.setProcessing(true);
       let formData = new FormData();
-      formData.append(
-        "name", 'sample'
-        
-      );
-      formData.append(
-        "description",
-        'sample description'
-      );
+      formData.append("name", "sample");
+      formData.append("description", "sample description");
       if (image) {
         formData.append("file", image);
-        formData.append("mediaType",mediaType);
-      } 
+        formData.append("mediaType", mediaType);
+      }
       formData.append("type", "COM_TRAIL_DOC");
       const options = {
         data: formData,
@@ -890,8 +912,8 @@ export default {
               id: response.data.documentId,
             };
             obj.documentUrl =
-              Service.getMedia(options) + "&random=" + Math.random();         
-         
+              Service.getMedia(options) + "&random=" + Math.random();
+
             this.attachments.push(obj);
             this.setProcessing(false);
             obj = {};
@@ -911,18 +933,12 @@ export default {
     replaceImage(image) {
       this.setProcessing(true);
       let formData = new FormData();
-      formData.append(
-        "name", 'sample'
-        
-      );
-      formData.append(
-        "description",
-        'sample description'
-      );
+      formData.append("name", "sample");
+      formData.append("description", "sample description");
       if (image) {
         formData.append("file", image);
         formData.append("mediaType", this.getMediaType(image));
-      } 
+      }
       formData.append("type", "COM_TRAIL_DOC");
       const options = {
         data: formData,
@@ -938,7 +954,7 @@ export default {
             };
             obj.documentUrl =
               Service.getMedia(options) + "&random=" + Math.random();
-           
+
             var index = this.documents.findIndex(
               (x) => x.documentId == options.id
             );
@@ -960,20 +976,16 @@ export default {
         }
       );
     },
-    
-    getMedia(docId){
-    const options = {
-              isThumb: true,
-              id: docId,
-            };
-            
-             return  Service.getMedia(options) + "&random=" + Math.random();
 
+    getMedia(docId) {
+      const options = {
+        isThumb: true,
+        id: docId,
+      };
+
+      return Service.getMedia(options) + "&random=" + Math.random();
+    },
   },
-
-  },
-
-
 };
 </script>
 

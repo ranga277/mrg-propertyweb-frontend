@@ -70,6 +70,7 @@
             variant="outlined"
             :color="btnColor"
             width="100px"
+            @click="viewDocument(props.item)"
             >View</v-btn
           >
           <v-btn
@@ -107,6 +108,12 @@
       @change="(event) => handleFileUpload(event)"
     />
   </div>
+  <PdfViewerDialog
+    :title="'View PDF'"
+    :viewItem="viewItem"
+    :showDialog="showPdfDialog"
+    @close-dialog="closePdfDialog"
+  />
 </template>
 
 <script>
@@ -116,6 +123,7 @@ import { mapActions } from "vuex";
 import EventBus from "@/commons/EventBus";
 import { DocumentStatusEnums } from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
+import PdfViewerDialog from "@/components/PdfViewerDialog.vue";
 
 export default {
   data() {
@@ -156,6 +164,9 @@ export default {
         },
       ],
       selectedItem: {},
+      showPdfDialog: false,
+      viewItem: {},
+      detailObj: {}
     };
   },
   created() {},
@@ -163,9 +174,15 @@ export default {
     propertyDetailObj: function (val) {
       if (Object.keys(val).length > 0) {
         // console.log("propertyDetailObj predefined: ", val);
+        this.detailObj = val;
         this.getDocumentItems(val.documents);
+      }else {
+        this.detailObj = {};
       }
     },
+  },
+  components: {
+    PdfViewerDialog,
   },
   props: {
     activeTab: String,
@@ -177,19 +194,35 @@ export default {
       "close-property-detail-navigation-drawer",
       this.closeNavigationDrawer
     );
+    EventBus.on("property-status-change-emitted", this.statusChanged);
   },
   beforeUnmount() {
     EventBus.off(
       "close-property-detail-navigation-drawer",
       this.closeNavigationDrawer
     );
+    EventBus.off("property-status-change-emitted", this.statusChanged);
   },
 
   methods: {
     ...mapActions(["setProcessing"]),
+    statusChanged(status) {
+      this.detailObj.status = status;
+    },
+    viewDocument(item) {
+      this.viewItem = item;
+      // this.showPdfDialog = true;
+    },
+    closePdfDialog() {
+      this.showPdfDialog = false;
+      this.viewItem = {};
+    },
     closeNavigationDrawer() {
       this.items = [];
       this.selectedItem = {};
+      this.viewItem = {};
+      this.showPdfDialog = false;
+      this.detailObj = {};
     },
     rejectDocument(document) {
       this.setProcessing(true);

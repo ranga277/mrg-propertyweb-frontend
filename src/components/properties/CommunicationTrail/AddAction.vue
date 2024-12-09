@@ -108,11 +108,12 @@
 <script>
 import EventBus from "@/commons/EventBus";
 export default {
-    props: ['newEntryUserType'],
+    props: ['newEntryUserType','resetKey'],
     data() {
         return {
             attachment: null,
-            action: 'Seller',
+            action: null,
+            actionType:'Seller',
             comment: "",
             // buyerItem: null,
             // sellerItem: null,
@@ -173,6 +174,17 @@ export default {
             this.actionTime = new Date().toISOString().slice(0, 16);
 
         },
+        resetKey(){
+            this.action = null;
+            this.isBuyerItemSelected = false;
+            this.isSellerItemSelected = false;
+            this.isSelfItemSelected = false;
+            this.actionType = 'Seller';         
+            this.comment = '';
+            this.actionTime = new Date().toISOString().slice(0, 16);
+
+
+        }
     },
 
     methods: {
@@ -225,6 +237,12 @@ export default {
         sendActionTime() {
             EventBus.emit('actionTimeSubmitted', this.actionTime);
         },
+        clearDocuments(){
+            this.attachment= null;
+            this.action= 'Seller';
+            this.comment= "";
+            this.actionTime=new Date().toISOString().slice(0, 16);
+        }
     }
 }
 </script>

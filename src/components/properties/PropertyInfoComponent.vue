@@ -803,7 +803,11 @@
                   >
                     <v-col class="pa-0 pr-2" cols="5"> Views </v-col>
                     <v-col class="pa-0 pl-2" cols="7">
-                      {{ apartmentRequestObj.views }}
+                      {{
+                        apartmentRequestObj.views.length > 0
+                          ? apartmentRequestObj.views.join(",")
+                          : ""
+                      }}
                     </v-col>
                   </v-row>
                 </v-col>
@@ -949,7 +953,7 @@
                   </v-col>
                 </v-row>
               </div>
-              <v-row
+              <!-- <v-row
                 class="rowContainerWrapper"
                 style="
                   display: flex;
@@ -961,7 +965,7 @@
                 <div style="text-decoration: underline; color: #366bfd">
                   View layout
                 </div>
-              </v-row>
+              </v-row> -->
             </div>
             <v-row
               class="rowContainerWrapper my-2"
@@ -1493,12 +1497,16 @@ export default {
       if (Object.keys(val).length > 0) {
         // console.log("propertyDetailObj info: ", val);
         this.apartmentRequestObj = val;
+      } else {
+        this.apartmentRequestObj = {};
       }
     },
     propertyProjectDetailObj: function (val) {
       if (Object.keys(val).length > 0) {
         // console.log("propertyDetailObj info: ", val);
         this.projectRequestObj = val;
+      } else {
+        this.projectRequestObj = {};
       }
     },
   },
@@ -1507,15 +1515,20 @@ export default {
       "close-property-detail-navigation-drawer",
       this.closeNavigationDrawer
     );
+    EventBus.on("property-status-change-emitted", this.statusChanged);
   },
   beforeUnmount() {
     EventBus.off(
       "close-property-detail-navigation-drawer",
       this.closeNavigationDrawer
     );
+    EventBus.off("property-status-change-emitted", this.statusChanged);
   },
 
   methods: {
+    statusChanged(status) {
+      this.apartmentRequestObj.status = status;
+    },
     closeNavigationDrawer() {
       this.showProjectDetails = false;
       this.showApartmentDetails = true;
