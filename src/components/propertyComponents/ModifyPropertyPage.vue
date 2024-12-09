@@ -2,6 +2,20 @@
   <div class="content-wrap">
     <div class="d-flex align-center justify-center py-3">
       <v-tabs
+        v-model="activeTab"
+        :items="tabs"
+        :color="primaryColor"
+        style="background-color: white; border-radius: 10px"
+      >
+        <template v-slot:tab="{ item }">
+          <v-tab :value="item.value" @click="changeTab(item.value)">
+            <div class="d-flex flex-column" style="font-weight: bold">
+              <span>{{ item.name }}</span>
+            </div>
+          </v-tab>
+        </template>
+      </v-tabs>
+      <!-- <v-tabs
         style="
           background-color: #2ce1e620;
           border: solid 1px #2ce1e6;
@@ -29,7 +43,7 @@
             </div>
           </v-tab>
         </template>
-      </v-tabs>
+      </v-tabs> -->
     </div>
 
     <AppartmentProperty
@@ -55,10 +69,12 @@ import CommercialProperty from "@/components/propertyComponents/CommercialProper
 import HouseProperty from "@/components/propertyComponents/HouseProperty.vue";
 import LandProperty from "@/components/propertyComponents/LandProperty.vue";
 import { PropertyTypeEnums } from "@/commons/enums";
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 
 export default {
   data() {
     return {
+      primaryColor: ColorVariables.mainTxtColor,
       PropertyTypeEnums,
       activeTab: PropertyTypeEnums.APARTMENT,
       sellerName: "",
