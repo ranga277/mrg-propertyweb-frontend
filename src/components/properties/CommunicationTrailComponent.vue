@@ -784,6 +784,7 @@ export default {
       EventBus.off('commentSubmitted', this.handleComment);
       EventBus.off('actionTimeSubmitted', this.handleActionTime);
     },
+ 
 
     //API calls
 
@@ -960,6 +961,7 @@ export default {
       );
     },
   },
+
 };
 </script>
 
