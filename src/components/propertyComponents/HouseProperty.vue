@@ -1770,12 +1770,16 @@ export default {
         data: this.requestObj,
       };
 
-      Service.updateApartment(
+      Service.updateHouse(
         options,
         (res) => {
           console.log(res.data);
-          this.Alert.success("Apartment updated!", true);
-          this.$router.back();
+          this.Alert.success("House updated!", true);
+          if (this.$route.query.last == "s_d") {
+            this.$router.push("/sellers/" + this.$route.query.id);
+          } else {
+            this.$router.push("/properties");
+          }
           //   this.setProcessing(false);
         },
         (err) => {

@@ -283,6 +283,7 @@ import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&
 import EventBus from "@/commons/EventBus";
 import { mapActions } from "vuex";
 import Service from "@/services/api.service";
+import { PropertyTypeEnums } from "@/commons/enums";
 
 export default {
   data() {
@@ -339,8 +340,15 @@ export default {
   created() {
     if (Object.keys(this.selectedProperty).length > 0) {
       switch (this.selectedProperty.propertyClass) {
-        case "APARTMENT":
+        case PropertyTypeEnums.APARTMENT:
           this.getApartment(this.selectedProperty.pid);
+          break;
+        case PropertyTypeEnums.HOUSE:
+          this.getHouse(this.selectedProperty.pid);
+          break;
+        case PropertyTypeEnums.COMMERCIAL_PROPERTY:
+          break;
+        case PropertyTypeEnums.LAND:
           break;
 
         default:
@@ -364,8 +372,15 @@ export default {
     selectedProperty: function (val) {
       if (Object.keys(val).length > 0) {
         switch (val.propertyClass) {
-          case "APARTMENT":
+          case PropertyTypeEnums.APARTMENT:
             this.getApartment(val.pid);
+            break;
+          case PropertyTypeEnums.HOUSE:
+            this.getHouse(val.pid);
+            break;
+          case PropertyTypeEnums.COMMERCIAL_PROPERTY:
+            break;
+          case PropertyTypeEnums.LAND:
             break;
 
           default:
@@ -398,6 +413,29 @@ export default {
           this.propertyDetailObj = response.data;
           if (this.propertyDetailObj.projectId)
             this.getApartmentProject(this.propertyDetailObj.projectId);
+          this.setProcessing(false);
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00002",
+          });
+          this.setProcessing(false);
+        }
+      );
+    },
+    getHouse(id) {
+      this.setProcessing(true);
+      const options = {
+        id: id,
+        data: {},
+      };
+
+      Service.getHouse(
+        options,
+        (response) => {
+          this.propertyDetailObj = response.data;
           this.setProcessing(false);
         },
         (error) => {

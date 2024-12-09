@@ -308,6 +308,8 @@ export default {
             this.Alert.success("Document added successfully!", false);
             if (this.detailObj.propertyClass == PropertyTypeEnums.APARTMENT)
               this.updateApartment(this.detailObj, response.data);
+            else if (this.detailObj.propertyClass == PropertyTypeEnums.HOUSE)
+              this.updateHouse(this.detailObj, response.data);
             //here need to add update requests for types as well
             console.log("event send");
             EventBus.emit("new-document-upload-data-emitted", response.data);
@@ -334,6 +336,27 @@ export default {
       };
 
       Service.updateApartment(
+        options,
+        () => {},
+        (err) => {
+          console.log(err);
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    updateHouse(requestObj, newDocument) {
+      //   this.setProcessing(true);
+      requestObj.documents.push(newDocument);
+      const options = {
+        data: requestObj,
+      };
+
+      Service.updateHouse(
         options,
         () => {},
         (err) => {

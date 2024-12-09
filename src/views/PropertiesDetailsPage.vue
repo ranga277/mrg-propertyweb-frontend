@@ -71,8 +71,6 @@
   <script>
 import EventBus from "../commons/EventBus";
 import { mapActions } from "vuex";
-import Service from "@/services/api.service";
-import CommonFunctions from "@/commons/CommonFunctions";
 // import StateChangeDrawer from "@/components/StateChangeDrawer.vue";
 import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNavigationDrawer.vue";
 import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
@@ -98,9 +96,6 @@ export default {
     PropertyDetailsComponent,
   },
   computed: {
-    totalPages() {
-      return Math.ceil(this.totalCount / this.itemsPerPage);
-    },
   },
 
   created() {
@@ -112,8 +107,6 @@ export default {
         pid: this.propertyId,
         propertyClass: this.$route.params.class,
       };
-      // console.log(this.selectedProperty);
-      // this.getAgent();
     } else {
       EventBus.emit("showToast", {
         type: "error",
@@ -125,47 +118,6 @@ export default {
 
   methods: {
     ...mapActions(["setProcessing"]),
-    searchEnterClicked() {
-      this.getPropertiesCount();
-      this.getPropertiesList(this.currentPage, this.itemsPerPage);
-    },
-    resetFilter() {
-      this.searchStr = "";
-      this.getPropertiesCount();
-      this.getPropertiesList(this.currentPage, this.itemsPerPage);
-    },
-    reloadList() {
-      this.getPropertiesCount();
-      this.getPropertiesList(this.currentPage, this.itemsPerPage);
-    },
-    firstPage() {
-      this.currentPage = 1;
-      this.getPropertiesCount();
-      this.getPropertiesList(this.currentPage, this.itemsPerPage);
-    },
-    prevPage() {
-      if (this.currentPage > 1) {
-        this.currentPage--;
-        this.getPropertiesList(this.currentPage, this.itemsPerPage);
-        this.getPropertiesCount();
-      }
-    },
-    nextPage() {
-      if (this.currentPage < this.totalPages) {
-        this.currentPage++;
-        this.getPropertiesCount();
-        this.getPropertiesList(this.currentPage, this.itemsPerPage);
-      }
-    },
-    lastPage() {
-      this.currentPage = this.totalPages;
-      this.getPropertiesCount();
-      this.getPropertiesList(this.currentPage, this.itemsPerPage);
-    },
-    filterStatusValueChanged() {
-      // this.getPropertiesCount();
-      // this.getPropertiesList(this.currentPage, this.itemsPerPage);
-    },
     editProperty() {
       this.$router.push("/properties/modify/" + this.$route.params.id);
     },
@@ -174,120 +126,6 @@ export default {
     },
     goToProperyiesPage() {
       this.$router.push("/properties");
-    },
-    getAgent() {
-      this.setProcessing(true);
-      this.loadingData = true;
-      const options = {
-        id: this.agentId,
-        data: {},
-      };
-
-      Service.getAgent(
-        options,
-        (response) => {
-          this.loadingData = false;
-          this.agentObj = response.data;
-          this.setProcessing(false);
-          this.getPropertiesCount();
-          this.getPropertiesList(this.currentPage, this.itemsPerPage);
-        },
-        (error) => {
-          this.loadingData = false;
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00002",
-          });
-          this.setProcessing(false);
-        }
-      );
-    },
-    getPropertiesCount() {
-      var options = {
-        data: {
-          filterData: [],
-        },
-      };
-
-      if (this.agentObj.transactionType == "RENT") {
-        options.data.filterData.push({
-          property: "rentAgentId",
-          value: this.agentId,
-          operator: this.FilteringOperators.STRING_EQUAL,
-        });
-      } else if (this.agentObj.transactionType == "SELL") {
-        options.data.filterData.push({
-          property: "sellAgentId",
-          value: this.agentId,
-          operator: this.FilteringOperators.STRING_EQUAL,
-        });
-      }
-
-      Service.getPropertiesCount(
-        options,
-        (response) => {
-          this.totalCount = response.data.count;
-        },
-        (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
-          });
-        }
-      );
-    },
-
-    getPropertiesList(currentPage, itemsPerPage) {
-      this.loading = true;
-      var options = {
-        data: {
-          skip: (currentPage - 1) * itemsPerPage, // 1-> 0-10 , 2-> 10-20
-          limit: itemsPerPage,
-          descending: false,
-          filterData: [],
-          orderFields: ["createdAt desc"],
-        },
-      };
-
-      if (this.agentObj.transactionType == "RENT") {
-        options.data.filterData.push({
-          property: "rentAgentId",
-          value: this.agentId,
-          operator: this.FilteringOperators.STRING_EQUAL,
-        });
-      } else if (this.agentObj.transactionType == "SELL") {
-        options.data.filterData.push({
-          property: "sellAgentId",
-          value: this.agentId,
-          operator: this.FilteringOperators.STRING_EQUAL,
-        });
-      }
-
-      Service.getPropertiesList(
-        options,
-        (response) => {
-          if (response.data.length > 0) {
-            response.data.forEach((element) => {
-              element.createdAtReadable = CommonFunctions.getReadableDateTime(
-                element.createdAt
-              );
-            });
-          }
-          this.items = response.data;
-          this.loading = false;
-        },
-        (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
-          });
-          console.log("error", error);
-          this.loading = false;
-        }
-      );
     },
     closeNaviationDrawer() {
       this.drawer = false;

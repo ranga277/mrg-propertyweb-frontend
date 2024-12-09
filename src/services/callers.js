@@ -105,7 +105,7 @@ class CALLERS {
                     }
                 } catch (err) {
                     if (err) {
-                        console.log("Server Access Failed!");
+                        console.log("Server Access Failed!", err);
                         Alert.error("Something went wrong !", true);
                     }
 
@@ -163,7 +163,7 @@ class CALLERS {
                     }
                 } catch (err) {
                     if (err) {
-                        console.log("Server Access Failed!");
+                        console.log("Server Access Failed!", err);
                         Alert.error("Something went wrong !", true);
                     }
                 }

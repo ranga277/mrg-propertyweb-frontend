@@ -486,14 +486,174 @@ export default {
     },
   },
   created() {
-    this.getApartmentsCount();
-    this.getApartmentsList(this.currentPage, this.itemsPerPage);
+    this.getListData(this.tabValue);
   },
   methods: {
     tabValueChanged(value) {
+      this.items = [];
       this.tabValue = value;
       this.searchStr = "";
       this.currentPage = 1;
+      this.setListDataHeaders(this.tabValue);
+      this.getListData(this.tabValue);
+    },
+    getListData(tabValue) {
+      switch (tabValue) {
+        case PropertyTypeEnums.APARTMENT:
+          this.getApartmentsCount();
+          this.getApartmentsList(this.currentPage, this.itemsPerPage);
+          break;
+        case PropertyTypeEnums.LAND:
+          break;
+        case PropertyTypeEnums.COMMERCIAL_PROPERTY:
+          break;
+        case PropertyTypeEnums.HOUSE:
+          this.getHousesCount();
+          this.getHousesList(this.currentPage, this.itemsPerPage);
+          break;
+
+        default:
+          break;
+      }
+    },
+    setListDataHeaders(tabValue) {
+      switch (tabValue) {
+        case PropertyTypeEnums.APARTMENT:
+          this.headers = [
+            { title: "Image", key: "imageUrl", width: "120px" },
+            { title: "Seller Name", key: "sellerName", minWidth: "200px" },
+            { title: "Project Name", key: "projectName", minWidth: "200px" },
+            { title: "Ownership", key: "ownership", minWidth: "200px" },
+            { title: "Owners", key: "owners" },
+            { title: "Note", key: "note" },
+            { title: "Unit No", key: "unitNo", minWidth: "200px" },
+            {
+              title: "No of Units on Floor",
+              key: "noOfUnitsOnFloor",
+              minWidth: "300px",
+            },
+            {
+              title: "Tower No / Name",
+              key: "towerNoOrName",
+              minWidth: "200px",
+            },
+            { title: "Floor No", key: "floorNo", minWidth: "200px" },
+            { title: "No of Rooms", key: "noOfRooms", minWidth: "200px" },
+            { title: "No of ACs", key: "noOfACs", minWidth: "200px" },
+            {
+              title: "No of Attached Bathrooms",
+              key: "noOfAttachedBathrooms",
+              minWidth: "300px",
+            },
+            {
+              title: "No of Common Bathrooms",
+              key: "noOfCommonBathrooms",
+              minWidth: "300px",
+            },
+            { title: "Unit Area Sqft", key: "unitAreaSqft", minWidth: "200px" },
+            {
+              title: "No of Balconies",
+              key: "noOfBalconies",
+              minWidth: "200px",
+            },
+            { title: "Furniture", key: "furniture" },
+            { title: "No of Parkings", key: "noOfParkings", minWidth: "200px" },
+            {
+              title: "Inspection Person Name",
+              key: "inspectionPersonName",
+              minWidth: "300px",
+            },
+            {
+              title: "Inspection Person Contact",
+              key: "inspectionPersonContact",
+              minWidth: "300px",
+            },
+            {
+              title: "Management Fee",
+              key: "managementFee",
+              minWidth: "200px",
+            },
+            { title: "Rent / Sell", key: "rentOrSell", minWidth: "200px" },
+            { title: "Status", key: "status" },
+            {
+              title: "Created At",
+              key: "createdAtReadable",
+              minWidth: "200px",
+            },
+          ];
+          break;
+        case PropertyTypeEnums.LAND:
+          break;
+        case PropertyTypeEnums.COMMERCIAL_PROPERTY:
+          break;
+        case PropertyTypeEnums.HOUSE:
+          this.headers = [
+            { title: "Image", key: "imageUrl", width: "120px" },
+            { title: "Seller Name", key: "sellerName", minWidth: "200px" },
+            { title: "Project Name", key: "projectName", minWidth: "200px" },
+            { title: "Ownership", key: "ownership", minWidth: "200px" },
+            { title: "Owners", key: "owners" },
+            { title: "Note", key: "note" },
+            { title: "Unit No", key: "unitNo", minWidth: "200px" },
+            {
+              title: "No of Units on Floor",
+              key: "noOfUnitsOnFloor",
+              minWidth: "300px",
+            },
+            {
+              title: "Tower No / Name",
+              key: "towerNoOrName",
+              minWidth: "200px",
+            },
+            { title: "Floor No", key: "floorNo", minWidth: "200px" },
+            { title: "No of Rooms", key: "noOfRooms", minWidth: "200px" },
+            { title: "No of ACs", key: "noOfACs", minWidth: "200px" },
+            {
+              title: "No of Attached Bathrooms",
+              key: "noOfAttachedBathrooms",
+              minWidth: "300px",
+            },
+            {
+              title: "No of Common Bathrooms",
+              key: "noOfCommonBathrooms",
+              minWidth: "300px",
+            },
+            { title: "Unit Area Sqft", key: "unitAreaSqft", minWidth: "200px" },
+            {
+              title: "No of Balconies",
+              key: "noOfBalconies",
+              minWidth: "200px",
+            },
+            { title: "Furniture", key: "furniture" },
+            { title: "No of Parkings", key: "noOfParkings", minWidth: "200px" },
+            {
+              title: "Inspection Person Name",
+              key: "inspectionPersonName",
+              minWidth: "300px",
+            },
+            {
+              title: "Inspection Person Contact",
+              key: "inspectionPersonContact",
+              minWidth: "300px",
+            },
+            {
+              title: "Management Fee",
+              key: "managementFee",
+              minWidth: "200px",
+            },
+            { title: "Rent / Sell", key: "rentOrSell", minWidth: "200px" },
+            { title: "Status", key: "status" },
+            {
+              title: "Created At",
+              key: "createdAtReadable",
+              minWidth: "200px",
+            },
+          ];
+          break;
+
+        default:
+          break;
+      }
     },
     openSelectedRowDialog(event, row) {
       event;
@@ -502,41 +662,34 @@ export default {
       );
     },
     searchEnterClicked() {
-      this.getApartmentsCount();
-      this.getApartmentsList(this.currentPage, this.itemsPerPage);
+      this.getListData(this.tabValue);
     },
     resetFilter() {
       this.searchStr = "";
-      this.getApartmentsCount();
-      this.getApartmentsList(this.currentPage, this.itemsPerPage);
+      this.getListData(this.tabValue);
     },
     reloadList() {
-      this.getApartmentsCount();
-      this.getApartmentsList(this.currentPage, this.itemsPerPage);
+      this.getListData(this.tabValue);
     },
     firstPage() {
       this.currentPage = 1;
-      this.getApartmentsCount();
-      this.getApartmentsList(this.currentPage, this.itemsPerPage);
+      this.getListData(this.tabValue);
     },
     prevPage() {
       if (this.currentPage > 1) {
         this.currentPage--;
-        this.getApartmentsCount();
-        this.getApartmentsList(this.currentPage, this.itemsPerPage);
+        this.getListData(this.tabValue);
       }
     },
     nextPage() {
       if (this.currentPage < this.totalPages) {
         this.currentPage++;
-        this.getApartmentsCount();
-        this.getApartmentsList(this.currentPage, this.itemsPerPage);
+        this.getListData(this.tabValue);
       }
     },
     lastPage() {
       this.currentPage = this.totalPages;
-      this.getApartmentsCount();
-      this.getApartmentsList(this.currentPage, this.itemsPerPage);
+      this.getListData(this.tabValue);
     },
     goToAddNewAgentsPage() {
       this.$router.push("/agents/create");
@@ -607,6 +760,82 @@ export default {
       };
 
       Service.getApartmentsCount(
+        options,
+        (response) => {
+          // console.log("response", response);
+          this.totalCount = response.data.count;
+        },
+        (error) => {
+          console.log("error", error);
+        }
+      );
+    },
+    getHousesList(currentPage, itemsPerPage) {
+      this.loading = true;
+      const options = {
+        data: {
+          skip: (currentPage - 1) * itemsPerPage, // 1-> 0-10 , 2-> 10-20
+          limit: itemsPerPage,
+          descending: false,
+          filterData: [
+            {
+              property: "fullName",
+              value: this.searchStr,
+              operator: "CONTAINS",
+            },
+            {
+              property: "mobileNumber",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+            },
+          ],
+          orderFields: ["createdAt desc"],
+        },
+      };
+
+      Service.getHousesList(
+        options,
+        (response) => {
+          // console.log("response", response);
+          if (response.data.length > 0) {
+            response.data.forEach((element) => {
+              element.createdAtReadable = CommonFunctions.getReadableDateTime(
+                element.createdAt
+              );
+              if (element.previewImageUrl)
+                element.imageUrl = globals.API_URL + element.previewImageUrl;
+            });
+          }
+          this.items = response.data;
+          this.loading = false;
+        },
+        (error) => {
+          console.log("error", error);
+          this.loading = false;
+        }
+      );
+    },
+    getHousesCount() {
+      const options = {
+        data: {
+          filterData: [
+            {
+              property: "fullName",
+              value: this.searchStr,
+              operator: "CONTAINS",
+            },
+            {
+              property: "mobileNumber",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+            },
+          ],
+        },
+      };
+
+      Service.getHousesCount(
         options,
         (response) => {
           // console.log("response", response);
