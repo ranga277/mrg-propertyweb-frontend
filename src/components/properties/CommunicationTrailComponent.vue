@@ -248,19 +248,41 @@
 
           <div v-if="newEntryUserType != 'State Change'">
             <v-row class="d-flex align-cente mt-4">
-              <v-col cols="3" class="ma-0 pr-0 no-gutters">
-                <strong>21/10/2024</strong>
+              <v-col cols="2" class="ma-0 pr-0 no-gutters">
+                <div>
+                  <strong>21/10/2024</strong>
+                </div>
+              </v-col>
 
-                <v-chip color="blue lighten-4 ma-1" text-color="red darken-2" v-if="newEntryUserType === 'Buyer'">
-                  Buyer
-                </v-chip>
-                <v-chip color="red lighten-4 ma-1" text-color="red darken-2" v-if="newEntryUserType === 'Seller'">
-                  Seller
-                </v-chip>
+              <v-col cols="6" class="ma-0 pr-0 no-gutters">
+
+                <div class="d-flex" v-if="newEntryUserType === 'Buyer'">
+                  <v-chip color="blue lighten-4 mb-1 mr-2" text-color="red darken-2"
+                    v-if="newEntryUserType === 'Buyer'">
+                    Buyer
+                  </v-chip>
+                  <v-combobox :items="['California', 'Colorado', 'Florida', 'Georgia', 'Texas', 'Wyoming']" class="mr-2"
+                    style="width: 250px;"></v-combobox>
+
+                </div>
+
+
+                <div class="d-flex" v-if="newEntryUserType === 'Seller'">
+                  <v-chip color="red lighten-4 mb-1 mr-2" text-color="red darken-2">
+                    Seller
+                  </v-chip>
+                  <strong>{{ this.propertyDetailObj.sellerName }}</strong>
+                </div>
+
+
                 <v-chip color="blue lighten-4 ma-1" text-color="red darken-2" v-if="newEntryUserType === 'Self'">
                   Franchisee
                 </v-chip>
               </v-col>
+
+
+
+
             </v-row>
 
             <!-- Appointment -->
