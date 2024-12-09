@@ -76,7 +76,7 @@
                   item.type
                 }}</v-chip>
               </v-col>
-              <v-col cols="auto">John</v-col>
+              <v-col cols="auto">{{item.ownerName}}</v-col>
             </v-row>
 
             <v-row class="d-flex align-center">
@@ -122,7 +122,7 @@
                 <v-row class="d-flex align-center pa-0 ma-1">
                   <v-chip color="red lighten-4 mr-1" text-color="red darken-2">{{ selectedCommunicationTrailEntry.type
                     }}</v-chip>
-                  <span>Jhon</span>
+                  <span>{{selectedCommunicationTrailEntry.ownerName}}</span>
                 </v-row>
                 <v-row class="d-flex align-center pa-0 ma-1">
                   <v-chip color="amber lighten-4 mr-1" text-color="amber darken-2">{{
@@ -192,8 +192,8 @@
             </div>
             <div v-if="attachment == 'image'">
               <v-row>
-                <v-col v-for="(image, index) in images" :key="index" cols="2">
-                  <v-img :src="image" aspect-ratio="1.5" class="rounded-lg"></v-img>
+                <v-col v-for="(document, index) in selectedCommunicationTrailEntry.attachments" :key="index" cols="2">
+                  <v-img :src="getMedia(document.documentId)" aspect-ratio="1.5" class="rounded-lg"></v-img>
                 </v-col>
               </v-row>
             </div>
@@ -273,7 +273,9 @@
                   <v-icon color="red" size="25">mdi-image-multiple-outline</v-icon>
                 </v-btn>
                 <input ref="imageUploader" type="file" accept="image/*" style="display: none"
-                  @change="handleFileUpload($event, 'image')" />
+                  @change="handleFileUpload($event, 'image')"
+                  
+                  />
               </div>
               <div class="mr-3">
                 <v-btn icon @click="triggerFileInput('linkUploader')">
@@ -650,6 +652,7 @@ export default {
       comment: '',
       actionTime: null,
       selectedLocation:'',
+      attachments:[],
 
 
       selectedCommunicationTrailEntry: null,
@@ -703,13 +706,13 @@ export default {
     triggerFileInput(refName) {
       this.$refs[refName].click();
     },
-    handleFileUpload(event, type) {
-      const file = event.target.files[0];
-      if (file) {
-        console.log(`Uploaded ${type}:`, file);
-        // Add your upload handling logic here
-      }
-    },
+    // handleFileUpload(event, type) {
+    //   const file = event.target.files[0];
+    //   if (file) {
+    //     console.log(`Uploaded ${type}:`, file);
+    //     // Add your upload handling logic here
+    //   }
+    // },
     handleAdd() {
       this.createCommunicationTrail();
     },
@@ -733,43 +736,47 @@ export default {
         data: {
           propertyId: this.propertyDetailObj.pid,
           type: this.newEntryUserType,
-          ownerId: "202f48dd-c92d-478c-a087-835df7d9a130",
-          ownerName: "Ravi",
+          ownerId: this.propertyDetailObj.sellerId,
+          ownerName: this.propertyDetailObj.sellerName,
           action: this.action.type,
           comment: this.comment,
           actionAt: new Date(this.actionTime).getTime(),
-          attachments: [
-            {
-              documentId: "ad4d7dba-12db-49f4-a76b-46cbe5ee8cbf",
-              referenceId: "AU_0000000004",
-              name: "Plan",
-              description: "Plan",
-              type: "APARTMENT_SELL",
-              accepted: false,
-              received: false,
-              sortIndex: 0
-            }
-          ],
+          attachments:this.attachments,
+          //  [
+          //   {
+          //     documentId: "ad4d7dba-12db-49f4-a76b-46cbe5ee8cbf",
+          //     referenceId: "AU_0000000004",
+          //     name: "Plan",
+          //     description: "Plan",
+          //     type: "APARTMENT_SELL",
+          //     accepted: false,
+          //     received: false,
+          //     sortIndex: 0
+          //   }
+          // ],
 
         },
       };
-      console.log(options.data);
-      // Service.createCommunicationTrail(
-      //   options,
-      //   (response) => {
-      //     console.log(response);
-      //     this.setProcessing(false);
-      //   },
-      //   (error) => {
-      //     console.log(error);
-      //     EventBus.emit("showToast", {
-      //       type: "error",
-      //       message: error.response.data.fault.description,
-      //       toastId: "00002",
-      //     });
-      //     this.setProcessing(false);
-      //   }
-      // );
+      // console.log(options.data);
+      // this.setProcessing(false);
+
+      Service.createCommunicationTrail(
+        options,
+        (response) => {
+          console.log(response);
+          this.getCommunicationTrailsCount();
+          this.setProcessing(false);
+        },
+        (error) => {
+          console.log(error);
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error.response.data.fault.description,
+            toastId: "00002",
+          });
+          this.setProcessing(false);
+        }
+      );
 
     },
     beforeUnmount() {
@@ -777,6 +784,7 @@ export default {
       EventBus.off('commentSubmitted', this.handleComment);
       EventBus.off('actionTimeSubmitted', this.handleActionTime);
     },
+ 
 
     //API calls
 
@@ -827,8 +835,144 @@ export default {
           console.log("error", error);
         }
       );
+    },  
+
+  handleFileUpload(e,mediaType,type='UPLOAD') {
+
+      var files = e.target.files || e.dataTransfer.files;
+
+      if (!files.length) return;
+      const element = files[0];
+      const reader = new FileReader();
+      reader.onload = () => {
+        // if (CommonFunctions.isAllowedMediaType(element, "IMAGE_DOCUMENT")) {
+          if (type == "UPLOAD") this.uploadImage(element,mediaType );
+          else if (type == "REPLACE") this.replaceImage(element, mediaType);
+        // } else {
+        //   this.Alert.error(
+        //     "Only support for ( image/png, image/jpg, image/jpeg )",
+        //     true
+        //   );
+        // }
+      };
+      reader.readAsDataURL(element);
+
     },
+    getMediaType(file) {
+      return CommonFunctions.getMediaType(file);
+    },
+    uploadImage(image, mediaType) {
+      this.setProcessing(true);
+      let formData = new FormData();
+      formData.append(
+        "name", 'sample'
+        
+      );
+      formData.append(
+        "description",
+        'sample description'
+      );
+      if (image) {
+        formData.append("file", image);
+        formData.append("mediaType",mediaType);
+      } 
+      formData.append("type", "COM_TRAIL_DOC");
+      const options = {
+        data: formData,
+      };
+      Service.createDocument(
+        options,
+        (response) => {
+          if (response.status === 200) {
+            var obj = response.data;
+            const options = {
+              isThumb: true,
+              id: response.data.documentId,
+            };
+            obj.documentUrl =
+              Service.getMedia(options) + "&random=" + Math.random();         
+         
+            this.attachments.push(obj);
+            this.setProcessing(false);
+            obj = {};
+          }
+        },
+        (error) => {
+          this.setProcessing(false);
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    replaceImage(image) {
+      this.setProcessing(true);
+      let formData = new FormData();
+      formData.append(
+        "name", 'sample'
+        
+      );
+      formData.append(
+        "description",
+        'sample description'
+      );
+      if (image) {
+        formData.append("file", image);
+        formData.append("mediaType", this.getMediaType(image));
+      } 
+      formData.append("type", "COM_TRAIL_DOC");
+      const options = {
+        data: formData,
+      };
+      Service.uploadForExistDocument(
+        options,
+        (response) => {
+          if (response.status === 200) {
+            var obj = response.data;
+            const options = {
+              isThumb: true,
+              id: response.data.documentId,
+            };
+            obj.documentUrl =
+              Service.getMedia(options) + "&random=" + Math.random();
+           
+            var index = this.documents.findIndex(
+              (x) => x.documentId == options.id
+            );
+            if (index != -1) {
+              this.documents[index].documentUrl = obj.documentUrl;
+            }
+            this.setProcessing(false);
+            obj = {};
+          }
+        },
+        (error) => {
+          this.setProcessing(false);
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    
+    getMedia(docId){
+    const options = {
+              isThumb: true,
+              id: docId,
+            };
+            
+             return  Service.getMedia(options) + "&random=" + Math.random();
+
   },
+
+  },
+
 
 };
 </script>
