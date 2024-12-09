@@ -1825,8 +1825,16 @@ export default {
           filterData: [
             {
               property: "status",
-              value: "DELETED",
-              operator: FilteringOperators.STRING_NOT_EQUAL,
+              value: "ACTIVE_F_L1",
+              operator: FilteringOperators.STRING_EQUAL,
+              group: "status"
+            },
+            {
+              property: "status",
+              value: "ACTIVE_F_L2",
+              operator: FilteringOperators.STRING_EQUAL,
+              group: "status",
+              groupingOperator: "OR",
             },
             {
               property: "propertyClass",
