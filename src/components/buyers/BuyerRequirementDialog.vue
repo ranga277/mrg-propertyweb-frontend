@@ -281,6 +281,7 @@ import ApartmentRequirementModifyForm from "./ApartmentRequirementModifyForm.vue
 import EventBus from "@/commons/EventBus";
 import { mapActions } from "vuex";
 import { PropertyTypeEnums } from "@/commons/enums";
+import globals from '@/globals';
 
 export default {
   data() {
@@ -445,6 +446,7 @@ export default {
                   phoneNo: "0773256787",
                 };
                 obj.allDetails = element;
+                if (element.previewImageUrl) obj.imageUrl = globals.API_URL + element.previewImageUrl;
                 this.items.push(obj);
               });
             }
