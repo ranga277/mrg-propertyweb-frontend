@@ -1130,9 +1130,7 @@
                       "
                     >
                       <div>Rent in advance</div>
-                      {{
-                        apartmentRequestObj.rentInformation.rentInAdvanceMonth
-                      }}
+                      {{ getWithCommas(apartmentRequestObj.rentInformation.rentInAdvanceMonth) }}
                     </v-row>
                   </v-col>
                 </v-row>
@@ -1150,7 +1148,7 @@
                       "
                     >
                       <div>Security Deposit</div>
-                      {{ apartmentRequestObj.rentInformation.securityDeposit }}
+                      {{ getWithCommas(apartmentRequestObj.rentInformation.securityDeposit) }}
                     </v-row>
                   </v-col>
                   <v-col class="pa-0 pl-3">
@@ -1163,7 +1161,7 @@
                       "
                     >
                       <div>Rent</div>
-                      {{ apartmentRequestObj.rentInformation.rentFee }}
+                      {{ getWithCommas(apartmentRequestObj.rentInformation.rentFee) }}
                     </v-row>
                   </v-col>
                 </v-row>
@@ -1230,7 +1228,7 @@
                       "
                     >
                       <div>Management Fee</div>
-                      {{ apartmentRequestObj.rentInformation.managementFee }}
+                      {{ getWithCommas(apartmentRequestObj.rentInformation.managementFee) }}
                     </v-row>
                   </v-col>
                   <v-col class="pa-0 pl-3">
@@ -1243,7 +1241,7 @@
                       "
                     >
                       <div>Sinking fund</div>
-                      {{ apartmentRequestObj.rentInformation.sinkingFund }}
+                      {{ getWithCommas(apartmentRequestObj.rentInformation.sinkingFund) }}
                     </v-row>
                   </v-col>
                 </v-row>

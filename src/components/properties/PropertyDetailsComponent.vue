@@ -179,7 +179,7 @@
               >
                 <div class="info-header">Price :</div>
                 <div class="info-text">
-                  {{ propertyDetailObj.city ? propertyDetailObj.city : "---" }}
+                  {{ getWithCommas(propertyDetailObj.city ? propertyDetailObj.city : "---") }}
                 </div>
               </div>
             </v-col>
@@ -284,6 +284,7 @@ import EventBus from "@/commons/EventBus";
 import { mapActions } from "vuex";
 import Service from "@/services/api.service";
 import { PropertyTypeEnums } from "@/commons/enums";
+import CommonFunctions from "@/commons/CommonFunctions";
 
 export default {
   data() {
@@ -523,6 +524,9 @@ export default {
     changeSubTab(type) {
       // console.log("subType", type);
       this.activeSubTab = type;
+    },
+    getWithCommas(data) {
+      return CommonFunctions.numberWithCommas(data);
     },
   },
 };
