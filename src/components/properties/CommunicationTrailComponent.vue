@@ -1200,4 +1200,7 @@ export default {
 </script>
 
 <style scoped>
+.selectedNewEntryUserType{
+  background-color: cadetblue;
+}
 </style>
