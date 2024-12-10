@@ -46,12 +46,14 @@
                 <div class="info-header">Budget :</div>
                 <div class="info-text">
                   {{
+                    getWithCommas(
                     requirementObj.rentOrBuyingCostFilter
                       ? "Rs. " +
                         requirementObj.rentOrBuyingCostMin +
                         " - Rs. " +
                         requirementObj.rentOrBuyingCostMax
                       : "---"
+                      )
                   }}
                 </div>
               </div>
@@ -540,6 +542,9 @@ export default {
       this.currentPage = this.totalPages;
     },
     filterStatusValueChanged() {},
+    getWithCommas(data) {
+      return CommonFunctions.numberWithCommas(data);
+    },
   },
 };
 </script>
