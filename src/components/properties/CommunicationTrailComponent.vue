@@ -160,7 +160,7 @@
                       selectedCommunicationTrailEntry.actionAt
                     )
                   }}</span>
-                  <span>{{ selectedCommunicationTrailEntry.comment }}</span>
+                  <div  style="margin-left: 5px;">{{ selectedCommunicationTrailEntry.comment }}</div>
                 </v-row>
               </v-col>
 
