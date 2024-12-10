@@ -307,7 +307,7 @@
                   <v-icon color="red" size="25">mdi-image-multiple-outline</v-icon>
                 </v-btn>
                 <input ref="imageUploader" type="file" accept="image/*" style="display: none"
-                  @change="handleFileUpload($event, 'image')" />
+                  @change="handleFileUpload($event, 'image'), attachment = 'image'" />
               </div>
               <div class="mr-3">
                 <v-btn icon @click="triggerFileInput('linkUploader')">
@@ -316,16 +316,61 @@
                 <input ref="linkUploader" type="file" accept=".url,.webloc" style="display: none"
                   @change="handleFileUpload($event, 'link')" />
               </div>
-              <div class="pa-2 rounded-lg" style="
-                  border: gainsboro solid 1px;
-                  height: 60px;
-                  width: 250px;
-                  font-size: 12px;
-                ">
+              <!-- <div class="pa-2 rounded-lg mt-2 ml-5" style="
+              border: gainsboro solid 1px;
+              min-height: 100px;
+              width: 600px;
+              font-size: 12px; ">
                 Attachment will be uploaded here. Upload status can be seen in
                 this area.
               </div>
+               -->
+
+              <div class="pa-2 rounded-lg mt-2 ml-5" style="
+              border: gainsboro solid 1px;
+              min-height: 100px;
+              width: 600px;
+              font-size: 12px;
+            ">
+                <div v-if="attachment == 'audio'">
+                  <div v-for="audio in audios" :key="audio">
+                    {{ audio }}
+                  </div>
+                </div>
+                <div v-if="attachment == 'link'">
+                  <div v-for="link in links" :key="link">
+                    {{ link }}
+                  </div>
+                </div>
+                <div v-if="attachment == 'image'">
+                  <v-row>
+                    <v-col v-for="(
+                    document, index
+                  ) in attachments" :key="index" cols="2" class="position-relative">
+
+                      <v-btn icon size="small" class="position-absolute top-1 right-0" @click="removeAttachment(index)"
+                        style=" z-index: 1; width: 25px; height: 25px;"  >
+                        <v-icon>mdi-close</v-icon>
+                      </v-btn>
+                      <v-img :src="getMedia(document.documentId)" aspect-ratio="1.5" class="rounded-lg">
+
+
+
+                      </v-img>
+
+
+
+
+
+                    </v-col>
+
+                  </v-row>
+                </div>
+              </div>
             </div>
+
+
+
             <div>
               <v-btn class="mt-2" @click="handleAdd"> Add</v-btn>
             </div>
@@ -774,6 +819,10 @@ export default {
 
 
     },
+    removeAttachment(index){
+      this.attachments.splice(index, 1);
+      
+    },
 
     handleAction(action) {
       this.action = action;
@@ -890,6 +939,8 @@ export default {
     },
 
     handleFileUpload(e, mediaType, type = "UPLOAD") {
+
+
       var files = e.target.files || e.dataTransfer.files;
 
       if (!files.length) return;
@@ -937,6 +988,7 @@ export default {
               Service.getMedia(options) + "&random=" + Math.random();
 
             this.attachments.push(obj);
+            console.log(this.attachments);
             this.setProcessing(false);
             obj = {};
           }
@@ -952,6 +1004,7 @@ export default {
         }
       );
     },
+   
     replaceImage(image) {
       this.setProcessing(true);
       let formData = new FormData();
@@ -1011,4 +1064,6 @@ export default {
 };
 </script>
 
-<style scoped></style>
+<style scoped>
+
+</style>
