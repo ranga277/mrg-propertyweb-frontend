@@ -58,7 +58,7 @@
         >
           <v-row>
             <v-col cols="12">
-              <strong>{{ getReadableDateTime(actionAt) }}</strong>
+              <strong>{{ actionAt }}</strong>
             </v-col>
           </v-row>
           <!-- <v-row align="center">
@@ -160,17 +160,18 @@
                       selectedCommunicationTrailEntry.actionAt
                     )
                   }}</span>
-                  <div  style="margin-left: 5px;">{{ selectedCommunicationTrailEntry.comment }}</div>
+                  <div style="margin-left: 5px">
+                    {{ selectedCommunicationTrailEntry.comment }}
+                  </div>
                 </v-row>
               </v-col>
 
-           
-                <v-col cols="2">
-                  <v-btn style="color: gray">Update Entry</v-btn>
-                </v-col>
-                <v-col>
-                  <v-btn style="color: red">Delete Entry</v-btn>
-                </v-col>
+              <v-col cols="2">
+                <v-btn style="color: gray">Update Entry</v-btn>
+              </v-col>
+              <v-col>
+                <v-btn style="color: red">Delete Entry</v-btn>
+              </v-col>
             </v-row>
 
             <!-- <v-row style="margin-left: 110px">
@@ -871,15 +872,38 @@ export default {
       }, {});
     },
     groupByActionAt(data) {
-      return data.reduce((acc, item) => {
-        const key = item.actionAt; // Use actionAt as the grouping key
-        if (!acc[key]) {
-          acc[key] = []; // Initialize an array if key doesn't exist
+      // return data.reduce((acc, item) => {
+      //   const key = item.actionAt; // Use actionAt as the grouping key
+      //   if (!acc[key]) {
+      //     acc[key] = []; // Initialize an array if key doesn't exist
+      //   }
+      //   acc[key].push(item); // Add the current item to the group
+      //   return acc;
+      // }, {});
+      const grouped = data.reduce((acc, item) => {
+        const date = new Date(item.actionAt).toISOString().split("T")[0]; // Extract just the date part
+
+        if (!acc[date]) {
+          acc[date] = []; // Initialize an array if key doesn't exist
         }
-        acc[key].push(item); // Add the current item to the group
+        acc[date].push(item); // Add the current item to the group
         return acc;
       }, {});
+
+      // Sort the keys (dates) in descending order
+      const sortedKeys = Object.keys(grouped).sort(
+        (a, b) => new Date(b) - new Date(a)
+      );
+
+      // Rebuild the object with sorted keys
+      const sortedGrouped = {};
+      sortedKeys.forEach((key) => {
+        sortedGrouped[key] = grouped[key];
+      });
+
+      return sortedGrouped;
     },
+
     getReadableDateTime(timestamp) {
       // const commonFunctions = new CommonFunctions();
       return CommonFunctions.getReadableDateTime(timestamp);
