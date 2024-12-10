@@ -464,7 +464,7 @@
             </div>
 
             <div>
-              <v-btn class="mt-2" @click="handleAdd"> Add</v-btn>
+              <v-btn class="mt-2" @click="handleAdd" :disabled="!action"> Add</v-btn>
             </div>
 
             <!-- <div>
