@@ -1,5 +1,6 @@
 <template>
-    <div>
+    <div>        
+{{this.actionTime}}
         <div v-if="newEntryUserType === 'Buyer'">
             <!-- Date and Contact Info -->
 
