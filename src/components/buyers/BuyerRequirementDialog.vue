@@ -1,0 +1,475 @@
+<template>
+  <v-dialog v-model="dialog" max-width="1870" height="100vh" persistent>
+    <v-card
+      class="pa-2"
+      style="display: flex; flex-direction: column; flex: 1 0 auto"
+    >
+      <v-row
+        class="rowContainerWrapper px-3"
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex: 0;
+          font-weight: bold;
+        "
+      >
+        <div style="font-size: 18px" class="main-txt-color-class">
+          <!-- {{
+            buyerRequirementObjWithLimitedProperties.name
+              ? buyerRequirementObjWithLimitedProperties.name
+              : "RQ " + (requirementList.length + 1) + " Property List"
+          }} -->
+          Property List
+        </div>
+        <v-icon @click="closePopup"> mdi-close </v-icon>
+      </v-row>
+      <v-row class="rowContainerWrapper pt-2" style="flex: 1 0 auto">
+        <v-col
+          cols="4"
+          class="rowContainerWrapper py-0"
+          style="display: flex; flex-direction: column; flex: 1 0 auto"
+        >
+          <v-row
+            class="rowContainerWrapper py-3 main-v-card-border-color-class"
+            align="center"
+            style="
+              flex: 1 0 auto;
+              overflow-y: auto;
+              height: 100px;
+              border-radius: 10px;
+              align-content: flex-start;
+              background-color: white;
+            "
+          >
+            <v-col cols="12" class="pb-0 pt-0">
+              <div
+                style="
+                  font-size: 16px;
+                  font-weight: bold;
+                  display: flex;
+                  gap: 5px;
+                "
+              >
+                Property Class
+                <!-- <div style="color: red">*</div> -->
+              </div>
+              <v-radio-group
+                inline
+                hide-details
+                v-model="requestObj.propertyClass"
+                readonly
+              >
+                <div
+                  style="
+                    display: flex;
+                    gap: 5px;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    font-size: 15px;
+                  "
+                  v-for="(item, idx) in propertyClasses"
+                  :key="idx"
+                >
+                  <v-radio
+                    :color="primaryBtnColor"
+                    :value="item.value"
+                    hide-details
+                  ></v-radio>
+                  {{ item.name }}
+                </div>
+              </v-radio-group>
+            </v-col>
+            <ApartmentRequirementModifyForm
+              :requestObj="requestObj"
+              :requirementList="requirementList"
+              :requirementMode="requirementMode"
+            />
+          </v-row>
+          <v-row
+            class="mx-0 mt-2 mb-0 py-2 main-v-card-border-color-class list-wrapper-background-color"
+            style="flex: 0; border-radius: 10px"
+            justify="center"
+            align="center"
+          >
+            <v-btn
+              class="main-btn-theme-class"
+              variant="outlined"
+              style="font-weight: 600; display: flex; background-color: white"
+              @click="searchClicked(requestObj.propertyClass)"
+              >Search</v-btn
+            >
+          </v-row>
+        </v-col>
+        <v-col
+          cols="8"
+          class="rowContainerWrapper py-0"
+          style="display: flex; flex-direction: column; flex: 1 0 auto"
+        >
+          <div
+            style="
+              display: flex;
+              flex-direction: column;
+              flex: 1 0 auto;
+              width: 100%;
+            "
+          >
+            <v-card
+              variant="outlined"
+              color="#cbcbcb"
+              rounded="lg"
+              style="
+                background-color: white;
+                display: flex;
+                flex-direction: column;
+                flex: 1 0 auto;
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  flex: 1 0 auto;
+                  color: #001d5a;
+                "
+              >
+                <v-data-table
+                  style="flex: 1 0 auto; height: 100px; overflow-y: auto"
+                  v-model="selected"
+                  v-model:expanded="expanded"
+                  :headers="headers"
+                  :loading="loading"
+                  :items="items"
+                  :fixed-header="true"
+                  item-value="id"
+                  return-object
+                  :items-per-page="itemsPerPage"
+                  class="custom-table py-1"
+                  hide-default-footer
+                  hide-default-header
+                  show-expand
+                  show-select
+                >
+                  <!-- <template
+                    v-slot:[`item.data-table-select`]="{ isSelected, Select }"
+                  >
+                    <v-checkbox
+                      :value="isSelected"
+                      @input="select($event)"
+                      :color="primaryBtnColor"
+                    ></v-checkbox>
+                  </template> -->
+                  <template v-slot:[`item.image`]="{ item }">
+                    <!-- <img :src="item.image" style="width: 50px; height: 50px" /> -->
+
+                    <TableThumbnailImageComponent :item="item" />
+                  </template>
+                  <template v-slot:[`item.propertyItemCol`]="{ item }">
+                    <h2 class="mb-0">
+                      {{ "City - " + item.propertyItemCol.city }}
+                    </h2>
+                    <h4 class="mb-0">
+                      {{ "Project - " + item.propertyItemCol.project }}
+                    </h4>
+                    <h4 class="mb-0">{{ item.propertyItemCol.revenue }}</h4>
+                  </template>
+                  <template v-slot:[`item.otherDetails`]="{ item }">
+                    <h3 class="mb-0">
+                      {{
+                        item.otherDetails.username +
+                        " - " +
+                        item.otherDetails.phoneNo
+                      }}
+                    </h3>
+                  </template>
+                  <!-- <template v-slot:[`item.action`]="{ item }"
+                    ><v-btn v-if="item" variant="outlined" hide-details>
+                      Request Permission
+                    </v-btn>
+                  </template> -->
+                  <!-- <template v-slot:[`item.data-table-expand`]="{ item }">
+                  <v-btn
+                    v-if="item"
+                    elevation="2"
+                    style="cursor: pointer; padding: 5px"
+                  >
+                    <v-icon variant="outlined" hide-details>
+                      mdi-arrow-down
+                    </v-icon>
+                  </v-btn>
+                </template> -->
+                  <template v-slot:expanded-row="{ columns, item }">
+                    <tr v-if="item">
+                      <td
+                        :colspan="columns.length"
+                        style="padding-left: 0; padding-right: 0"
+                      >
+                        <PropertyDetailsComponent
+                          style="height: 100vh"
+                          :selectedProperty="item.allDetails"
+                          :initSelectedTab="'PROPERTY_INFO'"
+                          :showOnlySubTabs="true"
+                        />
+                      </td>
+                    </tr>
+                  </template>
+                </v-data-table>
+              </div>
+            </v-card>
+            <v-row
+              class="rowContainerWrapper"
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex: 0;
+              "
+            >
+              <v-col class="px-0" cols="7">
+                <div>Total items: 0</div>
+              </v-col>
+              <v-col
+                class="px-0"
+                cols="5"
+                style="
+                  display: flex;
+                  align-items: center;
+                  justify-content: flex-end;
+                  gap: 3%;
+                "
+              >
+                <div>Selected items: 0</div>
+                <div>Already shared: 0</div>
+              </v-col>
+            </v-row>
+            <v-row
+              class="rowContainerWrapper pa-2 main-v-card-border-color-class list-wrapper-background-color"
+              style="flex: 0; border-radius: 10px"
+              justify="space-between"
+              align="center"
+            >
+              <v-text-field
+                :value="buyerRequirementId? domainUrl + '/#/public/' + buyerRequirementId : ''"
+                hide-details
+                variant="outlined"
+                density="compact"
+                bg-color="white"
+                readonly
+              ></v-text-field>
+              <v-btn
+                class="ml-4 main-btn-theme-class"
+                variant="outlined"
+                style="font-weight: 600; display: flex; background-color: white"
+                >Share</v-btn
+              >
+            </v-row>
+          </div>
+        </v-col>
+      </v-row>
+      <!-- {{ requestObj }} -->
+    </v-card>
+  </v-dialog>
+</template>
+
+<script>
+import PropertyDetailsComponent from "@/components/properties/PropertyDetailsComponent.vue";
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
+import ApartmentBuyerRequirementCreateJson from "@/components/defaultJsons/apartmentBuyerRequirementCreateJson.json";
+import Service from "@/services/api.service";
+import ApartmentRequirementModifyForm from "./ApartmentRequirementModifyForm.vue";
+import EventBus from "@/commons/EventBus";
+import { mapActions } from "vuex";
+import { PropertyTypeEnums } from "@/commons/enums";
+
+export default {
+  data() {
+    return {
+      primaryBtnColor: ColorVariables.mainTxtColor,
+      dialog: false,
+      selected: [],
+      expanded: [],
+      requestObj: ApartmentBuyerRequirementCreateJson,
+      headers: [
+        {
+          title: "Image",
+          key: "image",
+          width: "120px",
+        },
+        {
+          title: "Property Item",
+          key: "propertyItemCol",
+          minWidth: "200px",
+        },
+        {
+          title: "Other Details",
+          key: "otherDetails",
+          minWidth: "200px",
+        },
+        {
+          title: "",
+          key: "data-table-expand",
+          // minWidth: "200px",
+        },
+        {
+          title: "Action",
+          key: "action",
+          minWidth: "200px",
+        },
+      ],
+      loading: false,
+      items: [],
+      itemsPerPage: -1,
+      propertyClasses: [
+        { name: "Land", value: PropertyTypeEnums.LAND },
+        {
+          name: "Commercial Property",
+          value: PropertyTypeEnums.COMMERCIAL_PROPERTY,
+        },
+        { name: "House", value: PropertyTypeEnums.HOUSE },
+        { name: "Apartment", value: PropertyTypeEnums.APARTMENT },
+      ],
+      buyerRequirementId: "",
+    };
+  },
+  components: {
+    PropertyDetailsComponent,
+    TableThumbnailImageComponent,
+    ApartmentRequirementModifyForm,
+  },
+  computed: {
+    domainUrl() {
+      // Combine protocol and host from window.location
+      return `${window.location.protocol}//${window.location.host}`;
+    },
+  },
+
+  props: {
+    showPropertyListDialog: Boolean,
+    buyerId: String,
+    requirementList: Array,
+    buyerRequirementObjWithLimitedProperties: Object,
+    requirementMode: String,
+  },
+
+  watch: {
+    showPropertyListDialog: function (val) {
+      if (val) {
+        if (this.requirementMode == "EDIT") {
+          this.getBuyerRequirement();
+          this.searchBuyerRequirement(
+            this.buyerRequirementObjWithLimitedProperties.buyerRequirementId
+          );
+          this.buyerRequirementId =
+            this.buyerRequirementObjWithLimitedProperties.buyerRequirementId;
+        } else {
+          this.requestObj = ApartmentBuyerRequirementCreateJson;
+          this.buyerRequirementId = "";
+        }
+        this.dialog = true;
+        console.log("requirementMode: ", this.requirementMode);
+      }
+    },
+    requirementMode: function (val) {
+      console.log("requirementMode chnage: ", val);
+    },
+  },
+  mounted() {
+    EventBus.on("refresh-buyer-requirement-list", this.refresh);
+  },
+  beforeUnmount() {
+    EventBus.off("refresh-buyer-requirement-list", this.refresh);
+  },
+  created() {
+    this.requestObj.buyerId = this.buyerId;
+  },
+
+  emits: ["close-dialog-property-list"],
+
+  methods: {
+    ...mapActions(["setProcessing"]),
+    getBuyerRequirement() {
+      this.setProcessing(true);
+      const options = {
+        id: this.buyerRequirementObjWithLimitedProperties.buyerRequirementId,
+        type: this.buyerRequirementObjWithLimitedProperties.propertyClass,
+        data: {},
+      };
+
+      Service.getBuyerRequirement(
+        options,
+        (response) => {
+          if (response) {
+            this.requestObj = response.data;
+            this.setProcessing(false);
+          }
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00002",
+          });
+          this.setProcessing(false);
+        }
+      );
+    },
+    refresh(id) {
+      this.buyerRequirementId = id;
+      this.searchBuyerRequirement(id);
+    },
+    searchBuyerRequirement(id) {
+      const options = {
+        id: id,
+        data: {},
+      };
+
+      Service.searchBuyerRequirement(
+        options,
+        (response) => {
+          if (response.data) {
+            this.setProcessing(false);
+            this.items = [];
+            if (response.data.length > 0) {
+              response.data.forEach((element) => {
+                var obj = {};
+                obj.propertyItemCol = {
+                  city: element.locationCity,
+                  project: element.projectName
+                    ? element.projectName
+                    : "-- No Project --",
+                  revenue: "200K/month",
+                };
+                obj.otherDetails = {
+                  username: "Atif",
+                  phoneNo: "0773256787",
+                };
+                obj.allDetails = element;
+                this.items.push(obj);
+              });
+            }
+          }
+        },
+        (error) => {
+          this.setProcessing(false);
+          console.log("error", error);
+        }
+      );
+    },
+    searchClicked(propertyClass) {
+      EventBus.emit("search-clicked-emitted", propertyClass);
+    },
+    onSelect(item, isSelected) {
+      console.log(`Item ${isSelected ? "selected" : "deselected"}:`, item);
+    },
+    closePopup() {
+      this.dialog = false;
+      this.$emit("close-dialog-property-list", this.dialog);
+      this.items = [];
+      this.buyerRequirementId = "";
+    },
+  },
+};
+</script>
+
+<style scoped></style>

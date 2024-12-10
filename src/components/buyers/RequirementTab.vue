@@ -1,5 +1,5 @@
 <template>
-  <v-row class="mx-0 mt-2 mb-0">
+  <v-row class="mx-0 mb-0">
     <v-col class="pa-0" style="display: flex; flex-direction: column">
       <div
         class="main-v-card-border-color-class"
@@ -47,13 +47,13 @@
                 <div class="info-text">
                   {{
                     getWithCommas(
-                    requirementObj.rentOrBuyingCostFilter
-                      ? "Rs. " +
-                        requirementObj.rentOrBuyingCostMin +
-                        " - Rs. " +
-                        requirementObj.rentOrBuyingCostMax
-                      : "---"
-                      )
+                      requirementObj.budgetFilter
+                        ? "Rs. " +
+                            requirementObj.budgetMin +
+                            " - Rs. " +
+                            requirementObj.budgetMax
+                        : "---"
+                    )
                   }}
                 </div>
               </div>

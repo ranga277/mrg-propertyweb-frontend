@@ -798,7 +798,7 @@
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
 import { PropertyTypeEnums } from "@/commons/enums";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
-import PropertyListDialog from "@/components/PropertyListDialog.vue";
+import PropertyListDialog from "@/components/buyers/BuyerRequirementDialog.vue";
 
 export default {
   data() {

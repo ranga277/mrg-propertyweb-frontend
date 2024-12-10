@@ -1,0 +1,888 @@
+<template>
+  <!-- {{ inputObj }} -->
+  <v-col cols="12" class="pb-0">
+    <div style="font-size: 16px; font-weight: bold; display: flex; gap: 5px">
+      Transaction Type
+      <!-- <div style="color: red">*</div> -->
+    </div>
+    <v-radio-group inline hide-details v-model="inputObj.transactionType">
+      <div
+        style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center"
+        v-for="(item, idx) in transactionTypes"
+        :key="idx"
+      >
+        <v-radio
+          :color="primaryBtnColor"
+          :value="item.value"
+          hide-details
+        ></v-radio>
+        {{ item.name }}
+      </div>
+    </v-radio-group>
+  </v-col>
+  <v-col cols="12" class="pb-0">
+    <div style="display: flex; gap: 3%; align-items: center">
+      <div
+        style="
+          font-size: 16px;
+          font-weight: bold;
+          padding-bottom: 5px;
+          display: flex;
+          gap: 5px;
+        "
+      >
+        Preferred Project
+        <!-- <div style="color: red">*</div> -->
+      </div>
+      <div style="flex: 1 0 auto">
+        <v-autocomplete
+          v-model="inputObj.preferedProjectId"
+          min-width="200px"
+          placeholder="Select from the list"
+          :items="apartmentProjectList"
+          item-title="name"
+          item-value="projectId"
+          hide-details
+          density="compact"
+          variant="outlined"
+          bg-color="white"
+          clearable
+          @update:modelValue="preferedProjectChanged"
+        ></v-autocomplete>
+      </div>
+    </div>
+  </v-col>
+  <v-col cols="12" class="pb-0" v-if="inputObj.preferedProjectId">
+    <div style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center">
+      <v-checkbox
+        v-model="inputObj.lookForOther"
+        :color="primaryBtnColor"
+        hide-details
+        density="compact"
+        @update:modelValue="lookForOtherChanged"
+      ></v-checkbox>
+      Look for other projects as well
+    </div>
+  </v-col>
+  <v-col
+    cols="12"
+    class="pb-0"
+    v-if="!inputObj.preferedProjectId || inputObj.lookForOther"
+  >
+    <div
+      style="
+        font-size: 16px;
+        font-weight: bold;
+        padding-bottom: 5px;
+        display: flex;
+        gap: 5px;
+      "
+    >
+      Acceptable Locations
+    </div>
+    <v-card
+      class="pa-3 mb-3"
+      variant="outlined"
+      color="#cbcbcb"
+      rounded="lg"
+      v-if="inputObj.acceptableLocations.length > 0"
+    >
+      <v-data-table
+        density="compact"
+        :headers="headersLocation"
+        :items="inputObj.acceptableLocations"
+        :fixed-header="true"
+        class="custom-table"
+        hide-default-footer
+      >
+        <template v-slot:[`item.cities`]="props">
+          {{ props.item.cities.join(",") }}
+        </template>
+        <template v-slot:[`item.action`]="props">
+          <div
+            v-if="props"
+            style="display: flex; align-items: center; gap: 5%; flex-wrap: wrap"
+          >
+            <v-btn
+              @click.stop="openAddLocationsDialog('VIEW', props.item)"
+              density="compact"
+              variant="outlined"
+              :color="btnColor"
+              >View</v-btn
+            >
+            <v-btn
+              @click.stop="removeSelectedArea(props.item)"
+              density="compact"
+              variant="outlined"
+              :color="btnColor"
+              >Remove</v-btn
+            >
+          </div>
+        </template>
+      </v-data-table>
+    </v-card>
+
+    <div style="display: flex; gap: 3%; align-items: center">
+      <div v-if="inputObj.acceptableLocations.length > 0">Add More</div>
+      <v-btn
+        variant="outlined"
+        style="font-weight: bold"
+        class="main-btn-color-class px-5"
+        @click="openAddLocationsDialog('ADD')"
+        ><v-icon class="mr-3">mdi-plus-box</v-icon>
+        Locations
+      </v-btn>
+    </div>
+  </v-col>
+  <v-col cols="12" class="pb-0">
+    <div
+      style="
+        font-size: 16px;
+        font-weight: bold;
+        display: flex;
+        gap: 5px;
+        align-items: center;
+      "
+    >
+      <v-checkbox
+        v-model="inputObj.sqftAreaFilter"
+        :color="primaryBtnColor"
+        hide-details
+        density="compact"
+        @update:modelValue="sqftAreaFilterChanged"
+      ></v-checkbox>
+      Square Feet Area
+      <!-- <div style="color: red">*</div> -->
+    </div>
+  </v-col>
+  <!-- <v-col cols="4" class="pb-0 pt-4">
+              <v-range-slider
+                v-model="sqftArea"
+                step="10"
+                :color="primaryBtnColor"
+                thumb-label="always"
+                hide-details
+              ></v-range-slider>
+            </v-col> -->
+  <v-col cols="12" class="pb-0 pt-1">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; column-gap: 5%">
+      <div>
+        <div
+          style="font-size: 16px; padding-bottom: 5px; display: flex; gap: 5px"
+        >
+          Minimum
+          <!-- <div style="color: red">*</div> -->
+        </div>
+        <div style="flex: 1 0 auto">
+          <v-text-field
+            v-model.number="inputObj.sqftAreaMin"
+            type="number"
+            variant="outlined"
+            density="compact"
+            persistent-counter
+            placeholder="Number"
+            bg-color="white"
+            hide-details
+            :disabled="!inputObj.sqftAreaFilter"
+          ></v-text-field>
+        </div>
+      </div>
+      <div>
+        <div
+          style="font-size: 16px; padding-bottom: 5px; display: flex; gap: 5px"
+        >
+          Maximum
+          <!-- <div style="color: red">*</div> -->
+        </div>
+        <div style="flex: 1 0 auto">
+          <v-text-field
+            v-model.number="inputObj.sqftAreaMax"
+            type="number"
+            variant="outlined"
+            density="compact"
+            persistent-counter
+            placeholder="Number"
+            bg-color="white"
+            hide-details
+            :disabled="!inputObj.sqftAreaFilter"
+          ></v-text-field>
+        </div>
+      </div>
+    </div>
+  </v-col>
+  <v-col cols="12" class="pb-0">
+    <div
+      style="
+        font-size: 16px;
+        font-weight: bold;
+        display: flex;
+        gap: 5px;
+        align-items: center;
+      "
+    >
+      <v-checkbox
+        v-model="inputObj.budgetFilter"
+        :color="primaryBtnColor"
+        hide-details
+        density="compact"
+        @update:modelValue="budgetFilterChanged"
+      ></v-checkbox>
+      Budget
+      <!-- <div style="color: red">*</div> -->
+    </div>
+  </v-col>
+  <!-- <v-col cols="4" class="pb-2 pt-6">
+              <v-range-slider
+                v-model="sqftArea"
+                step="10"
+                thumb-label="always"
+                :color="primaryBtnColor"
+                hide-details
+              ></v-range-slider>
+            </v-col> -->
+  <v-col cols="12" class="pb-0 pt-1">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; column-gap: 5%">
+      <div>
+        <div
+          style="font-size: 16px; padding-bottom: 5px; display: flex; gap: 5px"
+        >
+          Minimum
+          <!-- <div style="color: red">*</div> -->
+        </div>
+        <div style="flex: 1 0 auto">
+          <v-text-field
+            v-model.number="inputObj.budgetMin"
+            type="number"
+            variant="outlined"
+            density="compact"
+            persistent-counter
+            placeholder="Number"
+            bg-color="white"
+            hide-details
+            :disabled="!inputObj.budgetFilter"
+          ></v-text-field>
+        </div>
+      </div>
+      <div>
+        <div
+          style="font-size: 16px; padding-bottom: 5px; display: flex; gap: 5px"
+        >
+          Maximum
+          <!-- <div style="color: red">*</div> -->
+        </div>
+        <div style="flex: 1 0 auto">
+          <v-text-field
+            v-model.number="inputObj.budgetMax"
+            type="number"
+            variant="outlined"
+            density="compact"
+            persistent-counter
+            placeholder="Number"
+            bg-color="white"
+            hide-details
+            :disabled="!inputObj.budgetFilter"
+          ></v-text-field>
+        </div>
+      </div>
+    </div>
+  </v-col>
+  <v-col cols="12" class="pb-0">
+    <div style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center">
+      <v-checkbox
+        v-model="inputObj.foreignersOnly"
+        :color="primaryBtnColor"
+        hide-details
+        density="compact"
+      ></v-checkbox>
+      <div style="font-weight: bold">Foreigners Only</div>
+    </div>
+  </v-col>
+  <v-col
+    cols="12"
+    class="pb-0"
+    style="display: flex; align-items: center; gap: 5%"
+  >
+    <div style="font-size: 16px; font-weight: bold; display: flex; gap: 5px">
+      Condition
+      <!-- <div style="color: red">*</div> -->
+    </div>
+    <div style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px">
+      <div
+        v-for="(item, idx) in conditionTypes"
+        :key="idx"
+        style="
+          display: flex;
+          gap: 10px;
+          align-items: center;
+          width: fit-content;
+        "
+      >
+        <v-checkbox
+          :color="primaryBtnColor"
+          v-model="inputObj.condition"
+          :value="item"
+          hide-details
+          density="compact"
+        ></v-checkbox>
+        <div style="width: 100%">
+          {{ item }}
+        </div>
+      </div>
+    </div>
+  </v-col>
+  <v-col
+    cols="12"
+    class="pb-0"
+    style="display: flex; align-items: center; gap: 5%"
+  >
+    <div style="font-size: 16px; font-weight: bold; display: flex; gap: 5px">
+      Unit Directions
+      <!-- <div style="color: red">*</div> -->
+    </div>
+    <div style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px">
+      <div
+        v-for="(item, idx) in unitDirectionTypes"
+        :key="idx"
+        style="
+          display: flex;
+          gap: 10px;
+          align-items: center;
+          width: fit-content;
+        "
+      >
+        <v-checkbox
+          :color="primaryBtnColor"
+          v-model="inputObj.unitDirection"
+          :value="item"
+          hide-details
+          density="compact"
+        ></v-checkbox>
+        <div style="width: 100%">
+          {{ item }}
+        </div>
+      </div>
+    </div>
+  </v-col>
+  <v-col
+    cols="12"
+    class="pb-0"
+    style="display: flex; align-items: center; gap: 5%"
+  >
+    <div style="font-size: 16px; font-weight: bold; display: flex; gap: 5px">
+      Furnishing
+      <!-- <div style="color: red">*</div> -->
+    </div>
+    <div style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px">
+      <div
+        v-for="(item, idx) in furnishingTypes"
+        :key="idx"
+        style="
+          display: flex;
+          gap: 10px;
+          align-items: center;
+          width: fit-content;
+        "
+      >
+        <v-checkbox
+          :color="primaryBtnColor"
+          v-model="inputObj.furnishing"
+          :value="item"
+          hide-details
+          density="compact"
+        ></v-checkbox>
+        <div style="width: 100%">
+          {{ item }}
+        </div>
+      </div>
+    </div>
+  </v-col>
+  <v-col
+    cols="12"
+    class="pb-0"
+    style="display: flex; align-items: center; gap: 5%"
+  >
+    <div style="font-size: 16px; font-weight: bold; display: flex; gap: 5px">
+      Occupation
+      <!-- <div style="color: red">*</div> -->
+    </div>
+    <div style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px">
+      <div
+        v-for="(item, idx) in occupationTypes"
+        :key="idx"
+        style="
+          display: flex;
+          gap: 10px;
+          align-items: center;
+          width: fit-content;
+        "
+      >
+        <v-checkbox
+          :color="primaryBtnColor"
+          v-model="inputObj.occupation"
+          :value="item"
+          hide-details
+          density="compact"
+        ></v-checkbox>
+        <div style="width: 100%">
+          {{ item }}
+        </div>
+      </div>
+    </div>
+  </v-col>
+  <v-col
+    cols="12"
+    class="pb-0"
+    style="display: flex; align-items: center; gap: 5%"
+  >
+    <div style="font-size: 16px; font-weight: bold; display: flex; gap: 5px">
+      Views
+      <!-- <div style="color: red">*</div> -->
+    </div>
+    <div
+      style="
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+        font-size: 15px;
+        width: 100%;
+      "
+    >
+      <v-combobox
+        density="compact"
+        variant="outlined"
+        v-model="inputObj.views"
+        hide-details
+        multiple
+        placeholder="Views"
+        :items="['Sea View', 'Mountain View', 'River View', 'Paddy Field View']"
+      ></v-combobox>
+    </div>
+  </v-col>
+  <v-col
+    cols="12"
+    class="pb-0"
+    style="display: flex; align-items: center; gap: 5%"
+  >
+    <div style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center">
+      <v-checkbox
+        v-model="inputObj.noOfRoomsFilter"
+        :color="primaryBtnColor"
+        hide-details
+        density="compact"
+        @update:modelValue="noOfRoomsFilterChanged"
+      ></v-checkbox>
+      <div style="font-weight: bold">Rooms</div>
+    </div>
+    <div style="flex: 1 0 auto">
+      <div
+        style="
+          font-size: 16px;
+          font-weight: bold;
+          padding-bottom: 5px;
+          display: flex;
+          gap: 5px;
+        "
+      >
+        No of Rooms
+        <!-- <div style="color: red">*</div> -->
+      </div>
+      <div>
+        <v-text-field
+          v-model.number="inputObj.noOfRooms"
+          type="number"
+          variant="outlined"
+          density="compact"
+          persistent-counter
+          placeholder="Number"
+          bg-color="white"
+          hide-details
+          :disabled="!inputObj.noOfRoomsFilter"
+        ></v-text-field>
+      </div>
+    </div>
+  </v-col>
+
+  <v-col
+    cols="12"
+    class="pb-0"
+    style="display: flex; align-items: center; gap: 5%"
+  >
+    <div style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center">
+      <v-checkbox
+        v-model="inputObj.noOfAttachedBathroomsFilter"
+        :color="primaryBtnColor"
+        hide-details
+        density="compact"
+        @update:modelValue="noOfAttachedBathroomsFilterChanged"
+      ></v-checkbox>
+      <div style="font-weight: bold">Attached Bathrooms</div>
+    </div>
+    <div style="flex: 1 0 auto">
+      <div
+        style="
+          font-size: 16px;
+          font-weight: bold;
+          padding-bottom: 5px;
+          display: flex;
+          gap: 5px;
+        "
+      >
+        No of Attached Bathrooms
+        <!-- <div style="color: red">*</div> -->
+      </div>
+      <div>
+        <v-text-field
+          v-model.number="inputObj.noOfAttachedBathrooms"
+          type="number"
+          variant="outlined"
+          density="compact"
+          persistent-counter
+          placeholder="Number"
+          bg-color="white"
+          hide-details
+          :disabled="!inputObj.noOfAttachedBathroomsFilter"
+        ></v-text-field>
+      </div>
+    </div>
+  </v-col>
+  <v-col
+    cols="12"
+    class="pb-0"
+    style="display: flex; align-items: center; gap: 5%"
+  >
+    <div style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center">
+      <v-checkbox
+        v-model="inputObj.noOfParkingsFilter"
+        :color="primaryBtnColor"
+        hide-details
+        density="compact"
+        @update:modelValue="noOfParkingsFilterChanged"
+      ></v-checkbox>
+      <div style="font-weight: bold">Parkings</div>
+    </div>
+    <div style="flex: 1 0 auto">
+      <div
+        style="
+          font-size: 16px;
+          font-weight: bold;
+          padding-bottom: 5px;
+          display: flex;
+          gap: 5px;
+        "
+      >
+        No of Parkings
+        <!-- <div style="color: red">*</div> -->
+      </div>
+      <div>
+        <v-text-field
+          v-model.number="inputObj.noOfParkings"
+          type="number"
+          variant="outlined"
+          density="compact"
+          persistent-counter
+          placeholder="Number"
+          bg-color="white"
+          hide-details
+          :disabled="!inputObj.noOfParkingsFilter"
+        ></v-text-field>
+      </div>
+    </div>
+  </v-col>
+  <v-col cols="12" class="pb-0">
+    <div style="display: flex; align-items: center; gap: 5%">
+      <div
+        style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center"
+      >
+        <v-checkbox
+          v-model="inputObj.maidsRoom"
+          :color="primaryBtnColor"
+          hide-details
+          density="compact"
+        ></v-checkbox>
+        <div style="font-weight: bold">Maid Rooms</div>
+      </div>
+      <div
+        style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center"
+      >
+        <v-checkbox
+          v-model="inputObj.maidToiletAndBathroom"
+          :color="primaryBtnColor"
+          hide-details
+          density="compact"
+        ></v-checkbox>
+        <div style="font-weight: bold">Maid Toilets</div>
+      </div>
+    </div>
+  </v-col>
+  <SetAcceptableLocation
+    :title="'Set Acceptable Locations'"
+    :locationSelectTopic="'Select Locations'"
+    :isRadiusInputAvailable="true"
+    :showLoactionsDialog="showLoactionsDialog"
+    :locationPinsLimit="1"
+    :selectedLocationObj="selectedLocationObj"
+    @close-dialog-set-location="closeAddLocationsDialog"
+    @set-locations-emitted="setLocationsTriggered"
+  />
+</template>
+
+<script>
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+import Service from "@/services/api.service";
+import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
+import EventBus from "@/commons/EventBus";
+import { PropertyTypeEnums } from "@/commons/enums";
+import { mapActions } from "vuex";
+
+export default {
+  data() {
+    return {
+      primaryBtnColor: ColorVariables.mainTxtColor,
+      btnColor: ColorVariables.mainBtnColor,
+      inputObj: {},
+      showLoactionsDialog: false,
+      selectedLocationObj: {},
+      apartmentProjectList: [],
+      transactionTypes: [
+        {
+          name: "Rent",
+          value: "RENT",
+        },
+        {
+          name: "Sell",
+          value: "SELL",
+        },
+      ],
+      furnishingTypes: ["Furnished", "Semi Furnished", "Unfurnished"],
+      conditionTypes: ["Brand New", "Refurbished", "Used"],
+      unitDirectionTypes: [
+        "North",
+        "West",
+        "East",
+        "South",
+        "North East",
+        "North West",
+        "South East",
+        "South West",
+      ],
+      occupationTypes: ["Vacant", "Owner Occupied", "Rented"],
+      headersLocation: [
+        { title: "Cities", key: "cities" },
+        { title: "Latitude", key: "latitude" },
+        { title: "Longitude", key: "longitude" },
+        { title: "Radius", key: "radius" },
+        { title: "Action", key: "action" },
+      ],
+    };
+  },
+  components: {
+    SetAcceptableLocation,
+  },
+  watch: {
+    requestObj: {
+      handler: function (val) {
+        this.inputObj = val;
+      },
+      deep: true,
+    },
+  },
+  props: {
+    requestObj: Object,
+    requirementList: Array,
+    requirementMode: String,
+  },
+  methods: {
+    ...mapActions(["setProcessing"]),
+    removeSelectedArea(item) {
+      var allocatedAreasArray = JSON.parse(
+        JSON.stringify(this.inputObj.acceptableLocations)
+      );
+      var findIndex = allocatedAreasArray.findIndex(
+        (x) => x.sortIndex == item.sortIndex
+      );
+      if (findIndex != -1) {
+        this.inputObj.acceptableLocations.splice(findIndex, 1);
+      }
+    },
+    getApartmentProjectCount() {
+      const options = {
+        data: {
+          filterData: [],
+        },
+      };
+
+      Service.getApartmentProjectCount(
+        options,
+        (response) => {
+          this.apartmentProjectList = [];
+          if (response.data.count > 0)
+            this.getApartmentProjectList(response.data.count);
+        },
+        (error) => {
+          console.log("error", error);
+        }
+      );
+    },
+
+    getApartmentProjectList(itemsPerPage) {
+      const options = {
+        data: {
+          skip: 0, // 1-> 0-10 , 2-> 10-20
+          limit: itemsPerPage,
+          descending: false,
+          filterData: [],
+          orderFields: ["createdAt desc"],
+        },
+      };
+
+      Service.getApartmentProjectList(
+        options,
+        (response) => {
+          this.apartmentProjectList = response.data;
+        },
+        (error) => {
+          console.log("error", error);
+        }
+      );
+    },
+    noOfRoomsFilterChanged() {
+      if (!this.inputObj.noOfRoomsFilter) {
+        this.inputObj.noOfRooms = 0;
+      }
+    },
+    noOfAttachedBathroomsFilterChanged() {
+      if (!this.inputObj.noOfAttachedBathroomsFilter) {
+        this.inputObj.noOfAttachedBathrooms = 0;
+      }
+    },
+    noOfParkingsFilterChanged() {
+      if (!this.inputObj.noOfParkingsFilter) {
+        this.inputObj.noOfParkings = 0;
+      }
+    },
+    sqftAreaFilterChanged() {
+      if (!this.inputObj.sqftAreaFilter) {
+        this.inputObj.sqftAreaMax = 0;
+        this.inputObj.sqftAreaMin = 0;
+      }
+    },
+    budgetFilterChanged() {
+      if (!this.inputObj.budgetFilter) {
+        this.inputObj.budgetMax = 0;
+        this.inputObj.budgetMin = 0;
+      }
+    },
+    preferedProjectChanged() {
+      if (!this.inputObj.preferedProjectId) {
+        this.inputObj.lookForOther = false;
+      } else {
+        if (!this.inputObj.lookForOther) this.inputObj.acceptableLocations = [];
+      }
+    },
+    lookForOtherChanged() {
+      if (!this.inputObj.lookForOther) {
+        this.inputObj.acceptableLocations = [];
+      }
+    },
+    openAddLocationsDialog(mode, item) {
+      if (mode == "VIEW") this.selectedLocationObj = item;
+      else this.selectedLocationObj = {};
+      this.showLoactionsDialog = true;
+    },
+    closeAddLocationsDialog() {
+      this.showLoactionsDialog = false;
+      this.selectedLocationObj = {};
+    },
+    setLocationsTriggered(item) {
+      if (item.locations.length > 0) {
+        if (Object.keys(item.selectedLocationObj).length == 0) {
+          item.locations.forEach((element) => {
+            element.latitude = element.lat;
+            element.longitude = element.lng;
+            element.sortIndex = this.inputObj.acceptableLocations.length;
+            this.inputObj.acceptableLocations.push(element);
+          });
+        } else {
+          item.locations.forEach((element) => {
+            element.latitude = element.lat;
+            element.longitude = element.lng;
+            element.sortIndex = item.selectedLocationObj.sortIndex;
+            var findIndex = this.inputObj.acceptableLocations.findIndex(
+              (x) => x.sortIndex == item.selectedLocationObj.sortIndex
+            );
+            if (findIndex != -1) {
+              this.inputObj.acceptableLocations[findIndex] = element;
+            }
+          });
+        }
+      }
+    },
+    createBuyerRequirement() {
+      this.setProcessing(true);
+      this.inputObj.name = "RQ " + (this.requirementList.length + 1);
+      const options = {
+        data: this.inputObj,
+      };
+
+      Service.createBuyerRequirement(
+        options,
+        (response) => {
+          if (response.data) {
+            EventBus.emit(
+              "refresh-buyer-requirement-list",
+              response.data.buyerRequirementId
+            );
+            this.inputObj.buyerRequirementId = response.data.buyerRequirementId;
+          }
+        },
+        (error) => {
+          console.log("error", error);
+          this.setProcessing(false);
+        }
+      );
+    },
+    updateBuyerRequirement() {
+      this.setProcessing(true);
+      //   this.inputObj.name = "RQ " + (this.requirementList.length + 1);
+      const options = {
+        data: this.inputObj,
+      };
+
+      Service.updateBuyerRequirement(
+        options,
+        (response) => {
+          if (response.data) {
+            EventBus.emit(
+              "refresh-buyer-requirement-list",
+              response.data.buyerRequirementId
+            );
+          }
+        },
+        (error) => {
+          console.log("error", error);
+          this.setProcessing(false);
+        }
+      );
+    },
+    searchClicked(propertyClass) {
+      if (propertyClass == PropertyTypeEnums.APARTMENT) {
+        if (this.requirementMode == "NEW") this.createBuyerRequirement();
+        else this.updateBuyerRequirement();
+      }
+    },
+  },
+  created() {
+    this.getApartmentProjectCount();
+    this.inputObj = this.requestObj;
+  },
+  mounted() {
+    EventBus.on("search-clicked-emitted", this.searchClicked);
+  },
+  beforeUnmount() {
+    EventBus.off("search-clicked-emitted", this.searchClicked);
+  },
+};
+</script>
+
+<style>
+</style>
