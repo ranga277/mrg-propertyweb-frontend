@@ -52,13 +52,16 @@
       <div></div>
 
       <v-card outlined class="mb-4 px-4 py-3">
-        <template v-for="(data, actionAt) in communicationTrailData" :key="actionAt">
-        <v-row >
-          <v-col cols="12">
-            <strong>  {{ getReadableDateTime(actionAt) }}</strong>
-          </v-col>
-        </v-row>
-        <!-- <v-row align="center">
+        <template
+          v-for="(data, actionAt) in communicationTrailData"
+          :key="actionAt"
+        >
+          <v-row>
+            <v-col cols="12">
+              <strong>{{ getReadableDateTime(actionAt) }}</strong>
+            </v-col>
+          </v-row>
+          <!-- <v-row align="center">
           <v-col>
             <v-chip color="amber lighten-4" text-color="amber darken-2">
               State
@@ -67,60 +70,62 @@
             <strong label class="ma-1">Transaction pending</strong>
           </v-col>
         </v-row> -->
-        <v-row
-          class="align-top mb-3 bg-blue-lighten-5"
-          v-for="(item, index) in data"
-          :key="index"
-          @click="
-            selectedCommunicationTrailEntry = item;
-            newCommunicationTrailEntry = null;
-          "
-        >
-          <!-- <v-col cols="3">
-            {{ getReadableDateTime(item.actionAt) }}
+          <v-row
+            class="align-top mb-3 bg-blue-lighten-5"
+            v-for="(item, index) in data"
+            :key="index"
+            @click="
+              selectedCommunicationTrailEntry = item;
+              newCommunicationTrailEntry = null;
+            "
+          >
+            <!-- <v-col cols="3">
+            {{ getReadableDateTime(item.createdAt) }}
           </v-col> -->
 
-          <v-col cols="10">
-            <v-row class="d-flex align-center">
-              <v-col
-                cols="auto"
-                style="display: flex; align-items: center; gap: 4px"
+            <v-col cols="10">
+              <v-row class="d-flex align-center">
+                <v-col
+                  cols="auto"
+                  style="display: flex; align-items: center; gap: 4px"
+                >
+                  <v-chip color="red lighten-4" text-color="red darken-2">{{
+                    item.type
+                  }}</v-chip>
+                </v-col>                
+                <v-col cols="auto">{{ item.ownerName }}</v-col>
+              </v-row>
+
+              <v-row class="d-flex align-center">
+                <v-col cols="auto">
+                  <v-chip color="amber lighten-4" text-color="amber darken-2">{{
+                    item.action
+                  }}</v-chip>
+                </v-col>
+                <v-col cols="auto">
+                  {{ getReadableTime(item.actionAt) }}
+                </v-col>
+                <v-col cols="auto">{{ item.comment }}</v-col>
+              </v-row>
+            </v-col>
+
+            <v-col cols="auto" class="d-flex justify-end">
+              <v-icon
+                v-for="(count, mediaType) in groupAttachments(item.attachments)"
+                :key="mediaType"
+                color="green"
               >
-                <v-chip color="red lighten-4" text-color="red darken-2">{{
-                  item.type
-                }}</v-chip>
-              </v-col>
-              <v-col cols="auto">{{ item.ownerName }}</v-col>
-            </v-row>
-
-            <v-row class="d-flex align-center">
-              <v-col cols="auto">
-                <v-chip color="amber lighten-4" text-color="amber darken-2">{{
-                  item.action
-                }}</v-chip>
-              </v-col>
-               <v-col cols="auto"> {{ getReadableTime(item.actionAt) }}</v-col>
-              <v-col cols="auto">{{ item.comment }}</v-col>
-            </v-row>
-          </v-col>
-
-          <v-col cols="auto" class="d-flex justify-end">
-            <v-icon
-              v-for="(count, mediaType) in groupAttachments(item.attachments)"
-              :key="mediaType"
-              color="green"
-            >
-              {{
-                mediaType === "audio"
-                  ? "mdi-headphones"
-                  : mediaType === "image"
-                  ? "mdi-image"
-                  : "mdi-link-variant"
-              }}
-              <span v-if="count > 1">({{ count }})</span>
-            </v-icon>
-          </v-col>
-        </v-row>
+                {{
+                  mediaType === "audio"
+                    ? "mdi-headphones"
+                    : mediaType === "image"
+                    ? "mdi-image"
+                    : "mdi-link-variant"
+                }}
+                <span v-if="count > 1">({{ count }})</span>
+              </v-icon>
+            </v-col>
+          </v-row>
         </template>
       </v-card>
       <div class="pa-3" style="border: gainsboro solid 1px">
@@ -880,8 +885,7 @@ export default {
       return CommonFunctions.getReadableDateTime(timestamp);
     },
     getReadableTime(timestamp){
-return CommonFunctions.getReadableTime(timestamp);
-
+       return CommonFunctions.getReadableTime(timestamp);
     },
     addNewCommunicationTrailEntry() {
       this.selectedCommunicationTrailEntry = null;
@@ -927,7 +931,8 @@ return CommonFunctions.getReadableTime(timestamp);
       this.comment = comment;
     },
     handleActionTime(actionTime) {
-      this.actionTime = actionTime;
+      this.actionTime = new Date(actionTime).getTime();
+      console.log(this.actionTime);
     },
 
     createCommunicationTrail() {
@@ -940,7 +945,7 @@ return CommonFunctions.getReadableTime(timestamp);
           ownerName: this.propertyDetailObj.sellerName,
           action: this.action.type,
           comment: this.comment,
-          actionAt: new Date(this.actionTime).getTime(),
+          actionAt: this.actionTime,
           attachments: this.attachments,
           //  [
           //   {
@@ -1033,9 +1038,7 @@ return CommonFunctions.getReadableTime(timestamp);
       Service.getCommunicationTrailsList(
         options,
         (response) => {
-          // this.communicationTrailData = response.data;
           this.communicationTrailData = this.groupByActionAt(response.data);
-          console.log("DATA>>>", this.communicationTrailData);
         },
         (error) => {
           EventBus.emit("showToast", {
