@@ -1086,7 +1086,7 @@ export default {
         (res) => {
           console.log(res.data);
           this.Alert.success("Apartment project created!", true);
-          this.$router.push("/projects");
+          this.$router.push("/properties/projects");
           //   this.setProcessing(false);
         },
         (err) => {
@@ -1126,7 +1126,7 @@ export default {
         (res) => {
           console.log(res.data);
           this.Alert.success("Apartment project updated!", true);
-          this.$router.push("/projects");
+          this.$router.push("/properties/projects");
           //   this.setProcessing(false);
         },
         (err) => {

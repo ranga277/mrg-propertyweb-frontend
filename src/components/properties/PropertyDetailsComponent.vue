@@ -46,6 +46,7 @@
       <div
         class="main-v-card-border-color-class"
         style="border-radius: 10px; background-color: white"
+        v-if="!showOnlySubTabs"
       >
         <v-row
           class="rowContainerWrapper"
@@ -179,7 +180,7 @@
               >
                 <div class="info-header">Price :</div>
                 <div class="info-text">
-                  {{ propertyDetailObj.city ? propertyDetailObj.city : "---" }}
+                  {{ getWithCommas(propertyDetailObj.city ? propertyDetailObj.city : "---") }}
                 </div>
               </div>
             </v-col>
@@ -197,7 +198,7 @@
           flex: 1 0 auto;
         "
       >
-        <div
+        <div v-if="!showOnlySubTabs"
           style="display: flex; justify-content: center; align-items: center"
         >
           <div>
@@ -256,6 +257,7 @@
           :activeTab="activeSubTab"
           :tabType="tabType"
           :propertyDetailObj="propertyDetailObj"
+          :showOnlySubTabs="showOnlySubTabs"
         />
         <PropertyDocsAdditonalComponent
           :activeTab="activeSubTab"
@@ -284,6 +286,7 @@ import EventBus from "@/commons/EventBus";
 import { mapActions } from "vuex";
 import Service from "@/services/api.service";
 import { PropertyTypeEnums } from "@/commons/enums";
+import CommonFunctions from "@/commons/CommonFunctions";
 
 export default {
   data() {
@@ -336,8 +339,16 @@ export default {
   },
   props: {
     selectedProperty: Object,
+    initSelectedTab: String,
+    showOnlySubTabs: Boolean
   },
   created() {
+    this.activeTab = this.initSelectedTab
+      ? this.initSelectedTab
+      : "COMMUNICATION_TRAIL";
+    if (this.activeTab) {
+      this.changeTab(this.activeTab);
+    }
     if (Object.keys(this.selectedProperty).length > 0) {
       switch (this.selectedProperty.propertyClass) {
         case PropertyTypeEnums.APARTMENT:
@@ -504,6 +515,7 @@ export default {
             },
           ];
           this.activeSubTab = "INFO";
+          console.log("heere");
           break;
 
         case "COMMUNICATION_TRAIL":
@@ -523,6 +535,9 @@ export default {
     changeSubTab(type) {
       // console.log("subType", type);
       this.activeSubTab = type;
+    },
+    getWithCommas(data) {
+      return CommonFunctions.numberWithCommas(data);
     },
   },
 };

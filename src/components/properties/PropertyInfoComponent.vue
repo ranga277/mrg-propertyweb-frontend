@@ -6,7 +6,7 @@
         style="display: flex; flex-direction: column; gap: 10px; flex: 1 0 auto"
       >
         <v-row
-          v-if="Object.keys(projectRequestObj).length > 0"
+          v-if="projectRequestObj && Object.keys(projectRequestObj).length > 0"
           class="rowContainerWrapper pa-2 main-v-card-border-color-class"
           style="
             border-radius: 10px;
@@ -19,15 +19,19 @@
           @click="toggleProjectDetails"
         >
           <div>Project Details</div>
-          <v-icon v-if="showProjectDetails" @click="toggleProjectDetails">
+          <v-icon v-if="showProjectDetails" @click.stop="toggleProjectDetails">
             mdi-chevron-up
           </v-icon>
-          <v-icon v-else @click="toggleProjectDetails">
+          <v-icon v-else @click.stop="toggleProjectDetails">
             mdi-chevron-down
           </v-icon>
         </v-row>
         <v-row
-          v-if="showProjectDetails && Object.keys(projectRequestObj).length > 0"
+          v-if="
+            showProjectDetails &&
+            projectRequestObj &&
+            Object.keys(projectRequestObj).length > 0
+          "
           class="rowContainerWrapper"
           style="
             overflow-y: auto;
@@ -515,15 +519,22 @@
           @click="toggleApartmentDetails"
         >
           <div>Unit Details</div>
-          <v-icon v-if="showApartmentDetails" @click="toggleApartmentDetails">
+          <v-icon
+            v-if="showApartmentDetails"
+            @click.stop="toggleApartmentDetails"
+          >
             mdi-chevron-up
           </v-icon>
-          <v-icon v-else @click="toggleApartmentDetails">
+          <v-icon v-else @click.stop="toggleApartmentDetails">
             mdi-chevron-down
           </v-icon>
         </v-row>
         <v-row
-          v-if="showApartmentDetails"
+          v-if="
+            showApartmentDetails &&
+            apartmentRequestObj &&
+            Object.keys(apartmentRequestObj).length > 0
+          "
           class="rowContainerWrapper"
           style="
             border-radius: 10px;
@@ -1131,7 +1142,9 @@
                     >
                       <div>Rent in advance</div>
                       {{
-                        apartmentRequestObj.rentInformation.rentInAdvanceMonth
+                        getWithCommas(
+                          apartmentRequestObj.rentInformation.rentInAdvanceMonth
+                        )
                       }}
                     </v-row>
                   </v-col>
@@ -1150,7 +1163,11 @@
                       "
                     >
                       <div>Security Deposit</div>
-                      {{ apartmentRequestObj.rentInformation.securityDeposit }}
+                      {{
+                        getWithCommas(
+                          apartmentRequestObj.rentInformation.securityDeposit
+                        )
+                      }}
                     </v-row>
                   </v-col>
                   <v-col class="pa-0 pl-3">
@@ -1163,7 +1180,11 @@
                       "
                     >
                       <div>Rent</div>
-                      {{ apartmentRequestObj.rentInformation.rentFee }}
+                      {{
+                        getWithCommas(
+                          apartmentRequestObj.rentInformation.rentFee
+                        )
+                      }}
                     </v-row>
                   </v-col>
                 </v-row>
@@ -1230,7 +1251,11 @@
                       "
                     >
                       <div>Management Fee</div>
-                      {{ apartmentRequestObj.rentInformation.managementFee }}
+                      {{
+                        getWithCommas(
+                          apartmentRequestObj.rentInformation.managementFee
+                        )
+                      }}
                     </v-row>
                   </v-col>
                   <v-col class="pa-0 pl-3">
@@ -1243,7 +1268,11 @@
                       "
                     >
                       <div>Sinking fund</div>
-                      {{ apartmentRequestObj.rentInformation.sinkingFund }}
+                      {{
+                        getWithCommas(
+                          apartmentRequestObj.rentInformation.sinkingFund
+                        )
+                      }}
                     </v-row>
                   </v-col>
                 </v-row>
@@ -1542,6 +1571,7 @@ export default {
     toggleProjectDetails() {
       this.showProjectDetails = !this.showProjectDetails;
       this.showApartmentDetails = !this.showApartmentDetails;
+      console.log("hdsh: ", this.showApartmentDetails, this.showProjectDetails);
     },
     toggleApartmentDetails() {
       this.showApartmentDetails = !this.showApartmentDetails;

@@ -105,8 +105,26 @@ class Service {
 
     //buyer requirement
 
+    createBuyerRequirement(options, callback, errorCallback) {
+        options.url = `/buyer_requirement/`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    updateBuyerRequirement(options, callback, errorCallback) {
+        options.url = `/buyer_requirement/`;
+        options.method = Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
     getBuyerRequirementList(options, callback, errorCallback) {
         options.url = `/buyer_requirement/list`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    searchBuyerRequirement(options, callback, errorCallback) {
+        options.url = `/buyer_requirement/${options.id}/search`;
         options.method = Methods.POST;
         CALLERS.caller(options, callback, errorCallback);
     }
