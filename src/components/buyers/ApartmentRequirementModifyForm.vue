@@ -649,8 +649,8 @@ export default {
           value: "RENT",
         },
         {
-          name: "Sell",
-          value: "SELL",
+          name: "Buy",
+          value: "BUY",
         },
       ],
       furnishingTypes: ["Furnished", "Semi Furnished", "Unfurnished"],
