@@ -52,12 +52,13 @@
       <div></div>
 
       <v-card outlined class="mb-4 px-4 py-3">
-        <v-row>
+        <template v-for="(data, actionAt) in communicationTrailData" :key="actionAt">
+        <v-row >
           <v-col cols="12">
-            <strong>21/10/2024</strong>
+            <strong>  {{ getReadableDateTime(actionAt) }}</strong>
           </v-col>
         </v-row>
-        <v-row align="center">
+        <!-- <v-row align="center">
           <v-col>
             <v-chip color="amber lighten-4" text-color="amber darken-2">
               State
@@ -65,21 +66,21 @@
 
             <strong label class="ma-1">Transaction pending</strong>
           </v-col>
-        </v-row>
+        </v-row> -->
         <v-row
           class="align-top mb-3 bg-blue-lighten-5"
-          v-for="(item, index) in communicationTrailData"
+          v-for="(item, index) in data"
           :key="index"
           @click="
             selectedCommunicationTrailEntry = item;
             newCommunicationTrailEntry = null;
           "
         >
-          <v-col cols="3">
-            {{ getReadableDateTime(item.createdAt) }}
-          </v-col>
+          <!-- <v-col cols="3">
+            {{ getReadableDateTime(item.actionAt) }}
+          </v-col> -->
 
-          <v-col cols="7">
+          <v-col cols="10">
             <v-row class="d-flex align-center">
               <v-col
                 cols="auto"
@@ -98,6 +99,7 @@
                   item.action
                 }}</v-chip>
               </v-col>
+               <v-col cols="auto"> {{ getReadableTime(item.actionAt) }}</v-col>
               <v-col cols="auto">{{ item.comment }}</v-col>
             </v-row>
           </v-col>
@@ -119,6 +121,7 @@
             </v-icon>
           </v-col>
         </v-row>
+        </template>
       </v-card>
       <div class="pa-3" style="border: gainsboro solid 1px">
         <div
@@ -844,13 +847,12 @@ export default {
     },
   },
 
-  created() {    
+  created() {
     EventBus.on("actionEvent", this.handleAction);
     EventBus.on("commentSubmitted", this.handleComment);
     EventBus.on("actionTimeSubmitted", this.handleActionTime);
   },
-  mounted (){
-  },
+  mounted() {},
   methods: {
     ...mapActions(["setProcessing"]),
     groupAttachments(attachments) {
@@ -863,9 +865,23 @@ export default {
         return acc;
       }, {});
     },
+    groupByActionAt(data) {
+      return data.reduce((acc, item) => {
+        const key = item.actionAt; // Use actionAt as the grouping key
+        if (!acc[key]) {
+          acc[key] = []; // Initialize an array if key doesn't exist
+        }
+        acc[key].push(item); // Add the current item to the group
+        return acc;
+      }, {});
+    },
     getReadableDateTime(timestamp) {
       // const commonFunctions = new CommonFunctions();
       return CommonFunctions.getReadableDateTime(timestamp);
+    },
+    getReadableTime(timestamp){
+return CommonFunctions.getReadableTime(timestamp);
+
     },
     addNewCommunicationTrailEntry() {
       this.selectedCommunicationTrailEntry = null;
@@ -972,11 +988,13 @@ export default {
     getCommunicationTrailsCount() {
       const options = {
         data: {
-          filterData: [{
+          filterData: [
+            {
               property: "propertyId",
               value: this.propertyDetailObj.pid,
               operator: "CONTAINS",
-            },],
+            },
+          ],
         },
       };
 
@@ -1015,7 +1033,9 @@ export default {
       Service.getCommunicationTrailsList(
         options,
         (response) => {
-          this.communicationTrailData = response.data;
+          // this.communicationTrailData = response.data;
+          this.communicationTrailData = this.groupByActionAt(response.data);
+          console.log("DATA>>>", this.communicationTrailData);
         },
         (error) => {
           EventBus.emit("showToast", {
