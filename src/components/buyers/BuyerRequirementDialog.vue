@@ -15,12 +15,11 @@
         "
       >
         <div style="font-size: 18px" class="main-txt-color-class">
-          <!-- {{
+          {{
             buyerRequirementObjWithLimitedProperties.name
-              ? buyerRequirementObjWithLimitedProperties.name
-              : "RQ " + (requirementList.length + 1) + " Property List"
-          }} -->
-          Property List
+              ? buyerRequirementObjWithLimitedProperties.name + " - Property List"
+              : "RQ " + (requirementList.length + 1) + " - Property List"
+          }}
         </div>
         <v-icon @click="closePopup"> mdi-close </v-icon>
       </v-row>
