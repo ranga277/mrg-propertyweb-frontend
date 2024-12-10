@@ -1263,8 +1263,7 @@
                 <div>
                   <div class="pb-2">Inspection Person contact</div>
                   <v-text-field
-                    v-model.number="requestObj.inspectionPersonContact"
-                    type="number"
+                    v-model="requestObj.inspectionPersonContact"
                     density="compact"
                     variant="outlined"
                     hide-details
