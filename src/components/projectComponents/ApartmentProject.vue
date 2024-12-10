@@ -499,7 +499,11 @@
                   >
                     <v-row
                       class="rowContainerWrapper"
-                      style="padding-bottom: 5px"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        padding-bottom: 5px;
+                      "
                     >
                       <div style="display: flex">Standby Generator</div>
                       <v-spacer></v-spacer>
@@ -525,15 +529,18 @@
                     </v-row>
                     <v-row
                       class="rowContainerWrapper"
-                      style="padding-bottom: 5px"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        padding-bottom: 5px;
+                        justify-content: space-between;
+                      "
                     >
                       <div style="display: flex">Parking</div>
-                      <v-spacer></v-spacer>
-                      <v-row class="mx-0 mb-2">
-                        <v-spacer></v-spacer>
-
+                      <div class="d-flex align-center" style="gap: 10px"> 
                         <div
-                          class="d-flex align-center"
+                          class="d-flex align-center
+                          "
                           v-for="(item, idx) in requestObj.parking"
                           :key="idx"
                         >
@@ -544,7 +551,7 @@
                             density="compact"
                           ></v-checkbox>
                         </div>
-                      </v-row>
+                      </div>
                     </v-row>
                     <v-row
                       class="rowContainerWrapper"
@@ -1079,7 +1086,7 @@ export default {
         (res) => {
           console.log(res.data);
           this.Alert.success("Apartment project created!", true);
-          this.$router.push('/projects');
+          this.$router.push("/projects");
           //   this.setProcessing(false);
         },
         (err) => {
@@ -1119,7 +1126,7 @@ export default {
         (res) => {
           console.log(res.data);
           this.Alert.success("Apartment project updated!", true);
-          this.$router.push('/projects');
+          this.$router.push("/projects");
           //   this.setProcessing(false);
         },
         (err) => {
