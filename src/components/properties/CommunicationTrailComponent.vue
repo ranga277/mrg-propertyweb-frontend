@@ -818,7 +818,7 @@ export default {
       attachment: "image",
       action: null,
       comment: "",
-      actionTime: null,
+      actionTime: Math.floor(new Date().getTime() / 1000),
       selectedLocation: "",
       attachments: [],
       resetKey: 0,
@@ -939,7 +939,7 @@ export default {
       this.attachment = "image";
       this.action = null;
       this.comment = "";
-      this.actionTime = null;
+      this.actionTime = Math.floor(new Date().getTime() / 1000);
       this.selectedLocation = "";
       this.attachments = [];
       this.newEntryUserType = CommunicationTrailStateEnums.SELLER;
