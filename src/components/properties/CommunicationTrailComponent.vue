@@ -881,7 +881,7 @@ export default {
       //   return acc;
       // }, {});
       const grouped = data.reduce((acc, item) => {
-        const date = new Date(item.actionAt).toISOString().split("T")[0]; // Extract just the date part
+        const date = new Date(item.actionAt * 1000).toISOString().split("T")[0];// Extract just the date part
 
         if (!acc[date]) {
           acc[date] = []; // Initialize an array if key doesn't exist
@@ -955,7 +955,7 @@ export default {
       this.comment = comment;
     },
     handleActionTime(actionTime) {
-      this.actionTime = new Date(actionTime).getTime();
+      this.actionTime = new Date(actionTime).getTime() / 1000;
       console.log(this.actionTime);
     },
 
@@ -985,7 +985,7 @@ export default {
           // ],
         },
       };
-      // console.log(options.data);
+      console.log(options.data);
       // this.setProcessing(false);
 
       Service.createCommunicationTrail(
