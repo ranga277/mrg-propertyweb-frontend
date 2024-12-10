@@ -34,10 +34,16 @@
 
       <!-- change the Communication Trail card -->
       <v-card class="mb-4" elevation="2">
-        <v-card-title class="d-flex justify-space-between align-center bg-brown-lighten-4">
+        <v-card-title
+          class="d-flex justify-space-between align-center bg-brown-lighten-4"
+        >
           <span>Communication Trail</span>
 
-          <v-btn @click="addNewCommunicationTrailEntry" size="25" class="rounded-lg">
+          <v-btn
+            @click="addNewCommunicationTrailEntry"
+            size="25"
+            class="rounded-lg"
+          >
             <v-icon color="grey-1">mdi-plus</v-icon>
           </v-btn>
         </v-card-title>
@@ -60,18 +66,25 @@
             <strong label class="ma-1">Transaction pending</strong>
           </v-col>
         </v-row>
-        <v-row class="align-top mb-3 bg-blue-lighten-5" v-for="(item, index) in communicationTrailData" :key="index"
+        <v-row
+          class="align-top mb-3 bg-blue-lighten-5"
+          v-for="(item, index) in communicationTrailData"
+          :key="index"
           @click="
             selectedCommunicationTrailEntry = item;
-          newCommunicationTrailEntry = null;
-          ">
-          <v-col cols="auto">
-            <strong>{{ getReadableDateTime(item.createdAt) }}</strong>
+            newCommunicationTrailEntry = null;
+          "
+        >
+          <v-col cols="3">
+            {{ getReadableDateTime(item.createdAt) }}
           </v-col>
 
-          <v-col>
+          <v-col cols="7">
             <v-row class="d-flex align-center">
-              <v-col cols="auto" style="display: flex; align-items: center; gap: 4px">
+              <v-col
+                cols="auto"
+                style="display: flex; align-items: center; gap: 4px"
+              >
                 <v-chip color="red lighten-4" text-color="red darken-2">{{
                   item.type
                 }}</v-chip>
@@ -85,43 +98,35 @@
                   item.action
                 }}</v-chip>
               </v-col>
-              <v-col cols="auto">{{ item.text }}</v-col>
+              <v-col cols="auto">{{ item.comment }}</v-col>
             </v-row>
-
-            <!-- <v-row class="d-flex align-center">
-              <v-col cols="auto">
-                <v-chip color="red lighten-4" text-color="red darken-2">{{
-                  item.action
-                }}</v-chip>
-              </v-col>
-            </v-row> -->
           </v-col>
 
-          <v-col cols="auto">
-            <v-icon v-for="(count, mediaType) in groupAttachments(item.attachments)" :key="mediaType" color="green"
-              size="large">
+          <v-col cols="auto" class="d-flex justify-end">
+            <v-icon
+              v-for="(count, mediaType) in groupAttachments(item.attachments)"
+              :key="mediaType"
+              color="green"
+            >
               {{
                 mediaType === "audio"
                   ? "mdi-headphones"
                   : mediaType === "image"
-                    ? "mdi-image"
-                    : "mdi-link-variant"
+                  ? "mdi-image"
+                  : "mdi-link-variant"
               }}
               <span v-if="count > 1">({{ count }})</span>
             </v-icon>
-
-
-            <!-- <v-icon color="green" size="large">mdi-headphones</v-icon>
-            <v-icon color="green" size="large" class="ml-4">mdi-image</v-icon>
-            <v-icon color="green" size="large" class="ml-4">mdi-link-variant</v-icon> -->
           </v-col>
         </v-row>
       </v-card>
       <div class="pa-3" style="border: gainsboro solid 1px">
-        <div v-if="
-          selectedCommunicationTrailEntry != null &&
-          newCommunicationTrailEntry == null
-        ">
+        <div
+          v-if="
+            selectedCommunicationTrailEntry != null &&
+            newCommunicationTrailEntry == null
+          "
+        >
           <span class="font-weight-black"> Preview </span>
 
           <div>
@@ -133,13 +138,19 @@
               </v-col>
               <v-col md="4">
                 <v-row class="d-flex align-center pa-0 ma-1">
-                  <v-chip color="red lighten-4 mr-1" text-color="red darken-2">{{ selectedCommunicationTrailEntry.type
-                    }}</v-chip>
+                  <v-chip
+                    color="red lighten-4 mr-1"
+                    text-color="red darken-2"
+                    >{{ selectedCommunicationTrailEntry.type }}</v-chip
+                  >
                   <span>{{ selectedCommunicationTrailEntry.ownerName }}</span>
                 </v-row>
                 <v-row class="d-flex align-center pa-0 ma-1">
-                  <v-chip color="amber lighten-4 mr-1" text-color="amber darken-2">{{
-                    selectedCommunicationTrailEntry.action }}</v-chip>
+                  <v-chip
+                    color="amber lighten-4 mr-1"
+                    text-color="amber darken-2"
+                    >{{ selectedCommunicationTrailEntry.action }}</v-chip
+                  >
                   <span>{{ selectedCommunicationTrailEntry.text }}</span>
                 </v-row>
               </v-col>
@@ -177,21 +188,28 @@
             </div>
             <v-btn size="45px" class="ma-1">
               <div>
-                <v-icon class="mr-1" size="45" @click="attachment = 'image'">mdi-image-multiple-outline</v-icon>
+                <v-icon class="mr-1" size="45" @click="attachment = 'image'"
+                  >mdi-image-multiple-outline</v-icon
+                >
               </div>
             </v-btn>
             <v-btn size="45px" class="ma-1">
               <div>
-                <v-icon class="mr-1" size="45" @click="attachment = 'link'">mdi-link-variant</v-icon>
+                <v-icon class="mr-1" size="45" @click="attachment = 'link'"
+                  >mdi-link-variant</v-icon
+                >
               </div>
             </v-btn>
           </div>
-          <div class="pa-2 rounded-lg mt-2 ml-5" style="
+          <div
+            class="pa-2 rounded-lg mt-2 ml-5"
+            style="
               border: gainsboro solid 1px;
               min-height: 100px;
               width: 600px;
               font-size: 12px;
-            ">
+            "
+          >
             <div v-if="attachment == 'audio'">
               <div v-for="audio in audios" :key="audio">
                 {{ audio }}
@@ -204,36 +222,64 @@
             </div>
             <div v-if="attachment == 'image'">
               <v-row>
-                <v-col v-for="(
+                <v-col
+                  v-for="(
                     document, index
-                  ) in selectedCommunicationTrailEntry.attachments" :key="index" cols="2">
-                  <v-img :src="getMedia(document.documentId)" aspect-ratio="1.5" class="rounded-lg"></v-img>
+                  ) in selectedCommunicationTrailEntry.attachments"
+                  :key="index"
+                  cols="2"
+                >
+                  <v-img
+                    :src="getMedia(document.documentId)"
+                    aspect-ratio="1.5"
+                    class="rounded-lg"
+                  ></v-img>
                 </v-col>
               </v-row>
             </div>
           </div>
         </div>
 
-        <div v-else-if="
-          selectedCommunicationTrailEntry == null &&
-          newCommunicationTrailEntry != null
-        ">
+        <div
+          v-else-if="
+            selectedCommunicationTrailEntry == null &&
+            newCommunicationTrailEntry != null
+          "
+        >
           <!-- change New Entry -->
           <div class="font-weight-black">New Entry</div>
           {{ propertyDetailObj.projectId }}
           <div class="d-flex align-center justify-left pt-2">
-            <v-btn class="mx-1" :class="newEntryUserType == CommunicationTrailStateEnums.SELLER
-              ? 'selectedNewEntryUserType'
-              : ''
-              " @click="newEntryUserType = CommunicationTrailStateEnums.SELLER">Seller</v-btn>
-            <v-btn class="mx-1" @click="newEntryUserType = CommunicationTrailStateEnums.BUYER" :class="newEntryUserType == CommunicationTrailStateEnums.BUYER
-              ? 'selectedNewEntryUserType'
-              : ''
-              ">Buyer</v-btn>
-            <v-btn class="mx-1" @click="newEntryUserType = CommunicationTrailStateEnums.SELF" :class="newEntryUserType == CommunicationTrailStateEnums.SELF
-              ? 'selectedNewEntryUserType'
-              : ''
-              ">Self</v-btn>
+            <v-btn
+              class="mx-1"
+              :class="
+                newEntryUserType == CommunicationTrailStateEnums.SELLER
+                  ? 'selectedNewEntryUserType'
+                  : ''
+              "
+              @click="newEntryUserType = CommunicationTrailStateEnums.SELLER"
+              >Seller</v-btn
+            >
+            <v-btn
+              class="mx-1"
+              @click="newEntryUserType = CommunicationTrailStateEnums.BUYER"
+              :class="
+                newEntryUserType == CommunicationTrailStateEnums.BUYER
+                  ? 'selectedNewEntryUserType'
+                  : ''
+              "
+              >Buyer</v-btn
+            >
+            <v-btn
+              class="mx-1"
+              @click="newEntryUserType = CommunicationTrailStateEnums.SELF"
+              :class="
+                newEntryUserType == CommunicationTrailStateEnums.SELF
+                  ? 'selectedNewEntryUserType'
+                  : ''
+              "
+              >Self</v-btn
+            >
             <!-- <v-btn
               class="mx-2"
               @click="newEntryUserType = 'State Change'"
@@ -255,41 +301,56 @@
               </v-col>
 
               <v-col cols="6" class="ma-0 pr-0 no-gutters">
-
                 <div class="d-flex" v-if="newEntryUserType === 'Buyer'">
-                  <v-chip color="blue lighten-4 mb-1 mr-2" text-color="red darken-2"
-                    v-if="newEntryUserType === 'Buyer'">
+                  <v-chip
+                    color="blue lighten-4 mb-1 mr-2"
+                    text-color="red darken-2"
+                    v-if="newEntryUserType === 'Buyer'"
+                  >
                     Buyer
                   </v-chip>
-                  <v-combobox :items="['California', 'Colorado', 'Florida', 'Georgia', 'Texas', 'Wyoming']" class="mr-2"
-                    style="width: 250px;"></v-combobox>
-
+                  <v-combobox
+                    :items="[
+                      'California',
+                      'Colorado',
+                      'Florida',
+                      'Georgia',
+                      'Texas',
+                      'Wyoming',
+                    ]"
+                    class="mr-2"
+                    style="width: 250px"
+                  ></v-combobox>
                 </div>
 
-
                 <div class="d-flex" v-if="newEntryUserType === 'Seller'">
-                  <v-chip color="red lighten-4 mb-1 mr-2" text-color="red darken-2">
+                  <v-chip
+                    color="red lighten-4 mb-1 mr-2"
+                    text-color="red darken-2"
+                  >
                     Seller
                   </v-chip>
                   <strong>{{ this.propertyDetailObj.sellerName }}</strong>
                 </div>
 
-
-                <v-chip color="blue lighten-4 ma-1" text-color="red darken-2" v-if="newEntryUserType === 'Self'">
+                <v-chip
+                  color="blue lighten-4 ma-1"
+                  text-color="red darken-2"
+                  v-if="newEntryUserType === 'Self'"
+                >
                   Franchisee
                 </v-chip>
               </v-col>
-
-
-
-
             </v-row>
 
             <!-- Appointment -->
 
             <AddAppoinment></AddAppoinment>
             <!-- Add -->
-            <AddAction :newEntryUserType="newEntryUserType" :resetKey="resetKey" />
+            <AddAction
+              :newEntryUserType="newEntryUserType"
+              :resetKey="resetKey"
+            />
 
             <!-- Attachments -->
             <h4 class="mt-6">Attachments</h4>
@@ -299,22 +360,41 @@
                 <v-btn icon @click="triggerFileInput('audioUploader')">
                   <v-icon color="red" size="25">mdi-headphones</v-icon>
                 </v-btn>
-                <input ref="audioUploader" type="file" accept="audio/*" style="display: none"
-                  @change="handleFileUpload($event, 'audio')" />
+                <input
+                  ref="audioUploader"
+                  type="file"
+                  accept="audio/*"
+                  style="display: none"
+                  @change="handleFileUpload($event, 'audio')"
+                />
               </div>
               <div class="mr-3">
                 <v-btn icon @click="triggerFileInput('imageUploader')">
-                  <v-icon color="red" size="25">mdi-image-multiple-outline</v-icon>
+                  <v-icon color="red" size="25"
+                    >mdi-image-multiple-outline</v-icon
+                  >
                 </v-btn>
-                <input ref="imageUploader" type="file" accept="image/*" style="display: none"
-                  @change="handleFileUpload($event, 'image'), attachment = 'image'" />
+                <input
+                  ref="imageUploader"
+                  type="file"
+                  accept="image/*"
+                  style="display: none"
+                  @change="
+                    handleFileUpload($event, 'image'), (attachment = 'image')
+                  "
+                />
               </div>
               <div class="mr-3">
                 <v-btn icon @click="triggerFileInput('linkUploader')">
                   <v-icon color="red" size="25">mdi-link-variant</v-icon>
                 </v-btn>
-                <input ref="linkUploader" type="file" accept=".url,.webloc" style="display: none"
-                  @change="handleFileUpload($event, 'link')" />
+                <input
+                  ref="linkUploader"
+                  type="file"
+                  accept=".url,.webloc"
+                  style="display: none"
+                  @change="handleFileUpload($event, 'link')"
+                />
               </div>
               <!-- <div class="pa-2 rounded-lg mt-2 ml-5" style="
               border: gainsboro solid 1px;
@@ -326,12 +406,15 @@
               </div>
                -->
 
-              <div class="pa-2 rounded-lg mt-2 ml-5" style="
-              border: gainsboro solid 1px;
-              min-height: 100px;
-              width: 600px;
-              font-size: 12px;
-            ">
+              <div
+                class="pa-2 rounded-lg mt-2 ml-5"
+                style="
+                  border: gainsboro solid 1px;
+                  min-height: 100px;
+                  width: 600px;
+                  font-size: 12px;
+                "
+              >
                 <div v-if="attachment == 'audio'">
                   <div v-for="audio in audios" :key="audio">
                     {{ audio }}
@@ -344,32 +427,32 @@
                 </div>
                 <div v-if="attachment == 'image'">
                   <v-row>
-                    <v-col v-for="(
-                    document, index
-                  ) in attachments" :key="index" cols="2" class="position-relative">
-
-                      <v-btn icon size="small" class="position-absolute top-1 right-0" @click="removeAttachment(index)"
-                        style=" z-index: 1; width: 25px; height: 25px;"  >
+                    <v-col
+                      v-for="(document, index) in attachments"
+                      :key="index"
+                      cols="2"
+                      class="position-relative"
+                    >
+                      <v-btn
+                        icon
+                        size="small"
+                        class="position-absolute top-1 right-0"
+                        @click="removeAttachment(index)"
+                        style="z-index: 1; width: 25px; height: 25px"
+                      >
                         <v-icon>mdi-close</v-icon>
                       </v-btn>
-                      <v-img :src="getMedia(document.documentId)" aspect-ratio="1.5" class="rounded-lg">
-
-
-
+                      <v-img
+                        :src="getMedia(document.documentId)"
+                        aspect-ratio="1.5"
+                        class="rounded-lg"
+                      >
                       </v-img>
-
-
-
-
-
                     </v-col>
-
                   </v-row>
                 </div>
               </div>
             </div>
-
-
 
             <div>
               <v-btn class="mt-2" @click="handleAdd"> Add</v-btn>
@@ -723,14 +806,13 @@ export default {
       // ],
       links: ["link1", "link2", "link3"],
       audios: ["audio1", " audio2", " audio3"],
-      attachment: null,
+      attachment: "image",
       action: null,
       comment: "",
       actionTime: null,
       selectedLocation: "",
       attachments: [],
       resetKey: 0,
-
 
       selectedCommunicationTrailEntry: null,
       newCommunicationTrailEntry: null,
@@ -756,15 +838,18 @@ export default {
     propertyDetailObj: function (val) {
       if (Object.keys(val).length > 0) {
         console.log("propertyDetailObj communication trail: ", val);
+        this.clearDocumnts();
+        this.getCommunicationTrailsCount();
       }
     },
   },
 
-  created() {
-    this.getCommunicationTrailsCount();
+  created() {    
     EventBus.on("actionEvent", this.handleAction);
     EventBus.on("commentSubmitted", this.handleComment);
     EventBus.on("actionTimeSubmitted", this.handleActionTime);
+  },
+  mounted (){
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -790,7 +875,6 @@ export default {
       };
     },
 
-
     triggerFileInput(refName) {
       this.$refs[refName].click();
     },
@@ -804,24 +888,20 @@ export default {
     handleAdd() {
       this.createCommunicationTrail();
       this.clearDocumnts();
-
     },
     clearDocumnts() {
+      this.selectedCommunicationTrailEntry = null;
       this.resetKey += 1;
-      this.attachment = null;
+      this.attachment = "image";
       this.action = null;
-      this.comment = '';
+      this.comment = "";
       this.actionTime = null;
-      this.selectedLocation = '';
+      this.selectedLocation = "";
       this.attachments = [];
       this.newEntryUserType = CommunicationTrailStateEnums.SELLER;
-
-
-
     },
-    removeAttachment(index){
+    removeAttachment(index) {
       this.attachments.splice(index, 1);
-      
     },
 
     handleAction(action) {
@@ -892,7 +972,11 @@ export default {
     getCommunicationTrailsCount() {
       const options = {
         data: {
-          filterData: [],
+          filterData: [{
+              property: "propertyId",
+              value: this.propertyDetailObj.pid,
+              operator: "CONTAINS",
+            },],
         },
       };
 
@@ -917,7 +1001,13 @@ export default {
           skip: 0,
           limit: totalCount,
           descending: false,
-          filterData: [],
+          filterData: [
+            {
+              property: "propertyId",
+              value: this.propertyDetailObj.pid,
+              operator: "CONTAINS",
+            },
+          ],
           orderFields: ["createdAt desc"],
         },
       };
@@ -939,8 +1029,6 @@ export default {
     },
 
     handleFileUpload(e, mediaType, type = "UPLOAD") {
-
-
       var files = e.target.files || e.dataTransfer.files;
 
       if (!files.length) return;
@@ -1004,7 +1092,7 @@ export default {
         }
       );
     },
-   
+
     replaceImage(image) {
       this.setProcessing(true);
       let formData = new FormData();
@@ -1065,5 +1153,4 @@ export default {
 </script>
 
 <style scoped>
-
 </style>
