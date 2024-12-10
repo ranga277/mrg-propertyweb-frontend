@@ -92,7 +92,7 @@
                   <v-chip color="red lighten-4" text-color="red darken-2">{{
                     item.type
                   }}</v-chip>
-                </v-col>                
+                </v-col>
                 <v-col cols="auto">{{ item.ownerName }}</v-col>
               </v-row>
 
@@ -139,12 +139,7 @@
 
           <div>
             <v-row class="d-flex align-start pa-0">
-              <v-col cols="auto" class="pr-0 ma-1">
-                <span>{{
-                  getReadableDateTime(selectedCommunicationTrailEntry.createdAt)
-                }}</span>
-              </v-col>
-              <v-col md="4">
+              <v-col md="8">
                 <v-row class="d-flex align-center pa-0 ma-1">
                   <v-chip
                     color="red lighten-4 mr-1"
@@ -159,18 +154,23 @@
                     text-color="amber darken-2"
                     >{{ selectedCommunicationTrailEntry.action }}</v-chip
                   >
-                  <span>{{ selectedCommunicationTrailEntry.text }}</span>
+
+                  <span>{{
+                    getReadableDateTime(
+                      selectedCommunicationTrailEntry.actionAt
+                    )
+                  }}</span>
+                  <span>{{ selectedCommunicationTrailEntry.comment }}</span>
                 </v-row>
               </v-col>
 
-              <v-row style="margin-left: 220px">
-                <v-col>
+           
+                <v-col cols="2">
                   <v-btn style="color: gray">Update Entry</v-btn>
                 </v-col>
                 <v-col>
                   <v-btn style="color: red">Delete Entry</v-btn>
                 </v-col>
-              </v-row>
             </v-row>
 
             <!-- <v-row style="margin-left: 110px">
@@ -884,8 +884,8 @@ export default {
       // const commonFunctions = new CommonFunctions();
       return CommonFunctions.getReadableDateTime(timestamp);
     },
-    getReadableTime(timestamp){
-       return CommonFunctions.getReadableTime(timestamp);
+    getReadableTime(timestamp) {
+      return CommonFunctions.getReadableTime(timestamp);
     },
     addNewCommunicationTrailEntry() {
       this.selectedCommunicationTrailEntry = null;
