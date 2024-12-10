@@ -320,12 +320,12 @@
                   </v-chip>
                   <v-combobox
                     :items="[
-                      'California',
-                      'Colorado',
-                      'Florida',
-                      'Georgia',
-                      'Texas',
-                      'Wyoming',
+                      'Aiden Markram',
+                      'Tony de Zorzi',
+                      'Temba Bavuma',
+                      'David Bedingham',
+                      'Kagiso Rabada',
+                      'Marco Jansen',
                     ]"
                     class="mr-2"
                     style="width: 250px"
@@ -464,7 +464,7 @@
             </div>
 
             <div>
-              <v-btn class="mt-2" @click="handleAdd"> Add</v-btn>
+              <v-btn class="mt-2" @click="handleAdd" :disabled="!action"> Add</v-btn>
             </div>
 
             <!-- <div>
@@ -818,7 +818,7 @@ export default {
       attachment: "image",
       action: null,
       comment: "",
-      actionTime: null,
+      actionTime: Math.floor(new Date().getTime() / 1000),
       selectedLocation: "",
       attachments: [],
       resetKey: 0,
@@ -939,7 +939,7 @@ export default {
       this.attachment = "image";
       this.action = null;
       this.comment = "";
-      this.actionTime = null;
+      this.actionTime = Math.floor(new Date().getTime() / 1000);
       this.selectedLocation = "";
       this.attachments = [];
       this.newEntryUserType = CommunicationTrailStateEnums.SELLER;
@@ -1200,4 +1200,7 @@ export default {
 </script>
 
 <style scoped>
+.selectedNewEntryUserType{
+  background-color: cadetblue;
+}
 </style>
