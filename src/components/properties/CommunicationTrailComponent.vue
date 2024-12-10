@@ -320,12 +320,12 @@
                   </v-chip>
                   <v-combobox
                     :items="[
-                      'California',
-                      'Colorado',
-                      'Florida',
-                      'Georgia',
-                      'Texas',
-                      'Wyoming',
+                      'Aiden Markram',
+                      'Tony de Zorzi',
+                      'Temba Bavuma',
+                      'David Bedingham',
+                      'Kagiso Rabada',
+                      'Marco Jansen',
                     ]"
                     class="mr-2"
                     style="width: 250px"
