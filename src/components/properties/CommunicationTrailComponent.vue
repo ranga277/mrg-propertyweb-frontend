@@ -52,12 +52,16 @@
       <div></div>
 
       <v-card outlined class="mb-4 px-4 py-3">
-        <v-row>
-          <v-col cols="12">
-            <strong>21/10/2024</strong>
-          </v-col>
-        </v-row>
-        <v-row align="center">
+        <template
+          v-for="(data, actionAt) in communicationTrailData"
+          :key="actionAt"
+        >
+          <v-row>
+            <v-col cols="12">
+              <strong>{{ actionAt }}</strong>
+            </v-col>
+          </v-row>
+          <!-- <v-row align="center">
           <v-col>
             <v-chip color="amber lighten-4" text-color="amber darken-2">
               State
@@ -65,60 +69,64 @@
 
             <strong label class="ma-1">Transaction pending</strong>
           </v-col>
-        </v-row>
-        <v-row
-          class="align-top mb-3 bg-blue-lighten-5"
-          v-for="(item, index) in communicationTrailData"
-          :key="index"
-          @click="
-            selectedCommunicationTrailEntry = item;
-            newCommunicationTrailEntry = null;
-          "
-        >
-          <v-col cols="3">
+        </v-row> -->
+          <v-row
+            class="align-top mb-3 bg-blue-lighten-5"
+            v-for="(item, index) in data"
+            :key="index"
+            @click="
+              selectedCommunicationTrailEntry = item;
+              newCommunicationTrailEntry = null;
+            "
+          >
+            <!-- <v-col cols="3">
             {{ getReadableDateTime(item.createdAt) }}
-          </v-col>
+          </v-col> -->
 
-          <v-col cols="7">
-            <v-row class="d-flex align-center">
-              <v-col
-                cols="auto"
-                style="display: flex; align-items: center; gap: 4px"
+            <v-col cols="10">
+              <v-row class="d-flex align-center">
+                <v-col
+                  cols="auto"
+                  style="display: flex; align-items: center; gap: 4px"
+                >
+                  <v-chip color="red lighten-4" text-color="red darken-2">{{
+                    item.type
+                  }}</v-chip>
+                </v-col>
+                <v-col cols="auto">{{ item.ownerName }}</v-col>
+              </v-row>
+
+              <v-row class="d-flex align-center">
+                <v-col cols="auto">
+                  <v-chip color="amber lighten-4" text-color="amber darken-2">{{
+                    item.action
+                  }}</v-chip>
+                </v-col>
+                <v-col cols="auto">
+                  {{ getReadableTime(item.actionAt) }}
+                </v-col>
+                <v-col cols="auto">{{ item.comment }}</v-col>
+              </v-row>
+            </v-col>
+
+            <v-col cols="auto" class="d-flex justify-end">
+              <v-icon
+                v-for="(count, mediaType) in groupAttachments(item.attachments)"
+                :key="mediaType"
+                color="green"
               >
-                <v-chip color="red lighten-4" text-color="red darken-2">{{
-                  item.type
-                }}</v-chip>
-              </v-col>
-              <v-col cols="auto">{{ item.ownerName }}</v-col>
-            </v-row>
-
-            <v-row class="d-flex align-center">
-              <v-col cols="auto">
-                <v-chip color="amber lighten-4" text-color="amber darken-2">{{
-                  item.action
-                }}</v-chip>
-              </v-col>
-              <v-col cols="auto">{{ item.comment }}</v-col>
-            </v-row>
-          </v-col>
-
-          <v-col cols="auto" class="d-flex justify-end">
-            <v-icon
-              v-for="(count, mediaType) in groupAttachments(item.attachments)"
-              :key="mediaType"
-              color="green"
-            >
-              {{
-                mediaType === "audio"
-                  ? "mdi-headphones"
-                  : mediaType === "image"
-                  ? "mdi-image"
-                  : "mdi-link-variant"
-              }}
-              <span v-if="count > 1">({{ count }})</span>
-            </v-icon>
-          </v-col>
-        </v-row>
+                {{
+                  mediaType === "audio"
+                    ? "mdi-headphones"
+                    : mediaType === "image"
+                    ? "mdi-image"
+                    : "mdi-link-variant"
+                }}
+                <span v-if="count > 1">({{ count }})</span>
+              </v-icon>
+            </v-col>
+          </v-row>
+        </template>
       </v-card>
       <div class="pa-3" style="border: gainsboro solid 1px">
         <div
@@ -131,12 +139,7 @@
 
           <div>
             <v-row class="d-flex align-start pa-0">
-              <v-col cols="auto" class="pr-0 ma-1">
-                <span>{{
-                  getReadableDateTime(selectedCommunicationTrailEntry.createdAt)
-                }}</span>
-              </v-col>
-              <v-col md="4">
+              <v-col md="8">
                 <v-row class="d-flex align-center pa-0 ma-1">
                   <v-chip
                     color="red lighten-4 mr-1"
@@ -151,18 +154,24 @@
                     text-color="amber darken-2"
                     >{{ selectedCommunicationTrailEntry.action }}</v-chip
                   >
-                  <span>{{ selectedCommunicationTrailEntry.text }}</span>
+
+                  <span>{{
+                    getReadableDateTime(
+                      selectedCommunicationTrailEntry.actionAt
+                    )
+                  }}</span>
+                  <div style="margin-left: 5px">
+                    {{ selectedCommunicationTrailEntry.comment }}
+                  </div>
                 </v-row>
               </v-col>
 
-              <v-row style="margin-left: 220px">
-                <v-col>
-                  <v-btn style="color: gray">Update Entry</v-btn>
-                </v-col>
-                <v-col>
-                  <v-btn style="color: red">Delete Entry</v-btn>
-                </v-col>
-              </v-row>
+              <v-col cols="2">
+                <v-btn style="color: gray">Update Entry</v-btn>
+              </v-col>
+              <v-col>
+                <v-btn style="color: red">Delete Entry</v-btn>
+              </v-col>
             </v-row>
 
             <!-- <v-row style="margin-left: 110px">
@@ -844,13 +853,12 @@ export default {
     },
   },
 
-  created() {    
+  created() {
     EventBus.on("actionEvent", this.handleAction);
     EventBus.on("commentSubmitted", this.handleComment);
     EventBus.on("actionTimeSubmitted", this.handleActionTime);
   },
-  mounted (){
-  },
+  mounted() {},
   methods: {
     ...mapActions(["setProcessing"]),
     groupAttachments(attachments) {
@@ -863,9 +871,45 @@ export default {
         return acc;
       }, {});
     },
+    groupByActionAt(data) {
+      // return data.reduce((acc, item) => {
+      //   const key = item.actionAt; // Use actionAt as the grouping key
+      //   if (!acc[key]) {
+      //     acc[key] = []; // Initialize an array if key doesn't exist
+      //   }
+      //   acc[key].push(item); // Add the current item to the group
+      //   return acc;
+      // }, {});
+      const grouped = data.reduce((acc, item) => {
+        const date = new Date(item.actionAt).toISOString().split("T")[0]; // Extract just the date part
+
+        if (!acc[date]) {
+          acc[date] = []; // Initialize an array if key doesn't exist
+        }
+        acc[date].push(item); // Add the current item to the group
+        return acc;
+      }, {});
+
+      // Sort the keys (dates) in descending order
+      const sortedKeys = Object.keys(grouped).sort(
+        (a, b) => new Date(b) - new Date(a)
+      );
+
+      // Rebuild the object with sorted keys
+      const sortedGrouped = {};
+      sortedKeys.forEach((key) => {
+        sortedGrouped[key] = grouped[key];
+      });
+
+      return sortedGrouped;
+    },
+
     getReadableDateTime(timestamp) {
       // const commonFunctions = new CommonFunctions();
       return CommonFunctions.getReadableDateTime(timestamp);
+    },
+    getReadableTime(timestamp) {
+      return CommonFunctions.getReadableTime(timestamp);
     },
     addNewCommunicationTrailEntry() {
       this.selectedCommunicationTrailEntry = null;
@@ -911,7 +955,8 @@ export default {
       this.comment = comment;
     },
     handleActionTime(actionTime) {
-      this.actionTime = actionTime;
+      this.actionTime = new Date(actionTime).getTime();
+      console.log(this.actionTime);
     },
 
     createCommunicationTrail() {
@@ -924,7 +969,7 @@ export default {
           ownerName: this.propertyDetailObj.sellerName,
           action: this.action.type,
           comment: this.comment,
-          actionAt: new Date(this.actionTime).getTime(),
+          actionAt: this.actionTime,
           attachments: this.attachments,
           //  [
           //   {
@@ -972,11 +1017,13 @@ export default {
     getCommunicationTrailsCount() {
       const options = {
         data: {
-          filterData: [{
+          filterData: [
+            {
               property: "propertyId",
               value: this.propertyDetailObj.pid,
               operator: "CONTAINS",
-            },],
+            },
+          ],
         },
       };
 
@@ -1015,7 +1062,7 @@ export default {
       Service.getCommunicationTrailsList(
         options,
         (response) => {
-          this.communicationTrailData = response.data;
+          this.communicationTrailData = this.groupByActionAt(response.data);
         },
         (error) => {
           EventBus.emit("showToast", {

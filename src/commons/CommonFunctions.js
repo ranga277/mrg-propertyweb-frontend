@@ -22,6 +22,25 @@ class CommonFunctions {
         return formattedDateTime;
     }
 
+    getReadableTime(timeStamp) {
+        var date = new Date(timeStamp * 1000);
+        var hours = date.getHours();
+        // Minutes part from the timestamp
+        var minutes = "0" + date.getMinutes();
+        // Seconds part from the timestamp
+        var seconds = "0" + date.getSeconds();
+
+        // Will display time in 10:30:23 format
+        var formattedTime =
+            hours +
+            ":" +
+            minutes.substr(-2) +
+            ":" +
+            seconds.substr(-2);
+
+        return formattedTime;
+    }
+
     underScoreRemove(word) {
         if (word != '' && typeof word != 'undefined') {
             word = word.replaceAll("_", " ");
@@ -164,6 +183,19 @@ class CommonFunctions {
         }
 
         return returnVal;
+    }
+
+    numberWithCommas(x) {
+        if (x) {
+            x = x.toString();
+            var pattern = /(-?\d+)(\d{3})/;
+            while (pattern.test(x))
+                x = x.replace(pattern, "$1,$2");
+            return x;
+        } else {
+            return 0;
+        }
+
     }
 
 }

@@ -287,6 +287,11 @@
               <template v-slot:[`item.owners`]="{ item }">
                 {{ item.owners ? item.owners : "---" }}
               </template>
+              <template v-slot:[`item.managementFee`]="{ item }">
+                {{
+                  item.managementFee ? getWithCommas(item.managementFee) : "---"
+                }}
+              </template>
             </v-data-table>
 
             <!-- <v-row> -->
@@ -489,6 +494,9 @@ export default {
     this.getListData(this.tabValue);
   },
   methods: {
+    getWithCommas(data) {
+      return CommonFunctions.numberWithCommas(data);
+    },
     tabValueChanged(value) {
       this.items = [];
       this.tabValue = value;

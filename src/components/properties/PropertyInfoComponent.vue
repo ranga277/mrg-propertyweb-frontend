@@ -1003,7 +1003,7 @@
                 >
                   <v-col class="pa-0 pr-2"> Management fee </v-col>
                   <v-col class="pa-0 pl-2">
-                    {{ apartmentRequestObj.managementFee }}
+                    {{ getWithCommas(apartmentRequestObj.managementFee) }}
                   </v-col>
                 </v-row>
               </v-col>
@@ -1474,6 +1474,7 @@
 
 <script>
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+import CommonFunctions from "@/commons/CommonFunctions";
 import EventBus from "@/commons/EventBus";
 
 export default {
@@ -1526,6 +1527,9 @@ export default {
   },
 
   methods: {
+    getWithCommas(data) {
+      return CommonFunctions.numberWithCommas(data);
+    },
     statusChanged(status) {
       this.apartmentRequestObj.status = status;
     },

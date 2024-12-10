@@ -95,7 +95,7 @@ export default {
       Globals,
       selectedCountry: "LK",
       mapZoom: 8,
-      radius: 0, // default radius in kilometers
+      radius: 5, // default radius in kilometers
       city: "",
       mapCenter: { lat: 7.8731, lng: 80.7718 }, // Center of the map (example: Sri Lanka)
       locations: [
@@ -157,6 +157,7 @@ export default {
     },
     initiateLocations(items) {
       this.radius = 0;
+      if(this.isRadiusInputAvailable) this.radius = 5;
       this.city = "";
       this.circles = [];
       this.locations = items;
