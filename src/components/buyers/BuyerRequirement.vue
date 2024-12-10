@@ -116,7 +116,9 @@
     :buyerId="$route.params.id"
     :requirementList="requirementList"
     :requirementMode="requirementMode"
-    :buyerRequirementObjWithLimitedProperties="buyerRequirementObj"
+    :buyerRequirementObjWithLimitedProperties="
+      requirementMode == 'EDIT' ? buyerRequirementObj : {}
+    "
     @close-dialog-property-list="closePropertyList"
   />
 </template>
