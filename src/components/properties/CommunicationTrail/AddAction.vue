@@ -9,7 +9,7 @@
                     <v-chip v-for="action of buyerActions" :key="action.action"
                         :color="action.color + ' lighten-3 ma-1'" prepend-icon="mdi-plus"
                         @click="addBuyerItem(action.action, action.color)" :disabled="isBuyerItemSelected">{{
-                        action.action }}</v-chip>
+                            action.action }}</v-chip>
                 </div>
 
                 <!-- Inputs Section -->
@@ -22,8 +22,9 @@
                         {{ action.type }}
                     </v-chip>
 
-                    <input type="datetime-local" id="datetime" name="datetime" v-model="actionTime" class="mr-3"
-                        style="width: 200px; border: none; outline: none" @input="sendActionTime" />
+                    <input  type="datetime-local" id="datetime" name="datetime"
+                        v-model="actionTime" class="mr-3" :style="{width: actionTime ? '200px' : '20px',border: 'none',outline: 'none'
+                            }" @input="sendActionTime" />
                     <v-text-field label="comment" variant="solo" class="ma-2" v-model="comment" @input="sendComment">
                     </v-text-field>
 
@@ -42,7 +43,7 @@
                     <v-chip v-for="action of sellerActions" :key="action.action"
                         :color="action.color + ' lighten-3 ma-1'" prepend-icon="mdi-plus"
                         @click="addSellerItem(action.action, action.color)" :disabled="isSellerItemSelected">{{
-                        action.action }}</v-chip>
+                            action.action }}</v-chip>
                 </div>
 
                 <!-- Inputs Section -->
@@ -54,9 +55,14 @@
                     <v-chip :color="action.color" text-color="white" small class="mr-2">
                         {{ action.type }}
                     </v-chip>
+                  
 
-                    <input type="datetime-local" id="datetime" name="datetime" v-model="actionTime" class="mr-3"
-                        style="width: 200px; border: none; outline: none" @input="sendActionTime" />
+                        <input  type="datetime-local" id="datetime" name="datetime"
+                            v-model="actionTime" class="mr-3" :style="{width: actionTime ? '200px' : '20px',border: 'none',outline: 'none'
+                            }" @input="sendActionTime" />
+
+                   
+
                     <v-text-field label="comment" variant="solo" class="ma-2" v-model="comment"
                         @input="sendComment"></v-text-field>
 
@@ -89,7 +95,7 @@
                     </v-chip>
 
                     <input type="datetime-local" id="datetime" name="datetime" v-model="actionTime" class="mr-3"
-                        style="width: 200px; border: none; outline: none" @input="sendActionTime" />
+                    :style="{width: actionTime ? '200px' : '20px',border: 'none',outline: 'none'}" @input="sendActionTime"  />
                     <v-text-field label="comment" variant="solo" class="ma-2" v-model="comment"
                         @input="sendComment"></v-text-field>
 
@@ -105,7 +111,9 @@ import { CommunicationTrailStateEnums } from "@/commons/enums";
 export default {
     props: ['newEntryUserType', 'resetKey', 'selectedCommunicationTrailEntry', 'EntryAction'],
     data() {
+        // const currentTime = new Date().toISOString().slice(0, 16);
         return {
+
             CommunicationTrailStateEnums,
             attachment: null,
             action: null,
@@ -148,8 +156,9 @@ export default {
             isSelfItemSelected: false,
 
             // currentTime: new Date().toISOString().slice(0, 16),
+            // currentTime,
+            actionTime: null,
 
-            actionTime: new Date().toISOString().slice(0, 16),
         };
     },
 
@@ -160,7 +169,7 @@ export default {
             this.isSellerItemSelected = false;
             this.isSelfItemSelected = false;
             this.comment = "";
-            this.actionTime = new Date().toISOString().slice(0, 16);
+            this.actionTime = null;
         },
         resetKey() {
             this.action = null;
@@ -169,7 +178,7 @@ export default {
             this.isSelfItemSelected = false;
             this.actionType = "Seller";
             this.comment = "";
-            this.actionTime = new Date().toISOString().slice(0, 16);
+            this.actionTime = null;
         },
     },
     mounted() {
@@ -184,7 +193,7 @@ export default {
             this.isBuyerItemSelected = true;
             this.action = { type, color };
             EventBus.emit("actionEvent", this.action);
-         
+
         },
         removeBuyerItem() {
             // this.buyerItem = null;
@@ -306,7 +315,7 @@ export default {
 
 
                 this.comment = this.selectedCommunicationTrailEntry.comment;
-                this.actionTime = new Date(this.selectedCommunicationTrailEntry.actionAt*1000).toISOString().slice(0, 16);
+                this.actionTime = new Date(this.selectedCommunicationTrailEntry.actionAt * 1000).toISOString().slice(0, 16);
             }
         }
 

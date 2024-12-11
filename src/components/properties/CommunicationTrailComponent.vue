@@ -8,15 +8,13 @@
         >
           <span>Communication Trail</span>
 
-          <v-btn
-            @click="addNewCommunicationTrailEntry"
-            size="25"
-            class="rounded-lg"
-          >
+          <v-btn  v-if=" newCommunicationTrailEntry == null && !updatedOn"
+           @click="addNewCommunicationTrailEntry" size="25" class="rounded-lg">
             <v-icon color="grey-1">mdi-plus</v-icon>
           </v-btn>
         </v-card-title>
       </v-card>
+    
 
       <div></div>
 
@@ -774,7 +772,7 @@ export default {
 
       // Sort the objects inside each group by "createdAt"
       Object.keys(grouped).forEach((date) => {
-        grouped[date].sort((a, b) => a.createdAt - b.createdAt);
+        grouped[date].sort((a, b) => a.actionAt - b.actionAt);
       });
 
       // Sort the keys (dates) in descending order
