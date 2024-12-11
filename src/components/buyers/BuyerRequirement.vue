@@ -232,8 +232,23 @@ export default {
           if (response) {
             this.requirementList = response.data;
             if (this.requirementList.length > 0) {
-              this.buyerRequirementObj = this.requirementList[0];
-              this.selectedTab = this.requirementList[0].buyerRequirementId;
+              if (this.selectedTab == "") {
+                this.buyerRequirementObj = this.requirementList[0];
+                this.selectedTab = this.requirementList[0].buyerRequirementId;
+              } else {
+                var findObj = this.requirementList.find(
+                  (x) => x.buyerRequirementId == this.selectedTab
+                );
+                if (findObj) {
+                  this.buyerRequirementObj = findObj;
+                } else {
+                  this.buyerRequirementObj = this.requirementList[0];
+                  this.selectedTab = this.requirementList[0].buyerRequirementId;
+                }
+              }
+            } else {
+              this.buyerRequirementObj = {};
+              this.selectedTab = "";
             }
             this.setProcessing(false);
           }
@@ -308,6 +323,7 @@ export default {
     refresh(id) {
       if (id) {
         this.requirementMode = "EDIT";
+        this.selectedTab = id;
         this.getBuyerRequirementList();
       }
     },

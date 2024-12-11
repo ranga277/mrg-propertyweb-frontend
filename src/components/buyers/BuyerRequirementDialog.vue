@@ -17,7 +17,8 @@
         <div style="font-size: 18px" class="main-txt-color-class">
           {{
             buyerRequirementObjWithLimitedProperties.name
-              ? buyerRequirementObjWithLimitedProperties.name + " - Property List"
+              ? buyerRequirementObjWithLimitedProperties.name +
+                " - Property List"
               : "RQ " + (requirementList.length + 1) + " - Property List"
           }}
         </div>
@@ -79,7 +80,12 @@
                 </div>
               </v-radio-group>
             </v-col>
-            <ApartmentRequirementModifyForm
+            <ApartmentRequirementModifyForm v-if="requestObj.propertyClass == PropertyTypeEnums.APARTMENT"
+              :requestObj="requestObj"
+              :requirementList="requirementList"
+              :requirementMode="requirementMode"
+            />
+            <HouseRequirementModifyForm v-if="requestObj.propertyClass == PropertyTypeEnums.HOUSE"
               :requestObj="requestObj"
               :requirementList="requirementList"
               :requirementMode="requirementMode"
@@ -132,6 +138,7 @@
                   color: #001d5a;
                 "
               >
+              <!-- {{selected}} -->
                 <v-data-table
                   style="flex: 1 0 auto; height: 100px; overflow-y: auto"
                   v-model="selected"
@@ -140,7 +147,7 @@
                   :loading="loading"
                   :items="items"
                   :fixed-header="true"
-                  item-value="id"
+                  item-value="propertyId"
                   return-object
                   :items-per-page="itemsPerPage"
                   class="custom-table py-1"
@@ -148,16 +155,36 @@
                   hide-default-header
                   show-expand
                   show-select
+                  select-strategy="page"
                 >
                   <!-- <template
-                    v-slot:[`item.data-table-select`]="{ isSelected, Select }"
+                    v-slot:[`header.data-table-select`]="{
+                      allSelected,
+                      selectAll,
+                      someSelected,
+                    }"
                   >
-                    <v-checkbox
-                      :value="isSelected"
-                      @input="select($event)"
+                    <v-checkbox-btn
+                      :indeterminate="someSelected && !allSelected"
+                      :model-value="allSelected"
                       :color="primaryBtnColor"
-                    ></v-checkbox>
+                      @update:model-value="selectAll(!allSelected)"
+                    ></v-checkbox-btn>
                   </template> -->
+
+                  <template
+                    v-slot:[`item.data-table-select`]="{
+                      internalItem,
+                      isSelected,
+                      toggleSelect,
+                    }"
+                  >
+                    <v-checkbox-btn style="scale: 1.4;"
+                      :model-value="isSelected(internalItem)"
+                      :color="primaryBtnColor"
+                      @update:model-value="toggleSelect(internalItem)"
+                    ></v-checkbox-btn>
+                  </template>
                   <template v-slot:[`item.image`]="{ item }">
                     <!-- <img :src="item.image" style="width: 50px; height: 50px" /> -->
 
@@ -285,10 +312,12 @@ import EventBus from "@/commons/EventBus";
 import { mapActions } from "vuex";
 import { PropertyTypeEnums } from "@/commons/enums";
 import globals from "@/globals";
+import HouseRequirementModifyForm from "@/components/buyers/HouseRequirementModifyForm.vue";
 
 export default {
   data() {
     return {
+      PropertyTypeEnums,
       primaryBtnColor: ColorVariables.mainTxtColor,
       dialog: false,
       selected: [],
@@ -342,6 +371,7 @@ export default {
     PropertyDetailsComponent,
     TableThumbnailImageComponent,
     ApartmentRequirementModifyForm,
+    HouseRequirementModifyForm
   },
   computed: {
     domainUrl() {
@@ -451,6 +481,7 @@ export default {
                   phoneNo: "0773256787",
                 };
                 obj.allDetails = element;
+                obj.propertyId = element.pid;
                 if (element.previewImageUrl)
                   obj.imageUrl = globals.API_URL + element.previewImageUrl;
                 this.items.push(obj);
@@ -467,8 +498,9 @@ export default {
     searchClicked(propertyClass) {
       EventBus.emit("search-clicked-emitted", propertyClass);
     },
-    onSelect(item, isSelected) {
-      console.log(`Item ${isSelected ? "selected" : "deselected"}:`, item);
+    onSelect(item, event) {
+      this.selected.push(item);
+      console.log(`Item` + item, this.selected, event.target.value);
     },
     closePopup() {
       this.dialog = false;
