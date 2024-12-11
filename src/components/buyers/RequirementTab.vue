@@ -355,6 +355,55 @@
                 <template v-slot:[`item.imageUrl`]="{ item }">
                   <TableThumbnailImageComponent :item="item" />
                 </template>
+                <template v-slot:[`item.status`]="{ item }">
+                  {{ underScoreRemove(item.status) }}
+                </template>
+                <template v-slot:[`item.shareInterestStatus`]="{ item }">
+                  {{ underScoreRemove(item.shareInterestStatus) }}
+                </template>
+                <template v-slot:[`item.locationCity`]="{ item }">
+                  {{ item.locationCity ? item.locationCity : "---" }}
+                </template>
+
+                <template v-slot:[`item.action`]="props">
+                  <div
+                    v-if="props"
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 5%;
+                      flex-wrap: wrap;
+                    "
+                  >
+                    <v-btn
+                      v-if="
+                        (props.item.status ==
+                          PropertyStatusEnums.SALE_CONFIRMED ||
+                          props.item.status ==
+                            PropertyStatusEnums.TRANSACTION_PENDING) &&
+                        props.item.shareInterestStatus !=
+                          ShareInterestStatusEnums.NOT_INTERESTED
+                      "
+                      rounded
+                      variant="outlined"
+                      :color="btnColor"
+                      >Buyer Decline</v-btn
+                    >
+                    <v-btn
+                      rounded
+                      variant="outlined"
+                      :color="btnColor"
+                      v-if="
+                        props.item.status ==
+                          PropertyStatusEnums.READY_TO_SELL &&
+                        props.item.shareInterestStatus ==
+                          ShareInterestStatusEnums.NEW
+                      "
+                      @click="setInterest(false, props.item)"
+                      >No Interest</v-btn
+                    >
+                  </div>
+                </template>
               </v-data-table>
 
               <!-- <v-row> -->
@@ -388,11 +437,15 @@ import EventBus from "@/commons/EventBus";
 import { mapActions } from "vuex";
 import globals from "@/globals";
 import CommonFunctions from "@/commons/CommonFunctions";
+import { PropertyStatusEnums, ShareInterestStatusEnums } from "@/commons/enums";
 
 export default {
   data() {
     return {
+      PropertyStatusEnums,
+      ShareInterestStatusEnums,
       primaryBtnColor: ColorVariables.mainTxtColor,
+      btnColor: ColorVariables.btnTxtColor,
       requirementObj: {},
       statuses: ["DRAFT", "RUNNING", "APPROVED"],
       filteredStatus: null,
@@ -423,11 +476,14 @@ export default {
           key: "status",
           minWidth: "150px",
         },
-        // {
-        //   title: "Last Com. Trail Note",
-        //   key: "lastCom.TrailNote",
-        //   minWidth: "150px",
-        // },
+        {
+          title: "Interest",
+          key: "shareInterestStatus",
+        },
+        {
+          title: "Action",
+          key: "action",
+        },
       ],
       items: [],
     };
@@ -460,6 +516,37 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    underScoreRemove(item) {
+      return CommonFunctions.underScoreRemove(item);
+    },
+    setInterest(interest, item) {
+      this.setProcessing(true);
+      const options = {
+        id: this.selectedTab,
+        pid: item.pid,
+        data: {
+          interest: interest,
+        },
+      };
+
+      Service.setSharePropertyInterest(
+        options,
+        (response) => {
+          if (response) {
+            this.getBuyerRequirementShareList();
+            this.setProcessing(false);
+          }
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00002",
+          });
+          this.setProcessing(false);
+        }
+      );
+    },
     getBuyerRequirementShareList() {
       this.loading = true;
       const options = {
@@ -471,6 +558,9 @@ export default {
         options,
         (response) => {
           if (response.data.length > 0) {
+            response.data.sort((a, b) => {
+              return b.createdAt - a.createdAt;
+            });
             response.data.forEach((element) => {
               element.createdAtReadable = CommonFunctions.getReadableDateTime(
                 element.createdAt

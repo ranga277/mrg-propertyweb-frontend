@@ -59,7 +59,9 @@
     </MarkerCluster>
   </GoogleMap>
   <div class="mt-2" style="color: #95530e; font-weight: bold">
-    <li>To remove a pin you have selected on the map, simply click on the pin.</li>
+    <li>
+      To remove a pin you have selected on the map, simply click on the pin.
+    </li>
   </div>
 
   <!-- <div v-if="nearbyCities.length">
@@ -141,7 +143,8 @@ export default {
   },
   created() {
     var allocatedAreas = [];
-    if(Object.keys(this.selectedLocationObj).length > 0) allocatedAreas.push(this.selectedLocationObj);
+    if (Object.keys(this.selectedLocationObj).length > 0)
+      allocatedAreas.push(this.selectedLocationObj);
     else allocatedAreas = [];
     this.initiateLocations(allocatedAreas);
   },
@@ -157,11 +160,11 @@ export default {
     },
     initiateLocations(items) {
       this.radius = 0;
-      if(this.isRadiusInputAvailable) this.radius = 5;
+      if (this.isRadiusInputAvailable) this.radius = 5;
       this.city = "";
       this.circles = [];
       this.locations = items;
-      console.log("location",this.locations);
+      console.log("location", this.locations);
       if (this.locations.length > 0) {
         this.radius = this.locations[0].radius;
         this.city = this.locations[0].cities[0];
@@ -232,9 +235,14 @@ export default {
         this.mapZoom = country.zoom;
       }
     },
-    changeCity(){
+    changeCity() {
       // console.log(this.city);
-      if (this.city && this.locations.length > 0 && this.locations[0].cities && this.locations[0].cities.length > 0) {
+      if (
+        this.city &&
+        this.locations.length > 0 &&
+        this.locations[0].cities &&
+        this.locations[0].cities.length > 0
+      ) {
         this.locations[0].cities[0] = this.city;
       }
     },
@@ -308,6 +316,41 @@ export default {
         }));
       } catch (error) {
         console.error("Error fetching nearby railway stations:", error);
+      }
+    },
+    changeCityToGetFocusIntoSelectedCity() {
+      if (this.city) {
+        // Update city name in the first location's cities array
+        if (
+          this.locations.length > 0 &&
+          this.locations[0].cities &&
+          this.locations[0].cities.length > 0
+        ) {
+          this.locations[0].cities[0] = this.city;
+        }
+
+        // Fetch the city coordinates using Geocoding API
+        axios
+          .get(
+            `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(
+              this.city
+            )}&key=${Globals.GOOGLE_MAP_API_KEY}`
+          )
+          .then((response) => {
+            if (response.data.results.length > 0) {
+              const location = response.data.results[0].geometry.location;
+              this.mapCenter = {
+                lat: location.lat,
+                lng: location.lng,
+              };
+              this.mapZoom = 12; // Adjust the zoom level as necessary
+            } else {
+              console.warn("No results found for the city:", this.city);
+            }
+          })
+          .catch((error) => {
+            console.error("Error fetching city coordinates:", error);
+          });
       }
     },
   },

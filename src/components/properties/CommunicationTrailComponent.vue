@@ -8,15 +8,13 @@
         >
           <span>Communication Trail</span>
 
-          <v-btn
-            @click="addNewCommunicationTrailEntry"
-            size="25"
-            class="rounded-lg"
-          >
+          <v-btn  v-if=" newCommunicationTrailEntry == null && !updatedOn"
+           @click="addNewCommunicationTrailEntry" size="25" class="rounded-lg">
             <v-icon color="grey-1">mdi-plus</v-icon>
           </v-btn>
         </v-card-title>
       </v-card>
+    
 
       <div></div>
 
@@ -37,6 +35,7 @@
             @click="
               selectedCommunicationTrailEntry = item;
               newCommunicationTrailEntry = null;
+              updatedOn = false;
             "
           >
             <v-col cols="10">
@@ -84,12 +83,11 @@
                   }}
                   <span v-if="count > 1">({{ count }})</span>
                 </v-icon>
-              </v-row>    
-               <!-- Bottom Row (1 Positioned at Bottom) -->
+              </v-row>
+              <!-- Bottom Row (1 Positioned at Bottom) -->
               <v-row class="d-flex align-center" style="font-size: x-small">{{
                 getReadableTime(item.createdAt)
-              }}</v-row>        
-               
+              }}</v-row>
             </v-col>
           </v-row>
         </template>
@@ -101,104 +99,324 @@
             newCommunicationTrailEntry == null
           "
         >
-          <span class="font-weight-black"> Preview </span>
+          <div v-if="!updatedOn">
+            <span class="font-weight-black"> Preview </span>
 
-          <div>
-            <v-row class="d-flex align-start pa-0">
-              <v-col md="8">
-                <v-row class="d-flex align-center pa-0 ma-1">
-                  <v-chip
-                    color="red lighten-4 mr-1"
-                    text-color="red darken-2"
-                    >{{ selectedCommunicationTrailEntry.type }}</v-chip
-                  >
-                  <span>{{ selectedCommunicationTrailEntry.ownerName }}</span>
-                </v-row>
-                <v-row class="d-flex align-center pa-0 ma-1">
-                  <v-chip
-                    color="amber lighten-4 mr-1"
-                    text-color="amber darken-2"
-                    >{{ selectedCommunicationTrailEntry.action }}</v-chip
-                  >
-
-                  <span>{{
-                    getReadableDateTime(
-                      selectedCommunicationTrailEntry.actionAt
-                    )
-                  }}</span>
-                  <div style="margin-left: 5px">
-                    {{ selectedCommunicationTrailEntry.comment }}
-                  </div>
-                </v-row>
-              </v-col>
-
-              <v-col cols="2">
-                <v-btn style="color: gray">Update Entry</v-btn>
-              </v-col>
-              <v-col>
-                <v-btn style="color: red">Delete Entry</v-btn>
-              </v-col>
-            </v-row>
-          </div>
-
-          <span class="font-weight-black text-caption">Attachments</span>
-
-          <div class="d-flex align-center">
             <div>
-              <v-btn size="45px" class="ma-1" @click="attachment = 'audio'">
-                <v-icon class="mr-1" size="45">mdi-headphones </v-icon>
-              </v-btn>
-            </div>
-            <v-btn size="45px" class="ma-1">
-              <div>
-                <v-icon class="mr-1" size="45" @click="attachment = 'image'"
-                  >mdi-image-multiple-outline</v-icon
-                >
-              </div>
-            </v-btn>
-            <v-btn size="45px" class="ma-1">
-              <div>
-                <v-icon class="mr-1" size="45" @click="attachment = 'link'"
-                  >mdi-link-variant</v-icon
-                >
-              </div>
-            </v-btn>
-          </div>
-          <div
-            class="pa-2 rounded-lg mt-2 ml-5"
-            style="
-              border: gainsboro solid 1px;
-              min-height: 100px;
-              width: 600px;
-              font-size: 12px;
-            "
-          >
-            <div v-if="attachment == 'audio'">
-              <div v-for="audio in audios" :key="audio">
-                {{ audio }}
-              </div>
-            </div>
-            <div v-if="attachment == 'link'">
-              <div v-for="link in links" :key="link">
-                {{ link }}
-              </div>
-            </div>
-            <div v-if="attachment == 'image'">
-              <v-row>
-                <v-col
-                  v-for="(
-                    document, index
-                  ) in selectedCommunicationTrailEntry.attachments"
-                  :key="index"
-                  cols="2"
-                >
-                  <v-img
-                    :src="getMedia(document.documentId)"
-                    aspect-ratio="1.5"
-                    class="rounded-lg"
-                  ></v-img>
+              <v-row class="d-flex align-start pa-0">
+                <v-col md="8">
+                  <v-row class="d-flex align-center pa-0 ma-1">
+                    <v-chip
+                      color="red lighten-4 mr-1"
+                      text-color="red darken-2"
+                      >{{ selectedCommunicationTrailEntry.type }}</v-chip
+                    >
+                    <span>{{ selectedCommunicationTrailEntry.ownerName }}</span>
+                  </v-row>
+                  <v-row class="d-flex align-center pa-0 ma-1">
+                    <v-chip
+                      color="amber lighten-4 mr-1"
+                      text-color="amber darken-2"
+                      >{{ selectedCommunicationTrailEntry.action }}</v-chip
+                    >
+
+                    <span>{{
+                      getReadableDateTime(
+                        selectedCommunicationTrailEntry.actionAt
+                      )
+                    }}</span>
+                    <div style="margin-left: 5px">
+                      {{ selectedCommunicationTrailEntry.comment }}
+                    </div>
+                  </v-row>
+                </v-col>
+
+                <v-col cols="2">
+                  <v-btn
+                    style="color: gray"
+                    @click="(updatedOn = true), getEnrty()"
+                    >Update Entry</v-btn
+                  >
+                </v-col>
+                <v-col>
+                  <v-btn style="color: red" @click="updatedOn = false"
+                    >Delete Entry</v-btn
+                  >
                 </v-col>
               </v-row>
+            </div>
+          </div>
+
+          <div class="mt-1" v-if="updatedOn">
+            <div class="font-weight-black">Update Entry</div>
+
+            <div class="d-flex align-center justify-left pt-2">
+              <v-btn
+                class="mx-1"
+                :class="
+                  newEntryUserType == CommunicationTrailStateEnums.SELLER
+                    ? 'selectedNewEntryUserType'
+                    : ''
+                "
+                @click="newEntryUserType = CommunicationTrailStateEnums.SELLER"
+                >Seller</v-btn
+              >
+              <v-btn
+                class="mx-1"
+                @click="newEntryUserType = CommunicationTrailStateEnums.BUYER"
+                :class="
+                  newEntryUserType == CommunicationTrailStateEnums.BUYER
+                    ? 'selectedNewEntryUserType'
+                    : ''
+                "
+                >Buyer</v-btn
+              >
+              <v-btn
+                class="mx-1"
+                @click="newEntryUserType = CommunicationTrailStateEnums.SELF"
+                :class="
+                  newEntryUserType == CommunicationTrailStateEnums.SELF
+                    ? 'selectedNewEntryUserType'
+                    : ''
+                "
+                >Self</v-btn
+              >
+              <!-- <v-btn
+              class="mx-2"
+              @click="newEntryUserType = 'State Change'"
+              :class="
+                newEntryUserType == 'State Change'
+                  ? 'selectedNewEntryUserType'
+                  : ''
+              "
+              >State Change</v-btn
+            > -->
+            </div>
+            <div v-if="newEntryUserType != 'State Change'">
+              <v-row class="d-flex align-cente mt-4">
+                <v-col cols="6" class="ma-0 pr-0 no-gutters">
+                  <div class="d-flex" v-if="newEntryUserType === 'Buyer'">
+                    <v-chip
+                      color="blue lighten-4 mb-1 mr-2"
+                      text-color="red darken-2"
+                      v-if="newEntryUserType === 'Buyer'"
+                    >
+                      Buyer
+                    </v-chip>
+                    <v-combobox
+                      :items="[
+                        'California',
+                        'Colorado',
+                        'Florida',
+                        'Georgia',
+                        'Texas',
+                        'Wyoming',
+                      ]"
+                      class="mr-2"
+                      style="width: 250px"
+                    ></v-combobox>
+                  </div>
+
+                  <div class="d-flex" v-if="newEntryUserType === 'Seller'">
+                    <v-chip
+                      color="red lighten-4 mb-1 mr-2"
+                      text-color="red darken-2"
+                    >
+                      Seller
+                    </v-chip>
+                  </div>
+
+                  <v-chip
+                    color="blue lighten-4 ma-1"
+                    text-color="red darken-2"
+                    v-if="newEntryUserType === 'Self'"
+                  >
+                    Franchisee
+                  </v-chip>
+                </v-col>
+              </v-row>
+
+              <AddAppoinment></AddAppoinment>
+
+              <AddAction
+                :newEntryUserType="newEntryUserType"
+                :resetKey="resetKey"
+                :selectedCommunicationTrailEntry="
+                  selectedCommunicationTrailEntry
+                "
+                EntryAction="UPDATE"
+              />
+
+              <h4 class="mt-6">Attachments</h4>
+
+              <div class="d-flex align-center mt-3">
+                <div class="mr-3">
+                  <v-btn icon @click="triggerFileInput('audioUploader')">
+                    <v-icon color="red" size="25">mdi-headphones</v-icon>
+                  </v-btn>
+                  <input
+                    ref="audioUploader"
+                    type="file"
+                    accept="audio/*"
+                    style="display: none"
+                    @change="handleFileUpload($event, 'audio')"
+                  />
+                </div>
+                <div class="mr-3">
+                  <v-btn
+                    icon
+                    @click="
+                      triggerFileInput('imageUploader'), (attachment = 'image')
+                    "
+                  >
+                    <v-icon color="red" size="25"
+                      >mdi-image-multiple-outline</v-icon
+                    >
+                  </v-btn>
+                  <input
+                    ref="imageUploader"
+                    type="file"
+                    accept="image/*"
+                    style="display: none"
+                    @change="handleFileUpload($event, 'image')"
+                  />
+                </div>
+                <div class="mr-3">
+                  <v-btn icon @click="triggerFileInput('linkUploader')">
+                    <v-icon color="red" size="25">mdi-link-variant</v-icon>
+                  </v-btn>
+                  <input
+                    ref="linkUploader"
+                    type="file"
+                    accept=".url,.webloc"
+                    style="display: none"
+                    @change="handleFileUpload($event, 'link')"
+                  />
+                </div>
+                <!-- <div class="pa-2 rounded-lg mt-2 ml-5" style="
+  border: gainsboro solid 1px;
+  min-height: 100px;
+  width: 600px;
+  font-size: 12px; ">
+    Attachment will be uploaded here. Upload status can be seen in
+    this area.
+  </div>
+   -->
+
+                <div
+                  class="pa-2 rounded-lg mt-2 ml-5"
+                  style="
+                    border: gainsboro solid 1px;
+                    min-height: 100px;
+                    width: 600px;
+                    font-size: 12px;
+                  "
+                >
+                  <div v-if="attachment == 'audio'">
+                    <div v-for="audio in audios" :key="audio">
+                      {{ audio }}
+                    </div>
+                  </div>
+                  <div v-if="attachment == 'link'">
+                    <div v-for="link in links" :key="link">
+                      {{ link }}
+                    </div>
+                  </div>
+                  <div v-if="attachment == 'image'">
+                    <v-row>
+                      <v-col
+                        v-for="(document, index) in attachments"
+                        :key="index"
+                        cols="2"
+                        class="position-relative"
+                      >
+                        <v-btn
+                          icon
+                          size="small"
+                          class="position-absolute top-1 right-0"
+                          @click="removeAttachment(index)"
+                          style="z-index: 1; width: 25px; height: 25px"
+                        >
+                          <v-icon>mdi-close</v-icon>
+                        </v-btn>
+                        <v-img
+                          :src="getMedia(document.documentId)"
+                          aspect-ratio="1.5"
+                          class="rounded-lg"
+                        >
+                        </v-img>
+                      </v-col>
+                    </v-row>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <v-btn class="mt-2" @click="handleUpdate"> Update</v-btn>
+              </div>
+            </div>
+          </div>
+
+          <div v-if="!updatedOn">
+            <span class="font-weight-black text-caption">Attachments</span>
+
+            <div class="d-flex align-center">
+              <div>
+                <v-btn size="45px" class="ma-1" @click="attachment = 'audio'">
+                  <v-icon class="mr-1" size="45">mdi-headphones </v-icon>
+                </v-btn>
+              </div>
+              <v-btn size="45px" class="ma-1">
+                <div>
+                  <v-icon class="mr-1" size="45" @click="attachment = 'image'"
+                    >mdi-image-multiple-outline</v-icon
+                  >
+                </div>
+              </v-btn>
+              <v-btn size="45px" class="ma-1">
+                <div>
+                  <v-icon class="mr-1" size="45" @click="attachment = 'link'"
+                    >mdi-link-variant</v-icon
+                  >
+                </div>
+              </v-btn>
+            </div>
+            <div
+              class="pa-2 rounded-lg mt-2 ml-5"
+              style="
+                border: gainsboro solid 1px;
+                min-height: 100px;
+                width: 600px;
+                font-size: 12px;
+              "
+            >
+              <div v-if="attachment == 'audio'">
+                <div v-for="audio in audios" :key="audio">
+                  {{ audio }}
+                </div>
+              </div>
+              <div v-if="attachment == 'link'">
+                <div v-for="link in links" :key="link">
+                  {{ link }}
+                </div>
+              </div>
+              <div v-if="attachment == 'image'">
+                <v-row>
+                  <v-col
+                    v-for="(
+                      document, index
+                    ) in selectedCommunicationTrailEntry.attachments"
+                    :key="index"
+                    cols="2"
+                  >
+                    <v-img
+                      :src="getMedia(document.documentId)"
+                      aspect-ratio="1.5"
+                      class="rounded-lg"
+                    ></v-img>
+                  </v-col>
+                </v-row>
+              </div>
             </div>
           </div>
         </div>
@@ -301,6 +519,7 @@
             <AddAction
               :newEntryUserType="newEntryUserType"
               :resetKey="resetKey"
+              EntryAction="ADD"
             />
 
             <!-- Attachments -->
@@ -490,6 +709,7 @@ export default {
       selectedLocation: "",
       attachments: [],
       resetKey: 0,
+      updatedOn: false,
 
       selectedCommunicationTrailEntry: null,
       newCommunicationTrailEntry: null,
@@ -540,14 +760,6 @@ export default {
       }, {});
     },
     groupByActionAt(data) {
-      // return data.reduce((acc, item) => {
-      //   const key = item.actionAt; // Use actionAt as the grouping key
-      //   if (!acc[key]) {
-      //     acc[key] = []; // Initialize an array if key doesn't exist
-      //   }
-      //   acc[key].push(item); // Add the current item to the group
-      //   return acc;
-      // }, {});
       const grouped = data.reduce((acc, item) => {
         const date = new Date(item.actionAt * 1000).toISOString().split("T")[0]; // Extract just the date part
 
@@ -557,6 +769,11 @@ export default {
         acc[date].push(item); // Add the current item to the group
         return acc;
       }, {});
+
+      // Sort the objects inside each group by "createdAt"
+      Object.keys(grouped).forEach((date) => {
+        grouped[date].sort((a, b) => a.actionAt - b.actionAt);
+      });
 
       // Sort the keys (dates) in descending order
       const sortedKeys = Object.keys(grouped).sort(
@@ -601,6 +818,10 @@ export default {
       this.createCommunicationTrail();
       this.clearDocumnts();
     },
+    handleUpdate() {
+      this.updateCommunicationTrail();
+      this.clearDocumnts();
+    },
     clearDocumnts() {
       this.selectedCommunicationTrailEntry = null;
       this.resetKey += 1;
@@ -611,6 +832,7 @@ export default {
       this.selectedLocation = "";
       this.attachments = [];
       this.newEntryUserType = CommunicationTrailStateEnums.SELLER;
+      this.updatedOn = false;
     },
     removeAttachment(index) {
       this.attachments.splice(index, 1);
@@ -625,6 +847,11 @@ export default {
     handleActionTime(actionTime) {
       this.actionTime = new Date(actionTime).getTime() / 1000;
       console.log(this.actionTime);
+    },
+    getEnrty() {
+      this.attachments = this.selectedCommunicationTrailEntry.attachments;
+      this.newEntryUserType = this.selectedCommunicationTrailEntry.type;
+      this.action = { type: this.selectedCommunicationTrailEntry.type };
     },
 
     createCommunicationTrail() {
@@ -673,6 +900,55 @@ export default {
           this.setProcessing(false);
         }
       );
+    },
+    updateCommunicationTrail() {
+      console.log(this.action.type);
+      this.setProcessing(true);
+      const options = {
+        data: {
+          propertyId: this.propertyDetailObj.pid,
+          type: this.newEntryUserType,
+          ownerId: this.propertyDetailObj.sellerId,
+          ownerName: this.propertyDetailObj.sellerName,
+          action: this.action.type,
+          comment: this.comment,
+          actionAt: new Date(this.actionTime).getTime(),
+          attachments: this.attachments,
+
+          //  [
+          //   {
+          //     documentId: "ad4d7dba-12db-49f4-a76b-46cbe5ee8cbf",
+          //     referenceId: "AU_0000000004",
+          //     name: "Plan",
+          //     description: "Plan",
+          //     type: "APARTMENT_SELL",
+          //     accepted: false,
+          //     received: false,
+          //     sortIndex: 0
+          //   }
+          // ],
+        },
+      };
+      console.log(options.data);
+      this.setProcessing(false);
+
+      // Service.createCommunicationTrail(
+      //   options,
+      //   (response) => {
+      //     console.log(response);
+      //     this.getCommunicationTrailsCount();
+      //     this.setProcessing(false);
+      //   },
+      //   (error) => {
+      //     console.log(error);
+      //     EventBus.emit("showToast", {
+      //       type: "error",
+      //       message: error.response.data.fault.description,
+      //       toastId: "00002",
+      //     });
+      //     this.setProcessing(false);
+      //   }
+      // );
     },
     beforeUnmount() {
       EventBus.off("actionEvent", this.handleAction);
