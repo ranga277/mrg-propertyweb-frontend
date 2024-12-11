@@ -6,7 +6,7 @@ export const UserRoleEnums = {
 export const CommunicationTrailStateEnums = {
     SELLER: "Seller",
     BUYER: "Buyer",
-    SELF:"Self",
+    SELF: "Self",
 
     CLOSE: "Close",
     LINK: "Link",
@@ -63,7 +63,10 @@ export const BuyerStatusEnums = {
 
 export const AgentStatusEnums = {
     REGISTERED: 'REGISTERED',
-    ACTIVE: 'ACTIVE',
+    ACTIVE_F_L1: 'ACTIVE_F_L1',
+    ACTIVE_F_L2: 'ACTIVE_F_L2',
+    AGREEMENT_TERMINATED: 'AGREEMENT_TERMINATED',
+    NEW_AGREEMENT_SIGNED: 'NEW_AGREEMENT_SIGNED',
     INACTIVE: 'INACTIVE',
     DELETED: 'DELETED'
 }
@@ -72,11 +75,26 @@ export const StaffStatusEnums = {
     REGISTERED: 'REGISTERED',
     ACTIVE: 'ACTIVE',
     INACTIVE: 'INACTIVE',
-    DELETED: 'DELETED'
+    DELETED: 'DELETED',
+    RETIRE: 'RETIRE',
+    REMOVE_FROM_SERVICE: 'REMOVE_FROM_SERVICE'
 }
 
 export const PropertyStatusEnums = {
+    REGISTERED: 'REGISTERED',
+    TRANSACTION_PENDING: 'TRANSACTION_PENDING',
+    SOLD: 'SOLD',
+    INACTIVE: 'INACTIVE',
+    READY_TO_SELL: 'READY_TO_SELL',
+    TRANSACTION_COMPLETED: 'TRANSACTION_COMPLETED',
+    PENDING: 'PENDING',
+    SALE_CONFIRMED: 'SALE_CONFIRMED',
+    BUYER_DECLINED: 'BUYER_DECLINED',
+    DELETED: 'DELETED',
+}
+
+export const ShareInterestStatusEnums = {
     NEW: 'NEW',
-    ACCEPTED: 'ACCEPTED',
-    REJECTED: 'REJECTED'
+    INTERESTED: 'INTERESTED',
+    NOT_INTERESTED: 'NOT_INTERESTED'
 }

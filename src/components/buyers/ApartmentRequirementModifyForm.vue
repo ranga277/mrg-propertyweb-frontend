@@ -402,7 +402,7 @@
     style="display: flex; align-items: center; gap: 5%"
   >
     <div style="font-size: 16px; font-weight: bold; display: flex; gap: 5px">
-      Occupation
+      Status
       <!-- <div style="color: red">*</div> -->
     </div>
     <div style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px">

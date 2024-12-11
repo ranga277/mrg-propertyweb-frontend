@@ -141,6 +141,18 @@ class Service {
         CALLERS.caller(options, callback, errorCallback);
     }
 
+    shareBuyerRequirement(options, callback, errorCallback) {
+        options.url = `/buyer_requirement/${options.id}/share`;
+        options.method = Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    setSharePropertyInterest(options, callback, errorCallback) {
+        options.url = `/buyer_requirement/${options.id}/share/${options.pid}`;
+        options.method = Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
     // Agents
 
     getAgentsCount(options, callback, errorCallback) {

@@ -80,12 +80,14 @@
                 </div>
               </v-radio-group>
             </v-col>
-            <ApartmentRequirementModifyForm v-if="requestObj.propertyClass == PropertyTypeEnums.APARTMENT"
+            <ApartmentRequirementModifyForm
+              v-if="requestObj.propertyClass == PropertyTypeEnums.APARTMENT"
               :requestObj="requestObj"
               :requirementList="requirementList"
               :requirementMode="requirementMode"
             />
-            <HouseRequirementModifyForm v-if="requestObj.propertyClass == PropertyTypeEnums.HOUSE"
+            <HouseRequirementModifyForm
+              v-if="requestObj.propertyClass == PropertyTypeEnums.HOUSE"
               :requestObj="requestObj"
               :requirementList="requirementList"
               :requirementMode="requirementMode"
@@ -138,7 +140,7 @@
                   color: #001d5a;
                 "
               >
-              <!-- {{selected}} -->
+                <!-- {{selected}} -->
                 <v-data-table
                   style="flex: 1 0 auto; height: 100px; overflow-y: auto"
                   v-model="selected"
@@ -179,10 +181,20 @@
                       toggleSelect,
                     }"
                   >
-                    <v-checkbox-btn style="scale: 1.4;"
+                    <!-- {{ internalItem.value.allDetails.share }} -->
+                    <v-checkbox-btn
+                      v-if="!internalItem.value.allDetails.share"
+                      style="scale: 1.3"
                       :model-value="isSelected(internalItem)"
                       :color="primaryBtnColor"
                       @update:model-value="toggleSelect(internalItem)"
+                    ></v-checkbox-btn>
+                    <v-checkbox-btn
+                      v-else
+                      style="scale: 1.3"
+                      :model-value="internalItem.value.allDetails.share"
+                      :color="secondaryBtnColor"
+                      readonly
                     ></v-checkbox-btn>
                   </template>
                   <template v-slot:[`item.image`]="{ item }">
@@ -252,7 +264,9 @@
               "
             >
               <v-col class="px-0" cols="7">
-                <div>Total items: 0</div>
+                <div style="font-weight: bold">
+                  Total items: {{ items.length }}
+                </div>
               </v-col>
               <v-col
                 class="px-0"
@@ -264,8 +278,12 @@
                   gap: 3%;
                 "
               >
-                <div>Selected items: 0</div>
-                <div>Already shared: 0</div>
+                <div style="font-weight: bold">
+                  Selected items: {{ selected.length }}
+                </div>
+                <div style="font-weight: bold">
+                  Already shared: {{ alreadyShared }}
+                </div>
               </v-col>
             </v-row>
             <v-row
@@ -290,6 +308,8 @@
                 class="ml-4 main-btn-theme-class"
                 variant="outlined"
                 style="font-weight: 600; display: flex; background-color: white"
+                @click="shareProperties"
+                :disabled="selected.length == 0"
                 >Share</v-btn
               >
             </v-row>
@@ -319,6 +339,7 @@ export default {
     return {
       PropertyTypeEnums,
       primaryBtnColor: ColorVariables.mainTxtColor,
+      secondaryBtnColor: ColorVariables.greyColor,
       dialog: false,
       selected: [],
       expanded: [],
@@ -339,6 +360,11 @@ export default {
         {
           title: "Other Details",
           key: "otherDetails",
+          minWidth: "200px",
+        },
+        {
+          title: "Is Interest",
+          key: "shareInterestStatus",
           minWidth: "200px",
         },
         {
@@ -371,12 +397,20 @@ export default {
     PropertyDetailsComponent,
     TableThumbnailImageComponent,
     ApartmentRequirementModifyForm,
-    HouseRequirementModifyForm
+    HouseRequirementModifyForm,
   },
   computed: {
     domainUrl() {
       // Combine protocol and host from window.location
       return `${window.location.protocol}//${window.location.host}`;
+    },
+    alreadyShared() {
+      var sharedCount = 0;
+      if (this.items.length > 0) {
+        var sharedItems = this.items.filter((x) => x.allDetails.shared == true);
+        sharedCount = sharedItems.length;
+      }
+      return sharedCount;
     },
   },
 
@@ -400,6 +434,7 @@ export default {
             this.buyerRequirementObjWithLimitedProperties.buyerRequirementId;
         } else {
           this.items = [];
+          this.selected = [];
           this.requestObj = JSON.parse(
             JSON.stringify(ApartmentBuyerRequirementCreateJson)
           );
@@ -424,6 +459,43 @@ export default {
 
   methods: {
     ...mapActions(["setProcessing"]),
+    shareProperties() {
+      this.setProcessing(true);
+      var properties = [];
+      this.selected.forEach((element) => {
+        properties.push({ pid: element.propertyId });
+      });
+      const options = {
+        id: this.buyerRequirementId,
+        data: {
+          properties: properties,
+        },
+      };
+
+      Service.shareBuyerRequirement(
+        options,
+        (response) => {
+          if (response) {
+            this.Alert.success("Buyer requirement shared successfully!", false);
+            this.selected = [];
+            this.refresh(this.buyerRequirementId);
+            EventBus.emit(
+              "refresh-buyer-requirement-list-for-share",
+              this.buyerRequirementId
+            );
+            this.setProcessing(false);
+          }
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00002",
+          });
+          this.setProcessing(false);
+        }
+      );
+    },
     getBuyerRequirement() {
       this.setProcessing(true);
       const options = {
@@ -465,8 +537,12 @@ export default {
         (response) => {
           if (response.data) {
             this.setProcessing(false);
+            this.selected = [];
             this.items = [];
             if (response.data.length > 0) {
+              response.data.sort((a, b) => {
+                return b.share - a.share;
+              });
               response.data.forEach((element) => {
                 var obj = {};
                 obj.propertyItemCol = {
@@ -482,6 +558,7 @@ export default {
                 };
                 obj.allDetails = element;
                 obj.propertyId = element.pid;
+                obj.shareInterestStatus = element.shareInterestStatus;
                 if (element.previewImageUrl)
                   obj.imageUrl = globals.API_URL + element.previewImageUrl;
                 this.items.push(obj);
@@ -507,6 +584,7 @@ export default {
       this.$emit("close-dialog-property-list", this.dialog);
       this.items = [];
       this.buyerRequirementId = "";
+      this.selected = [];
     },
   },
 };

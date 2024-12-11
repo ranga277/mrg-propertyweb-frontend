@@ -147,10 +147,43 @@ export default {
         case "STAFF":
           this.setStaffStatus();
           break;
+        // case "PROPERTY":
+        //   this.setPropertyStatus();
+        //   break;
 
         default:
           break;
       }
+    },
+    setPropertyStatus() {
+      const options = {
+        id: this.propertyDetailObj.pid,
+        data: {
+          status: this.selectedStatus.value,
+        },
+      };
+
+      Service.setPropertyStatus(
+        options,
+        (response) => {
+          if (response) {
+            this.Alert.success("Status changed successfully!", false);
+            this.getPropertyPermissionStatuses(this.propertyDetailObj.pid);
+            EventBus.emit(
+              "property-status-change-emitted",
+              this.selectedStatus.value
+            );
+            this.selectedStatus = {};
+          }
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00002",
+          });
+        }
+      );
     },
     setSellerStatus() {
       const options = {

@@ -65,6 +65,7 @@
           :openBuyerRequirmentsDialog="openBuyerRequirmentsDialog"
           :item="item"
           :selectedTab="selectedTab"
+          :key="refreshKey"
         />
       </v-tabs-window-item>
       <div
@@ -327,12 +328,22 @@ export default {
         this.getBuyerRequirementList();
       }
     },
+    refreshAfterShare(id) {
+      if (id) {
+        this.requirementMode = "EDIT";
+        this.selectedTab = id;
+        this.getBuyerRequirementList();
+        this.refreshKey = Math.random();
+      }
+    },
   },
   mounted() {
     EventBus.on("refresh-buyer-requirement-list", this.refresh);
+    EventBus.on("refresh-buyer-requirement-list-for-share", this.refreshAfterShare);
   },
   beforeUnmount() {
     EventBus.off("refresh-buyer-requirement-list", this.refresh);
+    EventBus.off("refresh-buyer-requirement-list-for-share", this.refreshAfterShare);
   },
 };
 </script>
