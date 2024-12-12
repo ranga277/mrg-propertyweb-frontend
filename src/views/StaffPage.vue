@@ -373,10 +373,12 @@ export default {
       this.$router.push("/staff/" + row.item.staffId);
     },
     searchEnterClicked() {
+      this.currentPage = 1;
       this.getStaffCount();
       this.getStaffList(this.currentPage, this.itemsPerPage);
     },
     resetFilter() {
+      this.currentPage = 1;
       this.searchStr = "";
       this.getStaffCount();
       this.getStaffList(this.currentPage, this.itemsPerPage);

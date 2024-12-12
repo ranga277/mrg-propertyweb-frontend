@@ -547,7 +547,7 @@
         Property Details
       </div>
     </v-row>
-    <PropertyDetailsComponent :selectedProperty="selectedProperty" />
+    <PropertyDetailsComponent :selectedProperty="selectedProperty" :isPublic="false"/>
   </v-navigation-drawer>
 </template>
 
@@ -673,10 +673,12 @@ export default {
       });
     },
     searchEnterClicked() {
+      this.currentPage = 1;
       this.getPropertiesCount();
       this.getPropertiesList(this.currentPage, this.itemsPerPage);
     },
     resetFilter() {
+      this.currentPage = 1;
       this.searchStr = "";
       this.getPropertiesCount();
       this.getPropertiesList(this.currentPage, this.itemsPerPage);

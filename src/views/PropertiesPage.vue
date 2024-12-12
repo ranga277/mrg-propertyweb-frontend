@@ -670,9 +670,11 @@ export default {
       );
     },
     searchEnterClicked() {
+      this.currentPage = 1;
       this.getListData(this.tabValue);
     },
     resetFilter() {
+      this.currentPage = 1;
       this.searchStr = "";
       this.getListData(this.tabValue);
     },

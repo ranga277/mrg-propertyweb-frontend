@@ -401,10 +401,12 @@ export default {
       this.$router.push("/sellers/" + row.item.sellerId);
     },
     searchEnterClicked() {
+      this.currentPage = 1;
       this.getSellersCount();
       this.getSellersList(this.currentPage, this.itemsPerPage);
     },
     resetFilter() {
+      this.currentPage = 1;
       this.searchStr = "";
       this.getSellersCount();
       this.getSellersList(this.currentPage, this.itemsPerPage);
