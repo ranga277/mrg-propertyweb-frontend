@@ -192,6 +192,7 @@ export default {
             // this.buyerItem = { type, color };
             this.isBuyerItemSelected = true;
             this.action = { type, color };
+            
             EventBus.emit("actionEvent", this.action);
 
         },
@@ -200,6 +201,7 @@ export default {
             this.isBuyerItemSelected = false;
             this.action = null;
             this.comment = "";
+            this.actionTime=null;
             EventBus.emit("actionEvent", this.action);
         },
         addSellerItem(type, color) {
@@ -213,6 +215,7 @@ export default {
             this.isSellerItemSelected = false;
             this.action = null;
             this.comment = "";
+            this.actionTime=null;
             EventBus.emit("actionEvent", this.action);
         },
         addSelfItem(type, color) {
@@ -227,6 +230,7 @@ export default {
             this.isSelfItemSelected = false;
             this.action = null;
             this.comment = "";
+            this.actionTime=null;
             EventBus.emit("actionEvent", this.action);
         },
         sendComment() {
@@ -239,7 +243,7 @@ export default {
             this.attachment = null;
             this.action = "Seller";
             this.comment = "";
-            this.actionTime = new Date().toISOString().slice(0, 16);
+            this.actionTime = null;
         },
         buyerUpdate() {
 

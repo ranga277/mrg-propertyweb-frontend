@@ -8,8 +8,11 @@
         >
           <span>Communication Trail</span>
 
-          <v-btn  v-if=" newCommunicationTrailEntry == null && !updatedOn"
-           @click="addNewCommunicationTrailEntry" size="25" class="rounded-lg">
+          <v-btn  v-if="
+            selectedCommunicationTrailEntry != null &&
+            newCommunicationTrailEntry == null && !updatedOn
+          "
+           @click="addNewCommunicationTrailEntry()" size="25" class="rounded-lg">
             <v-icon color="grey-1">mdi-plus</v-icon>
           </v-btn>
         </v-card-title>
@@ -36,6 +39,7 @@
               selectedCommunicationTrailEntry = item;
               newCommunicationTrailEntry = null;
               updatedOn = false;
+             
             "
           >
             <v-col cols="10">
@@ -621,21 +625,34 @@
             </div>
           </div>
         </div>
+
+
         <div v-else>
-          <div>
-            Press <v-icon>mdi-plus</v-icon> to add new entry or Click an entry
-            to view its full details
+          <div class="d-flex align-center justify-left pt-2">
+            <v-btn
+              class="mx-1"
+             
+              @click="newEntryUserType = CommunicationTrailStateEnums.SELLER ; addNewCommunicationTrailEntry()"
+              >Seller</v-btn
+            >
+            <v-btn
+              class="mx-1"
+              @click="newEntryUserType = CommunicationTrailStateEnums.BUYER ; addNewCommunicationTrailEntry()"
+            
+              >Buyer</v-btn
+            >
+            <v-btn
+              class="mx-1"
+              @click="newEntryUserType = CommunicationTrailStateEnums.SELF; addNewCommunicationTrailEntry()"
+           
+              >Self</v-btn
+            >
           </div>
+          
+        
+
           <div>
-            Example of an Entry :
-            <div style="border: gainsboro solid 1px" class="pa-2">
-              <div class="d-flex align-center justify-space-between">
-                <div>
-                  <span>2021-09-01</span> ->
-                  <span>{{ CommunicationTrailStateEnums.PROMO }} - 1</span>
-                </div>
-              </div>
-            </div>
+  
           </div>
         </div>
       </div>
@@ -651,6 +668,7 @@ import CommonFunctions from "@/commons/CommonFunctions";
 import { mapActions } from "vuex";
 import AddAction from "./CommunicationTrail/AddAction.vue";
 import AddAppoinment from "./CommunicationTrail/AddAppoinment.vue";
+
 
 export default {
   components: {
@@ -746,7 +764,11 @@ export default {
     EventBus.on("commentSubmitted", this.handleComment);
     EventBus.on("actionTimeSubmitted", this.handleActionTime);
   },
-  mounted() {},
+  mounted() {
+    this.newCommunicationTrailEntry=null;
+    this.selectedCommunicationTrailEntry= null;
+
+  },
   methods: {
     ...mapActions(["setProcessing"]),
     groupAttachments(attachments) {
@@ -797,7 +819,7 @@ export default {
       return CommonFunctions.getReadableTime(timestamp);
     },
     addNewCommunicationTrailEntry() {
-      this.selectedCommunicationTrailEntry = null;
+      this.selectedCommunicationTrailEntry = null ;
       this.newCommunicationTrailEntry = {
         date: new Date(),
         message: `${CommunicationTrailStateEnums.PROMO} - 1`,
@@ -814,6 +836,7 @@ export default {
     //     // Add your upload handling logic here
     //   }
     // },
+
     handleAdd() {
       this.createCommunicationTrail();
       this.clearDocumnts();
@@ -833,6 +856,7 @@ export default {
       this.attachments = [];
       this.newEntryUserType = CommunicationTrailStateEnums.SELLER;
       this.updatedOn = false;
+      this.newCommunicationTrailEntry= null;
     },
     removeAttachment(index) {
       this.attachments.splice(index, 1);
@@ -866,6 +890,7 @@ export default {
           comment: this.comment,
           actionAt: this.actionTime,
           attachments: this.attachments,
+
           //  [
           //   {
           //     documentId: "ad4d7dba-12db-49f4-a76b-46cbe5ee8cbf",
