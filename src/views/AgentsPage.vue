@@ -375,10 +375,12 @@ export default {
       this.$router.push("/agents/" + row.item.agentId);
     },
     searchEnterClicked() {
+      this.currentPage = 1;
       this.getAgentsCount();
       this.getAgentsList(this.currentPage, this.itemsPerPage);
     },
     resetFilter() {
+      this.currentPage = 1;
       this.searchStr = "";
       this.getAgentsCount();
       this.getAgentsList(this.currentPage, this.itemsPerPage);

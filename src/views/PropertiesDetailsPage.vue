@@ -54,6 +54,7 @@
               >
                 <PropertyDetailsComponent
                   :selectedProperty="selectedProperty"
+                  :isPublic="false"
                 />
               </div>
             </v-row>

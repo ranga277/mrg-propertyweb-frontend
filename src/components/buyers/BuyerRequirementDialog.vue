@@ -243,6 +243,7 @@
                         style="padding-left: 0; padding-right: 0"
                       >
                         <PropertyDetailsComponent
+                          :isPublic="false"
                           style="height: 100vh"
                           :selectedProperty="item.allDetails"
                           :initSelectedTab="'PROPERTY_INFO'"
@@ -327,7 +328,7 @@ import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&
 import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
 import ApartmentBuyerRequirementCreateJson from "@/components/defaultJsons/apartmentBuyerRequirementCreateJson.json";
 import Service from "@/services/api.service";
-import ApartmentRequirementModifyForm from "./ApartmentRequirementModifyForm.vue";
+import ApartmentRequirementModifyForm from "@/components/buyers/ApartmentRequirementModifyForm.vue";
 import EventBus from "@/commons/EventBus";
 import { mapActions } from "vuex";
 import { PropertyTypeEnums } from "@/commons/enums";

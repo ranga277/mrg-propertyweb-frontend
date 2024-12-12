@@ -180,7 +180,11 @@
               >
                 <div class="info-header">Price :</div>
                 <div class="info-text">
-                  {{ getWithCommas(propertyDetailObj.city ? propertyDetailObj.city : "---") }}
+                  {{
+                    getWithCommas(
+                      propertyDetailObj.city ? propertyDetailObj.city : "---"
+                    )
+                  }}
                 </div>
               </div>
             </v-col>
@@ -198,7 +202,8 @@
           flex: 1 0 auto;
         "
       >
-        <div v-if="!showOnlySubTabs"
+        <div
+          v-if="!showOnlySubTabs"
           style="display: flex; justify-content: center; align-items: center"
         >
           <div>
@@ -340,7 +345,8 @@ export default {
   props: {
     selectedProperty: Object,
     initSelectedTab: String,
-    showOnlySubTabs: Boolean
+    showOnlySubTabs: Boolean,
+    isPublic: Boolean
   },
   created() {
     this.activeTab = this.initSelectedTab
@@ -349,22 +355,30 @@ export default {
     if (this.activeTab) {
       this.changeTab(this.activeTab);
     }
+    this.propertyDetailObj = {};
+    this.propertyProjectDetailObj = {};
     if (Object.keys(this.selectedProperty).length > 0) {
-      switch (this.selectedProperty.propertyClass) {
-        case PropertyTypeEnums.APARTMENT:
-          this.getApartment(this.selectedProperty.pid);
-          break;
-        case PropertyTypeEnums.HOUSE:
-          this.getHouse(this.selectedProperty.pid);
-          break;
-        case PropertyTypeEnums.COMMERCIAL_PROPERTY:
-          break;
-        case PropertyTypeEnums.LAND:
-          break;
+      // switch (this.selectedProperty.propertyClass) {
+      //   case PropertyTypeEnums.APARTMENT:
+      //     this.getApartment(this.selectedProperty.pid);
+      //     break;
+      //   case PropertyTypeEnums.HOUSE:
+      //     this.getHouse(this.selectedProperty.pid);
+      //     break;
+      //   case PropertyTypeEnums.COMMERCIAL_PROPERTY:
+      //     break;
+      //   case PropertyTypeEnums.LAND:
+      //     break;
 
-        default:
-          break;
+      //   default:
+      //     break;
+      // }
+      if(this.isPublic) {
+        this.getPublicPropertyDetails(this.selectedProperty.pid);
+      }else {
+        this.getProperty(this.selectedProperty.pid);
       }
+      
     }
   },
   mounted() {
@@ -381,26 +395,32 @@ export default {
   },
   watch: {
     selectedProperty: function (val) {
+      this.propertyDetailObj = {};
+      this.propertyProjectDetailObj = {};
       if (Object.keys(val).length > 0) {
-        switch (val.propertyClass) {
-          case PropertyTypeEnums.APARTMENT:
-            this.getApartment(val.pid);
-            break;
-          case PropertyTypeEnums.HOUSE:
-            this.getHouse(val.pid);
-            break;
-          case PropertyTypeEnums.COMMERCIAL_PROPERTY:
-            break;
-          case PropertyTypeEnums.LAND:
-            break;
+        // switch (val.propertyClass) {
+        //   case PropertyTypeEnums.APARTMENT:
+        //     this.getApartment(val.pid);
+        //     break;
+        //   case PropertyTypeEnums.HOUSE:
+        //     this.getHouse(val.pid);
+        //     break;
+        //   case PropertyTypeEnums.COMMERCIAL_PROPERTY:
+        //     break;
+        //   case PropertyTypeEnums.LAND:
+        //     break;
 
-          default:
-            break;
+        //   default:
+        //     break;
+        // }
+        if(this.isPublic) {
+          this.getPublicPropertyDetails(val.pid);
+        } else {
+          this.getProperty(val.pid);
         }
       }
     },
   },
-
   methods: {
     ...mapActions(["setProcessing"]),
     closeNavigationDrawer() {
@@ -410,6 +430,62 @@ export default {
       this.propertyDetailObj = {};
       this.propertyProjectDetailObj = {};
       this.showDetails = true;
+    },
+    getPublicPropertyDetails(id) {
+      this.setProcessing(true);
+      const options = {
+        id: id,
+        data: {},
+      };
+
+      Service.getPublicPropertyDetails(
+        options,
+        (response) => {
+          this.propertyDetailObj = response.data;
+          if (
+            this.propertyDetailObj.projectId &&
+            this.propertyDetailObj.propertyClass == PropertyTypeEnums.APARTMENT
+          )
+            this.getPublicApartmentProject(this.propertyDetailObj.projectId);
+          this.setProcessing(false);
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00002",
+          });
+          this.setProcessing(false);
+        }
+      );
+    },
+    getProperty(id) {
+      this.setProcessing(true);
+      const options = {
+        id: id,
+        data: {},
+      };
+
+      Service.getProperty(
+        options,
+        (response) => {
+          this.propertyDetailObj = response.data;
+          if (
+            this.propertyDetailObj.projectId &&
+            this.propertyDetailObj.propertyClass == PropertyTypeEnums.APARTMENT
+          )
+            this.getApartmentProject(this.propertyDetailObj.projectId);
+          this.setProcessing(false);
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00002",
+          });
+          this.setProcessing(false);
+        }
+      );
     },
     getApartment(id) {
       this.setProcessing(true);
@@ -456,6 +532,29 @@ export default {
             toastId: "00002",
           });
           this.setProcessing(false);
+        }
+      );
+    },
+    getPublicApartmentProject(id) {
+      // this.setProcessing(true);
+      const options = {
+        id: id,
+        data: {},
+      };
+
+      Service.getPublicApartmentProject(
+        options,
+        (response) => {
+          this.propertyProjectDetailObj = response.data;
+          // this.setProcessing(false);
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00002",
+          });
+          // this.setProcessing(false);
         }
       );
     },

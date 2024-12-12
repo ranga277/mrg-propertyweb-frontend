@@ -381,10 +381,12 @@ export default {
       this.$router.push("/buyers/" + row.item.buyerId);
     },
     searchEnterClicked() {
+      this.currentPage = 1;
       this.getBuyersCount();
       this.getBuyersList(this.currentPage, this.itemsPerPage);
     },
     resetFilter() {
+      this.currentPage = 1;
       this.searchStr = "";
       this.getBuyersCount();
       this.getBuyersList(this.currentPage, this.itemsPerPage);

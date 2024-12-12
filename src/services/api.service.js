@@ -440,6 +440,11 @@ class Service {
         CALLERS.caller(options, callback, errorCallback);
     }
 
+    getProperty(options, callback, errorCallback) {
+        options.url = `/properties/${options.id}`;
+        options.method = Methods.GET;
+        CALLERS.caller(options, callback, errorCallback);
+    }
 
 
     //Communication Trail
@@ -460,6 +465,26 @@ class Service {
         options.url = '/communication_trails/count';
         options.method = Methods.POST;
         CALLERS.caller(options, callback, errorCallback);
+    }
+
+    //public
+
+    getPublicBuyerRequirementShareList(options, callback, errorCallback) {
+        options.url = `/public/buyer_requirement/${options.id}/share/list`;
+        options.method = Methods.POST;
+        CALLERS.callerWithFixedToken(options, callback, errorCallback);
+    }
+
+    getPublicPropertyDetails(options, callback, errorCallback) {
+        options.url = `/public/properties/${options.id}`;
+        options.method = Methods.GET;
+        CALLERS.callerWithFixedToken(options, callback, errorCallback);
+    }
+
+    getPublicApartmentProject(options, callback, errorCallback) {
+        options.url = `/public/apartment_projects/${options.id}`;
+        options.method = Methods.GET;
+        CALLERS.callerWithFixedToken(options, callback, errorCallback);
     }
 
 }
