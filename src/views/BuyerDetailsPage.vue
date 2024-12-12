@@ -286,77 +286,8 @@ export default {
         createdAt: "",
         updatedAt: "",
       },
-
-      headers: [
-        {
-          title: "Date",
-          key: "date",
-          minWidth: "150px",
-        },
-        {
-          title: "City",
-          key: "city",
-          minWidth: "150px",
-        },
-        {
-          title: "Address",
-          key: "address",
-          minWidth: "150px",
-        },
-        {
-          title: "State",
-          key: "state",
-          minWidth: "150px",
-        },
-        {
-          title: "Last Com. Trail Note",
-          key: "lastCom.TrailNote",
-          minWidth: "150px",
-        },
-        { title: "Created At", key: "createdAtReadable" },
-      ],
-      itemsPerPage: 10,
-      loading: false,
       loadingData: false,
-      currentPage: 1,
-      addedLocations: [
-        "Kurana, Negombo, Gampaha District",
-        "Bandarawatta, Gampaha, Gampaha District",
-        "Colombo 02, Colombo, Colombo District ",
-        "Jaela, Gampaha, Gampaha District ",
-      ],
-      propertyList: ["Property 1", "Property 2"],
       showDetails: true,
-      statuses: ["DRAFT", "RUNNING", "APPROVED"],
-      filteredStatus: null,
-      searchStr: "",
-      totalCount: 0,
-      items: [
-        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
-        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
-        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
-        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
-        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
-        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
-        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
-        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
-        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
-        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
-        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
-        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
-        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
-        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
-        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
-        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
-        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
-        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
-        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
-        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
-        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
-        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
-        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
-        { date: "2024.10.23", city: "Negombo", address: "AAA", state: "" },
-      ],
     };
   },
 
@@ -364,11 +295,7 @@ export default {
     BuyerRequirement,
     StateChangeComponent,
   },
-  computed: {
-    totalPages() {
-      return Math.ceil(this.totalCount / this.itemsPerPage);
-    },
-  },
+  computed: {},
 
   created() {
     this.setData();
@@ -393,43 +320,11 @@ export default {
     refreshStatusChanges() {
       this.setData();
     },
-    resetFilter() {
-      this.searchStr = "";
-      // this.getSellersCount();
-      // this.getSellersList(this.currentPage, this.itemsPerPage);
-    },
-    reloadList() {
-      // this.getSellersCount();
-      // this.getSellersList(this.currentPage, this.itemsPerPage);
-    },
-    searchEnterClicked() {
-      // this.getSellersCount();
-      // this.getSellersList(this.currentPage, this.itemsPerPage);
-    },
-    filterStatusValueChanged() {
-      // this.getSellersCount();
-      // this.getSellersList(this.currentPage, this.itemsPerPage);
-    },
     toggleDetails() {
       this.showDetails = !this.showDetails;
     },
     editBuyer() {
       this.$router.push("/buyers/modify/" + this.$route.params.id);
-    },
-    openSelectedRowDialog(item) {
-      console.log(item);
-    },
-    firstPage() {
-      this.currentPage = 1;
-    },
-    prevPage() {
-      this.currentPage--;
-    },
-    nextPage() {
-      this.currentPage++;
-    },
-    lastPage() {
-      this.currentPage = this.totalPages;
     },
     goToBuyersPage() {
       this.$router.push("/buyers");

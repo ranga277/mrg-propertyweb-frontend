@@ -350,7 +350,8 @@ export default {
     } else {
       isAuthenticated = false;
       this.setProcessing(false);
-      if (this.$route.name != "PublicURLPage") this.$router.push("/login");
+      if (window.location.hash.includes("#/public/") == false)
+        this.$router.push("/login");
     }
     if (isAuthenticated) {
       if (window.sessionStorage.getItem("selectedTab")) {

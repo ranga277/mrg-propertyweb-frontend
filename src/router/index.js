@@ -170,12 +170,25 @@ const router = createRouter({
 
 export default router;
 
+// router.beforeEach(async (to) => {
+//   // redirect to login page if not logged in and trying to access a restricted page
+//   const publicPages = ['/login', '/public/:id'];
+//   const authRequired = !publicPages.includes(to.path);
+
+//   if (authRequired && store.getters.getUser == null) {
+//     if(to.name != "PublicURLPage") return '/login';
+//   }
+// });
+
 router.beforeEach(async (to) => {
-  // redirect to login page if not logged in and trying to access a restricted page
-  const publicPages = ['/login', '/public_url'];
-  const authRequired = !publicPages.includes(to.path);
+  // List of public page names
+  const publicPages = ['LoginPage', 'PublicURLPage'];
+
+  // Check if authentication is required
+  const authRequired = !publicPages.includes(to.name);
 
   if (authRequired && store.getters.getUser == null) {
-    if(to.name != "PublicURLPage") return '/login';
+    // Redirect to login unless navigating to PublicURLPage
+    return { name: 'LoginPage' };
   }
 });

@@ -351,6 +351,7 @@
                 :items-per-page="itemsPerPage"
                 class="custom-table"
                 hide-default-footer
+                @click:row="openSelectedRowDialog"
               >
                 <template v-slot:[`item.imageUrl`]="{ item }">
                   <TableThumbnailImageComponent :item="item" />
@@ -427,6 +428,39 @@
       </v-row>
     </v-col>
   </v-row>
+  <NewDocumentUploadNavigationDrawer />
+  <ImageUploadNavigationDrawer />
+  <ImageChangeOrderNavigationDrawer />
+  <v-navigation-drawer
+    class="customNavigationDrawer navigation-drawer-background-class"
+    v-model="drawer"
+    location="right"
+    app
+    temporary
+    persistent
+    width="1500"
+    style="display: flex; flex-direction: column"
+  >
+    <v-row
+      class="rowContainerWrapper px-1 pt-2 pb-0"
+      style="
+        display: flex;
+        gap: 10px;
+        flex: 0;
+        align-items: center;
+        font-weight: bold;
+      "
+    >
+      <v-icon @click="closeNaviationDrawer"> mdi-close </v-icon>
+      <div class="main-txt-color-class" style="font-size: 18px">
+        Property Details
+      </div>
+    </v-row>
+    <PropertyDetailsComponent
+      :selectedProperty="selectedProperty"
+      :isPublic="false"
+    />
+  </v-navigation-drawer>
 </template>
 
 <script>
@@ -438,10 +472,16 @@ import { mapActions } from "vuex";
 import globals from "@/globals";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { PropertyStatusEnums, ShareInterestStatusEnums } from "@/commons/enums";
+import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNavigationDrawer.vue";
+import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
+import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavigationDrawer.vue";
+import PropertyDetailsComponent from "@/components/properties/PropertyDetailsComponent.vue";
 
 export default {
   data() {
     return {
+      drawer: false,
+      selectedProperty: {},
       PropertyStatusEnums,
       ShareInterestStatusEnums,
       primaryBtnColor: ColorVariables.mainTxtColor,
@@ -509,6 +549,10 @@ export default {
   },
   components: {
     TableThumbnailImageComponent,
+    PropertyDetailsComponent,
+    NewDocumentUploadNavigationDrawer,
+    ImageUploadNavigationDrawer,
+    ImageChangeOrderNavigationDrawer,
   },
   created() {
     this.getBuyerRequirement();
@@ -516,6 +560,17 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    closeNaviationDrawer() {
+      this.drawer = false;
+      EventBus.emit("close-property-detail-navigation-drawer");
+      this.selectedProperty = {};
+      this.getBuyerRequirementShareList();
+    },
+    openSelectedRowDialog(event, row) {
+      event;
+      this.selectedProperty = row.item;
+      this.drawer = true;
+    },
     underScoreRemove(item) {
       return CommonFunctions.underScoreRemove(item);
     },
