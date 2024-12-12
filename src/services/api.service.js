@@ -130,7 +130,7 @@ class Service {
     }
 
     getBuyerRequirement(options, callback, errorCallback) {
-        options.url = `/buyer_requirement/${options.id}/${options.type}`;
+        options.url = `/buyer_requirement/${options.id}`;
         options.method = Methods.GET;
         CALLERS.caller(options, callback, errorCallback);
     }

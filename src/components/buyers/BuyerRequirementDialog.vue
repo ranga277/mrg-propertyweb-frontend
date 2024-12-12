@@ -501,7 +501,6 @@ export default {
       this.setProcessing(true);
       const options = {
         id: this.buyerRequirementObjWithLimitedProperties.buyerRequirementId,
-        type: this.buyerRequirementObjWithLimitedProperties.propertyClass,
         data: {},
       };
 
