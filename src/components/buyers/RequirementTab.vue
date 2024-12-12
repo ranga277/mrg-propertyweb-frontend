@@ -588,7 +588,6 @@ export default {
       this.setProcessing(true);
       const options = {
         id: this.selectedTab,
-        type: this.item.propertyClass,
         data: {},
       };
 
