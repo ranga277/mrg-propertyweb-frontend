@@ -225,6 +225,7 @@
             <StateChangeComponent
               stateChangeType="BUYERS"
               :item="buyerObj"
+              :itemId="$route.params.id"
               @refresh-status-changes-emitted="refreshStatusChanges"
             />
             <!-- <v-row
@@ -257,6 +258,39 @@
         </v-row>
       </v-col>
     </v-row>
+    <NewDocumentUploadNavigationDrawer />
+    <ImageUploadNavigationDrawer />
+    <ImageChangeOrderNavigationDrawer />
+    <v-navigation-drawer
+      class="customNavigationDrawer navigation-drawer-background-class"
+      v-model="drawer"
+      location="right"
+      app
+      temporary
+      persistent
+      width="1500"
+      style="display: flex; flex-direction: column"
+    >
+      <v-row
+        class="rowContainerWrapper px-1 pt-2 pb-0"
+        style="
+          display: flex;
+          gap: 10px;
+          flex: 0;
+          align-items: center;
+          font-weight: bold;
+        "
+      >
+        <v-icon @click="closeNaviationDrawer"> mdi-close </v-icon>
+        <div class="main-txt-color-class" style="font-size: 18px">
+          Property Details
+        </div>
+      </v-row>
+      <PropertyDetailsComponent
+        :selectedProperty="selectedProperty"
+        :isPublic="false"
+      />
+    </v-navigation-drawer>
   </div>
 </template>
 
@@ -266,10 +300,16 @@ import Service from "@/services/api.service";
 import { mapActions } from "vuex";
 import BuyerRequirement from "@/components/buyers/BuyerRequirement.vue";
 import StateChangeComponent from "@/components/StateChangeComponent.vue";
+import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNavigationDrawer.vue";
+import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
+import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavigationDrawer.vue";
+import PropertyDetailsComponent from "@/components/properties/PropertyDetailsComponent.vue";
 
 export default {
   data() {
     return {
+      drawer: false,
+      selectedProperty: {},
       buyerId: null,
       buyerObj: {
         id: "",
@@ -294,15 +334,34 @@ export default {
   components: {
     BuyerRequirement,
     StateChangeComponent,
+    PropertyDetailsComponent,
+    NewDocumentUploadNavigationDrawer,
+    ImageUploadNavigationDrawer,
+    ImageChangeOrderNavigationDrawer,
   },
   computed: {},
 
   created() {
     this.setData();
   },
+  mounted() {
+    EventBus.on("open-interest-property-detail-view", this.openDrawer);
+  },
+  beforeUnmount() {
+    EventBus.off("open-interest-property-detail-view", this.openDrawer);
+  },
 
   methods: {
     ...mapActions(["setProcessing"]),
+    openDrawer(item) {
+      this.selectedProperty = item;
+      this.drawer = true;
+    },
+    closeNaviationDrawer() {
+      this.drawer = false;
+      EventBus.emit("close-property-detail-navigation-drawer");
+      this.selectedProperty = {};
+    },
     setData() {
       let buyerId = this.$route.params.id;
 

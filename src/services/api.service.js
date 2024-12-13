@@ -487,6 +487,12 @@ class Service {
         CALLERS.callerWithFixedToken(options, callback, errorCallback);
     }
 
+    getPublicBuyerRequirement(options, callback, errorCallback) {
+        options.url = `/public/buyer_requirement/${options.id}`;
+        options.method = Methods.GET;
+        CALLERS.callerWithFixedToken(options, callback, errorCallback);
+    }
+
 }
 
 export default new Service();
