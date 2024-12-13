@@ -1,5 +1,5 @@
 <template>
-  <div v-if="activeTab === tabType.COMMUNICATION_TRAIL" style="flex: 1 0 auto;overflow-y: auto; height: 100px" >
+  <div v-if="activeTab === tabType.COMMUNICATION_TRAIL" >
     <div style="display: grid; grid-template-columns: 0.5fr 1fr; gap: 2px">
       <!-- change the Communication Trail card -->
       <v-card class="mb-4" elevation="2" style="border-radius: 15px;">
@@ -22,9 +22,9 @@
 
       <div></div>
 
-      <v-card outlined class="mb-4 px-4 py-3">
+      <v-card outlined class="mb-4 px-4 py-3" style="flex: 1 0 auto; overflow-y: auto; height: 600px">
         <template v-for="(data, actionAt) in communicationTrailData" :key="actionAt" >
-          <div style="border: 1px solid #ccc; padding: 20px;  margin: 8px; border-radius: 5px;">
+          <div style="border: 1px solid #ccc; padding: 20px;  margin: 8px; border-radius: 5px; ">
 
          
           <v-row>
