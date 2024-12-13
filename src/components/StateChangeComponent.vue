@@ -79,6 +79,7 @@ export default {
   props: {
     stateChangeType: String,
     item: Object,
+    itemId: String,
   },
   //   watch: {
   //     item: function (val) {
@@ -98,7 +99,7 @@ export default {
     },
     getSellerPermissionStatuses() {
       const options = {
-        id: this.$route.params.id,
+        id: this.itemId,
         data: {},
       };
 
@@ -118,7 +119,7 @@ export default {
     },
     getBuyerPermissionStatuses() {
       const options = {
-        id: this.$route.params.id,
+        id: this.itemId,
         data: {},
       };
 
@@ -138,7 +139,7 @@ export default {
     },
     getAgentPermissionStatuses() {
       const options = {
-        id: this.$route.params.id,
+        id: this.itemId,
         data: {},
       };
 
@@ -158,11 +159,31 @@ export default {
     },
     getStaffPermissionStatuses() {
       const options = {
-        id: this.$route.params.id,
+        id: this.itemId,
         data: {},
       };
 
       Service.getStaffPermissionStatuses(
+        options,
+        (response) => {
+          this.statusObj = response.data;
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00002",
+          });
+        }
+      );
+    },
+    getPropertyPermissionStatuses() {
+      const options = {
+        id: this.itemId,
+        data: {},
+      };
+
+      Service.getPropertyPermissionStatuses(
         options,
         (response) => {
           this.statusObj = response.data;
@@ -191,6 +212,9 @@ export default {
 
         case "STAFF":
           this.getStaffPermissionStatuses();
+          break;
+        case "PROPERTY":
+          this.getPropertyPermissionStatuses();
           break;
 
         default:

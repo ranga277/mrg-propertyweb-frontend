@@ -114,6 +114,7 @@ export default {
     showStateChangeDrawer: Boolean,
     statusObj: Object,
     stateChangeType: String,
+    itemId: String,
   },
   watch: {
     showStateChangeDrawer: function (val) {
@@ -157,7 +158,7 @@ export default {
     },
     setPropertyStatus() {
       const options = {
-        id: this.propertyDetailObj.pid,
+        id: this.itemId,
         data: {
           status: this.selectedStatus.value,
         },
@@ -167,13 +168,13 @@ export default {
         options,
         (response) => {
           if (response) {
+            this.$emit("refresh-statuses-emitted");
             this.Alert.success("Status changed successfully!", false);
-            this.getPropertyPermissionStatuses(this.propertyDetailObj.pid);
             EventBus.emit(
               "property-status-change-emitted",
               this.selectedStatus.value
             );
-            this.selectedStatus = {};
+            this.closeNavigation();
           }
         },
         (error) => {
@@ -187,7 +188,7 @@ export default {
     },
     setSellerStatus() {
       const options = {
-        id: this.$route.params.id,
+        id: this.itemId,
         data: {
           status: this.selectedStatus.value,
         },
@@ -213,7 +214,7 @@ export default {
     },
     setBuyerStatus() {
       const options = {
-        id: this.$route.params.id,
+        id: this.itemId,
         data: {
           status: this.selectedStatus.value,
         },
@@ -239,7 +240,7 @@ export default {
     },
     setAgentStatus() {
       const options = {
-        id: this.$route.params.id,
+        id: this.itemId,
         data: {
           status: this.selectedStatus.value,
         },
@@ -265,7 +266,7 @@ export default {
     },
     setStaffStatus() {
       const options = {
-        id: this.$route.params.id,
+        id: this.itemId,
         data: {
           status: this.selectedStatus.value,
         },

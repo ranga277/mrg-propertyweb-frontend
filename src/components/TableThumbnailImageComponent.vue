@@ -1,7 +1,7 @@
 <template>
   <v-img
     class="my-3 mx-0 main-v-card-border-color-class"
-    style="border-radius: 15px"
+    style="border-radius: 15px; position: relative; overflow: hidden"
     :src="item.imageUrl"
     lazy-src="../assets/placeholder.png"
     max-height="100"
@@ -23,21 +23,23 @@
         {{ item.imageUrl ? "" : "No Image" }}
       </v-row>
     </template>
-
-    <v-icon
-      v-if="item.imageError"
-      color="error"
-      depressed
-      size="30"
-      style="
-        position: absolute;
-        right: 0;
-        bottom: 0;
-        background-color: #ffffff;
-        border-radius: 50%;
-      "
-      >mdi-alert-circle</v-icon
-    >
+    <template v-slot:default>
+      <v-icon
+        v-if="item.imageError"
+        color="error"
+        depressed
+        size="30"
+        style="
+          position: absolute;
+          right: 0;
+          bottom: 0;
+          background-color: #ffffff;
+          border-radius: 50%;
+        "
+        >mdi-alert-circle</v-icon
+      >
+      <div class="sold-badge" v-if="isSold">SOLD</div>
+    </template>
   </v-img>
 </template>
 
@@ -50,6 +52,7 @@ export default {
   },
   props: {
     item: Object,
+    isSold: Boolean,
   },
   methods: {
     error(item) {
@@ -65,4 +68,19 @@ export default {
 </script>
 
 <style>
+.sold-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg); /* Rotate the badge diagonally */
+  background-color: rgba(255, 0, 0, 0.8); /* Red background with transparency */
+  color: white;
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: 0 100px;
+  border-radius: 5px;
+  text-align: center;
+  pointer-events: none; /* Prevent interference with clicks */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Optional: Add some shadow for depth */
+}
 </style>

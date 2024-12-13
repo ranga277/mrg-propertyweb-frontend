@@ -351,6 +351,7 @@
                 :items-per-page="itemsPerPage"
                 class="custom-table"
                 hide-default-footer
+                @click:row="openSelectedRowDialog"
               >
                 <template v-slot:[`item.imageUrl`]="{ item }">
                   <TableThumbnailImageComponent :item="item" />
@@ -455,6 +456,7 @@ export default {
       currentPage: 1,
       headers: [
         { title: "Image", key: "imageUrl", width: "120px" },
+        { title: "ID", key: "pid" },
         { title: "Date", key: "createdAtReadable" },
         {
           title: "Property Class",
@@ -514,8 +516,27 @@ export default {
     this.getBuyerRequirement();
     this.getBuyerRequirementShareList();
   },
+  mounted() {
+    EventBus.on(
+      "close-property-detail-navigation-drawer",
+      this.closeNavigationDrawer
+    );
+  },
+  beforeUnmount() {
+    EventBus.off(
+      "close-property-detail-navigation-drawer",
+      this.closeNavigationDrawer
+    );
+  },
   methods: {
     ...mapActions(["setProcessing"]),
+    closeNavigationDrawer() {
+      this.getBuyerRequirementShareList();
+    },
+    openSelectedRowDialog(event, row) {
+      event;
+      EventBus.emit("open-interest-property-detail-view", row.item);
+    },
     underScoreRemove(item) {
       return CommonFunctions.underScoreRemove(item);
     },

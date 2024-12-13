@@ -321,10 +321,10 @@ export default {
         }
       }
     },
-    refresh(id) {
-      if (id) {
+    refresh(obj) {
+      if (obj) {
         this.requirementMode = "EDIT";
-        this.selectedTab = id;
+        this.selectedTab = obj.id;
         this.getBuyerRequirementList();
       }
     },

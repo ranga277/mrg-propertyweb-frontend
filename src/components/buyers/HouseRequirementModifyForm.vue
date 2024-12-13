@@ -828,10 +828,10 @@ export default {
         options,
         (response) => {
           if (response.data) {
-            EventBus.emit(
-              "refresh-buyer-requirement-list",
-              response.data.buyerRequirementId
-            );
+            EventBus.emit("refresh-buyer-requirement-list", {
+              id: response.data.buyerRequirementId,
+              transactionType: response.data.transactionType,
+            });
             this.inputObj.buyerRequirementId = response.data.buyerRequirementId;
           }
         },
@@ -852,10 +852,10 @@ export default {
         options,
         (response) => {
           if (response.data) {
-            EventBus.emit(
-              "refresh-buyer-requirement-list",
-              response.data.buyerRequirementId
-            );
+            EventBus.emit("refresh-buyer-requirement-list", {
+              id: response.data.buyerRequirementId,
+              transactionType: response.data.transactionType,
+            });
           }
         },
         (error) => {

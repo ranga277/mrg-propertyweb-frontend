@@ -233,6 +233,7 @@
             <StateChangeComponent
               stateChangeType="STAFF"
               :item="staffObj"
+              :itemId="$route.params.id"
               @refresh-status-changes-emitted="refreshStatusChanges"
             />
             <v-row
@@ -593,6 +594,7 @@ export default {
 
       headers: [
         { title: "Image", key: "imageUrl", width: "120px" },
+        { title: "ID", key: "pid" },
         { title: "Date", key: "createdAtReadable" },
         {
           title: "Property Class",

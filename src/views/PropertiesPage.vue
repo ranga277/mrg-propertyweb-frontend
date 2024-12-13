@@ -411,6 +411,7 @@ export default {
       itemsPerPage: 10,
       headers: [
         { title: "Image", key: "imageUrl", width: "120px" },
+        { title: "ID", key: "pid" },
         { title: "Seller Name", key: "sellerName", minWidth: "200px" },
         { title: "Project Name", key: "projectName", minWidth: "200px" },
         { title: "Ownership", key: "ownership", minWidth: "200px" },
@@ -529,6 +530,7 @@ export default {
         case PropertyTypeEnums.APARTMENT:
           this.headers = [
             { title: "Image", key: "imageUrl", width: "120px" },
+            { title: "ID", key: "pid" },
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
             { title: "Project Name", key: "projectName", minWidth: "200px" },
             { title: "Ownership", key: "ownership", minWidth: "200px" },
@@ -597,6 +599,7 @@ export default {
         case PropertyTypeEnums.HOUSE:
           this.headers = [
             { title: "Image", key: "imageUrl", width: "120px" },
+            { title: "ID", key: "pid" },
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
             { title: "Project Name", key: "projectName", minWidth: "200px" },
             { title: "Ownership", key: "ownership", minWidth: "200px" },

@@ -204,19 +204,22 @@
                   </template>
                   <template v-slot:[`item.propertyItemCol`]="{ item }">
                     <h2 class="mb-0">
-                      {{ "City - " + item.propertyItemCol.city }}
+                      {{ "City: " + item.propertyItemCol.city }}
                     </h2>
+                    <h3 class="mb-0">
+                      {{ "ID: " + item.propertyItemCol.pid }}
+                    </h3>
                     <h4 class="mb-0">
-                      {{ "Project - " + item.propertyItemCol.project }}
+                      {{ "Project: " + item.propertyItemCol.projectName }}
                     </h4>
-                    <h4 class="mb-0">{{ item.propertyItemCol.revenue }}</h4>
+                    <h4 class="mb-0">{{ item.propertyItemCol.budget }}</h4>
                   </template>
                   <template v-slot:[`item.otherDetails`]="{ item }">
                     <h3 class="mb-0">
                       {{
-                        item.otherDetails.username +
+                        item.otherDetails.agentName +
                         " - " +
-                        item.otherDetails.phoneNo
+                        item.otherDetails.agentContactNo
                       }}
                     </h3>
                   </template>
@@ -334,6 +337,7 @@ import { mapActions } from "vuex";
 import { PropertyTypeEnums } from "@/commons/enums";
 import globals from "@/globals";
 import HouseRequirementModifyForm from "@/components/buyers/HouseRequirementModifyForm.vue";
+import CommonFunctions from "@/commons/CommonFunctions";
 
 export default {
   data() {
@@ -392,6 +396,7 @@ export default {
         { name: "Apartment", value: PropertyTypeEnums.APARTMENT },
       ],
       buyerRequirementId: "",
+      searchedTransactionType: "",
     };
   },
   components: {
@@ -428,11 +433,17 @@ export default {
       if (val) {
         if (this.requirementMode == "EDIT") {
           this.getBuyerRequirement();
-          this.searchBuyerRequirement(
-            this.buyerRequirementObjWithLimitedProperties.buyerRequirementId
-          );
           this.buyerRequirementId =
             this.buyerRequirementObjWithLimitedProperties.buyerRequirementId;
+          this.searchedTransactionType =
+            this.buyerRequirementObjWithLimitedProperties.transactionType ==
+            "BUY"
+              ? "SELL"
+              : "RENT";
+          this.searchBuyerRequirement(
+            this.buyerRequirementId,
+            this.searchedTransactionType
+          );
         } else {
           this.items = [];
           this.selected = [];
@@ -441,6 +452,7 @@ export default {
           );
           this.requestObj.buyerId = this.buyerId;
           this.buyerRequirementId = "";
+          this.searchedTransactionType = "";
         }
         this.dialog = true;
       }
@@ -479,7 +491,10 @@ export default {
           if (response) {
             this.Alert.success("Buyer requirement shared successfully!", false);
             this.selected = [];
-            this.refresh(this.buyerRequirementId);
+            this.refresh({
+              id: this.buyerRequirementId,
+              transactionType: this.searchedTransactionType,
+            });
             EventBus.emit(
               "refresh-buyer-requirement-list-for-share",
               this.buyerRequirementId
@@ -522,11 +537,44 @@ export default {
         }
       );
     },
-    refresh(id) {
-      this.buyerRequirementId = id;
-      this.searchBuyerRequirement(id);
+    refresh(obj) {
+      this.buyerRequirementId = obj.id;
+      this.searchedTransactionType =
+        obj.transactionType == "BUY" ? "SELL" : "RENT";
+      this.searchBuyerRequirement(
+        this.buyerRequirementId,
+        this.searchedTransactionType
+      );
     },
-    searchBuyerRequirement(id) {
+    setBudget(searchedTransactionType, item) {
+      console.log(item);
+      var returnBudget = 0;
+      switch (searchedTransactionType) {
+        case "SELL":
+          returnBudget =
+            Object.keys(item.sellInformation).length > 0
+              ? item.sellInformation.price +
+                item.sellInformation.managementFee +
+                item.sellInformation.sinkingFund
+              : 0;
+          break;
+        case "RENT":
+          returnBudget =
+            Object.keys(item.rentInformation).length > 0
+              ? item.rentInformation.rentFee +
+                item.rentInformation.managementFee +
+                item.rentInformation.sinkingFund
+              : 0;
+          break;
+
+        default:
+          break;
+      }
+      return returnBudget;
+    },
+    searchBuyerRequirement(id, searchedTransactionType) {
+      searchedTransactionType;
+      this.setProcessing(true);
       const options = {
         id: id,
         data: {},
@@ -534,27 +582,51 @@ export default {
 
       Service.searchBuyerRequirement(
         options,
-        (response) => {
+        async (response) => {
           if (response.data) {
-            this.setProcessing(false);
             this.selected = [];
             this.items = [];
             if (response.data.length > 0) {
-              response.data.sort((a, b) => {
+              await response.data.sort((a, b) => {
                 return b.share - a.share;
               });
-              response.data.forEach((element) => {
+              await response.data.forEach((element) => {
                 var obj = {};
                 obj.propertyItemCol = {
                   city: element.locationCity,
-                  project: element.projectName
+                  projectName: element.projectName
                     ? element.projectName
                     : "-- No Project --",
-                  revenue: "200K/month",
+                  pid: element.pid,
+                  budget:
+                    searchedTransactionType == "RENT"
+                      ? "Rs. " +
+                        CommonFunctions.numberWithCommas(
+                          this.setBudget(searchedTransactionType, element)
+                        ) +
+                        "/month"
+                      : "Rs. " +
+                        CommonFunctions.numberWithCommas(
+                          this.setBudget(searchedTransactionType, element)
+                        ),
                 };
                 obj.otherDetails = {
-                  username: "Atif",
-                  phoneNo: "0773256787",
+                  agentName:
+                    searchedTransactionType == "RENT"
+                      ? element.rentAgentName
+                        ? element.rentAgentName
+                        : ""
+                      : element.sellAgentName
+                      ? element.sellAgentName
+                      : "",
+                  agentContactNo:
+                    searchedTransactionType == "RENT"
+                      ? element.rentAgetMobile
+                        ? element.rentAgetMobile
+                        : ""
+                      : element.sellAgetMobile
+                      ? element.sellAgetMobile
+                      : "",
                 };
                 obj.allDetails = element;
                 obj.propertyId = element.pid;
@@ -564,6 +636,7 @@ export default {
                 this.items.push(obj);
               });
             }
+            this.setProcessing(false);
           }
         },
         (error) => {
@@ -584,6 +657,7 @@ export default {
       this.$emit("close-dialog-property-list", this.dialog);
       this.items = [];
       this.buyerRequirementId = "";
+      this.searchedTransactionType = "";
       this.selected = [];
     },
   },
