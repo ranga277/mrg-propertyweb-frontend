@@ -95,7 +95,8 @@ export default {
       detailObj: {},
       refreshKey: Math.random(),
       images: [],
-      step: -1
+      step: -1,
+      defaultImageUploaderOpen: false,
     };
   },
   components: {
@@ -135,8 +136,10 @@ export default {
       this.resetData();
       this.refreshKey = Math.random();
     },
-    openDrawer(detailObj) {
-      this.detailObj = JSON.parse(JSON.stringify(detailObj));
+    openDrawer(obj) {
+      console.log("defaultImageUploaderOpen: ", obj.defaultImageUploaderOpen);
+      this.detailObj = JSON.parse(JSON.stringify(obj.data));
+      this.defaultImageUploaderOpen = obj.defaultImageUploaderOpen;
       this.drawer = true;
     },
     onDragOver() {
@@ -229,7 +232,13 @@ export default {
         options,
         (response) => {
           if (response.status === 200) {
-            console.log("response.data: ", response.data, index, imagesLength, this.step);
+            console.log(
+              "response.data: ",
+              response.data,
+              index,
+              imagesLength,
+              this.step
+            );
             this.detailObj.attachedPhotos.push(response.data);
             this.step = this.step + 1;
             if (imagesLength - 1 == this.step) this.successComplete();
@@ -255,7 +264,7 @@ export default {
           this.detailObj.attachedPhotos
         );
         this.updateApartment(this.detailObj);
-      }else if (this.detailObj.propertyClass == PropertyTypeEnums.HOUSE) {
+      } else if (this.detailObj.propertyClass == PropertyTypeEnums.HOUSE) {
         EventBus.emit(
           "image-upload-data-emitted",
           this.detailObj.attachedPhotos
@@ -273,7 +282,12 @@ export default {
 
       Service.updateApartment(
         options,
-        () => {},
+        (res) => {
+          if (res && this.defaultImageUploaderOpen) {
+            EventBus.emit("refresh-data-after-defaultImageUploaderOpen");
+            this.defaultImageUploaderOpen = false;
+          }
+        },
         (err) => {
           console.log(err);
           this.Alert.error(
@@ -292,7 +306,12 @@ export default {
 
       Service.updateHouse(
         options,
-        () => {},
+        (res) => {
+          if (res && this.defaultImageUploaderOpen) {
+            EventBus.emit("refresh-data-after-defaultImageUploaderOpen");
+            this.defaultImageUploaderOpen = false;
+          }
+        },
         (err) => {
           console.log(err);
           this.Alert.error(

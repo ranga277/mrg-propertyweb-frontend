@@ -344,7 +344,7 @@ export default {
         { title: "Name", key: "fullName" },
         { title: "WhatsApp", key: "whatsAppNumber" },
         { title: "Mobile", key: "mobileNumber" },
-        { title: "City", key: "city" },
+        { title: "City", key: "locationCity" },
         { title: "Address", key: "address" },
         { title: "Email", key: "email" },
         // { title: "No Of Properties", key: "noOfProperties" },
@@ -425,9 +425,15 @@ export default {
           descending: false,
           filterData: [
             {
+              property: "staff",
+              value: false,
+              operator: this.FilteringOperators.EQUAL,
+            },
+            {
               property: "status",
               value: "DELETED",
               operator: this.FilteringOperators.STRING_NOT_EQUAL,
+              groupingOperator: "AND",
             },
             {
               property: "fullName",
@@ -470,10 +476,16 @@ export default {
       const options = {
         data: {
           filterData: [
+          {
+              property: "staff",
+              value: false,
+              operator: this.FilteringOperators.EQUAL,
+            },
             {
               property: "status",
               value: "DELETED",
               operator: this.FilteringOperators.STRING_NOT_EQUAL,
+              groupingOperator: "AND",
             },
             {
               property: "fullName",
