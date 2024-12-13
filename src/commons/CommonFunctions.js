@@ -11,7 +11,7 @@ class CommonFunctions {
 
         // Will display time in 10:30:23 format
         var formattedDateTime =
-            date.toLocaleDateString() +
+            date.toLocaleDateString('en-CA') +
             " " +
             hours +
             ":" +
