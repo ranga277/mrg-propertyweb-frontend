@@ -47,9 +47,18 @@
           <v-img
             width="50"
             v-if="props.item.status == 'NEW' && props.item.received == false"
+            src="@/assets/img/emptyDocIcon.svg"
+          ></v-img>
+          <v-img
+            width="50"
+            v-else-if="props.item.mediaType == 'pdf'"
+            src="@/assets/img/pdfIcon.svg"
+          ></v-img>
+          <v-img
+            width="50"
+            v-else-if="props.item.mediaType == 'image'"
             src="@/assets/img/docIcon.svg"
           ></v-img>
-          <v-img width="50" v-else src="@/assets/img/pdfIcon.svg"></v-img>
         </template>
         <template v-slot:[`item.remark`]="props">
           {{ props.item.remark ? props.item.remark : "---" }}
@@ -86,6 +95,7 @@
               variant="outlined"
               :color="btnColor"
               width="100px"
+              @click="viewDocument(props.item)"
               >View</v-btn
             >
             <v-btn
@@ -123,6 +133,18 @@
       style="display: none"
       @change="(event) => handleFileUpload(event)"
     />
+    <PdfViewerDialog
+      :title="'View PDF'"
+      :viewItem="viewItem"
+      :showDialog="showPdfDialog"
+      @close-dialog="closePdfDialog"
+    />
+    <ImageViewerDialog
+      :title="'View Image'"
+      :viewItem="viewItem"
+      :showDialog="showImageDialog"
+      @close-dialog="closeImageDialog"
+    />
   </div>
 </template>
 
@@ -133,10 +155,13 @@ import CommonFunctions from "@/commons/CommonFunctions";
 import { DocumentStatusEnums } from "@/commons/enums";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import { mapActions } from "vuex";
+import PdfViewerDialog from "@/components/mediaViewers/PdfViewerDialog.vue";
+import ImageViewerDialog from "@/components/mediaViewers/ImageViewerDialog.vue";
 
 export default {
   data() {
     return {
+      showImageDialog: false,
       DocumentStatusEnums,
       itemsPerPage: -1,
       primaryColor: ColorVariables.mainTxtColor,
@@ -174,6 +199,8 @@ export default {
       ],
       selectedItem: {},
       detailObj: {},
+      showPdfDialog: false,
+      viewItem: {},
     };
   },
   created() {},
@@ -183,10 +210,14 @@ export default {
         // console.log("propertyDetailObj additional: ", val);
         this.detailObj = val;
         this.getDocumentItems(val.documents);
-      }else {
+      } else {
         this.detailObj = {};
       }
     },
+  },
+  components: {
+    PdfViewerDialog,
+    ImageViewerDialog,
   },
   props: {
     activeTab: String,
@@ -220,6 +251,22 @@ export default {
 
   methods: {
     ...mapActions(["setProcessing"]),
+    viewDocument(item) {
+      this.viewItem = item;
+      if (item.mediaType == "image") {
+        this.showImageDialog = true;
+      } else if (item.mediaType == "pdf") {
+        this.showPdfDialog = true;
+      }
+    },
+    closeImageDialog() {
+      this.showImageDialog = false;
+      this.viewItem = {};
+    },
+    closePdfDialog() {
+      this.showPdfDialog = false;
+      this.viewItem = {};
+    },
     statusChanged(status) {
       this.detailObj.status = status;
     },

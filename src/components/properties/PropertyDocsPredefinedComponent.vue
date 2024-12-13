@@ -31,9 +31,18 @@
         <v-img
           width="50"
           v-if="props.item.status == 'NEW' && props.item.received == false"
+          src="@/assets/img/emptyDocIcon.svg"
+        ></v-img>
+        <v-img
+          width="50"
+          v-else-if="props.item.mediaType == 'pdf'"
+          src="@/assets/img/pdfIcon.svg"
+        ></v-img>
+        <v-img
+          width="50"
+          v-else-if="props.item.mediaType == 'image'"
           src="@/assets/img/docIcon.svg"
         ></v-img>
-        <v-img width="50" v-else src="@/assets/img/pdfIcon.svg"></v-img>
       </template>
       <template v-slot:[`item.remark`]="props">
         {{ props.item.remark ? props.item.remark : "---" }}
@@ -114,6 +123,12 @@
     :showDialog="showPdfDialog"
     @close-dialog="closePdfDialog"
   />
+  <ImageViewerDialog
+    :title="'View Image'"
+    :viewItem="viewItem"
+    :showDialog="showImageDialog"
+    @close-dialog="closeImageDialog"
+  />
 </template>
 
 <script>
@@ -123,7 +138,8 @@ import { mapActions } from "vuex";
 import EventBus from "@/commons/EventBus";
 import { DocumentStatusEnums } from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
-import PdfViewerDialog from "@/components/PdfViewerDialog.vue";
+import PdfViewerDialog from "@/components/mediaViewers/PdfViewerDialog.vue";
+import ImageViewerDialog from "@/components/mediaViewers/ImageViewerDialog.vue";
 
 export default {
   data() {
@@ -166,7 +182,8 @@ export default {
       selectedItem: {},
       showPdfDialog: false,
       viewItem: {},
-      detailObj: {}
+      detailObj: {},
+      showImageDialog: false
     };
   },
   created() {},
@@ -176,13 +193,14 @@ export default {
         // console.log("propertyDetailObj predefined: ", val);
         this.detailObj = val;
         this.getDocumentItems(val.documents);
-      }else {
+      } else {
         this.detailObj = {};
       }
     },
   },
   components: {
     PdfViewerDialog,
+    ImageViewerDialog,
   },
   props: {
     activeTab: String,
@@ -211,7 +229,15 @@ export default {
     },
     viewDocument(item) {
       this.viewItem = item;
-      // this.showPdfDialog = true;
+      if (item.mediaType == "image") {
+        this.showImageDialog = true;
+      } else if (item.mediaType == "pdf") {
+        this.showPdfDialog = true;
+      }
+    },
+    closeImageDialog() {
+      this.showImageDialog = false;
+      this.viewItem = {};
     },
     closePdfDialog() {
       this.showPdfDialog = false;

@@ -16,7 +16,7 @@
 // import CustomMapWithAdvancedMarkers from "@/components/googleMap/CustomMapWithAdvancedMarkers.vue";
 import ImageSliderComponent from "@/components/ImageSliderComponent.vue";
 import ImageUploadComponent from "@/components/ImageUploadComponent.vue";
-import PdfViewerDialog from "@/components/PdfViewerDialog.vue";
+import PdfViewerDialog from "@/components/mediaViewers/PdfViewerDialog.vue";
 export default {
   components: {
     // CustomMapWithAdvancedMarkers,
