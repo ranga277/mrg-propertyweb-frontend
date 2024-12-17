@@ -20,38 +20,6 @@
       </div>
     </v-radio-group>
   </v-col>
-  <v-col cols="12" class="pb-0">
-    <div style="display: flex; gap: 3%; align-items: center">
-      <div
-        style="
-          font-size: 16px;
-          font-weight: bold;
-          padding-bottom: 5px;
-          display: flex;
-          gap: 5px;
-        "
-      >
-        Preferred Project
-        <!-- <div style="color: red">*</div> -->
-      </div>
-      <div style="flex: 1 0 auto">
-        <v-autocomplete
-          v-model="inputObj.preferedProjectId"
-          min-width="200px"
-          placeholder="Select from the list"
-          :items="apartmentProjectList"
-          item-title="name"
-          item-value="projectId"
-          hide-details
-          density="compact"
-          variant="outlined"
-          bg-color="white"
-          clearable
-          @update:modelValue="preferedProjectChanged"
-        ></v-autocomplete>
-      </div>
-    </div>
-  </v-col>
   <v-col cols="12" class="pb-0" v-if="inputObj.preferedProjectId">
     <div style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center">
       <v-checkbox
@@ -221,6 +189,73 @@
       "
     >
       <v-checkbox
+        v-model="inputObj.sqftAreaFilter"
+        :color="primaryBtnColor"
+        hide-details
+        density="compact"
+        @update:modelValue="sqftAreaFilterChanged"
+      ></v-checkbox>
+      Land Area (perches)
+      <!-- <div style="color: red">*</div> -->
+    </div>
+  </v-col>
+  <v-col cols="12" class="pb-0 pt-1">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; column-gap: 5%">
+      <div>
+        <div
+          style="font-size: 16px; padding-bottom: 5px; display: flex; gap: 5px"
+        >
+          Minimum
+          <!-- <div style="color: red">*</div> -->
+        </div>
+        <div style="flex: 1 0 auto">
+          <v-text-field
+            v-model.number="inputObj.sqftAreaMin"
+            type="number"
+            variant="outlined"
+            density="compact"
+            persistent-counter
+            placeholder="Number"
+            bg-color="white"
+            hide-details
+            :disabled="!inputObj.sqftAreaFilter"
+          ></v-text-field>
+        </div>
+      </div>
+      <div>
+        <div
+          style="font-size: 16px; padding-bottom: 5px; display: flex; gap: 5px"
+        >
+          Maximum
+          <!-- <div style="color: red">*</div> -->
+        </div>
+        <div style="flex: 1 0 auto">
+          <v-text-field
+            v-model.number="inputObj.sqftAreaMax"
+            type="number"
+            variant="outlined"
+            density="compact"
+            persistent-counter
+            placeholder="Number"
+            bg-color="white"
+            hide-details
+            :disabled="!inputObj.sqftAreaFilter"
+          ></v-text-field>
+        </div>
+      </div>
+    </div>
+  </v-col>
+  <v-col cols="12" class="pb-0">
+    <div
+      style="
+        font-size: 16px;
+        font-weight: bold;
+        display: flex;
+        gap: 5px;
+        align-items: center;
+      "
+    >
+      <v-checkbox
         v-model="inputObj.budgetFilter"
         :color="primaryBtnColor"
         hide-details
@@ -286,6 +321,39 @@
       </div>
     </div>
   </v-col>
+  <v-col
+    cols="12"
+    class="pb-0"
+    style="display: flex; align-items: center; gap: 5%"
+  >
+    <div style="font-size: 16px; font-weight: bold; display: flex; gap: 5px">
+      Electricity
+      <!-- <div style="color: red">*</div> -->
+    </div>
+    <div style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px">
+      <div
+        v-for="(item, idx) in electricityTypes"
+        :key="idx"
+        style="
+          display: flex;
+          gap: 10px;
+          align-items: center;
+          width: fit-content;
+        "
+      >
+        <v-checkbox
+          :color="primaryBtnColor"
+          v-model="inputObj.condition"
+          :value="item"
+          hide-details
+          density="compact"
+        ></v-checkbox>
+        <div style="width: 100%">
+          {{ item }}
+        </div>
+      </div>
+    </div>
+  </v-col>
   <v-col cols="12" class="pb-0">
     <div style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center">
       <v-checkbox
@@ -336,12 +404,12 @@
     style="display: flex; align-items: center; gap: 5%"
   >
     <div style="font-size: 16px; font-weight: bold; display: flex; gap: 5px">
-      Unit Directions
+      Application
       <!-- <div style="color: red">*</div> -->
     </div>
     <div style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px">
       <div
-        v-for="(item, idx) in unitDirectionTypes"
+        v-for="(item, idx) in applicationTypes"
         :key="idx"
         style="
           display: flex;
@@ -353,6 +421,101 @@
         <v-checkbox
           :color="primaryBtnColor"
           v-model="inputObj.unitDirection"
+          :value="item"
+          hide-details
+          density="compact"
+        ></v-checkbox>
+        <div style="width: 100%">
+          {{ item }}
+        </div>
+      </div>
+    </div>
+  </v-col>
+  <v-col
+    cols="12"
+    class="pb-0"
+    style="display: flex; align-items: center; gap: 5%"
+  >
+    <div style="font-size: 16px; font-weight: bold; display: flex; gap: 5px">
+      House Direction
+      <!-- <div style="color: red">*</div> -->
+    </div>
+    <div style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px">
+      <div
+        v-for="(item, idx) in directionsTypes"
+        :key="idx"
+        style="
+          display: flex;
+          gap: 10px;
+          align-items: center;
+          width: fit-content;
+        "
+      >
+        <v-checkbox
+          :color="primaryBtnColor"
+          v-model="inputObj.furnishing"
+          :value="item"
+          hide-details
+          density="compact"
+        ></v-checkbox>
+        <div style="width: 100%">
+          {{ item }}
+        </div>
+      </div>
+    </div>
+  </v-col>
+  <v-col
+    cols="12"
+    class="pb-0"
+    style="display: flex; align-items: center; gap: 5%"
+  >
+    <div style="font-size: 16px; font-weight: bold; display: flex; gap: 5px">
+      Views
+      <!-- <div style="color: red">*</div> -->
+    </div>
+    <div
+      style="
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+        font-size: 15px;
+        width: 100%;
+      "
+    >
+      <v-combobox
+        density="compact"
+        variant="outlined"
+        v-model="inputObj.views"
+        hide-details
+        multiple
+        placeholder="Views"
+        :items="['Sea View', 'Mountain View', 'River View', 'Paddy Field View']"
+      ></v-combobox>
+    </div>
+  </v-col>
+  <v-col
+    cols="12"
+    class="pb-0"
+    style="display: flex; align-items: center; gap: 5%"
+  >
+    <div style="font-size: 16px; font-weight: bold; display: flex; gap: 5px">
+      Access Road
+      <!-- <div style="color: red">*</div> -->
+    </div>
+    <div style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px">
+      <div
+        v-for="(item, idx) in roadAccessTypes"
+        :key="idx"
+        style="
+          display: flex;
+          gap: 10px;
+          align-items: center;
+          width: fit-content;
+        "
+      >
+        <v-checkbox
+          :color="primaryBtnColor"
+          v-model="inputObj.furnishing"
           :value="item"
           hide-details
           density="compact"
@@ -402,12 +565,12 @@
     style="display: flex; align-items: center; gap: 5%"
   >
     <div style="font-size: 16px; font-weight: bold; display: flex; gap: 5px">
-      Occupation
+      Other
       <!-- <div style="color: red">*</div> -->
     </div>
     <div style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px">
       <div
-        v-for="(item, idx) in occupationTypes"
+        v-for="(item, idx) in otherTypes"
         :key="idx"
         style="
           display: flex;
@@ -418,7 +581,7 @@
       >
         <v-checkbox
           :color="primaryBtnColor"
-          v-model="inputObj.occupation"
+          v-model="inputObj.furnishing"
           :value="item"
           hide-details
           density="compact"
@@ -434,28 +597,42 @@
     class="pb-0"
     style="display: flex; align-items: center; gap: 5%"
   >
-    <div style="font-size: 16px; font-weight: bold; display: flex; gap: 5px">
-      Views
-      <!-- <div style="color: red">*</div> -->
-    </div>
-    <div
-      style="
-        display: flex;
-        gap: 5px;
-        flex-wrap: wrap;
-        font-size: 15px;
-        width: 100%;
-      "
-    >
-      <v-combobox
-        density="compact"
-        variant="outlined"
-        v-model="inputObj.views"
+    <div style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center">
+      <v-checkbox
+        v-model="inputObj.noOfRoomsFilter"
+        :color="primaryBtnColor"
         hide-details
-        multiple
-        placeholder="Views"
-        :items="['Sea View', 'Mountain View', 'River View', 'Paddy Field View']"
-      ></v-combobox>
+        density="compact"
+        @update:modelValue="noOfRoomsFilterChanged"
+      ></v-checkbox>
+      <div style="font-weight: bold">Multiple Floors</div>
+    </div>
+    <div style="flex: 1 0 auto">
+      <div
+        style="
+          font-size: 16px;
+          font-weight: bold;
+          padding-bottom: 5px;
+          display: flex;
+          gap: 5px;
+        "
+      >
+        No of Floors
+        <!-- <div style="color: red">*</div> -->
+      </div>
+      <div>
+        <v-text-field
+          v-model.number="inputObj.noOfFloors"
+          type="number"
+          variant="outlined"
+          density="compact"
+          persistent-counter
+          placeholder="Number"
+          bg-color="white"
+          hide-details
+          :disabled="!inputObj.noOfRoomsFilter"
+        ></v-text-field>
+      </div>
     </div>
   </v-col>
   <v-col
@@ -558,7 +735,7 @@
         density="compact"
         @update:modelValue="noOfParkingsFilterChanged"
       ></v-checkbox>
-      <div style="font-weight: bold">Parkings</div>
+      <div style="font-weight: bold">Parking</div>
     </div>
     <div style="flex: 1 0 auto">
       <div
@@ -570,7 +747,7 @@
           gap: 5px;
         "
       >
-        No of Parkings
+        Covered
         <!-- <div style="color: red">*</div> -->
       </div>
       <div>
@@ -587,30 +764,31 @@
         ></v-text-field>
       </div>
     </div>
-  </v-col>
-  <v-col cols="12" class="pb-0">
-    <div style="display: flex; align-items: center; gap: 5%">
+    <div style="flex: 1 0 auto">
       <div
-        style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center"
+        style="
+          font-size: 16px;
+          font-weight: bold;
+          padding-bottom: 5px;
+          display: flex;
+          gap: 5px;
+        "
       >
-        <v-checkbox
-          v-model="inputObj.maidsRoom"
-          :color="primaryBtnColor"
-          hide-details
-          density="compact"
-        ></v-checkbox>
-        <div style="font-weight: bold">Maid Rooms</div>
+        Uncovered
+        <!-- <div style="color: red">*</div> -->
       </div>
-      <div
-        style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center"
-      >
-        <v-checkbox
-          v-model="inputObj.maidToiletAndBathroom"
-          :color="primaryBtnColor"
-          hide-details
+      <div>
+        <v-text-field
+          v-model.number="inputObj.noOfParkings"
+          type="number"
+          variant="outlined"
           density="compact"
-        ></v-checkbox>
-        <div style="font-weight: bold">Maid Toilets</div>
+          persistent-counter
+          placeholder="Number"
+          bg-color="white"
+          hide-details
+          :disabled="!inputObj.noOfParkingsFilter"
+        ></v-text-field>
       </div>
     </div>
   </v-col>
@@ -654,8 +832,10 @@ export default {
         },
       ],
       furnishingTypes: ["Furnished", "Semi Furnished", "Unfurnished"],
+      electricityTypes: ["3 Phase", "Single Phase"],
       conditionTypes: ["Brand New", "Refurbished", "Used"],
-      unitDirectionTypes: [
+      applicationTypes: ["Residential", "Main road facing", "Commercial", "Semi-commercial"],
+      directionsTypes: [
         "North",
         "West",
         "East",
@@ -665,7 +845,8 @@ export default {
         "South East",
         "South West",
       ],
-      occupationTypes: ["Vacant", "Owner Occupied", "Rented"],
+      roadAccessTypes: ["Carpted", "Tar", "Concrete", "Gravel", "Brick"],
+      otherTypes: ["Hot Water", "Maids Room", "Maids Toilet"],
       headersLocation: [
         { title: "Cities", key: "cities" },
         { title: "Latitude", key: "latitude" },
