@@ -393,27 +393,31 @@
                 </div> -->
                 <!-- <div v-if="attachment == 'image'"> -->
                 <v-row>
-                  <v-col
-                    v-for="(
+                  <template v-for="(
                       document, index
                     ) in selectedCommunicationTrailEntry.attachments"
-                    :key="index"
+                    :key="index">
+                  <v-col                    
                     cols="2"
-                  >
-                    <v-img
+                    
                       v-if="
                         attachment == 'image' && document.mediaType === 'image'
                       "
+                  >
+                    <v-img
                       :src="getMedia(document.documentId, true)"
                       aspect-ratio="1.5"
                       class="rounded-lg"
                       @click="handleMediaPreview(document.documentId, 'image')"
-                    ></v-img>
-                    <!-- Audio Thumbnails with Play Button -->
-                    <div
-                      v-if="
+                    ></v-img>                    
+                  </v-col>
+                  <!-- Audio Thumbnails with Play Button -->
+                   <v-col                    
+                    cols="2" v-if="
                         attachment == 'audio' && document.mediaType === 'audio'
-                      "
+                      ">
+                    <div
+                      
                       class="audio-thumbnail"
                        @click="handleMediaPreview(document.documentId, 'audio')"
                     >
@@ -424,7 +428,8 @@
                         <p>{{document.name}}</p>
                       </div>
                     </div>
-                  </v-col>
+                    </v-col>
+                  </template>
                 </v-row>
                 <!-- Popup (Modal) -->
                 <v-dialog v-model="mediaPreviewDialog" max-width="800">
