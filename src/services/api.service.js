@@ -97,9 +97,14 @@ class Service {
         CALLERS.caller(options, callback, errorCallback);
     }
 
-    setBuyerStatus(options, callback, errorCallback) {
+    setBuyerStatus(options, callback, errorCallback) {    
         options.url = `/buyers/${options.id}/set_status`;
         options.method = Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+    getPopertiBuyerList(options, callback, errorCallback) {
+        options.url = `/properties/${options.id}/buyer_list`;
+        options.method = Methods.POST;
         CALLERS.caller(options, callback, errorCallback);
     }
 
@@ -464,6 +469,11 @@ class Service {
     getCommunicationTrailsCount(options, callback, errorCallback) {
         options.url = '/communication_trails/count';
         options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+    updateCommunicationTrail(options, callback, errorCallback) {
+        options.url = '/communication_trails/';
+        options.method = Methods.PUT;
         CALLERS.caller(options, callback, errorCallback);
     }
 
