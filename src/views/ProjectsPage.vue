@@ -469,8 +469,8 @@ export default {
     getListData(tabValue) {
       switch (tabValue) {
         case PropertyTypeEnums.APARTMENT:
-        this.getApartmentProjectCount();
-        this.getApartmentProjectList(this.currentPage, this.itemsPerPage);
+          this.getApartmentProjectCount();
+          this.getApartmentProjectList(this.currentPage, this.itemsPerPage);
           break;
         case PropertyTypeEnums.LAND:
           break;

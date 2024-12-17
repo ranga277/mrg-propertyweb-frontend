@@ -54,6 +54,7 @@
   <StateChangeDrawer
     :showStateChangeDrawer="showStateChangeDrawer"
     :statusObj="statusObj"
+    :itemId="itemId"
     :stateChangeType="stateChangeType"
     @close-navigation-drawer-emitted="closeNavigation"
     @refresh-statuses-emitted="refreshStatuses"

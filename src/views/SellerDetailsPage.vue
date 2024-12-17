@@ -548,7 +548,10 @@
         Property Details
       </div>
     </v-row>
-    <PropertyDetailsComponent :selectedProperty="selectedProperty" :isPublic="false"/>
+    <PropertyDetailsComponent
+      :selectedProperty="selectedProperty"
+      :isPublic="false"
+    />
   </v-navigation-drawer>
 </template>
 
@@ -647,6 +650,12 @@ export default {
     totalPages() {
       return Math.ceil(this.totalCount / this.itemsPerPage);
     },
+  },
+  mounted() {
+    EventBus.on("refresh-data-after-defaultImageUploaderOpen", this.reloadList);
+  },
+  beforeUnmount() {
+    EventBus.off("refresh-data-after-defaultImageUploaderOpen", this.reloadList);
   },
 
   methods: {

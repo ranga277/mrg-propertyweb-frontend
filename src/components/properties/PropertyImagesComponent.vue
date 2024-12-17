@@ -4,7 +4,10 @@
     style="display: flex; flex-direction: column; flex: 1 0 auto"
   >
     <!-- <div style="width: 100px; height: 100%; flex: 1 0 auto" class="mt-2"> -->
-    <div style="display: flex; justify-content: flex-end; align-items: center" v-if="!showOnlySubTabs">
+    <div
+      style="display: flex; justify-content: flex-end; align-items: center"
+      v-if="!showOnlySubTabs"
+    >
       <v-btn
         v-if="items.length > 0"
         variant="outlined"
@@ -87,7 +90,7 @@ export default {
     activeTab: String,
     tabType: Object,
     propertyDetailObj: Object,
-    showOnlySubTabs: Boolean
+    showOnlySubTabs: Boolean,
   },
   components: {
     ImageSliderComponent,
@@ -156,7 +159,11 @@ export default {
     addMoreImages() {
       var obj = JSON.parse(JSON.stringify(this.detailObj));
       obj.attachedPhotos = this.items;
-      EventBus.emit("open-drawer-new-image-upload", obj);
+      var defaultImageUploaderOpen = false;
+      EventBus.emit("open-drawer-new-image-upload", {
+        data: obj,
+        defaultImageUploaderOpen: defaultImageUploaderOpen,
+      });
     },
     getDocumentItems(items) {
       this.loading = true;

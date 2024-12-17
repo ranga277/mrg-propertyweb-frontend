@@ -391,6 +391,7 @@
         </ol>
       </div>
     </v-row> -->
+    <ImageUploadNavigationDrawer />
   </div>
 </template>
   
@@ -401,6 +402,8 @@ import { PropertyTypeEnums } from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
 import globals from "@/globals";
 import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
+import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
+import EventBus from "@/commons/EventBus";
 
 export default {
   data() {
@@ -485,11 +488,21 @@ export default {
   },
   components: {
     TableThumbnailImageComponent,
+    ImageUploadNavigationDrawer,
   },
   computed: {
     totalPages() {
       return Math.ceil(this.totalCount / this.itemsPerPage);
     },
+  },
+  mounted() {
+    EventBus.on("refresh-data-after-defaultImageUploaderOpen", this.reloadList);
+  },
+  beforeUnmount() {
+    EventBus.off(
+      "refresh-data-after-defaultImageUploaderOpen",
+      this.reloadList
+    );
   },
   created() {
     this.getListData(this.tabValue);

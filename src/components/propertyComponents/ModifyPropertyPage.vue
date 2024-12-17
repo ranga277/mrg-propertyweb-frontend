@@ -59,7 +59,10 @@
       v-if="activeTab == PropertyTypeEnums.HOUSE"
       :type="activeTab"
     />
-    <LandProperty v-if="activeTab == PropertyTypeEnums.LAND" :type="activeTab" />
+    <LandProperty
+      v-if="activeTab == PropertyTypeEnums.LAND"
+      :type="activeTab"
+    />
   </div>
 </template>
 

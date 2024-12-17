@@ -27,7 +27,12 @@
         class="ma-0 main-v-card-border-color-class"
         style="flex: 1 0 auto; height: 100px"
       >
-        <PDF v-if="srcUrl" :src="viewItem.documentUrlOriginal ? srcUrl : ''" />
+
+        <PDF
+          v-if="srcUrl"
+          :src="viewItem.documentUrlOriginal ? srcUrl : ''"
+        />
+        <!-- :password="false" -->
       </div>
     </v-card>
   </v-dialog>
@@ -41,7 +46,7 @@ export default {
   data() {
     return {
       dialog: false,
-      srcUrl: ""
+      srcUrl: "",
     };
   },
   watch: {
@@ -65,21 +70,30 @@ export default {
     getPdf(item) {
       this.getPdfData(item);
     },
+    convertBlobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob); // Convert to Base64
+      });
+    },
     getPdfData(document) {
       const options = {
+        responseType: "blob",
         isThumb: false,
         id: document.documentId,
       };
 
       Service.getPdfData(
         options,
-        (res) => {
-          if (res.data) {
-            // const blob = new Blob([res.data], {
-            //   type: "application/pdf",
-            // });
-            // const url = URL.createObjectURL(res.data);
-            this.srcUrl = res.data;
+        async (res) => {
+          if (res) {
+            const blob = new Blob([res.data], {
+              type: "application/pdf",
+            });
+            const base64Data = await this.convertBlobToBase64(blob);
+            this.srcUrl = base64Data;
           }
         },
         (err) => {
