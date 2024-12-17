@@ -495,17 +495,17 @@
                       Buyer
                     </v-chip>
                     <!-- <v-combobox :items=buyerList class="mr-2" style="width: 250px"></v-combobox> -->
-                    <!-- <v-combobox v-model="selectedBuyerId" :items="buyerList"   small-chips  class="custom-combobox" style="width: 250px; padding:0px  "
-                     item-value="buyerId" item-title="displayText" ></v-combobox> -->
+                    <v-combobox v-model="selectedBuyerId" :items="buyerList"   style="width: 250px; "
+                     item-value="buyerId" item-title="displayText" ></v-combobox>
 
             
-                      <div class="custom-combobox-container">
+                      <!-- <div class="custom-combobox-container">
                         <select v-model="selectedBuyerId" class="custom-combobox" :style="{ width: '250px' }">
                           <option v-for="buyer in buyerList" :key="buyer.buyerId" :value="buyer.buyerId">
                             {{ buyer.displayText }}
                           </option>
                         </select>
-                      </div>
+                      </div> -->
               
                   </div>
 
