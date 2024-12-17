@@ -490,33 +490,9 @@
               <span class="font-weight-black text-caption">Attachments</span>
 
               <div v-if="selectedCommunicationTrailEntry.attachments != null">
-                <div
-                  v-for="(count, mediaType) in groupAttachments(
-                    selectedCommunicationTrailEntry.attachments
-                  )"
-                  :key="mediaType"
-                  class="d-flex align-center"
-                >
+                <div class="d-flex align-center">
                   <div>
-                    <v-badge
-                      v-if="count > 0 && mediaType === 'audio'"
-                      :value="count"
-                      color="red"
-                      overlap
-                      bottom
-                      right
-                      class="custom-badge"
-                    >
-                      <v-btn class="ma-1" @click="attachment = 'audio'">
-                        <v-img
-                          src="@/assets/img/audioAttahment.svg"
-                          width="32"
-                          height="32"
-                          contain
-                        />
-                      </v-btn>
-                    </v-badge>
-                    <v-btn v-else class="ma-1" @click="attachment = 'audio'">
+                    <v-btn class="ma-1" @click="attachment = 'audio'">
                       <v-img
                         src="@/assets/img/audioAttahment.svg"
                         width="32"
@@ -527,24 +503,7 @@
                   </div>
 
                   <div>
-                    <v-badge
-                      v-if="count > 0 && mediaType === 'image'"
-                      :value="count"
-                      color="red"
-                      overlap
-                      bottom
-                      right
-                    >
-                      <v-btn class="ma-1" @click="attachment = 'image'">
-                        <v-img
-                          src="@/assets/img/imageAttachment.svg"
-                          width="32"
-                          height="32"
-                          contain
-                        />
-                      </v-btn>
-                    </v-badge>
-                    <v-btn v-else class="ma-1" @click="attachment = 'image'">
+                    <v-btn class="ma-1" @click="attachment = 'image'">
                       <v-img
                         src="@/assets/img/imageAttachment.svg"
                         width="32"
@@ -555,24 +514,7 @@
                   </div>
 
                   <div>
-                    <v-badge
-                      v-if="count > 0 && mediaType === 'link'"
-                      :value="count"
-                      color="red"
-                      overlap
-                      bottom
-                      right
-                    >
-                      <v-btn class="ma-1" @click="attachment = 'link'">
-                        <v-img
-                          src="@/assets/img/linkAttachment.svg"
-                          width="32"
-                          height="32"
-                          contain
-                        />
-                      </v-btn>
-                    </v-badge>
-                    <v-btn v-else class="ma-1" @click="attachment = 'link'">
+                    <v-btn class="ma-1" @click="attachment = 'link'">
                       <v-img
                         src="@/assets/img/linkAttachment.svg"
                         width="32"
@@ -627,7 +569,7 @@
                   font-size: 12px;
                 "
               >
-                <div v-if="attachment == 'audio'">
+                <!-- <div v-if="attachment == 'audio'">
                   <div v-for="audio in audios" :key="audio">
                     {{ audio }}
                   </div>
@@ -636,55 +578,73 @@
                   <div v-for="link in links" :key="link">
                     {{ link }}
                   </div>
-                </div>
-                <div v-if="attachment == 'image'">
-                  <v-row>
-                    <v-col
-                      v-for="(
-                        document, index
-                      ) in selectedCommunicationTrailEntry.attachments"
-                      :key="index"
-                      cols="2"
+                </div> -->
+                <!-- <div v-if="attachment == 'image'"> -->
+                <v-row>
+                  <v-col
+                    v-for="(
+                      document, index
+                    ) in selectedCommunicationTrailEntry.attachments"
+                    :key="index"
+                    cols="2"
+                  >
+                    <v-img
+                      v-if="
+                        attachment == 'image' && document.mediaType === 'image'
+                      "
+                      :src="getMedia(document.documentId, true)"
+                      aspect-ratio="1.5"
+                      class="rounded-lg"
+                      @click="handleMediaPreview(document.documentId, 'image')"
+                    ></v-img>
+                    <!-- Audio Thumbnails with Play Button -->
+                    <div
+                      v-if="
+                        attachment == 'audio' && document.mediaType === 'audio'
+                      "
+                      class="audio-thumbnail"
+                       @click="handleMediaPreview(document.documentId, 'audio')"
                     >
-                      <v-img
-                        :src="getMedia(document.documentId, true)"
-                        aspect-ratio="1.5"
-                        class="rounded-lg"
-                        @click="handleMediaPreview(document.documentId,'image')"
-                      ></v-img>
-                    </v-col>
-                  </v-row>
-                  <!-- Popup (Modal) -->
-                  <v-dialog v-model="mediaPreviewDialog" max-width="800">
-                    <v-card>
-                      <!-- Dialog Close Button -->
-                      <v-card-actions>
-                        <v-spacer></v-spacer>
-                        <v-btn icon @click="mediaPreviewDialog = false">
-                          <v-icon>mdi-close</v-icon>
-                        </v-btn>
-                      </v-card-actions>
-                      <v-card-text class="d-flex justify-center">
-                        <!-- Image Viewer -->
-                        <img
-                          v-if="selectedMedia.type === 'image'"
-                          :src="selectedMedia.src"
-                          alt="Full View"
-                          style="max-width: 100%; height: auto"
-                        />
-
-                        <!-- Audio Player -->
-                        <audio
-                          v-else-if="selectedMedia.type === 'audio'"
-                          controls
+                      <div class="audio-thumbnail-inner">
+                        <v-icon size="48" class="audio-icon"
+                          >mdi-play-circle</v-icon
                         >
-                          <source :src="selectedMedia.src" type="audio/mp3" />
-                          Your browser does not support the audio element.
-                        </audio>
-                      </v-card-text>
-                    </v-card>
-                  </v-dialog>
-                </div>
+                        <p>{{document.name}}</p>
+                      </div>
+                    </div>
+                  </v-col>
+                </v-row>
+                <!-- Popup (Modal) -->
+                <v-dialog v-model="mediaPreviewDialog" max-width="800">
+                  <v-card>
+                    <!-- Dialog Close Button -->
+                    <v-card-actions>
+                      <v-spacer></v-spacer>
+                      <v-btn icon @click="mediaPreviewDialog = false">
+                        <v-icon>mdi-close</v-icon>
+                      </v-btn>
+                    </v-card-actions>
+                    <v-card-text class="d-flex justify-center">
+                      <!-- Image Viewer -->
+                      <img
+                        v-if="selectedMedia.type === 'image'"
+                        :src="selectedMedia.src"
+                        alt="Full View"
+                        style="max-width: 100%; height: auto"
+                      />
+
+                      <!-- Audio Player -->
+                      <audio
+                        v-else-if="selectedMedia.type === 'audio'"
+                        controls
+                      >
+                        <source :src="selectedMedia.src" type="audio/mp3" />
+                        Your browser does not support the audio element.
+                      </audio>
+                    </v-card-text>
+                  </v-card>
+                </v-dialog>
+                <!-- </div> -->
               </div>
             </div>
           </div>
