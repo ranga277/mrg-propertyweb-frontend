@@ -21,7 +21,7 @@
         </v-card>
         <v-card outlined class="px-0 py-0" style="flex: 1 0 auto; overflow-y: auto; height: 100px">
           <template v-for="(data, actionAt) in communicationTrailData" :key="actionAt">
-            <div style="border: 1px solid #ccc; padding: 20px; border-radius: 5px">
+            <div style="padding: 20px 20px 0 20px; border-bottom: 1px solid #ccc;">
               <v-row>
                 <v-col cols="12">
                   <strong>{{ actionAt }}</strong>
@@ -45,9 +45,10 @@
                       <!-- <v-chip color="red lighten-4" text-color="red darken-2">{{
                         item.type
                       }}</v-chip> -->
-                      <p :class="item.type === 'Seller' ? 'red ' : 'blue '">
+                      <p :style="{ color: item.type === 'Buyer' ? '#42a5f5' : '#ef5350' }">
                         {{ item.type }} :
                       </p>
+
 
 
                     </v-col>
@@ -103,7 +104,8 @@
                     </v-col>
                   </v-row>
                 </v-col>
-                <v-col cols="auto" class="d-flex flex-column ml-auto">
+                <v-row  no-gutters>
+                  <v-col cols="auto" class="d-flex flex-column ml-auto">
                   <!-- Top Row -->
 
                   <!-- <span style="font-size: x-small;">Created at</span> -->
@@ -117,6 +119,9 @@
          {{getReadableDateTime(item.createdAt).slice(0, -3)
          }}</v-row> -->
                 </v-col>
+
+                </v-row>
+             
               </v-row>
             </div>
           </template>
@@ -143,12 +148,18 @@
                 <v-row class="d-flex align-start pa-0">
                   <v-col md="8">
                     <v-row class="d-flex align-center pa-0 ma-1">
-                      <v-chip color="red lighten-4 mr-1" text-color="red darken-2">{{
-                        selectedCommunicationTrailEntry.type
+                      <p :style="{ color: selectedCommunicationTrailEntry.type === 'Buyer' ? '#42a5f5' : '#ef5350' }">
+                        {{ selectedCommunicationTrailEntry.type }} :
+                      </p>
+                      <span class="ml-1">{{
+                        selectedCommunicationTrailEntry.ownerName
+                      }}</span>
+                      <!-- <v-chip color="red lighten-4 mr-1" text-color="red darken-2">{{
+                        
                       }}</v-chip>
                       <span>{{
                         selectedCommunicationTrailEntry.ownerName
-                      }}</span>
+                      }}</span> -->
                     </v-row>
                     <v-row class="d-flex align-center pa-0 ma-1">
                       <v-chip color="amber lighten-4 mr-1" text-color="amber darken-2">{{
@@ -159,11 +170,18 @@
                           selectedCommunicationTrailEntry.actionAt
                         )
                       }}</span>
-                      <div style="margin-left: 100px">
+                     
+                    </v-row>
+                    <v-row class="d-flex align-center mt-1 mb-1" no-gutters >
+                      <v-col>
+                    <div >
                         {{ selectedCommunicationTrailEntry.comment }}
                       </div>
-                    </v-row>
                   </v-col>
+                    </v-row>
+
+                  </v-col>
+                 
 
                   <v-col cols="2">
                     <v-btn style="color: gray" @click="(updatedOn = true), getEnrty()">Update Entry</v-btn>
@@ -186,12 +204,12 @@
                     newEntryUserType = CommunicationTrailStateEnums.SELLER
                     ">Seller</v-btn>
                 <v-btn class="mx-1" @click="() => {
-                    newEntryUserType = CommunicationTrailStateEnums.BUYER;
-                    getPopertiBuyerList();
-                  }" :class="newEntryUserType == CommunicationTrailStateEnums.BUYER
-      ? 'selectedNewEntryUserType'
-      : ''
-      ">Buyer</v-btn>
+                  newEntryUserType = CommunicationTrailStateEnums.BUYER;
+
+                }" :class="newEntryUserType == CommunicationTrailStateEnums.BUYER
+                    ? 'selectedNewEntryUserType'
+                    : ''
+                    ">Buyer</v-btn>
                 <v-btn class="mx-1" @click="newEntryUserType = CommunicationTrailStateEnums.SELF" :class="newEntryUserType == CommunicationTrailStateEnums.SELF
                   ? 'selectedNewEntryUserType'
                   : ''
@@ -215,9 +233,10 @@
                         v-if="newEntryUserType === 'Buyer'">
                         Buyer
                       </v-chip>
-                      <v-combobox v-model="selectedBuyerId" :items="buyerList" label="Select Buyer" class="mr-2"
+                      <!-- <v-combobox v-model="selectedBuyerId" :items="buyerList" label="Select Buyer" class="mr-2"
                         style="width: 250px" item-value="buyerId" item-title="displayText"
-                        ></v-combobox>
+                        ></v-combobox> -->
+                      <p>{{ selectedCommunicationTrailEntry.ownerName }}</p>
                     </div>
 
                     <div class="d-flex" v-if="newEntryUserType === 'Seller'">
@@ -449,12 +468,12 @@
                 : ''
                 " @click="newEntryUserType = CommunicationTrailStateEnums.SELLER">Seller</v-btn>
               <v-btn class="mx-1" @click="() => {
-                    newEntryUserType = CommunicationTrailStateEnums.BUYER;
-                    getPopertiBuyerList();
-                  }" :class="newEntryUserType == CommunicationTrailStateEnums.BUYER
-                ? 'selectedNewEntryUserType'
-                : ''
-                ">Buyer</v-btn>
+                newEntryUserType = CommunicationTrailStateEnums.BUYER;
+                getPopertiBuyerList();
+              }" :class="newEntryUserType == CommunicationTrailStateEnums.BUYER
+                    ? 'selectedNewEntryUserType'
+                    : ''
+                    ">Buyer</v-btn>
               <v-btn class="mx-1" @click="newEntryUserType = CommunicationTrailStateEnums.SELF" :class="newEntryUserType == CommunicationTrailStateEnums.SELF
                 ? 'selectedNewEntryUserType'
                 : ''
@@ -946,13 +965,13 @@ export default {
             this.newEntryUserType === "Seller"
               ? this.propertyDetailObj.sellerId
               : this.newEntryUserType === "Buyer"
-                ? this.selectedBuyerId.buyerId
+                ? this.selectedCommunicationTrailEntry.ownerId
                 : "1234",
           ownerName:
             this.newEntryUserType === "Seller"
               ? this.propertyDetailObj.sellerName
               : this.newEntryUserType === "Buyer"
-                ? this.selectedBuyerId.displayText.split(" - ")[0]
+                ? this.selectedCommunicationTrailEntry.ownerName
                 : "1234",
           action: this.action.type,
           comment: this.comment,

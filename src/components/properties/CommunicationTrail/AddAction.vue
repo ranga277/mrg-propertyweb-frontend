@@ -6,9 +6,9 @@
             <div class="pa-2 rounded-lg ma-1" style="border: gainsboro solid 1px">
                 <!-- Tags -->
                 <div class="d-flex flex-wrap mt-4">
-                    <v-chip v-for="action of buyerActions" :key="action.action"
+                    <v-chip  v-for="action of buyerActions" :key="action.action"
                         :color="action.color + ' lighten-3 ma-1'" prepend-icon="mdi-plus"
-                        @click="addBuyerItem(action.action, action.color)" :disabled="isBuyerItemSelected">{{
+                        @click="addBuyerItem(action.action, action.color)" :disabled="isBuyerItemSelected"  v-show="EntryAction != 'UPDATE'" >{{
                             action.action }}</v-chip>
                 </div>
 
@@ -28,7 +28,7 @@
                     <v-text-field label="comment" variant="solo" class="ma-2" v-model="comment" @input="sendComment">
                     </v-text-field>
 
-                    <v-icon class="ml-2" @click="removeBuyerItem()"> mdi-close</v-icon>
+                    <v-icon class="ml-2" @click="removeBuyerItem()" v-show="EntryAction != 'UPDATE'"> mdi-close</v-icon>
                 </div>
             </div>
         </div>
@@ -66,7 +66,7 @@
                     <v-text-field label="comment" variant="solo" class="ma-2" v-model="comment"
                         @input="sendComment"></v-text-field>
 
-                    <v-icon class="ml-2" @click="removeSellerItem(index)">
+                    <v-icon class="ml-2" @click="removeSellerItem(index)" >
                         mdi-close</v-icon>
                 </div>
             </div>
