@@ -196,8 +196,8 @@
             <div class="mt-1" v-if="updatedOn">
               <div class="font-weight-black">Update Entry</div>
 
-              <div class="d-flex align-center justify-left pt-2">
-                <v-btn class="mx-1" :class="newEntryUserType == CommunicationTrailStateEnums.SELLER
+              <!-- <div class="d-flex align-center justify-left pt-1"> -->
+                <!-- <v-btn class="mx-1" :class="newEntryUserType == CommunicationTrailStateEnums.SELLER
                   ? 'selectedNewEntryUserType'
                   : ''
                   " @click="
@@ -213,7 +213,7 @@
                 <v-btn class="mx-1" @click="newEntryUserType = CommunicationTrailStateEnums.SELF" :class="newEntryUserType == CommunicationTrailStateEnums.SELF
                   ? 'selectedNewEntryUserType'
                   : ''
-                  ">Self</v-btn>
+                  ">Self</v-btn> -->
                 <!-- <v-btn
               class="mx-2"
               @click="newEntryUserType = 'State Change'"
@@ -224,9 +224,9 @@
               "
               >State Change</v-btn
             > -->
-              </div>
+              <!-- </div> -->
               <div v-if="newEntryUserType != 'State Change'">
-                <v-row class="d-flex align-cente mt-4">
+                <v-row class="d-flex align-cente mt-2">
                   <v-col cols="6" class="ma-0 pr-0 no-gutters">
                     <div class="d-flex" v-if="newEntryUserType === 'Buyer'">
                       <v-chip color="blue lighten-4 mb-1 mr-2" text-color="red darken-2"
