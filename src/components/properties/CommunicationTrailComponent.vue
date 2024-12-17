@@ -31,8 +31,8 @@
               <v-row class="align-top mb-3" :style="{
                 backgroundColor:
                   selectedCommunicationTrailEntry === item
-                    ? '#E3F2FD'
-                    : '#F9FAFC',
+                    ? '#E4E6F0'
+                    : '#F4F6FB',
               }" v-for="(item, index) in data" :key="index" @click="
                 selectedCommunicationTrailEntry = item;
               newCommunicationTrailEntry = null;
@@ -104,24 +104,24 @@
                     </v-col>
                   </v-row>
                 </v-col>
-                <v-row  no-gutters>
+                <v-row no-gutters>
                   <v-col cols="auto" class="d-flex flex-column ml-auto">
-                  <!-- Top Row -->
+                    <!-- Top Row -->
 
-                  <!-- <span style="font-size: x-small;">Created at</span> -->
-                  <span style="font-size: 12px">Created at :
-                    {{ getReadableDateTime(item.createdAt).slice(0, -3) }}</span>
+                    <!-- <span style="font-size: x-small;">Created at</span> -->
+                    <span style="font-size: 12px; margin:5px ">Created at :
+                      {{ getReadableDateTime(item.createdAt).slice(0, -3) }}</span>
 
-                  <!-- Bottom Row (1 Positioned at Bottom) -->
+                    <!-- Bottom Row (1 Positioned at Bottom) -->
 
-                  <!-- <v-row class="d-flex align-center mt-1" style="font-size: x-small">
+                    <!-- <v-row class="d-flex align-center mt-1" style="font-size: x-small">
          <lable style="font-size: x-small" >Created at</lable>
          {{getReadableDateTime(item.createdAt).slice(0, -3)
          }}</v-row> -->
-                </v-col>
+                  </v-col>
 
                 </v-row>
-             
+
               </v-row>
             </div>
           </template>
@@ -170,21 +170,21 @@
                           selectedCommunicationTrailEntry.actionAt
                         )
                       }}</span>
-                     
+
                     </v-row>
-                    <v-row class="d-flex align-center mt-1 mb-1" no-gutters >
+                    <v-row class="d-flex align-center mt-1 mb-1" no-gutters>
                       <v-col>
-                    <div >
-                        {{ selectedCommunicationTrailEntry.comment }}
-                      </div>
-                  </v-col>
+                        <div>
+                          {{ selectedCommunicationTrailEntry.comment }}
+                        </div>
+                      </v-col>
                     </v-row>
 
                   </v-col>
-                 
+
 
                   <v-col cols="2">
-                    <v-btn style="color: gray" @click="(updatedOn = true), getEnrty()">Update Entry</v-btn>
+                    <v-btn style="color: #0000A0" @click="(updatedOn = true), getEnrty()">Update Entry</v-btn>
                   </v-col>
                   <v-col>
                     <v-btn style="color: red" @click="updatedOn = false">Delete Entry</v-btn>
@@ -207,9 +207,9 @@
                   newEntryUserType = CommunicationTrailStateEnums.BUYER;
 
                 }" :class="newEntryUserType == CommunicationTrailStateEnums.BUYER
-                    ? 'selectedNewEntryUserType'
-                    : ''
-                    ">Buyer</v-btn>
+                  ? 'selectedNewEntryUserType'
+                  : ''
+                  ">Buyer</v-btn>
                 <v-btn class="mx-1" @click="newEntryUserType = CommunicationTrailStateEnums.SELF" :class="newEntryUserType == CommunicationTrailStateEnums.SELF
                   ? 'selectedNewEntryUserType'
                   : ''
@@ -471,9 +471,9 @@
                 newEntryUserType = CommunicationTrailStateEnums.BUYER;
                 getPopertiBuyerList();
               }" :class="newEntryUserType == CommunicationTrailStateEnums.BUYER
-                    ? 'selectedNewEntryUserType'
-                    : ''
-                    ">Buyer</v-btn>
+                ? 'selectedNewEntryUserType'
+                : ''
+                ">Buyer</v-btn>
               <v-btn class="mx-1" @click="newEntryUserType = CommunicationTrailStateEnums.SELF" :class="newEntryUserType == CommunicationTrailStateEnums.SELF
                 ? 'selectedNewEntryUserType'
                 : ''
@@ -495,8 +495,18 @@
                       Buyer
                     </v-chip>
                     <!-- <v-combobox :items=buyerList class="mr-2" style="width: 250px"></v-combobox> -->
-                    <v-combobox v-model="selectedBuyerId" :items="buyerList" label="Select Buyer" class="mr-2"
-                      style="width: 250px" item-value="buyerId" item-title="displayText"></v-combobox>
+                    <!-- <v-combobox v-model="selectedBuyerId" :items="buyerList"   small-chips  class="custom-combobox" style="width: 250px; padding:0px  "
+                     item-value="buyerId" item-title="displayText" ></v-combobox> -->
+
+            
+                      <div class="custom-combobox-container">
+                        <select v-model="selectedBuyerId" class="custom-combobox" :style="{ width: '250px' }">
+                          <option v-for="buyer in buyerList" :key="buyer.buyerId" :value="buyer.buyerId">
+                            {{ buyer.displayText }}
+                          </option>
+                        </select>
+                      </div>
+              
                   </div>
 
                   <div class="d-flex" v-if="newEntryUserType === 'Seller'">
@@ -560,6 +570,8 @@
                     width: 600px;
                     font-size: 12px;
                   ">
+
+                  
                   <div v-if="attachment == 'audio'">
                     <div v-for="audio in audios" :key="audio">
                       {{ audio }}
@@ -1222,5 +1234,29 @@ export default {
 <style scoped>
 .selectedNewEntryUserType {
   background-color: cadetblue;
+}
+custom-combobox-container {
+  margin: 10px ;
+}
+
+.custom-combobox {
+  margin-bottom: 10px;
+
+  padding: 3px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+  height: 30px;
+}
+
+.custom-combobox:focus {
+  outline: none;
+  border-color: balck;
+}
+
+.custom-combobox option {
+
+  padding: 25px;
 }
 </style>
