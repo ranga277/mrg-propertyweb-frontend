@@ -110,7 +110,7 @@ const routes = [
     component: ProjectDetailsPage
   },
   {
-    path: "/properties/modify/:type/:id",
+    path: "/properties/modify/:id",
     name: "ModifyPropertyPage",
     component: ModifyPropertyPage
   },

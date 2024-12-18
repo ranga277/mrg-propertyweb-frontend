@@ -9,151 +9,41 @@
           <!-- {{ requestObj }} -->
           <v-card style="border-radius: 5px; border: 1px solid #9d9393">
             <v-col>
-              <div style="display: flex; flex-direction: column; gap: 10px">
-                <v-row
-                  class="rowContainerWrapper pl-0"
-                  style="display: flex; align-items: center; flex: 0"
-                >
-                  <!-- <v-col class="pa-0 pl-3">
-                    <v-row class="rowContainerWrapper d-flex align-center">
-                      <v-select
-                        hide-details
-                        variant="outlined"
-                        density="compact"
-                        label="Select Project"
-                        placeholder="Select Project"
-                        v-model="requestObj.projectId"
-                        :items="projectsList"
-                        item-title="name"
-                        item-value="projectId"
-                      >
-                        project
-                      </v-select>
-                      <div
-                        class="ml-2"
-                        style="display: flex; justify-content: flex-start"
-                      >
-                        <v-btn
-                          class="pa-3 main-txt-color-class"
-                          variant="outlined"
-                          style="
-                            font-weight: 600;
-                            display: flex;
-                            background-color: white;
-                          "
-                          hide-details
-                          @click="goToNewClientPage"
-                        >
-                          <v-icon class="mr-3">mdi-plus-box</v-icon>
-                          New Project
-                        </v-btn>
-                      </div>
-                    </v-row>
-                  </v-col> -->
-                  <v-col class="pa-0">
-                    <v-row
-                      class="rowContainerWrapper d-flex align-center"
-                      style="flex: 0"
-                    >
-                      <v-col class="pa-0" cols="4">
-                        <div style="display: flex; align-items: center">
-                          <v-checkbox
-                            class="mr-4"
-                            hide-details
-                            v-model="rent"
-                            :color="primaryColor"
-                            density="compact"
-                            label="Rent"
-                            @update:model-value="setRentAndSell('Rent', rent)"
-                          >
-                          </v-checkbox>
-                          <v-checkbox
-                            hide-details
-                            :color="primaryColor"
-                            v-model="sell"
-                            density="compact"
-                            label="Sell"
-                            @update:model-value="setRentAndSell('Sell', sell)"
-                          >
-                          </v-checkbox>
-                        </div>
-                      </v-col>
-                      <v-col class="pa-0" cols="8">
-                        <div
-                          style="display: flex; align-items: center; gap: 10px"
-                        >
-                          <v-row
-                            class="rowContainerWrapper d-flex align-center"
-                            v-if="rent"
-                            style="justify-content: flex-end"
-                          >
-                            <v-text-field
-                              class="mr-2 main-txt-color-class"
-                              label="Rent franchisee"
-                              :model-value="
-                                rentAgent.agentId ? rentAgent.fullName : ''
-                              "
-                              hide-details
-                              rounded
-                              variant="solo"
-                              density="compact"
-                              bg-color="#E5322C1A"
-                              max-width="400px"
-                            >
-                            </v-text-field>
-                            <div
-                              class="main-txt-color-class"
-                              style="
-                                text-decoration: underline;
-                                cursor: pointer;
-                                font-weight: bold;
-                              "
-                              @click="openDrawer('RENT')"
-                            >
-                              Change
-                              <!-- {{ rentAgent }} -->
-                            </div>
-                          </v-row>
-                          <v-row
-                            v-if="sell"
-                            class="rowContainerWrapper d-flex align-center"
-                            style="justify-content: flex-end"
-                          >
-                            <v-text-field
-                              class="mr-2"
-                              label="Sell franchisee"
-                              :model-value="
-                                sellAgent.agentId ? sellAgent.fullName : ''
-                              "
-                              hide-details
-                              rounded
-                              variant="solo"
-                              density="compact"
-                              bg-color="#E5322C1A"
-                              max-width="400px"
-                            >
-                            </v-text-field>
-                            <div
-                              class="main-txt-color-class"
-                              style="
-                                text-decoration: underline;
-                                cursor: pointer;
-                                font-weight: bold;
-                              "
-                              @click="openDrawer('SELL')"
-                            >
-                              Change
-                              <!-- {{ sellAgent }} -->
-                            </div>
-                          </v-row>
-                        </div>
-                      </v-col>
-                    </v-row>
+
+              <!-- <v-row
+               class="rowContainerWrapper my-2"
+                style="font-size: 20px; border-bottom: 1px solid black"
+              >
+                House Location Details
+                {{ requestObj }}
+              </v-row>  -->
+              <v-row class="rowContainerWrapper">
+                <v-col class="pa-0">
+                  <v-col>
+                    <div class="pb-2">Name</div>
+                    <v-text-field
+                      v-model="requestObj.name"
+                      class="pb-2"
+                      placeholder="First name Last name"
+                      density="compact"
+                      variant="outlined"
+                      bg-color="white"
+                      hide-details
+                    ></v-text-field>
                   </v-col>
-                </v-row>
-                <v-row class="rowContainerWrapper" style="flex: 0">
-                  <v-col class="pa-0 pr-3" cols="12">
-                    <v-col class="pa-0 pr-3">
+                  <v-col>
+                    <div class="pb-2">House Address</div>
+                    <v-text-field
+                      v-model="requestObj.address"
+                      class="pb-2"
+                      placeholder="Address of the project location"
+                      density="compact"
+                      variant="outlined"
+                      bg-color="white"
+                      hide-details
+                    ></v-text-field>
+                  </v-col>
+                  <v-col cols="12">
                       <v-row
                         class="rowContainerWrapper d-flex align-center mb-2"
                         style=""
@@ -264,43 +154,104 @@
                           density="compact"
                         ></v-checkbox>
                       </v-row>
-                    </v-col>
-                  </v-col>
-                </v-row>
-              </div>
-
-              <v-row
-                class="rowContainerWrapper my-2"
-                style="font-size: 20px; border-bottom: 1px solid black"
-              >
-                House Location Details
-                <!-- {{ requestObj }} -->
-              </v-row>
-              <v-row class="rowContainerWrapper">
-                <v-col class="pa-0">
-                  <v-col>
-                    <div class="pb-2">Name</div>
-                    <v-text-field
-                      v-model="requestObj.name"
-                      class="pb-2"
-                      placeholder="First name Last name"
-                      density="compact"
-                      variant="outlined"
-                      bg-color="white"
-                      hide-details
-                    ></v-text-field>
-                  </v-col>
-                  <v-col>
-                    <div class="pb-2">House Address</div>
-                    <v-text-field
-                      v-model="requestObj.address"
-                      class="pb-2"
-                      placeholder="Address of the project location"
-                      density="compact"
-                      variant="outlined"
-                      bg-color="white"
-                      hide-details
-                    ></v-text-field>
+                      <v-row
+                      class="rowContainerWrapper d-flex align-center"
+                      style="flex: 0"
+                    >
+                      <v-col class="pa-0" cols="4">
+                        <div style="display: flex; align-items: center">
+                          <v-checkbox
+                            class="mr-4"
+                            hide-details
+                            v-model="rent"
+                            :color="primaryColor"
+                            density="compact"
+                            label="Rent"
+                            @update:model-value="setRentAndSell('Rent', rent)"
+                          >
+                          </v-checkbox>
+                          <v-checkbox
+                            hide-details
+                            :color="primaryColor"
+                            v-model="sell"
+                            density="compact"
+                            label="Sell"
+                            @update:model-value="setRentAndSell('Sell', sell)"
+                          >
+                          </v-checkbox>
+                        </div>
+                      </v-col>
+                      <v-col class="pa-0" cols="8">
+                        <div
+                          style="display: flex; align-items: center; gap: 10px"
+                        >
+                          <v-row
+                            class="rowContainerWrapper d-flex align-center"
+                            v-if="rent"
+                            style="justify-content: flex-end"
+                          >
+                            <v-text-field
+                              class="mr-2 main-txt-color-class"
+                              label="Rent franchisee"
+                              :model-value="
+                                rentAgent.agentId ? rentAgent.fullName : ''
+                              "
+                              hide-details
+                              rounded
+                              variant="solo"
+                              density="compact"
+                              bg-color="#E5322C1A"
+                              max-width="400px"
+                            >
+                            </v-text-field>
+                            <div
+                              class="main-txt-color-class"
+                              style="
+                                text-decoration: underline;
+                                cursor: pointer;
+                                font-weight: bold;
+                              "
+                              @click="openDrawer('RENT')"
+                            >
+                              Change
+                              <!-- {{ rentAgent }} -->
+                            </div>
+                          </v-row>
+                          <v-row
+                            v-if="sell"
+                            class="rowContainerWrapper d-flex align-center"
+                            style="justify-content: flex-end"
+                          >
+                            <v-text-field
+                              class="mr-2"
+                              label="Sell franchisee"
+                              :model-value="
+                                sellAgent.agentId ? sellAgent.fullName : ''
+                              "
+                              hide-details
+                              rounded
+                              variant="solo"
+                              density="compact"
+                              bg-color="#E5322C1A"
+                              max-width="400px"
+                            >
+                            </v-text-field>
+                            <div
+                              class="main-txt-color-class"
+                              style="
+                                text-decoration: underline;
+                                cursor: pointer;
+                                font-weight: bold;
+                              "
+                              @click="openDrawer('SELL')"
+                            >
+                              Change
+                              <!-- {{ sellAgent }} -->
+                            </div>
+                          </v-row>
+                        </div>
+                      </v-col>
+                    </v-row>
                   </v-col>
                   <v-col>
                     <div class="pb-2">Location Pin</div>

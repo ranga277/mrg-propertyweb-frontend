@@ -866,35 +866,7 @@ export default {
   data() {
     return {
       CommunicationTrailStateEnums,
-      communicationTrailData: [
-        {
-          communicationTrailId: "3b39a1a1-e7f8-46f9-b5ad-be06f13ce56a",
-          type: "Seller",
-          action: "Visit",
-          text: "site visit 1",
-          documents: [],
-          createdAt: 1732095581,
-          updatedAt: 0,
-        },
-        {
-          communicationTrailId: "3b39a1a1-e7f8-46f9-b5ad-be06f13ce56a",
-          type: "Seller",
-          action: "Visit",
-          text: "site visit 2",
-          documents: [],
-          createdAt: 1732095581,
-          updatedAt: 0,
-        },
-        {
-          communicationTrailId: "3b39a1a1-e7f8-46f9-b5ad-be06f13ce56a",
-          type: "Seller",
-          action: "Visit",
-          text: "site visit 3",
-          documents: [],
-          createdAt: 1732095581,
-          updatedAt: 0,
-        },
-      ],
+      communicationTrailData: [],
       // images: [
       //   "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
       //   "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
