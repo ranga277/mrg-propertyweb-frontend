@@ -26,6 +26,7 @@ import PropertiesDetailsPage from '@/views/PropertiesDetailsPage.vue';
 import PopupTestPage from "@/views/PopupTestPage.vue";
 import PromotionsPage from '@/views/PromotionsPage.vue';
 import CalendarPage from '@/views/CalendarPage.vue';
+import ProjectDetailsPage from '@/views/ProjectDetailsPage.vue'
 
 const routes = [
   {
@@ -102,6 +103,11 @@ const routes = [
     path: "/properties/projects/modify/:id",
     name: "ModifyProjectPage",
     component: ModifyProjectPage
+  },
+  {
+    path: "/properties/projects/:id/:class",
+    name: "ProjectDetailsPage",
+    component: ProjectDetailsPage
   },
   {
     path: "/properties/modify/:type/:id",
