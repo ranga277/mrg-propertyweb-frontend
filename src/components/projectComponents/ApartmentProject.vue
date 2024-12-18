@@ -957,7 +957,6 @@ export default {
       },
       showLoactionsDialog: false,
       selectedLocationObj: {},
-      dialogTitle: "",
       viewDialog: false,
       addItemObj: {},
     };

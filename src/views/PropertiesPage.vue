@@ -881,7 +881,7 @@ export default {
       this.$router.push("/properties/projects/modify/x");
     },
     goToAddPropertyPage() {
-      this.$router.push("/properties/modify/x");
+      this.$router.push("/properties/modify/"+this.tabValue+"/x");
     },
     goToProjectsPage() {
       this.$router.push("/properties/projects");

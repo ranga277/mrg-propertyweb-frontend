@@ -103,16 +103,19 @@
                           "
                           readonly
                           hide-details
-                          variant="outlined"
+                          rounded
+                          variant="solo"
                           density="compact"
+                          bg-color="#E5322C1A"
                           max-width="400px"
                         >
                         </v-text-field>
                         <div
+                          class="main-txt-color-class"
                           style="
                             text-decoration: underline;
-                            color: #366bfd;
                             cursor: pointer;
+                            font-weight: bold;
                           "
                           @click="openDrawer('RENT')"
                         >
@@ -128,20 +131,23 @@
                           class="mr-2"
                           label="Sell agent"
                           :model-value="
-                            sellAgent.agentId ? sellAgent.fullName : ''
+                           sellAgent.agentId ? sellAgent.fullName : ''
                           "
                           readonly
                           hide-details
-                          variant="outlined"
+                          rounded
+                          variant="solo"
                           density="compact"
+                          bg-color="#E5322C1A"
                           max-width="400px"
                         >
                         </v-text-field>
                         <div
+                          class="main-txt-color-class"
                           style="
                             text-decoration: underline;
-                            color: #366bfd;
                             cursor: pointer;
+                            font-weight: bold;
                           "
                           @click="openDrawer('SELL')"
                         >
@@ -171,7 +177,7 @@
                         readonly
                       ></v-text-field>
                       <v-text-field
-                        v-model="requestObj.locationLatitude"
+                        v-model.number="requestObj.locationLatitude"
                         placeholder="Latitude"
                         density="compact"
                         variant="outlined"
@@ -180,7 +186,7 @@
                         readonly
                       ></v-text-field>
                       <v-text-field
-                        v-model="requestObj.locationLongitude"
+                        v-model.number="requestObj.locationLongitude"
                         placeholder="Longitude"
                         density="compact"
                         variant="outlined"
@@ -189,7 +195,7 @@
                         readonly
                       ></v-text-field>
                       <v-icon
-                        color="primary"
+                        :color="primaryBtnColor"
                         size="40"
                         style="cursor: pointer"
                         @click="onClickLocationPin"
@@ -199,15 +205,21 @@
                   </v-col>
                 </v-row>
               </div>
-              <v-row class="rowContainerWrapper pt-2">
-                <v-col class="pa-0 pr-3" v-if="!this.$route.query.id">
+              <v-row
+                class="rowContainerWrapper pt-2"
+                v-if="!this.$route.query.id"
+              >
+                <v-col class="pa-0 pr-3" style="align-self: center">
                   <div>Seller Name</div>
                 </v-col>
                 <v-col class="pa-0 pl-3">
                   <v-select
+                    class="main-txt-color-class"
+                    placeholder="Select seller"
                     hide-details
+                    variant="solo"
                     density="compact"
-                    variant="outlined"
+                    bg-color="#E5322C1A"
                     :items="sellerList"
                     v-model="requestObj.sellerId"
                     item-title="fullName"
@@ -271,6 +283,20 @@
                 </v-col>
               </v-row>
               <v-row
+                v-if="requestObj.ownership == 'Power of attorney'"
+                class="rowContainerWrapper"
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                "
+              >
+                <div>notes</div>
+                <v-icon :color="primaryBtnColor" style="cursor: pointer"
+                  >mdi-upload</v-icon
+                >
+              </v-row>
+              <v-row
                 class="rowContainerWrapper"
                 style="display: flex; align-items: center"
               >
@@ -299,20 +325,6 @@
                 <!-- {{ requestObj }} -->
               </v-row>
               <div style="display: flex; flex-direction: column; gap: 10px">
-                <v-row
-                  v-if="requestObj.ownership == 'Power of attorney'"
-                  class="rowContainerWrapper"
-                  style="
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-                  "
-                >
-                  <div>notes</div>
-                  <v-icon color="primary" style="cursor: pointer"
-                    >mdi-upload</v-icon
-                  >
-                </v-row>
                 <v-row class="rowContainerWrapper">
                   <v-col class="pa-0 pr-3">
                     <v-row
@@ -635,7 +647,9 @@
                       class="rowContainerWrapper"
                       style="display: flex; align-items: center"
                     >
-                      <v-col class="pa-0 pr-2" cols="5"> Status </v-col>
+                      <v-col class="pa-0 pr-2" cols="5">
+                        Occupied Status
+                      </v-col>
                       <v-col class="pa-0 pl-2" cols="7">
                         <v-select
                           density="compact"
@@ -1380,29 +1394,10 @@
                 see more
               </div>
             </div>
-            <!-- <div style="display: flex; align-items: center; gap: 10px">
-              <v-avatar
-                :image="require('@/assets/placeholder.png')"
-                size="40"
-                color="black"
-              ></v-avatar>
-              name
-            </div> -->
-            <div>No Agents</div>
-          </v-col>
-        </v-row>
-        <v-row class="rowContainerWrapper" style="flex: 1">
-          <v-col style="display: flex; flex-direction: column; gap: 10px">
-            <div style="display: flex; justify-content: space-between">
-              <div style="font-weight: bold">Franchisee Officers:</div>
-              <div style="text-decoration: underline; cursor: pointer">
-                see more
-              </div>
-            </div>
             <div
               v-if="
                 changeAgentType == 'SELL' &&
-                getFilteredAgentList(sellAgentsList, sellAgent).length > 0
+                getFilteredAgentList(sellAgentsList, sellAgent, true).length > 0
               "
             >
               <div
@@ -1415,7 +1410,8 @@
                 "
                 v-for="(item, idx) in getFilteredAgentList(
                   sellAgentsList,
-                  sellAgent
+                  sellAgent,
+                  true
                 )"
                 :key="idx"
                 :class="
@@ -1436,7 +1432,7 @@
             <div
               v-else-if="
                 changeAgentType == 'RENT' &&
-                getFilteredAgentList(rentAgentsList, rentAgent).length > 0
+                getFilteredAgentList(rentAgentsList, rentAgent, true).length > 0
               "
             >
               <div
@@ -1449,7 +1445,91 @@
                 "
                 v-for="(item, idx) in getFilteredAgentList(
                   rentAgentsList,
-                  rentAgent
+                  rentAgent,
+                  true
+                )"
+                :key="idx"
+                :class="
+                  item.agentId == tempSelectedAgent.agentId
+                    ? 'selectedAgentRow'
+                    : ''
+                "
+                @click="tempSelectAgent(item)"
+              >
+                <v-avatar
+                  :image="require('@/assets/placeholder.png')"
+                  size="40"
+                  color="black"
+                ></v-avatar>
+                {{ item.fullName }}
+              </div>
+            </div>
+            <div v-else>No Agents</div>
+          </v-col>
+        </v-row>
+        <v-row class="rowContainerWrapper" style="flex: 1">
+          <v-col style="display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; justify-content: space-between">
+              <div style="font-weight: bold">Franchisee Officers:</div>
+              <div style="text-decoration: underline; cursor: pointer">
+                see more
+              </div>
+            </div>
+            <div
+              v-if="
+                changeAgentType == 'SELL' &&
+                getFilteredAgentList(sellAgentsList, sellAgent, false).length >
+                  0
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 10px;
+                  padding: 5px;
+                  cursor: pointer;
+                "
+                v-for="(item, idx) in getFilteredAgentList(
+                  sellAgentsList,
+                  sellAgent,
+                  false
+                )"
+                :key="idx"
+                :class="
+                  item.agentId == tempSelectedAgent.agentId
+                    ? 'selectedAgentRow'
+                    : ''
+                "
+                @click="tempSelectAgent(item)"
+              >
+                <v-avatar
+                  :image="require('@/assets/placeholder.png')"
+                  size="40"
+                  color="black"
+                ></v-avatar>
+                {{ item.fullName }}
+              </div>
+            </div>
+            <div
+              v-else-if="
+                changeAgentType == 'RENT' &&
+                getFilteredAgentList(rentAgentsList, rentAgent, false).length >
+                  0
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 10px;
+                  padding: 5px;
+                  cursor: pointer;
+                "
+                v-for="(item, idx) in getFilteredAgentList(
+                  rentAgentsList,
+                  rentAgent,
+                  false
                 )"
                 :key="idx"
                 :class="
@@ -1548,7 +1628,7 @@ export default {
       showDialog: false,
       primaryBtnColor: ColorVariables.mainTxtColor,
       requestObj: {
-        sellerId: "",
+        sellerId: null,
         locationLatitude: null,
         locationLongitude: null,
         locationCity: "",
@@ -1617,15 +1697,14 @@ export default {
     this.setType();
     this.getApartmentProjectCount();
     this.getSellersCount();
-    this.getAgentList("RENT");
-    this.getAgentList("SELL");
+    this.getAgentsCount();
     if (this.id != "x") {
-      this.getApartmentDetails(this.id);
-    } else {
-      if (this.$route.query.id) {
-        this.requestObj.sellerId = this.$route.query.id;
-      }
-    }
+            this.getApartmentDetails(this.id);
+          } else {
+            if (this.$route.query.id) {
+              this.requestObj.sellerId = this.$route.query.id;
+            }
+          }
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -1727,10 +1806,23 @@ export default {
             this.getNearestAgentFunction(this.requestObj);
           } else {
             if (this.requestObj.rentOrSell == "SELL") {
+              // this.sellAgent = this.sellAgentsList.find(
+              //   (item) => item.agentId == this.requestObj.sellAgentId
+              // );
+
               this.getAgent(this.requestObj.sellAgentId, "SELL");
             } else if (this.requestObj.rentOrSell == "RENT") {
+              // this.rentAgent = this.rentAgentsList.find(
+              //   (item) => item.agentId == this.requestObj.rentAgentId
+              // );
               this.getAgent(this.requestObj.rentAgentId, "RENT");
             } else if (this.requestObj.rentOrSell == "BOTH") {
+              // this.rentAgent = this.rentAgentsList.find(
+              //   (item) => item.agentId == this.requestObj.rentAgentId
+              // );
+              // this.sellAgent = this.sellAgentsList.find(
+              //   (item) => item.agentId == this.requestObj.sellAgentId
+              // );
               this.getAgent(this.requestObj.sellAgentId, "SELL");
               this.getAgent(this.requestObj.rentAgentId, "RENT");
             }
@@ -1912,7 +2004,7 @@ export default {
         }
       );
     },
-    getAgentList(type) {
+    getAgentsCount() {
       const options = {
         data: {
           filterData: [
@@ -1935,9 +2027,49 @@ export default {
               operator: FilteringOperators.STRING_EQUAL,
               groupingOperator: "AND",
             },
+          ],
+        },
+      };
+
+      Service.getAgentsCount(
+        options,
+        (response) => {
+          console.log("response", response);
+          this.totalCount = response.data.count;
+          if (response.data.count > 0) {
+            this.getAgentList(response.data.count);
+          } else {
+            this.sellAgentsList = [];
+            this.rentAgentsList = [];
+          }
+        },
+        (error) => {
+          console.log("error", error);
+        }
+      );
+    },
+    getAgentList(count) {
+      const options = {
+        data: {
+          skip: 0,
+          limit: count,
+          filterData: [
             {
-              property: "transactionType",
-              value: type,
+              property: "status",
+              value: "ACTIVE_F_L1",
+              operator: FilteringOperators.STRING_EQUAL,
+              group: "status",
+            },
+            {
+              property: "status",
+              value: "ACTIVE_F_L2",
+              operator: FilteringOperators.STRING_EQUAL,
+              group: "status",
+              groupingOperator: "OR",
+            },
+            {
+              property: "propertyClass",
+              value: PropertyTypeEnums.APARTMENT,
               operator: FilteringOperators.STRING_EQUAL,
               groupingOperator: "AND",
             },
@@ -1948,11 +2080,15 @@ export default {
       Service.getAgentsList(
         options,
         (res) => {
-          if (type == "RENT") {
-            this.rentAgentsList = res.data;
-          } else if (type == "SELL") {
-            this.sellAgentsList = res.data;
+          for (let index = 0; index < res.data.length; index++) {
+            const element = res.data[index];
+            if (element.transactionType == "RENT") {
+              this.rentAgentsList.push(element);
+            } else if (element.transactionType == "SELL") {
+              this.sellAgentsList.push(element);
+            }
           }
+          
         },
         (err) => {
           console.log(err);
@@ -2222,12 +2358,17 @@ export default {
       }
       this.closeNaviationDrawer();
     },
-    getFilteredAgentList(list, agent) {
-      console.log("FIlter", list, agent);
+    getFilteredAgentList(list, agent, staff) {
+      console.log("FIlter", list, agent, staff);
       var filteredList = [];
       if (list.length > 0) {
-        if (agent) {
+        if (Object.keys(agent).length > 0) {
           filteredList = list.filter((item) => item.agentId != agent.agentId);
+          if (staff) {
+            filteredList = filteredList.filter((item) => item.staff == true);
+          } else {
+            filteredList = filteredList.filter((item) => item.staff == false);
+          }
         } else {
           filteredList = list;
         }
