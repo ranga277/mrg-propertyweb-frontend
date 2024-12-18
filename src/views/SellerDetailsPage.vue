@@ -232,7 +232,7 @@
               @refresh-status-changes-emitted="refreshStatusChanges"
             />
             <v-row
-              class="rowContainerWrapper pb-2 px-3 my-2 main-v-card-border-color-class"
+              class="mx-0 pb-2 px-3 my-2 main-v-card-border-color-class"
               style="
                 padding-top: 5px;
                 font-weight: bold;
@@ -551,6 +551,7 @@
     <PropertyDetailsComponent
       :selectedProperty="selectedProperty"
       :isPublic="false"
+      :scrollNotNeeded="false"
     />
   </v-navigation-drawer>
 </template>

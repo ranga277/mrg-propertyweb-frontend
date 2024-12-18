@@ -61,7 +61,7 @@
         </div>
       </v-col>
     </v-row>
-    <v-row class="mt-4 rowContainerWrapper pb-3 px-3">
+    <v-row class="mt-4 mx-0 mt-0 pb-3 px-3">
       <div
         style="
           display: flex;
@@ -347,7 +347,8 @@ export default {
         { title: "City", key: "locationCity" },
         { title: "Address", key: "address" },
         { title: "Email", key: "email" },
-        // { title: "No Of Properties", key: "noOfProperties" },
+        { title: "Property Class", key: "propertyClass" },
+        { title: "Transaction Type", key: "transactionType" },
         { title: "Status", key: "status" },
         { title: "Created At", key: "createdAtReadable" },
       ],

@@ -6,9 +6,10 @@
         :items="tabs"
         :color="primaryColor"
         style="background-color: white; border-radius: 10px"
+        
       >
         <template v-slot:tab="{ item }">
-          <v-tab :value="item.value" @click="changeTab(item.value)">
+          <v-tab :value="item.value" @click="changeTab(item.value)" :readonly="$route.params.id != 'x'"> 
             <div class="d-flex flex-column" style="font-weight: bold">
               <span>{{ item.name }}</span>
             </div>
@@ -58,6 +59,7 @@
     <HouseProperty
       v-if="activeTab == PropertyTypeEnums.HOUSE"
       :type="activeTab"
+      :id="$route.params.id"
     />
     <LandProperty
       v-if="activeTab == PropertyTypeEnums.LAND"
@@ -79,7 +81,7 @@ export default {
     return {
       primaryColor: ColorVariables.mainTxtColor,
       PropertyTypeEnums,
-      activeTab: PropertyTypeEnums.APARTMENT,
+      activeTab: "",
       sellerName: "",
       tabs: [
         {
@@ -106,6 +108,9 @@ export default {
     CommercialProperty,
     HouseProperty,
     LandProperty,
+  },
+  created(){
+    this.activeTab = this.$route.params.type;
   },
   methods: {
     changeTab(type) {

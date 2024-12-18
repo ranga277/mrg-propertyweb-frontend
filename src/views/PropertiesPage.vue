@@ -123,7 +123,7 @@
         </div>
       </v-col>
     </v-row>
-    <v-row class="mb-5 rowContainerWrapper" style="flex: 0">
+    <v-row class="mb-5 mt-0 mx-0" style="flex: 0">
       <v-spacer></v-spacer>
       <v-tabs
         v-model="tabValue"
@@ -881,7 +881,7 @@ export default {
       this.$router.push("/properties/projects/modify/x");
     },
     goToAddPropertyPage() {
-      this.$router.push("/properties/modify/x");
+      this.$router.push("/properties/modify/"+this.tabValue+"/x");
     },
     goToProjectsPage() {
       this.$router.push("/properties/projects");

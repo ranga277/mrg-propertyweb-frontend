@@ -324,7 +324,7 @@ class Service {
         CALLERS.caller(options, callback, errorCallback);
     }
 
-    creategetHouse(options, callback, errorCallback) {
+    createHouse(options, callback, errorCallback) {
         options.url = `/houses/`;
         options.method = Methods.POST;
         CALLERS.caller(options, callback, errorCallback);

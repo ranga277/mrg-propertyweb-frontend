@@ -91,7 +91,7 @@
         </div>
       </v-col>
     </v-row>
-    <v-row class="mb-5 rowContainerWrapper" style="flex: 0">
+    <v-row class="mb-5 mt-0 mx-0" style="flex: 0">
       <v-spacer></v-spacer>
       <v-tabs
         v-model="tabValue"
@@ -520,6 +520,10 @@ export default {
     openProject(event, row) {
       event;
       this.$router.push("/properties/projects/modify/" + row.item.projectId);
+      // event;
+      // this.$router.push(
+      //   "/properties/projects/" + row.item.pid + "/" + row.item.propertyClass
+      // );
     },
     searchEnterClicked() {
       this.currentPage = 1;

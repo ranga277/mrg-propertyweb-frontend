@@ -78,7 +78,7 @@
               rounded
               variant="outlined"
               :color="btnColor"
-              @click="uploadDocument(props.item)"
+              @click.stop="uploadDocument(props.item)"
               width="100px"
               >Upload</v-btn
             >
@@ -95,7 +95,7 @@
               variant="outlined"
               :color="btnColor"
               width="100px"
-              @click="viewDocument(props.item)"
+              @click.stop="viewDocument(props.item)"
               >View</v-btn
             >
             <v-btn
@@ -107,7 +107,7 @@
                 props.item.status == DocumentStatusEnums.NEW &&
                 props.item.received == true
               "
-              @click="acceptDocument(props.item)"
+              @click.stop="acceptDocument(props.item)"
               >Verify</v-btn
             >
             <v-btn
@@ -119,7 +119,7 @@
                 props.item.status == DocumentStatusEnums.NEW &&
                 props.item.received == true
               "
-              @click="rejectDocument(props.item)"
+              @click.stop="rejectDocument(props.item)"
               >Reject</v-btn
             >
           </div>

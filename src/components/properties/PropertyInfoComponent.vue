@@ -1,6 +1,9 @@
 <template>
   <div v-if="activeTab === tabType.INFO" style="display: flex; flex: 1 0 auto">
-    <v-row class="rowContainerWrapper mt-2" style="overflow-y: auto">
+    <v-row
+      class="rowContainerWrapper mt-2"
+      :style="{ 'overflow-y': scrollNotNeeded ? 'none' : 'auto' }"
+    >
       <v-col
         class="pa-0"
         style="display: flex; flex-direction: column; gap: 10px; flex: 1 0 auto"
@@ -33,478 +36,10 @@
             Object.keys(projectRequestObj).length > 0
           "
           class="rowContainerWrapper"
-          style="
-            overflow-y: auto;
-            border-radius: 10px;
-            border: 1px solid #d3d3d3;
-          "
+          style="border-radius: 10px; border: 1px solid #d3d3d3"
+          :style="{ 'overflow-y': scrollNotNeeded ? 'none' : 'auto' }"
         >
-          <v-col
-            class="pa-0"
-            style="
-              display: flex;
-              flex-direction: column;
-              gap: 10px;
-              height: 100px;
-              flex: 1 0 auto;
-            "
-          >
-            <v-row class="rowContainerWrapper">General Details</v-row>
-            <div style="padding: 10px">
-              <v-row class="rowContainerWrapper">
-                <v-col class="pa-0 pr-3">
-                  <v-row class="rowContainerWrapper">
-                    <v-col class="pa-0">
-                      <div class="pb-2">Project Name</div>
-                    </v-col>
-                    <v-col class="pa-0">
-                      {{ projectRequestObj.name }}
-                    </v-col>
-                  </v-row>
-                </v-col>
-                <v-col class="pa-0 px-3"> </v-col>
-                <v-col class="pa-0 pl-3">
-                  <v-row class="rowContainerWrapper">
-                    <v-col class="pa-0">
-                      <div class="pb-2">Company</div>
-                    </v-col>
-                    <v-col class="pa-0">
-                      {{ projectRequestObj.company }}
-                    </v-col>
-                  </v-row>
-                </v-col>
-              </v-row>
-              <v-row class="rowContainerWrapper">
-                <v-col class="pa-0 pr-3">
-                  <v-row class="rowContainerWrapper">
-                    <v-col class="pa-0">
-                      <div class="pb-2">Project Address</div>
-                    </v-col>
-                    <v-col class="pa-0">
-                      {{ projectRequestObj.address }}
-                    </v-col>
-                  </v-row>
-                </v-col>
-                <v-col class="pa-0 px-3"> </v-col>
-                <v-col class="pa-0 pl-3">
-                  <v-row class="rowContainerWrapper">
-                    <v-col class="pa-0">
-                      <div class="pb-2">Contractor</div>
-                    </v-col>
-                    <v-col class="pa-0">
-                      {{ projectRequestObj.contractor }}
-                    </v-col>
-                  </v-row>
-                </v-col>
-              </v-row>
-              <v-row class="rowContainerWrapper">
-                <v-col class="pa-0 pr-3">
-                  <v-row class="rowContainerWrapper">
-                    <v-col class="pa-0">
-                      <div class="pb-2">Location Pin</div>
-                    </v-col>
-                    <v-col class="pa-0">
-                      {{ projectRequestObj.locationLatitude }} ,
-                      {{ projectRequestObj.locationLongitude }}
-                    </v-col>
-                  </v-row>
-                </v-col>
-                <v-col class="pa-0 px-3"> </v-col>
-                <v-col class="pa-0 pl-3">
-                  <v-row class="rowContainerWrapper">
-                    <div class="pb-2">Additional Notes</div>
-                    {{ projectRequestObj.additionalNotes }}
-                  </v-row>
-                </v-col>
-              </v-row>
-              <v-col style="">
-                <div
-                  style="
-                    display: grid;
-                    grid-template-columns: 1fr 0.5fr;
-                    row-gap: 5px;
-                    column-gap: 5px;
-                  "
-                >
-                  <div>
-                    <div style="display: flex">Landmark</div>
-                  </div>
-                  <div>
-                    <v-row class="rowContainerWrapper">
-                      <div style="display: flex">Distance</div>
-                    </v-row>
-                  </div>
-                </div>
-              </v-col>
-              <v-col
-                v-for="(item, idx) in projectRequestObj.landmarks"
-                :key="idx"
-                style=""
-              >
-                <div
-                  style="
-                    display: grid;
-                    grid-template-columns: 1fr 0.5fr;
-                    row-gap: 5px;
-                    column-gap: 5px;
-                  "
-                >
-                  <div>
-                    {{ item.name }}
-                  </div>
-                  <div>
-                    {{ item.distance }}
-                  </div>
-                </div>
-              </v-col>
-              <v-col>
-                <div
-                  style="
-                    display: grid;
-                    grid-template-columns: 1fr 0.5fr;
-                    row-gap: 5px;
-                    column-gap: 5px;
-                  "
-                >
-                  <div style="padding-bottom: 5px; display: flex">Town</div>
-                  <div>
-                    <v-row
-                      class="rowContainerWrapper"
-                      style="padding-bottom: 5px"
-                    >
-                      <div style="display: flex">Distance</div>
-                    </v-row>
-                  </div>
-                </div>
-              </v-col>
-              <v-col v-for="(item, idx) in projectRequestObj.towns" :key="idx">
-                <div
-                  style="
-                    display: grid;
-                    grid-template-columns: 1fr 0.5fr;
-                    row-gap: 5px;
-                    column-gap: 5px;
-                  "
-                >
-                  <div>
-                    {{ item.name }}
-                  </div>
-                  <div>
-                    {{ item.distance }}
-                  </div>
-                </div>
-              </v-col>
-              <v-col>
-                <div
-                  style="
-                    display: grid;
-                    grid-template-columns: 1fr 0.5fr;
-                    row-gap: 5px;
-                    column-gap: 5px;
-                  "
-                >
-                  <div style="padding-bottom: 5px; display: flex">
-                    Bus busStop
-                  </div>
-                  <div>
-                    <v-row
-                      class="rowContainerWrapper"
-                      style="padding-bottom: 5px"
-                    >
-                      <div style="display: flex">Distance</div>
-                    </v-row>
-                  </div>
-                </div>
-              </v-col>
-              <v-col
-                v-for="(item, idx) in projectRequestObj.busStops"
-                :key="idx"
-              >
-                <div
-                  style="
-                    display: grid;
-                    grid-template-columns: 1fr 0.5fr;
-                    row-gap: 5px;
-                    column-gap: 5px;
-                  "
-                >
-                  <div>
-                    {{ item.name }}
-                  </div>
-                  <div>
-                    {{ item.distance }}
-                  </div>
-                </div>
-              </v-col>
-              <v-col>
-                <div
-                  style="
-                    display: grid;
-                    grid-template-columns: 1fr 0.5fr;
-                    row-gap: 5px;
-                    column-gap: 5px;
-                  "
-                >
-                  <div style="padding-bottom: 5px; display: flex">
-                    Railway station
-                  </div>
-
-                  <div>
-                    <v-row
-                      class="rowContainerWrapper"
-                      style="padding-bottom: 5px"
-                    >
-                      <div style="display: flex">Distance</div>
-                    </v-row>
-                  </div>
-                </div>
-              </v-col>
-              <v-col
-                v-for="(item, idx) in projectRequestObj.railwayStations"
-                :key="idx"
-              >
-                <div
-                  style="
-                    display: grid;
-                    grid-template-columns: 1fr 0.5fr;
-                    row-gap: 5px;
-                    column-gap: 5px;
-                  "
-                >
-                  <div>
-                    {{ item.name }}
-                  </div>
-                  <div>
-                    {{ item.distance }}
-                  </div>
-                </div>
-              </v-col>
-              <v-col>
-                <div
-                  style="
-                    display: grid;
-                    grid-template-columns: 1fr 0.5fr;
-                    row-gap: 5px;
-                    column-gap: 5px;
-                  "
-                >
-                  <div style="padding-bottom: 5px; display: flex">
-                    Metro station
-                  </div>
-                  <div>
-                    <v-row
-                      class="rowContainerWrapper"
-                      style="padding-bottom: 5px"
-                    >
-                      <div style="display: flex">Distance</div>
-                    </v-row>
-                  </div>
-                </div>
-              </v-col>
-              <v-col
-                v-for="(item, idx) in projectRequestObj.metroStations"
-                :key="idx"
-              >
-                <div
-                  style="
-                    display: grid;
-                    grid-template-columns: 1fr 0.5fr;
-                    row-gap: 5px;
-                    column-gap: 5px;
-                  "
-                >
-                  <div>
-                    {{ item.name }}
-                  </div>
-                  <div>
-                    {{ item.distance }}
-                  </div>
-                </div>
-              </v-col>
-              <v-row
-                class="rowContainerWrapper"
-                style="
-                  display: flex;
-                  justify-content: space-between;
-                  align-items: center;
-                "
-              >
-                <v-checkbox
-                  hide-details
-                  density="compact"
-                  label="Water Sump"
-                  :color="primaryColor"
-                ></v-checkbox>
-                <v-checkbox
-                  hide-details
-                  density="compact"
-                  label="Pressure Pump"
-                  :color="primaryColor"
-                ></v-checkbox>
-                <div style="display: flex; gap: 10px">
-                  <div>Standby Generator</div>
-                  {{ projectRequestObj.standByGenerator }}
-                </div>
-                <div style="display: flex; gap: 10px; align-items: center">
-                  <div>Parking</div>
-                  <v-checkbox
-                    v-model="projectRequestObj.parking[0].selected"
-                    hide-details
-                    density="compact"
-                    label="Common"
-                    :color="primaryColor"
-                  ></v-checkbox>
-                  <v-checkbox
-                    v-model="projectRequestObj.parking[1].selected"
-                    hide-details
-                    density="compact"
-                    label="Assigned"
-                    :color="primaryColor"
-                  ></v-checkbox>
-                </div>
-              </v-row>
-            </div>
-
-            <v-row class="rowContainerWrapper"> Tower Details </v-row>
-            <div
-              style="
-                border-radius: 10px;
-                border: 1px solid #d3d3d3;
-                padding: 10px;
-              "
-            >
-              <v-row class="rowContainerWrapper">
-                <div>NO. Towers</div>
-              </v-row>
-              <v-row
-                class="rowContainerWrapper"
-                v-for="(item, idx) in projectRequestObj.towers"
-                :key="idx"
-                style="
-                  display: flex;
-                  justify-content: space-between;
-                  align-items: center;
-                "
-              >
-                <div>Tower {{ item.name }}</div>
-                <div class="mr-2" style="display: flex">
-                  NO. Floors
-                  <div>
-                    {{ item.noOfFloors }}
-                  </div>
-                </div>
-                <div class="mr-2" style="display: flex">
-                  Units Per Floor
-                  <div>
-                    {{ item.unitsPerFloor }}
-                  </div>
-                </div>
-                <div class="mr-2" style="display: flex">
-                  Elevators
-                  <div>
-                    {{ item.noOfElevators }}
-                  </div>
-                </div>
-              </v-row>
-            </div>
-            <v-row class="rowContainerWrapper"> Common Facilities </v-row>
-            <div
-              style="
-                border-radius: 10px;
-                border: 1px solid #d3d3d3;
-                padding: 10px;
-              "
-            >
-              <div
-                style="
-                  display: grid;
-                  grid-template-columns: 1fr 1fr 1fr 1fr;
-                  row-gap: 5px;
-                  column-gap: 5px;
-                "
-              >
-                <div
-                  v-for="(item, idx) in projectRequestObj.commonFacilities"
-                  :key="idx"
-                  class="d-flex align-center"
-                >
-                  <v-checkbox
-                    readonly
-                    v-model="item.selected"
-                    hide-details
-                    density="compact"
-                    :color="primaryColor"
-                  ></v-checkbox>
-                  <div>{{ item.name }}</div>
-                </div>
-              </div>
-            </div>
-            <v-row class="rowContainerWrapper"> Additional Features </v-row>
-            <div
-              style="
-                border-radius: 10px;
-                border: 1px solid #d3d3d3;
-                padding: 10px;
-              "
-            >
-              <div
-                style="
-                  display: grid;
-                  grid-template-columns: 1fr 1fr 1fr 1fr;
-                  row-gap: 5px;
-                  column-gap: 5px;
-                "
-              >
-                <div
-                  v-for="(item, idx) in projectRequestObj.additionalFeatures"
-                  :key="idx"
-                  class="d-flex align-center"
-                >
-                  <v-checkbox
-                    readonly
-                    v-model="item.selected"
-                    hide-details
-                    density="compact"
-                    :color="primaryColor"
-                  ></v-checkbox>
-                  <div>{{ item.name }}</div>
-                </div>
-              </div>
-            </div>
-            <v-row class="rowContainerWrapper"> Deeds </v-row>
-            <div
-              style="
-                border-radius: 10px;
-                border: 1px solid #d3d3d3;
-                padding: 10px;
-              "
-            >
-              <div
-                style="
-                  display: grid;
-                  grid-template-columns: 1fr 1fr 1fr;
-                  row-gap: 5px;
-                  column-gap: 5px;
-                "
-              >
-                <div
-                  v-for="(item, idx) in projectRequestObj.deeds"
-                  :key="idx"
-                  class="d-flex align-center mr-10"
-                >
-                  <div class="">{{ item.name }}</div>
-                  <v-spacer></v-spacer>
-                  <v-checkbox
-                    readonly
-                    v-model="item.selected"
-                    hide-details
-                    density="compact"
-                    :color="primaryColor"
-                  ></v-checkbox>
-                </div>
-              </div>
-            </div>
-          </v-col>
+          <ApartmentProjectInfo :projectRequestObj="projectRequestObj" />
         </v-row>
         <v-row
           class="rowContainerWrapper pa-2 main-v-card-border-color-class"
@@ -532,15 +67,12 @@
         <v-row
           v-if="
             showApartmentDetails &&
-            apartmentRequestObj &&
-            Object.keys(apartmentRequestObj).length > 0
+            unitRequestObj &&
+            Object.keys(unitRequestObj).length > 0
           "
           class="rowContainerWrapper"
-          style="
-            border-radius: 10px;
-            border: 1px solid #d3d3d3;
-            overflow-y: auto;
-          "
+          style="border-radius: 10px; border: 1px solid #d3d3d3"
+          :style="{ 'overflow-y': scrollNotNeeded ? 'none' : 'auto' }"
         >
           <v-col
             style="
@@ -563,10 +95,10 @@
                   >
                     <div class="mr-2">Seller Name:</div>
                     <div>
-                      {{ apartmentRequestObj.sellerName }}
+                      {{ unitRequestObj.sellerName }}
                     </div>
                     <v-radio-group
-                      v-model="apartmentRequestObj.ownership"
+                      v-model="unitRequestObj.ownership"
                       readonly
                       inline
                       hide-details
@@ -595,15 +127,15 @@
                 </v-col>
               </v-row>
               <v-row
-                v-if="apartmentRequestObj.ownership == 'One of Owners'"
+                v-if="unitRequestObj.ownership == 'One of Owners'"
                 class="rowContainerWrapper"
                 style="display: flex; align-items: center; gap: 10px"
               >
                 <div>Owners :</div>
-                <div>{{ apartmentRequestObj.owners }}</div>
+                <div>{{ unitRequestObj.owners }}</div>
               </v-row>
               <v-row
-                v-if="apartmentRequestObj.ownership == 'Power of attorney'"
+                v-if="unitRequestObj.ownership == 'Power of attorney'"
                 class="rowContainerWrapper"
                 style="
                   display: flex;
@@ -618,7 +150,7 @@
               </v-row>
               <v-row
                 class="rowContainerWrapper"
-                v-if="apartmentRequestObj.projectId == 'No project'"
+                v-if="unitRequestObj.projectId == 'No project'"
               >
                 <v-col
                   class="pa-0"
@@ -656,7 +188,7 @@
                   >
                     <v-col class="pa-0 pr-2" cols="5"> Unit number </v-col>
                     <v-col class="pa-0 pl-2" cols="7">
-                      {{ apartmentRequestObj.unitNo }}
+                      {{ unitRequestObj.unitNo }}
                     </v-col>
                   </v-row>
                 </v-col>
@@ -669,7 +201,7 @@
                       Number of units on the floor
                     </v-col>
                     <v-col class="pa-0 pl-2" cols="7">
-                      {{ apartmentRequestObj.noOfUnitsOnFloor }}
+                      {{ unitRequestObj.noOfUnitsOnFloor }}
                     </v-col>
                   </v-row>
                 </v-col>
@@ -684,7 +216,7 @@
                       Tower number or name
                     </v-col>
                     <v-col class="pa-0 pl-2" cols="7">
-                      {{ apartmentRequestObj.towerNoOrName }}
+                      {{ unitRequestObj.towerNoOrName }}
                     </v-col>
                   </v-row>
                 </v-col>
@@ -695,7 +227,7 @@
                   >
                     <v-col class="pa-0 pr-2" cols="5"> Floor number </v-col>
                     <v-col class="pa-0 pl-2" cols="7">
-                      {{ apartmentRequestObj.floorNo }}
+                      {{ unitRequestObj.floorNo }}
                     </v-col>
                   </v-row>
                 </v-col>
@@ -708,7 +240,7 @@
                   >
                     <v-col class="pa-0 pr-2" cols="5"> Number of rooms </v-col>
                     <v-col class="pa-0 pl-2" cols="7">
-                      {{ apartmentRequestObj.noOfRooms }}
+                      {{ unitRequestObj.noOfRooms }}
                     </v-col>
                   </v-row>
                 </v-col>
@@ -719,7 +251,7 @@
                   >
                     <v-col class="pa-0 pr-2" cols="5"> Number of A/C </v-col>
                     <v-col class="pa-0 pl-2" cols="7">
-                      {{ apartmentRequestObj.noOfACs }}
+                      {{ unitRequestObj.noOfACs }}
                     </v-col>
                   </v-row>
                 </v-col>
@@ -734,7 +266,7 @@
                       Attached Bathrooms
                     </v-col>
                     <v-col class="pa-0 pl-2" cols="7">
-                      {{ apartmentRequestObj.noOfAttachedBathrooms }}
+                      {{ unitRequestObj.noOfAttachedBathrooms }}
                     </v-col>
                   </v-row>
                 </v-col>
@@ -745,7 +277,7 @@
                   >
                     <v-col class="pa-0 pr-2" cols="5"> Common Bathrooms </v-col>
                     <v-col class="pa-0 pl-2" cols="7">
-                      {{ apartmentRequestObj.noOfCommonBathrooms }}
+                      {{ unitRequestObj.noOfCommonBathrooms }}
                     </v-col>
                   </v-row>
                 </v-col>
@@ -758,7 +290,7 @@
                   >
                     <v-col class="pa-0 pr-2" cols="5"> Unit area sqft </v-col>
                     <v-col class="pa-0 pl-2" cols="7">
-                      {{ apartmentRequestObj.unitAreaSqft }}
+                      {{ unitRequestObj.unitAreaSqft }}
                     </v-col>
                   </v-row>
                 </v-col>
@@ -771,7 +303,7 @@
                       Number of Balconies
                     </v-col>
                     <v-col class="pa-0 pl-2" cols="7">
-                      {{ apartmentRequestObj.noOfBalconies }}
+                      {{ unitRequestObj.noOfBalconies }}
                     </v-col>
                   </v-row>
                 </v-col>
@@ -787,7 +319,7 @@
                   >
                     <v-col class="pa-0 pr-2" cols="5"> Unit direction </v-col>
                     <v-col class="pa-0 pl-2" cols="7">
-                      {{ apartmentRequestObj.unitDirection }}
+                      {{ unitRequestObj.unitDirection }}
                     </v-col>
                   </v-row>
                 </v-col>
@@ -798,7 +330,7 @@
                   >
                     <v-col class="pa-0 pr-2" cols="5"> Condition </v-col>
                     <v-col class="pa-0 pl-2" cols="7">
-                      {{ apartmentRequestObj.condition }}
+                      {{ unitRequestObj.condition }}
                     </v-col>
                   </v-row>
                 </v-col>
@@ -815,8 +347,8 @@
                     <v-col class="pa-0 pr-2" cols="5"> Views </v-col>
                     <v-col class="pa-0 pl-2" cols="7">
                       {{
-                        apartmentRequestObj.views.length > 0
-                          ? apartmentRequestObj.views.join(",")
+                        unitRequestObj.views.length > 0
+                          ? unitRequestObj.views.join(",")
                           : ""
                       }}
                     </v-col>
@@ -827,9 +359,9 @@
                     class="rowContainerWrapper"
                     style="display: flex; align-items: center"
                   >
-                    <v-col class="pa-0 pr-2" cols="5"> Occupation </v-col>
+                    <v-col class="pa-0 pr-2" cols="5"> Status </v-col>
                     <v-col class="pa-0 pl-2" cols="7">
-                      {{ apartmentRequestObj.occupation }}
+                      {{ unitRequestObj.occupation }}
                     </v-col>
                   </v-row>
                 </v-col>
@@ -841,7 +373,7 @@
                 <v-col class="pa-0 pr-3"> Furniture </v-col>
                 <v-col class="pa-0 pl-3">
                   <v-radio-group
-                    v-model="apartmentRequestObj.furniture"
+                    v-model="unitRequestObj.furniture"
                     readonly
                     inline
                     hide-details
@@ -881,7 +413,7 @@
               >
                 <v-col class="pa-0 pr-3">
                   <v-checkbox
-                    v-model="apartmentRequestObj.maidRoom"
+                    v-model="unitRequestObj.maidRoom"
                     class="mr-4"
                     readonly
                     hide-details
@@ -893,7 +425,7 @@
                 </v-col>
                 <v-col class="pa-0 pl-3">
                   <v-checkbox
-                    v-model="apartmentRequestObj.maidToiletAndBathroom"
+                    v-model="unitRequestObj.maidToiletAndBathroom"
                     readonly
                     class="mr-4"
                     hide-details
@@ -910,11 +442,11 @@
               >
                 <v-col class="pa-0 pr-3"> Number of Parking(assigned) </v-col>
                 <v-col class="pa-0 pl-3">
-                  {{ apartmentRequestObj.noOfParkings }}
+                  {{ unitRequestObj.noOfParkings }}
                 </v-col>
               </v-row>
               <div
-                v-for="(item, n) in apartmentRequestObj.parkings"
+                v-for="(item, n) in unitRequestObj.parkings"
                 :key="n"
                 style="display: flex; flex-direction: column; gap: 10px"
               >
@@ -992,7 +524,7 @@
                 >
                   <v-col class="pa-0 pr-2"> Inspection Person name </v-col>
                   <v-col class="pa-0 pl-2">
-                    {{ apartmentRequestObj.inspectionPersonName }}
+                    {{ unitRequestObj.inspectionPersonName }}
                   </v-col>
                 </v-row>
               </v-col>
@@ -1003,7 +535,7 @@
                 >
                   <v-col class="pa-0 pr-2"> Inspection Person contact </v-col>
                   <v-col class="pa-0 pl-2">
-                    {{ apartmentRequestObj.inspectionPersonContact }}
+                    {{ unitRequestObj.inspectionPersonContact }}
                   </v-col>
                 </v-row>
               </v-col>
@@ -1014,15 +546,15 @@
                 >
                   <v-col class="pa-0 pr-2"> Management fee </v-col>
                   <v-col class="pa-0 pl-2">
-                    {{ getWithCommas(apartmentRequestObj.managementFee) }}
+                    {{ getWithCommas(unitRequestObj.managementFee) }}
                   </v-col>
                 </v-row>
               </v-col>
             </v-row>
             <div
               v-if="
-                apartmentRequestObj.rentOrSell == 'RENT' ||
-                apartmentRequestObj.rentOrSell == 'BOTH'
+                unitRequestObj.rentOrSell == 'RENT' ||
+                unitRequestObj.rentOrSell == 'BOTH'
               "
             >
               <v-row
@@ -1043,9 +575,7 @@
                       inline
                       hide-details
                       density="compact"
-                      v-model="
-                        apartmentRequestObj.rentInformation.paymentStatus
-                      "
+                      v-model="unitRequestObj.rentInformation.paymentStatus"
                       :color="primaryColor"
                     >
                       <div
@@ -1084,7 +614,7 @@
                       <v-checkbox
                         readonly
                         hide-details
-                        v-model="apartmentRequestObj.rentInformation.exclusive"
+                        v-model="unitRequestObj.rentInformation.exclusive"
                         density="compact"
                         :color="primaryColor"
                       ></v-checkbox>
@@ -1103,9 +633,7 @@
                       <v-checkbox
                         readonly
                         hide-details
-                        v-model="
-                          apartmentRequestObj.rentInformation.onlyForeigners
-                        "
+                        v-model="unitRequestObj.rentInformation.onlyForeigners"
                         density="compact"
                         :color="primaryColor"
                       ></v-checkbox>
@@ -1126,9 +654,7 @@
                       "
                     >
                       <div>Minimum term</div>
-                      {{
-                        apartmentRequestObj.rentInformation.minimumTermMonths
-                      }}
+                      {{ unitRequestObj.rentInformation.minimumTermMonths }}
                     </v-row>
                   </v-col>
                   <v-col class="pa-0 pl-3">
@@ -1143,7 +669,7 @@
                       <div>Rent in advance</div>
                       {{
                         getWithCommas(
-                          apartmentRequestObj.rentInformation.rentInAdvanceMonth
+                          unitRequestObj.rentInformation.rentInAdvanceMonth
                         )
                       }}
                     </v-row>
@@ -1165,7 +691,7 @@
                       <div>Security Deposit</div>
                       {{
                         getWithCommas(
-                          apartmentRequestObj.rentInformation.securityDeposit
+                          unitRequestObj.rentInformation.securityDeposit
                         )
                       }}
                     </v-row>
@@ -1181,9 +707,7 @@
                     >
                       <div>Rent</div>
                       {{
-                        getWithCommas(
-                          apartmentRequestObj.rentInformation.rentFee
-                        )
+                        getWithCommas(unitRequestObj.rentInformation.rentFee)
                       }}
                     </v-row>
                   </v-col>
@@ -1207,7 +731,7 @@
                         inline
                         hide-details
                         density="compact"
-                        v-model="apartmentRequestObj.rentInformation.negotiable"
+                        v-model="unitRequestObj.rentInformation.negotiable"
                         :color="primaryColor"
                       >
                         <div style="display: flex; gap: 10px; flex: 1">
@@ -1226,8 +750,7 @@
                       <v-checkbox
                         readonly
                         v-model="
-                          apartmentRequestObj.rentInformation
-                            .includeManagementFee
+                          unitRequestObj.rentInformation.includeManagementFee
                         "
                         density="compact"
                         hide-details
@@ -1253,7 +776,7 @@
                       <div>Management Fee</div>
                       {{
                         getWithCommas(
-                          apartmentRequestObj.rentInformation.managementFee
+                          unitRequestObj.rentInformation.managementFee
                         )
                       }}
                     </v-row>
@@ -1270,7 +793,7 @@
                       <div>Sinking fund</div>
                       {{
                         getWithCommas(
-                          apartmentRequestObj.rentInformation.sinkingFund
+                          unitRequestObj.rentInformation.sinkingFund
                         )
                       }}
                     </v-row>
@@ -1292,8 +815,7 @@
                       <v-checkbox
                         readonly
                         v-model="
-                          apartmentRequestObj.rentInformation
-                            .includingSinkingFund
+                          unitRequestObj.rentInformation.includingSinkingFund
                         "
                         density="compact"
                         hide-details
@@ -1308,8 +830,8 @@
             </div>
             <div
               v-if="
-                apartmentRequestObj.rentOrSell == 'SELL' ||
-                apartmentRequestObj.rentOrSell == 'BOTH'
+                unitRequestObj.rentOrSell == 'SELL' ||
+                unitRequestObj.rentOrSell == 'BOTH'
               "
             >
               <v-row
@@ -1336,7 +858,7 @@
                       <v-checkbox
                         readonly
                         hide-details
-                        v-model="apartmentRequestObj.sellInformation.exclusive"
+                        v-model="unitRequestObj.sellInformation.exclusive"
                         density="compact"
                         :color="primaryColor"
                       ></v-checkbox>
@@ -1354,9 +876,7 @@
                       <div>Status of payment</div>
                       <v-radio-group
                         readonly
-                        v-model="
-                          apartmentRequestObj.sellInformation.paymentStatus
-                        "
+                        v-model="unitRequestObj.sellInformation.paymentStatus"
                         inline
                         hide-details
                         density="compact"
@@ -1390,7 +910,7 @@
                   <v-row class="rowContainerWrapper">
                     <v-radio-group
                       readonly
-                      v-model="apartmentRequestObj.sellInformation.deedStatus"
+                      v-model="unitRequestObj.sellInformation.deedStatus"
                       density="compact"
                       inline
                       hide-details
@@ -1446,8 +966,55 @@
                         justify-content: space-between;
                       "
                     >
+                      <div>Price</div>
+                      <v-checkbox
+                        v-model="
+                          unitRequestObj.sellInformation.includeManagementFee
+                        "
+                        density="compact"
+                        hide-details
+                        readonly
+                        :color="primaryColor"
+                        label="Including management fee"
+                      ></v-checkbox>
+                    </v-row>
+                  </v-col>
+                  <v-col class="pa-0 pl-3">
+                    <v-row
+                      class="rowContainerWrapper"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                      "
+                    >
+                      {{ unitRequestObj.sellInformation.price }}
+                      <v-checkbox
+                        v-model="unitRequestObj.sellInformation.negotiable"
+                        density="compact"
+                        hide-details
+                        label="Negotiable"
+                        :color="primaryColor"
+                        readonly
+                      ></v-checkbox>
+                    </v-row>
+                  </v-col>
+                </v-row>
+                <v-row
+                  class="rowContainerWrapper"
+                  style="display: flex; align-items: center"
+                >
+                  <v-col class="pa-0 pr-3">
+                    <v-row
+                      class="rowContainerWrapper"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                      "
+                    >
                       <div>Management Fee</div>
-                      {{ apartmentRequestObj.sellInformation.managementFee }}
+                      {{ unitRequestObj.sellInformation.managementFee }}
                     </v-row>
                   </v-col>
                   <v-col class="pa-0 pl-3">
@@ -1460,7 +1027,7 @@
                       "
                     >
                       <div>Sinking fund</div>
-                      {{ apartmentRequestObj.sellInformation.sinkingFund }}
+                      {{ unitRequestObj.sellInformation.sinkingFund }}
                     </v-row>
                   </v-col>
                 </v-row>
@@ -1480,8 +1047,7 @@
                       <v-checkbox
                         readonly
                         v-model="
-                          apartmentRequestObj.sellInformation
-                            .includingSinkingFund
+                          unitRequestObj.sellInformation.includingSinkingFund
                         "
                         density="compact"
                         hide-details
@@ -1505,6 +1071,7 @@
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import CommonFunctions from "@/commons/CommonFunctions";
 import EventBus from "@/commons/EventBus";
+import ApartmentProjectInfo from "@/components/properties/ProjectInfo/ApartmentProjectInfo.vue";
 
 export default {
   data() {
@@ -1513,22 +1080,27 @@ export default {
       showProjectDetails: false,
       showApartmentDetails: true,
       projectRequestObj: {},
-      apartmentRequestObj: {},
+      unitRequestObj: {},
     };
+  },
+  components: {
+    ApartmentProjectInfo,
   },
   props: {
     activeTab: String,
     tabType: Object,
     propertyDetailObj: Object,
     propertyProjectDetailObj: Object,
+    isPublic: Boolean,
+    scrollNotNeeded: Boolean,
   },
   watch: {
     propertyDetailObj: function (val) {
       if (Object.keys(val).length > 0) {
         // console.log("propertyDetailObj info: ", val);
-        this.apartmentRequestObj = val;
+        this.unitRequestObj = val;
       } else {
-        this.apartmentRequestObj = {};
+        this.unitRequestObj = {};
       }
     },
     propertyProjectDetailObj: function (val) {
@@ -1560,13 +1132,13 @@ export default {
       return CommonFunctions.numberWithCommas(data);
     },
     statusChanged(status) {
-      this.apartmentRequestObj.status = status;
+      this.unitRequestObj.status = status;
     },
     closeNavigationDrawer() {
       this.showProjectDetails = false;
       this.showApartmentDetails = true;
       this.projectRequestObj = {};
-      this.apartmentRequestObj = {};
+      this.unitRequestObj = {};
     },
     toggleProjectDetails() {
       this.showProjectDetails = !this.showProjectDetails;

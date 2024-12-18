@@ -42,6 +42,7 @@
               background-color: white;
             "
           >
+            <!-- {{requestObj}} -->
             <v-col cols="12" class="pb-0 pt-0">
               <div
                 style="
@@ -58,7 +59,8 @@
                 inline
                 hide-details
                 v-model="requestObj.propertyClass"
-                readonly
+                :disabled="requirementMode == 'EDIT'"
+                @update:modelValue="propertyClassChanged"
               >
                 <div
                   style="
@@ -217,9 +219,11 @@
                   <template v-slot:[`item.otherDetails`]="{ item }">
                     <h3 class="mb-0">
                       {{
-                        item.otherDetails.agentName +
-                        " - " +
                         item.otherDetails.agentContactNo
+                          ? item.otherDetails.agentName +
+                            " - " +
+                            item.otherDetails.agentContactNo
+                          : item.otherDetails.agentName
                       }}
                     </h3>
                   </template>
@@ -247,6 +251,7 @@
                       >
                         <PropertyDetailsComponent
                           :isPublic="false"
+                          :scrollNotNeeded="true"
                           style="height: 100vh"
                           :selectedProperty="item.allDetails"
                           :initSelectedTab="'PROPERTY_INFO'"
@@ -330,6 +335,7 @@ import PropertyDetailsComponent from "@/components/properties/PropertyDetailsCom
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
 import ApartmentBuyerRequirementCreateJson from "@/components/defaultJsons/apartmentBuyerRequirementCreateJson.json";
+import HouseBuyerRequirementCreateJson from "@/components/defaultJsons/houseBuyerRequirementCreateJson.json";
 import Service from "@/services/api.service";
 import ApartmentRequirementModifyForm from "@/components/buyers/ApartmentRequirementModifyForm.vue";
 import EventBus from "@/commons/EventBus";
@@ -472,6 +478,22 @@ export default {
 
   methods: {
     ...mapActions(["setProcessing"]),
+    propertyClassChanged() {
+      if (this.requestObj.propertyClass == PropertyTypeEnums.APARTMENT) {
+        this.requestObj = JSON.parse(
+          JSON.stringify(ApartmentBuyerRequirementCreateJson)
+        );
+      } else if (this.requestObj.propertyClass == PropertyTypeEnums.HOUSE) {
+        this.requestObj = JSON.parse(
+          JSON.stringify(HouseBuyerRequirementCreateJson)
+        );
+      }
+      this.items = [];
+      this.selected = [];
+      this.requestObj.buyerId = this.buyerId;
+      this.buyerRequirementId = "";
+      this.searchedTransactionType = "";
+    },
     shareProperties() {
       this.setProcessing(true);
       var properties = [];

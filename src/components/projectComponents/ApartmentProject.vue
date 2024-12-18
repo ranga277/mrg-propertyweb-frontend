@@ -76,7 +76,7 @@
                       hide-details
                       readonly
                     ></v-text-field>
-                    <v-text-field
+                    <!-- <v-text-field
                       v-model="requestObj.locationLatitude"
                       placeholder="Latitude"
                       density="compact"
@@ -94,7 +94,8 @@
                       hide-details
                       readonly
                     ></v-text-field
-                    ><v-icon
+                    > -->
+                    <v-icon
                       color="primary"
                       size="40"
                       style="cursor: pointer"
@@ -957,7 +958,6 @@ export default {
       },
       showLoactionsDialog: false,
       selectedLocationObj: {},
-      dialogTitle: "",
       viewDialog: false,
       addItemObj: {},
     };

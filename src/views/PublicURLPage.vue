@@ -136,9 +136,11 @@
                 <template v-slot:[`item.otherDetails`]="{ item }">
                   <h3 class="mb-0">
                     {{
-                      item.otherDetails.agentName +
-                      " - " +
                       item.otherDetails.agentContactNo
+                        ? item.otherDetails.agentName +
+                          " - " +
+                          item.otherDetails.agentContactNo
+                        : item.otherDetails.agentName
                     }}
                   </h3>
                 </template>
@@ -170,6 +172,7 @@
                         :initSelectedTab="'PROPERTY_INFO'"
                         :showOnlySubTabs="true"
                         :isPublic="true"
+                        :scrollNotNeeded="true"
                       />
                     </td>
                   </tr>
@@ -404,8 +407,8 @@ export default {
                   this.items.push(obj);
                 }
               });
-              this.setProcessing(false);
             }
+            this.setProcessing(false);
           }
         },
         (error) => {
