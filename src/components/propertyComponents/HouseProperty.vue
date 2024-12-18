@@ -1,6 +1,6 @@
 <template>
   <div class="pa-2 content-wrap">
-    <v-row class="rowContainerWrapper my-4" style="overflow-y: auto">
+    <v-row class="rowContainerWrapper mb-4" style="overflow-y: auto">
       <v-col
         class="pa-0"
         style="display: flex; flex-direction: column; height: 100px; gap: 10px"
@@ -44,7 +44,7 @@
                     ></v-text-field>
                   </v-col>
                   <v-col cols="12">
-                      <v-row
+                      <v-row v-if="!this.$route.query.id"
                         class="rowContainerWrapper d-flex align-center mb-2"
                         style=""
                       >
@@ -316,8 +316,6 @@
                         density="compact"
                         variant="outlined"
                         :items="localAuthorityAreas"
-                        item-title="North"
-                        item-value="sellerId"
                       >
                       </v-select>
                     </div>
@@ -923,8 +921,6 @@
                               density="compact"
                               variant="outlined"
                               :items="directionList"
-                              item-title="North"
-                              item-value="sellerId"
                             >
                             </v-select>
                           </div>
@@ -949,8 +945,6 @@
                               density="compact"
                               variant="outlined"
                               :items="conditionList"
-                              item-title="North"
-                              item-value="sellerId"
                             >
                             </v-select>
                           </div>
@@ -986,8 +980,6 @@
                               density="compact"
                               variant="outlined"
                               :items="accessRoadList"
-                              item-title="North"
-                              item-value="sellerId"
                             >
                             </v-select>
                           </div>
@@ -1588,7 +1580,6 @@
                   <div class="pb-2">Inspection Person contact</div>
                   <v-text-field
                     v-model="requestObj.inspectionPersonContact"
-                    type="number"
                     density="compact"
                     variant="outlined"
                     hide-details
@@ -1646,6 +1637,7 @@
                           variant="outlined"
                           v-model="requestObj.rentInformation.minimumTermMonths"
                           density="compact"
+                          :items="[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
                         >
                         </v-select>
                         <div>Months</div>
@@ -1672,6 +1664,7 @@
                             requestObj.rentInformation.rentInAdvanceMonth
                           "
                           density="compact"
+                          :items="[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
                         >
                         </v-select>
                         <div>Months</div>
