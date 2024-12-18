@@ -9,6 +9,18 @@
           <v-row class="rowContainerWrapper">
             <v-col cols="3" class="pb-0">
               <div style="display: flex; gap: 3%; align-items: center">
+                <div class="info-header">Property Class :</div>
+                <div class="info-text">
+                  {{
+                    requirementObj.propertyClass
+                      ? requirementObj.propertyClass
+                      : "---"
+                  }}
+                </div>
+              </div>
+            </v-col>
+            <v-col cols="3" class="pb-0">
+              <div style="display: flex; gap: 3%; align-items: center">
                 <div class="info-header">Transaction Type :</div>
                 <div class="info-text">
                   {{
@@ -178,7 +190,7 @@
                 </div>
               </div>
             </v-col>
-            <v-col cols="12">
+            <v-col cols="9">
               <div
                 style="
                   display: flex;
@@ -388,6 +400,7 @@
                       rounded
                       variant="outlined"
                       :color="btnColor"
+                      @click.stop="setBuyerDeclined(props.item)"
                       >Buyer Decline</v-btn
                     >
                     <v-btn
@@ -400,7 +413,7 @@
                         props.item.shareInterestStatus ==
                           ShareInterestStatusEnums.NEW
                       "
-                      @click="setInterest(false, props.item)"
+                      @click.stop="setInterest(false, props.item)"
                       >No Interest</v-btn
                     >
                   </div>
@@ -521,17 +534,29 @@ export default {
       "close-property-detail-navigation-drawer",
       this.closeNavigationDrawer
     );
+    EventBus.on("refresh-after-share-child-component", this.refresh);
   },
   beforeUnmount() {
     EventBus.off(
       "close-property-detail-navigation-drawer",
       this.closeNavigationDrawer
     );
+    EventBus.off("refresh-after-share-child-component", this.refresh);
   },
   methods: {
     ...mapActions(["setProcessing"]),
     closeNavigationDrawer() {
       this.getBuyerRequirementShareList();
+    },
+    refresh(id) {
+      console.log(id);
+      if (
+        id == this.selectedTab &&
+        this.item.buyerRequirementId == this.selectedTab
+      ) {
+        this.getBuyerRequirement();
+        this.getBuyerRequirementShareList();
+      }
     },
     openSelectedRowDialog(event, row) {
       event;
@@ -539,6 +564,34 @@ export default {
     },
     underScoreRemove(item) {
       return CommonFunctions.underScoreRemove(item);
+    },
+    setBuyerDeclined(item) {
+      this.setProcessing(true);
+      const options = {
+        id: item.pid,
+        data: {
+          status: PropertyStatusEnums.BUYER_DECLINED,
+        },
+      };
+
+      Service.setBuyerStatus(
+        options,
+        (response) => {
+          if (response) {
+            this.Alert.success("Status changed successfully!", false);
+            this.getBuyerRequirementShareList();
+            this.setProcessing(false);
+          }
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00002",
+          });
+          this.setProcessing(false);
+        }
+      );
     },
     setInterest(interest, item) {
       this.setProcessing(true);
@@ -554,6 +607,7 @@ export default {
         options,
         (response) => {
           if (response) {
+            this.Alert.success("Interest status changed successfully!", false);
             this.getBuyerRequirementShareList();
             this.setProcessing(false);
           }
@@ -606,6 +660,7 @@ export default {
       );
     },
     getBuyerRequirement() {
+      console.log("here");
       this.setProcessing(true);
       const options = {
         id: this.selectedTab,

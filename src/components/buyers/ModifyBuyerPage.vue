@@ -36,7 +36,7 @@
         <v-col class="px-3 py-0">
           <v-row
             class="rowContainerWrapper main-v-card-border-color-class"
-            style="border-radius: 10px"
+            style="border-radius: 10px;background-color: white;"
           >
             <v-col cols="12" class="pb-0">
               <div class="pb-2" style="display: flex; gap: 5px">
@@ -159,7 +159,7 @@
         <v-col
           cols="12"
           class="main-v-card-border-color-class"
-          style="border-radius: 10px"
+          style="border-radius: 10px; background-color: white;"
         >
           <div
             style="font-size: 18px; font-weight: bold"

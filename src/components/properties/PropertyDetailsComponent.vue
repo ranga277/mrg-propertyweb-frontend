@@ -251,6 +251,7 @@
           :activeTab="activeSubTab"
           :tabType="tabType"
           :isPublic="isPublic"
+          :scrollNotNeeded="scrollNotNeeded"
           :propertyDetailObj="propertyDetailObj"
           :propertyProjectDetailObj="propertyProjectDetailObj"
         />
@@ -347,7 +348,8 @@ export default {
     selectedProperty: Object,
     initSelectedTab: String,
     showOnlySubTabs: Boolean,
-    isPublic: Boolean
+    isPublic: Boolean,
+    scrollNotNeeded: Boolean
   },
   created() {
     this.activeTab = this.initSelectedTab

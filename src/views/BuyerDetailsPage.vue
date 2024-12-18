@@ -240,7 +240,7 @@
             >
               Buyer Requirement list
             </v-row> -->
-            <v-row class="rowContainerWrapper mt-2">
+            <v-row class="mx-0 mb-0 mt-2">
               <div
                 style="
                   display: flex;
@@ -289,6 +289,7 @@
       <PropertyDetailsComponent
         :selectedProperty="selectedProperty"
         :isPublic="false"
+        :scrollNotNeeded="false"
       />
     </v-navigation-drawer>
   </div>

@@ -55,6 +55,7 @@
                 <PropertyDetailsComponent
                   :selectedProperty="selectedProperty"
                   :isPublic="false"
+                  :scrollNotNeeded="false"
                 />
               </div>
             </v-row>

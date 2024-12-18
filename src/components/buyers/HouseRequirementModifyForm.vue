@@ -20,23 +20,7 @@
       </div>
     </v-radio-group>
   </v-col>
-  <v-col cols="12" class="pb-0" v-if="inputObj.preferedProjectId">
-    <div style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center">
-      <v-checkbox
-        v-model="inputObj.lookForOther"
-        :color="primaryBtnColor"
-        hide-details
-        density="compact"
-        @update:modelValue="lookForOtherChanged"
-      ></v-checkbox>
-      Look for other projects as well
-    </div>
-  </v-col>
-  <v-col
-    cols="12"
-    class="pb-0"
-    v-if="!inputObj.preferedProjectId || inputObj.lookForOther"
-  >
+  <v-col cols="12" class="pb-0">
     <div
       style="
         font-size: 16px;
@@ -189,11 +173,11 @@
       "
     >
       <v-checkbox
-        v-model="inputObj.sqftAreaFilter"
+        v-model="inputObj.landAreaPerchFilter"
         :color="primaryBtnColor"
         hide-details
         density="compact"
-        @update:modelValue="sqftAreaFilterChanged"
+        @update:modelValue="landAreaPerchFilterChanged"
       ></v-checkbox>
       Land Area (perches)
       <!-- <div style="color: red">*</div> -->
@@ -210,7 +194,7 @@
         </div>
         <div style="flex: 1 0 auto">
           <v-text-field
-            v-model.number="inputObj.sqftAreaMin"
+            v-model.number="inputObj.landAreaPerchMin"
             type="number"
             variant="outlined"
             density="compact"
@@ -218,7 +202,7 @@
             placeholder="Number"
             bg-color="white"
             hide-details
-            :disabled="!inputObj.sqftAreaFilter"
+            :disabled="!inputObj.landAreaPerchFilter"
           ></v-text-field>
         </div>
       </div>
@@ -231,7 +215,7 @@
         </div>
         <div style="flex: 1 0 auto">
           <v-text-field
-            v-model.number="inputObj.sqftAreaMax"
+            v-model.number="inputObj.landAreaPerchMax"
             type="number"
             variant="outlined"
             density="compact"
@@ -239,7 +223,7 @@
             placeholder="Number"
             bg-color="white"
             hide-details
-            :disabled="!inputObj.sqftAreaFilter"
+            :disabled="!inputObj.landAreaPerchFilter"
           ></v-text-field>
         </div>
       </div>
@@ -343,7 +327,7 @@
       >
         <v-checkbox
           :color="primaryBtnColor"
-          v-model="inputObj.condition"
+          v-model="inputObj.electricity"
           :value="item"
           hide-details
           density="compact"
@@ -420,7 +404,7 @@
       >
         <v-checkbox
           :color="primaryBtnColor"
-          v-model="inputObj.unitDirection"
+          v-model="inputObj.application"
           :value="item"
           hide-details
           density="compact"
@@ -453,7 +437,7 @@
       >
         <v-checkbox
           :color="primaryBtnColor"
-          v-model="inputObj.furnishing"
+          v-model="inputObj.houseDirection"
           :value="item"
           hide-details
           density="compact"
@@ -515,7 +499,7 @@
       >
         <v-checkbox
           :color="primaryBtnColor"
-          v-model="inputObj.furnishing"
+          v-model="inputObj.accessRoad"
           :value="item"
           hide-details
           density="compact"
@@ -570,8 +554,6 @@
     </div>
     <div style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px">
       <div
-        v-for="(item, idx) in otherTypes"
-        :key="idx"
         style="
           display: flex;
           gap: 10px;
@@ -581,14 +563,43 @@
       >
         <v-checkbox
           :color="primaryBtnColor"
-          v-model="inputObj.furnishing"
-          :value="item"
+          v-model="inputObj.hotWater"
           hide-details
           density="compact"
         ></v-checkbox>
-        <div style="width: 100%">
-          {{ item }}
-        </div>
+        <div style="width: 100%">Hot Water</div>
+      </div>
+      <div
+        style="
+          display: flex;
+          gap: 10px;
+          align-items: center;
+          width: fit-content;
+        "
+      >
+        <v-checkbox
+          :color="primaryBtnColor"
+          v-model="inputObj.maidsRoom"
+          hide-details
+          density="compact"
+        ></v-checkbox>
+        <div style="width: 100%">Maids Room</div>
+      </div>
+      <div
+        style="
+          display: flex;
+          gap: 10px;
+          align-items: center;
+          width: fit-content;
+        "
+      >
+        <v-checkbox
+          :color="primaryBtnColor"
+          v-model="inputObj.maidToiletAndBathroom"
+          hide-details
+          density="compact"
+        ></v-checkbox>
+        <div style="width: 100%">Maids Toilet</div>
       </div>
     </div>
   </v-col>
@@ -599,11 +610,11 @@
   >
     <div style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center">
       <v-checkbox
-        v-model="inputObj.noOfRoomsFilter"
+        v-model="inputObj.noOfFloorsFilter"
         :color="primaryBtnColor"
         hide-details
         density="compact"
-        @update:modelValue="noOfRoomsFilterChanged"
+        @update:modelValue="noOfFloorsFilterChanged"
       ></v-checkbox>
       <div style="font-weight: bold">Multiple Floors</div>
     </div>
@@ -630,7 +641,7 @@
           placeholder="Number"
           bg-color="white"
           hide-details
-          :disabled="!inputObj.noOfRoomsFilter"
+          :disabled="!inputObj.noOfFloorsFilter"
         ></v-text-field>
       </div>
     </div>
@@ -727,7 +738,7 @@
     class="pb-0"
     style="display: flex; align-items: center; gap: 5%"
   >
-    <div style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center">
+    <div style="display: flex; gap: 20px; align-items: center">
       <v-checkbox
         v-model="inputObj.noOfParkingsFilter"
         :color="primaryBtnColor"
@@ -735,60 +746,64 @@
         density="compact"
         @update:modelValue="noOfParkingsFilterChanged"
       ></v-checkbox>
-      <div style="font-weight: bold">Parking</div>
+      <div style="font-weight: bold">Parkings</div>
     </div>
-    <div style="flex: 1 0 auto">
-      <div
-        style="
-          font-size: 16px;
-          font-weight: bold;
-          padding-bottom: 5px;
-          display: flex;
-          gap: 5px;
-        "
-      >
-        Covered
-        <!-- <div style="color: red">*</div> -->
-      </div>
-      <div>
-        <v-text-field
-          v-model.number="inputObj.noOfParkings"
-          type="number"
-          variant="outlined"
-          density="compact"
-          persistent-counter
-          placeholder="Number"
-          bg-color="white"
-          hide-details
-          :disabled="!inputObj.noOfParkingsFilter"
-        ></v-text-field>
-      </div>
-    </div>
-    <div style="flex: 1 0 auto">
-      <div
-        style="
-          font-size: 16px;
-          font-weight: bold;
-          padding-bottom: 5px;
-          display: flex;
-          gap: 5px;
-        "
-      >
-        Uncovered
-        <!-- <div style="color: red">*</div> -->
-      </div>
-      <div>
-        <v-text-field
-          v-model.number="inputObj.noOfParkings"
-          type="number"
-          variant="outlined"
-          density="compact"
-          persistent-counter
-          placeholder="Number"
-          bg-color="white"
-          hide-details
-          :disabled="!inputObj.noOfParkingsFilter"
-        ></v-text-field>
+    <div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5%">
+        <div>
+          <div
+            style="
+              font-size: 16px;
+              font-weight: bold;
+              padding-bottom: 5px;
+              display: flex;
+              gap: 5px;
+            "
+          >
+            Covered
+            <!-- <div style="color: red">*</div> -->
+          </div>
+          <div>
+            <v-text-field
+              v-model.number="inputObj.noOfCoveredParkings"
+              type="number"
+              variant="outlined"
+              density="compact"
+              persistent-counter
+              placeholder="Number"
+              bg-color="white"
+              hide-details
+              :disabled="!inputObj.noOfParkingsFilter"
+            ></v-text-field>
+          </div>
+        </div>
+        <div>
+          <div
+            style="
+              font-size: 16px;
+              font-weight: bold;
+              padding-bottom: 5px;
+              display: flex;
+              gap: 5px;
+            "
+          >
+            Uncovered
+            <!-- <div style="color: red">*</div> -->
+          </div>
+          <div>
+            <v-text-field
+              v-model.number="inputObj.noOfUnCoveredParkings"
+              type="number"
+              variant="outlined"
+              density="compact"
+              persistent-counter
+              placeholder="Number"
+              bg-color="white"
+              hide-details
+              :disabled="!inputObj.noOfParkingsFilter"
+            ></v-text-field>
+          </div>
+        </div>
       </div>
     </div>
   </v-col>
@@ -834,7 +849,12 @@ export default {
       furnishingTypes: ["Furnished", "Semi Furnished", "Unfurnished"],
       electricityTypes: ["3 Phase", "Single Phase"],
       conditionTypes: ["Brand New", "Refurbished", "Used"],
-      applicationTypes: ["Residential", "Main road facing", "Commercial", "Semi-commercial"],
+      applicationTypes: [
+        "Residential",
+        "Main road facing",
+        "Commercial",
+        "Semi-commercial",
+      ],
       directionsTypes: [
         "North",
         "West",
@@ -926,6 +946,11 @@ export default {
         }
       );
     },
+    noOfFloorsFilterChanged() {
+      if (!this.inputObj.noOfFloorsFilter) {
+        this.inputObj.noOfFloors = 0;
+      }
+    },
     noOfRoomsFilterChanged() {
       if (!this.inputObj.noOfRoomsFilter) {
         this.inputObj.noOfRooms = 0;
@@ -938,13 +963,20 @@ export default {
     },
     noOfParkingsFilterChanged() {
       if (!this.inputObj.noOfParkingsFilter) {
-        this.inputObj.noOfParkings = 0;
+        this.inputObj.noOfCoveredParkings = 0;
+        this.inputObj.noOfUnCoveredParkings = 0;
       }
     },
     sqftAreaFilterChanged() {
       if (!this.inputObj.sqftAreaFilter) {
         this.inputObj.sqftAreaMax = 0;
         this.inputObj.sqftAreaMin = 0;
+      }
+    },
+    landAreaPerchFilterChanged() {
+      if (!this.inputObj.landAreaPerchFilter) {
+        this.inputObj.landAreaPerchMax = 0;
+        this.inputObj.landAreaPerchMin = 0;
       }
     },
     budgetFilterChanged() {
@@ -1046,14 +1078,14 @@ export default {
       );
     },
     searchClicked(propertyClass) {
-      if (propertyClass == PropertyTypeEnums.APARTMENT) {
+      if (propertyClass == PropertyTypeEnums.HOUSE) {
         if (this.requirementMode == "NEW") this.createBuyerRequirement();
         else this.updateBuyerRequirement();
       }
     },
   },
   created() {
-    this.getApartmentProjectCount();
+    // this.getApartmentProjectCount();
     this.inputObj = this.requestObj;
   },
   mounted() {

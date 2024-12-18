@@ -2,7 +2,7 @@
   <div v-if="activeTab === tabType.INFO" style="display: flex; flex: 1 0 auto">
     <v-row
       class="rowContainerWrapper mt-2"
-      :style="{ 'overflow-y': isPublic ? 'none' : 'auto' }"
+      :style="{ 'overflow-y': scrollNotNeeded ? 'none' : 'auto' }"
     >
       <v-col
         class="pa-0"
@@ -37,7 +37,7 @@
           "
           class="rowContainerWrapper"
           style="border-radius: 10px; border: 1px solid #d3d3d3"
-          :style="{ 'overflow-y': isPublic ? 'none' : 'auto' }"
+          :style="{ 'overflow-y': scrollNotNeeded ? 'none' : 'auto' }"
         >
           <ApartmentProjectInfo :projectRequestObj="projectRequestObj" />
         </v-row>
@@ -72,7 +72,7 @@
           "
           class="rowContainerWrapper"
           style="border-radius: 10px; border: 1px solid #d3d3d3"
-          :style="{ 'overflow-y': isPublic ? 'none' : 'auto' }"
+          :style="{ 'overflow-y': scrollNotNeeded ? 'none' : 'auto' }"
         >
           <v-col
             style="
@@ -575,9 +575,7 @@
                       inline
                       hide-details
                       density="compact"
-                      v-model="
-                        unitRequestObj.rentInformation.paymentStatus
-                      "
+                      v-model="unitRequestObj.rentInformation.paymentStatus"
                       :color="primaryColor"
                     >
                       <div
@@ -635,9 +633,7 @@
                       <v-checkbox
                         readonly
                         hide-details
-                        v-model="
-                          unitRequestObj.rentInformation.onlyForeigners
-                        "
+                        v-model="unitRequestObj.rentInformation.onlyForeigners"
                         density="compact"
                         :color="primaryColor"
                       ></v-checkbox>
@@ -658,9 +654,7 @@
                       "
                     >
                       <div>Minimum term</div>
-                      {{
-                        unitRequestObj.rentInformation.minimumTermMonths
-                      }}
+                      {{ unitRequestObj.rentInformation.minimumTermMonths }}
                     </v-row>
                   </v-col>
                   <v-col class="pa-0 pl-3">
@@ -713,9 +707,7 @@
                     >
                       <div>Rent</div>
                       {{
-                        getWithCommas(
-                          unitRequestObj.rentInformation.rentFee
-                        )
+                        getWithCommas(unitRequestObj.rentInformation.rentFee)
                       }}
                     </v-row>
                   </v-col>
@@ -758,8 +750,7 @@
                       <v-checkbox
                         readonly
                         v-model="
-                          unitRequestObj.rentInformation
-                            .includeManagementFee
+                          unitRequestObj.rentInformation.includeManagementFee
                         "
                         density="compact"
                         hide-details
@@ -824,8 +815,7 @@
                       <v-checkbox
                         readonly
                         v-model="
-                          unitRequestObj.rentInformation
-                            .includingSinkingFund
+                          unitRequestObj.rentInformation.includingSinkingFund
                         "
                         density="compact"
                         hide-details
@@ -886,9 +876,7 @@
                       <div>Status of payment</div>
                       <v-radio-group
                         readonly
-                        v-model="
-                          unitRequestObj.sellInformation.paymentStatus
-                        "
+                        v-model="unitRequestObj.sellInformation.paymentStatus"
                         inline
                         hide-details
                         density="compact"
@@ -981,8 +969,7 @@
                       <div>Price</div>
                       <v-checkbox
                         v-model="
-                          unitRequestObj.sellInformation
-                            .includeManagementFee
+                          unitRequestObj.sellInformation.includeManagementFee
                         "
                         density="compact"
                         hide-details
@@ -1060,8 +1047,7 @@
                       <v-checkbox
                         readonly
                         v-model="
-                          unitRequestObj.sellInformation
-                            .includingSinkingFund
+                          unitRequestObj.sellInformation.includingSinkingFund
                         "
                         density="compact"
                         hide-details
@@ -1106,6 +1092,7 @@ export default {
     propertyDetailObj: Object,
     propertyProjectDetailObj: Object,
     isPublic: Boolean,
+    scrollNotNeeded: Boolean,
   },
   watch: {
     propertyDetailObj: function (val) {
