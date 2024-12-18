@@ -1,6 +1,6 @@
 <template>
   <div v-if="activeTab === tabType.INFO" style="display: flex; flex: 1 0 auto">
-    <v-row class="rowContainerWrapper mt-2" style="overflow-y: auto">
+    <v-row class="rowContainerWrapper mt-2" :style="{'overflow-y': isPublic? 'none':'auto'}">
       <v-col
         class="pa-0"
         style="display: flex; flex-direction: column; gap: 10px; flex: 1 0 auto"
@@ -34,10 +34,10 @@
           "
           class="rowContainerWrapper"
           style="
-            overflow-y: auto;
             border-radius: 10px;
             border: 1px solid #d3d3d3;
           "
+          :style="{'overflow-y': isPublic? 'none':'auto'}"
         >
           <v-col
             class="pa-0"
@@ -539,8 +539,8 @@
           style="
             border-radius: 10px;
             border: 1px solid #d3d3d3;
-            overflow-y: auto;
           "
+          :style="{'overflow-y': isPublic? 'none':'auto'}"
         >
           <v-col
             style="
@@ -1569,6 +1569,7 @@ export default {
     tabType: Object,
     propertyDetailObj: Object,
     propertyProjectDetailObj: Object,
+    isPublic: Boolean
   },
   watch: {
     propertyDetailObj: function (val) {

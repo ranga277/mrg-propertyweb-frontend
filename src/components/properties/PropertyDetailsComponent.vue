@@ -250,6 +250,7 @@
         <PropertyInfoComponent
           :activeTab="activeSubTab"
           :tabType="tabType"
+          :isPublic="isPublic"
           :propertyDetailObj="propertyDetailObj"
           :propertyProjectDetailObj="propertyProjectDetailObj"
         />
