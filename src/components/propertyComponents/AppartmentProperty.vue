@@ -176,7 +176,7 @@
                         hide-details
                         readonly
                       ></v-text-field>
-                      <v-text-field
+                      <!-- <v-text-field
                         v-model.number="requestObj.locationLatitude"
                         placeholder="Latitude"
                         density="compact"
@@ -193,7 +193,7 @@
                         bg-color="white"
                         hide-details
                         readonly
-                      ></v-text-field>
+                      ></v-text-field> -->
                       <v-icon
                         :color="primaryBtnColor"
                         size="40"
@@ -2117,7 +2117,7 @@ export default {
             this.defaultRentInformation();
             if (this.sell == true) {
               this.requestObj.rentOrSell = "BOTH";
-            } else {
+    
               this.requestObj.rentOrSell = "RENT";
             }
             if (

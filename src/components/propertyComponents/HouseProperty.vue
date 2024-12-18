@@ -317,7 +317,7 @@
                         hide-details
                         readonly
                       ></v-text-field>
-                      <v-text-field
+                      <!-- <v-text-field
                         v-model.number="requestObj.locationLatitude"
                         placeholder="Latitude"
                         density="compact"
@@ -334,7 +334,7 @@
                         bg-color="white"
                         hide-details
                         readonly
-                      ></v-text-field>
+                      ></v-text-field> -->
                       <v-icon
                         :color="primaryColor"
                         size="40"
