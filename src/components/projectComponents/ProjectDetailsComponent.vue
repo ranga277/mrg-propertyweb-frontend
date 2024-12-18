@@ -74,8 +74,8 @@
         <div
           style="display: flex; justify-content: center; align-items: center"
           v-if="
-            activeTab != tabType.COMMUNICATION_TRAIL &&
-            activeTab != tabType.STATE_CHANGE
+            
+            activeTab != tabType.PROMOTIONS
           "
         >
           <div>
@@ -152,22 +152,17 @@ export default {
       propertyDetailObj: {},
       propertyProjectDetailObj: {},
       showDetails: true,
-      activeTab: "COMMUNICATION_TRAIL",
+      activeTab: "PROPERTY_DOCS",
       tabType: {
         PROPERTY_DOCS: "PROPERTY_DOCS",
         PROPERTY_INFO: "PROPERTY_INFO",
-        COMMUNICATION_TRAIL: "COMMUNICATION_TRAIL",
         PREDEFINED: "PREDEFINED",
         ADDITIONAL: "ADDITIONAL",
         INFO: "INFO",
         IMAGES: "IMAGES",
-        STATE_CHANGE: "STATE_CHANGE",
+        PROMOTIONS: "PROMOTIONS",
       },
       tabs: [
-        {
-          name: "Communication Trail",
-          value: "COMMUNICATION_TRAIL",
-        },
         {
           name: "Property Docs",
           value: "PROPERTY_DOCS",
@@ -177,8 +172,8 @@ export default {
           value: "PROPERTY_INFO",
         },
         {
-          name: "State Change",
-          value: "STATE_CHANGE",
+          name: "Promotions",
+          value: "PROMOTIONS",
         },
       ],
       activeSubTab: "",
@@ -277,7 +272,7 @@ export default {
   methods: {
     ...mapActions(["setProcessing"]),
     closeNavigationDrawer() {
-      this.activeTab = "COMMUNICATION_TRAIL";
+      this.activeTab = "PROPERTY_DOCS";
       this.activeSubTab = "";
       this.subTabs = [];
       this.propertyDetailObj = {};
@@ -470,16 +465,12 @@ export default {
           console.log("heere");
           break;
 
-        case "COMMUNICATION_TRAIL":
+        case "PROMOTIONS":
           this.subTabs = [];
           this.activeSubTab = "";
           break;
 
-        case "STATE_CHANGE":
-          this.subTabs = [];
-          this.activeSubTab = "";
-          break;
-
+        
         default:
           break;
       }
