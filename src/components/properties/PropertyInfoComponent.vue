@@ -827,7 +827,7 @@
                     class="rowContainerWrapper"
                     style="display: flex; align-items: center"
                   >
-                    <v-col class="pa-0 pr-2" cols="5"> Occupation </v-col>
+                    <v-col class="pa-0 pr-2" cols="5"> Status </v-col>
                     <v-col class="pa-0 pl-2" cols="7">
                       {{ apartmentRequestObj.occupation }}
                     </v-col>
