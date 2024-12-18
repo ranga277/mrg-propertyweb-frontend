@@ -1432,7 +1432,55 @@
                       </div>
                     </v-radio-group>
                   </v-row>
+
                 </div>
+                <v-row
+                    class="rowContainerWrapper"
+                    style="display: flex; align-items: center"
+                  >
+                    <v-col class="pa-0 pr-3">
+                      <v-row
+                        class="rowContainerWrapper"
+                        style="
+                          display: flex;
+                          align-items: center;
+                          justify-content: space-between;
+                        "
+                      >
+                        <div>Price</div>
+                        <v-checkbox
+                          v-model="
+                            apartmentRequestObj.sellInformation.includeManagementFee
+                          "
+                          density="compact"
+                          hide-details
+                          readonly
+                          :color="primaryColor"
+                          label="Including management fee"
+                        ></v-checkbox>
+                      </v-row>
+                    </v-col>
+                    <v-col class="pa-0 pl-3">
+                      <v-row
+                        class="rowContainerWrapper"
+                        style="
+                          display: flex;
+                          align-items: center;
+                          justify-content: space-between;
+                        "
+                      >
+                        {{apartmentRequestObj.sellInformation.price}}
+                        <v-checkbox
+                          v-model="apartmentRequestObj.sellInformation.negotiable"
+                          density="compact"
+                          hide-details
+                          label="Negotiable"
+                          :color="primaryColor"
+                          readonly
+                        ></v-checkbox>
+                      </v-row>
+                    </v-col>
+                  </v-row>
                 <v-row
                   class="rowContainerWrapper"
                   style="display: flex; align-items: center"
