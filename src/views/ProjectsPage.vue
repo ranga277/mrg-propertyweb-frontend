@@ -518,8 +518,12 @@ export default {
       this.$router.push("/sellers/create");
     },
     openProject(event, row) {
+      // event;
+      // this.$router.push("/properties/projects/modify/" + row.item.projectId);
       event;
-      this.$router.push("/properties/projects/modify/" + row.item.projectId);
+      this.$router.push(
+        "/properties/projects/" + row.item.pid + "/" + row.item.propertyClass
+      );
     },
     searchEnterClicked() {
       this.currentPage = 1;
