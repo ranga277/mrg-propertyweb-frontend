@@ -6,10 +6,13 @@
         :items="tabs"
         :color="primaryColor"
         style="background-color: white; border-radius: 10px"
-        
       >
         <template v-slot:tab="{ item }">
-          <v-tab :value="item.value" @click="changeTab(item.value)" :readonly="$route.params.id != 'x'"> 
+          <v-tab
+            :value="item.value"
+            @click="changeTab(item.value)"
+            :readonly="$route.params.id != 'x'"
+          >
             <div class="d-flex flex-column" style="font-weight: bold">
               <span>{{ item.name }}</span>
             </div>
@@ -109,20 +112,24 @@ export default {
     HouseProperty,
     LandProperty,
   },
-  created(){
+  created() {
     if (this.$route.query.type) {
       this.activeTab = this.$route.query.type;
     }
-    
   },
   methods: {
     changeTab(type) {
       console.log("type", type);
       this.activeTab = type;
-      if (this.$route.params.id == 'x') {
-        this.$router.replace({query: {type: type}});
+      if (this.$route.params.id == "x") {
+        this.$router.replace({
+          query: {
+            type: type,
+            id: this.$route.query.id,
+            last: this.$route.query.last,
+          },
+        });
       }
-      
     },
   },
 };
