@@ -9,10 +9,20 @@
       flex: 1 0 auto;
     "
   >
-    <v-row class="rowContainerWrapper">General Details</v-row>
+    <v-row
+      class="rowContainerWrapper"
+      style="
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex: 0;
+      "
+    >
+      <div style="font-weight: bold" class="px-2 pt-3">General Details</div>
+    </v-row>
     <div style="padding: 10px">
       <v-row class="rowContainerWrapper">
-        <v-col class="pa-0 pr-3">
+        <v-col class="px-0 py-1 pr-3" cols="5">
           <v-row class="rowContainerWrapper">
             <v-col class="pa-0">
               <div class="pb-2">Project Name</div>
@@ -22,8 +32,8 @@
             </v-col>
           </v-row>
         </v-col>
-        <v-col class="pa-0 px-3"> </v-col>
-        <v-col class="pa-0 pl-3">
+        <v-col class="px-0 py-1 pr-3" cols="2"> </v-col>
+        <v-col class="px-0 py-1 pr-3" cols="5">
           <v-row class="rowContainerWrapper">
             <v-col class="pa-0">
               <div class="pb-2">Company</div>
@@ -33,9 +43,7 @@
             </v-col>
           </v-row>
         </v-col>
-      </v-row>
-      <v-row class="rowContainerWrapper">
-        <v-col class="pa-0 pr-3">
+        <v-col class="px-0 py-1 pr-3" cols="5">
           <v-row class="rowContainerWrapper">
             <v-col class="pa-0">
               <div class="pb-2">Project Address</div>
@@ -45,8 +53,8 @@
             </v-col>
           </v-row>
         </v-col>
-        <v-col class="pa-0 px-3"> </v-col>
-        <v-col class="pa-0 pl-3">
+        <v-col class="px-0 py-1 pr-3" cols="2"> </v-col>
+        <v-col class="px-0 py-1 pr-3" cols="5">
           <v-row class="rowContainerWrapper">
             <v-col class="pa-0">
               <div class="pb-2">Contractor</div>
@@ -56,9 +64,7 @@
             </v-col>
           </v-row>
         </v-col>
-      </v-row>
-      <v-row class="rowContainerWrapper">
-        <v-col class="pa-0 pr-3">
+        <v-col class="px-0 py-1 pr-3" cols="5">
           <v-row class="rowContainerWrapper">
             <v-col class="pa-0">
               <div class="pb-2">Location Pin</div>
@@ -69,187 +75,186 @@
             </v-col>
           </v-row>
         </v-col>
-        <v-col class="pa-0 px-3"> </v-col>
-        <v-col class="pa-0 pl-3">
+        <v-col class="px-0 py-1 pr-3" cols="2"> </v-col>
+        <v-col class="px-0 py-1 pr-3" cols="5">
           <v-row class="rowContainerWrapper">
-            <div class="pb-2">Additional Notes</div>
-            {{ dataObj.additionalNotes }}
+            <v-col class="pa-0">
+              <div class="pb-2">Additional Notes</div>
+            </v-col>
+            <v-col class="pa-0">
+              {{ dataObj.additionalNotes }}
+            </v-col>
           </v-row>
         </v-col>
       </v-row>
-      <v-col style="">
-        <div
-          style="
-            display: grid;
-            grid-template-columns: 1fr 0.5fr;
-            row-gap: 5px;
-            column-gap: 5px;
-          "
-        >
-          <div>
-            <div style="display: flex">Landmark</div>
-          </div>
-          <div>
-            <v-row class="rowContainerWrapper">
-              <div style="display: flex">Distance</div>
-            </v-row>
-          </div>
-        </div>
-      </v-col>
-      <v-col v-for="(item, idx) in dataObj.landmarks" :key="idx" style="">
-        <div
-          style="
-            display: grid;
-            grid-template-columns: 1fr 0.5fr;
-            row-gap: 5px;
-            column-gap: 5px;
-          "
-        >
-          <div>
-            {{ item.name }}
-          </div>
-          <div>
-            {{ item.distance }}
-          </div>
-        </div>
-      </v-col>
-      <v-col>
-        <div
-          style="
-            display: grid;
-            grid-template-columns: 1fr 0.5fr;
-            row-gap: 5px;
-            column-gap: 5px;
-          "
-        >
-          <div style="padding-bottom: 5px; display: flex">Town</div>
-          <div>
-            <v-row class="rowContainerWrapper" style="padding-bottom: 5px">
-              <div style="display: flex">Distance</div>
-            </v-row>
-          </div>
-        </div>
-      </v-col>
-      <v-col v-for="(item, idx) in dataObj.towns" :key="idx">
-        <div
-          style="
-            display: grid;
-            grid-template-columns: 1fr 0.5fr;
-            row-gap: 5px;
-            column-gap: 5px;
-          "
-        >
-          <div>
-            {{ item.name }}
-          </div>
-          <div>
-            {{ item.distance }}
-          </div>
-        </div>
-      </v-col>
-      <v-col>
-        <div
-          style="
-            display: grid;
-            grid-template-columns: 1fr 0.5fr;
-            row-gap: 5px;
-            column-gap: 5px;
-          "
-        >
-          <div style="padding-bottom: 5px; display: flex">Bus busStop</div>
-          <div>
-            <v-row class="rowContainerWrapper" style="padding-bottom: 5px">
-              <div style="display: flex">Distance</div>
-            </v-row>
-          </div>
-        </div>
-      </v-col>
-      <v-col v-for="(item, idx) in dataObj.busStops" :key="idx">
-        <div
-          style="
-            display: grid;
-            grid-template-columns: 1fr 0.5fr;
-            row-gap: 5px;
-            column-gap: 5px;
-          "
-        >
-          <div>
-            {{ item.name }}
-          </div>
-          <div>
-            {{ item.distance }}
-          </div>
-        </div>
-      </v-col>
-      <v-col>
-        <div
-          style="
-            display: grid;
-            grid-template-columns: 1fr 0.5fr;
-            row-gap: 5px;
-            column-gap: 5px;
-          "
-        >
-          <div style="padding-bottom: 5px; display: flex">Railway station</div>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0 pr-3" cols="5">
+          <v-row class="rowContainerWrapper">
+            <v-col class="pa-0">
+              <div class="pb-2">Landmark</div>
+            </v-col>
+            <v-col
+              class="pa-0"
+              v-for="(item, idx) in dataObj.landmarks"
+              :key="idx"
+            >
+              <div>
+                {{ item.name }}
+              </div>
+            </v-col>
+          </v-row>
+        </v-col>
+        <v-col class="px-0 py-1 pr-3" cols="2"> </v-col>
+        <v-col class="px-0 py-1 pr-3" cols="5">
+          <v-row class="rowContainerWrapper">
+            <v-col class="pa-0">
+              <div class="pb-2">Distance</div>
+            </v-col>
+            <v-col
+              class="pa-0"
+              v-for="(item, idx) in dataObj.landmarks"
+              :key="idx"
+            >
+              <div>
+                {{ item.distance }}
+              </div>
+            </v-col>
+          </v-row>
+        </v-col>
+      </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0 pr-3" cols="5">
+          <v-row class="rowContainerWrapper">
+            <v-col class="pa-0">
+              <div class="pb-2">Town</div>
+            </v-col>
+            <v-col class="pa-0" v-for="(item, idx) in dataObj.towns" :key="idx">
+              <div>
+                {{ item.name }}
+              </div>
+            </v-col>
+          </v-row>
+        </v-col>
+        <v-col class="px-0 py-1 pr-3" cols="2"> </v-col>
+        <v-col class="px-0 py-1 pr-3" cols="5">
+          <v-row class="rowContainerWrapper">
+            <v-col class="pa-0">
+              <div class="pb-2">Distance</div>
+            </v-col>
+            <v-col class="pa-0" v-for="(item, idx) in dataObj.towns" :key="idx">
+              <div>
+                {{ item.distance }}
+              </div>
+            </v-col>
+          </v-row>
+        </v-col>
+      </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0 pr-3" cols="5">
+          <v-row class="rowContainerWrapper">
+            <v-col class="pa-0">
+              <div class="pb-2">Bus Stop</div>
+            </v-col>
+            <v-col
+              class="pa-0"
+              v-for="(item, idx) in dataObj.busStops"
+              :key="idx"
+            >
+              <div>
+                {{ item.name }}
+              </div>
+            </v-col>
+          </v-row>
+        </v-col>
+        <v-col class="px-0 py-1 pr-3" cols="2"> </v-col>
+        <v-col class="px-0 py-1 pr-3" cols="5">
+          <v-row class="rowContainerWrapper">
+            <v-col class="pa-0">
+              <div class="pb-2">Distance</div>
+            </v-col>
+            <v-col
+              class="pa-0"
+              v-for="(item, idx) in dataObj.busStops"
+              :key="idx"
+            >
+              <div>
+                {{ item.distance }}
+              </div>
+            </v-col>
+          </v-row>
+        </v-col>
+      </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0 pr-3" cols="5">
+          <v-row class="rowContainerWrapper">
+            <v-col class="pa-0">
+              <div class="pb-2">Railway station</div>
+            </v-col>
+            <v-col
+              class="pa-0"
+              v-for="(item, idx) in dataObj.railwayStations"
+              :key="idx"
+            >
+              <div>
+                {{ item.name }}
+              </div>
+            </v-col>
+          </v-row>
+        </v-col>
+        <v-col class="px-0 py-1 pr-3" cols="2"> </v-col>
+        <v-col class="px-0 py-1 pr-3" cols="5">
+          <v-row class="rowContainerWrapper">
+            <v-col class="pa-0">
+              <div class="pb-2">Distance</div>
+            </v-col>
+            <v-col
+              class="pa-0"
+              v-for="(item, idx) in dataObj.railwayStations"
+              :key="idx"
+            >
+              <div>
+                {{ item.distance }}
+              </div>
+            </v-col>
+          </v-row>
+        </v-col>
+      </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0 pr-3" cols="5">
+          <v-row class="rowContainerWrapper">
+            <v-col class="pa-0">
+              <div class="pb-2">Metro station</div>
+            </v-col>
+            <v-col
+              class="pa-0"
+              v-for="(item, idx) in dataObj.metroStations"
+              :key="idx"
+            >
+              <div>
+                {{ item.name }}
+              </div>
+            </v-col>
+          </v-row>
+        </v-col>
+        <v-col class="px-0 py-1 pr-3" cols="2"> </v-col>
+        <v-col class="px-0 py-1 pr-3" cols="5">
+          <v-row class="rowContainerWrapper">
+            <v-col class="pa-0">
+              <div class="pb-2">Distance</div>
+            </v-col>
+            <v-col
+              class="pa-0"
+              v-for="(item, idx) in dataObj.metroStations"
+              :key="idx"
+            >
+              <div>
+                {{ item.distance }}
+              </div>
+            </v-col>
+          </v-row>
+        </v-col>
+      </v-row>
 
-          <div>
-            <v-row class="rowContainerWrapper" style="padding-bottom: 5px">
-              <div style="display: flex">Distance</div>
-            </v-row>
-          </div>
-        </div>
-      </v-col>
-      <v-col v-for="(item, idx) in dataObj.railwayStations" :key="idx">
-        <div
-          style="
-            display: grid;
-            grid-template-columns: 1fr 0.5fr;
-            row-gap: 5px;
-            column-gap: 5px;
-          "
-        >
-          <div>
-            {{ item.name }}
-          </div>
-          <div>
-            {{ item.distance }}
-          </div>
-        </div>
-      </v-col>
-      <v-col>
-        <div
-          style="
-            display: grid;
-            grid-template-columns: 1fr 0.5fr;
-            row-gap: 5px;
-            column-gap: 5px;
-          "
-        >
-          <div style="padding-bottom: 5px; display: flex">Metro station</div>
-          <div>
-            <v-row class="rowContainerWrapper" style="padding-bottom: 5px">
-              <div style="display: flex">Distance</div>
-            </v-row>
-          </div>
-        </div>
-      </v-col>
-      <v-col v-for="(item, idx) in dataObj.metroStations" :key="idx">
-        <div
-          style="
-            display: grid;
-            grid-template-columns: 1fr 0.5fr;
-            row-gap: 5px;
-            column-gap: 5px;
-          "
-        >
-          <div>
-            {{ item.name }}
-          </div>
-          <div>
-            {{ item.distance }}
-          </div>
-        </div>
-      </v-col>
       <v-row
         class="rowContainerWrapper"
         style="
@@ -259,12 +264,14 @@
         "
       >
         <v-checkbox
+          readonly
           hide-details
           density="compact"
           label="Water Sump"
           :color="primaryColor"
         ></v-checkbox>
         <v-checkbox
+          readonly
           hide-details
           density="compact"
           label="Pressure Pump"
@@ -277,6 +284,7 @@
         <div style="display: flex; gap: 10px; align-items: center">
           <div>Parking</div>
           <v-checkbox
+            readonly
             v-model="dataObj.parking[0].selected"
             hide-details
             density="compact"
@@ -284,6 +292,7 @@
             :color="primaryColor"
           ></v-checkbox>
           <v-checkbox
+            readonly
             v-model="dataObj.parking[1].selected"
             hide-details
             density="compact"
@@ -294,8 +303,21 @@
       </v-row>
     </div>
 
-    <v-row class="rowContainerWrapper"> Tower Details </v-row>
-    <div style="border-radius: 10px; border: 1px solid #d3d3d3; padding: 10px">
+    <v-row
+      class="rowContainerWrapper"
+      style="
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex: 0;
+      "
+    >
+      <div style="font-weight: bold" class="px-3 pt-3">Tower Details</div>
+    </v-row>
+    <div
+      class="mx-1 px-2 py-3"
+      style="border-radius: 10px; border: 1px solid #d3d3d3"
+    >
       <v-row class="rowContainerWrapper">
         <div>NO. Towers</div>
       </v-row>
@@ -330,8 +352,18 @@
         </div>
       </v-row>
     </div>
-    <v-row class="rowContainerWrapper"> Common Facilities </v-row>
-    <div style="border-radius: 10px; border: 1px solid #d3d3d3; padding: 10px">
+    <v-row
+      class="rowContainerWrapper"
+      style="
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex: 0;
+      "
+    >
+      <div style="font-weight: bold" class="px-3 pt-3">Common Facilities</div>
+    </v-row>
+    <div class="mx-1 px-2 py-3" style="border-radius: 10px; border: 1px solid #d3d3d3;">
       <div
         style="
           display: grid;
@@ -356,8 +388,18 @@
         </div>
       </div>
     </div>
-    <v-row class="rowContainerWrapper"> Additional Features </v-row>
-    <div style="border-radius: 10px; border: 1px solid #d3d3d3; padding: 10px">
+    <v-row
+      class="rowContainerWrapper"
+      style="
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex: 0;
+      "
+    >
+      <div style="font-weight: bold" class="px-3 pt-3">Additional Features</div>
+    </v-row>
+    <div class="mx-1 px-2 py-3" style="border-radius: 10px; border: 1px solid #d3d3d3;">
       <div
         style="
           display: grid;
@@ -382,8 +424,18 @@
         </div>
       </div>
     </div>
-    <v-row class="rowContainerWrapper"> Deeds </v-row>
-    <div style="border-radius: 10px; border: 1px solid #d3d3d3; padding: 10px">
+    <v-row
+      class="rowContainerWrapper"
+      style="
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex: 0;
+      "
+    >
+      <div style="font-weight: bold" class="px-3 pt-3">Deeds</div>
+    </v-row>
+    <div class="mx-1 mb-3 px-2 py-3" style="border-radius: 10px; border: 1px solid #d3d3d3;">
       <div
         style="
           display: grid;
@@ -413,9 +465,14 @@
 </template>
 
 <script>
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+
 export default {
   data() {
     return {
+      primaryColor: ColorVariables.mainTxtColor,
+      primaryBtnColor: ColorVariables.mainTxtColor,
+      btnColor: ColorVariables.mainBtnColor,
       dataObj: {},
     };
   },
@@ -438,5 +495,4 @@ export default {
 };
 </script>
 
-<style>
-</style>
+<style></style>
