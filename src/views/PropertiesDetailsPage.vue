@@ -121,7 +121,11 @@ export default {
   methods: {
     ...mapActions(["setProcessing"]),
     editProperty() {
-      this.$router.push("/properties/modify/"+this.$route.params.class+"/" + this.$route.params.id);
+      this.$router.push({
+        path: "/properties/modify/" + this.$route.params.id,
+        query: {type: this.$route.params.class },
+      });
+
     },
     openSelectedRowDialog(item) {
       console.log(item);

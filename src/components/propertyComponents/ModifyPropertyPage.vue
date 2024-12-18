@@ -81,7 +81,7 @@ export default {
     return {
       primaryColor: ColorVariables.mainTxtColor,
       PropertyTypeEnums,
-      activeTab: "",
+      activeTab: PropertyTypeEnums.APARTMENT,
       sellerName: "",
       tabs: [
         {
@@ -110,12 +110,19 @@ export default {
     LandProperty,
   },
   created(){
-    this.activeTab = this.$route.params.type;
+    if (this.$route.query.type) {
+      this.activeTab = this.$route.query.type;
+    }
+    
   },
   methods: {
     changeTab(type) {
       console.log("type", type);
       this.activeTab = type;
+      if (this.$route.params.id == 'x') {
+        this.$router.replace({query: {type: type}});
+      }
+      
     },
   },
 };
