@@ -87,7 +87,123 @@
           </v-row>
         </v-col>
       </v-row>
-      <v-row class="rowContainerWrapper">
+      <v-card
+        v-if="dataObj.landmarks.length > 0"
+        class="pa-3 mb-3"
+        variant="outlined"
+        color="#cbcbcb"
+        rounded="lg"
+      >
+        <v-data-table
+          density="compact"
+          :headers="landmarksHeaders"
+          :items="dataObj.landmarks"
+          :fixed-header="true"
+          class="custom-table"
+          hide-default-footer
+        >
+          <template v-slot:[`item.name`]="{ item }">
+            {{ item.name }}
+          </template>
+          <template v-slot:[`item.distance`]="{ item }">
+            {{ item.distance }}
+          </template>
+        </v-data-table>
+      </v-card>
+      <v-card
+        v-if="dataObj.towns.length > 0"
+        class="pa-3 mb-3"
+        variant="outlined"
+        color="#cbcbcb"
+        rounded="lg"
+      >
+        <v-data-table
+          density="compact"
+          :headers="townsHeaders"
+          :items="dataObj.towns"
+          :fixed-header="true"
+          class="custom-table"
+          hide-default-footer
+        >
+          <template v-slot:[`item.name`]="{ item }">
+            {{ item.name }}
+          </template>
+          <template v-slot:[`item.distance`]="{ item }">
+            {{ item.distance }}
+          </template>
+        </v-data-table>
+      </v-card>
+      <v-card
+        v-if="dataObj.busStops.length > 0"
+        class="pa-3 mb-3"
+        variant="outlined"
+        color="#cbcbcb"
+        rounded="lg"
+      >
+        <v-data-table
+          density="compact"
+          :headers="busStopsHeaders"
+          :items="dataObj.busStops"
+          :fixed-header="true"
+          class="custom-table"
+          hide-default-footer
+        >
+          <template v-slot:[`item.name`]="{ item }">
+            {{ item.name }}
+          </template>
+          <template v-slot:[`item.distance`]="{ item }">
+            {{ item.distance }}
+          </template>
+        </v-data-table>
+      </v-card>
+      <v-card
+        v-if="dataObj.railwayStations.length > 0"
+        class="pa-3 mb-3"
+        variant="outlined"
+        color="#cbcbcb"
+        rounded="lg"
+      >
+        <v-data-table
+          density="compact"
+          :headers="railwayStationsHeaders"
+          :items="dataObj.railwayStations"
+          :fixed-header="true"
+          class="custom-table"
+          hide-default-footer
+        >
+          <template v-slot:[`item.name`]="{ item }">
+            {{ item.name }}
+          </template>
+          <template v-slot:[`item.distance`]="{ item }">
+            {{ item.distance }}
+          </template>
+        </v-data-table>
+      </v-card>
+      <v-card
+        v-if="dataObj.metroStations.length > 0"
+        class="pa-3 mb-3"
+        variant="outlined"
+        color="#cbcbcb"
+        rounded="lg"
+      >
+        <v-data-table
+          density="compact"
+          :headers="metroStationsHeaders"
+          :items="dataObj.metroStations"
+          :fixed-header="true"
+          class="custom-table"
+          hide-default-footer
+        >
+          <template v-slot:[`item.name`]="{ item }">
+            {{ item.name }}
+          </template>
+          <template v-slot:[`item.distance`]="{ item }">
+            {{ item.distance }}
+          </template>
+        </v-data-table>
+      </v-card>
+
+      <!-- <v-row class="rowContainerWrapper">
         <v-col class="pa-0 pr-3" cols="5">
           <v-row class="rowContainerWrapper">
             <v-col class="pa-0">
@@ -253,7 +369,7 @@
             </v-col>
           </v-row>
         </v-col>
-      </v-row>
+      </v-row> -->
 
       <v-row
         class="rowContainerWrapper"
@@ -363,7 +479,10 @@
     >
       <div style="font-weight: bold" class="px-3 pt-3">Common Facilities</div>
     </v-row>
-    <div class="mx-1 px-2 py-3" style="border-radius: 10px; border: 1px solid #d3d3d3;">
+    <div
+      class="mx-1 px-2 py-3"
+      style="border-radius: 10px; border: 1px solid #d3d3d3"
+    >
       <div
         style="
           display: grid;
@@ -399,7 +518,10 @@
     >
       <div style="font-weight: bold" class="px-3 pt-3">Additional Features</div>
     </v-row>
-    <div class="mx-1 px-2 py-3" style="border-radius: 10px; border: 1px solid #d3d3d3;">
+    <div
+      class="mx-1 px-2 py-3"
+      style="border-radius: 10px; border: 1px solid #d3d3d3"
+    >
       <div
         style="
           display: grid;
@@ -435,7 +557,10 @@
     >
       <div style="font-weight: bold" class="px-3 pt-3">Deeds</div>
     </v-row>
-    <div class="mx-1 mb-3 px-2 py-3" style="border-radius: 10px; border: 1px solid #d3d3d3;">
+    <div
+      class="mx-1 mb-3 px-2 py-3"
+      style="border-radius: 10px; border: 1px solid #d3d3d3"
+    >
       <div
         style="
           display: grid;
@@ -474,6 +599,26 @@ export default {
       primaryBtnColor: ColorVariables.mainTxtColor,
       btnColor: ColorVariables.mainBtnColor,
       dataObj: {},
+      landmarksHeaders: [
+        { title: "Landmarks", key: "landmarks" },
+        { title: "Distance", key: "distance" },
+      ],
+      townsHeaders: [
+        { title: "Towns", key: "towns" },
+        { title: "Distance", key: "distance" },
+      ],
+      busStopsHeaders: [
+        { title: "BusStops", key: "busStops" },
+        { title: "Distance", key: "distance" },
+      ],
+      railwayStationsHeaders: [
+        { title: "RailwayStations", key: "railwayStations" },
+        { title: "Distance", key: "distance" },
+      ],
+      metroStationsHeaders: [
+        { title: "MetroStations", key: "metroStations" },
+        { title: "Distance", key: "distance" },
+      ],
     };
   },
   props: {
@@ -491,6 +636,15 @@ export default {
   },
   created() {
     this.dataObj = this.projectRequestObj;
+    // this.landmarksArray = [];
+    // if (this.dataObj.landmarks.length > 0) {
+    //   this.dataObj.landmarks.forEach((element) => {
+    //     this.landmark = {};
+    //     this.landmark.name = element.name;
+    //     this.landmark.distance = element.distance;
+    //     this.landmarksArray.push(this.landmark);
+    //   });
+    // }
   },
 };
 </script>
