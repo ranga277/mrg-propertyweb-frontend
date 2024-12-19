@@ -411,7 +411,7 @@ export default {
       primaryColor: ColorVariables.mainTxtColor,
       items: [],
       loading: false,
-      itemsPerPage: 10,
+      itemsPerPage: 6,
       headers: [
         { title: "Image", key: "imageUrl", width: "120px" },
         { title: "ID", key: "pid" },

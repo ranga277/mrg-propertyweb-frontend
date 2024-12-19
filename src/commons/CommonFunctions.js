@@ -143,6 +143,21 @@ class CommonFunctions {
                 default:
                     break;
             }
+        } else if (detailObj && detailObj.propertyClass == PropertyTypeEnums.HOUSE) {
+            switch (detailObj.rentOrSell) {
+                case "SELL":
+                    returnType = PropertyTypeEnums.HOUSE + "_SELL";
+                    break;
+                case "RENT":
+                    returnType = PropertyTypeEnums.HOUSE + "_RENT";
+                    break;
+                case "BOTH":
+                    returnType = PropertyTypeEnums.HOUSE + "_BOTH_RENT_SELL";
+                    break;
+
+                default:
+                    break;
+            }
         }
         return returnType;
     }

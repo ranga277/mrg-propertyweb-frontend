@@ -361,7 +361,7 @@ export default {
     return {
       items: [],
       loading: false,
-      itemsPerPage: 10,
+      itemsPerPage: 13,
       headers: [
         { title: "Name", key: "fullName" },
         { title: "WhatsApp", key: "whatsAppNumber" },

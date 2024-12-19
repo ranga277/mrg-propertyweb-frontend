@@ -1,7 +1,7 @@
 <template>
   <v-dialog
     v-model="dialog"
-    max-width="900"
+    max-width="1200"
     persistent
     class="ma-0"
     height="100vh"

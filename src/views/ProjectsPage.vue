@@ -411,7 +411,7 @@ export default {
       primaryColor: ColorVariables.mainTxtColor,
       items: [],
       loading: false,
-      itemsPerPage: 10,
+      itemsPerPage: 12,
       headers: [
         { title: "Name", key: "name" },
         { title: "Contractor", key: "contractor" },
