@@ -309,15 +309,17 @@
                   </v-col>
                   <v-col>
                     <div class="pb-2">Local Authority Area</div>
-                    <div class="mb-0 mr-4">
-                      <v-select
+                    <div>
+                      <v-text-field
                         v-model="requestObj.localAuthorityArea"
-                        hide-details
+                        class="pb-2"
+                        placeholder="Description"
                         density="compact"
                         variant="outlined"
-                        :items="localAuthorityAreas"
+                        bg-color="white"
+                        hide-details
                       >
-                      </v-select>
+                      </v-text-field>
                     </div>
                   </v-col>
                   <v-col style="">
@@ -388,7 +390,8 @@
                         <div class="mb-0">
                           <v-text-field
                             v-model.number="item.distance"
-                            type="text"
+                            min="0"
+                            type="number"
                             label="Auto generate"
                             variant="outlined"
                             density="compact"
@@ -465,7 +468,8 @@
                       <div class="mb-0">
                         <v-text-field
                           v-model.number="item.distance"
-                          type="text"
+                          min="0"
+                          type="number"
                           label="Auto generate"
                           variant="outlined"
                           density="compact"
@@ -543,7 +547,8 @@
                       <div class="mb-0">
                         <v-text-field
                           v-model.number="item.distance"
-                          type="text"
+                          min="0"
+                          type="number"
                           label="Auto generate"
                           variant="outlined"
                           density="compact"
@@ -625,7 +630,8 @@
                       <div class="mb-0">
                         <v-text-field
                           v-model.number="item.distance"
-                          type="text"
+                          min="0"
+                          type="number"
                           label="Auto generate"
                           variant="outlined"
                           density="compact"
@@ -706,7 +712,8 @@
                       <div class="mb-0">
                         <v-text-field
                           v-model.number="item.distance"
-                          type="text"
+                          min="0"
+                          type="number"
                           label="Auto generate"
                           variant="outlined"
                           density="compact"
@@ -834,7 +841,7 @@
                         display: grid;
                         grid-template-columns: 1fr 1fr;
                         row-gap: 5px;
-                        column-gap: 5px;
+                        column-gap: 24px;
                       "
                     >
                       <div>
@@ -847,9 +854,10 @@
                           "
                         >
                           <div style="display: flex">House area sqft</div>
-                          <div class="mb-0 mr-4">
+                          <div class="mb-0">
                             <v-text-field
                               v-model.number="requestObj.houseAreaSqft"
+                              min="0"
                               type="number"
                               label=""
                               variant="outlined"
@@ -875,9 +883,10 @@
                             <div style="display: flex">Land area perches</div>
                           </div>
                           <div>
-                            <div class="mb-0 mr-4">
+                            <div class="mb-0">
                               <v-text-field
                                 v-model.number="requestObj.landAreaPerch"
+                                min="0"
                                 type="number"
                                 label=""
                                 variant="outlined"
@@ -899,7 +908,7 @@
                         display: grid;
                         grid-template-columns: 1fr 1fr;
                         row-gap: 5px;
-                        column-gap: 5px;
+                        column-gap: 24px;
                       "
                     >
                       <div
@@ -914,7 +923,7 @@
                           <div style="display: flex">House Direction</div>
                         </div>
                         <div>
-                          <div class="mb-0 mr-4">
+                          <div class="mb-0">
                             <v-select
                               v-model="requestObj.houseDirection"
                               hide-details
@@ -938,7 +947,7 @@
                           <div style="display: flex">Condition</div>
                         </div>
                         <div>
-                          <div class="mb-0 mr-4">
+                          <div class="mb-0">
                             <v-select
                               v-model="requestObj.condition"
                               hide-details
@@ -958,7 +967,7 @@
                         display: grid;
                         grid-template-columns: 1fr 1fr;
                         row-gap: 5px;
-                        column-gap: 5px;
+                        column-gap: 24px;
                       "
                     >
                       <div
@@ -973,7 +982,7 @@
                           <div style="display: flex">Access Road</div>
                         </div>
                         <div>
-                          <div class="mb-0 mr-4">
+                          <div class="mb-0">
                             <v-select
                               v-model="requestObj.accessRoad"
                               hide-details
@@ -997,11 +1006,12 @@
                           <div style="display: flex">Road Width(ft)</div>
                         </div>
                         <div>
-                          <div class="mb-0 mr-4">
+                          <div class="mb-0">
                             <v-text-field
                               type="number"
                               label=""
                               v-model.number="requestObj.roadWidth"
+                              min="0"
                               variant="outlined"
                               density="compact"
                               persistent-counter
@@ -1027,7 +1037,7 @@
                         <div style="display: flex">Application</div>
                       </div>
                       <div>
-                        <div class="mb-0 mr-4">
+                        <div class="mb-0">
                           <v-select
                             v-model="requestObj.application"
                             hide-details
@@ -1055,7 +1065,7 @@
                         <div style="display: flex">Views</div>
                       </div>
                       <div>
-                        <div class="mb-0 mr-4">
+                        <div class="mb-0">
                           <v-combobox
                             density="compact"
                             variant="outlined"
@@ -1082,7 +1092,7 @@
                         <div style="display: flex">No.of Floors</div>
                       </div>
                       <div>
-                        <div class="mb-0 mr-4">
+                        <div class="mb-0">
                           <v-text-field
                             v-model="requestObj.noOfFloors"
                             hide-details
@@ -1109,12 +1119,15 @@
                       <v-select
                         v-model="item.ground"
                         placeholder="Select ground"
+                        label="Ground"
                         hide-details
                         max-width="160px"
                         density="compact"
                         :items="ground"
                         item-title=""
                         item-value=""
+                        variant="outlined"
+                        class=""
                       >
                       </v-select>
                     </div>
@@ -1131,10 +1144,11 @@
                           style="display: grid; row-gap: 5px; column-gap: 5px"
                         >
                           <div style="display: flex">Number of bed rooms</div>
-                          <div class="mb-0 mr-4">
+                          <div class="mb-0">
                             <v-text-field
                               v-model.number="item.noOfBedRooms"
                               type="number"
+                              min="0"
                               label=""
                               variant="outlined"
                               density="compact"
@@ -1154,10 +1168,11 @@
                             <div style="display: flex">Attached bath rooms</div>
                           </div>
                           <div>
-                            <div class="mb-0 mr-4">
+                            <div class="mb-0">
                               <v-text-field
                                 v-model.number="item.noOfAttachedBathrooms"
                                 type="number"
+                                min="0"
                                 label=""
                                 variant="outlined"
                                 density="compact"
@@ -1178,10 +1193,11 @@
                             <div style="display: flex">Number of A/C</div>
                           </div>
                           <div>
-                            <div class="mb-0 mr-4">
+                            <div class="mb-0">
                               <v-text-field
                                 v-model.number="item.noOfACs"
                                 type="number"
+                                min="0"
                                 label=""
                                 variant="outlined"
                                 density="compact"
@@ -1196,7 +1212,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col class="pa-0">
+                  <v-col class="py-0">
                     <v-btn
                       style="display: flex"
                       class="main-txt-color-class"
@@ -1225,10 +1241,11 @@
                           <div style="display: flex">Other bath rooms</div>
                         </div>
                         <div>
-                          <div class="mb-0 mr-4">
+                          <div class="mb-0">
                             <v-text-field
                               v-model.number="requestObj.noOfOtherBathrooms"
                               type="number"
+                              min="0"
                               hide-details
                               density="compact"
                               variant="outlined"
@@ -1245,7 +1262,7 @@
                         display: grid;
                         grid-template-columns: 1fr 1fr;
                         row-gap: 5px;
-                        column-gap: 5px;
+                        column-gap: 24px;
                       "
                     >
                       <div>
@@ -1258,10 +1275,11 @@
                           "
                         >
                           <div style="display: flex">Parking covered</div>
-                          <div class="mb-0 mr-4">
+                          <div class="mb-0">
                             <v-text-field
                               v-model.number="requestObj.noOfCoveredParkings"
                               type="number"
+                              min="0"
                               label=""
                               variant="outlined"
                               density="compact"
@@ -1286,12 +1304,13 @@
                             <div style="display: flex">Parking uncovered</div>
                           </div>
                           <div>
-                            <div class="mb-0 mr-4">
+                            <div class="mb-0">
                               <v-text-field
                                 v-model.number="
                                   requestObj.noOfUnCoveredParkings
                                 "
                                 type="number"
+                                min="0"
                                 label=""
                                 variant="outlined"
                                 density="compact"
@@ -1357,7 +1376,7 @@
                           style="justify-content: space-between"
                         >
                           <v-checkbox
-                            class="mr-4"
+                            class=""
                             hide-details
                             value="Geyser"
                             v-model="requestObj.hotWater"
@@ -1367,7 +1386,7 @@
                           >
                           </v-checkbox>
                           <v-checkbox
-                            class="mr-4"
+                            class=""
                             hide-details
                             value="Solar"
                             v-model="requestObj.hotWater"
@@ -1528,7 +1547,7 @@
                       Sporting and Recreational
                       <v-spacer></v-spacer>
                       <div
-                         @click="addNewItem('Sporting And Recreational')"
+                        @click="addNewItem('Sporting And Recreational')"
                         style="display: flex"
                       >
                         <v-icon
@@ -2667,7 +2686,7 @@ export default {
         { name: "Store Room" },
         { name: "Laundry Room" },
       ],
-      localAuthorityAreas: ["Gampaha", "Colombo"],
+      // localAuthorityAreas: ["Gampaha", "Colombo"],
       viewDialog: false,
       addItemObj: {},
     };

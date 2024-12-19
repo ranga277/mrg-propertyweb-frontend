@@ -335,6 +335,8 @@
                       <v-col class="pa-0 pl-2" cols="7">
                         <v-text-field
                           v-model.number="requestObj.unitNo"
+                          type="number"
+                          min="0"
                           density="compact"
                           hide-details
                           variant="outlined"
@@ -504,6 +506,7 @@
                           variant="outlined"
                           v-model.number="requestObj.unitAreaSqft"
                           type="number"
+                          min="0"
                           density="compact"
                         >
                         </v-text-field>
@@ -1246,7 +1249,7 @@
                     </v-col>
                     <v-col class="pa-0 pl-3">
                       <v-text-field
-                        v-model="requestObj.sellInformation.sinkingFund"
+                        v-model.number="requestObj.sellInformation.sinkingFund"
                         density="compact"
                         hide-details
                         type="number"
@@ -1286,7 +1289,7 @@
                 <div>
                   <div class="pb-2">Inspection Person Instruction</div>
                   <v-text-field
-                    v-model.number="requestObj.inspectionInstruction"
+                    v-model="requestObj.inspectionInstruction"
                     density="compact"
                     variant="outlined"
                     hide-details
