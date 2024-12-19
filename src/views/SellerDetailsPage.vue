@@ -622,7 +622,7 @@ export default {
         //   minWidth: "150px",
         // },
       ],
-      itemsPerPage: 10,
+      itemsPerPage: 4,
       loading: false,
       loadingData: false,
       items: [],

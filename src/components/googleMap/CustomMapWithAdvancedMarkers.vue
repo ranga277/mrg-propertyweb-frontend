@@ -15,8 +15,10 @@
       density="compact"
       variant="outlined"
       v-model="city"
-      @input="changeCity"
       placeholder="Enter city"
+      append-inner-icon="mdi-magnify"
+      @click:append-inner="changeCityToGetFocusIntoSelectedCity"
+      @keydown.enter="changeCityToGetFocusIntoSelectedCity"
     ></v-text-field>
   </div>
   <div v-if="isRadiusInputAvailable">Radius (Km)</div>
@@ -38,7 +40,7 @@
   <GoogleMap
     :api-key="Globals.GOOGLE_MAP_API_KEY"
     :map-id="Globals.GOOGLE_MAP_ID"
-    style="width: 100%; flex: 1 0 auto"
+    style="width: 100%; flex: 1 0 auto; border: 1px solid grey"
     :center="mapCenter"
     :zoom="mapZoom"
     @click="addPin"
@@ -47,8 +49,9 @@
       <AdvancedMarker
         v-for="(location, i) in locations"
         :key="i"
-        :options="{ position: location }"
+        :options="{ position: location, draggable }"
         :pin-options="pinOptions"
+        @dragend.stop="onPinDragEnd(i, $event)"
         @click="removePin(i)"
       />
       <Circle
@@ -174,6 +177,11 @@ export default {
           const lng = element.lng;
           this.setCircles({ lat, lng }, this.radius);
         }
+        this.mapCenter = {
+          lat: this.locations[0].lat,
+          lng: this.locations[0].lng,
+        };
+        this.mapZoom = 16;
       }
       this.refreshKey = Math.random();
     },
@@ -196,6 +204,21 @@ export default {
         fillOpacity: 0.35,
       };
       this.circles.push(obj);
+    },
+    onPinDragEnd(index, event) {
+      const newLat = event.latLng.lat();
+      const newLng = event.latLng.lng();
+
+      // Update the location coordinates
+      this.locations[index].lat = newLat;
+      this.locations[index].lng = newLng;
+
+      // Optionally, update circles or any other dependent data
+      if (this.isRadiusInputAvailable) {
+        this.circles[index].center = { lat: newLat, lng: newLng };
+      }
+
+      this.refreshKey = Math.random(); // Refresh the map if needed
     },
     addPin(event) {
       if (this.city) {
@@ -319,15 +342,17 @@ export default {
       }
     },
     changeCityToGetFocusIntoSelectedCity() {
+      this.locations = [];
+      this.circles = [];
       if (this.city) {
         // Update city name in the first location's cities array
-        if (
-          this.locations.length > 0 &&
-          this.locations[0].cities &&
-          this.locations[0].cities.length > 0
-        ) {
-          this.locations[0].cities[0] = this.city;
-        }
+        // if (
+        //   this.locations.length > 0 &&
+        //   this.locations[0].cities &&
+        //   this.locations[0].cities.length > 0
+        // ) {
+        //   this.locations[0].cities[0] = this.city;
+        // }
 
         // Fetch the city coordinates using Geocoding API
         axios
@@ -343,7 +368,7 @@ export default {
                 lat: location.lat,
                 lng: location.lng,
               };
-              this.mapZoom = 12; // Adjust the zoom level as necessary
+              this.mapZoom = 16; // Adjust the zoom level as necessary
             } else {
               console.warn("No results found for the city:", this.city);
             }

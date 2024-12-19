@@ -70,8 +70,7 @@
               <div class="pb-2">Location Pin</div>
             </v-col>
             <v-col class="pa-0">
-              {{ dataObj.locationLatitude }} ,
-              {{ dataObj.locationLongitude }}
+              {{ dataObj.locationCity }} 
             </v-col>
           </v-row>
         </v-col>
@@ -87,7 +86,123 @@
           </v-row>
         </v-col>
       </v-row>
-      <v-row class="rowContainerWrapper">
+      <v-card
+        v-if="dataObj.landmarks.length > 0"
+        class="pa-3 mb-3"
+        variant="outlined"
+        color="#cbcbcb"
+        rounded="lg"
+      >
+        <v-data-table
+          density="compact"
+          :headers="landmarksHeaders"
+          :items="dataObj.landmarks"
+          :fixed-header="true"
+          class="custom-table"
+          hide-default-footer
+        >
+          <template v-slot:[`item.name`]="{ item }">
+            {{ item.name }}
+          </template>
+          <template v-slot:[`item.distance`]="{ item }">
+            {{ item.distance }}
+          </template>
+        </v-data-table>
+      </v-card>
+      <v-card
+        v-if="dataObj.towns.length > 0"
+        class="pa-3 mb-3"
+        variant="outlined"
+        color="#cbcbcb"
+        rounded="lg"
+      >
+        <v-data-table
+          density="compact"
+          :headers="townsHeaders"
+          :items="dataObj.towns"
+          :fixed-header="true"
+          class="custom-table"
+          hide-default-footer
+        >
+          <template v-slot:[`item.name`]="{ item }">
+            {{ item.name }}
+          </template>
+          <template v-slot:[`item.distance`]="{ item }">
+            {{ item.distance }}
+          </template>
+        </v-data-table>
+      </v-card>
+      <v-card
+        v-if="dataObj.busStops.length > 0"
+        class="pa-3 mb-3"
+        variant="outlined"
+        color="#cbcbcb"
+        rounded="lg"
+      >
+        <v-data-table
+          density="compact"
+          :headers="busStopsHeaders"
+          :items="dataObj.busStops"
+          :fixed-header="true"
+          class="custom-table"
+          hide-default-footer
+        >
+          <template v-slot:[`item.name`]="{ item }">
+            {{ item.name }}
+          </template>
+          <template v-slot:[`item.distance`]="{ item }">
+            {{ item.distance }}
+          </template>
+        </v-data-table>
+      </v-card>
+      <v-card
+        v-if="dataObj.railwayStations.length > 0"
+        class="pa-3 mb-3"
+        variant="outlined"
+        color="#cbcbcb"
+        rounded="lg"
+      >
+        <v-data-table
+          density="compact"
+          :headers="railwayStationsHeaders"
+          :items="dataObj.railwayStations"
+          :fixed-header="true"
+          class="custom-table"
+          hide-default-footer
+        >
+          <template v-slot:[`item.name`]="{ item }">
+            {{ item.name }}
+          </template>
+          <template v-slot:[`item.distance`]="{ item }">
+            {{ item.distance }}
+          </template>
+        </v-data-table>
+      </v-card>
+      <v-card
+        v-if="dataObj.metroStations.length > 0"
+        class="pa-3 mb-3"
+        variant="outlined"
+        color="#cbcbcb"
+        rounded="lg"
+      >
+        <v-data-table
+          density="compact"
+          :headers="metroStationsHeaders"
+          :items="dataObj.metroStations"
+          :fixed-header="true"
+          class="custom-table"
+          hide-default-footer
+        >
+          <template v-slot:[`item.name`]="{ item }">
+            {{ item.name }}
+          </template>
+          <template v-slot:[`item.distance`]="{ item }">
+            {{ item.distance }}
+          </template>
+        </v-data-table>
+      </v-card>
+
+      <!-- <v-row class="rowContainerWrapper">
         <v-col class="pa-0 pr-3" cols="5">
           <v-row class="rowContainerWrapper">
             <v-col class="pa-0">
@@ -253,7 +368,7 @@
             </v-col>
           </v-row>
         </v-col>
-      </v-row>
+      </v-row> -->
 
       <v-row
         class="rowContainerWrapper"
@@ -314,10 +429,11 @@
     >
       <div style="font-weight: bold" class="px-3 pt-3">Tower Details</div>
     </v-row>
-    <div
-      class="mx-1 px-2 py-3"
+    <div 
+      class="mx-3 px-2 py-3"
       style="border-radius: 10px; border: 1px solid #d3d3d3"
     >
+    <div v-if="dataObj.towers.length > 0">
       <v-row class="rowContainerWrapper">
         <div>NO. Towers</div>
       </v-row>
@@ -352,6 +468,10 @@
         </div>
       </v-row>
     </div>
+    <div v-else style="text-align: center;">
+        No data available
+      </div>
+    </div>
     <v-row
       class="rowContainerWrapper"
       style="
@@ -363,8 +483,11 @@
     >
       <div style="font-weight: bold" class="px-3 pt-3">Common Facilities</div>
     </v-row>
-    <div class="mx-1 px-2 py-3" style="border-radius: 10px; border: 1px solid #d3d3d3;">
-      <div
+    <div
+      class="mx-3 px-2 py-3"
+      style="border-radius: 10px; border: 1px solid #d3d3d3"
+    >
+      <div v-if="dataObj.commonFacilities.length > 0"
         style="
           display: grid;
           grid-template-columns: 1fr 1fr 1fr 1fr;
@@ -387,6 +510,9 @@
           <div>{{ item.name }}</div>
         </div>
       </div>
+      <div v-else style="text-align: center;">
+        No data available
+      </div>
     </div>
     <v-row
       class="rowContainerWrapper"
@@ -399,8 +525,11 @@
     >
       <div style="font-weight: bold" class="px-3 pt-3">Additional Features</div>
     </v-row>
-    <div class="mx-1 px-2 py-3" style="border-radius: 10px; border: 1px solid #d3d3d3;">
-      <div
+    <div 
+      class="mx-3 px-2 py-3"
+      style="border-radius: 10px; border: 1px solid #d3d3d3"
+    >
+      <div v-if="dataObj.additionalFeatures.length > 0"
         style="
           display: grid;
           grid-template-columns: 1fr 1fr 1fr 1fr;
@@ -423,6 +552,9 @@
           <div>{{ item.name }}</div>
         </div>
       </div>
+      <div v-else style="text-align: center;">
+        No data available
+      </div>
     </div>
     <v-row
       class="rowContainerWrapper"
@@ -435,8 +567,11 @@
     >
       <div style="font-weight: bold" class="px-3 pt-3">Deeds</div>
     </v-row>
-    <div class="mx-1 mb-3 px-2 py-3" style="border-radius: 10px; border: 1px solid #d3d3d3;">
-      <div
+    <div
+      class="mx-3 mb-3 px-2 py-3"
+      style="border-radius: 10px; border: 1px solid #d3d3d3"
+    >
+      <div v-if="dataObj.deeds.length > 0"
         style="
           display: grid;
           grid-template-columns: 1fr 1fr 1fr;
@@ -460,6 +595,9 @@
           ></v-checkbox>
         </div>
       </div>
+      <div v-else style="text-align: center;">
+        No data available
+      </div>
     </div>
   </v-col>
 </template>
@@ -474,6 +612,26 @@ export default {
       primaryBtnColor: ColorVariables.mainTxtColor,
       btnColor: ColorVariables.mainBtnColor,
       dataObj: {},
+      landmarksHeaders: [
+        { title: "Landmarks", key: "name" },
+        { title: "Distance", key: "distance" },
+      ],
+      townsHeaders: [
+        { title: "Towns", key: "name" },
+        { title: "Distance", key: "distance" },
+      ],
+      busStopsHeaders: [
+        { title: "BusStops", key: "name" },
+        { title: "Distance", key: "distance" },
+      ],
+      railwayStationsHeaders: [
+        { title: "RailwayStations", key: "name" },
+        { title: "Distance", key: "distance" },
+      ],
+      metroStationsHeaders: [
+        { title: "MetroStations", key: "name" },
+        { title: "Distance", key: "distance" },
+      ],
     };
   },
   props: {
@@ -491,6 +649,15 @@ export default {
   },
   created() {
     this.dataObj = this.projectRequestObj;
+    // this.landmarksArray = [];
+    // if (this.dataObj.landmarks.length > 0) {
+    //   this.dataObj.landmarks.forEach((element) => {
+    //     this.landmark = {};
+    //     this.landmark.name = element.name;
+    //     this.landmark.distance = element.distance;
+    //     this.landmarksArray.push(this.landmark);
+    //   });
+    // }
   },
 };
 </script>
