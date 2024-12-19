@@ -9,7 +9,6 @@
           <!-- {{ requestObj }} -->
           <v-card style="border-radius: 5px; border: 1px solid #9d9393">
             <v-col>
-
               <!-- <v-row
                class="rowContainerWrapper my-2"
                 style="font-size: 20px; border-bottom: 1px solid black"
@@ -44,117 +43,118 @@
                     ></v-text-field>
                   </v-col>
                   <v-col cols="12">
-                      <v-row v-if="!this.$route.query.id"
-                        class="rowContainerWrapper d-flex align-center mb-2"
-                        style=""
+                    <v-row
+                      v-if="!this.$route.query.id"
+                      class="rowContainerWrapper d-flex align-center mb-2"
+                      style=""
+                    >
+                      <div class="mr-2">Seller Name:</div>
+                      <v-spacer></v-spacer>
+                      <v-select
+                        class="main-txt-color-class"
+                        placeholder="Select seller"
+                        hide-details
+                        variant="solo"
+                        density="compact"
+                        bg-color="#E5322C1A"
+                        :items="sellerList"
+                        v-model="requestObj.sellerId"
+                        item-title="fullName"
+                        item-value="sellerId"
                       >
-                        <div class="mr-2">Seller Name:</div>
-                        <v-spacer></v-spacer>
-                        <v-select
-                          class="main-txt-color-class"
-                          placeholder="Select seller"
+                      </v-select>
+                    </v-row>
+                    <v-row
+                      class="rowContainerWrapper my-2"
+                      style="display: flex; align-items: center"
+                    >
+                      <v-col class="pa-0 pr-3"> Ownership </v-col>
+                      <v-col class="pa-0 pl-3">
+                        <v-radio-group
+                          inline
                           hide-details
-                          variant="solo"
                           density="compact"
-                          bg-color="#E5322C1A"
-                          :items="sellerList"
-                          v-model="requestObj.sellerId"
-                          item-title="fullName"
-                          item-value="sellerId"
+                          :color="primaryColor"
+                          v-model="requestObj.ownership"
                         >
-                        </v-select>
-                      </v-row>
-                      <v-row
-                        class="rowContainerWrapper my-2"
-                        style="display: flex; align-items: center"
-                      >
-                        <v-col class="pa-0 pr-3"> Ownership </v-col>
-                        <v-col class="pa-0 pl-3">
-                          <v-radio-group
-                            inline
-                            hide-details
-                            density="compact"
-                            :color="primaryColor"
-                            v-model="requestObj.ownership"
+                          <div
+                            style="
+                              display: flex;
+                              justify-content: space-between;
+                              flex: 1;
+                            "
                           >
-                            <div
-                              style="
-                                display: flex;
-                                justify-content: space-between;
-                                flex: 1;
-                              "
-                            >
-                              <v-radio
-                                label="Absolute Owner"
-                                value="Absolute Owner"
-                              ></v-radio>
-                              <v-radio
-                                label="One of Owners"
-                                value="One of Owners"
-                              ></v-radio>
-                              <v-radio
-                                label="Power of Attorney"
-                                value="Power of Attorney"
-                              ></v-radio>
-                            </div>
-                          </v-radio-group>
-                        </v-col>
-                      </v-row>
-                      <v-row
-                        v-if="requestObj.ownership == 'One of Owners'"
-                        class="rowContainerWrapper"
-                        style="display: flex; align-items: center"
-                      >
-                        <v-col class="pa-0 pr-3">
-                          <v-row class="rowContainerWrapper">
-                            <!-- <v-icon color="primary" style="cursor: pointer"
+                            <v-radio
+                              label="Absolute Owner"
+                              value="Absolute Owner"
+                            ></v-radio>
+                            <v-radio
+                              label="One of Owners"
+                              value="One of Owners"
+                            ></v-radio>
+                            <v-radio
+                              label="Power of Attorney"
+                              value="Power of Attorney"
+                            ></v-radio>
+                          </div>
+                        </v-radio-group>
+                      </v-col>
+                    </v-row>
+                    <v-row
+                      v-if="requestObj.ownership == 'One of Owners'"
+                      class="rowContainerWrapper"
+                      style="display: flex; align-items: center"
+                    >
+                      <v-col class="pa-0 pr-3">
+                        <v-row class="rowContainerWrapper">
+                          <!-- <v-icon color="primary" style="cursor: pointer"
                         >mdi-plus</v-icon
                       > -->
-                            <div>Owners</div>
-                          </v-row>
-                        </v-col>
-                        <v-col class="pa-0 pl-3">
-                          <v-text-field
-                            v-model="requestObj.owners"
-                            inline
-                            hide-details
-                            density="compact"
-                            variant="outlined"
-                          >
-                          </v-text-field>
-                        </v-col>
-                      </v-row>
-                      <v-row
-                        v-if="requestObj.ownership == 'Power of attorney'"
-                        class="rowContainerWrapper"
-                        style="
-                          display: flex;
-                          justify-content: space-between;
-                          align-items: center;
-                        "
-                      >
-                        <div>notes</div>
-                        <v-icon :color="primaryBtnColor" style="cursor: pointer"
-                          >mdi-upload</v-icon
-                        >
-                      </v-row>
-                      <v-row
-                        class="rowContainerWrapper my-2"
-                        style="
-                          display: flex;
-                          align-items: center;
-                          justify-content: space-between;
-                        "
-                      >
-                        <div>Exclusive Property</div>
-                        <v-checkbox
+                          <div>Owners</div>
+                        </v-row>
+                      </v-col>
+                      <v-col class="pa-0 pl-3">
+                        <v-text-field
+                          v-model="requestObj.owners"
+                          inline
                           hide-details
-                          :color="primaryColor"
-                          v-model="requestObj.exclusive"
                           density="compact"
-                        ></v-checkbox>
-                      </v-row>
-                      <v-row
+                          variant="outlined"
+                        >
+                        </v-text-field>
+                      </v-col>
+                    </v-row>
+                    <v-row
+                      v-if="requestObj.ownership == 'Power of attorney'"
+                      class="rowContainerWrapper"
+                      style="
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                      "
+                    >
+                      <div>notes</div>
+                      <v-icon :color="primaryBtnColor" style="cursor: pointer"
+                        >mdi-upload</v-icon
+                      >
+                    </v-row>
+                    <v-row
+                      class="rowContainerWrapper my-2"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                      "
+                    >
+                      <div>Exclusive Property</div>
+                      <v-checkbox
+                        hide-details
+                        :color="primaryColor"
+                        v-model="requestObj.exclusive"
+                        density="compact"
+                      ></v-checkbox>
+                    </v-row>
+                    <v-row
                       class="rowContainerWrapper d-flex align-center"
                       style="flex: 0"
                     >
@@ -487,7 +487,7 @@
                       "
                     >
                       <div style="padding-bottom: 5px; display: flex">
-                        Bus busStop
+                        Bus Stop
                       </div>
                       <div>
                         <v-row
@@ -1425,18 +1425,22 @@
                     >
                       Indoor Features
                       <v-spacer></v-spacer>
-                      <v-icon
-                        :color="primaryColor"
-                        class="mr-2"
-                        style="cursor: pointer"
-                        >mdi-plus</v-icon
-                      >
                       <div
-                        style="cursor: pointer"
-                        class="main-txt-color-class"
                         @click="addNewItem('Indoor Features')"
+                        style="display: flex"
                       >
-                        Add New
+                        <v-icon
+                          :color="primaryColor"
+                          class="mr-2"
+                          style="cursor: pointer"
+                          >mdi-plus</v-icon
+                        >
+                        <div
+                          style="cursor: pointer"
+                          class="main-txt-color-class"
+                        >
+                          Add New
+                        </div>
                       </div>
                     </div>
                     <div
@@ -1472,18 +1476,22 @@
                     >
                       Other Amenities
                       <v-spacer></v-spacer>
-                      <v-icon
-                        :color="primaryColor"
-                        class="mr-2"
-                        style="cursor: pointer"
-                        >mdi-plus</v-icon
-                      >
                       <div
-                        style="cursor: pointer"
-                        class="main-txt-color-class"
                         @click="addNewItem('Other Amenities')"
+                        style="display: flex"
                       >
-                        Add New
+                        <v-icon
+                          :color="primaryColor"
+                          class="mr-2"
+                          style="cursor: pointer"
+                          >mdi-plus</v-icon
+                        >
+                        <div
+                          style="cursor: pointer"
+                          class="main-txt-color-class"
+                        >
+                          Add New
+                        </div>
                       </div>
                     </div>
                     <div
@@ -1519,18 +1527,22 @@
                     >
                       Sporting and Recreational
                       <v-spacer></v-spacer>
-                      <v-icon
-                        :color="primaryColor"
-                        class="mr-2"
-                        style="cursor: pointer"
-                        >mdi-plus</v-icon
-                      >
                       <div
-                        style="cursor: pointer"
-                        class="main-txt-color-class"
-                        @click="addNewItem('Sporting And Recreational')"
+                         @click="addNewItem('Sporting And Recreational')"
+                        style="display: flex"
                       >
-                        Add New
+                        <v-icon
+                          :color="primaryColor"
+                          class="mr-2"
+                          style="cursor: pointer"
+                          >mdi-plus</v-icon
+                        >
+                        <div
+                          style="cursor: pointer"
+                          class="main-txt-color-class"
+                        >
+                          Add New
+                        </div>
                       </div>
                     </div>
                     <div
@@ -2251,7 +2263,7 @@ export default {
         indoorFeatures: [
           {
             name: "Maid's Room",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2261,7 +2273,7 @@ export default {
           },
           {
             name: "Driver's Room",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2271,7 +2283,7 @@ export default {
           },
           {
             name: "Store Room",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2286,7 +2298,7 @@ export default {
           },
           {
             name: "TV Launge",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2296,7 +2308,7 @@ export default {
           },
           {
             name: "Build in Wardrobes",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2306,7 +2318,7 @@ export default {
           },
           {
             name: "Black Kitchen",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2316,7 +2328,7 @@ export default {
           },
           {
             name: "Internet",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2326,7 +2338,7 @@ export default {
           },
           {
             name: "Burglar Alarm System",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2336,7 +2348,7 @@ export default {
           },
           {
             name: "Microwave",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2346,7 +2358,7 @@ export default {
           },
           {
             name: "Hob",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2356,7 +2368,7 @@ export default {
           },
           {
             name: "Refrigerator",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2366,7 +2378,7 @@ export default {
           },
           {
             name: "Jacuzzi",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2376,7 +2388,7 @@ export default {
           },
           {
             name: "Shower Cubicles",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2388,7 +2400,7 @@ export default {
         otherAmenities: [
           {
             name: "Backup Generator",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2398,7 +2410,7 @@ export default {
           },
           {
             name: "Central Air Conditioning",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2408,7 +2420,7 @@ export default {
           },
           {
             name: "Fire Alarm",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2423,7 +2435,7 @@ export default {
           },
           {
             name: "Gated Access",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2433,7 +2445,7 @@ export default {
           },
           {
             name: "Hill View",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2443,7 +2455,7 @@ export default {
           },
           {
             name: "Laundry Facilities",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2453,7 +2465,7 @@ export default {
           },
           {
             name: "Mountain View",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2463,7 +2475,7 @@ export default {
           },
           {
             name: "Over Head Tank",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2473,7 +2485,7 @@ export default {
           },
           {
             name: "Pets Allowed",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2483,7 +2495,7 @@ export default {
           },
           {
             name: "River View",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2493,7 +2505,7 @@ export default {
           },
           {
             name: "Roof Top",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2503,7 +2515,7 @@ export default {
           },
           {
             name: "Scenic Place",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2513,14 +2525,14 @@ export default {
           },
           {
             name: "Well Water",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
         ],
         sportingAndRecreational: [
           {
             name: "Badminton Court",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2530,7 +2542,7 @@ export default {
           },
           {
             name: "Club House",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2540,7 +2552,7 @@ export default {
           },
           {
             name: "Gym",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2550,7 +2562,7 @@ export default {
           },
           {
             name: "Kids Play Area",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2560,7 +2572,7 @@ export default {
           },
           {
             name: "Pool Table",
-            selected: false,
+            selected: true,
             checkBoxVisible: true,
           },
           {
@@ -2655,7 +2667,7 @@ export default {
         { name: "Store Room" },
         { name: "Laundry Room" },
       ],
-      localAuthorityAreas:["Gampaha","Colombo"],
+      localAuthorityAreas: ["Gampaha", "Colombo"],
       viewDialog: false,
       addItemObj: {},
     };
@@ -3197,7 +3209,6 @@ export default {
       this.tempSelectedAgent = {};
     },
     openDrawer(type) {
-      
       this.changeAgentType = type;
       this.drawer = true;
     },
