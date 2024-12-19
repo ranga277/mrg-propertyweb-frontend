@@ -2646,7 +2646,7 @@ export default {
         "Semi commercial",
         "Main road facing",
       ],
-      accessRoadList: ["Carpetted", "Not carpetted"],
+      accessRoadList: ["Carpetted", "Tar", "Concrete", "Gravel", "Brick"],
       indoorFeatures: [
         { name: "Maid's Room" },
         { name: "Maid's Toilet" },
