@@ -3020,13 +3020,6 @@ export default {
               this.sellAgentsList.push(element);
             }
           }
-          if (this.id != "x") {
-            this.getHouseDetails(this.id);
-          } else {
-            if (this.$route.query.id) {
-              this.requestObj.sellerId = this.$route.query.id;
-            }
-          }
         },
         (err) => {
           console.log(err);

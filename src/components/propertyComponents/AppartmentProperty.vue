@@ -131,7 +131,7 @@
                           class="mr-2"
                           label="Sell agent"
                           :model-value="
-                           sellAgent.agentId ? sellAgent.fullName : ''
+                            sellAgent.agentId ? sellAgent.fullName : ''
                           "
                           readonly
                           hide-details
@@ -1702,12 +1702,12 @@ export default {
     this.getSellersCount();
     this.getAgentsCount();
     if (this.id != "x") {
-            this.getApartmentDetails(this.id);
-          } else {
-            if (this.$route.query.id) {
-              this.requestObj.sellerId = this.$route.query.id;
-            }
-          }
+      this.getApartmentDetails(this.id);
+    } else {
+      if (this.$route.query.id) {
+        this.requestObj.sellerId = this.$route.query.id;
+      }
+    }
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -2091,7 +2091,6 @@ export default {
               this.sellAgentsList.push(element);
             }
           }
-          
         },
         (err) => {
           console.log(err);
@@ -2120,7 +2119,7 @@ export default {
             this.defaultRentInformation();
             if (this.sell == true) {
               this.requestObj.rentOrSell = "BOTH";
-    
+
               this.requestObj.rentOrSell = "RENT";
             }
             if (
