@@ -359,7 +359,7 @@
                           >Filter by
                         </div>
                       </div>
-                      <div class="px-2" style="border-right: 1px solid #cbcbcb">
+                      <!-- <div class="px-2" style="border-right: 1px solid #cbcbcb">
                         <v-select
                           :items="statuses"
                           min-width="130"
@@ -370,7 +370,7 @@
                           v-model="filteredStatus"
                           @update:modelValue="filterStatusValueChanged"
                         ></v-select>
-                      </div>
+                      </div> -->
 
                       <div
                         class="px-2"
@@ -383,7 +383,7 @@
                           v-model="searchStr"
                           @keydown.enter="searchEnterClicked"
                           @click:append-inner="searchEnterClicked"
-                          placeholder="Name | Whatsapp Number | Mobile Number | Email"
+                          placeholder="ID | Area/City"
                           append-inner-icon="mdi-magnify"
                         >
                         </v-text-field>
@@ -656,7 +656,10 @@ export default {
     EventBus.on("refresh-data-after-defaultImageUploaderOpen", this.reloadList);
   },
   beforeUnmount() {
-    EventBus.off("refresh-data-after-defaultImageUploaderOpen", this.reloadList);
+    EventBus.off(
+      "refresh-data-after-defaultImageUploaderOpen",
+      this.reloadList
+    );
   },
 
   methods: {
@@ -744,12 +747,20 @@ export default {
               value: this.sellerId,
               operator: this.FilteringOperators.STRING_EQUAL,
             },
-            // {
-            //   property: "fullName",
-            //   value: this.searchStr,
-            //   operator: this.FilteringOperators.CONTAINS,
-            //   groupingOperator: "AND",
-            // },
+            {
+              property: "pid",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              group: "search",
+              groupingOperator: "AND",
+            },
+            {
+              property: "locationCity",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+              group: "search",
+            },
           ],
         },
       };
@@ -782,12 +793,20 @@ export default {
               value: this.sellerId,
               operator: this.FilteringOperators.STRING_EQUAL,
             },
-            // {
-            //   property: "fullName",
-            //   value: this.searchStr,
-            //   operator: this.FilteringOperators.CONTAINS,
-            //   groupingOperator: "AND",
-            // },
+            {
+              property: "pid",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              group: "search",
+              groupingOperator: "AND",
+            },
+            {
+              property: "locationCity",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+              group: "search",
+            },
           ],
           orderFields: ["createdAt desc"],
         },

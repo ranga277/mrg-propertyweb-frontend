@@ -363,7 +363,7 @@
                           >Filter by
                         </div>
                       </div>
-                      <div class="px-2" style="border-right: 1px solid #cbcbcb">
+                      <!-- <div class="px-2" style="border-right: 1px solid #cbcbcb">
                         <v-select
                           :items="statuses"
                           min-width="130"
@@ -374,7 +374,7 @@
                           v-model="filteredStatus"
                           @update:modelValue="filterStatusValueChanged"
                         ></v-select>
-                      </div>
+                      </div> -->
 
                       <div
                         class="px-2"
@@ -387,7 +387,7 @@
                           v-model="searchStr"
                           @keydown.enter="searchEnterClicked"
                           @click:append-inner="searchEnterClicked"
-                          placeholder="Name | Whatsapp Number | Mobile Number | Email"
+                          placeholder="ID | Area/City"
                           append-inner-icon="mdi-magnify"
                         >
                         </v-text-field>
@@ -552,7 +552,11 @@
         Property Details
       </div>
     </v-row>
-    <PropertyDetailsComponent :selectedProperty="selectedProperty" :isPublic="false" :scrollNotNeeded="false"/>
+    <PropertyDetailsComponent
+      :selectedProperty="selectedProperty"
+      :isPublic="false"
+      :scrollNotNeeded="false"
+    />
   </v-navigation-drawer>
 </template>
 
@@ -762,17 +766,49 @@ export default {
       };
 
       if (this.staffObj.transactionType == "RENT") {
-        options.data.filterData.push({
-          property: "rentAgentId",
-          value: this.staffId,
-          operator: this.FilteringOperators.STRING_EQUAL,
-        });
+        options.data.filterData.push(
+          {
+            property: "rentAgentId",
+            value: this.staffId,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "pid",
+            value: this.searchStr,
+            operator: "CONTAINS",
+            group: "search",
+            groupingOperator: "AND",
+          },
+          {
+            property: "locationCity",
+            value: this.searchStr,
+            operator: "CONTAINS",
+            groupingOperator: "OR",
+            group: "search",
+          }
+        );
       } else if (this.staffObj.transactionType == "SELL") {
-        options.data.filterData.push({
-          property: "sellAgentId",
-          value: this.staffId,
-          operator: this.FilteringOperators.STRING_EQUAL,
-        });
+        options.data.filterData.push(
+          {
+            property: "sellAgentId",
+            value: this.staffId,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "pid",
+            value: this.searchStr,
+            operator: "CONTAINS",
+            group: "search",
+            groupingOperator: "AND",
+          },
+          {
+            property: "locationCity",
+            value: this.searchStr,
+            operator: "CONTAINS",
+            groupingOperator: "OR",
+            group: "search",
+          }
+        );
       }
 
       Service.getPropertiesCount(
@@ -803,17 +839,49 @@ export default {
       };
 
       if (this.staffObj.transactionType == "RENT") {
-        options.data.filterData.push({
-          property: "rentAgentId",
-          value: this.staffId,
-          operator: this.FilteringOperators.STRING_EQUAL,
-        });
+        options.data.filterData.push(
+          {
+            property: "rentAgentId",
+            value: this.staffId,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "pid",
+            value: this.searchStr,
+            operator: "CONTAINS",
+            group: "search",
+            groupingOperator: "AND",
+          },
+          {
+            property: "locationCity",
+            value: this.searchStr,
+            operator: "CONTAINS",
+            groupingOperator: "OR",
+            group: "search",
+          }
+        );
       } else if (this.staffObj.transactionType == "SELL") {
-        options.data.filterData.push({
-          property: "sellAgentId",
-          value: this.staffId,
-          operator: this.FilteringOperators.STRING_EQUAL,
-        });
+        options.data.filterData.push(
+          {
+            property: "sellAgentId",
+            value: this.staffId,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "pid",
+            value: this.searchStr,
+            operator: "CONTAINS",
+            group: "search",
+            groupingOperator: "AND",
+          },
+          {
+            property: "locationCity",
+            value: this.searchStr,
+            operator: "CONTAINS",
+            groupingOperator: "OR",
+            group: "search",
+          }
+        );
       }
 
       Service.getPropertiesList(
