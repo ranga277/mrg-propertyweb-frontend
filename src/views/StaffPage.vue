@@ -158,7 +158,9 @@
                   variant="plain"
                   density="compact"
                   hide-details
-                  label="State"
+                  label="Status"
+                  item-title="name"
+                  item-value="value"
                   v-model="filteredStatus"
                   @update:modelValue="filterStatusValueChanged"
                 ></v-select>
@@ -333,6 +335,7 @@
   <script>
 import Service from "@/services/api.service";
 import CommonFunctions from "../commons/CommonFunctions";
+import { StaffStatusEnums } from "@/commons/enums";
 
 export default {
   data() {
@@ -347,6 +350,7 @@ export default {
         { title: "Address", key: "address" },
         { title: "Email", key: "email" },
         { title: "Status", key: "status" },
+        { title: "NIC / Passport Number / BR", key: "idNumber" },
         { title: "Created At", key: "createdAtReadable" },
       ],
       searchStr: "",
@@ -355,7 +359,28 @@ export default {
       date1: null,
       date2: null,
       filteredStatus: null,
-      statuses: ["DRAFT", "RUNNING", "APPROVED"],
+      statuses: [
+        {
+          name: "REGISTERED",
+          value: StaffStatusEnums.REGISTERED,
+        },
+        {
+          name: "ACTIVE",
+          value: StaffStatusEnums.ACTIVE,
+        },
+        {
+          name: "RETIRE",
+          value: StaffStatusEnums.RETIRE,
+        },
+        {
+          name: "REMOVE FROM SERVICE",
+          value: StaffStatusEnums.REMOVE_FROM_SERVICE,
+        },
+        {
+          name: "INACTIVE",
+          value: StaffStatusEnums.INACTIVE,
+        },
+      ],
     };
   },
   computed: {
@@ -380,6 +405,7 @@ export default {
     resetFilter() {
       this.currentPage = 1;
       this.searchStr = "";
+      this.filteredStatus = null;
       this.getStaffCount();
       this.getStaffList(this.currentPage, this.itemsPerPage);
     },
@@ -424,20 +450,38 @@ export default {
           filterData: [
             {
               property: "status",
-              value: "DELETED",
-              operator: this.FilteringOperators.STRING_NOT_EQUAL,
+              value: this.filteredStatus ? this.filteredStatus : "DELETED",
+              operator: this.filteredStatus
+                ? this.FilteringOperators.STRING_EQUAL
+                : this.FilteringOperators.STRING_NOT_EQUAL,
             },
             {
               property: "fullName",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "AND",
+              group: "search",
+            },
+            {
+              property: "whatsappNumber",
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
             },
             {
               property: "mobileNumber",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "email",
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
             },
           ],
           orderFields: ["createdAt desc"],
@@ -471,20 +515,38 @@ export default {
           filterData: [
             {
               property: "status",
-              value: "DELETED",
-              operator: this.FilteringOperators.STRING_NOT_EQUAL,
+              value: this.filteredStatus ? this.filteredStatus : "DELETED",
+              operator: this.filteredStatus
+                ? this.FilteringOperators.STRING_EQUAL
+                : this.FilteringOperators.STRING_NOT_EQUAL,
             },
             {
               property: "fullName",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "AND",
+              group: "search",
+            },
+            {
+              property: "whatsappNumber",
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
             },
             {
               property: "mobileNumber",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "email",
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
             },
           ],
         },
@@ -502,8 +564,9 @@ export default {
       );
     },
     filterStatusValueChanged() {
-      // this.getSellersCount();
-      // this.getSellersList(this.currentPage, this.itemsPerPage);
+      this.currentPage = 1;
+      this.getStaffCount();
+      this.getStaffList(this.currentPage, this.itemsPerPage);
     },
   },
 };
