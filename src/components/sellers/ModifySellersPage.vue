@@ -142,6 +142,7 @@
                     </div>
                     <v-text-field
                       v-model="email"
+                      type="email"
                       placeholder="Email"
                       density="compact"
                       variant="outlined"

@@ -34,132 +34,177 @@
         style="font-weight: bold; font-size: 16px"
       >
         <v-col class="px-3 py-0">
-          <v-row
-            class="rowContainerWrapper main-v-card-border-color-class"
-            style="border-radius: 10px;background-color: white;"
-          >
-            <v-col cols="12" class="pb-0">
-              <div class="pb-2" style="display: flex; gap: 5px">
-                Name
-                <div style="color: red">*</div>
-              </div>
-              <v-text-field
-                v-model="fullName"
-                type="text"
-                variant="outlined"
-                density="compact"
-                persistent-counter
-                placeholder="First Name Last Name"
-                bg-color="white"
-                hide-details
-              ></v-text-field>
-            </v-col>
-            <v-col cols="4" class="pb-0">
-              <div class="pb-2" style="display: flex; gap: 5px">
-                Email
-                <div style="color: red">*</div>
-              </div>
-              <v-text-field
-                v-model="email"
-                placeholder="Email"
-                density="compact"
-                variant="outlined"
-                bg-color="white"
-                hide-details
-              ></v-text-field>
-            </v-col>
-            <v-col cols="4" class="pb-0">
-              <div class="pb-2">Mobile Number</div>
-              <v-text-field
-                v-model="mobileNumber"
-                type="number"
-                variant="outlined"
-                density="compact"
-                persistent-counter
-                placeholder="Mobile Number"
-                bg-color="white"
-                hide-details
-              ></v-text-field>
-            </v-col>
-            <v-col cols="4" class="pb-0">
-              <div class="pb-2" style="display: flex; gap: 5px">
-                Whatsapp Number
-                <div style="color: red">*</div>
-              </div>
-              <v-text-field
-                v-model="whatsAppNumber"
-                placeholder="Whatsapp Number"
-                density="compact"
-                variant="outlined"
-                bg-color="white"
-                hide-details
-              ></v-text-field>
-            </v-col>
-            <v-col cols="12" class="pb-0">
-              <div class="pb-2" style="display: flex; gap: 5px">
-                Address
-                <div style="color: red">*</div>
-              </div>
-              <v-textarea
-                v-model="address"
-                placeholder="Address"
-                rows="2"
-                density="compact"
-                variant="outlined"
-                bg-color="white"
-                hide-details
-              ></v-textarea>
-            </v-col>
-            <v-col cols="4" class="pb-3">
-              <div class="pb-2" style="display: flex; gap: 5px">
-                City
-                <div style="color: red">*</div>
-              </div>
-              <v-text-field
-                v-model="city"
-                placeholder="City"
-                density="compact"
-                variant="outlined"
-                bg-color="white"
-                hide-details
-              ></v-text-field>
-            </v-col>
-            <v-col cols="4" class="pb-3">
-              <div class="pb-2" style="display: flex; gap: 5px">
-                Country
-                <div style="color: red">*</div>
-              </div>
-              <v-text-field
-                v-model="country"
-                placeholder="Country"
-                density="compact"
-                variant="outlined"
-                bg-color="white"
-                hide-details
-              ></v-text-field>
-            </v-col>
-            <v-col cols="4" class="pb-3">
-              <div class="pb-2" style="display: flex; gap: 5px">
-                NIC / Passport Number
-                <div style="color: red">*</div>
-              </div>
-              <v-text-field
-                v-model="idNumber"
-                placeholder="NIC / Passport Number"
-                density="compact"
-                variant="outlined"
-                bg-color="white"
-                hide-details
-              ></v-text-field>
-            </v-col>
-          </v-row>
+          <v-form ref="formBuyer">
+            <v-row
+              class="rowContainerWrapper main-v-card-border-color-class"
+              style="border-radius: 10px; background-color: white"
+            >
+              <v-col cols="12" class="pb-0">
+                <div class="pb-2" style="display: flex; gap: 5px">
+                  Name
+                  <div style="color: red">*</div>
+                </div>
+                <v-text-field
+                  v-model="fullName"
+                  type="text"
+                  variant="outlined"
+                  density="compact"
+                  persistent-counter
+                  placeholder="First Name Last Name"
+                  bg-color="white"
+                  hide-details
+                  :rules="requiredRule"
+                  required
+                ></v-text-field>
+              </v-col>
+              <v-col cols="4" class="pb-0">
+                <div class="pb-2" style="display: flex; gap: 5px">
+                  Email
+                  <div style="color: red">*</div>
+                </div>
+                <v-text-field
+                  v-model="email"
+                  type="email"
+                  placeholder="Email"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
+                  hide-details
+                  :rules="requiredRule"
+                  required
+                ></v-text-field>
+              </v-col>
+              <v-col cols="4" class="pb-0">
+                <div class="pb-2" style="display: flex; gap: 5px">
+                  Mobile Number
+                  <div style="color: red">*</div>
+                </div>
+                <v-text-field
+                  v-model="mobileNumber"
+                  type="number"
+                  variant="outlined"
+                  density="compact"
+                  persistent-counter
+                  placeholder="Mobile Number"
+                  bg-color="white"
+                  hide-details
+                  :rules="requiredRule"
+                  required
+                ></v-text-field>
+              </v-col>
+              <v-col cols="4" class="pb-0">
+                <div class="pb-2" style="display: flex; gap: 5px">
+                  Whatsapp Number
+                  <div style="color: red">*</div>
+                </div>
+                <v-text-field
+                  v-model="whatsAppNumber"
+                  placeholder="Whatsapp Number"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
+                  hide-details
+                  :rules="requiredRule"
+                  required
+                ></v-text-field>
+              </v-col>
+              <v-col cols="12" class="pb-0">
+                <div class="pb-2" style="display: flex; gap: 5px">
+                  Address
+                  <!-- <div style="color: red">*</div> -->
+                </div>
+                <v-textarea
+                  v-model="address"
+                  placeholder="Address"
+                  rows="2"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
+                  hide-details
+                ></v-textarea>
+              </v-col>
+              <v-col cols="3" class="pb-3">
+                <div class="pb-2" style="display: flex; gap: 5px">
+                  City
+                  <!-- <div style="color: red">*</div> -->
+                </div>
+                <v-text-field
+                  v-model="city"
+                  placeholder="City"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
+                  hide-details
+                ></v-text-field>
+              </v-col>
+              <v-col cols="3" class="pb-3">
+                <div class="pb-2" style="display: flex; gap: 5px">
+                  Country
+                  <!-- <div style="color: red">*</div> -->
+                </div>
+                <v-text-field
+                  v-model="country"
+                  placeholder="Country"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
+                  hide-details
+                ></v-text-field>
+              </v-col>
+              <v-col cols="6">
+                <div class="pb-2" style="display: flex; gap: 5px">
+                  NIC / Passport Number / Business Registration Number
+                  <!-- <div style="color: red">*</div> -->
+                </div>
+                <div style="display: flex; align-items: center; gap: 5px">
+                  <v-radio-group
+                    inline
+                    hide-details
+                    v-model="idType"
+                    style="width: min-content"
+                    @update:modelValue="idTypeChanged"
+                  >
+                    <div
+                      style="
+                        display: flex;
+                        gap: 5px;
+                        flex-wrap: wrap;
+                        align-items: center;
+                      "
+                      v-for="(item, idx) in idTypes"
+                      :key="idx"
+                    >
+                      <v-radio
+                        :color="primaryColor"
+                        :value="item"
+                        hide-details
+                        density="compact"
+                      ></v-radio>
+                      <div style="font-weight: bold" class="mr-2">
+                        {{ item }}
+                      </div>
+                    </div>
+                  </v-radio-group>
+                  <v-text-field
+                    style="flex: 1 0 auto"
+                    v-model="idNumber"
+                    :placeholder="'Enter ' + idType"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
+                    hide-details
+                  ></v-text-field>
+                </div>
+              </v-col>
+            </v-row>
+          </v-form>
         </v-col>
       </v-row>
       <v-row class="rowContainerWrapper px-3 pt-3 pb-1">
         <v-col
           cols="12"
           class="main-v-card-border-color-class"
-          style="border-radius: 10px; background-color: white;"
+          style="border-radius: 10px; background-color: white"
         >
           <div
             style="font-size: 18px; font-weight: bold"
@@ -171,8 +216,8 @@
             class="pb-2"
             style="display: flex; gap: 5px; font-weight: bold; font-size: 16px"
           >
-            NIC
-            <div style="color: red">*</div>
+            {{ idType }}
+            <!-- <div style="color: red">*</div> -->
           </div>
           <div
             style="display: flex; flex-wrap: wrap; align-items: center; gap: 5%"
@@ -195,21 +240,21 @@
                     handleFileUpload(
                       event,
                       'FRONT',
-                      Object.keys(nicFrontObj).length > 0 ? 'REPLACE' : 'UPLOAD'
+                      Object.keys(frontObj).length > 0 ? 'REPLACE' : 'UPLOAD'
                     )
                 "
               />
               <v-img
                 class="main-v-card-border-color-class"
                 style="border-radius: 10px; position: relative"
-                :src="nicFrontObj.documentUrl ? nicFrontObj.documentUrl : ''"
+                :src="frontObj.documentUrl ? frontObj.documentUrl : ''"
                 lazy-src="@/assets/placeholder.png"
                 height="200"
                 width="200"
                 background-color="white"
               >
                 <div
-                  v-if="Object.keys(nicFrontObj).length > 0"
+                  v-if="Object.keys(frontObj).length > 0"
                   class="pa-1"
                   style="
                     background-color: #b12721de;
@@ -239,14 +284,19 @@
                 <div style="text-align: center">
                   <v-icon> mdi-upload </v-icon>
                   {{
-                    Object.keys(nicFrontObj).length > 0
-                      ? "Replace Front"
-                      : "Upload Front"
+                    Object.keys(frontObj).length > 0
+                      ? idType == "NIC"
+                        ? "Replace Front"
+                        : "Replace"
+                      : idType == "NIC"
+                      ? "Upload Front"
+                      : "Upload"
                   }}
                 </div>
               </v-btn>
             </div>
             <div
+              v-if="idType == 'NIC'"
               style="
                 display: flex;
                 flex-direction: column;
@@ -264,21 +314,21 @@
                     handleFileUpload(
                       event,
                       'BACK',
-                      Object.keys(nicBackObj).length > 0 ? 'REPLACE' : 'UPLOAD'
+                      Object.keys(backObj).length > 0 ? 'REPLACE' : 'UPLOAD'
                     )
                 "
               />
               <v-img
                 class="main-v-card-border-color-class"
                 style="border-radius: 10px; position: relative"
-                :src="nicBackObj.documentUrl ? nicBackObj.documentUrl : ''"
+                :src="backObj.documentUrl ? backObj.documentUrl : ''"
                 lazy-src="@/assets/placeholder.png"
                 height="200"
                 width="200"
                 background-color="white"
               >
                 <div
-                  v-if="Object.keys(nicBackObj).length > 0"
+                  v-if="Object.keys(backObj).length > 0"
                   class="pa-1"
                   style="
                     background-color: #b12721de;
@@ -308,9 +358,13 @@
                 <div style="text-align: center">
                   <v-icon> mdi-upload </v-icon>
                   {{
-                    Object.keys(nicBackObj).length > 0
-                      ? "Replace Back"
-                      : "Upload Back"
+                    Object.keys(backObj).length > 0
+                      ? idType == "NIC"
+                        ? "Replace Back"
+                        : "Replace"
+                      : idType == "NIC"
+                      ? "Upload Back"
+                      : "Upload"
                   }}
                 </div>
               </v-btn>
@@ -353,10 +407,13 @@ export default {
       address: "",
       city: "",
       country: "",
-      nicFrontObj: {},
-      nicBackObj: {},
+      frontObj: {},
+      backObj: {},
       idNumber: "",
       documents: [],
+      idType: "NIC",
+      idTypes: ["NIC", "Passport Number", "BR"],
+      requiredRule: [(v) => !!v || "*Required"],
     };
   },
   components: {},
@@ -367,6 +424,12 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    idTypeChanged() {
+      this.idNumber = "";
+      this.documents = [];
+      this.frontObj = {};
+      this.backObj = {};
+    },
     getBuyer(id) {
       this.setProcessing(true);
       const options = {
@@ -384,6 +447,7 @@ export default {
           this.city = res.data.city;
           this.country = res.data.country;
           this.idNumber = res.data.idNumber;
+          this.idType = res.data.idType;
           if (res.data.documents.length > 0) {
             res.data.documents.forEach((element) => {
               const options = {
@@ -393,9 +457,15 @@ export default {
               element.documentUrl =
                 Service.getMedia(options) + "&random=" + Math.random();
               if (element.name == "Buyer NIC Front") {
-                this.nicFrontObj = element;
+                this.frontObj = element;
               } else if (element.name == "Buyer NIC Back") {
-                this.nicBackObj = element;
+                this.backObj = element;
+              } else if (
+                element.name == "Buyer Passport Number Identification"
+              ) {
+                this.frontObj = element;
+              } else if (element.name == "Buyer BR Identification") {
+                this.frontObj = element;
               }
             });
           }
@@ -416,73 +486,95 @@ export default {
       }
     },
     createBuyer() {
-      this.setProcessing(true);
-      const options = {
-        data: {
-          fullName: this.fullName,
-          mobileNumber: this.mobileNumber,
-          whatsAppNumber: this.whatsAppNumber,
-          email: this.email,
-          address: this.address,
-          city: this.city,
-          country: this.country,
-          idNumber: this.idNumber,
-          documents: this.documents,
-        },
-      };
+      if (
+        this.$refs.formBuyer.validate() &&
+        this.fullName &&
+        this.mobileNumber &&
+        this.whatsAppNumber &&
+        this.email
+      ) {
+        this.setProcessing(true);
+        const options = {
+          data: {
+            fullName: this.fullName,
+            mobileNumber: this.mobileNumber,
+            whatsAppNumber: this.whatsAppNumber,
+            email: this.email,
+            address: this.address,
+            city: this.city,
+            country: this.country,
+            idNumber: this.idNumber,
+            idType: this.idType,
+            documents: this.documents,
+          },
+        };
 
-      Service.createBuyer(
-        options,
-        (response) => {
-          this.$router.push("/buyers/" + response.data.buyerId);
-          this.resetData();
-          this.setProcessing(false);
-        },
-        (error) => {
-          console.log(error);
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error.response.data.fault.description,
-            toastId: "00002",
-          });
-          this.setProcessing(false);
-        }
-      );
+        Service.createBuyer(
+          options,
+          (response) => {
+            this.$router.push("/buyers/" + response.data.buyerId);
+            setTimeout(() => {
+              this.resetData();
+            }, 1000);
+            this.setProcessing(false);
+          },
+          (error) => {
+            console.log(error);
+            EventBus.emit("showToast", {
+              type: "error",
+              message: error.response.data.fault.description,
+              toastId: "00002",
+            });
+            this.setProcessing(false);
+          }
+        );
+      }
     },
     updateBuyer() {
-      this.setProcessing(true);
-      const options = {
-        data: {
-          buyerId: this.$route.params.id,
-          fullName: this.fullName,
-          mobileNumber: this.mobileNumber,
-          whatsAppNumber: this.whatsAppNumber,
-          email: this.email,
-          address: this.address,
-          city: this.city,
-          country: this.country,
-          idNumber: this.idNumber,
-          documents: this.documents,
-        },
-      };
+      if (
+        this.$refs.formBuyer.validate() &&
+        this.fullName &&
+        this.mobileNumber &&
+        this.whatsAppNumber &&
+        this.email
+      ) {
+        this.setProcessing(true);
+        const options = {
+          data: {
+            buyerId: this.$route.params.id,
+            fullName: this.fullName,
+            mobileNumber: this.mobileNumber,
+            whatsAppNumber: this.whatsAppNumber,
+            email: this.email,
+            address: this.address,
+            city: this.city,
+            country: this.country,
+            idNumber: this.idNumber,
+            idType: this.idType,
+            documents: this.documents,
+          },
+        };
 
-      Service.updateBuyer(
-        options,
-        (response) => {
-          this.$router.push("/buyers/" + response.data.buyerId);
-          this.resetData();
-          this.setProcessing(false);
-        },
-        (error) => {
-          console.log(error);
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error.response.data.fault.description,
-            toastId: "00002",
-          });
-          this.setProcessing(false);
-        }
-      );
+        Service.updateBuyer(
+          options,
+          (response) => {
+            this.$router.push("/buyers/" + response.data.buyerId);
+            setTimeout(() => {
+              this.resetData();
+            }, 1000);
+            this.setProcessing(false);
+          },
+          (error) => {
+            console.log(error);
+            EventBus.emit("showToast", {
+              type: "error",
+              message: error.response.data.fault.description,
+              toastId: "00002",
+            });
+            this.setProcessing(false);
+          }
+        );
+      }
     },
     actionButtonClicked() {
       if (this.$route.params.id != "x") {
@@ -501,8 +593,9 @@ export default {
       this.country = "";
       this.idNumber = "";
       this.documents = [];
-      this.nicFrontObj = {};
-      this.nicBackObj = {};
+      this.frontObj = {};
+      this.backObj = {};
+      this.idType = "NIC";
     },
     handleFileUpload(e, side, type) {
       var files = e.target.files || e.dataTransfer.files;
@@ -528,22 +621,37 @@ export default {
     getMediaType(file) {
       return CommonFunctions.getMediaType(file);
     },
+    setNameDecription(side, idType) {
+      var returnVal = "";
+      switch (idType) {
+        case "NIC":
+          if (side == "FRONT") returnVal = "Buyer NIC Front";
+          else returnVal = "Buyer NIC Back";
+          break;
+        case "Passport Number":
+          if (side == "FRONT")
+            returnVal = "Buyer Passport Number Identification";
+          break;
+
+        case "BR":
+          if (side == "FRONT") returnVal = "Buyer BR Identification";
+          break;
+
+        default:
+          break;
+      }
+      return returnVal;
+    },
     uploadImage(image, side) {
       this.setProcessing(true);
       let formData = new FormData();
-      formData.append(
-        "name",
-        side == "FRONT" ? "Buyer NIC Front" : "Buyer NIC Back"
-      );
-      formData.append(
-        "description",
-        side == "FRONT" ? "Buyer NIC Front" : "Buyer NIC Back"
-      );
+      formData.append("name", this.setNameDecription(side, this.idType));
+      formData.append("description", this.setNameDecription(side, this.idType));
       if (image) {
         formData.append("file", image);
         formData.append("mediaType", this.getMediaType(image));
-      } 
-      formData.append("type", "NIC");
+      }
+      formData.append("type", this.idType);
       const options = {
         data: formData,
       };
@@ -558,8 +666,8 @@ export default {
             };
             obj.documentUrl =
               Service.getMedia(options) + "&random=" + Math.random();
-            if (side == "FRONT") this.nicFrontObj = obj;
-            else this.nicBackObj = obj;
+            if (side == "FRONT") this.frontObj = obj;
+            else this.backObj = obj;
             this.documents.push(obj);
             this.setProcessing(false);
             obj = {};
@@ -579,25 +687,17 @@ export default {
     replaceImage(image, side) {
       this.setProcessing(true);
       let formData = new FormData();
-      formData.append(
-        "name",
-        side == "FRONT" ? "Buyer NIC Front" : "Buyer NIC Back"
-      );
-      formData.append(
-        "description",
-        side == "FRONT" ? "Buyer NIC Front" : "Buyer NIC Back"
-      );
+      formData.append("name", this.setNameDecription(side, this.idType));
+      formData.append("description", this.setNameDecription(side, this.idType));
       if (image) {
         formData.append("file", image);
         formData.append("mediaType", this.getMediaType(image));
-      } 
-      formData.append("type", "NIC");
+      }
+      formData.append("type", this.idType);
       const options = {
         data: formData,
         id:
-          side == "FRONT"
-            ? this.nicFrontObj.documentId
-            : this.nicBackObj.documentId,
+          side == "FRONT" ? this.frontObj.documentId : this.backObj.documentId,
       };
       Service.uploadForExistDocument(
         options,
@@ -610,8 +710,8 @@ export default {
             };
             obj.documentUrl =
               Service.getMedia(options) + "&random=" + Math.random();
-            if (side == "FRONT") this.nicFrontObj = obj;
-            else this.nicBackObj = obj;
+            if (side == "FRONT") this.frontObj = obj;
+            else this.backObj = obj;
             var index = this.documents.findIndex(
               (x) => x.documentId == options.id
             );
@@ -634,11 +734,17 @@ export default {
       );
     },
     removeBack() {
-      this.nicBackObj = {};
+      this.documents = this.documents.filter(
+        (x) => x.documentId != this.backObj.documentId
+      );
+      this.backObj = {};
       this.$refs.nicBackUpload.value = null;
     },
     removeFront() {
-      this.nicFrontObj = {};
+      this.documents = this.documents.filter(
+        (x) => x.documentId != this.frontObj.documentId
+      );
+      this.frontObj = {};
       this.$refs.nicFrontUpload.value = null;
     },
   },
