@@ -49,193 +49,233 @@
             style="font-weight: bold; font-size: 16px"
           >
             <v-col class="px-3 py-0">
-              <v-row
-                class="rowContainerWrapper main-v-card-border-color-class"
-                style="border-radius: 10px; background-color: white;"
-              >
-                <v-col cols="12" class="pb-0">
-                  <div class="pb-2" style="display: flex; gap: 5px">
-                    Name
-                    <div style="color: red">*</div>
-                  </div>
-                  <v-text-field
-                    placeholder="First Name Last Name"
-                    density="compact"
-                    variant="outlined"
-                    bg-color="white"
-                    v-model="sellerName"
-                    hide-details
-                  ></v-text-field>
-                </v-col>
-                <v-col cols="6" class="pb-0">
-                  <div class="pb-2" style="display: flex; gap: 5px">
-                    Primary Contact Number
-                    <div style="color: red">*</div>
-                  </div>
-                  <v-text-field
-                    placeholder="Primary Contact"
-                    density="compact"
-                    variant="outlined"
-                    bg-color="white"
-                    v-model="primaryContact"
-                    hide-details
-                  ></v-text-field>
-                </v-col>
-                <v-col cols="6" class="pb-0">
-                  <div class="pb-2" style="display: flex; gap: 5px">
-                    Whatsapp Number
-                    <div style="color: red">*</div>
-                  </div>
-                  <v-text-field
-                    v-model="whatsAppNumber"
-                    placeholder="Whatsapp Number"
-                    density="compact"
-                    variant="outlined"
-                    bg-color="white"
-                    hide-details
-                  ></v-text-field>
-                </v-col>
-                <v-col cols="6" class="pb-0">
-                  <div
-                    class="pb-2"
-                    style="
-                      display: flex;
-                      justify-content: space-between;
-                      align-items: center;
-                    "
-                  >
-                    <div>Other Numbers</div>
-                    <v-icon
-                      color="primary"
-                      style="cursor: pointer"
-                      @click="addOtherContacts"
-                      >mdi-plus</v-icon
-                    >
-                  </div>
-                  <div v-for="(item, index) in contactNumbers" :key="index">
-                    <v-text-field
-                      class="mb-2"
-                      :placeholder="'Contact Number ' + (index + 1)"
-                      density="compact"
-                      variant="outlined"
-                      v-model="contactNumbers[index]"
-                      bg-color="white"
-                      hide-details
-                      :append-inner-icon="
-                        contactNumbers.length > 1 ? 'mdi-close' : ''
-                      "
-                      @click:append-inner="clearContactNumbers(index)"
-                    ></v-text-field>
-                  </div>
-                </v-col>
-                <v-col cols="6" class="pb-0">
-                  <div class="pb-2" style="display: flex; gap: 5px">
-                    Email
-                    <div style="color: red">*</div>
-                  </div>
-                  <v-text-field
-                    v-model="email"
-                    placeholder="Email"
-                    density="compact"
-                    variant="outlined"
-                    bg-color="white"
-                    hide-details
-                  ></v-text-field>
-                </v-col>
-                <v-col cols="6" class="pb-0">
-                  <div class="pb-2">Seller's Overseas Number</div>
-                  <v-text-field
-                    v-model="ownersOverseasNumber"
-                    placeholder="Overseas Number"
-                    density="compact"
-                    variant="outlined"
-                    bg-color="white"
-                    hide-details
-                  ></v-text-field>
-                </v-col>
-                <v-col cols="6" class="pb-0">
-                  <div class="pb-2">Second Email</div>
-                  <v-text-field
-                    v-model="secondEmail"
-                    placeholder="Second Email"
-                    density="compact"
-                    variant="outlined"
-                    bg-color="white"
-                    hide-details
-                  ></v-text-field>
-                </v-col>
-                <v-col cols="12" class="pb-0">
-                  <div class="pb-2" style="display: flex; gap: 5px">
-                    Address
-                    <div style="color: red">*</div>
-                  </div>
-                  <v-textarea
-                    v-model="ownersAddress"
-                    placeholder="Address"
-                    density="compact"
-                    rows="2"
-                    variant="outlined"
-                    bg-color="white"
-                    hide-details
-                  ></v-textarea>
-                </v-col>
-                <v-col cols="4" class="pb-0">
-                  <div class="pb-2" style="display: flex; gap: 5px">
-                    City
-                    <div style="color: red">*</div>
-                  </div>
-                  <v-text-field
-                    v-model="city"
-                    placeholder="City"
-                    density="compact"
-                    variant="outlined"
-                    bg-color="white"
-                    hide-details
-                  ></v-text-field>
-                </v-col>
-                <v-col cols="4" class="pb-0">
-                  <div class="pb-2" style="display: flex; gap: 5px">
-                    Country
-                    <div style="color: red">*</div>
-                  </div>
-                  <v-text-field
-                    v-model="country"
-                    placeholder="Country"
-                    density="compact"
-                    variant="outlined"
-                    bg-color="white"
-                    hide-details
-                  ></v-text-field>
-                </v-col>
-                <v-col cols="4" class="pb-0">
-                  <div class="pb-2" style="display: flex; gap: 5px">
-                    NIC / Passport Number
-                    <div style="color: red">*</div>
-                  </div>
-                  <v-text-field
-                    v-model="idNumber"
-                    placeholder="NIC / Passport Number"
-                    density="compact"
-                    variant="outlined"
-                    bg-color="white"
-                    hide-details
-                  ></v-text-field>
-                </v-col>
-                <v-col cols="7" class="pb-0">
-                  <div
-                    style="
-                      display: flex;
-                      justify-content: space-between;
-                      flex-wrap: wrap;
-                      gap: 3%;
-                    "
-                  >
+              <v-form ref="formSeller">
+                <v-row
+                  class="rowContainerWrapper main-v-card-border-color-class"
+                  style="border-radius: 10px; background-color: white"
+                >
+                  <v-col cols="12" class="pb-0">
                     <div class="pb-2" style="display: flex; gap: 5px">
-                      Method of Contact
+                      Name
                       <div style="color: red">*</div>
                     </div>
-                    <div>
-                      <!-- <span class="d-flex align-center"
+                    <v-text-field
+                      placeholder="First Name Last Name"
+                      density="compact"
+                      variant="outlined"
+                      bg-color="white"
+                      v-model="sellerName"
+                      hide-details
+                      :rules="requiredRule"
+                      required
+                    ></v-text-field>
+                  </v-col>
+                  <v-col cols="6" class="pb-0">
+                    <div class="pb-2" style="display: flex; gap: 5px">
+                      Primary Contact Number
+                      <div style="color: red">*</div>
+                    </div>
+                    <v-text-field
+                      placeholder="Primary Contact"
+                      density="compact"
+                      variant="outlined"
+                      bg-color="white"
+                      v-model="primaryContact"
+                      hide-details
+                      :rules="requiredRule"
+                      required
+                    ></v-text-field>
+                  </v-col>
+                  <v-col cols="6" class="pb-0">
+                    <div class="pb-2" style="display: flex; gap: 5px">
+                      Whatsapp Number
+                      <div style="color: red">*</div>
+                    </div>
+                    <v-text-field
+                      v-model="whatsAppNumber"
+                      placeholder="Whatsapp Number"
+                      density="compact"
+                      variant="outlined"
+                      bg-color="white"
+                      hide-details
+                      :rules="requiredRule"
+                      required
+                    ></v-text-field>
+                  </v-col>
+                  <v-col cols="6" class="pb-0">
+                    <div
+                      class="pb-2"
+                      style="
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                      "
+                    >
+                      <div>Other Numbers</div>
+                      <v-icon
+                        :color="primaryColor"
+                        style="cursor: pointer"
+                        @click="addOtherContacts"
+                        >mdi-plus</v-icon
+                      >
+                    </div>
+                    <div v-for="(item, index) in contactNumbers" :key="index">
+                      <v-text-field
+                        class="mb-2"
+                        :placeholder="'Contact Number ' + (index + 1)"
+                        density="compact"
+                        variant="outlined"
+                        v-model="contactNumbers[index]"
+                        bg-color="white"
+                        hide-details
+                        :append-inner-icon="
+                          contactNumbers.length > 1 ? 'mdi-close' : ''
+                        "
+                        @click:append-inner="clearContactNumbers(index)"
+                      ></v-text-field>
+                    </div>
+                  </v-col>
+                  <v-col cols="6" class="pb-0">
+                    <div class="pb-2" style="display: flex; gap: 5px">
+                      Email
+                      <div style="color: red">*</div>
+                    </div>
+                    <v-text-field
+                      v-model="email"
+                      placeholder="Email"
+                      density="compact"
+                      variant="outlined"
+                      bg-color="white"
+                      hide-details
+                      :rules="requiredRule"
+                      required
+                    ></v-text-field>
+                  </v-col>
+                  <v-col cols="6" class="pb-0">
+                    <div class="pb-2">Seller's Overseas Number</div>
+                    <v-text-field
+                      v-model="ownersOverseasNumber"
+                      placeholder="Overseas Number"
+                      density="compact"
+                      variant="outlined"
+                      bg-color="white"
+                      hide-details
+                    ></v-text-field>
+                  </v-col>
+                  <v-col cols="6" class="pb-0">
+                    <div class="pb-2">Second Email</div>
+                    <v-text-field
+                      v-model="secondEmail"
+                      placeholder="Second Email"
+                      density="compact"
+                      variant="outlined"
+                      bg-color="white"
+                      hide-details
+                    ></v-text-field>
+                  </v-col>
+                  <v-col cols="12" class="pb-0">
+                    <div class="pb-2" style="display: flex; gap: 5px">
+                      Address
+                      <!-- <div style="color: red">*</div> -->
+                    </div>
+                    <v-textarea
+                      v-model="ownersAddress"
+                      placeholder="Address"
+                      density="compact"
+                      rows="2"
+                      variant="outlined"
+                      bg-color="white"
+                      hide-details
+                    ></v-textarea>
+                  </v-col>
+                  <v-col cols="3" class="pb-0">
+                    <div class="pb-2" style="display: flex; gap: 5px">
+                      City
+                      <!-- <div style="color: red">*</div> -->
+                    </div>
+                    <v-text-field
+                      v-model="city"
+                      placeholder="City"
+                      density="compact"
+                      variant="outlined"
+                      bg-color="white"
+                      hide-details
+                    ></v-text-field>
+                  </v-col>
+                  <v-col cols="3" class="pb-0">
+                    <div class="pb-2" style="display: flex; gap: 5px">
+                      Country
+                      <!-- <div style="color: red">*</div> -->
+                    </div>
+                    <v-text-field
+                      v-model="country"
+                      placeholder="Country"
+                      density="compact"
+                      variant="outlined"
+                      bg-color="white"
+                      hide-details
+                    ></v-text-field>
+                  </v-col>
+                  <v-col cols="6">
+                    <div class="pb-2" style="display: flex; gap: 5px">
+                      NIC / Passport Number / Business Registration Number
+                      <!-- <div style="color: red">*</div> -->
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 5px">
+                      <v-radio-group
+                        inline
+                        hide-details
+                        v-model="idType"
+                        style="width: min-content"
+                        @update:modelValue="idTypeChanged"
+                      >
+                        <div
+                          style="
+                            display: flex;
+                            gap: 5px;
+                            flex-wrap: wrap;
+                            align-items: center;
+                          "
+                          v-for="(item, idx) in idTypes"
+                          :key="idx"
+                        >
+                          <v-radio
+                            :color="primaryColor"
+                            :value="item"
+                            hide-details
+                            density="compact"
+                          ></v-radio>
+                          <div style="font-weight: bold" class="mr-2">
+                            {{ item }}
+                          </div>
+                        </div>
+                      </v-radio-group>
+                      <v-text-field
+                        style="flex: 1 0 auto"
+                        v-model="idNumber"
+                        :placeholder="'Enter ' + idType"
+                        density="compact"
+                        variant="outlined"
+                        bg-color="white"
+                        hide-details
+                      ></v-text-field>
+                    </div>
+                  </v-col>
+                  <v-col cols="7" class="pb-0">
+                    <div
+                      style="
+                        display: flex;
+                        justify-content: space-between;
+                        flex-wrap: wrap;
+                        gap: 3%;
+                      "
+                    >
+                      <div class="pb-2" style="display: flex; gap: 5px">
+                        Method of Contact
+                        <!-- <div style="color: red">*</div> -->
+                      </div>
+                      <div>
+                        <!-- <span class="d-flex align-center"
                         ><v-checkbox
                           v-model="directContact"
                           hide-details
@@ -243,99 +283,118 @@
                         ></v-checkbox>
                         Direct Contact</span
                       > -->
-                      <v-radio-group
-                        v-model="directContact"
-                        inline
-                        hide-details
-                        density="compact"
-                        :color="primaryColor"
-                        @update:modelValue="methodOfContactChanged"
-                      >
-                        <v-radio
-                          label="Direct Contact"
-                          :value="true"
-                          class="mr-3"
-                        ></v-radio>
-                        <v-radio
-                          label="Through an Advertisement"
-                          :value="false"
-                        ></v-radio>
-                      </v-radio-group>
+                        <v-radio-group
+                          v-model="directContact"
+                          inline
+                          hide-details
+                          density="compact"
+                          :color="primaryColor"
+                          @update:modelValue="methodOfContactChanged"
+                        >
+                          <div
+                            style="
+                              display: flex;
+                              gap: 5px;
+                              flex-wrap: wrap;
+                              align-items: center;
+                            "
+                          >
+                            <v-radio
+                              :color="primaryColor"
+                              :value="true"
+                              hide-details
+                              density="compact"
+                            ></v-radio>
+                            <div style="font-weight: bold" class="mr-2">
+                              Direct Contact
+                            </div>
+                            <v-radio
+                              :color="primaryColor"
+                              :value="false"
+                              hide-details
+                              density="compact"
+                            ></v-radio>
+                            <div style="font-weight: bold" class="mr-2">
+                              Through an Advertisement
+                            </div>
+                          </div>
+                        </v-radio-group>
+                      </div>
                     </div>
-                  </div>
-                </v-col>
-                <v-col cols="7" v-if="directContact" class="pb-3">
-                  <div class="pb-2" style="display: flex; gap: 5px">
-                    Remark
-                    <div style="color: red">*</div>
-                  </div>
-                  <v-textarea
-                    placeholder="Remark"
-                    density="compact"
-                    variant="outlined"
-                    bg-color="white"
-                    v-model="remark"
-                    hide-details
-                    rows="2"
-                  ></v-textarea>
-                </v-col>
+                  </v-col>
+                  <v-col cols="7" v-if="directContact" class="pb-3">
+                    <div class="pb-2" style="display: flex; gap: 5px">
+                      Remark
+                      <!-- <div style="color: red">*</div> -->
+                    </div>
+                    <v-textarea
+                      placeholder="Remark"
+                      density="compact"
+                      variant="outlined"
+                      bg-color="white"
+                      v-model="remark"
+                      hide-details
+                      rows="2"
+                    ></v-textarea>
+                  </v-col>
 
-                <v-col cols="6" v-if="!directContact" class="pb-0">
-                  <div class="pb-2" style="display: flex; gap: 5px">
-                    Date of Advertsement
-                    <div style="color: red">*</div>
-                  </div>
-                  <v-date-input
-                    placeholder="Date of Advertsement"
-                    density="compact"
-                    variant="outlined"
-                    bg-color="white"
-                    :color="primaryColor"
-                    v-model="dateOfAdvertisement"
-                    prepend-icon=""
-                    :hide-actions="true"
-                    append-inner-icon="$calendar"
-                    hide-details
-                  ></v-date-input>
-                </v-col>
-                <v-col cols="6" v-if="!directContact" class="pb-0">
-                  <div class="pb-2" style="display: flex; gap: 5px">
-                    Type
-                    <div style="color: red">*</div>
-                  </div>
-                  <v-select
-                    v-model="sourceType"
-                    :items="['source']"
-                    placeholder="Select the source of advertisement"
-                    density="compact"
-                    variant="outlined"
-                    bg-color="white"
-                    hide-details
-                  ></v-select>
-                </v-col>
-                <v-col cols="7" v-if="!directContact" class="pb-3">
-                  <div class="pb-2" style="display: flex; gap: 5px">
-                    Note
-                    <!-- <div style="color: red">*</div> -->
-                  </div>
-                  <v-textarea
-                    placeholder="Note"
-                    density="compact"
-                    variant="outlined"
-                    bg-color="white"
-                    v-model="note"
-                    hide-details
-                    rows="2"
-                  ></v-textarea>
-                </v-col>
-              </v-row>
+                  <v-col cols="6" v-if="!directContact" class="pb-0">
+                    <div class="pb-2" style="display: flex; gap: 5px">
+                      Date of Advertsement
+                      <!-- <div style="color: red">*</div> -->
+                    </div>
+                    <v-date-input
+                      placeholder="Date of Advertsement"
+                      density="compact"
+                      variant="outlined"
+                      bg-color="white"
+                      :color="primaryColor"
+                      v-model="dateOfAdvertisement"
+                      prepend-icon=""
+                      :hide-actions="true"
+                      append-inner-icon="$calendar"
+                      hide-details
+                    ></v-date-input>
+                  </v-col>
+                  <v-col cols="6" v-if="!directContact" class="pb-0">
+                    <div class="pb-2" style="display: flex; gap: 5px">
+                      Type
+                      <!-- <div style="color: red">*</div> -->
+                    </div>
+                    <v-select
+                      v-model="sourceType"
+                      :items="['source']"
+                      placeholder="Select the source of advertisement"
+                      density="compact"
+                      variant="outlined"
+                      bg-color="white"
+                      hide-details
+                    ></v-select>
+                  </v-col>
+                  <v-col cols="7" v-if="!directContact" class="pb-3">
+                    <div class="pb-2" style="display: flex; gap: 5px">
+                      Note
+                      <!-- <div style="color: red">*</div> -->
+                    </div>
+                    <v-textarea
+                      placeholder="Note"
+                      density="compact"
+                      variant="outlined"
+                      bg-color="white"
+                      v-model="note"
+                      hide-details
+                      rows="2"
+                    ></v-textarea>
+                  </v-col>
+                </v-row>
+              </v-form>
             </v-col>
           </v-row>
           <v-row class="rowContainerWrapper px-3 pt-3 pb-1">
             <v-col
               cols="12"
               class="main-v-card-border-color-class"
-              style="border-radius: 10px; background-color: white;"
+              style="border-radius: 10px; background-color: white"
             >
               <div
                 style="font-size: 18px; font-weight: bold"
@@ -352,8 +411,8 @@
                   font-size: 16px;
                 "
               >
-                NIC
-                <div style="color: red">*</div>
+                {{ idType }}
+                <!-- <div style="color: red">*</div> -->
               </div>
               <div
                 style="
@@ -381,7 +440,7 @@
                         handleFileUpload(
                           event,
                           'FRONT',
-                          Object.keys(nicFrontObj).length > 0
+                          Object.keys(frontObj).length > 0
                             ? 'REPLACE'
                             : 'UPLOAD'
                         )
@@ -390,16 +449,14 @@
                   <v-img
                     class="main-v-card-border-color-class"
                     style="border-radius: 10px; position: relative"
-                    :src="
-                      nicFrontObj.documentUrl ? nicFrontObj.documentUrl : ''
-                    "
+                    :src="frontObj.documentUrl ? frontObj.documentUrl : ''"
                     lazy-src="@/assets/placeholder.png"
                     height="200"
                     width="200"
                     background-color="white"
                   >
                     <div
-                      v-if="Object.keys(nicFrontObj).length > 0"
+                      v-if="Object.keys(frontObj).length > 0"
                       class="pa-1"
                       style="
                         background-color: #b12721de;
@@ -429,14 +486,19 @@
                     <div style="text-align: center">
                       <v-icon> mdi-upload </v-icon>
                       {{
-                        Object.keys(nicFrontObj).length > 0
-                          ? "Replace Front"
-                          : "Upload Front"
+                        Object.keys(frontObj).length > 0
+                          ? idType == "NIC"
+                            ? "Replace Front"
+                            : "Replace"
+                          : idType == "NIC"
+                          ? "Upload Front"
+                          : "Upload"
                       }}
                     </div>
                   </v-btn>
                 </div>
                 <div
+                  v-if="idType == 'NIC'"
                   style="
                     display: flex;
                     flex-direction: column;
@@ -454,23 +516,21 @@
                         handleFileUpload(
                           event,
                           'BACK',
-                          Object.keys(nicBackObj).length > 0
-                            ? 'REPLACE'
-                            : 'UPLOAD'
+                          Object.keys(backObj).length > 0 ? 'REPLACE' : 'UPLOAD'
                         )
                     "
                   />
                   <v-img
                     class="main-v-card-border-color-class"
                     style="border-radius: 10px; position: relative"
-                    :src="nicBackObj.documentUrl ? nicBackObj.documentUrl : ''"
+                    :src="backObj.documentUrl ? backObj.documentUrl : ''"
                     lazy-src="@/assets/placeholder.png"
                     height="200"
                     width="200"
                     background-color="white"
                   >
                     <div
-                      v-if="Object.keys(nicBackObj).length > 0"
+                      v-if="Object.keys(backObj).length > 0"
                       class="pa-1"
                       style="
                         background-color: #b12721de;
@@ -500,9 +560,13 @@
                     <div style="text-align: center">
                       <v-icon> mdi-upload </v-icon>
                       {{
-                        Object.keys(nicBackObj).length > 0
-                          ? "Replace Back"
-                          : "Upload Back"
+                        Object.keys(backObj).length > 0
+                          ? idType == "NIC"
+                            ? "Replace Back"
+                            : "Replace"
+                          : idType == "NIC"
+                          ? "Upload Back"
+                          : "Upload"
                       }}
                     </div>
                   </v-btn>
@@ -556,11 +620,14 @@ export default {
       remark: "",
       directContact: true,
       documents: [],
-      nicFrontObj: {},
-      nicBackObj: {},
+      frontObj: {},
+      backObj: {},
       city: "",
       country: "",
       idNumber: "",
+      idType: "NIC",
+      idTypes: ["NIC", "Passport Number", "BR"],
+      requiredRule: [(v) => !!v || "*Required"],
     };
   },
   created() {
@@ -570,6 +637,12 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    idTypeChanged() {
+      this.idNumber = "";
+      this.documents = [];
+      this.frontObj = {};
+      this.backObj = {};
+    },
     methodOfContactChanged() {
       if (this.directContact) {
         this.note = "";
@@ -633,6 +706,7 @@ export default {
           this.city = res.data.city;
           this.country = res.data.country;
           this.idNumber = res.data.idNumber;
+          this.idType = res.data.idType;
           if (res.data.documents.length > 0) {
             res.data.documents.forEach((element) => {
               const options = {
@@ -642,9 +716,15 @@ export default {
               element.documentUrl =
                 Service.getMedia(options) + "&random=" + Math.random();
               if (element.name == "Seller NIC Front") {
-                this.nicFrontObj = element;
+                this.frontObj = element;
               } else if (element.name == "Seller NIC Back") {
-                this.nicBackObj = element;
+                this.backObj = element;
+              } else if (
+                element.name == "Seller Passport Number Identification"
+              ) {
+                this.frontObj = element;
+              } else if (element.name == "Seller BR Identification") {
+                this.frontObj = element;
               }
             });
           }
@@ -658,91 +738,113 @@ export default {
       );
     },
     updateSeller() {
-      this.setProcessing(true);
-      const dateEpoch = new Date(this.dateOfAdvertisement).getTime();
-      const contactNumbers = this.contactNumbers.filter((x) => x != null);
-      const options = {
-        data: {
-          sellerId: this.$route.params.id,
-          fullName: this.sellerName,
-          primaryContactNumber: this.primaryContact,
-          whatsAppNumber: this.whatsAppNumber,
-          otherContactNumbers: contactNumbers ?? [],
-          email: this.email,
-          address: this.ownersAddress,
-          sourceType: this.sourceType,
-          dateOfAdvertisement: dateEpoch,
-          overseasNumber: this.ownersOverseasNumber,
-          secondEmail: this.secondEmail,
-          directContact: this.directContact,
-          note: this.note,
-          remark: this.remark,
-          city: this.city,
-          country: this.country,
-          idNumber: this.idNumber,
-          documents: this.documents,
-        },
-      };
+      if (
+        this.$refs.formSeller.validate() &&
+        this.sellerName &&
+        this.primaryContact &&
+        this.whatsAppNumber &&
+        this.email
+      ) {
+        this.setProcessing(true);
+        const dateEpoch = new Date(this.dateOfAdvertisement).getTime();
+        const contactNumbers = this.contactNumbers.filter((x) => x != null);
+        const options = {
+          data: {
+            sellerId: this.$route.params.id,
+            fullName: this.sellerName,
+            primaryContactNumber: this.primaryContact,
+            whatsAppNumber: this.whatsAppNumber,
+            otherContactNumbers: contactNumbers ?? [],
+            email: this.email,
+            address: this.ownersAddress,
+            sourceType: this.sourceType,
+            dateOfAdvertisement: dateEpoch,
+            overseasNumber: this.ownersOverseasNumber,
+            secondEmail: this.secondEmail,
+            directContact: this.directContact,
+            note: this.note,
+            remark: this.remark,
+            city: this.city,
+            country: this.country,
+            idNumber: this.idNumber,
+            idType: this.idType,
+            documents: this.documents,
+          },
+        };
 
-      Service.updateSeller(
-        options,
-        (res) => {
-          console.log(res.data);
-          this.Alert.success("Seller updated!", true);
-          this.setProcessing(false);
-          this.$router.push("/sellers/" + this.$route.params.id);
-          this.resetData();
-        },
-        (err) => {
-          console.log(err);
-          this.setProcessing(false);
-        }
-      );
+        Service.updateSeller(
+          options,
+          (res) => {
+            console.log(res.data);
+            this.Alert.success("Seller updated!", true);
+            this.setProcessing(false);
+            this.$router.push("/sellers/" + this.$route.params.id);
+            setTimeout(() => {
+              this.resetData();
+            }, 1000);
+          },
+          (err) => {
+            console.log(err);
+            this.setProcessing(false);
+          }
+        );
+      }
     },
     createSeller() {
-      this.setProcessing(true);
-      const dateEpoch = new Date(this.dateOfAdvertisement).getTime();
-      const contactNumbers = this.contactNumbers.filter((x) => x != null);
+      if (
+        this.$refs.formSeller.validate() &&
+        this.sellerName &&
+        this.primaryContact &&
+        this.whatsAppNumber &&
+        this.email
+      ) {
+        this.setProcessing(true);
+        const dateEpoch = new Date(this.dateOfAdvertisement).getTime();
+        const contactNumbers = this.contactNumbers.filter((x) => x != null);
 
-      const options = {
-        data: {
-          fullName: this.sellerName,
-          primaryContactNumber: this.primaryContact,
-          whatsAppNumber: this.whatsAppNumber,
-          otherContactNumbers: contactNumbers ?? [],
-          email: this.email,
-          address: this.ownersAddress,
-          sourceType: this.sourceType,
-          dateOfAdvertisement: dateEpoch,
-          overseasNumber: this.ownersOverseasNumber,
-          secondEmail: this.secondEmail,
-          directContact: this.directContact,
-          note: this.note,
-          city: this.city,
-          country: this.country,
-          idNumber: this.idNumber,
-          remark: this.remark,
-          documents: this.documents,
-        },
-      };
+        const options = {
+          data: {
+            fullName: this.sellerName,
+            primaryContactNumber: this.primaryContact,
+            whatsAppNumber: this.whatsAppNumber,
+            otherContactNumbers: contactNumbers ?? [],
+            email: this.email,
+            address: this.ownersAddress,
+            sourceType: this.sourceType,
+            dateOfAdvertisement: dateEpoch,
+            overseasNumber: this.ownersOverseasNumber,
+            secondEmail: this.secondEmail,
+            directContact: this.directContact,
+            note: this.note,
+            city: this.city,
+            country: this.country,
+            idNumber: this.idNumber,
+            idType: this.idType,
+            remark: this.remark,
+            documents: this.documents,
+          },
+        };
 
-      Service.createSeller(
-        options,
-        (response) => {
-          this.$router.push("/sellers/" + response.data.sellerId);
-          this.resetData();
-          this.setProcessing(false);
-        },
-        (error) => {
-          console.log("error", error);
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error.response.data.fault.description,
-            toastId: "00002",
-          });
-          this.setProcessing(false);
-        }
-      );
+        Service.createSeller(
+          options,
+          (response) => {
+            this.$router.push("/sellers/" + response.data.sellerId);
+            setTimeout(() => {
+              this.resetData();
+            }, 1000);
+            this.setProcessing(false);
+          },
+          (error) => {
+            console.log("error", error);
+            EventBus.emit("showToast", {
+              type: "error",
+              message: error.response.data.fault.description,
+              toastId: "00002",
+            });
+            this.setProcessing(false);
+          }
+        );
+      }
     },
     actionButtonClicked() {
       if (this.$route.params.id != "x") {
@@ -770,8 +872,9 @@ export default {
       this.directContact = true;
       this.note = "";
       this.remark = "";
-      this.nicFrontObj = {};
-      this.nicBackObj = {};
+      this.idType = "NIC";
+      this.frontObj = {};
+      this.backObj = {};
     },
     goToSellersPage() {
       if (this.$route.params.id != "x") {
@@ -804,22 +907,37 @@ export default {
     getMediaType(file) {
       return CommonFunctions.getMediaType(file);
     },
+    setNameDecription(side, idType) {
+      var returnVal = "";
+      switch (idType) {
+        case "NIC":
+          if (side == "FRONT") returnVal = "Seller NIC Front";
+          else returnVal = "Seller NIC Back";
+          break;
+        case "Passport Number":
+          if (side == "FRONT")
+            returnVal = "Seller Passport Number Identification";
+          break;
+
+        case "BR":
+          if (side == "FRONT") returnVal = "Seller BR Identification";
+          break;
+
+        default:
+          break;
+      }
+      return returnVal;
+    },
     uploadImage(image, side) {
       this.setProcessing(true);
       let formData = new FormData();
-      formData.append(
-        "name",
-        side == "FRONT" ? "Seller NIC Front" : "Seller NIC Back"
-      );
-      formData.append(
-        "description",
-        side == "FRONT" ? "Seller NIC Front" : "Seller NIC Back"
-      );
+      formData.append("name", this.setNameDecription(side, this.idType));
+      formData.append("description", this.setNameDecription(side, this.idType));
       if (image) {
         formData.append("file", image);
         formData.append("mediaType", this.getMediaType(image));
       }
-      formData.append("type", "NIC");
+      formData.append("type", this.idType);
       const options = {
         data: formData,
       };
@@ -834,8 +952,8 @@ export default {
             };
             obj.documentUrl =
               Service.getMedia(options) + "&random=" + Math.random();
-            if (side == "FRONT") this.nicFrontObj = obj;
-            else this.nicBackObj = obj;
+            if (side == "FRONT") this.frontObj = obj;
+            else this.backObj = obj;
             this.documents.push(obj);
             this.setProcessing(false);
             obj = {};
@@ -855,25 +973,17 @@ export default {
     replaceImage(image, side) {
       this.setProcessing(true);
       let formData = new FormData();
-      formData.append(
-        "name",
-        side == "FRONT" ? "Seller NIC Front" : "Seller NIC Back"
-      );
-      formData.append(
-        "description",
-        side == "FRONT" ? "Seller NIC Front" : "Seller NIC Back"
-      );
+      formData.append("name", this.setNameDecription(side, this.idType));
+      formData.append("description", this.setNameDecription(side, this.idType));
       if (image) {
         formData.append("file", image);
         formData.append("mediaType", this.getMediaType(image));
       }
-      formData.append("type", "NIC");
+      formData.append("type", this.idType);
       const options = {
         data: formData,
         id:
-          side == "FRONT"
-            ? this.nicFrontObj.documentId
-            : this.nicBackObj.documentId,
+          side == "FRONT" ? this.frontObj.documentId : this.backObj.documentId,
       };
       Service.uploadForExistDocument(
         options,
@@ -886,8 +996,8 @@ export default {
             };
             obj.documentUrl =
               Service.getMedia(options) + "&random=" + Math.random();
-            if (side == "FRONT") this.nicFrontObj = obj;
-            else this.nicBackObj = obj;
+            if (side == "FRONT") this.frontObj = obj;
+            else this.backObj = obj;
             var index = this.documents.findIndex(
               (x) => x.documentId == options.id
             );
@@ -910,11 +1020,17 @@ export default {
       );
     },
     removeBack() {
-      this.nicBackObj = {};
+      this.documents = this.documents.filter(
+        (x) => x.documentId != this.backObj.documentId
+      );
+      this.backObj = {};
       this.$refs.nicBackUpload.value = null;
     },
     removeFront() {
-      this.nicFrontObj = {};
+      this.documents = this.documents.filter(
+        (x) => x.documentId != this.frontObj.documentId
+      );
+      this.frontObj = {};
       this.$refs.nicFrontUpload.value = null;
     },
   },
