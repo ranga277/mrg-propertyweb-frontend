@@ -222,7 +222,11 @@
                   v-model="searchStr"
                   @keydown.enter="searchEnterClicked"
                   @click:append-inner="searchEnterClicked"
-                  placeholder="Name | Whatsapp Number | Mobile Number | Email"
+                  :placeholder="
+                    tabValue == PropertyTypeEnums.APARTMENT
+                      ? 'ID | Seller Name | Project Name | Area/City'
+                      : 'ID | Seller Name | Area/City'
+                  "
                   append-inner-icon="mdi-magnify"
                 >
                 </v-text-field>
@@ -408,6 +412,7 @@ import EventBus from "@/commons/EventBus";
 export default {
   data() {
     return {
+      PropertyTypeEnums,
       primaryColor: ColorVariables.mainTxtColor,
       items: [],
       loading: false,
@@ -417,6 +422,7 @@ export default {
         { title: "ID", key: "pid" },
         { title: "Seller Name", key: "sellerName", minWidth: "200px" },
         { title: "Project Name", key: "projectName", minWidth: "200px" },
+        { title: "Area/City", key: "locationCity" },
         { title: "Ownership", key: "ownership", minWidth: "200px" },
         { title: "Owners", key: "owners" },
         { title: "Note", key: "note" },
@@ -455,7 +461,7 @@ export default {
           minWidth: "300px",
         },
         { title: "Management Fee", key: "managementFee", minWidth: "200px" },
-        { title: "Rent / Sell", key: "rentOrSell", minWidth: "200px" },
+        { title: "Transaction Type", key: "rentOrSell", minWidth: "200px" },
         { title: "Status", key: "status" },
         { title: "Created At", key: "createdAtReadable", minWidth: "200px" },
       ],
@@ -546,6 +552,7 @@ export default {
             { title: "ID", key: "pid" },
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
             { title: "Project Name", key: "projectName", minWidth: "200px" },
+            { title: "Area/City", key: "locationCity" },
             { title: "Ownership", key: "ownership", minWidth: "200px" },
             { title: "Owners", key: "owners" },
             { title: "Note", key: "note" },
@@ -596,7 +603,7 @@ export default {
               key: "managementFee",
               minWidth: "200px",
             },
-            { title: "Rent / Sell", key: "rentOrSell", minWidth: "200px" },
+            { title: "Transaction Type", key: "rentOrSell", minWidth: "200px" },
             { title: "Status", key: "status" },
             {
               title: "Created At",
@@ -614,42 +621,23 @@ export default {
             { title: "Image", key: "imageUrl", width: "120px" },
             { title: "ID", key: "pid" },
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
-            { title: "Project Name", key: "projectName", minWidth: "200px" },
+            // { title: "Project Name", key: "projectName", minWidth: "200px" },
+            { title: "Address", key: "address", minWidth: "200px" },
+            { title: "Area/City", key: "locationCity" },
             { title: "Ownership", key: "ownership", minWidth: "200px" },
             { title: "Owners", key: "owners" },
             { title: "Note", key: "note" },
-            { title: "Unit No", key: "unitNo", minWidth: "200px" },
+            { title: "Condition", key: "condition", minWidth: "200px" },
+            { title: "Transaction Type", key: "rentOrSell", minWidth: "200px" },
+            { title: "Status", key: "status" },
+            { title: "Sqft Area", key: "houseAreaSqft" },
             {
-              title: "No of Units on Floor",
-              key: "noOfUnitsOnFloor",
-              minWidth: "300px",
-            },
-            {
-              title: "Tower No / Name",
-              key: "towerNoOrName",
-              minWidth: "200px",
-            },
-            { title: "Floor No", key: "floorNo", minWidth: "200px" },
-            { title: "No of Rooms", key: "noOfRooms", minWidth: "200px" },
-            { title: "No of ACs", key: "noOfACs", minWidth: "200px" },
-            {
-              title: "No of Attached Bathrooms",
-              key: "noOfAttachedBathrooms",
-              minWidth: "300px",
-            },
-            {
-              title: "No of Common Bathrooms",
-              key: "noOfCommonBathrooms",
-              minWidth: "300px",
-            },
-            { title: "Unit Area Sqft", key: "unitAreaSqft", minWidth: "200px" },
-            {
-              title: "No of Balconies",
-              key: "noOfBalconies",
-              minWidth: "200px",
+              title: "Land Perch",
+              key: "landAreaPerch",
             },
             { title: "Furniture", key: "furniture" },
-            { title: "No of Parkings", key: "noOfParkings", minWidth: "200px" },
+
+            { title: "No of Covered Parkings", key: "noOfCoveredParkings", minWidth: "200px" },
             {
               title: "Inspection Person Name",
               key: "inspectionPersonName",
@@ -665,8 +653,7 @@ export default {
               key: "managementFee",
               minWidth: "200px",
             },
-            { title: "Rent / Sell", key: "rentOrSell", minWidth: "200px" },
-            { title: "Status", key: "status" },
+
             {
               title: "Created At",
               key: "createdAtReadable",
@@ -729,15 +716,31 @@ export default {
           descending: false,
           filterData: [
             {
-              property: "fullName",
+              property: "pid",
               value: this.searchStr,
               operator: "CONTAINS",
+              group: "search",
             },
             {
-              property: "mobileNumber",
+              property: "sellerName",
               value: this.searchStr,
               operator: "CONTAINS",
               groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "projectName",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "locationCity",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+              group: "search",
             },
           ],
           orderFields: ["createdAt desc"],
@@ -771,15 +774,31 @@ export default {
         data: {
           filterData: [
             {
-              property: "fullName",
+              property: "pid",
               value: this.searchStr,
               operator: "CONTAINS",
+              group: "search",
             },
             {
-              property: "mobileNumber",
+              property: "sellerName",
               value: this.searchStr,
               operator: "CONTAINS",
               groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "projectName",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "locationCity",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+              group: "search",
             },
           ],
         },
@@ -804,16 +823,25 @@ export default {
           limit: itemsPerPage,
           descending: false,
           filterData: [
-            {
-              property: "fullName",
+          {
+              property: "pid",
               value: this.searchStr,
               operator: "CONTAINS",
+              group: "search",
             },
             {
-              property: "mobileNumber",
+              property: "sellerName",
               value: this.searchStr,
               operator: "CONTAINS",
               groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "locationCity",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+              group: "search",
             },
           ],
           orderFields: ["createdAt desc"],
@@ -846,16 +874,25 @@ export default {
       const options = {
         data: {
           filterData: [
-            {
-              property: "fullName",
+          {
+              property: "pid",
               value: this.searchStr,
               operator: "CONTAINS",
+              group: "search",
             },
             {
-              property: "mobileNumber",
+              property: "sellerName",
               value: this.searchStr,
               operator: "CONTAINS",
               groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "locationCity",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+              group: "search",
             },
           ],
         },
@@ -883,7 +920,7 @@ export default {
     goToAddPropertyPage() {
       this.$router.push({
         path: "/properties/modify/x",
-        query: {type: this.tabValue },
+        query: { type: this.tabValue },
       });
     },
     goToProjectsPage() {

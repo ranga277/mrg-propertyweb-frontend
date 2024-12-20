@@ -505,7 +505,7 @@ export default {
               group: "search",
             },
           ],
-          orderFields: ["createdAt desc"],
+          orderFields: ["fullName asc"],
         },
       };
 
