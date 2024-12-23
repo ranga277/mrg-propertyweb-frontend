@@ -69,12 +69,12 @@ export default {
       PropertyTypeEnums,
       tabValue: PropertyTypeEnums.APARTMENT,
       tabs: [
-        { name: "Land", value: PropertyTypeEnums.LAND },
-        {
-          name: "Commercial Property",
-          value: PropertyTypeEnums.COMMERCIAL_PROPERTY,
-        },
-        { name: "House", value: PropertyTypeEnums.HOUSE },
+        // { name: "Land", value: PropertyTypeEnums.LAND },
+        // {
+        //   name: "Commercial Property",
+        //   value: PropertyTypeEnums.COMMERCIAL_PROPERTY,
+        // },
+        // { name: "House", value: PropertyTypeEnums.HOUSE },
         { name: "Apartment", value: PropertyTypeEnums.APARTMENT },
       ],
     };

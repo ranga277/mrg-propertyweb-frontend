@@ -38,10 +38,11 @@
         v-model="tabValue"
         :items="tabs"
         :color="primaryColor"
+
         style="background-color: white; border-radius: 10px"
       >
         <template v-slot:tab="{ item }">
-          <v-tab :value="item.value" @click="tabValueChanged(item.value)">
+          <v-tab :value="item.value" @click="tabValueChanged(item.value)" :disabled="item.disabled">
             <div class="d-flex flex-column" style="font-weight: bold">
               <span>{{ item.name }}</span>
             </div>
@@ -67,6 +68,7 @@
                   <div style="color: red">*</div>
                 </div>
                 <v-text-field
+                class="custom-error-field"
                   v-model="fullName"
                   type="text"
                   variant="outlined"
@@ -85,6 +87,7 @@
                   <div style="color: red">*</div>
                 </div>
                 <v-text-field
+                  class="custom-error-field"
                   v-model="mobileNumber"
                   type="number"
                   variant="outlined"
@@ -148,6 +151,7 @@
                   <div style="color: red">*</div>
                 </div>
                 <v-text-field
+                  class="custom-error-field"
                   v-model="whatsAppNumber"
                   placeholder="Whatsapp Number"
                   density="compact"
@@ -164,6 +168,7 @@
                   <div style="color: red">*</div>
                 </div>
                 <v-text-field
+                  class="custom-error-field"
                   v-model="email"
                   placeholder="Email"
                   density="compact"
@@ -225,6 +230,7 @@
                   <div style="color: red">*</div>
                 </div>
                 <v-radio-group
+                  class="custom-error-field"
                   inline
                   hide-details
                   v-model="propertyClass"
@@ -256,6 +262,7 @@
                   <div style="color: red">*</div>
                 </div>
                 <v-radio-group
+                  class="custom-error-field"
                   inline
                   hide-details
                   v-model="transactionType"
@@ -628,8 +635,8 @@ export default {
       ],
       tabValue: StaffTypesEnums.BDE,
       tabs: [
-        { name: "BDE", value: StaffTypesEnums.BDE },
-        { name: "Trans Coordinator", value: StaffTypesEnums.TRANS_COORDINATOR },
+        { name: "BDE", value: StaffTypesEnums.BDE, disabled: false },
+        { name: "Trans Coordinator", value: StaffTypesEnums.TRANS_COORDINATOR,disabled: true },
       ],
       selectedLocationObj: {},
       headers: [

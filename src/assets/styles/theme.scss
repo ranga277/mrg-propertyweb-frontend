@@ -190,6 +190,16 @@ canvas.custom-canvas {
   background-color: $side-bar-active-list-sub-item-color !important;
 }
 
+// .v-input--error input{
+//   border: 2px solid red !important;
+// }
+
+.custom-error-field .v-field--error:not(.v-field--disabled) .v-field__outline{
+  color: red !important;
+  border: 2px solid red !important;
+}
+
+
 .main-bg-color-class {
   background-color: $main-txt-color;
 }

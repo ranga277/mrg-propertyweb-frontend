@@ -60,6 +60,7 @@
                       <div style="color: red">*</div>
                     </div>
                     <v-text-field
+                      class="custom-error-field"
                       placeholder="First Name Last Name"
                       density="compact"
                       variant="outlined"
@@ -76,6 +77,7 @@
                       <div style="color: red">*</div>
                     </div>
                     <v-text-field
+                      class="custom-error-field"
                       placeholder="Primary Contact"
                       density="compact"
                       variant="outlined"
@@ -92,6 +94,7 @@
                       <div style="color: red">*</div>
                     </div>
                     <v-text-field
+                      class="custom-error-field"
                       v-model="whatsAppNumber"
                       placeholder="Whatsapp Number"
                       density="compact"
@@ -141,6 +144,7 @@
                       <div style="color: red">*</div>
                     </div>
                     <v-text-field
+                      class="custom-error-field"
                       v-model="email"
                       type="email"
                       placeholder="Email"

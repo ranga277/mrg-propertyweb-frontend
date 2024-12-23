@@ -15,10 +15,14 @@
               <v-row class="rowContainerWrapper">
                 <v-col class="pa-0">
                   <v-col>
-                    <div class="pb-2">Project Name</div>
+                    <div class="pb-2" style="display: flex; gap: 5px">
+                      Project Name
+                      <div style="color: red">*</div>
+                    </div>
                     <v-text-field
+                      class="custom-error-field pb-2"
+                      hide-details
                       v-model="requestObj.name"
-                      class="pb-2"
                       placeholder="Name"
                       density="compact"
                       variant="outlined"
@@ -64,12 +68,17 @@
                     ></v-text-field>
                   </v-col>
                   <v-col>
-                    <div class="pb-2">Location Pin</div>
+                    <div class="pb-2" style="display: flex; gap: 5px">
+                      Location Pin
+                      <div style="color: red">*</div>
+                    </div>
                     <v-row
                       class="rowContainerWrapper"
                       style="padding-bottom: 5px"
                     >
                       <v-text-field
+                        class="custom-error-field"
+                        hide-details
                         v-model="requestObj.locationCity"
                         placeholder="City"
                         density="compact"
@@ -99,7 +108,7 @@
                     ></v-text-field
                     > -->
                       <v-icon
-                        color="primary"
+                        :color="primaryColor"
                         size="40"
                         style="cursor: pointer"
                         @click="onClickLocationPin"
@@ -141,12 +150,12 @@
                           >
                             <v-spacer></v-spacer>
                             <v-icon
-                              color="primary"
+                              :color="primaryColor"
                               class="mr-2"
                               style="cursor: pointer"
                               >mdi-plus</v-icon
                             >
-                            <div style="color: #1867c0; cursor: pointer">
+                            <div :style="{color: primaryColor}" style="cursor: pointer">
                               Landmark
                             </div>
                           </v-row>
@@ -218,12 +227,12 @@
                           >
                             <v-spacer></v-spacer>
                             <v-icon
-                              color="primary"
+                              :color="primaryColor"
                               class="mr-2"
                               style="cursor: pointer"
                               >mdi-plus</v-icon
                             >
-                            <div style="color: #1867c0; cursor: pointer">
+                            <div :style="{color: primaryColor}" style=" cursor: pointer">
                               Town
                             </div>
                           </v-row>
@@ -291,12 +300,12 @@
                           >
                             <v-spacer></v-spacer>
                             <v-icon
-                              color="primary"
+                              :color="primaryColor"
                               class="mr-2"
                               style="cursor: pointer"
                               >mdi-plus</v-icon
                             >
-                            <div style="color: #1867c0; cursor: pointer">
+                            <div :style="{color: primaryColor}" style="cursor: pointer">
                               Bus stop
                             </div>
                           </v-row>
@@ -365,12 +374,12 @@
                           >
                             <v-spacer></v-spacer>
                             <v-icon
-                              color="primary"
+                              :color="primaryColor"
                               class="mr-2"
                               style="cursor: pointer"
                               >mdi-plus</v-icon
                             >
-                            <div style="color: #1867c0; cursor: pointer">
+                            <div :style="{color: primaryColor}" style="cursor: pointer">
                               Railway station
                             </div>
                           </v-row>
@@ -441,12 +450,12 @@
                           >
                             <v-spacer></v-spacer>
                             <v-icon
-                              color="primary"
+                              :color="primaryColor"
                               class="mr-2"
                               style="cursor: pointer"
                               >mdi-plus</v-icon
                             >
-                            <div style="color: #1867c0; cursor: pointer">
+                            <div :style="{color: primaryColor}" style="cursor: pointer">
                               Metro station
                             </div>
                           </v-row>
@@ -759,13 +768,14 @@
                       Common Facilities
                       <v-spacer></v-spacer>
                       <v-icon
-                        color="primary"
+                        :color="primaryColor"
                         class="mr-2"
                         style="cursor: pointer"
                         >mdi-plus</v-icon
                       >
                       <div
-                        style="color: #1867c0; cursor: pointer"
+                        :style="{color: primaryColor}"
+                        style="cursor: pointer"
                         @click="addNewItem('Common Facility')"
                       >
                         Add New
@@ -804,13 +814,14 @@
                       Additional Features
                       <v-spacer></v-spacer>
                       <v-icon
-                        color="primary"
+                        :color="primaryColor"
                         class="mr-2"
                         style="cursor: pointer"
                         >mdi-plus</v-icon
                       >
                       <div
-                        style="color: #1867c0; cursor: pointer"
+                        :style="{color: primaryColor}"
+                        style="cursor: pointer"
                         @click="addNewItem('Additonal Feature')"
                       >
                         Add New
@@ -849,13 +860,14 @@
                       Deeds
                       <v-spacer></v-spacer>
                       <v-icon
-                        color="primary"
+                        :color="primaryColor"
                         class="mr-2"
                         style="cursor: pointer"
                         >mdi-plus</v-icon
                       >
                       <div
-                        style="color: #1867c0; cursor: pointer"
+                        :style="{color: primaryColor}"
+                        style="cursor: pointer"
                         @click="addNewItem('Deed')"
                       >
                         Add New
@@ -930,9 +942,11 @@ import Service from "@/services/api.service";
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
 import AddItemDialog from "@/components/AddItemDialogComponent.vue";
 import { mapActions } from "vuex";
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 export default {
   data() {
     return {
+      primaryColor: ColorVariables.mainTxtColor,
       noOfTowers: 0,
       requestObj: {
         type: "",

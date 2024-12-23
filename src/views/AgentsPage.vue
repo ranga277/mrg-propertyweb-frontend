@@ -245,11 +245,11 @@
                 {{ item.email.length > 25 ? item.email.substring(0,24)+"..." : item.email }}
               </div>
             </template>
-            <template v-slot:[`item.locationCity`]="{ item }">
+            <!-- <template v-slot:[`item.locationCity`]="{ item }">
               <div v-if="item">
                 {{ item.locationCity.length > 15 ? item.locationCity.substring(0,14)+"..." : item.locationCity }}
               </div>
-            </template>
+            </template> -->
             </v-data-table>
 
             <!-- <v-row> -->
@@ -364,25 +364,23 @@ export default {
       loading: false,
       itemsPerPage: 13,
       headers: [
-        { title: "Name", key: "fullName", minWidth: "150px" },
+        { title: "Name", key: "fullName"},
         { title: "WhatsApp", key: "whatsAppNumber" },
         { title: "Mobile", key: "mobileNumber" },
-        // { title: "City", key: "locationCity" },
+        { title: "City", key: "locationCity" },
         { title: "Address", key: "address" },
         { title: "Email", key: "email" },
-        { title: "Property Class", key: "propertyClass", minWidth: "200px" },
+        { title: "Property Class", key: "propertyClass" },
         {
           title: "Transaction Type",
-          key: "transactionType",
-          minWidth: "200px",
+          key: "transactionType"
         },
         { title: "Status", key: "status" },
         {
           title: "NIC / Passport Number / BR",
           key: "idNumber",
-          minWidth: "270px",
         },
-        { title: "Created At", key: "createdAtReadable", minWidth: "200px" },
+        { title: "Created At", key: "createdAtReadable" },
       ],
       searchStr: "",
       currentPage: 1,

@@ -45,6 +45,7 @@
                   <div style="color: red">*</div>
                 </div>
                 <v-text-field
+                  class="custom-error-field"
                   v-model="fullName"
                   type="text"
                   variant="outlined"
@@ -63,6 +64,7 @@
                   <div style="color: red">*</div>
                 </div>
                 <v-text-field
+                  class="custom-error-field"
                   v-model="email"
                   type="email"
                   placeholder="Email"
@@ -80,6 +82,7 @@
                   <div style="color: red">*</div>
                 </div>
                 <v-text-field
+                  class="custom-error-field"
                   v-model="mobileNumber"
                   type="number"
                   variant="outlined"
@@ -98,6 +101,7 @@
                   <div style="color: red">*</div>
                 </div>
                 <v-text-field
+                  class="custom-error-field"
                   v-model="whatsAppNumber"
                   placeholder="Whatsapp Number"
                   density="compact"
