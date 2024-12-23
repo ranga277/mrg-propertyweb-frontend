@@ -278,6 +278,16 @@
               hide-default-footer
               return-object
             >
+            <template v-slot:[`item.name`]="{ item }">
+              <div v-if="item">
+                {{ item.name.length > 22 ? item.name.substring(0,21)+"..." : item.name }}
+              </div>
+            </template>
+            <template v-slot:[`item.address`]="{ item }">
+              <div v-if="item">
+                {{ item.address.length > 40 ? item.address.substring(0,39)+"..." : item.address }}
+              </div>
+            </template>
             </v-data-table>
 
             <!-- <v-row> -->

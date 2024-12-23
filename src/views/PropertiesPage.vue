@@ -283,18 +283,54 @@
                 <TableThumbnailImageComponent :item="item" />
               </template>
               <template v-slot:[`item.projectName`]="{ item }">
-                {{ item.projectName ? item.projectName : "--- No Project ---" }}
+                {{
+                  item.projectName
+                    ? item.projectName.length > 22
+                      ? item.projectName.substring(0, 21) + "..."
+                      : item.projectName
+                    : "--- No Project ---"
+                }}
               </template>
               <template v-slot:[`item.note`]="{ item }">
-                {{ item.note ? item.note : "---" }}
+                {{
+                  item.note
+                    ? item.note.length > 40
+                      ? item.note.substring(0, 39) + "..."
+                      : item.note
+                    : "---"
+                }}
               </template>
               <template v-slot:[`item.owners`]="{ item }">
-                {{ item.owners ? item.owners : "---" }}
+                {{
+                  item.owners
+                    ? item.note.owners > 40
+                      ? item.owners.substring(0, 39) + "..."
+                      : item.owners
+                    : "---"
+                }}
               </template>
               <template v-slot:[`item.managementFee`]="{ item }">
                 {{
                   item.managementFee ? getWithCommas(item.managementFee) : "---"
                 }}
+              </template>
+              <template v-slot:[`item.sellerName`]="{ item }">
+                <div v-if="item">
+                  {{
+                    item.sellerName.length > 22
+                      ? item.sellerName.substring(0, 21) + "..."
+                      : item.sellerName
+                  }}
+                </div>
+              </template>
+              <template v-slot:[`item.inspectionPersonName`]="{ item }">
+                <div v-if="item">
+                  {{
+                    item.inspectionPersonName.length > 22
+                      ? item.inspectionPersonName.substring(0, 21) + "..."
+                      : item.inspectionPersonName
+                  }}
+                </div>
               </template>
             </v-data-table>
 
