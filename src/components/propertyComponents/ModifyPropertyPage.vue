@@ -1,73 +1,73 @@
 <template>
   <div class="content-wrap">
-    <div class="d-flex align-center justify-center py-3">
-      <v-tabs
-        v-model="activeTab"
-        :items="tabs"
-        :color="primaryColor"
-        style="background-color: white; border-radius: 10px"
-      >
-        <template v-slot:tab="{ item }">
-          <v-tab
-            :value="item.value"
-            @click="changeTab(item.value)"
-            :readonly="$route.params.id != 'x'"
-          >
-            <div class="d-flex flex-column" style="font-weight: bold">
-              <span>{{ item.name }}</span>
+    <v-row class="rowContainerWrapper">
+      <v-col cols="12" class="colContainerWrapper px-3 pb-0">
+        <v-row
+          class="rowContainerWrapper "
+          style="
+            display: flex;
+            flex: 0;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <div style="display: flex; align-items: center">
+            <v-icon
+              class="mr-3 pa-4 main-txt-color-class main-border-color-class"
+              @click="goToPropertyListPage"
+              size="30"
+              style="border-radius: 8px"
+            >
+              mdi-chevron-left
+            </v-icon>
+            <div
+              style="font-size: 23px; font-weight: bold"
+              class="main-txt-color-class"
+            >
+            {{ $route.params.id != "x" ? "Update Property" : "Add New Property" }}
             </div>
-          </v-tab>
-        </template>
-      </v-tabs>
-      <!-- <v-tabs
-        style="
-          background-color: #2ce1e620;
-          border: solid 1px #2ce1e6;
-          border-radius: 10px;
-          color: #15acb1;
-        "
-        v-model="activeTab"
-        :items="tabs"
-        selectedClass="selectedTab"
-      >
-        <template v-slot:tab="{ item }">
-          <v-tab
-            :value="item.value"
-            @click="changeTab(item.value)"
-            style="
-              background-color: #2ce1e620;
-              border: solid 1px #d0d0d0;
-              /* border-radius: 10px; */
-              font-weight: bold;
-            "
-            selectedClass="selectedTab"
+          </div>
+        </v-row>
+        <div class="d-flex align-center justify-center pb-3">
+          <v-tabs
+            v-model="activeTab"
+            :items="tabs"
+            :color="primaryColor"
+            style="background-color: white; border-radius: 10px"
           >
-            <div class="d-flex flex-column">
-              <span>{{ item.name }}</span>
-            </div>
-          </v-tab>
-        </template>
-      </v-tabs> -->
-    </div>
+            <template v-slot:tab="{ item }">
+              <v-tab
+                :value="item.value"
+                @click="changeTab(item.value)"
+                :readonly="$route.params.id != 'x'"
+              >
+                <div class="d-flex flex-column" style="font-weight: bold">
+                  <span>{{ item.name }}</span>
+                </div>
+              </v-tab>
+            </template>
+          </v-tabs>
+        </div>
 
-    <AppartmentProperty
-      v-if="activeTab == PropertyTypeEnums.APARTMENT"
-      :type="activeTab"
-      :id="$route.params.id"
-    />
-    <CommercialProperty
-      v-if="activeTab == PropertyTypeEnums.COMMERCIAL_PROPERTY"
-      :type="activeTab"
-    />
-    <HouseProperty
-      v-if="activeTab == PropertyTypeEnums.HOUSE"
-      :type="activeTab"
-      :id="$route.params.id"
-    />
-    <LandProperty
-      v-if="activeTab == PropertyTypeEnums.LAND"
-      :type="activeTab"
-    />
+        <AppartmentProperty
+          v-if="activeTab == PropertyTypeEnums.APARTMENT"
+          :type="activeTab"
+          :id="$route.params.id"
+        />
+        <CommercialProperty
+          v-if="activeTab == PropertyTypeEnums.COMMERCIAL_PROPERTY"
+          :type="activeTab"
+        />
+        <HouseProperty
+          v-if="activeTab == PropertyTypeEnums.HOUSE"
+          :type="activeTab"
+          :id="$route.params.id"
+        />
+        <LandProperty
+          v-if="activeTab == PropertyTypeEnums.LAND"
+          :type="activeTab"
+        /> </v-col
+    ></v-row>
   </div>
 </template>
 
@@ -131,6 +131,15 @@ export default {
         });
       }
     },
+    goToPropertyListPage() {
+      if (this.$route.params.id == "x") {
+        this.$router.push("/properties");
+      }
+      else{
+        this.$router.push("/properties/"+this.$route.params.id+"/"+this.$route.query.type);
+      }
+      
+    },
   },
 };
 </script>
@@ -141,6 +150,10 @@ export default {
   /* border: 1px solid #0b2f74 !important; */
   border-radius: 10px !important;
   color: #15acb1;
+  font-weight: bold;
+}
+.Header {
+  font-size: 24px;
   font-weight: bold;
 }
 </style>

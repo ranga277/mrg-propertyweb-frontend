@@ -3,7 +3,7 @@
     <v-row class="rowContainerWrapper">
       <v-col cols="12" class="colContainerWrapper px-3 pb-0">
         <v-row
-          class="rowContainerWrapper px-2 pb-2"
+          class="rowContainerWrapper "
           style="
             display: flex;
             flex: 0;
@@ -11,51 +11,43 @@
             align-items: center;
           "
         >
-          <div class="Header main-txt-color-class">
-            <v-btn
-              class="mr-2 main-border-color-class"
-              icon
-              style="border-radius: 15px; background-color: transparent"
+          <div style="display: flex; align-items: center">
+            <v-icon
+              class="mr-3 pa-4 main-txt-color-class main-border-color-class"
               @click="goToProjectsPage"
+              size="30"
+              style="border-radius: 8px"
             >
-              <v-icon style="color: #001d5a; font-weight: bold">
-                mdi-chevron-left
-              </v-icon>
-            </v-btn>
+              mdi-chevron-left
+            </v-icon>
+            <div
+              style="font-size: 23px; font-weight: bold"
+              class="main-txt-color-class"
+            >
             {{ $route.params.id != "x" ? "Update Project" : "Add New Project" }}
+            </div>
           </div>
         </v-row>
-        <v-row class="rowContainerWrapper mb-5" style="flex: 0">
-          <v-spacer></v-spacer>
+        <div class="d-flex align-center justify-center pb-3">
           <v-tabs
-            style="
-              background-color: rgba(228, 238, 255, 1);
-              border: solid 1px rgba(170, 191, 255, 1);
-              border-radius: 10px;
-            "
             v-model="tabValue"
             :items="tabs"
-            selectedClass="selectedTab"
+            :color="primaryColor"
+            style="background-color: white; border-radius: 10px"
           >
             <template v-slot:tab="{ item }">
               <v-tab
                 :value="item.value"
                 @click="tabValueChanged(item.value)"
-                style="
-                  background-color: rgba(228, 238, 255, 1);
-                  border: solid 1px rgba(228, 238, 255, 1);
-                  border-radius: 10px;
-                "
-                selectedClass="selectedTab"
+                :readonly="$route.params.id != 'x'"
               >
-                <div class="d-flex flex-column">
+                <div class="d-flex flex-column" style="font-weight: bold">
                   <span>{{ item.name }}</span>
                 </div>
               </v-tab>
             </template>
           </v-tabs>
-          <v-spacer></v-spacer>
-        </v-row>
+        </div>
         <ApartmentProject
           v-if="tabValue == PropertyTypeEnums.APARTMENT"
           :type="tabValue"
@@ -69,9 +61,11 @@
 <script>
 import ApartmentProject from "@/components/projectComponents/ApartmentProject.vue";
 import { PropertyTypeEnums } from "@/commons/enums";
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 export default {
   data() {
     return {
+      primaryColor: ColorVariables.mainTxtColor,
       PropertyTypeEnums,
       tabValue: PropertyTypeEnums.APARTMENT,
       tabs: [
@@ -102,10 +96,11 @@ export default {
 <style lang="scss" scoped>
 @import "@/assets/styles/common-scss-variables.scss";
 .selectedTab {
-  background-color: $main-txt-color !important;
+  background-color: white !important;
   /* border: 1px solid #0b2f74 !important; */
   border-radius: 10px !important;
-  color: white;
+  color: #15acb1;
+  font-weight: bold;
 }
 
 .Header {

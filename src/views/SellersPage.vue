@@ -159,8 +159,10 @@
                   min-width="130"
                   variant="plain"
                   density="compact"
+                  item-title="name"
+                  item-value="value"
                   hide-details
-                  label="State"
+                  label="Status"
                   v-model="filteredStatus"
                   @update:modelValue="filterStatusValueChanged"
                 ></v-select>
@@ -177,7 +179,7 @@
                   v-model="searchStr"
                   @keydown.enter="searchEnterClicked"
                   @click:append-inner="searchEnterClicked"
-                  placeholder="Name | Whatsapp Number | Mobile Number | Email"
+                  placeholder="Name | Whatsapp Number | Primary Mobile | Email"
                   append-inner-icon="mdi-magnify"
                 >
                 </v-text-field>
@@ -355,6 +357,7 @@
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
 import CommonFunctions from "@/commons/CommonFunctions";
+import { SellerStatusEnums } from "@/commons/enums";
 
 export default {
   data() {
@@ -371,6 +374,7 @@ export default {
         { title: "Email", key: "email" },
         { title: "No Of Properties", key: "noOfProperties" },
         { title: "Status", key: "status" },
+        { title: "NIC / Passport Number / BR", key: "idNumber" },
         { title: "Created At", key: "createdAtReadable" },
       ],
       currentPage: 1,
@@ -380,7 +384,24 @@ export default {
       filteredStatus: null,
 
       searchStr: "",
-      statuses: ["DRAFT", "RUNNING", "APPROVED"],
+      statuses: [
+        {
+          name: "REGISTERED",
+          value: SellerStatusEnums.REGISTERED,
+        },
+        {
+          name: "ACTIVE",
+          value: SellerStatusEnums.ACTIVE,
+        },
+        {
+          name: "ACTIVE SELLER",
+          value: SellerStatusEnums.ACTIVE_SELLER,
+        },
+        {
+          name: "INACTIVE",
+          value: SellerStatusEnums.INACTIVE,
+        },
+      ],
     };
   },
   computed: {
@@ -408,6 +429,7 @@ export default {
     resetFilter() {
       this.currentPage = 1;
       this.searchStr = "";
+      this.filteredStatus = null;
       this.getSellersCount();
       this.getSellersList(this.currentPage, this.itemsPerPage);
     },
@@ -447,26 +469,38 @@ export default {
           filterData: [
             {
               property: "status",
-              value: "DELETED",
-              operator: this.FilteringOperators.STRING_NOT_EQUAL,
+              value: this.filteredStatus ? this.filteredStatus : "DELETED",
+              operator: this.filteredStatus
+                ? this.FilteringOperators.STRING_EQUAL
+                : this.FilteringOperators.STRING_NOT_EQUAL,
             },
             {
               property: "fullName",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "AND",
+              group: "search",
             },
             {
-              property: "mobileNumber",
+              property: "whatsappNumber",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
+              group: "search",
             },
             {
               property: "primaryContactNumber",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "email",
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
             },
           ],
         },
@@ -497,29 +531,41 @@ export default {
           filterData: [
             {
               property: "status",
-              value: "DELETED",
-              operator: this.FilteringOperators.STRING_NOT_EQUAL,
+              value: this.filteredStatus ? this.filteredStatus : "DELETED",
+              operator: this.filteredStatus
+                ? this.FilteringOperators.STRING_EQUAL
+                : this.FilteringOperators.STRING_NOT_EQUAL,
             },
             {
               property: "fullName",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "AND",
+              group: "search",
             },
             {
-              property: "mobileNumber",
+              property: "whatsappNumber",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
+              group: "search",
             },
             {
               property: "primaryContactNumber",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "email",
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
             },
           ],
-          orderFields: ["createdAt desc"],
+          orderFields: ["fullName asc"],
         },
       };
 
@@ -549,8 +595,9 @@ export default {
     },
 
     filterStatusValueChanged() {
-      // this.getSellersCount();
-      // this.getSellersList(this.currentPage, this.itemsPerPage);
+      this.currentPage = 1;
+      this.getSellersCount();
+      this.getSellersList(this.currentPage, this.itemsPerPage);
     },
   },
 };

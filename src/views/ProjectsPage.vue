@@ -200,7 +200,7 @@
                   >Filter by
                 </div>
               </div>
-              <div class="px-2" style="border-right: 1px solid #cbcbcb">
+              <!-- <div class="px-2" style="border-right: 1px solid #cbcbcb">
                 <v-select
                   :items="statuses"
                   min-width="130"
@@ -211,7 +211,7 @@
                   v-model="filteredStatus"
                   @update:modelValue="filterStatusValueChanged"
                 ></v-select>
-              </div>
+              </div> -->
 
               <div
                 class="px-2"
@@ -224,7 +224,7 @@
                   v-model="searchStr"
                   @keydown.enter="searchEnterClicked"
                   @click:append-inner="searchEnterClicked"
-                  placeholder="Name | Whatsapp Number | Mobile Number | Email"
+                  placeholder="Name | Contractor | Company | Area/City"
                   append-inner-icon="mdi-magnify"
                 >
                 </v-text-field>
@@ -417,6 +417,7 @@ export default {
         { title: "Contractor", key: "contractor" },
         { title: "Company", key: "company" },
         { title: "Address", key: "address" },
+        { title: "Area / City", key: "locationCity" },
         { title: "Status", key: "status" },
         { title: "Created At", key: "createdAtReadable" },
       ],
@@ -425,7 +426,6 @@ export default {
       date1: null,
       date2: null,
       filteredStatus: null,
-
       searchStr: "",
       statuses: ["DRAFT", "RUNNING", "APPROVED"],
       tabValue: PropertyTypeEnums.APARTMENT,
@@ -563,15 +563,31 @@ export default {
         data: {
           filterData: [
             {
-              property: "fullName",
+              property: "name",
               value: this.searchStr,
               operator: "CONTAINS",
+              group: "search",
             },
             {
-              property: "mobileNumber",
+              property: "contractor",
               value: this.searchStr,
               operator: "CONTAINS",
               groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "company",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "locationCity",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+              group: "search",
             },
           ],
         },
@@ -601,21 +617,31 @@ export default {
           descending: false,
           filterData: [
             {
-              property: "fullName",
+              property: "name",
               value: this.searchStr,
               operator: "CONTAINS",
+              group: "search",
             },
             {
-              property: "mobileNumber",
+              property: "contractor",
               value: this.searchStr,
               operator: "CONTAINS",
               groupingOperator: "OR",
+              group: "search",
             },
             {
-              property: "primaryContactNumber",
+              property: "company",
               value: this.searchStr,
               operator: "CONTAINS",
               groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "locationCity",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+              group: "search",
             },
           ],
           orderFields: ["createdAt desc"],
