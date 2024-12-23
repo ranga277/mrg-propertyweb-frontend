@@ -929,6 +929,7 @@
 import Service from "@/services/api.service";
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
 import AddItemDialog from "@/components/AddItemDialogComponent.vue";
+import { mapActions } from "vuex";
 export default {
   data() {
     return {
@@ -1000,6 +1001,7 @@ export default {
     },
   },
   methods: {
+    ...mapActions(["setProcessing"]),
     addNewItem(type, isDistanceAvailable = false) {
       this.addItemObj.title = type;
       this.addItemObj.showDistance = isDistanceAvailable;
@@ -1115,7 +1117,7 @@ export default {
       }
     },
     getProjectDetails(id) {
-      // this.setProcessing(true);
+      this.setProcessing(true);
       const options = {
         id: id,
         data: {},
@@ -1126,11 +1128,11 @@ export default {
           console.log(res.data);
           this.requestObj = res.data;
           this.setNoOfTowers();
-          // this.setProcessing(false);
+          this.setProcessing(false);
         },
         (err) => {
           console.log(err);
-          // this.setProcessing(false);
+          this.setProcessing(false);
         }
       );
     },
