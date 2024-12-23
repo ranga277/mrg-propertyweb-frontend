@@ -2042,77 +2042,81 @@
                 see more
               </div>
             </div>
-            <div
-              v-if="
-                changeAgentType == 'SELL' &&
-                getFilteredAgentList(sellAgentsList, sellAgent, true).length > 0
-              "
-            >
+            <v-col class="pa-0" style="overflow-y: auto">
               <div
-                style="
-                  display: flex;
-                  align-items: center;
-                  gap: 10px;
-                  padding: 5px;
-                  cursor: pointer;
+                v-if="
+                  changeAgentType == 'SELL' &&
+                  getFilteredAgentList(sellAgentsList, sellAgent, true).length >
+                    0
                 "
-                v-for="(item, idx) in getFilteredAgentList(
-                  sellAgentsList,
-                  sellAgent,
-                  true
-                )"
-                :key="idx"
-                :class="
-                  item.agentId == tempSelectedAgent.agentId
-                    ? 'selectedAgentRow'
-                    : ''
-                "
-                @click="tempSelectAgent(item)"
               >
-                <v-avatar
-                  :image="require('@/assets/placeholder.png')"
-                  size="40"
-                  color="black"
-                ></v-avatar>
-                {{ item.fullName }}
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 5px;
+                    cursor: pointer;
+                  "
+                  v-for="(item, idx) in getFilteredAgentList(
+                    sellAgentsList,
+                    sellAgent,
+                    true
+                  )"
+                  :key="idx"
+                  :class="
+                    item.agentId == tempSelectedAgent.agentId
+                      ? 'selectedAgentRow'
+                      : ''
+                  "
+                  @click="tempSelectAgent(item)"
+                >
+                  <v-avatar
+                    :image="require('@/assets/placeholder.png')"
+                    size="40"
+                    color="black"
+                  ></v-avatar>
+                  {{ item.fullName }}
+                </div>
               </div>
-            </div>
-            <div
-              v-else-if="
-                changeAgentType == 'RENT' &&
-                getFilteredAgentList(rentAgentsList, rentAgent, true).length > 0
-              "
-            >
               <div
-                style="
-                  display: flex;
-                  align-items: center;
-                  gap: 10px;
-                  padding: 5px;
-                  cursor: pointer;
+                v-else-if="
+                  changeAgentType == 'RENT' &&
+                  getFilteredAgentList(rentAgentsList, rentAgent, true).length >
+                    0
                 "
-                v-for="(item, idx) in getFilteredAgentList(
-                  rentAgentsList,
-                  rentAgent,
-                  true
-                )"
-                :key="idx"
-                :class="
-                  item.agentId == tempSelectedAgent.agentId
-                    ? 'selectedAgentRow'
-                    : ''
-                "
-                @click="tempSelectAgent(item)"
               >
-                <v-avatar
-                  :image="require('@/assets/placeholder.png')"
-                  size="40"
-                  color="black"
-                ></v-avatar>
-                {{ item.fullName }}
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 5px;
+                    cursor: pointer;
+                  "
+                  v-for="(item, idx) in getFilteredAgentList(
+                    rentAgentsList,
+                    rentAgent,
+                    true
+                  )"
+                  :key="idx"
+                  :class="
+                    item.agentId == tempSelectedAgent.agentId
+                      ? 'selectedAgentRow'
+                      : ''
+                  "
+                  @click="tempSelectAgent(item)"
+                >
+                  <v-avatar
+                    :image="require('@/assets/placeholder.png')"
+                    size="40"
+                    color="black"
+                  ></v-avatar>
+                  {{ item.fullName }}
+                </div>
               </div>
-            </div>
-            <div v-else>No Agents</div>
+              <div v-else>No Agents</div>
+            </v-col>
           </v-col>
         </v-row>
         <v-row class="rowContainerWrapper" style="flex: 1">
@@ -2123,79 +2127,81 @@
                 see more
               </div>
             </div>
-            <div
-              v-if="
-                changeAgentType == 'SELL' &&
-                getFilteredAgentList(sellAgentsList, sellAgent, false).length >
-                  0
-              "
-            >
+            <v-col class="pa-0" style="overflow-y: auto">
               <div
-                style="
-                  display: flex;
-                  align-items: center;
-                  gap: 10px;
-                  padding: 5px;
-                  cursor: pointer;
+                v-if="
+                  changeAgentType == 'SELL' &&
+                  getFilteredAgentList(sellAgentsList, sellAgent, false)
+                    .length > 0
                 "
-                v-for="(item, idx) in getFilteredAgentList(
-                  sellAgentsList,
-                  sellAgent,
-                  false
-                )"
-                :key="idx"
-                :class="
-                  item.agentId == tempSelectedAgent.agentId
-                    ? 'selectedAgentRow'
-                    : ''
-                "
-                @click="tempSelectAgent(item)"
               >
-                <v-avatar
-                  :image="require('@/assets/placeholder.png')"
-                  size="40"
-                  color="black"
-                ></v-avatar>
-                {{ item.fullName }}
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 5px;
+                    cursor: pointer;
+                  "
+                  v-for="(item, idx) in getFilteredAgentList(
+                    sellAgentsList,
+                    sellAgent,
+                    false
+                  )"
+                  :key="idx"
+                  :class="
+                    item.agentId == tempSelectedAgent.agentId
+                      ? 'selectedAgentRow'
+                      : ''
+                  "
+                  @click="tempSelectAgent(item)"
+                >
+                  <v-avatar
+                    :image="require('@/assets/placeholder.png')"
+                    size="40"
+                    color="black"
+                  ></v-avatar>
+                  {{ item.fullName }}
+                </div>
               </div>
-            </div>
-            <div
-              v-else-if="
-                changeAgentType == 'RENT' &&
-                getFilteredAgentList(rentAgentsList, rentAgent, false).length >
-                  0
-              "
-            >
               <div
-                style="
-                  display: flex;
-                  align-items: center;
-                  gap: 10px;
-                  padding: 5px;
-                  cursor: pointer;
+                v-else-if="
+                  changeAgentType == 'RENT' &&
+                  getFilteredAgentList(rentAgentsList, rentAgent, false)
+                    .length > 0
                 "
-                v-for="(item, idx) in getFilteredAgentList(
-                  rentAgentsList,
-                  rentAgent,
-                  false
-                )"
-                :key="idx"
-                :class="
-                  item.agentId == tempSelectedAgent.agentId
-                    ? 'selectedAgentRow'
-                    : ''
-                "
-                @click="tempSelectAgent(item)"
               >
-                <v-avatar
-                  :image="require('@/assets/placeholder.png')"
-                  size="40"
-                  color="black"
-                ></v-avatar>
-                {{ item.fullName }}
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 5px;
+                    cursor: pointer;
+                  "
+                  v-for="(item, idx) in getFilteredAgentList(
+                    rentAgentsList,
+                    rentAgent,
+                    false
+                  )"
+                  :key="idx"
+                  :class="
+                    item.agentId == tempSelectedAgent.agentId
+                      ? 'selectedAgentRow'
+                      : ''
+                  "
+                  @click="tempSelectAgent(item)"
+                >
+                  <v-avatar
+                    :image="require('@/assets/placeholder.png')"
+                    size="40"
+                    color="black"
+                  ></v-avatar>
+                  {{ item.fullName }}
+                </div>
               </div>
-            </div>
-            <div v-else>No Agents</div>
+              <div v-else>No Agents</div>
+            </v-col>
           </v-col>
         </v-row>
       </v-col>
@@ -2776,11 +2782,11 @@ export default {
             } else {
               this.$router.push("/properties");
             }
-              this.setProcessing(false);
+            this.setProcessing(false);
           },
           (err) => {
             console.log(err);
-              this.setProcessing(false);
+            this.setProcessing(false);
           }
         );
       }
@@ -2966,23 +2972,9 @@ export default {
         data: {
           filterData: [
             {
-              property: "status",
-              value: "ACTIVE_F_L1",
-              operator: FilteringOperators.STRING_EQUAL,
-              group: "status",
-            },
-            {
-              property: "status",
-              value: "ACTIVE_F_L2",
-              operator: FilteringOperators.STRING_EQUAL,
-              group: "status",
-              groupingOperator: "OR",
-            },
-            {
               property: "propertyClass",
               value: PropertyTypeEnums.HOUSE,
               operator: FilteringOperators.STRING_EQUAL,
-              groupingOperator: "AND",
             },
           ],
         },
@@ -3012,23 +3004,9 @@ export default {
           limit: count,
           filterData: [
             {
-              property: "status",
-              value: "ACTIVE_F_L1",
-              operator: FilteringOperators.STRING_EQUAL,
-              group: "status",
-            },
-            {
-              property: "status",
-              value: "ACTIVE_F_L2",
-              operator: FilteringOperators.STRING_EQUAL,
-              group: "status",
-              groupingOperator: "OR",
-            },
-            {
               property: "propertyClass",
               value: PropertyTypeEnums.HOUSE,
               operator: FilteringOperators.STRING_EQUAL,
-              groupingOperator: "AND",
             },
           ],
           orderFields: ["createdAt desc"],
@@ -3219,15 +3197,31 @@ export default {
       console.log("FIlter", list, agent, staff);
       var filteredList = [];
       if (list.length > 0) {
-        if (agent) {
+        if (Object.keys(agent).length > 0) {
           filteredList = list.filter((item) => item.agentId != agent.agentId);
           if (staff) {
-            filteredList = filteredList.filter((item) => item.staff == true);
+            filteredList = filteredList.filter(
+              (item) => item.staff == true && item.status == "ACTIVE"
+            );
           } else {
-            filteredList = filteredList.filter((item) => item.staff == false);
+            filteredList = filteredList.filter(
+              (item) =>
+                item.staff == false &&
+                (item.status == "ACTIVE_F_L1" || item.status == "ACTIVE_F_L2")
+            );
           }
         } else {
-          filteredList = list;
+          if (staff) {
+            filteredList = list.filter(
+              (item) => item.staff == true && item.status == "ACTIVE"
+            );
+          } else {
+            filteredList = list.filter(
+              (item) =>
+                item.staff == false &&
+                (item.status == "ACTIVE_F_L1" || item.status == "ACTIVE_F_L2")
+            );
+          }
         }
       }
       return filteredList;
@@ -3408,6 +3402,6 @@ export default {
 <style scoped>
 .selectedAgentRow {
   border-radius: 5px;
-  background-color: red;
+  background-color: #f3a2a0;
 }
 </style>

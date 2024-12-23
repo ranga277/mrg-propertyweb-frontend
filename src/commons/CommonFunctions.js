@@ -1,7 +1,7 @@
 import { PropertyTypeEnums } from "@/commons/enums";
 class CommonFunctions {
 
-    getReadableDateTime(timeStamp) {
+    getReadableDateDigitalTime(timeStamp) {
         var date = new Date(timeStamp * 1000);
         var hours = date.getHours();
         // Minutes part from the timestamp
@@ -20,6 +20,37 @@ class CommonFunctions {
             seconds.substr(-2);
 
         return formattedDateTime;
+    }
+
+    getReadableDateTime(timeStamp) {
+        try {
+            var date = new Date(timeStamp * 1000);
+            let hours = date.getHours();
+
+            let minutes = date.getMinutes();
+            // Check whether AM or PM
+            let newformat = hours >= 12 ? "PM" : "AM";
+            // Find current hour in AM-PM Format
+            hours = hours % 12;
+            // To display "0" as "12"
+            hours = hours ? hours : 12;
+            minutes = minutes < 10 ? "0" + minutes : minutes;
+
+            // Will display time in 10:30:23 format
+            var formattedDateTime =
+                date.toLocaleDateString('en-CA') +
+                " " +
+                hours +
+                ":" +
+                minutes.toString().substr(-2) +
+                " " +
+                newformat
+
+            return formattedDateTime;
+        } catch (error) {
+            console.log(error);
+        }
+
     }
 
     getReadableTime(timeStamp) {
