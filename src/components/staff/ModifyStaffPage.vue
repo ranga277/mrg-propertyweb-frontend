@@ -846,7 +846,7 @@ export default {
           this.setProcessing(true);
           const options = {
             data: {
-              agentId: this.$route.params.id,
+              staffId: this.$route.params.id,
               type: this.tabValue,
               fullName: this.fullName,
               mobileNumber: this.mobileNumber,
