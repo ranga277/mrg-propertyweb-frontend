@@ -224,6 +224,26 @@
               class="custom-table"
               hide-default-footer
             >
+            <template v-slot:[`item.fullName`]="{ item }">
+              <div v-if="item">
+                {{ item.fullName.length > 22 ? item.fullName.substring(0,21)+"..." : item.fullName }}
+              </div>
+            </template>
+            <template v-slot:[`item.address`]="{ item }">
+              <div v-if="item">
+                {{ item.address.length > 40 ? item.address.substring(0,39)+"..." : item.address }}
+              </div>
+            </template>
+            <template v-slot:[`item.email`]="{ item }">
+              <div v-if="item">
+                {{ item.email.length > 25 ? item.email.substring(0,24)+"..." : item.email }}
+              </div>
+            </template>
+            <template v-slot:[`item.city`]="{ item }">
+              <div v-if="item">
+                {{ item.city.length > 15 ? item.city.substring(0,14)+"..." : item.city }}
+              </div>
+            </template>
             </v-data-table>
 
             <!-- <v-row> -->
