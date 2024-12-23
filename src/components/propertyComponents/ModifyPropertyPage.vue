@@ -3,7 +3,7 @@
     <v-row class="rowContainerWrapper">
       <v-col cols="12" class="colContainerWrapper px-3 pb-0">
         <v-row
-          class="rowContainerWrapper "
+          class="rowContainerWrapper"
           style="
             display: flex;
             flex: 0;
@@ -24,7 +24,9 @@
               style="font-size: 23px; font-weight: bold"
               class="main-txt-color-class"
             >
-            {{ $route.params.id != "x" ? "Update Property" : "Add New Property" }}
+              {{
+                $route.params.id != "x" ? "Update Property" : "Add New Property"
+              }}
             </div>
           </div>
         </v-row>
@@ -133,12 +135,16 @@ export default {
     },
     goToPropertyListPage() {
       if (this.$route.params.id == "x") {
-        this.$router.push("/properties");
+        if (this.$route.query.last == "s_d") {
+          this.$router.push("/sellers/" + this.$route.query.id);
+        } else {
+          this.$router.push("/properties");
+        }
+      } else {
+        this.$router.push(
+          "/properties/" + this.$route.params.id + "/" + this.$route.query.type
+        );
       }
-      else{
-        this.$router.push("/properties/"+this.$route.params.id+"/"+this.$route.query.type);
-      }
-      
     },
   },
 };
