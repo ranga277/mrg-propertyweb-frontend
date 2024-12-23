@@ -57,6 +57,7 @@
                 </div>
                 <div class="mb-10">
                   <v-text-field
+                    class="custom-error-field"
                     v-model="name"
                     type="text"
                     label="First Name Last Name"
@@ -81,6 +82,7 @@
                 </div>
                 <div class="mb-10">
                   <v-text-field
+                    class="custom-error-field"
                     v-model="mobileNumber"
                     type="number"
                     label="Mobile Number"
@@ -105,6 +107,7 @@
                 </div>
                 <div>
                   <v-text-field
+                    class="custom-error-field"
                     v-model="nicPassportNumber"
                     type="text"
                     label="NIC/Passport Number"
@@ -131,6 +134,7 @@
                 </div>
                 <div class="mb-10">
                   <v-text-field
+                    class="custom-error-field"
                     v-model="email"
                     type="text"
                     label="Email"
@@ -155,6 +159,7 @@
                 </div>
                 <div class="mb-10">
                   <v-text-field
+                    class="custom-error-field"
                     v-model="whatsAppNumber"
                     type="number"
                     label="WhatsApp Number"
@@ -179,6 +184,7 @@
                 </div>
                 <div>
                   <v-text-field
+                    class="custom-error-field"
                     v-model="address"
                     type="text"
                     label="Address"
@@ -238,6 +244,7 @@
               <div style="color: red">*</div>
             </div>
             <v-text-field
+              class="custom-error-field"
               v-model="allocatedDistrict"
               placeholder="Gampaha"
               density="compact"
@@ -252,6 +259,7 @@
               <div style="color: red">*</div>
             </div>
             <v-text-field
+              class="custom-error-field"
               v-model="allocatedCity"
               placeholder="Negombo"
               variant="outlined"
@@ -266,6 +274,7 @@
               <div style="color: red">*</div>
             </div>
             <v-text-field
+              class="custom-error-field"
               v-model="allocatedArea"
               placeholder="Kurana"
               variant="outlined"

@@ -245,11 +245,11 @@
                 {{ item.email.length > 25 ? item.email.substring(0,24)+"..." : item.email }}
               </div>
             </template>
-            <template v-slot:[`item.locationCity`]="{ item }">
+            <!-- <template v-slot:[`item.locationCity`]="{ item }">
               <div v-if="item">
                 {{ item.locationCity.length > 15 ? item.locationCity.substring(0,14)+"..." : item.locationCity }}
               </div>
-            </template>
+            </template> -->
             </v-data-table>
 
             <!-- <v-row> -->
@@ -367,7 +367,7 @@ export default {
         { title: "Name", key: "fullName"},
         { title: "WhatsApp", key: "whatsAppNumber" },
         { title: "Mobile", key: "mobileNumber" },
-        // { title: "City", key: "locationCity" },
+        { title: "City", key: "locationCity" },
         { title: "Address", key: "address" },
         { title: "Email", key: "email" },
         { title: "Property Class", key: "propertyClass" },

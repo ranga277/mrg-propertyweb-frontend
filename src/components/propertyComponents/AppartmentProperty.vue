@@ -26,6 +26,8 @@
                     <v-col class="pa-0" cols="4">
                       <v-row class="rowContainerWrapper d-flex align-center">
                         <v-select
+                          class="custom-error-field"
+                          hide-details
                           variant="outlined"
                           density="compact"
                           label="Project"
@@ -101,7 +103,7 @@
                         >
                           <v-text-field
                             class="mr-2"
-                            label="Rent agent"
+                            label="Rent Franchisee"
                             :model-value="
                               rentAgent.agentId ? rentAgent.fullName : ''
                             "
@@ -133,7 +135,7 @@
                         >
                           <v-text-field
                             class="mr-2"
-                            label="Sell agent"
+                            label="Sell Franchisee"
                             :model-value="
                               sellAgent.agentId ? sellAgent.fullName : ''
                             "
@@ -214,11 +216,15 @@
                   v-if="!this.$route.query.id"
                 >
                   <v-col class="pa-0 pr-3" style="align-self: center">
-                    <div>Seller Name</div>
+                    <div class="pb-2" style="display: flex; gap: 5px">
+                      Seller Name
+                      <div style="color: red">*</div>
+                    </div>
                   </v-col>
                   <v-col class="pa-0 pl-3">
                     <v-select
-                      class="main-txt-color-class"
+                      class="main-txt-color-class custom-error-field"
+                      hide-details
                       placeholder="Select seller"
                       variant="solo"
                       density="compact"
@@ -1388,7 +1394,7 @@
               {{ sellAgent.fullName }}
             </div>
           </div>
-          <div v-else>No Agent Selected</div>
+          <div v-else>No Franchisee Selected</div>
         </v-col>
       </v-row>
       <v-row
@@ -1493,7 +1499,7 @@
                   {{ item.fullName }}
                 </div>
               </div>
-              <div v-else>No Agents</div>
+              <div v-else>No Franchisees</div>
             </v-col>
           </v-col>
         </v-row>
@@ -1578,7 +1584,7 @@
                   {{ item.fullName }}
                 </div>
               </div>
-              <div v-else>No Agents</div>
+              <div v-else>No Franchisees</div>
             </v-col>
           </v-col>
         </v-row>

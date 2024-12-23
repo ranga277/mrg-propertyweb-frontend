@@ -49,10 +49,14 @@
                         class="rowContainerWrapper d-flex align-center mb-2"
                         style=""
                       >
-                        <div class="mr-2">Seller Name:</div>
+                        <div class="pb-2" style="display: flex; gap: 5px">
+                          Seller Name:
+                          <div style="color: red">*</div>
+                        </div>
                         <v-spacer></v-spacer>
                         <v-select
-                          class="main-txt-color-class"
+                          class="main-txt-color-class custom-error-field"
+                          hide-details
                           placeholder="Select seller"
                           variant="solo"
                           density="compact"
@@ -198,7 +202,7 @@
                             >
                               <v-text-field
                                 class="mr-2 main-txt-color-class"
-                                label="Rent franchisee"
+                                label="Rent Franchisee"
                                 :model-value="
                                   rentAgent.agentId ? rentAgent.fullName : ''
                                 "
@@ -230,7 +234,7 @@
                             >
                               <v-text-field
                                 class="mr-2"
-                                label="Sell franchisee"
+                                label="Sell Franchisee"
                                 :model-value="
                                   sellAgent.agentId ? sellAgent.fullName : ''
                                 "
@@ -260,12 +264,17 @@
                       </v-row>
                     </v-col>
                     <v-col>
-                      <div class="pb-2">Location Pin</div>
+                      <div class="pb-2" style="display: flex; gap: 5px">
+                        Location Pin
+                        <div style="color: red">*</div>
+                      </div>
                       <v-row
                         class="rowContainerWrapper"
                         style="padding-bottom: 5px"
                       >
                         <v-text-field
+                          class="custom-error-field"
+                          hide-details
                           v-model="requestObj.locationCity"
                           placeholder="City"
                           density="compact"
@@ -2010,7 +2019,7 @@
               {{ sellAgent.fullName }}
             </div>
           </div>
-          <div v-else>No Agent Selected</div>
+          <div v-else>No Franchisee Selected</div>
         </v-col>
       </v-row>
       <v-row
@@ -2115,7 +2124,7 @@
                   {{ item.fullName }}
                 </div>
               </div>
-              <div v-else>No Agents</div>
+              <div v-else>No Franchisees</div>
             </v-col>
           </v-col>
         </v-row>
@@ -2200,7 +2209,7 @@
                   {{ item.fullName }}
                 </div>
               </div>
-              <div v-else>No Agents</div>
+              <div v-else>No Franchisees</div>
             </v-col>
           </v-col>
         </v-row>

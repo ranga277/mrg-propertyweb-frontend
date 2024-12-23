@@ -41,6 +41,7 @@
         <v-row class="my-0 mx-0">
           <div class="d-flex align-center">
             <v-checkbox
+              class="custom-error-field"
               v-model="requirement"
               value="Buy"
               hide-details
