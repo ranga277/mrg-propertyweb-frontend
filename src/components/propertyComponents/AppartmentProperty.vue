@@ -35,7 +35,7 @@
                           :items="projectsList"
                           item-title="name"
                           item-value="projectId"
-                          :rules="requiredRule"
+                          :rules="requiredNotNullRule"
                           required
                         >
                           project
@@ -1707,6 +1707,7 @@ export default {
       tempSelectedAgent: {},
       data: {},
       requiredRule: [(v) => !!v || "*Required"],
+      requiredNotNullRule: [(v) => v !== null || "*Required"]
     };
   },
   computed: {
@@ -1814,6 +1815,7 @@ export default {
       }
     },
     getApartmentDetails(id) {
+      this.setProcessing(true);
       const options = {
         id: id,
         data: {},
@@ -1856,9 +1858,11 @@ export default {
               this.getAgent(this.requestObj.rentAgentId, "RENT");
             }
           }
+          this.setProcessing(false);
         },
         (err) => {
           console.log(err);
+          this.setProcessing(false);
         }
       );
     },
@@ -2142,12 +2146,12 @@ export default {
           break;
 
         case "Rent":
+          this.rentAgent = {};
+          this.defaultRentInformation();
           if (val == true) {
-            this.rentAgent = {};
-            this.defaultRentInformation();
             if (this.sell == true) {
               this.requestObj.rentOrSell = "BOTH";
-
+            } else {
               this.requestObj.rentOrSell = "RENT";
             }
             if (

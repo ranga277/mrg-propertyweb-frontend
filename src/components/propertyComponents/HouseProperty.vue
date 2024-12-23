@@ -2222,6 +2222,7 @@ import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
 import AddItemDialog from "@/components/AddItemDialogComponent.vue";
 import { PropertyTypeEnums, FilteringOperators } from "@/commons/enums";
+import { mapActions } from "vuex";
 export default {
   data() {
     return {
@@ -2734,6 +2735,7 @@ export default {
     }
   },
   methods: {
+    ...mapActions(["setProcessing"]),
     // addOrRemoveParking(val) {
     //   if (val > this.requestObj.parkings.length) {
     //     var num = val - this.requestObj.parkings.length;
@@ -2774,17 +2776,17 @@ export default {
             } else {
               this.$router.push("/properties");
             }
-            //   this.setProcessing(false);
+              this.setProcessing(false);
           },
           (err) => {
             console.log(err);
-            //   this.setProcessing(false);
+              this.setProcessing(false);
           }
         );
       }
     },
     getHouseDetails(id) {
-      // this.setProcessing(true);
+      this.setProcessing(true);
       const options = {
         id: id,
         data: {},
@@ -2827,10 +2829,11 @@ export default {
               this.getAgent(this.requestObj.rentAgentId, "RENT");
             }
           }
+          this.setProcessing(false);
         },
         (err) => {
           console.log(err);
-          // this.setProcessing(false);
+          this.setProcessing(false);
         }
       );
     },
