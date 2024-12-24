@@ -315,6 +315,14 @@
                       background-color: white;
                     "
                     @click="addNewProperty"
+                    :disabled="
+                      Object.keys(sellerObj).length > 0
+                        ? sellerObj.status == SellerStatusEnums.ACTIVE ||
+                          sellerObj.status == SellerStatusEnums.ACTIVE_SELLER
+                          ? false
+                          : true
+                        : true
+                    "
                   >
                     <v-icon class="mr-3">mdi-plus-box</v-icon>
                     Add New Property
@@ -568,10 +576,12 @@ import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavig
 import StateChangeComponent from "@/components/StateChangeComponent.vue";
 import globals from "@/globals";
 import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
+import { SellerStatusEnums } from "@/commons/enums";
 
 export default {
   data() {
     return {
+      SellerStatusEnums,
       statuses: ["DRAFT", "RUNNING", "APPROVED"],
       filteredStatus: null,
       sellerId: null,

@@ -2236,7 +2236,7 @@ import EventBus from "@/commons/EventBus";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
 import AddItemDialog from "@/components/AddItemDialogComponent.vue";
-import { PropertyTypeEnums, FilteringOperators } from "@/commons/enums";
+import { PropertyTypeEnums, FilteringOperators, SellerStatusEnums } from "@/commons/enums";
 import { mapActions } from "vuex";
 export default {
   data() {
@@ -2881,7 +2881,19 @@ export default {
     getSellersCount() {
       const options = {
         data: {
-          filterData: [],
+          filterData: [
+          {
+              property: "status",
+              value: SellerStatusEnums.ACTIVE,
+              operator: FilteringOperators.STRING_EQUAL,
+            },
+            {
+              property: "status",
+              value: SellerStatusEnums.ACTIVE_SELLER,
+              operator: FilteringOperators.STRING_EQUAL,
+              groupingOperator: "OR"
+            },
+          ],
         },
       };
 
@@ -2906,7 +2918,19 @@ export default {
           skip: 0,
           limit: totalCount,
           descending: false,
-          filterData: [],
+          filterData: [
+          {
+              property: "status",
+              value: SellerStatusEnums.ACTIVE,
+              operator: FilteringOperators.STRING_EQUAL,
+            },
+            {
+              property: "status",
+              value: SellerStatusEnums.ACTIVE_SELLER,
+              operator: FilteringOperators.STRING_EQUAL,
+              groupingOperator: "OR"
+            },
+          ],
           orderFields: ["createdAt desc"],
         },
       };
