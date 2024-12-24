@@ -29,6 +29,14 @@
           </div>
           <div>
             <v-btn
+              v-if="
+                checkUserPermissions([
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                  UserRoleEnums.FRANCHISEE,
+                  UserRoleEnums.BDE,
+                ])
+              "
               @click="editSeller"
               class="main-btn-theme-class"
               variant="outlined"
@@ -576,11 +584,13 @@ import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavig
 import StateChangeComponent from "@/components/StateChangeComponent.vue";
 import globals from "@/globals";
 import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
-import { SellerStatusEnums } from "@/commons/enums";
+import { SellerStatusEnums, UserRoleEnums } from "@/commons/enums";
+import { mapGetters } from "vuex";
 
 export default {
   data() {
     return {
+      UserRoleEnums,
       SellerStatusEnums,
       statuses: ["DRAFT", "RUNNING", "APPROVED"],
       filteredStatus: null,
@@ -661,6 +671,7 @@ export default {
     totalPages() {
       return Math.ceil(this.totalCount / this.itemsPerPage);
     },
+    ...mapGetters(["getUser"]),
   },
   mounted() {
     EventBus.on("refresh-data-after-defaultImageUploaderOpen", this.reloadList);
@@ -674,6 +685,9 @@ export default {
 
   methods: {
     ...mapActions(["setProcessing"]),
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
     setData() {
       let sellerId = this.$route.params.id;
 

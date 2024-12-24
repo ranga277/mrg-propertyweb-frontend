@@ -91,6 +91,7 @@ class CALLERS {
                                     store.dispatch('setUser', null);
                                     store.dispatch('setAccessToken', "");
                                     store.dispatch('setRefreshToken', "");
+                                    store.dispatch('setUserDetails', null);
                                     router.push("/login");
                                     window.sessionStorage.setItem(
                                         "selectedTab",
@@ -149,6 +150,7 @@ class CALLERS {
                                     store.dispatch('setUser', null);
                                     store.dispatch('setAccessToken', "");
                                     store.dispatch('setRefreshToken', "");
+                                    store.dispatch('setUserDetails', null);
                                     router.push("/login");
                                     window.sessionStorage.setItem(
                                         "selectedTab",
