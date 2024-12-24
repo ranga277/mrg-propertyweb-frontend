@@ -345,9 +345,7 @@
                         <v-col class="pa-0 pr-2" cols="5"> Unit number </v-col>
                         <v-col class="pa-0 pl-2" cols="7">
                           <v-text-field
-                            v-model.number="requestObj.unitNo"
-                            type="number"
-                            min="0"
+                            v-model="requestObj.unitNo"
                             density="compact"
                             hide-details
                             variant="outlined"
@@ -408,8 +406,6 @@
                           <v-text-field
                             v-model.number="requestObj.floorNo"
                             density="compact"
-                            type="number"
-                            min="1"
                             hide-details
                             variant="outlined"
                           >
