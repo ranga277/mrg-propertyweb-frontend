@@ -135,7 +135,7 @@
                 (props.item.status == DocumentStatusEnums.ACCEPTED &&
                   props.item.received == true)
               "
-              @click.stop="clearDocument(props.item)"
+              @click.stop="deleteDocument(props.item)"
               >Delete</v-btn
             >
           </div>
@@ -294,29 +294,24 @@ export default {
       this.selectedItem = {};
       this.detailObj = {};
     },
-    clearDocument(document) {
+    deleteDocument(document) {
       this.setProcessing(true);
       const options = {
         id: document.documentId,
         data: {},
       };
 
-      Service.clearDocument(
+      Service.deleteDocument(
         options,
         (res) => {
           if (res.status == 204) {
-            this.Alert.success("Document ckeared successfully!", false);
-            var index = this.items.findIndex((x) => x.documentId == options.id);
-            if (index != -1) {
-              this.items[index].accepted = false;
-              this.items[index].received = false;
-              this.items[index].status = DocumentStatusEnums.NEW;
-              this.items[index].remark = "";
-              EventBus.emit(
-                "transfer-document-updation-details-to-other-property-detail-component",
-                this.items
-              );
-            }
+            this.Alert.success("Document deleted successfully!", false);
+            this.items = this.items.filter((x) => x.documentId != options.id);
+            console.log("items: ", this.items);
+            EventBus.emit(
+              "transfer-document-updation-details-to-other-property-detail-component",
+              this.items
+            );
             this.setProcessing(false);
           }
         },

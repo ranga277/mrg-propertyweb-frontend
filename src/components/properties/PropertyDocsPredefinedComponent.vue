@@ -120,7 +120,7 @@
                 props.item.received == true)
             "
             @click.stop="clearDocument(props.item)"
-            >Delete</v-btn
+            >Clear</v-btn
           >
         </div>
       </template>
