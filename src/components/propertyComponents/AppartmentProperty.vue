@@ -1676,7 +1676,7 @@ export default {
         unitNo: "",
         noOfUnitsOnFloor: 0,
         towerNoOrName: "",
-        floorNo: 0,
+        floorNo: "",
         noOfRooms: 0,
         noOfACs: 0,
         noOfAttachedBathrooms: 0,
