@@ -98,7 +98,7 @@
               @click.stop="viewDocument(props.item)"
               >View</v-btn
             >
-            <v-btn
+            <!-- <v-btn
               rounded
               variant="outlined"
               :color="btnColor"
@@ -121,6 +121,22 @@
               "
               @click.stop="rejectDocument(props.item)"
               >Reject</v-btn
+            > -->
+            <v-btn
+              rounded
+              variant="outlined"
+              :color="primaryColor"
+              width="100px"
+              v-if="
+                (props.item.status == DocumentStatusEnums.NEW &&
+                  props.item.received == true) ||
+                (props.item.status == DocumentStatusEnums.REJECTED &&
+                  props.item.received == true) ||
+                (props.item.status == DocumentStatusEnums.ACCEPTED &&
+                  props.item.received == true)
+              "
+              @click.stop="deleteDocument(props.item)"
+              >Delete</v-btn
             >
           </div>
         </template>
@@ -277,6 +293,39 @@ export default {
       this.items = [];
       this.selectedItem = {};
       this.detailObj = {};
+    },
+    deleteDocument(document) {
+      this.setProcessing(true);
+      const options = {
+        id: document.documentId,
+        data: {},
+      };
+
+      Service.deleteDocument(
+        options,
+        (res) => {
+          if (res.status == 204) {
+            this.Alert.success("Document deleted successfully!", false);
+            this.items = this.items.filter((x) => x.documentId != options.id);
+            console.log("items: ", this.items);
+            EventBus.emit(
+              "transfer-document-updation-details-to-other-property-detail-component",
+              this.items
+            );
+            this.setProcessing(false);
+          }
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
     },
     rejectDocument(document) {
       this.setProcessing(true);

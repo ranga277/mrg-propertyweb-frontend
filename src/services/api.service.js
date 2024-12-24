@@ -97,7 +97,7 @@ class Service {
         CALLERS.caller(options, callback, errorCallback);
     }
 
-    setBuyerStatus(options, callback, errorCallback) {    
+    setBuyerStatus(options, callback, errorCallback) {
         options.url = `/buyers/${options.id}/set_status`;
         options.method = Methods.PUT;
         CALLERS.caller(options, callback, errorCallback);
@@ -381,6 +381,12 @@ class Service {
 
     rejectDocument(options, callback, errorCallback) {
         options.url = `/documents/${options.id}/reject`;
+        options.method = Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    clearDocument(options, callback, errorCallback) {
+        options.url = `/documents/${options.id}/clear`;
         options.method = Methods.PUT;
         CALLERS.caller(options, callback, errorCallback);
     }
