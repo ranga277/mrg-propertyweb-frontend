@@ -29,6 +29,14 @@
           </div>
           <div>
             <v-btn
+              v-if="
+                checkUserPermissions([
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                  UserRoleEnums.FRANCHISEE,
+                  UserRoleEnums.BDE,
+                ])
+              "
               @click="editSeller"
               class="main-btn-theme-class"
               variant="outlined"
@@ -315,6 +323,18 @@
                       background-color: white;
                     "
                     @click="addNewProperty"
+                    :disabled="
+                      checkUserPermissions([
+                        UserRoleEnums.CEO,
+                        UserRoleEnums.MANAGER,
+                        UserRoleEnums.DATA_ENTRY,
+                      ]) && Object.keys(sellerObj).length > 0
+                        ? sellerObj.status == SellerStatusEnums.ACTIVE ||
+                          sellerObj.status == SellerStatusEnums.ACTIVE_SELLER
+                          ? false
+                          : true
+                        : true
+                    "
                   >
                     <v-icon class="mr-3">mdi-plus-box</v-icon>
                     Add New Property
@@ -568,10 +588,14 @@ import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavig
 import StateChangeComponent from "@/components/StateChangeComponent.vue";
 import globals from "@/globals";
 import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
+import { SellerStatusEnums, UserRoleEnums } from "@/commons/enums";
+import { mapGetters } from "vuex";
 
 export default {
   data() {
     return {
+      UserRoleEnums,
+      SellerStatusEnums,
       statuses: ["DRAFT", "RUNNING", "APPROVED"],
       filteredStatus: null,
       sellerId: null,
@@ -651,6 +675,7 @@ export default {
     totalPages() {
       return Math.ceil(this.totalCount / this.itemsPerPage);
     },
+    ...mapGetters(["getUser"]),
   },
   mounted() {
     EventBus.on("refresh-data-after-defaultImageUploaderOpen", this.reloadList);
@@ -664,6 +689,9 @@ export default {
 
   methods: {
     ...mapActions(["setProcessing"]),
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
     setData() {
       let sellerId = this.$route.params.id;
 
@@ -735,8 +763,15 @@ export default {
     },
     openSelectedRowDialog(event, row) {
       event;
-      this.selectedProperty = row.item;
-      this.drawer = true;
+      //if open in new route page below code should enable
+      this.$router.push({
+        path: "/properties/" + row.item.pid + "/" + row.item.propertyClass,
+        query: { id: this.$route.params.id, last: "s_d" },
+      });
+      
+      //if open in drawer below code should enable
+      // this.selectedProperty = row.item;
+      // this.drawer = true;
     },
     getPropertiesCount() {
       const options = {

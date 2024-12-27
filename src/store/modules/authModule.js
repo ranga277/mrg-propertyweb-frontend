@@ -3,7 +3,7 @@ const state = {
     user: localStorage.getItem("user") != null ? JSON.parse(localStorage.getItem("user")) : null,
     refreshToken: localStorage.getItem("refreshToken") != "" ? localStorage.getItem("refreshToken") : "",
     accessToken: localStorage.getItem("accessToken") != "" ? localStorage.getItem("accessToken") : "",
-
+    userDetails: localStorage.getItem("userDetails") != null ? JSON.parse(localStorage.getItem("userDetails")) : null,
 }
 
 const mutations = {
@@ -19,7 +19,12 @@ const mutations = {
     SET_ACCESS_TOKEN(state, payload) {
         localStorage.setItem("accessToken", payload);
         state.accessToken = payload;
-    }
+    },
+
+    SET_USER_DETAILS(state, payload) {
+        localStorage.setItem("userDetails", JSON.stringify(payload));
+        state.userDetails = payload;
+    },
 }
 
 const getters = {
@@ -53,7 +58,18 @@ const getters = {
             }
         }
         return state.accessToken;
-    }
+    },
+    getUserDetails(state) {
+        if (state.userDetails) {
+            var userStr = localStorage.getItem("userDetails");
+            if (!userStr) {
+                var userDetails = JSON.parse(userStr);
+                state.userDetails = userDetails;
+                return userDetails;
+            }
+        }
+        return state.userDetails;
+    },
 }
 
 const actions = {
@@ -66,7 +82,10 @@ const actions = {
     },
     setAccessToken({ commit }, payload) {
         commit("SET_ACCESS_TOKEN", payload);
-    }
+    },
+    setUserDetails({ commit }, payload) {
+        commit('SET_USER_DETAILS', payload);
+    },
 }
 
 export default {

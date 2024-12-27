@@ -97,8 +97,7 @@ export default {
     ImageChangeOrderNavigationDrawer,
     PropertyDetailsComponent,
   },
-  computed: {
-  },
+  computed: {},
 
   created() {
     let propertyId = this.$route.params.id;
@@ -121,17 +120,57 @@ export default {
   methods: {
     ...mapActions(["setProcessing"]),
     editProperty() {
-      this.$router.push({
-        path: "/properties/modify/" + this.$route.params.id,
-        query: {type: this.$route.params.class },
-      });
-
+      switch (this.$route.query.last) {
+        case "p_d":
+          this.$router.push({
+            path: "/properties/modify/" + this.$route.params.id,
+            query: {
+              type: this.$route.params.class,
+              last: this.$route.query.last,
+            },
+          });
+          break;
+        case "s_d":
+        case "sf_d":
+        case "a_d":
+        case "b_d":
+          this.$router.push({
+            path: "/properties/modify/" + this.$route.params.id,
+            query: {
+              type: this.$route.params.class,
+              id: this.$route.query.id,
+              last: this.$route.query.last,
+            },
+          });
+          break;
+        default:
+          break;
+      }
     },
     openSelectedRowDialog(item) {
       console.log(item);
     },
     goToProperyiesPage() {
-      this.$router.push("/properties");
+      switch (this.$route.query.last) {
+        case "p_d":
+          this.$router.push("/properties");
+          break;
+        case "s_d":
+          this.$router.push("/sellers/" + this.$route.query.id);
+          break;
+        case "sf_d":
+          this.$router.push("/staff/" + this.$route.query.id);
+          break;
+        case "a_d":
+          this.$router.push("/agents/" + this.$route.query.id);
+          break;
+        case "b_d":
+          this.$router.push("/buyers/" + this.$route.query.id);
+          break;
+
+        default:
+          break;
+      }
     },
     closeNaviationDrawer() {
       this.drawer = false;

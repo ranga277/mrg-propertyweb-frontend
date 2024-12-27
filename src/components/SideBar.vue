@@ -4,7 +4,12 @@
     v-model="drawer"
     app
     width="306"
-    v-if="getUser != null && $route.name && $route.name != 'PublicURLPage'"
+    v-if="
+      getUser != null &&
+      getUserDetails != null &&
+      $route.name &&
+      $route.name != 'PublicURLPage'
+    "
   >
     <div
       style="display: flex; justify-content: center; padding: 20px 50px"
@@ -152,7 +157,15 @@ export default {
           activeColor: "#19CAD0",
           baseColor: "#3A3A3A",
           redirect: "/",
-          permission: [UserRoleEnums.SUPER_ADMIN],
+          permission: [
+            UserRoleEnums.STAFF,
+            UserRoleEnums.BDE,
+            UserRoleEnums.TC,
+            UserRoleEnums.CEO,
+            UserRoleEnums.MANAGER,
+            UserRoleEnums.DATA_ENTRY,
+            UserRoleEnums.FRANCHISEE,
+          ],
         },
         {
           title: "Sellers",
@@ -162,7 +175,14 @@ export default {
           activeColor: "#19CAD0",
           baseColor: "#3A3A3A",
           redirect: "/sellers",
-          permission: [UserRoleEnums.SUPER_ADMIN],
+          permission: [
+            UserRoleEnums.BDE,
+            UserRoleEnums.TC,
+            UserRoleEnums.CEO,
+            UserRoleEnums.MANAGER,
+            UserRoleEnums.DATA_ENTRY,
+            UserRoleEnums.FRANCHISEE,
+          ],
         },
         {
           title: "Buyers",
@@ -172,7 +192,14 @@ export default {
           activeColor: "#19CAD0",
           baseColor: "#3A3A3A",
           redirect: "/buyers",
-          permission: [UserRoleEnums.SUPER_ADMIN],
+          permission: [
+            UserRoleEnums.BDE,
+            UserRoleEnums.TC,
+            UserRoleEnums.CEO,
+            UserRoleEnums.MANAGER,
+            UserRoleEnums.DATA_ENTRY,
+            UserRoleEnums.FRANCHISEE,
+          ],
         },
         {
           title: "Properties",
@@ -182,7 +209,15 @@ export default {
           activeColor: "#19CAD0",
           baseColor: "#3A3A3A",
           redirect: "/properties",
-          permission: [UserRoleEnums.SUPER_ADMIN],
+          permission: [
+            UserRoleEnums.STAFF,
+            UserRoleEnums.BDE,
+            UserRoleEnums.TC,
+            UserRoleEnums.CEO,
+            UserRoleEnums.MANAGER,
+            UserRoleEnums.DATA_ENTRY,
+            UserRoleEnums.FRANCHISEE,
+          ],
           collapseIcon: "mdi-account-up",
           expandIcon: "mdi-chevron-down",
           subLinks: [
@@ -194,7 +229,15 @@ export default {
               activeColor: "#19CAD0",
               baseColor: "#3A3A3A",
               redirect: "/properties",
-              permission: [UserRoleEnums.SUPER_ADMIN],
+              permission: [
+                UserRoleEnums.STAFF,
+                UserRoleEnums.BDE,
+                UserRoleEnums.TC,
+                UserRoleEnums.CEO,
+                UserRoleEnums.MANAGER,
+                UserRoleEnums.DATA_ENTRY,
+                UserRoleEnums.FRANCHISEE,
+              ],
             },
             {
               title: "Projects",
@@ -204,20 +247,28 @@ export default {
               activeColor: "#19CAD0",
               baseColor: "#3A3A3A",
               redirect: "/properties/projects",
-              permission: [UserRoleEnums.SUPER_ADMIN],
+              permission: [
+                UserRoleEnums.STAFF,
+                UserRoleEnums.BDE,
+                UserRoleEnums.TC,
+                UserRoleEnums.CEO,
+                UserRoleEnums.MANAGER,
+                UserRoleEnums.DATA_ENTRY,
+                UserRoleEnums.FRANCHISEE,
+              ],
             },
           ],
         },
-        {
-          title: "Promotions",
-          value: "Promotions",
-          prependIcon: "mdi-wallet-giftcard",
-          appendIcon: "mdi-chevron-right",
-          activeColor: "#19CAD0",
-          baseColor: "#3A3A3A",
-          redirect: "/promotions",
-          permission: [UserRoleEnums.SUPER_ADMIN],
-        },
+        // {
+        //   title: "Promotions",
+        //   value: "Promotions",
+        //   prependIcon: "mdi-wallet-giftcard",
+        //   appendIcon: "mdi-chevron-right",
+        //   activeColor: "#19CAD0",
+        //   baseColor: "#3A3A3A",
+        //   redirect: "/promotions",
+        //   permission: [UserRoleEnums.SUPER_ADMIN],
+        // },
         {
           title: "Franchisees",
           value: "Franchisees",
@@ -226,7 +277,13 @@ export default {
           activeColor: "#19CAD0",
           baseColor: "#3A3A3A",
           redirect: "/agents",
-          permission: [UserRoleEnums.SUPER_ADMIN],
+          permission: [
+            UserRoleEnums.TC,
+            UserRoleEnums.CEO,
+            UserRoleEnums.MANAGER,
+            UserRoleEnums.DATA_ENTRY,
+            UserRoleEnums.FRANCHISEE,
+          ],
         },
         {
           title: "Staff",
@@ -236,7 +293,13 @@ export default {
           activeColor: "#19CAD0",
           baseColor: "#3A3A3A",
           redirect: "/staff",
-          permission: [UserRoleEnums.SUPER_ADMIN],
+          permission: [
+            UserRoleEnums.STAFF,
+            UserRoleEnums.BDE,
+            UserRoleEnums.TC,
+            UserRoleEnums.CEO,
+            UserRoleEnums.MANAGER,
+          ],
         },
         {
           title: "User Management",
@@ -246,7 +309,11 @@ export default {
           activeColor: "#19CAD0",
           baseColor: "#3A3A3A",
           redirect: "/user_management",
-          permission: [UserRoleEnums.SUPER_ADMIN],
+          permission: [
+            UserRoleEnums.SUPER_ADMIN,
+            UserRoleEnums.CEO,
+            UserRoleEnums.MANAGER,
+          ],
         },
         {
           title: "Calendar",
@@ -256,7 +323,15 @@ export default {
           activeColor: "#19CAD0",
           baseColor: "#3A3A3A",
           redirect: "/calendar",
-          permission: [UserRoleEnums.SUPER_ADMIN],
+          permission: [
+            UserRoleEnums.STAFF,
+            UserRoleEnums.BDE,
+            UserRoleEnums.TC,
+            UserRoleEnums.CEO,
+            UserRoleEnums.MANAGER,
+            UserRoleEnums.DATA_ENTRY,
+            UserRoleEnums.FRANCHISEE,
+          ],
         },
       ],
       selectedNav: {
@@ -272,6 +347,7 @@ export default {
       "isProcessing",
       "getAccessToken",
       "getRefreshToken",
+      "getUserDetails",
     ]),
   },
   methods: {
@@ -280,11 +356,13 @@ export default {
       "setAccessToken",
       "setUser",
       "setRefreshToken",
+      "setUserDetails",
     ]),
     signOutClicked() {
       this.setUser(null);
       this.setAccessToken("");
       this.setRefreshToken("");
+      this.setUserDetails(null);
       this.openedGroups = [];
       this.selectedNav = {
         name: "Dashboard",
@@ -343,7 +421,8 @@ export default {
     if (
       this.getUser != null &&
       this.getAccessToken != "" &&
-      this.getRefreshToken != ""
+      this.getRefreshToken != "" &&
+      this.getUserDetails != null
     ) {
       isAuthenticated = true;
       this.setProcessing(false);

@@ -1,6 +1,18 @@
 <template>
   <div class="content-wrap">
-    <v-row class="rowContainerWrapper" style="flex: 0">
+    <v-row
+      class="rowContainerWrapper"
+      style="flex: 0"
+      v-if="
+        checkUserPermissions([
+          UserRoleEnums.CEO,
+          UserRoleEnums.MANAGER,
+          UserRoleEnums.TC,
+          UserRoleEnums.BDE,
+          UserRoleEnums.FRANCHISEE,
+        ])
+      "
+    >
       <v-col cols="12" class="colContainerWrapper px-3 pb-0">
         <div
           style="
@@ -235,8 +247,12 @@
             >
               <template v-slot:[`item.fullName`]="{ item }">
                 <div v-if="item">
-                {{ item.fullName.length > 22 ? item.fullName.substring(0,21)+"..." : item.fullName }}
-              </div>
+                  {{
+                    item.fullName.length > 22
+                      ? item.fullName.substring(0, 21) + "..."
+                      : item.fullName
+                  }}
+                </div>
               </template>
               <template v-slot:[`item.address`]="{ item }">
                 <div v-if="item">
@@ -389,11 +405,13 @@
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
 import CommonFunctions from "@/commons/CommonFunctions";
-import { SellerStatusEnums } from "@/commons/enums";
+import { SellerStatusEnums, UserRoleEnums } from "@/commons/enums";
+import { mapGetters } from "vuex";
 
 export default {
   data() {
     return {
+      UserRoleEnums,
       items: [],
       loading: false,
       itemsPerPage: 13,
@@ -440,12 +458,16 @@ export default {
     totalPages() {
       return Math.ceil(this.totalCount / this.itemsPerPage);
     },
+    ...mapGetters(["getUser"]),
   },
   created() {
     this.getSellersCount();
     this.getSellersList(this.currentPage, this.itemsPerPage);
   },
   methods: {
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
     addNew() {
       this.$router.push("/sellers/modify/x");
     },

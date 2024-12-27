@@ -1,6 +1,16 @@
 <template>
   <div class="content-wrap">
-    <v-row class="rowContainerWrapper" style="flex: 0">
+    <v-row
+      class="rowContainerWrapper"
+      style="flex: 0"
+      v-if="
+        checkUserPermissions([
+          UserRoleEnums.CEO,
+          UserRoleEnums.MANAGER,
+          UserRoleEnums.DATA_ENTRY,
+        ])
+      "
+    >
       <v-col cols="12" class="colContainerWrapper px-3 pb-0">
         <div
           style="
@@ -438,16 +448,18 @@
   <script>
 import Service from "@/services/api.service";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
-import { PropertyTypeEnums } from "@/commons/enums";
+import { PropertyTypeEnums, UserRoleEnums } from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
 import globals from "@/globals";
 import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
 import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
 import EventBus from "@/commons/EventBus";
+import { mapGetters } from "vuex";
 
 export default {
   data() {
     return {
+      UserRoleEnums,
       PropertyTypeEnums,
       primaryColor: ColorVariables.mainTxtColor,
       items: [],
@@ -536,6 +548,7 @@ export default {
     totalPages() {
       return Math.ceil(this.totalCount / this.itemsPerPage);
     },
+    ...mapGetters(["getUser"]),
   },
   mounted() {
     EventBus.on("refresh-data-after-defaultImageUploaderOpen", this.reloadList);
@@ -550,6 +563,9 @@ export default {
     this.getListData(this.tabValue);
   },
   methods: {
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
     getWithCommas(data) {
       return CommonFunctions.numberWithCommas(data);
     },
@@ -673,7 +689,11 @@ export default {
             },
             { title: "Furniture", key: "furniture" },
 
-            { title: "No of Covered Parkings", key: "noOfCoveredParkings", minWidth: "200px" },
+            {
+              title: "No of Covered Parkings",
+              key: "noOfCoveredParkings",
+              minWidth: "200px",
+            },
             {
               title: "Inspection Person Name",
               key: "inspectionPersonName",
@@ -704,9 +724,10 @@ export default {
     },
     openSelectedRowDialog(event, row) {
       event;
-      this.$router.push(
-        "/properties/" + row.item.pid + "/" + row.item.propertyClass
-      );
+      this.$router.push({
+        path: "/properties/" + row.item.pid + "/" + row.item.propertyClass,
+        query: { last: "p_d" },
+      });
     },
     searchEnterClicked() {
       this.currentPage = 1;
@@ -859,7 +880,7 @@ export default {
           limit: itemsPerPage,
           descending: false,
           filterData: [
-          {
+            {
               property: "pid",
               value: this.searchStr,
               operator: "CONTAINS",
@@ -910,7 +931,7 @@ export default {
       const options = {
         data: {
           filterData: [
-          {
+            {
               property: "pid",
               value: this.searchStr,
               operator: "CONTAINS",

@@ -29,6 +29,9 @@
           </div>
           <div>
             <v-btn
+              v-if="
+                checkUserPermissions([UserRoleEnums.CEO, UserRoleEnums.MANAGER])
+              "
               @click="editStaff"
               class="main-btn-theme-class"
               variant="outlined"
@@ -572,10 +575,13 @@ import PropertyDetailsComponent from "@/components/properties/PropertyDetailsCom
 import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNavigationDrawer.vue";
 import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
 import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavigationDrawer.vue";
+import { mapGetters } from "vuex";
+import { UserRoleEnums } from "@/commons/enums";
 
 export default {
   data() {
     return {
+      UserRoleEnums,
       statuses: ["DRAFT", "RUNNING", "APPROVED"],
       filteredStatus: null,
       staffId: null,
@@ -651,6 +657,7 @@ export default {
     totalPages() {
       return Math.ceil(this.totalCount / this.itemsPerPage);
     },
+    ...mapGetters(["getUser"]),
   },
 
   created() {
@@ -659,6 +666,9 @@ export default {
 
   methods: {
     ...mapActions(["setProcessing"]),
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
     setData() {
       let staffId = this.$route.params.id;
 
@@ -724,8 +734,15 @@ export default {
     },
     openSelectedRowDialog(event, row) {
       event;
-      this.selectedProperty = row.item;
-      this.drawer = true;
+      //if open in new route page below code should enable
+      this.$router.push({
+        path: "/properties/" + row.item.pid + "/" + row.item.propertyClass,
+        query: { id:this.$route.params.id,  last: "sf_d" },
+      });
+      
+      //if open in drawer below code should enable
+      // this.selectedProperty = row.item;
+      // this.drawer = true;
     },
     goToStaffPage() {
       this.$router.push("/staff");

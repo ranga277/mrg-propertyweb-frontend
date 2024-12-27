@@ -38,6 +38,14 @@
         </div>
       </div>
       <v-btn
+        v-if="
+          checkUserPermissions([
+            UserRoleEnums.CEO,
+            UserRoleEnums.MANAGER,
+            UserRoleEnums.FRANCHISEE,
+            UserRoleEnums.BDE,
+          ])
+        "
         variant="outlined"
         style="
           font-weight: 600;
@@ -65,13 +73,20 @@
 import StateChangeDrawer from "@/components/StateChangeDrawer.vue";
 import EventBus from "@/commons/EventBus";
 import Service from "@/services/api.service";
+import { mapGetters } from "vuex";
+import CommonFunctions from "@/commons/CommonFunctions";
+import { UserRoleEnums } from "@/commons/enums";
 
 export default {
   data() {
     return {
+      UserRoleEnums,
       showStateChangeDrawer: false,
       statusObj: {},
     };
+  },
+  computed: {
+    ...mapGetters(["getUser"]),
   },
   components: {
     StateChangeDrawer,
@@ -90,6 +105,9 @@ export default {
   //     },
   //   },
   methods: {
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
     closeNavigation() {
       this.showStateChangeDrawer = false;
       //   this.statusObj = {};

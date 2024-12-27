@@ -1652,7 +1652,11 @@
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
-import { PropertyTypeEnums, FilteringOperators } from "@/commons/enums";
+import {
+  PropertyTypeEnums,
+  FilteringOperators,
+  SellerStatusEnums,
+} from "@/commons/enums";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import { mapActions } from "vuex";
 
@@ -1676,7 +1680,7 @@ export default {
         unitNo: "",
         noOfUnitsOnFloor: 0,
         towerNoOrName: "",
-        floorNo: 0,
+        floorNo: "",
         noOfRooms: 0,
         noOfACs: 0,
         noOfAttachedBathrooms: 0,
@@ -1761,20 +1765,12 @@ export default {
         this.setProcessing(false);
         this.data = {};
       }, 500);
-      if (this.$route.query.last == "s_d") {
-        this.$router.push("/sellers/" + this.$route.query.id);
-      } else {
-        this.$router.push("/properties");
-      }
+      this.goToBackPage();
     },
     closeDialog() {
       this.showDialog = false;
       this.data = {};
-      if (this.$route.query.last == "s_d") {
-        this.$router.push("/sellers/" + this.$route.query.id);
-      } else {
-        this.$router.push("/properties");
-      }
+      this.goToBackPage();
     },
     addOrRemoveParking(val) {
       if (val > this.requestObj.parkings.length) {
@@ -1886,11 +1882,7 @@ export default {
           (res) => {
             console.log(res.data);
             this.Alert.success("Apartment updated!", true);
-            if (this.$route.query.last == "s_d") {
-              this.$router.push("/sellers/" + this.$route.query.id);
-            } else {
-              this.$router.push("/properties");
-            }
+            this.goToBackPage();
             this.setProcessing(false);
           },
           (err) => {
@@ -1898,6 +1890,47 @@ export default {
             this.setProcessing(false);
           }
         );
+      }
+    },
+    goToBackPage() {
+      if (this.$route.params.id == "x") {
+        if (this.$route.query.last == "s_d") {
+          this.$router.push("/sellers/" + this.$route.query.id);
+        } else {
+          this.$router.push("/properties");
+        }
+      } else {
+        // this.$router.push(
+        //   "/properties/" + this.$route.params.id + "/" + this.$route.query.type
+        // );
+        switch (this.$route.query.last) {
+          case "p_d":
+            this.$router.push({
+              path:
+                "/properties/" +
+                this.$route.params.id +
+                "/" +
+                this.$route.query.type,
+              query: { last: this.$route.query.last },
+            });
+            break;
+          case "s_d":
+          case "sf_d":
+          case "a_d":
+          case "b_d":
+            this.$router.push({
+              path:
+                "/properties/" +
+                this.$route.params.id +
+                "/" +
+                this.$route.query.type,
+              query: { id: this.$route.query.id, last: this.$route.query.last },
+            });
+            break;
+
+          default:
+            break;
+        }
       }
     },
 
@@ -1953,7 +1986,19 @@ export default {
     getSellersCount() {
       const options = {
         data: {
-          filterData: [],
+          filterData: [
+            {
+              property: "status",
+              value: SellerStatusEnums.ACTIVE,
+              operator: FilteringOperators.STRING_EQUAL,
+            },
+            {
+              property: "status",
+              value: SellerStatusEnums.ACTIVE_SELLER,
+              operator: FilteringOperators.STRING_EQUAL,
+              groupingOperator: "OR",
+            },
+          ],
         },
       };
 
@@ -1978,7 +2023,19 @@ export default {
           skip: 0,
           limit: totalCount,
           descending: false,
-          filterData: [],
+          filterData: [
+            {
+              property: "status",
+              value: SellerStatusEnums.ACTIVE,
+              operator: FilteringOperators.STRING_EQUAL,
+            },
+            {
+              property: "status",
+              value: SellerStatusEnums.ACTIVE_SELLER,
+              operator: FilteringOperators.STRING_EQUAL,
+              groupingOperator: "OR",
+            },
+          ],
           orderFields: ["createdAt desc"],
         },
       };

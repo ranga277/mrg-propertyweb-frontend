@@ -54,10 +54,17 @@
         >
           <v-btn
             v-if="
-              (props.item.status == DocumentStatusEnums.NEW &&
+              checkUserPermissions([
+                UserRoleEnums.CEO,
+                UserRoleEnums.MANAGER,
+                UserRoleEnums.BDE,
+                UserRoleEnums.FRANCHISEE,
+                UserRoleEnums.TC
+              ]) &&
+              ((props.item.status == DocumentStatusEnums.NEW &&
                 props.item.received == false) ||
-              (props.item.status == DocumentStatusEnums.REJECTED &&
-                props.item.received == true)
+                (props.item.status == DocumentStatusEnums.REJECTED &&
+                  props.item.received == true))
             "
             rounded
             variant="outlined"
@@ -68,12 +75,19 @@
           >
           <v-btn
             v-if="
-              (props.item.status == DocumentStatusEnums.NEW &&
+              checkUserPermissions([
+                UserRoleEnums.CEO,
+                UserRoleEnums.MANAGER,
+                UserRoleEnums.BDE,
+                UserRoleEnums.FRANCHISEE,
+                UserRoleEnums.TC
+              ]) &&
+              ((props.item.status == DocumentStatusEnums.NEW &&
                 props.item.received == true) ||
-              (props.item.status == DocumentStatusEnums.REJECTED &&
-                props.item.received == true) ||
-              (props.item.status == DocumentStatusEnums.ACCEPTED &&
-                props.item.received == true)
+                (props.item.status == DocumentStatusEnums.REJECTED &&
+                  props.item.received == true) ||
+                (props.item.status == DocumentStatusEnums.ACCEPTED &&
+                  props.item.received == true))
             "
             rounded
             variant="outlined"
@@ -112,12 +126,19 @@
             :color="primaryColor"
             width="100px"
             v-if="
-              (props.item.status == DocumentStatusEnums.NEW &&
+              checkUserPermissions([
+                UserRoleEnums.CEO,
+                UserRoleEnums.MANAGER,
+                UserRoleEnums.BDE,
+                UserRoleEnums.FRANCHISEE,
+                UserRoleEnums.TC
+              ]) &&
+              ((props.item.status == DocumentStatusEnums.NEW &&
                 props.item.received == true) ||
-              (props.item.status == DocumentStatusEnums.REJECTED &&
-                props.item.received == true) ||
-              (props.item.status == DocumentStatusEnums.ACCEPTED &&
-                props.item.received == true)
+                (props.item.status == DocumentStatusEnums.REJECTED &&
+                  props.item.received == true) ||
+                (props.item.status == DocumentStatusEnums.ACCEPTED &&
+                  props.item.received == true))
             "
             @click.stop="clearDocument(props.item)"
             >Clear</v-btn
@@ -152,14 +173,16 @@ import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&
 import Service from "@/services/api.service";
 import { mapActions } from "vuex";
 import EventBus from "@/commons/EventBus";
-import { DocumentStatusEnums } from "@/commons/enums";
+import { DocumentStatusEnums, UserRoleEnums } from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
 import PdfViewerDialog from "@/components/mediaViewers/PdfViewerDialog.vue";
 import ImageViewerDialog from "@/components/mediaViewers/ImageViewerDialog.vue";
+import { mapGetters } from "vuex";
 
 export default {
   data() {
     return {
+      UserRoleEnums,
       DocumentStatusEnums,
       primaryColor: ColorVariables.mainTxtColor,
       btnColor: ColorVariables.mainBtnColor,
@@ -223,6 +246,9 @@ export default {
     tabType: Object,
     propertyDetailObj: Object,
   },
+  computed: {
+    ...mapGetters(["getUser"]),
+  },
   mounted() {
     EventBus.on(
       "close-property-detail-navigation-drawer",
@@ -240,6 +266,9 @@ export default {
 
   methods: {
     ...mapActions(["setProcessing"]),
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
     statusChanged(status) {
       this.detailObj.status = status;
     },
