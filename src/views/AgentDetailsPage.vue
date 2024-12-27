@@ -916,8 +916,15 @@ export default {
     },
     openSelectedRowDialog(event, row) {
       event;
-      this.selectedProperty = row.item;
-      this.drawer = true;
+      //if open in new route page below code should enable
+      this.$router.push({
+        path: "/properties/" + row.item.pid + "/" + row.item.propertyClass,
+        query: { id: this.$route.params.id, last: "a_d" },
+      });
+
+      //if open in drawer below code should enable
+      // this.selectedProperty = row.item;
+      // this.drawer = true;
     },
   },
 };

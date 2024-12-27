@@ -1765,20 +1765,12 @@ export default {
         this.setProcessing(false);
         this.data = {};
       }, 500);
-      if (this.$route.query.last == "s_d") {
-        this.$router.push("/sellers/" + this.$route.query.id);
-      } else {
-        this.$router.push("/properties");
-      }
+      this.goToBackPage();
     },
     closeDialog() {
       this.showDialog = false;
       this.data = {};
-      if (this.$route.query.last == "s_d") {
-        this.$router.push("/sellers/" + this.$route.query.id);
-      } else {
-        this.$router.push("/properties");
-      }
+      this.goToBackPage();
     },
     addOrRemoveParking(val) {
       if (val > this.requestObj.parkings.length) {
@@ -1890,11 +1882,7 @@ export default {
           (res) => {
             console.log(res.data);
             this.Alert.success("Apartment updated!", true);
-            if (this.$route.query.last == "s_d") {
-              this.$router.push("/sellers/" + this.$route.query.id);
-            } else {
-              this.$router.push("/properties");
-            }
+            this.goToBackPage();
             this.setProcessing(false);
           },
           (err) => {
@@ -1902,6 +1890,47 @@ export default {
             this.setProcessing(false);
           }
         );
+      }
+    },
+    goToBackPage() {
+      if (this.$route.params.id == "x") {
+        if (this.$route.query.last == "s_d") {
+          this.$router.push("/sellers/" + this.$route.query.id);
+        } else {
+          this.$router.push("/properties");
+        }
+      } else {
+        // this.$router.push(
+        //   "/properties/" + this.$route.params.id + "/" + this.$route.query.type
+        // );
+        switch (this.$route.query.last) {
+          case "p_d":
+            this.$router.push({
+              path:
+                "/properties/" +
+                this.$route.params.id +
+                "/" +
+                this.$route.query.type,
+              query: { last: this.$route.query.last },
+            });
+            break;
+          case "s_d":
+          case "sf_d":
+          case "a_d":
+          case "b_d":
+            this.$router.push({
+              path:
+                "/properties/" +
+                this.$route.params.id +
+                "/" +
+                this.$route.query.type,
+              query: { id: this.$route.query.id, last: this.$route.query.last },
+            });
+            break;
+
+          default:
+            break;
+        }
       }
     },
 

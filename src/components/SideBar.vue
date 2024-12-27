@@ -278,7 +278,6 @@ export default {
           baseColor: "#3A3A3A",
           redirect: "/agents",
           permission: [
-            UserRoleEnums.BDE,
             UserRoleEnums.TC,
             UserRoleEnums.CEO,
             UserRoleEnums.MANAGER,

@@ -6,6 +6,7 @@
     <v-row
       class="rowContainerWrapper mb-2"
       style="display: flex; justify-content: flex-end; flex: 0"
+      v-if="checkUserPermissions([UserRoleEnums.CEO, UserRoleEnums.MANAGER])"
     >
       <v-btn
         @click="openDrawerNavigation"
@@ -70,10 +71,17 @@
           >
             <v-btn
               v-if="
-                (props.item.status == DocumentStatusEnums.NEW &&
+                checkUserPermissions([
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                  UserRoleEnums.BDE,
+                  UserRoleEnums.FRANCHISEE,
+                  UserRoleEnums.TC
+                ]) &&
+                ((props.item.status == DocumentStatusEnums.NEW &&
                   props.item.received == false) ||
-                (props.item.status == DocumentStatusEnums.REJECTED &&
-                  props.item.received == true)
+                  (props.item.status == DocumentStatusEnums.REJECTED &&
+                    props.item.received == true))
               "
               rounded
               variant="outlined"
@@ -84,12 +92,19 @@
             >
             <v-btn
               v-if="
-                (props.item.status == DocumentStatusEnums.NEW &&
+                checkUserPermissions([
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                  UserRoleEnums.BDE,
+                  UserRoleEnums.FRANCHISEE,
+                  UserRoleEnums.TC
+                ]) &&
+                ((props.item.status == DocumentStatusEnums.NEW &&
                   props.item.received == true) ||
-                (props.item.status == DocumentStatusEnums.REJECTED &&
-                  props.item.received == true) ||
-                (props.item.status == DocumentStatusEnums.ACCEPTED &&
-                  props.item.received == true)
+                  (props.item.status == DocumentStatusEnums.REJECTED &&
+                    props.item.received == true) ||
+                  (props.item.status == DocumentStatusEnums.ACCEPTED &&
+                    props.item.received == true))
               "
               rounded
               variant="outlined"
@@ -128,12 +143,19 @@
               :color="primaryColor"
               width="100px"
               v-if="
-                (props.item.status == DocumentStatusEnums.NEW &&
+                checkUserPermissions([
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                  UserRoleEnums.BDE,
+                  UserRoleEnums.FRANCHISEE,
+                  UserRoleEnums.TC
+                ]) &&
+                ((props.item.status == DocumentStatusEnums.NEW &&
                   props.item.received == true) ||
-                (props.item.status == DocumentStatusEnums.REJECTED &&
-                  props.item.received == true) ||
-                (props.item.status == DocumentStatusEnums.ACCEPTED &&
-                  props.item.received == true)
+                  (props.item.status == DocumentStatusEnums.REJECTED &&
+                    props.item.received == true) ||
+                  (props.item.status == DocumentStatusEnums.ACCEPTED &&
+                    props.item.received == true))
               "
               @click.stop="deleteDocument(props.item)"
               >Delete</v-btn
@@ -173,10 +195,13 @@ import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&
 import { mapActions } from "vuex";
 import PdfViewerDialog from "@/components/mediaViewers/PdfViewerDialog.vue";
 import ImageViewerDialog from "@/components/mediaViewers/ImageViewerDialog.vue";
+import { mapGetters } from "vuex";
+import { UserRoleEnums } from "@/commons/enums";
 
 export default {
   data() {
     return {
+      UserRoleEnums,
       showImageDialog: false,
       DocumentStatusEnums,
       itemsPerPage: -1,
@@ -264,9 +289,15 @@ export default {
     );
     EventBus.off("property-status-change-emitted", this.statusChanged);
   },
+  computed: {
+    ...mapGetters(["getUser"]),
+  },
 
   methods: {
     ...mapActions(["setProcessing"]),
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
     viewDocument(item) {
       this.viewItem = item;
       if (item.mediaType == "image") {

@@ -324,7 +324,11 @@
                     "
                     @click="addNewProperty"
                     :disabled="
-                      Object.keys(sellerObj).length > 0
+                      checkUserPermissions([
+                        UserRoleEnums.CEO,
+                        UserRoleEnums.MANAGER,
+                        UserRoleEnums.DATA_ENTRY,
+                      ]) && Object.keys(sellerObj).length > 0
                         ? sellerObj.status == SellerStatusEnums.ACTIVE ||
                           sellerObj.status == SellerStatusEnums.ACTIVE_SELLER
                           ? false
@@ -759,8 +763,15 @@ export default {
     },
     openSelectedRowDialog(event, row) {
       event;
-      this.selectedProperty = row.item;
-      this.drawer = true;
+      //if open in new route page below code should enable
+      this.$router.push({
+        path: "/properties/" + row.item.pid + "/" + row.item.propertyClass,
+        query: { id: this.$route.params.id, last: "s_d" },
+      });
+      
+      //if open in drawer below code should enable
+      // this.selectedProperty = row.item;
+      // this.drawer = true;
     },
     getPropertiesCount() {
       const options = {

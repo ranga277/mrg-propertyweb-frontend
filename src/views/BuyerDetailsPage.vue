@@ -355,8 +355,15 @@ export default {
   methods: {
     ...mapActions(["setProcessing"]),
     openDrawer(item) {
-      this.selectedProperty = item;
-      this.drawer = true;
+      //if open in new route page below code should enable
+      this.$router.push({
+        path: "/properties/" + item.pid + "/" + item.propertyClass,
+        query: { id: this.$route.params.id, last: "b_d" },
+      });
+
+      //if open in drawer below code should enable
+      // this.selectedProperty = item;
+      // this.drawer = true;
     },
     closeNaviationDrawer() {
       this.drawer = false;

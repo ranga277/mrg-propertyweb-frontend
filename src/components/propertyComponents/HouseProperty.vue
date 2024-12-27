@@ -2227,6 +2227,43 @@
         <v-btn @click="changeAgent(changeAgentType)"> Save Changes </v-btn>
       </v-row>
     </v-navigation-drawer>
+    <v-dialog v-model="showDialog" max-width="368px">
+      <v-card class="pa-2" style="border-radius: 5px">
+        <v-col
+          class="colContainerWrapper d-flex align-center justify-center pt-2"
+          style="flex: 0"
+        >
+          <div
+            class="mb-5"
+            style="font-size: 18px; display: flex; font-weight: bold"
+          >
+            House Registered!
+          </div>
+          <div class="mb-5" style="font-size: 14px; display: flex">
+            Would you like to add Images now?
+          </div>
+          <v-row
+            class="rowContainerWrapper d-flex align-center justify-center"
+            style="flex: 0"
+          >
+            <v-btn
+              color="white"
+              class="warning-button pl-8 pr-8 mx-2"
+              @click="closeDialog"
+            >
+              Cancel
+            </v-btn>
+            <v-btn
+              color="white"
+              class="active-button pl-8 pr-8 mx-2"
+              @click="confirmDialog"
+            >
+              Confirm
+            </v-btn>
+          </v-row>
+        </v-col>
+      </v-card>
+    </v-dialog>
   </div>
 </template>
 
@@ -2236,11 +2273,16 @@ import EventBus from "@/commons/EventBus";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
 import AddItemDialog from "@/components/AddItemDialogComponent.vue";
-import { PropertyTypeEnums, FilteringOperators, SellerStatusEnums } from "@/commons/enums";
+import {
+  PropertyTypeEnums,
+  FilteringOperators,
+  SellerStatusEnums,
+} from "@/commons/enums";
 import { mapActions } from "vuex";
 export default {
   data() {
     return {
+      showDialog: false,
       primaryColor: ColorVariables.mainTxtColor,
       requestObj: {
         sellerId: null,
@@ -2723,6 +2765,7 @@ export default {
       viewDialog: false,
       addItemObj: {},
       requiredRule: [(v) => !!v || "*Required"],
+      data: {},
     };
   },
   computed: {
@@ -2764,6 +2807,30 @@ export default {
     //     this.requestObj.parkings.length = val;
     //   }
     // },
+    showConfirmationDialog(data) {
+      this.data = data;
+      this.showDialog = true;
+    },
+    confirmDialog() {
+      this.setProcessing(true);
+      setTimeout(() => {
+        this.showDialog = false;
+        var obj = this.data;
+        var defaultImageUploaderOpen = true;
+        EventBus.emit("open-drawer-new-image-upload", {
+          data: JSON.parse(JSON.stringify(obj)),
+          defaultImageUploaderOpen: defaultImageUploaderOpen,
+        });
+        this.setProcessing(false);
+        this.data = {};
+      }, 500);
+      this.goToBackPage();
+    },
+    closeDialog() {
+      this.showDialog = false;
+      this.data = {};
+      this.goToBackPage();
+    },
     setType() {
       this.requestObj.type = PropertyTypeEnums.HOUSE;
     },
@@ -2786,11 +2853,7 @@ export default {
           (res) => {
             console.log(res.data);
             this.Alert.success("House created!", true);
-            if (this.$route.query.last == "s_d") {
-              this.$router.push("/sellers/" + this.$route.query.id);
-            } else {
-              this.$router.push("/properties");
-            }
+            this.showConfirmationDialog(res.data);
             this.setProcessing(false);
           },
           (err) => {
@@ -2864,11 +2927,7 @@ export default {
           (res) => {
             console.log(res.data);
             this.Alert.success("House updated!", true);
-            if (this.$route.query.last == "s_d") {
-              this.$router.push("/sellers/" + this.$route.query.id);
-            } else {
-              this.$router.push("/properties");
-            }
+            this.goToBackPage();
             this.setProcessing(false);
           },
           (err) => {
@@ -2878,11 +2937,52 @@ export default {
         );
       }
     },
+    goToBackPage() {
+      if (this.$route.params.id == "x") {
+        if (this.$route.query.last == "s_d") {
+          this.$router.push("/sellers/" + this.$route.query.id);
+        } else {
+          this.$router.push("/properties");
+        }
+      } else {
+        // this.$router.push(
+        //   "/properties/" + this.$route.params.id + "/" + this.$route.query.type
+        // );
+        switch (this.$route.query.last) {
+          case "p_d":
+            this.$router.push({
+              path:
+                "/properties/" +
+                this.$route.params.id +
+                "/" +
+                this.$route.query.type,
+              query: { last: this.$route.query.last },
+            });
+            break;
+          case "s_d":
+          case "sf_d":
+          case "a_d":
+          case "b_d":
+            this.$router.push({
+              path:
+                "/properties/" +
+                this.$route.params.id +
+                "/" +
+                this.$route.query.type,
+              query: { id: this.$route.query.id, last: this.$route.query.last },
+            });
+            break;
+
+          default:
+            break;
+        }
+      }
+    },
     getSellersCount() {
       const options = {
         data: {
           filterData: [
-          {
+            {
               property: "status",
               value: SellerStatusEnums.ACTIVE,
               operator: FilteringOperators.STRING_EQUAL,
@@ -2891,7 +2991,7 @@ export default {
               property: "status",
               value: SellerStatusEnums.ACTIVE_SELLER,
               operator: FilteringOperators.STRING_EQUAL,
-              groupingOperator: "OR"
+              groupingOperator: "OR",
             },
           ],
         },
@@ -2919,7 +3019,7 @@ export default {
           limit: totalCount,
           descending: false,
           filterData: [
-          {
+            {
               property: "status",
               value: SellerStatusEnums.ACTIVE,
               operator: FilteringOperators.STRING_EQUAL,
@@ -2928,7 +3028,7 @@ export default {
               property: "status",
               value: SellerStatusEnums.ACTIVE_SELLER,
               operator: FilteringOperators.STRING_EQUAL,
-              groupingOperator: "OR"
+              groupingOperator: "OR",
             },
           ],
           orderFields: ["createdAt desc"],
