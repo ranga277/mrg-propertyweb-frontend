@@ -270,6 +270,12 @@ export default {
           this.detailObj.attachedPhotos
         );
         this.updateHouse(this.detailObj);
+      } else if (this.detailObj.propertyClass == PropertyTypeEnums.LAND) {
+        EventBus.emit(
+          "image-upload-data-emitted",
+          this.detailObj.attachedPhotos
+        );
+        this.updateLand(this.detailObj);
       }
       //here need to add update requests for types as well
       this.setProcessing(false);
@@ -305,6 +311,30 @@ export default {
       };
 
       Service.updateHouse(
+        options,
+        (res) => {
+          if (res && this.defaultImageUploaderOpen) {
+            EventBus.emit("refresh-data-after-defaultImageUploaderOpen");
+            this.defaultImageUploaderOpen = false;
+          }
+        },
+        (err) => {
+          console.log(err);
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    updateLand(requestObj) {
+      const options = {
+        data: requestObj,
+      };
+
+      Service.updateLand(
         options,
         (res) => {
           if (res && this.defaultImageUploaderOpen) {

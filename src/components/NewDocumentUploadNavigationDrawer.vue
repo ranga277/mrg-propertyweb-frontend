@@ -310,6 +310,8 @@ export default {
               this.updateApartment(this.detailObj, response.data);
             else if (this.detailObj.propertyClass == PropertyTypeEnums.HOUSE)
               this.updateHouse(this.detailObj, response.data);
+            else if (this.detailObj.propertyClass == PropertyTypeEnums.LAND)
+              this.updateLand(this.detailObj, response.data);
             //here need to add update requests for types as well
             console.log("event send");
             EventBus.emit("new-document-upload-data-emitted", response.data);
@@ -357,6 +359,27 @@ export default {
       };
 
       Service.updateHouse(
+        options,
+        () => {},
+        (err) => {
+          console.log(err);
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    updateLand(requestObj, newDocument) {
+      //   this.setProcessing(true);
+      requestObj.documents.push(newDocument);
+      const options = {
+        data: requestObj,
+      };
+
+      Service.updateLand(
         options,
         () => {},
         (err) => {

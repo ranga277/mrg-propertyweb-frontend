@@ -7,7 +7,6 @@
       <v-col
         class="pa-0"
         style="display: flex; flex-direction: column; gap: 10px; flex: 1 0 auto"
-        v-if="unitRequestObj.propertyClass == PropertyTypeEnums.APARTMENT"
       >
         <v-row
           v-if="projectRequestObj && Object.keys(projectRequestObj).length > 0"
@@ -72,15 +71,19 @@
           style="border-radius: 10px; border: 1px solid #d3d3d3"
           :style="{ 'overflow-y': scrollNotNeeded ? 'none' : 'auto' }"
         >
-          <ApartmentInfo :unitRequestObj="unitRequestObj" />
+          <ApartmentInfo
+            :unitRequestObj="unitRequestObj"
+            v-if="unitRequestObj.propertyClass == PropertyTypeEnums.APARTMENT"
+          />
+          <HouseInfo
+            :unitRequestObj="unitRequestObj"
+            v-if="unitRequestObj.propertyClass == PropertyTypeEnums.HOUSE"
+          />
+          <LandInfo
+            :unitRequestObj="unitRequestObj"
+            v-if="unitRequestObj.propertyClass == PropertyTypeEnums.LAND"
+          />
         </v-row>
-      </v-col>
-      <v-col
-        class="pa-0"
-        style="display: flex; flex-direction: column; gap: 10px; flex: 1 0 auto"
-        v-if="unitRequestObj.propertyClass == PropertyTypeEnums.HOUSE"
-      >
-        <HouseInfo :unitRequestObj="unitRequestObj" />
       </v-col>
     </v-row>
   </div>
@@ -92,7 +95,8 @@ import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&
 import EventBus from "@/commons/EventBus";
 import ApartmentProjectInfo from "@/components/properties/ProjectInfo/ApartmentProjectInfo.vue";
 import ApartmentInfo from "@/components/properties/PropertyInfo/ApartmentInfo.vue";
-import HouseInfo from "./PropertyInfo/HouseInfo.vue";
+import HouseInfo from "@/components/properties/PropertyInfo/HouseInfo.vue";
+import LandInfo from "@/components/properties/PropertyInfo/HouseInfo.vue";
 import { PropertyTypeEnums } from "@/commons/enums";
 
 export default {
@@ -110,6 +114,7 @@ export default {
     ApartmentProjectInfo,
     ApartmentInfo,
     HouseInfo,
+    LandInfo,
   },
   props: {
     activeTab: String,
