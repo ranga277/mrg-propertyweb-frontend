@@ -779,6 +779,11 @@ export default {
       // this.selectedProperty = row.item;
       // this.drawer = true;
     },
+    isfilterByOwn(permission) {
+      if (CommonFunctions.checkUserPermissions(this.getUser, permission))
+        return true;
+      else return false;
+    },
     getPropertiesCount() {
       const options = {
         data: {
@@ -787,6 +792,15 @@ export default {
               property: "sellerId",
               value: this.sellerId,
               operator: this.FilteringOperators.STRING_EQUAL,
+            },
+            {
+              property: "own",
+              value: this.isfilterByOwn([
+                UserRoleEnums.BDE,
+                UserRoleEnums.FRANCHISEE,
+              ]),
+              operator: this.FilteringOperators.CUSTOM,
+              groupingOperator: "AND",
             },
             {
               property: "pid",
@@ -833,6 +847,15 @@ export default {
               property: "sellerId",
               value: this.sellerId,
               operator: this.FilteringOperators.STRING_EQUAL,
+            },
+            {
+              property: "own",
+              value: this.isfilterByOwn([
+                UserRoleEnums.BDE,
+                UserRoleEnums.FRANCHISEE,
+              ]),
+              operator: this.FilteringOperators.CUSTOM,
+              groupingOperator: "AND",
             },
             {
               property: "pid",

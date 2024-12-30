@@ -737,9 +737,9 @@ export default {
       //if open in new route page below code should enable
       this.$router.push({
         path: "/properties/" + row.item.pid + "/" + row.item.propertyClass,
-        query: { id:this.$route.params.id,  last: "sf_d" },
+        query: { id: this.$route.params.id, last: "sf_d" },
       });
-      
+
       //if open in drawer below code should enable
       // this.selectedProperty = row.item;
       // this.drawer = true;
@@ -775,6 +775,11 @@ export default {
         }
       );
     },
+    isfilterByOwn(permission) {
+      if (CommonFunctions.checkUserPermissions(this.getUser, permission))
+        return true;
+      else return false;
+    },
     getPropertiesCount() {
       var options = {
         data: {
@@ -788,6 +793,15 @@ export default {
             property: "rentAgentId",
             value: this.staffId,
             operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "own",
+            value: this.isfilterByOwn([
+              UserRoleEnums.BDE,
+              UserRoleEnums.FRANCHISEE,
+            ]),
+            operator: this.FilteringOperators.CUSTOM,
+            groupingOperator: "AND",
           },
           {
             property: "pid",
@@ -810,6 +824,15 @@ export default {
             property: "sellAgentId",
             value: this.staffId,
             operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "own",
+            value: this.isfilterByOwn([
+              UserRoleEnums.BDE,
+              UserRoleEnums.FRANCHISEE,
+            ]),
+            operator: this.FilteringOperators.CUSTOM,
+            groupingOperator: "AND",
           },
           {
             property: "pid",
@@ -863,6 +886,15 @@ export default {
             operator: this.FilteringOperators.STRING_EQUAL,
           },
           {
+            property: "own",
+            value: this.isfilterByOwn([
+              UserRoleEnums.BDE,
+              UserRoleEnums.FRANCHISEE,
+            ]),
+            operator: this.FilteringOperators.CUSTOM,
+            groupingOperator: "AND",
+          },
+          {
             property: "pid",
             value: this.searchStr,
             operator: "CONTAINS",
@@ -883,6 +915,15 @@ export default {
             property: "sellAgentId",
             value: this.staffId,
             operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "own",
+            value: this.isfilterByOwn([
+              UserRoleEnums.BDE,
+              UserRoleEnums.FRANCHISEE,
+            ]),
+            operator: this.FilteringOperators.CUSTOM,
+            groupingOperator: "AND",
           },
           {
             property: "pid",

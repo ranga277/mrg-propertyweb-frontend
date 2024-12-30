@@ -817,20 +817,20 @@ export default {
           limit: itemsPerPage,
           descending: false,
           filterData: [
-            {
-              property: "own",
-              value: this.isfilterByOwn([
-                UserRoleEnums.BDE,
-                UserRoleEnums.FRANCHISEE,
-              ]),
-              operator: this.FilteringOperators.CUSTOM,
-            },
+            // {
+            //   property: "own",
+            //   value: this.isfilterByOwn([
+            //     UserRoleEnums.BDE,
+            //     UserRoleEnums.FRANCHISEE,
+            //   ]),
+            //   operator: this.FilteringOperators.CUSTOM,
+            // },
             {
               property: "pid",
               value: this.searchStr,
               operator: "CONTAINS",
               group: "search",
-              groupingOperator: "AND",
+              // groupingOperator: "AND",
             },
             {
               property: "sellerName",
@@ -884,20 +884,20 @@ export default {
       const options = {
         data: {
           filterData: [
-            {
-              property: "own",
-              value: this.isfilterByOwn([
-                UserRoleEnums.BDE,
-                UserRoleEnums.FRANCHISEE,
-              ]),
-              operator: this.FilteringOperators.CUSTOM,
-            },
+            // {
+            //   property: "own",
+            //   value: this.isfilterByOwn([
+            //     UserRoleEnums.BDE,
+            //     UserRoleEnums.FRANCHISEE,
+            //   ]),
+            //   operator: this.FilteringOperators.CUSTOM,
+            // },
             {
               property: "pid",
               value: this.searchStr,
               operator: "CONTAINS",
               group: "search",
-              groupingOperator: "AND",
+              // groupingOperator: "AND",
             },
             {
               property: "sellerName",
@@ -943,20 +943,20 @@ export default {
           limit: itemsPerPage,
           descending: false,
           filterData: [
-            {
-              property: "own",
-              value: this.isfilterByOwn([
-                UserRoleEnums.BDE,
-                UserRoleEnums.FRANCHISEE,
-              ]),
-              operator: this.FilteringOperators.CUSTOM,
-            },
+            // {
+            //   property: "own",
+            //   value: this.isfilterByOwn([
+            //     UserRoleEnums.BDE,
+            //     UserRoleEnums.FRANCHISEE,
+            //   ]),
+            //   operator: this.FilteringOperators.CUSTOM,
+            // },
             {
               property: "pid",
               value: this.searchStr,
               operator: "CONTAINS",
               group: "search",
-              groupingOperator: "AND",
+              // groupingOperator: "AND",
             },
             {
               property: "sellerName",
@@ -1003,20 +1003,20 @@ export default {
       const options = {
         data: {
           filterData: [
-            {
-              property: "own",
-              value: this.isfilterByOwn([
-                UserRoleEnums.BDE,
-                UserRoleEnums.FRANCHISEE,
-              ]),
-              operator: this.FilteringOperators.CUSTOM,
-            },
+            // {
+            //   property: "own",
+            //   value: this.isfilterByOwn([
+            //     UserRoleEnums.BDE,
+            //     UserRoleEnums.FRANCHISEE,
+            //   ]),
+            //   operator: this.FilteringOperators.CUSTOM,
+            // },
             {
               property: "pid",
               value: this.searchStr,
               operator: "CONTAINS",
               group: "search",
-              groupingOperator: "AND",
+              // groupingOperator: "AND",
             },
             {
               property: "sellerName",
@@ -1055,20 +1055,20 @@ export default {
           limit: itemsPerPage,
           descending: false,
           filterData: [
-            {
-              property: "own",
-              value: this.isfilterByOwn([
-                UserRoleEnums.BDE,
-                UserRoleEnums.FRANCHISEE,
-              ]),
-              operator: this.FilteringOperators.CUSTOM,
-            },
+            // {
+            //   property: "own",
+            //   value: this.isfilterByOwn([
+            //     UserRoleEnums.BDE,
+            //     UserRoleEnums.FRANCHISEE,
+            //   ]),
+            //   operator: this.FilteringOperators.CUSTOM,
+            // },
             {
               property: "pid",
               value: this.searchStr,
               operator: "CONTAINS",
               group: "search",
-              groupingOperator: "AND",
+              // groupingOperator: "AND",
             },
             {
               property: "sellerName",
@@ -1115,20 +1115,20 @@ export default {
       const options = {
         data: {
           filterData: [
-            {
-              property: "own",
-              value: this.isfilterByOwn([
-                UserRoleEnums.BDE,
-                UserRoleEnums.FRANCHISEE,
-              ]),
-              operator: this.FilteringOperators.CUSTOM,
-            },
+            // {
+            //   property: "own",
+            //   value: this.isfilterByOwn([
+            //     UserRoleEnums.BDE,
+            //     UserRoleEnums.FRANCHISEE,
+            //   ]),
+            //   operator: this.FilteringOperators.CUSTOM,
+            // },
             {
               property: "pid",
               value: this.searchStr,
               operator: "CONTAINS",
               group: "search",
-              groupingOperator: "AND",
+              // groupingOperator: "AND",
             },
             {
               property: "sellerName",

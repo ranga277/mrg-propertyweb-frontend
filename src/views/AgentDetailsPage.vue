@@ -29,6 +29,9 @@
           </div>
           <div>
             <v-btn
+              v-if="
+                checkUserPermissions([UserRoleEnums.CEO, UserRoleEnums.MANAGER])
+              "
               @click="editAgent"
               class="main-btn-theme-class"
               variant="outlined"
@@ -572,10 +575,13 @@ import PropertyDetailsComponent from "@/components/properties/PropertyDetailsCom
 import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNavigationDrawer.vue";
 import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
 import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavigationDrawer.vue";
+import { UserRoleEnums } from "@/commons/enums";
+import { mapGetters } from "vuex";
 
 export default {
   data() {
     return {
+      UserRoleEnums,
       statuses: ["DRAFT", "RUNNING", "APPROVED"],
       filteredStatus: null,
       agentId: null,
@@ -651,6 +657,7 @@ export default {
     totalPages() {
       return Math.ceil(this.totalCount / this.itemsPerPage);
     },
+    ...mapGetters(["getUser"]),
   },
 
   created() {
@@ -659,6 +666,9 @@ export default {
 
   methods: {
     ...mapActions(["setProcessing"]),
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
     setData() {
       let agentId = this.$route.params.id;
 
@@ -753,6 +763,11 @@ export default {
         }
       );
     },
+    isfilterByOwn(permission) {
+      if (CommonFunctions.checkUserPermissions(this.getUser, permission))
+        return true;
+      else return false;
+    },
     getPropertiesCount() {
       var options = {
         data: {
@@ -766,6 +781,15 @@ export default {
             property: "rentAgentId",
             value: this.agentId,
             operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "own",
+            value: this.isfilterByOwn([
+              UserRoleEnums.BDE,
+              UserRoleEnums.FRANCHISEE,
+            ]),
+            operator: this.FilteringOperators.CUSTOM,
+            groupingOperator: "AND",
           },
           {
             property: "pid",
@@ -788,6 +812,15 @@ export default {
             property: "sellAgentId",
             value: this.agentId,
             operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "own",
+            value: this.isfilterByOwn([
+              UserRoleEnums.BDE,
+              UserRoleEnums.FRANCHISEE,
+            ]),
+            operator: this.FilteringOperators.CUSTOM,
+            groupingOperator: "AND",
           },
           {
             property: "pid",
@@ -841,6 +874,15 @@ export default {
             operator: this.FilteringOperators.STRING_EQUAL,
           },
           {
+            property: "own",
+            value: this.isfilterByOwn([
+              UserRoleEnums.BDE,
+              UserRoleEnums.FRANCHISEE,
+            ]),
+            operator: this.FilteringOperators.CUSTOM,
+            groupingOperator: "AND",
+          },
+          {
             property: "pid",
             value: this.searchStr,
             operator: "CONTAINS",
@@ -861,6 +903,15 @@ export default {
             property: "sellAgentId",
             value: this.agentId,
             operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "own",
+            value: this.isfilterByOwn([
+              UserRoleEnums.BDE,
+              UserRoleEnums.FRANCHISEE,
+            ]),
+            operator: this.FilteringOperators.CUSTOM,
+            groupingOperator: "AND",
           },
           {
             property: "pid",
