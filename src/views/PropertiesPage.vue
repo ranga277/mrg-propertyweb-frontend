@@ -142,7 +142,11 @@
         style="background-color: white; border-radius: 10px"
       >
         <template v-slot:tab="{ item }">
-          <v-tab :value="item.value" @click="tabValueChanged(item.value)">
+          <v-tab
+            :value="item.value"
+            :disabled="item.disabled"
+            @click="tabValueChanged(item.value)"
+          >
             <div class="d-flex flex-column" style="font-weight: bold">
               <span>{{ item.name }}</span>
             </div>
@@ -524,18 +528,22 @@ export default {
         {
           name: "Land",
           value: PropertyTypeEnums.LAND,
+          disabled: true,
         },
         {
           name: "Commercial Property",
           value: PropertyTypeEnums.COMMERCIAL_PROPERTY,
+          disabled: true,
         },
         {
           name: "House",
           value: PropertyTypeEnums.HOUSE,
+          disabled: true,
         },
         {
           name: "Apartment",
           value: PropertyTypeEnums.APARTMENT,
+          disabled: true,
         },
       ],
     };
@@ -548,7 +556,7 @@ export default {
     totalPages() {
       return Math.ceil(this.totalCount / this.itemsPerPage);
     },
-    ...mapGetters(["getUser"]),
+    ...mapGetters(["getUser", "getUserDetails"]),
   },
   mounted() {
     EventBus.on("refresh-data-after-defaultImageUploaderOpen", this.reloadList);
@@ -560,6 +568,63 @@ export default {
     );
   },
   created() {
+    this.tabValue = this.checkUserPermissions([
+      UserRoleEnums.BDE,
+      UserRoleEnums.FRANCHISEE,
+    ])
+      ? this.getUserDetails.propertyClass
+      : PropertyTypeEnums.APARTMENT;
+    this.tabs = [
+      {
+        name: "Land",
+        value: PropertyTypeEnums.LAND,
+        disabled: this.checkUserPermissions([
+          UserRoleEnums.BDE,
+          UserRoleEnums.FRANCHISEE,
+        ])
+          ? this.getUserDetails.propertyClass == PropertyTypeEnums.LAND
+            ? false
+            : true
+          : false,
+      },
+      {
+        name: "Commercial Property",
+        value: PropertyTypeEnums.COMMERCIAL_PROPERTY,
+        disabled: this.checkUserPermissions([
+          UserRoleEnums.BDE,
+          UserRoleEnums.FRANCHISEE,
+        ])
+          ? this.getUserDetails.propertyClass ==
+            PropertyTypeEnums.COMMERCIAL_PROPERTY
+            ? false
+            : true
+          : false,
+      },
+      {
+        name: "House",
+        value: PropertyTypeEnums.HOUSE,
+        disabled: this.checkUserPermissions([
+          UserRoleEnums.BDE,
+          UserRoleEnums.FRANCHISEE,
+        ])
+          ? this.getUserDetails.propertyClass == PropertyTypeEnums.HOUSE
+            ? false
+            : true
+          : false,
+      },
+      {
+        name: "Apartment",
+        value: PropertyTypeEnums.APARTMENT,
+        disabled: this.checkUserPermissions([
+          UserRoleEnums.BDE,
+          UserRoleEnums.FRANCHISEE,
+        ])
+          ? this.getUserDetails.propertyClass == PropertyTypeEnums.APARTMENT
+            ? false
+            : true
+          : false,
+      },
+    ];
     this.getListData(this.tabValue);
   },
   methods: {
@@ -584,8 +649,8 @@ export default {
           this.getApartmentsList(this.currentPage, this.itemsPerPage);
           break;
         case PropertyTypeEnums.LAND:
-        this.getLandsCount();
-        this.getLandsList(this.currentPage, this.itemsPerPage);
+          this.getLandsCount();
+          this.getLandsList(this.currentPage, this.itemsPerPage);
           break;
         case PropertyTypeEnums.COMMERCIAL_PROPERTY:
           break;
@@ -667,7 +732,7 @@ export default {
           ];
           break;
         case PropertyTypeEnums.LAND:
-        this.headers = [
+          this.headers = [
             { title: "Image", key: "imageUrl", width: "120px" },
             { title: "ID", key: "pid" },
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
@@ -811,52 +876,85 @@ export default {
     },
     getApartmentsList(currentPage, itemsPerPage) {
       this.loading = true;
-      const options = {
+      var options = {
         data: {
           skip: (currentPage - 1) * itemsPerPage, // 1-> 0-10 , 2-> 10-20
           limit: itemsPerPage,
           descending: false,
-          filterData: [
-            // {
-            //   property: "own",
-            //   value: this.isfilterByOwn([
-            //     UserRoleEnums.BDE,
-            //     UserRoleEnums.FRANCHISEE,
-            //   ]),
-            //   operator: this.FilteringOperators.CUSTOM,
-            // },
-            {
-              property: "pid",
-              value: this.searchStr,
-              operator: "CONTAINS",
-              group: "search",
-              // groupingOperator: "AND",
-            },
-            {
-              property: "sellerName",
-              value: this.searchStr,
-              operator: "CONTAINS",
-              groupingOperator: "OR",
-              group: "search",
-            },
-            {
-              property: "projectName",
-              value: this.searchStr,
-              operator: "CONTAINS",
-              groupingOperator: "OR",
-              group: "search",
-            },
-            {
-              property: "locationCity",
-              value: this.searchStr,
-              operator: "CONTAINS",
-              groupingOperator: "OR",
-              group: "search",
-            },
-          ],
+          filterData: [],
           orderFields: ["createdAt desc"],
         },
       };
+
+      if (
+        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      ) {
+        options.data.filterData = [
+          {
+            property: "rentOrSell",
+            value: this.searchStr,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "pid",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            group: "search",
+            groupingOperator: "AND",
+          },
+          {
+            property: "sellerName",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "projectName",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "locationCity",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+        ];
+      } else {
+        options.data.filterData = [
+          {
+            property: "pid",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            group: "search",
+          },
+          {
+            property: "sellerName",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "projectName",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "locationCity",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+        ];
+      }
 
       Service.getApartmentsList(
         options,
@@ -881,48 +979,81 @@ export default {
       );
     },
     getApartmentsCount() {
-      const options = {
+      var options = {
         data: {
-          filterData: [
-            // {
-            //   property: "own",
-            //   value: this.isfilterByOwn([
-            //     UserRoleEnums.BDE,
-            //     UserRoleEnums.FRANCHISEE,
-            //   ]),
-            //   operator: this.FilteringOperators.CUSTOM,
-            // },
-            {
-              property: "pid",
-              value: this.searchStr,
-              operator: "CONTAINS",
-              group: "search",
-              // groupingOperator: "AND",
-            },
-            {
-              property: "sellerName",
-              value: this.searchStr,
-              operator: "CONTAINS",
-              groupingOperator: "OR",
-              group: "search",
-            },
-            {
-              property: "projectName",
-              value: this.searchStr,
-              operator: "CONTAINS",
-              groupingOperator: "OR",
-              group: "search",
-            },
-            {
-              property: "locationCity",
-              value: this.searchStr,
-              operator: "CONTAINS",
-              groupingOperator: "OR",
-              group: "search",
-            },
-          ],
+          filterData: [],
         },
       };
+
+      if (
+        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      ) {
+        options.data.filterData = [
+          {
+            property: "rentOrSell",
+            value: this.getUserDetails.propertyClass,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "pid",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            group: "search",
+            groupingOperator: "AND",
+          },
+          {
+            property: "sellerName",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "projectName",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "locationCity",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+        ];
+      } else {
+        options.data.filterData = [
+          {
+            property: "pid",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            group: "search",
+          },
+          {
+            property: "sellerName",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "projectName",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "locationCity",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+        ];
+      }
 
       Service.getApartmentsCount(
         options,
@@ -937,45 +1068,71 @@ export default {
     },
     getHousesList(currentPage, itemsPerPage) {
       this.loading = true;
-      const options = {
+      var options = {
         data: {
           skip: (currentPage - 1) * itemsPerPage, // 1-> 0-10 , 2-> 10-20
           limit: itemsPerPage,
           descending: false,
-          filterData: [
-            // {
-            //   property: "own",
-            //   value: this.isfilterByOwn([
-            //     UserRoleEnums.BDE,
-            //     UserRoleEnums.FRANCHISEE,
-            //   ]),
-            //   operator: this.FilteringOperators.CUSTOM,
-            // },
-            {
-              property: "pid",
-              value: this.searchStr,
-              operator: "CONTAINS",
-              group: "search",
-              // groupingOperator: "AND",
-            },
-            {
-              property: "sellerName",
-              value: this.searchStr,
-              operator: "CONTAINS",
-              groupingOperator: "OR",
-              group: "search",
-            },
-            {
-              property: "locationCity",
-              value: this.searchStr,
-              operator: "CONTAINS",
-              groupingOperator: "OR",
-              group: "search",
-            },
-          ],
+          filterData: [],
           orderFields: ["createdAt desc"],
         },
       };
+
+      if (
+        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      ) {
+        options.data.filterData = [
+          {
+            property: "rentOrSell",
+            value: this.getUserDetails.propertyClass,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "pid",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            group: "search",
+            groupingOperator: "AND",
+          },
+          {
+            property: "sellerName",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "locationCity",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+        ];
+      } else {
+        options.data.filterData = [
+          {
+            property: "pid",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            group: "search",
+          },
+          {
+            property: "sellerName",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "locationCity",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+        ];
+      }
 
       Service.getHousesList(
         options,
@@ -1000,41 +1157,67 @@ export default {
       );
     },
     getHousesCount() {
-      const options = {
+      var options = {
         data: {
-          filterData: [
-            // {
-            //   property: "own",
-            //   value: this.isfilterByOwn([
-            //     UserRoleEnums.BDE,
-            //     UserRoleEnums.FRANCHISEE,
-            //   ]),
-            //   operator: this.FilteringOperators.CUSTOM,
-            // },
-            {
-              property: "pid",
-              value: this.searchStr,
-              operator: "CONTAINS",
-              group: "search",
-              // groupingOperator: "AND",
-            },
-            {
-              property: "sellerName",
-              value: this.searchStr,
-              operator: "CONTAINS",
-              groupingOperator: "OR",
-              group: "search",
-            },
-            {
-              property: "locationCity",
-              value: this.searchStr,
-              operator: "CONTAINS",
-              groupingOperator: "OR",
-              group: "search",
-            },
-          ],
+          filterData: [],
         },
       };
+
+      if (
+        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      ) {
+        options.data.filterData = [
+          {
+            property: "rentOrSell",
+            value: this.getUserDetails.propertyClass,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "pid",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            group: "search",
+            groupingOperator: "AND",
+          },
+          {
+            property: "sellerName",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "locationCity",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+        ];
+      } else {
+        options.data.filterData = [
+          {
+            property: "pid",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            group: "search",
+          },
+          {
+            property: "sellerName",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "locationCity",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+        ];
+      }
 
       Service.getHousesCount(
         options,
@@ -1049,45 +1232,71 @@ export default {
     },
     getLandsList(currentPage, itemsPerPage) {
       this.loading = true;
-      const options = {
+      var options = {
         data: {
           skip: (currentPage - 1) * itemsPerPage, // 1-> 0-10 , 2-> 10-20
           limit: itemsPerPage,
           descending: false,
-          filterData: [
-            // {
-            //   property: "own",
-            //   value: this.isfilterByOwn([
-            //     UserRoleEnums.BDE,
-            //     UserRoleEnums.FRANCHISEE,
-            //   ]),
-            //   operator: this.FilteringOperators.CUSTOM,
-            // },
-            {
-              property: "pid",
-              value: this.searchStr,
-              operator: "CONTAINS",
-              group: "search",
-              // groupingOperator: "AND",
-            },
-            {
-              property: "sellerName",
-              value: this.searchStr,
-              operator: "CONTAINS",
-              groupingOperator: "OR",
-              group: "search",
-            },
-            {
-              property: "locationCity",
-              value: this.searchStr,
-              operator: "CONTAINS",
-              groupingOperator: "OR",
-              group: "search",
-            },
-          ],
+          filterData: [],
           orderFields: ["createdAt desc"],
         },
       };
+
+      if (
+        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      ) {
+        options.data.filterData = [
+          {
+            property: "rentOrSell",
+            value: this.getUserDetails.propertyClass,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "pid",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            group: "search",
+            groupingOperator: "AND",
+          },
+          {
+            property: "sellerName",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "locationCity",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+        ];
+      } else {
+        options.data.filterData = [
+          {
+            property: "pid",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            group: "search",
+          },
+          {
+            property: "sellerName",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "locationCity",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+        ];
+      }
 
       Service.getLandsList(
         options,
@@ -1112,41 +1321,67 @@ export default {
       );
     },
     getLandsCount() {
-      const options = {
+      var options = {
         data: {
-          filterData: [
-            // {
-            //   property: "own",
-            //   value: this.isfilterByOwn([
-            //     UserRoleEnums.BDE,
-            //     UserRoleEnums.FRANCHISEE,
-            //   ]),
-            //   operator: this.FilteringOperators.CUSTOM,
-            // },
-            {
-              property: "pid",
-              value: this.searchStr,
-              operator: "CONTAINS",
-              group: "search",
-              // groupingOperator: "AND",
-            },
-            {
-              property: "sellerName",
-              value: this.searchStr,
-              operator: "CONTAINS",
-              groupingOperator: "OR",
-              group: "search",
-            },
-            {
-              property: "locationCity",
-              value: this.searchStr,
-              operator: "CONTAINS",
-              groupingOperator: "OR",
-              group: "search",
-            },
-          ],
+          filterData: [],
         },
       };
+
+      if (
+        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      ) {
+        options.data.filterData = [
+          {
+            property: "rentOrSell",
+            value: this.getUserDetails.propertyClass,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "pid",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            group: "search",
+            groupingOperator: "AND",
+          },
+          {
+            property: "sellerName",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "locationCity",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+        ];
+      } else {
+        options.data.filterData = [
+          {
+            property: "pid",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            group: "search",
+          },
+          {
+            property: "sellerName",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "locationCity",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+        ];
+      }
 
       Service.getLandsCount(
         options,
