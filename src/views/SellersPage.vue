@@ -516,6 +516,11 @@ export default {
       this.getSellersList(this.currentPage, this.itemsPerPage);
       console.log("lastPage");
     },
+    isfilterByOwn(permission) {
+      if (CommonFunctions.checkUserPermissions(this.getUser, permission))
+        return true;
+      else return false;
+    },
 
     getSellersCount() {
       const options = {
@@ -527,6 +532,15 @@ export default {
               operator: this.filteredStatus
                 ? this.FilteringOperators.STRING_EQUAL
                 : this.FilteringOperators.STRING_NOT_EQUAL,
+            },
+            {
+              property: "own",
+              value: this.isfilterByOwn([
+                UserRoleEnums.BDE,
+                UserRoleEnums.FRANCHISEE,
+              ]),
+              operator: this.FilteringOperators.CUSTOM,
+              groupingOperator: "AND",
             },
             {
               property: "fullName",
@@ -589,6 +603,15 @@ export default {
               operator: this.filteredStatus
                 ? this.FilteringOperators.STRING_EQUAL
                 : this.FilteringOperators.STRING_NOT_EQUAL,
+            },
+            {
+              property: "own",
+              value: this.isfilterByOwn([
+                UserRoleEnums.BDE,
+                UserRoleEnums.FRANCHISEE,
+              ]),
+              operator: this.FilteringOperators.CUSTOM,
+              groupingOperator: "AND",
             },
             {
               property: "fullName",

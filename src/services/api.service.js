@@ -342,6 +342,38 @@ class Service {
         CALLERS.caller(options, callback, errorCallback);
     }
 
+    //Lands
+
+    getLandsCount(options, callback, errorCallback) {
+        options.url = `/lands/count`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getLandsList(options, callback, errorCallback) {
+        options.url = `/lands/list`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    createLand(options, callback, errorCallback) {
+        options.url = `/lands/`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getLand(options, callback, errorCallback) {
+        options.url = `/lands/${options.id}`;
+        options.method = Methods.GET;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    updateLand(options, callback, errorCallback) {
+        options.url = `/lands/`;
+        options.method = Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
     // Documents
     getDocumentsCount(options, callback, errorCallback) {
         options.url = `/documents/count`;
