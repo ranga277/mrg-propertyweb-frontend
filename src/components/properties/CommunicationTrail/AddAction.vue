@@ -28,18 +28,24 @@
             {{ action.type }}
           </v-chip>
 
-          <input
+           <input
+            v-if="actionTime"
             type="datetime-local"
             name="datetime"
             v-model="actionTime"
             class="mr-3"
-            :style="{
-              width: actionTime ? '200px' : '20px',
-              border: 'none',
-              outline: 'none',
-            }"
             @input="sendActionTime"
           />
+          <v-icon
+            v-else
+            class="mr-3"
+            @click="
+              showDateTimeInput = true;
+              setCurrentTime();
+            "
+          >
+            mdi-calendar
+          </v-icon>
           <v-text-field
             label="comment"
             variant="solo"
@@ -151,17 +157,23 @@
           </v-chip>
 
           <input
+            v-if="actionTime"
             type="datetime-local"
             name="datetime"
             v-model="actionTime"
             class="mr-3"
-            :style="{
-              width: actionTime ? '200px' : '20px',
-              border: 'none',
-              outline: 'none',
-            }"
             @input="sendActionTime"
           />
+          <v-icon
+            v-else
+            class="mr-3"
+            @click="
+              showDateTimeInput = true;
+              setCurrentTime();
+            "
+          >
+            mdi-calendar
+          </v-icon>
           <v-text-field
             label="comment"
             variant="solo"
