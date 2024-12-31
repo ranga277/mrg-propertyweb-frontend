@@ -30,7 +30,6 @@
 
           <input
             type="datetime-local"
-            id="datetime"
             name="datetime"
             v-model="actionTime"
             class="mr-3"
@@ -90,18 +89,23 @@
           </v-chip>
 
           <input
+            v-if="actionTime"
             type="datetime-local"
-            id="datetime"
             name="datetime"
             v-model="actionTime"
             class="mr-3"
-            :style="{
-              width: actionTime ? '200px' : '20px',
-              border: 'none',
-              outline: 'none',
-            }"
             @input="sendActionTime"
           />
+          <v-icon
+            v-else
+            class="mr-3"
+            @click="
+              showDateTimeInput = true;
+              setCurrentTime();
+            "
+          >
+            mdi-calendar
+          </v-icon>
 
           <v-text-field
             label="comment"
@@ -148,7 +152,6 @@
 
           <input
             type="datetime-local"
-            id="datetime"
             name="datetime"
             v-model="actionTime"
             class="mr-3"
@@ -231,10 +234,14 @@ export default {
       // currentTime: new Date().toISOString().slice(0, 16),
       // currentTime,
       actionTime: null,
+      showDateTimeInput: false,
     };
   },
 
   watch: {
+    actionTime(val) {
+      console.log(">>>>", val);
+    },
     newEntryUserType() {
       this.action = null;
       this.isBuyerItemSelected = false;
@@ -258,6 +265,15 @@ export default {
   },
 
   methods: {
+    setCurrentTime() {
+      // If actionTime is empty, set it to current time
+      if (!this.actionTime) {
+          // Get current time in Asia/Kolkata timezone
+      const now = DateTime.now().setZone("Asia/Kolkata");
+      // Format as 'YYYY-MM-DDTHH:mm' for datetime-local input
+      this.actionTime = now.toFormat("yyyy-MM-dd'T'HH:mm");
+      }
+    },
     addBuyerItem(type, color) {
       // this.buyerItem = { type, color };
       this.isBuyerItemSelected = true;
@@ -383,3 +399,10 @@ export default {
   },
 };
 </script>
+<style scoped>
+/* Adjust the calendar icon size */
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  width: 24px; /* Set desired width */
+  height: 24px; /* Set desired height */
+}
+</style>
