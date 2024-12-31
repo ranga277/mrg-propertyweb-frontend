@@ -172,7 +172,7 @@
                         :initSelectedTab="'PROPERTY_INFO'"
                         :showOnlySubTabs="true"
                         :isPublic="true"
-                        :scrollNotNeeded="true"
+                        :scrollNotNeeded="false"
                       />
                     </td>
                   </tr>

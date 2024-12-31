@@ -75,7 +75,13 @@ import EventBus from "@/commons/EventBus";
 import Service from "@/services/api.service";
 import { mapGetters } from "vuex";
 import CommonFunctions from "@/commons/CommonFunctions";
-import { UserRoleEnums } from "@/commons/enums";
+import {
+  AgentStatusEnums,
+  BuyerStatusEnums,
+  SellerStatusEnums,
+  StaffStatusEnums,
+  UserRoleEnums,
+} from "@/commons/enums";
 
 export default {
   data() {
@@ -125,6 +131,30 @@ export default {
       Service.getSellerPermissionStatuses(
         options,
         (response) => {
+          if (response.data.otherStatuses.length > 0) {
+            response.data.otherStatuses.forEach((element) => {
+              if (element.value == SellerStatusEnums.ACTIVE) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                  UserRoleEnums.BDE,
+                  UserRoleEnums.FRANCHISEE,
+                ];
+              } else if (element.value == SellerStatusEnums.INACTIVE) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                ];
+              } else if (element.value == SellerStatusEnums.REGISTERED) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                  UserRoleEnums.BDE,
+                  UserRoleEnums.FRANCHISEE,
+                ];
+              }
+            });
+          }
           this.statusObj = response.data;
         },
         (error) => {
@@ -145,6 +175,38 @@ export default {
       Service.getBuyerPermissionStatuses(
         options,
         (response) => {
+          if (response.data.otherStatuses.length > 0) {
+            response.data.otherStatuses.forEach((element) => {
+              if (element.value == BuyerStatusEnums.ACTIVE) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                  UserRoleEnums.BDE,
+                  UserRoleEnums.FRANCHISEE,
+                ];
+              } else if (element.value == BuyerStatusEnums.BUYER_ENGAGED) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                  UserRoleEnums.BDE,
+                  UserRoleEnums.FRANCHISEE,
+                ];
+              } else if (element.value == BuyerStatusEnums.INACTIVE) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                ];
+              } else if (element.value == BuyerStatusEnums.REGISTERED) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                  UserRoleEnums.BDE,
+                  UserRoleEnums.FRANCHISEE,
+                  UserRoleEnums.DATA_ENTRY,
+                ];
+              }
+            });
+          }
           this.statusObj = response.data;
         },
         (error) => {
@@ -165,6 +227,43 @@ export default {
       Service.getAgentPermissionStatuses(
         options,
         (response) => {
+          if (response.data.otherStatuses.length > 0) {
+            response.data.otherStatuses.forEach((element) => {
+              if (element.value == AgentStatusEnums.NEW_AGREEMENT_SIGNED) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                ];
+              } else if (
+                element.value == AgentStatusEnums.AGREEMENT_TERMINATED
+              ) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                ];
+              } else if (element.value == AgentStatusEnums.INACTIVE) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                ];
+              } else if (element.value == AgentStatusEnums.REGISTERED) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                ];
+              } else if (element.value == AgentStatusEnums.ACTIVE_F_L1) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                ];
+              } else if (element.value == AgentStatusEnums.ACTIVE_F_L2) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                ];
+              }
+            });
+          }
           this.statusObj = response.data;
         },
         (error) => {
@@ -185,6 +284,36 @@ export default {
       Service.getStaffPermissionStatuses(
         options,
         (response) => {
+          if (response.data.otherStatuses.length > 0) {
+            response.data.otherStatuses.forEach((element) => {
+              if (element.value == StaffStatusEnums.REMOVE_FROM_SERVICE) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                ];
+              } else if (element.value == StaffStatusEnums.ACTIVE) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                ];
+              } else if (element.value == StaffStatusEnums.INACTIVE) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                ];
+              } else if (element.value == StaffStatusEnums.REGISTERED) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                ];
+              } else if (element.value == StaffStatusEnums.RETIRE) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                ];
+              }
+            });
+          }
           this.statusObj = response.data;
         },
         (error) => {
