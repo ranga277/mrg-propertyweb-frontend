@@ -935,13 +935,25 @@ export default {
     EventBus.on("commentSubmitted", this.handleComment);
     EventBus.on("actionTimeSubmitted", this.handleActionTime);
   },
+  beforeUnmount() {
+    EventBus.off("actionEvent", this.handleAction);
+    EventBus.off("commentSubmitted", this.handleComment);
+    EventBus.off("actionTimeSubmitted", this.handleActionTime);
+    EventBus.off("property-status-change-emitted", this.statusChanged);
+  },
   mounted() {
     this.newCommunicationTrailEntry = null;
     this.selectedCommunicationTrailEntry = null;
     this.attachments = [];
+    EventBus.on("property-status-change-emitted", this.statusChanged);
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    statusChanged(status) {
+      if(status) {
+        this.getCommunicationTrailsCount();
+      }
+    },
     isMediaTypePresent(mediaType) {
       return this.selectedCommunicationTrailEntry.attachments.some(
         (doc) => doc.mediaType === mediaType
@@ -1213,11 +1225,6 @@ export default {
         }
       );
       this.clearDocumnts();
-    },
-    beforeUnmount() {
-      EventBus.off("actionEvent", this.handleAction);
-      EventBus.off("commentSubmitted", this.handleComment);
-      EventBus.off("actionTimeSubmitted", this.handleActionTime);
     },
 
     //API calls
