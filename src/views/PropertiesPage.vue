@@ -892,7 +892,7 @@ export default {
         options.data.filterData = [
           {
             property: "rentOrSell",
-            value: this.searchStr,
+            value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
           },
           {
@@ -991,7 +991,7 @@ export default {
         options.data.filterData = [
           {
             property: "rentOrSell",
-            value: this.getUserDetails.propertyClass,
+            value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
           },
           {
@@ -1084,7 +1084,7 @@ export default {
         options.data.filterData = [
           {
             property: "rentOrSell",
-            value: this.getUserDetails.propertyClass,
+            value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
           },
           {
@@ -1169,7 +1169,7 @@ export default {
         options.data.filterData = [
           {
             property: "rentOrSell",
-            value: this.getUserDetails.propertyClass,
+            value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
           },
           {
@@ -1248,7 +1248,7 @@ export default {
         options.data.filterData = [
           {
             property: "rentOrSell",
-            value: this.getUserDetails.propertyClass,
+            value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
           },
           {
@@ -1333,7 +1333,7 @@ export default {
         options.data.filterData = [
           {
             property: "rentOrSell",
-            value: this.getUserDetails.propertyClass,
+            value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
           },
           {

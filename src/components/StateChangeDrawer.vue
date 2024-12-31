@@ -46,7 +46,7 @@
         "
       >
         <v-card
-          :disabled="!item.hasPermission"
+          :disabled="!item.hasPermission || checkUserPermissions(item.rolesPermission) == false"
           v-for="(item, idx) in getStatusesWithoutCurrentState(
             statusObj.otherStatuses,
             statusObj.currentStatus
@@ -55,7 +55,7 @@
           style="font-size: 18px; border-radius: 20px"
           class="px-2 py-1 ready-to-sell-status-preview mb-3"
           :class="
-            !item.hasPermission
+            !item.hasPermission || checkUserPermissions(item.rolesPermission) == false
               ? 'disabled-class'
               : selectedStatus &&
                 JSON.stringify(selectedStatus) == JSON.stringify(item)
@@ -101,6 +101,8 @@
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
+import CommonFunctions from "@/commons/CommonFunctions";
+import { mapGetters } from "vuex";
 
 export default {
   data() {
@@ -125,7 +127,13 @@ export default {
     },
   },
   emits: ["close-navigation-drawer-emitted", "refresh-statuses-emitted"],
+  computed: {
+    ...mapGetters(["getUser"]),
+  },
   methods: {
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
     getStatusesWithoutCurrentState(states, currentState) {
       var filteredData = [];
       if (states.length > 0) {
