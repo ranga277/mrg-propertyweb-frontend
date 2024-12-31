@@ -24,7 +24,10 @@
         "
       >
         <v-card
-          :disabled="!item.hasPermission"
+          :disabled="
+            !item.hasPermission ||
+            checkUserPermissions(item.rolesPermission) == false
+          "
           v-for="(item, idx) in getStatusesWithoutCurrentState(
             statusObj.otherStatuses,
             statusObj.currentStatus
@@ -33,7 +36,8 @@
           style="font-size: 18px; border-radius: 20px"
           class="px-2 py-1 ready-to-sell-status-preview mb-3"
           :class="
-            !item.hasPermission
+            !item.hasPermission ||
+            checkUserPermissions(item.rolesPermission) == false
               ? 'disabled-class'
               : selectedStatus &&
                 JSON.stringify(selectedStatus) == JSON.stringify(item)
@@ -78,6 +82,9 @@
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+import { mapGetters } from "vuex";
+import CommonFunctions from "@/commons/CommonFunctions";
+import { PropertyStatusEnums, UserRoleEnums } from "@/commons/enums";
 
 export default {
   data() {
@@ -111,7 +118,13 @@ export default {
       this.closeNavigationDrawer
     );
   },
+  computed: {
+    ...mapGetters(["getUser"]),
+  },
   methods: {
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
     closeNavigationDrawer() {
       this.selectedStatus = {};
       this.statusObj = {};
@@ -168,6 +181,67 @@ export default {
       Service.getPropertyPermissionStatuses(
         options,
         (response) => {
+          if (response.data.otherStatuses.length > 0) {
+            response.data.otherStatuses.forEach((element) => {
+              if (element.value == PropertyStatusEnums.READY_TO_SELL) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                  UserRoleEnums.BDE,
+                  UserRoleEnums.FRANCHISEE,
+                ];
+              } else if (element.value == PropertyStatusEnums.TRANSACTION_PENDING) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                  UserRoleEnums.TC,
+                ];
+              } else if (element.value == PropertyStatusEnums.SOLD) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                  UserRoleEnums.TC,
+                ];
+              } else if (element.value == PropertyStatusEnums.INACTIVE) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                ];
+              } else if (element.value == PropertyStatusEnums.REGISTERED) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                  UserRoleEnums.BDE,
+                  UserRoleEnums.FRANCHISEE,
+                  UserRoleEnums.DATA_ENTRY
+                ];
+              } else if (element.value == PropertyStatusEnums.TRANSACTION_COMPLETED) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                  UserRoleEnums.TC,
+                ];
+              } else if (element.value == PropertyStatusEnums.PENDING) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                ];
+              } else if (element.value == PropertyStatusEnums.SALE_CONFIRMED) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                  UserRoleEnums.TC,
+                ];
+              } else if (element.value == PropertyStatusEnums.BUYER_DECLINED) {
+                element.rolesPermission = [
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                  UserRoleEnums.BDE,
+                  UserRoleEnums.FRANCHISEE,
+                ];
+              }   
+            });
+          }
           this.statusObj = response.data;
         },
         (error) => {

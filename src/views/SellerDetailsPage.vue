@@ -315,6 +315,15 @@
                   "
                 >
                   <v-btn
+                    v-if="
+                      checkUserPermissions([
+                        UserRoleEnums.CEO,
+                        UserRoleEnums.MANAGER,
+                        UserRoleEnums.BDE,
+                        UserRoleEnums.FRANCHISEE,
+                        UserRoleEnums.DATA_ENTRY,
+                      ])
+                    "
                     class="pa-3 main-btn-theme-class"
                     variant="outlined"
                     style="
@@ -324,11 +333,7 @@
                     "
                     @click="addNewProperty"
                     :disabled="
-                      checkUserPermissions([
-                        UserRoleEnums.CEO,
-                        UserRoleEnums.MANAGER,
-                        UserRoleEnums.DATA_ENTRY,
-                      ]) && Object.keys(sellerObj).length > 0
+                      Object.keys(sellerObj).length > 0
                         ? sellerObj.status == SellerStatusEnums.ACTIVE ||
                           sellerObj.status == SellerStatusEnums.ACTIVE_SELLER
                           ? false
@@ -339,6 +344,7 @@
                     <v-icon class="mr-3">mdi-plus-box</v-icon>
                     Add New Property
                   </v-btn>
+                  <div v-else></div>
                   <div
                     class="mt-2"
                     style="
@@ -768,10 +774,15 @@ export default {
         path: "/properties/" + row.item.pid + "/" + row.item.propertyClass,
         query: { id: this.$route.params.id, last: "s_d" },
       });
-      
+
       //if open in drawer below code should enable
       // this.selectedProperty = row.item;
       // this.drawer = true;
+    },
+    isfilterByOwn(permission) {
+      if (CommonFunctions.checkUserPermissions(this.getUser, permission))
+        return true;
+      else return false;
     },
     getPropertiesCount() {
       const options = {
@@ -781,6 +792,15 @@ export default {
               property: "sellerId",
               value: this.sellerId,
               operator: this.FilteringOperators.STRING_EQUAL,
+            },
+            {
+              property: "own",
+              value: this.isfilterByOwn([
+                UserRoleEnums.BDE,
+                UserRoleEnums.FRANCHISEE,
+              ]),
+              operator: this.FilteringOperators.CUSTOM,
+              groupingOperator: "AND",
             },
             {
               property: "pid",
@@ -827,6 +847,15 @@ export default {
               property: "sellerId",
               value: this.sellerId,
               operator: this.FilteringOperators.STRING_EQUAL,
+            },
+            {
+              property: "own",
+              value: this.isfilterByOwn([
+                UserRoleEnums.BDE,
+                UserRoleEnums.FRANCHISEE,
+              ]),
+              operator: this.FilteringOperators.CUSTOM,
+              groupingOperator: "AND",
             },
             {
               property: "pid",

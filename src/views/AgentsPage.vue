@@ -1,6 +1,11 @@
 <template>
   <div class="content-wrap">
-    <v-row class="rowContainerWrapper" style="flex: 0">
+    <v-row class="rowContainerWrapper" style="flex: 0" v-if="
+        checkUserPermissions([
+          UserRoleEnums.CEO,
+          UserRoleEnums.MANAGER,
+        ])
+      ">
       <v-col cols="12" class="colContainerWrapper px-3 pb-0">
         <div
           style="
@@ -355,11 +360,13 @@
   <script>
 import Service from "@/services/api.service";
 import CommonFunctions from "@/commons/CommonFunctions";
-import { AgentStatusEnums } from "@/commons/enums";
+import { AgentStatusEnums, UserRoleEnums } from "@/commons/enums";
+import { mapGetters } from "vuex";
 
 export default {
   data() {
     return {
+      UserRoleEnums,
       items: [],
       loading: false,
       itemsPerPage: 13,
@@ -420,12 +427,16 @@ export default {
     totalPages() {
       return Math.ceil(this.totalCount / this.itemsPerPage);
     },
+    ...mapGetters(["getUser"]),
   },
   created() {
     this.getAgentsList();
     this.getAgentsCount(this.currentPage, this.itemsPerPage);
   },
   methods: {
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
     openAgent(event, row) {
       event;
       this.$router.push("/agents/" + row.item.agentId);

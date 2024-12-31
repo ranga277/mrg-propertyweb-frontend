@@ -2,7 +2,7 @@ export const UserRoleEnums = {
     SUPER_ADMIN: "SUPER_ADMIN",
     CEO: "CEO",
     MANAGER: "MANAGER",
-    STAFF: "STAFF",
+    STAFF: "STAFF_GENERAL",
     TC: "TC",
     BDE: "BDE",
     FRANCHISEE: "FRANCHISEE",
