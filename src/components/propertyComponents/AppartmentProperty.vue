@@ -72,6 +72,20 @@
                         "
                       >
                         <v-checkbox
+                          v-if="
+                            checkUserPermissions([
+                              UserRoleEnums.CEO,
+                              UserRoleEnums.MANAGER,
+                            ]) ||
+                            (checkUserPermissions([
+                              UserRoleEnums.BDE,
+                              UserRoleEnums.FRANCHISEE,
+                            ])
+                              ? getUserDetails.transactionType == 'RENT'
+                                ? true
+                                : false
+                              : false)
+                          "
                           class="mr-4"
                           hide-details
                           v-model="rent"
@@ -82,6 +96,20 @@
                         >
                         </v-checkbox>
                         <v-checkbox
+                          v-if="
+                            checkUserPermissions([
+                              UserRoleEnums.CEO,
+                              UserRoleEnums.MANAGER,
+                            ]) ||
+                            (checkUserPermissions([
+                              UserRoleEnums.BDE,
+                              UserRoleEnums.FRANCHISEE,
+                            ])
+                              ? getUserDetails.transactionType == 'SELL'
+                                ? true
+                                : false
+                              : false)
+                          "
                           hide-details
                           v-model="sell"
                           density="compact"
@@ -117,6 +145,12 @@
                           >
                           </v-text-field>
                           <div
+                            v-if="
+                              checkUserPermissions([
+                                UserRoleEnums.CEO,
+                                UserRoleEnums.MANAGER,
+                              ])
+                            "
                             class="main-txt-color-class"
                             style="
                               text-decoration: underline;
@@ -149,6 +183,12 @@
                           >
                           </v-text-field>
                           <div
+                            v-if="
+                              checkUserPermissions([
+                                UserRoleEnums.CEO,
+                                UserRoleEnums.MANAGER,
+                              ])
+                            "
                             class="main-txt-color-class"
                             style="
                               text-decoration: underline;
@@ -1666,6 +1706,7 @@ import { mapGetters } from "vuex";
 export default {
   data() {
     return {
+      UserRoleEnums,
       showDialog: false,
       primaryBtnColor: ColorVariables.mainTxtColor,
       requestObj: {
