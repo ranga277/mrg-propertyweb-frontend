@@ -2327,6 +2327,7 @@ export default {
   data() {
     return {
       showDialog: false,
+      UserRoleEnums,
       primaryColor: ColorVariables.mainTxtColor,
       requestObj: {
         sellerId: null,
