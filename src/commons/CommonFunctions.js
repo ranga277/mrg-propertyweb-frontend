@@ -189,6 +189,36 @@ class CommonFunctions {
                 default:
                     break;
             }
+        } else if (detailObj && detailObj.propertyClass == PropertyTypeEnums.LAND) {
+            switch (detailObj.rentOrSell) {
+                case "SELL":
+                    returnType = PropertyTypeEnums.LAND + "_SELL";
+                    break;
+                case "RENT":
+                    returnType = PropertyTypeEnums.LAND + "_RENT";
+                    break;
+                case "BOTH":
+                    returnType = PropertyTypeEnums.LAND + "_BOTH_RENT_SELL";
+                    break;
+
+                default:
+                    break;
+            }
+        } else if (detailObj && detailObj.propertyClass == PropertyTypeEnums.COMMERCIAL_PROPERTY) {
+            switch (detailObj.rentOrSell) {
+                case "SELL":
+                    returnType = PropertyTypeEnums.COMMERCIAL_PROPERTY + "_SELL";
+                    break;
+                case "RENT":
+                    returnType = PropertyTypeEnums.COMMERCIAL_PROPERTY + "_RENT";
+                    break;
+                case "BOTH":
+                    returnType = PropertyTypeEnums.COMMERCIAL_PROPERTY + "_BOTH_RENT_SELL";
+                    break;
+
+                default:
+                    break;
+            }
         }
         return returnType;
     }
