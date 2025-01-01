@@ -167,6 +167,20 @@
                         <v-col class="pa-0" cols="4">
                           <div style="display: flex; align-items: center">
                             <v-checkbox
+                              v-if="
+                                checkUserPermissions([
+                                  UserRoleEnums.CEO,
+                                  UserRoleEnums.MANAGER,
+                                ]) ||
+                                (checkUserPermissions([
+                                  UserRoleEnums.BDE,
+                                  UserRoleEnums.FRANCHISEE,
+                                ])
+                                  ? getUserDetails.transactionType == 'RENT'
+                                    ? true
+                                    : false
+                                  : false)
+                              "
                               class="mr-4"
                               hide-details
                               v-model="rent"
@@ -177,6 +191,20 @@
                             >
                             </v-checkbox>
                             <v-checkbox
+                              v-if="
+                                checkUserPermissions([
+                                  UserRoleEnums.CEO,
+                                  UserRoleEnums.MANAGER,
+                                ]) ||
+                                (checkUserPermissions([
+                                  UserRoleEnums.BDE,
+                                  UserRoleEnums.FRANCHISEE,
+                                ])
+                                  ? getUserDetails.transactionType == 'SELL'
+                                    ? true
+                                    : false
+                                  : false)
+                              "
                               hide-details
                               :color="primaryColor"
                               v-model="sell"
@@ -215,6 +243,12 @@
                               >
                               </v-text-field>
                               <div
+                                v-if="
+                                  checkUserPermissions([
+                                    UserRoleEnums.CEO,
+                                    UserRoleEnums.MANAGER,
+                                  ])
+                                "
                                 class="main-txt-color-class"
                                 style="
                                   text-decoration: underline;
@@ -247,6 +281,12 @@
                               >
                               </v-text-field>
                               <div
+                                v-if="
+                                  checkUserPermissions([
+                                    UserRoleEnums.CEO,
+                                    UserRoleEnums.MANAGER,
+                                  ])
+                                "
                                 class="main-txt-color-class"
                                 style="
                                   text-decoration: underline;
@@ -2996,7 +3036,7 @@ export default {
       const options = {
         data: {
           filterData: [
-          {
+            {
               property: "status",
               value: SellerStatusEnums.ACTIVE,
               operator: FilteringOperators.STRING_EQUAL,
@@ -3044,7 +3084,7 @@ export default {
           limit: totalCount,
           descending: false,
           filterData: [
-          {
+            {
               property: "status",
               value: SellerStatusEnums.ACTIVE,
               operator: FilteringOperators.STRING_EQUAL,
