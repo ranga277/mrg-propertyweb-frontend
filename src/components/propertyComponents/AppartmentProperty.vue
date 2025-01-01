@@ -1656,9 +1656,12 @@ import {
   PropertyTypeEnums,
   FilteringOperators,
   SellerStatusEnums,
+  UserRoleEnums,
 } from "@/commons/enums";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import { mapActions } from "vuex";
+import CommonFunctions from "@/commons/CommonFunctions";
+import { mapGetters } from "vuex";
 
 export default {
   data() {
@@ -1723,8 +1726,7 @@ export default {
     };
   },
   computed: {
-    // getParkings(){
-    // }
+    ...mapGetters(["getUser", "getUserDetails"]),
   },
   props: {
     type: String,
@@ -1897,7 +1899,10 @@ export default {
         if (this.$route.query.last == "s_d") {
           this.$router.push("/sellers/" + this.$route.query.id);
         } else {
-          this.$router.push("/properties");
+          this.$router.push({
+            path: "/properties",
+            query: { type: this.$route.query.type },
+          });
         }
       } else {
         // this.$router.push(
@@ -1983,6 +1988,14 @@ export default {
         }
       );
     },
+    isfilterByOwn(permission) {
+      if (CommonFunctions.checkUserPermissions(this.getUser, permission))
+        return true;
+      else return false;
+    },
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
     getSellersCount() {
       const options = {
         data: {
@@ -1991,12 +2004,23 @@ export default {
               property: "status",
               value: SellerStatusEnums.ACTIVE,
               operator: FilteringOperators.STRING_EQUAL,
+              group: "status",
             },
             {
               property: "status",
               value: SellerStatusEnums.ACTIVE_SELLER,
               operator: FilteringOperators.STRING_EQUAL,
               groupingOperator: "OR",
+              group: "status",
+            },
+            {
+              property: "own",
+              value: this.isfilterByOwn([
+                UserRoleEnums.BDE,
+                UserRoleEnums.FRANCHISEE,
+              ]),
+              operator: FilteringOperators.CUSTOM,
+              groupingOperator: "AND",
             },
           ],
         },
@@ -2028,12 +2052,23 @@ export default {
               property: "status",
               value: SellerStatusEnums.ACTIVE,
               operator: FilteringOperators.STRING_EQUAL,
+              group: "status",
             },
             {
               property: "status",
               value: SellerStatusEnums.ACTIVE_SELLER,
               operator: FilteringOperators.STRING_EQUAL,
               groupingOperator: "OR",
+              group: "status",
+            },
+            {
+              property: "own",
+              value: this.isfilterByOwn([
+                UserRoleEnums.BDE,
+                UserRoleEnums.FRANCHISEE,
+              ]),
+              operator: FilteringOperators.CUSTOM,
+              groupingOperator: "AND",
             },
           ],
           orderFields: ["createdAt desc"],

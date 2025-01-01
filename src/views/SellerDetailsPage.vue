@@ -594,7 +594,11 @@ import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavig
 import StateChangeComponent from "@/components/StateChangeComponent.vue";
 import globals from "@/globals";
 import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
-import { SellerStatusEnums, UserRoleEnums } from "@/commons/enums";
+import {
+  PropertyTypeEnums,
+  SellerStatusEnums,
+  UserRoleEnums,
+} from "@/commons/enums";
 import { mapGetters } from "vuex";
 
 export default {
@@ -681,7 +685,7 @@ export default {
     totalPages() {
       return Math.ceil(this.totalCount / this.itemsPerPage);
     },
-    ...mapGetters(["getUser"]),
+    ...mapGetters(["getUser", "getUserDetails"]),
   },
   mounted() {
     EventBus.on("refresh-data-after-defaultImageUploaderOpen", this.reloadList);
@@ -718,7 +722,16 @@ export default {
     addNewProperty() {
       this.$router.push({
         path: "/properties/modify/x",
-        query: { id: this.$route.params.id, last: "s_d" },
+        query: {
+          type: this.checkUserPermissions([
+            UserRoleEnums.BDE,
+            UserRoleEnums.FRANCHISEE,
+          ])
+            ? this.getUserDetails.propertyClass
+            : PropertyTypeEnums.APARTMENT,
+          id: this.$route.params.id,
+          last: "s_d",
+        },
       });
     },
     searchEnterClicked() {

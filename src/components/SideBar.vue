@@ -375,6 +375,12 @@ export default {
       this.$router.push("/login");
     },
     navigationItemSelected(item, sublink = "") {
+      if (
+        this.selectedNav.name === item.value &&
+        this.selectedNav.sublink === sublink
+      ) {
+        return;
+      }
       this.selectedNav = {
         name: item.value,
         sublink: sublink,

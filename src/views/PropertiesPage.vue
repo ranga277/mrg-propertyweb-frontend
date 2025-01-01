@@ -573,7 +573,14 @@ export default {
       UserRoleEnums.FRANCHISEE,
     ])
       ? this.getUserDetails.propertyClass
+      : this.$route.query.type
+      ? this.$route.query.type
       : PropertyTypeEnums.APARTMENT;
+    this.$router.replace({
+      query: {
+        type: this.tabValue,
+      },
+    });
     this.tabs = [
       {
         name: "Land",
@@ -637,6 +644,11 @@ export default {
     tabValueChanged(value) {
       this.items = [];
       this.tabValue = value;
+      this.$router.replace({
+        query: {
+          type: this.tabValue,
+        },
+      });
       this.searchStr = "";
       this.currentPage = 1;
       this.setListDataHeaders(this.tabValue);
@@ -894,14 +906,14 @@ export default {
             property: "rentOrSell",
             value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
-            group: "rentOrSell"
+            group: "rentOrSell",
           },
           {
             property: "rentOrSell",
             value: "BOTH",
             operator: this.FilteringOperators.STRING_EQUAL,
             groupingOperator: "OR",
-            group: "rentOrSell"
+            group: "rentOrSell",
           },
           {
             property: "pid",
@@ -997,18 +1009,18 @@ export default {
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
         options.data.filterData = [
-        {
+          {
             property: "rentOrSell",
             value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
-            group: "rentOrSell"
+            group: "rentOrSell",
           },
           {
             property: "rentOrSell",
             value: "BOTH",
             operator: this.FilteringOperators.STRING_EQUAL,
             groupingOperator: "OR",
-            group: "rentOrSell"
+            group: "rentOrSell",
           },
           {
             property: "pid",
@@ -1098,18 +1110,18 @@ export default {
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
         options.data.filterData = [
-        {
+          {
             property: "rentOrSell",
             value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
-            group: "rentOrSell"
+            group: "rentOrSell",
           },
           {
             property: "rentOrSell",
             value: "BOTH",
             operator: this.FilteringOperators.STRING_EQUAL,
             groupingOperator: "OR",
-            group: "rentOrSell"
+            group: "rentOrSell",
           },
           {
             property: "pid",
@@ -1191,18 +1203,18 @@ export default {
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
         options.data.filterData = [
-        {
+          {
             property: "rentOrSell",
             value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
-            group: "rentOrSell"
+            group: "rentOrSell",
           },
           {
             property: "rentOrSell",
             value: "BOTH",
             operator: this.FilteringOperators.STRING_EQUAL,
             groupingOperator: "OR",
-            group: "rentOrSell"
+            group: "rentOrSell",
           },
           {
             property: "pid",
@@ -1278,18 +1290,18 @@ export default {
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
         options.data.filterData = [
-        {
+          {
             property: "rentOrSell",
             value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
-            group: "rentOrSell"
+            group: "rentOrSell",
           },
           {
             property: "rentOrSell",
             value: "BOTH",
             operator: this.FilteringOperators.STRING_EQUAL,
             groupingOperator: "OR",
-            group: "rentOrSell"
+            group: "rentOrSell",
           },
           {
             property: "pid",
@@ -1371,18 +1383,18 @@ export default {
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
         options.data.filterData = [
-        {
+          {
             property: "rentOrSell",
             value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
-            group: "rentOrSell"
+            group: "rentOrSell",
           },
           {
             property: "rentOrSell",
             value: "BOTH",
             operator: this.FilteringOperators.STRING_EQUAL,
             groupingOperator: "OR",
-            group: "rentOrSell"
+            group: "rentOrSell",
           },
           {
             property: "pid",
