@@ -43,53 +43,49 @@
                         hide-details
                       ></v-text-field>
                     </v-col>
-                    <v-col cols="12">
+                    <v-col>
                       <v-row
+                        class="rowContainerWrapper pt-2"
                         v-if="!this.$route.query.id"
-                        class="rowContainerWrapper d-flex align-center mb-2"
-                        style=""
                       >
-                        <div class="pb-2" style="display: flex; gap: 5px">
-                          Seller Name:
-                          <div style="color: red">*</div>
-                        </div>
-                        <v-spacer></v-spacer>
-                        <v-select
-                          class="main-txt-color-class custom-error-field"
-                          hide-details
-                          placeholder="Select seller"
-                          variant="solo"
-                          density="compact"
-                          bg-color="#E5322C1A"
-                          :items="sellerList"
-                          v-model="requestObj.sellerId"
-                          item-title="fullName"
-                          item-value="sellerId"
-                          :rules="requiredRule"
-                          required
-                        >
-                        </v-select>
+                        <v-col class="pa-0 pr-3" style="align-self: center">
+                          <div class="pb-2" style="display: flex; gap: 5px">
+                            Seller Name
+                            <div style="color: red">*</div>
+                          </div>
+                        </v-col>
+                        <v-col class="pa-0 pl-3">
+                          <v-select
+                            class="main-txt-color-class custom-error-field"
+                            hide-details
+                            placeholder="Select seller"
+                            variant="solo"
+                            density="compact"
+                            bg-color="#E5322C1A"
+                            :items="sellerList"
+                            v-model="requestObj.sellerId"
+                            item-title="fullName"
+                            item-value="sellerId"
+                            :rules="requiredRule"
+                            required
+                          >
+                          </v-select>
+                        </v-col>
                       </v-row>
-                      <v-row
-                        class="rowContainerWrapper my-2"
-                        style="display: flex; align-items: center"
-                      >
-                        <v-col class="pa-0 pr-3"> Ownership </v-col>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0 pr-3">
+                          <div>Ownership</div>
+                        </v-col>
                         <v-col class="pa-0 pl-3">
                           <v-radio-group
+                            v-model="requestObj.ownership"
                             inline
                             hide-details
                             density="compact"
+                            style="display: flex; justify-content: flex-end"
                             :color="primaryColor"
-                            v-model="requestObj.ownership"
                           >
-                            <div
-                              style="
-                                display: flex;
-                                justify-content: space-between;
-                                flex: 1;
-                              "
-                            >
+                            <div style="display: flex; gap: 10px">
                               <v-radio
                                 label="Absolute Owner"
                                 value="Absolute Owner"
@@ -99,8 +95,8 @@
                                 value="One of Owners"
                               ></v-radio>
                               <v-radio
-                                label="Power of Attorney"
-                                value="Power of Attorney"
+                                label="Power of attorney"
+                                value="Power of attorney"
                               ></v-radio>
                             </div>
                           </v-radio-group>
@@ -140,25 +136,30 @@
                         "
                       >
                         <div>notes</div>
-                        <v-icon :color="primaryBtnColor" style="cursor: pointer"
+                        <v-icon :color="primaryColor" style="cursor: pointer"
                           >mdi-upload</v-icon
                         >
                       </v-row>
                       <v-row
-                        class="rowContainerWrapper my-2"
-                        style="
-                          display: flex;
-                          align-items: center;
-                          justify-content: space-between;
-                        "
+                        class="rowContainerWrapper"
+                        style="display: flex; align-items: center"
                       >
-                        <div>Exclusive Property</div>
-                        <v-checkbox
-                          hide-details
-                          :color="primaryColor"
-                          v-model="requestObj.exclusive"
-                          density="compact"
-                        ></v-checkbox>
+                        <v-col class="pa-0 pr-3">
+                          <div>Exclusive Property</div>
+                        </v-col>
+                        <v-col class="pa-0 pl-3">
+                          <v-row
+                            class="rowContainerWrapper"
+                            style="display: flex; justify-content: flex-end"
+                          >
+                            <v-checkbox
+                              hide-details
+                              v-model="requestObj.exclusive"
+                              density="compact"
+                              :color="primaryColor"
+                            ></v-checkbox>
+                          </v-row>
+                        </v-col>
                       </v-row>
                       <v-row
                         class="rowContainerWrapper d-flex align-center"
@@ -229,7 +230,7 @@
                               style="justify-content: flex-end"
                             >
                               <v-text-field
-                                class="mr-2 main-txt-color-class"
+                                class="mr-2 custom-error-field-rounded"
                                 label="Rent Franchisee"
                                 :model-value="
                                   rentAgent.agentId ? rentAgent.fullName : ''
@@ -240,6 +241,8 @@
                                 density="compact"
                                 bg-color="#E5322C1A"
                                 max-width="400px"
+                                :rules="requiredRule"
+                                required
                               >
                               </v-text-field>
                               <div
@@ -267,7 +270,7 @@
                               style="justify-content: flex-end"
                             >
                               <v-text-field
-                                class="mr-2"
+                                class="mr-2 custom-error-field-rounded"
                                 label="Sell Franchisee"
                                 :model-value="
                                   sellAgent.agentId ? sellAgent.fullName : ''
@@ -278,6 +281,8 @@
                                 density="compact"
                                 bg-color="#E5322C1A"
                                 max-width="400px"
+                                required
+                                :rules="requiredRule"
                               >
                               </v-text-field>
                               <div
@@ -385,6 +390,7 @@
                           grid-template-columns: 1fr 0.5fr;
                           row-gap: 5px;
                           column-gap: 5px;
+                          align-items: center;
                         "
                       >
                         <div>
@@ -427,13 +433,13 @@
                           grid-template-columns: 1fr 0.5fr;
                           row-gap: 5px;
                           column-gap: 5px;
+                          align-items: center;
                         "
                       >
-                        <div class="mb-5">
+                        <div>
                           <v-text-field
                             v-model="item.name"
                             type="text"
-                            label="Auto generate"
                             variant="outlined"
                             density="compact"
                             persistent-counter
@@ -443,12 +449,11 @@
                           ></v-text-field>
                         </div>
                         <div>
-                          <div class="mb-0">
+                          <div>
                             <v-text-field
                               v-model.number="item.distance"
                               min="0"
                               type="number"
-                              label="Auto generate"
                               variant="outlined"
                               density="compact"
                               persistent-counter
@@ -467,6 +472,7 @@
                           grid-template-columns: 1fr 0.5fr;
                           row-gap: 5px;
                           column-gap: 5px;
+                          align-items: center;
                         "
                       >
                         <div style="padding-bottom: 5px; display: flex">
@@ -508,13 +514,14 @@
                           grid-template-columns: 1fr 0.5fr;
                           row-gap: 5px;
                           column-gap: 5px;
+                          align-items: center;
                         "
                       >
-                        <div class="mb-5">
+                        <div>
                           <v-text-field
                             v-model="item.name"
                             type="text"
-                            label="Auto generate"
+                            
                             variant="outlined"
                             density="compact"
                             persistent-counter
@@ -523,12 +530,12 @@
                             hide-details
                           ></v-text-field>
                         </div>
-                        <div class="mb-0">
+                        <div >
                           <v-text-field
                             v-model.number="item.distance"
                             min="0"
                             type="number"
-                            label="Auto generate"
+                            
                             variant="outlined"
                             density="compact"
                             persistent-counter
@@ -546,6 +553,7 @@
                           grid-template-columns: 1fr 0.5fr;
                           row-gap: 5px;
                           column-gap: 5px;
+                          align-items: center;
                         "
                       >
                         <div style="padding-bottom: 5px; display: flex">
@@ -590,13 +598,14 @@
                           grid-template-columns: 1fr 0.5fr;
                           row-gap: 5px;
                           column-gap: 5px;
+                          align-items: center;
                         "
                       >
-                        <div class="mb-5">
+                        <div >
                           <v-text-field
                             v-model="item.name"
                             type="text"
-                            label="Auto generate"
+                            
                             variant="outlined"
                             density="compact"
                             persistent-counter
@@ -605,12 +614,12 @@
                             hide-details
                           ></v-text-field>
                         </div>
-                        <div class="mb-0">
+                        <div >
                           <v-text-field
                             v-model.number="item.distance"
                             min="0"
                             type="number"
-                            label="Auto generate"
+                            
                             variant="outlined"
                             density="compact"
                             persistent-counter
@@ -628,6 +637,7 @@
                           grid-template-columns: 1fr 0.5fr;
                           row-gap: 5px;
                           column-gap: 5px;
+                          align-items: center;
                         "
                       >
                         <div style="padding-bottom: 5px; display: flex">
@@ -673,13 +683,14 @@
                           grid-template-columns: 1fr 0.5fr;
                           row-gap: 5px;
                           column-gap: 5px;
+                          align-items: center;
                         "
                       >
-                        <div class="mb-5">
+                        <div >
                           <v-text-field
                             v-model="item.name"
                             type="text"
-                            label="Auto generate"
+                            
                             variant="outlined"
                             density="compact"
                             persistent-counter
@@ -688,12 +699,12 @@
                             hide-details
                           ></v-text-field>
                         </div>
-                        <div class="mb-0">
+                        <div >
                           <v-text-field
                             v-model.number="item.distance"
                             min="0"
                             type="number"
-                            label="Auto generate"
+                            
                             variant="outlined"
                             density="compact"
                             persistent-counter
@@ -711,6 +722,7 @@
                           grid-template-columns: 1fr 0.5fr;
                           row-gap: 5px;
                           column-gap: 5px;
+                          align-items: center;
                         "
                       >
                         <div style="padding-bottom: 5px; display: flex">
@@ -755,13 +767,14 @@
                           grid-template-columns: 1fr 0.5fr;
                           row-gap: 5px;
                           column-gap: 5px;
+                          align-items: center;
                         "
                       >
-                        <div class="mb-5">
+                        <div >
                           <v-text-field
                             v-model="item.name"
                             type="text"
-                            label="Auto generate"
+                            
                             variant="outlined"
                             density="compact"
                             persistent-counter
@@ -770,12 +783,12 @@
                             hide-details
                           ></v-text-field>
                         </div>
-                        <div class="mb-0">
+                        <div >
                           <v-text-field
                             v-model.number="item.distance"
                             min="0"
                             type="number"
-                            label="Auto generate"
+                            
                             variant="outlined"
                             density="compact"
                             persistent-counter
@@ -903,6 +916,7 @@
                           grid-template-columns: 1fr 1fr;
                           row-gap: 5px;
                           column-gap: 24px;
+                          align-items: center;
                         "
                       >
                         <div>
@@ -912,6 +926,7 @@
                               grid-template-columns: 1fr 1fr;
                               row-gap: 5px;
                               column-gap: 5px;
+                              align-items: center;
                             "
                           >
                             <div style="display: flex">House area sqft</div>
@@ -938,6 +953,7 @@
                               grid-template-columns: 1fr 1fr;
                               row-gap: 5px;
                               column-gap: 5px;
+                              align-items: center;
                             "
                           >
                             <div>
@@ -970,6 +986,7 @@
                           grid-template-columns: 1fr 1fr;
                           row-gap: 5px;
                           column-gap: 24px;
+                          align-items: center;
                         "
                       >
                         <div
@@ -978,6 +995,7 @@
                             grid-template-columns: 1fr 1fr;
                             row-gap: 5px;
                             column-gap: 5px;
+                            align-items: center;
                           "
                         >
                           <div>
@@ -1002,6 +1020,7 @@
                             grid-template-columns: 1fr 1fr;
                             row-gap: 5px;
                             column-gap: 5px;
+                            align-items: center;
                           "
                         >
                           <div>
@@ -1029,6 +1048,7 @@
                           grid-template-columns: 1fr 1fr;
                           row-gap: 5px;
                           column-gap: 24px;
+                          align-items: center;
                         "
                       >
                         <div
@@ -1037,6 +1057,7 @@
                             grid-template-columns: 1fr 1fr;
                             row-gap: 5px;
                             column-gap: 5px;
+                            align-items: center;
                           "
                         >
                           <div>
@@ -1061,6 +1082,7 @@
                             grid-template-columns: 1fr 1fr;
                             row-gap: 5px;
                             column-gap: 5px;
+                            align-items: center;
                           "
                         >
                           <div>
@@ -1092,6 +1114,7 @@
                           grid-template-columns: 1fr 1fr;
                           row-gap: 5px;
                           column-gap: 5px;
+                          align-items: center;
                         "
                       >
                         <div>
@@ -1120,6 +1143,7 @@
                           grid-template-columns: 1fr 1fr;
                           row-gap: 5px;
                           column-gap: 5px;
+                          align-items: center;
                         "
                       >
                         <div>
@@ -1135,6 +1159,7 @@
                               placeholder="Views"
                               v-model="requestObj.views"
                               :items="viewsList"
+                              :item-color="primaryColor"
                             ></v-combobox>
                           </div>
                         </div>
@@ -1147,6 +1172,7 @@
                           grid-template-columns: 1fr 1fr;
                           row-gap: 5px;
                           column-gap: 5px;
+                          align-items: center;
                         "
                       >
                         <div>
@@ -1198,11 +1224,12 @@
                           grid-template-columns: 1fr 1fr 1fr;
                           row-gap: 5px;
                           column-gap: 5px;
+                          align-items: center;
                         "
                       >
                         <div>
                           <div
-                            style="display: grid; row-gap: 5px; column-gap: 5px"
+                            style="display: grid; row-gap: 5px; column-gap: 5px; align-items: center;"
                           >
                             <div style="display: flex">Number of bed rooms</div>
                             <div class="mb-0">
@@ -1223,7 +1250,7 @@
                         </div>
                         <div>
                           <div
-                            style="display: grid; row-gap: 5px; column-gap: 5px"
+                            style="display: grid; row-gap: 5px; column-gap: 5px; align-items: center;"
                           >
                             <div>
                               <div style="display: flex">
@@ -1250,7 +1277,7 @@
                         </div>
                         <div>
                           <div
-                            style="display: grid; row-gap: 5px; column-gap: 5px"
+                            style="display: grid; row-gap: 5px; column-gap: 5px; align-items: center;"
                           >
                             <div>
                               <div style="display: flex">Number of A/C</div>
@@ -1290,6 +1317,7 @@
                           grid-template-columns: 1fr;
                           row-gap: 5px;
                           column-gap: 5px;
+                          align-items: center;
                         "
                       >
                         <div
@@ -1298,6 +1326,7 @@
                             grid-template-columns: 1fr 1fr;
                             row-gap: 5px;
                             column-gap: 5px;
+                            align-items: center;
                           "
                         >
                           <div>
@@ -1326,6 +1355,7 @@
                           grid-template-columns: 1fr 1fr;
                           row-gap: 5px;
                           column-gap: 24px;
+                          align-items: center;
                         "
                       >
                         <div>
@@ -1335,6 +1365,7 @@
                               grid-template-columns: 0.5fr 1fr;
                               row-gap: 5px;
                               column-gap: 5px;
+                              align-items: center;
                             "
                           >
                             <div style="display: flex">Parking covered</div>
@@ -1361,6 +1392,7 @@
                               grid-template-columns: 0.5fr 1fr;
                               row-gap: 5px;
                               column-gap: 5px;
+                              align-items: center;
                             "
                           >
                             <div>
@@ -1531,6 +1563,7 @@
                           grid-template-columns: 1fr 1fr 1fr 1fr;
                           row-gap: 5px;
                           column-gap: 5px;
+                          align-items: center;
                         "
                       >
                         <div
@@ -1582,6 +1615,7 @@
                           grid-template-columns: 1fr 1fr 1fr 1fr;
                           row-gap: 5px;
                           column-gap: 5px;
+                          align-items: center;
                         "
                       >
                         <div
@@ -1633,6 +1667,7 @@
                           grid-template-columns: 1fr 1fr 1fr 1fr;
                           row-gap: 5px;
                           column-gap: 5px;
+                          align-items: center;
                         "
                       >
                         <div
@@ -2886,7 +2921,7 @@ export default {
       }
     },
     save() {
-      if (this.$refs.formHouseProperty.validate()) {
+      if (this.$refs.formHouseProperty.validate() && this.requestObj.sellerId && this.rentAgent.agentId && this.sellAgent.agentId && this.requestObj.locationCity) {
         this.setProcessing(true);
         const options = {
           data: this.requestObj,
@@ -2960,7 +2995,7 @@ export default {
       );
     },
     update() {
-      if (this.$refs.formHouseProperty.validate()) {
+      if (this.$refs.formHouseProperty.validate() && this.requestObj.sellerId && this.rentAgent.agentId && this.sellAgent.agentId && this.requestObj.locationCity) {
         this.setProcessing(true);
         const options = {
           data: this.requestObj,

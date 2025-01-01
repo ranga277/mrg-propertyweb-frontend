@@ -198,6 +198,11 @@ canvas.custom-canvas {
   color: red !important;
   border: 2px solid red !important;
 }
+.custom-error-field-rounded .v-field--error:not(.v-field--disabled) .v-field__outline{
+  color: red !important;
+  border: 2px solid red !important;
+  border-radius: 25px !important;
+}
 
 
 .main-bg-color-class {

@@ -60,6 +60,7 @@
         <CommercialProperty
           v-if="activeTab == PropertyTypeEnums.COMMERCIAL_PROPERTY"
           :type="activeTab"
+          :id="$route.params.id"
         />
         <HouseProperty
           v-if="activeTab == PropertyTypeEnums.HOUSE"
@@ -69,6 +70,7 @@
         <LandProperty
           v-if="activeTab == PropertyTypeEnums.LAND"
           :type="activeTab"
+          :id="$route.params.id"
         /> </v-col
     ></v-row>
   </div>

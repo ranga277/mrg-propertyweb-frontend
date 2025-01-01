@@ -1109,7 +1109,7 @@ export default {
     },
 
     save() {
-      if (this.$refs.formApartmentProject.validate()) {
+      if (this.$refs.formApartmentProject.validate() && this.requestObj.name && this.requestObj.locationCity) {
         this.setProcessing(true);
         const options = {
           data: this.requestObj,
@@ -1151,7 +1151,7 @@ export default {
       );
     },
     update() {
-      if (this.$refs.formApartmentProject.validate()) {
+      if (this.$refs.formApartmentProject.validate() && this.requestObj.name && this.requestObj.locationCity) {
         this.setProcessing(true);
         const options = {
           data: this.requestObj,

@@ -91,7 +91,7 @@
                           v-model="rent"
                           density="compact"
                           label="Rent"
-                          :color="primaryBtnColor"
+                          :color="primaryColor"
                           @update:model-value="setRentAndSell('Rent', rent)"
                         >
                         </v-checkbox>
@@ -114,7 +114,7 @@
                           v-model="sell"
                           density="compact"
                           label="Sell"
-                          :color="primaryBtnColor"
+                          :color="primaryColor"
                           @update:model-value="setRentAndSell('Sell', sell)"
                         >
                         </v-checkbox>
@@ -130,7 +130,7 @@
                           style="justify-content: flex-end"
                         >
                           <v-text-field
-                            class="mr-2"
+                            class="mr-2 custom-error-field-rounded"
                             label="Rent Franchisee"
                             :model-value="
                               rentAgent.agentId ? rentAgent.fullName : ''
@@ -142,6 +142,8 @@
                             density="compact"
                             bg-color="#E5322C1A"
                             max-width="400px"
+                            :rules="requiredRule"
+                            required
                           >
                           </v-text-field>
                           <div
@@ -168,7 +170,7 @@
                           style="justify-content: flex-end"
                         >
                           <v-text-field
-                            class="mr-2"
+                            class="mr-2 custom-error-field-rounded"
                             label="Sell Franchisee"
                             :model-value="
                               sellAgent.agentId ? sellAgent.fullName : ''
@@ -180,6 +182,8 @@
                             density="compact"
                             bg-color="#E5322C1A"
                             max-width="400px"
+                            :rules="requiredRule"
+                            required
                           >
                           </v-text-field>
                           <div
@@ -214,6 +218,7 @@
                       <div class="mr-2">Location Pin:</div>
                       <v-row class="rowContainerWrapper">
                         <v-text-field
+                          class="custom-error-field"
                           v-model="requestObj.locationCity"
                           placeholder="City"
                           density="compact"
@@ -221,6 +226,8 @@
                           bg-color="white"
                           hide-details
                           readonly
+                          :rules="requiredRule"
+                          required
                         ></v-text-field>
                         <!-- <v-text-field
                         v-model.number="requestObj.locationLatitude"
@@ -241,7 +248,7 @@
                         readonly
                       ></v-text-field> -->
                         <v-icon
-                          :color="primaryBtnColor"
+                          :color="primaryColor"
                           size="40"
                           style="cursor: pointer"
                           @click="onClickLocationPin"
@@ -290,7 +297,7 @@
                       hide-details
                       density="compact"
                       style="display: flex; justify-content: flex-end"
-                      :color="primaryBtnColor"
+                      :color="primaryColor"
                     >
                       <div style="display: flex; gap: 10px">
                         <v-radio
@@ -343,7 +350,7 @@
                   "
                 >
                   <div>notes</div>
-                  <v-icon :color="primaryBtnColor" style="cursor: pointer"
+                  <v-icon :color="primaryColor" style="cursor: pointer"
                     >mdi-upload</v-icon
                   >
                 </v-row>
@@ -363,7 +370,7 @@
                         hide-details
                         v-model="requestObj.exclusive"
                         density="compact"
-                        :color="primaryBtnColor"
+                        :color="primaryColor"
                       ></v-checkbox>
                     </v-row>
                   </v-col>
@@ -630,7 +637,7 @@
                             hide-details
                             density="compact"
                             label="Maid room"
-                            :color="primaryBtnColor"
+                            :color="primaryColor"
                           >
                           </v-checkbox>
                         </v-col>
@@ -640,7 +647,7 @@
                             hide-details
                             density="compact"
                             label="Maid Toilet & Bath"
-                            :color="primaryBtnColor"
+                            :color="primaryColor"
                           >
                           </v-checkbox>
                         </v-col>
@@ -689,6 +696,7 @@
                               'River View',
                               'Paddy Field View',
                             ]"
+                            :item-color="primaryColor"
                           ></v-combobox>
                         </v-col>
                       </v-row>
@@ -730,7 +738,7 @@
                           hide-details
                           density="compact"
                           style="display: flex; justify-content: flex-end"
-                          :color="primaryBtnColor"
+                          :color="primaryColor"
                         >
                           <div style="display: flex; gap: 10px">
                             <v-radio
@@ -788,7 +796,7 @@
                           inline
                           hide-details
                           density="compact"
-                          :color="primaryBtnColor"
+                          :color="primaryColor"
                         >
                           <v-radio label="Covered" value="Covered"></v-radio>
                           <v-radio
@@ -851,7 +859,7 @@
                           hide-details
                           density="compact"
                           v-model="requestObj.rentInformation.paymentStatus"
-                          :color="primaryBtnColor"
+                          :color="primaryColor"
                         >
                           <div
                             style="
@@ -887,7 +895,7 @@
                         hide-details
                         v-model="requestObj.rentInformation.onlyForeigners"
                         density="compact"
-                        :color="primaryBtnColor"
+                        :color="primaryColor"
                       ></v-checkbox>
                     </v-row>
                     <v-row
@@ -989,7 +997,7 @@
                             density="compact"
                             hide-details
                             label="Including management fee"
-                            :color="primaryBtnColor"
+                            :color="primaryColor"
                           ></v-checkbox>
                         </v-row>
                       </v-col>
@@ -1025,7 +1033,7 @@
                             density="compact"
                             hide-details
                             label="Negotiable"
-                            :color="primaryBtnColor"
+                            :color="primaryColor"
                           ></v-checkbox>
                         </v-row>
                       </v-col>
@@ -1041,7 +1049,7 @@
                         hide-details
                         density="compact"
                         v-model="requestObj.rentInformation.negotiable"
-                        :color="primaryBtnColor"
+                        :color="primaryColor"
                       >
                         <div
                           style="
@@ -1083,7 +1091,7 @@
                             density="compact"
                             hide-details
                             label="Including Sinking fund "
-                            :color="primaryBtnColor"
+                            :color="primaryColor"
                           ></v-checkbox>
                         </v-row>
                       </v-col>
@@ -1143,7 +1151,7 @@
                           inline
                           hide-details
                           density="compact"
-                          :color="primaryBtnColor"
+                          :color="primaryColor"
                         >
                           <div
                             style="
@@ -1173,7 +1181,7 @@
                           density="compact"
                           inline
                           hide-details
-                          :color="primaryBtnColor"
+                          :color="primaryColor"
                         >
                           <div
                             style="
@@ -1228,7 +1236,7 @@
                             density="compact"
                             hide-details
                             label="Including Management Fee "
-                            :color="primaryBtnColor"
+                            :color="primaryColor"
                           ></v-checkbox>
                         </v-row>
                       </v-col>
@@ -1255,7 +1263,7 @@
                             density="compact"
                             hide-details
                             label="Negotiable "
-                            :color="primaryBtnColor"
+                            :color="primaryColor"
                           ></v-checkbox>
                         </v-row>
                       </v-col>
@@ -1283,7 +1291,7 @@
                             density="compact"
                             hide-details
                             label="Including Sinking fund "
-                            :color="primaryBtnColor"
+                            :color="primaryColor"
                           ></v-checkbox>
                         </v-row>
                       </v-col>
@@ -1708,7 +1716,7 @@ export default {
     return {
       UserRoleEnums,
       showDialog: false,
-      primaryBtnColor: ColorVariables.mainTxtColor,
+      primaryColor: ColorVariables.mainTxtColor,
       requestObj: {
         sellerId: null,
         locationLatitude: null,
@@ -1839,7 +1847,7 @@ export default {
       }
     },
     save() {
-      if (this.$refs.formApartmentProperty.validate()) {
+      if (this.$refs.formApartmentProperty.validate() && this.requestObj.projectId && this.requestObj.sellerId && this.rentAgent.agentId && this.sellAgent.agentId && this.requestObj.locationCity) {
         this.setProcessing(true);
         var obj = JSON.parse(JSON.stringify(this.requestObj));
         if (obj.projectId == "No Project") obj.projectId = "";
@@ -1914,7 +1922,7 @@ export default {
       );
     },
     update() {
-      if (this.$refs.formApartmentProperty.validate()) {
+      if (this.$refs.formApartmentProperty.validate() && this.requestObj.projectId && this.requestObj.sellerId && this.rentAgent.agentId && this.sellAgent.agentId && this.requestObj.locationCity) {
         this.setProcessing(true);
         const options = {
           data: this.requestObj,
