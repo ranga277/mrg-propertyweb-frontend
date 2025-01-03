@@ -20,6 +20,44 @@
                 <v-row class="rowContainerWrapper">
                   <v-col class="pa-0">
                     <v-col>
+                      <v-row
+                        class="rowContainerWrapper"
+                        style="display: flex; align-items: center; flex: 0"
+                      >
+                        <div class="pb-2" style="display: flex; gap: 5px">
+                          Property Category
+                          <div style="color: red">*</div>
+                        </div>
+                        <v-radio-group
+                          class="custom-error-field"
+                          inline
+                          hide-details
+                          v-model="requestObj.category"
+                          :rules="requiredRule"
+                          required
+                          style="display: flex; justify-content: flex-end"
+                        >
+                          <div
+                            style="
+                              display: flex;
+                              gap: 5px;
+                              flex-wrap: wrap;
+                              align-items: center;
+                            "
+                            v-for="(item, idx) in categories"
+                            :key="idx"
+                          >
+                            <v-radio
+                              :color="primaryColor"
+                              :value="item.value"
+                              hide-details
+                            ></v-radio>
+                            {{ item.name }}
+                          </div>
+                        </v-radio-group>
+                      </v-row>
+                    </v-col>
+                    <v-col>
                       <div class="pb-2">Project Name</div>
                       <v-text-field
                         v-model="requestObj.name"
@@ -168,7 +206,7 @@
                         <v-col class="pa-0" cols="4">
                           <div style="display: flex; align-items: center">
                             <v-checkbox
-                            v-if="
+                              v-if="
                                 checkUserPermissions([
                                   UserRoleEnums.CEO,
                                   UserRoleEnums.MANAGER,
@@ -192,7 +230,7 @@
                             >
                             </v-checkbox>
                             <v-checkbox
-                            v-if="
+                              v-if="
                                 checkUserPermissions([
                                   UserRoleEnums.CEO,
                                   UserRoleEnums.MANAGER,
@@ -266,11 +304,11 @@
                             </v-row>
                             <v-row
                               v-if="sell"
-                              class="rowContainerWrapper d-flex align-center "
+                              class="rowContainerWrapper d-flex align-center"
                               style="justify-content: flex-end"
                             >
                               <v-text-field
-                                class="mr-2 custom-error-field-rounded "
+                                class="mr-2 custom-error-field-rounded"
                                 label="Sell Franchisee"
                                 :model-value="
                                   sellAgent.agentId ? sellAgent.fullName : ''
@@ -437,11 +475,10 @@
                           align-items: center;
                         "
                       >
-                        <div >
+                        <div>
                           <v-text-field
                             v-model="item.name"
                             type="text"
-                            
                             variant="outlined"
                             density="compact"
                             persistent-counter
@@ -451,12 +488,11 @@
                           ></v-text-field>
                         </div>
                         <div>
-                          <div >
+                          <div>
                             <v-text-field
                               v-model.number="item.distance"
                               min="0"
                               type="number"
-                              
                               variant="outlined"
                               density="compact"
                               persistent-counter
@@ -520,11 +556,10 @@
                           align-items: center;
                         "
                       >
-                        <div >
+                        <div>
                           <v-text-field
                             v-model="item.name"
                             type="text"
-                            
                             variant="outlined"
                             density="compact"
                             persistent-counter
@@ -533,12 +568,11 @@
                             hide-details
                           ></v-text-field>
                         </div>
-                        <div >
+                        <div>
                           <v-text-field
                             v-model.number="item.distance"
                             min="0"
                             type="number"
-                            
                             variant="outlined"
                             density="compact"
                             persistent-counter
@@ -604,11 +638,10 @@
                           align-items: center;
                         "
                       >
-                        <div >
+                        <div>
                           <v-text-field
                             v-model="item.name"
                             type="text"
-                            
                             variant="outlined"
                             density="compact"
                             persistent-counter
@@ -617,12 +650,11 @@
                             hide-details
                           ></v-text-field>
                         </div>
-                        <div >
+                        <div>
                           <v-text-field
                             v-model.number="item.distance"
                             min="0"
                             type="number"
-                            
                             variant="outlined"
                             density="compact"
                             persistent-counter
@@ -689,11 +721,10 @@
                           align-items: center;
                         "
                       >
-                        <div >
+                        <div>
                           <v-text-field
                             v-model="item.name"
                             type="text"
-                            
                             variant="outlined"
                             density="compact"
                             persistent-counter
@@ -702,12 +733,11 @@
                             hide-details
                           ></v-text-field>
                         </div>
-                        <div >
+                        <div>
                           <v-text-field
                             v-model.number="item.distance"
                             min="0"
                             type="number"
-                            
                             variant="outlined"
                             density="compact"
                             persistent-counter
@@ -773,11 +803,10 @@
                           align-items: center;
                         "
                       >
-                        <div >
+                        <div>
                           <v-text-field
                             v-model="item.name"
                             type="text"
-                            
                             variant="outlined"
                             density="compact"
                             persistent-counter
@@ -786,12 +815,11 @@
                             hide-details
                           ></v-text-field>
                         </div>
-                        <div >
+                        <div>
                           <v-text-field
                             v-model.number="item.distance"
                             min="0"
                             type="number"
-                            
                             variant="outlined"
                             density="compact"
                             persistent-counter
@@ -1252,16 +1280,16 @@
                             align-items: center;
                           "
                         >
-                        <v-combobox
-                              density="compact"
-                              variant="outlined"
-                              hide-details
-                              multiple
-                              placeholder="Views"
-                              v-model="requestObj.views"
-                              :items="viewsList"
-                              :item-color="primaryColor"
-                            ></v-combobox>
+                          <v-combobox
+                            density="compact"
+                            variant="outlined"
+                            hide-details
+                            multiple
+                            placeholder="Views"
+                            v-model="requestObj.views"
+                            :items="viewsList"
+                            :item-color="primaryColor"
+                          ></v-combobox>
                         </div>
                       </div>
                     </v-col>
@@ -1830,7 +1858,7 @@
                         </v-radio-group>
                       </v-col>
                     </v-row>
-                    
+
                     <v-row
                       class="rowContainerWrapper"
                       style="display: flex; align-items: center"
@@ -2247,6 +2275,7 @@ import {
 import { mapActions } from "vuex";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { mapGetters } from "vuex";
+import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json";
 export default {
   data() {
     return {
@@ -2254,6 +2283,9 @@ export default {
       showDialog: false,
       primaryColor: ColorVariables.mainTxtColor,
       requestObj: {
+        category: JSON.parse(JSON.stringify(SubCategoriesJson))[
+          PropertyTypeEnums.APARTMENT
+        ][0].value,
         sellerId: null,
         rentAgentId: "",
         sellAgentId: "",
@@ -2382,6 +2414,7 @@ export default {
       sellAgentsList: [],
       changeAgentType: "RENT",
       tempSelectedAgent: {},
+      categories: [],
       directionList: [
         "North",
         "West",
@@ -2450,6 +2483,9 @@ export default {
         this.requestObj.sellerId = this.$route.query.id;
       }
     }
+    this.categories = JSON.parse(JSON.stringify(SubCategoriesJson))[
+      PropertyTypeEnums.LAND
+    ];
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -2501,7 +2537,11 @@ export default {
       }
     },
     save() {
-      if (this.$refs.formLandProperty.validate() && this.requestObj.sellerId && this.rentAgent.agentId && this.sellAgent.agentId && this.requestObj.locationCity) {
+      if (
+        this.$refs.formLandProperty.validate() &&
+        this.requestObj.sellerId &&
+        this.requestObj.locationCity
+      ) {
         this.setProcessing(true);
         const options = {
           data: this.requestObj,
@@ -2575,7 +2615,11 @@ export default {
       );
     },
     update() {
-      if (this.$refs.formLandProperty.validate() && this.requestObj.sellerId && this.rentAgent.agentId && this.sellAgent.agentId && this.requestObj.locationCity) {
+      if (
+        this.$refs.formLandProperty.validate() &&
+        this.requestObj.sellerId &&
+        this.requestObj.locationCity
+      ) {
         this.setProcessing(true);
         const options = {
           data: this.requestObj,
@@ -2652,7 +2696,7 @@ export default {
       const options = {
         data: {
           filterData: [
-          {
+            {
               property: "status",
               value: SellerStatusEnums.ACTIVE,
               operator: FilteringOperators.STRING_EQUAL,
@@ -2700,7 +2744,7 @@ export default {
           limit: totalCount,
           descending: false,
           filterData: [
-          {
+            {
               property: "status",
               value: SellerStatusEnums.ACTIVE,
               operator: FilteringOperators.STRING_EQUAL,

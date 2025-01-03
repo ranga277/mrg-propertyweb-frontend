@@ -23,6 +23,43 @@
                     class="rowContainerWrapper"
                     style="display: flex; align-items: center; flex: 0"
                   >
+                    <div class="pb-2" style="display: flex; gap: 5px">
+                      Property Category
+                      <!-- {{ requestObj.category }} -->
+                      <div style="color: red">*</div>
+                    </div>
+                    <v-radio-group
+                      class="custom-error-field"
+                      inline
+                      hide-details
+                      v-model="requestObj.category"
+                      :rules="requiredRule"
+                      required
+                      style="display: flex; justify-content: flex-end"
+                    >
+                      <div
+                        style="
+                          display: flex;
+                          gap: 5px;
+                          flex-wrap: wrap;
+                          align-items: center;
+                        "
+                        v-for="(item, idx) in categories"
+                        :key="idx"
+                      >
+                        <v-radio
+                          :color="primaryColor"
+                          :value="item.value"
+                          hide-details
+                        ></v-radio>
+                        {{ item.name }}
+                      </div>
+                    </v-radio-group>
+                  </v-row>
+                  <v-row
+                    class="rowContainerWrapper"
+                    style="display: flex; align-items: center; flex: 0"
+                  >
                     <v-col class="pa-0" cols="4">
                       <v-row class="rowContainerWrapper d-flex align-center">
                         <v-select
@@ -288,7 +325,7 @@
                 </v-row>
                 <v-row class="rowContainerWrapper pt-2">
                   <v-col class="pa-0 pr-3">
-                    <div>Ownership</div>
+                    <div>Seller Status</div>
                   </v-col>
                   <v-col class="pa-0 pl-3">
                     <v-radio-group
@@ -1212,62 +1249,7 @@
                         </v-radio-group>
                       </v-row>
                     </div>
-                    <v-row
-                      class="rowContainerWrapper"
-                      style="display: flex; align-items: center"
-                    >
-                      <v-col class="pa-0 pr-3">
-                        <v-row
-                          class="rowContainerWrapper"
-                          style="
-                            display: flex;
-                            align-items: center;
-                            justify-content: space-between;
-                          "
-                        >
-                          <div>Price</div>
-                          <v-checkbox
-                            v-model="
-                              requestObj.sellInformation.includeManagementFee
-                            "
-                            @click="
-                              requestObj.sellInformation.managementFee = 0
-                            "
-                            density="compact"
-                            hide-details
-                            label="Including Management Fee "
-                            :color="primaryColor"
-                          ></v-checkbox>
-                        </v-row>
-                      </v-col>
-                      <v-col class="pa-0 pl-3">
-                        <v-row
-                          class="rowContainerWrapper"
-                          style="
-                            display: flex;
-                            align-items: center;
-                            justify-content: space-between;
-                          "
-                        >
-                          <v-text-field
-                            v-model.number="requestObj.sellInformation.price"
-                            density="compact"
-                            hide-details
-                            type="number"
-                            min="0"
-                            variant="outlined"
-                          >
-                          </v-text-field>
-                          <v-checkbox
-                            v-model="requestObj.sellInformation.negotiable"
-                            density="compact"
-                            hide-details
-                            label="Negotiable "
-                            :color="primaryColor"
-                          ></v-checkbox>
-                        </v-row>
-                      </v-col>
-                    </v-row>
+
                     <v-row
                       class="rowContainerWrapper"
                       style="display: flex; align-items: center"
@@ -1283,7 +1265,7 @@
                           "
                         >
                           <div>Management Fee</div>
-                          <v-checkbox
+                          <!-- <v-checkbox
                             v-model="
                               requestObj.sellInformation.includingSinkingFund
                             "
@@ -1292,7 +1274,7 @@
                             hide-details
                             label="Including Sinking fund "
                             :color="primaryColor"
-                          ></v-checkbox>
+                          ></v-checkbox> -->
                         </v-row>
                       </v-col>
                       <v-col class="pa-0 pl-3">
@@ -1329,6 +1311,62 @@
                           variant="outlined"
                         >
                         </v-text-field>
+                      </v-col>
+                    </v-row>
+                    <v-row
+                      class="rowContainerWrapper"
+                      style="display: flex; align-items: center"
+                    >
+                      <v-col class="pa-0 pr-3">
+                        <v-row
+                          class="rowContainerWrapper"
+                          style="
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                          "
+                        >
+                          <div>Price</div>
+                          <!-- <v-checkbox
+                            v-model="
+                              requestObj.sellInformation.includeManagementFee
+                            "
+                            @click="
+                              requestObj.sellInformation.managementFee = 0
+                            "
+                            density="compact"
+                            hide-details
+                            label="Including Management Fee "
+                            :color="primaryColor"
+                          ></v-checkbox> -->
+                        </v-row>
+                      </v-col>
+                      <v-col class="pa-0 pl-3">
+                        <v-row
+                          class="rowContainerWrapper"
+                          style="
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                          "
+                        >
+                          <v-text-field
+                            v-model.number="requestObj.sellInformation.price"
+                            density="compact"
+                            hide-details
+                            type="number"
+                            min="0"
+                            variant="outlined"
+                          >
+                          </v-text-field>
+                          <v-checkbox
+                            v-model="requestObj.sellInformation.negotiable"
+                            density="compact"
+                            hide-details
+                            label="Negotiable "
+                            :color="primaryColor"
+                          ></v-checkbox>
+                        </v-row>
                       </v-col>
                     </v-row>
                   </div>
@@ -1710,6 +1748,7 @@ import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&
 import { mapActions } from "vuex";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { mapGetters } from "vuex";
+import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json";
 
 export default {
   data() {
@@ -1718,6 +1757,9 @@ export default {
       showDialog: false,
       primaryColor: ColorVariables.mainTxtColor,
       requestObj: {
+        category: JSON.parse(JSON.stringify(SubCategoriesJson))[
+          PropertyTypeEnums.APARTMENT
+        ][0].value,
         sellerId: null,
         locationLatitude: null,
         locationLongitude: null,
@@ -1772,6 +1814,7 @@ export default {
       data: {},
       requiredRule: [(v) => !!v || "*Required"],
       requiredNotNullRule: [(v) => v !== null || "*Required"],
+      categories: [],
     };
   },
   computed: {
@@ -1796,6 +1839,9 @@ export default {
         this.requestObj.sellerId = this.$route.query.id;
       }
     }
+    this.categories = JSON.parse(JSON.stringify(SubCategoriesJson))[
+      PropertyTypeEnums.APARTMENT
+    ];
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -1847,7 +1893,12 @@ export default {
       }
     },
     save() {
-      if (this.$refs.formApartmentProperty.validate() && this.requestObj.projectId && this.requestObj.sellerId && this.rentAgent.agentId && this.sellAgent.agentId && this.requestObj.locationCity) {
+      if (
+        this.$refs.formApartmentProperty.validate() &&
+        this.requestObj.projectId &&
+        this.requestObj.sellerId &&
+        this.requestObj.locationCity
+      ) {
         this.setProcessing(true);
         var obj = JSON.parse(JSON.stringify(this.requestObj));
         if (obj.projectId == "No Project") obj.projectId = "";
@@ -1922,7 +1973,12 @@ export default {
       );
     },
     update() {
-      if (this.$refs.formApartmentProperty.validate() && this.requestObj.projectId && this.requestObj.sellerId && this.rentAgent.agentId && this.sellAgent.agentId && this.requestObj.locationCity) {
+      if (
+        this.$refs.formApartmentProperty.validate() &&
+        this.requestObj.projectId &&
+        this.requestObj.sellerId &&
+        this.requestObj.locationCity
+      ) {
         this.setProcessing(true);
         const options = {
           data: this.requestObj,
