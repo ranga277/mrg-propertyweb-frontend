@@ -603,7 +603,12 @@
                     </div>
                     <v-select
                       v-model="sourceType"
-                      :items="['Ikman.lk', 'Lanka Property Web', 'Lahipita', '']"
+                      :items="[
+                        'Ikman.lk',
+                        'Lanka Property Web',
+                        'Lahipita',
+                        '',
+                      ]"
                       placeholder="Select the source of advertisement"
                       density="compact"
                       variant="outlined"
@@ -1154,7 +1159,10 @@ export default {
       const countryCode = country.iso2;
       const timezones = moment.tz.zonesForCountry(countryCode);
       this.overseasNumber.countryCode = country.dialCode;
-      if(JSON.stringify(this.overseasNumber.timeZonesList) != JSON.stringify(timezones)) {
+      if (
+        JSON.stringify(this.overseasNumber.timeZonesList) !=
+        JSON.stringify(timezones)
+      ) {
         this.overseasNumber.timeZone = "";
       }
       this.overseasNumber.timeZonesList = timezones;
@@ -1437,7 +1445,9 @@ export default {
         this.$refs.formSeller.validate() &&
         this.sellerName &&
         this.primaryContact &&
-        this.salutation
+        this.salutation &&
+        (this.type == "PERSONAL" ||
+          (this.type == "COOPERATE" && this.authorizedPerson))
       ) {
         this.setProcessing(true);
         const dateEpoch = new Date(this.dateOfAdvertisement).getTime();
@@ -1498,7 +1508,9 @@ export default {
         this.$refs.formSeller.validate() &&
         this.sellerName &&
         this.primaryContact &&
-        this.salutation
+        this.salutation &&
+        (this.type == "PERSONAL" ||
+          (this.type == "COOPERATE" && this.authorizedPerson))
       ) {
         this.setProcessing(true);
         const dateEpoch = new Date(this.dateOfAdvertisement).getTime();
