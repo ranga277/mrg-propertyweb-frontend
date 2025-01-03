@@ -320,7 +320,7 @@ export default {
         whatsAppNumber: "",
         address: "",
         overseasNumber: "",
-        secondEmail: "",
+        // secondEmail: "",
         sourceType: "",
         dateOfAdvertisement: "",
         status: "",

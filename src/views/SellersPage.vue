@@ -263,12 +263,12 @@
                   }}
                 </div>
               </template>
-              <template v-slot:[`item.email`]="{ item }">
+              <template v-slot:[`item.emails`]="{ item }">
                 <div v-if="item">
                   {{
-                    item.email.length > 25
-                      ? item.email.substring(0, 24) + "..."
-                      : item.email
+                    item.emails.join(",").length > 25
+                      ? item.emails.join(",").substring(0, 24) + "..."
+                      : item.emails.join(",")
                   }}
                 </div>
               </template>
@@ -419,9 +419,9 @@ export default {
         { title: "Name", key: "fullName" },
         { title: "WhatsApp", key: "whatsAppNumber" },
         { title: "Primary Mobile", key: "primaryContactNumber" },
-        { title: "City", key: "city" },
+        // { title: "City", key: "city" },
         { title: "Address", key: "address" },
-        { title: "Email", key: "email" },
+        { title: "Emails", key: "emails" },
         { title: "No Of Properties", key: "noOfProperties" },
         { title: "Status", key: "status" },
         { title: "NIC / Passport Number / BR", key: "idNumber" },
@@ -563,13 +563,13 @@ export default {
               groupingOperator: "OR",
               group: "search",
             },
-            {
-              property: "email",
-              value: this.searchStr,
-              operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "OR",
-              group: "search",
-            },
+            // {
+            //   property: "emails",
+            //   value: this.searchStr,
+            //   operator: this.FilteringOperators.CONTAINS,
+            //   groupingOperator: "OR",
+            //   group: "search",
+            // },
           ],
         },
       };
@@ -634,13 +634,13 @@ export default {
               groupingOperator: "OR",
               group: "search",
             },
-            {
-              property: "email",
-              value: this.searchStr,
-              operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "OR",
-              group: "search",
-            },
+            // {
+            //   property: "emails",
+            //   value: this.searchStr,
+            //   operator: this.FilteringOperators.CONTAINS,
+            //   groupingOperator: "OR",
+            //   group: "search",
+            // },
           ],
           orderFields: ["fullName asc"],
         },

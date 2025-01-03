@@ -274,6 +274,10 @@ class CommonFunctions {
 
     }
 
+    getSalutationsList() {
+        return ['Mr.', 'Ms.', 'Dr.', 'Mrs.', 'Prof.'];
+    }
+
 }
 export default new CommonFunctions();
 

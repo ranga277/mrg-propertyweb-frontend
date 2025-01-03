@@ -55,21 +55,117 @@
                   style="border-radius: 10px; background-color: white"
                 >
                   <v-col cols="12" class="pb-0">
+                    <div style="display: flex; flex-wrap: wrap; gap: 10%">
+                      <div class="pb-2" style="display: flex; gap: 5px">
+                        Seller Type
+                        <div style="color: red">*</div>
+                      </div>
+                      <div>
+                        <v-radio-group
+                          v-model="type"
+                          inline
+                          hide-details
+                          density="compact"
+                          :color="primaryColor"
+                          @update:modelValue="typeChanged"
+                        >
+                          <div
+                            style="
+                              display: flex;
+                              gap: 5px;
+                              flex-wrap: wrap;
+                              align-items: center;
+                            "
+                          >
+                            <v-radio
+                              :color="primaryColor"
+                              value="PERSONAL"
+                              hide-details
+                              density="compact"
+                            ></v-radio>
+                            <div style="font-weight: bold" class="mr-2">
+                              Personal
+                            </div>
+                            <v-radio
+                              :color="primaryColor"
+                              value="COOPERATE"
+                              hide-details
+                              density="compact"
+                            ></v-radio>
+                            <div style="font-weight: bold" class="mr-2">
+                              Cooperate
+                            </div>
+                          </div>
+                        </v-radio-group>
+                      </div>
+                    </div>
+                  </v-col>
+                  <v-col :cols="type == 'PERSONAL' ? 12 : 6" class="pb-0">
                     <div class="pb-2" style="display: flex; gap: 5px">
                       Name
                       <div style="color: red">*</div>
                     </div>
-                    <v-text-field
-                      class="custom-error-field"
-                      placeholder="First Name Last Name"
-                      density="compact"
-                      variant="outlined"
-                      bg-color="white"
-                      v-model="sellerName"
-                      hide-details
-                      :rules="requiredRule"
-                      required
-                    ></v-text-field>
+                    <div style="display: flex; align-items: center; gap: 10px">
+                      <v-select
+                        v-if="type == 'PERSONAL'"
+                        class="custom-error-field"
+                        :items="salutationList"
+                        v-model="salutation"
+                        density="compact"
+                        variant="outlined"
+                        bg-color="white"
+                        hide-details
+                        style="max-width: max-content"
+                        :rules="[(value) => !!value || 'Required']"
+                        required
+                      ></v-select>
+                      <v-text-field
+                        class="custom-error-field"
+                        :placeholder="
+                          type == 'PERSONAL'
+                            ? 'First Name Last Name'
+                            : 'Cooperate Name'
+                        "
+                        density="compact"
+                        variant="outlined"
+                        bg-color="white"
+                        v-model="sellerName"
+                        hide-details
+                        :rules="requiredRule"
+                        required
+                      ></v-text-field>
+                    </div>
+                  </v-col>
+                  <v-col v-if="type == 'COOPERATE'" :cols="6" class="pb-0">
+                    <div class="pb-2" style="display: flex; gap: 5px">
+                      Authorized Person
+                      <div style="color: red">*</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px">
+                      <v-select
+                        class="custom-error-field"
+                        :items="salutationList"
+                        v-model="salutation"
+                        density="compact"
+                        variant="outlined"
+                        bg-color="white"
+                        hide-details
+                        style="max-width: max-content"
+                        :rules="[(value) => !!value || 'Required']"
+                        required
+                      ></v-select>
+                      <v-text-field
+                        class="custom-error-field"
+                        placeholder="First Name Last Name"
+                        density="compact"
+                        variant="outlined"
+                        bg-color="white"
+                        v-model="authorizedPerson"
+                        hide-details
+                        :rules="requiredRule"
+                        required
+                      ></v-text-field>
+                    </div>
                   </v-col>
                   <v-col cols="6" class="pb-0">
                     <div class="pb-2" style="display: flex; gap: 5px">
@@ -86,24 +182,52 @@
                       hide-details
                       :rules="requiredRule"
                       required
+                      @update:modelValue="primaryContactChanged"
                     ></v-text-field>
                   </v-col>
                   <v-col cols="6" class="pb-0">
                     <div class="pb-2" style="display: flex; gap: 5px">
                       Whatsapp Number
-                      <div style="color: red">*</div>
+                      <!-- <div style="color: red">*</div> -->
                     </div>
-                    <v-text-field
-                      class="custom-error-field"
-                      v-model="whatsAppNumber"
-                      placeholder="Whatsapp Number"
-                      density="compact"
-                      variant="outlined"
-                      bg-color="white"
-                      hide-details
-                      :rules="requiredRule"
-                      required
-                    ></v-text-field>
+                    <div
+                      style="
+                        display: flex;
+                        flex-wrap: wrap;
+                        align-items: center;
+                        justify-content: space-between;
+                      "
+                    >
+                      <v-text-field
+                        class="custom-error-field"
+                        v-model="whatsAppNumber"
+                        placeholder="Whatsapp Number"
+                        density="compact"
+                        variant="outlined"
+                        bg-color="white"
+                        hide-details
+                        :readonly="sameAsMobile"
+                      ></v-text-field>
+                      <div
+                        style="
+                          display: flex;
+                          gap: 5%;
+                          align-items: center;
+                          justify-content: flex-end;
+                          width: 180px;
+                          text-align: end;
+                        "
+                      >
+                        <v-checkbox
+                          :color="primaryColor"
+                          v-model="sameAsMobile"
+                          hide-details
+                          density="compact"
+                          @update:modelValue="sameAsMobileChanged"
+                        ></v-checkbox>
+                        <div>Same as Mobile</div>
+                      </div>
+                    </div>
                   </v-col>
                   <v-col cols="6" class="pb-0">
                     <div
@@ -122,52 +246,138 @@
                         >mdi-plus</v-icon
                       >
                     </div>
-                    <div v-for="(item, index) in contactNumbers" :key="index">
+                    <div
+                      v-for="(item, index) in contactNumbers"
+                      :key="index"
+                      style="display: flex; align-items: center; gap: 10px"
+                    >
                       <v-text-field
                         class="mb-2"
                         :placeholder="'Contact Number ' + (index + 1)"
                         density="compact"
                         variant="outlined"
-                        v-model="contactNumbers[index]"
+                        v-model="item.contactNumber"
                         bg-color="white"
                         hide-details
-                        :append-inner-icon="
-                          contactNumbers.length > 1 ? 'mdi-close' : ''
-                        "
-                        @click:append-inner="clearContactNumbers(index)"
                       ></v-text-field>
+                      <v-select
+                        class="mb-2"
+                        :items="salutationList"
+                        v-model="item.salutation"
+                        density="compact"
+                        variant="outlined"
+                        bg-color="white"
+                        hide-details
+                        style="max-width: 100px"
+                      ></v-select>
+                      <v-text-field
+                        class="mb-2"
+                        placeholder="Contact Person Name"
+                        density="compact"
+                        variant="outlined"
+                        bg-color="white"
+                        v-model="item.name"
+                        hide-details
+                      ></v-text-field>
+                      <v-icon
+                        class="mb-2"
+                        :color="primaryColor"
+                        @click="clearContactNumbers(index)"
+                        :disabled="contactNumbers.length < 2"
+                        >mdi-close</v-icon
+                      >
                     </div>
                   </v-col>
                   <v-col cols="6" class="pb-0">
-                    <div class="pb-2" style="display: flex; gap: 5px">
-                      Email
-                      <div style="color: red">*</div>
+                    <div
+                      class="pb-2"
+                      style="
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                      "
+                    >
+                      <div>Emails</div>
+                      <v-icon
+                        :color="primaryColor"
+                        style="cursor: pointer"
+                        @click="addEmails"
+                        >mdi-plus</v-icon
+                      >
                     </div>
-                    <v-text-field
-                      class="custom-error-field"
-                      v-model="email"
-                      type="email"
-                      placeholder="Email"
-                      density="compact"
-                      variant="outlined"
-                      bg-color="white"
-                      hide-details
-                      :rules="requiredRule"
-                      required
-                    ></v-text-field>
+                    <div
+                      v-for="(item, index) in emails"
+                      :key="index"
+                      style="display: flex; align-items: center; gap: 10px"
+                    >
+                      <v-text-field
+                        class="mb-2"
+                        v-model="emails[index]"
+                        type="email"
+                        placeholder="Email"
+                        density="compact"
+                        variant="outlined"
+                        bg-color="white"
+                        hide-details
+                      ></v-text-field>
+                      <v-icon
+                        class="mb-2"
+                        :color="primaryColor"
+                        @click="clearEmails(index)"
+                        :disabled="emails.length < 2"
+                        >mdi-close</v-icon
+                      >
+                    </div>
                   </v-col>
                   <v-col cols="6" class="pb-0">
                     <div class="pb-2">Seller's Overseas Number</div>
-                    <v-text-field
-                      v-model="ownersOverseasNumber"
-                      placeholder="Overseas Number"
+                    <div style="display: flex; gap: 10px; align-items: center">
+                      <vue-tel-input
+                        style="width: min-content"
+                        v-model="overseasNumber.countryCode"
+                        :inputOptions="{ showDialCode: false, tabindex: 0 }"
+                        :defaultCountry="overseasNumber.iso2"
+                        @country-changed="countryChanged"
+                        :key="overseasNumber.iso2"
+                      ></vue-tel-input>
+                      <v-text-field
+                        class="custom-prefix-text"
+                        v-model="overseasNumber.contactNumber"
+                        placeholder="Enter Overseas Number"
+                        density="compact"
+                        variant="outlined"
+                        bg-color="white"
+                        hide-details
+                        :prefix="overseasNumber.countryCode"
+                        active
+                      ></v-text-field>
+                    </div>
+                  </v-col>
+                  <v-col cols="3" class="pb-0">
+                    <div class="pb-2">Seller's Overseas Time Zone</div>
+                    <v-autocomplete
+                      :items="overseasNumber.timeZonesList"
+                      v-model="overseasNumber.timeZone"
                       density="compact"
                       variant="outlined"
                       bg-color="white"
                       hide-details
+                    ></v-autocomplete>
+                  </v-col>
+                  <v-col cols="3" class="pb-0">
+                    <div class="pb-2">Seller's Overseas Country</div>
+                    <v-text-field
+                      class="custom-prefix-text"
+                      v-model="overseasNumber.country"
+                      placeholder="Country Auto Generated"
+                      density="compact"
+                      variant="outlined"
+                      bg-color="white"
+                      hide-details
+                      readonly
                     ></v-text-field>
                   </v-col>
-                  <v-col cols="6" class="pb-0">
+                  <!-- <v-col cols="6" class="pb-0">
                     <div class="pb-2">Second Email</div>
                     <v-text-field
                       v-model="secondEmail"
@@ -177,7 +387,7 @@
                       bg-color="white"
                       hide-details
                     ></v-text-field>
-                  </v-col>
+                  </v-col> -->
                   <v-col cols="12" class="pb-0">
                     <div class="pb-2" style="display: flex; gap: 5px">
                       Address
@@ -193,10 +403,9 @@
                       hide-details
                     ></v-textarea>
                   </v-col>
-                  <v-col cols="3" class="pb-0">
+                  <!-- <v-col cols="3" class="pb-0">
                     <div class="pb-2" style="display: flex; gap: 5px">
                       City
-                      <!-- <div style="color: red">*</div> -->
                     </div>
                     <v-text-field
                       v-model="city"
@@ -206,11 +415,10 @@
                       bg-color="white"
                       hide-details
                     ></v-text-field>
-                  </v-col>
-                  <v-col cols="3" class="pb-0">
+                  </v-col> -->
+                  <!-- <v-col cols="3" class="pb-0">
                     <div class="pb-2" style="display: flex; gap: 5px">
                       Country
-                      <!-- <div style="color: red">*</div> -->
                     </div>
                     <v-text-field
                       v-model="country"
@@ -220,50 +428,78 @@
                       bg-color="white"
                       hide-details
                     ></v-text-field>
-                  </v-col>
-                  <v-col cols="6">
-                    <div class="pb-2" style="display: flex; gap: 5px">
-                      NIC / Passport Number / Business Registration Number
-                      <!-- <div style="color: red">*</div> -->
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 5px">
-                      <v-radio-group
-                        inline
-                        hide-details
-                        v-model="idType"
-                        style="width: min-content"
-                        @update:modelValue="idTypeChanged"
+                  </v-col> -->
+                  <v-col cols="12">
+                    <div
+                      style="
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        gap: 5px;
+                      "
+                    >
+                      <div
+                        style="
+                          display: flex;
+                          align-items: center;
+                          gap: 2%;
+                          width: 100%;
+                        "
                       >
-                        <div
-                          style="
-                            display: flex;
-                            gap: 5px;
-                            flex-wrap: wrap;
-                            align-items: center;
-                          "
-                          v-for="(item, idx) in idTypes"
-                          :key="idx"
-                        >
-                          <v-radio
-                            :color="primaryColor"
-                            :value="item"
-                            hide-details
-                            density="compact"
-                          ></v-radio>
-                          <div style="font-weight: bold" class="mr-2">
-                            {{ item }}
-                          </div>
+                        <v-checkbox
+                          :color="primaryColor"
+                          v-model="isIdNumberAvailable"
+                          hide-details
+                          density="compact"
+                          @update:modelValue="isIdNumberAvailableChanged"
+                        ></v-checkbox>
+                        <div style="display: flex; gap: 5px">
+                          NIC / Passport Number / Business Registration Number
+                          <!-- <div style="color: red">*</div> -->
                         </div>
-                      </v-radio-group>
-                      <v-text-field
-                        style="flex: 1 0 auto"
-                        v-model="idNumber"
-                        :placeholder="'Enter ' + idType"
-                        density="compact"
-                        variant="outlined"
-                        bg-color="white"
-                        hide-details
-                      ></v-text-field>
+                      </div>
+                      <div
+                        v-if="isIdNumberAvailable"
+                        style="display: flex; align-items: center; width: 100%"
+                      >
+                        <v-radio-group
+                          inline
+                          hide-details
+                          v-model="idType"
+                          style="width: min-content"
+                          @update:modelValue="idTypeChanged"
+                        >
+                          <div
+                            style="
+                              display: flex;
+                              gap: 5px;
+                              flex-wrap: wrap;
+                              align-items: center;
+                            "
+                            v-for="(item, idx) in idTypes"
+                            :key="idx"
+                          >
+                            <v-radio
+                              :color="primaryColor"
+                              :value="item"
+                              hide-details
+                              density="compact"
+                            ></v-radio>
+                            <div style="font-weight: bold" class="mr-2">
+                              {{ item }}
+                            </div>
+                          </div>
+                        </v-radio-group>
+                        <v-text-field
+                          style="flex: 1 0 auto"
+                          v-model="idNumber"
+                          :placeholder="'Enter ' + idType"
+                          density="compact"
+                          variant="outlined"
+                          bg-color="white"
+                          hide-details
+                        ></v-text-field>
+                      </div>
                     </div>
                   </v-col>
                   <v-col cols="7" class="pb-0">
@@ -395,7 +631,10 @@
               </v-form>
             </v-col>
           </v-row>
-          <v-row class="rowContainerWrapper px-3 pt-3 pb-1">
+          <v-row
+            class="rowContainerWrapper px-3 pt-3 pb-1"
+            v-if="isIdNumberAvailable"
+          >
             <v-col
               cols="12"
               class="main-v-card-border-color-class"
@@ -405,7 +644,8 @@
                 style="font-size: 18px; font-weight: bold"
                 class="secondary-txt-color mb-2"
               >
-                Related Documents
+                NIC / Passport Number / Business Registration Number Related
+                Documents
               </div>
               <div
                 class="pb-2"
@@ -416,7 +656,7 @@
                   font-size: 16px;
                 "
               >
-                {{ idType }}
+                <!-- {{ idType }} -->
                 <!-- <div style="color: red">*</div> -->
               </div>
               <div
@@ -579,6 +819,183 @@
               </div>
             </v-col>
           </v-row>
+          <v-row class="rowContainerWrapper px-3 pt-3 pb-1">
+            <v-col
+              cols="12"
+              class="main-v-card-border-color-class"
+              style="border-radius: 10px; background-color: white"
+            >
+              <div
+                style="
+                  font-size: 18px;
+                  font-weight: bold;
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                "
+                class="secondary-txt-color mb-2"
+              >
+                <div>Other Related Documents</div>
+                <div>
+                  <v-btn
+                    @click="openDrawerNavigation"
+                    class="main-btn-theme-class"
+                    variant="outlined"
+                    style="
+                      font-weight: 600;
+                      display: flex;
+                      background-color: white;
+                    "
+                  >
+                    <v-icon class="mr-3">mdi-upload</v-icon>
+                    Upload New document
+                  </v-btn>
+                </div>
+              </div>
+              <div
+                class="pb-2"
+                style="
+                  display: flex;
+                  gap: 5px;
+                  font-weight: bold;
+                  font-size: 16px;
+                "
+              >
+                <!-- {{ idType }} -->
+                <!-- <div style="color: red">*</div> -->
+              </div>
+              <div
+                style="border-radius: 10px"
+                class="main-v-card-border-color-class mt-2"
+              >
+                <v-data-table
+                  :headers="headers"
+                  :loading="loading"
+                  :items="otherRelatedItems"
+                  :fixed-header="true"
+                  item-value="adGroupID"
+                  :items-per-page="itemsPerPage"
+                  class="custom-table"
+                  @click:row="selectedRow"
+                  hide-default-footer
+                >
+                  <!-- <template v-slot:[`item.docLink`]="props">
+          <div v-for="(item, index) in props.item.docLink" :key="index">
+            <a :href="props.item.docLink">{{ item }}</a>
+          </div>
+        </template> -->
+                  <template v-slot:[`item.docIcon`]="props">
+                    <v-img
+                      width="50"
+                      v-if="
+                        props.item.status == 'NEW' &&
+                        props.item.received == false
+                      "
+                      src="@/assets/img/emptyDocIcon.svg"
+                    ></v-img>
+                    <v-img
+                      width="50"
+                      v-else-if="props.item.mediaType == 'pdf'"
+                      src="@/assets/img/pdfIcon.svg"
+                    ></v-img>
+                    <v-img
+                      width="50"
+                      v-else-if="props.item.mediaType == 'image'"
+                      src="@/assets/img/docIcon.svg"
+                    ></v-img>
+                  </template>
+                  <template v-slot:[`item.action`]="props">
+                    <div
+                      v-if="props"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        gap: 5%;
+                        flex-wrap: wrap;
+                        justify-content: center;
+                      "
+                    >
+                      <v-btn
+                        v-if="
+                          checkUserPermissions([
+                            UserRoleEnums.CEO,
+                            UserRoleEnums.MANAGER,
+                            UserRoleEnums.BDE,
+                            UserRoleEnums.FRANCHISEE,
+                            UserRoleEnums.TC,
+                          ]) &&
+                          ((props.item.status == DocumentStatusEnums.NEW &&
+                            props.item.received == true) ||
+                            (props.item.status ==
+                              DocumentStatusEnums.REJECTED &&
+                              props.item.received == true) ||
+                            (props.item.status ==
+                              DocumentStatusEnums.ACCEPTED &&
+                              props.item.received == true))
+                        "
+                        rounded
+                        variant="outlined"
+                        :color="btnColor"
+                        width="100px"
+                        @click.stop="viewDocument(props.item)"
+                        >View</v-btn
+                      >
+                      <!-- <v-btn
+                        v-if="
+                          checkUserPermissions([
+                            UserRoleEnums.CEO,
+                            UserRoleEnums.MANAGER,
+                            UserRoleEnums.BDE,
+                            UserRoleEnums.FRANCHISEE,
+                            UserRoleEnums.TC,
+                          ]) &&
+                          ((props.item.status == DocumentStatusEnums.NEW &&
+                            props.item.received == true) ||
+                            (props.item.status ==
+                              DocumentStatusEnums.REJECTED &&
+                              props.item.received == true) ||
+                            (props.item.status ==
+                              DocumentStatusEnums.ACCEPTED &&
+                              props.item.received == true))
+                        "
+                        rounded
+                        variant="outlined"
+                        :color="btnColor"
+                        width="100px"
+                        @click.stop="editDocument(props.item)"
+                        >Edit</v-btn
+                      > -->
+                      <v-btn
+                        rounded
+                        variant="outlined"
+                        :color="primaryColor"
+                        width="100px"
+                        v-if="
+                          checkUserPermissions([
+                            UserRoleEnums.CEO,
+                            UserRoleEnums.MANAGER,
+                            UserRoleEnums.BDE,
+                            UserRoleEnums.FRANCHISEE,
+                            UserRoleEnums.TC,
+                          ]) &&
+                          ((props.item.status == DocumentStatusEnums.NEW &&
+                            props.item.received == true) ||
+                            (props.item.status ==
+                              DocumentStatusEnums.REJECTED &&
+                              props.item.received == true) ||
+                            (props.item.status ==
+                              DocumentStatusEnums.ACCEPTED &&
+                              props.item.received == true))
+                        "
+                        @click.stop="deleteDocument(props.item)"
+                        >Delete</v-btn
+                      >
+                    </div>
+                  </template>
+                </v-data-table>
+              </div>
+            </v-col>
+          </v-row>
         </div>
         <v-row
           class="rowContainerWrapper d-flex align-center justify-center py-3 list-wrapper-background-color"
@@ -596,6 +1013,21 @@
         </v-row>
       </v-col>
     </v-row>
+    <OtherRelatedDocumentUploadNavigationDrawer
+      :documentType="'Seller Other Related'"
+    />
+    <PdfViewerDialog
+      :title="'View PDF'"
+      :viewItem="viewItem"
+      :showDialog="showPdfDialog"
+      @close-dialog="closePdfDialog"
+    />
+    <ImageViewerDialog
+      :title="'View Image'"
+      :viewItem="viewItem"
+      :showDialog="showImageDialog"
+      @close-dialog="closeImageDialog"
+    />
   </div>
 </template>
 
@@ -605,21 +1037,43 @@ import EventBus from "../../commons/EventBus";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import { mapActions } from "vuex";
 import CommonFunctions from "@/commons/CommonFunctions";
+import { UserRoleEnums, DocumentStatusEnums } from "@/commons/enums";
+import { mapGetters } from "vuex";
+import OtherRelatedDocumentUploadNavigationDrawer from "@/components/OtherRelatedDocumentUploadNavigationDrawer.vue";
+import PdfViewerDialog from "@/components/mediaViewers/PdfViewerDialog.vue";
+import ImageViewerDialog from "@/components/mediaViewers/ImageViewerDialog.vue";
+import moment from "moment-timezone";
 
 export default {
   data() {
     return {
+      UserRoleEnums,
+      DocumentStatusEnums,
+      itemsPerPage: -1,
       primaryColor: ColorVariables.mainTxtColor,
       btnColor: ColorVariables.mainBtnColor,
       sellerName: "",
       dateOfAdvertisement: null,
       primaryContact: "",
-      contactNumbers: [null],
+      contactNumbers: [
+        {
+          salutation: "",
+          contactNumber: "",
+          name: "",
+        },
+      ],
       whatsAppNumber: "",
-      email: "",
+      emails: [""],
       ownersAddress: "",
-      ownersOverseasNumber: "",
-      secondEmail: "",
+      overseasNumber: {
+        countryCode: "",
+        contactNumber: "",
+        timeZone: "",
+        timeZonesList: [],
+        country: "",
+        iso2: "US",
+      },
+      // secondEmail: "",
       sourceType: null,
       note: "",
       remark: "",
@@ -633,6 +1087,40 @@ export default {
       idType: "NIC",
       idTypes: ["NIC", "Passport Number", "BR"],
       requiredRule: [(v) => !!v || "*Required"],
+      type: "PERSONAL",
+      salutation: "",
+      authorizedPerson: "",
+      salutationList: CommonFunctions.getSalutationsList(),
+      sameAsMobile: false,
+      isIdNumberAvailable: false,
+      headers: [
+        {
+          title: "",
+          key: "docIcon",
+          width: "5px",
+        },
+        {
+          title: "Name",
+          key: "name",
+        },
+        {
+          title: "Description",
+          key: "description",
+          width: "300px",
+        },
+        {
+          title: "Actions",
+          align: "center",
+          key: "action",
+        },
+      ],
+      loading: false,
+      otherRelatedItems: [],
+      viewItem: {},
+      showImageDialog: false,
+      showPdfDialog: false,
+      phone: null,
+      refreshkey: Math.random(),
     };
   },
   created() {
@@ -640,8 +1128,155 @@ export default {
       this.getSeller(this.$route.params.id);
     }
   },
+  mounted() {
+    EventBus.on("other-document-upload-data-emitted", this.otherDocumentsAdded);
+  },
+  beforeUnmount() {
+    EventBus.off(
+      "other-document-upload-data-emitted",
+      this.otherDocumentsAdded
+    );
+  },
+  components: {
+    OtherRelatedDocumentUploadNavigationDrawer,
+    PdfViewerDialog,
+    ImageViewerDialog,
+  },
+  computed: {
+    ...mapGetters(["getUser"]),
+  },
   methods: {
     ...mapActions(["setProcessing"]),
+    countryChanged(country) {
+      this.onCountryChange(country);
+    },
+    onCountryChange(country) {
+      console.log(country);
+      const countryCode = country.iso2;
+      const timezones = moment.tz.zonesForCountry(countryCode);
+      this.overseasNumber.countryCode = country.dialCode;
+      if(JSON.stringify(this.overseasNumber.timeZonesList) != JSON.stringify(timezones)) {
+        this.overseasNumber.timeZone = "";
+      }
+      this.overseasNumber.timeZonesList = timezones;
+      this.overseasNumber.country = country.name;
+      this.overseasNumber.iso2 = country.iso2;
+      this.country = country.name;
+    },
+    viewDocument(item) {
+      this.viewItem = item;
+      if (item.mediaType == "image") {
+        this.showImageDialog = true;
+      } else if (item.mediaType == "pdf") {
+        this.showPdfDialog = true;
+      }
+    },
+    closeImageDialog() {
+      this.showImageDialog = false;
+      this.viewItem = {};
+    },
+    closePdfDialog() {
+      this.showPdfDialog = false;
+      this.viewItem = {};
+    },
+    deleteDocument(document) {
+      this.loading = true;
+      this.setProcessing(true);
+      const options = {
+        id: document.documentId,
+        data: {},
+      };
+
+      Service.deleteDocument(
+        options,
+        (res) => {
+          if (res.status == 204) {
+            this.Alert.success("Document deleted successfully!", false);
+            this.otherRelatedItems = this.otherRelatedItems.filter(
+              (x) => x.documentId != options.id
+            );
+            this.documents = this.documents.filter(
+              (x) => x.documentId != options.id
+            );
+            this.setProcessing(false);
+            this.loading = false;
+          }
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+          this.loading = false;
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    otherDocumentsAdded(document) {
+      this.loading = true;
+      const options = {
+        isThumb: true,
+        id: document.documentId,
+      };
+      const optionsOriginal = {
+        isThumb: false,
+        id: document.documentId,
+      };
+      document.documentUrl = document.received
+        ? Service.getMedia(options) + "&random=" + Math.random()
+        : "";
+      document.documentUrlOriginal = document.received
+        ? Service.getMedia(optionsOriginal) + "&random=" + Math.random()
+        : "";
+      var findIndex = this.otherRelatedItems.findIndex(
+        (x) => x.documentId == document.documentId
+      );
+      if (findIndex != -1) {
+        this.otherRelatedItems[findIndex] = document;
+        this.documents[findIndex] = document;
+      } else {
+        this.otherRelatedItems.push(document);
+        this.documents.push(document);
+      }
+      this.loading = false;
+    },
+    openDrawerNavigation() {
+      EventBus.emit("open-drawer-other-related-document-upload", {});
+    },
+    selectedRow() {
+      console.log("selectedRow");
+    },
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
+    addEmails() {
+      if (this.isEmailValuesEmpty() == false) {
+        this.emails.push("");
+      } else {
+        this.Alert.info("Fill Existing email text box to add new", false);
+      }
+    },
+    isIdNumberAvailableChanged() {
+      this.idTypeChanged();
+    },
+    primaryContactChanged() {
+      if (this.sameAsMobile) {
+        this.whatsAppNumber = this.primaryContact;
+      }
+    },
+    sameAsMobileChanged() {
+      if (this.sameAsMobile && this.primaryContact) {
+        this.whatsAppNumber = this.primaryContact;
+      }
+    },
+    typeChanged() {
+      this.fullName = "";
+      this.authorizedPerson = "";
+      this.salutation = "";
+    },
     idTypeChanged() {
       this.idNumber = "";
       this.documents = [];
@@ -660,10 +1295,26 @@ export default {
     clearContactNumbers(index) {
       this.contactNumbers.splice(index, 1);
     },
+    clearEmails(index) {
+      this.emails.splice(index, 1);
+    },
     isOtherContactsValuesEmpty() {
       var returnVal = false;
       for (let index = 0; index < this.contactNumbers.length; index++) {
         const element = this.contactNumbers[index];
+        if (element.salutation && element.contactNumber && element.name)
+          returnVal = false;
+        else {
+          returnVal = true;
+          break;
+        }
+      }
+      return returnVal;
+    },
+    isEmailValuesEmpty() {
+      var returnVal = false;
+      for (let index = 0; index < this.emails.length; index++) {
+        const element = this.emails[index];
         if (element) returnVal = false;
         else {
           returnVal = true;
@@ -674,7 +1325,11 @@ export default {
     },
     addOtherContacts() {
       if (this.isOtherContactsValuesEmpty() == false) {
-        this.contactNumbers.push(null);
+        this.contactNumbers.push({
+          salutation: "",
+          contactNumber: "",
+          name: "",
+        });
       } else {
         this.Alert.info(
           "Fill Existing other contacts text box to add new",
@@ -683,6 +1338,7 @@ export default {
       }
     },
     getSeller(id) {
+      this.loading = true;
       this.setProcessing(true);
       const options = {
         id: id,
@@ -691,11 +1347,26 @@ export default {
       Service.getSeller(
         options,
         (res) => {
+          this.type = res.data.type;
+          this.salutation = res.data.salutation;
+          this.authorizedPerson = res.data.authorizedPerson;
           this.sellerName = res.data.fullName;
           this.primaryContact = res.data.primaryContactNumber;
           this.whatsAppNumber = res.data.whatsAppNumber;
           this.contactNumbers = res.data.otherContactNumbers;
-          this.email = res.data.email;
+          if (this.contactNumbers.length == 0) {
+            this.contactNumbers.push({
+              salutation: "",
+              contactNumber: "",
+              name: "",
+            });
+          }
+          this.isIdNumberAvailable = res.data.isIdNumberAvailable;
+          this.sameAsMobile = res.data.sameAsMobile;
+          this.emails = res.data.emails;
+          if (this.emails.length == 0) {
+            this.emails.push("");
+          }
           this.ownersAddress = res.data.address;
           this.sourceType =
             res.data.sourceType == "null" ? null : res.data.sourceType;
@@ -703,8 +1374,9 @@ export default {
             res.data.dateOfAdvertisement != 0
               ? new Date(res.data.dateOfAdvertisement)
               : null;
-          this.ownersOverseasNumber = res.data.overseasNumber;
-          this.secondEmail = res.data.secondEmail;
+          this.overseasNumber = res.data.overseasNumber;
+
+          // this.secondEmail = res.data.secondEmail;
           this.directContact = res.data.directContact;
           this.note = res.data.note;
           this.remark = res.data.remark;
@@ -718,27 +1390,46 @@ export default {
                 isThumb: true,
                 id: element.documentId,
               };
-              element.documentUrl =
-                Service.getMedia(options) + "&random=" + Math.random();
-              if (element.name == "Seller NIC Front") {
+              const optionsOriginal = {
+                isThumb: false,
+                id: element.documentId,
+              };
+              element.documentUrl = element.received
+                ? Service.getMedia(options) + "&random=" + Math.random()
+                : "";
+              element.documentUrlOriginal = element.received
+                ? Service.getMedia(optionsOriginal) + "&random=" + Math.random()
+                : "";
+              if (element.name == "Seller NIC Front" && element.type == "NIC") {
                 this.frontObj = element;
-              } else if (element.name == "Seller NIC Back") {
+              } else if (
+                element.name == "Seller NIC Back" &&
+                element.type == "NIC"
+              ) {
                 this.backObj = element;
               } else if (
-                element.name == "Seller Passport Number Identification"
+                element.name == "Seller Passport Number Identification" &&
+                element.type == "Passport Number"
               ) {
                 this.frontObj = element;
-              } else if (element.name == "Seller BR Identification") {
+              } else if (
+                element.name == "Seller BR Identification" &&
+                element.type == "BR"
+              ) {
                 this.frontObj = element;
+              } else if (element.type == "Seller Other Related") {
+                this.otherRelatedItems.push(element);
               }
             });
           }
           this.documents = res.data.documents;
           this.setProcessing(false);
+          this.loading = false;
         },
         (err) => {
           console.log(err);
           this.setProcessing(false);
+          this.loading = false;
         }
       );
     },
@@ -747,25 +1438,33 @@ export default {
         this.$refs.formSeller.validate() &&
         this.sellerName &&
         this.primaryContact &&
-        this.whatsAppNumber &&
-        this.email
+        this.salutation
       ) {
         this.setProcessing(true);
         const dateEpoch = new Date(this.dateOfAdvertisement).getTime();
-        const contactNumbers = this.contactNumbers.filter((x) => x != null);
+        const contactNumbers = this.contactNumbers.filter(
+          (x) => x.contactNumber != ""
+        );
+        const emails = this.emails.filter((x) => x != "");
+
         const options = {
           data: {
+            type: this.type,
             sellerId: this.$route.params.id,
+            salutation: this.salutation,
+            authorizedPerson: this.authorizedPerson,
             fullName: this.sellerName,
             primaryContactNumber: this.primaryContact,
             whatsAppNumber: this.whatsAppNumber,
             otherContactNumbers: contactNumbers ?? [],
-            email: this.email,
+            emails: emails ?? [],
+            isIdNumberAvailable: this.isIdNumberAvailable,
+            sameAsMobile: this.sameAsMobile,
             address: this.ownersAddress,
             sourceType: this.sourceType,
             dateOfAdvertisement: dateEpoch,
-            overseasNumber: this.ownersOverseasNumber,
-            secondEmail: this.secondEmail,
+            overseasNumber: this.overseasNumber,
+            // secondEmail: this.secondEmail,
             directContact: this.directContact,
             note: this.note,
             remark: this.remark,
@@ -800,25 +1499,32 @@ export default {
         this.$refs.formSeller.validate() &&
         this.sellerName &&
         this.primaryContact &&
-        this.whatsAppNumber &&
-        this.email
+        this.salutation
       ) {
         this.setProcessing(true);
         const dateEpoch = new Date(this.dateOfAdvertisement).getTime();
-        const contactNumbers = this.contactNumbers.filter((x) => x != null);
+        const contactNumbers = this.contactNumbers.filter(
+          (x) => x.contactNumber != ""
+        );
+        const emails = this.emails.filter((x) => x != "");
 
         const options = {
           data: {
+            type: this.type,
+            salutation: this.salutation,
             fullName: this.sellerName,
+            authorizedPerson: this.authorizedPerson,
             primaryContactNumber: this.primaryContact,
             whatsAppNumber: this.whatsAppNumber,
             otherContactNumbers: contactNumbers ?? [],
-            email: this.email,
+            emails: emails ?? [],
+            isIdNumberAvailable: this.isIdNumberAvailable,
+            sameAsMobile: this.sameAsMobile,
             address: this.ownersAddress,
             sourceType: this.sourceType,
             dateOfAdvertisement: dateEpoch,
-            overseasNumber: this.ownersOverseasNumber,
-            secondEmail: this.secondEmail,
+            overseasNumber: this.overseasNumber,
+            // secondEmail: this.secondEmail,
             directContact: this.directContact,
             note: this.note,
             city: this.city,
@@ -860,14 +1566,31 @@ export default {
     },
 
     resetData() {
+      this.type = "PERSONAL";
+      this.salutation = "";
       this.sellerName = "";
       this.dateOfAdvertisement = null;
-      this.contactNumbers = [null];
+      this.contactNumbers = [
+        {
+          salutation: "",
+          contactNumber: "",
+          name: "",
+        },
+      ];
+      this.isIdNumberAvailable = false;
+      this.sameAsMobile = false;
       this.whatsAppNumber = "";
-      this.email = "";
+      this.emails = [""];
       this.ownersAddress = "";
-      this.ownersOverseasNumber = "";
-      this.secondEmail = "";
+      this.overseasNumber = {
+        countryCode: "",
+        contactNumber: "",
+        timeZone: "",
+        timeZonesList: [],
+        country: "",
+        iso2: "US",
+      };
+      // this.secondEmail = "";
       this.sourceType = "";
       this.city = "";
       this.country = "";
@@ -880,6 +1603,7 @@ export default {
       this.idType = "NIC";
       this.frontObj = {};
       this.backObj = {};
+      this.otherRelatedItems = [];
     },
     goToSellersPage() {
       if (this.$route.params.id != "x") {

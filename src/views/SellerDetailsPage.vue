@@ -107,7 +107,11 @@
                     >
                       <div class="info-header">Email :</div>
                       <div class="info-text">
-                        {{ sellerObj.email ? sellerObj.email : "---" }}
+                        {{
+                          sellerObj.emails.length > 0
+                            ? sellerObj.emails.join(",")
+                            : "---"
+                        }}
                       </div>
                     </div>
                   </v-col>
@@ -612,12 +616,12 @@ export default {
       sellerObj: {
         id: "",
         fullName: "",
-        email: "",
+        emails: "",
         contactNumbers: "",
         whatsAppNumber: "",
         address: "",
         overseasNumber: "",
-        secondEmail: "",
+        // secondEmail: "",
         sourceType: "",
         dateOfAdvertisement: "",
         status: "",

@@ -1,0 +1,42 @@
+{
+    "type": "PERSONAL/COOPERATE",
+    "salutation": "Mr",
+    "authorizedPerson": "ravishan",
+    "fullName": "ds",
+    "primaryContactNumber": "983293",
+    "sameAsMobile": true,
+    "whatsAppNumber": "832032",
+    "otherContactNumbers": [
+        {
+            "salutation": "Mr",
+            "contactNumber": "0428084204802",
+            "name": "rsfkfsj"
+        }
+    ],
+    "emails": [
+        "kjdksj@gmakkda.com",
+        "dssdsj@gmakkda.com"
+    ],
+    "address": "skdjkds",
+    "sourceType": "kkdshk",
+    "dateOfAdvertisement": 0,
+    "overseasNumber": {
+        "countryCode": "+94",
+        "contactNumber": "0428084204802",
+        "timeZone": "America/New_York",
+        "iso2": "US"
+    },
+    "directContact": false,
+    "note": "sfsf",
+    "city": "",
+    "country": "",
+    "isIdNumberAvailable": false,
+    "idNumber": "042884208v",
+    "idType": "NIC",
+    "remark": "sdds",
+    "documents": [
+        {
+            "documentId": "3289sfjhs929fbjbsfjhs"
+        }
+    ]
+}
