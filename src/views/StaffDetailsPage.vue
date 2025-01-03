@@ -166,7 +166,7 @@
                         flex-wrap: wrap;
                       "
                     >
-                      <div class="info-header">Property Class :</div>
+                      <div class="info-header">Property Category :</div>
                       <div class="info-text">
                         {{
                           staffObj.propertyClass
@@ -185,7 +185,7 @@
                         flex-wrap: wrap;
                       "
                     >
-                      <div class="info-header">Transaction Type :</div>
+                      <div class="info-header">Sales Division :</div>
                       <div class="info-text">
                         {{
                           staffObj.transactionType
@@ -607,12 +607,12 @@ export default {
         { title: "ID", key: "pid" },
         { title: "Date", key: "createdAtReadable" },
         {
-          title: "Property Class",
+          title: "Property Category",
           key: "propertyClass",
           minWidth: "150px",
         },
         {
-          title: "Transaction Type",
+          title: "Sales Division",
           key: "rentOrSell",
           minWidth: "150px",
         },

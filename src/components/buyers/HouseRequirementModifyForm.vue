@@ -2,7 +2,7 @@
   <!-- {{ inputObj }} -->
   <v-col cols="12" class="pb-0">
     <div style="font-size: 16px; font-weight: bold; display: flex; gap: 5px">
-      Transaction Type
+      Sales Division
       <!-- <div style="color: red">*</div> -->
     </div>
     <v-radio-group inline hide-details v-model="inputObj.transactionType">

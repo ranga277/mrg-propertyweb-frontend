@@ -35,7 +35,7 @@
           <span> House </span>
         </v-col>
         <v-col class="pt-0">
-          <span class="font-weight-black pr-2"> Transaction Type </span>
+          <span class="font-weight-black pr-2"> Sales Division </span>
           <span> Rent </span>
         </v-col>
         <v-col class="pt-0">
@@ -157,7 +157,7 @@
                   flex-wrap: wrap;
                 "
               >
-                <div class="info-header">Transaction Type :</div>
+                <div class="info-header">Sales Division :</div>
                 <div class="info-text">
                   {{
                     propertyDetailObj.rentOrSell

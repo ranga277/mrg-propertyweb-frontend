@@ -74,7 +74,7 @@
                       </v-row>
                       <v-row class="rowContainerWrapper pt-2">
                         <v-col class="pa-0 pr-3">
-                          <div>Ownership</div>
+                          <div>Seller Status</div>
                         </v-col>
                         <v-col class="pa-0 pl-3">
                           <v-radio-group
@@ -1830,6 +1830,29 @@
                         </v-radio-group>
                       </v-col>
                     </v-row>
+                    
+                    <v-row
+                      class="rowContainerWrapper"
+                      style="display: flex; align-items: center"
+                      v-if="!requestObj.sellInformation.includeManagementFee"
+                    >
+                      <v-col class="pa-0 pr-3">
+                        <div>Management fee</div>
+                      </v-col>
+                      <v-col class="pa-0 pl-3">
+                        <v-text-field
+                          v-model.number="
+                            requestObj.sellInformation.managementFee
+                          "
+                          density="compact"
+                          hide-details
+                          type="number"
+                          min="0"
+                          variant="outlined"
+                        >
+                        </v-text-field>
+                      </v-col>
+                    </v-row>
                     <v-row
                       class="rowContainerWrapper"
                       style="display: flex; align-items: center"
@@ -1844,7 +1867,7 @@
                           "
                         >
                           <div>Price</div>
-                          <v-checkbox
+                          <!-- <v-checkbox
                             v-model="
                               requestObj.sellInformation.includeManagementFee
                             "
@@ -1852,7 +1875,7 @@
                             hide-details
                             :color="primaryColor"
                             label="Including management fee"
-                          ></v-checkbox>
+                          ></v-checkbox> -->
                         </v-row>
                       </v-col>
                       <v-col class="pa-0 pl-3">
@@ -1881,28 +1904,6 @@
                             :color="primaryColor"
                           ></v-checkbox>
                         </v-row>
-                      </v-col>
-                    </v-row>
-                    <v-row
-                      class="rowContainerWrapper"
-                      style="display: flex; align-items: center"
-                      v-if="!requestObj.sellInformation.includeManagementFee"
-                    >
-                      <v-col class="pa-0 pr-3">
-                        <div>Management fee</div>
-                      </v-col>
-                      <v-col class="pa-0 pl-3">
-                        <v-text-field
-                          v-model.number="
-                            requestObj.sellInformation.managementFee
-                          "
-                          density="compact"
-                          hide-details
-                          type="number"
-                          min="0"
-                          variant="outlined"
-                        >
-                        </v-text-field>
                       </v-col>
                     </v-row>
                   </div>

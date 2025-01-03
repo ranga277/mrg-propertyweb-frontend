@@ -208,7 +208,7 @@
 
               <v-col cols="6" class="pb-0">
                 <div class="pb-2" style="display: flex; gap: 5px">
-                  Property Class
+                  Property Category
                   <div style="color: red">*</div>
                 </div>
                 <v-radio-group
@@ -240,7 +240,7 @@
               </v-col>
               <v-col cols="6" class="pb-0">
                 <div class="pb-2" style="display: flex; gap: 5px">
-                  Transaction Type
+                  Sales Division
                   <div style="color: red">*</div>
                 </div>
                 <v-radio-group

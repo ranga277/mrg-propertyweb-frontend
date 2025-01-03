@@ -52,7 +52,7 @@
                   gap: 5px;
                 "
               >
-                Property Class
+              Property Category
                 <!-- <div style="color: red">*</div> -->
               </div>
               <v-radio-group

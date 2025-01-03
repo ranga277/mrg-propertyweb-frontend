@@ -9,7 +9,7 @@
           <v-row class="rowContainerWrapper">
             <v-col cols="3" class="pb-0">
               <div style="display: flex; gap: 3%; align-items: center">
-                <div class="info-header">Property Class :</div>
+                <div class="info-header">Property Category :</div>
                 <div class="info-text">
                   {{
                     requirementObj.propertyClass
@@ -21,7 +21,7 @@
             </v-col>
             <v-col cols="3" class="pb-0">
               <div style="display: flex; gap: 3%; align-items: center">
-                <div class="info-header">Transaction Type :</div>
+                <div class="info-header">Sales Division :</div>
                 <div class="info-text">
                   {{
                     requirementObj.transactionType
@@ -472,12 +472,12 @@ export default {
         { title: "ID", key: "pid" },
         { title: "Date", key: "createdAtReadable" },
         {
-          title: "Property Class",
+          title: "Property Category",
           key: "propertyClass",
           minWidth: "150px",
         },
         {
-          title: "Transaction Type",
+          title: "Sales Division",
           key: "rentOrSell",
           minWidth: "150px",
         },

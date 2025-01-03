@@ -377,9 +377,9 @@ export default {
         { title: "City", key: "locationCity" },
         { title: "Address", key: "address" },
         { title: "Email", key: "email" },
-        { title: "Property Class", key: "propertyClass" },
+        { title: "Property Category", key: "propertyClass" },
         {
-          title: "Transaction Type",
+          title: "Sales Division",
           key: "transactionType"
         },
         { title: "Status", key: "status" },
