@@ -91,12 +91,21 @@
                   <v-col cols="3">
                     <div style="display: flex; gap: 3%; align-items: center">
                       <div class="info-header">Name :</div>
-                      <div class="info-text">
+                      <div
+                        class="info-text"
+                        v-if="sellerObj.type == 'PERSONAL'"
+                      >
                         {{
                           sellerObj.fullName && sellerObj.salutation
                             ? sellerObj.salutation + " " + sellerObj.fullName
                             : "---"
                         }}
+                      </div>
+                      <div
+                        class="info-text"
+                        v-if="sellerObj.type == 'COOPERATE'"
+                      >
+                        {{ sellerObj.fullName ? sellerObj.fullName : "---" }}
                       </div>
                     </div>
                   </v-col>

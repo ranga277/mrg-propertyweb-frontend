@@ -246,7 +246,14 @@
               return-object
             >
               <template v-slot:[`item.fullName`]="{ item }">
-                <div v-if="item">
+                <div v-if="item.type == 'COOPERATE'">
+                  {{
+                    item.fullName.length > 22
+                      ? item.fullName.substring(0, 21) + "..."
+                      : item.fullName
+                  }}
+                </div>
+                <div v-if="item.type == 'PERSONAL'">
                   {{
                     (item.salutation + " " + item.fullName).length > 22
                       ? (item.salutation + " " + item.fullName).substring(
