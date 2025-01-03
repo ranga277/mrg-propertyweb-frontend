@@ -251,15 +251,6 @@
                       :key="index"
                       style="display: flex; align-items: center; gap: 10px"
                     >
-                      <v-text-field
-                        class="mb-2"
-                        :placeholder="'Contact Number ' + (index + 1)"
-                        density="compact"
-                        variant="outlined"
-                        v-model="item.contactNumber"
-                        bg-color="white"
-                        hide-details
-                      ></v-text-field>
                       <v-select
                         class="mb-2"
                         :items="salutationList"
@@ -277,6 +268,15 @@
                         variant="outlined"
                         bg-color="white"
                         v-model="item.name"
+                        hide-details
+                      ></v-text-field>
+                      <v-text-field
+                        class="mb-2"
+                        :placeholder="'Contact Number ' + (index + 1)"
+                        density="compact"
+                        variant="outlined"
+                        v-model="item.contactNumber"
+                        bg-color="white"
                         hide-details
                       ></v-text-field>
                       <v-icon
@@ -579,10 +579,9 @@
                     ></v-textarea>
                   </v-col>
 
-                  <v-col cols="6" v-if="!directContact" class="pb-0">
+                  <!-- <v-col cols="6" v-if="!directContact" class="pb-0">
                     <div class="pb-2" style="display: flex; gap: 5px">
                       Date of Advertsement
-                      <!-- <div style="color: red">*</div> -->
                     </div>
                     <v-date-input
                       placeholder="Date of Advertsement"
@@ -596,7 +595,7 @@
                       append-inner-icon="$calendar"
                       hide-details
                     ></v-date-input>
-                  </v-col>
+                  </v-col> -->
                   <v-col cols="6" v-if="!directContact" class="pb-0">
                     <div class="pb-2" style="display: flex; gap: 5px">
                       Type
@@ -604,7 +603,7 @@
                     </div>
                     <v-select
                       v-model="sourceType"
-                      :items="['source']"
+                      :items="['Ikman.lk', 'Lanka Property Web', 'Lahipita', '']"
                       placeholder="Select the source of advertisement"
                       density="compact"
                       variant="outlined"
@@ -1057,7 +1056,7 @@ export default {
       primaryContact: "",
       contactNumbers: [
         {
-          salutation: "",
+          salutation: "Mr.",
           contactNumber: "",
           name: "",
         },
@@ -1088,7 +1087,7 @@ export default {
       idTypes: ["NIC", "Passport Number", "BR"],
       requiredRule: [(v) => !!v || "*Required"],
       type: "PERSONAL",
-      salutation: "",
+      salutation: "Mr.",
       authorizedPerson: "",
       salutationList: CommonFunctions.getSalutationsList(),
       sameAsMobile: false,
@@ -1275,7 +1274,7 @@ export default {
     typeChanged() {
       this.fullName = "";
       this.authorizedPerson = "";
-      this.salutation = "";
+      this.salutation = "Mr.";
     },
     idTypeChanged() {
       this.idNumber = "";
@@ -1326,7 +1325,7 @@ export default {
     addOtherContacts() {
       if (this.isOtherContactsValuesEmpty() == false) {
         this.contactNumbers.push({
-          salutation: "",
+          salutation: "Mr.",
           contactNumber: "",
           name: "",
         });
@@ -1356,7 +1355,7 @@ export default {
           this.contactNumbers = res.data.otherContactNumbers;
           if (this.contactNumbers.length == 0) {
             this.contactNumbers.push({
-              salutation: "",
+              salutation: "Mr.",
               contactNumber: "",
               name: "",
             });
@@ -1567,12 +1566,12 @@ export default {
 
     resetData() {
       this.type = "PERSONAL";
-      this.salutation = "";
+      this.salutation = "Mr.";
       this.sellerName = "";
       this.dateOfAdvertisement = null;
       this.contactNumbers = [
         {
-          salutation: "",
+          salutation: "Mr.",
           contactNumber: "",
           name: "",
         },

@@ -191,7 +191,7 @@
                   v-model="searchStr"
                   @keydown.enter="searchEnterClicked"
                   @click:append-inner="searchEnterClicked"
-                  placeholder="Name | Whatsapp Number | Primary Mobile | Email"
+                  placeholder="Name | Whatsapp Number | Primary Mobile"
                   append-inner-icon="mdi-magnify"
                 >
                 </v-text-field>
@@ -248,9 +248,12 @@
               <template v-slot:[`item.fullName`]="{ item }">
                 <div v-if="item">
                   {{
-                    item.fullName.length > 22
-                      ? item.fullName.substring(0, 21) + "..."
-                      : item.fullName
+                    (item.salutation + " " + item.fullName).length > 22
+                      ? (item.salutation + " " + item.fullName).substring(
+                          0,
+                          21
+                        ) + "..."
+                      : item.salutation + " " + item.fullName
                   }}
                 </div>
               </template>
@@ -266,9 +269,9 @@
               <template v-slot:[`item.emails`]="{ item }">
                 <div v-if="item">
                   {{
-                    item.emails.join(",").length > 25
-                      ? item.emails.join(",").substring(0, 24) + "..."
-                      : item.emails.join(",")
+                    item.emails.join(", ").length > 25
+                      ? item.emails.join(", ").substring(0, 24) + "..."
+                      : item.emails.join(", ")
                   }}
                 </div>
               </template>
@@ -278,6 +281,15 @@
                     item.city.length > 15
                       ? item.city.substring(0, 14) + "..."
                       : item.city
+                  }}
+                </div>
+              </template>
+              <template v-slot:[`item.country`]="{ item }">
+                <div v-if="item">
+                  {{
+                    item.country.length > 15
+                      ? item.country.substring(0, 14) + "..."
+                      : item.country
                   }}
                 </div>
               </template>
@@ -416,15 +428,16 @@ export default {
       loading: false,
       itemsPerPage: 13,
       headers: [
-        { title: "Name", key: "fullName" },
-        { title: "WhatsApp", key: "whatsAppNumber" },
+        { title: "Name", key: "fullName", minWidth: "200px" },
         { title: "Primary Mobile", key: "primaryContactNumber" },
+        { title: "WhatsApp", key: "whatsAppNumber" },
         // { title: "City", key: "city" },
-        { title: "Address", key: "address" },
+        { title: "Address", key: "address", minWidth: "250px" },
         { title: "Emails", key: "emails" },
-        { title: "No Of Properties", key: "noOfProperties" },
+        { title: "Prop. Count", key: "noOfProperties" },
         { title: "Status", key: "status" },
-        { title: "NIC / Passport Number / BR", key: "idNumber" },
+        // { title: "NIC / Passport Number / BR", key: "idNumber" },
+        { title: "Country", key: "country" },
         { title: "Created At", key: "createdAtReadable" },
       ],
       currentPage: 1,

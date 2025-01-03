@@ -92,7 +92,11 @@
                     <div style="display: flex; gap: 3%; align-items: center">
                       <div class="info-header">Name :</div>
                       <div class="info-text">
-                        {{ sellerObj.fullName ? sellerObj.fullName : "---" }}
+                        {{
+                          sellerObj.fullName && sellerObj.salutation
+                            ? sellerObj.salutation + " " + sellerObj.fullName
+                            : "---"
+                        }}
                       </div>
                     </div>
                   </v-col>
@@ -105,11 +109,11 @@
                         flex-wrap: wrap;
                       "
                     >
-                      <div class="info-header">Email :</div>
+                      <div class="info-header">Emails :</div>
                       <div class="info-text">
                         {{
                           sellerObj.emails.length > 0
-                            ? sellerObj.emails.join(",")
+                            ? sellerObj.emails.join(", ")
                             : "---"
                         }}
                       </div>
