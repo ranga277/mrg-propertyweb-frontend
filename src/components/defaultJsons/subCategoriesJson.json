@@ -1,0 +1,62 @@
+{
+    "LAND": [
+        {
+            "name": "Category 1",
+            "value": "CATEGORY 1"
+        },
+        {
+            "name": "Category 2",
+            "value": "CATEGORY 2"
+        },
+        {
+            "name": "Category 3",
+            "value": "CATEGORY 3"
+        }
+        
+    ],
+    "HOUSE": [
+        {
+            "name": "Category 1",
+            "value": "CATEGORY 1"
+        },
+        {
+            "name": "Category 2",
+            "value": "CATEGORY 2"
+        },
+        {
+            "name": "Category 3",
+            "value": "CATEGORY 3"
+        }
+        
+    ],
+    "APARTMENT": [
+        {
+            "name": "Cat 1",
+            "value": "CAT 1"
+        },
+        {
+            "name": "Cat 2",
+            "value": "CAT 2"
+        },
+        {
+            "name": "Cat 3",
+            "value": "CAT 3"
+        }
+        
+    ],
+    "COMMERCIAL_PROPERTY": [
+        {
+            "name": "Category 1",
+            "value": "CATEGORY 1"
+        },
+        {
+            "name": "Category 2",
+            "value": "CATEGORY 2"
+        },
+        {
+            "name": "Category 3",
+            "value": "CATEGORY 3"
+        }
+        
+    ]
+}

@@ -38,11 +38,14 @@
         v-model="tabValue"
         :items="tabs"
         :color="primaryColor"
-
         style="background-color: white; border-radius: 10px"
       >
         <template v-slot:tab="{ item }">
-          <v-tab :value="item.value" @click="tabValueChanged(item.value)" :disabled="item.disabled">
+          <v-tab
+            :value="item.value"
+            @click="tabValueChanged(item.value)"
+            :disabled="item.disabled"
+          >
             <div class="d-flex flex-column" style="font-weight: bold">
               <span>{{ item.name }}</span>
             </div>
@@ -68,7 +71,7 @@
                   <div style="color: red">*</div>
                 </div>
                 <v-text-field
-                class="custom-error-field"
+                  class="custom-error-field"
                   v-model="fullName"
                   type="text"
                   variant="outlined"
@@ -223,39 +226,6 @@
                 hide-details
               ></v-text-field>
             </v-col> -->
-
-              <v-col cols="6" class="pb-0">
-                <div class="pb-2" style="display: flex; gap: 5px">
-                  Property Category
-                  <div style="color: red">*</div>
-                </div>
-                <v-radio-group
-                  class="custom-error-field"
-                  inline
-                  hide-details
-                  v-model="propertyClass"
-                  :rules="requiredRule"
-                  required
-                >
-                  <div
-                    style="
-                      display: flex;
-                      gap: 5px;
-                      flex-wrap: wrap;
-                      align-items: center;
-                    "
-                    v-for="(item, idx) in propertyClasses"
-                    :key="idx"
-                  >
-                    <v-radio
-                      :color="primaryColor"
-                      :value="item.value"
-                      hide-details
-                    ></v-radio>
-                    {{ item.name }}
-                  </div>
-                </v-radio-group>
-              </v-col>
               <v-col cols="6" class="pb-0">
                 <div class="pb-2" style="display: flex; gap: 5px">
                   Sales Division
@@ -287,6 +257,76 @@
                     {{ item.name }}
                   </div>
                 </v-radio-group>
+              </v-col>
+              <v-col cols="6" class="pb-0">
+                <div class="pb-2" style="display: flex; gap: 5px">
+                  Property Category
+                  <div style="color: red">*</div>
+                </div>
+                <v-radio-group
+                  class="custom-error-field"
+                  inline
+                  hide-details
+                  v-model="propertyClass"
+                  :rules="requiredRule"
+                  required
+                  @update:modelValue="changeCategoryList"
+                >
+                  <div
+                    style="
+                      display: flex;
+                      gap: 5px;
+                      flex-wrap: wrap;
+                      align-items: center;
+                    "
+                    v-for="(item, idx) in propertyClasses"
+                    :key="idx"
+                  >
+                    <v-radio
+                      :color="primaryColor"
+                      :value="item.value"
+                      hide-details
+                    ></v-radio>
+                    {{ item.name }}
+                  </div>
+                </v-radio-group>
+              </v-col>
+
+              <v-col cols="6" class="pb-0">
+                <div class="pb-2" style="display: flex; gap: 5px">
+                  Sub Categories
+                  <div style="color: red">*</div>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    gap: 5px;
+                    flex-wrap: wrap;
+                    font-size: 15px;
+                  "
+                >
+                  <div
+                    v-for="(item, idx) in categoryList"
+                    :key="idx"
+                    style="
+                      display: flex;
+                      gap: 10px;
+                      align-items: center;
+                      width: fit-content;
+                    "
+                  >
+                    <v-checkbox
+                      :color="primaryColor"
+                      v-model="categories"
+                      :value="item.value"
+                      hide-details
+                      density="compact"
+                    ></v-checkbox>
+                    <div style="width: 100%">
+                      {{ item.name }}
+                    </div>
+                  </div>
+                </div>
               </v-col>
               <v-col cols="12" class="pb-3 pt-5">
                 <div
@@ -586,6 +626,7 @@ import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
 import { PropertyTypeEnums, StaffTypesEnums } from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
+import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json";
 
 export default {
   data() {
@@ -605,6 +646,8 @@ export default {
       backObj: {},
       transactionType: "RENT",
       propertyClass: PropertyTypeEnums.APARTMENT,
+      categories: [],
+      categoryList: [],
       transactionTypes: [
         {
           name: "Rent",
@@ -636,7 +679,11 @@ export default {
       tabValue: StaffTypesEnums.BDE,
       tabs: [
         { name: "BDE", value: StaffTypesEnums.BDE, disabled: false },
-        { name: "Trans Coordinator", value: StaffTypesEnums.TRANS_COORDINATOR,disabled: true },
+        {
+          name: "Trans Coordinator",
+          value: StaffTypesEnums.TRANS_COORDINATOR,
+          disabled: true,
+        },
       ],
       selectedLocationObj: {},
       headers: [
@@ -658,6 +705,9 @@ export default {
     if (this.$route.params.id != "x") {
       this.getStaff(this.$route.params.id);
     }
+    this.categoryList = JSON.parse(JSON.stringify(SubCategoriesJson))[
+      this.propertyClass
+    ];
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -688,6 +738,10 @@ export default {
           this.transactionType = res.data.transactionType;
           this.idNumber = res.data.idNumber;
           this.idType = res.data.idType;
+          this.categories = res.data.categories;
+          this.categoryList = JSON.parse(JSON.stringify(SubCategoriesJson))[
+            this.propertyClass
+          ];
           if (res.data.documents.length > 0) {
             res.data.documents.forEach((element) => {
               const options = {
@@ -794,7 +848,8 @@ export default {
         this.whatsAppNumber &&
         this.email &&
         this.propertyClass &&
-        this.transactionType
+        this.transactionType &&
+        this.categories.length > 0
       ) {
         if (this.allocatedAreasArray.length > 0) {
           this.setProcessing(true);
@@ -812,6 +867,7 @@ export default {
               documents: this.documents,
               propertyClass: this.propertyClass,
               transactionType: this.transactionType,
+              categories: this.categories,
             },
           };
 
@@ -847,7 +903,8 @@ export default {
         this.whatsAppNumber &&
         this.email &&
         this.propertyClass &&
-        this.transactionType
+        this.transactionType &&
+        this.categories.length > 0
       ) {
         if (this.allocatedAreasArray.length > 0) {
           this.setProcessing(true);
@@ -866,6 +923,7 @@ export default {
               documents: this.documents,
               propertyClass: this.propertyClass,
               transactionType: this.transactionType,
+              categories: this.categories,
             },
           };
 
@@ -909,6 +967,7 @@ export default {
       this.idType = "NIC";
       this.allocatedAreasArray = [];
       this.tabValue = StaffTypesEnums.BDE;
+      this.categories = [];
     },
     handleFileUpload(e, side, type) {
       var files = e.target.files || e.dataTransfer.files;
@@ -1059,6 +1118,12 @@ export default {
       );
       this.frontObj = {};
       this.$refs.nicFrontUpload.value = null;
+    },
+    changeCategoryList() {
+      this.categoryList = JSON.parse(JSON.stringify(SubCategoriesJson))[
+        this.propertyClass
+      ];
+      this.categories = [];
     },
   },
 };

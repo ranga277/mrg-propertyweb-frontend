@@ -1,11 +1,10 @@
 <template>
   <div class="content-wrap">
-    <v-row class="rowContainerWrapper" style="flex: 0" v-if="
-        checkUserPermissions([
-          UserRoleEnums.CEO,
-          UserRoleEnums.MANAGER,
-        ])
-      ">
+    <v-row
+      class="rowContainerWrapper"
+      style="flex: 0"
+      v-if="checkUserPermissions([UserRoleEnums.CEO, UserRoleEnums.MANAGER])"
+    >
       <v-col cols="12" class="colContainerWrapper px-3 pb-0">
         <div
           style="
@@ -235,22 +234,45 @@
               class="custom-table"
               hide-default-footer
             >
-            <template v-slot:[`item.fullName`]="{ item }">
-              <div v-if="item">
-                {{ item.fullName.length > 22 ? item.fullName.substring(0,21)+"..." : item.fullName }}
-              </div>
-            </template>
-            <template v-slot:[`item.address`]="{ item }">
-              <div v-if="item">
-                {{ item.address.length > 40 ? item.address.substring(0,39)+"..." : item.address }}
-              </div>
-            </template>
-            <template v-slot:[`item.email`]="{ item }">
-              <div v-if="item">
-                {{ item.email.length > 25 ? item.email.substring(0,24)+"..." : item.email }}
-              </div>
-            </template>
-            <!-- <template v-slot:[`item.locationCity`]="{ item }">
+              <template v-slot:[`item.fullName`]="{ item }">
+                <div v-if="item">
+                  {{
+                    item.fullName.length > 22
+                      ? item.fullName.substring(0, 21) + "..."
+                      : item.fullName
+                  }}
+                </div>
+              </template>
+              <template v-slot:[`item.address`]="{ item }">
+                <div v-if="item">
+                  {{
+                    item.address.length > 40
+                      ? item.address.substring(0, 39) + "..."
+                      : item.address
+                  }}
+                </div>
+              </template>
+              <template v-slot:[`item.email`]="{ item }">
+                <div v-if="item">
+                  {{
+                    item.email.length > 25
+                      ? item.email.substring(0, 24) + "..."
+                      : item.email
+                  }}
+                </div>
+              </template>
+              <template v-slot:[`item.categories`]="{ item }">
+                <div v-if="item">
+                  {{
+                    item.categories.length > 0
+                      ? item.categories.join(", ").length > 25
+                        ? item.categories.join(", ").substring(0, 24) + "..."
+                        : item.categories.join(", ")
+                      : "..."
+                  }}
+                </div>
+              </template>
+              <!-- <template v-slot:[`item.locationCity`]="{ item }">
               <div v-if="item">
                 {{ item.locationCity.length > 15 ? item.locationCity.substring(0,14)+"..." : item.locationCity }}
               </div>
@@ -371,17 +393,18 @@ export default {
       loading: false,
       itemsPerPage: 13,
       headers: [
-        { title: "Name", key: "fullName"},
+        { title: "Name", key: "fullName" },
         { title: "WhatsApp", key: "whatsAppNumber" },
         { title: "Mobile", key: "mobileNumber" },
         { title: "City", key: "locationCity" },
         { title: "Address", key: "address" },
         { title: "Email", key: "email" },
-        { title: "Property Category", key: "propertyClass" },
         {
           title: "Sales Division",
-          key: "transactionType"
+          key: "transactionType",
         },
+        { title: "Property Category", key: "propertyClass" },
+        { title: "Sub Categories", key: "categories" },
         { title: "Status", key: "status" },
         {
           title: "NIC / Passport Number / BR",
