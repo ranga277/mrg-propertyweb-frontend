@@ -22,13 +22,48 @@
                     <v-col>
                       <v-row
                         class="rowContainerWrapper"
-                        style="display: flex; align-items: center; flex: 0"
+                        style="
+                          display: flex;
+                          align-items: center;
+                          flex: 0;
+                          justify-content: space-between;
+                        "
                       >
                         <div class="pb-2" style="display: flex; gap: 5px">
                           Property Category
                           <div style="color: red">*</div>
                         </div>
-                        <v-radio-group
+                        <div
+                          style="
+                            display: flex;
+                            gap: 5px;
+                            flex-wrap: wrap;
+                            font-size: 15px;
+                          "
+                        >
+                          <div
+                            v-for="(item, idx) in categoryList"
+                            :key="idx"
+                            style="
+                              display: flex;
+                              gap: 10px;
+                              align-items: center;
+                              width: fit-content;
+                            "
+                          >
+                            <v-checkbox
+                              :color="primaryColor"
+                              v-model="requestObj.categories"
+                              :value="item.value"
+                              hide-details
+                              density="compact"
+                            ></v-checkbox>
+                            <div style="width: 100%">
+                              {{ item.name }}
+                            </div>
+                          </div>
+                        </div>
+                        <!-- <v-radio-group
                           class="custom-error-field"
                           inline
                           hide-details
@@ -54,7 +89,7 @@
                             ></v-radio>
                             {{ item.name }}
                           </div>
-                        </v-radio-group>
+                        </v-radio-group> -->
                       </v-row>
                     </v-col>
                     <v-col>
@@ -358,8 +393,44 @@
                         <v-text-field
                           class="custom-error-field"
                           hide-details
+                          v-model="requestObj.province"
+                          placeholder="Province"
+                          density="compact"
+                          variant="outlined"
+                          bg-color="white"
+                          readonly
+                          :rules="requiredRule"
+                          required
+                        ></v-text-field>
+                        <v-text-field
+                          class="custom-error-field"
+                          hide-details
+                          v-model="requestObj.district"
+                          placeholder="District"
+                          density="compact"
+                          variant="outlined"
+                          bg-color="white"
+                          readonly
+                          :rules="requiredRule"
+                          required
+                        ></v-text-field>
+                        <v-text-field
+                          class="custom-error-field"
+                          hide-details
                           v-model="requestObj.locationCity"
                           placeholder="City"
+                          density="compact"
+                          variant="outlined"
+                          bg-color="white"
+                          readonly
+                          :rules="requiredRule"
+                          required
+                        ></v-text-field>
+                        <v-text-field
+                          class="custom-error-field"
+                          hide-details
+                          v-model="requestObj.dsDivision"
+                          placeholder="GS division"
                           density="compact"
                           variant="outlined"
                           bg-color="white"
@@ -393,6 +464,18 @@
                           >mdi-map-marker-outline</v-icon
                         ></v-row
                       >
+                      <v-row>
+                        <v-checkbox
+                              class=""
+                              hide-details
+                              value="Geyser"
+                              v-model="requestObj.hotWater"
+                              density="compact"
+                              label="Geyser"
+                              :color="primaryColor"
+                            >
+                            </v-checkbox>
+                      </v-row>
                     </v-col>
                     <v-col>
                       <div class="pb-2">Description</div>
@@ -2412,9 +2495,11 @@ export default {
       UserRoleEnums,
       primaryColor: ColorVariables.mainTxtColor,
       requestObj: {
-        category: JSON.parse(JSON.stringify(SubCategoriesJson))[
-          PropertyTypeEnums.HOUSE
-        ][0].value,
+        categories: [
+          JSON.parse(JSON.stringify(SubCategoriesJson))[
+            PropertyTypeEnums.HOUSE
+          ][0].value,
+        ],
         sellerId: null,
         rentAgentId: "",
         sellAgentId: "",
@@ -2858,7 +2943,7 @@ export default {
       sellAgentsList: [],
       changeAgentType: "RENT",
       tempSelectedAgent: {},
-      categories: [],
+      categoryList: [],
       directionList: [
         "North",
         "West",
@@ -2921,7 +3006,7 @@ export default {
         this.requestObj.sellerId = this.$route.query.id;
       }
     }
-    this.categories = JSON.parse(JSON.stringify(SubCategoriesJson))[
+    this.categoryList = JSON.parse(JSON.stringify(SubCategoriesJson))[
       PropertyTypeEnums.HOUSE
     ];
   },
@@ -3681,6 +3766,9 @@ export default {
         obj.longitude = parseFloat(this.requestObj.locationLongitude);
         obj.cities = [];
         obj.cities.push(this.requestObj.locationCity);
+        obj.province = this.requestObj.province;
+        obj.district = this.requestObj.district;
+        obj.dsDivision = this.requestObj.dsDivision;
         obj.sortIndex = 0;
         this.openAddLocationsDialog("VIEW", obj);
       } else {
@@ -3690,6 +3778,9 @@ export default {
     setLocationsTriggered(item) {
       if (item.locations.length > 0) {
         this.requestObj.locationCity = item.locations[0].cities[0];
+        this.requestObj.district = item.locations[0].district;
+        this.requestObj.province = item.locations[0].province;
+        this.requestObj.dsDivision = item.locations[0].dsDivision;
         this.requestObj.locationLatitude = item.locations[0].lat;
         this.requestObj.locationLongitude = item.locations[0].lng;
         if (

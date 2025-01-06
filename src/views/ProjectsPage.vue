@@ -224,7 +224,7 @@
                   v-model="searchStr"
                   @keydown.enter="searchEnterClicked"
                   @click:append-inner="searchEnterClicked"
-                  placeholder="Name | Contractor | Company | Area/City"
+                  placeholder="Name | Contractor | Developer | Area/City"
                   append-inner-icon="mdi-magnify"
                 >
                 </v-text-field>
@@ -425,7 +425,7 @@ export default {
       headers: [
         { title: "Name", key: "name" },
         { title: "Contractor", key: "contractor" },
-        { title: "Company", key: "company" },
+        { title: "Developer", key: "company" },
         { title: "Address", key: "address" },
         { title: "Area / City", key: "locationCity" },
         // { title: "Status", key: "status" },
@@ -499,7 +499,7 @@ export default {
           this.headers = [
             { title: "Name", key: "name" },
             { title: "Contractor", key: "contractor" },
-            { title: "Company", key: "company" },
+            { title: "Developer", key: "company" },
             { title: "Address", key: "address" },
             // { title: "Status", key: "status" },
             { title: "Created At", key: "createdAtReadable" },
@@ -513,7 +513,7 @@ export default {
           this.headers = [
             { title: "Name", key: "name" },
             { title: "Contractor", key: "contractor" },
-            { title: "Company", key: "company" },
+            { title: "Developer", key: "company" },
             { title: "Address", key: "address" },
             // { title: "Status", key: "status" },
             { title: "Created At", key: "createdAtReadable" },

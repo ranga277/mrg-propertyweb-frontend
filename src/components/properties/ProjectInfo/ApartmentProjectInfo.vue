@@ -36,7 +36,7 @@
         <v-col class="px-0 py-1 pr-3" cols="5">
           <v-row class="rowContainerWrapper">
             <v-col class="pa-0">
-              <div class="pb-2">Company</div>
+              <div class="pb-2">Developer</div>
             </v-col>
             <v-col class="pa-0">
               {{ dataObj.company }}
@@ -70,7 +70,7 @@
               <div class="pb-2">Location Pin</div>
             </v-col>
             <v-col class="pa-0">
-              {{ dataObj.locationCity }} 
+              {{ dataObj.province }}, {{ dataObj.district }}, {{ dataObj.locationCity }}, {{ dataObj.dsDivision }}
             </v-col>
           </v-row>
         </v-col>
@@ -429,48 +429,46 @@
     >
       <div style="font-weight: bold" class="px-3 pt-3">Tower Details</div>
     </v-row>
-    <div 
+    <div
       class="mx-3 px-2 py-3"
       style="border-radius: 10px; border: 1px solid #d3d3d3"
     >
-    <div v-if="dataObj.towers.length > 0">
-      <v-row class="rowContainerWrapper">
-        <div>NO. Towers</div>
-      </v-row>
-      <v-row
-        class="rowContainerWrapper"
-        v-for="(item, idx) in dataObj.towers"
-        :key="idx"
-        style="
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-        "
-      >
-        <div>Tower {{ item.name }}</div>
-        <div class="mr-2" style="display: flex">
-          NO. Floors
-          <div>
-            {{ item.noOfFloors }}
+      <div v-if="dataObj.towers.length > 0">
+        <v-row class="rowContainerWrapper">
+          <div>NO. Towers</div>
+        </v-row>
+        <v-row
+          class="rowContainerWrapper"
+          v-for="(item, idx) in dataObj.towers"
+          :key="idx"
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <div>Tower {{ item.name }}</div>
+          <div class="mr-2" style="display: flex">
+            NO. Floors
+            <div>
+              {{ item.noOfFloors }}
+            </div>
           </div>
-        </div>
-        <div class="mr-2" style="display: flex">
-          Units Per Floor
-          <div>
-            {{ item.unitsPerFloor }}
+          <div class="mr-2" style="display: flex">
+            Units Per Floor
+            <div>
+              {{ item.unitsPerFloor }}
+            </div>
           </div>
-        </div>
-        <div class="mr-2" style="display: flex">
-          Elevators
-          <div>
-            {{ item.noOfElevators }}
+          <div class="mr-2" style="display: flex">
+            Elevators
+            <div>
+              {{ item.noOfElevators }}
+            </div>
           </div>
-        </div>
-      </v-row>
-    </div>
-    <div v-else style="text-align: center;">
-        No data available
+        </v-row>
       </div>
+      <div v-else style="text-align: center">No data available</div>
     </div>
     <v-row
       class="rowContainerWrapper"
@@ -487,7 +485,8 @@
       class="mx-3 px-2 py-3"
       style="border-radius: 10px; border: 1px solid #d3d3d3"
     >
-      <div v-if="dataObj.commonFacilities.length > 0"
+      <div
+        v-if="dataObj.commonFacilities.length > 0"
         style="
           display: grid;
           grid-template-columns: 1fr 1fr 1fr 1fr;
@@ -510,9 +509,7 @@
           <div>{{ item.name }}</div>
         </div>
       </div>
-      <div v-else style="text-align: center;">
-        No data available
-      </div>
+      <div v-else style="text-align: center">No data available</div>
     </div>
     <v-row
       class="rowContainerWrapper"
@@ -525,11 +522,12 @@
     >
       <div style="font-weight: bold" class="px-3 pt-3">Additional Features</div>
     </v-row>
-    <div 
+    <div
       class="mx-3 px-2 py-3"
       style="border-radius: 10px; border: 1px solid #d3d3d3"
     >
-      <div v-if="dataObj.additionalFeatures.length > 0"
+      <div
+        v-if="dataObj.additionalFeatures.length > 0"
         style="
           display: grid;
           grid-template-columns: 1fr 1fr 1fr 1fr;
@@ -552,9 +550,7 @@
           <div>{{ item.name }}</div>
         </div>
       </div>
-      <div v-else style="text-align: center;">
-        No data available
-      </div>
+      <div v-else style="text-align: center">No data available</div>
     </div>
     <v-row
       class="rowContainerWrapper"
@@ -571,7 +567,8 @@
       class="mx-3 mb-3 px-2 py-3"
       style="border-radius: 10px; border: 1px solid #d3d3d3"
     >
-      <div v-if="dataObj.deeds.length > 0"
+      <div
+        v-if="dataObj.deeds.length > 0"
         style="
           display: grid;
           grid-template-columns: 1fr 1fr 1fr;
@@ -595,9 +592,7 @@
           ></v-checkbox>
         </div>
       </div>
-      <div v-else style="text-align: center;">
-        No data available
-      </div>
+      <div v-else style="text-align: center">No data available</div>
     </div>
   </v-col>
 </template>

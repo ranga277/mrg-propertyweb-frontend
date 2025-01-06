@@ -21,14 +21,49 @@
                 <div style="display: flex; flex-direction: column; gap: 10px">
                   <v-row
                     class="rowContainerWrapper"
-                    style="display: flex; align-items: center; flex: 0"
+                    style="
+                      display: flex;
+                      align-items: center;
+                      flex: 0;
+                      justify-content: space-between;
+                    "
                   >
                     <div class="pb-2" style="display: flex; gap: 5px">
                       Property Category
                       <!-- {{ requestObj.category }} -->
                       <div style="color: red">*</div>
                     </div>
-                    <v-radio-group
+                    <div
+                      style="
+                        display: flex;
+                        gap: 5px;
+                        flex-wrap: wrap;
+                        font-size: 15px;
+                      "
+                    >
+                      <div
+                        v-for="(item, idx) in categoryList"
+                        :key="idx"
+                        style="
+                          display: flex;
+                          gap: 10px;
+                          align-items: center;
+                          width: fit-content;
+                        "
+                      >
+                        <v-checkbox
+                          :color="primaryColor"
+                          v-model="requestObj.categories"
+                          :value="item.value"
+                          hide-details
+                          density="compact"
+                        ></v-checkbox>
+                        <div style="width: 100%">
+                          {{ item.name }}
+                        </div>
+                      </div>
+                    </div>
+                    <!-- <v-radio-group
                       class="custom-error-field"
                       inline
                       hide-details
@@ -54,7 +89,7 @@
                         ></v-radio>
                         {{ item.name }}
                       </div>
-                    </v-radio-group>
+                    </v-radio-group> -->
                   </v-row>
                   <v-row
                     class="rowContainerWrapper"
@@ -245,6 +280,51 @@
                     </v-col>
                   </v-row>
                   <v-row
+                    v-if="
+                      selectedProject && Object.keys(selectedProject).length > 0
+                    "
+                    class="rowContainerWrapper pa-2 main-v-card-border-color-class"
+                    style="
+                      border-radius: 10px;
+                      background-color: #f5f5f5;
+                      display: flex;
+                      justify-content: space-between;
+                      flex: 0;
+                      cursor: pointer;
+                    "
+                    @click="toggleProjectDetails"
+                  >
+                    <div>Project Details</div>
+                    <v-icon
+                      v-if="showProjectDetails"
+                      @click.stop="toggleProjectDetails"
+                    >
+                      mdi-chevron-up
+                    </v-icon>
+                    <v-icon v-else @click.stop="toggleProjectDetails">
+                      mdi-chevron-down
+                    </v-icon>
+                  </v-row>
+                  <v-row
+                    v-if="
+                      showProjectDetails &&
+                      selectedProject &&
+                      Object.keys(selectedProject).length > 0
+                    "
+                    class="rowContainerWrapper"
+                    style="
+                      border-radius: 10px;
+                      border: 1px solid #d3d3d3;
+                      height: 400px;
+                      overflow-y: auto;
+                    "
+                  >
+                    <ApartmentProjectInfo
+                      :projectRequestObj="selectedProject"
+                    />
+                  </v-row>
+
+                  <!-- <v-row
                     class="rowContainerWrapper"
                     v-if="requestObj.projectId == ''"
                   >
@@ -266,7 +346,7 @@
                           :rules="requiredRule"
                           required
                         ></v-text-field>
-                        <!-- <v-text-field
+                        <v-text-field
                         v-model.number="requestObj.locationLatitude"
                         placeholder="Latitude"
                         density="compact"
@@ -283,7 +363,7 @@
                         bg-color="white"
                         hide-details
                         readonly
-                      ></v-text-field> -->
+                      ></v-text-field>
                         <v-icon
                           :color="primaryColor"
                           size="40"
@@ -293,7 +373,7 @@
                         ></v-row
                       >
                     </v-col>
-                  </v-row>
+                  </v-row> -->
                 </div>
                 <v-row
                   class="rowContainerWrapper pt-2"
@@ -1749,6 +1829,7 @@ import { mapActions } from "vuex";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { mapGetters } from "vuex";
 import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json";
+import ApartmentProjectInfo from "@/components/properties/ProjectInfo/ApartmentProjectInfo.vue";
 
 export default {
   data() {
@@ -1757,13 +1838,18 @@ export default {
       showDialog: false,
       primaryColor: ColorVariables.mainTxtColor,
       requestObj: {
-        category: JSON.parse(JSON.stringify(SubCategoriesJson))[
-          PropertyTypeEnums.APARTMENT
-        ][0].value,
+        categories: [
+          JSON.parse(JSON.stringify(SubCategoriesJson))[
+            PropertyTypeEnums.APARTMENT
+          ][0].value,
+        ],
         sellerId: null,
         locationLatitude: null,
         locationLongitude: null,
         locationCity: "",
+        province: "",
+        district: "",
+        dsDivision: "",
         rentAgentId: "",
         sellAgentId: "",
         ownership: "Absolute Owner",
@@ -1814,7 +1900,9 @@ export default {
       data: {},
       requiredRule: [(v) => !!v || "*Required"],
       requiredNotNullRule: [(v) => v !== null || "*Required"],
-      categories: [],
+      categoryList: [],
+      selectedProject: {},
+      showProjectDetails: false,
     };
   },
   computed: {
@@ -1826,6 +1914,7 @@ export default {
   },
   components: {
     SetAcceptableLocation,
+    ApartmentProjectInfo,
   },
   created() {
     this.setType();
@@ -1839,7 +1928,7 @@ export default {
         this.requestObj.sellerId = this.$route.query.id;
       }
     }
-    this.categories = JSON.parse(JSON.stringify(SubCategoriesJson))[
+    this.categoryList = JSON.parse(JSON.stringify(SubCategoriesJson))[
       PropertyTypeEnums.APARTMENT
     ];
   },
@@ -1900,8 +1989,8 @@ export default {
         this.requestObj.locationCity
       ) {
         this.setProcessing(true);
-        var obj = JSON.parse(JSON.stringify(this.requestObj));
-        if (obj.projectId == "No Project") obj.projectId = "";
+        // var obj = JSON.parse(JSON.stringify(this.requestObj));
+        // if (obj.projectId == "No Project") obj.projectId = "";
         const options = {
           data: this.requestObj,
         };
@@ -1931,6 +2020,7 @@ export default {
         (res) => {
           console.log(res.data);
           this.requestObj = res.data;
+          this.getProjectDetails(this.requestObj.projectId);
           this.setRentAndSell("Get", this.requestObj.rentOrSell);
           if (
             this.requestObj.rentOrSell &&
@@ -2081,7 +2171,7 @@ export default {
         options,
         (response) => {
           this.projectsList = response.data;
-          this.projectsList.push({ name: "No Project", projectId: "" });
+          // this.projectsList.push({ name: "No Project", projectId: "" });
         },
         (error) => {
           EventBus.emit("showToast", {
@@ -2490,6 +2580,9 @@ export default {
     setLocationsTriggered(item) {
       if (item.locations.length > 0) {
         this.requestObj.locationCity = item.locations[0].cities[0];
+        this.requestObj.district = item.locations[0].district;
+        this.requestObj.province = item.locations[0].province;
+        this.requestObj.dsDivision = item.locations[0].dsDivision;
         this.requestObj.locationLatitude = item.locations[0].lat;
         this.requestObj.locationLongitude = item.locations[0].lng;
         if (
@@ -2522,6 +2615,9 @@ export default {
         obj.longitude = parseFloat(this.requestObj.locationLongitude);
         obj.cities = [];
         obj.cities.push(this.requestObj.locationCity);
+        obj.province = this.requestObj.province;
+        obj.district = this.requestObj.district;
+        obj.dsDivision = this.requestObj.dsDivision;
         obj.sortIndex = 0;
         this.openAddLocationsDialog("VIEW", obj);
       } else {
@@ -2537,7 +2633,11 @@ export default {
         var findObj = this.projectsList.find(
           (obj) => obj.projectId == this.requestObj.projectId
         );
+        this.getProjectDetails(this.requestObj.projectId);
         this.requestObj.locationCity = findObj.locationCity;
+        this.requestObj.province = findObj.province;
+        this.requestObj.district = findObj.district;
+        this.requestObj.dsDivision = findObj.dsDivision;
         this.requestObj.locationLatitude = findObj.locationLatitude;
         this.requestObj.locationLongitude = findObj.locationLongitude;
         if (
@@ -2555,6 +2655,26 @@ export default {
         this.requestObj.locationLongitude = null;
         this.requestObj.locationCity = "";
       }
+    },
+    getProjectDetails(id) {
+      this.setProcessing(true);
+      const options = {
+        id: id,
+        data: {},
+      };
+      Service.getApartmentProject(
+        options,
+        (res) => {
+          console.log(res.data);
+          this.selectedProject = res.data;
+          console.log("selectedProject", this.selectedProject);
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+        }
+      );
     },
     tempSelectAgent(item) {
       this.tempSelectedAgent = item;
@@ -2601,6 +2721,10 @@ export default {
         }
       }
       return filteredList;
+    },
+    toggleProjectDetails() {
+      this.showProjectDetails = !this.showProjectDetails;
+      // console.log("hdsh: ", this.showProjectDetails);
     },
   },
 };
