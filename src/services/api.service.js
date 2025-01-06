@@ -541,6 +541,38 @@ class Service {
         CALLERS.callerWithFixedToken(options, callback, errorCallback);
     }
 
+    //promotions
+
+    getPromotionsList(options, callback, errorCallback) {
+        options.url = `/properties/${options.id}/promotion/list`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    createPromotion(options, callback, errorCallback) {
+        options.url = `/properties/${options.id}/promotion/`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    updatePromotion(options, callback, errorCallback) {
+        options.url = `/properties/${options.id}/promotion/`;
+        options.method = Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    publishPromotion(options, callback, errorCallback) {
+        options.url = `/properties/${options.id}/promotion/${options.promotionId}/publish`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    rePublishPromotion(options, callback, errorCallback) {
+        options.url = `/properties/${options.id}/promotion/${options.promotionId}/republish`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
 }
 
 export default new Service();
