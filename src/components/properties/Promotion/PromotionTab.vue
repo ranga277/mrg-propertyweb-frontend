@@ -16,6 +16,7 @@
           "
         >
           <v-btn
+            @click="cancel"
             class="main-txt-color-class"
             variant="outlined"
             style="
@@ -65,6 +66,7 @@
                 <v-col class="pa-0 pr-2" cols="5"> Promotion Type </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
                   <v-select
+                    :readonly="this.promotionObj.status === 'Published'"
                     density="compact"
                     variant="outlined"
                     hide-details
@@ -93,6 +95,7 @@
                   <v-select
                     density="compact"
                     variant="outlined"
+                    :readonly="this.promotionObj.status === 'Published'"
                     hide-details
                     v-model="promotionObj.paperName"
                     :items="['Lankadeepa']"
@@ -110,6 +113,7 @@
                   <v-select
                     density="compact"
                     variant="outlined"
+                    :readonly="this.promotionObj.status === 'Published'"
                     hide-details
                     v-model="promotionObj.siteName"
                     :items="['Ikman.lk']"
@@ -127,6 +131,7 @@
                   <v-select
                     density="compact"
                     variant="outlined"
+                    :readonly="this.promotionObj.status === 'Published'"
                     hide-details
                     v-model="promotionObj.platformName"
                     :items="['Facebook Marketplace']"
@@ -147,6 +152,7 @@
                 <v-col class="pa-0 pr-2" cols="5"> Set Date </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
                   <v-date-input
+                    :readonly="this.promotionObj.status === 'Published'"
                     v-model="promotionObj.publishDate"
                     label="Select a date"
                     prepend-icon=""
@@ -167,6 +173,7 @@
                 <v-col class="pa-0 pr-2" cols="5"> Set Time </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
                   <v-date-input
+                    :readonly="this.promotionObj.status === 'Published'"
                     v-model="promotionObj.publishTime"
                     label="Select a time"
                     prepend-icon=""
@@ -187,6 +194,7 @@
                 <v-col class="pa-0 pr-2" cols="5"> Ad Size </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
                   <v-select
+                    :readonly="this.promotionObj.status === 'Published'"
                     v-model="promotionObj.adSize"
                     density="compact"
                     variant="outlined"
@@ -204,6 +212,7 @@
                 <v-col class="pa-0 pr-2" cols="5"> Quantity </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
                   <v-text-field
+                    :readonly="this.promotionObj.status === 'Published'"
                     hide-details
                     variant="outlined"
                     v-model.number="promotionObj.quantity"
@@ -220,6 +229,7 @@
                 <v-col class="pa-0 pr-2" cols="5"> Design Cost </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
                   <v-text-field
+                    :readonly="this.promotionObj.status === 'Published'"
                     hide-details
                     variant="outlined"
                     v-model.number="promotionObj.designCost"
@@ -236,6 +246,7 @@
                 <v-col class="pa-0 pr-2" cols="5"> Publishing Cost </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
                   <v-text-field
+                    :readonly="this.promotionObj.status === 'Published'"
                     hide-details
                     variant="outlined"
                     v-model.number="promotionObj.publisingCost"
@@ -254,6 +265,7 @@
                 <v-col class="pa-0 pr-2" cols="5"> Text </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
                   <v-textarea
+                    :readonly="this.promotionObj.status === 'Published'"
                     type="text"
                     v-model="promotionObj.adContent.text"
                     placeholder="Ad text content"
@@ -271,7 +283,10 @@
               >
                 <v-col class="pa-0 pr-2" cols="12">
                   Attachments
-                  <v-icon class="mr-3" style="color: #556b78" @click="addDocument"
+                  <v-icon
+                    class="mr-3"
+                    style="color: #556b78"
+                    @click="addDocument"
                     >mdi-upload</v-icon
                   ></v-col
                 >
@@ -399,6 +414,7 @@
                 <v-col class="pa-0 pr-2" cols="5"> Link </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
                   <v-text-field
+                    :readonly="this.promotionObj.status === 'Published'"
                     hide-details
                     variant="outlined"
                     v-model="promotionObj.adContent.link"
@@ -418,7 +434,10 @@
                   style="font-weight: bold"
                 >
                   Final Advertisement Image
-                  <v-icon class="mr-3" style="color: #556b78" @click="addDocument"
+                  <v-icon
+                    class="mr-3"
+                    style="color: #556b78"
+                    @click="addDocument"
                     >mdi-upload</v-icon
                   ></v-col
                 >
@@ -665,7 +684,7 @@ export default {
         finalAdImage: {
           documentId: "72c4dc40-450e-4dfd-9303-71ea5d4634cd",
         },
-        state: "",
+        status: "",
       },
       id: "",
 
@@ -790,24 +809,159 @@ export default {
     },
 
     publishPromotion() {
-      if (this.$refs.formPromotion.validate() && 
-      this.promotionId != null &&
-        this.promotionType!= null &&
-        this.paperName!= null &&
-        this.siteName!= null &&
-        this.platformName!= null &&
-        this.quantity!= 0 &&
-        this.publishDate!= 0 &&
-        this.publishTime!= 0 &&
-        this.adSize!= null &&
-        this.designCost!= 0.0 &&
-        this.publisingCost!= 0.0 &&
-        this.adContent.text!= null &&
-        this.adContent.attachments!= [] &&
-        this.adContent.link!= null &&
-        this.finalAdImage.documentId!= null &&
-        this.state!= null
-      ) {
+      var isRequiredFilled = false;
+      switch (this.promotionObj.promotionType) {
+        case "Paper Advertisement":
+          if (
+            this.promotionObj.paperName != "" &&
+            this.promotionObj.publishTime != "" &&
+            this.promotionObj.adSize != "" &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0 &&
+            this.promotionObj.adContent.text != "" 
+            // this.promotionObj.adContent.attachments != [] &&
+            // this.promotionObj.finalAdImage.documentId != ""
+          ) {
+            isRequiredFilled = true;
+          } else {
+            this.Alert.success(
+              "Please fill all required fields for the selected promotion type.!",
+              true
+            );
+          }
+          break;
+        case "Website Advertisement":
+          if (
+            this.promotionObj.siteName != "" &&
+            this.promotionObj.publishTime != "" &&
+            this.promotionObj.adSize != "" &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0 &&
+            this.promotionObj.adContent.text != "" 
+            // this.promotionObj.adContent.attachments != [] &&
+            // this.promotionObj.finalAdImage.documentId != ""
+          ) {
+            isRequiredFilled = true;
+          } else {
+            this.Alert.success(
+              "Please fill all required fields for the selected promotion type.!",
+              true
+            );
+          }
+          break;
+        case "Social Media":
+          if (
+            this.promotionObj.platformName != "" &&
+            this.promotionObj.publishDate != "" &&
+            this.promotionObj.adSize != "" &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0 &&
+            this.promotionObj.adContent.text != "" &&
+            this.promotionObj.adContent.link != "" 
+            // this.promotionObj.adContent.attachments != [] &&
+            // this.promotionObj.finalAdImage.documentId != ""
+          ) {
+            isRequiredFilled = true;
+          } else {
+            this.Alert.success(
+              "Please fill all required fields for the selected promotion type.!",
+              true
+            );
+          }
+          break;
+        case "Onsite-Sign Board":
+          if (
+            this.promotionObj.adSize != "" &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0 &&
+            this.promotionObj.adContent.text != "" 
+            // this.promotionObj.adContent.attachments != [] &&
+            // this.promotionObj.finalAdImage.documentId != ""
+          ) {
+            isRequiredFilled = true;
+          } else {
+            this.Alert.success(
+              "Please fill all required fields for the selected promotion type.!",
+              true
+            );
+          }
+          break;
+          case "Onsite-Banner":
+            if (
+            this.promotionObj.adSize != "" &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0 &&
+            this.promotionObj.adContent.text != "" 
+            // this.promotionObj.adContent.attachments != [] &&
+            // this.promotionObj.finalAdImage.documentId != ""
+          ) {
+            isRequiredFilled = true;
+          } else {
+            this.Alert.success(
+              "Please fill all required fields for the selected promotion type.!",
+              true
+            );
+          }
+          break;
+        case "Onsite-Hoarding":
+          if (
+            this.promotionObj.adSize != "" &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0 &&
+            this.promotionObj.adContent.text != "" 
+            // this.promotionObj.adContent.attachments != [] &&
+            // this.promotionObj.finalAdImage.documentId != ""
+          ) {
+            isRequiredFilled = true;
+          } else {
+            this.Alert.success(
+              "Please fill all required fields for the selected promotion type.!",
+              true
+            );
+          }
+          break;
+        case "Brochure":
+          if (
+            this.promotionObj.adSize != "" &&
+            this.promotionObj.quantity != 0 &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0 &&
+            this.promotionObj.adContent.text != "" 
+            // this.promotionObj.adContent.attachments != [] &&
+            // this.promotionObj.finalAdImage.documentId != ""
+          ) {
+            isRequiredFilled = true;
+          } else {
+            this.Alert.success(
+              "Please fill all required fields for the selected promotion type.!",
+              true
+            );
+          }
+          break;
+          case "E-flyer":
+            if (
+            this.promotionObj.adSize != "" &&
+           // this.promotionObj.publishDate != "" &&
+            // this.promotionObj.publishTime != "" &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0 &&
+            this.promotionObj.adContent.text != "" 
+            // this.promotionObj.adContent.attachments != [] &&
+            // this.promotionObj.finalAdImage.documentId != ""
+          ) {
+            isRequiredFilled = true;
+          } else {
+            this.Alert.success(
+              "Please fill all required fields for the selected promotion type.!",
+              true
+            );
+          }
+          break;
+
+        default:
+          break;
+      }
+      if (this.$refs.formPromotion.validate() && isRequiredFilled) {
         this.setProcessing(true);
         const options = {
           data: this.promotionObj,
@@ -834,6 +988,53 @@ export default {
         );
       }
     },
+
+    // publishPromotion() {
+    //   if (this.$refs.formPromotion.validate()
+    //   // &&
+    //   // this.promotionId != null &&
+    //   //   this.promotionType!= null &&
+    //   //   this.paperName!= null
+    //     //this.siteName!= null &&
+    //     //this.platformName!= null &&
+    //     //this.quantity!= 0 &&
+    //     //this.publishDate!= 0 &&
+    //     //this.publishTime!= 0 &&
+    //     // this.adSize!= null &&
+    //     // this.designCost!= 0.0 &&
+    //     // this.publisingCost!= 0.0 &&
+    //     // this.adContent.text!= null &&
+    //     // this.adContent.attachments!= [] &&
+    //     // //this.adContent.link!= null &&
+    //     // this.finalAdImage.documentId!= null &&
+    //     // this.status!= null
+    //   ) {
+    //     this.setProcessing(true);
+    //     const options = {
+    //       data: this.promotionObj,
+    //       id: this.pid,
+    //       promotionId: this.item.promotionId,
+    //     };
+
+    //     Service.publishPromotion(
+    //       options,
+    //       (res) => {
+    //         console.log(res.data);
+    //         this.Alert.success("Promotion published!", true);
+    //         this.$emit("updatePromotionsList"), this.setProcessing(false);
+    //       },
+    //       (error) => {
+    //         console.log(error);
+    //         EventBus.emit("showToast", {
+    //           type: "error",
+    //           message: error.response.data.fault.description,
+    //           toastId: "00002",
+    //         });
+    //         this.setProcessing(false);
+    //       }
+    //     );
+    //   }
+    // },
 
     rePublishPromotion() {
       if (this.$refs.formPromotion.validate()) {
@@ -862,6 +1063,13 @@ export default {
           }
         );
       }
+    },
+
+    cancel() {
+      9
+        this.setProcessing(false);
+      this.$emit("addButtonDisable"),
+            this.$emit("updatePromotionsList"), this.setProcessing(false);
     },
 
     updationDone(items) {
@@ -994,8 +1202,6 @@ export default {
         }
       );
     },
-
-    
   },
 };
 </script>
