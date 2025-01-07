@@ -87,7 +87,11 @@
                     <div style="display: flex; gap: 3%; align-items: center">
                       <div class="info-header">Name :</div>
                       <div class="info-text">
-                        {{ agentObj.fullName ? agentObj.fullName : "---" }}
+                        {{
+                          agentObj.fullName && agentObj.salutation
+                            ? agentObj.salutation + " " + agentObj.fullName
+                            : "---"
+                        }}
                       </div>
                     </div>
                   </v-col>
@@ -102,7 +106,11 @@
                     >
                       <div class="info-header">Email :</div>
                       <div class="info-text">
-                        {{ agentObj.email ? agentObj.email : "---" }}
+                        {{
+                          agentObj.emails.length > 0
+                            ? agentObj.emails.join(", ")
+                            : "---"
+                        }}
                       </div>
                     </div>
                   </v-col>
@@ -166,7 +174,7 @@
                         flex-wrap: wrap;
                       "
                     >
-                      <div class="info-header">Property Class :</div>
+                      <div class="info-header">Property Category :</div>
                       <div class="info-text">
                         {{
                           agentObj.propertyClass
@@ -185,7 +193,7 @@
                         flex-wrap: wrap;
                       "
                     >
-                      <div class="info-header">Transaction Type :</div>
+                      <div class="info-header">Sales Division :</div>
                       <div class="info-text">
                         {{
                           agentObj.transactionType
@@ -555,11 +563,11 @@
         Property Details
       </div>
     </v-row>
-    <PropertyDetailsComponent
+    <!-- <PropertyDetailsComponent
       :selectedProperty="selectedProperty"
       :isPublic="false"
       :scrollNotNeeded="false"
-    />
+    /> -->
   </v-navigation-drawer>
 </template>
 
@@ -571,7 +579,7 @@ import CommonFunctions from "@/commons/CommonFunctions";
 import StateChangeComponent from "@/components/StateChangeComponent.vue";
 import globals from "@/globals";
 import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
-import PropertyDetailsComponent from "@/components/properties/PropertyDetailsComponent.vue";
+// import PropertyDetailsComponent from "@/components/properties/PropertyDetailsComponent.vue";
 import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNavigationDrawer.vue";
 import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
 import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavigationDrawer.vue";
@@ -588,7 +596,7 @@ export default {
       agentObj: {
         agentId: "",
         fullName: "",
-        email: "",
+        emails: [],
         mobileNumber: "",
         whatsAppNumber: "",
         address: "",
@@ -607,12 +615,12 @@ export default {
         { title: "ID", key: "pid" },
         { title: "Date", key: "createdAtReadable" },
         {
-          title: "Property Class",
+          title: "Property Category",
           key: "propertyClass",
           minWidth: "150px",
         },
         {
-          title: "Transaction Type",
+          title: "Sales Division",
           key: "rentOrSell",
           minWidth: "150px",
         },
@@ -648,7 +656,7 @@ export default {
   components: {
     StateChangeComponent,
     TableThumbnailImageComponent,
-    PropertyDetailsComponent,
+    // PropertyDetailsComponent,
     NewDocumentUploadNavigationDrawer,
     ImageUploadNavigationDrawer,
     ImageChangeOrderNavigationDrawer,

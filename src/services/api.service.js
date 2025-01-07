@@ -1,5 +1,7 @@
 import CALLERS from "./callers.js";
 import globals from '@/globals';
+import { gapi } from "gapi-script";
+
 
 const Methods = Object.freeze({
     POST: "POST",
@@ -9,6 +11,14 @@ const Methods = Object.freeze({
 });
 
 class Service {
+
+    constructor() {
+        this.CLIENT_ID = "657511132973-s82jpsvmrbb7jmc7ivkvt8b9bvsaa2rm.apps.googleusercontent.com"; // Replace with your OAuth 2.0 Client ID
+        this.API_KEY = "AIzaSyD-jiXQIeSp4ynTxrujukPDQDVau_lAy_o"; // Replace with your API Key
+        this.SCOPES = "https://www.googleapis.com/auth/calendar";
+        this.initialized = false;
+      }
+    
     login(options, callback, errorCallback) {
         options.url = `/accounts/login`;
         options.method = Methods.POST;
@@ -539,6 +549,117 @@ class Service {
         options.url = `/public/buyer_requirement/${options.id}`;
         options.method = Methods.GET;
         CALLERS.callerWithFixedToken(options, callback, errorCallback);
+    }
+
+    //Google calendar
+    createEvent(options, callback, errorCallback) {
+        options.url = '/calendars/' +globals.GOOGLE_CALENDAR_ID+ '/events';
+        options.method = Methods.POST;
+        options.headers = {
+            Authorization: `Bearer ${gapi.auth.getToken().access_token}`, // Attach OAuth 2.0 token
+          };
+
+        CALLERS.googleAPICaller(options, callback, errorCallback);
+    }
+
+      // Initialize GAPI client
+  async init(callback, errorCallback) {
+    if (this.initialized) return callback();
+    gapi.load("client:auth2", () => {
+      gapi.client
+        .init({
+          apiKey: this.API_KEY,
+          clientId: this.CLIENT_ID,
+          discoveryDocs: [
+            "https://www.googleapis.com/discovery/v1/apis/calendar/v3/rest",
+          ],
+          scope: this.SCOPES,
+          redirectUri: "http://localhost:8080/",
+        })
+        .then(() => {
+          this.initialized = true;
+          callback();
+        })
+        .catch((error) => {
+          if (errorCallback) errorCallback(error);
+        });
+    });
+  }
+
+
+   // Sign in the user
+   signIn(callback, errorCallback) {
+    if (!this.initialized) {
+      return errorCallback("GAPI client not initialized. Call init() first.");
+    }
+    gapi.auth2
+      .getAuthInstance()
+      .signIn()
+      .then(() => callback())
+      .catch((error) => errorCallback(error));
+  }
+
+  
+
+    getAppointmentsList(options, callback, errorCallback) {
+        // options.url = `/calendars/${globals.GOOGLE_CALENDAR_ID}/events?key=${globals.TEMP_KEY}`;
+        // options.method = Methods.GET;
+        // CALLERS.googleAPICaller(options, callback, errorCallback);
+
+        if (!this.initialized) {
+            return errorCallback("GAPI client not initialized. Call init() first.");
+          }
+      
+          options.url = `/calendars/${globals.GOOGLE_CALENDAR_ID}/events`;
+          options.method = Methods.GET;
+          options.headers = {
+            Authorization: `Bearer ${gapi.auth.getToken().access_token}`, // Attach OAuth 2.0 token
+          };
+
+          console.log(">>>>>>>>>>>>>>",options.url);
+      
+          CALLERS.googleAPICaller(options, callback, errorCallback);
+        
+    }
+
+    getAppointment(options, callback, errorCallback) {
+        options.url = `/calendars/${globals.GOOGLE_CALENDAR_ID}/events/${options.data.id}?key=${globals.TEMP_KEY}`;
+        options.method = Methods.GET;
+        CALLERS.googleAPICaller(options, callback, errorCallback);
+    }
+
+
+
+    //promotions
+
+    getPromotionsList(options, callback, errorCallback) {
+        options.url = `/properties/${options.id}/promotion/list`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    createPromotion(options, callback, errorCallback) {
+        options.url = `/properties/${options.id}/promotion/`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    updatePromotion(options, callback, errorCallback) {
+        options.url = `/properties/${options.id}/promotion/`;
+        options.method = Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    publishPromotion(options, callback, errorCallback) {
+        options.url = `/properties/${options.id}/promotion/${options.promotionId}/publish`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    rePublishPromotion(options, callback, errorCallback) {
+        options.url = `/properties/${options.id}/promotion/${options.promotionId}/republish`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
     }
 
 }

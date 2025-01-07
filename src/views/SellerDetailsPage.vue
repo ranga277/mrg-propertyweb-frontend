@@ -91,7 +91,20 @@
                   <v-col cols="3">
                     <div style="display: flex; gap: 3%; align-items: center">
                       <div class="info-header">Name :</div>
-                      <div class="info-text">
+                      <div
+                        class="info-text"
+                        v-if="sellerObj.type == 'PERSONAL'"
+                      >
+                        {{
+                          sellerObj.fullName && sellerObj.salutation
+                            ? sellerObj.salutation + " " + sellerObj.fullName
+                            : "---"
+                        }}
+                      </div>
+                      <div
+                        class="info-text"
+                        v-if="sellerObj.type == 'COOPERATE'"
+                      >
                         {{ sellerObj.fullName ? sellerObj.fullName : "---" }}
                       </div>
                     </div>
@@ -105,9 +118,13 @@
                         flex-wrap: wrap;
                       "
                     >
-                      <div class="info-header">Email :</div>
+                      <div class="info-header">Emails :</div>
                       <div class="info-text">
-                        {{ sellerObj.email ? sellerObj.email : "---" }}
+                        {{
+                          sellerObj.emails.length > 0
+                            ? sellerObj.emails.join(", ")
+                            : "---"
+                        }}
                       </div>
                     </div>
                   </v-col>
@@ -574,17 +591,17 @@
         Property Details
       </div>
     </v-row>
-    <PropertyDetailsComponent
+    <!-- <PropertyDetailsComponent
       :selectedProperty="selectedProperty"
       :isPublic="false"
       :scrollNotNeeded="false"
-    />
+    /> -->
   </v-navigation-drawer>
 </template>
 
 <script>
 import EventBus from "../commons/EventBus";
-import PropertyDetailsComponent from "@/components/properties/PropertyDetailsComponent.vue";
+// import PropertyDetailsComponent from "@/components/properties/PropertyDetailsComponent.vue";
 import Service from "@/services/api.service";
 import { mapActions } from "vuex";
 import CommonFunctions from "@/commons/CommonFunctions";
@@ -594,7 +611,11 @@ import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavig
 import StateChangeComponent from "@/components/StateChangeComponent.vue";
 import globals from "@/globals";
 import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
-import { SellerStatusEnums, UserRoleEnums } from "@/commons/enums";
+import {
+  PropertyTypeEnums,
+  SellerStatusEnums,
+  UserRoleEnums,
+} from "@/commons/enums";
 import { mapGetters } from "vuex";
 
 export default {
@@ -608,12 +629,12 @@ export default {
       sellerObj: {
         id: "",
         fullName: "",
-        email: "",
+        emails: "",
         contactNumbers: "",
         whatsAppNumber: "",
         address: "",
         overseasNumber: "",
-        secondEmail: "",
+        // secondEmail: "",
         sourceType: "",
         dateOfAdvertisement: "",
         status: "",
@@ -627,12 +648,12 @@ export default {
         { title: "ID", key: "pid" },
         { title: "Date", key: "createdAtReadable" },
         {
-          title: "Property Class",
+          title: "Property Category",
           key: "propertyClass",
           minWidth: "150px",
         },
         {
-          title: "Transaction Type",
+          title: "Sales Division",
           key: "rentOrSell",
           minWidth: "150px",
         },
@@ -666,7 +687,7 @@ export default {
   },
 
   components: {
-    PropertyDetailsComponent,
+    // PropertyDetailsComponent,
     NewDocumentUploadNavigationDrawer,
     ImageUploadNavigationDrawer,
     ImageChangeOrderNavigationDrawer,
@@ -681,7 +702,7 @@ export default {
     totalPages() {
       return Math.ceil(this.totalCount / this.itemsPerPage);
     },
-    ...mapGetters(["getUser"]),
+    ...mapGetters(["getUser", "getUserDetails"]),
   },
   mounted() {
     EventBus.on("refresh-data-after-defaultImageUploaderOpen", this.reloadList);
@@ -718,7 +739,16 @@ export default {
     addNewProperty() {
       this.$router.push({
         path: "/properties/modify/x",
-        query: { id: this.$route.params.id, last: "s_d" },
+        query: {
+          type: this.checkUserPermissions([
+            UserRoleEnums.BDE,
+            UserRoleEnums.FRANCHISEE,
+          ])
+            ? this.getUserDetails.propertyClass
+            : PropertyTypeEnums.APARTMENT,
+          id: this.$route.params.id,
+          last: "s_d",
+        },
       });
     },
     searchEnterClicked() {

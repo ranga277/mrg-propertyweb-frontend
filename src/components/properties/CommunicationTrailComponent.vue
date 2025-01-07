@@ -24,7 +24,13 @@
               v-if="
                 selectedCommunicationTrailEntry != null &&
                 newCommunicationTrailEntry == null &&
-                !updatedOn
+                !updatedOn &&
+                checkUserPermissions([
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                  UserRoleEnums.BDE,
+                  UserRoleEnums.FRANCHISEE,
+                ])
               "
               @click="addNewCommunicationTrailEntry()"
               size="25"
@@ -34,10 +40,20 @@
             </v-btn>
           </v-card-title>
         </v-card>
+        <v-tabs v-model="activeListTab" :items="tabs" :color="primaryColor">
+          <template v-slot:tab="{ item }">
+            <v-tab :value="item.value" @click="changeTab(item.value)">
+              <div class="d-flex flex-column">
+                <span>{{ item.name }}</span>
+              </div>
+            </v-tab>
+          </template>
+        </v-tabs>
         <v-card
           outlined
           class="px-0 py-0"
           style="flex: 1 0 auto; overflow-y: auto; height: 100px"
+          v-if="activeListTab == tabType.COMMUNICATION_TRAIL"
         >
           <template
             v-for="(data, actionAt) in communicationTrailData"
@@ -86,7 +102,9 @@
                         {{ item.type }} :
                       </p>
                     </v-col>
-                    <v-col cols="auto" class="ml-3">{{ item.ownerName }}</v-col>
+                    <v-col cols="auto" class="ml-3">{{
+                      underScoreRemove(item.ownerName)
+                    }}</v-col>
 
                     <v-col cols="auto" class="d-flex flex-column ml-auto">
                       <!-- Top Row -->
@@ -166,6 +184,67 @@
             </div>
           </template>
         </v-card>
+        <v-card
+          outlined
+          class="px-0 py-0"
+          style="flex: 1 0 auto; overflow-y: auto; height: 100px"
+          v-else
+        >
+          <div>
+            <v-list class="appointment-list">
+              <h4 class="appointment-list-title">Appointments</h4>
+
+              <template
+                v-for="(appointmentsList, groupedDate) in sortedAppointments"
+                :key="groupedDate"
+              >
+                <div class="date-group">
+                  <h5 class="appointment-list-title">{{ groupedDate }}</h5>
+                  <v-list-item
+                    v-for="(appointment, index) in appointmentsList"
+                    :key="index"
+                    class="appointment-item"
+                  >
+                    <v-card class="w-100">
+                      <v-card-text>
+                        <div class="d-flex justify-space-between align-center">
+                          <div>
+                            <!-- <span>{{
+                              formattedAppointment(appointment).date
+                            }}</span>
+                            At -->
+                            <span>{{
+                              formattedAppointment(appointment).time
+                            }}</span>
+                          </div>
+                          <v-chip
+                            color="blue lighten-4"
+                            text-color="blue"
+                            small
+                            >{{ appointment.eventType }}</v-chip
+                          >
+                        </div>
+                        <div class="mt-2">
+                          <strong>{{ appointment.summary }}</strong>
+                        </div>
+                        <div
+                          class="pa-2 rounded-lg mt-2 ml-5"
+                          style="
+                            border: gainsboro solid 1px;
+                            min-height: 100px;
+                            font-size: 12px;
+                          "
+                        >
+                          {{ getLastSegment(appointment.description) }}
+                        </div>
+                      </v-card-text>
+                    </v-card>
+                  </v-list-item>
+                </div>
+              </template>
+            </v-list>
+          </div>
+        </v-card>
       </v-col>
 
       <v-col
@@ -205,8 +284,13 @@
                       >
                         {{ selectedCommunicationTrailEntry.type }} :
                       </p>
+                      <!-- <span v-if="selectedCommunicationTrailEntry.type=='Property State'" class="ml-1">
+                        {{ underScoreRemove(PropertyStatusEnums[selectedCommunicationTrailEntry.ownerName]) }}
+                        </span> -->
                       <span class="ml-1">{{
-                        selectedCommunicationTrailEntry.ownerName
+                        underScoreRemove(
+                          selectedCommunicationTrailEntry.ownerName
+                        )
                       }}</span>
                     </v-row>
                     <v-row class="d-flex align-center pa-0 ma-1">
@@ -231,14 +315,52 @@
                     </v-row>
                   </v-col>
 
-                  <v-col cols="2">
+                  <v-col
+                    cols="2"
+                    v-if="
+                      checkUserPermissions([
+                        UserRoleEnums.CEO,
+                        UserRoleEnums.MANAGER,
+                        UserRoleEnums.BDE,
+                        UserRoleEnums.FRANCHISEE,
+                      ])
+                    "
+                    class="ml-auto"
+                  >
                     <v-btn
                       style="color: #0000a0"
                       @click="(updatedOn = true), getEnrty()"
                       >Update Entry</v-btn
                     >
                   </v-col>
-                  <v-col>
+
+                  <v-col
+                    cols="2"
+                    v-if="
+                      checkUserPermissions([UserRoleEnums.TC]) &&
+                      (propertyDetailObj.status ===
+                        PropertyStatusEnums.TRANSACTION_PENDING ||
+                        propertyDetailObj.status ===
+                          PropertyStatusEnums.TRANSACTION_COMPLETED)
+                    "
+                    class="ml-auto"
+                  >
+                    <v-btn
+                      style="color: #0000a0"
+                      @click="(updatedOn = true), getEnrty()"
+                      >Update Entry</v-btn
+                    >
+                  </v-col>
+
+                  <v-col
+                    cols="2"
+                    v-if="
+                      checkUserPermissions([
+                        UserRoleEnums.CEO,
+                        UserRoleEnums.MANAGER,
+                      ])
+                    "
+                  >
                     <v-btn style="color: red" @click="updatedOn = false"
                       >Delete Entry</v-btn
                     >
@@ -282,7 +404,10 @@
                   </v-col>
                 </v-row>
 
-                <AddAppoinment></AddAppoinment>
+                <AddAppoinment
+                  :dialogVisible="dialogVisible"
+                  @appointment-create-clicked="handleCreate"
+                ></AddAppoinment>
 
                 <AddAction
                   :newEntryUserType="newEntryUserType"
@@ -668,7 +793,10 @@
               </v-row>
               <!-- Appointment -->
 
-              <AddAppoinment></AddAppoinment>
+              <AddAppoinment
+                :dialogVisible="dialogVisible"
+                @appointment-create-clicked="handleCreate"
+              ></AddAppoinment>
               <!-- Add -->
               <AddAction
                 :newEntryUserType="newEntryUserType"
@@ -812,7 +940,16 @@
             </div>
           </div>
 
-          <div v-else>
+          <div
+            v-else-if="
+              checkUserPermissions([
+                UserRoleEnums.CEO,
+                UserRoleEnums.MANAGER,
+                UserRoleEnums.BDE,
+                UserRoleEnums.FRANCHISEE,
+              ])
+            "
+          >
             <div class="d-flex align-center justify-left pt-2">
               <v-btn
                 class="mx-1"
@@ -842,6 +979,9 @@
             </div>
 
             <div></div>
+            <!-- <div>
+    <button @click="fetchGoogleApiData">Fetch Data</button>
+  </div> -->
           </div>
         </div>
       </v-col>
@@ -852,11 +992,16 @@
 <script>
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
-import { CommunicationTrailStateEnums } from "@/commons/enums";
+import {
+  CommunicationTrailStateEnums,
+  UserRoleEnums,
+  PropertyStatusEnums,
+} from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
-import { mapActions } from "vuex";
+import { mapActions, mapGetters } from "vuex";
 import AddAction from "./CommunicationTrail/AddAction.vue";
 import AddAppoinment from "./CommunicationTrail/AddAppoinment.vue";
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 
 export default {
   components: {
@@ -867,6 +1012,8 @@ export default {
     return {
       CommunicationTrailStateEnums,
       communicationTrailData: [],
+      UserRoleEnums,
+      PropertyStatusEnums,
       // images: [
       //   "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
       //   "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
@@ -906,6 +1053,21 @@ export default {
       currentTime: new Date().toISOString().slice(11, 16),
       mediaPreviewDialog: false,
       selectedMedia: { src: "", type: "image" },
+      appointments: [],
+      tabs: [
+        {
+          name: "Communication Trail",
+          value: "COMMUNICATION_TRAIL",
+        },
+        {
+          name: "Appointments",
+          value: "APPOINTMENTS",
+        },
+      ],
+      activeListTab: "COMMUNICATION_TRAIL",
+      primaryColor: ColorVariables.mainTxtColor,   
+      dialogVisible: false,
+      loggedIn: false,
     };
   },
   props: {
@@ -924,16 +1086,53 @@ export default {
   },
 
   computed: {
-    // formattedComment(item) {
-    //   const comment = item.comment || "";
-    //   return comment.length > 50 ? comment.slice(0, 46) + "..." : comment;
-    // },
+    ...mapGetters(["getUser"]),
+    sortedAppointments() {
+      const prefix = this.propertyDetailObj.pid + ":"; // Replace with your desired prefix
+
+      // Step 1: Filter appointments
+      const filteredAppointments = this.appointments.filter((appointment) => {
+        return (
+          appointment.description && appointment.description.startsWith(prefix)
+        );
+      });
+
+      // Step 2: Sort appointments by date (descending order)
+      const sortedAppointments = filteredAppointments.slice().sort((a, b) => {
+        const dateA = a.start.dateTime
+          ? new Date(a.start.dateTime)
+          : new Date(a.start.date);
+        const dateB = b.start.dateTime
+          ? new Date(b.start.dateTime)
+          : new Date(b.start.date);
+        return dateB - dateA; // Descending order
+      });
+
+      // Step 3: Group appointments by startDate
+      const groupedAppointments = sortedAppointments.reduce(
+        (groups, appointment) => {
+          const startDate = appointment.start.dateTime
+            ? new Date(appointment.start.dateTime).toISOString().split("T")[0]
+            : appointment.start.date;
+
+          if (!groups[startDate]) {
+            groups[startDate] = [];
+          }
+          groups[startDate].push(appointment);
+          return groups;
+        },
+        {}
+      );
+
+      return groupedAppointments;
+    },
   },
 
   created() {
     EventBus.on("actionEvent", this.handleAction);
     EventBus.on("commentSubmitted", this.handleComment);
     EventBus.on("actionTimeSubmitted", this.handleActionTime);
+   
   },
   beforeUnmount() {
     EventBus.off("actionEvent", this.handleAction);
@@ -946,11 +1145,118 @@ export default {
     this.selectedCommunicationTrailEntry = null;
     this.attachments = [];
     EventBus.on("property-status-change-emitted", this.statusChanged);
+    
+    if (this.activeTab === this.tabType.COMMUNICATION_TRAIL) {
+       this.initializeGapi();      
+    }
+
+    this.fetchAppointments();
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    /*==================================================================================*/
+    initializeGapi() {
+      Service.init(
+        () => {
+          console.log("GAPI initialized successfully");
+          Service.signIn(
+            () => this.handleSignIn(),
+            (error) => console.error("Sign-in error:", error)
+          );
+        },
+        (error) => console.error("Error initializing GAPI:", error)
+      );
+    },
+    handleSignIn() {
+      this.loggedIn = true;
+    },
+    fetchAppointments() {
+      const options = {};
+      Service.getAppointmentsList(
+        options,
+        (response) => {
+          this.appointments = response.data.items;
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00001",
+          });
+          console.log("error", error);
+        }
+      );
+    },
+    createEvent(eventData) {
+      this.dialogVisible = true;
+      // Combine start date and time into ISO format
+      let datetimeStart = `${eventData.startDate}T${eventData.startTime}:00`;
+
+      // Create a Date object and add 5 minutes for the end time
+      // const startDateTime = new Date(datetimeStart);
+      // const endDateTime = new Date(startDateTime.getTime() + 5 * 60 * 1000);
+
+      // Convert end time back to ISO string
+      // let datetimeEnd = endDateTime.toISOString();
+
+      const options = {
+        data: {
+          summary: eventData.title, // Event title
+          description: `${this.propertyDetailObj.pid}:${eventData.description}`, // Event description
+          start: {
+            dateTime: datetimeStart, // Replace with dynamic start time
+            timeZone: "America/Los_Angeles", // Adjust timezone as needed
+          },
+          end: {
+            dateTime: datetimeStart, // Replace with dynamic end time
+            timeZone: "America/Los_Angeles", // Adjust timezone as needed
+          },
+        },
+      };
+
+      Service.createEvent(
+        options,
+        (response) => {
+          EventBus.emit("showToast", {
+            type: "success",
+            message: "Event created successfully!",
+            toastId: "00002",
+          });
+          console.log("Event created:", response.data);
+          this.dialogVisible = false;
+          this.fetchAppointments();
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00003",
+          });
+          console.log("Error creating event:", error);
+        }
+      );
+    },
+
+    /*==================================================================================*/
+    changeTab(type) {
+      // console.log("type", type);
+      this.activeListTab = type;
+    },
+    formattedAppointment(appointment) {
+      return {
+        date: appointment.start.dateTime
+          ? new Date(appointment.start.dateTime).toLocaleDateString("en-CA")
+          : appointment.start.date,
+        time: appointment.start.dateTime
+          ? new Date(appointment.start.dateTime).toLocaleTimeString([], {
+              hour: "2-digit",
+              minute: "2-digit",
+            })
+          : "All Day",
+      };
+    },
     statusChanged(status) {
-      if(status) {
+      if (status) {
         this.getCommunicationTrailsCount();
       }
     },
@@ -958,6 +1264,10 @@ export default {
       return this.selectedCommunicationTrailEntry.attachments.some(
         (doc) => doc.mediaType === mediaType
       );
+    },
+
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },
 
     handleMediaPreview(docId, type) {
@@ -1041,6 +1351,10 @@ export default {
     //   }
     // },
 
+    handleCreate(eventData) {
+      this.createEvent(eventData);
+    },
+
     handleAdd() {
       this.createCommunicationTrail();
       this.clearDocumnts();
@@ -1086,7 +1400,7 @@ export default {
     },
 
     getPopertiBuyerList() {
-      console.log("hiii");
+      // console.log("hiii");
 
       const options = {
         id: this.propertyDetailObj.pid,
@@ -1101,7 +1415,7 @@ export default {
             displayText: `${buyer.fullName} - ${buyer.mobileNumber}`, // Combine full name and mobile number
           }));
           // this.buyerList = JSON.parse(JSON.stringify(response.data));
-          console.log("@@@@@@@@@", this.buyerList);
+          // console.log("@@@@@@@@@", this.buyerList);
         },
         (error) => {
           EventBus.emit("showToast", {
@@ -1278,6 +1592,7 @@ export default {
         options,
         (response) => {
           this.communicationTrailData = this.groupByActionAt(response.data);
+          console.log(response.data);
         },
         (error) => {
           EventBus.emit("showToast", {
@@ -1425,6 +1740,10 @@ export default {
       );
     },
 
+    underScoreRemove(item) {
+      return CommonFunctions.underScoreRemove(item);
+    },
+
     getMedia(docId, isThumb) {
       const options = {
         isThumb: isThumb,
@@ -1432,6 +1751,46 @@ export default {
       };
 
       return Service.getMedia(options) + "&random=" + Math.random();
+    },
+    getAppointmentsList() {
+      const options = {
+        data: {},
+      };
+
+      Service.getAppointmentsList(
+        options,
+        (response) => {
+          this.appointments = response.data.items;
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00001",
+          });
+          console.log("error", error);
+        }
+      );
+    },
+    filterEventsByDate(events, selectedDate) {
+      return events.filter((event) => {
+        const startDate = event.start?.dateTime
+          ? new Date(event.start.dateTime).toISOString().split("T")[0]
+          : event.start?.date; // Use 'date' if 'dateTime' is not available
+        const endDate = event.end?.dateTime
+          ? new Date(event.end.dateTime).toISOString().split("T")[0]
+          : event.end?.date;
+
+        // Check if the selected date falls within the event's date range
+        return selectedDate >= startDate && selectedDate <= endDate;
+      });
+    },
+    getLastSegment(description) {
+      // Split the description by ":" and return the last segment
+      const segments = description.split(":");
+      return segments.length > 1
+        ? segments[segments.length - 1].trim()
+        : description;
     },
   },
 };
@@ -1441,6 +1800,7 @@ export default {
 .selectedNewEntryUserType {
   background-color: cadetblue;
 }
+
 custom-combobox-container {
   margin: 10px;
 }
@@ -1463,5 +1823,23 @@ custom-combobox-container {
 
 .custom-combobox option {
   padding: 25px;
+}
+
+.appointment-list {
+  background-color: #e3f2fd; /* Light blue background similar to your sample */
+  margin-top: 10px;
+  border-radius: 8px;
+}
+.appointment-item {
+  margin-bottom: 16px;
+  padding: 10px;
+}
+.appointment-list-title {
+  padding-left: 15px;
+}
+.date-group {
+  border-radius: 10px;
+  border: 1px solid #8080804f;
+  margin-top: 5px;
 }
 </style>

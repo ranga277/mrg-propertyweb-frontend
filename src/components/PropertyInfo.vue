@@ -64,7 +64,7 @@
       <div class="d-flex align-center justify-space-between">
         <span class="font-weight-black"> Property Type </span>
         <span> House </span>
-        <span class="font-weight-black"> Transaction Type </span>
+        <span class="font-weight-black"> Sales Division </span>
         <span> Rent </span>
         <span class="font-weight-black"> Price </span>
         <span> 100k/month </span>

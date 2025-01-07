@@ -1,0 +1,101 @@
+{
+    "LAND": [
+        {
+            "name": "Residential",
+            "value": "RESIDENTIAL"
+        },
+        {
+            "name": "Commercial",
+            "value": "COMMERCIAL"
+        },
+        {
+            "name": "Agricultural",
+            "value": "AGRICULTURAL"
+        },
+        {
+            "name": "Industrial",
+            "value": "INDUSTRIAL"
+        },
+        {
+            "name": "Leisure properties",
+            "value": "LEISURE_PROPERTIES"
+        }
+        
+    ],
+    "HOUSE": [
+        {
+            "name": "Colonial and Heritage",
+            "value": "COLONIAL_AND_HERITAGE"
+        },
+        {
+            "name": "Luxury",
+            "value": "LUXURY"
+        },
+        {
+            "name": "Bungalow",
+            "value": "BUNGALOW"
+        },
+        {
+            "name": "Villas",
+            "value": "VILLAS"
+        }
+        
+    ],
+    "APARTMENT": [
+        {
+            "name": "Luxury",
+            "value": "LUXURY"
+        },
+        {
+            "name": "Serviced",
+            "value": "SERVICED"
+        },
+        {
+            "name": "Smart",
+            "value": "SMART"
+        },
+        {
+            "name": "Affordable",
+            "value": "AFFORDABLE"
+        },
+        {
+            "name": "Penthouse",
+            "value": "PENTHOUSE"
+        },
+        {
+            "name": "Studio",
+            "value": "STUDIO"
+        },
+        {
+            "name": "Duplex",
+            "value": "DUPLEX"
+        }   
+    ],
+    "COMMERCIAL_PROPERTY": [
+        {
+            "name": "Office buildings",
+            "value": "OFFICE_BUILDINGS"
+        },
+        {
+            "name": "Retail Stores",
+            "value": "RETAIL_STORES"
+        },
+        {
+            "name": "Restaurants",
+            "value": "RESTAURANTS"
+        },
+        {
+            "name": "Shopping complex",
+            "value": "SHOPPING_COMPLEX"
+        },
+        {
+            "name": "warehouse",
+            "value": "WAREHOUSE"
+        },
+        {
+            "name": "factory buildings",
+            "value": "FACTORY_BUILDINGS"
+        }
+        
+    ]
+}

@@ -280,8 +280,8 @@ export default {
     setCurrentTime() {
       // If actionTime is empty, set it to current time
       if (!this.actionTime) {
-          // Get current time in Asia/Kolkata timezone
-      const now = DateTime.now().setZone("Asia/Kolkata");
+          // Get current time in Asia/Colombo timezone
+      const now = DateTime.now().setZone("Asia/Colombo");
       // Format as 'YYYY-MM-DDTHH:mm' for datetime-local input
       this.actionTime = now.toFormat("yyyy-MM-dd'T'HH:mm");
       }
@@ -403,7 +403,7 @@ export default {
         this.actionTime = DateTime.fromSeconds(
           this.selectedCommunicationTrailEntry.actionAt
         )
-          .setZone("Asia/Kolkata")
+          .setZone("Asia/Colombo")
           .toISO({ suppressMilliseconds: true, includeOffset: false })
           .slice(0, 16);
       }

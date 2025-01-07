@@ -1,0 +1,2247 @@
+[
+    {
+        "id": "Western Province",
+        "label": "Western Province",
+        "children": [
+            {
+                "id": "Western-Province-Colombo",
+                "label": "Colombo",
+                "province": "Western Province",
+                "children": [
+                    {
+                        "id": "Western-Province-Colombo-Colombo",
+                        "label": "Colombo",
+                        "district": "Colombo",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Colombo-Kolonnawa",
+                        "label": "Kolonnawa",
+                        "district": "Colombo",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Colombo-Kaduwela",
+                        "label": "Kaduwela",
+                        "district": "Colombo",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Colombo-Homagama",
+                        "label": "Homagama",
+                        "district": "Colombo",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Colombo-Seethawaka",
+                        "label": "Seethawaka",
+                        "district": "Colombo",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Colombo-Padukka",
+                        "label": "Padukka",
+                        "district": "Colombo",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Colombo-Maharagama",
+                        "label": "Maharagama",
+                        "district": "Colombo",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Colombo-Sri Jayawardanapura Kotte",
+                        "label": "Sri Jayawardanapura Kotte",
+                        "district": "Colombo",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Colombo-Thimbirigasyaya",
+                        "label": "Thimbirigasyaya",
+                        "district": "Colombo",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Colombo-Dehiwala",
+                        "label": "Dehiwala",
+                        "district": "Colombo",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Colombo-Ratmalana",
+                        "label": "Ratmalana",
+                        "district": "Colombo",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Colombo-Moratuwa",
+                        "label": "Moratuwa",
+                        "district": "Colombo",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Colombo-Kesbewa",
+                        "label": "Kesbewa",
+                        "district": "Colombo",
+                        "province": "Western Province"
+                    }
+                ]
+            },
+            {
+                "id": "Western-Province-Gampaha",
+                "label": "Gampaha",
+                "province": "Western Province",
+                "children": [
+                    {
+                        "id": "Western-Province-Gampaha-Negombo",
+                        "label": "Negombo",
+                        "district": "Gampaha",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Gampaha-Katana",
+                        "label": "Katana",
+                        "district": "Gampaha",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Gampaha-Divulapitiya",
+                        "label": "Divulapitiya",
+                        "district": "Gampaha",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Gampaha-Mirigama",
+                        "label": "Mirigama",
+                        "district": "Gampaha",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Gampaha-Minuwangoda",
+                        "label": "Minuwangoda",
+                        "district": "Gampaha",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Gampaha-Wattala",
+                        "label": "Wattala",
+                        "district": "Gampaha",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Gampaha-Ja-Ela",
+                        "label": "Ja-Ela",
+                        "district": "Gampaha",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Gampaha-Gampaha",
+                        "label": "Gampaha",
+                        "district": "Gampaha",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Gampaha-Attanagalla",
+                        "label": "Attanagalla",
+                        "district": "Gampaha",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Gampaha-Dompe",
+                        "label": "Dompe",
+                        "district": "Gampaha",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Gampaha-Mahara",
+                        "label": "Mahara",
+                        "district": "Gampaha",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Gampaha-Kelaniya",
+                        "label": "Kelaniya",
+                        "district": "Gampaha",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Gampaha-Biyagama",
+                        "label": "Biyagama",
+                        "district": "Gampaha",
+                        "province": "Western Province"
+                    }
+                ]
+            },
+            {
+                "id": "Western-Province-Kalutara",
+                "label": "Kalutara",
+                "province": "Western Province",
+                "children": [
+                    {
+                        "id": "Western-Province-Kalutara-Panadura",
+                        "label": "Panadura",
+                        "district": "Kalutara",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Kalutara-Bandaragama",
+                        "label": "Bandaragama",
+                        "district": "Kalutara",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Kalutara-Horana",
+                        "label": "Horana",
+                        "district": "Kalutara",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Kalutara-Ingiriya",
+                        "label": "Ingiriya",
+                        "district": "Kalutara",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Kalutara-Bulathsinhala",
+                        "label": "Bulathsinhala",
+                        "district": "Kalutara",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Kalutara-Madurawala",
+                        "label": "Madurawala",
+                        "district": "Kalutara",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Kalutara-Millaniya",
+                        "label": "Millaniya",
+                        "district": "Kalutara",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Kalutara-Kalutara",
+                        "label": "Kalutara",
+                        "district": "Kalutara",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Kalutara-Beruwala",
+                        "label": "Beruwala",
+                        "district": "Kalutara",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Kalutara-Dodangoda",
+                        "label": "Dodangoda",
+                        "district": "Kalutara",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Kalutara-Mathugama",
+                        "label": "Mathugama",
+                        "district": "Kalutara",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Kalutara-Agalawatta",
+                        "label": "Agalawatta",
+                        "district": "Kalutara",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Kalutara-Palindanuwara",
+                        "label": "Palindanuwara",
+                        "district": "Kalutara",
+                        "province": "Western Province"
+                    },
+                    {
+                        "id": "Western-Province-Kalutara-Walallavita",
+                        "label": "Walallavita",
+                        "district": "Kalutara",
+                        "province": "Western Province"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "Central Province",
+        "label": "Central Province",
+        "children": [
+            {
+                "id": "Central-Province-Kandy",
+                "label": "Kandy",
+                "province": "Central Province",
+                "children": [
+                    {
+                        "id": "Central-Province-Kandy-Thumpane",
+                        "label": "Thumpane",
+                        "district": "Kandy",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Kandy-Pujapitiya",
+                        "label": "Pujapitiya",
+                        "district": "Kandy",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Kandy-Akurana",
+                        "label": "Akurana",
+                        "district": "Kandy",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Kandy-Pathadumbara",
+                        "label": "Pathadumbara",
+                        "district": "Kandy",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Kandy-Panvila",
+                        "label": "Panvila",
+                        "district": "Kandy",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Kandy-Udadumbara",
+                        "label": "Udadumbara",
+                        "district": "Kandy",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Kandy-Minipe",
+                        "label": "Minipe",
+                        "district": "Kandy",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Kandy-Medadumbara",
+                        "label": "Medadumbara",
+                        "district": "Kandy",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Kandy-Kundasale",
+                        "label": "Kundasale",
+                        "district": "Kandy",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Kandy-Gangawata Korale",
+                        "label": "Gangawata Korale",
+                        "district": "Kandy",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Kandy-Harispattuwa",
+                        "label": "Harispattuwa",
+                        "district": "Kandy",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Kandy-Hatharaliyadda",
+                        "label": "Hatharaliyadda",
+                        "district": "Kandy",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Kandy-Yatinuwara",
+                        "label": "Yatinuwara",
+                        "district": "Kandy",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Kandy-Udunuwara",
+                        "label": "Udunuwara",
+                        "district": "Kandy",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Kandy-Doluwa",
+                        "label": "Doluwa",
+                        "district": "Kandy",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Kandy-Pathahewaheta",
+                        "label": "Pathahewaheta",
+                        "district": "Kandy",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Kandy-Deltota",
+                        "label": "Deltota",
+                        "district": "Kandy",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Kandy-Udapalatha",
+                        "label": "Udapalatha",
+                        "district": "Kandy",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Kandy-Ganga Ihala Korale",
+                        "label": "Ganga Ihala Korale",
+                        "district": "Kandy",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Kandy-Pasbage Korale",
+                        "label": "Pasbage Korale",
+                        "district": "Kandy",
+                        "province": "Central Province"
+                    }
+                ]
+            },
+            {
+                "id": "Central-Province-Matale",
+                "label": "Matale",
+                "province": "Central Province",
+                "children": [
+                    {
+                        "id": "Central-Province-Matale-Galewela",
+                        "label": "Galewela",
+                        "district": "Matale",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Matale-Dambulla",
+                        "label": "Dambulla",
+                        "district": "Matale",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Matale-Naula",
+                        "label": "Naula",
+                        "district": "Matale",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Matale-Pallepola",
+                        "label": "Pallepola",
+                        "district": "Matale",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Matale-Yatawatta",
+                        "label": "Yatawatta",
+                        "district": "Matale",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Matale-Matale",
+                        "label": "Matale",
+                        "district": "Matale",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Matale-Ambanganga Korale",
+                        "label": "Ambanganga Korale",
+                        "district": "Matale",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Matale-Laggala-Pallegama",
+                        "label": "Laggala-Pallegama",
+                        "district": "Matale",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Matale-Wilgamuwa",
+                        "label": "Wilgamuwa",
+                        "district": "Matale",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Matale-Rattota",
+                        "label": "Rattota",
+                        "district": "Matale",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Matale-Ukuwela",
+                        "label": "Ukuwela",
+                        "district": "Matale",
+                        "province": "Central Province"
+                    }
+                ]
+            },
+            {
+                "id": "Central-Province-Nuwara Eliya",
+                "label": "Nuwara Eliya",
+                "province": "Central Province",
+                "children": [
+                    {
+                        "id": "Central-Province-Nuwara Eliya-Kothmale",
+                        "label": "Kothmale",
+                        "district": "Nuwara Eliya",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Nuwara Eliya-Hanguranketha",
+                        "label": "Hanguranketha",
+                        "district": "Nuwara Eliya",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Nuwara Eliya-Walapane",
+                        "label": "Walapane",
+                        "district": "Nuwara Eliya",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Nuwara Eliya-Nuwara Eliya",
+                        "label": "Nuwara Eliya",
+                        "district": "Nuwara Eliya",
+                        "province": "Central Province"
+                    },
+                    {
+                        "id": "Central-Province-Nuwara Eliya-Ambagamuwa",
+                        "label": "Ambagamuwa",
+                        "district": "Nuwara Eliya",
+                        "province": "Central Province"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "Southern Province",
+        "label": "Southern Province",
+        "children": [
+            {
+                "id": "Southern-Province-Galle",
+                "label": "Galle",
+                "province": "Southern Province",
+                "children": [
+                    {
+                        "id": "Southern-Province-Galle-Bentota",
+                        "label": "Bentota",
+                        "district": "Galle",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Galle-Balapitiya",
+                        "label": "Balapitiya",
+                        "district": "Galle",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Galle-Karandeniya",
+                        "label": "Karandeniya",
+                        "district": "Galle",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Galle-Elpitiya",
+                        "label": "Elpitiya",
+                        "district": "Galle",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Galle-Niyagama",
+                        "label": "Niyagama",
+                        "district": "Galle",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Galle-Thawalama",
+                        "label": "Thawalama",
+                        "district": "Galle",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Galle-Neluwa",
+                        "label": "Neluwa",
+                        "district": "Galle",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Galle-Nagoda",
+                        "label": "Nagoda",
+                        "district": "Galle",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Galle-Baddegama",
+                        "label": "Baddegama",
+                        "district": "Galle",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Galle-Welivitiya-Divithura",
+                        "label": "Welivitiya-Divithura",
+                        "district": "Galle",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Galle-Ambalangoda",
+                        "label": "Ambalangoda",
+                        "district": "Galle",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Galle-Gonapeenuwala",
+                        "label": "Gonapeenuwala",
+                        "district": "Galle",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Galle-Hikkaduwa",
+                        "label": "Hikkaduwa",
+                        "district": "Galle",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Galle-Galle Four Gravets",
+                        "label": "Galle Four Gravets",
+                        "district": "Galle",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Galle-Bope-Poddala",
+                        "label": "Bope-Poddala",
+                        "district": "Galle",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Galle-Akmeemana",
+                        "label": "Akmeemana",
+                        "district": "Galle",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Galle-Yakkalamulla",
+                        "label": "Yakkalamulla",
+                        "district": "Galle",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Galle-Imaduwa",
+                        "label": "Imaduwa",
+                        "district": "Galle",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Galle-Habaraduwa",
+                        "label": "Habaraduwa",
+                        "district": "Galle",
+                        "province": "Southern Province"
+                    }
+                ]
+            },
+            {
+                "id": "Southern-Province-Matara",
+                "label": "Matara",
+                "province": "Southern Province",
+                "children": [
+                    {
+                        "id": "Southern-Province-Matara-Pitabeddara",
+                        "label": "Pitabeddara",
+                        "district": "Matara",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Matara-Kotapola",
+                        "label": "Kotapola",
+                        "district": "Matara",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Matara-Pasgoda",
+                        "label": "Pasgoda",
+                        "district": "Matara",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Matara-Mulatiyana",
+                        "label": "Mulatiyana",
+                        "district": "Matara",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Matara-Athuraliya",
+                        "label": "Athuraliya",
+                        "district": "Matara",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Matara-Akuressa",
+                        "label": "Akuressa",
+                        "district": "Matara",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Matara-Welipitiya",
+                        "label": "Welipitiya",
+                        "district": "Matara",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Matara-Malimbada",
+                        "label": "Malimbada",
+                        "district": "Matara",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Matara-Kamburupitiya",
+                        "label": "Kamburupitiya",
+                        "district": "Matara",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Matara-Hakmana",
+                        "label": "Hakmana",
+                        "district": "Matara",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Matara-Kirinda Puhulwella",
+                        "label": "Kirinda Puhulwella",
+                        "district": "Matara",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Matara-Thihagoda",
+                        "label": "Thihagoda",
+                        "district": "Matara",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Matara-Weligama",
+                        "label": "Weligama",
+                        "district": "Matara",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Matara-Matara Four Gravets",
+                        "label": "Matara Four Gravets",
+                        "district": "Matara",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Matara-Devinuwara",
+                        "label": "Devinuwara",
+                        "district": "Matara",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Matara-Dickwella",
+                        "label": "Dickwella",
+                        "district": "Matara",
+                        "province": "Southern Province"
+                    }
+                ]
+            },
+            {
+                "id": "Southern-Province-Hambantota",
+                "label": "Hambantota",
+                "province": "Southern Province",
+                "children": [
+                    {
+                        "id": "Southern-Province-Hambantota-Sooriyawewa",
+                        "label": "Sooriyawewa",
+                        "district": "Hambantota",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Hambantota-Lunugamvehera",
+                        "label": "Lunugamvehera",
+                        "district": "Hambantota",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Hambantota-Thissamaharama",
+                        "label": "Thissamaharama",
+                        "district": "Hambantota",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Hambantota-Hambantota",
+                        "label": "Hambantota",
+                        "district": "Hambantota",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Hambantota-Ambalantota",
+                        "label": "Ambalantota",
+                        "district": "Hambantota",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Hambantota-Angunakolapelessa",
+                        "label": "Angunakolapelessa",
+                        "district": "Hambantota",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Hambantota-Weeraketiya",
+                        "label": "Weeraketiya",
+                        "district": "Hambantota",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Hambantota-Katuwana",
+                        "label": "Katuwana",
+                        "district": "Hambantota",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Hambantota-Walasmulla",
+                        "label": "Walasmulla",
+                        "district": "Hambantota",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Hambantota-Okewela",
+                        "label": "Okewela",
+                        "district": "Hambantota",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Hambantota-Beliatta",
+                        "label": "Beliatta",
+                        "district": "Hambantota",
+                        "province": "Southern Province"
+                    },
+                    {
+                        "id": "Southern-Province-Hambantota-Tangalle",
+                        "label": "Tangalle",
+                        "district": "Hambantota",
+                        "province": "Southern Province"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "Northern Province",
+        "label": "Northern Province",
+        "children": [
+            {
+                "id": "Northern-Province-Jaffna",
+                "label": "Jaffna",
+                "province": "Northern Province",
+                "children": [
+                    {
+                        "id": "Northern-Province-Jaffna-Island North",
+                        "label": "Island North",
+                        "district": "Jaffna",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Jaffna-Karainagar",
+                        "label": "Karainagar",
+                        "district": "Jaffna",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Jaffna-Valikamam West",
+                        "label": "Valikamam West",
+                        "district": "Jaffna",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Jaffna-Valikamam South-West",
+                        "label": "Valikamam South-West",
+                        "district": "Jaffna",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Jaffna-Valikamam North",
+                        "label": "Valikamam North",
+                        "district": "Jaffna",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Jaffna-Valikamam South",
+                        "label": "Valikamam South",
+                        "district": "Jaffna",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Jaffna-Valikamam East",
+                        "label": "Valikamam East",
+                        "district": "Jaffna",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Jaffna-Vadamaradchi South-West",
+                        "label": "Vadamaradchi South-West",
+                        "district": "Jaffna",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Jaffna-Vadamaradchi East",
+                        "label": "Vadamaradchi East",
+                        "district": "Jaffna",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Jaffna-Vadamaradchi North",
+                        "label": "Vadamaradchi North",
+                        "district": "Jaffna",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Jaffna-Thenmaradchi",
+                        "label": "Thenmaradchi",
+                        "district": "Jaffna",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Jaffna-Nallur",
+                        "label": "Nallur",
+                        "district": "Jaffna",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Jaffna-Jaffna",
+                        "label": "Jaffna",
+                        "district": "Jaffna",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Jaffna-Island South",
+                        "label": "Island South",
+                        "district": "Jaffna",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Jaffna-Delft",
+                        "label": "Delft",
+                        "district": "Jaffna",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Jaffna-Total",
+                        "label": "Total",
+                        "district": "Jaffna",
+                        "province": "Northern Province"
+                    }
+                ]
+            },
+            {
+                "id": "Northern-Province-Mannar",
+                "label": "Mannar",
+                "province": "Northern Province",
+                "children": [
+                    {
+                        "id": "Northern-Province-Mannar-Mannar Town",
+                        "label": "Mannar Town",
+                        "district": "Mannar",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Mannar-Manthai West",
+                        "label": "Manthai West",
+                        "district": "Mannar",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Mannar-Madhu",
+                        "label": "Madhu",
+                        "district": "Mannar",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Mannar-Nanattan",
+                        "label": "Nanattan",
+                        "district": "Mannar",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Mannar-Musali",
+                        "label": "Musali",
+                        "district": "Mannar",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Mannar-Total",
+                        "label": "Total",
+                        "district": "Mannar",
+                        "province": "Northern Province"
+                    }
+                ]
+            },
+            {
+                "id": "Northern-Province-Vavuniya",
+                "label": "Vavuniya",
+                "province": "Northern Province",
+                "children": [
+                    {
+                        "id": "Northern-Province-Vavuniya-Vavuniya North",
+                        "label": "Vavuniya North",
+                        "district": "Vavuniya",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Vavuniya-Vavuniya South",
+                        "label": "Vavuniya South",
+                        "district": "Vavuniya",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Vavuniya-Vavuniya",
+                        "label": "Vavuniya",
+                        "district": "Vavuniya",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Vavuniya-Vengalacheddikulam",
+                        "label": "Vengalacheddikulam",
+                        "district": "Vavuniya",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Vavuniya-Total",
+                        "label": "Total",
+                        "district": "Vavuniya",
+                        "province": "Northern Province"
+                    }
+                ]
+            },
+            {
+                "id": "Northern-Province-Mullaitivu",
+                "label": "Mullaitivu",
+                "province": "Northern Province",
+                "children": [
+                    {
+                        "id": "Northern-Province-Mullaitivu-Thunukkai",
+                        "label": "Thunukkai",
+                        "district": "Mullaitivu",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Mullaitivu-Manthai East",
+                        "label": "Manthai East",
+                        "district": "Mullaitivu",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Mullaitivu-Puthukkudiyiruppu",
+                        "label": "Puthukkudiyiruppu",
+                        "district": "Mullaitivu",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Mullaitivu-Oddusuddan",
+                        "label": "Oddusuddan",
+                        "district": "Mullaitivu",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Mullaitivu-Maritimepattu",
+                        "label": "Maritimepattu",
+                        "district": "Mullaitivu",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Mullaitivu-Welioya",
+                        "label": "Welioya",
+                        "district": "Mullaitivu",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Mullaitivu-Total",
+                        "label": "Total",
+                        "district": "Mullaitivu",
+                        "province": "Northern Province"
+                    }
+                ]
+            },
+            {
+                "id": "Northern-Province-Killinochchi",
+                "label": "Killinochchi",
+                "province": "Northern Province",
+                "children": [
+                    {
+                        "id": "Northern-Province-Killinochchi-Pachchilaipalli",
+                        "label": "Pachchilaipalli",
+                        "district": "Killinochchi",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Killinochchi-Kandavalai",
+                        "label": "Kandavalai",
+                        "district": "Killinochchi",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Killinochchi-Karachchi",
+                        "label": "Karachchi",
+                        "district": "Killinochchi",
+                        "province": "Northern Province"
+                    },
+                    {
+                        "id": "Northern-Province-Killinochchi-Poonakary",
+                        "label": "Poonakary",
+                        "district": "Killinochchi",
+                        "province": "Northern Province"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "Eastern Province",
+        "label": "Eastern Province",
+        "children": [
+            {
+                "id": "Eastern-Province-Batticaloa",
+                "label": "Batticaloa",
+                "province": "Eastern Province",
+                "children": [
+                    {
+                        "id": "Eastern-Province-Batticaloa-Koralai Pattu North",
+                        "label": "Koralai Pattu North",
+                        "district": "Batticaloa",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Batticaloa-Koralai Pattu Central",
+                        "label": "Koralai Pattu Central",
+                        "district": "Batticaloa",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Batticaloa-Koralai Pattu West",
+                        "label": "Koralai Pattu West",
+                        "district": "Batticaloa",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Batticaloa-Koralai Pattu",
+                        "label": "Koralai Pattu",
+                        "district": "Batticaloa",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Batticaloa-Koralai Pattu South",
+                        "label": "Koralai Pattu South",
+                        "district": "Batticaloa",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Batticaloa-Eravur Pattu",
+                        "label": "Eravur Pattu",
+                        "district": "Batticaloa",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Batticaloa-Eravur Town",
+                        "label": "Eravur Town",
+                        "district": "Batticaloa",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Batticaloa-Manmunai North",
+                        "label": "Manmunai North",
+                        "district": "Batticaloa",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Batticaloa-Manmunai West",
+                        "label": "Manmunai West",
+                        "district": "Batticaloa",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Batticaloa-Kattankudy",
+                        "label": "Kattankudy",
+                        "district": "Batticaloa",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Batticaloa-Manmunai Pattu",
+                        "label": "Manmunai Pattu",
+                        "district": "Batticaloa",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Batticaloa-Manmunai South-West",
+                        "label": "Manmunai South-West",
+                        "district": "Batticaloa",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Batticaloa-Porativu Pattu",
+                        "label": "Porativu Pattu",
+                        "district": "Batticaloa",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Batticaloa-Manmunai South",
+                        "label": "Manmunai South",
+                        "district": "Batticaloa",
+                        "province": "Eastern Province"
+                    }
+                ]
+            },
+            {
+                "id": "Eastern-Province-Ampara",
+                "label": "Ampara",
+                "province": "Eastern Province",
+                "children": [
+                    {
+                        "id": "Eastern-Province-Ampara-Dehiattakandiya",
+                        "label": "Dehiattakandiya",
+                        "district": "Ampara",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Ampara-Padiyathalawa",
+                        "label": "Padiyathalawa",
+                        "district": "Ampara",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Ampara-Mahaoya",
+                        "label": "Mahaoya",
+                        "district": "Ampara",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Ampara-Uhana",
+                        "label": "Uhana",
+                        "district": "Ampara",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Ampara-Ampara",
+                        "label": "Ampara",
+                        "district": "Ampara",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Ampara-Navithanveli",
+                        "label": "Navithanveli",
+                        "district": "Ampara",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Ampara-Sammanthurai",
+                        "label": "Sammanthurai",
+                        "district": "Ampara",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Ampara-Kalmunai Tamil Division",
+                        "label": "Kalmunai Tamil Division",
+                        "district": "Ampara",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Ampara-Kalmunai",
+                        "label": "Kalmunai",
+                        "district": "Ampara",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Ampara-Sainthamaruthu",
+                        "label": "Sainthamaruthu",
+                        "district": "Ampara",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Ampara-Karaitheevu",
+                        "label": "Karaitheevu",
+                        "district": "Ampara",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Ampara-Ninthavur",
+                        "label": "Ninthavur",
+                        "district": "Ampara",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Ampara-Addalaichchenai",
+                        "label": "Addalaichchenai",
+                        "district": "Ampara",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Ampara-Irakkamam",
+                        "label": "Irakkamam",
+                        "district": "Ampara",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Ampara-Akkaraipattu",
+                        "label": "Akkaraipattu",
+                        "district": "Ampara",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Ampara-Alayadiwembu",
+                        "label": "Alayadiwembu",
+                        "district": "Ampara",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Ampara-Damana",
+                        "label": "Damana",
+                        "district": "Ampara",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Ampara-Thirukkovil",
+                        "label": "Thirukkovil",
+                        "district": "Ampara",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Ampara-Pothuvil",
+                        "label": "Pothuvil",
+                        "district": "Ampara",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Ampara-Lahugala",
+                        "label": "Lahugala",
+                        "district": "Ampara",
+                        "province": "Eastern Province"
+                    }
+                ]
+            },
+            {
+                "id": "Eastern-Province-Trincomalee",
+                "label": "Trincomalee",
+                "province": "Eastern Province",
+                "children": [
+                    {
+                        "id": "Eastern-Province-Trincomalee-Padavi Sri Pura",
+                        "label": "Padavi Sri Pura",
+                        "district": "Trincomalee",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Trincomalee-Kuchchaveli",
+                        "label": "Kuchchaveli",
+                        "district": "Trincomalee",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Trincomalee-Gomarankadawala",
+                        "label": "Gomarankadawala",
+                        "district": "Trincomalee",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Trincomalee-Morawewa",
+                        "label": "Morawewa",
+                        "district": "Trincomalee",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Trincomalee-Trincomalee Town and Gravets",
+                        "label": "Trincomalee Town and Gravets",
+                        "district": "Trincomalee",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Trincomalee-Thambalagamuwa",
+                        "label": "Thambalagamuwa",
+                        "district": "Trincomalee",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Trincomalee-Kanthale",
+                        "label": "Kanthale",
+                        "district": "Trincomalee",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Trincomalee-Kinniya",
+                        "label": "Kinniya",
+                        "district": "Trincomalee",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Trincomalee-Muttur",
+                        "label": "Muttur",
+                        "district": "Trincomalee",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Trincomalee-Seruvila",
+                        "label": "Seruvila",
+                        "district": "Trincomalee",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Trincomalee-Verugal",
+                        "label": "Verugal",
+                        "district": "Trincomalee",
+                        "province": "Eastern Province"
+                    },
+                    {
+                        "id": "Eastern-Province-Trincomalee-Total",
+                        "label": "Total",
+                        "district": "Trincomalee",
+                        "province": "Eastern Province"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "North Western Province",
+        "label": "North Western Province",
+        "children": [
+            {
+                "id": "North Western-Province-Kurunegala",
+                "label": "Kurunegala",
+                "province": "North Western Province",
+                "children": [
+                    {
+                        "id": "North Western-Province-Kurunegala-Giribawa",
+                        "label": "Giribawa",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Galgamuwa",
+                        "label": "Galgamuwa",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Ehetuwewa",
+                        "label": "Ehetuwewa",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Ambanpola",
+                        "label": "Ambanpola",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Kotavehera",
+                        "label": "Kotavehera",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Rasnayakapura",
+                        "label": "Rasnayakapura",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Nikaweratiya",
+                        "label": "Nikaweratiya",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Maho",
+                        "label": "Maho",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Polpithigama",
+                        "label": "Polpithigama",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Ibbagamuwa",
+                        "label": "Ibbagamuwa",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Ganewatta",
+                        "label": "Ganewatta",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Wariyapola",
+                        "label": "Wariyapola",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Kobeigane",
+                        "label": "Kobeigane",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Bingiriya",
+                        "label": "Bingiriya",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Panduwasnuwara West",
+                        "label": "Panduwasnuwara West",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Panduwasnuwara East",
+                        "label": "Panduwasnuwara East",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Bamunakotuwa",
+                        "label": "Bamunakotuwa",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Maspotha",
+                        "label": "Maspotha",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Kurunegala",
+                        "label": "Kurunegala",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Mallawapitiya",
+                        "label": "Mallawapitiya",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Mawathagama",
+                        "label": "Mawathagama",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Rideegama",
+                        "label": "Rideegama",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Weerambugedara",
+                        "label": "Weerambugedara",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Kuliyapitiya East",
+                        "label": "Kuliyapitiya East",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Kuliyapitiya West",
+                        "label": "Kuliyapitiya West",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Udubaddawa",
+                        "label": "Udubaddawa",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Pannala",
+                        "label": "Pannala",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Narammala",
+                        "label": "Narammala",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Alawwa",
+                        "label": "Alawwa",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Kurunegala-Polgahawela",
+                        "label": "Polgahawela",
+                        "district": "Kurunegala",
+                        "province": "North Western Province"
+                    }
+                ]
+            },
+            {
+                "id": "North Western-Province-Puttalam",
+                "label": "Puttalam",
+                "province": "North Western Province",
+                "children": [
+                    {
+                        "id": "North Western-Province-Puttalam-Kalpitiya",
+                        "label": "Kalpitiya",
+                        "district": "Puttalam",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Puttalam-Vanathawilluwa",
+                        "label": "Vanathawilluwa",
+                        "district": "Puttalam",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Puttalam-Karuwalagaswewa",
+                        "label": "Karuwalagaswewa",
+                        "district": "Puttalam",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Puttalam-Nawagattegama",
+                        "label": "Nawagattegama",
+                        "district": "Puttalam",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Puttalam-Puttalam",
+                        "label": "Puttalam",
+                        "district": "Puttalam",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Puttalam-Mundel",
+                        "label": "Mundel",
+                        "district": "Puttalam",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Puttalam-Mahakumbukkadawala",
+                        "label": "Mahakumbukkadawala",
+                        "district": "Puttalam",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Puttalam-Anamaduwa",
+                        "label": "Anamaduwa",
+                        "district": "Puttalam",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Puttalam-Pallama",
+                        "label": "Pallama",
+                        "district": "Puttalam",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Puttalam-Arachchikattuwa",
+                        "label": "Arachchikattuwa",
+                        "district": "Puttalam",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Puttalam-Chilaw",
+                        "label": "Chilaw",
+                        "district": "Puttalam",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Puttalam-Madampe",
+                        "label": "Madampe",
+                        "district": "Puttalam",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Puttalam-Mahawewa",
+                        "label": "Mahawewa",
+                        "district": "Puttalam",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Puttalam-Nattandiya",
+                        "label": "Nattandiya",
+                        "district": "Puttalam",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Puttalam-Wennappuwa",
+                        "label": "Wennappuwa",
+                        "district": "Puttalam",
+                        "province": "North Western Province"
+                    },
+                    {
+                        "id": "North Western-Province-Puttalam-Dankotuwa",
+                        "label": "Dankotuwa",
+                        "district": "Puttalam",
+                        "province": "North Western Province"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "North Central Province",
+        "label": "North Central Province",
+        "children": [
+            {
+                "id": "North Central-Province-Anuradhapura",
+                "label": "Anuradhapura",
+                "province": "North Central Province",
+                "children": [
+                    {
+                        "id": "North Central-Province-Anuradhapura-Padaviya",
+                        "label": "Padaviya",
+                        "district": "Anuradhapura",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Anuradhapura-Kebithigollewa",
+                        "label": "Kebithigollewa",
+                        "district": "Anuradhapura",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Anuradhapura-Medawachchiya",
+                        "label": "Medawachchiya",
+                        "district": "Anuradhapura",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Anuradhapura-Mahawilachchiya",
+                        "label": "Mahawilachchiya",
+                        "district": "Anuradhapura",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Anuradhapura-Nuwaragam Palatha Central",
+                        "label": "Nuwaragam Palatha Central",
+                        "district": "Anuradhapura",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Anuradhapura-Rambewa",
+                        "label": "Rambewa",
+                        "district": "Anuradhapura",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Anuradhapura-Kahatagasdigiliya",
+                        "label": "Kahatagasdigiliya",
+                        "district": "Anuradhapura",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Anuradhapura-Horowpothana",
+                        "label": "Horowpothana",
+                        "district": "Anuradhapura",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Anuradhapura-Galenbindunuwewa",
+                        "label": "Galenbindunuwewa",
+                        "district": "Anuradhapura",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Anuradhapura-Mihinthale",
+                        "label": "Mihinthale",
+                        "district": "Anuradhapura",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Anuradhapura-Nuwaragam Palatha East",
+                        "label": "Nuwaragam Palatha East",
+                        "district": "Anuradhapura",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Anuradhapura-Nachchaduwa",
+                        "label": "Nachchaduwa",
+                        "district": "Anuradhapura",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Anuradhapura-Nochchiyagama",
+                        "label": "Nochchiyagama",
+                        "district": "Anuradhapura",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Anuradhapura-Rajanganaya",
+                        "label": "Rajanganaya",
+                        "district": "Anuradhapura",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Anuradhapura-Thambuttegama",
+                        "label": "Thambuttegama",
+                        "district": "Anuradhapura",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Anuradhapura-Thalawa",
+                        "label": "Thalawa",
+                        "district": "Anuradhapura",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Anuradhapura-Thirappane",
+                        "label": "Thirappane",
+                        "district": "Anuradhapura",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Anuradhapura-Kekirawa",
+                        "label": "Kekirawa",
+                        "district": "Anuradhapura",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Anuradhapura-Palugaswewa",
+                        "label": "Palugaswewa",
+                        "district": "Anuradhapura",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Anuradhapura-Ipalogama",
+                        "label": "Ipalogama",
+                        "district": "Anuradhapura",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Anuradhapura-Galnewa",
+                        "label": "Galnewa",
+                        "district": "Anuradhapura",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Anuradhapura-Palagala",
+                        "label": "Palagala",
+                        "district": "Anuradhapura",
+                        "province": "North Central Province"
+                    }
+                ]
+            },
+            {
+                "id": "North Central-Province-Polonnaruwa",
+                "label": "Polonnaruwa",
+                "province": "North Central Province",
+                "children": [
+                    {
+                        "id": "North Central-Province-Polonnaruwa-Hingurakgoda",
+                        "label": "Hingurakgoda",
+                        "district": "Polonnaruwa",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Polonnaruwa-Medirigiriya",
+                        "label": "Medirigiriya",
+                        "district": "Polonnaruwa",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Polonnaruwa-Lankapura",
+                        "label": "Lankapura",
+                        "district": "Polonnaruwa",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Polonnaruwa-Welikanda",
+                        "label": "Welikanda",
+                        "district": "Polonnaruwa",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Polonnaruwa-Dimbulagala",
+                        "label": "Dimbulagala",
+                        "district": "Polonnaruwa",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Polonnaruwa-Thamankaduwa",
+                        "label": "Thamankaduwa",
+                        "district": "Polonnaruwa",
+                        "province": "North Central Province"
+                    },
+                    {
+                        "id": "North Central-Province-Polonnaruwa-Elahera",
+                        "label": "Elahera",
+                        "district": "Polonnaruwa",
+                        "province": "North Central Province"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "Uva Province",
+        "label": "Uva Province",
+        "children": [
+            {
+                "id": "Uva-Province-Badulla",
+                "label": "Badulla",
+                "province": "Uva Province",
+                "children": [
+                    {
+                        "id": "Uva-Province-Badulla-Mahiyanganaya",
+                        "label": "Mahiyanganaya",
+                        "district": "Badulla",
+                        "province": "Uva Province"
+                    },
+                    {
+                        "id": "Uva-Province-Badulla-Rideemaliyadda",
+                        "label": "Rideemaliyadda",
+                        "district": "Badulla",
+                        "province": "Uva Province"
+                    },
+                    {
+                        "id": "Uva-Province-Badulla-Meegahakivula",
+                        "label": "Meegahakivula",
+                        "district": "Badulla",
+                        "province": "Uva Province"
+                    },
+                    {
+                        "id": "Uva-Province-Badulla-Kandaketiya",
+                        "label": "Kandaketiya",
+                        "district": "Badulla",
+                        "province": "Uva Province"
+                    },
+                    {
+                        "id": "Uva-Province-Badulla-Soranathota",
+                        "label": "Soranathota",
+                        "district": "Badulla",
+                        "province": "Uva Province"
+                    },
+                    {
+                        "id": "Uva-Province-Badulla-Passara",
+                        "label": "Passara",
+                        "district": "Badulla",
+                        "province": "Uva Province"
+                    },
+                    {
+                        "id": "Uva-Province-Badulla-Lunugala",
+                        "label": "Lunugala",
+                        "district": "Badulla",
+                        "province": "Uva Province"
+                    },
+                    {
+                        "id": "Uva-Province-Badulla-Badulla",
+                        "label": "Badulla",
+                        "district": "Badulla",
+                        "province": "Uva Province"
+                    },
+                    {
+                        "id": "Uva-Province-Badulla-Hali-Ela",
+                        "label": "Hali-Ela",
+                        "district": "Badulla",
+                        "province": "Uva Province"
+                    },
+                    {
+                        "id": "Uva-Province-Badulla-Uva Paranagama",
+                        "label": "Uva Paranagama",
+                        "district": "Badulla",
+                        "province": "Uva Province"
+                    },
+                    {
+                        "id": "Uva-Province-Badulla-Welimada",
+                        "label": "Welimada",
+                        "district": "Badulla",
+                        "province": "Uva Province"
+                    },
+                    {
+                        "id": "Uva-Province-Badulla-Bandarawela",
+                        "label": "Bandarawela",
+                        "district": "Badulla",
+                        "province": "Uva Province"
+                    },
+                    {
+                        "id": "Uva-Province-Badulla-Ella",
+                        "label": "Ella",
+                        "district": "Badulla",
+                        "province": "Uva Province"
+                    },
+                    {
+                        "id": "Uva-Province-Badulla-Haputale",
+                        "label": "Haputale",
+                        "district": "Badulla",
+                        "province": "Uva Province"
+                    },
+                    {
+                        "id": "Uva-Province-Badulla-Haldummulla",
+                        "label": "Haldummulla",
+                        "district": "Badulla",
+                        "province": "Uva Province"
+                    }
+                ]
+            },
+            {
+                "id": "Uva-Province-Moneragala",
+                "label": "Moneragala",
+                "province": "Uva Province",
+                "children": [
+                    {
+                        "id": "Uva-Province-Moneragala-Bibile",
+                        "label": "Bibile",
+                        "district": "Moneragala",
+                        "province": "Uva Province"
+                    },
+                    {
+                        "id": "Uva-Province-Moneragala-Madulla",
+                        "label": "Madulla",
+                        "district": "Moneragala",
+                        "province": "Uva Province"
+                    },
+                    {
+                        "id": "Uva-Province-Moneragala-Medagama",
+                        "label": "Medagama",
+                        "district": "Moneragala",
+                        "province": "Uva Province"
+                    },
+                    {
+                        "id": "Uva-Province-Moneragala-Siyambalanduwa",
+                        "label": "Siyambalanduwa",
+                        "district": "Moneragala",
+                        "province": "Uva Province"
+                    },
+                    {
+                        "id": "Uva-Province-Moneragala-Moneragala",
+                        "label": "Moneragala",
+                        "district": "Moneragala",
+                        "province": "Uva Province"
+                    },
+                    {
+                        "id": "Uva-Province-Moneragala-Badalkumbura",
+                        "label": "Badalkumbura",
+                        "district": "Moneragala",
+                        "province": "Uva Province"
+                    },
+                    {
+                        "id": "Uva-Province-Moneragala-Wellawaya",
+                        "label": "Wellawaya",
+                        "district": "Moneragala",
+                        "province": "Uva Province"
+                    },
+                    {
+                        "id": "Uva-Province-Moneragala-Buttala",
+                        "label": "Buttala",
+                        "district": "Moneragala",
+                        "province": "Uva Province"
+                    },
+                    {
+                        "id": "Uva-Province-Moneragala-Katharagama",
+                        "label": "Katharagama",
+                        "district": "Moneragala",
+                        "province": "Uva Province"
+                    },
+                    {
+                        "id": "Uva-Province-Moneragala-Thanamalvila",
+                        "label": "Thanamalvila",
+                        "district": "Moneragala",
+                        "province": "Uva Province"
+                    },
+                    {
+                        "id": "Uva-Province-Moneragala-Sevanagala",
+                        "label": "Sevanagala",
+                        "district": "Moneragala",
+                        "province": "Uva Province"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "Sabaragamuwa Province",
+        "label": "Sabaragamuwa Province",
+        "children": [
+            {
+                "id": "Sabaragamuwa-Province-Ratnapura",
+                "label": "Ratnapura",
+                "province": "Sabaragamuwa Province",
+                "children": [
+                    {
+                        "id": "Sabaragamuwa-Province-Ratnapura-Eheliyagoda",
+                        "label": "Eheliyagoda",
+                        "district": "Ratnapura",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Ratnapura-Kuruvita",
+                        "label": "Kuruvita",
+                        "district": "Ratnapura",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Ratnapura-Kiriella",
+                        "label": "Kiriella",
+                        "district": "Ratnapura",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Ratnapura-Ratnapura",
+                        "label": "Ratnapura",
+                        "district": "Ratnapura",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Ratnapura-Imbulpe",
+                        "label": "Imbulpe",
+                        "district": "Ratnapura",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Ratnapura-Balangoda",
+                        "label": "Balangoda",
+                        "district": "Ratnapura",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Ratnapura-Opanayake",
+                        "label": "Opanayake",
+                        "district": "Ratnapura",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Ratnapura-Pelmadulla",
+                        "label": "Pelmadulla",
+                        "district": "Ratnapura",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Ratnapura-Elapatha",
+                        "label": "Elapatha",
+                        "district": "Ratnapura",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Ratnapura-Ayagama",
+                        "label": "Ayagama",
+                        "district": "Ratnapura",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Ratnapura-Kalawana",
+                        "label": "Kalawana",
+                        "district": "Ratnapura",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Ratnapura-Nivithigala",
+                        "label": "Nivithigala",
+                        "district": "Ratnapura",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Ratnapura-Kahawatta",
+                        "label": "Kahawatta",
+                        "district": "Ratnapura",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Ratnapura-Godakawela",
+                        "label": "Godakawela",
+                        "district": "Ratnapura",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Ratnapura-Weligepola",
+                        "label": "Weligepola",
+                        "district": "Ratnapura",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Ratnapura-Embilipitiya",
+                        "label": "Embilipitiya",
+                        "district": "Ratnapura",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Ratnapura-Kolonna",
+                        "label": "Kolonna",
+                        "district": "Ratnapura",
+                        "province": "Sabaragamuwa Province"
+                    }
+                ]
+            },
+            {
+                "id": "Sabaragamuwa-Province-Kegalle",
+                "label": "Kegalle",
+                "province": "Sabaragamuwa Province",
+                "children": [
+                    {
+                        "id": "Sabaragamuwa-Province-Kegalle-Rambukkana",
+                        "label": "Rambukkana",
+                        "district": "Kegalle",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Kegalle-Mawanella",
+                        "label": "Mawanella",
+                        "district": "Kegalle",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Kegalle-Aranayaka",
+                        "label": "Aranayaka",
+                        "district": "Kegalle",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Kegalle-Kegalle",
+                        "label": "Kegalle",
+                        "district": "Kegalle",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Kegalle-Galigamuwa",
+                        "label": "Galigamuwa",
+                        "district": "Kegalle",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Kegalle-Warakapola",
+                        "label": "Warakapola",
+                        "district": "Kegalle",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Kegalle-Ruwanwella",
+                        "label": "Ruwanwella",
+                        "district": "Kegalle",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Kegalle-Bulathkohupitiya",
+                        "label": "Bulathkohupitiya",
+                        "district": "Kegalle",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Kegalle-Yatiyanthota",
+                        "label": "Yatiyanthota",
+                        "district": "Kegalle",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Kegalle-Dehiovita",
+                        "label": "Dehiovita",
+                        "district": "Kegalle",
+                        "province": "Sabaragamuwa Province"
+                    },
+                    {
+                        "id": "Sabaragamuwa-Province-Kegalle-Deraniyagala",
+                        "label": "Deraniyagala",
+                        "district": "Kegalle",
+                        "province": "Sabaragamuwa Province"
+                    }
+                ]
+            }
+        ]
+    }
+]

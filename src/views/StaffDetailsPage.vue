@@ -166,7 +166,7 @@
                         flex-wrap: wrap;
                       "
                     >
-                      <div class="info-header">Property Class :</div>
+                      <div class="info-header">Property Category :</div>
                       <div class="info-text">
                         {{
                           staffObj.propertyClass
@@ -185,7 +185,7 @@
                         flex-wrap: wrap;
                       "
                     >
-                      <div class="info-header">Transaction Type :</div>
+                      <div class="info-header">Sales Division :</div>
                       <div class="info-text">
                         {{
                           staffObj.transactionType
@@ -555,11 +555,11 @@
         Property Details
       </div>
     </v-row>
-    <PropertyDetailsComponent
+    <!-- <PropertyDetailsComponent
       :selectedProperty="selectedProperty"
       :isPublic="false"
       :scrollNotNeeded="false"
-    />
+    /> -->
   </v-navigation-drawer>
 </template>
 
@@ -571,7 +571,7 @@ import CommonFunctions from "@/commons/CommonFunctions";
 import StateChangeComponent from "@/components/StateChangeComponent.vue";
 import globals from "@/globals";
 import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
-import PropertyDetailsComponent from "@/components/properties/PropertyDetailsComponent.vue";
+// import PropertyDetailsComponent from "@/components/properties/PropertyDetailsComponent.vue";
 import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNavigationDrawer.vue";
 import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
 import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavigationDrawer.vue";
@@ -607,12 +607,12 @@ export default {
         { title: "ID", key: "pid" },
         { title: "Date", key: "createdAtReadable" },
         {
-          title: "Property Class",
+          title: "Property Category",
           key: "propertyClass",
           minWidth: "150px",
         },
         {
-          title: "Transaction Type",
+          title: "Sales Division",
           key: "rentOrSell",
           minWidth: "150px",
         },
@@ -648,7 +648,7 @@ export default {
   components: {
     StateChangeComponent,
     TableThumbnailImageComponent,
-    PropertyDetailsComponent,
+    // PropertyDetailsComponent,
     NewDocumentUploadNavigationDrawer,
     ImageUploadNavigationDrawer,
     ImageChangeOrderNavigationDrawer,

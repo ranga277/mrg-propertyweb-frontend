@@ -130,7 +130,7 @@
         </v-col>
         <v-col class="pa-0 pl-3">
           <v-row class="rowContainerWrapper">
-            {{ dataObj.locationCity }}
+            {{ dataObj.province }}, {{ dataObj.district }}, {{ dataObj.locationCity }}, {{ dataObj.dsDivision }}
           </v-row>
         </v-col>
       </v-row>

@@ -1,4 +1,5 @@
 <template>
+
   <v-row
     class="rowContainerWrapper"
     style="display: flex; flex-direction: column; flex: 1 0 auto"
@@ -35,7 +36,7 @@
           <span> House </span>
         </v-col>
         <v-col class="pt-0">
-          <span class="font-weight-black pr-2"> Transaction Type </span>
+          <span class="font-weight-black pr-2"> Sales Division </span>
           <span> Rent </span>
         </v-col>
         <v-col class="pt-0">
@@ -157,7 +158,7 @@
                   flex-wrap: wrap;
                 "
               >
-                <div class="info-header">Transaction Type :</div>
+                <div class="info-header">Sales Division :</div>
                 <div class="info-text">
                   {{
                     propertyDetailObj.rentOrSell
@@ -222,7 +223,8 @@
           style="display: flex; justify-content: center; align-items: center"
           v-if="
             activeTab != tabType.COMMUNICATION_TRAIL &&
-            activeTab != tabType.STATE_CHANGE
+            activeTab != tabType.STATE_CHANGE &&
+            activeTab != tabType.PROMOTIONS
           "
         >
           <div>
@@ -276,6 +278,13 @@
           :tabType="tabType"
           :propertyDetailObj="propertyDetailObj"
         />
+        <PromotionsComponent
+          :activeTab="activeTab"
+          :tabType="tabType"
+          :propertyDetailObj="propertyDetailObj"
+          :pid="propertyDetailObj.pid"
+          
+        />
       </div>
     </v-card>
   </v-row>
@@ -288,6 +297,7 @@ import CommunicationTrailComponent from "./CommunicationTrailComponent.vue";
 import PropertyImagesComponent from "./PropertyImagesComponent.vue";
 import PropertyDocsAdditonalComponent from "./PropertyDocsAdditonalComponent.vue";
 import PropertyStateChangeComponent from "./PropertyStateChangeComponent.vue";
+import PromotionsComponent from "./PromotionsComponent.vue";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import EventBus from "@/commons/EventBus";
 import { mapActions } from "vuex";
@@ -311,6 +321,7 @@ export default {
         INFO: "INFO",
         IMAGES: "IMAGES",
         STATE_CHANGE: "STATE_CHANGE",
+        PROMOTIONS: "PROMOTIONS",
       },
       tabs: [
         {
@@ -329,6 +340,10 @@ export default {
           name: "State Change",
           value: "STATE_CHANGE",
         },
+        {
+          name: "Promotions",
+          value: "PROMOTIONS",
+        },
       ],
       activeSubTab: "",
       subTabs: [],
@@ -343,6 +358,7 @@ export default {
     PropertyImagesComponent,
     PropertyDocsAdditonalComponent,
     PropertyStateChangeComponent,
+    PromotionsComponent,
   },
   props: {
     selectedProperty: Object,
@@ -626,6 +642,11 @@ export default {
           break;
 
         case "STATE_CHANGE":
+          this.subTabs = [];
+          this.activeSubTab = "";
+          break;
+
+        case "PROMOTIONS":
           this.subTabs = [];
           this.activeSubTab = "";
           break;

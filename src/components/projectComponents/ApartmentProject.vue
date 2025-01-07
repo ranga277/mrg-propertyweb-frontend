@@ -32,11 +32,11 @@
                     ></v-text-field>
                   </v-col>
                   <v-col>
-                    <div class="pb-2">Company</div>
+                    <div class="pb-2">Developer</div>
                     <v-text-field
                       v-model="requestObj.company"
                       class="pb-2"
-                      placeholder="Company name"
+                      placeholder="Developer name"
                       density="compact"
                       variant="outlined"
                       bg-color="white"
@@ -79,8 +79,8 @@
                       <v-text-field
                         class="custom-error-field"
                         hide-details
-                        v-model="requestObj.locationCity"
-                        placeholder="City"
+                        v-model="locationPinValue"
+                        placeholder="Location Details"
                         density="compact"
                         variant="outlined"
                         bg-color="white"
@@ -155,7 +155,10 @@
                               style="cursor: pointer"
                               >mdi-plus</v-icon
                             >
-                            <div :style="{color: primaryColor}" style="cursor: pointer">
+                            <div
+                              :style="{ color: primaryColor }"
+                              style="cursor: pointer"
+                            >
                               Landmark
                             </div>
                           </v-row>
@@ -232,7 +235,10 @@
                               style="cursor: pointer"
                               >mdi-plus</v-icon
                             >
-                            <div :style="{color: primaryColor}" style=" cursor: pointer">
+                            <div
+                              :style="{ color: primaryColor }"
+                              style="cursor: pointer"
+                            >
                               Town
                             </div>
                           </v-row>
@@ -305,7 +311,10 @@
                               style="cursor: pointer"
                               >mdi-plus</v-icon
                             >
-                            <div :style="{color: primaryColor}" style="cursor: pointer">
+                            <div
+                              :style="{ color: primaryColor }"
+                              style="cursor: pointer"
+                            >
                               Bus stop
                             </div>
                           </v-row>
@@ -379,7 +388,10 @@
                               style="cursor: pointer"
                               >mdi-plus</v-icon
                             >
-                            <div :style="{color: primaryColor}" style="cursor: pointer">
+                            <div
+                              :style="{ color: primaryColor }"
+                              style="cursor: pointer"
+                            >
                               Railway station
                             </div>
                           </v-row>
@@ -455,7 +467,10 @@
                               style="cursor: pointer"
                               >mdi-plus</v-icon
                             >
-                            <div :style="{color: primaryColor}" style="cursor: pointer">
+                            <div
+                              :style="{ color: primaryColor }"
+                              style="cursor: pointer"
+                            >
                               Metro station
                             </div>
                           </v-row>
@@ -502,135 +517,166 @@
                     </div>
                   </v-col>
                   <v-col>
-                    <div
-                      style="
-                        display: grid;
-                        grid-template-columns: 1fr 1fr;
-                        row-gap: 5px;
-                        column-gap: 5px;
-                      "
-                    >
-                      <v-row
-                        class="rowContainerWrapper"
+                    <v-row class="rowContainerWrapper">
+                      <v-col
+                        class="pa-0 pr-3"
                         style="
                           display: flex;
-                          align-items: center;
-                          padding-bottom: 5px;
+                          flex-direction: column;
+                          justify-content: center;
                         "
                       >
-                        <div style="display: flex">Standby Generator</div>
-                        <v-spacer></v-spacer>
-                        <v-row>
-                          <v-spacer></v-spacer>
+                        <v-row
+                          class="rowContainerWrapper"
+                          style="
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                          "
+                        >
+                          <div style="display: flex">Standby Generator</div>
                           <v-radio-group
                             v-model="requestObj.standByGenerator"
+                            :color="primaryColor"
                             inline
                             hide-details
+                            density="compact"
+                            style="display: flex; justify-content: flex-end"
                           >
-                            <v-radio
-                              label="Full"
-                              value="FULL"
-                              hide-details
-                            ></v-radio>
-                            <v-radio
-                              label="Partial"
-                              value="PARTIAL"
-                              hide-details
-                            ></v-radio>
+                            <div style="display: flex; gap: 10px">
+                              <v-radio
+                                label="Full"
+                                value="FULL"
+                                hide-details
+                              ></v-radio>
+                              <v-radio
+                                label="Partial"
+                                value="PARTIAL"
+                                hide-details
+                              ></v-radio>
+                            </div>
                           </v-radio-group>
                         </v-row>
-                      </v-row>
-                      <v-row
-                        class="rowContainerWrapper"
+                      </v-col>
+                      <v-col class="pa-0 pl-3">
+                        <v-row
+                          class="rowContainerWrapper"
+                          style="
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                          "
+                        >
+                          <div style="display: flex">Parking</div>
+                          <div class="d-flex align-center" style="gap: 10px">
+                            <div
+                              class="d-flex align-center"
+                              v-for="(item, idx) in requestObj.parking"
+                              :key="idx"
+                            >
+                              <div>{{ item.name }}</div>
+                              <v-checkbox
+                                v-model="item.selected"
+                                hide-details
+                                density="compact"
+                                :color="primaryColor"
+                              ></v-checkbox>
+                            </div>
+                          </div>
+                        </v-row>
+                      </v-col>
+                    </v-row>
+                  </v-col>
+
+                  <v-col>
+                    <v-row class="rowContainerWrapper">
+                      <v-col
+                        class="pa-0 pr-3"
                         style="
                           display: flex;
-                          align-items: center;
-                          padding-bottom: 5px;
-                          justify-content: space-between;
+                          flex-direction: column;
+                          justify-content: center;
                         "
                       >
-                        <div style="display: flex">Parking</div>
-                        <div class="d-flex align-center" style="gap: 10px">
-                          <div
-                            class="d-flex align-center"
-                            v-for="(item, idx) in requestObj.parking"
-                            :key="idx"
-                          >
-                            <div>{{ item.name }}</div>
-                            <v-checkbox
-                              v-model="item.selected"
-                              hide-details
-                              density="compact"
-                            ></v-checkbox>
-                          </div>
-                        </div>
-                      </v-row>
-                      <v-row
-                        class="rowContainerWrapper"
-                        style="padding-bottom: 5px"
-                      >
-                        <div style="display: flex">Garbage Collection</div>
-                        <v-spacer></v-spacer>
-                        <v-row>
-                          <v-spacer></v-spacer>
+                        <v-row
+                          class="rowContainerWrapper"
+                          style="display: flex; justify-content: space-between"
+                        >
+                          <div style="display: flex">Garbage Collection</div>
                           <v-radio-group
                             v-model="requestObj.garbageCollection"
                             inline
                             hide-details
+                            density="compact"
+                            :color="primaryColor"
+                            style="display: flex; justify-content: flex-end"
                           >
-                            <v-radio
-                              label="Shoot"
-                              value="Shoot"
-                              hide-details
-                            ></v-radio>
-                            <v-radio
-                              label="Door to door collection"
-                              value="Door to door collection"
-                              hide-details
-                            ></v-radio>
-                            <v-radio
-                              label="Ground floor"
-                              value="Ground floor"
-                              hide-details
-                            ></v-radio>
+                            <div style="display: flex; gap: 10px">
+                              <v-radio
+                                label="Shoot"
+                                value="Shoot"
+                                hide-details
+                              ></v-radio>
+                              <v-radio
+                                label="Door to door collection"
+                                value="Door to door collection"
+                                hide-details
+                              ></v-radio>
+                              <v-radio
+                                label="Ground floor"
+                                value="Ground floor"
+                                hide-details
+                              ></v-radio>
+                            </div>
                           </v-radio-group>
                         </v-row>
-                      </v-row>
-                      <v-row
-                        class="rowContainerWrapper"
-                        style="padding-bottom: 5px"
+                      </v-col>
+                      <v-col
+                        class="pa-0 pl-3"
+                        style="
+                          display: flex;
+                          flex-direction: column;
+                          justify-content: center;
+                        "
                       >
-                        <div style="display: flex">Pet Friendly</div>
-                        <v-spacer></v-spacer>
-                        <v-row>
-                          <v-spacer></v-spacer>
+                        <v-row
+                          class="rowContainerWrapper"
+                          style="display: flex; justify-content: space-between"
+                        >
+                          <div style="display: flex">Pet Friendly</div>
                           <v-radio-group
                             v-model="requestObj.petFriendly"
                             inline
                             hide-details
+                            :color="primaryColor"
+                            density="compact"
+                            style="display: flex; justify-content: flex-end"
                           >
-                            <v-radio
-                              label="Yes"
-                              value="Yes"
-                              hide-details
-                            ></v-radio>
-                            <v-radio
-                              label="No"
-                              value="No"
-                              hide-details
-                            ></v-radio>
+                            <div style="display: flex; gap: 10px">
+                              <v-radio
+                                label="Yes"
+                                value="Yes"
+                                hide-details
+                              ></v-radio>
+                              <v-radio
+                                label="No"
+                                value="No"
+                                hide-details
+                              ></v-radio>
+                            </div>
                           </v-radio-group>
                         </v-row>
-                      </v-row>
-                    </div>
+                      </v-col>
+                    </v-row>
                   </v-col>
+
                   <v-col>
                     <div
                       style="
                         display: grid;
                         grid-template-columns: 1fr 1fr;
                         row-gap: 5px;
-                        column-gap: 5px;
+                        column-gap: 24px;
                       "
                     >
                       <div>
@@ -643,6 +689,7 @@
                             type="number"
                             variant="outlined"
                             density="compact"
+                            hide-details
                             persistent-counter
                             placeholder=""
                             bg-color="white"
@@ -774,7 +821,7 @@
                         >mdi-plus</v-icon
                       >
                       <div
-                        :style="{color: primaryColor}"
+                        :style="{ color: primaryColor }"
                         style="cursor: pointer"
                         @click="addNewItem('Common Facility')"
                       >
@@ -798,6 +845,7 @@
                           v-model="item.selected"
                           hide-details
                           density="compact"
+                          :color="primaryColor"
                         ></v-checkbox>
                         <div>{{ item.name }}</div>
                       </div>
@@ -820,7 +868,7 @@
                         >mdi-plus</v-icon
                       >
                       <div
-                        :style="{color: primaryColor}"
+                        :style="{ color: primaryColor }"
                         style="cursor: pointer"
                         @click="addNewItem('Additonal Feature')"
                       >
@@ -844,6 +892,7 @@
                           v-model="item.selected"
                           hide-details
                           density="compact"
+                          :color="primaryColor"
                         ></v-checkbox>
                         <div>{{ item.name }}</div>
                       </div>
@@ -855,46 +904,70 @@
                         display: flex;
                         border-bottom: 1px solid black;
                         font-size: 18px;
+                        justify-content: space-between;
                       "
                     >
-                      Deeds
+                      <div>
+                        Deed Status
+                        <!-- {{ requestObj.deeds }} -->
+                      </div>
+
+                      <!-- <div style="
+                        display: flex;
+                      ">
+                        <v-icon
+                          :color="primaryColor"
+                          class="mr-2"
+                          style="cursor: pointer"
+                          >mdi-plus</v-icon
+                        >
+                        <div
+                          :style="{ color: primaryColor }"
+                          style="cursor: pointer"
+                          @click="addNewItem('Deed')"
+                        >
+                          Add New
+                        </div>
+                      </div> -->
+                    </div>
+                    <!-- {{ requestObj.deedStatus }} -->
+                    <v-radio-group
+                      v-model="requestObj.deedStatus"
+                      :color="primaryColor"
+                      inline
+                      hide-details
+                      density="compact"
+                    >
+                      <div
+                        style="
+                          display: flex;
+                          justify-content: space-between;
+                          flex: 1;
+                        "
+                      >
+                        <div v-for="(item, idx) in deedsList" :key="idx">
+                          <v-radio
+                            :label="item.name"
+                            :value="item.name"
+                            hide-details
+                          ></v-radio>
+                        </div>
+                      </div>
+                    </v-radio-group>
+                    <!-- <div
+                      v-for="(item, idx) in requestObj.deeds"
+                      :key="idx"
+                      class="d-flex align-center mr-10"
+                    >
+                      <div class="">{{ item.name }}</div>
                       <v-spacer></v-spacer>
-                      <v-icon
+                      <v-checkbox
+                        v-model="item.selected"
+                        hide-details
+                        density="compact"
                         :color="primaryColor"
-                        class="mr-2"
-                        style="cursor: pointer"
-                        >mdi-plus</v-icon
-                      >
-                      <div
-                        :style="{color: primaryColor}"
-                        style="cursor: pointer"
-                        @click="addNewItem('Deed')"
-                      >
-                        Add New
-                      </div>
-                    </div>
-                    <div
-                      style="
-                        display: grid;
-                        grid-template-columns: 1fr 1fr 1fr;
-                        row-gap: 5px;
-                        column-gap: 5px;
-                      "
-                    >
-                      <div
-                        v-for="(item, idx) in requestObj.deeds"
-                        :key="idx"
-                        class="d-flex align-center mr-10"
-                      >
-                        <div class="">{{ item.name }}</div>
-                        <v-spacer></v-spacer>
-                        <v-checkbox
-                          v-model="item.selected"
-                          hide-details
-                          density="compact"
-                        ></v-checkbox>
-                      </div>
-                    </div>
+                      ></v-checkbox>
+                    </div> -->
                   </v-col>
                 </v-col>
               </v-row>
@@ -965,7 +1038,7 @@ export default {
         metroStations: [],
         waterSump: false,
         pressurePump: false,
-        standByGenerator: "",
+        standByGenerator: "FULL",
         parking: [
           {
             name: "Common",
@@ -980,19 +1053,185 @@ export default {
             selected: false,
           },
         ],
-        garbageCollection: "",
-        petFriendly: "",
+        garbageCollection: "Ground floor",
+        petFriendly: "Yes",
         towers: [],
-        commonFacilities: [],
-        additionalFeatures: [],
-        deeds: [],
+        commonFacilities: [
+          {
+            name: "Swimming pool",
+            selected: true,
+            checkBoxVisible: true,
+          },
+          {
+            name: "Gym",
+            selected: true,
+            checkBoxVisible: true,
+          },
+          {
+            name: "Meeting room",
+            selected: true,
+            checkBoxVisible: true,
+          },
+          {
+            name: "Coffee shop",
+            selected: true,
+            checkBoxVisible: true,
+          },
+          {
+            name: "ATM",
+            selected: true,
+            checkBoxVisible: true,
+          },
+          {
+            name: "Kids play area",
+            selected: true,
+            checkBoxVisible: true,
+          },
+          {
+            name: "Mini mall",
+            selected: true,
+            checkBoxVisible: true,
+          },
+          {
+            name: "Vehicle washing bay",
+            selected: true,
+            checkBoxVisible: true,
+          },
+          {
+            name: "E-vehicle charging point",
+            selected: true,
+            checkBoxVisible: true,
+          },
+          {
+            name: "Driver rest room",
+            selected: true,
+            checkBoxVisible: true,
+          },
+          {
+            name: "Service lift",
+            selected: true,
+            checkBoxVisible: true,
+          },
+          {
+            name: "Central gas",
+            selected: true,
+            checkBoxVisible: true,
+          },
+        ],
+        additionalFeatures: [
+          {
+            name: "Receation space",
+            selected: true,
+            checkBoxVisible: true,
+          },
+          {
+            name: "Banquet room",
+            selected: true,
+            checkBoxVisible: true,
+          },
+          {
+            name: "Club house",
+            selected: true,
+            checkBoxVisible: true,
+          },
+          {
+            name: "Squash",
+            selected: true,
+            checkBoxVisible: true,
+          },
+          {
+            name: "Tennis",
+            selected: true,
+            checkBoxVisible: true,
+          },
+          {
+            name: "Badminton",
+            selected: true,
+            checkBoxVisible: true,
+          },
+          {
+            name: "Pharmacy",
+            selected: true,
+            checkBoxVisible: true,
+          },
+          {
+            name: "Supermarket",
+            selected: true,
+            checkBoxVisible: true,
+          },
+          {
+            name: "Salon",
+            selected: true,
+            checkBoxVisible: true,
+          },
+          {
+            name: "Laundry",
+            selected: true,
+            checkBoxVisible: true,
+          },
+          {
+            name: "Jogging track",
+            selected: true,
+            checkBoxVisible: true,
+          },
+          {
+            name: "Shopping mall",
+            selected: true,
+            checkBoxVisible: true,
+          },
+        ],
+        deedStatus: "Deed ready",
       },
       showLoactionsDialog: false,
       selectedLocationObj: {},
       viewDialog: false,
       addItemObj: {},
       requiredRule: [(v) => !!v || "*Required"],
+      deedsList: [
+        {
+          name: "Deed ready",
+          selected: false,
+          checkBoxVisible: true,
+        },
+        {
+          name: "COC available",
+          selected: false,
+          checkBoxVisible: false,
+        },
+        {
+          name: "CMAC available",
+          selected: false,
+          checkBoxVisible: false,
+        },
+        {
+          name: "CDD available",
+          selected: false,
+          checkBoxVisible: false,
+        },
+      ],
+      locationPinValue: "",
     };
+  },
+  computed: {
+    computedLocation() {
+      if (
+        this.requestObj.province &&
+        this.requestObj.district &&
+        this.requestObj.locationCity &&
+        this.requestObj.dsDivision
+      ) {
+        return (
+          this.requestObj.province +
+          ", " +
+          this.requestObj.district +
+          " District, " +
+          this.requestObj.locationCity +
+          " City, " +
+          this.requestObj.dsDivision +
+          " District Secretory Division"
+        );
+      } else return "";
+    },
   },
   props: {
     type: String,
@@ -1012,6 +1251,9 @@ export default {
   watch: {
     type: function () {
       this.requestObj.type = this.type;
+    },
+    computedLocation(newVal) {
+      this.locationPinValue = newVal; // Update the value reactively
     },
   },
   methods: {
@@ -1109,7 +1351,11 @@ export default {
     },
 
     save() {
-      if (this.$refs.formApartmentProject.validate()) {
+      if (
+        this.$refs.formApartmentProject.validate() &&
+        this.requestObj.name &&
+        this.requestObj.locationCity
+      ) {
         this.setProcessing(true);
         const options = {
           data: this.requestObj,
@@ -1151,7 +1397,11 @@ export default {
       );
     },
     update() {
-      if (this.$refs.formApartmentProject.validate()) {
+      if (
+        this.$refs.formApartmentProject.validate() &&
+        this.requestObj.name &&
+        this.requestObj.locationCity
+      ) {
         this.setProcessing(true);
         const options = {
           data: this.requestObj,
@@ -1208,6 +1458,9 @@ export default {
         obj.longitude = parseFloat(this.requestObj.locationLongitude);
         obj.cities = [];
         obj.cities.push(this.requestObj.locationCity);
+        obj.province = this.requestObj.province;
+        obj.district = this.requestObj.district;
+        obj.dsDivision = this.requestObj.dsDivision;
         obj.sortIndex = 0;
         this.openAddLocationsDialog("VIEW", obj);
       } else {
@@ -1217,6 +1470,9 @@ export default {
     setLocationsTriggered(item) {
       if (item.locations.length > 0) {
         this.requestObj.locationCity = item.locations[0].cities[0];
+        this.requestObj.district = item.locations[0].district;
+        this.requestObj.province = item.locations[0].province;
+        this.requestObj.dsDivision = item.locations[0].dsDivision;
         this.requestObj.locationLatitude = item.locations[0].lat;
         this.requestObj.locationLongitude = item.locations[0].lng;
         if (

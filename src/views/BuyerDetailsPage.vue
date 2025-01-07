@@ -286,11 +286,11 @@
           Property Details
         </div>
       </v-row>
-      <PropertyDetailsComponent
+      <!-- <PropertyDetailsComponent
         :selectedProperty="selectedProperty"
         :isPublic="false"
         :scrollNotNeeded="false"
-      />
+      /> -->
     </v-navigation-drawer>
   </div>
 </template>
@@ -304,7 +304,7 @@ import StateChangeComponent from "@/components/StateChangeComponent.vue";
 import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNavigationDrawer.vue";
 import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
 import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavigationDrawer.vue";
-import PropertyDetailsComponent from "@/components/properties/PropertyDetailsComponent.vue";
+// import PropertyDetailsComponent from "@/components/properties/PropertyDetailsComponent.vue";
 
 export default {
   data() {
@@ -320,7 +320,7 @@ export default {
         whatsAppNumber: "",
         address: "",
         overseasNumber: "",
-        secondEmail: "",
+        // secondEmail: "",
         sourceType: "",
         dateOfAdvertisement: "",
         status: "",
@@ -335,7 +335,7 @@ export default {
   components: {
     BuyerRequirement,
     StateChangeComponent,
-    PropertyDetailsComponent,
+    // PropertyDetailsComponent,
     NewDocumentUploadNavigationDrawer,
     ImageUploadNavigationDrawer,
     ImageChangeOrderNavigationDrawer,

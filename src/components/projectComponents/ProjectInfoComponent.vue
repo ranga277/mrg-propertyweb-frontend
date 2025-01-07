@@ -52,7 +52,7 @@
                     flex-wrap: wrap;
                   "
                 >
-                  <div class="info-header">Company</div>
+                  <div class="info-header">Developer</div>
                   <div class="info-text">---</div>
                 </div>
               </v-col>

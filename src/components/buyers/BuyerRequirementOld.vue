@@ -68,7 +68,7 @@
                 gap: 5px;
               "
             >
-              Property Class
+            Property Category
               <div style="color: red">*</div>
             </div>
           </v-col>
@@ -102,7 +102,7 @@
                 gap: 5px;
               "
             >
-              Transaction Type
+            Sales Division
               <div style="color: red">*</div>
             </div>
           </v-col>

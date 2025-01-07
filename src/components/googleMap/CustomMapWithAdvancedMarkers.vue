@@ -6,10 +6,50 @@
         {{ country.name }}
       </option>
     </select> -->
-  <div class="mt-2">
+  <v-tabs
+    v-model="selectedTab"
+    :color="primaryColor"
+    fixed-tabs
+    @update:modelValue="tabChanged"
+  >
+    <v-tab>By Coordinates</v-tab>
+    <v-tab disabled>By Link</v-tab>
+    <v-tab>By Current Location</v-tab>
+    <v-tab>By Manually</v-tab>
+  </v-tabs>
+  <div class="mt-2" v-if="selectedTab == 0">
+    Enter coordinates where you want to select the pin location on the map
+  </div>
+  <div class="my-2" v-if="selectedTab == 0">
+    <v-text-field
+      hide-details
+      density="compact"
+      variant="outlined"
+      v-model="coordinateInput"
+      placeholder="Enter latitude, longitude"
+      append-inner-icon="mdi-magnify"
+      @click:append-inner="addPinFromCoordinates"
+      @keydown.enter="addPinFromCoordinates"
+    ></v-text-field>
+  </div>
+  <div class="mt-2" v-if="selectedTab == 1">
+    Enter link where you want to select the pin location on the map
+  </div>
+  <div class="my-2" v-if="selectedTab == 1">
+    <v-text-field
+      hide-details
+      density="compact"
+      variant="outlined"
+      v-model="sharedLocationLink"
+      placeholder="Paste shared location link here"
+    ></v-text-field>
+  </div>
+  <!-- <v-btn @click="addPinFromLink">Add Pin</v-btn> -->
+
+  <div class="mt-2" v-if="selectedTab == 3">
     Enter the city where you will select the pin location on the map
   </div>
-  <div class="my-2">
+  <div class="my-2" v-if="selectedTab == 3">
     <v-text-field
       hide-details
       density="compact"
@@ -36,7 +76,20 @@
     ></v-text-field>
   </div>
 
-  <div class="mb-2">{{ locationSelectTopic }}</div>
+  <div
+    style="display: flex; justify-content: space-between; align-items: center"
+  >
+    <div class="mb-2">{{ locationSelectTopic }}</div>
+    <v-btn
+      color="success"
+      @click="addCurrentLocationPin"
+      class="my-4"
+      v-if="selectedTab == 2"
+    >
+      Set Current Location
+    </v-btn>
+  </div>
+
   <GoogleMap
     :api-key="Globals.GOOGLE_MAP_API_KEY"
     :map-id="Globals.GOOGLE_MAP_ID"
@@ -49,7 +102,7 @@
       <AdvancedMarker
         v-for="(location, i) in locations"
         :key="i"
-        :options="{ position: location, draggable }"
+        :options="{ position: location }"
         :pin-options="pinOptions"
         @dragend.stop="onPinDragEnd(i, $event)"
         @click="removePin(i)"
@@ -61,8 +114,23 @@
       />
     </MarkerCluster>
   </GoogleMap>
-  <div class="mt-2" style="color: #95530e; font-weight: bold">
+  <div class="mt-2" style="font-weight: bold">
     <li>
+      Property Location:
+      {{
+        locations.length > 0
+          ? locations[0].province +
+            ", " +
+            locations[0].district +
+            " District, " +
+            locations[0].cities[0] +
+            " City, " +
+            locations[0].dsDivision +
+            " District Secretory Division"
+          : "---"
+      }}
+    </li>
+    <li style="color: #95530e">
       To remove a pin you have selected on the map, simply click on the pin.
     </li>
   </div>
@@ -93,14 +161,17 @@ import {
 } from "vue3-google-map";
 import Globals from "@/globals";
 import EventBus from "@/commons/EventBus";
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 
 export default {
   data() {
     return {
+      primaryColor: ColorVariables.mainTxtColor,
+      selectedTab: 0,
       Globals,
       selectedCountry: "LK",
       mapZoom: 8,
-      radius: 5, // default radius in kilometers
+      radius: 0, // default radius in kilometers
       city: "",
       mapCenter: { lat: 7.8731, lng: 80.7718 }, // Center of the map (example: Sri Lanka)
       locations: [
@@ -121,6 +192,8 @@ export default {
       pinOptions: { background: "red" },
       circles: [],
       refreshKey: Math.random(),
+      sharedLocationLink: "",
+      coordinateInput: "",
     };
   },
   props: {
@@ -158,19 +231,175 @@ export default {
     EventBus.off("reset-locations-called", this.resetLocationsTriggered);
   },
   methods: {
+    tabChanged() {
+      var allocatedAreas = [];
+      if (Object.keys(this.selectedLocationObj).length > 0)
+        allocatedAreas.push(this.selectedLocationObj);
+      else allocatedAreas = [];
+      this.initiateLocations(allocatedAreas);
+    },
+    addPinFromCoordinates() {
+      if (this.coordinateInput) {
+        // Split the input string by comma to extract latitude and longitude
+        const coordinates = this.coordinateInput.split(",");
+
+        if (coordinates.length === 2) {
+          const lat = parseFloat(coordinates[0].trim());
+          const lng = parseFloat(coordinates[1].trim());
+
+          if (!isNaN(lat) && !isNaN(lng)) {
+            // Add the pin to the map
+            this.addNewLocation(lat, lng);
+            this.mapCenter = { lat, lng }; // Center the map on the new location
+            this.mapZoom = 16; // Adjust the zoom level for closer view
+          } else {
+            alert(
+              "Invalid coordinates. Please enter valid latitude and longitude."
+            );
+          }
+        } else {
+          alert(
+            "Invalid input. Please enter coordinates in the format 'lat, lng'."
+          );
+        }
+      }
+    },
+    async getLatLngFromPlaceId(placeId) {
+      const url = `https://maps.googleapis.com/maps/api/place/details/json?placeid=${placeId}&key=${Globals.GOOGLE_MAP_API_KEY}`;
+
+      try {
+        const response = await axios.get(url);
+        const lat = response.data.result.geometry.location.lat;
+        const lng = response.data.result.geometry.location.lng;
+        console.log(`Latitude: ${lat}, Longitude: ${lng}`);
+        this.locations.push({ lat, lng });
+        this.mapCenter = { lat, lng };
+        this.mapZoom = 16;
+      } catch (error) {
+        console.error("Error fetching place details:", error);
+      }
+    },
+    async addPinFromLink() {
+      if (!this.sharedLocationLink) {
+        alert("Please enter a valid Google Maps location link.");
+        return;
+      }
+
+      try {
+        const url = this.sharedLocationLink;
+        const regex = /@([-+]?\d{1,2}\.\d+),([-+]?\d{1,3}\.\d+)/;
+        const match = url.match(regex);
+        console.log("match: ", match);
+        if (match) {
+          var obj = {
+            lat: match[1],
+            lng: match[2],
+          };
+          console.log(obj);
+        } else {
+          console.error("Coordinates not found in the URL");
+        }
+      } catch (error) {
+        console.error("Error processing the location link:", error);
+      }
+    },
+    addCurrentLocationPin() {
+      this.coordinateInput = "";
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          async (position) => {
+            const { latitude: lat, longitude: lng } = position.coords;
+            this.coordinateInput = "";
+            this.addNewLocation(lat, lng);
+            this.mapCenter = { lat, lng }; // Center the map on the current location
+            this.mapZoom = 16; // Adjust the zoom level for a closer view
+          },
+          (error) => {
+            console.error("Error fetching current location:", error);
+            alert(
+              "Unable to fetch current location. Please enable location services."
+            );
+          }
+        );
+      } else {
+        alert("Geolocation is not supported by this browser.");
+      }
+    },
+    async addNewLocation(lat, lng) {
+      this.sharedLocationLink = "";
+      this.radius = 0;
+      this.locations = [];
+      this.circles = [];
+
+      const radius = this.radius;
+      const cities = [];
+      var locationDetails = await this.setDetails(lat, lng);
+      const province = locationDetails.province;
+      const district = locationDetails.district;
+      const dsDivision = locationDetails.dsDivision;
+      cities.push(locationDetails.city);
+      if (this.locationPinsLimit) {
+        if (this.locations.length < this.locationPinsLimit) {
+          if (this.isRadiusInputAvailable)
+            this.locations.push({
+              lat,
+              lng,
+              radius,
+              cities,
+              province,
+              district,
+              dsDivision,
+            });
+          else
+            this.locations.push({
+              lat,
+              lng,
+              cities,
+              province,
+              district,
+              dsDivision,
+            });
+          this.setCircles({ lat, lng }, this.radius);
+        }
+      } else {
+        if (this.isRadiusInputAvailable)
+          this.locations.push({
+            lat,
+            lng,
+            radius,
+            cities,
+            province,
+            district,
+            dsDivision,
+          });
+        else
+          this.locations.push({
+            lat,
+            lng,
+            cities,
+            province,
+            district,
+            dsDivision,
+          });
+        this.setCircles({ lat, lng }, this.radius);
+      }
+      this.refreshKey = Math.random();
+    },
     resetLocationsTriggered(items) {
       this.initiateLocations(items);
     },
     initiateLocations(items) {
       this.radius = 0;
-      if (this.isRadiusInputAvailable) this.radius = 5;
+      if (this.isRadiusInputAvailable) this.radius = 0;
+      this.coordinateInput = "";
+      this.sharedLocationLink = "";
       this.city = "";
       this.circles = [];
       this.locations = items;
       console.log("location", this.locations);
       if (this.locations.length > 0) {
         this.radius = this.locations[0].radius;
-        this.city = this.locations[0].cities[0];
+        // this.city = this.locations[0].cities[0];
         for (let index = 0; index < this.locations.length; index++) {
           const element = this.locations[index];
           const lat = element.lat;
@@ -182,6 +411,9 @@ export default {
           lng: this.locations[0].lng,
         };
         this.mapZoom = 16;
+      } else {
+        this.mapCenter = { lat: 7.8731, lng: 80.7718 };
+        this.mapZoom = 8;
       }
       this.refreshKey = Math.random();
     },
@@ -220,32 +452,173 @@ export default {
 
       this.refreshKey = Math.random(); // Refresh the map if needed
     },
-    addPin(event) {
-      if (this.city) {
-        const lat = event.latLng.lat();
-        const lng = event.latLng.lng();
-        const radius = this.radius;
-        const cities = [];
-        cities.push(this.city);
-        if (this.locationPinsLimit) {
-          if (this.locations.length < this.locationPinsLimit) {
-            if (this.isRadiusInputAvailable)
-              this.locations.push({ lat, lng, radius, cities });
-            else this.locations.push({ lat, lng, cities });
-            this.setCircles({ lat, lng }, this.radius);
+    extractLocality(results) {
+      for (const result of results) {
+        for (const component of result.address_components) {
+          if (component.types.includes("locality")) {
+            return component;
           }
+        }
+      }
+      return null; // Handle fallback here if necessary
+    },
+    extractProvince(results) {
+      for (const result of results) {
+        for (const component of result.address_components) {
+          if (component.types.includes("administrative_area_level_1")) {
+            return component;
+          }
+        }
+      }
+      return null; // Handle fallback here if necessary
+    },
+    async setDetails(lat, lng) {
+      try {
+        const response = await axios.get(
+          `https://maps.googleapis.com/maps/api/geocode/json?latlng=${lat},${lng}&key=${Globals.GOOGLE_MAP_API_KEY}`
+        );
+
+        if (response.data.results.length > 0) {
+          const addressComponents = response.data.results[0].address_components;
+          const exactResult = response.data.results.find((result) =>
+            result.address_components.some((component) =>
+              component.types.includes("administrative_area_level_3")
+            )
+          );
+
+          const countryResult = response.data.results.find((result) =>
+            result.address_components.some((component) =>
+              component.types.includes("country")
+            )
+          );
+
+          var country = "";
+
+          if (countryResult) {
+            const countryComponent = countryResult.address_components.find(
+              (component) => component.types.includes("country")
+            );
+            country = countryComponent
+              ? countryComponent.long_name
+              : "Country not found";
+          }
+
+          var province = "";
+          const provinceComponent = this.extractProvince(response.data.results);
+          province = provinceComponent
+            ? provinceComponent.long_name
+            : "Province not found";
+
+          // Extract District
+          const districtComponent = addressComponents.find((component) =>
+            component.types.includes("administrative_area_level_2")
+          );
+          const district = districtComponent
+            ? districtComponent.long_name
+            : "District not found";
+
+          // Extract GN Division
+          var dsDivision = "";
+          if (exactResult) {
+            const addressComponentsNew = exactResult.address_components;
+            const gnDivisionComponent = addressComponentsNew.find((component) =>
+              component.types.includes("administrative_area_level_3")
+            );
+            dsDivision = gnDivisionComponent
+              ? gnDivisionComponent.long_name
+              : "GN Division not found";
+          }
+
+          // Extract City
+
+          var city = "";
+          const cityComponent = this.extractLocality(response.data.results);
+          city = cityComponent ? cityComponent.long_name : "City not found";
+
+          // Output the results
+          console.log("Province:", province);
+          console.log("District:", district);
+          console.log("GN Division:", dsDivision);
+          console.log("City:", city);
+          console.log("Country:", country);
+
+          // Store them in Vue data or use as needed
+          return {
+            province: province,
+            district: district,
+            dsDivision: dsDivision,
+            city: city,
+            country: country,
+          };
         } else {
+          console.warn("No results found for the given coordinates.");
+        }
+      } catch (error) {
+        console.error("Error during reverse geocoding:", error);
+      }
+    },
+    async addPin(event) {
+      // if (this.city) {
+      const lat = event.latLng.lat();
+      const lng = event.latLng.lng();
+      const radius = this.radius;
+      const cities = [];
+      var locationDetails = await this.setDetails(lat, lng);
+      const province = locationDetails.province;
+      const district = locationDetails.district;
+      const dsDivision = locationDetails.dsDivision;
+      cities.push(locationDetails.city);
+      if (this.locationPinsLimit) {
+        if (this.locations.length < this.locationPinsLimit) {
           if (this.isRadiusInputAvailable)
-            this.locations.push({ lat, lng, radius, cities });
-          else this.locations.push({ lat, lng, cities });
+            this.locations.push({
+              lat,
+              lng,
+              radius,
+              cities,
+              province,
+              district,
+              dsDivision,
+            });
+          else
+            this.locations.push({
+              lat,
+              lng,
+              cities,
+              province,
+              district,
+              dsDivision,
+            });
           this.setCircles({ lat, lng }, this.radius);
         }
       } else {
-        this.Alert.info(
-          "Please enter the city where you will select the pin location on the map.",
-          true
-        );
+        if (this.isRadiusInputAvailable)
+          this.locations.push({
+            lat,
+            lng,
+            radius,
+            cities,
+            province,
+            district,
+            dsDivision,
+          });
+        else
+          this.locations.push({
+            lat,
+            lng,
+            cities,
+            province,
+            district,
+            dsDivision,
+          });
+        this.setCircles({ lat, lng }, this.radius);
       }
+      // } else {
+      //   this.Alert.info(
+      //     "Please enter the city where you will select the pin location on the map.",
+      //     true
+      //   );
+      // }
     },
     removePin(index) {
       this.locations.splice(index, 1);

@@ -475,7 +475,7 @@ export default {
         { title: "Seller Name", key: "sellerName", minWidth: "200px" },
         { title: "Project Name", key: "projectName", minWidth: "200px" },
         { title: "Area/City", key: "locationCity" },
-        { title: "Ownership", key: "ownership", minWidth: "200px" },
+        { title: "Seller Status", key: "ownership", minWidth: "200px" },
         { title: "Owners", key: "owners" },
         { title: "Note", key: "note" },
         { title: "Unit No", key: "unitNo", minWidth: "200px" },
@@ -513,7 +513,7 @@ export default {
           minWidth: "300px",
         },
         { title: "Management Fee", key: "managementFee", minWidth: "200px" },
-        { title: "Transaction Type", key: "rentOrSell", minWidth: "200px" },
+        { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
         { title: "Status", key: "status" },
         { title: "Created At", key: "createdAtReadable", minWidth: "200px" },
       ],
@@ -573,7 +573,14 @@ export default {
       UserRoleEnums.FRANCHISEE,
     ])
       ? this.getUserDetails.propertyClass
+      : this.$route.query.type
+      ? this.$route.query.type
       : PropertyTypeEnums.APARTMENT;
+    this.$router.replace({
+      query: {
+        type: this.tabValue,
+      },
+    });
     this.tabs = [
       {
         name: "Land",
@@ -637,6 +644,11 @@ export default {
     tabValueChanged(value) {
       this.items = [];
       this.tabValue = value;
+      this.$router.replace({
+        query: {
+          type: this.tabValue,
+        },
+      });
       this.searchStr = "";
       this.currentPage = 1;
       this.setListDataHeaders(this.tabValue);
@@ -672,7 +684,7 @@ export default {
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
             { title: "Project Name", key: "projectName", minWidth: "200px" },
             { title: "Area/City", key: "locationCity" },
-            { title: "Ownership", key: "ownership", minWidth: "200px" },
+            { title: "Seller Status", key: "ownership", minWidth: "200px" },
             { title: "Owners", key: "owners" },
             { title: "Note", key: "note" },
             { title: "Unit No", key: "unitNo", minWidth: "200px" },
@@ -722,7 +734,7 @@ export default {
               key: "managementFee",
               minWidth: "200px",
             },
-            { title: "Transaction Type", key: "rentOrSell", minWidth: "200px" },
+            { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
             { title: "Status", key: "status" },
             {
               title: "Created At",
@@ -739,10 +751,10 @@ export default {
             // { title: "Project Name", key: "projectName", minWidth: "200px" },
             { title: "Address", key: "address", minWidth: "200px" },
             { title: "Area/City", key: "locationCity" },
-            { title: "Ownership", key: "ownership", minWidth: "200px" },
+            { title: "Seller Status", key: "ownership", minWidth: "200px" },
             { title: "Owners", key: "owners" },
             { title: "Note", key: "note" },
-            { title: "Transaction Type", key: "rentOrSell", minWidth: "200px" },
+            { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
             { title: "Status", key: "status" },
             {
               title: "Land Perch",
@@ -781,11 +793,11 @@ export default {
             // { title: "Project Name", key: "projectName", minWidth: "200px" },
             { title: "Address", key: "address", minWidth: "200px" },
             { title: "Area/City", key: "locationCity" },
-            { title: "Ownership", key: "ownership", minWidth: "200px" },
+            { title: "Seller Status", key: "ownership", minWidth: "200px" },
             { title: "Owners", key: "owners" },
             { title: "Note", key: "note" },
             { title: "Condition", key: "condition", minWidth: "200px" },
-            { title: "Transaction Type", key: "rentOrSell", minWidth: "200px" },
+            { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
             { title: "Status", key: "status" },
             { title: "Sqft Area", key: "houseAreaSqft" },
             {
@@ -894,14 +906,14 @@ export default {
             property: "rentOrSell",
             value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
-            group: "rentOrSell"
+            group: "rentOrSell",
           },
           {
             property: "rentOrSell",
             value: "BOTH",
             operator: this.FilteringOperators.STRING_EQUAL,
             groupingOperator: "OR",
-            group: "rentOrSell"
+            group: "rentOrSell",
           },
           {
             property: "pid",
@@ -997,18 +1009,18 @@ export default {
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
         options.data.filterData = [
-        {
+          {
             property: "rentOrSell",
             value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
-            group: "rentOrSell"
+            group: "rentOrSell",
           },
           {
             property: "rentOrSell",
             value: "BOTH",
             operator: this.FilteringOperators.STRING_EQUAL,
             groupingOperator: "OR",
-            group: "rentOrSell"
+            group: "rentOrSell",
           },
           {
             property: "pid",
@@ -1098,18 +1110,18 @@ export default {
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
         options.data.filterData = [
-        {
+          {
             property: "rentOrSell",
             value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
-            group: "rentOrSell"
+            group: "rentOrSell",
           },
           {
             property: "rentOrSell",
             value: "BOTH",
             operator: this.FilteringOperators.STRING_EQUAL,
             groupingOperator: "OR",
-            group: "rentOrSell"
+            group: "rentOrSell",
           },
           {
             property: "pid",
@@ -1191,18 +1203,18 @@ export default {
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
         options.data.filterData = [
-        {
+          {
             property: "rentOrSell",
             value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
-            group: "rentOrSell"
+            group: "rentOrSell",
           },
           {
             property: "rentOrSell",
             value: "BOTH",
             operator: this.FilteringOperators.STRING_EQUAL,
             groupingOperator: "OR",
-            group: "rentOrSell"
+            group: "rentOrSell",
           },
           {
             property: "pid",
@@ -1278,18 +1290,18 @@ export default {
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
         options.data.filterData = [
-        {
+          {
             property: "rentOrSell",
             value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
-            group: "rentOrSell"
+            group: "rentOrSell",
           },
           {
             property: "rentOrSell",
             value: "BOTH",
             operator: this.FilteringOperators.STRING_EQUAL,
             groupingOperator: "OR",
-            group: "rentOrSell"
+            group: "rentOrSell",
           },
           {
             property: "pid",
@@ -1371,18 +1383,18 @@ export default {
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
         options.data.filterData = [
-        {
+          {
             property: "rentOrSell",
             value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
-            group: "rentOrSell"
+            group: "rentOrSell",
           },
           {
             property: "rentOrSell",
             value: "BOTH",
             operator: this.FilteringOperators.STRING_EQUAL,
             groupingOperator: "OR",
-            group: "rentOrSell"
+            group: "rentOrSell",
           },
           {
             property: "pid",

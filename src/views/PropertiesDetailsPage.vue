@@ -153,7 +153,10 @@ export default {
     goToProperyiesPage() {
       switch (this.$route.query.last) {
         case "p_d":
-          this.$router.push("/properties");
+          this.$router.push({
+            path: "/properties",
+            query: { type: this.$route.params.class },
+          });
           break;
         case "s_d":
           this.$router.push("/sellers/" + this.$route.query.id);

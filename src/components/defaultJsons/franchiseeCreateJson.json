@@ -1,0 +1,100 @@
+{
+    "salutation": "Mr.",
+    "fullName": "fd",
+    "mobileNumber": "079347493",
+    "sameAsMobile": true,
+    "whatsAppNumber": "079347493",
+    "otherContactNumbers": [
+        {
+            "salutation": "Mr",
+            "contactNumber": "0428084204802",
+            "name": "rsfkfsj"
+        }
+    ],
+    "emails": [
+        "kjdksj@gmakkda.com",
+        "dssdsj@gmakkda.com"
+    ],
+    "address": "fjckfhks",
+    "idNumber": "942974297492v",
+    "idType": "NIC",
+    "priceRangeMin": 7000.00,
+    "priceRangeMax": 9000.00,
+    "wholeCountry": false,
+    "allocateAreas": [
+        {
+            "id": "western",
+            "label": "Western",
+            "children": [
+                {
+                    "id": "colombo",
+                    "label": "Colombo",
+                    "children": [
+                        {
+                            "id": "colombo-ds-division",
+                            "label": "Colombo DS Division",
+                            "district": "dsds"
+                        },
+                        {
+                            "id": "thimbirigasyaya",
+                            "label": "Thimbirigasyaya",
+                            "district": "dsds"
+                        },
+                        {
+                            "id": "dehiwala",
+                            "label": "Dehiwala",
+                            "district": "dsds"
+                        }
+                    ]
+                },
+                {
+                    "id": "gampaha",
+                    "label": "Gampaha",
+                    "children": [
+                        {
+                            "id": "negombo",
+                            "label": "Negombo"
+                        },
+                        {
+                            "id": "katana",
+                            "label": "Katana"
+                        },
+                        {
+                            "id": "gampaha-city",
+                            "label": "Gampaha"
+                        }
+                    ]
+                },
+                {
+                    "id": "kalutara",
+                    "label": "Kalutara",
+                    "children": [
+                        {
+                            "id": "panadura",
+                            "label": "Panadura"
+                        },
+                        {
+                            "id": "horana",
+                            "label": "Horana"
+                        },
+                        {
+                            "id": "kalutara-city",
+                            "label": "Kalutara"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "documents": [
+        {
+            "documentId": "dsdnksndksndksn"
+        }
+    ],
+    "propertyClass": "APARTMENT",
+    "transactionType": "RENT",
+    "categories": [
+        "jdsbds",
+        "dsankds"
+    ]
+}

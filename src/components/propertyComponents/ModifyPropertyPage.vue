@@ -40,6 +40,7 @@
             <template v-slot:tab="{ item }">
               <v-tab
                 :value="item.value"
+                :disabled="item.disabled"
                 @click="changeTab(item.value)"
                 :readonly="$route.params.id != 'x'"
               >
@@ -59,6 +60,7 @@
         <CommercialProperty
           v-if="activeTab == PropertyTypeEnums.COMMERCIAL_PROPERTY"
           :type="activeTab"
+          :id="$route.params.id"
         />
         <HouseProperty
           v-if="activeTab == PropertyTypeEnums.HOUSE"
@@ -68,6 +70,7 @@
         <LandProperty
           v-if="activeTab == PropertyTypeEnums.LAND"
           :type="activeTab"
+          :id="$route.params.id"
         /> </v-col
     ></v-row>
   </div>
@@ -78,12 +81,15 @@ import AppartmentProperty from "@/components/propertyComponents/AppartmentProper
 import CommercialProperty from "@/components/propertyComponents/CommercialProperty.vue";
 import HouseProperty from "@/components/propertyComponents/HouseProperty.vue";
 import LandProperty from "@/components/propertyComponents/LandProperty.vue";
-import { PropertyTypeEnums } from "@/commons/enums";
+import { PropertyTypeEnums, UserRoleEnums } from "@/commons/enums";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+import CommonFunctions from "@/commons/CommonFunctions";
+import { mapGetters } from "vuex";
 
 export default {
   data() {
     return {
+      UserRoleEnums,
       primaryColor: ColorVariables.mainTxtColor,
       PropertyTypeEnums,
       activeTab: PropertyTypeEnums.APARTMENT,
@@ -92,18 +98,22 @@ export default {
         {
           name: "Land",
           value: PropertyTypeEnums.LAND,
+          disabled: true
         },
         {
           name: "Commercial Property",
           value: PropertyTypeEnums.COMMERCIAL_PROPERTY,
+          disabled: true
         },
         {
           name: "House",
           value: PropertyTypeEnums.HOUSE,
+          disabled: true
         },
         {
           name: "Apartment",
           value: PropertyTypeEnums.APARTMENT,
+          disabled: true
         },
       ],
     };
@@ -114,12 +124,75 @@ export default {
     HouseProperty,
     LandProperty,
   },
+  computed: {
+    ...mapGetters(["getUser", "getUserDetails"]),
+  },
   created() {
     if (this.$route.query.type) {
-      this.activeTab = this.$route.query.type;
+      // this.activeTab = this.$route.query.type;
+      this.activeTab = this.checkUserPermissions([
+        UserRoleEnums.BDE,
+        UserRoleEnums.FRANCHISEE,
+      ])
+        ? this.getUserDetails.propertyClass
+        : this.$route.query.type;
+      this.tabs = [
+        {
+          name: "Land",
+          value: PropertyTypeEnums.LAND,
+          disabled: this.checkUserPermissions([
+            UserRoleEnums.BDE,
+            UserRoleEnums.FRANCHISEE,
+          ])
+            ? this.getUserDetails.propertyClass == PropertyTypeEnums.LAND
+              ? false
+              : true
+            : false,
+        },
+        {
+          name: "Commercial Property",
+          value: PropertyTypeEnums.COMMERCIAL_PROPERTY,
+          disabled: this.checkUserPermissions([
+            UserRoleEnums.BDE,
+            UserRoleEnums.FRANCHISEE,
+          ])
+            ? this.getUserDetails.propertyClass ==
+              PropertyTypeEnums.COMMERCIAL_PROPERTY
+              ? false
+              : true
+            : false,
+        },
+        {
+          name: "House",
+          value: PropertyTypeEnums.HOUSE,
+          disabled: this.checkUserPermissions([
+            UserRoleEnums.BDE,
+            UserRoleEnums.FRANCHISEE,
+          ])
+            ? this.getUserDetails.propertyClass == PropertyTypeEnums.HOUSE
+              ? false
+              : true
+            : false,
+        },
+        {
+          name: "Apartment",
+          value: PropertyTypeEnums.APARTMENT,
+          disabled: this.checkUserPermissions([
+            UserRoleEnums.BDE,
+            UserRoleEnums.FRANCHISEE,
+          ])
+            ? this.getUserDetails.propertyClass == PropertyTypeEnums.APARTMENT
+              ? false
+              : true
+            : false,
+        },
+      ];
     }
   },
   methods: {
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
     changeTab(type) {
       console.log("type", type);
       this.activeTab = type;
@@ -138,7 +211,10 @@ export default {
         if (this.$route.query.last == "s_d") {
           this.$router.push("/sellers/" + this.$route.query.id);
         } else {
-          this.$router.push("/properties");
+          this.$router.push({
+            path: "/properties",
+            query: { type: this.$route.query.type },
+          });
         }
       } else {
         // this.$router.push(

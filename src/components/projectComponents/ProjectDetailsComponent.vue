@@ -35,7 +35,7 @@
           <span> House </span>
         </v-col>
         <v-col class="pt-0">
-          <span class="font-weight-black pr-2"> Transaction Type </span>
+          <span class="font-weight-black pr-2"> Sales Division </span>
           <span> Rent </span>
         </v-col>
         <v-col class="pt-0">

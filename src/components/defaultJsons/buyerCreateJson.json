@@ -1,0 +1,23 @@
+{
+    "buyerId": "sfd",
+    "salutation": "Mr",
+    "fullName": "sd",
+    "mobileNumber": "90239032",
+    "sameAsMobile": true,
+    "whatsAppNumber": "9247924792",
+    "emails": [
+        "kjdksj@gmakkda.com",
+        "dssdsj@gmakkda.com"
+    ],
+    "address": "hkshfks ksfjfs",
+    "city": "",
+    "country": "",
+    "idNumber": "09420",
+    "isIdNumberAvailable": false,
+    "idType": "kjdfk",
+    "documents": [
+        {
+            "documentId": "dffddffffffffffffffff"
+        }
+    ]
+}
