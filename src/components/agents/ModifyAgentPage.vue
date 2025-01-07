@@ -498,6 +498,7 @@
                   v-model="wholeCountry"
                   :rules="requiredRule"
                   required
+                  @update:modelValue="wholeCountryChanged"
                 >
                   <div
                     style="
@@ -508,6 +509,7 @@
                     "
                     v-for="(item, idx) in wholeCountryTypes"
                     :key="idx"
+                    class="mr-10"
                   >
                     <v-radio
                       :color="primaryColor"
@@ -517,14 +519,16 @@
                     {{ item.name }}
                   </div>
                 </v-radio-group>
+                <!-- {{ allocatedAreasArray }} -->
                 <Treeselect
-                  v-if="options.length > 0"
+                  v-if="options.length > 0 && wholeCountry == false"
                   ref="treeselect"
                   v-model="allocatedAreasArray"
                   :multiple="true"
                   :options="options"
                   value-format="object"
                   :key="refreshKeyTreeview"
+                  placeholder="Select Areas to continue"
                 />
               </v-col>
             </v-row>
@@ -1043,7 +1047,7 @@ export default {
           value: false,
         },
       ],
-      wholeCountry: false,
+      wholeCountry: true,
       loading: false,
       otherRelatedItems: [],
       viewItem: {},
@@ -1052,7 +1056,7 @@ export default {
       phone: null,
       refreshkey: Math.random(),
       options: JSON.parse(JSON.stringify(AreasJson)),
-      refreshKeyTreeview: Math.random()
+      refreshKeyTreeview: Math.random(),
     };
   },
   mounted() {
@@ -1092,6 +1096,12 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    wholeCountryChanged() {
+      if (this.wholeCountry) {
+        this.allocatedAreasArray = [];
+        this.refreshKeyTreeview = Math.random();
+      }
+    },
     viewDocument(item) {
       this.viewItem = item;
       if (item.mediaType == "image") {
@@ -1409,7 +1419,10 @@ export default {
         this.transactionType &&
         this.categories.length > 0
       ) {
-        if (this.allocatedAreasArray.length > 0) {
+        if (
+          (this.wholeCountry == false && this.allocatedAreasArray.length > 0) ||
+          this.wholeCountry
+        ) {
           this.setProcessing(true);
           const contactNumbers = this.contactNumbers.filter(
             (x) => x.contactNumber != ""
@@ -1472,7 +1485,10 @@ export default {
         this.transactionType &&
         this.categories.length > 0
       ) {
-        if (this.allocatedAreasArray.length > 0) {
+        if (
+          (this.wholeCountry == false && this.allocatedAreasArray.length > 0) ||
+          this.wholeCountry
+        ) {
           this.setProcessing(true);
           const contactNumbers = this.contactNumbers.filter(
             (x) => x.contactNumber != ""
@@ -1741,4 +1757,9 @@ export default {
 </style>
 
 <style>
+.vue-treeselect__multi-value-item {
+  color: blue; /* Custom text color */
+  font-size: 15px; /* Custom font size */
+  font-weight: bold; /* Optional: Make it bold */
+}
 </style>
