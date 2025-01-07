@@ -237,9 +237,12 @@
               <template v-slot:[`item.fullName`]="{ item }">
                 <div v-if="item">
                   {{
-                    item.fullName.length > 22
-                      ? item.fullName.substring(0, 21) + "..."
-                      : item.fullName
+                    (item.salutation + " " + item.fullName).length > 22
+                      ? (item.salutation + " " + item.fullName).substring(
+                          0,
+                          21
+                        ) + "..."
+                      : item.salutation + " " + item.fullName
                   }}
                 </div>
               </template>
@@ -252,12 +255,12 @@
                   }}
                 </div>
               </template>
-              <template v-slot:[`item.email`]="{ item }">
+              <template v-slot:[`item.emails`]="{ item }">
                 <div v-if="item">
                   {{
-                    item.email.length > 25
-                      ? item.email.substring(0, 24) + "..."
-                      : item.email
+                    item.emails.join(", ").length > 25
+                      ? item.emails.join(", ").substring(0, 24) + "..."
+                      : item.emails.join(", ")
                   }}
                 </div>
               </template>

@@ -555,11 +555,11 @@
         Property Details
       </div>
     </v-row>
-    <PropertyDetailsComponent
+    <!-- <PropertyDetailsComponent
       :selectedProperty="selectedProperty"
       :isPublic="false"
       :scrollNotNeeded="false"
-    />
+    /> -->
   </v-navigation-drawer>
 </template>
 
@@ -571,7 +571,7 @@ import CommonFunctions from "@/commons/CommonFunctions";
 import StateChangeComponent from "@/components/StateChangeComponent.vue";
 import globals from "@/globals";
 import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
-import PropertyDetailsComponent from "@/components/properties/PropertyDetailsComponent.vue";
+// import PropertyDetailsComponent from "@/components/properties/PropertyDetailsComponent.vue";
 import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNavigationDrawer.vue";
 import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
 import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavigationDrawer.vue";
@@ -648,7 +648,7 @@ export default {
   components: {
     StateChangeComponent,
     TableThumbnailImageComponent,
-    PropertyDetailsComponent,
+    // PropertyDetailsComponent,
     NewDocumentUploadNavigationDrawer,
     ImageUploadNavigationDrawer,
     ImageChangeOrderNavigationDrawer,

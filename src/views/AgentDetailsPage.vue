@@ -87,7 +87,11 @@
                     <div style="display: flex; gap: 3%; align-items: center">
                       <div class="info-header">Name :</div>
                       <div class="info-text">
-                        {{ agentObj.fullName ? agentObj.fullName : "---" }}
+                        {{
+                          agentObj.fullName && agentObj.salutation
+                            ? agentObj.salutation + " " + agentObj.fullName
+                            : "---"
+                        }}
                       </div>
                     </div>
                   </v-col>
@@ -102,7 +106,11 @@
                     >
                       <div class="info-header">Email :</div>
                       <div class="info-text">
-                        {{ agentObj.email ? agentObj.email : "---" }}
+                        {{
+                          agentObj.emails.length > 0
+                            ? agentObj.emails.join(", ")
+                            : "---"
+                        }}
                       </div>
                     </div>
                   </v-col>
@@ -555,11 +563,11 @@
         Property Details
       </div>
     </v-row>
-    <PropertyDetailsComponent
+    <!-- <PropertyDetailsComponent
       :selectedProperty="selectedProperty"
       :isPublic="false"
       :scrollNotNeeded="false"
-    />
+    /> -->
   </v-navigation-drawer>
 </template>
 
@@ -571,7 +579,7 @@ import CommonFunctions from "@/commons/CommonFunctions";
 import StateChangeComponent from "@/components/StateChangeComponent.vue";
 import globals from "@/globals";
 import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
-import PropertyDetailsComponent from "@/components/properties/PropertyDetailsComponent.vue";
+// import PropertyDetailsComponent from "@/components/properties/PropertyDetailsComponent.vue";
 import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNavigationDrawer.vue";
 import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
 import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavigationDrawer.vue";
@@ -588,7 +596,7 @@ export default {
       agentObj: {
         agentId: "",
         fullName: "",
-        email: "",
+        emails: [],
         mobileNumber: "",
         whatsAppNumber: "",
         address: "",
@@ -648,7 +656,7 @@ export default {
   components: {
     StateChangeComponent,
     TableThumbnailImageComponent,
-    PropertyDetailsComponent,
+    // PropertyDetailsComponent,
     NewDocumentUploadNavigationDrawer,
     ImageUploadNavigationDrawer,
     ImageChangeOrderNavigationDrawer,

@@ -3,6 +3,7 @@
   "locationLatitude": null,
   "locationLongitude": null,
   "locationCity": "",
+  "isLocationCanShare": false,
   "rentAgentId": "",
   "sellAgentId": "",
   "ownership": "Absolute Owner",
