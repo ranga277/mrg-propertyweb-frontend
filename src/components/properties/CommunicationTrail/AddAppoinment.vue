@@ -1,6 +1,6 @@
 <template>
   <div>
-    <v-dialog max-width="800px">
+    <v-dialog max-width="800px" v-model="localDialogVisible">
       <!-- Activator Button -->
       <template v-slot:activator="{ props: activatorProps }">
         <v-btn class="ma-1" v-bind="activatorProps">
@@ -23,20 +23,38 @@
 
           <v-card-text class="ma-2">
             <!-- Property and Agent IDs -->
-            <v-row class="ma-1">
+            <!-- <v-row class="ma-1">
               <h5 class="ma-1">Property ID</h5>
               <h5 class="ma-1">Agent ID</h5>
-            </v-row>
+            </v-row> -->
 
+            <v-row class="ma-1">
+              <label class="mb-1 mt-3"><strong> Title</strong> </label>
+              <br />
+
+              <input
+                type="text"
+                placeholder="Appointment Title"
+                v-model="eventData.title"
+                style="
+                  width: 500px;
+                  margin-left: 10px;
+                  border: none;
+                  outline: none;
+                  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+                "
+                class="rounded-lg pa-2"
+              />
+            </v-row>
             <!-- Date and Time Inputs -->
             <v-row class="align-center justify-left">
-              <v-col cols="3">
-                <label class="mr-2"><strong>Sat Date</strong></label>
+              <v-col cols="6">
+                <label class="mr-2"><strong>Start Date</strong></label>
                 <input
                   type="date"
                   id="date"
                   name="date"
-                  v-model="currentDate"
+                  v-model="eventData.startDate"
                   class="mr-3 rounded-lg pa-2"
                   style="
                     width: 180px;
@@ -54,7 +72,7 @@
                     type="time"
                     id="time"
                     name="time"
-                    v-model="currentTime"
+                    v-model="eventData.startTime"
                     class="mr-3 rounded-lg pa-2"
                     style="
                       width: 130px;
@@ -68,7 +86,7 @@
               </v-col>
             </v-row>
 
-            <!-- Invitee and Combobox -->
+            <!-- Invitee and Combobox
             <v-row class="d-flex">
               <v-col cols="8" class="d-flex">
                 <label class="mr-3"><strong>Invitee</strong></label>
@@ -97,7 +115,7 @@
                   style="width: 20px; height: 20px; accent-color: red"
                 />
               </v-col>
-            </v-row>
+            </v-row> -->
 
             <!-- Location Selection -->
             <v-row class="d-flex ma-1">
@@ -164,13 +182,13 @@
 
               <input
                 type="text"
-                placeholder="Brief Description about appointment"
+                v-model="eventData.description"
                 style="
                   width: 750px;
-                  height: 40px;
-                  border: none;
                   outline: none;
-                  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+                  border: 1px solid gainsboro;
+                  min-height: 100px;
+                  font-size: 12px;
                 "
                 class="rounded-lg pa-2"
               />
@@ -187,6 +205,7 @@
             >
 
             <v-btn
+              @click="handleClick"
               style="color: gray; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2)"
               >Create Appointment</v-btn
             >
@@ -198,13 +217,47 @@
 </template>
 
 <script>
+import { DateTime } from "luxon";
 export default {
   data() {
     return {
       selectedLocation: "",
-      currentDate: new Date().toISOString().slice(0, 10),
-      currentTime: new Date().toISOString().slice(11, 16),
+      eventData: {
+        startDate: DateTime.now()
+          .setZone("Asia/Colombo")
+          .toFormat("yyyy-MM-dd"),
+        startTime: DateTime.now().setZone("Asia/Colombo").toFormat("HH:mm"),
+        title: "",
+        description: "",
+      },
+      localDialogVisible: false,
     };
+  },
+  props: ["dialogVisible"],
+  watch: {
+    dialogVisible(val) {
+      console.log("dialogVisible>>>>>>", val);
+      this.localDialogVisible = val; // Sync prop with local state
+      if (!this.localDialogVisible) {
+        this.eventData = {
+          startDate: DateTime.now()
+            .setZone("Asia/Colombo")
+            .toFormat("yyyy-MM-dd"),
+          startTime: DateTime.now().setZone("Asia/Colombo").toFormat("HH:mm"),
+          title: "",
+          description: "",
+        };
+      }
+    },
+    localDialogVisible(val) {
+      this.$emit("update:dialogVisible", val); // Emit changes back to parent
+    },
+  },
+
+  methods: {
+    handleClick() {
+      this.$emit("appointment-create-clicked", this.eventData);
+    },
   },
 };
 </script>

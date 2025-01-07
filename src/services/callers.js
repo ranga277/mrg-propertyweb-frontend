@@ -224,6 +224,33 @@ class CALLERS {
 
     }
 
+    googleAPICaller(options, callback, errorCallback) {
+        const url = globals.GOOGLE_CALENDAR_API_URL + options.url;
+        // options.headers = { "Authorization": globals.FIXED_ACCESS_TOKEN, "content-type": "text/plain" }
+        // options.params = { key: globals.TEMP_KEY } 
+
+        axios(url, options)
+            .then(function (response) {
+                callback(response);
+            })
+            .catch(function (error) {
+                try {
+                    if (error.response.data.fault.code == 511 || error.response.data.fault.code == 513) {
+                        Alert.error("Something went wrong !", true);
+                    } else {
+                        errorCallback(error);
+                    }
+                } catch (err) {
+                    if (err) {
+                        console.log("Server Access Failed!");
+                        Alert.error("Something went wrong !", true);
+                    }
+                }
+            });
+
+    }
+
+
 
 
 
