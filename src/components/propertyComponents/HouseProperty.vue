@@ -393,44 +393,8 @@
                         <v-text-field
                           class="custom-error-field"
                           hide-details
-                          v-model="requestObj.province"
-                          placeholder="Province"
-                          density="compact"
-                          variant="outlined"
-                          bg-color="white"
-                          readonly
-                          :rules="requiredRule"
-                          required
-                        ></v-text-field>
-                        <v-text-field
-                          class="custom-error-field"
-                          hide-details
-                          v-model="requestObj.district"
-                          placeholder="District"
-                          density="compact"
-                          variant="outlined"
-                          bg-color="white"
-                          readonly
-                          :rules="requiredRule"
-                          required
-                        ></v-text-field>
-                        <v-text-field
-                          class="custom-error-field"
-                          hide-details
-                          v-model="requestObj.locationCity"
-                          placeholder="City"
-                          density="compact"
-                          variant="outlined"
-                          bg-color="white"
-                          readonly
-                          :rules="requiredRule"
-                          required
-                        ></v-text-field>
-                        <v-text-field
-                          class="custom-error-field"
-                          hide-details
-                          v-model="requestObj.dsDivision"
-                          placeholder="DS Division"
+                          v-model="locationPinValue"
+                          placeholder="Location Details"
                           density="compact"
                           variant="outlined"
                           bg-color="white"
@@ -466,15 +430,15 @@
                       >
                       <v-row>
                         <v-checkbox
-                              class=""
-                              hide-details
-                              value="Geyser"
-                              v-model="requestObj.hotWater"
-                              density="compact"
-                              label="Geyser"
-                              :color="primaryColor"
-                            >
-                            </v-checkbox>
+                          class=""
+                          hide-details
+                          value="Geyser"
+                          v-model="requestObj.hotWater"
+                          density="compact"
+                          label="Geyser"
+                          :color="primaryColor"
+                        >
+                        </v-checkbox>
                       </v-row>
                     </v-col>
                     <v-col>
@@ -2978,10 +2942,35 @@ export default {
       addItemObj: {},
       requiredRule: [(v) => !!v || "*Required"],
       data: {},
+      locationPinValue: "",
     };
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
+    computedLocation() {
+      if (
+        this.requestObj.province &&
+        this.requestObj.district &&
+        this.requestObj.locationCity &&
+        this.requestObj.dsDivision
+      ) {
+        return (
+          this.requestObj.province +
+          ", " +
+          this.requestObj.district +
+          " District, " +
+          this.requestObj.locationCity +
+          " City, " +
+          this.requestObj.dsDivision +
+          " District Secretory Division"
+        );
+      } else return "";
+    },
+  },
+  watch: {
+    computedLocation(newVal) {
+      this.locationPinValue = newVal; // Update the value reactively
+    },
   },
   components: {
     SetAcceptableLocation,

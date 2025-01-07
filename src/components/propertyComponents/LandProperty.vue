@@ -391,47 +391,11 @@
                         class="rowContainerWrapper"
                         style="padding-bottom: 5px"
                       >
-                      <v-text-field
-                          class="custom-error-field"
-                          hide-details
-                          v-model="requestObj.province"
-                          placeholder="Province"
-                          density="compact"
-                          variant="outlined"
-                          bg-color="white"
-                          readonly
-                          :rules="requiredRule"
-                          required
-                        ></v-text-field>
                         <v-text-field
                           class="custom-error-field"
                           hide-details
-                          v-model="requestObj.district"
-                          placeholder="District"
-                          density="compact"
-                          variant="outlined"
-                          bg-color="white"
-                          readonly
-                          :rules="requiredRule"
-                          required
-                        ></v-text-field>
-                        <v-text-field
-                          class="custom-error-field"
-                          hide-details
-                          v-model="requestObj.locationCity"
-                          placeholder="City"
-                          density="compact"
-                          variant="outlined"
-                          bg-color="white"
-                          readonly
-                          :rules="requiredRule"
-                          required
-                        ></v-text-field>
-                        <v-text-field
-                          class="custom-error-field"
-                          hide-details
-                          v-model="requestObj.dsDivision"
-                          placeholder="DS Division"
+                          v-model="locationPinValue"
+                          placeholder="Location Details"
                           density="compact"
                           variant="outlined"
                           bg-color="white"
@@ -2526,12 +2490,37 @@ export default {
       viewDialog: false,
       addItemObj: {},
       requiredRule: [(v) => !!v || "*Required"],
+      locationPinValue: "",
     };
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
+    computedLocation() {
+      if (
+        this.requestObj.province &&
+        this.requestObj.district &&
+        this.requestObj.locationCity &&
+        this.requestObj.dsDivision
+      ) {
+        return (
+          this.requestObj.province +
+          ", " +
+          this.requestObj.district +
+          " District, " +
+          this.requestObj.locationCity +
+          " City, " +
+          this.requestObj.dsDivision +
+          " District Secretory Division"
+        );
+      } else return "";
+    },
     // getParkings(){
     // }
+  },
+  watch: {
+    computedLocation(newVal) {
+      this.locationPinValue = newVal; // Update the value reactively
+    },
   },
   components: {
     SetAcceptableLocation,

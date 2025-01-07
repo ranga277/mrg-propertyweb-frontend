@@ -377,7 +377,7 @@ export default {
     navigationItemSelected(item, sublink = "") {
       if (
         this.selectedNav.name === item.value &&
-        this.selectedNav.sublink === sublink
+        this.selectedNav.sublink === sublink && sublink
       ) {
         return;
       }
