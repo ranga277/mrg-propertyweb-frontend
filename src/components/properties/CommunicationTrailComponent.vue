@@ -1066,10 +1066,10 @@ export default {
       ],
       activeListTab: "COMMUNICATION_TRAIL",
       primaryColor: ColorVariables.mainTxtColor,
-      serviceAccountKey: require("@/commons/client_secret.json"), // Replace with the path to your JSON key
-      scopes: ["https://www.googleapis.com/auth/calendar.readonly"], // Adjust scope based on your API
-      SCOPES: ["https://www.googleapis.com/auth/calendar"],
-      SERVICE_ACCOUNT_FILE: "@/commons/client_secret.json",
+      // serviceAccountKey: require("@/commons/client_secret.json"), // Replace with the path to your JSON key
+      // scopes: ["https://www.googleapis.com/auth/calendar.readonly"], // Adjust scope based on your API
+      // SCOPES: ["https://www.googleapis.com/auth/calendar"],
+      // SERVICE_ACCOUNT_FILE: "@/commons/client_secret.json",
       dialogVisible: false,
       loggedIn: false,
     };
@@ -1136,6 +1136,7 @@ export default {
     EventBus.on("actionEvent", this.handleAction);
     EventBus.on("commentSubmitted", this.handleComment);
     EventBus.on("actionTimeSubmitted", this.handleActionTime);
+   
   },
   beforeUnmount() {
     EventBus.off("actionEvent", this.handleAction);
@@ -1148,9 +1149,12 @@ export default {
     this.selectedCommunicationTrailEntry = null;
     this.attachments = [];
     EventBus.on("property-status-change-emitted", this.statusChanged);
+    
+    if (this.activeTab === this.tabType.COMMUNICATION_TRAIL) {
+       this.initializeGapi();      
+    }
 
     this.fetchAppointments();
-    // this.initializeGapi();
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -1838,9 +1842,8 @@ custom-combobox-container {
   padding-left: 15px;
 }
 .date-group {
-  background-color: blanchedalmond;
   border-radius: 10px;
-  border: 1px solid gray;
+  border: 1px solid #8080804f;
   margin-top: 5px;
 }
 </style>
