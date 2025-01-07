@@ -1,76 +1,100 @@
 {
     "LAND": [
         {
-            "name": "Category 1",
-            "value": "CATEGORY 1"
+            "name": "Residential",
+            "value": "RESIDENTIAL"
         },
         {
-            "name": "Category 2",
-            "value": "CATEGORY 2"
+            "name": "Commercial",
+            "value": "COMMERCIAL"
         },
         {
-            "name": "Category 3",
-            "value": "CATEGORY 3"
+            "name": "Agricultural",
+            "value": "AGRICULTURAL"
+        },
+        {
+            "name": "Industrial",
+            "value": "INDUSTRIAL"
+        },
+        {
+            "name": "Leisure properties",
+            "value": "LEISURE_PROPERTIES"
         }
         
     ],
     "HOUSE": [
         {
-            "name": "Category 1",
-            "value": "CATEGORY 1"
+            "name": "Colonial and Heritage",
+            "value": "COLONIAL_AND_HERITAGE"
         },
         {
-            "name": "Category 2",
-            "value": "CATEGORY 2"
+            "name": "Luxury",
+            "value": "LUXURY"
         },
         {
-            "name": "Category 3",
-            "value": "CATEGORY 3"
+            "name": "Bungalow",
+            "value": "BUNGALOW"
+        },
+        {
+            "name": "Villas",
+            "value": "VILLAS"
         }
         
     ],
     "APARTMENT": [
         {
-            "name": "Category 1",
-            "value": "CATEGORY 1"
+            "name": "Luxury Apartments",
+            "value": "LUXURY_APARTMENTS"
         },
         {
-            "name": "Category 2",
-            "value": "CATEGORY 2"
+            "name": "Serviced Apartments",
+            "value": "SERVICED_APARTMENTS"
         },
         {
-            "name": "Category 3",
-            "value": "CATEGORY 3"
+            "name": "Smart Apartments",
+            "value": "SMART_APARTMENTS"
         },
         {
-            "name": "Category 4",
-            "value": "CATEGORY 4"
+            "name": "Affordable Apartments",
+            "value": "AFFORDABLE_APARTMENTS"
         },
         {
-            "name": "Category 5",
-            "value": "CATEGORY 5"
+            "name": "Penthouse Apartments",
+            "value": "PENTHOUSE_APARTMENTS"
         },
         {
-            "name": "Category 6",
-            "value": "CATEGORY 6"
+            "name": "Studio Apartments",
+            "value": "STUDIO_APARTMENTS"
         },
         {
-            "name": "Category 7",
-            "value": "CATEGORY 7"
+            "name": "Duplex Apartments",
+            "value": "DUPLEX_APARTMENTS"
         }   
     ],
     "COMMERCIAL_PROPERTY": [
         {
-            "name": "Category 1",
-            "value": "CATEGORY 1"
+            "name": "Office buildings",
+            "value": "OFFICE_BUILDINGS"
         },
         {
-            "name": "Category 2",
-            "value": "CATEGORY 2"
+            "name": "Retail Stores",
+            "value": "RETAIL_STORES"
         },
         {
-            "name": "Category 3",
-            "value": "CATEGORY 3"
+            "name": "Restaurants",
+            "value": "RESTAURANTS"
+        },
+        {
+            "name": "Shopping complex",
+            "value": "SHOPPING_COMPLEX"
+        },
+        {
+            "name": "warehouse",
+            "value": "WAREHOUSE"
+        },
+        {
+            "name": "factory buildings",
+            "value": "FACTORY_BUILDINGS"
         }
         
     ]
