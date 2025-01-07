@@ -1065,11 +1065,7 @@ export default {
         },
       ],
       activeListTab: "COMMUNICATION_TRAIL",
-      primaryColor: ColorVariables.mainTxtColor,
-      // serviceAccountKey: require("@/commons/client_secret.json"), // Replace with the path to your JSON key
-      // scopes: ["https://www.googleapis.com/auth/calendar.readonly"], // Adjust scope based on your API
-      // SCOPES: ["https://www.googleapis.com/auth/calendar"],
-      // SERVICE_ACCOUNT_FILE: "@/commons/client_secret.json",
+      primaryColor: ColorVariables.mainTxtColor,   
       dialogVisible: false,
       loggedIn: false,
     };
