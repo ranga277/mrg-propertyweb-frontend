@@ -43,32 +43,32 @@
     ],
     "APARTMENT": [
         {
-            "name": "Luxury Apartments",
-            "value": "LUXURY_APARTMENTS"
+            "name": "Luxury",
+            "value": "LUXURY"
         },
         {
-            "name": "Serviced Apartments",
-            "value": "SERVICED_APARTMENTS"
+            "name": "Serviced",
+            "value": "SERVICED"
         },
         {
-            "name": "Smart Apartments",
-            "value": "SMART_APARTMENTS"
+            "name": "Smart",
+            "value": "SMART"
         },
         {
-            "name": "Affordable Apartments",
-            "value": "AFFORDABLE_APARTMENTS"
+            "name": "Affordable",
+            "value": "AFFORDABLE"
         },
         {
-            "name": "Penthouse Apartments",
-            "value": "PENTHOUSE_APARTMENTS"
+            "name": "Penthouse",
+            "value": "PENTHOUSE"
         },
         {
-            "name": "Studio Apartments",
-            "value": "STUDIO_APARTMENTS"
+            "name": "Studio",
+            "value": "STUDIO"
         },
         {
-            "name": "Duplex Apartments",
-            "value": "DUPLEX_APARTMENTS"
+            "name": "Duplex",
+            "value": "DUPLEX"
         }   
     ],
     "COMMERCIAL_PROPERTY": [

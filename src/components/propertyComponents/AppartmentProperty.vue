@@ -137,7 +137,7 @@
                       </v-row>
                     </v-col>
                     <v-col class="pa-0 pl-3">
-                      <v-btn
+                      <!-- <v-btn
                         v-if="
                           selectedProject &&
                           Object.keys(selectedProject).length > 0
@@ -145,10 +145,10 @@
                         @click="toggleProjectDetails"
                       >
                         View Project Details
-                      </v-btn>
+                      </v-btn> -->
                     </v-col>
                   </v-row>
-                  <!-- <v-row
+                  <v-row
                     v-if="
                       selectedProject && Object.keys(selectedProject).length > 0
                     "
@@ -173,8 +173,8 @@
                     <v-icon v-else @click.stop="toggleProjectDetails">
                       mdi-chevron-down
                     </v-icon>
-                  </v-row> -->
-                  <!-- <v-row
+                  </v-row>
+                  <v-row
                     v-if="
                       showProjectDetails &&
                       selectedProject &&
@@ -191,7 +191,7 @@
                     <ApartmentProjectInfo
                       :projectRequestObj="selectedProject"
                     />
-                  </v-row> -->
+                  </v-row>
                   <v-row
                     class="rowContainerWrapper"
                     style="display: flex; align-items: center"
@@ -608,36 +608,24 @@
                   </v-row>
                   <div style="display: flex; flex-direction: column; gap: 10px">
                     <v-row
-                      v-if="Object.keys(selectedProject).length > 0"
+                    v-if="
+                        Object.keys(selectedProject).length > 0 &&
+                        selectedProject.deedStatus == 'Deed ready'
+                      "
                       class="rowContainerWrapper"
                       style="display: flex; align-items: center"
                     >
-                      <v-col class="pa-0 pr-3"> Project deed status </v-col>
+                      <v-col class="pa-0 pr-3"> Deed status </v-col>
                       <v-col class="pa-0 pl-3">
-                        <v-radio-group
-                          v-model="selectedProject.deedStatus"
-                          :color="primaryColor"
-                          inline
-                          hide-details
-                          density="compact"
-                          readonly
-                        >
-                          <div
-                            style="
-                              display: flex;
-                              justify-content: space-between;
-                              flex: 1;
-                            "
-                          >
-                            <div v-for="(item, idx) in deedsList" :key="idx">
-                              <v-radio
-                                :label="item.name"
-                                :value="item.name"
-                                hide-details
-                              ></v-radio>
-                            </div>
-                          </div>
-                        </v-radio-group>
+                        <v-checkbox
+                        v-model="requestObj.sellInformation.deedStatus"
+                        value="In Hand"
+                        density="compact"
+                        hide-details
+                        label="Deeds in hand "
+                        @update:model-value="changeDeedSInHand"
+                        :color="primaryColor"
+                      ></v-checkbox>
                         <!-- <v-radio-group
                           v-model="selectedProject.deedStatus"
                           inline
@@ -666,59 +654,6 @@
                         </v-radio-group> -->
                       </v-col>
                     </v-row>
-                    <div
-                      v-if="
-                        Object.keys(selectedProject).length > 0 &&
-                        selectedProject.deedStatus == 'Deed ready'
-                      "
-                      style="display: flex; justify-content: flex-end"
-                    >
-                      <v-checkbox
-                        v-model="requestObj.sellInformation.deedStatus"
-                        value="In Hand"
-                        density="compact"
-                        hide-details
-                        label="Deeds in hand "
-                        @update:model-value="changeDeedSInHand"
-                        :color="primaryColor"
-                      ></v-checkbox>
-                      <!-- <v-row class="rowContainerWrapper">
-                        <v-radio-group
-                          v-model="requestObj.sellInformation.deedStatus"
-                          density="compact"
-                          inline
-                          hide-details
-                          :color="primaryColor"
-                        >
-                          <div
-                            style="
-                              display: flex;
-                              justify-content: space-between;
-                              flex: 1;
-                              gap: 10px;
-                            "
-                          >
-                            <v-radio
-                              label="Deeds ready"
-                              value="Deeds ready"
-                            ></v-radio>
-                            <v-radio label="In hand" value="In hand"></v-radio>
-                            <v-radio
-                              label="COC available"
-                              value="COC available"
-                            ></v-radio>
-                            <v-radio
-                              label="CMAC available"
-                              value="CMAC available"
-                            ></v-radio>
-                            <v-radio
-                              label="CDD available"
-                              value="CDD available"
-                            ></v-radio>
-                          </div>
-                        </v-radio-group>
-                      </v-row> -->
-                    </div>
                     <v-row
                       class="rowContainerWrapper"
                       style="display: flex; align-items: center"
@@ -730,6 +665,7 @@
                           inline
                           hide-details
                           density="compact"
+                          :readonly="requestObj.sellInformation.deedStatus == 'In Hand'"
                           :color="primaryColor"
                         >
                           <div
@@ -1914,7 +1850,7 @@
         </v-col>
       </v-card>
     </v-dialog>
-    <v-dialog v-model="showProjectDetails" height="700px" width="1200px">
+    <!-- <v-dialog v-model="showProjectDetails" height="700px" width="1200px">
       <v-card
         class="pa-2"
         style="
@@ -1949,7 +1885,7 @@
           </v-col>
         </v-card>
       </v-card>
-    </v-dialog>
+    </v-dialog> -->
   </div>
 </template>
 
