@@ -116,7 +116,7 @@
                           class="custom-error-field"
                           hide-details
                           v-model="requestObj.dsDivision"
-                          placeholder="GS division"
+                          placeholder="DS Division"
                           density="compact"
                           variant="outlined"
                           bg-color="white"

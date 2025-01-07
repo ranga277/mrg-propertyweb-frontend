@@ -31,7 +31,7 @@
                     <div class="pb-2" style="display: flex; gap: 5px">
                       Property Category
                       <!-- {{ requestObj.category }} -->
-                      <div style="color: red">*</div>
+                      <!-- <div style="color: red">*</div> -->
                     </div>
                     <div
                       style="
@@ -1838,11 +1838,7 @@ export default {
       showDialog: false,
       primaryColor: ColorVariables.mainTxtColor,
       requestObj: {
-        categories: [
-          JSON.parse(JSON.stringify(SubCategoriesJson))[
-            PropertyTypeEnums.APARTMENT
-          ][0].value,
-        ],
+        categories: [],
         sellerId: null,
         locationLatitude: null,
         locationLongitude: null,

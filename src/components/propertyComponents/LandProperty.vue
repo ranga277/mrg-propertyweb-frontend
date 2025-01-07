@@ -31,7 +31,7 @@
                       >
                         <div class="pb-2" style="display: flex; gap: 5px">
                           Property Category
-                          <div style="color: red">*</div>
+                          <!-- <div style="color: red">*</div> -->
                         </div>
                         <div
                           style="
@@ -431,7 +431,7 @@
                           class="custom-error-field"
                           hide-details
                           v-model="requestObj.dsDivision"
-                          placeholder="GS division"
+                          placeholder="DS Division"
                           density="compact"
                           variant="outlined"
                           bg-color="white"
@@ -2354,11 +2354,7 @@ export default {
       showDialog: false,
       primaryColor: ColorVariables.mainTxtColor,
       requestObj: {
-        categories: [
-          JSON.parse(JSON.stringify(SubCategoriesJson))[
-            PropertyTypeEnums.LAND
-          ][0].value,
-        ],
+        categories: [],
         sellerId: null,
         rentAgentId: "",
         sellAgentId: "",
