@@ -443,7 +443,7 @@
             </v-row>
           </v-col>
         </v-row>
-        <div v-if="dataObj.sellInformation.deedStatus != ''">
+        <div>
           <v-col cols="6" class="pa-0 pr-3">
             <v-row class="rowContainerWrapper" style="display: flex; justify-content: space-between; align-items: center;">
               <div>
