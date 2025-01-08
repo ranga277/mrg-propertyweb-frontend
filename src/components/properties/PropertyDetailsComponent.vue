@@ -139,7 +139,7 @@
                   flex-wrap: wrap;
                 "
               >
-                <div class="info-header">Property Type :</div>
+                <div class="info-header">Property Category :</div>
                 <div class="info-text">
                   {{
                     propertyDetailObj.propertyClass

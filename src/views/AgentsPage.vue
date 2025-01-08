@@ -399,9 +399,9 @@ export default {
         { title: "Name", key: "fullName" },
         { title: "WhatsApp", key: "whatsAppNumber" },
         { title: "Mobile", key: "mobileNumber" },
-        { title: "City", key: "locationCity" },
+        // { title: "City", key: "locationCity" },
         { title: "Address", key: "address" },
-        { title: "Email", key: "email" },
+        { title: "Emails", key: "emails" },
         {
           title: "Sales Division",
           key: "transactionType",

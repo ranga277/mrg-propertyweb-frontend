@@ -94,6 +94,12 @@
               :requirementList="requirementList"
               :requirementMode="requirementMode"
             />
+            <LandRequirementModifyForm
+              v-if="requestObj.propertyClass == PropertyTypeEnums.LAND"
+              :requestObj="requestObj"
+              :requirementList="requirementList"
+              :requirementMode="requirementMode"
+            />
           </v-row>
           <v-row
             class="mx-0 mt-2 mb-0 py-2 main-v-card-border-color-class list-wrapper-background-color"
@@ -336,6 +342,7 @@ import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&
 import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
 import ApartmentBuyerRequirementCreateJson from "@/components/defaultJsons/apartmentBuyerRequirementCreateJson.json";
 import HouseBuyerRequirementCreateJson from "@/components/defaultJsons/houseBuyerRequirementCreateJson.json";
+import LandBuyerRequirementCreateJson from "@/components/defaultJsons/landBuyerRequirementCreateJson.json";
 import Service from "@/services/api.service";
 import ApartmentRequirementModifyForm from "@/components/buyers/ApartmentRequirementModifyForm.vue";
 import EventBus from "@/commons/EventBus";
@@ -343,6 +350,7 @@ import { mapActions } from "vuex";
 import { PropertyTypeEnums } from "@/commons/enums";
 import globals from "@/globals";
 import HouseRequirementModifyForm from "@/components/buyers/HouseRequirementModifyForm.vue";
+import LandRequirementModifyForm from "@/components/buyers/LandRequirementModifyForm.vue";
 import CommonFunctions from "@/commons/CommonFunctions";
 
 export default {
@@ -410,6 +418,7 @@ export default {
     TableThumbnailImageComponent,
     ApartmentRequirementModifyForm,
     HouseRequirementModifyForm,
+    LandRequirementModifyForm
   },
   computed: {
     domainUrl() {
@@ -486,6 +495,10 @@ export default {
       } else if (this.requestObj.propertyClass == PropertyTypeEnums.HOUSE) {
         this.requestObj = JSON.parse(
           JSON.stringify(HouseBuyerRequirementCreateJson)
+        );
+      } else if (this.requestObj.propertyClass == PropertyTypeEnums.LAND) {
+        this.requestObj = JSON.parse(
+          JSON.stringify(LandBuyerRequirementCreateJson)
         );
       }
       this.items = [];
