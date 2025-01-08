@@ -916,12 +916,6 @@
                         "label": "Delft",
                         "district": "Jaffna",
                         "province": "Northern Province"
-                    },
-                    {
-                        "id": "Northern-Province-Jaffna-Total",
-                        "label": "Total",
-                        "district": "Jaffna",
-                        "province": "Northern Province"
                     }
                 ]
             },
@@ -959,12 +953,6 @@
                         "label": "Musali",
                         "district": "Mannar",
                         "province": "Northern Province"
-                    },
-                    {
-                        "id": "Northern-Province-Mannar-Total",
-                        "label": "Total",
-                        "district": "Mannar",
-                        "province": "Northern Province"
                     }
                 ]
             },
@@ -994,12 +982,6 @@
                     {
                         "id": "Northern-Province-Vavuniya-Vengalacheddikulam",
                         "label": "Vengalacheddikulam",
-                        "district": "Vavuniya",
-                        "province": "Northern Province"
-                    },
-                    {
-                        "id": "Northern-Province-Vavuniya-Total",
-                        "label": "Total",
                         "district": "Vavuniya",
                         "province": "Northern Province"
                     }
@@ -1043,12 +1025,6 @@
                     {
                         "id": "Northern-Province-Mullaitivu-Welioya",
                         "label": "Welioya",
-                        "district": "Mullaitivu",
-                        "province": "Northern Province"
-                    },
-                    {
-                        "id": "Northern-Province-Mullaitivu-Total",
-                        "label": "Total",
                         "district": "Mullaitivu",
                         "province": "Northern Province"
                     }
@@ -1377,12 +1353,6 @@
                     {
                         "id": "Eastern-Province-Trincomalee-Verugal",
                         "label": "Verugal",
-                        "district": "Trincomalee",
-                        "province": "Eastern Province"
-                    },
-                    {
-                        "id": "Eastern-Province-Trincomalee-Total",
-                        "label": "Total",
                         "district": "Trincomalee",
                         "province": "Eastern Province"
                     }

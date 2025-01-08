@@ -278,7 +278,7 @@
                   {{
                     item.emails.join(", ").length > 25
                       ? item.emails.join(", ").substring(0, 24) + "..."
-                      : item.emails.join(", ")
+                      : item.emails? item.emails.join(", ") : "---"
                   }}
                 </div>
               </template>
