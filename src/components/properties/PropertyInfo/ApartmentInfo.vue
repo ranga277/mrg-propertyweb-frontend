@@ -977,6 +977,7 @@ export default {
   },
   props: {
     unitRequestObj: Object,
+    isPublic: Boolean
   },
   watch: {
     unitRequestObj: {
