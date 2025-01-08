@@ -31,7 +31,7 @@
                     <div style="display: flex; gap: 5px">
                       Property Sub Categories
                       <!-- {{ requestObj.category }} -->
-                      <!-- <div style="color: red">*</div> -->
+                      <div style="color: red">*</div>
                     </div>
                     <!-- <v-radio-group
                       class="custom-error-field"
@@ -84,12 +84,16 @@
                           :color="primaryColor"
                           v-model="requestObj.categories"
                           :value="item.value"
+                          :label="item.name"
                           hide-details
                           density="compact"
+                          required
+                          :rules="requiredCategoriesRule"
+                          @update:model-value="selectSubCategories"
                         ></v-checkbox>
-                        <div style="width: 100%">
+                        <!-- <div style="width: 100%">
                           {{ item.name }}
-                        </div>
+                        </div> -->
                       </div>
                     </div>
                   </v-row>
@@ -196,63 +200,65 @@
                   </v-row>
                   <v-row
                     class="rowContainerWrapper"
-                    style="display: flex; align-items: center; gap: 10px;"
+                    style="display: flex; align-items: center; gap: 10px"
                   >
-                      <div style="display: flex; gap: 5px">
-                        Sales Divition
-                        <div style="color: red">*</div>
+                    <div style="display: flex; gap: 5px">
+                      Sales Divition
+                      <div style="color: red">*</div>
+                    </div>
+                    <div>
+                      <div style="display: flex; align-items: center">
+                        <v-checkbox
+                          v-if="
+                            checkUserPermissions([
+                              UserRoleEnums.CEO,
+                              UserRoleEnums.MANAGER,
+                            ]) ||
+                            (checkUserPermissions([
+                              UserRoleEnums.BDE,
+                              UserRoleEnums.FRANCHISEE,
+                            ])
+                              ? getUserDetails.transactionType == 'RENT'
+                                ? true
+                                : false
+                              : false)
+                          "
+                          class="mr-4"
+                          v-model="rent"
+                          density="compact"
+                          label="Rent"
+                          :color="primaryColor"
+                          @update:model-value="setRentAndSell('Rent', rent)"
+                          
+                          hide-details
+                        >
+                        </v-checkbox>
+                        <v-checkbox
+                          v-if="
+                            checkUserPermissions([
+                              UserRoleEnums.CEO,
+                              UserRoleEnums.MANAGER,
+                            ]) ||
+                            (checkUserPermissions([
+                              UserRoleEnums.BDE,
+                              UserRoleEnums.FRANCHISEE,
+                            ])
+                              ? getUserDetails.transactionType == 'SELL'
+                                ? true
+                                : false
+                              : false)
+                          "
+                          v-model="sell"
+                          density="compact"
+                          label="Sell"
+                          :color="primaryColor"
+                          @update:model-value="setRentAndSell('Sell', sell)"
+                          
+                          hide-details
+                        >
+                        </v-checkbox>
                       </div>
-                      <div>
-                        <div style="display: flex; align-items: center">
-                          <v-checkbox
-                            v-if="
-                              checkUserPermissions([
-                                UserRoleEnums.CEO,
-                                UserRoleEnums.MANAGER,
-                              ]) ||
-                              (checkUserPermissions([
-                                UserRoleEnums.BDE,
-                                UserRoleEnums.FRANCHISEE,
-                              ])
-                                ? getUserDetails.transactionType == 'RENT'
-                                  ? true
-                                  : false
-                                : false)
-                            "
-                            class="mr-4"
-                            hide-details
-                            v-model="rent"
-                            density="compact"
-                            label="Rent"
-                            :color="primaryColor"
-                            @update:model-value="setRentAndSell('Rent', rent)"
-                          >
-                          </v-checkbox>
-                          <v-checkbox
-                            v-if="
-                              checkUserPermissions([
-                                UserRoleEnums.CEO,
-                                UserRoleEnums.MANAGER,
-                              ]) ||
-                              (checkUserPermissions([
-                                UserRoleEnums.BDE,
-                                UserRoleEnums.FRANCHISEE,
-                              ])
-                                ? getUserDetails.transactionType == 'SELL'
-                                  ? true
-                                  : false
-                                : false)
-                            "
-                            hide-details
-                            v-model="sell"
-                            density="compact"
-                            label="Sell"
-                            :color="primaryColor"
-                            @update:model-value="setRentAndSell('Sell', sell)"
-                          >
-                          </v-checkbox>
-                        </div>
-                      </div>
+                    </div>
                   </v-row>
                   <!-- <v-row
                     class="rowContainerWrapper"
@@ -451,7 +457,10 @@
                             justify-content: space-between;
                           "
                         >
-                          <div>Monthly Rent</div>
+                          <div style="display: flex; gap: 5px">
+                            Monthly Rent
+                            <div style="color: red">*</div>
+                          </div>
                           <v-checkbox
                             v-model="
                               requestObj.rentInformation.includeManagementFee
@@ -485,6 +494,7 @@
                           "
                         >
                           <v-text-field
+                            class="custom-error-field"
                             v-model.number="requestObj.rentInformation.rentFee"
                             density="compact"
                             hide-details
@@ -492,6 +502,8 @@
                             min="0"
                             variant="outlined"
                             @update:focused="setPropertyPriceUnfocused"
+                            required
+                            :rules="requiredRule"
                           >
                           </v-text-field>
                           <v-checkbox
@@ -765,7 +777,10 @@
                             justify-content: space-between;
                           "
                         >
-                          <div>Price</div>
+                          <div style="display: flex; gap: 5px">
+                            Price
+                            <div style="color: red">*</div>
+                          </div>
                           <!-- <v-checkbox
                             v-model="
                               requestObj.sellInformation.includeManagementFee
@@ -790,6 +805,7 @@
                           "
                         >
                           <v-text-field
+                            class="custom-error-field"
                             v-model.number="requestObj.sellInformation.price"
                             density="compact"
                             hide-details
@@ -797,6 +813,8 @@
                             min="0"
                             variant="outlined"
                             @update:focused="setPropertyPriceUnfocused"
+                            required
+                            :rules="requiredRule"
                           >
                           </v-text-field>
                           <v-checkbox
@@ -2002,6 +2020,12 @@ export default {
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
+    requiredRentOrSellRule() {
+      return [this.requestObj.rentOrSell != "" || "*Required"];
+    },
+    requiredCategoriesRule() {
+      return [this.requestObj.categories.length > 0 || "*Required"];
+    },
   },
   props: {
     type: String,
@@ -2081,7 +2105,10 @@ export default {
         this.$refs.formApartmentProperty.validate() &&
         this.requestObj.projectId &&
         this.requestObj.sellerId &&
-        this.requestObj.locationCity
+        this.requestObj.locationCity &&
+        this.requestObj.rentOrSell &&
+        this.requestObj.categories.length > 0 &&
+        this.validateRentOrSell()
       ) {
         this.setProcessing(true);
         // var obj = JSON.parse(JSON.stringify(this.requestObj));
@@ -2122,8 +2149,11 @@ export default {
             this.requestObj.dsDivision &&
             this.requestObj.district &&
             this.requestObj.province &&
-            (this.requestObj.sellInformation.price > 0 ||
-              this.requestObj.rentInformation.rentFee > 0) &&
+            ((this.requestObj.sellInformation &&
+              this.requestObj.sellInformation.price > 0) ||
+              (this.requestObj.rentInformation &&
+                this.requestObj.rentInformation.rentFee > 0)) &&
+            this.requestObj.categories.length > 0 &&
             !this.requestObj.rentAgentId &&
             !this.requestObj.sellAgentId
           ) {
@@ -2164,7 +2194,10 @@ export default {
         this.$refs.formApartmentProperty.validate() &&
         this.requestObj.projectId &&
         this.requestObj.sellerId &&
-        this.requestObj.locationCity
+        this.requestObj.locationCity &&
+        this.requestObj.rentOrSell &&
+        this.requestObj.categories.length > 0 &&
+        this.validateRentOrSell()
       ) {
         this.setProcessing(true);
         const options = {
@@ -2270,7 +2303,6 @@ export default {
           for (let index = 0; index < response.data.length; index++) {
             const element = response.data[index];
             element.nameWithId = element.projectId + " - " + element.name;
-            
           }
           this.projectsList = response.data;
           // this.projectsList.push({ name: "No Project", projectId: "" });
@@ -2395,7 +2427,8 @@ export default {
           this.requestObj.dsDivision,
           this.requestObj.district,
           this.requestObj.province,
-          this.requestObj.rentInformation.rentFee
+          this.requestObj.rentInformation.rentFee,
+          this.requestObj.categories
         );
       } else if (obj.rentOrSell == "SELL") {
         this.getClosestAgent(
@@ -2404,7 +2437,8 @@ export default {
           this.requestObj.dsDivision,
           this.requestObj.district,
           this.requestObj.province,
-          this.requestObj.sellInformation.price
+          this.requestObj.sellInformation.price,
+          this.requestObj.categories
         );
       } else if (obj.rentOrSell == "BOTH") {
         this.getClosestAgent(
@@ -2413,7 +2447,8 @@ export default {
           this.requestObj.dsDivision,
           this.requestObj.district,
           this.requestObj.province,
-          this.requestObj.rentInformation.rentFee
+          this.requestObj.rentInformation.rentFee,
+          this.requestObj.categories
         );
         this.getClosestAgent(
           PropertyTypeEnums.APARTMENT,
@@ -2421,7 +2456,8 @@ export default {
           this.requestObj.dsDivision,
           this.requestObj.district,
           this.requestObj.province,
-          this.requestObj.sellInformation.price
+          this.requestObj.sellInformation.price,
+          this.requestObj.categories
         );
       }
     },
@@ -2531,32 +2567,32 @@ export default {
             } else {
               this.requestObj.rentOrSell = "RENT";
             }
-            if (
-              this.requestObj.rentOrSell &&
-              this.requestObj.dsDivision &&
-              this.requestObj.district &&
-              this.requestObj.province &&
-              (this.requestObj.sellInformation.price > 0 ||
-                this.requestObj.rentInformation.rentFee > 0)
-            ) {
-              this.getNearestAgentFunction(this.requestObj);
-            }
+            // if (
+            //   this.requestObj.rentOrSell &&
+            //   this.requestObj.dsDivision &&
+            //   this.requestObj.district &&
+            //   this.requestObj.province &&
+            //   (this.requestObj.sellInformation.price > 0 ||
+            //     this.requestObj.rentInformation.rentFee > 0)
+            // ) {
+            //   this.getNearestAgentFunction(this.requestObj);
+            // }
           } else {
             if (this.requestObj.rentInformation) {
               delete this.requestObj.rentInformation;
             }
             if (this.sell == true) {
               this.requestObj.rentOrSell = "SELL";
-              if (
-                this.requestObj.rentOrSell &&
-                this.requestObj.dsDivision &&
-                this.requestObj.district &&
-                this.requestObj.province &&
-                (this.requestObj.sellInformation.price > 0 ||
-                  this.requestObj.rentInformation.rentFee > 0)
-              ) {
-                this.getNearestAgentFunction(this.requestObj);
-              }
+              // if (
+              //   this.requestObj.rentOrSell &&
+              //   this.requestObj.dsDivision &&
+              //   this.requestObj.district &&
+              //   this.requestObj.province &&
+              //   (this.requestObj.sellInformation.price > 0 ||
+              //     this.requestObj.rentInformation.rentFee > 0)
+              // ) {
+              //   this.getNearestAgentFunction(this.requestObj);
+              // }
             } else {
               this.requestObj.rentOrSell = "";
             }
@@ -2572,32 +2608,32 @@ export default {
             } else {
               this.requestObj.rentOrSell = "SELL";
             }
-            if (
-              this.requestObj.rentOrSell &&
-              this.requestObj.dsDivision &&
-              this.requestObj.district &&
-              this.requestObj.province &&
-              (this.requestObj.sellInformation.price > 0 ||
-                this.requestObj.rentInformation.rentFee > 0)
-            ) {
-              this.getNearestAgentFunction(this.requestObj);
-            }
+            // if (
+            //   this.requestObj.rentOrSell &&
+            //   this.requestObj.dsDivision &&
+            //   this.requestObj.district &&
+            //   this.requestObj.province &&
+            //   (this.requestObj.sellInformation.price > 0 ||
+            //     this.requestObj.rentInformation.rentFee > 0)
+            // ) {
+            //   this.getNearestAgentFunction(this.requestObj);
+            // }
           } else {
             if (this.requestObj.sellInformation) {
               delete this.requestObj.sellInformation;
             }
             if (this.rent == true) {
               this.requestObj.rentOrSell = "RENT";
-              if (
-                this.requestObj.rentOrSell &&
-                this.requestObj.dsDivision &&
-                this.requestObj.district &&
-                this.requestObj.province &&
-                (this.requestObj.sellInformation.price > 0 ||
-                  this.requestObj.rentInformation.rentFee > 0)
-              ) {
-                this.getNearestAgentFunction(this.requestObj);
-              }
+              // if (
+              //   this.requestObj.rentOrSell &&
+              //   this.requestObj.dsDivision &&
+              //   this.requestObj.district &&
+              //   this.requestObj.province &&
+              //   (this.requestObj.sellInformation.price > 0 ||
+              //     this.requestObj.rentInformation.rentFee > 0)
+              // ) {
+              //   this.getNearestAgentFunction(this.requestObj);
+              // }
             } else {
               this.requestObj.rentOrSell = "";
             }
@@ -2636,7 +2672,7 @@ export default {
         sinkingFund: 0,
       };
     },
-    getClosestAgent(pClass, tType, div, dis, prov, price) {
+    getClosestAgent(pClass, tType, div, dis, prov, price, categories) {
       const options = {
         data: {
           propertyClass: pClass,
@@ -2645,6 +2681,7 @@ export default {
           district: dis,
           province: prov,
           price: price,
+          categories: categories,
           filterData: [],
         },
       };
@@ -2710,8 +2747,11 @@ export default {
           this.requestObj.dsDivision &&
           this.requestObj.district &&
           this.requestObj.province &&
-          (this.requestObj.sellInformation.price > 0 ||
-            this.requestObj.rentInformation.rentFee > 0)
+          ((this.requestObj.sellInformation &&
+            this.requestObj.sellInformation.price > 0) ||
+            (this.requestObj.rentInformation &&
+              this.requestObj.rentInformation.rentFee > 0)) &&
+          this.requestObj.categories.length > 0
         ) {
           this.getNearestAgentFunction(this.requestObj);
         }
@@ -2767,8 +2807,11 @@ export default {
           this.requestObj.dsDivision &&
           this.requestObj.district &&
           this.requestObj.province &&
-          (this.requestObj.sellInformation.price > 0 ||
-            this.requestObj.rentInformation.rentFee > 0)
+          ((this.requestObj.sellInformation &&
+            this.requestObj.sellInformation.price > 0) ||
+            (this.requestObj.rentInformation &&
+              this.requestObj.rentInformation.rentFee > 0)) &&
+          this.requestObj.categories.length > 0
         ) {
           this.getNearestAgentFunction(this.requestObj);
         }
@@ -2866,11 +2909,66 @@ export default {
           this.requestObj.dsDivision &&
           this.requestObj.district &&
           this.requestObj.province &&
-          (this.requestObj.sellInformation.price > 0 ||
-            this.requestObj.rentInformation.rentFee > 0)
+          ((this.requestObj.sellInformation &&
+            this.requestObj.sellInformation.price > 0) ||
+            (this.requestObj.rentInformation &&
+              this.requestObj.rentInformation.rentFee > 0)) &&
+          this.requestObj.categories.length > 0
         ) {
           this.getNearestAgentFunction(this.requestObj);
         }
+      }
+    },
+    selectSubCategories() {
+      if (
+        this.requestObj.rentOrSell &&
+        this.requestObj.dsDivision &&
+        this.requestObj.district &&
+        this.requestObj.province &&
+        ((this.requestObj.sellInformation &&
+          this.requestObj.sellInformation.price > 0) ||
+          (this.requestObj.rentInformation &&
+            this.requestObj.rentInformation.rentFee > 0)) &&
+        this.requestObj.categories.length > 0
+      ) {
+        this.getNearestAgentFunction(this.requestObj);
+      }
+    },
+    validateRentOrSell() {
+      if (this.requestObj.rentOrSell) {
+        var valid = false;
+        switch (this.requestObj.rentOrSell) {
+          case "RENT":
+            if (
+              this.requestObj.rentAgentId &&
+              this.requestObj.rentInformation.rentFee > 0
+            ) {
+              valid = true;
+            }
+            break;
+          case "SELL":
+            if (
+              this.requestObj.sellAgentId &&
+              this.requestObj.sellInformation.price > 0
+            ) {
+              valid = true;
+            }
+            break;
+          case "BOTH":
+            if (
+              this.requestObj.rentAgentId &&
+              this.requestObj.sellAgentId &&
+              this.requestObj.rentInformation.rentFee > 0 &&
+              this.requestObj.sellInformation.price > 0
+            ) {
+              valid = true;
+            }
+            break;
+
+          default:
+            break;
+        }
+        return valid;
       }
     },
   },
