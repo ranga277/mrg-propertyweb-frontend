@@ -685,6 +685,7 @@
                       <div>
                         <div class="mb-0">
                           <v-text-field
+                            class="custom-error-field"
                             v-model="noOfTowers"
                             type="number"
                             variant="outlined"
@@ -693,7 +694,9 @@
                             persistent-counter
                             placeholder=""
                             bg-color="white"
-                            min="0"
+                            min="1"
+                            required
+                            :rules="requiredRule"
                             @update:model-value="changeNoOfTowers(noOfTowers)"
                           ></v-text-field>
                         </div>
@@ -726,20 +729,25 @@
                             grid-template-columns: 0.5fr 1fr;
                             row-gap: 5px;
                             column-gap: 5px;
+                            align-items: center;
                           "
                         >
                           <div style="display: flex">Number of Floors</div>
                           <div class="mb-0 mr-4">
                             <v-text-field
+                              class="custom-error-field"
                               type="number"
                               v-model.number="item.noOfFloors"
                               label=""
+                              min="0"
                               variant="outlined"
                               density="compact"
                               persistent-counter
                               placeholder=""
                               bg-color="white"
                               hide-details
+                              required
+                              :rules="requiredRule"
                             ></v-text-field>
                           </div>
                         </div>
@@ -751,6 +759,7 @@
                             grid-template-columns: 0.5fr 1fr;
                             row-gap: 5px;
                             column-gap: 5px;
+                            align-items: center;
                           "
                         >
                           <div>
@@ -759,15 +768,19 @@
                           <div>
                             <div class="mb-0 mr-4">
                               <v-text-field
+                                class="custom-error-field"
                                 v-model.number="item.unitsPerFloor"
                                 type="number"
                                 label=""
+                                min="0"
                                 variant="outlined"
                                 density="compact"
                                 persistent-counter
                                 placeholder=""
                                 bg-color="white"
                                 hide-details
+                                required
+                                :rules="requiredRule"
                               ></v-text-field>
                             </div>
                           </div>
@@ -780,6 +793,7 @@
                             grid-template-columns: 0.5fr 1fr;
                             row-gap: 5px;
                             column-gap: 5px;
+                            align-items: center;
                           "
                         >
                           <div>
@@ -790,6 +804,7 @@
                               <v-text-field
                                 v-model.number="item.noOfElevators"
                                 type="number"
+                                min="0"
                                 label=""
                                 variant="outlined"
                                 density="compact"
@@ -1020,7 +1035,7 @@ export default {
   data() {
     return {
       primaryColor: ColorVariables.mainTxtColor,
-      noOfTowers: 0,
+      noOfTowers: 1,
       requestObj: {
         type: "",
         name: "",
@@ -1058,7 +1073,14 @@ export default {
         ],
         garbageCollection: "Ground floor",
         petFriendly: "Yes",
-        towers: [],
+        towers: [
+          {
+            name: "tower 1",
+            noOfFloors: 0,
+            unitsPerFloor: 0,
+            noOfElevators: 0,
+          },
+        ],
         commonFacilities: [
           {
             name: "Swimming pool",
@@ -1250,6 +1272,7 @@ export default {
     if (this.id != "x") {
       this.getProjectDetails(this.id);
     }
+    // this.getCommonFacilities();
   },
   watch: {
     type: function () {
@@ -1336,7 +1359,7 @@ export default {
         var num = val - this.requestObj.towers.length;
         for (let index = 0; index < num; index++) {
           this.requestObj.towers.push({
-            name: "tower " + val,
+            name: "tower " + (this.requestObj.towers.length + 1),
             noOfFloors: 0,
             unitsPerFloor: 0,
             noOfElevators: 0,
@@ -1357,7 +1380,9 @@ export default {
       if (
         this.$refs.formApartmentProject.validate() &&
         this.requestObj.name &&
-        this.requestObj.locationCity
+        this.requestObj.locationCity &&
+        this.requestObj.towers.length > 0 &&
+        this.validateTowers()
       ) {
         this.setProcessing(true);
         const options = {
@@ -1399,11 +1424,39 @@ export default {
         }
       );
     },
+    getCommonFacilities() {
+      this.setProcessing(true);
+      const options = {
+        data: {},
+      };
+      Service.getCommonFacilities(
+        options,
+        (res) => {
+          // console.log(res.data);
+          var commonFacilities = res.data;
+          for (let index = 0; index < commonFacilities.length; index++) {
+            const element = commonFacilities[index];
+            this.requestObj.commonFacilities.push({
+              name: element.name,
+              selected: false,
+              checkBoxVisible: true,
+            });
+          }
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+        }
+      );
+    },
     update() {
       if (
         this.$refs.formApartmentProject.validate() &&
         this.requestObj.name &&
-        this.requestObj.locationCity
+        this.requestObj.locationCity &&
+        this.requestObj.towers.length > 0 &&
+        this.validateTowers()
       ) {
         this.setProcessing(true);
         const options = {
@@ -1485,6 +1538,18 @@ export default {
           this.requestObj.locationLongitude
         ) {
           this.getNearestAgentFunction(this.requestObj);
+        }
+      }
+    },
+    validateTowers() {
+      var valid = false;
+      if (this.requestObj.towers.length > 0) {
+        for (let index = 0; index < this.requestObj.towers.length; index++) {
+          const element = this.requestObj.towers[index];
+          if (element.noOfFloors > 0 && element.unitsPerFloor > 0) {
+            valid = true;
+          }
+          return valid;
         }
       }
     },
