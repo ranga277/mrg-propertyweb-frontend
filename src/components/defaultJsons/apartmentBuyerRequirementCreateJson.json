@@ -2,6 +2,7 @@
   "buyerId": "",
   "name": "",
   "propertyClass": "APARTMENT",
+  "categories": [],
   "transactionType": "RENT",
   "acceptableLocations": [],
   "preferedProjectId": null,

@@ -529,11 +529,11 @@ export default {
     },
     openProject(event, row) {
       event;
-      this.$router.push("/properties/projects/modify/" + row.item.projectId);
+      // this.$router.push("/properties/projects/modify/" + row.item.projectId);
       // event;
-      // this.$router.push(
-      //   "/properties/projects/" + row.item.pid + "/" + row.item.propertyClass
-      // );
+      this.$router.push(
+        "/properties/projects/" + row.item.projectId + "/" + row.item.type
+      );
     },
     searchEnterClicked() {
       this.currentPage = 1;

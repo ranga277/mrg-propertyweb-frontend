@@ -2,6 +2,7 @@
   "buyerId": "",
   "name": "",
   "propertyClass": "LAND",
+  "categories": [],
   "transactionType": "RENT",
   "acceptableLocations": [],
   "landAreaPerchFilter": false,
@@ -20,7 +21,7 @@
   "level": [],
   "views": [],
   "accessRoad": [],
-  "boundaries": [],
   "utilitiesAndInfrastructure": [],
+  "boundaries": [],
   "soilCondition": []
 }

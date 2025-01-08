@@ -1065,7 +1065,7 @@ export default {
         },
       ],
       activeListTab: "COMMUNICATION_TRAIL",
-      primaryColor: ColorVariables.mainTxtColor,   
+      primaryColor: ColorVariables.mainTxtColor,
       dialogVisible: false,
       loggedIn: false,
     };
@@ -1132,7 +1132,6 @@ export default {
     EventBus.on("actionEvent", this.handleAction);
     EventBus.on("commentSubmitted", this.handleComment);
     EventBus.on("actionTimeSubmitted", this.handleActionTime);
-   
   },
   beforeUnmount() {
     EventBus.off("actionEvent", this.handleAction);
@@ -1145,12 +1144,12 @@ export default {
     this.selectedCommunicationTrailEntry = null;
     this.attachments = [];
     EventBus.on("property-status-change-emitted", this.statusChanged);
-    
-    if (this.activeTab === this.tabType.COMMUNICATION_TRAIL) {
-       this.initializeGapi();      
-    }
 
-    this.fetchAppointments();
+    // if (this.activeTab === this.tabType.COMMUNICATION_TRAIL) {
+    //   this.initializeGapi();
+    // }
+
+    // this.fetchAppointments();
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -1235,6 +1234,29 @@ export default {
           console.log("Error creating event:", error);
         }
       );
+    },
+    getCalendarsList() {
+      const options = {};
+      Service.getAppointmentsList(
+        options,
+        (response) => {
+          this.getCalendarIdBySummary(response.data.items, "cal-prop-web");
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00001",
+          });
+          console.log("error", error);
+        }
+      );
+    },
+    getCalendarIdBySummary(calendars, summary) {
+      const calendar = calendars.find(
+        (calendar) => calendar.summary.toLowerCase() === summary.toLowerCase()
+      );
+      return calendar ? calendar.id : null; // Return the ID or null if not found
     },
 
     /*==================================================================================*/
