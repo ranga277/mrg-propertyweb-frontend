@@ -350,6 +350,7 @@
                         hide-details
                         :prefix="overseasNumber.countryCode"
                         active
+                        @update:modelValue="overseasContactNumberChaged"
                       ></v-text-field>
                     </div>
                   </v-col>
@@ -362,6 +363,7 @@
                       variant="outlined"
                       bg-color="white"
                       hide-details
+                      :disabled="!overseasNumber.contactNumber"
                     ></v-autocomplete>
                   </v-col>
                   <v-col cols="3" class="pb-0">
@@ -375,6 +377,7 @@
                       bg-color="white"
                       hide-details
                       readonly
+                      :disabled="!overseasNumber.contactNumber"
                     ></v-text-field>
                   </v-col>
                   <!-- <v-col cols="6" class="pb-0">
@@ -1151,6 +1154,14 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    overseasContactNumberChaged() {
+      if (!this.overseasNumber.contactNumber) {
+        this.overseasNumber.timeZone = "";
+        this.country = "";
+      }else {
+        this.country = this.overseasNumber.country;
+      }
+    },
     countryChanged(country) {
       this.onCountryChange(country);
     },
@@ -1168,7 +1179,7 @@ export default {
       this.overseasNumber.timeZonesList = timezones;
       this.overseasNumber.country = country.name;
       this.overseasNumber.iso2 = country.iso2;
-      this.country = country.name;
+      if (this.overseasNumber.contactNumber) this.country = country.name;
     },
     viewDocument(item) {
       this.viewItem = item;

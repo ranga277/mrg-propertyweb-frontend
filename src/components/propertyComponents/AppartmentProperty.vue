@@ -229,8 +229,13 @@
                           label="Rent"
                           :color="primaryColor"
                           @update:model-value="setRentAndSell('Rent', rent)"
-                          
                           hide-details
+                          :readonly="
+                            checkUserPermissions([
+                              UserRoleEnums.BDE,
+                              UserRoleEnums.FRANCHISEE,
+                            ])
+                          "
                         >
                         </v-checkbox>
                         <v-checkbox
@@ -253,8 +258,13 @@
                           label="Sell"
                           :color="primaryColor"
                           @update:model-value="setRentAndSell('Sell', sell)"
-                          
                           hide-details
+                          :readonly="
+                            checkUserPermissions([
+                              UserRoleEnums.BDE,
+                              UserRoleEnums.FRANCHISEE,
+                            ])
+                          "
                         >
                         </v-checkbox>
                       </div>
@@ -2045,6 +2055,20 @@ export default {
     } else {
       if (this.$route.query.id) {
         this.requestObj.sellerId = this.$route.query.id;
+      }
+      if (
+        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      ) {
+        if (this.getUserDetails.transactionType == "RENT") {
+          this.rent = true;
+          this.setRentAndSell("Rent", true);
+        } else {
+          this.sell = true;
+          this.setRentAndSell("Sell", true);
+        }
+      } else {
+        this.rent = false;
+        this.sell = false;
       }
     }
     this.categoryList = JSON.parse(JSON.stringify(SubCategoriesJson))[

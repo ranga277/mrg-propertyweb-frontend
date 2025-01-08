@@ -181,7 +181,7 @@
                   v-model="searchStr"
                   @keydown.enter="searchEnterClicked"
                   @click:append-inner="searchEnterClicked"
-                  placeholder="Name | Whatsapp Number | Mobile Number | Email"
+                  placeholder="Name | Whatsapp Number | Mobile Number"
                   append-inner-icon="mdi-magnify"
                 >
                 </v-text-field>
@@ -237,9 +237,12 @@
               <template v-slot:[`item.fullName`]="{ item }">
                 <div v-if="item">
                   {{
-                    item.fullName.length > 22
-                      ? item.fullName.substring(0, 21) + "..."
-                      : item.fullName
+                    (item.salutation + " " + item.fullName).length > 22
+                      ? (item.salutation + " " + item.fullName).substring(
+                          0,
+                          21
+                        ) + "..."
+                      : item.salutation + " " + item.fullName
                   }}
                 </div>
               </template>
@@ -252,12 +255,23 @@
                   }}
                 </div>
               </template>
-              <template v-slot:[`item.email`]="{ item }">
+              <template v-slot:[`item.emails`]="{ item }">
                 <div v-if="item">
                   {{
-                    item.email.length > 25
-                      ? item.email.substring(0, 24) + "..."
-                      : item.email
+                    item.emails.join(", ").length > 25
+                      ? item.emails.join(", ").substring(0, 24) + "..."
+                      : item.emails.join(", ")
+                  }}
+                </div>
+              </template>
+              <template v-slot:[`item.country`]="{ item }">
+                <div v-if="item">
+                  {{
+                    item.country.length > 15
+                      ? item.country.substring(0, 14) + "..."
+                      : item.country.length > 0
+                      ? item.country
+                      : "Sri Lanka"
                   }}
                 </div>
               </template>
@@ -381,7 +395,7 @@ export default {
         { title: "WhatsApp", key: "whatsAppNumber" },
         { title: "Mobile", key: "mobileNumber" },
         { title: "Address", key: "address" },
-        { title: "Email", key: "email" },
+        { title: "Emails", key: "emails" },
         { title: "Status", key: "status" },
         { title: "NIC / Passport Number / BR", key: "idNumber" },
         { title: "Created At", key: "createdAtReadable" },
@@ -513,13 +527,6 @@ export default {
               groupingOperator: "OR",
               group: "search",
             },
-            {
-              property: "email",
-              value: this.searchStr,
-              operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "OR",
-              group: "search",
-            },
           ],
           orderFields: ["fullName asc"],
         },
@@ -573,13 +580,6 @@ export default {
             },
             {
               property: "mobileNumber",
-              value: this.searchStr,
-              operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "OR",
-              group: "search",
-            },
-            {
-              property: "email",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",

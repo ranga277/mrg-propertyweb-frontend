@@ -87,7 +87,11 @@
                     <div style="display: flex; gap: 3%; align-items: center">
                       <div class="info-header">Name :</div>
                       <div class="info-text">
-                        {{ staffObj.fullName ? staffObj.fullName : "---" }}
+                        {{
+                          staffObj.fullName && staffObj.salutation
+                            ? staffObj.salutation + " " + staffObj.fullName
+                            : "---"
+                        }}
                       </div>
                     </div>
                   </v-col>
@@ -102,7 +106,11 @@
                     >
                       <div class="info-header">Email :</div>
                       <div class="info-text">
-                        {{ staffObj.email ? staffObj.email : "---" }}
+                        {{
+                          staffObj.emails.length > 0
+                            ? staffObj.emails.join(", ")
+                            : "---"
+                        }}
                       </div>
                     </div>
                   </v-col>
@@ -586,9 +594,10 @@ export default {
       filteredStatus: null,
       staffId: null,
       staffObj: {
+        saluation: "Mr.",
         staffId: "",
         fullName: "",
-        email: "",
+        emails: [],
         mobileNumber: "",
         whatsAppNumber: "",
         address: "",
