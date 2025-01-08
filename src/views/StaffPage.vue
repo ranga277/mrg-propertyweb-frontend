@@ -181,7 +181,7 @@
                   v-model="searchStr"
                   @keydown.enter="searchEnterClicked"
                   @click:append-inner="searchEnterClicked"
-                  placeholder="Name | Whatsapp Number | Mobile Number | Email"
+                  placeholder="Name | Whatsapp Number | Mobile Number"
                   append-inner-icon="mdi-magnify"
                 >
                 </v-text-field>
@@ -527,13 +527,6 @@ export default {
               groupingOperator: "OR",
               group: "search",
             },
-            {
-              property: "email",
-              value: this.searchStr,
-              operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "OR",
-              group: "search",
-            },
           ],
           orderFields: ["fullName asc"],
         },
@@ -587,13 +580,6 @@ export default {
             },
             {
               property: "mobileNumber",
-              value: this.searchStr,
-              operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "OR",
-              group: "search",
-            },
-            {
-              property: "email",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
