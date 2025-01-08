@@ -23,63 +23,62 @@
     <div>
       <v-row class="rowContainerWrapper">
         <v-col class="px-0 pr-3" cols="6">
-          <v-row class="rowContainerWrapper">
+          <v-row class="rowContainerWrapper" style="align-items: center;">
             <v-col class="pa-0">
               <div class="pb-2">Project Name</div>
             </v-col>
             <v-col class="pa-0">
-              {{ dataObj.name }}
+              {{ dataObj.name ? dataObj.name: "---" }}
             </v-col>
           </v-row>
         </v-col>
         <v-col class="px-0 pl-3" cols="6">
-          <v-row class="rowContainerWrapper">
+          <v-row class="rowContainerWrapper" style="align-items: center;">
             <v-col class="pa-0">
               <div class="pb-2">Developer</div>
             </v-col>
             <v-col class="pa-0">
-              {{ dataObj.company }}
+              {{ dataObj.company ? dataObj.company: "---" }}
             </v-col>
           </v-row>
         </v-col>
         <v-col class="px-0 pr-3" cols="6">
-          <v-row class="rowContainerWrapper">
+          <v-row class="rowContainerWrapper" style="align-items: center;">
             <v-col class="pa-0">
               <div class="pb-2">Project Address</div>
             </v-col>
             <v-col class="pa-0">
-              {{ dataObj.address }}
+              {{ dataObj.address ? dataObj.address : "---" }}
             </v-col>
           </v-row>
         </v-col>
         <v-col class="px-0 pl-3" cols="6">
-          <v-row class="rowContainerWrapper">
+          <v-row class="rowContainerWrapper" style="align-items: center;">
             <v-col class="pa-0">
               <div class="pb-2">Contractor</div>
             </v-col>
             <v-col class="pa-0">
-              {{ dataObj.contractor }}
+              {{ dataObj.contractor ? dataObj.address : "---" }}
             </v-col>
           </v-row>
         </v-col>
-        <v-col class="px-0 pr-3" cols="6">
-          <v-row class="rowContainerWrapper">
+        <v-col class="px-0 pr-3" cols="6" >
+          <v-row class="rowContainerWrapper" style="align-items: center;">
             <v-col class="pa-0">
               <div class="pb-2">Location Pin</div>
             </v-col>
             <v-col class="pa-0">
-              {{ dataObj.province }}, {{ dataObj.district }},
-              {{ dataObj.locationCity }}, {{ dataObj.dsDivision }}
+              {{ dataObj.province && dataObj.district && dataObj.locationCity && dataObj.dsDivision ? dataObj.province + ', ' + dataObj.district + ', ' + dataObj.locationCity + ', ' + dataObj.dsDivision : "---"}}
             </v-col>
           </v-row>
         </v-col>
-        <v-col class="pa-0 pl-3" cols="6">
-          <v-row class="rowContainerWrapper">
+        <v-col class="px-0 pl-3" cols="6">
+          <v-row class="rowContainerWrapper" style="align-items: center;">
             <v-col class="pa-0">
               <div class="pb-2">Additional Notes</div>
             </v-col>
             <v-col class="pa-0">
-              {{ dataObj.additionalNotes }}
+              {{ dataObj.additionalNotes ? dataObj.additionalNotes : "---" }}
             </v-col>
           </v-row>
         </v-col>
@@ -409,7 +408,7 @@
               <div>Standby Generator</div>
             </v-col>
             <v-col class="pa-0">
-              {{ dataObj.standByGenerator }}
+              {{ dataObj.standByGenerator ? dataObj.standByGenerator : "---" }}
             </v-col>
           </v-row>
         </v-col>
@@ -479,9 +478,10 @@
           </template>
         </v-data-table>
       </v-card>
+      <div v-else style="text-align: center">No data available</div>
     </div>
 
-    <!-- <div v-else style="text-align: center">No data available</div> -->
+    
     <!-- <div
       class="mx-3 px-2 py-3"
       style="border-radius: 10px; border: 1px solid #d3d3d3"
