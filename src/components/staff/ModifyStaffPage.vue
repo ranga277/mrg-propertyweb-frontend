@@ -70,19 +70,33 @@
                   Name
                   <div style="color: red">*</div>
                 </div>
-                <v-text-field
-                  class="custom-error-field"
-                  v-model="fullName"
-                  type="text"
-                  variant="outlined"
-                  density="compact"
-                  persistent-counter
-                  placeholder="First Name Last Name"
-                  bg-color="white"
-                  hide-details
-                  :rules="requiredRule"
-                  required
-                ></v-text-field>
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <v-select
+                    class="custom-error-field"
+                    :items="salutationList"
+                    v-model="salutation"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
+                    hide-details
+                    style="max-width: max-content"
+                    :rules="[(value) => !!value || 'Required']"
+                    required
+                  ></v-select>
+                  <v-text-field
+                    class="custom-error-field"
+                    v-model="fullName"
+                    type="text"
+                    variant="outlined"
+                    density="compact"
+                    persistent-counter
+                    placeholder="First Name Last Name"
+                    bg-color="white"
+                    hide-details
+                    :rules="requiredRule"
+                    required
+                  ></v-text-field>
+                </div>
               </v-col>
               <v-col cols="6" class="pb-0">
                 <div class="pb-2" style="display: flex; gap: 5px">
@@ -102,6 +116,165 @@
                   :rules="requiredRule"
                   required
                 ></v-text-field>
+              </v-col>
+              <v-col cols="6" class="pb-0">
+                <div class="pb-2" style="display: flex; gap: 5px">
+                  Whatsapp Number
+                  <!-- <div style="color: red">*</div> -->
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    justify-content: space-between;
+                  "
+                >
+                  <v-text-field
+                    class="custom-error-field"
+                    v-model="whatsAppNumber"
+                    placeholder="Whatsapp Number"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
+                    hide-details
+                    :readonly="sameAsMobile"
+                  ></v-text-field>
+                  <div
+                    style="
+                      display: flex;
+                      gap: 5%;
+                      align-items: center;
+                      justify-content: flex-end;
+                      width: 180px;
+                      text-align: end;
+                    "
+                  >
+                    <v-checkbox
+                      :color="primaryColor"
+                      v-model="sameAsMobile"
+                      hide-details
+                      density="compact"
+                      @update:modelValue="sameAsMobileChanged"
+                    ></v-checkbox>
+                    <div>Same as Mobile</div>
+                  </div>
+                </div>
+              </v-col>
+              <v-col cols="6" class="pb-0">
+                <div
+                  class="pb-2"
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  "
+                >
+                  <div>Other Numbers</div>
+                  <v-icon
+                    :color="primaryColor"
+                    style="cursor: pointer"
+                    @click="addOtherContacts"
+                    >mdi-plus</v-icon
+                  >
+                </div>
+                <div
+                  v-for="(item, index) in contactNumbers"
+                  :key="index"
+                  style="display: flex; align-items: center; gap: 10px"
+                >
+                  <v-select
+                    class="mb-2"
+                    :items="salutationList"
+                    v-model="item.salutation"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
+                    hide-details
+                    style="max-width: 100px"
+                  ></v-select>
+                  <v-text-field
+                    class="mb-2"
+                    placeholder="Contact Person Name"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
+                    v-model="item.name"
+                    hide-details
+                  ></v-text-field>
+                  <v-text-field
+                    class="mb-2"
+                    :placeholder="'Contact Number ' + (index + 1)"
+                    density="compact"
+                    variant="outlined"
+                    v-model="item.contactNumber"
+                    bg-color="white"
+                    hide-details
+                  ></v-text-field>
+                  <v-icon
+                    class="mb-2"
+                    :color="primaryColor"
+                    @click="clearContactNumbers(index)"
+                    :disabled="contactNumbers.length < 2"
+                    >mdi-close</v-icon
+                  >
+                </div>
+              </v-col>
+              <v-col cols="6" class="pb-0">
+                <div
+                  class="pb-2"
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  "
+                >
+                  <div>Emails</div>
+                  <v-icon
+                    :color="primaryColor"
+                    style="cursor: pointer"
+                    @click="addEmails"
+                    >mdi-plus</v-icon
+                  >
+                </div>
+                <div
+                  v-for="(item, index) in emails"
+                  :key="index"
+                  style="display: flex; align-items: center; gap: 10px"
+                >
+                  <v-text-field
+                    class="mb-2"
+                    v-model="emails[index]"
+                    type="email"
+                    placeholder="Email"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
+                    hide-details
+                  ></v-text-field>
+                  <v-icon
+                    class="mb-2"
+                    :color="primaryColor"
+                    @click="clearEmails(index)"
+                    :disabled="emails.length < 2"
+                    >mdi-close</v-icon
+                  >
+                </div>
+              </v-col>
+              <v-col cols="12" class="pb-0">
+                <div class="pb-2" style="display: flex; gap: 5px">
+                  Address
+                  <!-- <div style="color: red">*</div> -->
+                </div>
+                <v-textarea
+                  v-model="address"
+                  placeholder="Address"
+                  rows="2"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
+                  hide-details
+                ></v-textarea>
               </v-col>
               <v-col cols="6" class="pb-0">
                 <div class="pb-2" style="display: flex; gap: 5px">
@@ -148,56 +321,7 @@
                   ></v-text-field>
                 </div>
               </v-col>
-              <v-col cols="6" class="pb-0">
-                <div class="pb-2" style="display: flex; gap: 5px">
-                  Whatsapp Number
-                  <div style="color: red">*</div>
-                </div>
-                <v-text-field
-                  class="custom-error-field"
-                  v-model="whatsAppNumber"
-                  placeholder="Whatsapp Number"
-                  density="compact"
-                  variant="outlined"
-                  bg-color="white"
-                  hide-details
-                  :rules="requiredRule"
-                  required
-                ></v-text-field>
-              </v-col>
-              <v-col cols="6" class="pb-0">
-                <div class="pb-2" style="display: flex; gap: 5px">
-                  Email
-                  <div style="color: red">*</div>
-                </div>
-                <v-text-field
-                  class="custom-error-field"
-                  v-model="email"
-                  placeholder="Email"
-                  density="compact"
-                  variant="outlined"
-                  bg-color="white"
-                  hide-details
-                  type="email"
-                  :rules="requiredRule"
-                  required
-                ></v-text-field>
-              </v-col>
-              <v-col cols="12" class="pb-0">
-                <div class="pb-2" style="display: flex; gap: 5px">
-                  Address
-                  <!-- <div style="color: red">*</div> -->
-                </div>
-                <v-textarea
-                  v-model="address"
-                  placeholder="Address"
-                  rows="2"
-                  density="compact"
-                  variant="outlined"
-                  bg-color="white"
-                  hide-details
-                ></v-textarea>
-              </v-col>
+
               <!-- <v-col cols="4" class="pb-3">
               <div class="pb-2" style="display: flex; gap: 5px">
                 City
@@ -226,7 +350,7 @@
                 hide-details
               ></v-text-field>
             </v-col> -->
-              <v-col cols="6" class="pb-0">
+              <v-col cols="6">
                 <div class="pb-2" style="display: flex; gap: 5px">
                   Sales Division
                   <div style="color: red">*</div>
@@ -258,7 +382,7 @@
                   </div>
                 </v-radio-group>
               </v-col>
-              <v-col cols="6" class="pb-0">
+              <v-col cols="12" class="pb-0">
                 <div class="pb-2" style="display: flex; gap: 5px">
                   Property Category
                   <div style="color: red">*</div>
@@ -291,10 +415,9 @@
                   </div>
                 </v-radio-group>
               </v-col>
-
-              <v-col cols="6" class="pb-0">
+              <v-col cols="12" class="pb-0">
                 <div class="pb-2" style="display: flex; gap: 5px">
-                  Sub Categories
+                  Property Sub Categories
                   <div style="color: red">*</div>
                 </div>
                 <div
@@ -328,6 +451,53 @@
                   </div>
                 </div>
               </v-col>
+              <v-col cols="6" class="pb-0">
+                <div class="pb-2" style="display: flex; gap: 5px">
+                  Assign Price Range
+                  <div style="color: red">*</div>
+                </div>
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    align-items: center;
+                    gap: 10px;
+                  "
+                >
+                  <div>
+                    Min
+                    <v-text-field
+                      class="custom-error-field"
+                      v-model="priceRangeMin"
+                      type="number"
+                      variant="outlined"
+                      density="compact"
+                      persistent-counter
+                      placeholder="Min Price"
+                      bg-color="white"
+                      hide-details
+                      :rules="requiredRule"
+                      required
+                    ></v-text-field>
+                  </div>
+                  <div>
+                    Max
+                    <v-text-field
+                      class="custom-error-field"
+                      v-model="priceRangeMax"
+                      type="number"
+                      variant="outlined"
+                      density="compact"
+                      persistent-counter
+                      placeholder="Max Price"
+                      bg-color="white"
+                      hide-details
+                      :rules="requiredRule"
+                      required
+                    ></v-text-field>
+                  </div>
+                </div>
+              </v-col>
               <v-col cols="12" class="pb-3 pt-5">
                 <div
                   style="
@@ -338,69 +508,48 @@
                     gap: 5px;
                   "
                 >
-                  Allocated Areas
+                  Assign Locations
                   <div style="color: red">*</div>
                 </div>
-                <v-card
-                  class="pa-3 mb-3"
-                  variant="outlined"
-                  color="#cbcbcb"
-                  rounded="lg"
-                  v-if="allocatedAreasArray.length > 0"
+                <v-radio-group
+                  class="custom-error-field"
+                  hide-details
+                  inline
+                  v-model="wholeCountry"
+                  :rules="requiredRule"
+                  required
+                  @update:modelValue="wholeCountryChanged"
                 >
-                  <v-data-table
-                    density="compact"
-                    :headers="headers"
-                    :items="allocatedAreasArray"
-                    :fixed-header="true"
-                    class="custom-table"
-                    hide-default-footer
+                  <div
+                    style="
+                      display: flex;
+                      gap: 5px;
+                      flex-wrap: wrap;
+                      align-items: center;
+                    "
+                    v-for="(item, idx) in wholeCountryTypes"
+                    :key="idx"
+                    class="mr-10"
                   >
-                    <template v-slot:[`item.cities`]="props">
-                      {{ props.item.cities.join(",") }}
-                    </template>
-                    <template v-slot:[`item.action`]="props">
-                      <div
-                        v-if="props"
-                        style="
-                          display: flex;
-                          align-items: center;
-                          gap: 5%;
-                          flex-wrap: wrap;
-                        "
-                      >
-                        <v-btn
-                          @click.stop="
-                            openAddLocationsDialog('VIEW', props.item)
-                          "
-                          density="compact"
-                          variant="outlined"
-                          :color="btnColor"
-                          >View</v-btn
-                        >
-                        <v-btn
-                          @click.stop="removeSelectedArea(props.item)"
-                          density="compact"
-                          variant="outlined"
-                          :color="btnColor"
-                          >Remove</v-btn
-                        >
-                      </div>
-                    </template>
-                  </v-data-table>
-                </v-card>
-
-                <div style="display: flex; gap: 1%; align-items: center">
-                  <div v-if="allocatedAreasArray.length > 0">Add More</div>
-                  <v-btn
-                    variant="outlined"
-                    style="font-weight: bold"
-                    class="main-btn-color-class px-5"
-                    @click="openAddLocationsDialog('ADD')"
-                    ><v-icon class="mr-3">mdi-plus-box</v-icon>
-                    Locations
-                  </v-btn>
-                </div>
+                    <v-radio
+                      :color="primaryColor"
+                      :value="item.value"
+                      hide-details
+                    ></v-radio>
+                    {{ item.name }}
+                  </div>
+                </v-radio-group>
+                <!-- {{ allocatedAreasArray }} -->
+                <Treeselect
+                  v-if="options.length > 0 && wholeCountry == false"
+                  ref="treeselect"
+                  v-model="allocatedAreasArray"
+                  :multiple="true"
+                  :options="options"
+                  value-format="object"
+                  :key="refreshKeyTreeview"
+                  placeholder="Select Areas to continue"
+                />
               </v-col>
             </v-row>
           </v-form>
@@ -416,13 +565,14 @@
             style="font-size: 18px; font-weight: bold"
             class="secondary-txt-color mb-2"
           >
-            Related Documents
+            NIC / Passport Number / Business Registration Number Related
+            Documents
           </div>
           <div
             class="pb-2"
             style="display: flex; gap: 5px; font-weight: bold; font-size: 16px"
           >
-            {{ idType }}
+            <!-- {{ idType }} -->
             <!-- <div style="color: red">*</div> -->
           </div>
           <div
@@ -578,6 +728,169 @@
           </div>
         </v-col>
       </v-row>
+      <v-row class="rowContainerWrapper px-3 pt-3 pb-1">
+        <v-col
+          cols="12"
+          class="main-v-card-border-color-class"
+          style="border-radius: 10px; background-color: white"
+        >
+          <div
+            style="
+              font-size: 18px;
+              font-weight: bold;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+            "
+            class="secondary-txt-color mb-2"
+          >
+            <div>Other Related Documents</div>
+            <div>
+              <v-btn
+                @click="openDrawerNavigation"
+                class="main-btn-theme-class"
+                variant="outlined"
+                style="font-weight: 600; display: flex; background-color: white"
+              >
+                <v-icon class="mr-3">mdi-upload</v-icon>
+                Upload New document
+              </v-btn>
+            </div>
+          </div>
+          <div
+            class="pb-2"
+            style="display: flex; gap: 5px; font-weight: bold; font-size: 16px"
+          >
+            <!-- {{ idType }} -->
+            <!-- <div style="color: red">*</div> -->
+          </div>
+          <div
+            style="border-radius: 10px"
+            class="main-v-card-border-color-class mt-2"
+          >
+            <v-data-table
+              :headers="headers"
+              :loading="loading"
+              :items="otherRelatedItems"
+              :fixed-header="true"
+              item-value="adGroupID"
+              :items-per-page="itemsPerPage"
+              class="custom-table"
+              @click:row="selectedRow"
+              hide-default-footer
+            >
+              <!-- <template v-slot:[`item.docLink`]="props">
+          <div v-for="(item, index) in props.item.docLink" :key="index">
+            <a :href="props.item.docLink">{{ item }}</a>
+          </div>
+        </template> -->
+              <template v-slot:[`item.docIcon`]="props">
+                <v-img
+                  width="50"
+                  v-if="
+                    props.item.status == 'NEW' && props.item.received == false
+                  "
+                  src="@/assets/img/emptyDocIcon.svg"
+                ></v-img>
+                <v-img
+                  width="50"
+                  v-else-if="props.item.mediaType == 'pdf'"
+                  src="@/assets/img/pdfIcon.svg"
+                ></v-img>
+                <v-img
+                  width="50"
+                  v-else-if="props.item.mediaType == 'image'"
+                  src="@/assets/img/docIcon.svg"
+                ></v-img>
+              </template>
+              <template v-slot:[`item.action`]="props">
+                <div
+                  v-if="props"
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 5%;
+                    flex-wrap: wrap;
+                    justify-content: center;
+                  "
+                >
+                  <v-btn
+                    v-if="
+                      checkUserPermissions([
+                        UserRoleEnums.CEO,
+                        UserRoleEnums.MANAGER,
+                        UserRoleEnums.BDE,
+                        UserRoleEnums.FRANCHISEE,
+                        UserRoleEnums.TC,
+                      ]) &&
+                      ((props.item.status == DocumentStatusEnums.NEW &&
+                        props.item.received == true) ||
+                        (props.item.status == DocumentStatusEnums.REJECTED &&
+                          props.item.received == true) ||
+                        (props.item.status == DocumentStatusEnums.ACCEPTED &&
+                          props.item.received == true))
+                    "
+                    rounded
+                    variant="outlined"
+                    :color="btnColor"
+                    width="100px"
+                    @click.stop="viewDocument(props.item)"
+                    >View</v-btn
+                  >
+                  <!-- <v-btn
+                        v-if="
+                          checkUserPermissions([
+                            UserRoleEnums.CEO,
+                            UserRoleEnums.MANAGER,
+                            UserRoleEnums.BDE,
+                            UserRoleEnums.FRANCHISEE,
+                            UserRoleEnums.TC,
+                          ]) &&
+                          ((props.item.status == DocumentStatusEnums.NEW &&
+                            props.item.received == true) ||
+                            (props.item.status ==
+                              DocumentStatusEnums.REJECTED &&
+                              props.item.received == true) ||
+                            (props.item.status ==
+                              DocumentStatusEnums.ACCEPTED &&
+                              props.item.received == true))
+                        "
+                        rounded
+                        variant="outlined"
+                        :color="btnColor"
+                        width="100px"
+                        @click.stop="editDocument(props.item)"
+                        >Edit</v-btn
+                      > -->
+                  <v-btn
+                    rounded
+                    variant="outlined"
+                    :color="primaryColor"
+                    width="100px"
+                    v-if="
+                      checkUserPermissions([
+                        UserRoleEnums.CEO,
+                        UserRoleEnums.MANAGER,
+                        UserRoleEnums.BDE,
+                        UserRoleEnums.FRANCHISEE,
+                        UserRoleEnums.TC,
+                      ]) &&
+                      ((props.item.status == DocumentStatusEnums.NEW &&
+                        props.item.received == true) ||
+                        (props.item.status == DocumentStatusEnums.REJECTED &&
+                          props.item.received == true) ||
+                        (props.item.status == DocumentStatusEnums.ACCEPTED &&
+                          props.item.received == true))
+                    "
+                    @click.stop="deleteDocument(props.item)"
+                    >Delete</v-btn
+                  >
+                </div>
+              </template>
+            </v-data-table>
+          </div>
+        </v-col>
+      </v-row>
     </div>
     <v-row
       class="rowContainerWrapper d-flex align-center justify-center py-3 list-wrapper-background-color"
@@ -615,6 +928,21 @@
       @close-dialog-set-location="closeAddLocationsDialog"
       @set-locations-emitted="setLocationsTriggered"
     />
+    <OtherRelatedDocumentUploadNavigationDrawer
+      :documentType="'Staff Other Related'"
+    />
+    <PdfViewerDialog
+      :title="'View PDF'"
+      :viewItem="viewItem"
+      :showDialog="showPdfDialog"
+      @close-dialog="closePdfDialog"
+    />
+    <ImageViewerDialog
+      :title="'View Image'"
+      :viewItem="viewItem"
+      :showDialog="showImageDialog"
+      @close-dialog="closeImageDialog"
+    />
   </div>
 </template>
 
@@ -627,16 +955,34 @@ import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
 import { PropertyTypeEnums, StaffTypesEnums } from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
 import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json";
+import Treeselect from "vue3-treeselect";
+import "vue3-treeselect/dist/vue3-treeselect.css";
+import AreasJson from "@/components/defaultJsons/areasJson.json";
+import { UserRoleEnums, DocumentStatusEnums } from "@/commons/enums";
+import OtherRelatedDocumentUploadNavigationDrawer from "@/components/OtherRelatedDocumentUploadNavigationDrawer.vue";
+import PdfViewerDialog from "@/components/mediaViewers/PdfViewerDialog.vue";
+import ImageViewerDialog from "@/components/mediaViewers/ImageViewerDialog.vue";
+import { mapGetters } from "vuex";
 
 export default {
   data() {
     return {
+      UserRoleEnums,
+      DocumentStatusEnums,
+      itemsPerPage: -1,
       primaryColor: ColorVariables.mainTxtColor,
       btnColor: ColorVariables.mainBtnColor,
       showLoactionsDialog: false,
       fullName: "",
       mobileNumber: "",
-      email: "",
+      emails: [""],
+      contactNumbers: [
+        {
+          salutation: "Mr.",
+          contactNumber: "",
+          name: "",
+        },
+      ],
       whatsAppNumber: "",
       address: "",
       idNumber: "",
@@ -687,30 +1033,250 @@ export default {
       ],
       selectedLocationObj: {},
       headers: [
-        { title: "Cities", key: "cities" },
-        { title: "Latitude", key: "latitude" },
-        { title: "Longitude", key: "longitude" },
-        { title: "Radius", key: "radius" },
-        { title: "Action", key: "action" },
+        {
+          title: "",
+          key: "docIcon",
+          width: "5px",
+        },
+        {
+          title: "Name",
+          key: "name",
+        },
+        {
+          title: "Description",
+          key: "description",
+          width: "300px",
+        },
+        {
+          title: "Actions",
+          align: "center",
+          key: "action",
+        },
       ],
       idType: "NIC",
       idTypes: ["NIC", "Passport Number", "BR"],
       requiredRule: [(v) => !!v || "*Required"],
+      salutationList: CommonFunctions.getSalutationsList(),
+      salutation: "Mr.",
+      sameAsMobile: false,
+      priceRangeMin: 0,
+      priceRangeMax: 0,
+      wholeCountryTypes: [
+        {
+          name: "Whole Country",
+          value: true,
+        },
+        {
+          name: "By Area",
+          value: false,
+        },
+      ],
+      wholeCountry: true,
+      loading: false,
+      otherRelatedItems: [],
+      viewItem: {},
+      showImageDialog: false,
+      showPdfDialog: false,
+      phone: null,
+      refreshkey: Math.random(),
+      options: JSON.parse(JSON.stringify(AreasJson)),
+      refreshKeyTreeview: Math.random(),
     };
   },
   components: {
     SetAcceptableLocation,
+    Treeselect,
+    OtherRelatedDocumentUploadNavigationDrawer,
+    PdfViewerDialog,
+    ImageViewerDialog,
+  },
+  mounted() {
+    EventBus.on("other-document-upload-data-emitted", this.otherDocumentsAdded);
+  },
+  beforeUnmount() {
+    EventBus.off(
+      "other-document-upload-data-emitted",
+      this.otherDocumentsAdded
+    );
+  },
+  computed: {
+    ...mapGetters(["getUser"]),
   },
   created() {
-    if (this.$route.params.id != "x") {
-      this.getStaff(this.$route.params.id);
-    }
     this.categoryList = JSON.parse(JSON.stringify(SubCategoriesJson))[
       this.propertyClass
     ];
+    if (this.$route.params.id != "x") {
+      this.getStaff(this.$route.params.id);
+    } else {
+      var array = JSON.parse(JSON.stringify(SubCategoriesJson))[
+        this.propertyClass
+      ];
+      for (let index = 0; index < array.length; index++) {
+        const element = array[index];
+        this.categories.push(element.value);
+      }
+    }
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    wholeCountryChanged() {
+      if (this.wholeCountry) {
+        this.allocatedAreasArray = [];
+        this.refreshKeyTreeview = Math.random();
+      }
+    },
+    viewDocument(item) {
+      this.viewItem = item;
+      if (item.mediaType == "image") {
+        this.showImageDialog = true;
+      } else if (item.mediaType == "pdf") {
+        this.showPdfDialog = true;
+      }
+    },
+    closeImageDialog() {
+      this.showImageDialog = false;
+      this.viewItem = {};
+    },
+    closePdfDialog() {
+      this.showPdfDialog = false;
+      this.viewItem = {};
+    },
+    deleteDocument(document) {
+      this.loading = true;
+      this.setProcessing(true);
+      const options = {
+        id: document.documentId,
+        data: {},
+      };
+
+      Service.deleteDocument(
+        options,
+        (res) => {
+          if (res.status == 204) {
+            this.Alert.success("Document deleted successfully!", false);
+            this.otherRelatedItems = this.otherRelatedItems.filter(
+              (x) => x.documentId != options.id
+            );
+            this.documents = this.documents.filter(
+              (x) => x.documentId != options.id
+            );
+            this.setProcessing(false);
+            this.loading = false;
+          }
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+          this.loading = false;
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    otherDocumentsAdded(document) {
+      this.loading = true;
+      const options = {
+        isThumb: true,
+        id: document.documentId,
+      };
+      const optionsOriginal = {
+        isThumb: false,
+        id: document.documentId,
+      };
+      document.documentUrl = document.received
+        ? Service.getMedia(options) + "&random=" + Math.random()
+        : "";
+      document.documentUrlOriginal = document.received
+        ? Service.getMedia(optionsOriginal) + "&random=" + Math.random()
+        : "";
+      var findIndex = this.otherRelatedItems.findIndex(
+        (x) => x.documentId == document.documentId
+      );
+      if (findIndex != -1) {
+        this.otherRelatedItems[findIndex] = document;
+        this.documents[findIndex] = document;
+      } else {
+        this.otherRelatedItems.push(document);
+        this.documents.push(document);
+      }
+      this.loading = false;
+    },
+    openDrawerNavigation() {
+      EventBus.emit("open-drawer-other-related-document-upload", {});
+    },
+    selectedRow() {
+      console.log("selectedRow");
+    },
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
+    addEmails() {
+      if (this.isEmailValuesEmpty() == false) {
+        this.emails.push("");
+      } else {
+        this.Alert.info("Fill Existing email text box to add new", false);
+      }
+    },
+    clearContactNumbers(index) {
+      this.contactNumbers.splice(index, 1);
+    },
+    clearEmails(index) {
+      this.emails.splice(index, 1);
+    },
+    isOtherContactsValuesEmpty() {
+      var returnVal = false;
+      for (let index = 0; index < this.contactNumbers.length; index++) {
+        const element = this.contactNumbers[index];
+        if (element.salutation && element.contactNumber && element.name)
+          returnVal = false;
+        else {
+          returnVal = true;
+          break;
+        }
+      }
+      return returnVal;
+    },
+    isEmailValuesEmpty() {
+      var returnVal = false;
+      for (let index = 0; index < this.emails.length; index++) {
+        const element = this.emails[index];
+        if (element) returnVal = false;
+        else {
+          returnVal = true;
+          break;
+        }
+      }
+      return returnVal;
+    },
+    addOtherContacts() {
+      if (this.isOtherContactsValuesEmpty() == false) {
+        this.contactNumbers.push({
+          salutation: "Mr.",
+          contactNumber: "",
+          name: "",
+        });
+      } else {
+        this.Alert.info(
+          "Fill Existing other contacts text box to add new",
+          false
+        );
+      }
+    },
+    mobileNumberChanged() {
+      if (this.sameAsMobile) {
+        this.whatsAppNumber = this.mobileNumber;
+      }
+    },
+    sameAsMobileChanged() {
+      if (this.sameAsMobile && this.mobileNumber) {
+        this.whatsAppNumber = this.mobileNumber;
+      }
+    },
     idTypeChanged() {
       this.idNumber = "";
       this.documents = [];
@@ -729,50 +1295,93 @@ export default {
       Service.getStaff(
         options,
         (res) => {
+          this.salutation = res.data.salutation;
           this.fullName = res.data.fullName;
           this.whatsAppNumber = res.data.whatsAppNumber;
           this.email = res.data.email;
           this.address = res.data.address;
           this.mobileNumber = res.data.mobileNumber;
+          this.sameAsMobile = res.data.sameAsMobile;
           this.propertyClass = res.data.propertyClass;
           this.transactionType = res.data.transactionType;
           this.idNumber = res.data.idNumber;
           this.idType = res.data.idType;
           this.categories = res.data.categories;
+          if (res.data.categories.length > 0) {
+            this.categories = res.data.categories;
+          } else {
+            var array = JSON.parse(JSON.stringify(SubCategoriesJson))[
+              this.propertyClass
+            ];
+            for (let index = 0; index < array.length; index++) {
+              const element = array[index];
+              this.categories.push(element.value);
+            }
+          }
+          this.wholeCountry = res.data.wholeCountry;
+          this.priceRangeMax = res.data.priceRangeMax;
+          this.priceRangeMin = res.data.priceRangeMin;
           this.categoryList = JSON.parse(JSON.stringify(SubCategoriesJson))[
             this.propertyClass
           ];
+          this.contactNumbers = res.data.otherContactNumbers;
+          if (this.contactNumbers.length == 0) {
+            this.contactNumbers.push({
+              salutation: "Mr.",
+              contactNumber: "",
+              name: "",
+            });
+          }
+          this.emails = res.data.emails;
+          if (this.emails.length == 0) {
+            this.emails.push("");
+          }
           if (res.data.documents.length > 0) {
             res.data.documents.forEach((element) => {
               const options = {
                 isThumb: true,
                 id: element.documentId,
               };
-              element.documentUrl =
-                Service.getMedia(options) + "&random=" + Math.random();
-              if (element.name == "Staff NIC Front") {
+              const optionsOriginal = {
+                isThumb: false,
+                id: element.documentId,
+              };
+              element.documentUrl = element.received
+                ? Service.getMedia(options) + "&random=" + Math.random()
+                : "";
+              element.documentUrlOriginal = element.received
+                ? Service.getMedia(optionsOriginal) + "&random=" + Math.random()
+                : "";
+              if (element.name == "Staff NIC Front" && element.type == "NIC") {
                 this.frontObj = element;
-              } else if (element.name == "Staff NIC Back") {
+              } else if (
+                element.name == "Staff NIC Back" &&
+                element.type == "NIC"
+              ) {
                 this.backObj = element;
               } else if (
-                element.name == "Staff Passport Number Identification"
+                element.name == "Staff Passport Number Identification" &&
+                element.type == "Passport Number"
               ) {
                 this.frontObj = element;
-              } else if (element.name == "Staff BR Identification") {
+              } else if (
+                element.name == "Staff BR Identification" &&
+                element.type == "BR"
+              ) {
                 this.frontObj = element;
+              } else if (element.type == "Staff Other Related") {
+                this.otherRelatedItems.push(element);
               }
             });
           }
           this.documents = res.data.documents;
           this.allocatedAreasArray = [];
           if (res.data.allocateAreas.length > 0) {
-            res.data.allocateAreas.forEach((element, index) => {
-              element.lat = element.latitude;
-              element.lng = element.longitude;
-              element.sortIndex = index;
+            res.data.allocateAreas.forEach((element) => {
               this.allocatedAreasArray.push(element);
             });
           }
+          this.refreshKeyTreeview = Math.random();
           this.setProcessing(false);
         },
         (err) => {
@@ -843,26 +1452,36 @@ export default {
     createStaff() {
       if (
         this.$refs.formStaff.validate() &&
+        this.salutation &&
         this.fullName &&
         this.mobileNumber &&
-        this.whatsAppNumber &&
-        this.email &&
         this.propertyClass &&
         this.transactionType &&
         this.categories.length > 0
       ) {
-        if (this.allocatedAreasArray.length > 0) {
+        if ((this.wholeCountry == false && this.allocatedAreasArray.length > 0) ||
+        this.wholeCountry) {
           this.setProcessing(true);
+          const contactNumbers = this.contactNumbers.filter(
+            (x) => x.contactNumber != ""
+          );
+          const emails = this.emails.filter((x) => x != "");
           const options = {
             data: {
+              salutation: this.salutation,
               type: this.tabValue,
               fullName: this.fullName,
               mobileNumber: this.mobileNumber,
+              sameAsMobile: this.sameAsMobile,
               whatsAppNumber: this.whatsAppNumber,
-              email: this.email,
+              otherContactNumbers: contactNumbers ?? [],
+              emails: emails ?? [],
               address: this.address,
               idNumber: this.idNumber,
               idType: this.idType,
+              priceRangeMax: this.priceRangeMax,
+              priceRangeMin: this.priceRangeMin,
+              wholeCountry: this.wholeCountry,
               allocateAreas: this.allocatedAreasArray,
               documents: this.documents,
               propertyClass: this.propertyClass,
@@ -898,27 +1517,37 @@ export default {
     updateStaff() {
       if (
         this.$refs.formStaff.validate() &&
+        this.salutation &&
         this.fullName &&
         this.mobileNumber &&
-        this.whatsAppNumber &&
-        this.email &&
         this.propertyClass &&
         this.transactionType &&
         this.categories.length > 0
       ) {
-        if (this.allocatedAreasArray.length > 0) {
+        if ((this.wholeCountry == false && this.allocatedAreasArray.length > 0) ||
+        this.wholeCountry) {
           this.setProcessing(true);
+          const contactNumbers = this.contactNumbers.filter(
+            (x) => x.contactNumber != ""
+          );
+          const emails = this.emails.filter((x) => x != "");
           const options = {
             data: {
               staffId: this.$route.params.id,
+              salutation: this.salutation,
               type: this.tabValue,
               fullName: this.fullName,
               mobileNumber: this.mobileNumber,
+              sameAsMobile: this.sameAsMobile,
               whatsAppNumber: this.whatsAppNumber,
-              email: this.email,
+              otherContactNumbers: contactNumbers ?? [],
+              emails: emails ?? [],
               address: this.address,
               idNumber: this.idNumber,
               idType: this.idType,
+              priceRangeMax: this.priceRangeMax,
+              priceRangeMin: this.priceRangeMin,
+              wholeCountry: this.wholeCountry,
               allocateAreas: this.allocatedAreasArray,
               documents: this.documents,
               propertyClass: this.propertyClass,
@@ -952,9 +1581,18 @@ export default {
       }
     },
     resetData() {
+      this.salutation = "Mr.";
       this.fullName = "";
       this.whatsAppNumber = "";
-      this.email = "";
+      this.sameAsMobile = false;
+      this.contactNumbers = [
+        {
+          salutation: "Mr.",
+          contactNumber: "",
+          name: "",
+        },
+      ];
+      this.emails = [""];
       this.address = "";
       this.mobileNumber = "";
       this.transactionType = "RENT";
@@ -968,6 +1606,7 @@ export default {
       this.allocatedAreasArray = [];
       this.tabValue = StaffTypesEnums.BDE;
       this.categories = [];
+      this.wholeCountry = false;
     },
     handleFileUpload(e, side, type) {
       var files = e.target.files || e.dataTransfer.files;
