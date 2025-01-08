@@ -161,65 +161,73 @@
                         class="rowContainerWrapper"
                         style="display: flex; align-items: center; gap: 10px"
                       >
-                          <div style="display: flex; gap: 5px">
-                            Sales Divition
-                            <div style="color: red">*</div>
+                        <div style="display: flex; gap: 5px">
+                          Sales Divition
+                          <div style="color: red">*</div>
+                        </div>
+                        <div>
+                          <div style="display: flex; align-items: center">
+                            <v-checkbox
+                              v-if="
+                                checkUserPermissions([
+                                  UserRoleEnums.CEO,
+                                  UserRoleEnums.MANAGER,
+                                ]) ||
+                                (checkUserPermissions([
+                                  UserRoleEnums.BDE,
+                                  UserRoleEnums.FRANCHISEE,
+                                ])
+                                  ? getUserDetails.transactionType == 'RENT'
+                                    ? true
+                                    : false
+                                  : false)
+                              "
+                              class="mr-4"
+                              hide-details
+                              v-model="rent"
+                              density="compact"
+                              label="Rent"
+                              :color="primaryColor"
+                              @update:model-value="setRentAndSell('Rent', rent)"
+                              :readonly="
+                                checkUserPermissions([
+                                  UserRoleEnums.BDE,
+                                  UserRoleEnums.FRANCHISEE,
+                                ])
+                              "
+                            >
+                            </v-checkbox>
+                            <v-checkbox
+                              v-if="
+                                checkUserPermissions([
+                                  UserRoleEnums.CEO,
+                                  UserRoleEnums.MANAGER,
+                                ]) ||
+                                (checkUserPermissions([
+                                  UserRoleEnums.BDE,
+                                  UserRoleEnums.FRANCHISEE,
+                                ])
+                                  ? getUserDetails.transactionType == 'SELL'
+                                    ? true
+                                    : false
+                                  : false)
+                              "
+                              hide-details
+                              v-model="sell"
+                              density="compact"
+                              label="Sell"
+                              :color="primaryColor"
+                              @update:model-value="setRentAndSell('Sell', sell)"
+                              :readonly="
+                                checkUserPermissions([
+                                  UserRoleEnums.BDE,
+                                  UserRoleEnums.FRANCHISEE,
+                                ])
+                              "
+                            >
+                            </v-checkbox>
                           </div>
-                          <div>
-                            <div style="display: flex; align-items: center">
-                              <v-checkbox
-                                v-if="
-                                  checkUserPermissions([
-                                    UserRoleEnums.CEO,
-                                    UserRoleEnums.MANAGER,
-                                  ]) ||
-                                  (checkUserPermissions([
-                                    UserRoleEnums.BDE,
-                                    UserRoleEnums.FRANCHISEE,
-                                  ])
-                                    ? getUserDetails.transactionType == 'RENT'
-                                      ? true
-                                      : false
-                                    : false)
-                                "
-                                class="mr-4"
-                                hide-details
-                                v-model="rent"
-                                density="compact"
-                                label="Rent"
-                                :color="primaryColor"
-                                @update:model-value="
-                                  setRentAndSell('Rent', rent)
-                                "
-                              >
-                              </v-checkbox>
-                              <v-checkbox
-                                v-if="
-                                  checkUserPermissions([
-                                    UserRoleEnums.CEO,
-                                    UserRoleEnums.MANAGER,
-                                  ]) ||
-                                  (checkUserPermissions([
-                                    UserRoleEnums.BDE,
-                                    UserRoleEnums.FRANCHISEE,
-                                  ])
-                                    ? getUserDetails.transactionType == 'SELL'
-                                      ? true
-                                      : false
-                                    : false)
-                                "
-                                hide-details
-                                v-model="sell"
-                                density="compact"
-                                label="Sell"
-                                :color="primaryColor"
-                                @update:model-value="
-                                  setRentAndSell('Sell', sell)
-                                "
-                              >
-                              </v-checkbox>
-                            </div>
-                          </div>
+                        </div>
                       </v-row>
                       <div v-if="rent">
                         <v-row
@@ -3065,6 +3073,20 @@ export default {
     } else {
       if (this.$route.query.id) {
         this.requestObj.sellerId = this.$route.query.id;
+      }
+      if (
+        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      ) {
+        if (this.getUserDetails.transactionType == "RENT") {
+          this.rent = true;
+          this.setRentAndSell("Rent", true);
+        } else {
+          this.sell = true;
+          this.setRentAndSell("Sell", true);
+        }
+      } else {
+        this.rent = false;
+        this.sell = false;
       }
     }
     this.categoryList = JSON.parse(JSON.stringify(SubCategoriesJson))[
