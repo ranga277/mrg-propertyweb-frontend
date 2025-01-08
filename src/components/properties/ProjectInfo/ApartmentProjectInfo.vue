@@ -25,6 +25,16 @@
         <v-col class="px-0 pr-3" cols="6">
           <v-row class="rowContainerWrapper" style="align-items: center;">
             <v-col class="pa-0">
+              <div class="pb-2">Project Id</div>
+            </v-col>
+            <v-col class="pa-0">
+              {{ dataObj.projectId ? dataObj.projectId: "---" }}
+            </v-col>
+          </v-row>
+        </v-col>
+        <v-col class="px-0 pl-3" cols="6">
+          <v-row class="rowContainerWrapper" style="align-items: center;">
+            <v-col class="pa-0">
               <div class="pb-2">Project Name</div>
             </v-col>
             <v-col class="pa-0">
@@ -32,7 +42,7 @@
             </v-col>
           </v-row>
         </v-col>
-        <v-col class="px-0 pl-3" cols="6">
+        <v-col class="px-0 pr-3" cols="6">
           <v-row class="rowContainerWrapper" style="align-items: center;">
             <v-col class="pa-0">
               <div class="pb-2">Developer</div>
@@ -42,7 +52,7 @@
             </v-col>
           </v-row>
         </v-col>
-        <v-col class="px-0 pr-3" cols="6">
+        <v-col class="px-0 pl-3" cols="6">
           <v-row class="rowContainerWrapper" style="align-items: center;">
             <v-col class="pa-0">
               <div class="pb-2">Project Address</div>
@@ -52,7 +62,7 @@
             </v-col>
           </v-row>
         </v-col>
-        <v-col class="px-0 pl-3" cols="6">
+        <v-col class="px-0 pr-3" cols="6">
           <v-row class="rowContainerWrapper" style="align-items: center;">
             <v-col class="pa-0">
               <div class="pb-2">Contractor</div>
@@ -62,7 +72,7 @@
             </v-col>
           </v-row>
         </v-col>
-        <v-col class="px-0 pr-3" cols="6" >
+        <v-col class="px-0 pl-3" cols="6" >
           <v-row class="rowContainerWrapper" style="align-items: center;">
             <v-col class="pa-0">
               <div class="pb-2">Location Pin</div>
@@ -72,7 +82,7 @@
             </v-col>
           </v-row>
         </v-col>
-        <v-col class="px-0 pl-3" cols="6">
+        <v-col class="px-0 pr-3" cols="6">
           <v-row class="rowContainerWrapper" style="align-items: center;">
             <v-col class="pa-0">
               <div class="pb-2">Additional Notes</div>

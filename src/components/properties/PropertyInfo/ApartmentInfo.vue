@@ -51,7 +51,7 @@
           >
             <div class="mr-2">Seller Name:</div>
             <div>
-              {{ dataObj.sellerName ? dataObj.sellerName : "---" }}
+              {{ dataObj.sellerSalutation && dataObj.sellerName ? dataObj.sellerSalutation + ' ' + dataObj.sellerName : "---" }}
             </div>
             <v-radio-group
               v-model="dataObj.ownership"
@@ -122,7 +122,7 @@
         style="gap: 10px"
       >
         <div class="mr-2">Rent Franchisee :</div>
-        <div>{{ dataObj.rentAgentName ? dataObj.rentAgentName : "---" }}</div>
+        <div>{{ dataObj.rentAgentSalutation && dataObj.rentAgentName ? dataObj.rentAgentSalutation + ' ' + dataObj.rentAgentName : "---" }}</div>
       </v-row>
       <v-row
         v-if="dataObj.sellAgentId"
@@ -131,7 +131,7 @@
       >
         <div class="mr-2">Sell Franchisee :</div>
         <div>
-          {{ dataObj.sellAgentName ? dataObj.sellAgentName : "---" }}
+          {{ dataObj.sellAgentSalutation && dataObj.sellAgentName ? dataObj.sellAgentSalutation + ' ' + dataObj.sellAgentName : "---" }}
         </div>
       </v-row>
       <v-row
