@@ -40,7 +40,7 @@
         </v-row>
         <div
           style="display: flex; height: 100px; overflow-y: auto; flex: 1 0 auto"
-          class="my-2"
+          class=""
         >
           <v-row class="rowContainerWrapper">
             <v-col class="pa-0" style="display: flex; flex-direction: column">
