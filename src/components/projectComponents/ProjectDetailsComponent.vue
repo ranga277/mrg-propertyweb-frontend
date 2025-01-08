@@ -4,7 +4,6 @@
     style="display: flex; flex: 1 0 auto"
   >
     <v-card
-      class="pa-2"
       style="display: flex; flex-direction: column; flex: 1 0 auto"
       flat
       color="transparent"
@@ -46,7 +45,7 @@
 
       <!-- {{ selectedProperty }} -->
       <div
-        class="main-v-card-border-color-class pa-2 mt-2"
+        class="main-v-card-border-color-class pa-2"
         style="
           border-radius: 10px;
           background-color: white;
