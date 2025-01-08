@@ -102,7 +102,11 @@
                     style="display: flex; align-items: center; flex: 0"
                   >
                     <v-col class="pa-0 pr-3" cols="6">
-                      <v-row class="rowContainerWrapper d-flex align-center">
+                      <v-row class="rowContainerWrapper d-flex align-center" style="display: flex; gap: 10px">
+                        <div style="display: flex; gap: 5px">
+                          Project
+                          <div style="color: red">*</div>
+                        </div>
                         <v-select
                           class="custom-error-field"
                           hide-details
@@ -329,7 +333,7 @@
                     Property rent information
                   </v-row>
                   <div style="display: flex; flex-direction: column; gap: 10px">
-                    <v-row
+                    <!-- <v-row
                       class="rowContainerWrapper"
                       style="display: flex; align-items: center"
                     >
@@ -361,7 +365,7 @@
                           </div>
                         </v-radio-group>
                       </v-col>
-                    </v-row>
+                    </v-row> -->
 
                     <v-row
                       class="rowContainerWrapper"

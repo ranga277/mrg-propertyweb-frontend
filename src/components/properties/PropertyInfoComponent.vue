@@ -36,7 +36,7 @@
             Object.keys(projectRequestObj).length > 0
           "
           class="rowContainerWrapper"
-          style="border-radius: 10px; border: 1px solid #d3d3d3"
+          style="border-radius: 10px; border: 1px solid #d3d3d3; padding: 10px;"
           :style="{ 'overflow-y': scrollNotNeeded ? 'none' : 'auto' }"
         >
           <ApartmentProjectInfo :projectRequestObj="projectRequestObj" />
