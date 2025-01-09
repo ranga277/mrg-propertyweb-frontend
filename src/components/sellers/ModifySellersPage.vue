@@ -364,12 +364,14 @@
                       bg-color="white"
                       hide-details
                       :disabled="!overseasNumber.contactNumber"
+                      :rules="[(value) => !!value || 'Required']"
+                      class="custom-error-field"
+                      required
                     ></v-autocomplete>
                   </v-col>
                   <v-col cols="3" class="pb-0">
                     <div class="pb-2">Seller's Overseas Country</div>
                     <v-text-field
-                      class="custom-prefix-text"
                       v-model="overseasNumber.country"
                       placeholder="Country Auto Generated"
                       density="compact"
@@ -378,6 +380,9 @@
                       hide-details
                       readonly
                       :disabled="!overseasNumber.contactNumber"
+                      :rules="[(value) => !!value || 'Required']"
+                      class="custom-prefix-text custom-error-field"
+                      required
                     ></v-text-field>
                   </v-col>
                   <!-- <v-col cols="6" class="pb-0">
@@ -1471,7 +1476,9 @@ export default {
         this.primaryContact &&
         this.salutation &&
         (this.type == "PERSONAL" ||
-          (this.type == "COOPERATE" && this.authorizedPerson))
+          (this.type == "COOPERATE" && this.authorizedPerson)) &&
+        (!this.overseasNumber.contactNumber ||
+          (this.overseasNumber.contactNumber && this.overseasNumber.timeZone))
       ) {
         this.setProcessing(true);
         const dateEpoch = new Date(this.dateOfAdvertisement).getTime();
@@ -1534,7 +1541,9 @@ export default {
         this.primaryContact &&
         this.salutation &&
         (this.type == "PERSONAL" ||
-          (this.type == "COOPERATE" && this.authorizedPerson))
+          (this.type == "COOPERATE" && this.authorizedPerson)) &&
+        (!this.overseasNumber.contactNumber ||
+          (this.overseasNumber.contactNumber && this.overseasNumber.timeZone))
       ) {
         this.setProcessing(true);
         const dateEpoch = new Date(this.dateOfAdvertisement).getTime();
