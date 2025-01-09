@@ -1104,7 +1104,7 @@
                             hide-details
                             variant="outlined"
                             :items="towerList"
-                            @update:model-value="getNoOfFloorsAndUnits"
+                            @update:model-value="getNoOfFloorsAndUnits(false)"
                           >
                           </v-select>
                         </v-col>
@@ -2885,7 +2885,7 @@ export default {
             const element = this.selectedProject.towers[index];
             this.towerList.push(element.name);
           }
-          this.getNoOfFloorsAndUnits();
+          this.getNoOfFloorsAndUnits(true);
           console.log("selectedProject", this.selectedProject);
           this.setProcessing(false);
         },
@@ -3023,15 +3023,18 @@ export default {
         return valid;
       }
     },
-    getNoOfFloorsAndUnits() {
+    getNoOfFloorsAndUnits(created) {
+      console.log("created",created);
       if (
         Object.keys(this.selectedProject).length > 0 &&
         this.selectedProject.towers.length > 0 &&
         this.requestObj.towerNoOrName
       ) {
         this.floorList = [];
-        this.requestObj.floorNo = null;
-        this.requestObj.noOfUnitsOnFloor = null;
+        if (!created) {
+          this.requestObj.floorNo = null;
+          this.requestObj.noOfUnitsOnFloor = null;
+        }
         var tower = this.selectedProject.towers.find(
           (e) => e.name === this.requestObj.towerNoOrName
         );
