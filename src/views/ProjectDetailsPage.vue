@@ -33,6 +33,12 @@
               class="main-btn-theme-class"
               variant="outlined"
               style="font-weight: 600; display: flex; background-color: white"
+              v-if="
+        checkUserPermissions([
+          UserRoleEnums.CEO,
+          UserRoleEnums.MANAGER,
+        ])
+      "
             >
               Edit Project Info
             </v-btn>
@@ -80,10 +86,14 @@ import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNav
 import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
 import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavigationDrawer.vue";
 import ProjectDetailsComponent from "@/components/projectComponents/ProjectDetailsComponent.vue";
+import { UserRoleEnums } from "@/commons/enums";
+import CommonFunctions from "@/commons/CommonFunctions";
+import { mapGetters } from "vuex";
 
 export default {
   data() {
     return {
+      UserRoleEnums,
       projectId: null,
       loading: false,
       loadingData: false,
@@ -99,7 +109,9 @@ export default {
     ImageChangeOrderNavigationDrawer,
     ProjectDetailsComponent,
   },
-  computed: {},
+  computed: {
+    ...mapGetters(["getUser"]),
+  },
 
   created() {
     let projectId = this.$route.params.id;
@@ -141,6 +153,9 @@ export default {
     },
     toggleDetails() {
       this.showDetails = !this.showDetails;
+    },
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },
   },
 };

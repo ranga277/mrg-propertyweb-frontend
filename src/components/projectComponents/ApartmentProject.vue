@@ -1082,66 +1082,66 @@ export default {
           },
         ],
         commonFacilities: [
-          {
-            name: "Swimming pool",
-            selected: true,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Gym",
-            selected: true,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Meeting room",
-            selected: true,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Coffee shop",
-            selected: true,
-            checkBoxVisible: true,
-          },
-          {
-            name: "ATM",
-            selected: true,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Kids play area",
-            selected: true,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Mini mall",
-            selected: true,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Vehicle washing bay",
-            selected: true,
-            checkBoxVisible: true,
-          },
-          {
-            name: "E-vehicle charging point",
-            selected: true,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Driver rest room",
-            selected: true,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Service lift",
-            selected: true,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Central gas",
-            selected: true,
-            checkBoxVisible: true,
-          },
+          // {
+          //     name: "Swimming pool",
+          //     selected: true,
+          //     checkBoxVisible: true,
+          //   },
+          //   {
+          //     name: "Gym",
+          //     selected: true,
+          //     checkBoxVisible: true,
+          //   },
+          //   {
+          //     name: "Meeting room",
+          //     selected: true,
+          //     checkBoxVisible: true,
+          //   },
+          //   {
+          //     name: "Coffee shop",
+          //     selected: true,
+          //     checkBoxVisible: true,
+          //   },
+          //   {
+          //     name: "ATM",
+          //     selected: true,
+          //     checkBoxVisible: true,
+          //   },
+          //   {
+          //     name: "Kids play area",
+          //     selected: true,
+          //     checkBoxVisible: true,
+          //   },
+          //   {
+          //     name: "Mini mall",
+          //     selected: true,
+          //     checkBoxVisible: true,
+          //   },
+          //   {
+          //     name: "Vehicle washing bay",
+          //     selected: true,
+          //     checkBoxVisible: true,
+          //   },
+          //   {
+          //     name: "E-vehicle charging point",
+          //     selected: true,
+          //     checkBoxVisible: true,
+          //   },
+          //   {
+          //     name: "Driver rest room",
+          //     selected: true,
+          //     checkBoxVisible: true,
+          //   },
+          //   {
+          //     name: "Service lift",
+          //     selected: true,
+          //     checkBoxVisible: true,
+          //   },
+          //   {
+          //     name: "Central gas",
+          //     selected: true,
+          //     checkBoxVisible: true,
+          //   },
         ],
         additionalFeatures: [
           {
@@ -1271,8 +1271,11 @@ export default {
     this.setType();
     if (this.id != "x") {
       this.getProjectDetails(this.id);
+      this.getCommonFacilities("EDIT");
+    } else {
+      this.getCommonFacilities("ADD");
     }
-    // this.getCommonFacilities();
+    
   },
   watch: {
     type: function () {
@@ -1292,11 +1295,12 @@ export default {
     pushAddItem(val, obj, dst) {
       switch (obj.title) {
         case "Common Facility":
-          this.requestObj.commonFacilities.push({
-            name: val,
-            selected: true,
-            checkBoxVisible: true,
-          });
+          this.createCommonFacility(val);
+          // this.requestObj.commonFacilities.push({
+          //   name: val,
+          //   selected: true,
+          //   checkBoxVisible: true,
+          // });
 
           break;
         case "Additonal Feature":
@@ -1424,7 +1428,7 @@ export default {
         }
       );
     },
-    getCommonFacilities() {
+    getCommonFacilities( mode) {
       this.setProcessing(true);
       const options = {
         data: {},
@@ -1436,11 +1440,37 @@ export default {
           var commonFacilities = res.data;
           for (let index = 0; index < commonFacilities.length; index++) {
             const element = commonFacilities[index];
-            this.requestObj.commonFacilities.push({
-              name: element.name,
-              selected: false,
-              checkBoxVisible: true,
-            });
+            if (
+              !this.requestObj.commonFacilities.find((e) => e.name == element)
+            ) {
+              this.requestObj.commonFacilities.push({
+                name: element,
+                selected: mode == "ADD" ? true : mode == "EDIT" ? false : true,
+                checkBoxVisible: true,
+              });
+            }
+          }
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+        }
+      );
+    },
+    createCommonFacility(name) {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          name: name,
+        },
+      };
+      Service.createCommonFacility(
+        options,
+        (res) => {
+          // console.log(res.data);
+          if (res) {
+            this.getCommonFacilities("BOTH");
           }
           this.setProcessing(false);
         },
