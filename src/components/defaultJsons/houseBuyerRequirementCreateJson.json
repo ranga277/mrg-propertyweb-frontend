@@ -2,6 +2,7 @@
   "buyerId": "",
   "name": "",
   "propertyClass": "HOUSE",
+  "categories": [],
   "transactionType": "RENT",
   "acceptableLocations": [],
   "sqftAreaFilter": false,

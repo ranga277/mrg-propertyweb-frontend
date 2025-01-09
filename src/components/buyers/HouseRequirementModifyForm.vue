@@ -2,6 +2,35 @@
   <!-- {{ inputObj }} -->
   <v-col cols="12" class="pb-0">
     <div style="font-size: 16px; font-weight: bold; display: flex; gap: 5px">
+      Property Sub Catogeries
+      <!-- <div style="color: red">*</div> -->
+    </div>
+    <div style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px">
+      <div
+        v-for="(item, idx) in categoryList"
+        :key="idx"
+        style="
+          display: flex;
+          gap: 10px;
+          align-items: center;
+          width: fit-content;
+        "
+      >
+        <v-checkbox
+          :color="primaryBtnColor"
+          v-model="inputObj.categories"
+          :value="item.value"
+          hide-details
+          density="compact"
+        ></v-checkbox>
+        <div style="width: 100%">
+          {{ item.name }}
+        </div>
+      </div>
+    </div>
+  </v-col>
+  <v-col cols="12" class="pb-0">
+    <div style="font-size: 16px; font-weight: bold; display: flex; gap: 5px">
       Sales Division
       <!-- <div style="color: red">*</div> -->
     </div>
@@ -826,6 +855,7 @@ import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
 import EventBus from "@/commons/EventBus";
 import { PropertyTypeEnums } from "@/commons/enums";
 import { mapActions } from "vuex";
+import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json";
 
 export default {
   data() {
@@ -874,6 +904,7 @@ export default {
         { title: "Radius", key: "radius" },
         { title: "Action", key: "action" },
       ],
+      categoryList: []
     };
   },
   components: {
@@ -904,47 +935,6 @@ export default {
       if (findIndex != -1) {
         this.inputObj.acceptableLocations.splice(findIndex, 1);
       }
-    },
-    getApartmentProjectCount() {
-      const options = {
-        data: {
-          filterData: [],
-        },
-      };
-
-      Service.getApartmentProjectCount(
-        options,
-        (response) => {
-          this.apartmentProjectList = [];
-          if (response.data.count > 0)
-            this.getApartmentProjectList(response.data.count);
-        },
-        (error) => {
-          console.log("error", error);
-        }
-      );
-    },
-
-    getApartmentProjectList(itemsPerPage) {
-      const options = {
-        data: {
-          skip: 0, // 1-> 0-10 , 2-> 10-20
-          limit: itemsPerPage,
-          descending: false,
-          filterData: [],
-          orderFields: ["createdAt desc"],
-        },
-      };
-
-      Service.getApartmentProjectList(
-        options,
-        (response) => {
-          this.apartmentProjectList = response.data;
-        },
-        (error) => {
-          console.log("error", error);
-        }
-      );
     },
     noOfFloorsFilterChanged() {
       if (!this.inputObj.noOfFloorsFilter) {
@@ -983,18 +973,6 @@ export default {
       if (!this.inputObj.budgetFilter) {
         this.inputObj.budgetMax = 0;
         this.inputObj.budgetMin = 0;
-      }
-    },
-    preferedProjectChanged() {
-      if (!this.inputObj.preferedProjectId) {
-        this.inputObj.lookForOther = false;
-      } else {
-        if (!this.inputObj.lookForOther) this.inputObj.acceptableLocations = [];
-      }
-    },
-    lookForOtherChanged() {
-      if (!this.inputObj.lookForOther) {
-        this.inputObj.acceptableLocations = [];
       }
     },
     openAddLocationsDialog(mode, item) {
@@ -1085,8 +1063,10 @@ export default {
     },
   },
   created() {
-    // this.getApartmentProjectCount();
     this.inputObj = this.requestObj;
+    this.categoryList = JSON.parse(JSON.stringify(SubCategoriesJson))[
+      this.inputObj.propertyClass
+    ];
   },
   mounted() {
     EventBus.on("search-clicked-emitted", this.searchClicked);

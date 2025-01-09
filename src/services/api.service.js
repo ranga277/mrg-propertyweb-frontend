@@ -288,6 +288,18 @@ class Service {
         CALLERS.caller(options, callback, errorCallback);
     }
 
+    createCommonFacility(options, callback, errorCallback) {
+        options.url = `/apartment_projects/common_facilities/`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getCommonFacilities(options, callback, errorCallback) {
+        options.url = `/apartment_projects/common_facilities/list`;
+        options.method = Methods.GET;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
     //Apartment units
 
     getApartmentsCount(options, callback, errorCallback) {

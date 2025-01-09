@@ -224,7 +224,7 @@
                   v-model="searchStr"
                   @keydown.enter="searchEnterClicked"
                   @click:append-inner="searchEnterClicked"
-                  placeholder="Name | Contractor | Developer | Area/City"
+                  placeholder="ID | Name | Contractor | Developer | Area/City"
                   append-inner-icon="mdi-magnify"
                 >
                 </v-text-field>
@@ -278,16 +278,24 @@
               hide-default-footer
               return-object
             >
-            <template v-slot:[`item.name`]="{ item }">
-              <div v-if="item">
-                {{ item.name.length > 22 ? item.name.substring(0,21)+"..." : item.name }}
-              </div>
-            </template>
-            <template v-slot:[`item.address`]="{ item }">
-              <div v-if="item">
-                {{ item.address.length > 40 ? item.address.substring(0,39)+"..." : item.address }}
-              </div>
-            </template>
+              <template v-slot:[`item.name`]="{ item }">
+                <div v-if="item">
+                  {{
+                    item.name.length > 22
+                      ? item.name.substring(0, 21) + "..."
+                      : item.name
+                  }}
+                </div>
+              </template>
+              <template v-slot:[`item.address`]="{ item }">
+                <div v-if="item">
+                  {{
+                    item.address.length > 40
+                      ? item.address.substring(0, 39) + "..."
+                      : item.address
+                  }}
+                </div>
+              </template>
             </v-data-table>
 
             <!-- <v-row> -->
@@ -423,6 +431,7 @@ export default {
       loading: false,
       itemsPerPage: 12,
       headers: [
+        { title: "ID", key: "projectId" },
         { title: "Name", key: "name" },
         { title: "Contractor", key: "contractor" },
         { title: "Developer", key: "company" },
@@ -497,6 +506,7 @@ export default {
       switch (tabValue) {
         case PropertyTypeEnums.APARTMENT:
           this.headers = [
+            { title: "ID", key: "projectId" },
             { title: "Name", key: "name" },
             { title: "Contractor", key: "contractor" },
             { title: "Developer", key: "company" },
@@ -511,6 +521,7 @@ export default {
           break;
         case PropertyTypeEnums.HOUSE:
           this.headers = [
+            { title: "ID", key: "projectId" },
             { title: "Name", key: "name" },
             { title: "Contractor", key: "contractor" },
             { title: "Developer", key: "company" },
@@ -529,11 +540,11 @@ export default {
     },
     openProject(event, row) {
       event;
-      this.$router.push("/properties/projects/modify/" + row.item.projectId);
+      // this.$router.push("/properties/projects/modify/" + row.item.projectId);
       // event;
-      // this.$router.push(
-      //   "/properties/projects/" + row.item.pid + "/" + row.item.propertyClass
-      // );
+      this.$router.push(
+        "/properties/projects/" + row.item.projectId + "/" + row.item.type
+      );
     },
     searchEnterClicked() {
       this.currentPage = 1;
@@ -576,6 +587,13 @@ export default {
               property: "name",
               value: this.searchStr,
               operator: "CONTAINS",
+              group: "search",
+            },
+            {
+              property: "projectId",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
               group: "search",
             },
             {
@@ -633,6 +651,13 @@ export default {
               group: "search",
             },
             {
+              property: "projectId",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+              group: "search",
+            },
+            {
               property: "contractor",
               value: this.searchStr,
               operator: "CONTAINS",
@@ -654,7 +679,7 @@ export default {
               group: "search",
             },
           ],
-          orderFields: ["createdAt desc"],
+          orderFields: ["projectId desc"],
         },
       };
 

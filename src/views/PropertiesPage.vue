@@ -1,16 +1,6 @@
 <template>
   <div class="content-wrap">
-    <v-row
-      class="rowContainerWrapper"
-      style="flex: 0"
-      v-if="
-        checkUserPermissions([
-          UserRoleEnums.CEO,
-          UserRoleEnums.MANAGER,
-          UserRoleEnums.DATA_ENTRY,
-        ])
-      "
-    >
+    <v-row class="rowContainerWrapper" style="flex: 0">
       <v-col cols="12" class="colContainerWrapper px-3 pb-0">
         <div
           style="
@@ -52,7 +42,16 @@
               </div> -->
         </div>
 
-        <div style="display: flex; justify-content: flex-start; gap: 3%">
+        <div
+          style="display: flex; justify-content: flex-start; gap: 3%"
+          v-if="
+            checkUserPermissions([
+              UserRoleEnums.CEO,
+              UserRoleEnums.MANAGER,
+              UserRoleEnums.DATA_ENTRY,
+            ])
+          "
+        >
           <v-btn
             class="pa-3 main-btn-theme-class"
             variant="outlined"

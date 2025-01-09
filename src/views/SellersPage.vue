@@ -278,7 +278,7 @@
                   {{
                     item.emails.join(", ").length > 25
                       ? item.emails.join(", ").substring(0, 24) + "..."
-                      : item.emails.join(", ")
+                      : item.emails? item.emails.join(", ") : "---"
                   }}
                 </div>
               </template>
@@ -296,8 +296,15 @@
                   {{
                     item.country.length > 15
                       ? item.country.substring(0, 14) + "..."
-                      : item.country
+                      : item.country.length > 0
+                      ? item.country
+                      : "Sri Lanka"
                   }}
+                </div>
+              </template>
+              <template v-slot:[`item.timeZone`]="{ item }">
+                <div v-if="item">
+                  {{ getCurrentTime(item.timeZone) }}
                 </div>
               </template>
             </v-data-table>
@@ -445,6 +452,7 @@ export default {
         { title: "Status", key: "status" },
         // { title: "NIC / Passport Number / BR", key: "idNumber" },
         { title: "Country", key: "country" },
+        { title: "Overseas Current Time", key: "timeZone" },
         { title: "Created At", key: "createdAtReadable" },
       ],
       currentPage: 1,
@@ -485,6 +493,34 @@ export default {
     this.getSellersList(this.currentPage, this.itemsPerPage);
   },
   methods: {
+    getCurrentTime(timeZone) {
+      try {
+        const formatter = new Intl.DateTimeFormat("en-US", {
+          timeZone,
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          // second: "2-digit",
+          hour12: true,
+        });
+
+        const parts = formatter.formatToParts(new Date());
+        const year = parts.find((part) => part.type === "year").value;
+        const month = parts.find((part) => part.type === "month").value;
+        const day = parts.find((part) => part.type === "day").value;
+        const hour = parts.find((part) => part.type === "hour").value;
+        const minute = parts.find((part) => part.type === "minute").value;
+        // const second = parts.find((part) => part.type === "second").value;
+        const period = parts.find((part) => part.type === "dayPeriod").value;
+
+        // Combine into desired format
+        return `${year}-${month}-${day} ${hour}:${minute} ${period}`;
+      } catch {
+        return "---";
+      }
+    },
     checkUserPermissions(permission) {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },
@@ -674,6 +710,12 @@ export default {
               element.createdAtReadable = CommonFunctions.getReadableDateTime(
                 element.createdAt
               );
+              element.timeZone =
+                Object.keys(element.overseasNumber).length > 0
+                  ? element.overseasNumber.timeZone
+                    ? element.overseasNumber.timeZone
+                    : "---"
+                  : "---";
             });
           }
           this.items = response.data;

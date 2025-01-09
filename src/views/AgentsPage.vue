@@ -181,7 +181,7 @@
                   v-model="searchStr"
                   @keydown.enter="searchEnterClicked"
                   @click:append-inner="searchEnterClicked"
-                  placeholder="Name | Whatsapp Number | Mobile Number | Email"
+                  placeholder="Name | Whatsapp Number | Mobile Number"
                   append-inner-icon="mdi-magnify"
                 >
                 </v-text-field>
@@ -260,7 +260,7 @@
                   {{
                     item.emails.join(", ").length > 25
                       ? item.emails.join(", ").substring(0, 24) + "..."
-                      : item.emails.join(", ")
+                      : item.emails? item.emails.join(", ") : "---"
                   }}
                 </div>
               </template>
@@ -399,9 +399,9 @@ export default {
         { title: "Name", key: "fullName" },
         { title: "WhatsApp", key: "whatsAppNumber" },
         { title: "Mobile", key: "mobileNumber" },
-        { title: "City", key: "locationCity" },
+        // { title: "City", key: "locationCity" },
         { title: "Address", key: "address" },
-        { title: "Email", key: "email" },
+        { title: "Emails", key: "emails" },
         {
           title: "Sales Division",
           key: "transactionType",
@@ -552,13 +552,6 @@ export default {
               groupingOperator: "OR",
               group: "search",
             },
-            {
-              property: "email",
-              value: this.searchStr,
-              operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "OR",
-              group: "search",
-            },
           ],
           orderFields: ["fullName asc"],
         },
@@ -617,13 +610,6 @@ export default {
             },
             {
               property: "mobileNumber",
-              value: this.searchStr,
-              operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "OR",
-              group: "search",
-            },
-            {
-              property: "email",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",

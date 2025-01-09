@@ -397,7 +397,7 @@
               </v-col>
               <v-col cols="12" class="pb-0">
                 <div class="pb-2" style="display: flex; gap: 5px">
-                  Sub Categories
+                  Property Sub Categories
                   <div style="color: red">*</div>
                 </div>
                 <div
@@ -941,7 +941,7 @@ import { PropertyTypeEnums } from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
 import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json";
 import Treeselect from "vue3-treeselect";
-import "vue3-treeselect/dist/vue3-treeselect.css";
+import 'vue3-treeselect/dist/vue3-treeselect.css'
 import AreasJson from "@/components/defaultJsons/areasJson.json";
 import { UserRoleEnums, DocumentStatusEnums } from "@/commons/enums";
 import OtherRelatedDocumentUploadNavigationDrawer from "@/components/OtherRelatedDocumentUploadNavigationDrawer.vue";

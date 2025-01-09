@@ -36,10 +36,10 @@
             Object.keys(projectRequestObj).length > 0
           "
           class="rowContainerWrapper"
-          style="border-radius: 10px; border: 1px solid #d3d3d3"
+          style="border-radius: 10px; border: 1px solid #d3d3d3; padding: 10px;"
           :style="{ 'overflow-y': scrollNotNeeded ? 'none' : 'auto' }"
         >
-          <ApartmentProjectInfo :projectRequestObj="projectRequestObj" />
+          <ApartmentProjectInfo :projectRequestObj="projectRequestObj" :isPublic="isPublic" />
         </v-row>
         <v-row
           class="rowContainerWrapper pa-2 main-v-card-border-color-class"
@@ -71,15 +71,15 @@
           style="border-radius: 10px; border: 1px solid #d3d3d3"
           :style="{ 'overflow-y': scrollNotNeeded ? 'none' : 'auto' }"
         >
-          <ApartmentInfo
+          <ApartmentInfo :isPublic="isPublic"
             :unitRequestObj="unitRequestObj"
             v-if="unitRequestObj.propertyClass == PropertyTypeEnums.APARTMENT"
           />
-          <HouseInfo
+          <HouseInfo :isPublic="isPublic"
             :unitRequestObj="unitRequestObj"
             v-if="unitRequestObj.propertyClass == PropertyTypeEnums.HOUSE"
           />
-          <LandInfo
+          <LandInfo :isPublic="isPublic"
             :unitRequestObj="unitRequestObj"
             v-if="unitRequestObj.propertyClass == PropertyTypeEnums.LAND"
           />

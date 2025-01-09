@@ -104,7 +104,7 @@
                         flex-wrap: wrap;
                       "
                     >
-                      <div class="info-header">Email :</div>
+                      <div class="info-header">Emails :</div>
                       <div class="info-text">
                         {{
                           agentObj.emails.length > 0

@@ -1,10 +1,9 @@
 <template>
   <v-row
     class="rowContainerWrapper"
-    style="display: flex; flex-direction: column; flex: 1 0 auto"
+    style="display: flex; flex: 1 0 auto"
   >
     <v-card
-      class="pa-2"
       style="display: flex; flex-direction: column; flex: 1 0 auto"
       flat
       color="transparent"
@@ -43,19 +42,20 @@
           <span> 100k/month </span>
         </v-col>
       </v-row> -->
-      
+
       <!-- {{ selectedProperty }} -->
       <div
-        class="main-v-card-border-color-class pa-2 mt-2"
+        class="main-v-card-border-color-class pa-2"
         style="
           border-radius: 10px;
           background-color: white;
           display: flex;
           flex-direction: column;
+          overflow-y: auto;
           flex: 1 0 auto;
         "
       >
-        <div
+        <!-- <div
           v-if="!showOnlySubTabs"
           style="display: flex; justify-content: center; align-items: center"
         >
@@ -93,19 +93,29 @@
               </template>
             </v-tabs>
           </div>
-        </div>
+        </div> -->
 
         <!-- <PropertyDocsPredefinedComponent
           :activeTab="activeSubTab"
           :tabType="tabType"
           :propertyDetailObj="propertyDetailObj"
         /> -->
-        <ProjectInfoComponent
+        <div
+          style="display: flex; flex: 1 0 auto;"
+          v-if="
+            propertyProjectDetailObj &&
+            Object.keys(propertyProjectDetailObj).length > 0
+          "
+        >
+          <ApartmentProjectInfo :projectRequestObj="propertyProjectDetailObj" />
+        </div>
+
+        <!-- <ProjectInfoComponent
           :activeTab="activeSubTab"
           :tabType="tabType"
           :propertyDetailObj="propertyDetailObj"
           :propertyProjectDetailObj="propertyProjectDetailObj"
-        />
+        /> -->
         <!-- <CommunicationTrailComponent
           :activeTab="activeTab"
           :tabType="tabType"
@@ -133,7 +143,8 @@
 </template>
     
     <script>
-import ProjectInfoComponent from "./ProjectInfoComponent.vue";
+// import ProjectInfoComponent from "./ProjectInfoComponent.vue";
+import ApartmentProjectInfo from "../properties/ProjectInfo/ApartmentProjectInfo.vue";
 // import PropertyDocsPredefinedComponent from "./PropertyDocsPredefinedComponent.vue";
 // import CommunicationTrailComponent from "./CommunicationTrailComponent.vue";
 // import PropertyImagesComponent from "./PropertyImagesComponent.vue";
@@ -152,7 +163,7 @@ export default {
       propertyDetailObj: {},
       propertyProjectDetailObj: {},
       showDetails: true,
-      activeTab: "PROPERTY_DOCS",
+      activeTab: "PROPERTY_INFO",
       tabType: {
         PROPERTY_DOCS: "PROPERTY_DOCS",
         PROPERTY_INFO: "PROPERTY_INFO",
@@ -183,7 +194,8 @@ export default {
   },
 
   components: {
-    ProjectInfoComponent,
+    // ProjectInfoComponent,
+    ApartmentProjectInfo,
     // PropertyDocsPredefinedComponent,
     // CommunicationTrailComponent,
     // PropertyImagesComponent,
@@ -194,7 +206,7 @@ export default {
     selectedProperty: Object,
     initSelectedTab: String,
     showOnlySubTabs: Boolean,
-    isPublic: Boolean
+    isPublic: Boolean,
   },
   created() {
     this.activeTab = this.initSelectedTab
@@ -221,12 +233,11 @@ export default {
       //   default:
       //     break;
       // }
-      if(this.isPublic) {
-        this.getPublicPropertyDetails(this.selectedProperty.pid);
-      }else {
-        this.getProperty(this.selectedProperty.pid);
+      if (this.isPublic) {
+        this.getPublicApartmentProject(this.selectedProperty.pid);
+      } else {
+        this.getApartmentProject(this.selectedProperty.pid);
       }
-      
     }
   },
   mounted() {
@@ -261,10 +272,10 @@ export default {
         //   default:
         //     break;
         // }
-        if(this.isPublic) {
-          this.getPublicPropertyDetails(val.pid);
+        if (this.isPublic) {
+          this.getPublicApartmentProject(val.pid);
         } else {
-          this.getProperty(val.pid);
+          this.getApartmentProject(val.pid);
         }
       }
     },
@@ -470,7 +481,6 @@ export default {
           this.activeSubTab = "";
           break;
 
-        
         default:
           break;
       }

@@ -3,7 +3,7 @@
     <v-row class="rowContainerWrapper">
       <v-col cols="12" class="colContainerWrapper px-3 pb-0">
         <v-row
-          class="rowContainerWrapper "
+          class="rowContainerWrapper"
           style="
             display: flex;
             flex: 0;
@@ -24,7 +24,9 @@
               style="font-size: 23px; font-weight: bold"
               class="main-txt-color-class"
             >
-            {{ $route.params.id != "x" ? "Update Project" : "Add New Project" }}
+              {{
+                $route.params.id != "x" ? "Update Project" : "Add New Project"
+              }}
             </div>
           </div>
         </v-row>
@@ -84,7 +86,19 @@ export default {
   },
   methods: {
     goToProjectsPage() {
-      this.$router.push("/properties/projects");
+      if (this.$route.params.id == "x") {
+        this.$router.push(
+          "/properties/projects/"
+        );
+
+      } else {
+        this.$router.push(
+          "/properties/projects/" +
+            this.$route.params.id +
+            "/" +
+            this.$route.query.type
+        );
+      }
     },
     tabValueChanged(value) {
       this.tabValue = value;

@@ -38,28 +38,30 @@
             </v-btn>
           </div>
         </v-row>
-        <div style="height: 100px; overflow-y: auto; flex: 1 0 auto" class="my-2">
-        <v-row class="rowContainerWrapper">
-          <v-col class="pa-0" style="display: flex; flex-direction: column;" >
-            <v-row class="rowContainerWrapper">
-              <div
-                style="
-                  display: flex;
-                  flex-direction: column;
-                  flex: 1 0 auto;
-                  width: 100%;
-                  border-radius: 10px;
-                "
-                
-              >
-                <ProjectDetailsComponent
-                  :selectedProperty="selectedProperty"
-                  :isPublic="false"
-                />
-              </div>
-            </v-row>
-          </v-col>
-        </v-row>
+        <div
+          style="display: flex; height: 100px; overflow-y: auto; flex: 1 0 auto"
+          class=""
+        >
+          <v-row class="rowContainerWrapper">
+            <v-col class="pa-0" style="display: flex; flex-direction: column">
+              <v-row class="rowContainerWrapper">
+                <div
+                  style="
+                    display: flex;
+                    flex-direction: column;
+                    flex: 1 0 auto;
+                    width: 100%;
+                    border-radius: 10px;
+                  "
+                >
+                  <ProjectDetailsComponent
+                    :selectedProperty="selectedProperty"
+                    :isPublic="false"
+                  />
+                </div>
+              </v-row>
+            </v-col>
+          </v-row>
         </div>
       </v-col>
     </v-row>
@@ -82,7 +84,7 @@ import ProjectDetailsComponent from "@/components/projectComponents/ProjectDetai
 export default {
   data() {
     return {
-      propertyId: null,
+      projectId: null,
       loading: false,
       loadingData: false,
       showStateChangeDrawer: false,
@@ -97,16 +99,15 @@ export default {
     ImageChangeOrderNavigationDrawer,
     ProjectDetailsComponent,
   },
-  computed: {
-  },
+  computed: {},
 
   created() {
-    let propertyId = this.$route.params.id;
+    let projectId = this.$route.params.id;
 
-    if (propertyId && propertyId !== "x") {
-      this.propertyId = propertyId;
+    if (projectId && projectId !== "x") {
+      this.projectId = projectId;
       this.selectedProperty = {
-        pid: this.propertyId,
+        pid: this.projectId,
         propertyClass: this.$route.params.class,
       };
     } else {
@@ -121,13 +122,19 @@ export default {
   methods: {
     ...mapActions(["setProcessing"]),
     editProperty() {
-      this.$router.push("/properties/modify/" + this.$route.params.id);
+      this.$router.push({
+        path: "/properties/projects/modify/" + this.$route.params.id,
+        query: {
+          type: this.$route.params.class,
+        },
+      });
+      // this.$router.push("/properties/modify/" + this.$route.params.id);
     },
     openSelectedRowDialog(item) {
       console.log(item);
     },
     goToProperyiesPage() {
-      this.$router.push("/properties");
+      this.$router.push("/properties/projects");
     },
     closeNaviationDrawer() {
       this.drawer = false;
