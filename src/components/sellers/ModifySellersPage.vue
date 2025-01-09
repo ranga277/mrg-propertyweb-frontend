@@ -1158,7 +1158,7 @@ export default {
       if (!this.overseasNumber.contactNumber) {
         this.overseasNumber.timeZone = "";
         this.country = "";
-      }else {
+      } else {
         this.country = this.overseasNumber.country;
       }
     },
@@ -1166,9 +1166,22 @@ export default {
       this.onCountryChange(country);
     },
     onCountryChange(country) {
-      console.log(country);
       const countryCode = country.iso2;
       const timezones = moment.tz.zonesForCountry(countryCode);
+      // if (countryCode === "US") {
+      //   // Keep only the major US time zones
+      //   const primaryUSTimezones = [
+      //     "America/New_York",
+      //     "America/Chicago",
+      //     "America/Denver",
+      //     "America/Los_Angeles",
+      //     "America/Anchorage",
+      //     "Pacific/Honolulu",
+      //   ];
+      //   timezones = timezones.filter((zone) =>
+      //     primaryUSTimezones.includes(zone)
+      //   );
+      // }
       this.overseasNumber.countryCode = country.dialCode;
       if (
         JSON.stringify(this.overseasNumber.timeZonesList) !=

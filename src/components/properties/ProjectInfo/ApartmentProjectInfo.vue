@@ -23,27 +23,37 @@
     <div>
       <v-row class="rowContainerWrapper">
         <v-col class="px-0 pr-3" cols="6">
-          <v-row class="rowContainerWrapper" style="align-items: center;">
+          <v-row class="rowContainerWrapper" style="align-items: center">
             <v-col class="pa-0">
-              <div class="pb-2">Project Name</div>
+              <div class="pb-2">Project Id</div>
             </v-col>
             <v-col class="pa-0">
-              {{ dataObj.name ? dataObj.name: "---" }}
+              {{ dataObj.projectId ? dataObj.projectId : "---" }}
             </v-col>
           </v-row>
         </v-col>
         <v-col class="px-0 pl-3" cols="6">
-          <v-row class="rowContainerWrapper" style="align-items: center;">
+          <v-row class="rowContainerWrapper" style="align-items: center">
             <v-col class="pa-0">
-              <div class="pb-2">Developer</div>
+              <div class="pb-2">Project Name</div>
             </v-col>
             <v-col class="pa-0">
-              {{ dataObj.company ? dataObj.company: "---" }}
+              {{ dataObj.name ? dataObj.name : "---" }}
             </v-col>
           </v-row>
         </v-col>
         <v-col class="px-0 pr-3" cols="6">
-          <v-row class="rowContainerWrapper" style="align-items: center;">
+          <v-row class="rowContainerWrapper" style="align-items: center">
+            <v-col class="pa-0">
+              <div class="pb-2">Developer</div>
+            </v-col>
+            <v-col class="pa-0">
+              {{ dataObj.company ? dataObj.company : "---" }}
+            </v-col>
+          </v-row>
+        </v-col>
+        <v-col class="px-0 pl-3" cols="6">
+          <v-row class="rowContainerWrapper" style="align-items: center">
             <v-col class="pa-0">
               <div class="pb-2">Project Address</div>
             </v-col>
@@ -52,8 +62,8 @@
             </v-col>
           </v-row>
         </v-col>
-        <v-col class="px-0 pl-3" cols="6">
-          <v-row class="rowContainerWrapper" style="align-items: center;">
+        <v-col class="px-0 pr-3" cols="6">
+          <v-row class="rowContainerWrapper" style="align-items: center">
             <v-col class="pa-0">
               <div class="pb-2">Contractor</div>
             </v-col>
@@ -62,18 +72,54 @@
             </v-col>
           </v-row>
         </v-col>
-        <v-col class="px-0 pr-3" cols="6" >
-          <v-row class="rowContainerWrapper" style="align-items: center;">
+        <v-col class="px-0 pl-3" cols="6">
+          <v-row class="rowContainerWrapper" style="align-items: center">
             <v-col class="pa-0">
               <div class="pb-2">Location Pin</div>
             </v-col>
-            <v-col class="pa-0">
-              {{ dataObj.province && dataObj.district && dataObj.locationCity && dataObj.dsDivision ? dataObj.province + ', ' + dataObj.district + ', ' + dataObj.locationCity + ', ' + dataObj.dsDivision : "---"}}
+            <v-col
+              class="pa-0"
+              style="display: flex; gap: 10px; align-items: center"
+            >
+              <div>
+                {{
+                  dataObj.province &&
+                  dataObj.district &&
+                  dataObj.locationCity &&
+                  dataObj.dsDivision
+                    ? dataObj.province +
+                      ", " +
+                      dataObj.district +
+                      " District, " +
+                      dataObj.locationCity +
+                      " City, " +
+                      dataObj.dsDivision +
+                      " District Secretory Division"
+                    : "---"
+                }}
+              </div>
+              <v-btn
+                v-if="
+                  isPublic == false || (isPublic && dataObj.isLocationCanShare)
+                "
+                :color="primaryColor"
+                style="color: white"
+                @click="
+                  copyLocation(
+                    dataObj.locationLatitude,
+                    dataObj.locationLongitude
+                  )
+                "
+                outlined
+              >
+                <v-icon left>mdi-content-copy</v-icon>
+                {{ buttonText }}
+              </v-btn>
             </v-col>
           </v-row>
         </v-col>
-        <v-col class="px-0 pl-3" cols="6">
-          <v-row class="rowContainerWrapper" style="align-items: center;">
+        <v-col class="px-0 pr-3" cols="6">
+          <v-row class="rowContainerWrapper" style="align-items: center">
             <v-col class="pa-0">
               <div class="pb-2">Additional Notes</div>
             </v-col>
@@ -481,7 +527,6 @@
       <div v-else style="text-align: center">No data available</div>
     </div>
 
-    
     <!-- <div
       class="mx-3 px-2 py-3"
       style="border-radius: 10px; border: 1px solid #d3d3d3"
@@ -717,10 +762,12 @@ export default {
           checkBoxVisible: false,
         },
       ],
+      buttonText: "Copy",
     };
   },
   props: {
     projectRequestObj: Object,
+    isPublic: Boolean,
   },
   watch: {
     projectRequestObj: {
@@ -730,6 +777,35 @@ export default {
         }
       },
       deep: true,
+    },
+  },
+  methods: {
+    copyLocation(locationLatitude, locationLongitude) {
+      if (!locationLatitude || !locationLongitude) {
+        console.error("Invalid latitude or longitude");
+        return;
+      }
+
+      // Generate the Google Maps link
+      const googleMapsLink = `https://www.google.com/maps?q=${locationLatitude},${locationLongitude}`;
+
+      // Copy the link to the clipboard
+      navigator.clipboard
+        .writeText(googleMapsLink)
+        .then(() => {
+          console.log("Google Maps link copied to clipboard:", googleMapsLink);
+
+          // Update button text to "Copied"
+          this.buttonText = "Copied";
+
+          // Reset the button text after 2 seconds
+          setTimeout(() => {
+            this.buttonText = "Copy";
+          }, 2000);
+        })
+        .catch((error) => {
+          console.error("Failed to copy the link to clipboard:", error);
+        });
     },
   },
   created() {
