@@ -329,11 +329,7 @@
               </template>
               <template v-slot:[`item.sellerName`]="{ item }">
                 <div v-if="item">
-                  {{
-                    item.sellerName.length > 22
-                      ? item.sellerName.substring(0, 21) + "..."
-                      : item.sellerName
-                  }}
+                  {{ setSellerName(item) }}
                 </div>
               </template>
               <template v-slot:[`item.inspectionPersonName`]="{ item }">
@@ -634,6 +630,64 @@ export default {
     this.getListData(this.tabValue);
   },
   methods: {
+    setSellerName(item) {
+      if (
+        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      ) {
+        if (this.getUserDetails.transactionType == "RENT") {
+          if (item.rentAgentId == this.getUser.id) {
+            if ((item.sellerSalutation + " " + item.sellerName).length > 22) {
+              return (
+                (item.sellerSalutation + " " + item.sellerName).substring(
+                  0,
+                  21
+                ) + "..."
+              );
+            } else {
+              if (item.sellerName.length > 0) {
+                return item.sellerSalutation + " " + item.sellerName;
+              } else {
+                return "---";
+              }
+            }
+          } else {
+            return "Private Seller";
+          }
+        } else if (this.getUserDetails.transactionType == "SELL") {
+          if (item.sellAgentId == this.getUser.id) {
+            if ((item.sellerSalutation + " " + item.sellerName).length > 22) {
+              return (
+                (item.sellerSalutation + " " + item.sellerName).substring(
+                  0,
+                  21
+                ) + "..."
+              );
+            } else {
+              if (item.sellerName.length > 0) {
+                return item.sellerSalutation + " " + item.sellerName;
+              } else {
+                return "---";
+              }
+            }
+          } else {
+            return "Private Seller";
+          }
+        }
+      } else {
+        if ((item.sellerSalutation + " " + item.sellerName).length > 22) {
+          return (
+            (item.sellerSalutation + " " + item.sellerName).substring(0, 21) +
+            "..."
+          );
+        } else {
+          if (item.sellerName.length > 0) {
+            return item.sellerSalutation + " " + item.sellerName;
+          } else {
+            return "---";
+          }
+        }
+      }
+    },
     checkUserPermissions(permission) {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },

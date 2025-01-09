@@ -51,7 +51,9 @@
           >
             <div class="mr-2">Seller Name:</div>
             <div>
-              {{ dataObj.sellerSalutation && dataObj.sellerName ? dataObj.sellerSalutation + ' ' + dataObj.sellerName : "---" }}
+              {{
+              setSellerName(dataObj)
+              }}
             </div>
             <v-radio-group
               v-model="dataObj.ownership"
@@ -122,7 +124,13 @@
         style="gap: 10px"
       >
         <div class="mr-2">Rent Franchisee :</div>
-        <div>{{ dataObj.rentAgentSalutation && dataObj.rentAgentName ? dataObj.rentAgentSalutation + ' ' + dataObj.rentAgentName : "---" }}</div>
+        <div>
+          {{
+            dataObj.rentAgentSalutation && dataObj.rentAgentName
+              ? dataObj.rentAgentSalutation + " " + dataObj.rentAgentName
+              : "---"
+          }}
+        </div>
       </v-row>
       <v-row
         v-if="dataObj.sellAgentId"
@@ -131,7 +139,11 @@
       >
         <div class="mr-2">Sell Franchisee :</div>
         <div>
-          {{ dataObj.sellAgentSalutation && dataObj.sellAgentName ? dataObj.sellAgentSalutation + ' ' + dataObj.sellAgentName : "---" }}
+          {{
+            dataObj.sellAgentSalutation && dataObj.sellAgentName
+              ? dataObj.sellAgentSalutation + " " + dataObj.sellAgentName
+              : "---"
+          }}
         </div>
       </v-row>
       <v-row
@@ -964,6 +976,8 @@ import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&
 import CommonFunctions from "@/commons/CommonFunctions";
 import { PropertyTypeEnums } from "@/commons/enums";
 import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json";
+import { UserRoleEnums } from "@/commons/enums";
+import { mapGetters } from "vuex";
 
 export default {
   data() {
@@ -977,7 +991,7 @@ export default {
   },
   props: {
     unitRequestObj: Object,
-    isPublic: Boolean
+    isPublic: Boolean,
   },
   watch: {
     unitRequestObj: {
@@ -995,7 +1009,71 @@ export default {
       PropertyTypeEnums.APARTMENT
     ];
   },
+  computed: {
+    ...mapGetters(["getUser", "getUserDetails"]),
+  },
   methods: {
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
+    setSellerName(item) {
+      if (
+        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      ) {
+        if (this.getUserDetails.transactionType == "RENT") {
+          if (item.rentAgentId == this.getUser.id) {
+            if ((item.sellerSalutation + " " + item.sellerName).length > 22) {
+              return (
+                (item.sellerSalutation + " " + item.sellerName).substring(
+                  0,
+                  21
+                ) + "..."
+              );
+            } else {
+              if (item.sellerName.length > 0) {
+                return item.sellerSalutation + " " + item.sellerName;
+              } else {
+                return "---";
+              }
+            }
+          } else {
+            return "Private Seller";
+          }
+        } else if (this.getUserDetails.transactionType == "SELL") {
+          if (item.sellAgentId == this.getUser.id) {
+            if ((item.sellerSalutation + " " + item.sellerName).length > 22) {
+              return (
+                (item.sellerSalutation + " " + item.sellerName).substring(
+                  0,
+                  21
+                ) + "..."
+              );
+            } else {
+              if (item.sellerName.length > 0) {
+                return item.sellerSalutation + " " + item.sellerName;
+              } else {
+                return "---";
+              }
+            }
+          } else {
+            return "Private Seller";
+          }
+        }
+      } else {
+        if ((item.sellerSalutation + " " + item.sellerName).length > 22) {
+          return (
+            (item.sellerSalutation + " " + item.sellerName).substring(0, 21) +
+            "..."
+          );
+        } else {
+          if (item.sellerName.length > 0) {
+            return item.sellerSalutation + " " + item.sellerName;
+          } else {
+            return "---";
+          }
+        }
+      }
+    },
     getWithCommas(data) {
       return CommonFunctions.numberWithCommas(data);
     },
