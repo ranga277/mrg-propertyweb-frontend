@@ -13,9 +13,9 @@ const Methods = Object.freeze({
 class Service {
 
     constructor() {
-        this.CLIENT_ID = "657511132973-s82jpsvmrbb7jmc7ivkvt8b9bvsaa2rm.apps.googleusercontent.com"; // Replace with your OAuth 2.0 Client ID
-        this.API_KEY = "AIzaSyD-jiXQIeSp4ynTxrujukPDQDVau_lAy_o"; // Replace with your API Key
-        this.SCOPES = "https://www.googleapis.com/auth/calendar";
+        // this.CLIENT_ID = "657511132973-s82jpsvmrbb7jmc7ivkvt8b9bvsaa2rm.apps.googleusercontent.com"; // Replace with your OAuth 2.0 Client ID
+        // this.API_KEY = "AIzaSyD-jiXQIeSp4ynTxrujukPDQDVau_lAy_o"; // Replace with your API Key
+        // this.SCOPES = "https://www.googleapis.com/auth/calendar";
         this.initialized = false;
       }
     
@@ -586,18 +586,18 @@ class Service {
 
       // Initialize GAPI client
   async init(callback, errorCallback) {
+    // Fetch the config from the JSON file
+    const response = await fetch("/google_auth_config.json");
+    const config = await response.json();
     if (this.initialized) return callback();
     gapi.load("client:auth2", () => {
       gapi.client
-        .init({
-          apiKey: this.API_KEY,
-          clientId: this.CLIENT_ID,
-          discoveryDocs: [
-            "https://www.googleapis.com/discovery/v1/apis/calendar/v3/rest",
-          ],
-          scope: this.SCOPES,
-          redirectUri: "http://localhost:8080/",
-        })
+        .init({apiKey: config.apiKey,
+        clientId: config.clientId,
+        discoveryDocs: config.discoveryDocs,
+        scope: config.scopes,
+        redirectUri: config.redirectUri,
+      })
         .then(() => {
           this.initialized = true;
           callback();
