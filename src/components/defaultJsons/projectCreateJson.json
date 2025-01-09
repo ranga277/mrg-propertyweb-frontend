@@ -82,13 +82,37 @@
         "name": "tower 1",
         "noOfFloors": 2,
         "unitsPerFloor": 2,
-        "noOfElevators": 2
+        "noOfElevators": 2,
+        "features": [
+          {
+            "name": "Swimming pool",
+            "selected": false,
+            "checkBoxVisible": true 
+          },
+          {
+            "name": "Gym",
+            "selected": true,
+            "checkBoxVisible": true 
+          }
+        ]
       },
       {
         "name": "tower 2",
         "noOfFloors": 2,
         "unitsPerFloor": 2,
-        "noOfElevators": 2
+        "noOfElevators": 2,
+        "features": [
+          {
+            "name": "Swimming pool",
+            "selected": false,
+            "checkBoxVisible": true 
+          },
+          {
+            "name": "Gym",
+            "selected": true,
+            "checkBoxVisible": true 
+          }
+        ]
       }
     ],
     "commonFacilities": [
