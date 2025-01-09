@@ -296,7 +296,7 @@ class Service {
 
     getCommonFacilities(options, callback, errorCallback) {
         options.url = `/apartment_projects/common_facilities/list`;
-        options.method = Methods.GET;
+        options.method = Methods.POST;
         CALLERS.caller(options, callback, errorCallback);
     }
 

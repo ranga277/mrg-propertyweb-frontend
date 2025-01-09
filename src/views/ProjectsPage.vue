@@ -1,6 +1,6 @@
 <template>
   <div class="content-wrap">
-    <v-row class="rowContainerWrapper" style="flex: 0">
+    <v-row class="rowContainerWrapper" style="flex: 0" >
       <v-col cols="12" class="colContainerWrapper px-3 pb-0">
         <div
           style="
@@ -53,6 +53,12 @@
             "
             hide-details
             @click="goToAddNewProjectPage"
+            v-if="
+        checkUserPermissions([
+          UserRoleEnums.CEO,
+          UserRoleEnums.MANAGER,
+        ])
+      "
           >
             <v-icon class="mr-3">mdi-plus-box</v-icon>
             New Project
@@ -421,11 +427,13 @@ import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
 import CommonFunctions from "@/commons/CommonFunctions";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
-import { PropertyTypeEnums } from "@/commons/enums";
+import { PropertyTypeEnums, UserRoleEnums } from "@/commons/enums";
+import { mapGetters } from "vuex";
 
 export default {
   data() {
     return {
+      UserRoleEnums,
       primaryColor: ColorVariables.mainTxtColor,
       items: [],
       loading: false,
@@ -472,6 +480,7 @@ export default {
     totalPages() {
       return Math.ceil(this.totalCount / this.itemsPerPage);
     },
+    ...mapGetters(["getUser"]),
   },
   created() {
     this.getListData(this.tabValue);
@@ -717,6 +726,9 @@ export default {
     },
     goToAddNewProjectPage() {
       this.$router.push("/properties/projects/modify/x");
+    },
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },
   },
 };

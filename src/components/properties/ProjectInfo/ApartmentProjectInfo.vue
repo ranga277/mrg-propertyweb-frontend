@@ -706,6 +706,7 @@
 
 <script>
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+import Service from "@/services/api.service";
 
 export default {
   data() {
@@ -807,9 +808,40 @@ export default {
           console.error("Failed to copy the link to clipboard:", error);
         });
     },
+    getCommonFacilities( mode) {
+      this.setProcessing(true);
+      const options = {
+        data: {},
+      };
+      Service.getCommonFacilities(
+        options,
+        (res) => {
+          // console.log(res.data);
+          var commonFacilities = res.data;
+          for (let index = 0; index < commonFacilities.length; index++) {
+            const element = commonFacilities[index];
+            if (
+              !this.requestObj.commonFacilities.find((e) => e.name == element)
+            ) {
+              this.requestObj.commonFacilities.push({
+                name: element,
+                selected: mode == "ADD" ? true : mode == "EDIT" ? false : true,
+                checkBoxVisible: true,
+              });
+            }
+          }
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+        }
+      );
+    },
   },
   created() {
     this.dataObj = this.projectRequestObj;
+    this.getCommonFacilities("EDIT");
     // this.landmarksArray = [];
     // if (this.dataObj.landmarks.length > 0) {
     //   this.dataObj.landmarks.forEach((element) => {
