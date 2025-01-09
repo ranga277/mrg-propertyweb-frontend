@@ -84,7 +84,11 @@
                     <div style="display: flex; gap: 3%; align-items: center">
                       <div class="info-header">Name :</div>
                       <div class="info-text">
-                        {{ buyerObj.fullName ? buyerObj.fullName : "---" }}
+                        {{
+                          buyerObj.fullName && buyerObj.salutation
+                            ? buyerObj.salutation + " " + buyerObj.fullName
+                            : "---"
+                        }}
                       </div>
                     </div>
                   </v-col>
@@ -97,9 +101,13 @@
                         flex-wrap: wrap;
                       "
                     >
-                      <div class="info-header">Email :</div>
+                      <div class="info-header">Emails :</div>
                       <div class="info-text">
-                        {{ buyerObj.email ? buyerObj.email : "---" }}
+                        {{
+                          buyerObj.emails.length > 0
+                            ? buyerObj.emails.join(", ")
+                            : "---"
+                        }}
                       </div>
                     </div>
                   </v-col>
@@ -154,6 +162,7 @@
                       </div>
                     </div>
                   </v-col>
+
                   <v-col cols="3">
                     <div
                       style="
@@ -163,9 +172,9 @@
                         flex-wrap: wrap;
                       "
                     >
-                      <div class="info-header">City :</div>
+                      <div class="info-header">Country :</div>
                       <div class="info-text">
-                        {{ buyerObj.city ? buyerObj.city : "---" }}
+                        {{ buyerObj.country ? buyerObj.country : "Sri Lanka" }}
                       </div>
                     </div>
                   </v-col>
@@ -178,9 +187,13 @@
                         flex-wrap: wrap;
                       "
                     >
-                      <div class="info-header">Country :</div>
+                      <div class="info-header">Overseas Current Time :</div>
                       <div class="info-text">
-                        {{ buyerObj.country ? buyerObj.country : "---" }}
+                        {{
+                          buyerObj.overseasNumber
+                            ? getCurrentTime(buyerObj.overseasNumber.timeZone)
+                            : "---"
+                        }}
                       </div>
                     </div>
                   </v-col>
@@ -315,7 +328,7 @@ export default {
       buyerObj: {
         id: "",
         fullName: "",
-        email: "",
+        emails: [],
         contactNumbers: "",
         whatsAppNumber: "",
         address: "",
@@ -354,6 +367,34 @@ export default {
 
   methods: {
     ...mapActions(["setProcessing"]),
+    getCurrentTime(timeZone) {
+      try {
+        const formatter = new Intl.DateTimeFormat("en-US", {
+          timeZone,
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          // second: "2-digit",
+          hour12: true,
+        });
+
+        const parts = formatter.formatToParts(new Date());
+        const year = parts.find((part) => part.type === "year").value;
+        const month = parts.find((part) => part.type === "month").value;
+        const day = parts.find((part) => part.type === "day").value;
+        const hour = parts.find((part) => part.type === "hour").value;
+        const minute = parts.find((part) => part.type === "minute").value;
+        // const second = parts.find((part) => part.type === "second").value;
+        const period = parts.find((part) => part.type === "dayPeriod").value;
+
+        // Combine into desired format
+        return `${year}-${month}-${day} ${hour}:${minute} ${period}`;
+      } catch {
+        return "---";
+      }
+    },
     openDrawer(item) {
       //if open in new route page below code should enable
       this.$router.push({

@@ -1287,6 +1287,7 @@ export default {
       this.tabValue = value;
     },
     getStaff(id) {
+      this.loading = true;
       this.setProcessing(true);
       const options = {
         id: id,
@@ -1383,10 +1384,12 @@ export default {
           }
           this.refreshKeyTreeview = Math.random();
           this.setProcessing(false);
+          this.loading = false;
         },
         (err) => {
           console.log(err);
           this.setProcessing(false);
+          this.loading = false;
         }
       );
     },

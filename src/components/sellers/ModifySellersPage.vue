@@ -129,7 +129,7 @@
                         density="compact"
                         variant="outlined"
                         bg-color="white"
-                        v-model="sellerName"
+                        v-model="fullName"
                         hide-details
                         :rules="requiredRule"
                         required
@@ -1064,7 +1064,7 @@ export default {
       itemsPerPage: -1,
       primaryColor: ColorVariables.mainTxtColor,
       btnColor: ColorVariables.mainBtnColor,
-      sellerName: "",
+      fullName: "",
       dateOfAdvertisement: null,
       primaryContact: "",
       contactNumbers: [
@@ -1386,7 +1386,7 @@ export default {
           this.type = res.data.type;
           this.salutation = res.data.salutation;
           this.authorizedPerson = res.data.authorizedPerson;
-          this.sellerName = res.data.fullName;
+          this.fullName = res.data.fullName;
           this.primaryContact = res.data.primaryContactNumber;
           this.whatsAppNumber = res.data.whatsAppNumber;
           this.contactNumbers = res.data.otherContactNumbers;
@@ -1472,7 +1472,7 @@ export default {
     updateSeller() {
       if (
         this.$refs.formSeller.validate() &&
-        this.sellerName &&
+        this.fullName &&
         this.primaryContact &&
         this.salutation &&
         (this.type == "PERSONAL" ||
@@ -1493,7 +1493,7 @@ export default {
             sellerId: this.$route.params.id,
             salutation: this.salutation,
             authorizedPerson: this.authorizedPerson,
-            fullName: this.sellerName,
+            fullName: this.fullName,
             primaryContactNumber: this.primaryContact,
             whatsAppNumber: this.whatsAppNumber,
             otherContactNumbers: contactNumbers ?? [],
@@ -1537,7 +1537,7 @@ export default {
     createSeller() {
       if (
         this.$refs.formSeller.validate() &&
-        this.sellerName &&
+        this.fullName &&
         this.primaryContact &&
         this.salutation &&
         (this.type == "PERSONAL" ||
@@ -1556,7 +1556,7 @@ export default {
           data: {
             type: this.type,
             salutation: this.salutation,
-            fullName: this.sellerName,
+            fullName: this.fullName,
             authorizedPerson: this.authorizedPerson,
             primaryContactNumber: this.primaryContact,
             whatsAppNumber: this.whatsAppNumber,
@@ -1612,7 +1612,7 @@ export default {
     resetData() {
       this.type = "PERSONAL";
       this.salutation = "Mr.";
-      this.sellerName = "";
+      this.fullName = "";
       this.dateOfAdvertisement = null;
       this.contactNumbers = [
         {
