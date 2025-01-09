@@ -364,12 +364,14 @@
                       bg-color="white"
                       hide-details
                       :disabled="!overseasNumber.contactNumber"
+                      :rules="[(value) => !!value || 'Required']"
+                      class="custom-error-field"
+                      required
                     ></v-autocomplete>
                   </v-col>
                   <v-col cols="3" class="pb-0">
                     <div class="pb-2">Seller's Overseas Country</div>
                     <v-text-field
-                      class="custom-prefix-text"
                       v-model="overseasNumber.country"
                       placeholder="Country Auto Generated"
                       density="compact"
@@ -378,6 +380,9 @@
                       hide-details
                       readonly
                       :disabled="!overseasNumber.contactNumber"
+                      :rules="[(value) => !!value || 'Required']"
+                      class="custom-prefix-text custom-error-field"
+                      required
                     ></v-text-field>
                   </v-col>
                   <!-- <v-col cols="6" class="pb-0">
@@ -1158,7 +1163,7 @@ export default {
       if (!this.overseasNumber.contactNumber) {
         this.overseasNumber.timeZone = "";
         this.country = "";
-      }else {
+      } else {
         this.country = this.overseasNumber.country;
       }
     },
@@ -1166,9 +1171,22 @@ export default {
       this.onCountryChange(country);
     },
     onCountryChange(country) {
-      console.log(country);
       const countryCode = country.iso2;
       const timezones = moment.tz.zonesForCountry(countryCode);
+      // if (countryCode === "US") {
+      //   // Keep only the major US time zones
+      //   const primaryUSTimezones = [
+      //     "America/New_York",
+      //     "America/Chicago",
+      //     "America/Denver",
+      //     "America/Los_Angeles",
+      //     "America/Anchorage",
+      //     "Pacific/Honolulu",
+      //   ];
+      //   timezones = timezones.filter((zone) =>
+      //     primaryUSTimezones.includes(zone)
+      //   );
+      // }
       this.overseasNumber.countryCode = country.dialCode;
       if (
         JSON.stringify(this.overseasNumber.timeZonesList) !=
@@ -1458,7 +1476,9 @@ export default {
         this.primaryContact &&
         this.salutation &&
         (this.type == "PERSONAL" ||
-          (this.type == "COOPERATE" && this.authorizedPerson))
+          (this.type == "COOPERATE" && this.authorizedPerson)) &&
+        (!this.overseasNumber.contactNumber ||
+          (this.overseasNumber.contactNumber && this.overseasNumber.timeZone))
       ) {
         this.setProcessing(true);
         const dateEpoch = new Date(this.dateOfAdvertisement).getTime();
@@ -1521,7 +1541,9 @@ export default {
         this.primaryContact &&
         this.salutation &&
         (this.type == "PERSONAL" ||
-          (this.type == "COOPERATE" && this.authorizedPerson))
+          (this.type == "COOPERATE" && this.authorizedPerson)) &&
+        (!this.overseasNumber.contactNumber ||
+          (this.overseasNumber.contactNumber && this.overseasNumber.timeZone))
       ) {
         this.setProcessing(true);
         const dateEpoch = new Date(this.dateOfAdvertisement).getTime();
