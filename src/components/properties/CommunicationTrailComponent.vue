@@ -1068,6 +1068,7 @@ export default {
       primaryColor: ColorVariables.mainTxtColor,
       dialogVisible: false,
       loggedIn: false,
+      calendarId: null,
     };
   },
   props: {
@@ -1081,6 +1082,12 @@ export default {
         console.log("propertyDetailObj communication trail: ", val);
         this.clearDocumnts();
         this.getCommunicationTrailsCount();
+      }
+    },
+    loggedIn: function (val) {
+      console.log("Calling login....")
+      if (val) {
+        this.getCalendarsList();
       }
     },
   },
@@ -1145,21 +1152,23 @@ export default {
     this.attachments = [];
     EventBus.on("property-status-change-emitted", this.statusChanged);
 
-    // if (this.activeTab === this.tabType.COMMUNICATION_TRAIL) {
-    //   this.initializeGapi();
-    // }
+    if (this.activeTab === this.tabType.COMMUNICATION_TRAIL) {
+      this.initializeGapi();
+    }
 
     // this.fetchAppointments();
+   
   },
   methods: {
     ...mapActions(["setProcessing"]),
     /*==================================================================================*/
     initializeGapi() {
+      this.loggedIn = false;
       Service.init(
         () => {
           console.log("GAPI initialized successfully");
           Service.signIn(
-            () => this.handleSignIn(),
+            () =>   this.getCalendarsList(),
             (error) => console.error("Sign-in error:", error)
           );
         },
@@ -1170,7 +1179,11 @@ export default {
       this.loggedIn = true;
     },
     fetchAppointments() {
-      const options = {};
+      const options = {
+        data: {
+          calendarId: this.calendarId,
+        },
+      };
       Service.getAppointmentsList(
         options,
         (response) => {
@@ -1199,6 +1212,7 @@ export default {
       // let datetimeEnd = endDateTime.toISOString();
 
       const options = {
+        calendarId: this.calendarId,
         data: {
           summary: eventData.title, // Event title
           description: `${this.propertyDetailObj.pid}:${eventData.description}`, // Event description
@@ -1237,10 +1251,17 @@ export default {
     },
     getCalendarsList() {
       const options = {};
-      Service.getAppointmentsList(
+      Service.getCalendarList(
         options,
         (response) => {
-          this.getCalendarIdBySummary(response.data.items, "cal-prop-web");
+          console.log("Caledat list loaded>>>>>>")
+          this.calendarId = this.getCalendarIdBySummary(
+            response.data.items,
+            "cal-prop-web"
+          );
+          if (this.calendarId) {
+            this.fetchAppointments();
+          }
         },
         (error) => {
           EventBus.emit("showToast", {
@@ -1374,7 +1395,9 @@ export default {
     // },
 
     handleCreate(eventData) {
-      this.createEvent(eventData);
+      if (this.calendarId) {
+        this.createEvent(eventData);
+      }
     },
 
     handleAdd() {

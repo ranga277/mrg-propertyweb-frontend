@@ -553,8 +553,18 @@ class Service {
 
     //Google calendar
     createEvent(options, callback, errorCallback) {
-        options.url = '/calendars/' +globals.GOOGLE_CALENDAR_ID+ '/events';
+        options.url = '/calendars/' +options.calendarId+ '/events';
         options.method = Methods.POST;
+        options.headers = {
+            Authorization: `Bearer ${gapi.auth.getToken().access_token}`, // Attach OAuth 2.0 token
+          };
+
+        CALLERS.googleAPICaller(options, callback, errorCallback);
+    }
+
+    getCalendarList(options, callback, errorCallback) {
+        options.url = '/users/me/calendarList';
+        options.method = Methods.GET;
         options.headers = {
             Authorization: `Bearer ${gapi.auth.getToken().access_token}`, // Attach OAuth 2.0 token
           };
@@ -610,7 +620,7 @@ class Service {
             return errorCallback("GAPI client not initialized. Call init() first.");
           }
       
-          options.url = `/calendars/${globals.GOOGLE_CALENDAR_ID}/events`;
+          options.url = `/calendars/${options.data.calendarId}/events`;
           options.method = Methods.GET;
           options.headers = {
             Authorization: `Bearer ${gapi.auth.getToken().access_token}`, // Attach OAuth 2.0 token
