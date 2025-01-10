@@ -90,6 +90,7 @@
                   :rules="requiredRule"
                   required
                   @update:modelValue="mobileNumberChanged"
+                  v-on:keypress="isNumberPhoneNumber($event)"
                 ></v-text-field>
               </v-col>
               <v-col cols="6" class="pb-0">
@@ -114,6 +115,7 @@
                     bg-color="white"
                     hide-details
                     :readonly="sameAsMobile"
+                    v-on:keypress="isNumberPhoneNumber($event)"
                   ></v-text-field>
                   <div
                     style="
@@ -185,6 +187,7 @@
                     v-model="item.contactNumber"
                     bg-color="white"
                     hide-details
+                    v-on:keypress="isNumberPhoneNumber($event)"
                   ></v-text-field>
                   <v-icon
                     class="mb-2"
@@ -218,7 +221,7 @@
                   style="display: flex; align-items: center; gap: 10px"
                 >
                   <v-text-field
-                    class="mb-2"
+                    class="custom-error-field mb-2"
                     v-model="item.name"
                     type="email"
                     placeholder="Email"
@@ -226,9 +229,11 @@
                     variant="outlined"
                     bg-color="white"
                     hide-details
+                    :rules="[emailRule]"
+                    @update:modelValue="emailChanged(item)"
                   ></v-text-field>
                   <v-select
-                    class="mb-2"
+                    class="custom-error-field mb-2"
                     :items="['Primary', 'CC']"
                     v-model="item.type"
                     density="compact"
@@ -238,6 +243,9 @@
                     clearable
                     placeholder="Select email type"
                     style="width: min-content"
+                    :rules="requiredRule"
+                    required
+                    :disabled="!item.name"
                   ></v-select>
                   <v-icon
                     class="mb-2"
@@ -249,7 +257,7 @@
                 </div>
               </v-col>
               <v-col cols="6" class="pb-0">
-                <div class="pb-2">Seller's Overseas Number</div>
+                <div class="pb-2">Buyer's Overseas Number</div>
                 <div style="display: flex; gap: 10px; align-items: center">
                   <vue-tel-input
                     style="width: min-content"
@@ -270,11 +278,12 @@
                     :prefix="overseasNumber.countryCode"
                     active
                     @update:modelValue="overseasContactNumberChaged"
+                    v-on:keypress="isNumberPositive($event)"
                   ></v-text-field>
                 </div>
               </v-col>
               <v-col cols="3" class="pb-0">
-                <div class="pb-2">Seller's Overseas Time Zone</div>
+                <div class="pb-2">Buyer's Overseas Time Zone</div>
                 <v-autocomplete
                   :items="overseasNumber.timeZonesList"
                   v-model="overseasNumber.timeZone"
@@ -289,7 +298,7 @@
                 ></v-autocomplete>
               </v-col>
               <v-col cols="3" class="pb-0">
-                <div class="pb-2">Seller's Overseas Country</div>
+                <div class="pb-2">Buyer's Overseas Country</div>
                 <v-text-field
                   v-model="overseasNumber.country"
                   placeholder="Country Auto Generated"
@@ -853,6 +862,10 @@ export default {
       showPdfDialog: false,
       phone: null,
       refreshkey: Math.random(),
+      emailRule: (value) =>
+        !value ||
+        /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(value) ||
+        "Please enter a valid email",
     };
   },
   components: {
@@ -879,6 +892,19 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    emailChanged(item) {
+      if (!item.name) item.type = "";
+    },
+    isNumberPositive(e) {
+      let char = String.fromCharCode(e.keyCode);
+      if (/^[0-9]+$/.test(char)) return true;
+      else e.preventDefault();
+    },
+    isNumberPhoneNumber(e) {
+      const char = String.fromCharCode(e.keyCode);
+      if (/^[0-9+]$/.test(char)) return true;
+      e.preventDefault();
+    },
     overseasContactNumberChaged() {
       if (!this.overseasNumber.contactNumber) {
         this.overseasNumber.timeZone = "";
@@ -1183,7 +1209,12 @@ export default {
         this.salutation &&
         this.mobileNumber &&
         (!this.overseasNumber.contactNumber ||
-          (this.overseasNumber.contactNumber && this.overseasNumber.timeZone))
+          (this.overseasNumber.contactNumber && this.overseasNumber.timeZone)) &&
+        (this.emails.length > 0
+          ? this.emails.filter((x) => !x.name || !x.type).length > 0
+            ? false
+            : true
+          : true)
       ) {
         this.setProcessing(true);
         const contactNumbers = this.contactNumbers.filter(
@@ -1239,7 +1270,12 @@ export default {
         this.salutation &&
         this.mobileNumber &&
         (!this.overseasNumber.contactNumber ||
-          (this.overseasNumber.contactNumber && this.overseasNumber.timeZone))
+          (this.overseasNumber.contactNumber && this.overseasNumber.timeZone)) &&
+        (this.emails.length > 0
+          ? this.emails.filter((x) => !x.name || !x.type).length > 0
+            ? false
+            : true
+          : true)
       ) {
         this.setProcessing(true);
         const contactNumbers = this.contactNumbers.filter(

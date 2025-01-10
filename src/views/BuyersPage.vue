@@ -238,12 +238,15 @@
               <template v-slot:[`item.fullName`]="{ item }">
                 <div v-if="item">
                   {{
+                    item.fullName &&
                     (item.salutation + " " + item.fullName).length > 22
                       ? (item.salutation + " " + item.fullName).substring(
                           0,
                           21
                         ) + "..."
-                      : item.salutation + " " + item.fullName
+                      : item.fullName
+                      ? item.salutation + " " + item.fullName
+                      : "---"
                   }}
                 </div>
               </template>

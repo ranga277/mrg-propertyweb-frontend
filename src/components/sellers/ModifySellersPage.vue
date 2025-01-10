@@ -61,6 +61,7 @@
                     </div>
                     <div style="display: flex; align-items: center; gap: 10px">
                       <v-select
+                        class="custom-error-field"
                         v-model="sourceType"
                         :items="sourceList"
                         placeholder="Select the source"
@@ -69,6 +70,8 @@
                         bg-color="white"
                         hide-details
                         @update:modelValue="sourceChanged"
+                        :rules="requiredRule"
+                        required
                       ></v-select>
                       <v-icon
                         :color="primaryColor"
@@ -80,14 +83,29 @@
                   </v-col>
                   <v-col cols="3" class="pb-0" v-if="sourceType == 'Referral'">
                     <div class="pb-2" style="display: flex; gap: 5px">Name</div>
-                    <v-text-field
-                      placeholder="Name"
-                      density="compact"
-                      variant="outlined"
-                      bg-color="white"
-                      v-model="remark"
-                      hide-details
-                    ></v-text-field>
+                    <div style="display: flex; align-items: center; gap: 10px">
+                      <v-select
+                        v-if="type == 'PERSONAL'"
+                        class="custom-error-field"
+                        :items="salutationList"
+                        v-model="sourceData.salutation"
+                        density="compact"
+                        variant="outlined"
+                        bg-color="white"
+                        hide-details
+                        style="max-width: max-content"
+                        :rules="[(value) => !!value || 'Required']"
+                        required
+                      ></v-select>
+                      <v-text-field
+                        placeholder="Name"
+                        density="compact"
+                        variant="outlined"
+                        bg-color="white"
+                        v-model="sourceData.name"
+                        hide-details
+                      ></v-text-field>
+                    </div>
                   </v-col>
                   <v-col cols="3" class="pb-0" v-if="sourceType == 'Referral'">
                     <div class="pb-2" style="display: flex; gap: 5px">
@@ -98,8 +116,9 @@
                       density="compact"
                       variant="outlined"
                       bg-color="white"
-                      v-model="note"
+                      v-model="sourceData.contactNumber"
                       hide-details
+                      v-on:keypress="isNumberPhoneNumber($event)"
                     ></v-text-field>
                   </v-col>
                   <v-col cols="12" class="pb-0">
@@ -179,8 +198,6 @@
                         bg-color="white"
                         v-model="fullName"
                         hide-details
-                        :rules="requiredRule"
-                        required
                       ></v-text-field>
                     </div>
                   </v-col>
@@ -210,8 +227,6 @@
                         bg-color="white"
                         v-model="authorizedPerson"
                         hide-details
-                        :rules="requiredRule"
-                        required
                       ></v-text-field>
                     </div>
                   </v-col>
@@ -231,6 +246,7 @@
                       :rules="requiredRule"
                       required
                       @update:modelValue="primaryContactChanged"
+                      v-on:keypress="isNumberPhoneNumber($event)"
                     ></v-text-field>
                   </v-col>
                   <v-col cols="6" class="pb-0">
@@ -255,6 +271,7 @@
                         bg-color="white"
                         hide-details
                         :readonly="sameAsMobile"
+                        v-on:keypress="isNumberPhoneNumber($event)"
                       ></v-text-field>
                       <div
                         style="
@@ -326,6 +343,7 @@
                         v-model="item.contactNumber"
                         bg-color="white"
                         hide-details
+                        v-on:keypress="isNumberPhoneNumber($event)"
                       ></v-text-field>
                       <v-icon
                         class="mb-2"
@@ -359,7 +377,7 @@
                       style="display: flex; align-items: center; gap: 10px"
                     >
                       <v-text-field
-                        class="mb-2"
+                        class="custom-error-field mb-2"
                         v-model="item.name"
                         type="email"
                         placeholder="Email"
@@ -367,9 +385,11 @@
                         variant="outlined"
                         bg-color="white"
                         hide-details
+                        :rules="[emailRule]"
+                        @update:modelValue="emailChanged(item)"
                       ></v-text-field>
                       <v-select
-                        class="mb-2"
+                        class="custom-error-field mb-2"
                         :items="['Primary', 'CC']"
                         v-model="item.type"
                         density="compact"
@@ -379,6 +399,9 @@
                         clearable
                         placeholder="Select email type"
                         style="width: min-content"
+                        :rules="requiredRule"
+                        required
+                        :disabled="!item.name"
                       ></v-select>
                       <v-icon
                         class="mb-2"
@@ -411,6 +434,8 @@
                         :prefix="overseasNumber.countryCode"
                         active
                         @update:modelValue="overseasContactNumberChaged"
+                        @update:focused="overseasContactNumberFocused"
+                        v-on:keypress="isNumberPositive($event)"
                       ></v-text-field>
                     </div>
                   </v-col>
@@ -1095,6 +1120,7 @@ import PdfViewerDialog from "@/components/mediaViewers/PdfViewerDialog.vue";
 import ImageViewerDialog from "@/components/mediaViewers/ImageViewerDialog.vue";
 import moment from "moment-timezone";
 import AddItemDialog from "@/components/AddItemDialogComponent.vue";
+import parsePhoneNumber from "libphonenumber-js";
 
 export default {
   data() {
@@ -1181,6 +1207,15 @@ export default {
       sourceList: [],
       viewDialog: false,
       addItemObj: {},
+      sourceData: {
+        salutation: "Mr.",
+        name: "",
+        contactNumber: "",
+      },
+      emailRule: (value) =>
+        !value ||
+        /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(value) ||
+        "Please enter a valid email",
     };
   },
   created() {
@@ -1209,9 +1244,37 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    emailChanged(item) {
+      if (!item.name) item.type = "";
+    },
+    isNumberPositive(e) {
+      let char = String.fromCharCode(e.keyCode);
+      if (/^[0-9]+$/.test(char)) return true;
+      else e.preventDefault();
+    },
+    isNumberPhoneNumber(e) {
+      const char = String.fromCharCode(e.keyCode);
+      if (/^[0-9+]$/.test(char)) return true;
+      e.preventDefault();
+    },
+    overseasContactNumberFocused() {
+      console.log(this.overseasNumber);
+      const phoneNumber = parsePhoneNumber(
+        "+" +
+          this.overseasNumber.countryCode +
+          "" +
+          this.overseasNumber.contactNumber
+      );
+      // if (phoneNumber) {
+      console.log(phoneNumber);
+      // }
+    },
     sourceChanged() {
-      this.remark = "";
-      this.note = "";
+      this.sourceData = {
+        salutation: "Mr.",
+        name: "",
+        contactNumber: "",
+      };
     },
     addNewItem() {
       this.addItemObj.title = "Source";
@@ -1305,6 +1368,7 @@ export default {
       this.onCountryChange(country);
     },
     onCountryChange(country) {
+      console.log(country);
       const countryCode = country.iso2;
       const timezones = moment.tz.zonesForCountry(countryCode);
       // if (countryCode === "US") {
@@ -1534,6 +1598,15 @@ export default {
               name: "",
             });
           }
+          if (Object.keys(res.data.sourceData).length > 0) {
+            this.sourceData = res.data.sourceData;
+          } else {
+            this.sourceData = {
+              salutation: "Mr.",
+              name: "",
+              contactNumber: "",
+            };
+          }
           this.isIdNumberAvailable = res.data.isIdNumberAvailable;
           this.sameAsMobile = res.data.sameAsMobile;
           this.emails = res.data.emails;
@@ -1612,13 +1685,17 @@ export default {
     updateSeller() {
       if (
         this.$refs.formSeller.validate() &&
-        this.fullName &&
         this.primaryContact &&
         this.salutation &&
-        (this.type == "PERSONAL" ||
-          (this.type == "COOPERATE" && this.authorizedPerson)) &&
+        // (this.type == "PERSONAL" ||
+        //   (this.type == "COOPERATE" && this.authorizedPerson)) &&
         (!this.overseasNumber.contactNumber ||
-          (this.overseasNumber.contactNumber && this.overseasNumber.timeZone))
+          (this.overseasNumber.contactNumber && this.overseasNumber.timeZone)) &&
+        (this.emails.length > 0
+          ? this.emails.filter((x) => !x.name || !x.type).length > 0
+            ? false
+            : true
+          : true)
       ) {
         this.setProcessing(true);
         const dateEpoch = new Date(this.dateOfAdvertisement).getTime();
@@ -1652,6 +1729,7 @@ export default {
             country: this.country,
             idNumber: this.idNumber,
             idType: this.idType,
+            sourceData: this.sourceData,
             documents: this.documents,
           },
         };
@@ -1677,13 +1755,19 @@ export default {
     createSeller() {
       if (
         this.$refs.formSeller.validate() &&
-        this.fullName &&
+        this.sourceType &&
         this.primaryContact &&
         this.salutation &&
-        (this.type == "PERSONAL" ||
-          (this.type == "COOPERATE" && this.authorizedPerson)) &&
+        // (this.type == "PERSONAL" ||
+        //   (this.type == "COOPERATE" && this.authorizedPerson)) &&
         (!this.overseasNumber.contactNumber ||
-          (this.overseasNumber.contactNumber && this.overseasNumber.timeZone))
+          (this.overseasNumber.contactNumber &&
+            this.overseasNumber.timeZone)) &&
+        (this.emails.length > 0
+          ? this.emails.filter((x) => !x.name || !x.type).length > 0
+            ? false
+            : true
+          : true)
       ) {
         this.setProcessing(true);
         const dateEpoch = new Date(this.dateOfAdvertisement).getTime();
@@ -1716,6 +1800,7 @@ export default {
             idNumber: this.idNumber,
             idType: this.idType,
             remark: this.remark,
+            sourceData: this.sourceData,
             documents: this.documents,
           },
         };
@@ -1793,6 +1878,11 @@ export default {
       this.frontObj = {};
       this.backObj = {};
       this.otherRelatedItems = [];
+      this.sourceData = {
+        salutation: "Mr.",
+        name: "",
+        contactNumber: "",
+      };
     },
     goToSellersPage() {
       if (this.$route.params.id != "x") {

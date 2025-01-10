@@ -251,16 +251,21 @@
                     item.fullName.length > 22
                       ? item.fullName.substring(0, 21) + "..."
                       : item.fullName
+                      ? item.fullName
+                      : "---"
                   }}
                 </div>
                 <div v-if="item.type == 'PERSONAL'">
                   {{
+                    item.fullName &&
                     (item.salutation + " " + item.fullName).length > 22
                       ? (item.salutation + " " + item.fullName).substring(
                           0,
                           21
                         ) + "..."
-                      : item.salutation + " " + item.fullName
+                      : item.fullName
+                      ? item.salutation + " " + item.fullName
+                      : "---"
                   }}
                 </div>
               </template>

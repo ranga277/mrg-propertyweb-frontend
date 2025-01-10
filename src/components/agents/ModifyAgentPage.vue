@@ -94,6 +94,7 @@
                   :rules="requiredRule"
                   required
                   @update:modelValue="mobileNumberChanged"
+                  v-on:keypress="isNumberPhoneNumber($event)"
                 ></v-text-field>
               </v-col>
               <v-col cols="6" class="pb-0">
@@ -118,6 +119,7 @@
                     bg-color="white"
                     hide-details
                     :readonly="sameAsMobile"
+                    v-on:keypress="isNumberPhoneNumber($event)"
                   ></v-text-field>
                   <div
                     style="
@@ -189,6 +191,7 @@
                     v-model="item.contactNumber"
                     bg-color="white"
                     hide-details
+                    v-on:keypress="isNumberPhoneNumber($event)"
                   ></v-text-field>
                   <v-icon
                     class="mb-2"
@@ -222,7 +225,7 @@
                   style="display: flex; align-items: center; gap: 10px"
                 >
                   <v-text-field
-                    class="mb-2"
+                    class="custom-error-field mb-2"
                     v-model="item.name"
                     type="email"
                     placeholder="Email"
@@ -230,9 +233,11 @@
                     variant="outlined"
                     bg-color="white"
                     hide-details
+                    :rules="[emailRule]"
+                    @update:modelValue="emailChanged(item)"
                   ></v-text-field>
                   <v-select
-                    class="mb-2"
+                    class="custom-error-field mb-2"
                     :items="['Primary', 'CC']"
                     v-model="item.type"
                     density="compact"
@@ -242,6 +247,9 @@
                     clearable
                     placeholder="Select email type"
                     style="width: min-content"
+                    :rules="requiredRule"
+                    required
+                    :disabled="!item.name"
                   ></v-select>
                   <v-icon
                     class="mb-2"
@@ -1074,6 +1082,10 @@ export default {
       refreshkey: Math.random(),
       options: JSON.parse(JSON.stringify(AreasJson)),
       refreshKeyTreeview: Math.random(),
+      emailRule: (value) =>
+        !value ||
+        /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(value) ||
+        "Please enter a valid email",
     };
   },
   mounted() {
@@ -1113,6 +1125,14 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    emailChanged(item) {
+      if (!item.name) item.type = "";
+    },
+    isNumberPhoneNumber(e) {
+      const char = String.fromCharCode(e.keyCode);
+      if (/^[0-9+]$/.test(char)) return true;
+      e.preventDefault();
+    },
     wholeCountryChanged() {
       if (this.wholeCountry) {
         this.allocatedAreasArray = [];
@@ -1443,7 +1463,12 @@ export default {
         this.mobileNumber &&
         this.propertyClass &&
         this.transactionType &&
-        this.categories.length > 0
+        this.categories.length > 0 &&
+        (this.emails.length > 0
+          ? this.emails.filter((x) => !x.name || !x.type).length > 0
+            ? false
+            : true
+          : true)
       ) {
         if (
           (this.wholeCountry == false && this.allocatedAreasArray.length > 0) ||
@@ -1509,7 +1534,12 @@ export default {
         this.mobileNumber &&
         this.propertyClass &&
         this.transactionType &&
-        this.categories.length > 0
+        this.categories.length > 0 &&
+        (this.emails.length > 0
+          ? this.emails.filter((x) => !x.name || !x.type).length > 0
+            ? false
+            : true
+          : true)
       ) {
         if (
           (this.wholeCountry == false && this.allocatedAreasArray.length > 0) ||
