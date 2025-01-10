@@ -215,8 +215,8 @@
         class="rowContainerWrapper"
         style="display: flex; align-items: center"
       >
-        <v-col class="pa-0 pr-2" > Tower number or name :</v-col>
-        <v-col class="pa-0 pl-2" >
+        <v-col class="pa-0 pr-2"> Tower number or name :</v-col>
+        <v-col class="pa-0 pl-2">
           {{ dataObj.towerNoOrName ? dataObj.towerNoOrName : "---" }}
         </v-col>
       </v-row>
@@ -224,8 +224,8 @@
         class="rowContainerWrapper"
         style="display: flex; align-items: center"
       >
-        <v-col class="pa-0 pr-2" > Unit number :</v-col>
-        <v-col class="pa-0 pl-2" >
+        <v-col class="pa-0 pr-2"> Unit number :</v-col>
+        <v-col class="pa-0 pl-2">
           {{ dataObj.unitNo ? dataObj.unitNo : "---" }}
         </v-col>
       </v-row>
@@ -234,7 +234,7 @@
         style="display: flex; align-items: center"
       >
         <v-col class="pa-0 pr-2"> Floor number :</v-col>
-        <v-col class="pa-0 pl-2" >
+        <v-col class="pa-0 pl-2">
           {{ dataObj.floorNo ? dataObj.floorNo : "---" }}
         </v-col>
       </v-row>
@@ -242,10 +242,8 @@
         class="rowContainerWrapper"
         style="display: flex; align-items: center"
       >
-        <v-col class="pa-0 pr-2" >
-          Number of units on the floor :</v-col
-        >
-        <v-col class="pa-0 pl-2" >
+        <v-col class="pa-0 pr-2"> Number of units on the floor :</v-col>
+        <v-col class="pa-0 pl-2">
           {{ dataObj.noOfUnitsOnFloor ? dataObj.noOfUnitsOnFloor : "---" }}
         </v-col>
       </v-row>
@@ -253,8 +251,8 @@
         class="rowContainerWrapper"
         style="display: flex; align-items: center"
       >
-        <v-col class="pa-0 pr-2" > Number of rooms :</v-col>
-        <v-col class="pa-0 pl-2" >
+        <v-col class="pa-0 pr-2"> Number of rooms :</v-col>
+        <v-col class="pa-0 pl-2">
           {{ dataObj.noOfRooms ? dataObj.noOfRooms : "---" }}
         </v-col>
       </v-row>
@@ -262,8 +260,8 @@
         class="rowContainerWrapper"
         style="display: flex; align-items: center"
       >
-        <v-col class="pa-0 pr-2" > Number of A/C :</v-col>
-        <v-col class="pa-0 pl-2" >
+        <v-col class="pa-0 pr-2"> Number of A/C :</v-col>
+        <v-col class="pa-0 pl-2">
           {{ dataObj.noOfACs ? dataObj.noOfACs : "---" }}
         </v-col>
       </v-row>
@@ -271,8 +269,8 @@
         class="rowContainerWrapper"
         style="display: flex; align-items: center"
       >
-        <v-col class="pa-0 pr-2" > Attached Bathrooms :</v-col>
-        <v-col class="pa-0 pl-2" >
+        <v-col class="pa-0 pr-2"> Attached Bathrooms :</v-col>
+        <v-col class="pa-0 pl-2">
           {{
             dataObj.noOfAttachedBathrooms
               ? dataObj.noOfAttachedBathrooms
@@ -284,8 +282,8 @@
         class="rowContainerWrapper"
         style="display: flex; align-items: center"
       >
-        <v-col class="pa-0 pr-2" > Common Bathrooms :</v-col>
-        <v-col class="pa-0 pl-2" >
+        <v-col class="pa-0 pr-2"> Common Bathrooms :</v-col>
+        <v-col class="pa-0 pl-2">
           {{
             dataObj.noOfCommonBathrooms ? dataObj.noOfCommonBathrooms : "---"
           }}
@@ -295,8 +293,8 @@
         class="rowContainerWrapper"
         style="display: flex; align-items: center"
       >
-        <v-col class="pa-0 pr-2" > Unit area sqft :</v-col>
-        <v-col class="pa-0 pl-2" >
+        <v-col class="pa-0 pr-2"> Unit area sqft :</v-col>
+        <v-col class="pa-0 pl-2">
           {{ dataObj.unitAreaSqft ? dataObj.unitAreaSqft : "---" }}
         </v-col>
       </v-row>
@@ -304,8 +302,8 @@
         class="rowContainerWrapper"
         style="display: flex; align-items: center"
       >
-        <v-col class="pa-0 pr-2" > Number of Balconies :</v-col>
-        <v-col class="pa-0 pl-2" >
+        <v-col class="pa-0 pr-2"> Number of Balconies :</v-col>
+        <v-col class="pa-0 pl-2">
           {{ dataObj.noOfBalconies ? dataObj.noOfBalconies : "---" }}
         </v-col>
       </v-row>
@@ -313,8 +311,8 @@
         class="rowContainerWrapper"
         style="display: flex; align-items: center"
       >
-        <v-col class="pa-0 pr-2" > Unit direction :</v-col>
-        <v-col class="pa-0 pl-2" >
+        <v-col class="pa-0 pr-2"> Unit direction :</v-col>
+        <v-col class="pa-0 pl-2">
           {{ dataObj.unitDirection ? dataObj.unitDirection : "---" }}
         </v-col>
       </v-row>
@@ -322,8 +320,8 @@
         class="rowContainerWrapper"
         style="display: flex; align-items: center"
       >
-        <v-col class="pa-0 pr-2" > Condition :</v-col>
-        <v-col class="pa-0 pl-2" >
+        <v-col class="pa-0 pr-2"> Condition :</v-col>
+        <v-col class="pa-0 pl-2">
           {{ dataObj.condition ? dataObj.condition : "---" }}
         </v-col>
       </v-row>
@@ -331,8 +329,8 @@
         class="rowContainerWrapper"
         style="display: flex; align-items: center"
       >
-        <v-col class="pa-0 pr-2" > Views :</v-col>
-        <v-col class="pa-0 pl-2" >
+        <v-col class="pa-0 pr-2"> Views :</v-col>
+        <v-col class="pa-0 pl-2">
           {{ dataObj.views.length > 0 ? dataObj.views.join(",") : "---" }}
         </v-col>
       </v-row>
@@ -340,8 +338,8 @@
         class="rowContainerWrapper"
         style="display: flex; align-items: center"
       >
-        <v-col class="pa-0 pr-2" > Status :</v-col>
-        <v-col class="pa-0 pl-2" >
+        <v-col class="pa-0 pr-2"> Status :</v-col>
+        <v-col class="pa-0 pl-2">
           {{ dataObj.occupation ? dataObj.occupation : "---" }}
         </v-col>
       </v-row>
@@ -349,8 +347,8 @@
         class="rowContainerWrapper"
         style="display: flex; align-items: center"
       >
-        <v-col class="pa-0 pr-3" > Furniture :</v-col>
-        <v-col class="pa-0 pl-3" >
+        <v-col class="pa-0 pr-3"> Furniture :</v-col>
+        <v-col class="pa-0 pl-3">
           <v-radio-group
             v-model="dataObj.furniture"
             readonly
@@ -384,7 +382,7 @@
         class="rowContainerWrapper"
         style="display: flex; align-items: center"
       >
-        <v-col class="pa-0 pr-3" >
+        <v-col class="pa-0 pr-3">
           <v-checkbox
             v-model="dataObj.maidRoom"
             class="mr-4"
@@ -396,7 +394,7 @@
           >
           </v-checkbox>
         </v-col>
-        <v-col class="pa-0 pl-3" >
+        <v-col class="pa-0 pl-3">
           <v-checkbox
             v-model="dataObj.maidToiletAndBathroom"
             readonly
@@ -413,8 +411,8 @@
         class="rowContainerWrapper"
         style="display: flex; align-items: center"
       >
-        <v-col class="pa-0 pr-3" > Number of Parking(assigned) :</v-col>
-        <v-col class="pa-0 pl-3" >
+        <v-col class="pa-0 pr-3"> Number of Parking(assigned) :</v-col>
+        <v-col class="pa-0 pl-3">
           {{ dataObj.noOfParkings ? dataObj.noOfParkings : "---" }}
         </v-col>
       </v-row>
@@ -486,7 +484,7 @@
         class="rowContainerWrapper my-2"
         style="font-size: 20px; border-bottom: 1px solid black"
       >
-        Property rent information
+        For Rent
       </v-row>
       <div style="display: flex; flex-direction: column; gap: 10px">
         <!-- <v-row
@@ -725,7 +723,7 @@
         class="rowContainerWrapper my-2"
         style="font-size: 20px; border-bottom: 1px solid black"
       >
-        Property sell information
+        For Sell
       </v-row>
       <div style="display: flex; flex-direction: column; gap: 10px">
         <v-row
