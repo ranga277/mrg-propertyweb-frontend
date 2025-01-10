@@ -185,7 +185,11 @@
                   <v-row
                     class="rowContainerWrapper pt-2"
                     v-if="!this.$route.query.id"
-                    style="display: flex; align-items: center;border-top: 1px solid black"
+                    style="
+                      display: flex;
+                      align-items: center;
+                      border-top: 1px solid black;
+                    "
                   >
                     <v-col class="pa-0 pr-3" style="align-self: center">
                       <div class="" style="display: flex; gap: 5px">
@@ -488,7 +492,9 @@
                   </v-row>
                   <v-row
                     v-if="
-                      selectedProject && Object.keys(selectedProject).length > 0 && requestObj.towerNoOrName
+                      selectedProject &&
+                      Object.keys(selectedProject).length > 0 &&
+                      requestObj.towerNoOrName
                     "
                     class="rowContainerWrapper pa-2 main-v-card-border-color-class"
                     style="
@@ -639,7 +645,7 @@
                       </v-col>
                     </v-row>
                   </v-row>
-                  
+
                   <v-row class="rowContainerWrapper">
                     <v-col class="pa-0">
                       <v-row
@@ -1059,7 +1065,7 @@
                       class="rowContainerWrapper my-2"
                       style="font-size: 20px; border-bottom: 1px solid black"
                     >
-                      Property rent information
+                      For Rent
                     </v-row>
                     <div
                       style="display: flex; flex-direction: column; gap: 10px"
@@ -1364,7 +1370,7 @@
                       class="rowContainerWrapper my-2"
                       style="font-size: 20px; border-bottom: 1px solid black"
                     >
-                      Property sell information
+                      For Sell
                     </v-row>
                     <div
                       style="display: flex; flex-direction: column; gap: 10px"
