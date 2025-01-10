@@ -707,6 +707,7 @@
 <script>
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import Service from "@/services/api.service";
+import { mapActions } from "vuex";
 
 export default {
   data() {
@@ -781,6 +782,7 @@ export default {
     },
   },
   methods: {
+    ...mapActions(["setProcessing"]),
     copyLocation(locationLatitude, locationLongitude) {
       if (!locationLatitude || !locationLongitude) {
         console.error("Invalid latitude or longitude");
@@ -821,9 +823,9 @@ export default {
           for (let index = 0; index < commonFacilities.length; index++) {
             const element = commonFacilities[index];
             if (
-              !this.requestObj.commonFacilities.find((e) => e.name == element)
+              !this.dataObj.commonFacilities.find((e) => e.name == element)
             ) {
-              this.requestObj.commonFacilities.push({
+              this.dataObj.commonFacilities.push({
                 name: element,
                 selected: mode == "ADD" ? true : mode == "EDIT" ? false : true,
                 checkBoxVisible: true,

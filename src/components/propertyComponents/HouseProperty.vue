@@ -3312,6 +3312,13 @@ export default {
             },
             {
               property: "status",
+              value: SellerStatusEnums.REGISTERED,
+              operator: FilteringOperators.STRING_EQUAL,
+              group: "status",
+              groupingOperator: "OR",
+            },
+            {
+              property: "status",
               value: SellerStatusEnums.ACTIVE_SELLER,
               operator: FilteringOperators.STRING_EQUAL,
               groupingOperator: "OR",
@@ -3357,6 +3364,13 @@ export default {
               value: SellerStatusEnums.ACTIVE,
               operator: FilteringOperators.STRING_EQUAL,
               group: "status",
+            },
+            {
+              property: "status",
+              value: SellerStatusEnums.REGISTERED,
+              operator: FilteringOperators.STRING_EQUAL,
+              group: "status",
+              groupingOperator: "OR",
             },
             {
               property: "status",
