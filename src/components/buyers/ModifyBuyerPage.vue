@@ -219,7 +219,7 @@
                 >
                   <v-text-field
                     class="mb-2"
-                    v-model="emails[index]"
+                    v-model="item.name"
                     type="email"
                     placeholder="Email"
                     density="compact"
@@ -227,6 +227,18 @@
                     bg-color="white"
                     hide-details
                   ></v-text-field>
+                  <v-select
+                    class="mb-2"
+                    :items="['Primary', 'CC']"
+                    v-model="item.type"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
+                    hide-details
+                    clearable
+                    placeholder="Select email type"
+                    style="width: min-content"
+                  ></v-select>
                   <v-icon
                     class="mb-2"
                     :color="primaryColor"
@@ -785,7 +797,12 @@ export default {
           name: "",
         },
       ],
-      emails: [""],
+      emails: [
+        {
+          name: "",
+          type: null,
+        },
+      ],
       overseasNumber: {
         countryCode: "",
         contactNumber: "",
@@ -993,7 +1010,10 @@ export default {
     },
     addEmails() {
       if (this.isEmailValuesEmpty() == false) {
-        this.emails.push("");
+        this.emails.push({
+          name: "",
+          type: null,
+        });
       } else {
         this.Alert.info("Fill Existing email text box to add new", false);
       }
@@ -1034,7 +1054,7 @@ export default {
       var returnVal = false;
       for (let index = 0; index < this.emails.length; index++) {
         const element = this.emails[index];
-        if (element) returnVal = false;
+        if (element.name) returnVal = false;
         else {
           returnVal = true;
           break;
@@ -1090,7 +1110,10 @@ export default {
           this.sameAsMobile = res.data.sameAsMobile;
           this.emails = res.data.emails;
           if (this.emails.length == 0) {
-            this.emails.push("");
+            this.emails.push({
+              name: "",
+              type: null,
+            });
           }
           this.city = res.data.city;
           this.country = res.data.country;
@@ -1166,7 +1189,7 @@ export default {
         const contactNumbers = this.contactNumbers.filter(
           (x) => x.contactNumber != ""
         );
-        const emails = this.emails.filter((x) => x != "");
+        const emails = this.emails.filter((x) => x.name != "");
 
         const options = {
           data: {
@@ -1222,7 +1245,7 @@ export default {
         const contactNumbers = this.contactNumbers.filter(
           (x) => x.contactNumber != ""
         );
-        const emails = this.emails.filter((x) => x != "");
+        const emails = this.emails.filter((x) => x.name != "");
 
         const options = {
           data: {
@@ -1286,7 +1309,12 @@ export default {
       ];
       this.isIdNumberAvailable = false;
       this.sameAsMobile = false;
-      this.emails = [""];
+      this.emails = [
+        {
+          name: "",
+          type: null,
+        },
+      ];
       this.overseasNumber = {
         countryCode: "",
         contactNumber: "",

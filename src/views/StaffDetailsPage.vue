@@ -104,13 +104,23 @@
                         flex-wrap: wrap;
                       "
                     >
-                      <div class="info-header">Email :</div>
-                      <div class="info-text">
-                        {{
-                          staffObj.emails.length > 0
-                            ? staffObj.emails.join(", ")
-                            : "---"
-                        }}
+                      <div class="info-header">Emails :</div>
+                      <div
+                        class="info-text"
+                        style="
+                          display: flex;
+                          align-items: center;
+                          column-gap: 10px;
+                          flex-wrap: wrap;
+                        "
+                      >
+                        <div v-for="(item, idx) in staffObj.emails" :key="idx">
+                          {{
+                            idx == staffObj.emails.length - 1
+                              ? item.name + " - " + item.type
+                              : item.name + " - " + item.type + ","
+                          }}
+                        </div>
                       </div>
                     </div>
                   </v-col>

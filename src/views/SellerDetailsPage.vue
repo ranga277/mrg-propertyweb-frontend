@@ -62,10 +62,7 @@
                   flex: 0;
                 "
               >
-                <div
-                  style="font-weight: bold"
-                  class="px-3 pt-3"
-                >
+                <div style="font-weight: bold" class="px-3 pt-3">
                   Seller Information
                 </div>
                 <v-icon
@@ -133,12 +130,22 @@
                       "
                     >
                       <div class="info-header">Emails :</div>
-                      <div class="info-text">
-                        {{
-                          sellerObj.emails.length > 0
-                            ? sellerObj.emails.join(", ")
-                            : "---"
-                        }}
+                      <div
+                        class="info-text"
+                        style="
+                          display: flex;
+                          align-items: center;
+                          column-gap: 10px;
+                          flex-wrap: wrap;
+                        "
+                      >
+                        <div v-for="(item, idx) in sellerObj.emails" :key="idx">
+                          {{
+                            idx == sellerObj.emails.length - 1
+                              ? item.name + " - " + item.type
+                              : item.name + " - " + item.type + ","
+                          }}
+                        </div>
                       </div>
                     </div>
                   </v-col>
@@ -231,7 +238,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="3" class="pb-0"  v-if="showDetails">
+                  <v-col cols="3" class="pb-0" v-if="showDetails">
                     <div
                       style="
                         display: flex;
@@ -558,7 +565,8 @@
                     @click="addNewProperty"
                     :disabled="
                       Object.keys(sellerObj).length > 0
-                        ? sellerObj.status == SellerStatusEnums.REGISTERED || sellerObj.status == SellerStatusEnums.ACTIVE ||
+                        ? sellerObj.status == SellerStatusEnums.REGISTERED ||
+                          sellerObj.status == SellerStatusEnums.ACTIVE ||
                           sellerObj.status == SellerStatusEnums.ACTIVE_SELLER
                           ? false
                           : true
