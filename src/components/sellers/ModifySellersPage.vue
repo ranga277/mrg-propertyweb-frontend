@@ -1690,9 +1690,16 @@ export default {
         // (this.type == "PERSONAL" ||
         //   (this.type == "COOPERATE" && this.authorizedPerson)) &&
         (!this.overseasNumber.contactNumber ||
-          (this.overseasNumber.contactNumber && this.overseasNumber.timeZone)) &&
+          (this.overseasNumber.contactNumber &&
+            this.overseasNumber.timeZone)) &&
         (this.emails.length > 0
-          ? this.emails.filter((x) => !x.name || !x.type).length > 0
+          ? this.emails.filter(
+              (x) => x.name == "" && (x.type == "" || x.type == null)
+            ).length > 0
+            ? true
+            : this.emails.filter(
+                (x) => x.name != "" && (x.type == "" || x.type == null)
+              ).length > 0
             ? false
             : true
           : true)
@@ -1753,6 +1760,13 @@ export default {
       }
     },
     createSeller() {
+      console.log(
+        this.sourceType,
+        this.primaryContact,
+        this.salutation,
+        this.overseasNumber,
+        this.emails
+      );
       if (
         this.$refs.formSeller.validate() &&
         this.sourceType &&
@@ -1764,7 +1778,13 @@ export default {
           (this.overseasNumber.contactNumber &&
             this.overseasNumber.timeZone)) &&
         (this.emails.length > 0
-          ? this.emails.filter((x) => !x.name || !x.type).length > 0
+          ? this.emails.filter(
+              (x) => x.name == "" && (x.type == "" || x.type == null)
+            ).length > 0
+            ? true
+            : this.emails.filter(
+                (x) => x.name != "" && (x.type == "" || x.type == null)
+              ).length > 0
             ? false
             : true
           : true)
