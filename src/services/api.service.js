@@ -288,18 +288,6 @@ class Service {
         CALLERS.caller(options, callback, errorCallback);
     }
 
-    createCommonFacility(options, callback, errorCallback) {
-        options.url = `/apartment_projects/common_facilities/`;
-        options.method = Methods.POST;
-        CALLERS.caller(options, callback, errorCallback);
-    }
-
-    getCommonFacilities(options, callback, errorCallback) {
-        options.url = `/apartment_projects/common_facilities/list`;
-        options.method = Methods.POST;
-        CALLERS.caller(options, callback, errorCallback);
-    }
-
     //Apartment units
 
     getApartmentsCount(options, callback, errorCallback) {
@@ -561,6 +549,19 @@ class Service {
         options.url = `/public/buyer_requirement/${options.id}`;
         options.method = Methods.GET;
         CALLERS.callerWithFixedToken(options, callback, errorCallback);
+    }
+
+    //Common
+    createCommon(options, callback, errorCallback) {
+        options.url = `/common/`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getCommon(options, callback, errorCallback) {
+        options.url = `/common/list`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
     }
 
     //Google calendar
