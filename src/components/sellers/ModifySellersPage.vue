@@ -54,6 +54,73 @@
                   class="rowContainerWrapper main-v-card-border-color-class"
                   style="border-radius: 10px; background-color: white"
                 >
+                  <v-col cols="6" class="pb-0">
+                    <div class="pb-2" style="display: flex; gap: 5px">
+                      Source
+                      <div style="color: red">*</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px">
+                      <v-select
+                        class="custom-error-field"
+                        v-model="sourceType"
+                        :items="sourceList"
+                        placeholder="Select the source"
+                        density="compact"
+                        variant="outlined"
+                        bg-color="white"
+                        hide-details
+                        @update:modelValue="sourceChanged"
+                        :rules="requiredRule"
+                        required
+                      ></v-select>
+                      <v-icon
+                        :color="primaryColor"
+                        size="30"
+                        @click="addNewItem"
+                        >mdi-plus</v-icon
+                      >
+                    </div>
+                  </v-col>
+                  <v-col cols="3" class="pb-0" v-if="sourceType == 'Referral'">
+                    <div class="pb-2" style="display: flex; gap: 5px">Name</div>
+                    <div style="display: flex; align-items: center; gap: 10px">
+                      <v-select
+                        v-if="type == 'PERSONAL'"
+                        class="custom-error-field"
+                        :items="salutationList"
+                        v-model="sourceData.salutation"
+                        density="compact"
+                        variant="outlined"
+                        bg-color="white"
+                        hide-details
+                        style="max-width: max-content"
+                        :rules="[(value) => !!value || 'Required']"
+                        required
+                      ></v-select>
+                      <v-text-field
+                        placeholder="Name"
+                        density="compact"
+                        variant="outlined"
+                        bg-color="white"
+                        v-model="sourceData.name"
+                        hide-details
+                      ></v-text-field>
+                    </div>
+                  </v-col>
+                  <v-col cols="3" class="pb-0" v-if="sourceType == 'Referral'">
+                    <div class="pb-2" style="display: flex; gap: 5px">
+                      Phone Number
+                    </div>
+                    <v-text-field
+                      placeholder="Phone Number"
+                      density="compact"
+                      variant="outlined"
+                      bg-color="white"
+                      v-model="sourceData.contactNumber"
+                      hide-details
+                      v-on:keypress="isNumberPhoneNumber($event)"
+                    ></v-text-field>
+                  </v-col>
                   <v-col cols="12" class="pb-0">
                     <div style="display: flex; flex-wrap: wrap; gap: 10%">
                       <div class="pb-2" style="display: flex; gap: 5px">
@@ -103,7 +170,7 @@
                   <v-col :cols="type == 'PERSONAL' ? 12 : 6" class="pb-0">
                     <div class="pb-2" style="display: flex; gap: 5px">
                       Name
-                      <div style="color: red">*</div>
+                      <!-- <div style="color: red">*</div> -->
                     </div>
                     <div style="display: flex; align-items: center; gap: 10px">
                       <v-select
@@ -129,17 +196,15 @@
                         density="compact"
                         variant="outlined"
                         bg-color="white"
-                        v-model="sellerName"
+                        v-model="fullName"
                         hide-details
-                        :rules="requiredRule"
-                        required
                       ></v-text-field>
                     </div>
                   </v-col>
                   <v-col v-if="type == 'COOPERATE'" :cols="6" class="pb-0">
                     <div class="pb-2" style="display: flex; gap: 5px">
                       Authorized Person
-                      <div style="color: red">*</div>
+                      <!-- <div style="color: red">*</div> -->
                     </div>
                     <div style="display: flex; align-items: center; gap: 10px">
                       <v-select
@@ -162,8 +227,6 @@
                         bg-color="white"
                         v-model="authorizedPerson"
                         hide-details
-                        :rules="requiredRule"
-                        required
                       ></v-text-field>
                     </div>
                   </v-col>
@@ -183,6 +246,7 @@
                       :rules="requiredRule"
                       required
                       @update:modelValue="primaryContactChanged"
+                      v-on:keypress="isNumberPhoneNumber($event)"
                     ></v-text-field>
                   </v-col>
                   <v-col cols="6" class="pb-0">
@@ -207,6 +271,7 @@
                         bg-color="white"
                         hide-details
                         :readonly="sameAsMobile"
+                        v-on:keypress="isNumberPhoneNumber($event)"
                       ></v-text-field>
                       <div
                         style="
@@ -278,6 +343,7 @@
                         v-model="item.contactNumber"
                         bg-color="white"
                         hide-details
+                        v-on:keypress="isNumberPhoneNumber($event)"
                       ></v-text-field>
                       <v-icon
                         class="mb-2"
@@ -311,15 +377,32 @@
                       style="display: flex; align-items: center; gap: 10px"
                     >
                       <v-text-field
-                        class="mb-2"
-                        v-model="emails[index]"
+                        class="custom-error-field mb-2"
+                        v-model="item.name"
                         type="email"
                         placeholder="Email"
                         density="compact"
                         variant="outlined"
                         bg-color="white"
                         hide-details
+                        :rules="[emailRule]"
+                        @update:modelValue="emailChanged(item)"
                       ></v-text-field>
+                      <v-select
+                        class="custom-error-field mb-2"
+                        :items="['Primary', 'CC']"
+                        v-model="item.type"
+                        density="compact"
+                        variant="outlined"
+                        bg-color="white"
+                        hide-details
+                        clearable
+                        placeholder="Select email type"
+                        style="width: min-content"
+                        :rules="requiredRule"
+                        required
+                        :disabled="!item.name"
+                      ></v-select>
                       <v-icon
                         class="mb-2"
                         :color="primaryColor"
@@ -351,6 +434,8 @@
                         :prefix="overseasNumber.countryCode"
                         active
                         @update:modelValue="overseasContactNumberChaged"
+                        @update:focused="overseasContactNumberFocused"
+                        v-on:keypress="isNumberPositive($event)"
                       ></v-text-field>
                     </div>
                   </v-col>
@@ -510,7 +595,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="7" class="pb-0">
+                  <!-- <v-col cols="7" class="pb-0">
                     <div
                       style="
                         display: flex;
@@ -521,17 +606,8 @@
                     >
                       <div class="pb-2" style="display: flex; gap: 5px">
                         Contact Source
-                        <!-- <div style="color: red">*</div> -->
                       </div>
                       <div>
-                        <!-- <span class="d-flex align-center"
-                        ><v-checkbox
-                          v-model="directContact"
-                          hide-details
-                          density="compact"
-                        ></v-checkbox>
-                        Direct Contact</span
-                      > -->
                         <v-radio-group
                           v-model="directContact"
                           inline
@@ -570,11 +646,10 @@
                         </v-radio-group>
                       </div>
                     </div>
-                  </v-col>
-                  <v-col cols="7" v-if="directContact" class="pb-3">
+                  </v-col> -->
+                  <!-- <v-col cols="7" v-if="directContact" class="pb-3">
                     <div class="pb-2" style="display: flex; gap: 5px">
                       Remark
-                      <!-- <div style="color: red">*</div> -->
                     </div>
                     <v-textarea
                       placeholder="Remark"
@@ -585,7 +660,7 @@
                       hide-details
                       rows="2"
                     ></v-textarea>
-                  </v-col>
+                  </v-col> -->
 
                   <!-- <v-col cols="6" v-if="!directContact" class="pb-0">
                     <div class="pb-2" style="display: flex; gap: 5px">
@@ -604,30 +679,9 @@
                       hide-details
                     ></v-date-input>
                   </v-col> -->
-                  <v-col cols="6" v-if="!directContact" class="pb-0">
-                    <div class="pb-2" style="display: flex; gap: 5px">
-                      Type
-                      <!-- <div style="color: red">*</div> -->
-                    </div>
-                    <v-select
-                      v-model="sourceType"
-                      :items="[
-                        'Ikman.lk',
-                        'Lanka Property Web',
-                        'Lahipita',
-                        '',
-                      ]"
-                      placeholder="Select the source of advertisement"
-                      density="compact"
-                      variant="outlined"
-                      bg-color="white"
-                      hide-details
-                    ></v-select>
-                  </v-col>
-                  <v-col cols="7" v-if="!directContact" class="pb-3">
+                  <!-- <v-col cols="7" v-if="!directContact" class="pb-3">
                     <div class="pb-2" style="display: flex; gap: 5px">
                       Note
-                      <!-- <div style="color: red">*</div> -->
                     </div>
                     <v-textarea
                       placeholder="Note"
@@ -638,7 +692,7 @@
                       hide-details
                       rows="2"
                     ></v-textarea>
-                  </v-col>
+                  </v-col> -->
                 </v-row>
               </v-form>
             </v-col>
@@ -1040,6 +1094,12 @@
       :showDialog="showImageDialog"
       @close-dialog="closeImageDialog"
     />
+    <AddItemDialog
+      :addItemObj="addItemObj"
+      :viewDialog="viewDialog"
+      @cancel-clicked="closeAddItem"
+      @confirm-clicked="pushAddItem"
+    />
   </div>
 </template>
 
@@ -1049,12 +1109,18 @@ import EventBus from "../../commons/EventBus";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import { mapActions } from "vuex";
 import CommonFunctions from "@/commons/CommonFunctions";
-import { UserRoleEnums, DocumentStatusEnums } from "@/commons/enums";
+import {
+  UserRoleEnums,
+  DocumentStatusEnums,
+  CommonEnums,
+} from "@/commons/enums";
 import { mapGetters } from "vuex";
 import OtherRelatedDocumentUploadNavigationDrawer from "@/components/OtherRelatedDocumentUploadNavigationDrawer.vue";
 import PdfViewerDialog from "@/components/mediaViewers/PdfViewerDialog.vue";
 import ImageViewerDialog from "@/components/mediaViewers/ImageViewerDialog.vue";
 import moment from "moment-timezone";
+import AddItemDialog from "@/components/AddItemDialogComponent.vue";
+import parsePhoneNumber from "libphonenumber-js";
 
 export default {
   data() {
@@ -1064,7 +1130,7 @@ export default {
       itemsPerPage: -1,
       primaryColor: ColorVariables.mainTxtColor,
       btnColor: ColorVariables.mainBtnColor,
-      sellerName: "",
+      fullName: "",
       dateOfAdvertisement: null,
       primaryContact: "",
       contactNumbers: [
@@ -1075,7 +1141,12 @@ export default {
         },
       ],
       whatsAppNumber: "",
-      emails: [""],
+      emails: [
+        {
+          name: "",
+          type: null,
+        },
+      ],
       ownersAddress: "",
       overseasNumber: {
         countryCode: "",
@@ -1133,12 +1204,25 @@ export default {
       showPdfDialog: false,
       phone: null,
       refreshkey: Math.random(),
+      sourceList: [],
+      viewDialog: false,
+      addItemObj: {},
+      sourceData: {
+        salutation: "Mr.",
+        name: "",
+        contactNumber: "",
+      },
+      emailRule: (value) =>
+        !value ||
+        /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(value) ||
+        "Please enter a valid email",
     };
   },
   created() {
     if (this.$route.params.id != "x") {
       this.getSeller(this.$route.params.id);
     }
+    this.getCommon();
   },
   mounted() {
     EventBus.on("other-document-upload-data-emitted", this.otherDocumentsAdded);
@@ -1153,12 +1237,125 @@ export default {
     OtherRelatedDocumentUploadNavigationDrawer,
     PdfViewerDialog,
     ImageViewerDialog,
+    AddItemDialog,
   },
   computed: {
     ...mapGetters(["getUser"]),
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    emailChanged(item) {
+      if (!item.name) item.type = "";
+    },
+    isNumberPositive(e) {
+      let char = String.fromCharCode(e.keyCode);
+      if (/^[0-9]+$/.test(char)) return true;
+      else e.preventDefault();
+    },
+    isNumberPhoneNumber(e) {
+      const char = String.fromCharCode(e.keyCode);
+      if (/^[0-9+]$/.test(char)) return true;
+      e.preventDefault();
+    },
+    overseasContactNumberFocused() {
+      console.log(this.overseasNumber);
+      const phoneNumber = parsePhoneNumber(
+        "+" +
+          this.overseasNumber.countryCode +
+          "" +
+          this.overseasNumber.contactNumber
+      );
+      // if (phoneNumber) {
+      console.log(phoneNumber);
+      // }
+    },
+    sourceChanged() {
+      this.sourceData = {
+        salutation: "Mr.",
+        name: "",
+        contactNumber: "",
+      };
+    },
+    addNewItem() {
+      this.addItemObj.title = "Source";
+      this.addItemObj.showDistance = false;
+      this.viewDialog = true;
+    },
+    pushAddItem(val, obj, dst) {
+      dst;
+      switch (obj.title) {
+        case "Source":
+          this.createCommon(val);
+          break;
+
+        default:
+          break;
+      }
+      this.closeAddItem();
+    },
+
+    closeAddItem() {
+      this.viewDialog = false;
+      this.addItemObj = {};
+    },
+    getCommon() {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          type: CommonEnums.SELLER_CONTACT_SOURCE,
+        },
+      };
+
+      Service.getCommon(
+        options,
+        (res) => {
+          if (res.data.length > 0) {
+            this.sourceList = res.data;
+          } else this.sourceList = [];
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    createCommon(name) {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          type: CommonEnums.SELLER_CONTACT_SOURCE,
+          name: name,
+        },
+      };
+
+      Service.createCommon(
+        options,
+        (res) => {
+          if (res) {
+            this.Alert.success("Source added successfully!", false);
+            this.getCommon();
+            this.setProcessing(false);
+          }
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
     overseasContactNumberChaged() {
       if (!this.overseasNumber.contactNumber) {
         this.overseasNumber.timeZone = "";
@@ -1171,6 +1368,7 @@ export default {
       this.onCountryChange(country);
     },
     onCountryChange(country) {
+      console.log(country);
       const countryCode = country.iso2;
       const timezones = moment.tz.zonesForCountry(countryCode);
       // if (countryCode === "US") {
@@ -1290,7 +1488,10 @@ export default {
     },
     addEmails() {
       if (this.isEmailValuesEmpty() == false) {
-        this.emails.push("");
+        this.emails.push({
+          name: "",
+          type: null,
+        });
       } else {
         this.Alert.info("Fill Existing email text box to add new", false);
       }
@@ -1351,7 +1552,7 @@ export default {
       var returnVal = false;
       for (let index = 0; index < this.emails.length; index++) {
         const element = this.emails[index];
-        if (element) returnVal = false;
+        if (element.name) returnVal = false;
         else {
           returnVal = true;
           break;
@@ -1386,7 +1587,7 @@ export default {
           this.type = res.data.type;
           this.salutation = res.data.salutation;
           this.authorizedPerson = res.data.authorizedPerson;
-          this.sellerName = res.data.fullName;
+          this.fullName = res.data.fullName;
           this.primaryContact = res.data.primaryContactNumber;
           this.whatsAppNumber = res.data.whatsAppNumber;
           this.contactNumbers = res.data.otherContactNumbers;
@@ -1397,11 +1598,23 @@ export default {
               name: "",
             });
           }
+          if (Object.keys(res.data.sourceData).length > 0) {
+            this.sourceData = res.data.sourceData;
+          } else {
+            this.sourceData = {
+              salutation: "Mr.",
+              name: "",
+              contactNumber: "",
+            };
+          }
           this.isIdNumberAvailable = res.data.isIdNumberAvailable;
           this.sameAsMobile = res.data.sameAsMobile;
           this.emails = res.data.emails;
           if (this.emails.length == 0) {
-            this.emails.push("");
+            this.emails.push({
+              name: "",
+              type: null,
+            });
           }
           this.ownersAddress = res.data.address;
           this.sourceType =
@@ -1472,20 +1685,24 @@ export default {
     updateSeller() {
       if (
         this.$refs.formSeller.validate() &&
-        this.sellerName &&
         this.primaryContact &&
         this.salutation &&
-        (this.type == "PERSONAL" ||
-          (this.type == "COOPERATE" && this.authorizedPerson)) &&
+        // (this.type == "PERSONAL" ||
+        //   (this.type == "COOPERATE" && this.authorizedPerson)) &&
         (!this.overseasNumber.contactNumber ||
-          (this.overseasNumber.contactNumber && this.overseasNumber.timeZone))
+          (this.overseasNumber.contactNumber && this.overseasNumber.timeZone)) &&
+        (this.emails.length > 0
+          ? this.emails.filter((x) => !x.name || !x.type).length > 0
+            ? false
+            : true
+          : true)
       ) {
         this.setProcessing(true);
         const dateEpoch = new Date(this.dateOfAdvertisement).getTime();
         const contactNumbers = this.contactNumbers.filter(
           (x) => x.contactNumber != ""
         );
-        const emails = this.emails.filter((x) => x != "");
+        const emails = this.emails.filter((x) => x.name != "");
 
         const options = {
           data: {
@@ -1493,7 +1710,7 @@ export default {
             sellerId: this.$route.params.id,
             salutation: this.salutation,
             authorizedPerson: this.authorizedPerson,
-            fullName: this.sellerName,
+            fullName: this.fullName,
             primaryContactNumber: this.primaryContact,
             whatsAppNumber: this.whatsAppNumber,
             otherContactNumbers: contactNumbers ?? [],
@@ -1512,6 +1729,7 @@ export default {
             country: this.country,
             idNumber: this.idNumber,
             idType: this.idType,
+            sourceData: this.sourceData,
             documents: this.documents,
           },
         };
@@ -1537,26 +1755,32 @@ export default {
     createSeller() {
       if (
         this.$refs.formSeller.validate() &&
-        this.sellerName &&
+        this.sourceType &&
         this.primaryContact &&
         this.salutation &&
-        (this.type == "PERSONAL" ||
-          (this.type == "COOPERATE" && this.authorizedPerson)) &&
+        // (this.type == "PERSONAL" ||
+        //   (this.type == "COOPERATE" && this.authorizedPerson)) &&
         (!this.overseasNumber.contactNumber ||
-          (this.overseasNumber.contactNumber && this.overseasNumber.timeZone))
+          (this.overseasNumber.contactNumber &&
+            this.overseasNumber.timeZone)) &&
+        (this.emails.length > 0
+          ? this.emails.filter((x) => !x.name || !x.type).length > 0
+            ? false
+            : true
+          : true)
       ) {
         this.setProcessing(true);
         const dateEpoch = new Date(this.dateOfAdvertisement).getTime();
         const contactNumbers = this.contactNumbers.filter(
           (x) => x.contactNumber != ""
         );
-        const emails = this.emails.filter((x) => x != "");
+        const emails = this.emails.filter((x) => x.name != "");
 
         const options = {
           data: {
             type: this.type,
             salutation: this.salutation,
-            fullName: this.sellerName,
+            fullName: this.fullName,
             authorizedPerson: this.authorizedPerson,
             primaryContactNumber: this.primaryContact,
             whatsAppNumber: this.whatsAppNumber,
@@ -1576,6 +1800,7 @@ export default {
             idNumber: this.idNumber,
             idType: this.idType,
             remark: this.remark,
+            sourceData: this.sourceData,
             documents: this.documents,
           },
         };
@@ -1612,7 +1837,7 @@ export default {
     resetData() {
       this.type = "PERSONAL";
       this.salutation = "Mr.";
-      this.sellerName = "";
+      this.fullName = "";
       this.dateOfAdvertisement = null;
       this.contactNumbers = [
         {
@@ -1624,7 +1849,12 @@ export default {
       this.isIdNumberAvailable = false;
       this.sameAsMobile = false;
       this.whatsAppNumber = "";
-      this.emails = [""];
+      this.emails = [
+        {
+          name: "",
+          type: null,
+        },
+      ];
       this.ownersAddress = "";
       this.overseasNumber = {
         countryCode: "",
@@ -1648,6 +1878,11 @@ export default {
       this.frontObj = {};
       this.backObj = {};
       this.otherRelatedItems = [];
+      this.sourceData = {
+        salutation: "Mr.",
+        name: "",
+        contactNumber: "",
+      };
     },
     goToSellersPage() {
       if (this.$route.params.id != "x") {

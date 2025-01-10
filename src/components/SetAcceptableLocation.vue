@@ -141,19 +141,23 @@ export default {
     },
     addLocations() {
       if (this.locations.length > 0) {
-        var selectedLocationObj = JSON.parse(
-          JSON.stringify(this.selectedLocationObj)
-        );
-        this.$emit("set-locations-emitted", {
-          locations: this.locations,
-          selectedLocationObj: selectedLocationObj,
-        });
-        this.closeAddLocationsDialog();
-      }else {
-        this.Alert.info(
-          "Add location to continue",
-          true
-        );
+        if (
+          this.isRadiusInputAvailable == false ||
+          (this.isRadiusInputAvailable && this.locations[0].radius)
+        ) {
+          var selectedLocationObj = JSON.parse(
+            JSON.stringify(this.selectedLocationObj)
+          );
+          this.$emit("set-locations-emitted", {
+            locations: this.locations,
+            selectedLocationObj: selectedLocationObj,
+          });
+          this.closeAddLocationsDialog();
+        } else {
+          this.Alert.info("Please Add radius to continue", true);
+        }
+      } else {
+        this.Alert.info("Please Add location to continue", true);
       }
     },
   },

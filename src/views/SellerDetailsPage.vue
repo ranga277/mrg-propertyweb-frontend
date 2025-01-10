@@ -62,11 +62,7 @@
                   flex: 0;
                 "
               >
-                <div
-                  style="font-weight: bold"
-                  class="px-3 pt-3"
-                  :class="!showDetails ? 'pb-3' : ''"
-                >
+                <div style="font-weight: bold" class="px-3 pt-3">
                   Seller Information
                 </div>
                 <v-icon
@@ -86,9 +82,9 @@
                   >mdi-chevron-down</v-icon
                 >
               </v-row>
-              <div v-if="showDetails" style="flex: 0">
-                <v-row class="rowContainerWrapper">
-                  <v-col cols="3">
+              <div style="flex: 0">
+                <v-row class="rowContainerWrapper pb-3">
+                  <v-col cols="3" class="pb-0">
                     <div style="display: flex; gap: 3%; align-items: center">
                       <div class="info-header">Name :</div>
                       <div
@@ -109,7 +105,22 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="3">
+                  <v-col cols="3" class="pb-0">
+                    <div
+                      style="
+                        display: flex;
+                        gap: 3%;
+                        align-items: center;
+                        flex-wrap: wrap;
+                      "
+                    >
+                      <div class="info-header">Cooperate :</div>
+                      <div class="info-text">
+                        {{ sellerObj.type ? sellerObj.type : "---" }}
+                      </div>
+                    </div>
+                  </v-col>
+                  <v-col cols="3" class="pb-0">
                     <div
                       style="
                         display: flex;
@@ -119,16 +130,26 @@
                       "
                     >
                       <div class="info-header">Emails :</div>
-                      <div class="info-text">
-                        {{
-                          sellerObj.emails.length > 0
-                            ? sellerObj.emails.join(", ")
-                            : "---"
-                        }}
+                      <div
+                        class="info-text"
+                        style="
+                          display: flex;
+                          align-items: center;
+                          column-gap: 10px;
+                          flex-wrap: wrap;
+                        "
+                      >
+                        <div v-for="(item, idx) in sellerObj.emails" :key="idx">
+                          {{
+                            idx == sellerObj.emails.length - 1
+                              ? item.name + " - " + item.type
+                              : item.name + " - " + item.type + ","
+                          }}
+                        </div>
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="3">
+                  <v-col cols="3" class="pb-0">
                     <div
                       style="
                         display: flex;
@@ -147,7 +168,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="3">
+                  <v-col cols="3" class="pb-0">
                     <div
                       style="
                         display: flex;
@@ -166,7 +187,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="3">
+                  <v-col cols="3" class="pb-0">
                     <div
                       style="
                         display: flex;
@@ -181,7 +202,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="3">
+                  <v-col cols="3" class="pb-0">
                     <div
                       style="
                         display: flex;
@@ -198,7 +219,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="3">
+                  <v-col cols="3" class="pb-0">
                     <div
                       style="
                         display: flex;
@@ -217,7 +238,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="3">
+                  <v-col cols="3" class="pb-0" v-if="showDetails">
                     <div
                       style="
                         display: flex;
@@ -239,6 +260,7 @@
                       >
                         {{ sellerObj.idNumber ? sellerObj.idNumber : "---" }}
                         <div
+                          v-if="sellerObj.idNumber"
                           :disabled="loadingData"
                           style="
                             cursor: pointer;
@@ -248,6 +270,192 @@
                           "
                         >
                           view
+                        </div>
+                      </div>
+                    </div>
+                  </v-col>
+                  <v-col
+                    cols="3"
+                    class="pb-0"
+                    v-if="showDetails && sellerObj.type == 'COOPERATE'"
+                  >
+                    <div
+                      style="
+                        display: flex;
+                        gap: 3%;
+                        align-items: center;
+                        flex-wrap: wrap;
+                      "
+                    >
+                      <div class="info-header">Authorized Person :</div>
+                      <div class="info-text">
+                        {{
+                          sellerObj.authorizedPerson && sellerObj.salutation
+                            ? sellerObj.salutation +
+                              " " +
+                              sellerObj.authorizedPerson
+                            : "---"
+                        }}
+                      </div>
+                    </div>
+                  </v-col>
+
+                  <v-col cols="3" class="pb-0" v-if="showDetails">
+                    <div
+                      style="
+                        display: flex;
+                        gap: 3%;
+                        align-items: center;
+                        flex-wrap: wrap;
+                      "
+                    >
+                      <div class="info-header">Direct Contact :</div>
+                      <div class="info-text">
+                        {{ sellerObj.directContact ? "YES" : "NO" }}
+                      </div>
+                    </div>
+                  </v-col>
+                  <v-col
+                    cols="3"
+                    class="pb-0"
+                    v-if="showDetails && sellerObj && !sellerObj.directContact"
+                  >
+                    <div
+                      style="
+                        display: flex;
+                        gap: 3%;
+                        align-items: center;
+                        flex-wrap: wrap;
+                      "
+                    >
+                      <div class="info-header">Date of Advertisement :</div>
+                      <div class="info-text">
+                        {{
+                          sellerObj.dateOfAdvertisement
+                            ? getDate(sellerObj.dateOfAdvertisement)
+                            : "---"
+                        }}
+                      </div>
+                    </div>
+                  </v-col>
+                  <v-col
+                    cols="3"
+                    class="pb-0"
+                    v-if="showDetails && sellerObj && !sellerObj.directContact"
+                  >
+                    <div
+                      style="
+                        display: flex;
+                        gap: 3%;
+                        align-items: center;
+                        flex-wrap: wrap;
+                      "
+                    >
+                      <div class="info-header">Source Type :</div>
+                      <div class="info-text">
+                        {{
+                          sellerObj.sourceType ? sellerObj.sourceType : "---"
+                        }}
+                      </div>
+                    </div>
+                  </v-col>
+                  <v-col
+                    cols="3"
+                    class="pb-0"
+                    v-if="showDetails && sellerObj && !sellerObj.directContact"
+                  >
+                    <div
+                      style="
+                        display: flex;
+                        gap: 3%;
+                        align-items: center;
+                        flex-wrap: wrap;
+                      "
+                    >
+                      <div class="info-header">Note :</div>
+                      <div class="info-text">
+                        {{ sellerObj.note ? sellerObj.note : "---" }}
+                      </div>
+                    </div>
+                  </v-col>
+                  <v-col
+                    cols="3"
+                    class="pb-0"
+                    v-if="showDetails && sellerObj && sellerObj.directContact"
+                  >
+                    <div
+                      style="
+                        display: flex;
+                        gap: 3%;
+                        align-items: center;
+                        flex-wrap: wrap;
+                      "
+                    >
+                      <div class="info-header">Remark :</div>
+                      <div class="info-text">
+                        {{ sellerObj.remark ? sellerObj.remark : "---" }}
+                      </div>
+                    </div>
+                  </v-col>
+                  <v-col cols="3" class="pb-0" v-if="showDetails">
+                    <div
+                      style="
+                        display: flex;
+                        gap: 3%;
+                        align-items: center;
+                        flex-wrap: wrap;
+                      "
+                    >
+                      <div class="info-header">Overseas Contact Number :</div>
+                      <div class="info-text">
+                        {{
+                          sellerObj.overseasNumber &&
+                          sellerObj.overseasNumber.contactNumber
+                            ? sellerObj.overseasNumber.countryCode +
+                              "" +
+                              sellerObj.overseasNumber.contactNumber
+                            : "---"
+                        }}
+                      </div>
+                    </div>
+                  </v-col>
+                  <v-col cols="3" class="pb-0" v-if="showDetails">
+                    <div
+                      style="
+                        display: flex;
+                        gap: 3%;
+                        align-items: center;
+                        flex-wrap: wrap;
+                      "
+                    >
+                      <div class="info-header">Other Contact Numbers :</div>
+                      <div
+                        class="info-text"
+                        style="
+                          display: flex;
+                          align-items: center;
+                          column-gap: 10px;
+                          flex-wrap: wrap;
+                        "
+                      >
+                        <div
+                          v-for="(item, idx) in sellerObj.otherContactNumbers"
+                          :key="idx"
+                        >
+                          {{
+                            idx == sellerObj.otherContactNumbers.length - 1
+                              ? item.salutation +
+                                " " +
+                                item.name +
+                                " - " +
+                                item.contactNumber
+                              : item.salutation +
+                                " " +
+                                item.name +
+                                " - " +
+                                item.contactNumber +
+                                ","
+                          }}
                         </div>
                       </div>
                     </div>
@@ -357,7 +565,8 @@
                     @click="addNewProperty"
                     :disabled="
                       Object.keys(sellerObj).length > 0
-                        ? sellerObj.status == SellerStatusEnums.ACTIVE ||
+                        ? sellerObj.status == SellerStatusEnums.REGISTERED ||
+                          sellerObj.status == SellerStatusEnums.ACTIVE ||
                           sellerObj.status == SellerStatusEnums.ACTIVE_SELLER
                           ? false
                           : true
@@ -633,20 +842,28 @@ export default {
       filteredStatus: null,
       sellerId: null,
       sellerObj: {
-        id: "",
+        type: "",
+        salutation: "",
+        authorizedPerson: "",
         fullName: "",
-        emails: "",
-        contactNumbers: "",
-        whatsAppNumber: "",
-        address: "",
-        overseasNumber: "",
-        // secondEmail: "",
-        sourceType: "",
-        dateOfAdvertisement: "",
-        status: "",
-        createdAt: "",
-        updatedAt: "",
         primaryContactNumber: "",
+        sameAsMobile: false,
+        whatsAppNumber: "",
+        otherContactNumbers: [],
+        emails: [],
+        address: "",
+        sourceType: "",
+        dateOfAdvertisement: 0,
+        overseasNumber: {},
+        directContact: false,
+        note: "",
+        city: "",
+        country: "",
+        isIdNumberAvailable: false,
+        idNumber: "",
+        idType: "",
+        remark: "",
+        documents: [],
       },
 
       headers: [
@@ -685,7 +902,7 @@ export default {
       items: [],
       currentPage: 1,
       drawer: false,
-      showDetails: true,
+      showDetails: false,
       searchStr: "",
       totalCount: 0,
       selectedProperty: {},
@@ -722,6 +939,9 @@ export default {
 
   methods: {
     ...mapActions(["setProcessing"]),
+    getDate(time) {
+      return CommonFunctions.getReadableDateTime(time);
+    },
     getCurrentTime(timeZone) {
       try {
         const formatter = new Intl.DateTimeFormat("en-US", {

@@ -102,7 +102,10 @@
                     style="display: flex; align-items: center; flex: 0"
                   >
                     <v-col class="pa-0 pr-3" cols="6">
-                      <v-row class="rowContainerWrapper d-flex align-center" style="display: flex; gap: 10px">
+                      <v-row
+                        class="rowContainerWrapper d-flex align-center"
+                        style="display: flex; gap: 10px"
+                      >
                         <div style="display: flex; gap: 5px">
                           Project
                           <div style="color: red">*</div>
@@ -1092,18 +1095,18 @@
                         style="display: flex; align-items: center"
                       >
                         <v-col class="pa-0 pr-2" cols="5">
-                          Number of units on the floor
+                          Tower number or name
                         </v-col>
                         <v-col class="pa-0 pl-2" cols="7">
-                          <v-text-field
-                            v-model.number="requestObj.noOfUnitsOnFloor"
+                          <v-select
+                            v-model="requestObj.towerNoOrName"
                             density="compact"
-                            type="number"
-                            min="0"
                             hide-details
                             variant="outlined"
+                            :items="towerList"
+                            @update:model-value="getNoOfFloorsAndUnits(false)"
                           >
-                          </v-text-field>
+                          </v-select>
                         </v-col>
                       </v-row>
                     </v-col>
@@ -1114,17 +1117,16 @@
                         class="rowContainerWrapper"
                         style="display: flex; align-items: center"
                       >
-                        <v-col class="pa-0 pr-2" cols="5">
-                          Tower number or name
-                        </v-col>
+                        <v-col class="pa-0 pr-2" cols="5"> Floor number </v-col>
                         <v-col class="pa-0 pl-2" cols="7">
-                          <v-text-field
-                            v-model="requestObj.towerNoOrName"
+                          <v-select
+                            v-model.number="requestObj.floorNo"
                             density="compact"
                             hide-details
                             variant="outlined"
+                            :items="floorList"
                           >
-                          </v-text-field>
+                          </v-select>
                         </v-col>
                       </v-row>
                     </v-col>
@@ -1133,12 +1135,17 @@
                         class="rowContainerWrapper"
                         style="display: flex; align-items: center"
                       >
-                        <v-col class="pa-0 pr-2" cols="5"> Floor number </v-col>
+                        <v-col class="pa-0 pr-2" cols="5">
+                          Number of units on the floor
+                        </v-col>
                         <v-col class="pa-0 pl-2" cols="7">
                           <v-text-field
-                            v-model.number="requestObj.floorNo"
+                            v-model.number="requestObj.noOfUnitsOnFloor"
                             density="compact"
+                            type="number"
+                            min="0"
                             hide-details
+                            readonly
                             variant="outlined"
                           >
                           </v-text-field>
@@ -1964,7 +1971,7 @@ export default {
         projectId: null,
         type: "",
         unitNo: "",
-        noOfUnitsOnFloor: 0,
+        noOfUnitsOnFloor: null,
         towerNoOrName: "",
         floorNo: "",
         noOfRooms: 0,
@@ -2031,6 +2038,8 @@ export default {
           checkBoxVisible: false,
         },
       ],
+      towerList: [],
+      floorList: [],
     };
   },
   computed: {
@@ -2366,6 +2375,13 @@ export default {
             },
             {
               property: "status",
+              value: SellerStatusEnums.REGISTERED,
+              operator: FilteringOperators.STRING_EQUAL,
+              group: "status",
+              groupingOperator: "OR",
+            },
+            {
+              property: "status",
               value: SellerStatusEnums.ACTIVE_SELLER,
               operator: FilteringOperators.STRING_EQUAL,
               groupingOperator: "OR",
@@ -2411,6 +2427,13 @@ export default {
               value: SellerStatusEnums.ACTIVE,
               operator: FilteringOperators.STRING_EQUAL,
               group: "status",
+            },
+            {
+              property: "status",
+              value: SellerStatusEnums.REGISTERED,
+              operator: FilteringOperators.STRING_EQUAL,
+              group: "status",
+              groupingOperator: "OR",
             },
             {
               property: "status",
@@ -2820,6 +2843,9 @@ export default {
       this.requestObj.rentAgentId = "";
       this.sellAgent = {};
       this.requestObj.sellAgentId = "";
+      this.requestObj.towerNoOrName = null;
+      this.requestObj.noOfUnitsOnFloor = null;
+      this.requestObj.floorNo = null;
       if (this.requestObj.projectId && this.projectsList.length > 0) {
         var findObj = this.projectsList.find(
           (obj) => obj.projectId == this.requestObj.projectId
@@ -2831,6 +2857,7 @@ export default {
         this.requestObj.dsDivision = findObj.dsDivision;
         this.requestObj.locationLatitude = findObj.locationLatitude;
         this.requestObj.locationLongitude = findObj.locationLongitude;
+
         if (
           this.requestObj.rentOrSell &&
           this.requestObj.dsDivision &&
@@ -2863,6 +2890,16 @@ export default {
         (res) => {
           console.log(res.data);
           this.selectedProject = res.data;
+          this.towerList = [];
+          for (
+            let index = 0;
+            index < this.selectedProject.towers.length;
+            index++
+          ) {
+            const element = this.selectedProject.towers[index];
+            this.towerList.push(element.name);
+          }
+          this.getNoOfFloorsAndUnits(true);
           console.log("selectedProject", this.selectedProject);
           this.setProcessing(false);
         },
@@ -2998,6 +3035,28 @@ export default {
             break;
         }
         return valid;
+      }
+    },
+    getNoOfFloorsAndUnits(created) {
+      console.log("created", created);
+      if (
+        Object.keys(this.selectedProject).length > 0 &&
+        this.selectedProject.towers.length > 0 &&
+        this.requestObj.towerNoOrName
+      ) {
+        this.floorList = [];
+        if (!created) {
+          this.requestObj.floorNo = null;
+          this.requestObj.noOfUnitsOnFloor = null;
+        }
+        var tower = this.selectedProject.towers.find(
+          (e) => e.name === this.requestObj.towerNoOrName
+        );
+        //  console.log("tower",tower,this.requestObj.towerNoOrName, this.selectedProject.towers);
+        for (let index = 0; index < tower.noOfFloors; index++) {
+          this.floorList.push(index + 1);
+        }
+        this.requestObj.noOfUnitsOnFloor = tower.unitsPerFloor;
       }
     },
   },

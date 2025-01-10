@@ -46,7 +46,10 @@
         "
       >
         <v-card
-          :disabled="!item.hasPermission || checkUserPermissions(item.rolesPermission) == false"
+          :disabled="
+            !item.hasPermission ||
+            checkUserPermissions(item.rolesPermission) == false
+          "
           v-for="(item, idx) in getStatusesWithoutCurrentState(
             statusObj.otherStatuses,
             statusObj.currentStatus
@@ -55,7 +58,8 @@
           style="font-size: 18px; border-radius: 20px"
           class="px-2 py-1 ready-to-sell-status-preview mb-3"
           :class="
-            !item.hasPermission || checkUserPermissions(item.rolesPermission) == false
+            !item.hasPermission ||
+            checkUserPermissions(item.rolesPermission) == false
               ? 'disabled-class'
               : selectedStatus &&
                 JSON.stringify(selectedStatus) == JSON.stringify(item)
@@ -95,6 +99,33 @@
     </div>
     <!-- {{ selectedStatus }} -->
   </v-navigation-drawer>
+  <v-dialog v-model="showDialog" max-width="368px">
+    <v-card class="pa-2" style="border-radius: 5px">
+      <v-col
+        class="colContainerWrapper d-flex align-center justify-center pt-2"
+        style="flex: 0"
+      >
+        <div
+          class="mb-5"
+          style="font-size: 18px; display: flex; font-weight: bold"
+        >
+          Seller name is empty! Please update it to continue
+        </div>
+        <v-row
+          class="rowContainerWrapper d-flex align-center justify-center"
+          style="flex: 0"
+        >
+          <v-btn
+            color="white"
+            class="warning-button pl-8 pr-8 mx-2"
+            @click="closeDialog"
+          >
+            OK
+          </v-btn>
+        </v-row>
+      </v-col>
+    </v-card>
+  </v-dialog>
 </template>
 
 <script>
@@ -110,6 +141,7 @@ export default {
       drawer: false,
       btnColor: ColorVariables.mainBtnColor,
       selectedStatus: {},
+      showDialog: false,
     };
   },
   props: {
@@ -212,11 +244,15 @@ export default {
           }
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00002",
-          });
+          if (error.response.data.fault.code == 515) {
+            this.showDialog = true;
+          } else {
+            EventBus.emit("showToast", {
+              type: "error",
+              message: error,
+              toastId: "00002",
+            });
+          }
         }
       );
     },
@@ -306,6 +342,19 @@ export default {
       this.selectedStatus = {};
       this.$emit("close-navigation-drawer-emitted", this.drawer);
     },
+    closeDialog() {
+      this.showDialog = false;
+      this.closeNavigation();
+    },
   },
 };
 </script>
+<style scoped>
+.warning-button {
+  background-color: white !important;
+  color: #aa0011 !important;
+  border-radius: 10px;
+  margin: 5px;
+  font-weight: bold;
+}
+</style>

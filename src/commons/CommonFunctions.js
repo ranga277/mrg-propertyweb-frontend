@@ -275,7 +275,7 @@ class CommonFunctions {
     }
 
     getSalutationsList() {
-        return ['Mr.', 'Ms.', 'Dr.', 'Mrs.', 'Prof.'];
+        return ['Mr.', 'Ms.', 'Mrs.', 'Mr. & Mrs.', 'Rev.', 'Dr.', 'Prof.'];
     }
 
 }
