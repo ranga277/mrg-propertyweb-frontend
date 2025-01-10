@@ -673,334 +673,6 @@
                   <v-col>
                     <div
                       style="
-                        display: grid;
-                        grid-template-columns: 1fr 1fr;
-                        row-gap: 5px;
-                        column-gap: 24px;
-                      "
-                    >
-                      <div>
-                        <div style="display: flex">Number of towers</div>
-                      </div>
-                      <div>
-                        <div class="mb-0">
-                          <v-text-field
-                            class="custom-error-field"
-                            v-model="noOfTowers"
-                            type="number"
-                            variant="outlined"
-                            density="compact"
-                            hide-details
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            min="1"
-                            required
-                            :rules="requiredRule"
-                            @update:model-value="changeNoOfTowers(noOfTowers)"
-                          ></v-text-field>
-                        </div>
-                      </div>
-                    </div>
-                  </v-col>
-                  <v-col v-for="(item, idx) in requestObj.towers" :key="idx">
-                    <div
-                      style="
-                        border: 1px solid black;
-                        display: flex;
-                        flex-direction: column;
-                        gap: 10px;
-                        padding: 10px;
-                        border-radius: 5px;
-                      "
-                    >
-                      <div style="display: flex; flex-direction: column">
-                        <div style="display: flex; justify-content: flex-end">
-                          <v-icon
-                            :color="primaryColor"
-                            @click="removeTower(idx)"
-                          >
-                            mdi-close
-                          </v-icon>
-                        </div>
-                        <div
-                          style="
-                            display: flex;
-                            gap: 10px;
-                            border-bottom: 1px solid black;
-                            padding-bottom: 10px;
-                            align-items: center;
-                          "
-                        >
-                          <div>Tower No. Or Name :</div>
-                          <v-text-field
-                            class="custom-error-field"
-                            v-model="item.name"
-                            label=""
-                            variant="outlined"
-                            density="compact"
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                            required
-                            :rules="requiredRule"
-                            max-width="500px"
-                          ></v-text-field>
-                        </div>
-                      </div>
-                      <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 1fr 1fr 1fr;
-                          row-gap: 5px;
-                          column-gap: 5px;
-                        "
-                      >
-                        <div>
-                          <div
-                            style="
-                              display: grid;
-                              grid-template-columns: 0.5fr 1fr;
-                              row-gap: 5px;
-                              column-gap: 5px;
-                              align-items: center;
-                            "
-                          >
-                            <div style="display: flex">Number of Floors</div>
-                            <div class="mb-0 mr-4">
-                              <v-text-field
-                                class="custom-error-field"
-                                type="number"
-                                v-model.number="item.noOfFloors"
-                                label=""
-                                min="0"
-                                variant="outlined"
-                                density="compact"
-                                persistent-counter
-                                placeholder=""
-                                bg-color="white"
-                                hide-details
-                                required
-                                :rules="requiredRule"
-                              ></v-text-field>
-                            </div>
-                          </div>
-                        </div>
-                        <div>
-                          <div
-                            style="
-                              display: grid;
-                              grid-template-columns: 0.5fr 1fr;
-                              row-gap: 5px;
-                              column-gap: 5px;
-                              align-items: center;
-                            "
-                          >
-                            <div>
-                              <div style="display: flex">Units Per Floor</div>
-                            </div>
-                            <div>
-                              <div class="mb-0 mr-4">
-                                <v-text-field
-                                  class="custom-error-field"
-                                  v-model.number="item.unitsPerFloor"
-                                  type="number"
-                                  label=""
-                                  min="0"
-                                  variant="outlined"
-                                  density="compact"
-                                  persistent-counter
-                                  placeholder=""
-                                  bg-color="white"
-                                  hide-details
-                                  required
-                                  :rules="requiredRule"
-                                ></v-text-field>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div>
-                          <div
-                            style="
-                              display: grid;
-                              grid-template-columns: 0.5fr 1fr;
-                              row-gap: 5px;
-                              column-gap: 5px;
-                              align-items: center;
-                            "
-                          >
-                            <div>
-                              <div style="display: flex">Elevators</div>
-                            </div>
-                            <div>
-                              <div class="mb-0 mr-4">
-                                <v-text-field
-                                  v-model.number="item.noOfElevators"
-                                  type="number"
-                                  min="0"
-                                  label=""
-                                  variant="outlined"
-                                  density="compact"
-                                  persistent-counter
-                                  placeholder=""
-                                  bg-color="white"
-                                  hide-details
-                                ></v-text-field>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <v-col class="pa-0">
-                        <div
-                          style="display: flex; border-bottom: 1px solid black"
-                        >
-                          Tower Facilities
-                          <v-spacer></v-spacer>
-                          
-                          <div
-                            :style="{ color: primaryColor }"
-                            style="display: flex; cursor: pointer"
-                            @click="addNewTowerFacility('Tower Facility', idx)"
-                          >
-                          <v-icon
-                            :color="primaryColor"
-                            class="mr-2"
-                            style="cursor: pointer"
-                            >mdi-plus</v-icon
-                          >
-                            Add New
-                          </div>
-                        </div>
-                        <div
-                          style="
-                            display: grid;
-                            grid-template-columns: 1fr 1fr 1fr 1fr;
-                            row-gap: 5px;
-                            column-gap: 5px;
-                          "
-                          v-if="item.features && item.features.length > 0"
-                        >
-                          <div
-                            v-for="(item, idx) in item.features"
-                            :key="idx"
-                            class="d-flex align-center"
-                          >
-                            <v-checkbox
-                              v-model="item.selected"
-                              hide-details
-                              density="compact"
-                              :color="primaryColor"
-                            ></v-checkbox>
-                            <div>{{ item.name }}</div>
-                          </div>
-                        </div>
-                        <div v-else style="padding-top: 5px">
-                          No tower facilities added
-                        </div>
-                      </v-col>
-                    </div>
-                  </v-col>
-                  <v-col>
-                    <div
-                      style="
-                        display: flex;
-                        border-bottom: 1px solid black;
-                        font-size: 18px;
-                      "
-                    >
-                      Common Facilities
-                      <v-spacer></v-spacer>
-                      
-                      <div
-                        :style="{ color: primaryColor }"
-                        style="display: flex; cursor: pointer"
-                        @click="addNewItem('Common Facility')"
-                      >
-                      <v-icon
-                        :color="primaryColor"
-                        class="mr-2"
-                        style="cursor: pointer"
-                        >mdi-plus</v-icon
-                      >
-                        Add New
-                      </div>
-                    </div>
-                    <div
-                      style="
-                        display: grid;
-                        grid-template-columns: 1fr 1fr 1fr 1fr;
-                        row-gap: 5px;
-                        column-gap: 5px;
-                      "
-                    >
-                      <div
-                        v-for="(item, idx) in requestObj.commonFacilities"
-                        :key="idx"
-                        class="d-flex align-center"
-                      >
-                        <v-checkbox
-                          v-model="item.selected"
-                          hide-details
-                          density="compact"
-                          :color="primaryColor"
-                        ></v-checkbox>
-                        <div>{{ item.name }}</div>
-                      </div>
-                    </div>
-                  </v-col>
-                  <v-col>
-                    <div
-                      style="
-                        display: flex;
-                        border-bottom: 1px solid black;
-                        font-size: 18px;
-                      "
-                    >
-                      Additional Features
-                      <v-spacer></v-spacer>
-                      
-                      <div
-                        :style="{ color: primaryColor }"
-                        style="display: flex; cursor: pointer"
-                        @click="addNewItem('Additonal Feature')"
-                      >
-                      <v-icon
-                        :color="primaryColor"
-                        class="mr-2"
-                        style="cursor: pointer"
-                        >mdi-plus</v-icon
-                      >
-                        Add New
-                      </div>
-                    </div>
-                    <div
-                      style="
-                        display: grid;
-                        grid-template-columns: 1fr 1fr 1fr 1fr;
-                        row-gap: 5px;
-                        column-gap: 5px;
-                      "
-                    >
-                      <div
-                        v-for="(item, idx) in requestObj.additionalFeatures"
-                        :key="idx"
-                        class="d-flex align-center"
-                      >
-                        <v-checkbox
-                          v-model="item.selected"
-                          hide-details
-                          density="compact"
-                          :color="primaryColor"
-                        ></v-checkbox>
-                        <div>{{ item.name }}</div>
-                      </div>
-                    </div>
-                  </v-col>
-                  <v-col>
-                    <div
-                      style="
                         display: flex;
                         border-bottom: 1px solid black;
                         font-size: 18px;
@@ -1069,6 +741,312 @@
                       ></v-checkbox>
                     </div> -->
                   </v-col>
+                  <v-col>
+                    <div
+                      style="
+                        display: flex;
+                        border-bottom: 1px solid black;
+                        font-size: 18px;
+                      "
+                    >
+                      Common Facilities
+                      <v-spacer></v-spacer>
+
+                      <div
+                        :style="{ color: primaryColor }"
+                        style="display: flex; cursor: pointer"
+                        @click="addNewItem('Common Facility')"
+                      >
+                        <v-icon
+                          :color="primaryColor"
+                          class="mr-2"
+                          style="cursor: pointer"
+                          >mdi-plus</v-icon
+                        >
+                        Add New
+                      </div>
+                    </div>
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: 1fr 1fr 1fr 1fr;
+                        row-gap: 5px;
+                        column-gap: 5px;
+                      "
+                    >
+                      <div
+                        v-for="(item, idx) in requestObj.commonFacilities"
+                        :key="idx"
+                        class="d-flex align-center"
+                      >
+                        <v-checkbox
+                          v-model="item.selected"
+                          hide-details
+                          density="compact"
+                          :color="primaryColor"
+                        ></v-checkbox>
+                        <div>{{ item.name }}</div>
+                      </div>
+                    </div>
+                  </v-col>
+                  <v-col>
+                    <div
+                      style="
+                        display: flex;
+                        border-bottom: 1px solid black;
+                        font-size: 18px;
+                      "
+                    >
+                      Recreational Facilities
+                      <v-spacer></v-spacer>
+
+                      <div
+                        :style="{ color: primaryColor }"
+                        style="display: flex; cursor: pointer"
+                        @click="addNewItem('Recreational Facility')"
+                      >
+                        <v-icon
+                          :color="primaryColor"
+                          class="mr-2"
+                          style="cursor: pointer"
+                          >mdi-plus</v-icon
+                        >
+                        Add New
+                      </div>
+                    </div>
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: 1fr 1fr 1fr 1fr;
+                        row-gap: 5px;
+                        column-gap: 5px;
+                      "
+                    >
+                      <div
+                        v-for="(item, idx) in requestObj.additionalFeatures"
+                        :key="idx"
+                        class="d-flex align-center"
+                      >
+                        <v-checkbox
+                          v-model="item.selected"
+                          hide-details
+                          density="compact"
+                          :color="primaryColor"
+                        ></v-checkbox>
+                        <div>{{ item.name }}</div>
+                      </div>
+                    </div>
+                  </v-col>
+                  <v-col>
+                    <div
+                      style="
+                        display: flex;
+                        border-bottom: 1px solid black;
+                        font-size: 18px;
+                      "
+                    >
+                      Tower Details
+                    </div>
+                  </v-col>
+
+                  <v-col>
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: 1fr 1fr;
+                        row-gap: 5px;
+                        column-gap: 24px;
+                      "
+                    >
+                      <div>
+                        <div style="display: flex">Number of towers</div>
+                      </div>
+                      <div>
+                        <div class="mb-0">
+                          <v-text-field
+                            class="custom-error-field"
+                            v-model="noOfTowers"
+                            type="number"
+                            variant="outlined"
+                            density="compact"
+                            hide-details
+                            persistent-counter
+                            placeholder=""
+                            bg-color="white"
+                            min="0"
+                            @update:model-value="changeNoOfTowers(noOfTowers)"
+                          ></v-text-field>
+                        </div>
+                      </div>
+                    </div>
+                  </v-col>
+                  <v-col v-for="(item, idx) in requestObj.towers" :key="idx">
+                    <v-row class="rowContainerWrapper">
+                      <div
+                        style="
+                          border: 1px solid black;
+                          display: flex;
+                          flex-direction: column;
+                          gap: 10px;
+                          padding: 10px;
+                          border-radius: 5px;
+                        "
+                      >
+                        <div style="display: flex; justify-content: flex-end">
+                          <v-icon
+                            :color="primaryColor"
+                            @click="removeTower(idx)"
+                          >
+                            mdi-close
+                          </v-icon>
+                        </div>
+                        <div style="display: flex; flex-direction: column">
+                          <div
+                            style="
+                              display: grid;
+                              grid-template-columns: 2fr 1fr 1fr;
+                              row-gap: 5px;
+                              column-gap: 24px;
+                            "
+                          >
+                            <div
+                              style="
+                                display: grid;
+                                grid-template-columns: 1fr 3fr;
+                                row-gap: 5px;
+                                column-gap: 5px;
+                                align-items: center;
+                              "
+                            >
+                              <div>Tower No. Or Name</div>
+                              <v-text-field
+                                class="custom-error-field"
+                                v-model="item.name"
+                                label=""
+                                variant="outlined"
+                                density="compact"
+                                placeholder=""
+                                bg-color="white"
+                                hide-details
+                                required
+                                :rules="requiredRule"
+                              ></v-text-field>
+                            </div>
+                            <div
+                              style="
+                                display: grid;
+                                grid-template-columns: 0.5fr 1fr;
+                                row-gap: 5px;
+                                column-gap: 5px;
+                                align-items: center;
+                              "
+                            >
+                              <div style="display: flex">No. of Floors</div>
+                              <div class="mb-0">
+                                <v-text-field
+                                  class="custom-error-field"
+                                  type="number"
+                                  v-model.number="item.noOfFloors"
+                                  label=""
+                                  min="1"
+                                  variant="outlined"
+                                  density="compact"
+                                  persistent-counter
+                                  placeholder=""
+                                  bg-color="white"
+                                  hide-details
+                                  required
+                                  :rules="requiredRule"
+                                ></v-text-field>
+                              </div>
+                            </div>
+                            <div
+                              style="
+                                display: grid;
+                                grid-template-columns: 0.5fr 1fr;
+                                row-gap: 5px;
+                                column-gap: 5px;
+                                align-items: center;
+                              "
+                            >
+                              <div>
+                                <div style="display: flex">Elevators</div>
+                              </div>
+                              <div>
+                                <div class="mb-0">
+                                  <v-text-field
+                                    v-model.number="item.noOfElevators"
+                                    type="number"
+                                    min="0"
+                                    label=""
+                                    variant="outlined"
+                                    density="compact"
+                                    persistent-counter
+                                    placeholder=""
+                                    bg-color="white"
+                                    hide-details
+                                  ></v-text-field>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <v-col class="pa-0">
+                          <div
+                            style="
+                              display: flex;
+                              border-bottom: 1px solid black;
+                            "
+                          >
+                            Tower Based Facilities
+                            <v-spacer></v-spacer>
+
+                            <div
+                              :style="{ color: primaryColor }"
+                              style="display: flex; cursor: pointer"
+                              @click="
+                                addNewTowerFacility('Tower Based Facility', idx)
+                              "
+                            >
+                              <v-icon
+                                :color="primaryColor"
+                                class="mr-2"
+                                style="cursor: pointer"
+                                >mdi-plus</v-icon
+                              >
+                              Add New
+                            </div>
+                          </div>
+                          <div
+                            style="
+                              display: grid;
+                              grid-template-columns: 1fr 1fr 1fr 1fr;
+                              row-gap: 5px;
+                              column-gap: 5px;
+                            "
+                            v-if="item.features && item.features.length > 0"
+                          >
+                            <div
+                              v-for="(item, idx) in item.features"
+                              :key="idx"
+                              class="d-flex align-center"
+                            >
+                              <v-checkbox
+                                v-model="item.selected"
+                                hide-details
+                                density="compact"
+                                :color="primaryColor"
+                              ></v-checkbox>
+                              <div>{{ item.name }}</div>
+                            </div>
+                          </div>
+                          <div v-else style="padding-top: 5px">
+                            No tower based facilities added
+                          </div>
+                        </v-col>
+                      </div>
+                    </v-row>
+                  </v-col>
                 </v-col>
               </v-row>
             </v-card>
@@ -1116,11 +1094,12 @@ import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
 import AddItemDialog from "@/components/AddItemDialogComponent.vue";
 import { mapActions } from "vuex";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+import { CommonEnums } from "@/commons/enums";
 export default {
   data() {
     return {
       primaryColor: ColorVariables.mainTxtColor,
-      noOfTowers: 1,
+      noOfTowers: 0,
       requestObj: {
         type: "",
         name: "",
@@ -1159,13 +1138,13 @@ export default {
         garbageCollection: "Ground floor",
         petFriendly: "Yes",
         towers: [
-          {
-            name: "tower 1",
-            noOfFloors: 0,
-            unitsPerFloor: 0,
-            noOfElevators: 0,
-            features: [],
-          },
+          // {
+          //   name: "tower 1",
+          //   noOfFloors: 1,
+          //   unitsPerFloor: 0,
+          //   noOfElevators: 0,
+          //   features: [],
+          // },
         ],
         commonFacilities: [
           // {
@@ -1230,66 +1209,66 @@ export default {
           //   },
         ],
         additionalFeatures: [
-          {
-            name: "Receation space",
-            selected: true,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Banquet room",
-            selected: true,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Club house",
-            selected: true,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Squash",
-            selected: true,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Tennis",
-            selected: true,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Badminton",
-            selected: true,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Pharmacy",
-            selected: true,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Supermarket",
-            selected: true,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Salon",
-            selected: true,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Laundry",
-            selected: true,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Jogging track",
-            selected: true,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Shopping mall",
-            selected: true,
-            checkBoxVisible: true,
-          },
+          // {
+          //   name: "Receation space",
+          //   selected: true,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Banquet room",
+          //   selected: true,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Club house",
+          //   selected: true,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Squash",
+          //   selected: true,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Tennis",
+          //   selected: true,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Badminton",
+          //   selected: true,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Pharmacy",
+          //   selected: true,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Supermarket",
+          //   selected: true,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Salon",
+          //   selected: true,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Laundry",
+          //   selected: true,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Jogging track",
+          //   selected: true,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Shopping mall",
+          //   selected: true,
+          //   checkBoxVisible: true,
+          // },
         ],
         deedStatus: "Deed ready",
       },
@@ -1358,9 +1337,12 @@ export default {
     this.setType();
     if (this.id != "x") {
       this.getProjectDetails(this.id);
-      this.getCommonFacilities("EDIT");
     } else {
-      this.getCommonFacilities("ADD");
+      this.getCommon("ADD", CommonEnums.APARTMENT_PROJECT_COMMON_FACILITIES);
+      this.getCommon(
+        "ADD",
+        CommonEnums.APARTMENT_PROJECT_RECREATIONAL_FACILITIES
+      );
     }
   },
   watch: {
@@ -1390,7 +1372,7 @@ export default {
     },
     pushAddItem(val, obj, dst) {
       switch (obj.title) {
-        case "Tower Facility":
+        case "Tower Based Facility":
           console.log(val, this.selectedTowerIdx);
           this.requestObj.towers[this.selectedTowerIdx].features.push({
             name: val,
@@ -1400,15 +1382,17 @@ export default {
 
           break;
         case "Common Facility":
-          this.createCommonFacility(val);
+          this.createCommon(
+            val,
+            CommonEnums.APARTMENT_PROJECT_COMMON_FACILITIES
+          );
 
           break;
-        case "Additonal Feature":
-          this.requestObj.additionalFeatures.push({
-            name: val,
-            selected: true,
-            checkBoxVisible: true,
-          });
+        case "Recreational Facility":
+          this.createCommon(
+            val,
+            CommonEnums.APARTMENT_PROJECT_RECREATIONAL_FACILITIES
+          );
           break;
 
         case "Deed":
@@ -1463,8 +1447,8 @@ export default {
         var num = val - this.requestObj.towers.length;
         for (let index = 0; index < num; index++) {
           this.requestObj.towers.push({
-            name: "tower " + (this.requestObj.towers.length + 1),
-            noOfFloors: 0,
+            name: "",
+            noOfFloors: 1,
             unitsPerFloor: 0,
             noOfElevators: 0,
             features: [],
@@ -1486,7 +1470,6 @@ export default {
         this.$refs.formApartmentProject.validate() &&
         this.requestObj.name &&
         this.requestObj.locationCity &&
-        this.requestObj.towers.length > 0 &&
         this.validateTowers()
       ) {
         this.setProcessing(true);
@@ -1521,6 +1504,14 @@ export default {
           console.log(res.data);
           this.requestObj = res.data;
           this.setNoOfTowers();
+          this.getCommon(
+            "EDIT",
+            CommonEnums.APARTMENT_PROJECT_COMMON_FACILITIES
+          );
+          this.getCommon(
+            "EDIT",
+            CommonEnums.APARTMENT_PROJECT_RECREATIONAL_FACILITIES
+          );
           this.setProcessing(false);
         },
         (err) => {
@@ -1529,49 +1520,73 @@ export default {
         }
       );
     },
-    getCommonFacilities(mode) {
-      this.setProcessing(true);
-      const options = {
-        data: {},
-      };
-      Service.getCommonFacilities(
-        options,
-        (res) => {
-          // console.log(res.data);
-          var commonFacilities = res.data;
-          for (let index = 0; index < commonFacilities.length; index++) {
-            const element = commonFacilities[index];
-            if (
-              !this.requestObj.commonFacilities.find((e) => e.name == element)
-            ) {
-              this.requestObj.commonFacilities.push({
-                name: element,
-                selected: mode == "ADD" ? true : mode == "EDIT" ? false : true,
-                checkBoxVisible: true,
-              });
-            }
-          }
-          this.setProcessing(false);
-        },
-        (err) => {
-          console.log(err);
-          this.setProcessing(false);
-        }
-      );
-    },
-    createCommonFacility(name) {
+    getCommon(mode, type) {
       this.setProcessing(true);
       const options = {
         data: {
+          type: type,
+        },
+      };
+      Service.getCommon(
+        options,
+        (res) => {
+          // console.log(res.data);
+          var data = res.data;
+          if (type == CommonEnums.APARTMENT_PROJECT_COMMON_FACILITIES) {
+            for (let index = 0; index < data.length; index++) {
+              const element = data[index];
+              if (
+                !this.requestObj.commonFacilities.find((e) => e.name == element)
+              ) {
+                this.requestObj.commonFacilities.push({
+                  name: element,
+                  selected:
+                    mode == "ADD" ? true : mode == "EDIT" ? false : true,
+                  checkBoxVisible: true,
+                });
+              }
+            }
+          }
+          if (type == CommonEnums.APARTMENT_PROJECT_RECREATIONAL_FACILITIES) {
+            for (let index = 0; index < data.length; index++) {
+              const element = data[index];
+              if (
+                !this.requestObj.additionalFeatures.find(
+                  (e) => e.name == element
+                )
+              ) {
+                this.requestObj.additionalFeatures.push({
+                  name: element,
+                  selected:
+                    mode == "ADD" ? true : mode == "EDIT" ? false : true,
+                  checkBoxVisible: true,
+                });
+              }
+            }
+          }
+
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+        }
+      );
+    },
+    createCommon(name, type) {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          type: type,
           name: name,
         },
       };
-      Service.createCommonFacility(
+      Service.createCommon(
         options,
         (res) => {
           // console.log(res.data);
           if (res) {
-            this.getCommonFacilities("BOTH");
+            this.getCommon("BOTH", type);
           }
           this.setProcessing(false);
         },
@@ -1586,7 +1601,6 @@ export default {
         this.$refs.formApartmentProject.validate() &&
         this.requestObj.name &&
         this.requestObj.locationCity &&
-        this.requestObj.towers.length > 0 &&
         this.validateTowers()
       ) {
         this.setProcessing(true);
@@ -1678,15 +1692,13 @@ export default {
         var isValid = true;
         for (let index = 0; index < this.requestObj.towers.length; index++) {
           const element = this.requestObj.towers[index];
-          if (
-            !element.noOfFloors > 0 ||
-            !element.unitsPerFloor > 0 ||
-            !element.name
-          ) {
+          if (!element.noOfFloors > 0 || !element.name) {
             isValid = false;
           }
         }
         valid = isValid;
+      } else {
+        valid = true;
       }
       return valid;
     },
