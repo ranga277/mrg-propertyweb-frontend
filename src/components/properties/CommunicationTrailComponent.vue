@@ -4,14 +4,14 @@
     style="display: flex; flex-direction: column; flex: 1 0 auto"
   >
     <v-row class="rowContainerWrapper" style="display: flex; flex: 1 0 auto">
-      <!-- change the Communication Trail card -->      
+      <!-- change the Communication Trail card -->
       <v-col
         cols="4"
         class="pl-0 pr-1"
         style="display: flex; flex-direction: column; flex: 1 0 auto"
       >
         <v-card class="mb-4" elevation="2" style="border-radius: 15px">
-                 <v-card-title
+          <v-card-title
             class="d-flex justify-space-between align-center"
             style="background-color: #eae0d5"
           >
@@ -19,7 +19,7 @@
               <v-icon color="grey mr-2">mdi-file-document</v-icon>
               <span>Communication Trail</span>
             </div>
-            
+
             <v-btn
               v-if="
                 selectedCommunicationTrailEntry != null &&
@@ -39,15 +39,15 @@
               <v-icon color="grey-1">mdi-plus</v-icon>
             </v-btn>
           </v-card-title>
-        <v-tabs v-model="activeListTab" :items="tabs" :color="primaryColor">
-          <template v-slot:tab="{ item }">
-            <v-tab :value="item.value" @click="changeTab(item.value)">
-              <div class="d-flex flex-column">
-                <span>{{ item.name }}</span>
-              </div>
-            </v-tab>
-          </template>
-        </v-tabs>
+          <v-tabs v-model="activeListTab" :items="tabs" :color="primaryColor">
+            <template v-slot:tab="{ item }">
+              <v-tab :value="item.value" @click="changeTab(item.value)">
+                <div class="d-flex flex-column">
+                  <span>{{ item.name }}</span>
+                </div>
+              </v-tab>
+            </template>
+          </v-tabs>
         </v-card>
         <v-card
           outlined
@@ -66,7 +66,7 @@
                 <v-col cols="12">
                   <strong>{{ actionAt }}</strong>
                 </v-col>
-              </v-row>           
+              </v-row>
               <v-row
                 class="align-top mb-3"
                 :style="{
@@ -84,7 +84,7 @@
                   this.attachments = [];
                 "
               >
-                <v-col cols="12">                  
+                <v-col cols="12">
                   <v-row
                     class="d-flex align-center justify-space-between ma-1"
                     no-gutters
@@ -110,7 +110,7 @@
 
                     <v-col cols="auto" class="d-flex flex-column ml-auto">
                       <!-- Top Row -->
-                      <v-row no-gutters>                        
+                      <v-row no-gutters>
                         <div
                           v-for="(count, mediaType) in groupAttachments(
                             item.attachments
@@ -182,17 +182,10 @@
                 </v-col>
                 <v-row no-gutters>
                   <v-col cols="auto" class="d-flex flex-column ml-auto">
-                    <!-- Top Row -->
-
-                    <!-- <span style="font-size: x-small;">Created at</span> -->
-                    <span style="font-size: 12px; margin: 5px"
-                      >Created at :
                     <span style="font-size: 12px; margin: 5px"
                       >Created at :
                       {{
                         getReadableDateTime(item.createdAt).slice(0, -3)
-                      }}</span
-                    >
                       }}</span
                     >
                   </v-col>
@@ -262,7 +255,7 @@
             </v-list>
           </div>
         </v-card>
-      </v-col>      
+      </v-col>
       <v-col
         cols="8"
         class="pl-1 pr-0"
@@ -289,7 +282,7 @@
               <div>
                 <v-row class="d-flex align-start pa-0">
                   <v-col md="8">
-                    <v-row class="d-flex align-center pa-0 ma-1">                      
+                    <v-row class="d-flex align-center pa-0 ma-1">
                       <p
                         :style="{
                           color:
@@ -302,7 +295,7 @@
                       </p>
                       <!-- <span v-if="selectedCommunicationTrailEntry.type=='Property State'" class="ml-1">
                         {{ underScoreRemove(PropertyStatusEnums[selectedCommunicationTrailEntry.ownerName]) }}
-                        </span> -->                    
+                        </span> -->
                       <span class="ml-1">{{
                         underScoreRemove(
                           selectedCommunicationTrailEntry.ownerName
@@ -334,7 +327,7 @@
                         </div>
                       </v-col>
                     </v-row>
-                  </v-col>                  
+                  </v-col>
                   <v-col
                     cols="2"
                     v-if="
@@ -352,7 +345,7 @@
                       @click="(updatedOn = true), getEnrty()"
                       >Update Entry</v-btn
                     >
-                  </v-col>                 
+                  </v-col>
                   <v-col
                     cols="2"
                     v-if="
@@ -369,7 +362,7 @@
                       @click="(updatedOn = true), getEnrty()"
                       >Update Entry</v-btn
                     >
-                  </v-col>                 
+                  </v-col>
                   <v-col
                     cols="2"
                     v-if="
@@ -404,7 +397,7 @@
                     </div>
 
                     <div class="d-flex" v-if="newEntryUserType === 'Seller'">
-                                            <v-chip
+                      <v-chip
                         color="red lighten-4 mb-1 mr-2"
                         text-color="red darken-2"
                       >
@@ -424,7 +417,7 @@
                 <AddAppoinment
                   :dialogVisible="dialogVisible"
                   @appointment-create-clicked="handleCreate"
-                ></AddAppoinment>                
+                ></AddAppoinment>
                 <AddAction
                   :newEntryUserType="newEntryUserType"
                   :resetKey="resetKey"
@@ -438,7 +431,7 @@
 
                 <div class="d-flex align-center" style="margin-top: 10px">
                   <div class="mr-2">
-                                      <v-btn
+                    <v-btn
                       @click="triggerFileInput('audioUploader')"
                       style="height: 40px; width: 40px"
                     >
@@ -464,7 +457,7 @@
                       @change="handleFileUpload($event, 'audio')"
                     />
                   </div>
-                  <div class="mr-2">                    
+                  <div class="mr-2">
                     <v-btn
                       @click="triggerFileInput('imageUploader')"
                       style="height: 40px; width: 40px"
@@ -493,7 +486,7 @@
                       @change="handleFileUpload($event, 'image')"
                     />
                   </div>
-                  <div class="mr-2">                   
+                  <div class="mr-2">
                     <v-btn
                       @click="triggerFileInput('linkUploader')"
                       style="height: 40px; width: 40px"
@@ -512,7 +505,7 @@
                       style="display: none"
                       @change="handleFileUpload($event, 'link')"
                     />
-                  </div>             
+                  </div>
                   <div
                     class="pa-2 rounded-lg mt-2 ml-5"
                     style="
@@ -520,8 +513,6 @@
                       min-height: 100px;
                       width: 600px;
                       font-size: 12px;
-                    "
-                  >
                     "
                   >
                     <v-row>
@@ -692,14 +683,14 @@
                   width: 600px;
                   font-size: 12px;
                 "
-              >              
-                <v-row>             
+              >
+                <v-row>
                   <template
                     v-for="(
                       document, index
                     ) in selectedCommunicationTrailEntry.attachments"
                     :key="index"
-                  >                 
+                  >
                     <v-col
                       cols="2"
                       v-if="
@@ -717,7 +708,7 @@
                         style="cursor: pointer"
                       ></v-img>
                     </v-col>
-                    <!-- Audio Thumbnails with Play Button -->                  
+                    <!-- Audio Thumbnails with Play Button -->
                     <v-col
                       cols="2"
                       v-if="
@@ -769,7 +760,7 @@
                         style="max-width: 100%; height: auto"
                       />
 
-                      <!-- Audio Player -->                      
+                      <!-- Audio Player -->
                       <audio
                         v-else-if="selectedMedia.type === 'audio'"
                         ref="dialogAudioPlayer"
@@ -793,7 +784,7 @@
           >
             <!-- change New Entry -->
             <div class="font-weight-black">New Entry</div>
-            <div class="d-flex align-center justify-left pt-2">              
+            <div class="d-flex align-center justify-left pt-2">
               <v-btn
                 class="mx-1"
                 :class="
@@ -834,7 +825,7 @@
             <div>
               <v-row class="d-flex align-cente mt-4">
                 <v-col cols="6" class="ma-0 pr-0 no-gutters">
-                  <div class="d-flex" v-if="newEntryUserType === 'Buyer'">                    
+                  <div class="d-flex" v-if="newEntryUserType === 'Buyer'">
                     <v-chip
                       color="blue lighten-4 mb-1 mr-2"
                       text-color="red darken-2"
@@ -858,7 +849,7 @@
                     ></v-combobox>
                   </div>
 
-                  <div class="d-flex" v-if="newEntryUserType === 'Seller'">                    
+                  <div class="d-flex" v-if="newEntryUserType === 'Seller'">
                     <v-chip
                       color="red lighten-4 mb-1 mr-2"
                       text-color="red darken-2"
@@ -866,7 +857,7 @@
                       Seller
                     </v-chip>
                     <strong>{{ this.propertyDetailObj.sellerName }}</strong>
-                  </div>                 
+                  </div>
                   <v-chip
                     color="blue lighten-4 ma-1"
                     text-color="red darken-2"
@@ -893,7 +884,7 @@
               <h4 class="mt-6">Attachments</h4>
 
               <div class="d-flex align-center" style="margin-top: 10px">
-                <div class="mr-2">                 
+                <div class="mr-2">
                   <v-btn
                     @click="triggerFileInput('audioUploader')"
                     style="height: 40px; width: 40px"
@@ -947,7 +938,7 @@
                   />
                 </div>
 
-                <div class="mr-2">                  
+                <div class="mr-2">
                   <v-btn
                     @click="triggerFileInput('linkUploader')"
                     multiple
@@ -977,8 +968,6 @@
                     font-size: 12px;
                   "
                 >
-                  "
-                >
                   <div>
                     <v-row>
                       <v-col
@@ -996,7 +985,7 @@
                         >
                           <v-icon>mdi-close</v-icon>
                         </v-btn>
-                                               <div
+                        <div
                           v-if="document.mediaType === 'audio'"
                           class="audio-thumbnail"
                           @click="
@@ -1032,7 +1021,7 @@
                 >
               </div>
             </div>
-          </div>       
+          </div>
           <div
             v-else-if="
               checkUserPermissions([
@@ -1181,7 +1170,7 @@ export default {
       }
     },
     loggedIn: function (val) {
-      console.log("Calling login....")
+      console.log("Calling login....");
       if (val) {
         this.getCalendarsList();
       }
@@ -1253,7 +1242,6 @@ export default {
     }
 
     // this.fetchAppointments();
-   
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -1264,7 +1252,7 @@ export default {
         () => {
           console.log("GAPI initialized successfully");
           Service.signIn(
-            () =>   this.getCalendarsList(),
+            () => this.getCalendarsList(),
             (error) => console.error("Sign-in error:", error)
           );
         },
@@ -1350,7 +1338,7 @@ export default {
       Service.getCalendarList(
         options,
         (response) => {
-          console.log("Caledat list loaded>>>>>>")
+          console.log("Caledat list loaded>>>>>>");
           this.calendarId = this.getCalendarIdBySummary(
             response.data.items,
             "cal-prop-web"
@@ -1581,7 +1569,7 @@ export default {
             this.newEntryUserType === "Seller"
               ? this.propertyDetailObj.sellerId
               : this.newEntryUserType === "Buyer"
-                           ? this.selectedBuyerId.buyerId
+              ? this.selectedBuyerId.buyerId
               : "1234",
           ownerName:
             this.newEntryUserType === "Seller"
@@ -1629,7 +1617,6 @@ export default {
         }
       );
       this.clearDocumnts();
-  
     },
     updateCommunicationTrail() {
       console.log(this.action.type);
