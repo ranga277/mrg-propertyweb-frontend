@@ -241,7 +241,7 @@
                           class="pa-2 rounded-lg mt-2 ml-5"
                           style="
                             border: gainsboro solid 1px;
-                            min-height: 100px;
+                            min-height: 50px;
                             font-size: 12px;
                           "
                         >
