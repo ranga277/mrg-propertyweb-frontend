@@ -558,7 +558,7 @@
                     @click="addNewProperty"
                     :disabled="
                       Object.keys(sellerObj).length > 0
-                        ? sellerObj.status == SellerStatusEnums.ACTIVE ||
+                        ? sellerObj.status == SellerStatusEnums.REGISTERED || sellerObj.status == SellerStatusEnums.ACTIVE ||
                           sellerObj.status == SellerStatusEnums.ACTIVE_SELLER
                           ? false
                           : true
