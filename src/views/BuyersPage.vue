@@ -238,12 +238,15 @@
               <template v-slot:[`item.fullName`]="{ item }">
                 <div v-if="item">
                   {{
+                    item.fullName &&
                     (item.salutation + " " + item.fullName).length > 22
                       ? (item.salutation + " " + item.fullName).substring(
                           0,
                           21
                         ) + "..."
-                      : item.salutation + " " + item.fullName
+                      : item.fullName
+                      ? item.salutation + " " + item.fullName
+                      : "---"
                   }}
                 </div>
               </template>
@@ -259,11 +262,7 @@
               <template v-slot:[`item.emails`]="{ item }">
                 <div v-if="item">
                   {{
-                    item.emails.join(", ").length > 25
-                      ? item.emails.join(", ").substring(0, 24) + "..."
-                      : item.emails.length > 0
-                      ? item.emails.join(", ")
-                      : "---"
+                    setEmailValue(item.emails)
                   }}
                 </div>
               </template>
@@ -462,6 +461,26 @@ export default {
   },
   components: {},
   methods: {
+    setEmailValue(emails) {
+      if (emails.length > 0) {
+        var arr = [];
+        emails.forEach((element) => {
+          var str = element.name + " - " + element.type;
+          arr.push(str);
+        });
+        if (arr.length > 0) {
+          if (arr.join(", ").length > 25) {
+            return arr.join(", ").substring(0, 24) + "...";
+          } else {
+            return arr.join(", ");
+          }
+        } else {
+          return "---";
+        }
+      } else {
+        return "---";
+      }
+    },
     getCurrentTime(timeZone) {
       try {
         const formatter = new Intl.DateTimeFormat("en-US", {

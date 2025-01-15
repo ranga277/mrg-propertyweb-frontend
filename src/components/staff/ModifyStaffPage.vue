@@ -115,6 +115,7 @@
                   hide-details
                   :rules="requiredRule"
                   required
+                  v-on:keypress="isNumberPhoneNumber($event)"
                 ></v-text-field>
               </v-col>
               <v-col cols="6" class="pb-0">
@@ -139,6 +140,7 @@
                     bg-color="white"
                     hide-details
                     :readonly="sameAsMobile"
+                    v-on:keypress="isNumberPhoneNumber($event)"
                   ></v-text-field>
                   <div
                     style="
@@ -210,6 +212,7 @@
                     v-model="item.contactNumber"
                     bg-color="white"
                     hide-details
+                    v-on:keypress="isNumberPhoneNumber($event)"
                   ></v-text-field>
                   <v-icon
                     class="mb-2"
@@ -243,15 +246,32 @@
                   style="display: flex; align-items: center; gap: 10px"
                 >
                   <v-text-field
-                    class="mb-2"
-                    v-model="emails[index]"
+                    class="custom-error-field mb-2"
+                    v-model="item.name"
                     type="email"
                     placeholder="Email"
                     density="compact"
                     variant="outlined"
                     bg-color="white"
                     hide-details
+                    :rules="[emailRule]"
+                    @update:modelValue="emailChanged(item)"
                   ></v-text-field>
+                  <v-select
+                    class="custom-error-field mb-2"
+                    :items="['Primary', 'CC']"
+                    v-model="item.type"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
+                    hide-details
+                    clearable
+                    placeholder="Select email type"
+                    style="width: min-content"
+                    :rules="requiredRule"
+                    required
+                    :disabled="!item.name"
+                  ></v-select>
                   <v-icon
                     class="mb-2"
                     :color="primaryColor"
@@ -975,7 +995,12 @@ export default {
       showLoactionsDialog: false,
       fullName: "",
       mobileNumber: "",
-      emails: [""],
+      emails: [
+        {
+          name: "",
+          type: null,
+        },
+      ],
       contactNumbers: [
         {
           salutation: "Mr.",
@@ -1081,6 +1106,10 @@ export default {
       refreshkey: Math.random(),
       options: JSON.parse(JSON.stringify(AreasJson)),
       refreshKeyTreeview: Math.random(),
+      emailRule: (value) =>
+        !value ||
+        /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(value) ||
+        "Please enter a valid email",
     };
   },
   components: {
@@ -1120,6 +1149,14 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    emailChanged(item) {
+      if (!item.name) item.type = "";
+    },
+    isNumberPhoneNumber(e) {
+      const char = String.fromCharCode(e.keyCode);
+      if (/^[0-9+]$/.test(char)) return true;
+      e.preventDefault();
+    },
     wholeCountryChanged() {
       if (this.wholeCountry) {
         this.allocatedAreasArray = [];
@@ -1217,7 +1254,10 @@ export default {
     },
     addEmails() {
       if (this.isEmailValuesEmpty() == false) {
-        this.emails.push("");
+        this.emails.push({
+          name: "",
+          type: null,
+        });
       } else {
         this.Alert.info("Fill Existing email text box to add new", false);
       }
@@ -1245,7 +1285,7 @@ export default {
       var returnVal = false;
       for (let index = 0; index < this.emails.length; index++) {
         const element = this.emails[index];
-        if (element) returnVal = false;
+        if (element.name) returnVal = false;
         else {
           returnVal = true;
           break;
@@ -1335,7 +1375,10 @@ export default {
           }
           this.emails = res.data.emails;
           if (this.emails.length == 0) {
-            this.emails.push("");
+            this.emails.push({
+              name: "",
+              type: null,
+            });
           }
           if (res.data.documents.length > 0) {
             res.data.documents.forEach((element) => {
@@ -1460,15 +1503,28 @@ export default {
         this.mobileNumber &&
         this.propertyClass &&
         this.transactionType &&
-        this.categories.length > 0
+        this.categories.length > 0 &&
+        (this.emails.length > 0
+          ? this.emails.filter(
+              (x) => x.name == "" && (x.type == "" || x.type == null)
+            ).length > 0
+            ? true
+            : this.emails.filter(
+                (x) => x.name != "" && (x.type == "" || x.type == null)
+              ).length > 0
+            ? false
+            : true
+          : true)
       ) {
-        if ((this.wholeCountry == false && this.allocatedAreasArray.length > 0) ||
-        this.wholeCountry) {
+        if (
+          (this.wholeCountry == false && this.allocatedAreasArray.length > 0) ||
+          this.wholeCountry
+        ) {
           this.setProcessing(true);
           const contactNumbers = this.contactNumbers.filter(
             (x) => x.contactNumber != ""
           );
-          const emails = this.emails.filter((x) => x != "");
+          const emails = this.emails.filter((x) => x.name != "");
           const options = {
             data: {
               salutation: this.salutation,
@@ -1525,15 +1581,28 @@ export default {
         this.mobileNumber &&
         this.propertyClass &&
         this.transactionType &&
-        this.categories.length > 0
+        this.categories.length > 0 &&
+        (this.emails.length > 0
+          ? this.emails.filter(
+              (x) => x.name == "" && (x.type == "" || x.type == null)
+            ).length > 0
+            ? true
+            : this.emails.filter(
+                (x) => x.name != "" && (x.type == "" || x.type == null)
+              ).length > 0
+            ? false
+            : true
+          : true)
       ) {
-        if ((this.wholeCountry == false && this.allocatedAreasArray.length > 0) ||
-        this.wholeCountry) {
+        if (
+          (this.wholeCountry == false && this.allocatedAreasArray.length > 0) ||
+          this.wholeCountry
+        ) {
           this.setProcessing(true);
           const contactNumbers = this.contactNumbers.filter(
             (x) => x.contactNumber != ""
           );
-          const emails = this.emails.filter((x) => x != "");
+          const emails = this.emails.filter((x) => x.name != "");
           const options = {
             data: {
               staffId: this.$route.params.id,
@@ -1595,7 +1664,12 @@ export default {
           name: "",
         },
       ];
-      this.emails = [""];
+      this.emails = [
+        {
+          name: "",
+          type: null,
+        },
+      ];
       this.address = "";
       this.mobileNumber = "";
       this.transactionType = "RENT";

@@ -106,11 +106,23 @@
                     >
                       <div class="info-header">Emails :</div>
                       <div class="info-text">
-                        {{
-                          agentObj.emails.length > 0
-                            ? agentObj.emails.join(", ")
-                            : "---"
-                        }}
+                        <div
+                        class="info-text"
+                        style="
+                          display: flex;
+                          align-items: center;
+                          column-gap: 10px;
+                          flex-wrap: wrap;
+                        "
+                      >
+                        <div v-for="(item, idx) in agentObj.emails" :key="idx">
+                          {{
+                            idx == agentObj.emails.length - 1
+                              ? item.name + " - " + item.type
+                              : item.name + " - " + item.type + ","
+                          }}
+                        </div>
+                      </div>
                       </div>
                     </div>
                   </v-col>

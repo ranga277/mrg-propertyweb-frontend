@@ -103,11 +103,26 @@
                     >
                       <div class="info-header">Emails :</div>
                       <div class="info-text">
-                        {{
-                          buyerObj.emails.length > 0
-                            ? buyerObj.emails.join(", ")
-                            : "---"
-                        }}
+                        <div
+                          class="info-text"
+                          style="
+                            display: flex;
+                            align-items: center;
+                            column-gap: 10px;
+                            flex-wrap: wrap;
+                          "
+                        >
+                          <div
+                            v-for="(item, idx) in buyerObj.emails"
+                            :key="idx"
+                          >
+                            {{
+                              idx == buyerObj.emails.length - 1
+                                ? item.name + " - " + item.type
+                                : item.name + " - " + item.type + ","
+                            }}
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </v-col>
