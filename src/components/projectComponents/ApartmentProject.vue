@@ -671,18 +671,85 @@
                   </v-col>
 
                   <v-col>
-                    <div
-                      style="
-                        display: flex;
-                        border-bottom: 1px solid black;
-                        font-size: 18px;
-                        justify-content: space-between;
-                      "
+                    <v-row
+                      class="rowContainerWrapper"
+                      style="display: flex; align-items: center"
                     >
-                      <div>
-                        Deed Status
-                        <!-- {{ requestObj.deeds }} -->
-                      </div>
+                      <v-col
+                        class="pa-0 pr-3"
+                        style="
+                          display: flex;
+                          flex-direction: column;
+                          justify-content: center;
+                        "
+                      >
+                        <div style="display: flex; gap: 5px;">
+                          Deed Status
+                          <div style="color: red">*</div>
+                          <!-- {{ requestObj.deeds }} -->
+                        </div>
+                      </v-col>
+                      <v-col
+                        class="pa-0 pl-3"
+                        style="
+                          display: flex;
+                          flex-direction: column;
+                          justify-content: center;
+                        "
+                      >
+                        <!-- {{ requestObj.deedStatus }} -->
+                        <v-select
+                          class="custom-error-field"
+                          hide-details
+                          placeholder="Select deed status"
+                          variant="outlined"
+                          density="compact"
+                          :items="deedsList"
+                          item-title="name"
+                          item-value="name"
+                          v-model="requestObj.deedStatus"
+                          required
+                          :rules="requiredRule"
+                        >
+                        </v-select>
+                        <!-- <v-radio-group
+                          v-model="requestObj.deedStatus"
+                          :color="primaryColor"
+                          inline
+                          hide-details
+                          density="compact"
+                        >
+                          <div
+                            style="
+                              display: flex;
+                              justify-content: space-between;
+                              flex: 1;
+                            "
+                          >
+                            <div v-for="(item, idx) in deedsList" :key="idx">
+                              <v-radio
+                                :label="item.name"
+                                :value="item.name"
+                                hide-details
+                              ></v-radio>
+                            </div>
+                          </div>
+                        </v-radio-group> -->
+                        <!-- <div
+                      v-for="(item, idx) in requestObj.deeds"
+                      :key="idx"
+                      class="d-flex align-center mr-10"
+                    >
+                      <div class="">{{ item.name }}</div>
+                      <v-spacer></v-spacer>
+                      <v-checkbox
+                        v-model="item.selected"
+                        hide-details
+                        density="compact"
+                        :color="primaryColor"
+                      ></v-checkbox>
+                    </div> -->
+                      </v-col>
 
                       <!-- <div style="
                         display: flex;
@@ -701,45 +768,7 @@
                           Add New
                         </div>
                       </div> -->
-                    </div>
-                    <!-- {{ requestObj.deedStatus }} -->
-                    <v-radio-group
-                      v-model="requestObj.deedStatus"
-                      :color="primaryColor"
-                      inline
-                      hide-details
-                      density="compact"
-                    >
-                      <div
-                        style="
-                          display: flex;
-                          justify-content: space-between;
-                          flex: 1;
-                        "
-                      >
-                        <div v-for="(item, idx) in deedsList" :key="idx">
-                          <v-radio
-                            :label="item.name"
-                            :value="item.name"
-                            hide-details
-                          ></v-radio>
-                        </div>
-                      </div>
-                    </v-radio-group>
-                    <!-- <div
-                      v-for="(item, idx) in requestObj.deeds"
-                      :key="idx"
-                      class="d-flex align-center mr-10"
-                    >
-                      <div class="">{{ item.name }}</div>
-                      <v-spacer></v-spacer>
-                      <v-checkbox
-                        v-model="item.selected"
-                        hide-details
-                        density="compact"
-                        :color="primaryColor"
-                      ></v-checkbox>
-                    </div> -->
+                    </v-row>
                   </v-col>
                   <v-col>
                     <div
@@ -1270,7 +1299,7 @@ export default {
           //   checkBoxVisible: true,
           // },
         ],
-        deedStatus: "Deed ready",
+        deedStatus: null,
       },
       showLoactionsDialog: false,
       selectedLocationObj: {},
@@ -1470,6 +1499,7 @@ export default {
         this.$refs.formApartmentProject.validate() &&
         this.requestObj.name &&
         this.requestObj.locationCity &&
+        this.requestObj.deedStatus &&
         this.validateTowers()
       ) {
         this.setProcessing(true);
@@ -1622,6 +1652,7 @@ export default {
         this.$refs.formApartmentProject.validate() &&
         this.requestObj.name &&
         this.requestObj.locationCity &&
+        this.requestObj.deedStatus &&
         this.validateTowers()
       ) {
         this.setProcessing(true);
