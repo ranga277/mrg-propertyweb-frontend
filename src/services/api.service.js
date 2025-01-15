@@ -1,6 +1,7 @@
 import CALLERS from "./callers.js";
 import globals from '@/globals';
 import { gapi } from "gapi-script";
+import gauth_config from "@/auth/google_auth_config.json";
 
 
 const Methods = Object.freeze({
@@ -587,8 +588,8 @@ class Service {
       // Initialize GAPI client
   async init(callback, errorCallback) {
     // Fetch the config from the JSON file
-    const response = await fetch("/google_auth_config.json");
-    const config = await response.json();
+    // const response = await fetch("/google_auth_config.json");
+    const config = gauth_config;
     if (this.initialized) return callback();
     gapi.load("client:auth2", () => {
       gapi.client
