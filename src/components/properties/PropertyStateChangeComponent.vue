@@ -103,6 +103,33 @@
       </v-col>
     </v-card>
   </v-dialog>
+  <v-dialog v-model="showDialogInactive" max-width="368px">
+    <v-card class="pa-2" style="border-radius: 5px">
+      <v-col
+        class="colContainerWrapper d-flex align-center justify-center pt-2"
+        style="flex: 0"
+      >
+        <div
+          class="mb-5"
+          style="font-size: 18px; display: flex; font-weight: bold"
+        >
+          Seller is not Active! Please update it to continue
+        </div>
+        <v-row
+          class="rowContainerWrapper d-flex align-center justify-center"
+          style="flex: 0"
+        >
+          <v-btn
+            color="white"
+            class="warning-button pl-8 pr-8 mx-2"
+            @click="closeDialogInactive"
+          >
+            OK
+          </v-btn>
+        </v-row>
+      </v-col>
+    </v-card>
+  </v-dialog>
 </template>
 
 <script>
@@ -120,6 +147,7 @@ export default {
       selectedStatus: {},
       statusObj: {},
       showDialog: false,
+      showDialogInactive: false,
     };
   },
   props: {
@@ -192,8 +220,10 @@ export default {
           }
         },
         (error) => {
-          if (error.response.data.fault.code == 515) {
+          if (error.response.data.fault.code == 520) {
             this.showDialog = true;
+          } else if (error.response.data.fault.code == 519) {
+            this.showDialogInactive = true;
           } else {
             EventBus.emit("showToast", {
               type: "error",
@@ -293,6 +323,9 @@ export default {
     },
     closeDialog() {
       this.showDialog = false;
+    },
+    closeDialogInactive() {
+      this.showDialogInactive = false;
     },
   },
 };
