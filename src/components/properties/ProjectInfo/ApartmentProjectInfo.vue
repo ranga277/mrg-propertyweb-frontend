@@ -455,7 +455,7 @@
           label="Pressure Pump"
           :color="primaryColor"
         ></v-checkbox> -->
-        <v-col class="pa-0" cols="6">
+        <v-col class="pa-0 pr-3" cols="6">
           <v-row class="rowContainerWrapper">
             <v-col class="pa-0">
               <div>Standby Generator</div>
@@ -465,7 +465,7 @@
             </v-col>
           </v-row>
         </v-col>
-        <v-col class="pa-0" cols="6">
+        <v-col class="pa-0 pl-3" cols="6">
           <v-row
             class="rowContainerWrapper"
             style="display: flex; align-items: center"
@@ -537,7 +537,7 @@
       </div>
       <div v-else style="text-align: center">No data available</div>
     </div> -->
-    <v-row
+    <!-- <v-row
       class="rowContainerWrapper"
       style="
         display: flex;
@@ -547,8 +547,20 @@
       "
     >
       <div style="font-weight: bold" class="">Deeds</div>
+    </v-row> -->
+    <v-row class="rowContainerWrapper">
+      <v-col class="px-0 pr-3" cols="6">
+        <v-row class="rowContainerWrapper" style="align-items: center">
+          <v-col class="pa-0">
+            <div class="pb-2">Deed Status</div>
+          </v-col>
+          <v-col class="pa-0">
+            {{ dataObj.deedStatus ? dataObj.deedStatus : "---" }}
+          </v-col>
+        </v-row>
+      </v-col>
     </v-row>
-    <div class="" style="border-radius: 10px; border: 1px solid #d3d3d3">
+    <!-- <div class="" style="border-radius: 10px; border: 1px solid #d3d3d3">
       <v-radio-group
         v-model="dataObj.deedStatus"
         :color="primaryColor"
@@ -567,7 +579,7 @@
           </div>
         </div>
       </v-radio-group>
-      <!-- <div
+      <div
         v-if="dataObj.deeds"
         style="
           display: grid;
@@ -591,9 +603,9 @@
             :color="primaryColor"
           ></v-checkbox>
         </div>
-      </div> -->
-      <!-- <div v-else style="text-align: center">No data available</div> -->
-    </div>
+      </div>
+      <div v-else style="text-align: center">No data available</div>
+    </div> -->
     <v-row
       class="rowContainerWrapper"
       style="
@@ -641,8 +653,7 @@
         flex: 0;
       "
     >
-      <div style="font-weight: bold" class="">Recreational Facilities
-      </div>
+      <div style="font-weight: bold" class="">Recreational Facilities</div>
     </v-row>
     <div class="" style="border-radius: 10px; border: 1px solid #d3d3d3">
       <div
@@ -974,7 +985,9 @@ export default {
               }
             }
             if (mode != "BOTH") {
-              this.dataObj.commonFacilities.sort((a, b) => a.name.localeCompare(b.name));
+              this.dataObj.commonFacilities.sort((a, b) =>
+                a.name.localeCompare(b.name)
+              );
             }
           }
           if (type == CommonEnums.APARTMENT_PROJECT_RECREATIONAL_FACILITIES) {
@@ -992,7 +1005,9 @@ export default {
               }
             }
             if (mode != "BOTH") {
-              this.dataObj.additionalFeatures.sort((a, b) => a.name.localeCompare(b.name));
+              this.dataObj.additionalFeatures.sort((a, b) =>
+                a.name.localeCompare(b.name)
+              );
             }
           }
           this.setProcessing(false);
@@ -1005,9 +1020,7 @@ export default {
     },
     filterTowers(towers, selectedTower) {
       if (selectedTower) {
-        var selectedTwr = towers.find(
-          (e) => e.name == selectedTower
-        );
+        var selectedTwr = towers.find((e) => e.name == selectedTower);
         if (selectedTwr) {
           return [selectedTwr];
         }

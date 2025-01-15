@@ -1076,12 +1076,12 @@ export default {
         this.getCommunicationTrailsCount();
       }
     },
-    loggedIn: function (val) {
-      console.log("Calling login....");
-      if (val) {
-        this.getCalendarsList();
-      }
-    },
+    // loggedIn: function (val) {
+    //   console.log("Calling login....");
+    //   if (val) {
+    //     this.getCalendarsList();
+    //   }
+    // },
   },
 
   computed: {
@@ -1144,9 +1144,9 @@ export default {
     this.attachments = [];
     EventBus.on("property-status-change-emitted", this.statusChanged);
 
-    if (this.activeTab === this.tabType.COMMUNICATION_TRAIL) {
-      this.initializeGapi();
-    }
+    // if (this.activeTab === this.tabType.COMMUNICATION_TRAIL) {
+    //   this.initializeGapi();
+    // }
 
     // this.fetchAppointments();
   },
