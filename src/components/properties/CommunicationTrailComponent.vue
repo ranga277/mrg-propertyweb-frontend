@@ -104,9 +104,6 @@
                     <v-col cols="auto" class="ml-3">{{
                       underScoreRemove(item.ownerName)
                     }}</v-col>
-                    <v-col cols="auto" class="ml-3">{{
-                      underScoreRemove(item.ownerName)
-                    }}</v-col>
 
                     <v-col cols="auto" class="d-flex flex-column ml-auto">
                       <!-- Top Row -->
@@ -126,10 +123,6 @@
                             right
                           >
                             <template v-slot:badge>
-                              <span
-                                style="font-size: 12px; font-weight: bold"
-                                >{{ count }}</span
-                              >
                               <span
                                 style="font-size: 12px; font-weight: bold"
                                 >{{ count }}</span
@@ -154,11 +147,6 @@
 
                   <v-row class="d-flex align-center mb-2" no-gutters>
                     <v-col cols="auto">
-                      <v-chip
-                        color="amber lighten-4"
-                        text-color="amber darken-2"
-                        >{{ item.action }}</v-chip
-                      >
                       <v-chip
                         color="amber lighten-4"
                         text-color="amber darken-2"
@@ -308,12 +296,6 @@
                         text-color="amber darken-2"
                         >{{ selectedCommunicationTrailEntry.action }}</v-chip
                       >
-                      <v-chip
-                        color="amber lighten-4 mr-1"
-                        text-color="amber darken-2"
-                        >{{ selectedCommunicationTrailEntry.action }}</v-chip
-                      >
-
                       <span>{{
                         getReadableDateTime(
                           selectedCommunicationTrailEntry.actionAt
@@ -442,13 +424,7 @@
                         contain
                       />
                     </v-btn>
-                    <input
-                      ref="audioUploader"
-                      type="file"
-                      accept="audio/*"
-                      style="display: none"
-                      @change="handleFileUpload($event, 'audio')"
-                    />
+                    
                     <input
                       ref="audioUploader"
                       type="file"
@@ -469,14 +445,6 @@
                         contain
                       />
                     </v-btn>
-                    <input
-                      ref="imageUploader"
-                      type="file"
-                      accept="image/*"
-                      multiple
-                      style="display: none"
-                      @change="handleFileUpload($event, 'image')"
-                    />
                     <input
                       ref="imageUploader"
                       type="file"
@@ -542,9 +510,6 @@
                             <v-icon size="40" class="audio-icon"
                               >mdi-play-circle</v-icon
                             >
-                            <v-icon size="40" class="audio-icon"
-                              >mdi-play-circle</v-icon
-                            >
                             <p>{{ document.name }}</p>
                           </div>
                         </div>
@@ -579,12 +544,6 @@
                         height="32"
                         contain
                       />
-                      <v-img
-                        src="@/assets/img/audioAttahment.svg"
-                        width="32"
-                        height="32"
-                        contain
-                      />
                     </v-btn>
                   </div>
 
@@ -596,23 +555,11 @@
                         height="32"
                         contain
                       />
-                      <v-img
-                        src="@/assets/img/imageAttachment.svg"
-                        width="32"
-                        height="32"
-                        contain
-                      />
                     </v-btn>
                   </div>
 
                   <div v-if="isMediaTypePresent('link')">
                     <v-btn class="ma-1" @click="attachment = 'link'">
-                      <v-img
-                        src="@/assets/img/linkAttachment.svg"
-                        width="32"
-                        height="32"
-                        contain
-                      />
                       <v-img
                         src="@/assets/img/linkAttachment.svg"
                         width="32"
@@ -632,12 +579,6 @@
                       height="32"
                       contain
                     />
-                    <v-img
-                      src="@/assets/img/audioAttahment.svg"
-                      width="32"
-                      height="32"
-                      contain
-                    />
                   </v-btn>
                 </div>
 
@@ -649,23 +590,11 @@
                       height="32"
                       contain
                     />
-                    <v-img
-                      src="@/assets/img/imageAttachment.svg"
-                      width="32"
-                      height="32"
-                      contain
-                    />
                   </v-btn>
                 </div>
 
                 <div>
                   <v-btn class="ma-1" @click="attachment = 'link'">
-                    <v-img
-                      src="@/assets/img/linkAttachment.svg"
-                      width="32"
-                      height="32"
-                      contain
-                    />
                     <v-img
                       src="@/assets/img/linkAttachment.svg"
                       width="32"
@@ -753,13 +682,6 @@
                         alt="Full View"
                         style="max-width: 100%; height: auto"
                       />
-                      <img
-                        v-if="selectedMedia.type === 'image'"
-                        :src="selectedMedia.src"
-                        alt="Full View"
-                        style="max-width: 100%; height: auto"
-                      />
-
                       <!-- Audio Player -->
                       <audio
                         v-else-if="selectedMedia.type === 'audio'"
@@ -840,13 +762,6 @@
                       item-value="buyerId"
                       item-title="displayText"
                     ></v-combobox>
-                    <v-combobox
-                      v-model="selectedBuyerId"
-                      :items="buyerList"
-                      style="width: 250px"
-                      item-value="buyerId"
-                      item-title="displayText"
-                    ></v-combobox>
                   </div>
 
                   <div class="d-flex" v-if="newEntryUserType === 'Seller'">
@@ -896,14 +811,6 @@
                       contain
                     />
                   </v-btn>
-                  <input
-                    ref="audioUploader"
-                    type="file"
-                    accept="audio/*"
-                    multiple
-                    style="display: none"
-                    @change="handleFileUpload($event, 'audio')"
-                  />
                   <input
                     ref="audioUploader"
                     type="file"
@@ -1302,11 +1209,11 @@ export default {
           description: `${this.propertyDetailObj.pid}:${eventData.description}`, // Event description
           start: {
             dateTime: datetimeStart, // Replace with dynamic start time
-            timeZone: "America/Los_Angeles", // Adjust timezone as needed
+            timeZone: "Asia/Colombo", // Adjust timezone as needed
           },
           end: {
             dateTime: datetimeStart, // Replace with dynamic end time
-            timeZone: "America/Los_Angeles", // Adjust timezone as needed
+            timeZone: "Asia/Colombo", // Adjust timezone as needed
           },
         },
       };
