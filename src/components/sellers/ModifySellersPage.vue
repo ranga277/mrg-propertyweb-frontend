@@ -1311,7 +1311,7 @@ export default {
         (res) => {
           this.sourceList = [];
           if (res.data.length > 0) {
-            var directContact = res.data.find((x) => x == "Direct Contact");
+            var directContact = res.data.find((x) => x == "Direct");
             if (directContact && !this.sourceList.includes(directContact)) {
               this.sourceList.push(directContact);
             }
@@ -1320,7 +1320,7 @@ export default {
               this.sourceList.push(referral);
             }
             var filteredData = res.data.filter(
-              (x) => x != "Direct Contact" && x != "Referral"
+              (x) => x != "Direct" && x != "Referral"
             );
             if (filteredData && filteredData.length > 0) {
               filteredData.forEach((element) => {
