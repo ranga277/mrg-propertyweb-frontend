@@ -1546,6 +1546,9 @@ export default {
                 });
               }
             }
+            if (mode != "BOTH") {
+              this.requestObj.commonFacilities.sort((a, b) => a.name.localeCompare(b.name));
+            }
           }
           if (type == CommonEnums.APARTMENT_PROJECT_RECREATIONAL_FACILITIES) {
             for (let index = 0; index < data.length; index++) {
@@ -1562,6 +1565,9 @@ export default {
                   checkBoxVisible: true,
                 });
               }
+            }
+            if (mode != "BOTH") {
+              this.requestObj.additionalFeatures.sort((a, b) => a.name.localeCompare(b.name));
             }
           }
 

@@ -217,7 +217,10 @@
                   </v-row>
                   <v-row class="rowContainerWrapper pt-2">
                     <v-col class="pa-0 pr-3">
-                      <div>Seller Status</div>
+                      <div class="" style="display: flex; gap: 5px">
+                        Seller Status
+                        <div style="color: red">*</div>
+                      </div>
                     </v-col>
                     <v-col class="pa-0 pl-3">
                       <v-select
@@ -228,6 +231,8 @@
                         density="compact"
                         :items="sellerStatusList"
                         v-model="requestObj.ownership"
+                        required
+                        :rules="requiredRule"
                       >
                       </v-select>
                       <!-- <v-radio-group
@@ -273,6 +278,7 @@
                         v-model="requestObj.owners"
                         inline
                         hide-details
+                        placeholder="Owners"
                         density="compact"
                         variant="outlined"
                       >
@@ -288,17 +294,35 @@
                       align-items: center;
                     "
                   >
-                    <div>notes</div>
-                    <v-icon :color="primaryColor" style="cursor: pointer"
-                      >mdi-upload</v-icon
-                    >
+                    <v-col class="pa-0 pr-3">
+                      <v-row class="rowContainerWrapper">
+                        <!-- <v-icon color="primary" style="cursor: pointer"
+                        >mdi-plus</v-icon
+                      > -->
+                        <div>Note</div>
+                      </v-row>
+                    </v-col>
+                    <v-col class="pa-0 pl-3">
+                      <v-text-field
+                        v-model="requestObj.note"
+                        inline
+                        hide-details
+                        placeholder="Note"
+                        density="compact"
+                        variant="outlined"
+                      >
+                      </v-text-field>
+                    </v-col>
                   </v-row>
                   <v-row
                     class="rowContainerWrapper"
                     style="display: flex; align-items: center"
                   >
                     <v-col class="pa-0 pr-3">
-                      <div>Exclusive Property</div>
+                      <div class="" style="display: flex; gap: 5px">
+                        Exclusive Property
+                        <div style="color: red">*</div>
+                      </div>
                     </v-col>
                     <v-col class="pa-0 pl-3">
                       <v-row
@@ -308,13 +332,15 @@
                         <v-select
                           class="custom-error-field"
                           hide-details
-                          placeholder="Select seller status"
+                          placeholder="Select exclusive status"
                           variant="outlined"
                           density="compact"
                           :items="exclusiveList"
                           v-model="requestObj.exclusive"
                           item-title="name"
                           item-value="value"
+                          required
+                          :rules="[isRequired]"
                         >
                         </v-select>
                         <!-- <v-checkbox
@@ -461,20 +487,30 @@
                       </v-row>
                     </v-col>
                     <v-col class="pa-0 pl-3">
-                      <v-row class="rowContainerWrapper d-flex align-center">
+                      <v-row
+                        class="rowContainerWrapper d-flex align-center"
+                        v-if="
+                          Object.keys(selectedProject).length > 0 &&
+                          towerList.length > 0
+                        "
+                      >
                         <v-col class="pa-0 pr-2" cols="5">
-                          <div style="display: flex; gap: 5px">
+                          <div class="" style="display: flex; gap: 5px">
                             Tower number or name
+                            <div style="color: red">*</div>
                           </div>
                         </v-col>
                         <v-col class="pa-0 pl-2" cols="7">
                           <v-select
+                            class="custom-error-field"
                             v-model="requestObj.towerNoOrName"
                             density="compact"
                             hide-details
                             variant="outlined"
                             :items="towerList"
-                            @update:model-value="getNoOfFloorsAndUnits(false)"
+                            @update:modelValue="getNoOfFloorsAndUnits(false)"
+                            required
+                            :rules="requiredRule"
                           >
                           </v-select>
                         </v-col>
@@ -494,7 +530,8 @@
                     v-if="
                       selectedProject &&
                       Object.keys(selectedProject).length > 0 &&
-                      requestObj.towerNoOrName
+                      (towerList.length == 0 ||
+                        (towerList.length > 0 && requestObj.towerNoOrName))
                     "
                     class="rowContainerWrapper pa-2 main-v-card-border-color-class"
                     style="
@@ -523,7 +560,8 @@
                       showProjectDetails &&
                       selectedProject &&
                       Object.keys(selectedProject).length > 0 &&
-                      requestObj.towerNoOrName
+                      (towerList.length == 0 ||
+                        (towerList.length > 0 && requestObj.towerNoOrName))
                     "
                     class="rowContainerWrapper"
                     style="
@@ -605,14 +643,23 @@
                       class="rowContainerWrapper"
                       style="display: flex; align-items: center"
                     >
-                      <v-col class="pa-0 pr-3"> Tower number or name </v-col>
+                      <v-col class="pa-0 pr-3">
+                        <div class="" style="display: flex; gap: 5px">
+                          Tower number or name
+                        </div>
+                      </v-col>
                       <v-col class="pa-0 pl-3">
                         <v-text-field
+                          class="custom-error-field"
                           v-model="requestObj.towerNoOrName"
                           density="compact"
                           hide-details
                           variant="outlined"
-                          readonly
+                          :disabled="Object.keys(selectedProject).length == 0"
+                          :readonly="
+                            Object.keys(selectedProject).length > 0 &&
+                            towerList.length > 0
+                          "
                         >
                         </v-text-field>
                         <!-- <v-select
@@ -655,13 +702,29 @@
                         <v-col class="pa-0 pr-3"> Floor number </v-col>
                         <v-col class="pa-0 pl-3">
                           <v-select
+                            class="custom-error-field"
+                            v-if="towerList.length > 0"
                             v-model.number="requestObj.floorNo"
                             density="compact"
                             hide-details
                             variant="outlined"
                             :items="floorList"
+                            :disabled="Object.keys(selectedProject).length == 0"
+                            required 
+                            :rules="requiredRule"
                           >
                           </v-select>
+                          <v-text-field
+                            v-else
+                            v-model.number="requestObj.floorNo"
+                            type="number"
+                            min="0"
+                            density="compact"
+                            hide-details
+                            variant="outlined"
+                            :disabled="Object.keys(selectedProject).length == 0"
+                          >
+                          </v-text-field>
                         </v-col>
                       </v-row>
                     </v-col>
@@ -2027,9 +2090,9 @@ export default {
         dsDivision: "",
         rentAgentId: "",
         sellAgentId: "",
-        ownership: "Absolute Owner",
-        owners: "",
-        note: "",
+        ownership: null,
+        owners: null,
+        note: null,
         projectId: null,
         type: "",
         unitNo: "",
@@ -2058,7 +2121,7 @@ export default {
         rentOrSell: "",
         maidRoom: false,
         maidToiletAndBathroom: false,
-        exclusive: false,
+        exclusive: null,
       },
       projectsList: [],
       sellerList: [],
@@ -2121,6 +2184,13 @@ export default {
     },
     requiredCategoriesRule() {
       return [this.requestObj.categories.length > 0 || "*Required"];
+    },
+    isRequired() {
+      return (value) => {
+        return value !== null && value !== undefined && value !== ""
+          ? true
+          : "This field is required";
+      };
     },
   },
   props: {
@@ -2218,6 +2288,10 @@ export default {
         this.requestObj.locationCity &&
         this.requestObj.rentOrSell &&
         this.requestObj.categories.length > 0 &&
+        this.requestObj.ownership &&
+        this.requestObj.exclusive !== null &&
+        this.requestObj.exclusive !== "" &&
+        (this.towerList.length == 0 || (this.towerList.length > 0 && this.requestObj.towerNoOrName && this.requestObj.floorNo)) &&
         this.validateRentOrSell()
       ) {
         this.setProcessing(true);
@@ -2307,6 +2381,10 @@ export default {
         this.requestObj.locationCity &&
         this.requestObj.rentOrSell &&
         this.requestObj.categories.length > 0 &&
+        this.requestObj.ownership &&
+        this.requestObj.exclusive !== null &&
+        this.requestObj.exclusive !== "" &&
+        (this.towerList.length == 0 || (this.towerList.length > 0 && this.requestObj.towerNoOrName && this.requestObj.floorNo)) &&
         this.validateRentOrSell()
       ) {
         this.setProcessing(true);
@@ -2917,6 +2995,8 @@ export default {
       this.requestObj.sellAgentId = "";
       this.requestObj.towerNoOrName = null;
       this.requestObj.floorNo = null;
+      this.floorList = [];
+      this.towerList = [];
       if (this.requestObj.projectId && this.projectsList.length > 0) {
         var findObj = this.projectsList.find(
           (obj) => obj.projectId == this.requestObj.projectId
@@ -3109,8 +3189,8 @@ export default {
       }
     },
     getNoOfFloorsAndUnits(created) {
-      console.log("created", created);
-      this.showProjectDetails = false;
+      // console.log("created", created);
+      // this.showProjectDetails = false;
       if (
         Object.keys(this.selectedProject).length > 0 &&
         this.selectedProject.towers.length > 0 &&
@@ -3123,7 +3203,12 @@ export default {
         var tower = this.selectedProject.towers.find(
           (e) => e.name === this.requestObj.towerNoOrName
         );
-        //  console.log("tower",tower,this.requestObj.towerNoOrName, this.selectedProject.towers);
+        console.log(
+          "tower",
+          tower,
+          this.requestObj.towerNoOrName,
+          this.selectedProject.towers
+        );
         for (let index = 0; index < tower.noOfFloors; index++) {
           this.floorList.push(index + 1);
         }

@@ -641,7 +641,8 @@
         flex: 0;
       "
     >
-      <div style="font-weight: bold" class="">Additional Features</div>
+      <div style="font-weight: bold" class="">Recreational Facilities
+      </div>
     </v-row>
     <div class="" style="border-radius: 10px; border: 1px solid #d3d3d3">
       <div
@@ -690,15 +691,16 @@
       </v-col>
     </v-row>
     <v-row
-        class="rowContainerWrapper"
-        style="display: flex; align-items: center; gap: 10px"
-      >
-        <div>No. of Towers :</div>
-        <div>{{ dataObj.towers.length > 0 ? dataObj.towers.length : "---" }}</div>
-      </v-row>
+      class="rowContainerWrapper"
+      style="display: flex; align-items: center; gap: 10px"
+      v-if="!selectedTower"
+    >
+      <div>No. of Towers :</div>
+      <div>{{ dataObj.towers.length > 0 ? dataObj.towers.length : "---" }}</div>
+    </v-row>
     <v-row
       class="rowContainerWrapper pa-0"
-      v-for="(item, idx) in dataObj.towers"
+      v-for="(item, idx) in filterTowers(dataObj.towers, selectedTower)"
       :key="idx"
     >
       <v-col
@@ -712,7 +714,10 @@
       >
         <v-row class="rowContainerWrapper pa-0">
           <v-col class="pa-0 pr-2" cols="6">
-            <v-row class="rowContainerWrapper" style="display: flex; align-items: center;">
+            <v-row
+              class="rowContainerWrapper"
+              style="display: flex; align-items: center"
+            >
               <v-col class="pa-0 pr-2" cols="3">
                 <div>Tower No. Or Name</div>
               </v-col>
@@ -732,7 +737,10 @@
             </v-row>
           </v-col>
           <v-col class="pa-0 px-2" cols="3">
-            <v-row class="rowContainerWrapper" style="display: flex; align-items: center;">
+            <v-row
+              class="rowContainerWrapper"
+              style="display: flex; align-items: center"
+            >
               <v-col class="pa-0 pr-2" cols="4">
                 <div style="display: flex">No. of Floors</div>
               </v-col>
@@ -755,7 +763,10 @@
             </v-row>
           </v-col>
           <v-col class="pa-0 pl-2" cols="3">
-            <v-row class="rowContainerWrapper" style="display: flex; align-items: center;">
+            <v-row
+              class="rowContainerWrapper"
+              style="display: flex; align-items: center"
+            >
               <v-col class="pa-0 pr-2" cols="4">
                 <div style="display: flex">Elevators</div>
               </v-col>
@@ -892,6 +903,20 @@ export default {
       },
       deep: true,
     },
+    // selectedTower: {
+    //   handler: function (val) {
+    //     if (val) {
+    //       var selectedTwr = this.projectRequestObj.towers.find(
+    //         (e) => e.name == val
+    //       );
+    //       if (selectedTwr) {
+    //         this.dataObj.towers = [];
+    //         this.dataObj.towers.push(selectedTwr);
+    //       }
+    //     }
+    //   },
+    //   deep: true,
+    // },
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -948,6 +973,9 @@ export default {
                 });
               }
             }
+            if (mode != "BOTH") {
+              this.dataObj.commonFacilities.sort((a, b) => a.name.localeCompare(b.name));
+            }
           }
           if (type == CommonEnums.APARTMENT_PROJECT_RECREATIONAL_FACILITIES) {
             for (let index = 0; index < data.length; index++) {
@@ -963,6 +991,9 @@ export default {
                 });
               }
             }
+            if (mode != "BOTH") {
+              this.dataObj.additionalFeatures.sort((a, b) => a.name.localeCompare(b.name));
+            }
           }
           this.setProcessing(false);
         },
@@ -972,6 +1003,18 @@ export default {
         }
       );
     },
+    filterTowers(towers, selectedTower) {
+      if (selectedTower) {
+        var selectedTwr = towers.find(
+          (e) => e.name == selectedTower
+        );
+        if (selectedTwr) {
+          return [selectedTwr];
+        }
+      } else {
+        return towers;
+      }
+    },
   },
   created() {
     this.dataObj = this.projectRequestObj;
@@ -980,15 +1023,15 @@ export default {
       "EDIT",
       CommonEnums.APARTMENT_PROJECT_RECREATIONAL_FACILITIES
     );
-    if (this.selectedTower) {
-      var selectedTwr = this.projectRequestObj.towers.find(
-        (e) => e.name == this.selectedTower
-      );
-      if (selectedTwr) {
-        this.dataObj.towers = [];
-        this.dataObj.towers.push(selectedTwr);
-      }
-    }
+    // if (this.selectedTower) {
+    //   var selectedTwr = this.projectRequestObj.towers.find(
+    //     (e) => e.name == this.selectedTower
+    //   );
+    //   if (selectedTwr) {
+    //     this.dataObj.towers = [];
+    //     this.dataObj.towers.push(selectedTwr);
+    //   }
+    // }
     // this.landmarksArray = [];
     // if (this.dataObj.landmarks.length > 0) {
     //   this.dataObj.landmarks.forEach((element) => {
