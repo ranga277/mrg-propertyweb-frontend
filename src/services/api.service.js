@@ -618,7 +618,9 @@ class Service {
     }
     gapi.auth2
       .getAuthInstance()
-      .signIn()
+      .signIn({
+        prompt: 'select_account', // Prevents the consent screen if the user is already logged in
+      })
       .then(() => callback())
       .catch((error) => errorCallback(error));
   }
