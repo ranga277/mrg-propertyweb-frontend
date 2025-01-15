@@ -1473,8 +1473,19 @@ export default {
         this.validateTowers()
       ) {
         this.setProcessing(true);
+        var towers = [];
+        var reqObj = {};
+        reqObj = JSON.parse(JSON.stringify(this.requestObj));
+        if (this.requestObj.towers.length > 0) {
+          towers = JSON.parse(JSON.stringify(this.requestObj.towers));
+          for (let index = 0; index < towers.length; index++) {
+            const element = towers[index];
+            element.features.sort((a, b) => a.name.localeCompare(b.name));
+          }
+        }
+        reqObj.towers = towers;
         const options = {
-          data: this.requestObj,
+          data: reqObj,
         };
 
         Service.createApartmentProject(
@@ -1547,7 +1558,9 @@ export default {
               }
             }
             if (mode != "BOTH") {
-              this.requestObj.commonFacilities.sort((a, b) => a.name.localeCompare(b.name));
+              this.requestObj.commonFacilities.sort((a, b) =>
+                a.name.localeCompare(b.name)
+              );
             }
           }
           if (type == CommonEnums.APARTMENT_PROJECT_RECREATIONAL_FACILITIES) {
@@ -1567,7 +1580,9 @@ export default {
               }
             }
             if (mode != "BOTH") {
-              this.requestObj.additionalFeatures.sort((a, b) => a.name.localeCompare(b.name));
+              this.requestObj.additionalFeatures.sort((a, b) =>
+                a.name.localeCompare(b.name)
+              );
             }
           }
 
@@ -1610,8 +1625,19 @@ export default {
         this.validateTowers()
       ) {
         this.setProcessing(true);
+        var towers = [];
+        var reqObj = {};
+        reqObj = JSON.parse(JSON.stringify(this.requestObj));
+        if (this.requestObj.towers.length > 0) {
+          towers = JSON.parse(JSON.stringify(this.requestObj.towers));
+          for (let index = 0; index < towers.length; index++) {
+            const element = towers[index];
+            element.features.sort((a, b) => a.name.localeCompare(b.name));
+          }
+        }
+        reqObj.towers = towers;
         const options = {
-          data: this.requestObj,
+          data: reqObj,
         };
 
         Service.updateApartmentProject(
