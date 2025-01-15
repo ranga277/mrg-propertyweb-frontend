@@ -701,7 +701,7 @@
                       >
                         <v-col class="pa-0 pr-3"> Floor number </v-col>
                         <v-col class="pa-0 pl-3">
-                          <v-select
+                          <v-autocomplete
                             class="custom-error-field"
                             v-if="towerList.length > 0"
                             v-model.number="requestObj.floorNo"
@@ -713,7 +713,7 @@
                             required 
                             :rules="requiredRule"
                           >
-                          </v-select>
+                          </v-autocomplete>
                           <v-text-field
                             v-else
                             v-model.number="requestObj.floorNo"
