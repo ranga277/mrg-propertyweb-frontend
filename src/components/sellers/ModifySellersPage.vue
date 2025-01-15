@@ -1309,8 +1309,25 @@ export default {
       Service.getCommon(
         options,
         (res) => {
+          this.sourceList = [];
           if (res.data.length > 0) {
-            this.sourceList = res.data;
+            var directContact = res.data.find((x) => x == "Direct Contact");
+            if (directContact && !this.sourceList.includes(directContact)) {
+              this.sourceList.push(directContact);
+            }
+            var referral = res.data.find((x) => x == "Referral");
+            if (referral && !this.sourceList.includes(referral)) {
+              this.sourceList.push(referral);
+            }
+            var filteredData = res.data.filter(
+              (x) => x != "Direct Contact" && x != "Referral"
+            );
+            if (filteredData && filteredData.length > 0) {
+              filteredData.forEach((element) => {
+                if (!this.sourceList.includes(element))
+                  this.sourceList.push(element);
+              });
+            }
           } else this.sourceList = [];
           this.setProcessing(false);
         },
