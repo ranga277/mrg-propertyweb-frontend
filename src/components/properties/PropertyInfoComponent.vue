@@ -8,7 +8,7 @@
         class="pa-0"
         style="display: flex; flex-direction: column; gap: 10px; flex: 1 0 auto"
       >
-        <v-row
+        <!-- <v-row
           v-if="projectRequestObj && Object.keys(projectRequestObj).length > 0"
           class="rowContainerWrapper pa-2 main-v-card-border-color-class"
           style="
@@ -28,8 +28,8 @@
           <v-icon v-else @click.stop="toggleProjectDetails">
             mdi-chevron-down
           </v-icon>
-        </v-row>
-        <v-row
+        </v-row> -->
+        <!-- <v-row
           v-if="
             showProjectDetails &&
             projectRequestObj &&
@@ -40,8 +40,8 @@
           :style="{ 'overflow-y': scrollNotNeeded ? 'none' : 'auto' }"
         >
           <ApartmentProjectInfo :projectRequestObj="projectRequestObj" :isPublic="isPublic" />
-        </v-row>
-        <v-row
+        </v-row> -->
+        <!-- <v-row
           class="rowContainerWrapper pa-2 main-v-card-border-color-class"
           style="
             border-radius: 10px;
@@ -60,11 +60,9 @@
           <v-icon v-else @click.stop="toggleUnitDetails">
             mdi-chevron-down
           </v-icon>
-        </v-row>
+        </v-row> -->
         <v-row
           v-if="
-            showUnitDetails &&
-            unitRequestObj &&
             Object.keys(unitRequestObj).length > 0
           "
           class="rowContainerWrapper"
@@ -73,6 +71,7 @@
         >
           <ApartmentInfo :isPublic="isPublic"
             :unitRequestObj="unitRequestObj"
+            :projectRequestObj="projectRequestObj"
             v-if="unitRequestObj.propertyClass == PropertyTypeEnums.APARTMENT"
           />
           <HouseInfo :isPublic="isPublic"
@@ -93,7 +92,7 @@
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 
 import EventBus from "@/commons/EventBus";
-import ApartmentProjectInfo from "@/components/properties/ProjectInfo/ApartmentProjectInfo.vue";
+// import ApartmentProjectInfo from "@/components/properties/ProjectInfo/ApartmentProjectInfo.vue";
 import ApartmentInfo from "@/components/properties/PropertyInfo/ApartmentInfo.vue";
 import HouseInfo from "@/components/properties/PropertyInfo/HouseInfo.vue";
 import LandInfo from "@/components/properties/PropertyInfo/HouseInfo.vue";
@@ -111,7 +110,7 @@ export default {
     };
   },
   components: {
-    ApartmentProjectInfo,
+    // ApartmentProjectInfo,
     ApartmentInfo,
     HouseInfo,
     LandInfo,
@@ -135,7 +134,7 @@ export default {
     },
     propertyProjectDetailObj: function (val) {
       if (Object.keys(val).length > 0) {
-        // console.log("propertyDetailObj info: ", val);
+        console.log("propertyProjectDetailObj info: ", val);
         this.projectRequestObj = val;
       } else {
         this.projectRequestObj = {};
