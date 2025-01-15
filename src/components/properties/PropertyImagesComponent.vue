@@ -6,7 +6,7 @@
     <!-- <div style="width: 100px; height: 100%; flex: 1 0 auto" class="mt-2"> -->
     <div
       style="display: flex; justify-content: flex-end; align-items: center"
-      v-if="!showOnlySubTabs"
+      v-if="!showOnlySubTabs && hasEditPropertyAccess(propertyDetailObj)"
     >
       <v-btn
         v-if="items.length > 0"
@@ -76,6 +76,9 @@ import { mapActions } from "vuex";
 import ImageSliderComponent from "@/components/ImageSliderComponent.vue";
 import EventBus from "@/commons/EventBus";
 import Service from "@/services/api.service";
+import { mapGetters } from "vuex";
+import { UserRoleEnums } from "@/commons/enums";
+import CommonFunctions from "@/commons/CommonFunctions";
 
 export default {
   data() {
@@ -95,6 +98,9 @@ export default {
   components: {
     ImageSliderComponent,
   },
+  computed: {
+    ...mapGetters(["getUser", "getUserDetails"]),
+  },
   watch: {
     propertyDetailObj: function (val) {
       if (Object.keys(val).length > 0) {
@@ -106,6 +112,35 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
+    hasEditPropertyAccess(propertyDetailObj) {
+      if (
+        Object.keys(propertyDetailObj).length > 0 &&
+        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      ) {
+        if (this.getUserDetails.transactionType == "RENT") {
+          if (propertyDetailObj.rentAgentId == this.getUser.id) {
+            return true;
+          } else {
+            return false;
+          }
+        } else if (this.getUserDetails.transactionType == "SELL") {
+          if (propertyDetailObj.sellAgentId == this.getUser.id) {
+            return true;
+          } else {
+            return false;
+          }
+        }
+      } else {
+        if (Object.keys(propertyDetailObj).length > 0) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+    },
     statusChanged(status) {
       this.detailObj.status = status;
     },

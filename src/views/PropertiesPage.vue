@@ -328,7 +328,15 @@
                 }}
               </template>
               <template v-slot:[`item.sellerName`]="{ item }">
-                <div v-if="item">
+                <div
+                  v-if="item"
+                  :style="{
+                    color:
+                      setSellerName(item) == 'Private Seller' ? '#B12721' : '',
+                    fontWeight:
+                      setSellerName(item) == 'Private Seller' ? 'bold' : '',
+                  }"
+                >
                   {{ setSellerName(item) }}
                 </div>
               </template>
