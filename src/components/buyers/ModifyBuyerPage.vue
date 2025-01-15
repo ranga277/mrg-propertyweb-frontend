@@ -1209,9 +1209,16 @@ export default {
         this.salutation &&
         this.mobileNumber &&
         (!this.overseasNumber.contactNumber ||
-          (this.overseasNumber.contactNumber && this.overseasNumber.timeZone)) &&
+          (this.overseasNumber.contactNumber &&
+            this.overseasNumber.timeZone)) &&
         (this.emails.length > 0
-          ? this.emails.filter((x) => !x.name || !x.type).length > 0
+          ? this.emails.filter(
+              (x) => x.name == "" && (x.type == "" || x.type == null)
+            ).length > 0
+            ? true
+            : this.emails.filter(
+                (x) => x.name != "" && (x.type == "" || x.type == null)
+              ).length > 0
             ? false
             : true
           : true)
@@ -1270,9 +1277,16 @@ export default {
         this.salutation &&
         this.mobileNumber &&
         (!this.overseasNumber.contactNumber ||
-          (this.overseasNumber.contactNumber && this.overseasNumber.timeZone)) &&
+          (this.overseasNumber.contactNumber &&
+            this.overseasNumber.timeZone)) &&
         (this.emails.length > 0
-          ? this.emails.filter((x) => !x.name || !x.type).length > 0
+          ? this.emails.filter(
+              (x) => x.name == "" && (x.type == "" || x.type == null)
+            ).length > 0
+            ? true
+            : this.emails.filter(
+                (x) => x.name != "" && (x.type == "" || x.type == null)
+              ).length > 0
             ? false
             : true
           : true)

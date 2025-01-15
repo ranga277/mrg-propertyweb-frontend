@@ -1505,7 +1505,13 @@ export default {
         this.transactionType &&
         this.categories.length > 0 &&
         (this.emails.length > 0
-          ? this.emails.filter((x) => !x.name || !x.type).length > 0
+          ? this.emails.filter(
+              (x) => x.name == "" && (x.type == "" || x.type == null)
+            ).length > 0
+            ? true
+            : this.emails.filter(
+                (x) => x.name != "" && (x.type == "" || x.type == null)
+              ).length > 0
             ? false
             : true
           : true)
@@ -1577,7 +1583,13 @@ export default {
         this.transactionType &&
         this.categories.length > 0 &&
         (this.emails.length > 0
-          ? this.emails.filter((x) => !x.name || !x.type).length > 0
+          ? this.emails.filter(
+              (x) => x.name == "" && (x.type == "" || x.type == null)
+            ).length > 0
+            ? true
+            : this.emails.filter(
+                (x) => x.name != "" && (x.type == "" || x.type == null)
+              ).length > 0
             ? false
             : true
           : true)

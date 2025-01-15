@@ -300,7 +300,7 @@
                     </div>
                   </v-col>
 
-                  <v-col cols="3" class="pb-0" v-if="showDetails">
+                  <!-- <v-col cols="3" class="pb-0" v-if="showDetails">
                     <div
                       style="
                         display: flex;
@@ -314,8 +314,8 @@
                         {{ sellerObj.directContact ? "YES" : "NO" }}
                       </div>
                     </div>
-                  </v-col>
-                  <v-col
+                  </v-col> -->
+                  <!-- <v-col
                     cols="3"
                     class="pb-0"
                     v-if="showDetails && sellerObj && !sellerObj.directContact"
@@ -337,11 +337,11 @@
                         }}
                       </div>
                     </div>
-                  </v-col>
+                  </v-col> -->
                   <v-col
                     cols="3"
                     class="pb-0"
-                    v-if="showDetails && sellerObj && !sellerObj.directContact"
+                    v-if="showDetails && sellerObj"
                   >
                     <div
                       style="
@@ -359,7 +359,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col
+                  <!-- <v-col
                     cols="3"
                     class="pb-0"
                     v-if="showDetails && sellerObj && !sellerObj.directContact"
@@ -377,8 +377,8 @@
                         {{ sellerObj.note ? sellerObj.note : "---" }}
                       </div>
                     </div>
-                  </v-col>
-                  <v-col
+                  </v-col> -->
+                  <!-- <v-col
                     cols="3"
                     class="pb-0"
                     v-if="showDetails && sellerObj && sellerObj.directContact"
@@ -396,7 +396,7 @@
                         {{ sellerObj.remark ? sellerObj.remark : "---" }}
                       </div>
                     </div>
-                  </v-col>
+                  </v-col> -->
                   <v-col cols="3" class="pb-0" v-if="showDetails">
                     <div
                       style="
