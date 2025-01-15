@@ -84,10 +84,17 @@
         <v-col class="pa-0">
           <v-row
             class="rowContainerWrapper d-flex align-center"
-            style="gap: 10px; border-top: 1px solid black;"
+            style="gap: 10px; border-top: 1px solid black"
           >
             <div class="mr-2">Seller Name:</div>
-            <div>
+            <div
+              :style="{
+                color:
+                  setSellerName(dataObj) == 'Private Seller' ? '#B12721' : '',
+                fontWeight:
+                  setSellerName(dataObj) == 'Private Seller' ? 'bold' : '',
+              }"
+            >
               {{ setSellerName(dataObj) }}
             </div>
             <!-- <v-radio-group
@@ -1022,7 +1029,7 @@ export default {
       categoryList: [],
       rent: false,
       sell: false,
-      showProjectDetails: false
+      showProjectDetails: false,
     };
   },
   components: {

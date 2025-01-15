@@ -33,6 +33,7 @@
               class="main-btn-theme-class"
               variant="outlined"
               style="font-weight: 600; display: flex; background-color: white"
+              v-if="hasEditPropertyAccess(propertyDetailObj)"
             >
               <v-icon class="mr-3">mdi-pencil</v-icon>
               Edit Property
@@ -78,6 +79,9 @@ import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNav
 import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
 import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavigationDrawer.vue";
 import PropertyDetailsComponent from "@/components/properties/PropertyDetailsComponent.vue";
+import { UserRoleEnums } from "@/commons/enums";
+import CommonFunctions from "@/commons/CommonFunctions";
+import { mapGetters } from "vuex";
 
 export default {
   data() {
@@ -87,6 +91,8 @@ export default {
       loadingData: false,
       showStateChangeDrawer: false,
       selectedProperty: {},
+      propertyProjectDetailObj: {},
+      propertyDetailObj: {},
     };
   },
 
@@ -97,7 +103,9 @@ export default {
     ImageChangeOrderNavigationDrawer,
     PropertyDetailsComponent,
   },
-  computed: {},
+  computed: {
+    ...mapGetters(["getUser", "getUserDetails"]),
+  },
 
   created() {
     let propertyId = this.$route.params.id;
@@ -116,9 +124,64 @@ export default {
       });
     }
   },
+  mounted() {
+    EventBus.on(
+      "property-project-detail-obj-emitted",
+      this.projectDetailsEmitted
+    );
+    EventBus.on(
+      "property-detail-obj-emitted",
+      this.propertyDetailsEmitted
+    );
+  },
+  beforeUnmount() {
+    EventBus.off(
+      "property-project-detail-obj-emitted",
+      this.projectDetailsEmitted
+    );
+    EventBus.off(
+      "property-detail-obj-emitted",
+      this.propertyDetailsEmitted
+    );
+  },
 
   methods: {
     ...mapActions(["setProcessing"]),
+    projectDetailsEmitted(propertyProjectDetailObj) {
+      this.propertyProjectDetailObj = propertyProjectDetailObj;
+    },
+    propertyDetailsEmitted(propertyDetailObj) {
+      this.propertyDetailObj = propertyDetailObj;
+    },
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
+    hasEditPropertyAccess(propertyDetailObj) {
+      if (
+        Object.keys(propertyDetailObj).length > 0 &&
+        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      ) {
+        if (this.getUserDetails.transactionType == "RENT") {
+          if (propertyDetailObj.rentAgentId == this.getUser.id) {
+            return true;
+          } else {
+            return false;
+          }
+        } else if (this.getUserDetails.transactionType == "SELL") {
+          if (propertyDetailObj.sellAgentId == this.getUser.id) {
+            return true;
+          } else {
+            return false;
+          }
+        }
+      } else {
+        if (Object.keys(propertyDetailObj).length > 0) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+    },
     editProperty() {
       switch (this.$route.query.last) {
         case "p_d":

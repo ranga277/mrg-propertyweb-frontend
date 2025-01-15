@@ -245,6 +245,7 @@
               hide-default-footer
               return-object
             >
+            <!-- :item-value="getItemValue" -->
               <template v-slot:[`item.fullName`]="{ item }">
                 <div v-if="item.type == 'COOPERATE'">
                   {{
@@ -494,6 +495,11 @@ export default {
     this.getSellersList(this.currentPage, this.itemsPerPage);
   },
   methods: {
+    getItemValue(item, header) {
+      console.log(item, header);
+      const value = item[header.key];
+      return value !== null && value !== undefined && value !== '' ? value : "---";
+    },
     setEmailValue(emails) {
       if (emails.length > 0) {
         var arr = [];

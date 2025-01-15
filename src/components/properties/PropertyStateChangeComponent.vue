@@ -54,6 +54,7 @@
     <div
       class="pa-3 list-wrapper-background-color"
       style="border-top: 1px solid #cbcbcb"
+      v-if="hasEditPropertyAccess(propertyDetailObj)"
     >
       <div
         style="
@@ -175,11 +176,37 @@ export default {
     );
   },
   computed: {
-    ...mapGetters(["getUser"]),
+    ...mapGetters(["getUser", "getUserDetails"]),
   },
   methods: {
     checkUserPermissions(permission) {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
+    hasEditPropertyAccess(propertyDetailObj) {
+      if (
+        Object.keys(propertyDetailObj).length > 0 &&
+        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      ) {
+        if (this.getUserDetails.transactionType == "RENT") {
+          if (propertyDetailObj.rentAgentId == this.getUser.id) {
+            return true;
+          } else {
+            return false;
+          }
+        } else if (this.getUserDetails.transactionType == "SELL") {
+          if (propertyDetailObj.sellAgentId == this.getUser.id) {
+            return true;
+          } else {
+            return false;
+          }
+        }
+      } else {
+        if (Object.keys(propertyDetailObj).length > 0) {
+          return true;
+        } else {
+          return false;
+        }
+      }
     },
     closeNavigationDrawer() {
       this.selectedStatus = {};

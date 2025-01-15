@@ -138,6 +138,7 @@
                           column-gap: 10px;
                           flex-wrap: wrap;
                         "
+                        v-if="sellerObj.emails.length > 0"
                       >
                         <div v-for="(item, idx) in sellerObj.emails" :key="idx">
                           {{
@@ -146,6 +147,18 @@
                               : item.name + " - " + item.type + ","
                           }}
                         </div>
+                      </div>
+                      <div
+                        class="info-text"
+                        style="
+                          display: flex;
+                          align-items: center;
+                          column-gap: 10px;
+                          flex-wrap: wrap;
+                        "
+                        v-else
+                      >
+                        ---
                       </div>
                     </div>
                   </v-col>

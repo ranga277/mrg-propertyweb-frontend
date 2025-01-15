@@ -64,7 +64,7 @@
               ((props.item.status == DocumentStatusEnums.NEW &&
                 props.item.received == false) ||
                 (props.item.status == DocumentStatusEnums.REJECTED &&
-                  props.item.received == true))
+                  props.item.received == true)) && hasEditPropertyAccess(propertyDetailObj)
             "
             rounded
             variant="outlined"
@@ -87,7 +87,7 @@
                 (props.item.status == DocumentStatusEnums.REJECTED &&
                   props.item.received == true) ||
                 (props.item.status == DocumentStatusEnums.ACCEPTED &&
-                  props.item.received == true))
+                  props.item.received == true)) && hasEditPropertyAccess(propertyDetailObj)
             "
             rounded
             variant="outlined"
@@ -138,7 +138,7 @@
                 (props.item.status == DocumentStatusEnums.REJECTED &&
                   props.item.received == true) ||
                 (props.item.status == DocumentStatusEnums.ACCEPTED &&
-                  props.item.received == true))
+                  props.item.received == true)) && hasEditPropertyAccess(propertyDetailObj)
             "
             @click.stop="clearDocument(props.item)"
             >Clear</v-btn
@@ -247,7 +247,7 @@ export default {
     propertyDetailObj: Object,
   },
   computed: {
-    ...mapGetters(["getUser"]),
+    ...mapGetters(["getUser", "getUserDetails"]),
   },
   mounted() {
     EventBus.on(
@@ -266,6 +266,32 @@ export default {
 
   methods: {
     ...mapActions(["setProcessing"]),
+    hasEditPropertyAccess(propertyDetailObj) {
+      if (
+        Object.keys(propertyDetailObj).length > 0 &&
+        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      ) {
+        if (this.getUserDetails.transactionType == "RENT") {
+          if (propertyDetailObj.rentAgentId == this.getUser.id) {
+            return true;
+          } else {
+            return false;
+          }
+        } else if (this.getUserDetails.transactionType == "SELL") {
+          if (propertyDetailObj.sellAgentId == this.getUser.id) {
+            return true;
+          } else {
+            return false;
+          }
+        }
+      } else {
+        if (Object.keys(propertyDetailObj).length > 0) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+    },
     checkUserPermissions(permission) {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },

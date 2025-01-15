@@ -1,5 +1,4 @@
 <template>
-
   <v-row
     class="rowContainerWrapper"
     style="display: flex; flex-direction: column; flex: 1 0 auto"
@@ -208,7 +207,11 @@
           style="display: flex; justify-content: center; align-items: center"
         >
           <div>
-            <v-tabs v-model="activeTab" :items="tabs" :color="primaryColor">
+            <v-tabs
+              v-model="activeTab"
+              :items="tabs"
+              :color="primaryColor"
+            >
               <template v-slot:tab="{ item }">
                 <v-tab :value="item.value" @click="changeTab(item.value)">
                   <div class="d-flex flex-column">
@@ -283,7 +286,6 @@
           :tabType="tabType"
           :propertyDetailObj="propertyDetailObj"
           :pid="propertyDetailObj.pid"
-          
         />
       </div>
     </v-card>
@@ -302,8 +304,9 @@ import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&
 import EventBus from "@/commons/EventBus";
 import { mapActions } from "vuex";
 import Service from "@/services/api.service";
-import { PropertyTypeEnums } from "@/commons/enums";
+import { PropertyTypeEnums, UserRoleEnums } from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
+import { mapGetters } from "vuex";
 
 export default {
   data() {
@@ -324,26 +327,26 @@ export default {
         PROMOTIONS: "PROMOTIONS",
       },
       tabs: [
-        {
-          name: "Communication Trail",
-          value: "COMMUNICATION_TRAIL",
-        },
-        {
-          name: "Property Docs",
-          value: "PROPERTY_DOCS",
-        },
-        {
-          name: "Property Info",
-          value: "PROPERTY_INFO",
-        },
-        {
-          name: "State Change",
-          value: "STATE_CHANGE",
-        },
-        {
-          name: "Promotions",
-          value: "PROMOTIONS",
-        },
+        // {
+        //   name: "Communication Trail",
+        //   value: "COMMUNICATION_TRAIL",
+        // },
+        // {
+        //   name: "Property Docs",
+        //   value: "PROPERTY_DOCS",
+        // },
+        // {
+        //   name: "Property Info",
+        //   value: "PROPERTY_INFO",
+        // },
+        // {
+        //   name: "State Change",
+        //   value: "STATE_CHANGE",
+        // },
+        // {
+        //   name: "Promotions",
+        //   value: "PROMOTIONS",
+        // },
       ],
       activeSubTab: "",
       subTabs: [],
@@ -365,14 +368,14 @@ export default {
     initSelectedTab: String,
     showOnlySubTabs: Boolean,
     isPublic: Boolean,
-    scrollNotNeeded: Boolean
+    scrollNotNeeded: Boolean,
+  },
+  computed: {
+    ...mapGetters(["getUser", "getUserDetails"]),
   },
   created() {
-    this.activeTab = this.initSelectedTab
-      ? this.initSelectedTab
-      : "COMMUNICATION_TRAIL";
-    if (this.activeTab) {
-      this.changeTab(this.activeTab);
+    if (this.initSelectedTab) {
+      this.changeTab(this.initSelectedTab);
     }
     this.propertyDetailObj = {};
     this.propertyProjectDetailObj = {};
@@ -392,12 +395,11 @@ export default {
       //   default:
       //     break;
       // }
-      if(this.isPublic) {
+      if (this.isPublic) {
         this.getPublicPropertyDetails(this.selectedProperty.pid);
-      }else {
+      } else {
         this.getProperty(this.selectedProperty.pid);
       }
-      
     }
   },
   mounted() {
@@ -432,7 +434,7 @@ export default {
         //   default:
         //     break;
         // }
-        if(this.isPublic) {
+        if (this.isPublic) {
           this.getPublicPropertyDetails(val.pid);
         } else {
           this.getProperty(val.pid);
@@ -442,6 +444,178 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    setMainTabs(propertyDetailObj) {
+      if (Object.keys(propertyDetailObj).length > 0) {
+        if (
+          Object.keys(propertyDetailObj).length > 0 &&
+          this.checkUserPermissions([
+            UserRoleEnums.BDE,
+            UserRoleEnums.FRANCHISEE,
+          ])
+        ) {
+          if (this.getUserDetails.transactionType == "RENT") {
+            if (propertyDetailObj.rentAgentId == this.getUser.id) {
+              this.tabs = [
+                {
+                  name: "Communication Trail",
+                  value: "COMMUNICATION_TRAIL",
+                },
+                {
+                  name: "Property Docs",
+                  value: "PROPERTY_DOCS",
+                },
+                {
+                  name: "Property Info",
+                  value: "PROPERTY_INFO",
+                },
+                {
+                  name: "State Change",
+                  value: "STATE_CHANGE",
+                },
+                // {
+                //   name: "Promotions",
+                //   value: "PROMOTIONS",
+                // },
+              ];
+              this.activeTab = this.initSelectedTab
+                ? this.initSelectedTab
+                : "COMMUNICATION_TRAIL";
+              console.log("hdshksdh: ", this.activeTab);
+              if (this.activeTab) {
+                this.changeTab(this.activeTab);
+              }
+            } else {
+              this.tabs = [
+                // {
+                //   name: "Communication Trail",
+                //   value: "COMMUNICATION_TRAIL",
+                // },
+                {
+                  name: "Property Docs",
+                  value: "PROPERTY_DOCS",
+                },
+                {
+                  name: "Property Info",
+                  value: "PROPERTY_INFO",
+                },
+                {
+                  name: "State Change",
+                  value: "STATE_CHANGE",
+                },
+                // {
+                //   name: "Promotions",
+                //   value: "PROMOTIONS",
+                // },
+              ];
+              this.activeTab = this.initSelectedTab
+                ? this.initSelectedTab
+                : "PROPERTY_DOCS";
+              if (this.activeTab) {
+                this.changeTab(this.activeTab);
+              }
+            }
+          } else if (this.getUserDetails.transactionType == "SELL") {
+            if (propertyDetailObj.sellAgentId == this.getUser.id) {
+              this.tabs = [
+                {
+                  name: "Communication Trail",
+                  value: "COMMUNICATION_TRAIL",
+                },
+                {
+                  name: "Property Docs",
+                  value: "PROPERTY_DOCS",
+                },
+                {
+                  name: "Property Info",
+                  value: "PROPERTY_INFO",
+                },
+                {
+                  name: "State Change",
+                  value: "STATE_CHANGE",
+                },
+                // {
+                //   name: "Promotions",
+                //   value: "PROMOTIONS",
+                // },
+              ];
+              this.activeTab = this.initSelectedTab
+                ? this.initSelectedTab
+                : "COMMUNICATION_TRAIL";
+              if (this.activeTab) {
+                this.changeTab(this.activeTab);
+              }
+            } else {
+              this.tabs = [
+                // {
+                //   name: "Communication Trail",
+                //   value: "COMMUNICATION_TRAIL",
+                // },
+                {
+                  name: "Property Docs",
+                  value: "PROPERTY_DOCS",
+                },
+                {
+                  name: "Property Info",
+                  value: "PROPERTY_INFO",
+                },
+                {
+                  name: "State Change",
+                  value: "STATE_CHANGE",
+                },
+                // {
+                //   name: "Promotions",
+                //   value: "PROMOTIONS",
+                // },
+              ];
+              this.activeTab = this.initSelectedTab
+                ? this.initSelectedTab
+                : "PROPERTY_DOCS";
+              if (this.activeTab) {
+                this.changeTab(this.activeTab);
+              }
+            }
+          }
+        } else {
+          if (Object.keys(propertyDetailObj).length > 0) {
+            this.tabs = [
+              {
+                name: "Communication Trail",
+                value: "COMMUNICATION_TRAIL",
+              },
+              {
+                name: "Property Docs",
+                value: "PROPERTY_DOCS",
+              },
+              {
+                name: "Property Info",
+                value: "PROPERTY_INFO",
+              },
+              {
+                name: "State Change",
+                value: "STATE_CHANGE",
+              },
+              // {
+              //   name: "Promotions",
+              //   value: "PROMOTIONS",
+              // },
+            ];
+            this.activeTab = this.initSelectedTab
+              ? this.initSelectedTab
+              : "COMMUNICATION_TRAIL";
+            if (this.activeTab) {
+              this.changeTab(this.activeTab);
+            }
+          } else {
+            this.tabs = [];
+          }
+        }
+      } else {
+        this.tabs = [];
+      }
+    },
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
     closeNavigationDrawer() {
       this.activeTab = "COMMUNICATION_TRAIL";
       this.activeSubTab = "";
@@ -461,6 +635,8 @@ export default {
         options,
         (response) => {
           this.propertyDetailObj = response.data;
+          this.setMainTabs(this.propertyDetailObj);
+          EventBus.emit("property-detail-obj-emitted", this.propertyDetailObj);
           if (
             this.propertyDetailObj.projectId &&
             this.propertyDetailObj.propertyClass == PropertyTypeEnums.APARTMENT
@@ -489,6 +665,8 @@ export default {
         options,
         (response) => {
           this.propertyDetailObj = response.data;
+          this.setMainTabs(this.propertyDetailObj);
+          EventBus.emit("property-detail-obj-emitted", this.propertyDetailObj);
           if (
             this.propertyDetailObj.projectId &&
             this.propertyDetailObj.propertyClass == PropertyTypeEnums.APARTMENT
@@ -565,6 +743,10 @@ export default {
         options,
         (response) => {
           this.propertyProjectDetailObj = response.data;
+          EventBus.emit(
+            "property-project-detail-obj-emitted",
+            this.propertyProjectDetailObj
+          );
           // this.setProcessing(false);
         },
         (error) => {
@@ -588,6 +770,10 @@ export default {
         options,
         (response) => {
           this.propertyProjectDetailObj = response.data;
+          EventBus.emit(
+            "property-project-detail-obj-emitted",
+            this.propertyProjectDetailObj
+          );
           // this.setProcessing(false);
         },
         (error) => {
@@ -604,7 +790,7 @@ export default {
       this.showDetails = !this.showDetails;
     },
     changeTab(type) {
-      // console.log("type", type);
+      console.log("type", type);
       this.activeTab = type;
       switch (type) {
         case "PROPERTY_DOCS":
