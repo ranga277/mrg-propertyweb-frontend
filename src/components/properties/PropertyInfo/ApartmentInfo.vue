@@ -84,7 +84,7 @@
         <v-col class="pa-0">
           <v-row
             class="rowContainerWrapper d-flex align-center"
-            style="gap: 10px"
+            style="gap: 10px; border-top: 1px solid black;"
           >
             <div class="mr-2">Seller Name:</div>
             <div>
@@ -188,6 +188,50 @@
                         </div> -->
           </div>
         </div>
+      </v-row>
+      <v-row
+        class="rowContainerWrapper"
+        style="display: flex; align-items: center; gap: 10px"
+      >
+        <div>Project :</div>
+        {{ dataObj.projectId ? dataObj.projectId : "---" }}
+      </v-row>
+      <v-row
+        class="rowContainerWrapper pa-2 main-v-card-border-color-class"
+        style="
+          border-radius: 10px;
+          background-color: #f5f5f5;
+          display: flex;
+          justify-content: space-between;
+          flex: 0;
+          cursor: pointer;
+        "
+        @click="toggleProjectDetails"
+      >
+        <div>Project Details</div>
+        <v-icon v-if="showProjectDetails" @click.stop="toggleProjectDetails">
+          mdi-chevron-up
+        </v-icon>
+        <v-icon v-else @click.stop="toggleProjectDetails">
+          mdi-chevron-down
+        </v-icon>
+      </v-row>
+      <v-row
+        v-if="showProjectDetails"
+        class="rowContainerWrapper"
+        style="
+          border-radius: 10px;
+          border: 1px solid #d3d3d3;
+          height: 400px;
+          overflow-y: auto;
+          padding: 10px;
+        "
+      >
+        <ApartmentProjectInfo
+          :isPublic="isPublic"
+          :projectRequestObj="propertyProjectRequestObj"
+          :selectedTower="dataObj.towerNoOrName ? dataObj.towerNoOrName : null"
+        />
       </v-row>
 
       <!-- <v-row
@@ -965,6 +1009,7 @@ import { PropertyTypeEnums } from "@/commons/enums";
 import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json";
 import { UserRoleEnums } from "@/commons/enums";
 import { mapGetters } from "vuex";
+import ApartmentProjectInfo from "@/components/properties/ProjectInfo/ApartmentProjectInfo.vue";
 
 export default {
   data() {
@@ -973,14 +1018,20 @@ export default {
       primaryBtnColor: ColorVariables.mainTxtColor,
       btnColor: ColorVariables.mainBtnColor,
       dataObj: {},
+      propertyProjectRequestObj: {},
       categoryList: [],
       rent: false,
       sell: false,
+      showProjectDetails: false
     };
+  },
+  components: {
+    ApartmentProjectInfo,
   },
   props: {
     unitRequestObj: Object,
     isPublic: Boolean,
+    projectRequestObj: Object,
   },
   watch: {
     unitRequestObj: {
@@ -991,9 +1042,18 @@ export default {
       },
       deep: true,
     },
+    projectRequestObj: {
+      handler: function (val) {
+        if (Object.keys(val).length > 0) {
+          this.propertyProjectRequestObj = val;
+        }
+      },
+      deep: true,
+    },
   },
   created() {
     this.dataObj = this.unitRequestObj;
+    this.propertyProjectRequestObj = this.projectRequestObj;
     this.categoryList = JSON.parse(JSON.stringify(SubCategoriesJson))[
       PropertyTypeEnums.APARTMENT
     ];
@@ -1076,6 +1136,9 @@ export default {
         this.rent = true;
         this.sell = true;
       }
+    },
+    toggleProjectDetails() {
+      this.showProjectDetails = !this.showProjectDetails;
     },
   },
 };
