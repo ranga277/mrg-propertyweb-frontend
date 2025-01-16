@@ -107,22 +107,29 @@
                       <div class="info-header">Emails :</div>
                       <div class="info-text">
                         <div
-                        class="info-text"
-                        style="
-                          display: flex;
-                          align-items: center;
-                          column-gap: 10px;
-                          flex-wrap: wrap;
-                        "
-                      >
-                        <div v-for="(item, idx) in agentObj.emails" :key="idx">
-                          {{
-                            idx == agentObj.emails.length - 1
-                              ? item.name + " - " + item.type
-                              : item.name + " - " + item.type + ","
-                          }}
+                          class="info-text"
+                          style="
+                            display: flex;
+                            align-items: center;
+                            column-gap: 10px;
+                            flex-wrap: wrap;
+                          "
+                        >
+                          <div
+                            v-for="(item, idx) in agentObj.emails"
+                            :key="idx"
+                          >
+                            {{
+                              idx == agentObj.emails.length - 1
+                                ? item.type
+                                  ? item.name + " - " + item.type
+                                  : item.name
+                                : item.type
+                                ? item.name + " - " + item.type + ","
+                                : item.name + ","
+                            }}
+                          </div>
                         </div>
-                      </div>
                       </div>
                     </div>
                   </v-col>
@@ -595,7 +602,7 @@ import TableThumbnailImageComponent from "@/components/TableThumbnailImageCompon
 import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNavigationDrawer.vue";
 import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
 import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavigationDrawer.vue";
-import { UserRoleEnums } from "@/commons/enums";
+import { PropertyStatusEnums, UserRoleEnums } from "@/commons/enums";
 import { mapGetters } from "vuex";
 
 export default {
@@ -812,6 +819,24 @@ export default {
             groupingOperator: "AND",
           },
           {
+            property: "createdBy",
+            value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+              ? this.getUser.id
+              : null,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            ? [
+                {
+                  property: "status",
+                  value: PropertyStatusEnums.REGISTERED,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                  groupingOperator: "AND",
+                },
+              ]
+            : []),
+          {
             property: "pid",
             value: this.searchStr,
             operator: "CONTAINS",
@@ -842,6 +867,24 @@ export default {
             operator: this.FilteringOperators.CUSTOM,
             groupingOperator: "AND",
           },
+          {
+            property: "createdBy",
+            value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+              ? this.getUser.id
+              : null,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            ? [
+                {
+                  property: "status",
+                  value: PropertyStatusEnums.REGISTERED,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                  groupingOperator: "AND",
+                },
+              ]
+            : []),
           {
             property: "pid",
             value: this.searchStr,
@@ -903,6 +946,24 @@ export default {
             groupingOperator: "AND",
           },
           {
+            property: "createdBy",
+            value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+              ? this.getUser.id
+              : null,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            ? [
+                {
+                  property: "status",
+                  value: PropertyStatusEnums.REGISTERED,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                  groupingOperator: "AND",
+                },
+              ]
+            : []),
+          {
             property: "pid",
             value: this.searchStr,
             operator: "CONTAINS",
@@ -933,6 +994,24 @@ export default {
             operator: this.FilteringOperators.CUSTOM,
             groupingOperator: "AND",
           },
+          {
+            property: "createdBy",
+            value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+              ? this.getUser.id
+              : null,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            ? [
+                {
+                  property: "status",
+                  value: PropertyStatusEnums.REGISTERED,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                  groupingOperator: "AND",
+                },
+              ]
+            : []),
           {
             property: "pid",
             value: this.searchStr,

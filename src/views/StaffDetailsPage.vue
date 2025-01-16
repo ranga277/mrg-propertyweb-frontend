@@ -117,8 +117,12 @@
                         <div v-for="(item, idx) in staffObj.emails" :key="idx">
                           {{
                             idx == staffObj.emails.length - 1
-                              ? item.name + " - " + item.type
-                              : item.name + " - " + item.type + ","
+                              ? item.type
+                                ? item.name + " - " + item.type
+                                : item.name
+                              : item.type
+                              ? item.name + " - " + item.type + ","
+                              : item.name + ","
                           }}
                         </div>
                       </div>
@@ -594,7 +598,7 @@ import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNav
 import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
 import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavigationDrawer.vue";
 import { mapGetters } from "vuex";
-import { UserRoleEnums } from "@/commons/enums";
+import { PropertyStatusEnums, UserRoleEnums } from "@/commons/enums";
 
 export default {
   data() {
@@ -823,6 +827,24 @@ export default {
             groupingOperator: "AND",
           },
           {
+            property: "createdBy",
+            value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+              ? this.getUser.id
+              : null,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            ? [
+                {
+                  property: "status",
+                  value: PropertyStatusEnums.REGISTERED,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                  groupingOperator: "AND",
+                },
+              ]
+            : []),
+          {
             property: "pid",
             value: this.searchStr,
             operator: "CONTAINS",
@@ -853,6 +875,24 @@ export default {
             operator: this.FilteringOperators.CUSTOM,
             groupingOperator: "AND",
           },
+          {
+            property: "createdBy",
+            value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+              ? this.getUser.id
+              : null,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            ? [
+                {
+                  property: "status",
+                  value: PropertyStatusEnums.REGISTERED,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                  groupingOperator: "AND",
+                },
+              ]
+            : []),
           {
             property: "pid",
             value: this.searchStr,
@@ -914,6 +954,24 @@ export default {
             groupingOperator: "AND",
           },
           {
+            property: "createdBy",
+            value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+              ? this.getUser.id
+              : null,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            ? [
+                {
+                  property: "status",
+                  value: PropertyStatusEnums.REGISTERED,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                  groupingOperator: "AND",
+                },
+              ]
+            : []),
+          {
             property: "pid",
             value: this.searchStr,
             operator: "CONTAINS",
@@ -944,6 +1002,24 @@ export default {
             operator: this.FilteringOperators.CUSTOM,
             groupingOperator: "AND",
           },
+          {
+            property: "createdBy",
+            value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+              ? this.getUser.id
+              : null,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            ? [
+                {
+                  property: "status",
+                  value: PropertyStatusEnums.REGISTERED,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                  groupingOperator: "AND",
+                },
+              ]
+            : []),
           {
             property: "pid",
             value: this.searchStr,

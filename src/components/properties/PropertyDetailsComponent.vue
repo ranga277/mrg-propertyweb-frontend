@@ -479,10 +479,10 @@ export default {
                   name: "State Change",
                   value: "STATE_CHANGE",
                 },
-                // {
-                //   name: "Promotions",
-                //   value: "PROMOTIONS",
-                // },
+                {
+                  name: "Promotions",
+                  value: "PROMOTIONS",
+                },
               ];
               this.activeTab = this.initSelectedTab
                 ? this.initSelectedTab
@@ -540,10 +540,10 @@ export default {
                   name: "State Change",
                   value: "STATE_CHANGE",
                 },
-                // {
-                //   name: "Promotions",
-                //   value: "PROMOTIONS",
-                // },
+                {
+                  name: "Promotions",
+                  value: "PROMOTIONS",
+                },
               ];
               this.activeTab = this.initSelectedTab
                 ? this.initSelectedTab
@@ -585,10 +585,14 @@ export default {
         } else {
           if (Object.keys(propertyDetailObj).length > 0) {
             this.tabs = [
-              {
-                name: "Communication Trail",
-                value: "COMMUNICATION_TRAIL",
-              },
+              ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+                ? []
+                : [
+                    {
+                      name: "Communication Trail",
+                      value: "COMMUNICATION_TRAIL",
+                    },
+                  ]),
               {
                 name: "Property Docs",
                 value: "PROPERTY_DOCS",
@@ -597,17 +601,28 @@ export default {
                 name: "Property Info",
                 value: "PROPERTY_INFO",
               },
-              {
-                name: "State Change",
-                value: "STATE_CHANGE",
-              },
-              // {
-              //   name: "Promotions",
-              //   value: "PROMOTIONS",
-              // },
+              ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+                ? []
+                : [
+                    {
+                      name: "State Change",
+                      value: "STATE_CHANGE",
+                    },
+                  ]),
+
+              ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+                ? []
+                : [
+                    {
+                      name: "Promotions",
+                      value: "PROMOTIONS",
+                    },
+                  ]),
             ];
             this.activeTab = this.initSelectedTab
               ? this.initSelectedTab
+              : this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+              ? "PROPERTY_DOCS"
               : "COMMUNICATION_TRAIL";
             if (this.activeTab) {
               this.changeTab(this.activeTab);

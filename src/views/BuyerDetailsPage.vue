@@ -118,8 +118,12 @@
                           >
                             {{
                               idx == buyerObj.emails.length - 1
+                              ? item.type
                                 ? item.name + " - " + item.type
-                                : item.name + " - " + item.type + ","
+                                : item.name
+                              : item.type
+                              ? item.name + " - " + item.type + ","
+                              : item.name + ","
                             }}
                           </div>
                         </div>

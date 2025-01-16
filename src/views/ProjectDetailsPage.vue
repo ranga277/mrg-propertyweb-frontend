@@ -34,11 +34,14 @@
               variant="outlined"
               style="font-weight: 600; display: flex; background-color: white"
               v-if="
-        checkUserPermissions([
-          UserRoleEnums.CEO,
-          UserRoleEnums.MANAGER,
-        ])
-      "
+                checkUserPermissions([
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                  UserRoleEnums.BDE,
+                  UserRoleEnums.FRANCHISEE,
+                  UserRoleEnums.DATA_ENTRY,
+                ])
+              "
             >
               Edit Project Info
             </v-btn>

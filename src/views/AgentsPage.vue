@@ -463,7 +463,9 @@ export default {
       if (emails.length > 0) {
         var arr = [];
         emails.forEach((element) => {
-          var str = element.name + " - " + element.type;
+          var str = element.type
+            ? element.name + " - " + element.type
+            : element.name;
           arr.push(str);
         });
         if (arr.length > 0) {

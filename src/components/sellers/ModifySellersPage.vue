@@ -399,10 +399,10 @@
                         clearable
                         placeholder="Select email type"
                         style="width: min-content"
-                        :rules="requiredRule"
-                        required
                         :disabled="!item.name"
                       ></v-select>
+                      <!-- :rules="requiredRule"
+                        required -->
                       <v-icon
                         class="mb-2"
                         :color="primaryColor"
@@ -1715,7 +1715,8 @@ export default {
             ).length > 0
             ? true
             : this.emails.filter(
-                (x) => x.name != "" && (x.type == "" || x.type == null)
+                (x) => x.name != ""
+                // && (x.type == "" || x.type == null)
               ).length > 0
             ? false
             : true
@@ -1800,7 +1801,8 @@ export default {
             ).length > 0
             ? true
             : this.emails.filter(
-                (x) => x.name != "" && (x.type == "" || x.type == null)
+                (x) => x.name != ""
+                // && (x.type == "" || x.type == null)
               ).length > 0
             ? false
             : true
