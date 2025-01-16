@@ -548,18 +548,7 @@
     >
       <div style="font-weight: bold" class="">Deeds</div>
     </v-row> -->
-    <v-row class="rowContainerWrapper">
-      <v-col class="px-0 pr-3" cols="6">
-        <v-row class="rowContainerWrapper" style="align-items: center">
-          <v-col class="pa-0">
-            <div class="pb-2">Deed Status</div>
-          </v-col>
-          <v-col class="pa-0">
-            {{ dataObj.deedStatus ? dataObj.deedStatus : "---" }}
-          </v-col>
-        </v-row>
-      </v-col>
-    </v-row>
+
     <!-- <div class="" style="border-radius: 10px; border: 1px solid #d3d3d3">
       <v-radio-group
         v-model="dataObj.deedStatus"
@@ -795,6 +784,18 @@
                   hide-details
                   readonly
                 ></v-text-field>
+              </v-col>
+            </v-row>
+          </v-col>
+        </v-row>
+        <v-row class="rowContainerWrapper">
+          <v-col class="px-0 pr-3" cols="6">
+            <v-row class="rowContainerWrapper" style="align-items: center">
+              <v-col class="pa-0 pr-2" cols="3">
+                <div >Deed Status :</div>
+              </v-col>
+              <v-col class="pa-0 pl-2" cols="9">
+                {{ item.deedStatus ? item.deedStatus : "---" }}
               </v-col>
             </v-row>
           </v-col>
