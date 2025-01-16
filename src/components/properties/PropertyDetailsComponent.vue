@@ -381,7 +381,7 @@ export default {
     ...mapGetters(["getUser", "getUserDetails"]),
   },
   created() {
-    if (this.initSelectedTab) {
+    if (this.initSelectedTab && this.isPublic) {
       this.changeTab(this.initSelectedTab);
     }
     this.propertyDetailObj = {};
