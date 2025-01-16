@@ -115,170 +115,18 @@ export default {
       btnColor: ColorVariables.mainBtnColor,
       selectedTab: "",
       promotionsList: [],
-      // promotionsList: [
-      //   {
-      //     promotionId: "1",
-      //     promotionType: "Paper Advertisement",
-      //     paperName: "Lankadeepa",
-      //     publishDate: 1232231131223,
-      //     adSize: "A4",
-      //     designCost: 1000.0,
-      //     publisingCost: 4000.0,
-      //     adContent: {
-      //       text: "Sale",
-      //       attachments: [
-      //         {
-      //           documentId: "e8a5062c-8e46-4ca2-b133-1feecc1d7270",
-      //         },
-      //       ],
-      //     },
-      //     finalAdImage: {
-      //       documentId: "e8a5062c-8e46-4ca2-b133-1feecc1d7270",
-      //     },
-      //     state: "",
-      //   },
-      //   {
-      //     promotionId: "2",
-      //     promotionType: "Website Advertisement",
-      //     siteName: "Ikman.lk",
-      //     publishDate: 1232231131223,
-      //     adSize: "Size 1",
-      //     designCost: 2000,
-      //     publisingCost: 4000,
-      //     adContent: {
-      //       text: "Sale",
-      //       attachments: [
-      //         {
-      //           documentId: "e8a5062c-8e46-4ca2-b133-1feecc1d7270",
-      //         },
-      //       ],
-      //     },
-      //     finalAdImage: {
-      //       documentId: "e8a5062c-8e46-4ca2-b133-1feecc1d7270",
-      //     },
-      //     state: "",
-      //   },
-      //   {
-      //     promotionId: "3",
-      //     promotionType: "Social Media",
-      //     platformName: "Facebook Marketplace",
-      //     publishDate: 1232231131223,
-      //     adSize: "A4",
-      //     designCost: 1000,
-      //     publisingCost: 4000,
-      //     adContent: {
-      //       text: "Sale",
-      //       attachments: [
-      //         {
-      //           documentId: "e8a5062c-8e46-4ca2-b133-1feecc1d7270",
-      //         },
-      //       ],
-      //       link: "https://link.lk",
-      //     },
-      //     finalAdImage: {
-      //       documentId: "e8a5062c-8e46-4ca2-b133-1feecc1d7270",
-      //     },
-      //     state: "",
-      //   },
-      //   {
-      //     promotionId: "4",
-      //     promotionType: "Onsite-Sign Board",
-      //     adSize: "1*2",
-      //     designCost: 1000,
-      //     publisingCost: 4000,
-      //     adContent: {
-      //       text: "Sale",
-      //       attachments: [
-      //         {
-      //           documentId: "e8a5062c-8e46-4ca2-b133-1feecc1d7270",
-      //         },
-      //       ],
-      //     },
-      //     finalAdImage: {
-      //       documentId: "e8a5062c-8e46-4ca2-b133-1feecc1d7270",
-      //     },
-      //     state: "",
-      //   },
-      //   {
-      //     promotionId: "5",
-      //     promotionType: "Onsite-Banner",
-      //     adSize: "1*2",
-      //     designCost: 1000,
-      //     publisingCost: 4000,
-      //     adContent: {
-      //       text: "For sale",
-      //       attachments: [
-      //         {
-      //           documentId: "e8a5062c-8e46-4ca2-b133-1feecc1d7270",
-      //         },
-      //       ],
-      //     },
-      //     finalAdImage: {
-      //       documentId: "e8a5062c-8e46-4ca2-b133-1feecc1d7270",
-      //     },
-      //     state: "",
-      //   },
-      //   {
-      //     promotionId: "6",
-      //     promotionType: "Onsite-Hoarding",
-      //     adSize: "1*2",
-      //     designCost: 1000,
-      //     publisingCost: 4000,
-      //     adContent: {
-      //       text: "For sale",
-      //       attachments: [
-      //         {
-      //           documentId: "e8a5062c-8e46-4ca2-b133-1feecc1d7270",
-      //         },
-      //       ],
-      //     },
-      //     finalAdImage: {
-      //       documentId: "e8a5062c-8e46-4ca2-b133-1feecc1d7270",
-      //     },
-      //     state: "",
-      //   },
-      //   {
-      //     promotionId: "7",
-      //     promotionType: "Brochure",
-      //     adSize: "A4",
-      //     quantity: 2000,
-      //     designCost: 1000,
-      //     publisingCost: 4000,
-      //     adContent: {
-      //       text: "For sale",
-      //       attachments: [
-      //         {
-      //           documentId: "e8a5062c-8e46-4ca2-b133-1feecc1d7270",
-      //         },
-      //       ],
-      //     },
-      //     finalAdImage: {
-      //       documentId: "e8a5062c-8e46-4ca2-b133-1feecc1d7270",
-      //     },
-      //     state: "",
-      //   },
-      //   {
-      //     promotionId: "8",
-      //     promotionType: "E-flyer",
-      //     publishDate: 1232231131223,
-      //     publishTime: 12322311223,
-      //     designCost: 1000,
-      //     publisingCost: 4000,
-      //     finalAdImage: {
-      //       documentId: "e8a5062c-8e46-4ca2-b133-1feecc1d7270",
-      //     },
-      //     state: "",
-      //   },
-      // ],
-      
       isAddButtonDisabled: false,
       dataObj: {},
       id: "",
-      promotionObj: {
+       promotionObj: {
         promotionId: null,
         promotionType: "Paper Advertisement",
         paperName: "",
-        publishDate: null,
+        siteName: "",
+        platformName: "",
+        quantity: 0,
+        publishDate: 0,
+        publishTime: 0,
         adSize: "",
         designCost: 0.0,
         publisingCost: 0.0,
@@ -293,7 +141,7 @@ export default {
         finalAdImage: {
           documentId: "72c4dc40-450e-4dfd-9303-71ea5d4634cd",
         },
-        state: "",
+        status: "",
       },
     };
   },
@@ -311,6 +159,19 @@ export default {
     propertyDetailObj: function (val) {
       if (Object.keys(val).length > 0) {
         this.getPromotionsList();
+      }
+    },
+    promotionsList: function (val) {
+      if (Object.keys(val).length > 0) {
+        // const dateEpoch = new Date(this.promotionObj.publishDate).getTime();
+        // this.promotionObj.publishDate = dateEpoch;
+
+        // const today = new Date().toISOString().split("T")[0];
+        // const timeEpoch = new Date(
+        //   `${today}T${this.promotionObj.publishTime}`
+        // ).getTime();
+        // this.promotionObj.publishTime = timeEpoch;
+        //this.getPromotionsList();
       }
     },
   },
@@ -331,22 +192,22 @@ export default {
       this.promotionsList.push({ promotionId: 1,
         promotionType: "Paper Advertisement",
         paperName: "",
-        publishDate: null,
+        siteName: "",
+        platformName: "",
+        quantity: 0,
+        publishDate: 0,
+        publishTime: 0,
         adSize: "",
         designCost: 0.0,
         publisingCost: 0.0,
         adContent: {
           text: "",
           attachments: [
-            {
-              documentId: "72c4dc40-450e-4dfd-9303-71ea5d4634cd",
-            },
+            
           ],
         },
-        finalAdImage: {
-          documentId: "72c4dc40-450e-4dfd-9303-71ea5d4634cd",
-        },
-        state: "",
+        finalAdImage: null,
+        status: "",
         });
         this.selectedTab = this.promotionsList[this.promotionsList.length-1].promotionId;
         
@@ -367,6 +228,17 @@ export default {
         (response) => {
           if (response) {
             this.promotionsList = response.data;
+        //     for (let i = 0; i < this.promotionsList.length; i++) {
+        // const dateEpoch = new Date(this.promotionsList[i].publishDate).getTime();
+        // this.promotionsList[i].publishDate = dateEpoch;
+
+        // const today = new Date().toISOString().split("T")[0];
+        // const timeEpoch = new Date(
+        //   `${today}T${this.promotionsList[i].publishTime}`
+        // ).getTime();
+        // this.promotionsList[i].publishTime = timeEpoch;
+        //   break;
+        // }
             console.log("Promotion list data", this.promotionsList);
             if (this.promotionsList.length > 0) {
               if (this.selectedTab == "") {
