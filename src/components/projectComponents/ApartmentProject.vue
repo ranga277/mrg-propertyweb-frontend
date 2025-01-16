@@ -1548,8 +1548,8 @@ export default {
               ) {
                 this.requestObj.commonFacilities.push({
                   name: element,
-                  selected:
-                    mode == "ADD" ? true : mode == "EDIT" ? false : true,
+                  selected: false,
+                    // mode == "ADD" ? true : mode == "EDIT" ? false : true,
                   checkBoxVisible: true,
                 });
               }
@@ -1570,8 +1570,8 @@ export default {
               ) {
                 this.requestObj.additionalFeatures.push({
                   name: element,
-                  selected:
-                    mode == "ADD" ? true : mode == "EDIT" ? false : true,
+                  selected: false,
+                    // mode == "ADD" ? true : mode == "EDIT" ? false : true,
                   checkBoxVisible: true,
                 });
               }
