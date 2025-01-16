@@ -468,33 +468,34 @@
                     Min
                     <v-text-field
                       class="custom-error-field"
-                      v-model="priceRangeMin"
-                      type="number"
+                      v-model="formattedPriceMin"
+                      type="text"
                       variant="outlined"
                       density="compact"
-                      persistent-counter
                       placeholder="Min Price"
                       bg-color="white"
                       hide-details
                       :rules="requiredRule"
                       required
+                      @input="onInputPriceMin"
+                      v-on:keypress="blockFirstZeroMin"
                     ></v-text-field>
-                    <!-- v-maska="'*#,###.##'" -->
                   </div>
                   <div>
                     Max
                     <v-text-field
                       class="custom-error-field"
-                      v-model="priceRangeMax"
-                      type="number"
+                      v-model="formattedPriceMax"
+                      type="text"
                       variant="outlined"
                       density="compact"
-                      persistent-counter
                       placeholder="Max Price"
                       bg-color="white"
                       hide-details
                       :rules="requiredRule"
                       required
+                      @input="onInputPriceMax"
+                      v-on:keypress="blockFirstZeroMax"
                     ></v-text-field>
                   </div>
                 </div>
@@ -1087,6 +1088,8 @@ export default {
         !value ||
         /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(value) ||
         "Please enter a valid email",
+      formattedPriceMin: "",
+      formattedPriceMax: "",
     };
   },
   mounted() {
@@ -1126,6 +1129,55 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    blockFirstZeroMax(event) {
+      if (this.formattedPriceMax.length === 0 && event.key === "0") {
+        event.preventDefault();
+      }
+    },
+    blockFirstZeroMin(event) {
+      if (this.formattedPriceMin.length === 0 && event.key === "0") {
+        event.preventDefault();
+      }
+    },
+    onInputPriceMax(event) {
+      let input = event.target.value.replace(/[^0-9.]/g, "");
+      if (input.length > 1 && input.startsWith("0")) {
+        input = input.slice(1);
+      }
+
+      let [integer, decimal] = input.split(".");
+
+      if (integer) {
+        integer = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      }
+
+      if (decimal) {
+        decimal = decimal.substring(0, 2);
+      }
+      this.formattedPriceMax = decimal ? `${integer}.${decimal}` : integer;
+      this.priceRangeMax = parseFloat(input) || 0;
+    },
+    onInputPriceMin(event) {
+      let input = event.target.value.replace(/[^0-9.]/g, "");
+      if (input.length > 1 && input.startsWith("0")) {
+        input = input.slice(1);
+      }
+
+      let [integer, decimal] = input.split(".");
+
+      if (integer) {
+        integer = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      }
+
+      if (decimal) {
+        decimal = decimal.substring(0, 2);
+      }
+      this.formattedPriceMin = decimal ? `${integer}.${decimal}` : integer;
+      this.priceRangeMin = parseFloat(input) || 0;
+    },
+    formatPrice(value) {
+      return Math.round(value).toLocaleString("en-US");
+    },
     emailChanged(item) {
       if (!item.name) item.type = "";
     },
@@ -1335,6 +1387,8 @@ export default {
           this.wholeCountry = res.data.wholeCountry;
           this.priceRangeMax = res.data.priceRangeMax;
           this.priceRangeMin = res.data.priceRangeMin;
+          this.formattedPriceMin = this.formatPrice(this.priceRangeMin);
+          this.formattedPriceMax = this.formatPrice(this.priceRangeMax);
           this.categoryList = JSON.parse(JSON.stringify(SubCategoriesJson))[
             this.propertyClass
           ];
@@ -1465,6 +1519,8 @@ export default {
         this.propertyClass &&
         this.transactionType &&
         this.categories.length > 0 &&
+        this.priceRangeMax > 0 &&
+        this.priceRangeMin > 0 &&
         (this.emails.length > 0
           ? this.emails.filter(
               (x) => x.name == "" && (x.type == "" || x.type == null)
@@ -1543,6 +1599,8 @@ export default {
         this.propertyClass &&
         this.transactionType &&
         this.categories.length > 0 &&
+        this.priceRangeMax > 0 &&
+        this.priceRangeMin > 0 &&
         (this.emails.length > 0
           ? this.emails.filter(
               (x) => x.name == "" && (x.type == "" || x.type == null)
@@ -1647,6 +1705,8 @@ export default {
       this.wholeCountry = false;
       this.priceRangeMin = 0;
       this.priceRangeMax = 0;
+      this.formattedPriceMax = "";
+      this.formattedPriceMin = "";
     },
     handleFileUpload(e, side, type) {
       var files = e.target.files || e.dataTransfer.files;
