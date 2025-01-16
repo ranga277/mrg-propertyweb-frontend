@@ -754,14 +754,14 @@ export default {
       "close-property-detail-navigation-drawer",
       this.closeNavigationDrawer
     );
-    EventBus.on("refresh-after-share-child-component", this.refresh);
+    // EventBus.on("refresh-after-share-child-component", this.refresh);
   },
   beforeUnmount() {
     EventBus.off(
       "close-property-detail-navigation-drawer",
       this.closeNavigationDrawer
     );
-    EventBus.off("refresh-after-share-child-component", this.refresh);
+    // EventBus.off("refresh-after-share-child-component", this.refresh);
   },
   methods: {
     ...mapActions(["setProcessing"]),

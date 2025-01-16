@@ -52,7 +52,7 @@
                   gap: 5px;
                 "
               >
-              Property Category
+                Property Category
                 <!-- <div style="color: red">*</div> -->
               </div>
               <v-radio-group
@@ -418,7 +418,7 @@ export default {
     TableThumbnailImageComponent,
     ApartmentRequirementModifyForm,
     HouseRequirementModifyForm,
-    LandRequirementModifyForm
+    LandRequirementModifyForm,
   },
   computed: {
     domainUrl() {
@@ -528,7 +528,8 @@ export default {
             this.selected = [];
             this.refresh({
               id: this.buyerRequirementId,
-              transactionType: this.searchedTransactionType,
+              transactionType:
+                this.searchedTransactionType == "RENT" ? "RENT" : "BUY",
             });
             EventBus.emit(
               "refresh-buyer-requirement-list-for-share",
@@ -582,7 +583,6 @@ export default {
       );
     },
     setBudget(searchedTransactionType, item) {
-      console.log(item);
       var returnBudget = 0;
       switch (searchedTransactionType) {
         case "SELL":
@@ -608,7 +608,6 @@ export default {
       return returnBudget;
     },
     searchBuyerRequirement(id, searchedTransactionType) {
-      searchedTransactionType;
       this.setProcessing(true);
       const options = {
         id: id,
