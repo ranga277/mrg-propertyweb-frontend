@@ -172,6 +172,7 @@
                                 checkUserPermissions([
                                   UserRoleEnums.CEO,
                                   UserRoleEnums.MANAGER,
+                                  UserRoleEnums.DATA_ENTRY
                                 ]) ||
                                 (checkUserPermissions([
                                   UserRoleEnums.BDE,
@@ -202,6 +203,7 @@
                                 checkUserPermissions([
                                   UserRoleEnums.CEO,
                                   UserRoleEnums.MANAGER,
+                                  UserRoleEnums.DATA_ENTRY
                                 ]) ||
                                 (checkUserPermissions([
                                   UserRoleEnums.BDE,
@@ -612,6 +614,7 @@
                                   checkUserPermissions([
                                     UserRoleEnums.CEO,
                                     UserRoleEnums.MANAGER,
+                                    UserRoleEnums.DATA_ENTRY
                                   ])
                                 "
                                 class="main-txt-color-class"
@@ -651,6 +654,7 @@
                                   checkUserPermissions([
                                     UserRoleEnums.CEO,
                                     UserRoleEnums.MANAGER,
+                                    UserRoleEnums.DATA_ENTRY
                                   ])
                                 "
                                 class="main-txt-color-class"

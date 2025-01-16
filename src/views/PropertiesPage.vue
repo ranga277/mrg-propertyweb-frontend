@@ -455,7 +455,11 @@
   <script>
 import Service from "@/services/api.service";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
-import { PropertyTypeEnums, UserRoleEnums } from "@/commons/enums";
+import {
+  PropertyStatusEnums,
+  PropertyTypeEnums,
+  UserRoleEnums,
+} from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
 import globals from "@/globals";
 import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
@@ -1008,10 +1012,28 @@ export default {
       } else {
         options.data.filterData = [
           {
+            property: "createdBy",
+            value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+              ? this.getUser.id
+              : null,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            ? [
+                {
+                  property: "status",
+                  value: PropertyStatusEnums.REGISTERED,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                  groupingOperator: "AND",
+                },
+              ]
+            : []),
+          {
             property: "pid",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
+            groupingOperator: "AND",
           },
           {
             property: "sellerName",
@@ -1115,10 +1137,28 @@ export default {
       } else {
         options.data.filterData = [
           {
+            property: "createdBy",
+            value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+              ? this.getUser.id
+              : null,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            ? [
+                {
+                  property: "status",
+                  value: PropertyStatusEnums.REGISTERED,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                  groupingOperator: "AND",
+                },
+              ]
+            : []),
+          {
             property: "pid",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
+            groupingOperator: "AND",
           },
           {
             property: "sellerName",
@@ -1209,10 +1249,28 @@ export default {
       } else {
         options.data.filterData = [
           {
+            property: "createdBy",
+            value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+              ? this.getUser.id
+              : null,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            ? [
+                {
+                  property: "status",
+                  value: PropertyStatusEnums.REGISTERED,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                  groupingOperator: "AND",
+                },
+              ]
+            : []),
+          {
             property: "pid",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
+            groupingOperator: "AND",
           },
           {
             property: "sellerName",
@@ -1302,10 +1360,28 @@ export default {
       } else {
         options.data.filterData = [
           {
+            property: "createdBy",
+            value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+              ? this.getUser.id
+              : null,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            ? [
+                {
+                  property: "status",
+                  value: PropertyStatusEnums.REGISTERED,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                  groupingOperator: "AND",
+                },
+              ]
+            : []),
+          {
             property: "pid",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
+            groupingOperator: "AND",
           },
           {
             property: "sellerName",
@@ -1389,10 +1465,28 @@ export default {
       } else {
         options.data.filterData = [
           {
+            property: "createdBy",
+            value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+              ? this.getUser.id
+              : null,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            ? [
+                {
+                  property: "status",
+                  value: PropertyStatusEnums.REGISTERED,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                  groupingOperator: "AND",
+                },
+              ]
+            : []),
+          {
             property: "pid",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
+            groupingOperator: "AND",
           },
           {
             property: "sellerName",
@@ -1482,10 +1576,28 @@ export default {
       } else {
         options.data.filterData = [
           {
+            property: "createdBy",
+            value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+              ? this.getUser.id
+              : null,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            ? [
+                {
+                  property: "status",
+                  value: PropertyStatusEnums.REGISTERED,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                  groupingOperator: "AND",
+                },
+              ]
+            : []),
+          {
             property: "pid",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
+            groupingOperator: "AND",
           },
           {
             property: "sellerName",

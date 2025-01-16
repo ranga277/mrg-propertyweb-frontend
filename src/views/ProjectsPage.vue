@@ -57,6 +57,8 @@
         checkUserPermissions([
           UserRoleEnums.CEO,
           UserRoleEnums.MANAGER,
+          UserRoleEnums.BDE,
+          UserRoleEnums.FRANCHISEE,
         ])
       "
           >

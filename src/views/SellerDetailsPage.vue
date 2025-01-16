@@ -143,8 +143,12 @@
                         <div v-for="(item, idx) in sellerObj.emails" :key="idx">
                           {{
                             idx == sellerObj.emails.length - 1
-                              ? item.name + " - " + item.type
-                              : item.name + " - " + item.type + ","
+                              ? element.type
+                                ? item.name + " - " + item.type
+                                : item.name
+                              : element.type
+                              ? item.name + " - " + item.type + ","
+                              : item.name + ","
                           }}
                         </div>
                       </div>
@@ -351,11 +355,7 @@
                       </div>
                     </div>
                   </v-col> -->
-                  <v-col
-                    cols="3"
-                    class="pb-0"
-                    v-if="showDetails && sellerObj"
-                  >
+                  <v-col cols="3" class="pb-0" v-if="showDetails && sellerObj">
                     <div
                       style="
                         display: flex;
@@ -840,6 +840,7 @@ import StateChangeComponent from "@/components/StateChangeComponent.vue";
 import globals from "@/globals";
 import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
 import {
+  PropertyStatusEnums,
   PropertyTypeEnums,
   SellerStatusEnums,
   UserRoleEnums,
@@ -1100,6 +1101,24 @@ export default {
               groupingOperator: "AND",
             },
             {
+              property: "createdBy",
+              value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+                ? this.getUser.id
+                : null,
+              operator: this.FilteringOperators.STRING_EQUAL,
+              groupingOperator: "AND",
+            },
+            ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+              ? [
+                  {
+                    property: "status",
+                    value: PropertyStatusEnums.REGISTERED,
+                    operator: this.FilteringOperators.STRING_EQUAL,
+                    groupingOperator: "AND",
+                  },
+                ]
+              : []),
+            {
               property: "pid",
               value: this.searchStr,
               operator: "CONTAINS",
@@ -1154,6 +1173,24 @@ export default {
               operator: this.FilteringOperators.CUSTOM,
               groupingOperator: "AND",
             },
+            {
+              property: "createdBy",
+              value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+                ? this.getUser.id
+                : null,
+              operator: this.FilteringOperators.STRING_EQUAL,
+              groupingOperator: "AND",
+            },
+            ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+              ? [
+                  {
+                    property: "status",
+                    value: PropertyStatusEnums.REGISTERED,
+                    operator: this.FilteringOperators.STRING_EQUAL,
+                    groupingOperator: "AND",
+                  },
+                ]
+              : []),
             {
               property: "pid",
               value: this.searchStr,

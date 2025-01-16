@@ -245,7 +245,7 @@
               hide-default-footer
               return-object
             >
-            <!-- :item-value="getItemValue" -->
+              <!-- :item-value="getItemValue" -->
               <template v-slot:[`item.fullName`]="{ item }">
                 <div v-if="item.type == 'COOPERATE'">
                   {{
@@ -498,13 +498,17 @@ export default {
     getItemValue(item, header) {
       console.log(item, header);
       const value = item[header.key];
-      return value !== null && value !== undefined && value !== '' ? value : "---";
+      return value !== null && value !== undefined && value !== ""
+        ? value
+        : "---";
     },
     setEmailValue(emails) {
       if (emails.length > 0) {
         var arr = [];
         emails.forEach((element) => {
-          var str = element.name + " - " + element.type;
+          var str = element.type
+            ? element.name + " - " + element.type
+            : element.name;
           arr.push(str);
         });
         if (arr.length > 0) {
@@ -626,6 +630,13 @@ export default {
               groupingOperator: "AND",
             },
             {
+              property: "createdBy",
+              value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+                ? this.getUser.id
+                : null,
+              operator: this.FilteringOperators.CUSTOM,
+            },
+            {
               property: "fullName",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
@@ -695,6 +706,13 @@ export default {
               ]),
               operator: this.FilteringOperators.CUSTOM,
               groupingOperator: "AND",
+            },
+            {
+              property: "createdBy",
+              value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+                ? this.getUser.id
+                : null,
+              operator: this.FilteringOperators.CUSTOM,
             },
             {
               property: "fullName",
