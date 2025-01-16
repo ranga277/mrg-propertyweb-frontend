@@ -391,7 +391,7 @@
                       text-color="red darken-2"
                       v-if="newEntryUserType === 'Self'"
                     >
-                      Franchisee
+                      {{this.getUser.roles[0]}}
                     </v-chip>
                   </v-col>
                 </v-row>
@@ -778,7 +778,7 @@
                     text-color="red darken-2"
                     v-if="newEntryUserType === 'Self'"
                   >
-                    Franchisee
+                     {{this.getUser.roles[0]}}
                   </v-chip>
                 </v-col>
               </v-row>
@@ -1143,6 +1143,8 @@ export default {
     this.selectedCommunicationTrailEntry = null;
     this.attachments = [];
     EventBus.on("property-status-change-emitted", this.statusChanged);
+
+    console.log('USER>>>>>',this.getUser);
 
     // if (this.activeTab === this.tabType.COMMUNICATION_TRAIL) {
     //   this.initializeGapi();
