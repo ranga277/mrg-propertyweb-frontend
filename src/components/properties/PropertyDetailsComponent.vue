@@ -162,10 +162,21 @@
                   {{
                     propertyDetailObj.rentOrSell
                       ? propertyDetailObj.rentOrSell == "BOTH"
+                        ? "Rent or Sell"
+                        : propertyDetailObj.rentOrSell == "RENT"
+                        ? "Rent"
+                        : propertyDetailObj.rentOrSell == "SELL"
+                        ? "Sell"
+                        : "Undefined"
+                      : "---"
+                  }}
+                  <!-- {{
+                    propertyDetailObj.rentOrSell
+                      ? propertyDetailObj.rentOrSell == "BOTH"
                         ? "BOTH RENT AND SELL"
                         : propertyDetailObj.rentOrSell
                       : "---"
-                  }}
+                  }} -->
                 </div>
               </div>
             </v-col>
@@ -207,11 +218,7 @@
           style="display: flex; justify-content: center; align-items: center"
         >
           <div>
-            <v-tabs
-              v-model="activeTab"
-              :items="tabs"
-              :color="primaryColor"
-            >
+            <v-tabs v-model="activeTab" :items="tabs" :color="primaryColor">
               <template v-slot:tab="{ item }">
                 <v-tab :value="item.value" @click="changeTab(item.value)">
                   <div class="d-flex flex-column">
