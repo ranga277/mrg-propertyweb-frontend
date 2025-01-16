@@ -143,10 +143,10 @@
                         <div v-for="(item, idx) in sellerObj.emails" :key="idx">
                           {{
                             idx == sellerObj.emails.length - 1
-                              ? element.type
+                              ? item.type
                                 ? item.name + " - " + item.type
                                 : item.name
-                              : element.type
+                              : item.type
                               ? item.name + " - " + item.type + ","
                               : item.name + ","
                           }}
