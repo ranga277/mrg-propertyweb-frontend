@@ -152,6 +152,19 @@
                 <v-col class="pa-0 pr-2" cols="5"> Set Date </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
                   <v-date-input
+                    density="compact"
+                    variant="outlined"
+                    placeholder="Set a date"
+                    bg-color="white"
+                    :color="primaryColor"
+                    :readonly="this.promotionObj.status === 'Published'"
+                    v-model="promotionObj.publishDate"
+                    prepend-icon=""
+                    :hide-actions="true"
+                    append-inner-icon="$calendar"
+                    hide-details
+                  ></v-date-input>
+                  <!-- <v-date-input
                     :readonly="this.promotionObj.status === 'Published'"
                     v-model="promotionObj.publishDate"
                     label="Select a date"
@@ -162,7 +175,7 @@
                     hide-details
                     :hide-actions="true"
                     style="border-radius: 5px"
-                  ></v-date-input>
+                  ></v-date-input> -->
                 </v-col>
               </v-row>
               <v-row
@@ -172,7 +185,15 @@
               >
                 <v-col class="pa-0 pr-2" cols="5"> Set Time </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
-                  <v-date-input
+                  <input
+                    type="time"
+                    id="time"
+                    name="time"
+                    v-model="promotionObj.publishTime"
+                    class="mr-3 rounded-lg pa-2"
+                    style="width: 100%; height: 40px; border: 1px solid #556b78"
+                  />
+                  <!-- <v-date-input
                     :readonly="this.promotionObj.status === 'Published'"
                     v-model="promotionObj.publishTime"
                     label="Select a time"
@@ -183,7 +204,7 @@
                     hide-details
                     :hide-actions="true"
                     style="border-radius: 5px"
-                  ></v-date-input>
+                  ></v-date-input> -->
                 </v-col>
               </v-row>
               <v-row
@@ -648,6 +669,7 @@ import { mapActions } from "vuex";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { PropertyTypeEnums } from "@/commons/enums";
 import { PropertyStatusEnums, ShareInterestStatusEnums } from "@/commons/enums";
+import { DateTime } from "luxon";
 
 export default {
   data() {
@@ -658,7 +680,7 @@ export default {
       btnColor: ColorVariables.btnTxtColor,
       republishObj: {
         description: "",
-        republishDate: 0,
+        republishDate: null,
         publisingCost: 0.0,
       },
       promotionObj: {
@@ -668,22 +690,18 @@ export default {
         siteName: "",
         platformName: "",
         quantity: 0,
-        publishDate: 1111110,
-        publishTime: 111111110,
+        publishDate: null,
+        publishTime: null,
         adSize: "",
         designCost: 0.0,
         publisingCost: 0.0,
         adContent: {
           text: "",
           attachments: [
-            {
-              documentId: "72c4dc40-450e-4dfd-9303-71ea5d4634cd",
-            },
+            
           ],
         },
-        finalAdImage: {
-          documentId: "72c4dc40-450e-4dfd-9303-71ea5d4634cd",
-        },
+        finalAdImage: null,
         status: "",
       },
       id: "",
@@ -727,6 +745,9 @@ export default {
   emits: ["addButtonDisable", "updatePromotionsList"],
   created() {
     this.promotionObj = this.item;
+    this.promotionObj.publishDate =
+      this.item.publishDate != 0 ? new Date(this.item.publishDate) : null;
+
   },
   mounted() {
     EventBus.on(
@@ -758,6 +779,14 @@ export default {
     save() {
       if (this.$refs.formPromotion.validate()) {
         this.setProcessing(true);
+        const dateEpoch = new Date(this.promotionObj.publishDate).getTime();
+        this.promotionObj.publishDate = dateEpoch;
+
+        const today = new Date().toISOString().split("T")[0];
+        const timeEpoch = new Date(
+          `${today}T${this.promotionObj.publishTime}`
+        ).getTime();
+        this.promotionObj.publishTime = timeEpoch;
         const options = {
           data: this.promotionObj,
           id: this.pid,
@@ -783,6 +812,13 @@ export default {
     update() {
       if (this.$refs.formPromotion.validate()) {
         this.setProcessing(true);
+        const dateEpoch = new Date(this.promotionObj.publishDate).getTime();
+        this.promotionObj.publishDate = dateEpoch;
+        const today = new Date().toISOString().split("T")[0];
+        const timeEpoch = new Date(
+          `${today}T${this.promotionObj.publishTime}`
+        ).getTime();
+        this.promotionObj.publishTime = timeEpoch;
         const options = {
           data: this.promotionObj,
           id: this.pid,
@@ -814,11 +850,11 @@ export default {
         case "Paper Advertisement":
           if (
             this.promotionObj.paperName != "" &&
-            this.promotionObj.publishTime != "" &&
+            this.promotionObj.publishDate != null &&
             this.promotionObj.adSize != "" &&
             this.promotionObj.designCost != 0.0 &&
             this.promotionObj.publisingCost != 0.0 &&
-            this.promotionObj.adContent.text != "" 
+            this.promotionObj.adContent.text != ""
             // this.promotionObj.adContent.attachments != [] &&
             // this.promotionObj.finalAdImage.documentId != ""
           ) {
@@ -833,11 +869,11 @@ export default {
         case "Website Advertisement":
           if (
             this.promotionObj.siteName != "" &&
-            this.promotionObj.publishTime != "" &&
+            this.promotionObj.publishDate != null &&
             this.promotionObj.adSize != "" &&
             this.promotionObj.designCost != 0.0 &&
             this.promotionObj.publisingCost != 0.0 &&
-            this.promotionObj.adContent.text != "" 
+            this.promotionObj.adContent.text != ""
             // this.promotionObj.adContent.attachments != [] &&
             // this.promotionObj.finalAdImage.documentId != ""
           ) {
@@ -852,12 +888,12 @@ export default {
         case "Social Media":
           if (
             this.promotionObj.platformName != "" &&
-            this.promotionObj.publishDate != "" &&
+            this.promotionObj.publishDate != null &&
             this.promotionObj.adSize != "" &&
             this.promotionObj.designCost != 0.0 &&
             this.promotionObj.publisingCost != 0.0 &&
             this.promotionObj.adContent.text != "" &&
-            this.promotionObj.adContent.link != "" 
+            this.promotionObj.adContent.link != ""
             // this.promotionObj.adContent.attachments != [] &&
             // this.promotionObj.finalAdImage.documentId != ""
           ) {
@@ -874,7 +910,7 @@ export default {
             this.promotionObj.adSize != "" &&
             this.promotionObj.designCost != 0.0 &&
             this.promotionObj.publisingCost != 0.0 &&
-            this.promotionObj.adContent.text != "" 
+            this.promotionObj.adContent.text != ""
             // this.promotionObj.adContent.attachments != [] &&
             // this.promotionObj.finalAdImage.documentId != ""
           ) {
@@ -886,12 +922,12 @@ export default {
             );
           }
           break;
-          case "Onsite-Banner":
-            if (
+        case "Onsite-Banner":
+          if (
             this.promotionObj.adSize != "" &&
             this.promotionObj.designCost != 0.0 &&
             this.promotionObj.publisingCost != 0.0 &&
-            this.promotionObj.adContent.text != "" 
+            this.promotionObj.adContent.text != ""
             // this.promotionObj.adContent.attachments != [] &&
             // this.promotionObj.finalAdImage.documentId != ""
           ) {
@@ -908,7 +944,7 @@ export default {
             this.promotionObj.adSize != "" &&
             this.promotionObj.designCost != 0.0 &&
             this.promotionObj.publisingCost != 0.0 &&
-            this.promotionObj.adContent.text != "" 
+            this.promotionObj.adContent.text != ""
             // this.promotionObj.adContent.attachments != [] &&
             // this.promotionObj.finalAdImage.documentId != ""
           ) {
@@ -926,7 +962,7 @@ export default {
             this.promotionObj.quantity != 0 &&
             this.promotionObj.designCost != 0.0 &&
             this.promotionObj.publisingCost != 0.0 &&
-            this.promotionObj.adContent.text != "" 
+            this.promotionObj.adContent.text != ""
             // this.promotionObj.adContent.attachments != [] &&
             // this.promotionObj.finalAdImage.documentId != ""
           ) {
@@ -938,14 +974,13 @@ export default {
             );
           }
           break;
-          case "E-flyer":
-            if (
-            this.promotionObj.adSize != "" &&
-           // this.promotionObj.publishDate != "" &&
-            // this.promotionObj.publishTime != "" &&
+        case "E-flyer":
+          if (
+            this.promotionObj.publishDate != "" &&
+            this.promotionObj.publishTime != "" &&
             this.promotionObj.designCost != 0.0 &&
             this.promotionObj.publisingCost != 0.0 &&
-            this.promotionObj.adContent.text != "" 
+            this.promotionObj.adContent.text != ""
             // this.promotionObj.adContent.attachments != [] &&
             // this.promotionObj.finalAdImage.documentId != ""
           ) {
@@ -1039,6 +1074,8 @@ export default {
     rePublishPromotion() {
       if (this.$refs.formPromotion.validate()) {
         this.setProcessing(true);
+        const dateEpoch = new Date(this.republishObj.publishDate).getTime();
+        this.republishObj.republishDate = dateEpoch;
         const options = {
           data: this.republishObj,
           id: this.pid,
@@ -1066,10 +1103,20 @@ export default {
     },
 
     cancel() {
-      9
-        this.setProcessing(false);
+      this.setProcessing(false);
       this.$emit("addButtonDisable"),
-            this.$emit("updatePromotionsList"), this.setProcessing(false);
+        this.$emit("updatePromotionsList"),
+        this.setProcessing(false);
+    },
+
+    setCurrentTime() {
+      // If actionTime is empty, set it to current time
+      if (!this.actionTime) {
+        // Get current time in Asia/Kolkata timezone
+        const now = DateTime.now().setZone("Asia/Kolkata");
+        // Format as 'YYYY-MM-DDTHH:mm' for datetime-local input
+        this.actionTime = now.toFormat("yyyy-MM-dd'T'HH:mm");
+      }
     },
 
     updationDone(items) {

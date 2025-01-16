@@ -17,7 +17,8 @@
           >
             <div style="display: flex; gap: 5px">Sales Divition :</div>
             <div>
-              <div style="display: flex; align-items: center">
+              {{dataObj.rentOrSell ? dataObj.rentOrSell == "BOTH" ? "Rent or Sell" : dataObj.rentOrSell == "RENT" ? "Rent" :dataObj.rentOrSell == "SELL" ? "Sell" : "Undefined" : "---" }}
+              <!-- <div style="display: flex; align-items: center">
                 <v-checkbox
                   class="mr-4"
                   v-model="rent"
@@ -37,7 +38,7 @@
                   readonly
                 >
                 </v-checkbox>
-              </div>
+              </div> -->
             </div>
           </v-row>
         </v-col>
@@ -47,7 +48,7 @@
             style="gap: 20px; align-items: center"
           >
             <v-row
-              v-if="dataObj.rentAgentId"
+              v-if="dataObj.rentAgentId && (dataObj.rentOrSell == 'RENT' || dataObj.rentOrSell == 'BOTH')"
               class="rowContainerWrapper d-flex align-center"
               style="justify-content: flex-end; gap: 10px"
             >
@@ -61,7 +62,7 @@
               </div>
             </v-row>
             <v-row
-              v-if="dataObj.sellAgentId"
+              v-if="dataObj.sellAgentId && (dataObj.rentOrSell == 'SELL' || dataObj.rentOrSell == 'BOTH')"
               class="rowContainerWrapper d-flex align-center"
               style="justify-content: flex-end; gap: 10px"
             >
