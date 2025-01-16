@@ -671,106 +671,6 @@
                   </v-col>
 
                   <v-col>
-                    <v-row
-                      class="rowContainerWrapper"
-                      style="display: flex; align-items: center"
-                    >
-                      <v-col
-                        class="pa-0 pr-3"
-                        style="
-                          display: flex;
-                          flex-direction: column;
-                          justify-content: center;
-                        "
-                      >
-                        <div style="display: flex; gap: 5px;">
-                          Deed Status
-                          <div style="color: red">*</div>
-                          <!-- {{ requestObj.deeds }} -->
-                        </div>
-                      </v-col>
-                      <v-col
-                        class="pa-0 pl-3"
-                        style="
-                          display: flex;
-                          flex-direction: column;
-                          justify-content: center;
-                        "
-                      >
-                        <!-- {{ requestObj.deedStatus }} -->
-                        <v-select
-                          class="custom-error-field"
-                          hide-details
-                          placeholder="Select deed status"
-                          variant="outlined"
-                          density="compact"
-                          :items="deedsList"
-                          item-title="name"
-                          item-value="name"
-                          v-model="requestObj.deedStatus"
-                          required
-                          :rules="requiredRule"
-                        >
-                        </v-select>
-                        <!-- <v-radio-group
-                          v-model="requestObj.deedStatus"
-                          :color="primaryColor"
-                          inline
-                          hide-details
-                          density="compact"
-                        >
-                          <div
-                            style="
-                              display: flex;
-                              justify-content: space-between;
-                              flex: 1;
-                            "
-                          >
-                            <div v-for="(item, idx) in deedsList" :key="idx">
-                              <v-radio
-                                :label="item.name"
-                                :value="item.name"
-                                hide-details
-                              ></v-radio>
-                            </div>
-                          </div>
-                        </v-radio-group> -->
-                        <!-- <div
-                      v-for="(item, idx) in requestObj.deeds"
-                      :key="idx"
-                      class="d-flex align-center mr-10"
-                    >
-                      <div class="">{{ item.name }}</div>
-                      <v-spacer></v-spacer>
-                      <v-checkbox
-                        v-model="item.selected"
-                        hide-details
-                        density="compact"
-                        :color="primaryColor"
-                      ></v-checkbox>
-                    </div> -->
-                      </v-col>
-
-                      <!-- <div style="
-                        display: flex;
-                      ">
-                        <v-icon
-                          :color="primaryColor"
-                          class="mr-2"
-                          style="cursor: pointer"
-                          >mdi-plus</v-icon
-                        >
-                        <div
-                          :style="{ color: primaryColor }"
-                          style="cursor: pointer"
-                          @click="addNewItem('Deed')"
-                        >
-                          Add New
-                        </div>
-                      </div> -->
-                    </v-row>
-                  </v-col>
-                  <v-col>
                     <div
                       style="
                         display: flex;
@@ -878,7 +778,7 @@
                     </div>
                   </v-col>
 
-                  <v-col>
+                  <!-- <v-col>
                     <div
                       style="
                         display: grid;
@@ -908,7 +808,7 @@
                         </div>
                       </div>
                     </div>
-                  </v-col>
+                  </v-col> -->
                   <v-col v-for="(item, idx) in requestObj.towers" :key="idx">
                     <v-row class="rowContainerWrapper">
                       <div
@@ -925,11 +825,14 @@
                           <v-icon
                             :color="primaryColor"
                             @click="removeTower(idx)"
+                            :disabled="requestObj.towers.length < 2"
                           >
                             mdi-close
                           </v-icon>
                         </div>
-                        <div style="display: flex; flex-direction: column">
+                        <div
+                          style="display: flex; flex-direction: column ; gap : 10px"
+                        >
                           <div
                             style="
                               display: grid;
@@ -947,7 +850,11 @@
                                 align-items: center;
                               "
                             >
-                              <div>Tower No. Or Name</div>
+                              <div style="display: flex; gap: 5px">
+                                Tower No. Or Name
+                                <div style="color: red">*</div>
+                                <!-- {{ requestObj.deeds }} -->
+                              </div>
                               <v-text-field
                                 class="custom-error-field"
                                 v-model="item.name"
@@ -1019,6 +926,44 @@
                               </div>
                             </div>
                           </div>
+                          <div
+                            style="
+                              display: grid;
+                              grid-template-columns: 2fr 1fr 1fr;
+                              row-gap: 5px;
+                              column-gap: 24px;
+                            "
+                          >
+                            <div
+                              style="
+                                display: grid;
+                                grid-template-columns: 1fr 3fr;
+                                row-gap: 5px;
+                                column-gap: 5px;
+                                align-items: center;
+                              "
+                            >
+                              <div style="display: flex; gap: 5px">
+                                Deed Status
+                                <div style="color: red">*</div>
+                                <!-- {{ requestObj.deeds }} -->
+                              </div>
+                              <v-select
+                                class="custom-error-field"
+                                hide-details
+                                placeholder="Select deed status"
+                                variant="outlined"
+                                density="compact"
+                                :items="deedsList"
+                                item-title="name"
+                                item-value="name"
+                                v-model="item.deedStatus"
+                                required
+                                :rules="requiredRule"
+                              >
+                              </v-select>
+                            </div>
+                          </div>
                         </div>
                         <v-col class="pa-0">
                           <div
@@ -1074,6 +1019,34 @@
                           </div>
                         </v-col>
                       </div>
+                    </v-row>
+                  </v-col>
+                  <v-col>
+                    <v-row class="rowContainerWrapper justify-end">
+                      <!-- <div
+                        :style="{ color: primaryColor }"
+                        style="display: flex; cursor: pointer"
+                        @click="addNewItem('Recreational Facility')"
+                      >
+                        <v-icon
+                          :color="primaryColor"
+                          class="mr-2"
+                          style="cursor: pointer"
+                          >mdi-plus</v-icon
+                        >
+                        Add New
+                      </div> -->
+                      <v-btn
+                        :style="{ color: primaryColor }"
+                        @click="changeNoOfTowers"
+                      >
+                        <v-icon
+                          :color="primaryColor"
+                          class="mr-2"
+                          style="cursor: pointer"
+                          >mdi-plus</v-icon
+                        >Add New Tower
+                      </v-btn>
                     </v-row>
                   </v-col>
                 </v-col>
@@ -1167,13 +1140,14 @@ export default {
         garbageCollection: "Ground floor",
         petFriendly: "Yes",
         towers: [
-          // {
-          //   name: "tower 1",
-          //   noOfFloors: 1,
-          //   unitsPerFloor: 0,
-          //   noOfElevators: 0,
-          //   features: [],
-          // },
+          {
+            name: "",
+            noOfFloors: 1,
+            unitsPerFloor: 0,
+            noOfElevators: 0,
+            features: [],
+            deedStatus: null,
+          },
         ],
         commonFacilities: [
           // {
@@ -1299,7 +1273,6 @@ export default {
           //   checkBoxVisible: true,
           // },
         ],
-        deedStatus: null,
       },
       showLoactionsDialog: false,
       selectedLocationObj: {},
@@ -1471,21 +1444,15 @@ export default {
       this.viewDialog = false;
       this.addItemObj = {};
     },
-    changeNoOfTowers(val) {
-      if (val > this.requestObj.towers.length) {
-        var num = val - this.requestObj.towers.length;
-        for (let index = 0; index < num; index++) {
-          this.requestObj.towers.push({
-            name: "",
-            noOfFloors: 1,
-            unitsPerFloor: 0,
-            noOfElevators: 0,
-            features: [],
-          });
-        }
-      } else {
-        this.requestObj.towers.length = val;
-      }
+    changeNoOfTowers() {
+      this.requestObj.towers.push({
+        name: "",
+        noOfFloors: 1,
+        unitsPerFloor: 0,
+        noOfElevators: 0,
+        features: [],
+        deedStatus: null,
+      });
     },
     setNoOfTowers() {
       this.noOfTowers = this.requestObj.towers.length;
@@ -1499,7 +1466,7 @@ export default {
         this.$refs.formApartmentProject.validate() &&
         this.requestObj.name &&
         this.requestObj.locationCity &&
-        this.requestObj.deedStatus &&
+        this.requestObj.towers.length > 0 &&
         this.validateTowers()
       ) {
         this.setProcessing(true);
@@ -1652,7 +1619,7 @@ export default {
         this.$refs.formApartmentProject.validate() &&
         this.requestObj.name &&
         this.requestObj.locationCity &&
-        this.requestObj.deedStatus &&
+        this.requestObj.towers.length > 0 &&
         this.validateTowers()
       ) {
         this.setProcessing(true);
@@ -1755,7 +1722,7 @@ export default {
         var isValid = true;
         for (let index = 0; index < this.requestObj.towers.length; index++) {
           const element = this.requestObj.towers[index];
-          if (!element.noOfFloors > 0 || !element.name) {
+          if (!element.noOfFloors > 0 || !element.name || !element.deedStatus) {
             isValid = false;
           }
         }

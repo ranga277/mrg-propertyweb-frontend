@@ -710,7 +710,7 @@
                             variant="outlined"
                             :items="floorList"
                             :disabled="Object.keys(selectedProject).length == 0"
-                            required 
+                            required
                             :rules="requiredRule"
                           >
                           </v-autocomplete>
@@ -1441,7 +1441,13 @@
                       <v-row
                         v-if="
                           Object.keys(selectedProject).length > 0 &&
-                          selectedProject.deedStatus == 'Deed ready'
+                          requestObj.towerNoOrName &&
+                          selectedProject.towers.find(
+                            (e) => e.name == requestObj.towerNoOrName
+                          ) &&
+                          selectedProject.towers.find(
+                            (e) => e.name == requestObj.towerNoOrName
+                          ).deedStatus == 'Deed ready'
                         "
                         class="rowContainerWrapper"
                         style="display: flex; align-items: center"
@@ -2291,7 +2297,10 @@ export default {
         this.requestObj.ownership &&
         this.requestObj.exclusive !== null &&
         this.requestObj.exclusive !== "" &&
-        (this.towerList.length == 0 || (this.towerList.length > 0 && this.requestObj.towerNoOrName && this.requestObj.floorNo)) &&
+        (this.towerList.length == 0 ||
+          (this.towerList.length > 0 &&
+            this.requestObj.towerNoOrName &&
+            this.requestObj.floorNo)) &&
         this.validateRentOrSell()
       ) {
         this.setProcessing(true);
@@ -2384,7 +2393,10 @@ export default {
         this.requestObj.ownership &&
         this.requestObj.exclusive !== null &&
         this.requestObj.exclusive !== "" &&
-        (this.towerList.length == 0 || (this.towerList.length > 0 && this.requestObj.towerNoOrName && this.requestObj.floorNo)) &&
+        (this.towerList.length == 0 ||
+          (this.towerList.length > 0 &&
+            this.requestObj.towerNoOrName &&
+            this.requestObj.floorNo)) &&
         this.validateRentOrSell()
       ) {
         this.setProcessing(true);
@@ -2997,6 +3009,9 @@ export default {
       this.requestObj.floorNo = null;
       this.floorList = [];
       this.towerList = [];
+      if (this.sell) {
+        this.requestObj.sellInformation.deedStatus = "";
+      }
       if (this.requestObj.projectId && this.projectsList.length > 0) {
         var findObj = this.projectsList.find(
           (obj) => obj.projectId == this.requestObj.projectId
@@ -3191,6 +3206,7 @@ export default {
     getNoOfFloorsAndUnits(created) {
       // console.log("created", created);
       // this.showProjectDetails = false;
+
       if (
         Object.keys(this.selectedProject).length > 0 &&
         this.selectedProject.towers.length > 0 &&
@@ -3199,6 +3215,9 @@ export default {
         this.floorList = [];
         if (!created) {
           this.requestObj.floorNo = null;
+          if (this.sell) {
+            this.requestObj.sellInformation.deedStatus = "";
+          }
         }
         var tower = this.selectedProject.towers.find(
           (e) => e.name === this.requestObj.towerNoOrName
