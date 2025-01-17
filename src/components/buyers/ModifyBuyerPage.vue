@@ -1202,6 +1202,13 @@ export default {
         this.$router.push("/buyers");
       }
     },
+    isValidEmail(value) {
+      if (!value) {
+        return false;
+      }
+      const emailRegex = /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/;
+      return emailRegex.test(value);
+    },
     createBuyer() {
       if (
         this.$refs.formBuyer.validate() &&
@@ -1211,17 +1218,16 @@ export default {
         (!this.overseasNumber.contactNumber ||
           (this.overseasNumber.contactNumber &&
             this.overseasNumber.timeZone)) &&
-        (this.emails.length > 0
+            (this.emails.length > 0
           ? this.emails.filter(
               (x) => x.name == "" && (x.type == "" || x.type == null)
             ).length > 0
             ? true
             : this.emails.filter(
-                (x) => x.name != ""
-                // && (x.type == "" || x.type == null)
+                (x) => x.name != "" && this.isValidEmail(x.name)
               ).length > 0
-            ? false
-            : true
+            ? true
+            : false
           : true)
       ) {
         this.setProcessing(true);
@@ -1280,17 +1286,16 @@ export default {
         (!this.overseasNumber.contactNumber ||
           (this.overseasNumber.contactNumber &&
             this.overseasNumber.timeZone)) &&
-        (this.emails.length > 0
+            (this.emails.length > 0
           ? this.emails.filter(
               (x) => x.name == "" && (x.type == "" || x.type == null)
             ).length > 0
             ? true
             : this.emails.filter(
-                (x) => x.name != ""
-                // && (x.type == "" || x.type == null)
+                (x) => x.name != "" && this.isValidEmail(x.name)
               ).length > 0
-            ? false
-            : true
+            ? true
+            : false
           : true)
       ) {
         this.setProcessing(true);
