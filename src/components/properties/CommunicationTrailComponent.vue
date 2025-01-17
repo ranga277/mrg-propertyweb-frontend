@@ -1146,9 +1146,9 @@ export default {
 
     console.log('USER>>>>>',this.getUser);
 
-    // if (this.activeTab === this.tabType.COMMUNICATION_TRAIL) {
-    //   this.initializeGapi();
-    // }
+    if (this.activeTab === this.tabType.COMMUNICATION_TRAIL) {
+      this.initializeGapi();
+    }
 
     // this.fetchAppointments();
   },
