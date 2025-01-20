@@ -151,6 +151,7 @@ class CommonFunctions {
                 returnType = "image";
                 break;
             case 'video/mp4':
+            case 'video/mpeg':
             case 'video/webm':
             case 'video/ogg':
             case 'video/x-msvideo': // AVI
@@ -261,6 +262,7 @@ class CommonFunctions {
             case 'VIDEO_DOCUMENT':
                 switch (element.type) {
                     case 'video/mp4':
+                    case 'video/mpeg':
                     case 'video/webm':
                     case 'video/ogg':
                     case 'video/x-msvideo': // AVI

@@ -39,7 +39,8 @@
         overflow-y: auto;
         height: 100px;
         border-radius: 10px;
-        display: flex; flex-direction: column; 
+        display: flex;
+        flex-direction: column;
       "
       class="main-v-card-border-color-class list-wrapper-background-color mt-3"
     >
@@ -247,7 +248,7 @@ export default {
         async (res) => {
           if (res) {
             const blob = new Blob([res.data], {
-              type: "video/mp4, video/webm, video/ogg, video/x-msvideo, video/x-matroska",
+              type: "video/mp4, video/mpeg, video/webm, video/ogg, video/x-msvideo, video/x-matroska",
             });
             // const base64Data = await this.convertBlobToBase64(blob);
             const base64Data = URL.createObjectURL(blob);
