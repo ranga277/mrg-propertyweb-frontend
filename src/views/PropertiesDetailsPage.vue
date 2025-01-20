@@ -67,7 +67,9 @@
   </div>
   <NewDocumentUploadNavigationDrawer />
   <ImageUploadNavigationDrawer />
+  <VideoUploadNavigationDrawer />
   <ImageChangeOrderNavigationDrawer />
+  <VideoChangeOrderNavigationDrawer />
   <!-- <StateChangeDrawer :showStateChangeDrawer="showStateChangeDrawer" /> -->
 </template>
   
@@ -77,7 +79,9 @@ import { mapActions } from "vuex";
 // import StateChangeDrawer from "@/components/StateChangeDrawer.vue";
 import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNavigationDrawer.vue";
 import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
+import VideoUploadNavigationDrawer from "@/components/VideoUploadNavigationDrawer.vue";
 import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavigationDrawer.vue";
+import VideoChangeOrderNavigationDrawer from "@/components/VideoChangeOrderNavigationDrawer.vue";
 import PropertyDetailsComponent from "@/components/properties/PropertyDetailsComponent.vue";
 import { UserRoleEnums } from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
@@ -100,7 +104,9 @@ export default {
     // StateChangeDrawer,
     NewDocumentUploadNavigationDrawer,
     ImageUploadNavigationDrawer,
+    VideoUploadNavigationDrawer,
     ImageChangeOrderNavigationDrawer,
+    VideoChangeOrderNavigationDrawer,
     PropertyDetailsComponent,
   },
   computed: {
@@ -129,20 +135,14 @@ export default {
       "property-project-detail-obj-emitted",
       this.projectDetailsEmitted
     );
-    EventBus.on(
-      "property-detail-obj-emitted",
-      this.propertyDetailsEmitted
-    );
+    EventBus.on("property-detail-obj-emitted", this.propertyDetailsEmitted);
   },
   beforeUnmount() {
     EventBus.off(
       "property-project-detail-obj-emitted",
       this.projectDetailsEmitted
     );
-    EventBus.off(
-      "property-detail-obj-emitted",
-      this.propertyDetailsEmitted
-    );
+    EventBus.off("property-detail-obj-emitted", this.propertyDetailsEmitted);
   },
 
   methods: {

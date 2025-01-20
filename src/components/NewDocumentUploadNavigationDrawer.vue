@@ -203,6 +203,9 @@ export default {
     updationDone(items) {
       this.detailObj.attachedPhotos = items;
     },
+    updationDoneVideos(items) {
+      this.detailObj.attachedVideos = items;
+    },
     addDocument() {
       if (this.documentName && this.description) this.createDocument(this.file);
       else this.Alert.error("Document name, description required!", true);
@@ -400,12 +403,20 @@ export default {
       "transfer-images-updation-details-to-other-property-detail-component",
       this.updationDone
     );
+    EventBus.on(
+      "transfer-videos-updation-details-to-other-property-detail-component",
+      this.updationDoneVideos
+    );
   },
   beforeUnmount() {
     EventBus.off("open-drawer-new-document-upload", this.openDrawer);
     EventBus.off(
       "transfer-images-updation-details-to-other-property-detail-component",
       this.updationDone
+    );
+    EventBus.off(
+      "transfer-videos-updation-details-to-other-property-detail-component",
+      this.updationDoneVideos
     );
   },
 };

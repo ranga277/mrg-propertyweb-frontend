@@ -462,6 +462,12 @@ class Service {
         CALLERS.caller(options, callback, errorCallback);
     }
 
+    getVideoData(options, callback, errorCallback) {
+        options.url = `/media?thumb=${options.isThumb}&mediaId=${options.id}`;
+        options.method = Methods.GET;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
     //properties
 
     getPropertiesCount(options, callback, errorCallback) {

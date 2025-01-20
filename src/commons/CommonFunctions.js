@@ -150,6 +150,13 @@ class CommonFunctions {
             case "image/jpeg":
                 returnType = "image";
                 break;
+            case 'video/mp4':
+            case 'video/webm':
+            case 'video/ogg':
+            case 'video/x-msvideo': // AVI
+            case 'video/x-matroska': // MKV
+                returnType = "video";
+                break;
 
             default:
                 break;
@@ -244,6 +251,20 @@ class CommonFunctions {
                     case 'image/png':
                     case 'image/jpg':
                     case 'image/jpeg':
+                        returnVal = true;
+                        break;
+
+                    default:
+                        break;
+                }
+                break;
+            case 'VIDEO_DOCUMENT':
+                switch (element.type) {
+                    case 'video/mp4':
+                    case 'video/webm':
+                    case 'video/ogg':
+                    case 'video/x-msvideo': // AVI
+                    case 'video/x-matroska': // MKV
                         returnVal = true;
                         break;
 

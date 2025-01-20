@@ -793,7 +793,9 @@
   </div>
   <NewDocumentUploadNavigationDrawer />
   <ImageUploadNavigationDrawer />
+  <VideoUploadNavigationDrawer />
   <ImageChangeOrderNavigationDrawer />
+  <VideoChangeOrderNavigationDrawer />
   <v-navigation-drawer
     class="customNavigationDrawer navigation-drawer-background-class"
     v-model="drawer"
@@ -835,7 +837,9 @@ import { mapActions } from "vuex";
 import CommonFunctions from "@/commons/CommonFunctions";
 import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNavigationDrawer.vue";
 import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
+import VideoUploadNavigationDrawer from "@/components/VideoUploadNavigationDrawer.vue";
 import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavigationDrawer.vue";
+import VideoChangeOrderNavigationDrawer from "@/components/VideoChangeOrderNavigationDrawer.vue";
 import StateChangeComponent from "@/components/StateChangeComponent.vue";
 import globals from "@/globals";
 import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
@@ -927,7 +931,9 @@ export default {
     // PropertyDetailsComponent,
     NewDocumentUploadNavigationDrawer,
     ImageUploadNavigationDrawer,
+    VideoUploadNavigationDrawer,
     ImageChangeOrderNavigationDrawer,
+    VideoChangeOrderNavigationDrawer,
     StateChangeComponent,
     TableThumbnailImageComponent,
   },

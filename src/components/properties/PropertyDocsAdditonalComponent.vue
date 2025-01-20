@@ -286,6 +286,10 @@ export default {
       "transfer-images-updation-details-to-other-property-detail-component",
       this.updationDone
     );
+    EventBus.on(
+      "transfer-videos-updation-details-to-other-property-detail-component",
+      this.updationDoneVideos
+    );
     EventBus.on("property-status-change-emitted", this.statusChanged);
   },
   beforeUnmount() {
@@ -297,6 +301,10 @@ export default {
     EventBus.off(
       "transfer-images-updation-details-to-other-property-detail-component",
       this.updationDone
+    );
+    EventBus.off(
+      "transfer-videos-updation-details-to-other-property-detail-component",
+      this.updationDoneVideos
     );
     EventBus.off("property-status-change-emitted", this.statusChanged);
   },
@@ -353,6 +361,9 @@ export default {
     },
     statusChanged(status) {
       this.detailObj.status = status;
+    },
+    updationDoneVideos(items) {
+      this.detailObj.attachedVideos = items;
     },
     updationDone(items) {
       this.detailObj.attachedPhotos = items;

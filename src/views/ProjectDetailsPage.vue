@@ -77,7 +77,9 @@
   </div>
   <NewDocumentUploadNavigationDrawer />
   <ImageUploadNavigationDrawer />
+  <VideoUploadNavigationDrawer />
   <ImageChangeOrderNavigationDrawer />
+  <VideoChangeOrderNavigationDrawer />
   <!-- <StateChangeDrawer :showStateChangeDrawer="showStateChangeDrawer" /> -->
 </template>
   
@@ -87,7 +89,9 @@ import { mapActions } from "vuex";
 // import StateChangeDrawer from "@/components/StateChangeDrawer.vue";
 import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNavigationDrawer.vue";
 import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
+import VideoUploadNavigationDrawer from "@/components/VideoUploadNavigationDrawer.vue";
 import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavigationDrawer.vue";
+import VideoChangeOrderNavigationDrawer from "@/components/VideoChangeOrderNavigationDrawer.vue";
 import ProjectDetailsComponent from "@/components/projectComponents/ProjectDetailsComponent.vue";
 import { UserRoleEnums } from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
@@ -109,7 +113,9 @@ export default {
     // StateChangeDrawer,
     NewDocumentUploadNavigationDrawer,
     ImageUploadNavigationDrawer,
+    VideoUploadNavigationDrawer,
     ImageChangeOrderNavigationDrawer,
+    VideoChangeOrderNavigationDrawer,
     ProjectDetailsComponent,
   },
   computed: {
