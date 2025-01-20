@@ -631,7 +631,7 @@ export default {
 
       headers: [
         { title: "Image", key: "imageUrl", width: "120px" },
-        { title: "ID", key: "pid" },
+        { title: "ID", key: "propertyId" },
         { title: "Date", key: "createdAtReadable" },
         {
           title: "Property Category",
@@ -837,7 +837,7 @@ export default {
               ]
             : []),
           {
-            property: "pid",
+            property: "propertyId",
             value: this.searchStr,
             operator: "CONTAINS",
             group: "search",
@@ -886,7 +886,7 @@ export default {
               ]
             : []),
           {
-            property: "pid",
+            property: "propertyId",
             value: this.searchStr,
             operator: "CONTAINS",
             group: "search",
@@ -964,7 +964,7 @@ export default {
               ]
             : []),
           {
-            property: "pid",
+            property: "propertyId",
             value: this.searchStr,
             operator: "CONTAINS",
             group: "search",
@@ -1013,7 +1013,7 @@ export default {
               ]
             : []),
           {
-            property: "pid",
+            property: "propertyId",
             value: this.searchStr,
             operator: "CONTAINS",
             group: "search",

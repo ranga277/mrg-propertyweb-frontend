@@ -9,7 +9,10 @@
     "
   >
     <div style="display: flex; flex-direction: column; gap: 10px">
-      <v-row class="rowContainerWrapper">
+      <v-row
+        class="rowContainerWrapper pb-2"
+        style="border-bottom: 1px solid black"
+      >
         <v-col class="pa-0" cols="4">
           <v-row
             class="rowContainerWrapper"
@@ -17,7 +20,17 @@
           >
             <div style="display: flex; gap: 5px">Sales Divition :</div>
             <div>
-              {{dataObj.rentOrSell ? dataObj.rentOrSell == "BOTH" ? "Rent or Sell" : dataObj.rentOrSell == "RENT" ? "Rent" :dataObj.rentOrSell == "SELL" ? "Sell" : "Undefined" : "---" }}
+              {{
+                dataObj.rentOrSell
+                  ? dataObj.rentOrSell == "BOTH"
+                    ? "Rent or Sell"
+                    : dataObj.rentOrSell == "RENT"
+                    ? "Rent"
+                    : dataObj.rentOrSell == "SELL"
+                    ? "Sell"
+                    : "Undefined"
+                  : "---"
+              }}
               <!-- <div style="display: flex; align-items: center">
                 <v-checkbox
                   class="mr-4"
@@ -48,7 +61,10 @@
             style="gap: 20px; align-items: center"
           >
             <v-row
-              v-if="dataObj.rentAgentId && (dataObj.rentOrSell == 'RENT' || dataObj.rentOrSell == 'BOTH')"
+              v-if="
+                dataObj.rentAgentId &&
+                (dataObj.rentOrSell == 'RENT' || dataObj.rentOrSell == 'BOTH')
+              "
               class="rowContainerWrapper d-flex align-center"
               style="justify-content: flex-end; gap: 10px"
             >
@@ -62,7 +78,10 @@
               </div>
             </v-row>
             <v-row
-              v-if="dataObj.sellAgentId && (dataObj.rentOrSell == 'SELL' || dataObj.rentOrSell == 'BOTH')"
+              v-if="
+                dataObj.sellAgentId &&
+                (dataObj.rentOrSell == 'SELL' || dataObj.rentOrSell == 'BOTH')
+              "
               class="rowContainerWrapper d-flex align-center"
               style="justify-content: flex-end; gap: 10px"
             >
@@ -79,13 +98,25 @@
         </v-col>
       </v-row>
       <v-row
+        class="rowContainerWrapper pb-2"
+        style="
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          border-bottom: 1px solid black;
+        "
+      >
+        <div>ID :</div>
+        <div>{{ dataObj.propertyId ? dataObj.propertyId : "---" }}</div>
+      </v-row>
+      <v-row
         class="rowContainerWrapper"
         style="display: flex; align-items: center; flex: 0"
       >
         <v-col class="pa-0">
           <v-row
             class="rowContainerWrapper d-flex align-center"
-            style="gap: 10px; border-top: 1px solid black"
+            style="gap: 10px"
           >
             <div class="mr-2">Seller Name:</div>
             <div
@@ -712,61 +743,64 @@
             </v-row>
           </v-col>
         </v-row>
+
         <v-row
           class="rowContainerWrapper"
           style="display: flex; align-items: center"
         >
+          <v-col
+            class="pa-0 pr-3"
+            v-if="dataObj.rentInformation.managementFeeType"
+          >
+            <v-row
+              class="rowContainerWrapper"
+              style="display: flex; align-items: center; gap: 5px"
+            >
+              <div>Management Fee Type :</div>
+              {{ dataObj.rentInformation.managementFeeType }}
+            </v-row>
+          </v-col>
           <v-col class="pa-0 pr-3">
             <v-row
               class="rowContainerWrapper"
-              style="
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-              "
+              style="display: flex; align-items: center; gap: 5px"
             >
-              <div>Management Fee</div>
-              {{ getWithCommas(dataObj.rentInformation.managementFee) }}
+              <div>Management Fee :</div>
+              {{
+                dataObj.rentInformation.managementFee
+                  ? getWithCommas(dataObj.rentInformation.managementFee)
+                  : "---"
+              }}
             </v-row>
           </v-col>
           <v-col class="pa-0 pl-3">
             <v-row
+              v-if="dataObj.rentInformation.includingSinkingFund == false"
               class="rowContainerWrapper"
-              style="
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-              "
+              style="display: flex; align-items: center; gap: 5px"
             >
-              <div>Sinking fund</div>
-              {{ getWithCommas(dataObj.rentInformation.sinkingFund) }}
+              <div>Sinking fund :</div>
+              {{
+                dataObj.rentInformation.sinkingFund
+                  ? getWithCommas(dataObj.rentInformation.sinkingFund)
+                  : "---"
+              }}
             </v-row>
-          </v-col>
-        </v-row>
-        <v-row
-          class="rowContainerWrapper"
-          style="display: flex; align-items: center"
-        >
-          <v-col class="pa-0 pr-3">
             <v-row
+              v-else
               class="rowContainerWrapper"
-              style="
-                display: flex;
-                align-items: center;
-                justify-content: flex-end;
-              "
+              style="display: flex; align-items: center; gap: 5px"
             >
               <v-checkbox
                 readonly
                 v-model="dataObj.rentInformation.includingSinkingFund"
                 density="compact"
                 hide-details
-                label="Including sinking fund"
                 :color="primaryColor"
+                label="Including sinking fund"
               ></v-checkbox>
             </v-row>
           </v-col>
-          <v-col class="pa-0 pl-3"> </v-col>
         </v-row>
       </div>
     </div>
@@ -879,7 +913,11 @@
                 justify-content: space-between;
               "
             >
-              {{ dataObj.sellInformation.price }}
+              {{
+                dataObj.sellInformation.price
+                  ? getWithCommas(dataObj.sellInformation.price)
+                  : "---"
+              }}
               <v-checkbox
                 v-model="dataObj.sellInformation.negotiable"
                 density="compact"
@@ -895,45 +933,48 @@
           class="rowContainerWrapper"
           style="display: flex; align-items: center"
         >
+          <v-col
+            class="pa-0 pr-3"
+            v-if="dataObj.sellInformation.managementFeeType"
+          >
+            <v-row
+              class="rowContainerWrapper"
+              style="display: flex; align-items: center; gap: 5px"
+            >
+              <div>Management Fee Type :</div>
+              {{ dataObj.sellInformation.managementFeeType }}
+            </v-row>
+          </v-col>
           <v-col class="pa-0 pr-3">
             <v-row
               class="rowContainerWrapper"
-              style="
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-              "
+              style="display: flex; align-items: center; gap: 5px"
             >
-              <div>Management Fee</div>
-              {{ dataObj.sellInformation.managementFee }}
+              <div>Management Fee :</div>
+              {{
+                dataObj.sellInformation.managementFee
+                  ? getWithCommas(dataObj.sellInformation.managementFee)
+                  : "---"
+              }}
             </v-row>
           </v-col>
           <v-col class="pa-0 pl-3">
             <v-row
+              v-if="dataObj.sellInformation.includingSinkingFund == false"
               class="rowContainerWrapper"
-              style="
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-              "
+              style="display: flex; align-items: center; gap: 5px"
             >
-              <div>Sinking fund</div>
-              {{ dataObj.sellInformation.sinkingFund }}
+              <div>Sinking fund :</div>
+              {{
+                dataObj.sellInformation.sinkingFund
+                  ? getWithCommas(dataObj.sellInformation.sinkingFund)
+                  : "---"
+              }}
             </v-row>
-          </v-col>
-        </v-row>
-        <v-row
-          class="rowContainerWrapper"
-          style="display: flex; align-items: center"
-        >
-          <v-col class="pa-0 pr-3">
             <v-row
+              v-else
               class="rowContainerWrapper"
-              style="
-                display: flex;
-                align-items: center;
-                justify-content: flex-end;
-              "
+              style="display: flex; align-items: center; gap: 5px"
             >
               <v-checkbox
                 readonly
@@ -945,7 +986,26 @@
               ></v-checkbox>
             </v-row>
           </v-col>
-          <v-col class="pa-0 pl-3"> </v-col>
+        </v-row>
+        <v-row
+          class="rowContainerWrapper pt-2"
+          style="display: flex; align-items: center"
+        >
+          <v-col class="pa-0">
+            <v-row
+              class="rowContainerWrapper"
+              style="display: flex; align-items: center; gap: 5px"
+            >
+              <div>Price in Foreign Currency :</div>
+              {{
+                dataObj.sellInformation.currencyValue > 0
+                  ? dataObj.sellInformation.currencyType +
+                    ". " +
+                    dataObj.sellInformation.currencyValue
+                  : "---"
+              }}
+            </v-row>
+          </v-col>
         </v-row>
       </div>
     </div>

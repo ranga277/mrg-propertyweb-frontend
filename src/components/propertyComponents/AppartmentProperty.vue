@@ -20,42 +20,9 @@
               <v-form ref="formApartmentProperty">
                 <div style="display: flex; flex-direction: column; gap: 10px">
                   <v-row
-                    class="rowContainerWrapper d-flex align-center pb-2"
+                    class="rowContainerWrapper d-flex align-center pb-3"
                     style="border-bottom: 1px solid black"
                   >
-                    <v-col class="pa-0 pr-3">
-                      <div style="display: flex; gap: 5px">Property ID</div>
-                    </v-col>
-                    <v-col class="pa-0 pl-3">
-                      <v-row class="rowContainerWrapper">
-                        <v-col class="pa-0" cols="3">
-                          <v-text-field
-                            label="code"
-                            v-model="idCode"
-                            readonly
-                            hide-details
-                            variant="outlined"
-                            density="compact"
-                          >
-                          </v-text-field>
-                        </v-col>
-                        <v-col class="pa-0" cols="9">
-                          <v-text-field
-                            label="number"
-                            class="custom-error-field"
-                            v-model="idValue"
-                            hide-details
-                            variant="outlined"
-                            density="compact"
-                            :rules="[validateIdValue]"
-                            @input="restrictInput"
-                          >
-                          </v-text-field>
-                        </v-col>
-                      </v-row>
-                    </v-col>
-                  </v-row>
-                  <v-row class="rowContainerWrapper d-flex align-center">
                     <v-col class="pa-0" cols="4">
                       <v-row
                         class="rowContainerWrapper"
@@ -138,7 +105,7 @@
                                 checkUserPermissions([
                                   UserRoleEnums.CEO,
                                   UserRoleEnums.MANAGER,
-                                  UserRoleEnums.DATA_ENTRY
+                                  UserRoleEnums.DATA_ENTRY,
                                 ]) ||
                                 (checkUserPermissions([
                                   UserRoleEnums.BDE,
@@ -169,7 +136,7 @@
                                 checkUserPermissions([
                                   UserRoleEnums.CEO,
                                   UserRoleEnums.MANAGER,
-                                  UserRoleEnums.DATA_ENTRY
+                                  UserRoleEnums.DATA_ENTRY,
                                 ]) ||
                                 (checkUserPermissions([
                                   UserRoleEnums.BDE,
@@ -288,6 +255,31 @@
                       </v-row>
                     </v-col>
                   </v-row>
+                  <v-row class="rowContainerWrapper d-flex align-center pb-0">
+                    <v-col class="pa-0 pr-3">
+                      <div style="display: flex; gap: 5px">Property ID</div>
+                    </v-col>
+                    <v-col class="pa-0 pl-3">
+                      <v-row class="rowContainerWrapper">
+                        <v-col class="pa-0" cols="12">
+                          <v-text-field
+                            :prefix="idCode"
+                            active
+                            placeholder="Enter ID (Optional)"
+                            class="custom-error-field"
+                            v-model="idValue"
+                            hide-details
+                            variant="outlined"
+                            density="compact"
+                            :rules="[validateIdValue]"
+                            @input="restrictInput"
+                          >
+                          </v-text-field>
+                        </v-col>
+                      </v-row>
+                    </v-col>
+                  </v-row>
+
                   <v-row
                     class="rowContainerWrapper pt-2"
                     v-if="!this.$route.query.id"
@@ -317,6 +309,7 @@
                         item-value="sellerId"
                         :rules="requiredRule"
                         required
+                        @update:modelValue="sellerChanged"
                       >
                       </v-select>
                     </v-col>
@@ -631,6 +624,23 @@
                         View Project Details
                       </v-btn> -->
                     </v-col>
+                  </v-row>
+                  <v-row
+                    v-if="requestObj.towerNoOrName"
+                    class="rowContainerWrapper"
+                    style="
+                      display: flex;
+                      align-items: center;
+                      justify-content: flex-end;
+                    "
+                  >
+                    <v-checkbox
+                      hide-details
+                      :color="primaryColor"
+                      v-model="requestObj.isLocationCanShare"
+                      density="compact"
+                      label="Can share Location"
+                    ></v-checkbox>
                   </v-row>
                   <v-row
                     v-if="
@@ -1392,6 +1402,9 @@
                               hide-details
                               label="Including management fee"
                               :color="primaryColor"
+                              @update:modelValue="
+                                includeManagementFeeChanged('rent')
+                              "
                             ></v-checkbox>
                           </v-row>
                         </v-col>
@@ -1514,7 +1527,21 @@
                               variant="outlined"
                             >
                             </v-text-field>
-                            <v-radio-group
+                            <v-select
+                              class="custom-error-field"
+                              hide-details
+                              placeholder="Select Annual or Monthly"
+                              variant="outlined"
+                              density="compact"
+                              :items="['Annual', 'Monthly']"
+                              v-model="
+                                requestObj.rentInformation.managementFeeType
+                              "
+                              :rules="[managementFeeRentTypeRule]"
+                              required
+                            >
+                            </v-select>
+                            <!-- <v-radio-group
                               v-model="
                                 requestObj.rentInformation.managementFeeType
                               "
@@ -1533,7 +1560,7 @@
                                   value="Monthly"
                                 ></v-radio>
                               </div>
-                            </v-radio-group>
+                            </v-radio-group> -->
                           </v-row>
                         </v-col>
                       </v-row>
@@ -1695,7 +1722,21 @@
                               variant="outlined"
                             >
                             </v-text-field>
-                            <v-radio-group
+                            <v-select
+                              class="custom-error-field"
+                              hide-details
+                              placeholder="Select Annual or Monthly"
+                              variant="outlined"
+                              density="compact"
+                              :items="['Annual', 'Monthly']"
+                              v-model="
+                                requestObj.sellInformation.managementFeeType
+                              "
+                              :rules="[managementFeeSellTypeRule]"
+                              required
+                            >
+                            </v-select>
+                            <!-- <v-radio-group
                               v-model="
                                 requestObj.sellInformation.managementFeeType
                               "
@@ -1714,7 +1755,7 @@
                                   value="Monthly"
                                 ></v-radio>
                               </div>
-                            </v-radio-group>
+                            </v-radio-group> -->
                           </v-row>
                         </v-col>
                       </v-row>
@@ -1768,6 +1809,7 @@
                             hide-details
                             label="Including Management Fee "
                             :color="primaryColor"
+                            @update:modelValue="includeManagementFeeChanged"
                           ></v-checkbox> -->
                           </v-row>
                         </v-col>
@@ -1830,6 +1872,7 @@
                             hide-details
                             label="Including Management Fee "
                             :color="primaryColor"
+                            @update:modelValue="includeManagementFeeChanged"
                           ></v-checkbox> -->
                           </v-row>
                         </v-col>
@@ -1838,23 +1881,25 @@
                             class="rowContainerWrapper"
                             style="display: flex; align-items: center"
                           >
-                            <v-col class="pa-0" cols="2">
-                              <v-text-field
+                            <v-col class="py-0 pl-0 pr-2" cols="2">
+                              <v-autocomplete
                                 class="custom-error-field"
-                                label="Type"
-                                v-model.number="
+                                placeholder="Select Currency"
+                                v-model="
                                   requestObj.sellInformation.currencyType
                                 "
+                                :items="currencyList"
+                                item-title="code"
+                                item-value="code"
                                 density="compact"
                                 hide-details
                                 variant="outlined"
                               >
-                              </v-text-field>
+                              </v-autocomplete>
                             </v-col>
                             <v-col class="pa-0" cols="10">
                               <v-text-field
                                 class="custom-error-field"
-                                label="Value"
                                 v-model.number="
                                   requestObj.sellInformation.currencyValue
                                 "
@@ -2313,6 +2358,7 @@ import CommonFunctions from "@/commons/CommonFunctions";
 import { mapGetters } from "vuex";
 import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json";
 import ApartmentProjectInfo from "@/components/properties/ProjectInfo/ApartmentProjectInfo.vue";
+import currencyCodes from "currency-codes";
 
 export default {
   data() {
@@ -2330,6 +2376,7 @@ export default {
         province: "",
         district: "",
         dsDivision: "",
+        isLocationCanShare: false,
         rentAgentId: "",
         sellAgentId: "",
         ownership: null,
@@ -2420,6 +2467,13 @@ export default {
       floorList: [],
       idCode: null,
       idValue: null,
+      currencyList: currencyCodes.codes().map((code) => {
+        const details = currencyCodes.code(code);
+        return {
+          code: details.code,
+          currency: details.currency,
+        };
+      }),
     };
   },
   computed: {
@@ -2435,6 +2489,30 @@ export default {
         return value !== null && value !== undefined && value !== ""
           ? true
           : "This field is required";
+      };
+    },
+    managementFeeRentTypeRule() {
+      return (value) => {
+        // Check if managementFee is greater than 0
+        if (this.requestObj.rentInformation.managementFee > 0) {
+          return (
+            !!value ||
+            "Management Fee Type is required if Management Fee is greater than 0."
+          );
+        }
+        return true; // No validation needed if managementFee is 0 or less
+      };
+    },
+    managementFeeSellTypeRule() {
+      return (value) => {
+        // Check if managementFee is greater than 0
+        if (this.requestObj.sellInformation.managementFee > 0) {
+          return (
+            !!value ||
+            "Management Fee Type is required if Management Fee is greater than 0."
+          );
+        }
+        return true; // No validation needed if managementFee is 0 or less
       };
     },
   },
@@ -2481,6 +2559,30 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    sellerChanged() {
+      if (this.requestObj.sameAsOwner) {
+        this.setContactPerson(this.requestObj.sameAsOwner);
+      }
+      // this.requestObj.sameAsOwner = false;
+      // this.requestObj.inspectionPersonName = "";
+      // this.requestObj.inspectionPersonContact = "";
+      // this.requestObj.inspectionInstruction = "";
+    },
+    includeManagementFeeChanged(type) {
+      if (type == "rent") {
+        if (this.requestObj.rentInformation.includeManagementFee) {
+          this.requestObj.rentInformation.managementFeeType = "Monthly";
+        } else {
+          this.requestObj.rentInformation.managementFeeType = null;
+        }
+      } else if (type == "sell") {
+        if (this.requestObj.sellInformation.includeManagementFee) {
+          this.requestObj.sellInformation.managementFeeType = "Monthly";
+        } else {
+          this.requestObj.sellInformation.managementFeeType = null;
+        }
+      }
+    },
     showConfirmationDialog(data) {
       this.data = data;
       this.showDialog = true;
@@ -3127,7 +3229,7 @@ export default {
         rentFee: 0,
         includeManagementFee: false,
         managementFee: 0,
-        managementFeeType: "Annual",
+        managementFeeType: null,
         negotiable: false,
         includingSinkingFund: false,
         sinkingFund: 0,
@@ -3139,8 +3241,8 @@ export default {
         deedStatus: "",
         price: 0,
         includeManagementFee: false,
-        managementFeeType: "Annual",
-        currencyType: "",
+        managementFeeType: null,
+        currencyType: null,
         currencyValue: 0,
         managementFee: 0,
         negotiable: false,
@@ -3435,7 +3537,16 @@ export default {
           case "RENT":
             if (
               this.requestObj.rentAgentId &&
-              this.requestObj.rentInformation.rentFee > 0
+              this.requestObj.rentInformation.rentFee > 0 &&
+              (this.requestObj.rentInformation.includeManagementFee
+                ? this.requestObj.rentInformation.managementFeeType != null
+                  ? true
+                  : false
+                : this.requestObj.rentInformation.managementFee > 0
+                ? this.requestObj.rentInformation.managementFeeType != null
+                  ? true
+                  : false
+                : true)
             ) {
               valid = true;
             }
@@ -3443,7 +3554,16 @@ export default {
           case "SELL":
             if (
               this.requestObj.sellAgentId &&
-              this.requestObj.sellInformation.price > 0
+              this.requestObj.sellInformation.price > 0 &&
+              (this.requestObj.sellInformation.includeManagementFee
+                ? this.requestObj.sellInformation.managementFeeType != null
+                  ? true
+                  : false
+                : this.requestObj.sellInformation.managementFee > 0
+                ? this.requestObj.sellInformation.managementFeeType != null
+                  ? true
+                  : false
+                : true)
             ) {
               valid = true;
             }
@@ -3453,7 +3573,25 @@ export default {
               this.requestObj.rentAgentId &&
               this.requestObj.sellAgentId &&
               this.requestObj.rentInformation.rentFee > 0 &&
-              this.requestObj.sellInformation.price > 0
+              this.requestObj.sellInformation.price > 0 &&
+              (this.requestObj.rentInformation.includeManagementFee
+                ? this.requestObj.rentInformation.managementFeeType != null
+                  ? true
+                  : false
+                : this.requestObj.rentInformation.managementFee > 0
+                ? this.requestObj.rentInformation.managementFeeType != null
+                  ? true
+                  : false
+                : true) &&
+              (this.requestObj.sellInformation.includeManagementFee
+                ? this.requestObj.sellInformation.managementFeeType != null
+                  ? true
+                  : false
+                : this.requestObj.sellInformation.managementFee > 0
+                ? this.requestObj.sellInformation.managementFeeType != null
+                  ? true
+                  : false
+                : true)
             ) {
               valid = true;
             }
