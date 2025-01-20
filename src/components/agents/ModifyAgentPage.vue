@@ -1510,6 +1510,13 @@ export default {
         }
       }
     },
+    isValidEmail(value) {
+      if (!value) {
+        return false;
+      }
+      const emailRegex = /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/;
+      return emailRegex.test(value);
+    },
     createAgent() {
       if (
         this.$refs.formAgent.validate() &&
@@ -1527,11 +1534,10 @@ export default {
             ).length > 0
             ? true
             : this.emails.filter(
-                (x) => x.name != ""
-                // && (x.type == "" || x.type == null)
+                (x) => x.name != "" && this.isValidEmail(x.name)
               ).length > 0
-            ? false
-            : true
+            ? true
+            : false
           : true)
       ) {
         if (
@@ -1607,11 +1613,10 @@ export default {
             ).length > 0
             ? true
             : this.emails.filter(
-                (x) => x.name != ""
-                // && (x.type == "" || x.type == null)
+                (x) => x.name != "" && this.isValidEmail(x.name)
               ).length > 0
-            ? false
-            : true
+            ? true
+            : false
           : true)
       ) {
         if (

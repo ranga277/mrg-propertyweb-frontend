@@ -469,7 +469,7 @@ export default {
       currentPage: 1,
       headers: [
         { title: "Image", key: "imageUrl", width: "120px" },
-        { title: "ID", key: "pid" },
+        { title: "ID", key: "propertyId" },
         { title: "Date", key: "createdAtReadable" },
         {
           title: "Property Category",

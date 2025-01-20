@@ -478,7 +478,7 @@ export default {
       itemsPerPage: 6,
       headers: [
         { title: "Image", key: "imageUrl", width: "120px" },
-        { title: "ID", key: "pid" },
+        { title: "ID", key: "propertyId" },
         { title: "Seller Name", key: "sellerName", minWidth: "200px" },
         { title: "Project Name", key: "projectName", minWidth: "200px" },
         { title: "Area/City", key: "locationCity" },
@@ -745,7 +745,7 @@ export default {
         case PropertyTypeEnums.APARTMENT:
           this.headers = [
             { title: "Image", key: "imageUrl", width: "120px" },
-            { title: "ID", key: "pid" },
+            { title: "ID", key: "propertyId" },
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
             { title: "Project Name", key: "projectName", minWidth: "200px" },
             { title: "Area/City", key: "locationCity" },
@@ -811,7 +811,7 @@ export default {
         case PropertyTypeEnums.LAND:
           this.headers = [
             { title: "Image", key: "imageUrl", width: "120px" },
-            { title: "ID", key: "pid" },
+            { title: "ID", key: "propertyId" },
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
             // { title: "Project Name", key: "projectName", minWidth: "200px" },
             { title: "Address", key: "address", minWidth: "200px" },
@@ -853,7 +853,7 @@ export default {
         case PropertyTypeEnums.HOUSE:
           this.headers = [
             { title: "Image", key: "imageUrl", width: "120px" },
-            { title: "ID", key: "pid" },
+            { title: "ID", key: "propertyId" },
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
             // { title: "Project Name", key: "projectName", minWidth: "200px" },
             { title: "Address", key: "address", minWidth: "200px" },
@@ -981,7 +981,7 @@ export default {
             group: "rentOrSell",
           },
           {
-            property: "pid",
+            property: "propertyId",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
@@ -1011,13 +1011,15 @@ export default {
         ];
       } else {
         options.data.filterData = [
-          {
-            property: "createdBy",
-            value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-              ? this.getUser.id
-              : null,
-            operator: this.FilteringOperators.STRING_EQUAL,
-          },
+          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            ? [
+                {
+                  property: "createdBy",
+                  value: this.getUser.id,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                },
+              ]
+            : []),
           ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
             ? [
                 {
@@ -1029,11 +1031,13 @@ export default {
               ]
             : []),
           {
-            property: "pid",
+            property: "propertyId",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
-            groupingOperator: "AND",
+            ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]) && {
+              groupingOperator: "AND",
+            }),
           },
           {
             property: "sellerName",
@@ -1106,7 +1110,7 @@ export default {
             group: "rentOrSell",
           },
           {
-            property: "pid",
+            property: "propertyId",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
@@ -1136,13 +1140,15 @@ export default {
         ];
       } else {
         options.data.filterData = [
-          {
-            property: "createdBy",
-            value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-              ? this.getUser.id
-              : null,
-            operator: this.FilteringOperators.STRING_EQUAL,
-          },
+          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            ? [
+                {
+                  property: "createdBy",
+                  value: this.getUser.id,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                },
+              ]
+            : []),
           ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
             ? [
                 {
@@ -1154,11 +1160,13 @@ export default {
               ]
             : []),
           {
-            property: "pid",
+            property: "propertyId",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
-            groupingOperator: "AND",
+            ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]) && {
+              groupingOperator: "AND",
+            }),
           },
           {
             property: "sellerName",
@@ -1225,7 +1233,7 @@ export default {
             group: "rentOrSell",
           },
           {
-            property: "pid",
+            property: "propertyId",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
@@ -1248,13 +1256,15 @@ export default {
         ];
       } else {
         options.data.filterData = [
-          {
-            property: "createdBy",
-            value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-              ? this.getUser.id
-              : null,
-            operator: this.FilteringOperators.STRING_EQUAL,
-          },
+          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            ? [
+                {
+                  property: "createdBy",
+                  value: this.getUser.id,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                },
+              ]
+            : []),
           ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
             ? [
                 {
@@ -1266,11 +1276,13 @@ export default {
               ]
             : []),
           {
-            property: "pid",
+            property: "propertyId",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
-            groupingOperator: "AND",
+            ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]) && {
+              groupingOperator: "AND",
+            }),
           },
           {
             property: "sellerName",
@@ -1336,7 +1348,7 @@ export default {
             group: "rentOrSell",
           },
           {
-            property: "pid",
+            property: "propertyId",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
@@ -1359,13 +1371,15 @@ export default {
         ];
       } else {
         options.data.filterData = [
-          {
-            property: "createdBy",
-            value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-              ? this.getUser.id
-              : null,
-            operator: this.FilteringOperators.STRING_EQUAL,
-          },
+          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            ? [
+                {
+                  property: "createdBy",
+                  value: this.getUser.id,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                },
+              ]
+            : []),
           ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
             ? [
                 {
@@ -1377,11 +1391,13 @@ export default {
               ]
             : []),
           {
-            property: "pid",
+            property: "propertyId",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
-            groupingOperator: "AND",
+            ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]) && {
+              groupingOperator: "AND",
+            }),
           },
           {
             property: "sellerName",
@@ -1441,7 +1457,7 @@ export default {
             group: "rentOrSell",
           },
           {
-            property: "pid",
+            property: "propertyId",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
@@ -1464,13 +1480,15 @@ export default {
         ];
       } else {
         options.data.filterData = [
-          {
-            property: "createdBy",
-            value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-              ? this.getUser.id
-              : null,
-            operator: this.FilteringOperators.STRING_EQUAL,
-          },
+          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            ? [
+                {
+                  property: "createdBy",
+                  value: this.getUser.id,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                },
+              ]
+            : []),
           ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
             ? [
                 {
@@ -1482,11 +1500,13 @@ export default {
               ]
             : []),
           {
-            property: "pid",
+            property: "propertyId",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
-            groupingOperator: "AND",
+            ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]) && {
+              groupingOperator: "AND",
+            }),
           },
           {
             property: "sellerName",
@@ -1552,7 +1572,7 @@ export default {
             group: "rentOrSell",
           },
           {
-            property: "pid",
+            property: "propertyId",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
@@ -1575,13 +1595,15 @@ export default {
         ];
       } else {
         options.data.filterData = [
-          {
-            property: "createdBy",
-            value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-              ? this.getUser.id
-              : null,
-            operator: this.FilteringOperators.STRING_EQUAL,
-          },
+          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            ? [
+                {
+                  property: "createdBy",
+                  value: this.getUser.id,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                },
+              ]
+            : []),
           ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
             ? [
                 {
@@ -1593,11 +1615,13 @@ export default {
               ]
             : []),
           {
-            property: "pid",
+            property: "propertyId",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
-            groupingOperator: "AND",
+            ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]) && {
+              groupingOperator: "AND",
+            }),
           },
           {
             property: "sellerName",
