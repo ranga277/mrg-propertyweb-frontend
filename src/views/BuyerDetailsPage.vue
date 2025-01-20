@@ -292,7 +292,9 @@
     </v-row>
     <NewDocumentUploadNavigationDrawer />
     <ImageUploadNavigationDrawer />
+    <VideoUploadNavigationDrawer />
     <ImageChangeOrderNavigationDrawer />
+    <VideoChangeOrderNavigationDrawer />
     <v-navigation-drawer
       class="customNavigationDrawer navigation-drawer-background-class"
       v-model="drawer"
@@ -335,7 +337,9 @@ import BuyerRequirement from "@/components/buyers/BuyerRequirement.vue";
 import StateChangeComponent from "@/components/StateChangeComponent.vue";
 import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNavigationDrawer.vue";
 import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
+import VideoUploadNavigationDrawer from "@/components/VideoUploadNavigationDrawer.vue";
 import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavigationDrawer.vue";
+import VideoChangeOrderNavigationDrawer from "@/components/VideoChangeOrderNavigationDrawer.vue";
 // import PropertyDetailsComponent from "@/components/properties/PropertyDetailsComponent.vue";
 
 export default {
@@ -370,7 +374,9 @@ export default {
     // PropertyDetailsComponent,
     NewDocumentUploadNavigationDrawer,
     ImageUploadNavigationDrawer,
+    VideoUploadNavigationDrawer,
     ImageChangeOrderNavigationDrawer,
+    VideoChangeOrderNavigationDrawer,
   },
   computed: {},
 

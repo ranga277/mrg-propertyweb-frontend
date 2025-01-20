@@ -556,7 +556,9 @@
   </div>
   <NewDocumentUploadNavigationDrawer />
   <ImageUploadNavigationDrawer />
+  <VideoUploadNavigationDrawer />
   <ImageChangeOrderNavigationDrawer />
+  <VideoChangeOrderNavigationDrawer />
   <v-navigation-drawer
     class="customNavigationDrawer navigation-drawer-background-class"
     v-model="drawer"
@@ -601,7 +603,9 @@ import TableThumbnailImageComponent from "@/components/TableThumbnailImageCompon
 // import PropertyDetailsComponent from "@/components/properties/PropertyDetailsComponent.vue";
 import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNavigationDrawer.vue";
 import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
+import VideoUploadNavigationDrawer from "@/components/VideoUploadNavigationDrawer.vue";
 import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavigationDrawer.vue";
+import VideoChangeOrderNavigationDrawer from "@/components/VideoChangeOrderNavigationDrawer.vue";
 import { PropertyStatusEnums, UserRoleEnums } from "@/commons/enums";
 import { mapGetters } from "vuex";
 
@@ -678,7 +682,9 @@ export default {
     // PropertyDetailsComponent,
     NewDocumentUploadNavigationDrawer,
     ImageUploadNavigationDrawer,
+    VideoUploadNavigationDrawer,
     ImageChangeOrderNavigationDrawer,
+    VideoChangeOrderNavigationDrawer,
   },
   computed: {
     totalPages() {

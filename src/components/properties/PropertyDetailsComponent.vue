@@ -278,6 +278,12 @@
           :propertyDetailObj="propertyDetailObj"
           :showOnlySubTabs="showOnlySubTabs"
         />
+        <PropertyVideosComponent
+          :activeTab="activeSubTab"
+          :tabType="tabType"
+          :propertyDetailObj="propertyDetailObj"
+          :showOnlySubTabs="showOnlySubTabs"
+        />
         <PropertyDocsAdditonalComponent
           :activeTab="activeSubTab"
           :tabType="tabType"
@@ -304,6 +310,7 @@ import PropertyInfoComponent from "./PropertyInfoComponent.vue";
 import PropertyDocsPredefinedComponent from "./PropertyDocsPredefinedComponent.vue";
 import CommunicationTrailComponent from "./CommunicationTrailComponent.vue";
 import PropertyImagesComponent from "./PropertyImagesComponent.vue";
+import PropertyVideosComponent from "./PropertyVideosComponent.vue";
 import PropertyDocsAdditonalComponent from "./PropertyDocsAdditonalComponent.vue";
 import PropertyStateChangeComponent from "./PropertyStateChangeComponent.vue";
 import PromotionsComponent from "./PromotionsComponent.vue";
@@ -330,6 +337,7 @@ export default {
         ADDITIONAL: "ADDITIONAL",
         INFO: "INFO",
         IMAGES: "IMAGES",
+        VIDEOS: "VIDEOS",
         STATE_CHANGE: "STATE_CHANGE",
         PROMOTIONS: "PROMOTIONS",
       },
@@ -366,6 +374,7 @@ export default {
     PropertyDocsPredefinedComponent,
     CommunicationTrailComponent,
     PropertyImagesComponent,
+    PropertyVideosComponent,
     PropertyDocsAdditonalComponent,
     PropertyStateChangeComponent,
     PromotionsComponent,
@@ -838,6 +847,10 @@ export default {
             {
               name: "Images",
               value: "IMAGES",
+            },
+            {
+              name: "Videos",
+              value: "VIDEOS",
             },
           ];
           this.activeSubTab = "INFO";
