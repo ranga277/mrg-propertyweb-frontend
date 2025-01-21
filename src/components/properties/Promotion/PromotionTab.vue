@@ -1012,20 +1012,23 @@ export default {
     this.promotionObj = this.item;
     this.promotionObj.publishDate =
       this.item.publishDate != 0 ? new Date(this.item.publishDate) : null;
-    this.getPromotion();
+    if(this.item.promotionId != 1){
+      this.getPromotion();
+    }
+    
   },
   mounted() {
-    EventBus.on(
-      "close-property-detail-navigation-drawer",
-      this.closeNavigationDrawer
-    );
+    // EventBus.on(
+    //   "close-property-detail-navigation-drawer",
+    //   this.closeNavigationDrawer
+    // );
     // EventBus.on("refresh-after-share-child-component", this.refresh);
   },
   beforeUnmount() {
-    EventBus.off(
-      "close-property-detail-navigation-drawer",
-      this.closeNavigationDrawer
-    );
+    // EventBus.off(
+    //   "close-property-detail-navigation-drawer",
+    //   this.closeNavigationDrawer
+    // );
     // EventBus.off("refresh-after-share-child-component", this.refresh);
   },
   methods: {
@@ -1044,6 +1047,8 @@ export default {
     save() {
       if (this.$refs.formPromotion.validate()) {
         this.setProcessing(true);
+        this.promotionObj.adContent.attachments = this.attachments;
+        this.promotionObj.finalAdImage = this.finalImage[0];
         const dateEpoch = new Date(this.promotionObj.publishDate).getTime();
         this.promotionObj.publishDate = dateEpoch;
 
@@ -1064,6 +1069,10 @@ export default {
             this.Alert.success("Promotion created!", true);
             this.$emit("addButtonDisable"),
               this.$emit("updatePromotionsList"),
+              this.deletedAttachments.forEach((element) => {
+              this.deleteDocument(element);
+            });
+            //this.getPromotion();
               this.setProcessing(false);
           },
           (err) => {
