@@ -2779,7 +2779,6 @@ export default {
             this.setProcessing(false);
           },
           (err) => {
-            console.log(err);
             this.Alert.error(err.response.data.fault.description, true);
             this.setProcessing(false);
           }
@@ -2902,7 +2901,7 @@ export default {
             this.setProcessing(false);
           },
           (err) => {
-            console.log(err);
+            this.Alert.error(err.response.data.fault.description, true);
             this.setProcessing(false);
           }
         );
