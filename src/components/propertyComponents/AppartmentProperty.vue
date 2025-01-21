@@ -546,7 +546,7 @@
                           </div>
                         </v-col>
                         <v-col class="pa-0 pl-2" cols="7">
-                          <v-select
+                          <v-autocomplete
                             class="custom-error-field"
                             hide-details
                             variant="outlined"
@@ -561,7 +561,7 @@
                             required
                           >
                             project
-                          </v-select>
+                          </v-autocomplete>
                         </v-col>
 
                         <!-- <div

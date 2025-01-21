@@ -275,7 +275,7 @@
                   hide-details
                 ></v-textarea>
               </v-col>
-              <v-col cols="6" class="pb-0">
+              <v-col cols="12" class="pb-0">
                 <div class="pb-2" style="display: flex; gap: 5px">
                   NIC / Passport Number / Business Registration Number
                   <!-- <div style="color: red">*</div> -->
@@ -350,7 +350,7 @@
               ></v-text-field>
             </v-col> -->
 
-              <v-col cols="6">
+              <v-col cols="6" class="pb-0">
                 <div class="pb-2" style="display: flex; gap: 5px">
                   Sales Division
                   <div style="color: red">*</div>
