@@ -593,29 +593,36 @@ class Service {
     }
 
       // Initialize GAPI client
-  async init(callback, errorCallback) {
-    // Fetch the config from the JSON file
-    // const response = await fetch("/google_auth_config.json");
-    const config = gauth_config;
-    if (this.initialized) return callback();
-    gapi.load("client:auth2", () => {
-      gapi.client
-        .init({apiKey: config.apiKey,
-        clientId: config.clientId,
-        discoveryDocs: config.discoveryDocs,
-        scope: config.scopes,
-        redirectUri: config.redirectUri,
-      })
-        .then(() => {
+      async init(callback, errorCallback) {
+        // Fetch the config from the JSON file
+        const config = gauth_config;
+        // Check if the user is already logged in by sessionStorage
+        if (sessionStorage.getItem('loggedIn') === 'true') {
+          // Skip the sign-in process if already logged in
           this.initialized = true;
           callback();
-        })
-        .catch((error) => {
-          if (errorCallback) errorCallback(error);
+          return;
+        }
+        if (this.initialized) return callback();
+        gapi.load("client:auth2", () => {
+          gapi.client
+            .init({
+              apiKey: config.apiKey,
+              clientId: config.clientId,
+              discoveryDocs: config.discoveryDocs,
+              scope: config.scopes,
+              redirectUri: config.redirectUri,
+            })
+            .then(() => {
+              this.initialized = true;
+              callback();
+            })
+            .catch((error) => {
+              if (errorCallback) errorCallback(error);
+            });
         });
-    });
-  }
-
+      }
+      
 
    // Sign in the user
    signIn(callback, errorCallback) {
@@ -627,10 +634,14 @@ class Service {
       .signIn({
         prompt: 'select_account', // Prevents the consent screen if the user is already logged in
       })
-      .then(() => callback())
+      .then(() => {
+        // Set the logged-in status in sessionStorage after successful sign-in
+        sessionStorage.setItem('loggedIn', 'true');
+        callback();
+      })
       .catch((error) => errorCallback(error));
   }
-
+  
   
 
     getAppointmentsList(options, callback, errorCallback) {
