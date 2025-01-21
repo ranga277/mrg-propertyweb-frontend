@@ -1,17 +1,17 @@
 <template>
   <div class="content-wrap">
     <!-- {{ requestObj }} -->
-    <v-row class="rowContainerWrapper" style="overflow-y: auto">
+    <v-row
+      class="rowContainerWrapper main-v-card-border-color-class mb-2"
+      style="overflow-y: auto; border-radius: 10px;background-color: white;"
+    >
       <v-col
         class="pa-0"
         style="display: flex; flex-direction: column; height: 100px"
       >
         <v-form ref="formApartmentProject">
           <div style="font-size: 16px" class="mb-2">
-            <v-card
-              class="pa-0"
-              style="border-radius: 5px; border: 1px solid #9d9393"
-            >
+            <div class="pa-0">
               <v-row class="rowContainerWrapper">
                 <v-col class="pa-0">
                   <v-col>
@@ -831,7 +831,11 @@
                           </v-icon>
                         </div>
                         <div
-                          style="display: flex; flex-direction: column ; gap : 10px"
+                          style="
+                            display: flex;
+                            flex-direction: column;
+                            gap: 10px;
+                          "
                         >
                           <div
                             style="
@@ -1051,24 +1055,25 @@
                   </v-col>
                 </v-col>
               </v-row>
-            </v-card>
+            </div>
           </div>
         </v-form>
       </v-col>
     </v-row>
     <v-row
-      class="rowContainerWrapper pa-3"
-      style="
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex: 0;
-      "
+      class="rowContainerWrapper d-flex align-center justify-center py-3 list-wrapper-background-color"
+      style="flex: 0"
     >
       <v-btn
-        class="main-txt-color-class font-weight-bold pl-8 pr-8 ma-2"
         @click="actionButtonClicked"
-        >Save</v-btn
+        :color="primaryColor"
+        variant="outlined"
+        style="font-weight: bold"
+        >{{
+          $route.params.id != "x"
+            ? "Update Project"
+            : "Create Project"
+        }}</v-btn
       >
     </v-row>
     <SetAcceptableLocation
@@ -1549,7 +1554,7 @@ export default {
                 this.requestObj.commonFacilities.push({
                   name: element,
                   selected: false,
-                    // mode == "ADD" ? true : mode == "EDIT" ? false : true,
+                  // mode == "ADD" ? true : mode == "EDIT" ? false : true,
                   checkBoxVisible: true,
                 });
               }
@@ -1571,7 +1576,7 @@ export default {
                 this.requestObj.additionalFeatures.push({
                   name: element,
                   selected: false,
-                    // mode == "ADD" ? true : mode == "EDIT" ? false : true,
+                  // mode == "ADD" ? true : mode == "EDIT" ? false : true,
                   checkBoxVisible: true,
                 });
               }

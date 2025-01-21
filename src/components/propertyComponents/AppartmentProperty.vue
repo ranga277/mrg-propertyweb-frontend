@@ -14,7 +14,6 @@
               flex-direction: column;
               flex: 1 0 auto;
             "
-            rounded="lg"
           >
             <v-col>
               <v-form ref="formApartmentProperty">
