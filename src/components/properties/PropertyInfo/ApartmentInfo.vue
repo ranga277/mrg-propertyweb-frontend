@@ -1001,7 +1001,7 @@
                 dataObj.sellInformation.currencyValue > 0
                   ? dataObj.sellInformation.currencyType +
                     ". " +
-                    dataObj.sellInformation.currencyValue
+                    getWithCommas(dataObj.sellInformation.currencyValue)
                   : "---"
               }}
             </v-row>
