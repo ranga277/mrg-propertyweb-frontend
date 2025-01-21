@@ -694,6 +694,12 @@ class Service {
         CALLERS.caller(options, callback, errorCallback);
     }
 
+    deletePromotion(options, callback, errorCallback) {
+        options.url = `/properties/${options.id}/promotion/${options.promotionId}`;
+        options.method = Methods.DELETE;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
 }
 
 export default new Service();
