@@ -107,6 +107,7 @@
                       <div class="info-header">Emails :</div>
                       <div class="info-text">
                         <div
+                          v-if="agentObj.emails.length > 0"
                           class="info-text"
                           style="
                             display: flex;
@@ -129,6 +130,18 @@
                                 : item.name + ","
                             }}
                           </div>
+                        </div>
+                        <div
+                          class="info-text"
+                          style="
+                            display: flex;
+                            align-items: center;
+                            column-gap: 10px;
+                            flex-wrap: wrap;
+                          "
+                          v-else
+                        >
+                          ---
                         </div>
                       </div>
                     </div>

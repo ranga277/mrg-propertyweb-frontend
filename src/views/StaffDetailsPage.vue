@@ -105,7 +105,7 @@
                       "
                     >
                       <div class="info-header">Emails :</div>
-                      <div
+                      <div v-if="staffObj.emails.length > 0"
                         class="info-text"
                         style="
                           display: flex;
@@ -125,6 +125,18 @@
                               : item.name + ","
                           }}
                         </div>
+                      </div>
+                      <div
+                        class="info-text"
+                        style="
+                          display: flex;
+                          align-items: center;
+                          column-gap: 10px;
+                          flex-wrap: wrap;
+                        "
+                        v-else
+                      >
+                        ---
                       </div>
                     </div>
                   </v-col>
