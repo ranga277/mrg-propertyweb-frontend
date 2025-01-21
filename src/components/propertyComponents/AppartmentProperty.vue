@@ -2465,8 +2465,8 @@ export default {
       ],
       towerList: [],
       floorList: [],
-      idCode: null,
-      idValue: null,
+      idCode: "",
+      idValue: "",
       currencyList: currencyCodes.codes().map((code) => {
         const details = currencyCodes.code(code);
         return {
@@ -3114,7 +3114,7 @@ export default {
     setRentAndSell(label) {
       this.rentAgent = {};
       this.sellAgent = {};
-      this.idCode = null;
+      this.idCode = "";
       switch (label) {
         // case "Get":
         //   this.rentAgent = {};
@@ -3649,19 +3649,28 @@ export default {
       }
     },
     splitId(val) {
-      const [code, value] = val.split("_");
-      this.idCode = code || "";
-      this.idValue = value || "";
+      const input = val;
+      const match = input.match(/^([A-Za-z]+)(\d+)$/);
+
+      if (match) {
+        const part1 = match[1];
+        const part2 = match[2];
+        this.idCode = part1;
+        this.idValue = part2;
+      } else {
+        this.idCode = "";
+        this.idValue = "";
+      }
     },
     updateActualValue(val) {
       if (val == "Save") {
         if (!this.idValue) {
           this.requestObj.propertyId = "";
         } else {
-          this.requestObj.propertyId = `${this.idValue}`;
+          this.requestObj.propertyId = `${this.idCode}${this.idValue}`;
         }
       } else if (val == "Update") {
-        this.requestObj.propertyId = `${this.idCode}_${this.idValue}`;
+        this.requestObj.propertyId = `${this.idCode}${this.idValue}`;
       }
     },
 
