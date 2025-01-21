@@ -1362,14 +1362,28 @@
                         </v-col>
                         <v-col class="pa-0 pl-3">
                           <v-text-field
-                            v-model.number="
-                              requestObj.rentInformation.securityDeposit
+                            v-model="
+                              requestObj.rentInformation
+                                .securityDepositFormatted
                             "
                             density="compact"
+                            placeholder="Enter security deposit amount"
                             hide-details
-                            type="number"
-                            min="0"
                             variant="outlined"
+                            @input="
+                              onInput(
+                                $event,
+                                requestObj.rentOrSell,
+                                'securityDeposit'
+                              )
+                            "
+                            v-on:keypress="
+                              blockFirstZero(
+                                $event,
+                                requestObj.rentOrSell,
+                                'securityDeposit'
+                              )
+                            "
                           >
                           </v-text-field>
                         </v-col>
@@ -1396,7 +1410,9 @@
                                 requestObj.rentInformation.includeManagementFee
                               "
                               @click="
-                                requestObj.rentInformation.managementFee = 0
+                                requestObj.rentInformation.managementFee = 0;
+                                requestObj.rentInformation.managementFeeFormatted =
+                                  '';
                               "
                               density="compact"
                               hide-details
@@ -1428,17 +1444,30 @@
                           >
                             <v-text-field
                               class="custom-error-field"
-                              v-model.number="
-                                requestObj.rentInformation.rentFee
+                              v-model="
+                                requestObj.rentInformation.rentFeeFormatted
                               "
                               density="compact"
                               hide-details
-                              type="number"
-                              min="0"
+                              placeholder="Enter rent fee amount"
                               variant="outlined"
                               @update:focused="setPropertyPriceUnfocused"
                               required
                               :rules="requiredRule"
+                              @input="
+                                onInput(
+                                  $event,
+                                  requestObj.rentOrSell,
+                                  'rentFee'
+                                )
+                              "
+                              v-on:keypress="
+                                blockFirstZero(
+                                  $event,
+                                  requestObj.rentOrSell,
+                                  'rentFee'
+                                )
+                              "
                             >
                             </v-text-field>
                             <v-checkbox
@@ -1502,7 +1531,9 @@
                                 requestObj.rentInformation.includingSinkingFund
                               "
                               @click="
-                                requestObj.rentInformation.sinkingFund = 0
+                                requestObj.rentInformation.sinkingFund = 0;
+                                requestObj.rentInformation.sinkingFundFormatted =
+                                  '';
                               "
                               density="compact"
                               hide-details
@@ -1517,14 +1548,28 @@
                             style="gap: 20px"
                           >
                             <v-text-field
-                              v-model.number="
-                                requestObj.rentInformation.managementFee
+                              v-model="
+                                requestObj.rentInformation
+                                  .managementFeeFormatted
                               "
                               density="compact"
                               hide-details
-                              type="number"
-                              min="0"
+                              placeholder="Enter management fee amount"
                               variant="outlined"
+                              @input="
+                                onInput(
+                                  $event,
+                                  requestObj.rentOrSell,
+                                  'managementFee'
+                                )
+                              "
+                              v-on:keypress="
+                                blockFirstZero(
+                                  $event,
+                                  requestObj.rentOrSell,
+                                  'managementFee'
+                                )
+                              "
                             >
                             </v-text-field>
                             <v-select
@@ -1574,12 +1619,27 @@
                         </v-col>
                         <v-col class="pa-0 pl-3">
                           <v-text-field
-                            v-model="requestObj.rentInformation.sinkingFund"
+                            v-model="
+                              requestObj.rentInformation.sinkingFundFormatted
+                            "
                             density="compact"
                             hide-details
-                            type="number"
-                            min="0"
+                            placeholder="Enter sinking fund amount"
                             variant="outlined"
+                            @input="
+                              onInput(
+                                $event,
+                                requestObj.rentOrSell,
+                                'sinkingFund'
+                              )
+                            "
+                            v-on:keypress="
+                              blockFirstZero(
+                                $event,
+                                requestObj.rentOrSell,
+                                'sinkingFund'
+                              )
+                            "
                           >
                           </v-text-field>
                         </v-col>
@@ -1698,7 +1758,8 @@
                             v-model="
                               requestObj.sellInformation.includingSinkingFund
                             "
-                            @click="requestObj.sellInformation.sinkingFund = 0"
+                            @click="requestObj.sellInformation.sinkingFund = 0;
+                            requestObj.rentInformation.sinkingFundFormatted = '';"
                             density="compact"
                             hide-details
                             label="Including Sinking fund "
@@ -1712,14 +1773,28 @@
                             style="gap: 20px"
                           >
                             <v-text-field
-                              v-model.number="
-                                requestObj.sellInformation.managementFee
+                              v-model="
+                                requestObj.sellInformation
+                                  .managementFeeFormatted
                               "
                               density="compact"
                               hide-details
-                              type="number"
-                              min="0"
                               variant="outlined"
+                              placeholder="Enter management fee amount"
+                              @input="
+                                onInput(
+                                  $event,
+                                  requestObj.rentOrSell,
+                                  'managementFee'
+                                )
+                              "
+                              v-on:keypress="
+                                blockFirstZero(
+                                  $event,
+                                  requestObj.rentOrSell,
+                                  'managementFee'
+                                )
+                              "
                             >
                             </v-text-field>
                             <v-select
@@ -1769,14 +1844,27 @@
                         </v-col>
                         <v-col class="pa-0 pl-3">
                           <v-text-field
-                            v-model.number="
-                              requestObj.sellInformation.sinkingFund
+                            v-model="
+                              requestObj.sellInformation.sinkingFundFormatted
                             "
                             density="compact"
                             hide-details
-                            type="number"
-                            min="0"
+                            placeholder="Enter sinking fund amount"
                             variant="outlined"
+                            @input="
+                              onInput(
+                                $event,
+                                requestObj.rentOrSell,
+                                'sinkingFund'
+                              )
+                            "
+                            v-on:keypress="
+                              blockFirstZero(
+                                $event,
+                                requestObj.rentOrSell,
+                                'sinkingFund'
+                              )
+                            "
                           >
                           </v-text-field>
                         </v-col>
@@ -1803,7 +1891,8 @@
                               requestObj.sellInformation.includeManagementFee
                             "
                             @click="
-                              requestObj.sellInformation.managementFee = 0
+                              requestObj.sellInformation.managementFee = 0;
+                              requestObj.sellInformation.managementFeeFormatted = '';
                             "
                             density="compact"
                             hide-details
@@ -1824,15 +1913,26 @@
                           >
                             <v-text-field
                               class="custom-error-field"
-                              v-model.number="requestObj.sellInformation.price"
+                              v-model="
+                                requestObj.sellInformation.priceFormatted
+                              "
                               density="compact"
                               hide-details
-                              type="number"
-                              min="0"
+                              placeholder="Enter price amount"
                               variant="outlined"
                               @update:focused="setPropertyPriceUnfocused"
                               required
                               :rules="requiredRule"
+                              @input="
+                                onInput($event, requestObj.rentOrSell, 'price')
+                              "
+                              v-on:keypress="
+                                blockFirstZero(
+                                  $event,
+                                  requestObj.rentOrSell,
+                                  'price'
+                                )
+                              "
                             >
                             </v-text-field>
                             <v-checkbox
@@ -1866,7 +1966,8 @@
                               requestObj.sellInformation.includeManagementFee
                             "
                             @click="
-                              requestObj.sellInformation.managementFee = 0
+                              requestObj.sellInformation.managementFee = 0;
+                              requestObj.sellInformation.managementFeeFormatted = '';
                             "
                             density="compact"
                             hide-details
@@ -1900,14 +2001,28 @@
                             <v-col class="pa-0" cols="10">
                               <v-text-field
                                 class="custom-error-field"
-                                v-model.number="
-                                  requestObj.sellInformation.currencyValue
+                                v-model="
+                                  requestObj.sellInformation
+                                    .currencyValueFormatted
                                 "
                                 density="compact"
                                 hide-details
-                                type="number"
-                                min="0"
+                                placeholder="Enter foreign currency amount"
                                 variant="outlined"
+                                @input="
+                                  onInput(
+                                    $event,
+                                    requestObj.rentOrSell,
+                                    'currencyValue'
+                                  )
+                                "
+                                v-on:keypress="
+                                  blockFirstZero(
+                                    $event,
+                                    requestObj.rentOrSell,
+                                    'currencyValue'
+                                  )
+                                "
                               >
                               </v-text-field>
                             </v-col>
@@ -2709,11 +2824,30 @@ export default {
               // this.sellAgent = this.sellAgentsList.find(
               //   (item) => item.agentId == this.requestObj.sellAgentId
               // );
+              this.requestObj.sellInformation.priceFormatted = this.formatProperties(
+                this.requestObj.sellInformation.price
+              );
+              this.requestObj.sellInformation.currencyValueFormatted =
+                this.formatProperties(this.requestObj.sellInformation.currencyValue);
+              this.requestObj.sellInformation.managementFeeFormatted =
+                this.formatProperties(this.requestObj.sellInformation.managementFee);
+              this.requestObj.sellInformation.sinkingFundFormatted =
+                this.formatProperties(this.requestObj.sellInformation.sinkingFund);
               this.getAgent(this.requestObj.sellAgentId, "SELL");
             } else if (this.requestObj.rentOrSell == "RENT") {
               // this.rentAgent = this.rentAgentsList.find(
               //   (item) => item.agentId == this.requestObj.rentAgentId
               // );
+              this.requestObj.rentInformation.securityDepositFormatted =
+                this.formatProperties(
+                  this.requestObj.rentInformation.securityDeposit
+                );
+              this.requestObj.rentInformation.rentFeeFormatted =
+                this.formatProperties(this.requestObj.rentInformation.rentFee);
+              this.requestObj.rentInformation.managementFeeFormatted =
+                this.formatProperties(this.requestObj.rentInformation.managementFee);
+              this.requestObj.rentInformation.sinkingFundFormatted =
+                this.formatProperties(this.requestObj.rentInformation.sinkingFund);
               this.getAgent(this.requestObj.rentAgentId, "RENT");
             } else if (this.requestObj.rentOrSell == "BOTH") {
               // this.rentAgent = this.rentAgentsList.find(
@@ -3226,13 +3360,17 @@ export default {
         minimumTermMonths: 0,
         rentInAdvanceMonth: 0,
         securityDeposit: 0,
+        securityDepositFormatted: "",
         rentFee: 0,
+        rentFeeFormatted: "",
         includeManagementFee: false,
         managementFee: 0,
+        managementFeeFormatted: "",
         managementFeeType: null,
         negotiable: false,
         includingSinkingFund: false,
         sinkingFund: 0,
+        sinkingFundFormatted: "",
       };
     },
     defaultSellInformation() {
@@ -3240,15 +3378,69 @@ export default {
         paymentStatus: "Balance to be paid",
         deedStatus: "",
         price: 0,
+        priceFormatted: "",
         includeManagementFee: false,
         managementFeeType: null,
         currencyType: null,
         currencyValue: 0,
+        currencyValueFormatted: "",
         managementFee: 0,
+        managementFeeFormatted: "",
         negotiable: false,
         includingSinkingFund: false,
         sinkingFund: 0,
+        sinkingFundFormatted: "",
       };
+    },
+    onInput(event, transactionType, propertyKey) {
+      let input = event.target.value.replace(/[^0-9.]/g, "");
+      if (input.length > 1 && input.startsWith("0")) {
+        input = input.slice(1);
+      }
+
+      let [integer, decimal] = input.split(".");
+
+      if (integer) {
+        integer = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      }
+
+      if (decimal) {
+        decimal = decimal.substring(0, 2);
+      }
+      if (transactionType == "SELL") {
+        this.requestObj.sellInformation[propertyKey + "Formatted"] = decimal
+          ? `${integer}.${decimal}`
+          : integer;
+        this.requestObj.sellInformation[propertyKey] = parseFloat(input) || 0;
+      } else if (transactionType == "RENT") {
+        this.requestObj.rentInformation[propertyKey + "Formatted"] = decimal
+          ? `${integer}.${decimal}`
+          : integer;
+        this.requestObj.rentInformation[propertyKey] = parseFloat(input) || 0;
+      }
+    },
+    blockFirstZero(event, transactionType, propertyKey) {
+      if (transactionType == "SELL") {
+        if (
+          this.requestObj.sellInformation[propertyKey + "Formatted"].length ===
+            0 &&
+          event.key === "0"
+        ) {
+          event.preventDefault();
+        }
+      } else if (transactionType == "RENT") {
+        if (
+          this.requestObj.rentInformation[propertyKey + "Formatted"].length ===
+            0 &&
+          event.key === "0"
+        ) {
+          event.preventDefault();
+        }
+      }
+    },
+    formatProperties(value) {
+      if(value == 0) return "";
+      else return Math.round(value).toLocaleString("en-US");
     },
     getClosestAgent(pClass, tType, div, dis, prov, price, categories) {
       const options = {

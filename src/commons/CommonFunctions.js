@@ -286,15 +286,16 @@ class CommonFunctions {
 
     numberWithCommas(x) {
         if (x) {
-            x = x.toString();
+            x = parseFloat(x).toFixed(2);
             var pattern = /(-?\d+)(\d{3})/;
-            while (pattern.test(x))
+            while (pattern.test(x.split(".")[0])) {
                 x = x.replace(pattern, "$1,$2");
+            }
+
             return x;
         } else {
-            return 0;
+            return "0.00";
         }
-
     }
 
     getSalutationsList() {
