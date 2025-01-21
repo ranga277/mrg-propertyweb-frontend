@@ -1059,7 +1059,6 @@ export default {
       activeListTab: "COMMUNICATION_TRAIL",
       primaryColor: ColorVariables.mainTxtColor,
       dialogVisible: false,
-      loggedIn: false,
       calendarId: null,
     };
   },
@@ -1076,12 +1075,6 @@ export default {
         this.getCommunicationTrailsCount();
       }
     },
-    // loggedIn: function (val) {
-    //   console.log("Calling login....");
-    //   if (val) {
-    //     this.getCalendarsList();
-    //   }
-    // },
   },
 
   computed: {
@@ -1156,21 +1149,52 @@ export default {
     ...mapActions(["setProcessing"]),
     /*==================================================================================*/
     initializeGapi() {
-      this.loggedIn = false;
-      Service.init(
-        () => {
-          console.log("GAPI initialized successfully");
-          Service.signIn(
-            () => this.getCalendarsList(),
-            (error) => console.error("Sign-in error:", error)
+  // Check if the user is already logged in by checking sessionStorage
+  if (sessionStorage.getItem('loggedIn') === 'true') {
+    console.log("User is already signed in");
+    this.getCalendarsList();
+  } else {
+    Service.init(
+      () => {
+        console.log("GAPI initialized successfully");
+        Service.signIn(
+          () => {
+            // Set the logged-in status in sessionStorage
+            sessionStorage.setItem('loggedIn', 'true');
+            this.getCalendarsList();
+          },
+          (error) => console.error("Sign-in error:", error)
+        );
+      },
+      (error) => console.error("Error initializing GAPI:", error)
+    );
+  }
+},
+
+    getCalendarsList() {
+      const options = {};
+      Service.getCalendarList(
+        options,
+        (response) => {
+          console.log("Caledat list loaded>>>>>>");
+          this.calendarId = this.getCalendarIdBySummary(
+            response.data.items,
+            "cal-prop-web"
           );
+          if (this.calendarId) {
+            this.fetchAppointments();
+          }
         },
-        (error) => console.error("Error initializing GAPI:", error)
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00001",
+          });
+          console.log("error", error);
+        }
       );
-    },
-    handleSignIn() {
-      this.loggedIn = true;
-    },
+    },   
     fetchAppointments() {
       const options = {
         data: {
@@ -1242,30 +1266,7 @@ export default {
         }
       );
     },
-    getCalendarsList() {
-      const options = {};
-      Service.getCalendarList(
-        options,
-        (response) => {
-          console.log("Caledat list loaded>>>>>>");
-          this.calendarId = this.getCalendarIdBySummary(
-            response.data.items,
-            "cal-prop-web"
-          );
-          if (this.calendarId) {
-            this.fetchAppointments();
-          }
-        },
-        (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
-          });
-          console.log("error", error);
-        }
-      );
-    },
+    
     getCalendarIdBySummary(calendars, summary) {
       const calendar = calendars.find(
         (calendar) => calendar.summary.toLowerCase() === summary.toLowerCase()
