@@ -711,6 +711,12 @@ class Service {
         CALLERS.caller(options, callback, errorCallback);
     }
 
+    getPromotion(options, callback, errorCallback) {
+        options.url = `/properties/${options.id}/promotion/${options.promotionId}`;
+        options.method = Methods.GET;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
 }
 
 export default new Service();
