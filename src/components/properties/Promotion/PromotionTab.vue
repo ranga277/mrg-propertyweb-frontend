@@ -30,6 +30,20 @@
             Cancel
           </v-btn>
           <v-btn
+            @click="deletePromotion"
+            class="main-txt-color-class"
+            variant="outlined"
+            style="
+              font-weight: 600;
+              display: flex;
+              background-color: white;
+              border-color: #e6e8eb;
+            "
+          >
+            <v-icon class="mr-3">mdi-window-close</v-icon>
+            Delete
+          </v-btn>
+          <v-btn
             @click="actionButtonClicked"
             variant="outlined"
             style="
@@ -304,12 +318,13 @@
               >
                 <v-col class="pa-0 pr-2" cols="12">
                   Attachments
-                  <v-icon
+                  <!-- <v-icon
                     class="mr-3"
                     style="color: #556b78"
                     @click="addDocument"
                     >mdi-upload</v-icon
-                  ></v-col
+                  > -->
+                  </v-col
                 >
                 <v-col class="pa-0 pl-0" cols="12">
                   <v-row class="rowContainerWrapper">
@@ -455,12 +470,13 @@
                   style="font-weight: bold"
                 >
                   Final Advertisement Image
-                  <v-icon
+                  <!-- <v-icon
                     class="mr-3"
                     style="color: #556b78"
                     @click="addDocument"
                     >mdi-upload</v-icon
-                  ></v-col
+                  > -->
+                  </v-col
                 >
                 <v-col class="pa-0 pl-0" cols="12">
                   <v-row class="rowContainerWrapper">
@@ -667,7 +683,7 @@ import EventBus from "@/commons/EventBus";
 import { mapActions } from "vuex";
 //import globals from "@/globals";
 import CommonFunctions from "@/commons/CommonFunctions";
-import { PropertyTypeEnums } from "@/commons/enums";
+//import { PropertyTypeEnums } from "@/commons/enums";
 import { PropertyStatusEnums, ShareInterestStatusEnums } from "@/commons/enums";
 import { DateTime } from "luxon";
 
@@ -711,6 +727,7 @@ export default {
       dragging: false,
       loading: false,
       documentName: "",
+      documentId: "",
       description: "",
       file: null,
       url: "",
@@ -731,6 +748,15 @@ export default {
   watch: {
     selectedTab: function (val) {
       if (val && val == this.item.promotionId) {
+        // this.getBuyerRequirement();
+        // this.getBuyerRequirementShareList();
+      }
+    },
+    promotionObj: function (val) {
+      if (val && val == this.item.promotionId) {
+        this.promotionObj = this.item;
+    this.promotionObj.publishDate =
+      this.item.publishDate != 0 ? new Date(this.item.publishDate) : null;
         // this.getBuyerRequirement();
         // this.getBuyerRequirementShareList();
       }
@@ -810,8 +836,11 @@ export default {
     },
 
     update() {
+      //console.log("final image documentId",this.documentId);
       if (this.$refs.formPromotion.validate()) {
         this.setProcessing(true);
+        //console.log("final image documentId",this.documentId);
+        //this.promotionObj.finalAdImage.documentId = this.documentId;
         const dateEpoch = new Date(this.promotionObj.publishDate).getTime();
         this.promotionObj.publishDate = dateEpoch;
         const today = new Date().toISOString().split("T")[0];
@@ -841,6 +870,7 @@ export default {
             this.setProcessing(false);
           }
         );
+        
       }
     },
 
@@ -1109,6 +1139,37 @@ export default {
         this.setProcessing(false);
     },
 
+    deletePromotion() {
+      if (this.$refs.formPromotion.validate()) {
+        this.setProcessing(true);
+        const dateEpoch = new Date(this.republishObj.publishDate).getTime();
+        this.republishObj.republishDate = dateEpoch;
+        const options = {
+          data: this.promotionObj,
+          id: this.pid,
+          promotionId: this.item.promotionId,
+        };
+
+        Service.deletePromotion(
+          options,
+          (res) => {
+            console.log(res.data);
+            this.Alert.success("Promotion deleted!", true);
+            this.$emit("updatePromotionsList"), this.setProcessing(false);
+          },
+          (error) => {
+            console.log(error);
+            EventBus.emit("showToast", {
+              type: "error",
+              message: error.response.data.fault.description,
+              toastId: "00002",
+            });
+            this.setProcessing(false);
+          }
+        );
+      }
+    },
+
     setCurrentTime() {
       // If actionTime is empty, set it to current time
       if (!this.actionTime) {
@@ -1130,13 +1191,7 @@ export default {
       this.file = null;
       this.url = "";
     },
-    closeNaviationDrawerNewDocument() {
-      this.resetData();
-    },
-    openDrawer(detailObj) {
-      this.detailObj = JSON.parse(JSON.stringify(detailObj));
-      this.drawerNewDocument = true;
-    },
+    
     onDragOver() {
       this.dragging = true;
     },
@@ -1176,9 +1231,10 @@ export default {
       const element = files[0];
       const reader = new FileReader();
       reader.onload = () => {
-        if (CommonFunctions.isAllowedMediaType(element, "PROPERTY_DOCUMENT")) {
+        if (CommonFunctions.isAllowedMediaType(element, "PROMOTION_DOCUMENT")) {
           this.file = element;
           this.url = URL.createObjectURL(element);
+          this.createDocument(this.file);
         } else {
           this.Alert.error(
             "Only support for ( image/png, image/jpg, image/jpeg, application/pdf )",
@@ -1190,6 +1246,7 @@ export default {
       };
       reader.readAsDataURL(element);
       this.$refs.fileInputAddDocument.value = null;
+      
     },
     getMediaType(file) {
       return CommonFunctions.getMediaType(file);
@@ -1202,20 +1259,21 @@ export default {
       this.url = "";
       this.detailObj = {};
     },
-    getDocumentType(detailObj) {
-      return CommonFunctions.getDocumentType(detailObj);
-    },
+    // getDocumentType(detailObj) {
+    //   return CommonFunctions.getDocumentType(detailObj);
+    // },
     createDocument(file) {
       this.setProcessing(true);
       let formData = new FormData();
-      formData.append("referenceId", this.detailObj.pid);
-      formData.append("name", this.documentName);
-      formData.append("description", this.description);
+      // formData.append("referenceId", this.detailObj.pid);
+      // formData.append("name", this.documentName);
+      // formData.append("description", this.description);
+      console.log("Media type:",this.getMediaType(file));
       if (file) {
         formData.append("file", file);
         formData.append("mediaType", this.getMediaType(file));
       }
-      formData.append("type", this.getDocumentType(this.detailObj));
+      formData.append("type", "_COMMON");
 
       const options = {
         data: formData,
@@ -1225,17 +1283,13 @@ export default {
         (response) => {
           if (response.status === 200) {
             this.Alert.success("Document added successfully!", false);
-            if (this.detailObj.propertyClass == PropertyTypeEnums.APARTMENT)
-              this.updateApartment(this.detailObj, response.data);
-            else if (this.detailObj.propertyClass == PropertyTypeEnums.HOUSE)
-              this.updateHouse(this.detailObj, response.data);
-            else if (this.detailObj.propertyClass == PropertyTypeEnums.LAND)
-              this.updateLand(this.detailObj, response.data);
-            //here need to add update requests for types as well
-            console.log("event send");
+            this.documentId = response.data.documentId;
+            //this.promotionObj.finalAdImage = response.data.documentId;
+            console.log("event send", response.data.documentId);
+            console.log("Got DocumentId", this.documentId);
             EventBus.emit("new-document-upload-data-emitted", response.data);
             this.setProcessing(false);
-            this.resetData();
+            //this.resetData();
           }
         },
         (error) => {

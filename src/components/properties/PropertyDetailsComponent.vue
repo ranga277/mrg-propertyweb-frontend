@@ -492,6 +492,10 @@ export default {
                   name: "Promotions",
                   value: "PROMOTIONS",
                 },
+                {
+                  name: "Promotions",
+                  value: "PROMOTIONS",
+                },
               ];
               this.activeTab = this.initSelectedTab
                 ? this.initSelectedTab
@@ -518,10 +522,10 @@ export default {
                   name: "State Change",
                   value: "STATE_CHANGE",
                 },
-                // {
-                //   name: "Promotions",
-                //   value: "PROMOTIONS",
-                // },
+                {
+                  name: "Promotions",
+                  value: "PROMOTIONS",
+                },
               ];
               this.activeTab = this.initSelectedTab
                 ? this.initSelectedTab
@@ -553,6 +557,10 @@ export default {
                   name: "Promotions",
                   value: "PROMOTIONS",
                 },
+                {
+                  name: "Promotions",
+                  value: "PROMOTIONS",
+                },
               ];
               this.activeTab = this.initSelectedTab
                 ? this.initSelectedTab
@@ -578,10 +586,10 @@ export default {
                   name: "State Change",
                   value: "STATE_CHANGE",
                 },
-                // {
-                //   name: "Promotions",
-                //   value: "PROMOTIONS",
-                // },
+                {
+                  name: "Promotions",
+                  value: "PROMOTIONS",
+                },
               ];
               this.activeTab = this.initSelectedTab
                 ? this.initSelectedTab
