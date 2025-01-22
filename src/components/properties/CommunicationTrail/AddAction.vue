@@ -28,7 +28,7 @@
             {{ action.type }}
           </v-chip>
 
-           <input
+          <input
             v-if="actionTime"
             type="datetime-local"
             name="datetime"
@@ -136,7 +136,7 @@
 
         <div class="d-flex flex-wrap mt-4">
           <v-chip
-            v-for="action of selfActions"
+            v-for="action in selfActions[getUser.roles[0]]"
             :key="action.action"
             :color="action.color + ' lighten-3 ma-1'"
             prepend-icon="mdi-plus"
@@ -191,7 +191,9 @@
 <script>
 import EventBus from "@/commons/EventBus";
 import { CommunicationTrailStateEnums } from "@/commons/enums";
+import { mapGetters } from "vuex";
 import { DateTime } from "luxon";
+
 export default {
   props: [
     "newEntryUserType",
@@ -228,16 +230,44 @@ export default {
         { action: "Terms shared", color: "orange" },
         { action: "Document shared", color: "yellow-darken-2" },
       ],
-      selfActions: [
-        { action: "Inspection", color: "blue" },
-        { action: "Call Seller", color: "blue" },
-        { action: "Document Collected", color: "green" },
-        { action: "Promo", color: "pink" },
-        { action: "Call Buyer", color: "blue" },
-        { action: "Document Requested", color: "orange" },
-        { action: "Inspection Requested", color: "orange" },
-        { action: "Terms shared", color: "orange" },
-      ],
+      selfActions: {
+        FRANCHISEE: [
+          { action: "Inspection", color: "blue" },
+          { action: "Call Seller", color: "blue" },
+          { action: "Documents Collected", color: "green" },
+          { action: "Promo", color: "pink" },
+          { action: "Call Buyer", color: "blue" },
+          { action: "Documents Requested", color: "orange" },
+          { action: "Information Requested", color: "orange" },
+          { action: "Terms shared", color: "orange" },
+        ],
+        MANAGER: [
+          { action: "Call Franchisee", color: "blue" },
+          { action: "Call Seller", color: "blue" },
+          { action: "Call Buyer", color: "blue" },
+          { action: "Documents Collected", color: "orange" },
+          { action: "Call TC", color: "orange" },
+        ],
+        CEO: [
+          { action: "Call Franchisee", color: "blue" },
+          { action: "Call Seller", color: "blue" },
+          { action: "Call Buyer", color: "blue" },
+          { action: "Documents Collected", color: "orange" },
+          { action: "Call TC", color: "orange" },
+        ],
+        SUPER_ADMIN: [],
+        STAFF_GENERAL: [],
+        TC: [
+          { action: "Call Seller", color: "blue" },
+          { action: "Call Buyer", color: "blue" },
+          { action: "Call Attorney", color: "orange" },
+          { action: "Documents Collected", color: "orange" },
+          { action: "Transaction Completed", color: "orange" },
+          { action: "Call Manager", color: "orange" },
+        ],
+        BDE: [],
+        DATA_ENTRY: [],
+      },
 
       isBuyerItemSelected: false,
       isSellerItemSelected: false,
@@ -248,6 +278,9 @@ export default {
       actionTime: null,
       showDateTimeInput: false,
     };
+  },
+  computed: {
+    ...mapGetters(["getUser"]),
   },
 
   watch: {
@@ -280,10 +313,10 @@ export default {
     setCurrentTime() {
       // If actionTime is empty, set it to current time
       if (!this.actionTime) {
-          // Get current time in Asia/Colombo timezone
-      const now = DateTime.now().setZone("Asia/Colombo");
-      // Format as 'YYYY-MM-DDTHH:mm' for datetime-local input
-      this.actionTime = now.toFormat("yyyy-MM-dd'T'HH:mm");
+        // Get current time in Asia/Colombo timezone
+        const now = DateTime.now().setZone("Asia/Colombo");
+        // Format as 'YYYY-MM-DDTHH:mm' for datetime-local input
+        this.actionTime = now.toFormat("yyyy-MM-dd'T'HH:mm");
       }
     },
     addBuyerItem(type, color) {
@@ -364,12 +397,30 @@ export default {
         }
       }
     },
-    selfUpdate() {
+    selfUpdate_() {
       this.isSelfItemSelected = true;
       for (let i = 0; i < this.selfActions.length; i++) {
         let a = this.selectedCommunicationTrailEntry.action;
         if (this.selfActions[i].action == a) {
           this.action = { type: a, color: this.selfActions[i].color };
+          EventBus.emit("actionEvent", this.action);
+          break;
+        }
+      }
+    },
+    selfUpdate() {
+      this.isSelfItemSelected = true;
+
+      // Get the role-specific actions
+      const roleActions = this.selfActions[this.getUser.roles[0]] || [];
+
+      // Iterate through the actions for the current role
+      for (let i = 0; i < roleActions.length; i++) {
+        const currentAction = roleActions[i].action;
+        const selectedAction = this.selectedCommunicationTrailEntry.action;
+
+        if (currentAction === selectedAction) {
+          this.action = { type: currentAction, color: roleActions[i].color };
           EventBus.emit("actionEvent", this.action);
           break;
         }

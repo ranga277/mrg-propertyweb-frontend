@@ -84,20 +84,24 @@
             v-if="props"
             style="display: flex; align-items: center; gap: 5%; flex-wrap: wrap"
           >
-            <v-btn
+          <v-btn
               @click.stop="openAddLocationsDialog('VIEW', props.item)"
+              icon
               density="compact"
               variant="outlined"
-              :color="btnColor"
-              >View</v-btn
+              color="primary"
             >
+              <v-icon>mdi-map-marker</v-icon>
+            </v-btn>
             <v-btn
               @click.stop="removeSelectedArea(props.item)"
+              icon
               density="compact"
               variant="outlined"
-              :color="btnColor"
-              >Remove</v-btn
+              :color="primaryBtnColor"
             >
+              <v-icon>mdi-delete</v-icon>
+            </v-btn>
           </div>
         </template>
       </v-data-table>
@@ -708,11 +712,11 @@ export default {
       roadAccessTypes: ["Carpted", "Tar", "Concrete", "Gravel", "Brick"],
       levelTypes: ["Road level", "Lower", "Higher"],
       headersLocation: [
-        { title: "Cities", key: "cities" },
-        { title: "Latitude", key: "latitude" },
-        { title: "Longitude", key: "longitude" },
+        { title: "City", key: "cities" },
+        // { title: "Latitude", key: "latitude" },
+        // { title: "Longitude", key: "longitude" },
         { title: "Radius", key: "radius" },
-        { title: "Action", key: "action" },
+        { title: "Actions", key: "action" },
       ],
       otherTypes: [
         "Electricity",

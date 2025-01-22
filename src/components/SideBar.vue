@@ -126,7 +126,7 @@
           width="80%"
           :color="secondaryBtnColor"
           variant="outlined"
-          @click="signOutClicked"
+          @click="handleGoogleSignOut"
           >Sign Out</v-btn
         >
       </div>
@@ -140,6 +140,7 @@ import { UserRoleEnums } from "@/commons/enums";
 import { mapGetters, mapActions } from "vuex";
 import CommonFunctions from "@/commons/CommonFunctions";
 import EventBus from "@/commons/EventBus";
+import Service from "@/services/api.service";
 
 export default {
   data() {
@@ -358,7 +359,7 @@ export default {
       "setRefreshToken",
       "setUserDetails",
     ]),
-    signOutClicked() {
+    handleSignOut() {
       this.setUser(null);
       this.setAccessToken("");
       this.setRefreshToken("");
@@ -374,10 +375,22 @@ export default {
       );
       this.$router.push("/login");
     },
+    handleGoogleSignOut() {
+      Service.signOut(
+        () => {
+          console.log("Google Sign-out successful");
+          this.handleSignOut();
+        },
+        (error) => {
+          console.error("Sign-out error:", error);
+        }
+      );
+    },
     navigationItemSelected(item, sublink = "") {
       if (
         this.selectedNav.name === item.value &&
-        this.selectedNav.sublink === sublink && sublink
+        this.selectedNav.sublink === sublink &&
+        sublink
       ) {
         return;
       }
