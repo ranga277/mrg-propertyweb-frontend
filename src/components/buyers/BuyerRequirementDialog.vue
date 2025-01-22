@@ -641,6 +641,7 @@ export default {
                   projectName: element.projectName
                     ? element.projectName
                     : "-- No Project --",
+                  pid: element.pid,
                   propertyId: element.propertyId,
                   budget:
                     searchedTransactionType == "RENT"
