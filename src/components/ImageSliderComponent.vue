@@ -8,7 +8,8 @@
             lazy-src="@/assets/placeholder.png"
             height="350"
             class="carousel__item"
-            :style="{ 'min-height': galleryHeight + 'px' }"
+            :style="{ 'min-height': galleryHeight + 'px', cursor: 'pointer' }"
+            @click="selectImage"
           >
           </v-img>
         </div>
@@ -91,6 +92,9 @@ export default {
   methods: {
     slideTo(nextSlide) {
       this.currentSlide = nextSlide;
+    },
+    selectImage() {
+      this.$emit("current-slide-emitted", this.currentSlide);
     },
   },
 };

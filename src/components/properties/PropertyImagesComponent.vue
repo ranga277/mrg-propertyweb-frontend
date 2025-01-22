@@ -48,6 +48,7 @@
         :thumbnailHeight="120"
         :galleryWidth="'35%'"
         :images="items"
+        @current-slide-emitted="currentSlideSelected"
       />
     </div>
     <div
@@ -68,6 +69,30 @@
 
     <!-- </div> -->
   </div>
+  <v-dialog v-model="dialogOpen" persistent content-class="carousel-wrapper">
+    <v-card>
+      <v-toolbar :color="primaryColor" flat density="compact">
+        <v-toolbar-title style="color: white">Images List</v-toolbar-title>
+        <v-spacer></v-spacer>
+        <v-toolbar-items>
+          <v-btn color="white" icon @click="closeDialog">
+            <v-icon>mdi-close</v-icon>
+          </v-btn>
+        </v-toolbar-items>
+      </v-toolbar>
+      <v-card-text class="pa-0">
+        <v-carousel v-model="selectedIndex" height="80vh">
+          <v-carousel-item
+            v-for="(item, i) in items"
+            :key="i"
+            class="carousel-item-container"
+          >
+            <OriginalImageComponent :item="item" />
+          </v-carousel-item>
+        </v-carousel>
+      </v-card-text>
+    </v-card>
+  </v-dialog>
 </template>
 
 <script>
@@ -79,14 +104,18 @@ import Service from "@/services/api.service";
 import { mapGetters } from "vuex";
 import { UserRoleEnums } from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
+import OriginalImageComponent from "@/components/OriginalImageComponent.vue";
 
 export default {
   data() {
     return {
+      dialogOpen: false,
+      primaryColor: ColorVariables.mainTxtColor,
       btnColor: ColorVariables.mainBtnColor,
       loading: false,
       items: [],
       detailObj: {},
+      selectedIndex: 0,
     };
   },
   props: {
@@ -97,6 +126,7 @@ export default {
   },
   components: {
     ImageSliderComponent,
+    OriginalImageComponent
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
@@ -112,6 +142,20 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    currentSlideSelected(index) {
+      this.itemSelect(index);
+    },
+    itemSelect(index) {
+      this.selectedIndex = index;
+      this.dialogOpen = true;
+    },
+    closeDialog() {
+      this.dialogOpen = false;
+      this.selectedIndex = 0;
+    },
+    dialogConfirm() {
+      this.dialogOpen = false;
+    },
     checkUserPermissions(permission) {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },

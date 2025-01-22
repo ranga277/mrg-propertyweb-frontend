@@ -1,6 +1,9 @@
 <template>
-  <div class="pa-2 content-wrap">
-    <v-row class="rowContainerWrapper mb-4" style="overflow-y: auto">
+  <div class="pa-0 content-wrap">
+    <v-row
+      class="rowContainerWrapper main-v-card-border-color-class mb-2"
+      style="overflow-y: auto; border-radius: 10px"
+    >
       <v-col
         class="pa-0"
         style="display: flex; flex-direction: column; height: 100px; gap: 10px"
@@ -8,7 +11,14 @@
         <v-form ref="formHouseProperty">
           <div style="font-size: 16px" class="mb-2">
             <!-- {{ requestObj }} -->
-            <v-card style="border-radius: 5px; border: 1px solid #9d9393">
+            <div
+              style="
+                background-color: white;
+                display: flex;
+                flex-direction: column;
+                flex: 1 0 auto;
+              "
+            >
               <v-col>
                 <!-- <v-row
                class="rowContainerWrapper my-2"
@@ -172,7 +182,7 @@
                                 checkUserPermissions([
                                   UserRoleEnums.CEO,
                                   UserRoleEnums.MANAGER,
-                                  UserRoleEnums.DATA_ENTRY
+                                  UserRoleEnums.DATA_ENTRY,
                                 ]) ||
                                 (checkUserPermissions([
                                   UserRoleEnums.BDE,
@@ -203,7 +213,7 @@
                                 checkUserPermissions([
                                   UserRoleEnums.CEO,
                                   UserRoleEnums.MANAGER,
-                                  UserRoleEnums.DATA_ENTRY
+                                  UserRoleEnums.DATA_ENTRY,
                                 ]) ||
                                 (checkUserPermissions([
                                   UserRoleEnums.BDE,
@@ -614,7 +624,7 @@
                                   checkUserPermissions([
                                     UserRoleEnums.CEO,
                                     UserRoleEnums.MANAGER,
-                                    UserRoleEnums.DATA_ENTRY
+                                    UserRoleEnums.DATA_ENTRY,
                                   ])
                                 "
                                 class="main-txt-color-class"
@@ -654,7 +664,7 @@
                                   checkUserPermissions([
                                     UserRoleEnums.CEO,
                                     UserRoleEnums.MANAGER,
-                                    UserRoleEnums.DATA_ENTRY
+                                    UserRoleEnums.DATA_ENTRY,
                                   ])
                                 "
                                 class="main-txt-color-class"
@@ -2196,18 +2206,10 @@
                   </div>
                 </v-col>
               </v-col>
-            </v-card>
+            </div>
           </div>
         </v-form>
       </v-col>
-    </v-row>
-    <v-row
-      class="rowContainerWrapper"
-      style="display: flex; justify-content: center; flex: 0"
-    >
-      <v-btn class="main-txt-color-class" @click="actionButtonClicked">
-        Save
-      </v-btn>
     </v-row>
     <SetAcceptableLocation
       :title="'Set Acceptable Location'"
@@ -3068,6 +3070,18 @@ export default {
     type: String,
     id: String,
   },
+  mounted() {
+    EventBus.on(
+      "property-create-update-action-btn-clicked",
+      this.actionButtonClicked
+    );
+  },
+  beforeUnmount() {
+    EventBus.off(
+      "property-create-update-action-btn-clicked",
+      this.actionButtonClicked
+    );
+  },
   created() {
     this.setType();
     this.getSellersCount();
@@ -3139,11 +3153,13 @@ export default {
     setType() {
       this.requestObj.type = PropertyTypeEnums.HOUSE;
     },
-    actionButtonClicked() {
-      if (this.id != "x") {
-        this.update();
-      } else {
-        this.save();
+    actionButtonClicked(type) {
+      if (type == PropertyTypeEnums.HOUSE) {
+        if (this.id != "x") {
+          this.update();
+        } else {
+          this.save();
+        }
       }
     },
     save() {

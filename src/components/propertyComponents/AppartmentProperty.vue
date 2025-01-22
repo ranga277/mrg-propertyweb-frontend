@@ -1,13 +1,15 @@
 <template>
   <div class="pa-0 content-wrap">
-    <v-row class="rowContainerWrapper main-v-card-border-color-class mb-2" style="overflow-y: auto;border-radius: 10px;">
+    <v-row
+      class="rowContainerWrapper main-v-card-border-color-class mb-2"
+      style="overflow-y: auto; border-radius: 10px"
+    >
       <v-col
         class="pa-0"
         style="display: flex; flex-direction: column; height: 100px; gap: 10px"
       >
         <div style="font-size: 16px" class="mb-2">
           <div
-            variant="outlined"
             style="
               background-color: white;
               display: flex;
@@ -2108,22 +2110,6 @@
         </div>
       </v-col>
     </v-row>
-    <v-row
-      class="rowContainerWrapper d-flex align-center justify-center py-3 list-wrapper-background-color"
-      style="flex: 0"
-    >
-      <v-btn
-        @click="actionButtonClicked"
-        :color="primaryColor"
-        variant="outlined"
-        style="font-weight: bold"
-        >{{
-          $route.params.id != "x"
-            ? "Update Property"
-            : "Create Property"
-        }}</v-btn
-      >
-    </v-row>
     <v-navigation-drawer
       class="customNavigationDrawer"
       v-model="drawer"
@@ -2598,6 +2584,18 @@ export default {
       }),
     };
   },
+  mounted() {
+    EventBus.on(
+      "property-create-update-action-btn-clicked",
+      this.actionButtonClicked
+    );
+  },
+  beforeUnmount() {
+    EventBus.off(
+      "property-create-update-action-btn-clicked",
+      this.actionButtonClicked
+    );
+  },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
     requiredRentOrSellRule() {
@@ -2745,11 +2743,13 @@ export default {
     setType() {
       this.requestObj.type = PropertyTypeEnums.APARTMENT;
     },
-    actionButtonClicked() {
-      if (this.id != "x") {
-        this.update();
-      } else {
-        this.save();
+    actionButtonClicked(type) {
+      if (type == PropertyTypeEnums.APARTMENT) {
+        if (this.id != "x") {
+          this.update();
+        } else {
+          this.save();
+        }
       }
     },
     save() {
@@ -2831,15 +2831,20 @@ export default {
               // this.sellAgent = this.sellAgentsList.find(
               //   (item) => item.agentId == this.requestObj.sellAgentId
               // );
-              this.requestObj.sellInformation.priceFormatted = this.formatProperties(
-                this.requestObj.sellInformation.price
-              );
+              this.requestObj.sellInformation.priceFormatted =
+                this.formatProperties(this.requestObj.sellInformation.price);
               this.requestObj.sellInformation.currencyValueFormatted =
-                this.formatProperties(this.requestObj.sellInformation.currencyValue);
+                this.formatProperties(
+                  this.requestObj.sellInformation.currencyValue
+                );
               this.requestObj.sellInformation.managementFeeFormatted =
-                this.formatProperties(this.requestObj.sellInformation.managementFee);
+                this.formatProperties(
+                  this.requestObj.sellInformation.managementFee
+                );
               this.requestObj.sellInformation.sinkingFundFormatted =
-                this.formatProperties(this.requestObj.sellInformation.sinkingFund);
+                this.formatProperties(
+                  this.requestObj.sellInformation.sinkingFund
+                );
               this.getAgent(this.requestObj.sellAgentId, "SELL");
             } else if (this.requestObj.rentOrSell == "RENT") {
               // this.rentAgent = this.rentAgentsList.find(
@@ -2852,9 +2857,13 @@ export default {
               this.requestObj.rentInformation.rentFeeFormatted =
                 this.formatProperties(this.requestObj.rentInformation.rentFee);
               this.requestObj.rentInformation.managementFeeFormatted =
-                this.formatProperties(this.requestObj.rentInformation.managementFee);
+                this.formatProperties(
+                  this.requestObj.rentInformation.managementFee
+                );
               this.requestObj.rentInformation.sinkingFundFormatted =
-                this.formatProperties(this.requestObj.rentInformation.sinkingFund);
+                this.formatProperties(
+                  this.requestObj.rentInformation.sinkingFund
+                );
               this.getAgent(this.requestObj.rentAgentId, "RENT");
             } else if (this.requestObj.rentOrSell == "BOTH") {
               // this.rentAgent = this.rentAgentsList.find(
@@ -3446,7 +3455,7 @@ export default {
       }
     },
     formatProperties(value) {
-      if(value == 0) return "";
+      if (value == 0) return "";
       else return Math.round(value).toLocaleString("en-US");
     },
     getClosestAgent(pClass, tType, div, dis, prov, price, categories) {
