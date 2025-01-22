@@ -1704,7 +1704,7 @@ export default {
           else if (type == "REPLACE") this.replaceImage(element, side);
         } else {
           this.Alert.error(
-            "Only support for ( image/png, image/jpg, image/jpeg )",
+            "Only support for ( image/png, image/jpg, image/jpeg, image/webp )",
             true
           );
         }
