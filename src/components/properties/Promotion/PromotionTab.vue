@@ -332,6 +332,7 @@
                   >
                     <v-btn
                       @click="selectFiles"
+                      :readonly="this.promotionObj.status === 'Published'"
                       class="main-btn-theme-class"
                       variant="outlined"
                       style="
@@ -360,9 +361,7 @@
                       :items="attachments"
                       :fixed-header="true"
                       item-value="adGroupID"
-                      :items-per-page="itemsPerPage"
                       class="custom-table"
-                      @click:row="selectedRow"
                       hide-default-footer
                       hide-default-header
                     >
@@ -407,6 +406,7 @@
                           <v-icon
                             class="mr-3"
                             @click.stop="deleteAttachmentTemp(props.item)"
+                            :disabled="this.promotionObj.status === 'Published'"
                             >mdi-window-close</v-icon
                           >
                           <!-- <v-btn
@@ -435,119 +435,7 @@
                     style="display: none"
                     @change="onFileChange"
                   />
-                  <!-- <v-row class="rowContainerWrapper">
-                    <v-col>
-                      <div
-                        class="py-0 text-center upload-area"
-                        style="
-                          height: 100px;
-                          border: 4px dashed black;
-                          border-radius: 10px;
-                          background-color: white;
-                        "
-                      >
-                        <div
-                          class="file-drop-area"
-                          style="
-                            display: flex;
-                            justify-content: center;
-                            align-items: center;
-                            height: 100%;
-                          "
-                          :class="{ dragging: dragging }"
-                          @dragover.prevent="onDragOver"
-                          @dragleave.prevent="onDragLeave"
-                          @drop.prevent="onDrop"
-                        >
-                          <v-progress-circular
-                            v-if="loading"
-                            size="60"
-                            color="#0b7a89"
-                            indeterminate
-                          ></v-progress-circular>
-
-                          <div
-                            v-else-if="!loading && url"
-                            style="
-                              display: flex;
-                              flex-direction: column;
-                              align-items: center;
-                              flex: 1 0 auto;
-                            "
-                          >
-                            <v-img
-                              width="100"
-                              v-if="file && file.type == 'application/pdf'"
-                              src="@/assets/PdfFileIcon.png"
-                            >
-                            </v-img>
-                            <v-img
-                              width="100"
-                              v-else-if="
-                                file &&
-                                (file.type == 'image/png' ||
-                                  file.type == 'image/jpg' ||
-                                  file.type == 'image/jpeg')
-                              "
-                              :src="url"
-                            >
-                            </v-img>
-                            <div
-                              class="mt-2"
-                              style="
-                                display: flex;
-                                gap: 3%;
-                                align-items: center;
-                                justify-content: center;
-                                width: 100%;
-                              "
-                            >
-                              {{ file ? file.name : "---" }}
-                              <div
-                                style="
-                                  background-color: #b12721de;
-                                  border-radius: 50px;
-                                "
-                              >
-                                <v-icon
-                                  @click="removeFile"
-                                  size="20"
-                                  :color="'white'"
-                                  >mdi-close</v-icon
-                                >
-                              </div>
-                            </div>
-                          </div>
-                          <div
-                            v-if="url == ''"
-                            class="drop-message"
-                            style="
-                              display: flex;
-                              flex-direction: column;
-                              align-items: center;
-                            "
-                          >
-                            <v-icon size="30"> mdi-upload </v-icon>
-                            <p>Drag and drop files here</p>
-                            <v-btn
-                              variant="outlined"
-                              :color="btnColor"
-                              width="200px"
-                              style="background-color: white"
-                              @click="selectFiles"
-                              >Browse</v-btn
-                            >
-                            <input
-                              ref="fileInputAddDocument"
-                              type="file"
-                              style="display: none"
-                              @change="onFileChange"
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    </v-col>
-                  </v-row> -->
+                  
                 </v-col>
               </v-row>
               <v-row
@@ -578,27 +466,34 @@
                   style="font-weight: bold"
                 >
                   Final Advertisement Image
-                  <v-icon
+                  <!-- <v-icon
                     class="mr-3"
                     style="color: #556b78"
                     @click="selectFinalImage"
                     >mdi-upload</v-icon
+                  > -->
+                  <!-- <v-btn v-if="finalImage.length === 0"
+                    variant="outlined"
+                    :color="btnColor"
+                    width="200px"
+                    style="background-color: white"
+                    @click="selectFinalImage"
+                    >Browse</v-btn
                   >
                   <input
-                              ref="fileInputAddFinalImage"
-                              type="file"
-                              style="display: none"
-                              @change="onFinalImageChange"
-                            />
+                    ref="fileInputAddFinalImage"
+                    type="file"
+                    style="display: none"
+                    @change="onFinalImageChange"
+                  /> -->
                 </v-col>
                 <v-col class="pa-0 pl-0" cols="12">
                   <v-row class="rowContainerWrapper">
                     <v-col>
                       <div
-                        class="py-0 text-center upload-area"
+                        class="main-v-card-border-color-class mt-2"
                         style="
                           height: 300px;
-                          border: 4px dashed black;
                           border-radius: 10px;
                           background-color: white;
                         "
@@ -611,10 +506,6 @@
                             align-items: center;
                             height: 100%;
                           "
-                          :class="{ dragging: dragging }"
-                          @dragover.prevent="onDragOver"
-                          @dragleave.prevent="onDragLeave"
-                          @drop.prevent="onDrop"
                         >
                           <v-progress-circular
                             v-if="loading"
@@ -624,7 +515,7 @@
                           ></v-progress-circular>
 
                           <div
-                            v-else-if="!loading && promotionObj.finalAdImage"
+                            v-else-if="!loading && promotionObj.finalAdImage && !(finalImage.length === 0)"
                             style="
                               display: flex;
                               flex-direction: column;
@@ -643,9 +534,7 @@
                               :items="finalImage"
                               :fixed-header="true"
                               item-value="adGroupID"
-                              :items-per-page="itemsPerPage"
                               class="custom-table"
-                              @click:row="selectedRow"
                               hide-default-footer
                               hide-default-header
                             >
@@ -690,6 +579,7 @@
                                   <v-icon
                                     class="mr-3"
                                     @click.stop="removeFinalImage(props.item)"
+                                    :disabled="this.promotionObj.status === 'Published'"
                                     >mdi-window-close</v-icon
                                   >
                                   <!-- <v-btn
@@ -704,51 +594,10 @@
                                 </div>
                               </template>
                             </v-data-table>
-                            <!-- <v-img
-                              width="100"
-                              v-if="file && file.type == 'application/pdf'"
-                              src="@/assets/PdfFileIcon.png"
-                            >
-                            </v-img>
-                            <v-img
-                              width="100"
-                              v-else-if="
-                                file &&
-                                (file.type == 'image/png' ||
-                                  file.type == 'image/jpg' ||
-                                  file.type == 'image/jpeg')
-                              "
-                              :src="url"
-                            >
-                            </v-img>
-                            <div
-                              class="mt-2"
-                              style="
-                                display: flex;
-                                gap: 3%;
-                                align-items: center;
-                                justify-content: center;
-                                width: 100%;
-                              "
-                            >
-                              {{ file ? file.name : "---" }}
-                              <div
-                                style="
-                                  background-color: #b12721de;
-                                  border-radius: 50px;
-                                "
-                              >
-                                <v-icon
-                                  @click="removeFile"
-                                  size="20"
-                                  :color="'white'"
-                                  >mdi-close</v-icon
-                                >
-                              </div>
-                            </div> -->
+                            
                           </div>
                           <div
-                            v-if="!promotionObj.finalAdImage"
+                            v-if="!promotionObj.finalAdImage || finalImage.length === 0"
                             class="drop-message"
                             style="
                               display: flex;
@@ -758,7 +607,8 @@
                           >
                             <v-icon size="60"> mdi-upload </v-icon>
                             <p>Drag and drop files here</p>
-                            <!-- <v-btn
+                            <v-btn
+                              :readonly="this.promotionObj.status === 'Published'"
                               variant="outlined"
                               :color="btnColor"
                               width="200px"
@@ -771,7 +621,7 @@
                               type="file"
                               style="display: none"
                               @change="onFinalImageChange"
-                            /> -->
+                            />
                           </div>
                         </div>
                       </div>
@@ -892,6 +742,7 @@ export default {
       PropertyStatusEnums,
       ShareInterestStatusEnums,
       primaryBtnColor: ColorVariables.mainTxtColor,
+      primaryColor: ColorVariables.mainTxtColor,
       btnColor: ColorVariables.btnTxtColor,
       republishObj: {
         description: "",
@@ -1012,10 +863,9 @@ export default {
     this.promotionObj = this.item;
     this.promotionObj.publishDate =
       this.item.publishDate != 0 ? new Date(this.item.publishDate) : null;
-    if(this.item.promotionId != 1){
+    if (this.item.promotionId != 1) {
       this.getPromotion();
     }
-    
   },
   mounted() {
     // EventBus.on(
@@ -1070,10 +920,10 @@ export default {
             this.$emit("addButtonDisable"),
               this.$emit("updatePromotionsList"),
               this.deletedAttachments.forEach((element) => {
-              this.deleteDocument(element);
-            });
+                this.deleteDocument(element);
+              });
             //this.getPromotion();
-              this.setProcessing(false);
+            this.setProcessing(false);
           },
           (err) => {
             console.log(err);
@@ -1095,7 +945,7 @@ export default {
         // });
         this.promotionObj.adContent.attachments = this.attachments;
         this.promotionObj.finalAdImage = this.finalImage[0];
-
+        this.finalImage = [];
         const dateEpoch = new Date(this.promotionObj.publishDate).getTime();
         this.promotionObj.publishDate = dateEpoch;
         const today = new Date().toISOString().split("T")[0];
@@ -1114,10 +964,14 @@ export default {
             console.log(response.data);
             this.Alert.success("Promotion updated!", true);
             this.$emit("updatePromotionsList"), this.setProcessing(false);
+
             this.deletedAttachments.forEach((element) => {
               this.deleteDocument(element);
             });
+            this.finalImage = [];
             this.getPromotion();
+            this.getPromotion();
+            this.finalImage = [];
           },
           (error) => {
             console.log(error);
@@ -1142,9 +996,9 @@ export default {
             this.promotionObj.adSize != "" &&
             this.promotionObj.designCost != 0.0 &&
             this.promotionObj.publisingCost != 0.0 &&
-            this.promotionObj.adContent.text != ""
-            // this.promotionObj.adContent.attachments != [] &&
-            // this.promotionObj.finalAdImage.documentId != ""
+            this.promotionObj.adContent.text != "" &&
+            this.promotionObj.adContent.attachments != [] &&
+            this.promotionObj.finalAdImage.documentId != ""
           ) {
             isRequiredFilled = true;
           } else {
@@ -1161,9 +1015,9 @@ export default {
             this.promotionObj.adSize != "" &&
             this.promotionObj.designCost != 0.0 &&
             this.promotionObj.publisingCost != 0.0 &&
-            this.promotionObj.adContent.text != ""
-            // this.promotionObj.adContent.attachments != [] &&
-            // this.promotionObj.finalAdImage.documentId != ""
+            this.promotionObj.adContent.text != "" &&
+            this.promotionObj.adContent.attachments != [] &&
+            this.promotionObj.finalAdImage.documentId != ""
           ) {
             isRequiredFilled = true;
           } else {
@@ -1181,9 +1035,9 @@ export default {
             this.promotionObj.designCost != 0.0 &&
             this.promotionObj.publisingCost != 0.0 &&
             this.promotionObj.adContent.text != "" &&
-            this.promotionObj.adContent.link != ""
-            // this.promotionObj.adContent.attachments != [] &&
-            // this.promotionObj.finalAdImage.documentId != ""
+            this.promotionObj.adContent.link != "" &&
+            this.promotionObj.adContent.attachments.length != 0 &&
+            (this.promotionObj.finalAdImage)
           ) {
             isRequiredFilled = true;
           } else {
@@ -1198,9 +1052,9 @@ export default {
             this.promotionObj.adSize != "" &&
             this.promotionObj.designCost != 0.0 &&
             this.promotionObj.publisingCost != 0.0 &&
-            this.promotionObj.adContent.text != ""
-            // this.promotionObj.adContent.attachments != [] &&
-            // this.promotionObj.finalAdImage.documentId != ""
+            this.promotionObj.adContent.text != "" &&
+            this.promotionObj.adContent.attachments != [] &&
+            this.promotionObj.finalAdImage.documentId != ""
           ) {
             isRequiredFilled = true;
           } else {
@@ -1215,9 +1069,9 @@ export default {
             this.promotionObj.adSize != "" &&
             this.promotionObj.designCost != 0.0 &&
             this.promotionObj.publisingCost != 0.0 &&
-            this.promotionObj.adContent.text != ""
-            // this.promotionObj.adContent.attachments != [] &&
-            // this.promotionObj.finalAdImage.documentId != ""
+            this.promotionObj.adContent.text != "" &&
+            this.promotionObj.adContent.attachments != [] &&
+            this.promotionObj.finalAdImage.documentId != ""
           ) {
             isRequiredFilled = true;
           } else {
@@ -1232,9 +1086,9 @@ export default {
             this.promotionObj.adSize != "" &&
             this.promotionObj.designCost != 0.0 &&
             this.promotionObj.publisingCost != 0.0 &&
-            this.promotionObj.adContent.text != ""
-            // this.promotionObj.adContent.attachments != [] &&
-            // this.promotionObj.finalAdImage.documentId != ""
+            this.promotionObj.adContent.text != "" &&
+            this.promotionObj.adContent.attachments != [] &&
+            this.promotionObj.finalAdImage.documentId != ""
           ) {
             isRequiredFilled = true;
           } else {
@@ -1250,9 +1104,9 @@ export default {
             this.promotionObj.quantity != 0 &&
             this.promotionObj.designCost != 0.0 &&
             this.promotionObj.publisingCost != 0.0 &&
-            this.promotionObj.adContent.text != ""
-            // this.promotionObj.adContent.attachments != [] &&
-            // this.promotionObj.finalAdImage.documentId != ""
+            this.promotionObj.adContent.text != "" &&
+            this.promotionObj.adContent.attachments != [] &&
+            this.promotionObj.finalAdImage.documentId != ""
           ) {
             isRequiredFilled = true;
           } else {
@@ -1268,9 +1122,9 @@ export default {
             this.promotionObj.publishTime != "" &&
             this.promotionObj.designCost != 0.0 &&
             this.promotionObj.publisingCost != 0.0 &&
-            this.promotionObj.adContent.text != ""
-            // this.promotionObj.adContent.attachments != [] &&
-            // this.promotionObj.finalAdImage.documentId != ""
+            this.promotionObj.adContent.text != "" &&
+            this.promotionObj.adContent.attachments != [] &&
+            this.promotionObj.finalAdImage.documentId != ""
           ) {
             isRequiredFilled = true;
           } else {
@@ -1396,7 +1250,6 @@ export default {
         `${today}T${this.promotionObj.publishTime}`
       ).getTime();
       this.promotionObj.publishTime = timeEpoch;
-
       const options = {
         data: this.item,
         id: this.pid,
@@ -1411,7 +1264,19 @@ export default {
           this.promotionObj.publishDate =
             this.item.publishDate != 0 ? new Date(this.item.publishDate) : null;
           this.attachments = this.promotionObj.adContent.attachments;
-          this.finalImage.push(this.promotionObj.finalAdImage);
+          console.log("final image get", this.promotionObj.finalAdImage);
+          if (!this.promotionObj.finalAdImage) {
+            this.finalImage = [];
+          } else {
+            if (this.promotionObj.finalAdImage == {}) {
+              this.finalImage = [];
+            } else {
+              this.finalImage = [];
+              this.finalImage.push(this.promotionObj.finalAdImage);
+            }
+          }
+
+          console.log("final image get", this.finalAdImage);
           //this.finalImage = this.promotionObj.finalAdImage;
         },
         (error) => {
@@ -1463,8 +1328,8 @@ export default {
       const reader = new FileReader();
       reader.onload = () => {
         if (CommonFunctions.isAllowedMediaType(element, "PROPERTY_DOCUMENT")) {
-          this.file = element;
-          this.url = URL.createObjectURL(element);
+          this.finalImageFile = element;
+          this.finalImageUrl = URL.createObjectURL(element);
         } else {
           this.Alert.error(
             "Only support for ( image/png, image/jpg, image/jpeg, application/pdf )",
@@ -1518,7 +1383,7 @@ export default {
         if (CommonFunctions.isAllowedMediaType(element, "PROMOTION_DOCUMENT")) {
           this.finalImageFile = element;
           this.finalImageUrl = URL.createObjectURL(element);
-          this.addFinalImage(this.file);
+          this.addFinalImage(this.finalImageFile);
         } else {
           this.Alert.error(
             "Only support for ( image/png, image/jpg, image/jpeg, application/pdf )",
@@ -1672,6 +1537,7 @@ export default {
       //filter using document id
       //remove from temp array
       this.finalImage = [];
+      this.promotionObj.finalAdImage = {};
       this.deletedAttachments.push(item);
     },
     viewDocument(item) {
