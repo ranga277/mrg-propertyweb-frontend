@@ -58,14 +58,18 @@
                 <div class="info-header">Budget :</div>
                 <div class="info-text">
                   {{
-                    getWithCommas(
-                      requirementObj.budgetFilter
-                        ? "Rs. " +
-                            requirementObj.budgetMin +
-                            " - Rs. " +
-                            requirementObj.budgetMax
+                    requirementObj.budgetFilter
+                      ? requirementObj.budgetMin && requirementObj.budgetMax
+                        ? "Min: Rs. " +
+                          getWithCommas(requirementObj.budgetMin) +
+                          " - Max: Rs. " +
+                          getWithCommas(requirementObj.budgetMax)
+                        : requirementObj.budgetMin
+                        ? "Min: Rs. " + getWithCommas(requirementObj.budgetMin)
+                        : requirementObj.budgetMax
+                        ? "Min: Rs. " + getWithCommas(requirementObj.budgetMax)
                         : "---"
-                    )
+                      : "---"
                   }}
                 </div>
               </div>
@@ -545,6 +549,31 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    setBudget(searchedTransactionType, item) {
+      var returnBudget = 0;
+      switch (searchedTransactionType) {
+        case "SELL":
+          returnBudget =
+            Object.keys(item.sellInformation).length > 0
+              ? item.sellInformation.price +
+                item.sellInformation.managementFee +
+                item.sellInformation.sinkingFund
+              : 0;
+          break;
+        case "RENT":
+          returnBudget =
+            Object.keys(item.rentInformation).length > 0
+              ? item.rentInformation.rentFee +
+                item.rentInformation.managementFee +
+                item.rentInformation.sinkingFund
+              : 0;
+          break;
+
+        default:
+          break;
+      }
+      return returnBudget;
+    },
     closeNavigationDrawer() {
       this.getBuyerRequirementShareList();
     },

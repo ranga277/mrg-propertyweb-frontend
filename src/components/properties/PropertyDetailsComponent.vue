@@ -196,17 +196,16 @@
                 <div class="info-header">Price :</div>
                 <div class="info-text">
                   {{
-                    getWithCommas(
-                      setBudget(
-                        propertyDetailObj.rentOrSell,
-                        propertyDetailObj
-                      ) > 0
-                        ? setBudget(
+                    setBudget(propertyDetailObj.rentOrSell, propertyDetailObj) >
+                    0
+                      ? "Rs. " +
+                        getWithCommas(
+                          setBudget(
                             propertyDetailObj.rentOrSell,
                             propertyDetailObj
                           )
-                        : "---"
-                    )
+                        )
+                      : "---"
                   }}
                 </div>
               </div>
