@@ -62,7 +62,11 @@
             class="px-3 pt-3"
             :class="!showDetails ? 'pb-3' : ''"
           >
-            Property Information
+            {{
+              propertyDetailObj.propertyId
+                ? "Property Information" + " - " + propertyDetailObj.propertyId
+                : "Property Information"
+            }}
           </div>
           <v-icon
             v-if="showDetails"
@@ -193,7 +197,15 @@
                 <div class="info-text">
                   {{
                     getWithCommas(
-                      propertyDetailObj.city ? propertyDetailObj.city : "---"
+                      setBudget(
+                        propertyDetailObj.rentOrSell,
+                        propertyDetailObj
+                      ) > 0
+                        ? setBudget(
+                            propertyDetailObj.rentOrSell,
+                            propertyDetailObj
+                          )
+                        : "---"
                     )
                   }}
                 </div>
@@ -460,6 +472,31 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    setBudget(searchedTransactionType, item) {
+      var returnBudget = 0;
+      switch (searchedTransactionType) {
+        case "SELL":
+          returnBudget =
+            Object.keys(item.sellInformation).length > 0
+              ? item.sellInformation.price +
+                item.sellInformation.managementFee +
+                item.sellInformation.sinkingFund
+              : 0;
+          break;
+        case "RENT":
+          returnBudget =
+            Object.keys(item.rentInformation).length > 0
+              ? item.rentInformation.rentFee +
+                item.rentInformation.managementFee +
+                item.rentInformation.sinkingFund
+              : 0;
+          break;
+
+        default:
+          break;
+      }
+      return returnBudget;
+    },
     setMainTabs(propertyDetailObj) {
       if (Object.keys(propertyDetailObj).length > 0) {
         if (
