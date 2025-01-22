@@ -1502,9 +1502,21 @@ export default {
       const emailRegex = /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/;
       return emailRegex.test(value);
     },
+    scrollIntoErrorField() {
+      setTimeout(() => {
+        const errorField = document.querySelector(
+          ".custom-error-field .v-field--error:not(.v-field--disabled) .v-field__outline"
+        );
+        if (errorField) {
+          // Scroll the element into view smoothly and align it to the center
+          errorField.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 100);
+    },
     createStaff() {
+      this.$refs.formStaff.validate();
+      this.scrollIntoErrorField();
       if (
-        this.$refs.formStaff.validate() &&
         this.salutation &&
         this.fullName &&
         this.mobileNumber &&
@@ -1581,8 +1593,9 @@ export default {
       }
     },
     updateStaff() {
+      this.$refs.formStaff.validate();
+      this.scrollIntoErrorField();
       if (
-        this.$refs.formStaff.validate() &&
         this.salutation &&
         this.fullName &&
         this.mobileNumber &&

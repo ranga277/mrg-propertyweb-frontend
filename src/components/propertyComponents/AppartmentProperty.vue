@@ -47,6 +47,7 @@
                             "
                             required
                             :rules="requiredRule"
+                            ref="customValidationRefone"
                           >
                             <div style="display: flex; gap: 10px">
                               <v-radio
@@ -191,6 +192,7 @@
                             max-width="400px"
                             :rules="requiredRule"
                             required
+                            ref="customValidationReftwo"
                           >
                           </v-text-field>
                           <div
@@ -232,6 +234,7 @@
                             max-width="400px"
                             :rules="requiredRule"
                             required
+                            ref="customValidationRefthree"
                           >
                           </v-text-field>
                           <div
@@ -528,6 +531,7 @@
                           :rules="requiredCategoriesRule"
                           @update:model-value="selectSubCategories"
                         ></v-checkbox>
+                        <!-- :error="hasError" -->
                         <!-- <div style="width: 100%">
                           {{ item.name }}
                         </div> -->
@@ -560,6 +564,7 @@
                             item-value="projectId"
                             :rules="requiredNotNullRule"
                             required
+                            ref="customValidationReffour"
                           >
                             project
                           </v-autocomplete>
@@ -611,6 +616,7 @@
                             @update:modelValue="getNoOfFloorsAndUnits(false)"
                             required
                             :rules="requiredRule"
+                            ref="customValidationReffive"
                           >
                           </v-select>
                         </v-col>
@@ -2582,6 +2588,7 @@ export default {
           currency: details.currency,
         };
       }),
+      hasError: false,
     };
   },
   mounted() {
@@ -2752,9 +2759,21 @@ export default {
         }
       }
     },
+    scrollIntoErrorField() {
+      setTimeout(() => {
+        const errorField = document.querySelector(
+          ".custom-error-field .v-field--error:not(.v-field--disabled) .v-field__outline"
+        );
+        if (errorField) {
+          // Scroll the element into view smoothly and align it to the center
+          errorField.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 100);
+    },
     save() {
+      this.$refs.formApartmentProperty.validate();
+      this.scrollIntoErrorField();
       if (
-        this.$refs.formApartmentProperty.validate() &&
         (!this.idValue || /^\d{5}$/.test(this.idValue)) &&
         this.requestObj.projectId &&
         this.requestObj.sellerId &&
@@ -2885,8 +2904,9 @@ export default {
       );
     },
     update() {
+      this.$refs.formApartmentProperty.validate();
+      this.scrollIntoErrorField();
       if (
-        this.$refs.formApartmentProperty.validate() &&
         /^\d{5}$/.test(this.idValue) &&
         this.requestObj.projectId &&
         this.requestObj.sellerId &&
@@ -3708,6 +3728,13 @@ export default {
     setPropertyPriceUnfocused(val) {
       // console.log("focused:", val);
       if (!val) {
+        // if (this.requestObj.categories.length === 0) {
+        //   this.hasError = true;
+        // } else {
+        //   this.hasError = false;
+        // }
+        this.$refs.formApartmentProperty.validate();
+        this.scrollIntoErrorField();
         if (
           this.requestObj.rentOrSell &&
           this.requestObj.dsDivision &&
@@ -3721,9 +3748,22 @@ export default {
         ) {
           this.getNearestAgentFunction(this.requestObj);
         }
+      } else {
+        this.rentAgent = {};
+        this.requestObj.rentAgentId = "";
+        this.sellAgent = {};
+        this.requestObj.sellAgentId = "";
       }
     },
     selectSubCategories() {
+      if (this.requestObj.categories.length > 0) this.hasError = false;
+      else {
+        this.hasError = true;
+        this.rentAgent = {};
+        this.requestObj.rentAgentId = "";
+        this.sellAgent = {};
+        this.requestObj.sellAgentId = "";
+      }
       if (
         this.requestObj.rentOrSell &&
         this.requestObj.dsDivision &&
