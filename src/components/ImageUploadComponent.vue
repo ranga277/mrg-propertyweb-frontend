@@ -123,7 +123,7 @@ export default {
       }
       if (unsupporttedFormatExist)
         this.Alert.error(
-          "Only support for ( image/png, image/jpg, image/jpeg )",
+          "Only support for ( image/png, image/jpg, image/jpeg, image/webp )",
           true
         );
       else {

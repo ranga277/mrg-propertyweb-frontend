@@ -243,7 +243,7 @@ export default {
           this.url = URL.createObjectURL(element);
         } else {
           this.Alert.error(
-            "Only support for ( image/png, image/jpg, image/jpeg, application/pdf )",
+            "Only support for ( image/png, image/jpg, image/jpeg, image/webp, application/pdf )",
             true
           );
         }
@@ -268,7 +268,7 @@ export default {
           this.url = URL.createObjectURL(element);
         } else {
           this.Alert.error(
-            "Only support for ( image/png, image/jpg, image/jpeg, application/pdf )",
+            "Only support for ( image/png, image/jpg, image/jpeg, image/webp, application/pdf )",
             true
           );
         }

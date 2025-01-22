@@ -148,6 +148,7 @@ class CommonFunctions {
             case "image/png":
             case "image/jpg":
             case "image/jpeg":
+            case 'image/webp':
                 returnType = "image";
                 break;
             case 'video/mp4':
@@ -239,6 +240,7 @@ class CommonFunctions {
                     case 'image/png':
                     case 'image/jpg':
                     case 'image/jpeg':
+                    case 'image/webp':
                     case 'application/pdf':
                         returnVal = true;
                         break;
@@ -252,6 +254,7 @@ class CommonFunctions {
                     case 'image/png':
                     case 'image/jpg':
                     case 'image/jpeg':
+                    case 'image/webp':
                         returnVal = true;
                         break;
 
@@ -267,6 +270,19 @@ class CommonFunctions {
                     case 'video/ogg':
                     case 'video/x-msvideo': // AVI
                     case 'video/x-matroska': // MKV
+                        returnVal = true;
+                        break;
+
+                    default:
+                        break;
+                }
+                break;
+            case 'PROMOTION_DOCUMENT':
+                switch (element.type) {
+                    case 'image/png':
+                    case 'image/jpg':
+                    case 'image/jpeg':
+                    case 'image/webp':
                         returnVal = true;
                         break;
 

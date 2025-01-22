@@ -450,7 +450,7 @@ export default {
           this.replaceImage(element, this.selectedItem);
         else
           this.Alert.error(
-            "Only support for ( image/png, image/jpg, image/jpeg, application/pdf )",
+            "Only support for ( image/png, image/jpg, image/jpeg, image/webp, application/pdf )",
             true
           );
       };
