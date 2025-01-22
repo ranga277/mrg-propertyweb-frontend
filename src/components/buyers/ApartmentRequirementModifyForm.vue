@@ -127,6 +127,9 @@
         <template v-slot:[`item.cities`]="props">
           {{ props.item.cities.join(",") }}
         </template>
+        <template v-slot:[`item.radius`]="props">
+          {{ props.item.radius + " km" }}
+        </template>
         <template v-slot:[`item.action`]="props">
           <div
             v-if="props"
@@ -134,18 +137,22 @@
           >
             <v-btn
               @click.stop="openAddLocationsDialog('VIEW', props.item)"
+              icon
               density="compact"
               variant="outlined"
-              :color="btnColor"
-              >View</v-btn
+              color="primary"
             >
+              <v-icon>mdi-map-marker</v-icon>
+            </v-btn>
             <v-btn
               @click.stop="removeSelectedArea(props.item)"
+              icon
               density="compact"
               variant="outlined"
-              :color="btnColor"
-              >Remove</v-btn
+              :color="primaryBtnColor"
             >
+              <v-icon>mdi-delete</v-icon>
+            </v-btn>
           </div>
         </template>
       </v-data-table>
@@ -697,11 +704,11 @@ export default {
       ],
       occupationTypes: ["Vacant", "Owner Occupied", "Rented"],
       headersLocation: [
-        { title: "Cities", key: "cities" },
-        { title: "Latitude", key: "latitude" },
-        { title: "Longitude", key: "longitude" },
+        { title: "City", key: "cities" },
+        // { title: "Latitude", key: "latitude" },
+        // { title: "Longitude", key: "longitude" },
         { title: "Radius", key: "radius" },
-        { title: "Action", key: "action" },
+        { title: "Actions", key: "action" },
       ],
       categoryList: [],
     };
