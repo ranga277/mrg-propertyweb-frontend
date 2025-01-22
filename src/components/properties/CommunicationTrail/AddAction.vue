@@ -260,10 +260,10 @@ export default {
         TC: [
           { action: "Call Seller", color: "blue" },
           { action: "Call Buyer", color: "blue" },
-          { action: "Call Attorney", color: "orange" },
+          { action: "Call Attorney", color: "blue" },
           { action: "Documents Collected", color: "orange" },
-          { action: "Transaction Completed", color: "orange" },
-          { action: "Call Manager", color: "orange" },
+          { action: "Transaction Completed", color: "green" },
+          { action: "Call Manager", color: "blue" },
         ],
         BDE: [],
         DATA_ENTRY: [],
