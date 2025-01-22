@@ -1707,8 +1707,9 @@ export default {
       return emailRegex.test(value);
     },
     updateSeller() {
+      this.$refs.formSeller.validate();
+      this.scrollIntoErrorField();
       if (
-        this.$refs.formSeller.validate() &&
         this.primaryContact &&
         this.salutation &&
         // (this.type == "PERSONAL" ||
@@ -1783,16 +1784,21 @@ export default {
         );
       }
     },
+    scrollIntoErrorField() {
+      setTimeout(() => {
+        const errorField = document.querySelector(
+          ".custom-error-field .v-field--error:not(.v-field--disabled) .v-field__outline"
+        );
+        if (errorField) {
+          // Scroll the element into view smoothly and align it to the center
+          errorField.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 100);
+    },
     createSeller() {
-      console.log(
-        this.sourceType,
-        this.primaryContact,
-        this.salutation,
-        this.overseasNumber,
-        this.emails
-      );
+      this.$refs.formSeller.validate();
+      this.scrollIntoErrorField();
       if (
-        this.$refs.formSeller.validate() &&
         this.sourceType &&
         this.primaryContact &&
         this.salutation &&
