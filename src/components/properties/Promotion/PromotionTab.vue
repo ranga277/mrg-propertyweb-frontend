@@ -80,7 +80,7 @@
                 <v-col class="pa-0 pr-2" cols="5"> Promotion Type </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
                   <v-select
-                    :readonly="this.promotionObj.status === 'Published'"
+                    :readonly="this.promotionObj.status === 'Published' || item.promotionId != 1"
                     density="compact"
                     variant="outlined"
                     hide-details
@@ -270,6 +270,11 @@
                     v-model.number="promotionObj.designCost"
                     type="number"
                     density="compact"
+                    @input="
+                              onInput(
+                                $event
+                              )
+                            "
                   >
                   </v-text-field>
                 </v-col>
@@ -818,6 +823,7 @@ export default {
       showPdfDialog: false,
       showImageDialog: false,
       viewItem: {},
+      communicationTrailData: [],
     };
   },
   props: {
@@ -866,6 +872,7 @@ export default {
     if (this.item.promotionId != 1) {
       this.getPromotion();
     }
+    //this.getCommunicationTrailsCount();
   },
   mounted() {
     // EventBus.on(
@@ -1002,7 +1009,7 @@ export default {
           ) {
             isRequiredFilled = true;
           } else {
-            this.Alert.success(
+            this.Alert.error(
               "Please fill all required fields for the selected promotion type.!",
               true
             );
@@ -1021,7 +1028,7 @@ export default {
           ) {
             isRequiredFilled = true;
           } else {
-            this.Alert.success(
+            this.Alert.error(
               "Please fill all required fields for the selected promotion type.!",
               true
             );
@@ -1041,7 +1048,7 @@ export default {
           ) {
             isRequiredFilled = true;
           } else {
-            this.Alert.success(
+            this.Alert.error(
               "Please fill all required fields for the selected promotion type.!",
               true
             );
@@ -1058,7 +1065,7 @@ export default {
           ) {
             isRequiredFilled = true;
           } else {
-            this.Alert.success(
+            this.Alert.error(
               "Please fill all required fields for the selected promotion type.!",
               true
             );
@@ -1075,7 +1082,7 @@ export default {
           ) {
             isRequiredFilled = true;
           } else {
-            this.Alert.success(
+            this.Alert.error(
               "Please fill all required fields for the selected promotion type.!",
               true
             );
@@ -1092,7 +1099,7 @@ export default {
           ) {
             isRequiredFilled = true;
           } else {
-            this.Alert.success(
+            this.Alert.error(
               "Please fill all required fields for the selected promotion type.!",
               true
             );
@@ -1110,7 +1117,7 @@ export default {
           ) {
             isRequiredFilled = true;
           } else {
-            this.Alert.success(
+            this.Alert.error(
               "Please fill all required fields for the selected promotion type.!",
               true
             );
@@ -1128,7 +1135,7 @@ export default {
           ) {
             isRequiredFilled = true;
           } else {
-            this.Alert.success(
+            this.Alert.error(
               "Please fill all required fields for the selected promotion type.!",
               true
             );
@@ -1263,6 +1270,7 @@ export default {
           this.promotionObj = res.data;
           this.promotionObj.publishDate =
             this.item.publishDate != 0 ? new Date(this.item.publishDate) : null;
+          this.promotionObj.designCost = CommonFunctions.getArrayAsCommaSeperatedString(this.promotionObj.designCost);
           this.attachments = this.promotionObj.adContent.attachments;
           console.log("final image get", this.promotionObj.finalAdImage);
           if (!this.promotionObj.finalAdImage) {
@@ -1555,6 +1563,97 @@ export default {
     closePdfDialog() {
       this.showPdfDialog = false;
       this.viewItem = {};
+    },
+    getCommunicationTrailsCount() {
+      const options = {
+        data: {
+          filterData: [
+            {
+              property: "propertyId",
+              value: this.pid,
+              operator: "CONTAINS",
+            },
+          ],
+        },
+      };
+
+      Service.getCommunicationTrailsCount(
+        options,
+        (response) => {
+          this.getCommunicationTrailsList(response.data.count);
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00001",
+          });
+        }
+      );
+    },
+
+    getCommunicationTrailsList(totalCount) {
+      const options = {
+        data: {
+          skip: 0,
+          limit: totalCount,
+          descending: false,
+          filterData: [
+            {
+              property: "propertyId",
+              value: this.propertyDetailObj.pid,
+              operator: "CONTAINS",
+            },
+          ],
+          orderFields: ["createdAt desc"],
+        },
+      };
+
+      Service.getCommunicationTrailsList(
+        options,
+        (response) => {
+          this.communicationTrailData = this.groupByActionAt(response.data);
+          console.log(response.data);
+          console.log(response.data);
+          this.filterPromotionData();
+          console.log("Filtered Promotion Data", this.communicationTrailData);
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00001",
+          });
+          console.log("error", error);
+        }
+      );
+    },
+    filterPromotionData() {
+      this.communicationTrailData = this.communicationTrailData.filter(
+        (element) => element.type !== "Promotion"
+      );
+      console.log("Filtered Promotion Data", this.communicationTrailData);
+    },
+    
+    formatProperties(value) {
+      if(value == 0) return "";
+      else return Math.round(value).toLocaleString("en-US");
+    },
+    onInput(event) {
+      let input = event.target.value.replace(/[^0-9.]/g, "");
+      if (input.length > 1 && input.startsWith("0")) {
+        input = input.slice(1);
+      }
+
+      let [integer, decimal] = input.split(".");
+
+      if (integer) {
+        integer = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      }
+
+      if (decimal) {
+        decimal = decimal.substring(0, 2);
+      }
     },
   },
 };
