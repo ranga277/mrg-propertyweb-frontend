@@ -366,7 +366,7 @@ export default {
                   obj.propertyItemCol = {
                     city: element.locationCity,
                     projectName: element.projectName
-                      ? element.projectName
+                      ? element.projectId + " - " + element.projectName
                       : "-- No Project --",
                     pid: element.pid,
                     propertyId: element.propertyId,
