@@ -30,6 +30,7 @@
                   UserRoleEnums.MANAGER,
                   UserRoleEnums.BDE,
                   UserRoleEnums.FRANCHISEE,
+                  UserRoleEnums.TC
                 ])
               "
               @click="addNewCommunicationTrailEntry()"
@@ -780,6 +781,12 @@
                   >
                      {{this.getUser.roles[0]}}
                   </v-chip>
+                  <v-chip
+                    text-color="red darken-2"
+                    v-if="newEntryUserType === 'Self'"
+                  >
+                     {{this.getUser.username}}
+                  </v-chip>
                 </v-col>
               </v-row>
               <!-- Appointment -->
@@ -936,6 +943,7 @@
                 UserRoleEnums.MANAGER,
                 UserRoleEnums.BDE,
                 UserRoleEnums.FRANCHISEE,
+                UserRoleEnums.TC,
               ])
             "
           >
