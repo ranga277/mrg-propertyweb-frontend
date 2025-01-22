@@ -215,7 +215,7 @@
                       {{ "City: " + item.propertyItemCol.city }}
                     </h2>
                     <h3 class="mb-0">
-                      {{ "ID: " + item.propertyItemCol.pid }}
+                      {{ "ID: " + item.propertyItemCol.propertyId }}
                     </h3>
                     <h4 class="mb-0">
                       {{ "Project: " + item.propertyItemCol.projectName }}
@@ -641,7 +641,7 @@ export default {
                   projectName: element.projectName
                     ? element.projectName
                     : "-- No Project --",
-                  pid: element.pid,
+                  propertyId: element.propertyId,
                   budget:
                     searchedTransactionType == "RENT"
                       ? "Rs. " +
