@@ -320,3 +320,25 @@ canvas.custom-canvas {
 .custom-prefix-text .v-text-field__prefix__text {
   color: black !important;
 }
+
+.carousel-item-container .v-image.v-carousel__item {
+  overflow: auto !important;
+
+  @media screen and (max-width: 450px) {
+    margin: 0 3%;
+  }
+
+  @media screen and (min-width: 450px) {
+    margin: 0 8.5%;
+  }
+}
+
+.carousel-wrapper {
+  @media screen and (max-width: 450px) {
+    margin: 0 3% !important;
+  }
+
+  @media screen and (min-width: 450px) {
+    margin: 0 8.5% !important;
+  }
+}

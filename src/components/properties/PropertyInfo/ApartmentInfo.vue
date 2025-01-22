@@ -233,7 +233,7 @@
         style="display: flex; align-items: center; gap: 10px"
       >
         <div>Project :</div>
-        {{ dataObj.projectId ? dataObj.projectId : "---" }}
+        {{ dataObj.projectId ? dataObj.projectId + " - " + dataObj.projectName : "---" }}
       </v-row>
       <v-row
         class="rowContainerWrapper pa-2 main-v-card-border-color-class"

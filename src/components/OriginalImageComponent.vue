@@ -1,0 +1,80 @@
+<template>
+  <v-img
+    style="background-color: rgb(209 209 209)"
+    :src="item.documentUrlOriginal"
+    lazy-src="../assets/placeholder.png"
+    @load="load(item)"
+    @error="error(item)"
+  >
+    <template v-slot:placeholder>
+      <v-row class="fill-height ma-0" align="center" justify="center">
+        <v-progress-circular
+          v-if="!isLoaded && item.documentUrlOriginal"
+          size="100"
+          width="10"
+          indeterminate
+          color="blue-grey darken-1"
+        ></v-progress-circular>
+        {{ item.documentUrlOriginal ? "" : "No Image" }}
+      </v-row>
+    </template>
+    <template v-slot:default>
+      <v-icon
+        v-if="item.imageError"
+        color="error"
+        depressed
+        size="30"
+        style="
+          position: absolute;
+          right: 0;
+          bottom: 0;
+          background-color: #ffffff;
+          border-radius: 50%;
+        "
+        >mdi-alert-circle</v-icon
+      >
+    </template>
+  </v-img>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      isLoaded: false,
+    };
+  },
+  props: {
+    item: Object,
+    isSold: Boolean,
+  },
+  methods: {
+    error(item) {
+      item.imageError = true;
+      this.isLoaded = true;
+    },
+    load(item) {
+      item.imageError = false;
+      this.isLoaded = true;
+    },
+  },
+};
+</script>
+
+<style>
+.sold-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg); /* Rotate the badge diagonally */
+  background-color: rgba(255, 0, 0, 0.8); /* Red background with transparency */
+  color: white;
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: 0 100px;
+  border-radius: 5px;
+  text-align: center;
+  pointer-events: none; /* Prevent interference with clicks */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Optional: Add some shadow for depth */
+}
+</style>

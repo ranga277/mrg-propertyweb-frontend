@@ -73,6 +73,22 @@
           :id="$route.params.id"
         /> </v-col
     ></v-row>
+    <v-row
+      class="rowContainerWrapper d-flex align-center justify-center py-3 list-wrapper-background-color"
+      style="flex: 0"
+    >
+      <v-btn
+        @click="actionButtonClicked"
+        :color="primaryColor"
+        variant="outlined"
+        style="font-weight: bold"
+        >{{
+          $route.params.id != "x"
+            ? "Update Property"
+            : "Create Property"
+        }}</v-btn
+      >
+    </v-row>
   </div>
 </template>
 
@@ -85,6 +101,7 @@ import { PropertyTypeEnums, UserRoleEnums } from "@/commons/enums";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { mapGetters } from "vuex";
+import EventBus from "@/commons/EventBus";
 
 export default {
   data() {
@@ -190,6 +207,9 @@ export default {
     }
   },
   methods: {
+    actionButtonClicked() {
+      EventBus.emit("property-create-update-action-btn-clicked", this.$route.query.type);
+    },
     checkUserPermissions(permission) {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },
