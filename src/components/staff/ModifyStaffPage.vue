@@ -115,6 +115,7 @@
                   hide-details
                   :rules="requiredRule"
                   required
+                  @update:modelValue="mobileNumberChanged"
                   v-on:keypress="isNumberPhoneNumber($event)"
                 ></v-text-field>
               </v-col>
