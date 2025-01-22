@@ -563,6 +563,12 @@ export default {
         options,
         (response) => {
           if (response) {
+            if (response.data.acceptableLocations.length > 0) {
+              response.data.acceptableLocations.forEach((element) => {
+                element.lng = element.longitude;
+                element.lat = element.latitude;
+              });
+            }
             this.requestObj = response.data;
             this.requestObj.budgetMinFormatted = this.formatProperties(
               this.requestObj.budgetMin
