@@ -1184,10 +1184,14 @@ export default {
       Service.getCalendarList(
         options,
         (response) => {
-          console.log("Caledat list loaded>>>>>>");
-          this.calendarId = this.getCalendarIdBySummary(
+          console.log("Calendar list loaded>>>>>>");
+          // this.calendarId = this.getCalendarIdBySummary(
+          //   response.data.items,
+          //   "cal-prop-web"
+          // );
+           this.calendarId = this.getCalendarIdBySummary(
             response.data.items,
-            "cal-prop-web"
+            "Bimsara Event- MRG"
           );
           if (this.calendarId) {
             this.fetchAppointments();
