@@ -487,6 +487,10 @@ export default {
 
   methods: {
     ...mapActions(["setProcessing"]),
+    formatProperties(value) {
+      if (value == 0) return "";
+      else return Math.round(value).toLocaleString("en-US");
+    },
     propertyClassChanged() {
       if (this.requestObj.propertyClass == PropertyTypeEnums.APARTMENT) {
         this.requestObj = JSON.parse(
@@ -560,6 +564,12 @@ export default {
         (response) => {
           if (response) {
             this.requestObj = response.data;
+            this.requestObj.budgetMinFormatted = this.formatProperties(
+              this.requestObj.budgetMin
+            );
+            this.requestObj.budgetMaxFormatted = this.formatProperties(
+              this.requestObj.budgetMax
+            );
             this.setProcessing(false);
           }
         },

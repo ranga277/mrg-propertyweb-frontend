@@ -1,12 +1,12 @@
 <template>
-  <div class="pa-2 content-wrap">
-    <v-row class="rowContainerWrapper mb-4" style="overflow-y: auto">
+  <div class="pa-0 content-wrap">
+    <v-row class="rowContainerWrapper main-v-card-border-color-class mb-2" style="overflow-y: auto;border-radius: 10px;">
       <v-col
         class="pa-0"
         style="display: flex; flex-direction: column; height: 100px; gap: 10px"
       >
         <div style="font-size: 16px" class="mb-2">
-          <v-card
+          <div
             variant="outlined"
             style="
               background-color: white;
@@ -14,7 +14,6 @@
               flex-direction: column;
               flex: 1 0 auto;
             "
-            rounded="lg"
           >
             <v-col>
               <v-form ref="formApartmentProperty">
@@ -2105,17 +2104,25 @@
                 </div>
               </v-form>
             </v-col>
-          </v-card>
+          </div>
         </div>
       </v-col>
     </v-row>
     <v-row
-      class="rowContainerWrapper"
-      style="display: flex; justify-content: center; flex: 0"
+      class="rowContainerWrapper d-flex align-center justify-center py-3 list-wrapper-background-color"
+      style="flex: 0"
     >
-      <v-btn class="main-txt-color-class" @click="actionButtonClicked">
-        Save
-      </v-btn>
+      <v-btn
+        @click="actionButtonClicked"
+        :color="primaryColor"
+        variant="outlined"
+        style="font-weight: bold"
+        >{{
+          $route.params.id != "x"
+            ? "Update Property"
+            : "Create Property"
+        }}</v-btn
+      >
     </v-row>
     <v-navigation-drawer
       class="customNavigationDrawer"
@@ -2779,7 +2786,6 @@ export default {
             this.setProcessing(false);
           },
           (err) => {
-            console.log(err);
             this.Alert.error(err.response.data.fault.description, true);
             this.setProcessing(false);
           }
@@ -2902,7 +2908,7 @@ export default {
             this.setProcessing(false);
           },
           (err) => {
-            console.log(err);
+            this.Alert.error(err.response.data.fault.description, true);
             this.setProcessing(false);
           }
         );

@@ -118,12 +118,11 @@
             </v-row> -->
 
             <!-- Location Selection -->
-            <v-row class="d-flex ma-1">
+            <!-- <v-row class="d-flex ma-1">
               <div class="mr-3 d-flex align-center">
                 <label class="mr-r"><strong>Location</strong></label>
               </div>
-
-              <!-- <v-col class="d-flex" cols="9"> -->
+            
               <div class="mr-3 d-flex align-center">
                 <input
                   type="radio"
@@ -161,8 +160,8 @@
                 />
                 <label for="setLocation" class="ma-1">Set The Location</label>
               </div>
-            </v-row>
-            <v-row class="ma-1" v-if="selectedLocation === 'setLocation'">
+            </v-row> -->
+            <!-- <v-row class="ma-1" v-if="selectedLocation === 'setLocation'">
               <input
                 type="text"
                 placeholder="Google Maps Location Coordinates"
@@ -175,7 +174,7 @@
                 "
                 class="rounded-lg pa-2"
               />
-            </v-row>
+            </v-row> -->
             <v-row class="ma-1">
               <label class="mb-1 mt-3"><strong> General Note</strong> </label>
               <br />

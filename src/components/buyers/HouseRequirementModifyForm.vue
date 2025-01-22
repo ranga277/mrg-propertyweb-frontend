@@ -299,15 +299,15 @@
         </div>
         <div style="flex: 1 0 auto">
           <v-text-field
-            v-model.number="inputObj.budgetMin"
-            type="number"
+            v-model="inputObj.budgetMinFormatted"
+            placeholder="Enter budget min amount"
             variant="outlined"
             density="compact"
-            persistent-counter
-            placeholder="Number"
             bg-color="white"
             hide-details
             :disabled="!inputObj.budgetFilter"
+            @input="onInput($event, 'budgetMin')"
+            v-on:keypress="blockFirstZero($event, 'budgetMin')"
           ></v-text-field>
         </div>
       </div>
@@ -320,15 +320,15 @@
         </div>
         <div style="flex: 1 0 auto">
           <v-text-field
-            v-model.number="inputObj.budgetMax"
-            type="number"
+            v-model="inputObj.budgetMaxFormatted"
+            placeholder="Enter budget max amount"
             variant="outlined"
             density="compact"
-            persistent-counter
-            placeholder="Number"
             bg-color="white"
             hide-details
             :disabled="!inputObj.budgetFilter"
+            @input="onInput($event, 'budgetMax')"
+            v-on:keypress="blockFirstZero($event, 'budgetMax')"
           ></v-text-field>
         </div>
       </div>
@@ -925,6 +925,34 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    onInput(event, propertyKey) {
+      let input = event.target.value.replace(/[^0-9.]/g, "");
+      if (input.length > 1 && input.startsWith("0")) {
+        input = input.slice(1);
+      }
+
+      let [integer, decimal] = input.split(".");
+
+      if (integer) {
+        integer = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      }
+
+      if (decimal) {
+        decimal = decimal.substring(0, 2);
+      }
+      this.inputObj[propertyKey + "Formatted"] = decimal
+        ? `${integer}.${decimal}`
+        : integer;
+      this.inputObj[propertyKey] = parseFloat(input) || 0;
+    },
+    blockFirstZero(event, propertyKey) {
+      if (
+        this.inputObj[propertyKey + "Formatted"].length === 0 &&
+        event.key === "0"
+      ) {
+        event.preventDefault();
+      }
+    },
     removeSelectedArea(item) {
       var allocatedAreasArray = JSON.parse(
         JSON.stringify(this.inputObj.acceptableLocations)
@@ -973,6 +1001,8 @@ export default {
       if (!this.inputObj.budgetFilter) {
         this.inputObj.budgetMax = 0;
         this.inputObj.budgetMin = 0;
+        this.inputObj.budgetMaxFormatted = "";
+        this.inputObj.budgetMinFormatted = "";
       }
     },
     openAddLocationsDialog(mode, item) {
