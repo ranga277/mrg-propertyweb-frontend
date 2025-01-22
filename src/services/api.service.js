@@ -641,6 +641,35 @@ class Service {
       })
       .catch((error) => errorCallback(error));
   }
+
+  signOut(callback, errorCallback) {
+    // Check if the user is logged in by checking sessionStorage
+    if (sessionStorage.getItem('loggedIn') !== 'true') {
+      console.log("User is not signed in. Sign-out skipped.");
+      if (callback) callback(); // Optionally handle this case in the callback
+      return;
+    }
+  
+    if (!this.initialized) {
+      return errorCallback("GAPI client not initialized. Call init() first.");
+    }
+  
+    const authInstance = gapi.auth2.getAuthInstance();
+    authInstance
+      .signOut()
+      .then(() => {
+        // Clear the sessionStorage logged-in status
+        sessionStorage.removeItem('loggedIn');
+        console.log("User signed out successfully");
+        if (callback) callback();
+      })
+      .catch((error) => {
+        console.error("Error signing out:", error);
+        if (errorCallback) errorCallback(error);
+      });
+  }
+  
+  
   
   
 
