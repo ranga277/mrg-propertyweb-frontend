@@ -1882,6 +1882,10 @@ export default {
         this.propertyClass
       ];
       this.categories = [];
+      for (let index = 0; index < this.categoryList.length; index++) {
+        const element = this.categoryList[index];
+        this.categories.push(element.value);
+      }
     },
   },
 };
