@@ -336,6 +336,7 @@
                         v-model="requestObj.ownership"
                         required
                         :rules="requiredRule"
+                        @update:modelValue="sellerStatusChanged"
                       >
                       </v-select>
                       <!-- <v-radio-group
@@ -2091,7 +2092,7 @@
                     ></v-text-field>
                   </div>
                   <div>
-                    <div class="pb-2">Contact person Instruction</div>
+                    <div class="pb-2">Contact person instruction</div>
                     <v-text-field
                       v-model="requestObj.inspectionInstruction"
                       density="compact"
@@ -2516,6 +2517,7 @@ export default {
         parkings: [],
         unitLayouts: [],
         attachedPhotos: [],
+        attachedVideos: [],
         inspectionPersonName: "",
         inspectionPersonContact: "",
         inspectionInstruction: "",
@@ -2686,6 +2688,10 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    sellerStatusChanged() {
+      this.requestObj.owners = null;
+      this.requestObj.note = null;
+    },
     sellerChanged() {
       if (this.requestObj.sameAsOwner) {
         this.setContactPerson(this.requestObj.sameAsOwner);
@@ -2820,7 +2826,6 @@ export default {
       Service.getApartment(
         options,
         (res) => {
-          console.log(res.data);
           this.requestObj = res.data;
           this.getProjectDetails(this.requestObj.projectId);
           //this.setRentAndSell("Get", this.requestObj.rentOrSell);

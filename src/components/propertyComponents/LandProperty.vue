@@ -3492,4 +3492,19 @@ export default {
   border-radius: 5px;
   background-color: #f3a2a0;
 }
+.active-button {
+  background-color: white !important;
+  color: #0b2f74 !important;
+  border-radius: 10px;
+  margin: 5px;
+  font-weight: bold;
+}
+
+.warning-button {
+  background-color: white !important;
+  color: #aa0011 !important;
+  border-radius: 10px;
+  margin: 5px;
+  font-weight: bold;
+}
 </style>
