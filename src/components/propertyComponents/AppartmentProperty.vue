@@ -1122,29 +1122,33 @@
                       >
                         <v-col class="pa-0 pr-3"> Furniture </v-col>
                         <v-col class="pa-0 pl-3">
-                          <v-radio-group
-                            v-model="requestObj.furniture"
-                            inline
+                          <v-select
+                            class="custom-error-field"
                             hide-details
+                            placeholder="Select furniture type"
+                            variant="outlined"
                             density="compact"
-                            style="display: flex"
-                            :color="primaryColor"
+                            :items="[
+                              {
+                                name: 'Unfurnished',
+                                value: 'Unfurnished',
+                              },
+                              {
+                                name: 'Furnished',
+                                value: 'Furnished',
+                              },
+                              {
+                                name: 'Semi Furnished',
+                                value: 'Semi_Furnished',
+                              },
+                            ]"
+                            v-model="requestObj.furniture"
+                            item-title="name"
+                            item-value="value"
+                            required
+                            :rules="[isRequired]"
                           >
-                            <div style="display: flex; gap: 10px">
-                              <v-radio
-                                label="Unfurnished"
-                                value="Unfurnished"
-                              ></v-radio>
-                              <v-radio
-                                label="Furnished"
-                                value="Furnished"
-                              ></v-radio>
-                              <v-radio
-                                label="Semi Furnished"
-                                value="Semi_Furnished"
-                              ></v-radio>
-                            </div>
-                          </v-radio-group>
+                          </v-select>
                         </v-col>
                       </v-row>
                     </v-col>
@@ -2509,7 +2513,7 @@ export default {
         noOfCommonBathrooms: 0,
         unitAreaSqft: 0,
         noOfBalconies: 0,
-        furniture: "Unfurnished",
+        furniture: null,
         unitDirection: "",
         condition: "",
         views: [],
@@ -2787,6 +2791,7 @@ export default {
         this.requestObj.rentOrSell &&
         this.requestObj.categories.length > 0 &&
         this.requestObj.ownership &&
+        this.requestObj.furniture &&
         this.requestObj.exclusive !== null &&
         this.requestObj.exclusive !== "" &&
         (this.towerList.length == 0 ||
@@ -2919,6 +2924,7 @@ export default {
         this.requestObj.rentOrSell &&
         this.requestObj.categories.length > 0 &&
         this.requestObj.ownership &&
+        this.requestObj.furniture &&
         this.requestObj.exclusive !== null &&
         this.requestObj.exclusive !== "" &&
         (this.towerList.length == 0 ||
