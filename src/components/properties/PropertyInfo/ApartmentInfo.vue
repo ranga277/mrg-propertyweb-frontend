@@ -293,6 +293,7 @@
         gap: 10px;
         border-top: 1px solid black;
       "
+      class="pt-3"
     >
       <v-row
         class="rowContainerWrapper"
@@ -1015,58 +1016,35 @@
     >
       Contact person details for inspection
     </v-row>
-    <v-row class="rowContainerWrapper">
-      <v-col class="pa-0 pr-3">
-        <v-row
-          class="rowContainerWrapper"
-          style="display: flex; align-items: center"
-          >Inspection Person name
-        </v-row>
-        <v-row
-          class="rowContainerWrapper"
-          style="display: flex; align-items: center"
-        >
-          {{
-            dataObj.inspectionPersonName ? dataObj.inspectionPersonName : "---"
-          }}
-        </v-row>
-      </v-col>
-      <v-col class="pa-0">
-        <v-row
-          class="rowContainerWrapper"
-          style="display: flex; align-items: center"
-          >Inspection Person contact
-        </v-row>
-        <v-row
-          class="rowContainerWrapper"
-          style="display: flex; align-items: center"
-        >
-          {{
-            dataObj.inspectionPersonContact
-              ? dataObj.inspectionPersonContact
-              : "---"
-          }}
-        </v-row>
-      </v-col>
-      <v-col class="pa-0 pl-3">
-        <v-row
-          class="rowContainerWrapper"
-          style="display: flex; align-items: center"
-        >
-          Inspection Instruction
-        </v-row>
-        <v-row
-          class="rowContainerWrapper"
-          style="display: flex; align-items: center"
-        >
-          {{
-            dataObj.inspectionInstruction
-              ? dataObj.inspectionInstruction
-              : "---"
-          }}
-        </v-row>
-      </v-col>
-    </v-row>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <v-row
+        class="rowContainerWrapper"
+        style="display: flex; align-items: center"
+      >
+        <v-col class="pa-0 pr-3"> Inspection person name : </v-col>
+        <v-col class="pa-0 pl-3">
+          {{ dataObj.inspectionPersonName? dataObj.inspectionPersonName : "---" }}
+        </v-col>
+      </v-row>
+      <v-row
+        class="rowContainerWrapper"
+        style="display: flex; align-items: center"
+      >
+        <v-col class="pa-0 pr-3"> Inspection person contact : </v-col>
+        <v-col class="pa-0 pl-3">
+          {{ dataObj.inspectionPersonContact? dataObj.inspectionPersonContact : "---" }}
+        </v-col>
+      </v-row>
+      <v-row
+        class="rowContainerWrapper"
+        style="display: flex; align-items: center"
+      >
+        <v-col class="pa-0 pr-3"> Inspection person instruction : </v-col>
+        <v-col class="pa-0 pl-3">
+          {{ dataObj.inspectionInstruction? dataObj.inspectionInstruction : "---" }}
+        </v-col>
+      </v-row>
+    </div>
   </v-col>
 </template>
 
