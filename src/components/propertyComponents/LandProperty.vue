@@ -2567,8 +2567,8 @@ export default {
       applicationList: [
         "Residential",
         "Commercial",
-        "Semi commercial",
-        "Main road facing",
+        "Semi Commercial",
+        "Main Road Facing",
       ],
       accessRoadList: ["Carpetted", "Tar", "Concrete", "Gravel", "Brick"],
       indoorFeatures: [
