@@ -110,9 +110,23 @@
               >
                 <div class="info-header">Location/map :</div>
                 <div class="info-text">
-                  {{
-                    propertyDetailObj.email ? propertyDetailObj.email : "---"
-                  }}
+                  <!-- {{
+                    propertyDetailObj.province &&
+                    propertyDetailObj.district &&
+                    propertyDetailObj.locationCity &&
+                    propertyDetailObj.dsDivision
+                      ? getLocation(propertyDetailObj)
+                      : "---"
+                  }} -->
+                  <v-btn
+                    :color="primaryColor"
+                    @click="viewLocation"
+                    variant="outlined"
+                    density="compact"
+                  >
+                    View
+                    <v-icon class="ml-2">mdi-map-marker</v-icon>
+                  </v-btn>
                 </div>
               </div>
             </v-col>
@@ -198,8 +212,7 @@
                   {{
                     setBudget(propertyDetailObj.rentOrSell, propertyDetailObj) >
                     0
-                      ? "Rs. " +
-                        getWithCommas(
+                      ? getWithCommas(
                           setBudget(
                             propertyDetailObj.rentOrSell,
                             propertyDetailObj
@@ -471,6 +484,23 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    viewLocation() {
+      console.log("View location clicked!");
+    },
+    getLocation(obj) {
+      if (obj.province && obj.district && obj.locationCity && obj.dsDivision) {
+        return (
+          obj.province +
+          ", " +
+          obj.district +
+          " District, " +
+          obj.locationCity +
+          " City, " +
+          obj.dsDivision +
+          " District Secretory Division"
+        );
+      } else return "";
+    },
     setBudget(searchedTransactionType, item) {
       var returnBudget = 0;
       switch (searchedTransactionType) {
@@ -702,6 +732,24 @@ export default {
         options,
         (response) => {
           this.propertyDetailObj = response.data;
+          if (this.propertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE) {
+            if (this.propertyDetailObj.indoorFeatures.length > 0) {
+              this.propertyDetailObj.indoorFeatures.sort((a, b) =>
+                a.name.localeCompare(b.name)
+              );
+            }
+            if (this.propertyDetailObj.otherAmenities.length > 0) {
+              this.propertyDetailObj.otherAmenities.sort((a, b) =>
+                a.name.localeCompare(b.name)
+              );
+            }
+            if (this.propertyDetailObj.sportingAndRecreational.length > 0) {
+              this.propertyDetailObj.sportingAndRecreational.sort((a, b) =>
+                a.name.localeCompare(b.name)
+              );
+            }
+          }
+
           this.setMainTabs(this.propertyDetailObj);
           EventBus.emit("property-detail-obj-emitted", this.propertyDetailObj);
           if (
@@ -732,6 +780,23 @@ export default {
         options,
         (response) => {
           this.propertyDetailObj = response.data;
+          if (this.propertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE) {
+            if (this.propertyDetailObj.indoorFeatures.length > 0) {
+              this.propertyDetailObj.indoorFeatures.sort((a, b) =>
+                a.name.localeCompare(b.name)
+              );
+            }
+            if (this.propertyDetailObj.otherAmenities.length > 0) {
+              this.propertyDetailObj.otherAmenities.sort((a, b) =>
+                a.name.localeCompare(b.name)
+              );
+            }
+            if (this.propertyDetailObj.sportingAndRecreational.length > 0) {
+              this.propertyDetailObj.sportingAndRecreational.sort((a, b) =>
+                a.name.localeCompare(b.name)
+              );
+            }
+          }
           this.setMainTabs(this.propertyDetailObj);
           EventBus.emit("property-detail-obj-emitted", this.propertyDetailObj);
           if (

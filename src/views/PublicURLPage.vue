@@ -372,12 +372,12 @@ export default {
                     propertyId: element.propertyId,
                     budget:
                       searchedTransactionType == "RENT"
-                        ? "Rs. " +
+                        ? 
                           CommonFunctions.numberWithCommas(
                             this.setBudget(searchedTransactionType, element)
                           ) +
                           "/month"
-                        : "Rs. " +
+                        : 
                           CommonFunctions.numberWithCommas(
                             this.setBudget(searchedTransactionType, element)
                           ),

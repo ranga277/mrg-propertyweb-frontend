@@ -157,7 +157,7 @@
                 {{ item.name }}
               </template>
               <template v-slot:[`item.distance`]="{ item }">
-                {{ item.distance }}
+                {{ item.distance + " Km" }}
               </template>
             </v-data-table>
           </v-card>
@@ -182,7 +182,7 @@
                 {{ item.name }}
               </template>
               <template v-slot:[`item.distance`]="{ item }">
-                {{ item.distance }}
+                {{ item.distance + " Km" }}
               </template>
             </v-data-table>
           </v-card>
@@ -209,7 +209,7 @@
                 {{ item.name }}
               </template>
               <template v-slot:[`item.distance`]="{ item }">
-                {{ item.distance }}
+                {{ item.distance + " Km" }}
               </template>
             </v-data-table>
           </v-card>
@@ -234,7 +234,7 @@
                 {{ item.name }}
               </template>
               <template v-slot:[`item.distance`]="{ item }">
-                {{ item.distance }}
+                {{ item.distance + " Km" }}
               </template>
             </v-data-table>
           </v-card>
@@ -261,7 +261,7 @@
                 {{ item.name }}
               </template>
               <template v-slot:[`item.distance`]="{ item }">
-                {{ item.distance }}
+                {{ item.distance + " Km" }}
               </template>
             </v-data-table>
           </v-card>

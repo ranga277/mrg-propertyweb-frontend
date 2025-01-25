@@ -2246,7 +2246,7 @@
                   {{ item.fullName }}
                 </div>
               </div>
-              <div v-else>No Franchisees</div>
+              <div v-else>No BDE Officers</div>
             </v-col>
           </v-col>
         </v-row>

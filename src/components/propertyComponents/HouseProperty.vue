@@ -36,6 +36,7 @@
                         </div>
                         <div>
                           <v-radio-group
+                            class="custom-error-field"
                             v-model="requestObj.rentOrSell"
                             inline
                             hide-details
@@ -724,6 +725,7 @@
                               placeholder=""
                               bg-color="white"
                               hide-details
+                              v-on:keypress="isNumberPositive($event)"
                             ></v-text-field>
                           </div>
                         </div>
@@ -808,6 +810,7 @@
                             placeholder=""
                             bg-color="white"
                             hide-details
+                            v-on:keypress="isNumberPositive($event)"
                           ></v-text-field>
                         </div>
                       </div>
@@ -891,6 +894,7 @@
                             placeholder=""
                             bg-color="white"
                             hide-details
+                            v-on:keypress="isNumberPositive($event)"
                           ></v-text-field>
                         </div>
                       </div>
@@ -975,6 +979,7 @@
                             placeholder=""
                             bg-color="white"
                             hide-details
+                            v-on:keypress="isNumberPositive($event)"
                           ></v-text-field>
                         </div>
                       </div>
@@ -1058,6 +1063,7 @@
                             placeholder=""
                             bg-color="white"
                             hide-details
+                            v-on:keypress="isNumberPositive($event)"
                           ></v-text-field>
                         </div>
                       </div>
@@ -1208,6 +1214,7 @@
                                 placeholder=""
                                 bg-color="white"
                                 hide-details
+                                v-on:keypress="isNumberPositive($event)"
                               ></v-text-field>
                             </div>
                           </div>
@@ -1238,6 +1245,7 @@
                                   placeholder=""
                                   bg-color="white"
                                   hide-details
+                                  v-on:keypress="isNumberPositive($event)"
                                 ></v-text-field>
                               </div>
                             </div>
@@ -1350,6 +1358,7 @@
                                   placeholder=""
                                   bg-color="white"
                                   hide-details
+                                  v-on:keypress="isNumberPositive($event)"
                                 ></v-text-field>
                               </div>
                             </div>
@@ -1436,6 +1445,7 @@
                                   hide-details
                                   density="compact"
                                   variant="outlined"
+                                  v-on:keypress="isNumberPositive($event)"
                                 >
                                 </v-text-field>
                               </div>
@@ -1465,6 +1475,7 @@
                                 placeholder=""
                                 bg-color="white"
                                 hide-details
+                                v-on:keypress="isNumberPositive($event)"
                               ></v-text-field>
                             </div>
                           </div>
@@ -1497,6 +1508,7 @@
                                   placeholder=""
                                   bg-color="white"
                                   hide-details
+                                  v-on:keypress="isNumberPositive($event)"
                                 ></v-text-field>
                               </div>
                             </div>
@@ -1507,7 +1519,12 @@
                             class="rowContainerWrapper"
                             style="display: flex; align-items: center"
                           >
-                            <v-col class="pa-0"> Furniture </v-col>
+                            <v-col class="pa-0">
+                              <div style="display: flex; gap: 5px">
+                                Furniture
+                                <div style="color: red">*</div>
+                              </div>
+                            </v-col>
                             <v-col class="pa-0">
                               <v-select
                                 class="custom-error-field"
@@ -1566,6 +1583,7 @@
                                   v-model="requestObj.hotWater"
                                   item-title="name"
                                   item-value="value"
+                                  clearable
                                 >
                                 </v-select>
                               </v-row>
@@ -1577,7 +1595,12 @@
                             class="rowContainerWrapper"
                             style="display: flex; align-items: center"
                           >
-                            <v-col class="pa-0"> Electricity </v-col>
+                            <v-col class="pa-0">
+                              <div style="display: flex; gap: 5px">
+                                Electricity
+                                <div style="color: red">*</div>
+                              </div>
+                            </v-col>
                             <v-col class="pa-0">
                               <v-select
                                 class="custom-error-field"
@@ -1587,8 +1610,8 @@
                                 density="compact"
                                 :items="[
                                   {
-                                    name: '3- Phase',
-                                    value: '3- Phase',
+                                    name: '3-Phase',
+                                    value: '3-Phase',
                                   },
                                   {
                                     name: 'Single Phase',
@@ -1636,8 +1659,9 @@
                         <v-col
                           v-for="(item, idx) in requestObj.floors"
                           :key="idx"
-                          class="px-0 pt-0"
+                          class="main-v-card-border-color-class pa-3 list-wrapper-background-color mb-3"
                           cols="12"
+                          style="border-radius: 10px"
                         >
                           <div
                             style="
@@ -1648,7 +1672,12 @@
                             "
                             class="pb-2"
                           >
-                            Floor {{ idx + 1 }} - {{ item.name }}
+                            <div
+                              style="display: flex; gap: 5px; font-weight: bold"
+                            >
+                              Floor {{ idx + 1 }}
+                            </div>
+
                             <v-spacer></v-spacer>
                             <div
                               style="
@@ -1658,22 +1687,58 @@
                                 font-size: 16px;
                               "
                             >
-                              Ground Type :
+                              <div style="display: flex; gap: 5px">
+                                Name
+                                <div style="color: red">*</div>
+                              </div>
+                              <v-text-field
+                                class="mr-4 custom-error-field"
+                                v-model="item.name"
+                                variant="outlined"
+                                density="compact"
+                                persistent-counter
+                                placeholder="Enter floor name"
+                                bg-color="white"
+                                hide-details
+                                width="300px"
+                                required
+                                :rules="requiredRule"
+                              ></v-text-field>
+                            </div>
+                            <div
+                              style="
+                                display: flex;
+                                align-items: center;
+                                gap: 10px;
+                                font-size: 16px;
+                              "
+                            >
+                              <div style="display: flex; gap: 5px">
+                                Ground Type
+                                <div style="color: red">*</div>
+                              </div>
                               <v-select
                                 class="custom-error-field"
                                 v-model="item.ground"
                                 placeholder="Select ground"
-                                label="Ground"
                                 hide-details
                                 density="compact"
-                                :items="ground"
+                                :items="groundTypes"
                                 variant="outlined"
                                 width="200px"
                                 required
+                                bg-color="white"
                                 :rules="[isRequired]"
                               >
                               </v-select>
                             </div>
+                            <v-icon
+                              class="ml-6"
+                              :color="primaryColor"
+                              @click="removeFloor(idx)"
+                            >
+                              mdi-close
+                            </v-icon>
                           </div>
                           <div
                             style="
@@ -1708,6 +1773,7 @@
                                     placeholder=""
                                     bg-color="white"
                                     hide-details
+                                    v-on:keypress="isNumberPositive($event)"
                                   ></v-text-field>
                                 </div>
                               </div>
@@ -1741,6 +1807,7 @@
                                       placeholder=""
                                       bg-color="white"
                                       hide-details
+                                      v-on:keypress="isNumberPositive($event)"
                                     ></v-text-field>
                                   </div>
                                 </div>
@@ -1771,6 +1838,7 @@
                                       placeholder=""
                                       bg-color="white"
                                       hide-details
+                                      v-on:keypress="isNumberPositive($event)"
                                     ></v-text-field>
                                   </div>
                                 </div>
@@ -1782,7 +1850,7 @@
                           <v-btn
                             style="display: flex"
                             class="main-txt-color-class"
-                            @click="addNewItem('Floors')"
+                            @click="addFloors"
                             >+ Add Floor</v-btn
                           >
                         </v-col>
@@ -2730,6 +2798,8 @@
                                         density="compact"
                                         hide-details
                                         variant="outlined"
+                                        :rules="[currencyValueTypeRule]"
+                                        required
                                       >
                                       </v-autocomplete>
                                     </v-col>
@@ -3002,7 +3072,7 @@
                   {{ item.fullName }}
                 </div>
               </div>
-              <div v-else>No Franchisees</div>
+              <div v-else>No BDE Officers</div>
             </v-col>
           </v-col>
         </v-row>
@@ -3615,7 +3685,18 @@ export default {
         "River View",
         "Paddy Field View",
       ],
-      ground: ["Cut Cement", "Terrazzo"],
+      groundTypes: [
+        "Cut Cement",
+        "Terrazzo",
+        "Hardwood",
+        "Laminate",
+        "Stone",
+        "Concrete",
+        "Tile",
+        "Carpet",
+        "Polished Concrete",
+        "Other",
+      ],
       applicationList: [
         "Residential",
         "Commercial",
@@ -3707,6 +3788,18 @@ export default {
         return true; // No validation needed if managementFee is 0 or less
       };
     },
+    currencyValueTypeRule() {
+      return (value) => {
+        // Check if managementFee is greater than 0
+        if (this.requestObj.sellInformation.currencyValue > 0) {
+          return (
+            !!value ||
+            "Currency Type is required if Currency value is greater than 0."
+          );
+        }
+        return true; // No validation needed if managementFee is 0 or less
+      };
+    },
   },
   watch: {
     computedLocation(newVal) {
@@ -3759,6 +3852,21 @@ export default {
         this.rent = false;
         this.sell = false;
       }
+      if (this.requestObj.indoorFeatures.length > 0) {
+        this.requestObj.indoorFeatures.sort((a, b) =>
+          a.name.localeCompare(b.name)
+        );
+      }
+      if (this.requestObj.otherAmenities.length > 0) {
+        this.requestObj.otherAmenities.sort((a, b) =>
+          a.name.localeCompare(b.name)
+        );
+      }
+      if (this.requestObj.sportingAndRecreational.length > 0) {
+        this.requestObj.sportingAndRecreational.sort((a, b) =>
+          a.name.localeCompare(b.name)
+        );
+      }
     }
     this.categoryList = JSON.parse(JSON.stringify(SubCategoriesJson))[
       PropertyTypeEnums.HOUSE
@@ -3779,6 +3887,14 @@ export default {
     //     this.requestObj.parkings.length = val;
     //   }
     // },
+    removeFloor(idx) {
+      this.requestObj.floors.splice(idx, 1);
+    },
+    isNumberPositive(e) {
+      let char = String.fromCharCode(e.keyCode);
+      if (/^[0-9]+$/.test(char)) return true;
+      else e.preventDefault();
+    },
     sellerStatusChanged() {
       this.requestObj.owners = null;
       this.requestObj.note = null;
@@ -3872,7 +3988,10 @@ export default {
         (this.requestObj.floors.length == 0 ||
           (this.requestObj.floors.length > 0 &&
             this.requestObj.floors.find(
-              (x) => x.ground == null || x.ground == "" || x.ground == undefined
+              (x) =>
+                (x.ground == null && x.name == null) ||
+                (x.ground == "" && x.name == "") ||
+                (x.ground == undefined && x.name == undefined)
             ) == null))
       ) {
         this.setProcessing(true);
@@ -3973,6 +4092,21 @@ export default {
               this.getAgent(this.requestObj.rentAgentId, "RENT");
             }
           }
+          if (this.requestObj.indoorFeatures.length > 0) {
+            this.requestObj.indoorFeatures.sort((a, b) =>
+              a.name.localeCompare(b.name)
+            );
+          }
+          if (this.requestObj.otherAmenities.length > 0) {
+            this.requestObj.otherAmenities.sort((a, b) =>
+              a.name.localeCompare(b.name)
+            );
+          }
+          if (this.requestObj.sportingAndRecreational.length > 0) {
+            this.requestObj.sportingAndRecreational.sort((a, b) =>
+              a.name.localeCompare(b.name)
+            );
+          }
           this.setProcessing(false);
         },
         (err) => {
@@ -3999,7 +4133,10 @@ export default {
         (this.requestObj.floors.length == 0 ||
           (this.requestObj.floors.length > 0 &&
             this.requestObj.floors.find(
-              (x) => x.ground == null || x.ground == "" || x.ground == undefined
+              (x) =>
+                (x.ground == null && x.name == null) ||
+                (x.ground == "" && x.name == "") ||
+                (x.ground == undefined && x.name == undefined)
             ) == null))
       ) {
         this.setProcessing(true);
@@ -4612,6 +4749,16 @@ export default {
     //     noOfACs: 0,
     //   });
     // },
+    addFloors() {
+      this.requestObj.noOfFloors++;
+      this.requestObj.floors.push({
+        name: "",
+        ground: null,
+        noOfBedRooms: 0,
+        noOfAttachedBathrooms: 0,
+        noOfACs: 0,
+      });
+    },
     addNewItem(type, isDistanceAvailable = false) {
       this.addItemObj.title = type;
       this.addItemObj.showDistance = isDistanceAvailable;
@@ -4680,16 +4827,16 @@ export default {
 
           break;
 
-        case "Floors":
-          this.requestObj.noOfFloors++;
-          this.requestObj.floors.push({
-            name: val,
-            ground: null,
-            noOfBedRooms: 0,
-            noOfAttachedBathrooms: 0,
-            noOfACs: 0,
-          });
-          break;
+        // case "Floors":
+        //   this.requestObj.noOfFloors++;
+        //   this.requestObj.floors.push({
+        //     name: val,
+        //     ground: null,
+        //     noOfBedRooms: 0,
+        //     noOfAttachedBathrooms: 0,
+        //     noOfACs: 0,
+        //   });
+        //   break;
 
         default:
           break;
@@ -4857,7 +5004,10 @@ export default {
                 ? this.requestObj.sellInformation.managementFeeType != null
                   ? true
                   : false
-                : true)
+                : true) &&
+              (this.requestObj.sellInformation.currencyValue == 0 ||
+                (this.requestObj.sellInformation.currencyValue > 0 &&
+                  this.requestObj.sellInformation.currencyType))
             ) {
               valid = true;
             }
@@ -4885,7 +5035,10 @@ export default {
                 ? this.requestObj.sellInformation.managementFeeType != null
                   ? true
                   : false
-                : true)
+                : true) &&
+              (this.requestObj.sellInformation.currencyValue == 0 ||
+                (this.requestObj.sellInformation.currencyValue > 0 &&
+                  this.requestObj.sellInformation.currencyType))
             ) {
               valid = true;
             }
