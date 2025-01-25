@@ -69,16 +69,16 @@
           style="border-radius: 10px; border: 1px solid #d3d3d3"
           :style="{ 'overflow-y': scrollNotNeeded ? 'none' : 'auto' }"
         >
-          <ApartmentInfo :isPublic="isPublic"
+          <ApartmentInfo :isPublic="isPublic" :isBuyerRequirementMode="isBuyerRequirementMode"
             :unitRequestObj="unitRequestObj"
             :projectRequestObj="projectRequestObj"
             v-if="unitRequestObj.propertyClass == PropertyTypeEnums.APARTMENT"
           />
-          <HouseInfo :isPublic="isPublic"
+          <HouseInfo :isPublic="isPublic" :isBuyerRequirementMode="isBuyerRequirementMode"
             :unitRequestObj="unitRequestObj"
             v-if="unitRequestObj.propertyClass == PropertyTypeEnums.HOUSE"
           />
-          <LandInfo :isPublic="isPublic"
+          <LandInfo :isPublic="isPublic" :isBuyerRequirementMode="isBuyerRequirementMode"
             :unitRequestObj="unitRequestObj"
             v-if="unitRequestObj.propertyClass == PropertyTypeEnums.LAND"
           />
@@ -122,6 +122,7 @@ export default {
     propertyProjectDetailObj: Object,
     isPublic: Boolean,
     scrollNotNeeded: Boolean,
+    isBuyerRequirementMode: Boolean
   },
   watch: {
     propertyDetailObj: function (val) {

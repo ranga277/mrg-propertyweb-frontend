@@ -2566,9 +2566,9 @@ export default {
       ground: ["Cut Cement", "Terrazzo"],
       applicationList: [
         "Residential",
+        "Agricultural",
         "Commercial",
         "Semi Commercial",
-        "Main Road Facing",
       ],
       accessRoadList: ["Carpetted", "Tar", "Concrete", "Gravel", "Brick"],
       indoorFeatures: [

@@ -3284,22 +3284,22 @@ export default {
         electricity: null,
         indoorFeatures: [
           {
-            name: "Maid's Room",
+            name: "Maid Room",
             selected: false,
             checkBoxVisible: true,
           },
           {
-            name: "Maid's Toilet",
+            name: "Maid Toilet",
             selected: false,
             checkBoxVisible: true,
           },
           {
-            name: "Driver's Room",
+            name: "Driver Room",
             selected: false,
             checkBoxVisible: true,
           },
           {
-            name: "Driver's Toilet",
+            name: "Driver Toilet",
             selected: false,
             checkBoxVisible: true,
           },

@@ -167,12 +167,12 @@
                       style="padding-left: 0; padding-right: 0"
                     >
                       <PropertyDetailsComponent
-                        style="height: 100vh"
                         :selectedProperty="item.allDetails"
                         :initSelectedTab="'PROPERTY_INFO'"
                         :showOnlySubTabs="true"
                         :isPublic="true"
                         :scrollNotNeeded="false"
+                        :isBuyerRequirementMode="true"
                       />
                     </td>
                   </tr>

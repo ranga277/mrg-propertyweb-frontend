@@ -257,8 +257,8 @@
                       >
                         <PropertyDetailsComponent
                           :isPublic="false"
+                          :isBuyerRequirementMode="true"
                           :scrollNotNeeded="true"
-                          style="height: 100vh"
                           :selectedProperty="item.allDetails"
                           :initSelectedTab="'PROPERTY_INFO'"
                           :showOnlySubTabs="true"

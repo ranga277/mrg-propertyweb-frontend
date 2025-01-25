@@ -4,9 +4,8 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      height: 100px;
-      flex: 1 0 auto;
     "
+    :style="{height: isBuyerRequirementMode? 'none' : '100px', flex: isBuyerRequirementMode? 'none' : '1 0 auto' }"
   >
     <div style="display: flex; flex-direction: column; gap: 10px">
       <v-row
@@ -971,6 +970,7 @@ export default {
     unitRequestObj: Object,
     isPublic: Boolean,
     projectRequestObj: Object,
+    isBuyerRequirementMode: Boolean
   },
   watch: {
     unitRequestObj: {

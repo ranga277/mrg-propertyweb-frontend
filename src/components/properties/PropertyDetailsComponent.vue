@@ -288,6 +288,7 @@
           :tabType="tabType"
           :isPublic="isPublic"
           :scrollNotNeeded="scrollNotNeeded"
+          :isBuyerRequirementMode="isBuyerRequirementMode"
           :propertyDetailObj="propertyDetailObj"
           :propertyProjectDetailObj="propertyProjectDetailObj"
         />
@@ -301,12 +302,14 @@
           :tabType="tabType"
           :propertyDetailObj="propertyDetailObj"
           :showOnlySubTabs="showOnlySubTabs"
+          :isBuyerRequirementMode="isBuyerRequirementMode"
         />
         <PropertyVideosComponent
           :activeTab="activeSubTab"
           :tabType="tabType"
           :propertyDetailObj="propertyDetailObj"
           :showOnlySubTabs="showOnlySubTabs"
+          :isBuyerRequirementMode="isBuyerRequirementMode"
         />
         <PropertyDocsAdditonalComponent
           :activeTab="activeSubTab"
@@ -409,6 +412,7 @@ export default {
     showOnlySubTabs: Boolean,
     isPublic: Boolean,
     scrollNotNeeded: Boolean,
+    isBuyerRequirementMode: Boolean
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
