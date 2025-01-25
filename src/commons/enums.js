@@ -50,7 +50,11 @@ export const FilteringOperators = {
 
 export const StaffTypesEnums = {
     BDE: 'BDE',
-    TRANS_COORDINATOR: 'TRANS_COORDINATOR',
+    CEO: "CEO",
+    MANAGER: "MANAGER",
+    STAFF: "STAFF_GENERAL",
+    TC: "TC",
+    DATA_ENTRY: "DATA_ENTRY"
 }
 
 export const DocumentStatusEnums = {
