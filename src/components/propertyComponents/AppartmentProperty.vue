@@ -1147,7 +1147,7 @@
                               },
                               {
                                 name: 'Semi Furnished',
-                                value: 'Semi_Furnished',
+                                value: 'Semi Furnished',
                               },
                             ]"
                             v-model="requestObj.furniture"

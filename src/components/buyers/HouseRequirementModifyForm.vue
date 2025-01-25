@@ -881,7 +881,7 @@ export default {
         },
       ],
       furnishingTypes: ["Furnished", "Semi Furnished", "Unfurnished"],
-      electricityTypes: ["3 Phase", "Single Phase"],
+      electricityTypes: ["3-Phase", "Single Phase"],
       conditionTypes: ["Brand New", "Refurbished", "Used"],
       applicationTypes: [
         "Residential",

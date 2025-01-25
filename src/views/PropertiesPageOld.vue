@@ -333,7 +333,7 @@
                                 <v-checkbox
                                   density="compact"
                                   hide-details
-                                  label="Semi furnished"
+                                  label="Semi Furnished"
                                 ></v-checkbox>
                               </v-col>
                             </v-row>

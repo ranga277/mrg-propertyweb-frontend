@@ -458,7 +458,7 @@
               ></v-radio>
               <v-radio
                 label="Semi Furnished"
-                value="Semi_Furnished"
+                value="Semi Furnished"
                 :color="primaryColor"
               ></v-radio>
             </div>
