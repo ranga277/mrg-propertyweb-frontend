@@ -3678,7 +3678,7 @@ export default {
         "South East",
         "South West",
       ],
-      conditionList: ["Brand new", "Refurbished", "Used"],
+      conditionList: ["Brand New", "Refurbished", "Used"],
       viewsList: [
         "Sea View",
         "Mountain View",
