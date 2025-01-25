@@ -34,14 +34,12 @@
     </div>
     <div
       v-if="items.length > 0"
-      style="
-        flex: 1 0 auto;
-        overflow-y: auto;
-        height: 100px;
-        border-radius: 10px;
-        display: flex;
-        flex-direction: column;
-      "
+      style="border-radius: 10px; display: flex; flex-direction: column"
+      :style="{
+        height: isBuyerRequirementMode ? 'none' : '100px',
+        flex: isBuyerRequirementMode ? 'none' : '1 0 auto',
+        'overflow-y': isBuyerRequirementMode ? 'none' : 'auto',
+      }"
       class="main-v-card-border-color-class list-wrapper-background-color mt-3"
     >
       <VideoSliderComponent
@@ -93,6 +91,7 @@ export default {
     tabType: Object,
     propertyDetailObj: Object,
     showOnlySubTabs: Boolean,
+    isBuyerRequirementMode: Boolean,
   },
   components: {
     VideoSliderComponent,

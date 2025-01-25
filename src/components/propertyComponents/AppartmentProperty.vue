@@ -847,6 +847,7 @@
                             hide-details
                             variant="outlined"
                             :disabled="Object.keys(selectedProject).length == 0"
+                            v-on:keypress="isNumberPositive($event)"
                           >
                           </v-text-field>
                         </v-col>
@@ -870,6 +871,7 @@
                             min="0"
                             hide-details
                             variant="outlined"
+                            v-on:keypress="isNumberPositive($event)"
                           >
                           </v-text-field>
                         </v-col>
@@ -891,6 +893,7 @@
                             min="0"
                             hide-details
                             variant="outlined"
+                            v-on:keypress="isNumberPositive($event)"
                           >
                           </v-text-field>
                         </v-col>
@@ -912,6 +915,7 @@
                             min="0"
                             hide-details
                             variant="outlined"
+                            v-on:keypress="isNumberPositive($event)"
                           >
                           </v-text-field>
                         </v-col>
@@ -933,6 +937,7 @@
                             min="0"
                             hide-details
                             variant="outlined"
+                            v-on:keypress="isNumberPositive($event)"
                           >
                           </v-text-field>
                         </v-col>
@@ -954,6 +959,7 @@
                             min="0"
                             hide-details
                             variant="outlined"
+                            v-on:keypress="isNumberPositive($event)"
                           >
                           </v-text-field>
                         </v-col>
@@ -975,6 +981,7 @@
                             type="number"
                             min="0"
                             density="compact"
+                            v-on:keypress="isNumberPositive($event)"
                           >
                           </v-text-field>
                         </v-col>
@@ -996,6 +1003,7 @@
                             min="0"
                             hide-details
                             variant="outlined"
+                            v-on:keypress="isNumberPositive($event)"
                           >
                           </v-text-field>
                         </v-col>
@@ -1139,7 +1147,7 @@
                               },
                               {
                                 name: 'Semi Furnished',
-                                value: 'Semi_Furnished',
+                                value: 'Semi Furnished',
                               },
                             ]"
                             v-model="requestObj.furniture"
@@ -1203,6 +1211,7 @@
                         type="number"
                         min="0"
                         hide-details
+                        v-on:keypress="isNumberPositive($event)"
                       >
                       </v-text-field>
                     </v-col>
@@ -2007,6 +2016,8 @@
                                 density="compact"
                                 hide-details
                                 variant="outlined"
+                                :rules="[currencyValueTypeRule]"
+                                required
                               >
                               </v-autocomplete>
                             </v-col>
@@ -2272,7 +2283,7 @@
                   {{ item.fullName }}
                 </div>
               </div>
-              <div v-else>No Franchisees</div>
+              <div v-else>No BDE Officers</div>
             </v-col>
           </v-col>
         </v-row>
@@ -2648,6 +2659,18 @@ export default {
         return true; // No validation needed if managementFee is 0 or less
       };
     },
+    currencyValueTypeRule() {
+      return (value) => {
+        // Check if managementFee is greater than 0
+        if (this.requestObj.sellInformation.currencyValue > 0) {
+          return (
+            !!value ||
+            "Currency Type is required if Currency value is greater than 0."
+          );
+        }
+        return true; // No validation needed if managementFee is 0 or less
+      };
+    },
   },
   props: {
     type: String,
@@ -2692,6 +2715,11 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    isNumberPositive(e) {
+      let char = String.fromCharCode(e.keyCode);
+      if (/^[0-9]+$/.test(char)) return true;
+      else e.preventDefault();
+    },
     sellerStatusChanged() {
       this.requestObj.owners = null;
       this.requestObj.note = null;
@@ -3822,7 +3850,10 @@ export default {
                 ? this.requestObj.sellInformation.managementFeeType != null
                   ? true
                   : false
-                : true)
+                : true) &&
+              (this.requestObj.sellInformation.currencyValue == 0 ||
+                (this.requestObj.sellInformation.currencyValue > 0 &&
+                  this.requestObj.sellInformation.currencyType))
             ) {
               valid = true;
             }
@@ -3850,7 +3881,10 @@ export default {
                 ? this.requestObj.sellInformation.managementFeeType != null
                   ? true
                   : false
-                : true)
+                : true) &&
+              (this.requestObj.sellInformation.currencyValue == 0 ||
+                (this.requestObj.sellInformation.currencyValue > 0 &&
+                  this.requestObj.sellInformation.currencyType))
             ) {
               valid = true;
             }

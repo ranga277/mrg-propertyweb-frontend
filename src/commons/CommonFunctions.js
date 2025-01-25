@@ -300,7 +300,7 @@ class CommonFunctions {
         return returnVal;
     }
 
-    numberWithCommas(x) {
+    numberWithCommas(x, currenyType = 'LKR') {
         if (x) {
             x = parseFloat(x).toFixed(2);
             var pattern = /(-?\d+)(\d{3})/;
@@ -308,9 +308,9 @@ class CommonFunctions {
                 x = x.replace(pattern, "$1,$2");
             }
 
-            return x;
+            return currenyType + ". " + x;
         } else {
-            return "0.00";
+            return currenyType + ". " + "0.00";
         }
     }
 

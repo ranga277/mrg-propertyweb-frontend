@@ -263,6 +263,11 @@
                   {{ setEmailValue(item.emails) }}
                 </div>
               </template>
+              <template v-slot:[`item.type`]="{ item }">
+                <div v-if="item">
+                  {{ underScoreRemove(item.type) }}
+                </div>
+              </template>
               <template v-slot:[`item.country`]="{ item }">
                 <div v-if="item">
                   {{
@@ -391,6 +396,7 @@ export default {
       itemsPerPage: 13,
       headers: [
         { title: "Name", key: "fullName" },
+        { title: "Role Type", key: "type" },
         { title: "WhatsApp", key: "whatsAppNumber" },
         { title: "Mobile", key: "mobileNumber" },
         { title: "Address", key: "address" },
@@ -440,6 +446,9 @@ export default {
     this.getStaffCount(this.currentPage, this.itemsPerPage);
   },
   methods: {
+    underScoreRemove(item) {
+      return CommonFunctions.underScoreRemove(item);
+    },
     setEmailValue(emails) {
       if (emails.length > 0) {
         var arr = [];

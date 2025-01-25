@@ -2246,7 +2246,7 @@
                   {{ item.fullName }}
                 </div>
               </div>
-              <div v-else>No Franchisees</div>
+              <div v-else>No BDE Officers</div>
             </v-col>
           </v-col>
         </v-row>
@@ -2566,9 +2566,9 @@ export default {
       ground: ["Cut Cement", "Terrazzo"],
       applicationList: [
         "Residential",
+        "Agricultural",
         "Commercial",
-        "Semi commercial",
-        "Main road facing",
+        "Semi Commercial",
       ],
       accessRoadList: ["Carpetted", "Tar", "Concrete", "Gravel", "Brick"],
       indoorFeatures: [

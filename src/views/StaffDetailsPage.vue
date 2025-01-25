@@ -105,7 +105,8 @@
                       "
                     >
                       <div class="info-header">Emails :</div>
-                      <div v-if="staffObj.emails.length > 0"
+                      <div
+                        v-if="staffObj.emails.length > 0"
                         class="info-text"
                         style="
                           display: flex;
@@ -614,7 +615,11 @@ import VideoUploadNavigationDrawer from "@/components/VideoUploadNavigationDrawe
 import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavigationDrawer.vue";
 import VideoChangeOrderNavigationDrawer from "@/components/VideoChangeOrderNavigationDrawer.vue";
 import { mapGetters } from "vuex";
-import { PropertyStatusEnums, UserRoleEnums } from "@/commons/enums";
+import {
+  PropertyStatusEnums,
+  StaffTypesEnums,
+  UserRoleEnums,
+} from "@/commons/enums";
 
 export default {
   data() {
@@ -828,40 +833,139 @@ export default {
         },
       };
 
-      if (this.staffObj.transactionType == "RENT") {
+      if (this.staffObj.type == StaffTypesEnums.BDE) {
+        if (this.staffObj.transactionType == "RENT") {
+          options.data.filterData.push(
+            {
+              property: "rentAgentId",
+              value: this.staffId,
+              operator: this.FilteringOperators.STRING_EQUAL,
+            },
+            {
+              property: "own",
+              value: this.isfilterByOwn([
+                UserRoleEnums.BDE,
+                UserRoleEnums.FRANCHISEE,
+              ]),
+              operator: this.FilteringOperators.CUSTOM,
+              groupingOperator: "AND",
+            },
+            {
+              property: "createdBy",
+              value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+                ? this.getUser.id
+                : null,
+              operator: this.FilteringOperators.STRING_EQUAL,
+              groupingOperator: "AND",
+            },
+            ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+              ? [
+                  {
+                    property: "status",
+                    value: PropertyStatusEnums.REGISTERED,
+                    operator: this.FilteringOperators.STRING_EQUAL,
+                    groupingOperator: "AND",
+                  },
+                ]
+              : []),
+            {
+              property: "propertyId",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              group: "search",
+              groupingOperator: "AND",
+            },
+            {
+              property: "locationCity",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+              group: "search",
+            }
+          );
+        } else if (this.staffObj.transactionType == "SELL") {
+          options.data.filterData.push(
+            {
+              property: "sellAgentId",
+              value: this.staffId,
+              operator: this.FilteringOperators.STRING_EQUAL,
+            },
+            {
+              property: "own",
+              value: this.isfilterByOwn([
+                UserRoleEnums.BDE,
+                UserRoleEnums.FRANCHISEE,
+              ]),
+              operator: this.FilteringOperators.CUSTOM,
+              groupingOperator: "AND",
+            },
+            {
+              property: "createdBy",
+              value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+                ? this.getUser.id
+                : null,
+              operator: this.FilteringOperators.STRING_EQUAL,
+              groupingOperator: "AND",
+            },
+            ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+              ? [
+                  {
+                    property: "status",
+                    value: PropertyStatusEnums.REGISTERED,
+                    operator: this.FilteringOperators.STRING_EQUAL,
+                    groupingOperator: "AND",
+                  },
+                ]
+              : []),
+            {
+              property: "propertyId",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              group: "search",
+              groupingOperator: "AND",
+            },
+            {
+              property: "locationCity",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+              group: "search",
+            }
+          );
+        }
+      } else if (
+        this.staffObj.type == StaffTypesEnums.CEO ||
+        this.staffObj.type == StaffTypesEnums.MANAGER ||
+        this.staffObj.type == StaffTypesEnums.STAFF
+      ) {
         options.data.filterData.push(
           {
-            property: "rentAgentId",
-            value: this.staffId,
-            operator: this.FilteringOperators.STRING_EQUAL,
+            property: "propertyId",
+            value: this.searchStr,
+            operator: "CONTAINS",
+            group: "search",
           },
           {
-            property: "own",
-            value: this.isfilterByOwn([
-              UserRoleEnums.BDE,
-              UserRoleEnums.FRANCHISEE,
-            ]),
-            operator: this.FilteringOperators.CUSTOM,
-            groupingOperator: "AND",
-          },
+            property: "locationCity",
+            value: this.searchStr,
+            operator: "CONTAINS",
+            groupingOperator: "OR",
+            group: "search",
+          }
+        );
+      } else if (this.staffObj.type == StaffTypesEnums.DATA_ENTRY) {
+        options.data.filterData.push(
           {
             property: "createdBy",
-            value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-              ? this.getUser.id
-              : null,
+            value: this.staffObj.staffId,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "status",
+            value: PropertyStatusEnums.REGISTERED,
             operator: this.FilteringOperators.STRING_EQUAL,
             groupingOperator: "AND",
           },
-          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-            ? [
-                {
-                  property: "status",
-                  value: PropertyStatusEnums.REGISTERED,
-                  operator: this.FilteringOperators.STRING_EQUAL,
-                  groupingOperator: "AND",
-                },
-              ]
-            : []),
           {
             property: "propertyId",
             value: this.searchStr,
@@ -877,40 +981,22 @@ export default {
             group: "search",
           }
         );
-      } else if (this.staffObj.transactionType == "SELL") {
+      } else {
         options.data.filterData.push(
           {
-            property: "sellAgentId",
-            value: this.staffId,
+            property: "status",
+            value: PropertyStatusEnums.TRANSACTION_PENDING,
             operator: this.FilteringOperators.STRING_EQUAL,
+
+            group: "status",
           },
           {
-            property: "own",
-            value: this.isfilterByOwn([
-              UserRoleEnums.BDE,
-              UserRoleEnums.FRANCHISEE,
-            ]),
-            operator: this.FilteringOperators.CUSTOM,
-            groupingOperator: "AND",
-          },
-          {
-            property: "createdBy",
-            value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-              ? this.getUser.id
-              : null,
+            property: "status",
+            value: PropertyStatusEnums.TRANSACTION_COMPLETED,
             operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
+            groupingOperator: "OR",
+            group: "status",
           },
-          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-            ? [
-                {
-                  property: "status",
-                  value: PropertyStatusEnums.REGISTERED,
-                  operator: this.FilteringOperators.STRING_EQUAL,
-                  groupingOperator: "AND",
-                },
-              ]
-            : []),
           {
             property: "propertyId",
             value: this.searchStr,
@@ -955,40 +1041,139 @@ export default {
         },
       };
 
-      if (this.staffObj.transactionType == "RENT") {
+      if (this.staffObj.type == StaffTypesEnums.BDE) {
+        if (this.staffObj.transactionType == "RENT") {
+          options.data.filterData.push(
+            {
+              property: "rentAgentId",
+              value: this.staffId,
+              operator: this.FilteringOperators.STRING_EQUAL,
+            },
+            {
+              property: "own",
+              value: this.isfilterByOwn([
+                UserRoleEnums.BDE,
+                UserRoleEnums.FRANCHISEE,
+              ]),
+              operator: this.FilteringOperators.CUSTOM,
+              groupingOperator: "AND",
+            },
+            {
+              property: "createdBy",
+              value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+                ? this.getUser.id
+                : null,
+              operator: this.FilteringOperators.STRING_EQUAL,
+              groupingOperator: "AND",
+            },
+            ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+              ? [
+                  {
+                    property: "status",
+                    value: PropertyStatusEnums.REGISTERED,
+                    operator: this.FilteringOperators.STRING_EQUAL,
+                    groupingOperator: "AND",
+                  },
+                ]
+              : []),
+            {
+              property: "propertyId",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              group: "search",
+              groupingOperator: "AND",
+            },
+            {
+              property: "locationCity",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+              group: "search",
+            }
+          );
+        } else if (this.staffObj.transactionType == "SELL") {
+          options.data.filterData.push(
+            {
+              property: "sellAgentId",
+              value: this.staffId,
+              operator: this.FilteringOperators.STRING_EQUAL,
+            },
+            {
+              property: "own",
+              value: this.isfilterByOwn([
+                UserRoleEnums.BDE,
+                UserRoleEnums.FRANCHISEE,
+              ]),
+              operator: this.FilteringOperators.CUSTOM,
+              groupingOperator: "AND",
+            },
+            {
+              property: "createdBy",
+              value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+                ? this.getUser.id
+                : null,
+              operator: this.FilteringOperators.STRING_EQUAL,
+              groupingOperator: "AND",
+            },
+            ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+              ? [
+                  {
+                    property: "status",
+                    value: PropertyStatusEnums.REGISTERED,
+                    operator: this.FilteringOperators.STRING_EQUAL,
+                    groupingOperator: "AND",
+                  },
+                ]
+              : []),
+            {
+              property: "propertyId",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              group: "search",
+              groupingOperator: "AND",
+            },
+            {
+              property: "locationCity",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              groupingOperator: "OR",
+              group: "search",
+            }
+          );
+        }
+      } else if (
+        this.staffObj.type == StaffTypesEnums.CEO ||
+        this.staffObj.type == StaffTypesEnums.MANAGER ||
+        this.staffObj.type == StaffTypesEnums.STAFF
+      ) {
         options.data.filterData.push(
           {
-            property: "rentAgentId",
-            value: this.staffId,
-            operator: this.FilteringOperators.STRING_EQUAL,
+            property: "propertyId",
+            value: this.searchStr,
+            operator: "CONTAINS",
+            group: "search",
           },
           {
-            property: "own",
-            value: this.isfilterByOwn([
-              UserRoleEnums.BDE,
-              UserRoleEnums.FRANCHISEE,
-            ]),
-            operator: this.FilteringOperators.CUSTOM,
-            groupingOperator: "AND",
-          },
+            property: "locationCity",
+            value: this.searchStr,
+            operator: "CONTAINS",
+            groupingOperator: "OR",
+            group: "search",
+          }
+        );
+      } else if (this.staffObj.type == StaffTypesEnums.DATA_ENTRY) {
+        options.data.filterData.push(
           {
             property: "createdBy",
-            value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-              ? this.getUser.id
-              : null,
+            value: this.staffObj.staffId,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "status",
+            value: PropertyStatusEnums.REGISTERED,
             operator: this.FilteringOperators.STRING_EQUAL,
             groupingOperator: "AND",
           },
-          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-            ? [
-                {
-                  property: "status",
-                  value: PropertyStatusEnums.REGISTERED,
-                  operator: this.FilteringOperators.STRING_EQUAL,
-                  groupingOperator: "AND",
-                },
-              ]
-            : []),
           {
             property: "propertyId",
             value: this.searchStr,
@@ -1004,40 +1189,22 @@ export default {
             group: "search",
           }
         );
-      } else if (this.staffObj.transactionType == "SELL") {
+      } else {
         options.data.filterData.push(
           {
-            property: "sellAgentId",
-            value: this.staffId,
+            property: "status",
+            value: PropertyStatusEnums.TRANSACTION_PENDING,
             operator: this.FilteringOperators.STRING_EQUAL,
+
+            group: "status",
           },
           {
-            property: "own",
-            value: this.isfilterByOwn([
-              UserRoleEnums.BDE,
-              UserRoleEnums.FRANCHISEE,
-            ]),
-            operator: this.FilteringOperators.CUSTOM,
-            groupingOperator: "AND",
-          },
-          {
-            property: "createdBy",
-            value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-              ? this.getUser.id
-              : null,
+            property: "status",
+            value: PropertyStatusEnums.TRANSACTION_COMPLETED,
             operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
+            groupingOperator: "OR",
+            group: "status",
           },
-          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-            ? [
-                {
-                  property: "status",
-                  value: PropertyStatusEnums.REGISTERED,
-                  operator: this.FilteringOperators.STRING_EQUAL,
-                  groupingOperator: "AND",
-                },
-              ]
-            : []),
           {
             property: "propertyId",
             value: this.searchStr,

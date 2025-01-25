@@ -60,14 +60,14 @@
                   {{
                     requirementObj.budgetFilter
                       ? requirementObj.budgetMin && requirementObj.budgetMax
-                        ? "Min: Rs. " +
+                        ? "Min: " +
                           getWithCommas(requirementObj.budgetMin) +
-                          " - Max: Rs. " +
+                          " - Max: " +
                           getWithCommas(requirementObj.budgetMax)
                         : requirementObj.budgetMin
-                        ? "Min: Rs. " + getWithCommas(requirementObj.budgetMin)
+                        ? "Min: " + getWithCommas(requirementObj.budgetMin)
                         : requirementObj.budgetMax
-                        ? "Min: Rs. " + getWithCommas(requirementObj.budgetMax)
+                        ? "Min: " + getWithCommas(requirementObj.budgetMax)
                         : "---"
                       : "---"
                   }}

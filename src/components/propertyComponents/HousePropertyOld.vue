@@ -1930,7 +1930,7 @@
                               ></v-radio>
                               <v-radio
                                 label="Semi Furnished"
-                                value="Semi_Furnished"
+                                value="Semi Furnished"
                               ></v-radio>
                             </div>
                           </v-radio-group>

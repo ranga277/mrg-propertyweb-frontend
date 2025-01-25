@@ -257,8 +257,8 @@
                       >
                         <PropertyDetailsComponent
                           :isPublic="false"
+                          :isBuyerRequirementMode="true"
                           :scrollNotNeeded="true"
-                          style="height: 100vh"
                           :selectedProperty="item.allDetails"
                           :initSelectedTab="'PROPERTY_INFO'"
                           :showOnlySubTabs="true"
@@ -651,12 +651,12 @@ export default {
                   propertyId: element.propertyId,
                   budget:
                     searchedTransactionType == "RENT"
-                      ? "Rs. " +
+                      ? 
                         CommonFunctions.numberWithCommas(
                           this.setBudget(searchedTransactionType, element)
                         ) +
                         "/month"
-                      : "Rs. " +
+                      : 
                         CommonFunctions.numberWithCommas(
                           this.setBudget(searchedTransactionType, element)
                         ),

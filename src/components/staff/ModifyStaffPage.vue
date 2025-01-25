@@ -297,7 +297,10 @@
                   hide-details
                 ></v-textarea>
               </v-col>
-              <v-col cols="6" class="pb-0">
+              <v-col
+                cols="12"
+                :class="tabValue == StaffTypesEnums.BDE ? 'pb-0' : 'pb-3'"
+              >
                 <div class="pb-2" style="display: flex; gap: 5px">
                   NIC / Passport Number / Business Registration Number
                   <!-- <div style="color: red">*</div> -->
@@ -371,7 +374,11 @@
                 hide-details
               ></v-text-field>
             </v-col> -->
-              <v-col cols="6">
+              <v-col
+                cols="6"
+                class="pb-0"
+                v-if="tabValue == StaffTypesEnums.BDE"
+              >
                 <div class="pb-2" style="display: flex; gap: 5px">
                   Sales Division
                   <div style="color: red">*</div>
@@ -403,7 +410,11 @@
                   </div>
                 </v-radio-group>
               </v-col>
-              <v-col cols="12" class="pb-0">
+              <v-col
+                cols="12"
+                class="pb-0"
+                v-if="tabValue == StaffTypesEnums.BDE"
+              >
                 <div class="pb-2" style="display: flex; gap: 5px">
                   Property Category
                   <div style="color: red">*</div>
@@ -436,7 +447,11 @@
                   </div>
                 </v-radio-group>
               </v-col>
-              <v-col cols="12" class="pb-0">
+              <v-col
+                cols="12"
+                class="pb-0"
+                v-if="tabValue == StaffTypesEnums.BDE"
+              >
                 <div class="pb-2" style="display: flex; gap: 5px">
                   Property Sub Categories
                   <div style="color: red">*</div>
@@ -472,7 +487,11 @@
                   </div>
                 </div>
               </v-col>
-              <v-col cols="6" class="pb-0">
+              <v-col
+                cols="6"
+                class="pb-0"
+                v-if="tabValue == StaffTypesEnums.BDE"
+              >
                 <div class="pb-2" style="display: flex; gap: 5px">
                   Assign Price Range
                   <div style="color: red">*</div>
@@ -489,37 +508,43 @@
                     Min
                     <v-text-field
                       class="custom-error-field"
-                      v-model="priceRangeMin"
-                      type="number"
+                      v-model="formattedPriceMin"
+                      type="text"
                       variant="outlined"
                       density="compact"
-                      persistent-counter
                       placeholder="Min Price"
                       bg-color="white"
                       hide-details
                       :rules="requiredRule"
                       required
+                      @input="onInputPriceMin"
+                      v-on:keypress="blockFirstZeroMin"
                     ></v-text-field>
                   </div>
                   <div>
                     Max
                     <v-text-field
                       class="custom-error-field"
-                      v-model="priceRangeMax"
-                      type="number"
+                      v-model="formattedPriceMax"
+                      type="text"
                       variant="outlined"
                       density="compact"
-                      persistent-counter
                       placeholder="Max Price"
                       bg-color="white"
                       hide-details
                       :rules="requiredRule"
                       required
+                      @input="onInputPriceMax"
+                      v-on:keypress="blockFirstZeroMax"
                     ></v-text-field>
                   </div>
                 </div>
               </v-col>
-              <v-col cols="12" class="pb-3 pt-5">
+              <v-col
+                cols="12"
+                class="pb-3 pt-5"
+                v-if="tabValue == StaffTypesEnums.BDE"
+              >
                 <div
                   style="
                     font-size: 16px;
@@ -988,6 +1013,7 @@ import { mapGetters } from "vuex";
 export default {
   data() {
     return {
+      StaffTypesEnums,
       UserRoleEnums,
       DocumentStatusEnums,
       itemsPerPage: -1,
@@ -1016,8 +1042,8 @@ export default {
       documents: [],
       frontObj: {},
       backObj: {},
-      transactionType: "RENT",
-      propertyClass: PropertyTypeEnums.APARTMENT,
+      transactionType: "",
+      propertyClass: "",
       categories: [],
       categoryList: [],
       transactionTypes: [
@@ -1048,13 +1074,33 @@ export default {
           value: PropertyTypeEnums.APARTMENT,
         },
       ],
-      tabValue: StaffTypesEnums.BDE,
+      tabValue: StaffTypesEnums.CEO,
       tabs: [
-        { name: "BDE", value: StaffTypesEnums.BDE, disabled: false },
+        {
+          name: "CEO",
+          value: StaffTypesEnums.CEO,
+          disabled: false,
+        },
+        {
+          name: "Manager",
+          value: StaffTypesEnums.MANAGER,
+          disabled: false,
+        },
         {
           name: "Trans Coordinator",
-          value: StaffTypesEnums.TRANS_COORDINATOR,
-          disabled: true,
+          value: StaffTypesEnums.TC,
+          disabled: false,
+        },
+        { name: "BDE", value: StaffTypesEnums.BDE, disabled: false },
+        {
+          name: "Data Entry Operator",
+          value: StaffTypesEnums.DATA_ENTRY,
+          disabled: false,
+        },
+        {
+          name: "General Staff",
+          value: StaffTypesEnums.STAFF,
+          disabled: false,
         },
       ],
       selectedLocationObj: {},
@@ -1097,7 +1143,7 @@ export default {
           value: false,
         },
       ],
-      wholeCountry: true,
+      wholeCountry: false,
       loading: false,
       otherRelatedItems: [],
       viewItem: {},
@@ -1111,6 +1157,8 @@ export default {
         !value ||
         /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(value) ||
         "Please enter a valid email",
+      formattedPriceMin: "",
+      formattedPriceMax: "",
     };
   },
   components: {
@@ -1133,23 +1181,61 @@ export default {
     ...mapGetters(["getUser"]),
   },
   created() {
-    this.categoryList = JSON.parse(JSON.stringify(SubCategoriesJson))[
-      this.propertyClass
-    ];
     if (this.$route.params.id != "x") {
       this.getStaff(this.$route.params.id);
-    } else {
-      var array = JSON.parse(JSON.stringify(SubCategoriesJson))[
-        this.propertyClass
-      ];
-      for (let index = 0; index < array.length; index++) {
-        const element = array[index];
-        this.categories.push(element.value);
-      }
     }
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    blockFirstZeroMax(event) {
+      if (this.formattedPriceMax.length === 0 && event.key === "0") {
+        event.preventDefault();
+      }
+    },
+    blockFirstZeroMin(event) {
+      if (this.formattedPriceMin.length === 0 && event.key === "0") {
+        event.preventDefault();
+      }
+    },
+    onInputPriceMax(event) {
+      let input = event.target.value.replace(/[^0-9.]/g, "");
+      if (input.length > 1 && input.startsWith("0")) {
+        input = input.slice(1);
+      }
+
+      let [integer, decimal] = input.split(".");
+
+      if (integer) {
+        integer = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      }
+
+      if (decimal) {
+        decimal = decimal.substring(0, 2);
+      }
+      this.formattedPriceMax = decimal ? `${integer}.${decimal}` : integer;
+      this.priceRangeMax = parseFloat(input) || 0;
+    },
+    onInputPriceMin(event) {
+      let input = event.target.value.replace(/[^0-9.]/g, "");
+      if (input.length > 1 && input.startsWith("0")) {
+        input = input.slice(1);
+      }
+
+      let [integer, decimal] = input.split(".");
+
+      if (integer) {
+        integer = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      }
+
+      if (decimal) {
+        decimal = decimal.substring(0, 2);
+      }
+      this.formattedPriceMin = decimal ? `${integer}.${decimal}` : integer;
+      this.priceRangeMin = parseFloat(input) || 0;
+    },
+    formatPrice(value) {
+      return Math.round(value).toLocaleString("en-US");
+    },
     emailChanged(item) {
       if (!item.name) item.type = "";
     },
@@ -1326,6 +1412,34 @@ export default {
     },
     tabValueChanged(value) {
       this.tabValue = value;
+      if (this.tabValue == StaffTypesEnums.BDE) {
+        this.propertyClass = PropertyTypeEnums.APARTMENT;
+        this.transactionType = "RENT";
+        this.priceRangeMax = 0;
+        this.priceRangeMin = 0;
+        this.formattedPriceMin = "";
+        this.formattedPriceMax = "";
+        this.wholeCountry = true;
+        this.categoryList = JSON.parse(JSON.stringify(SubCategoriesJson))[
+          this.propertyClass
+        ];
+        this.categories = [];
+        for (let index = 0; index < this.categoryList.length; index++) {
+          const element = this.categoryList[index];
+          this.categories.push(element.value);
+        }
+      } else {
+        this.propertyClass = "";
+        this.transactionType = "";
+        this.wholeCountry = false;
+        this.priceRangeMax = 0;
+        this.priceRangeMin = 0;
+        this.formattedPriceMin = "";
+        this.formattedPriceMax = "";
+        this.categories = [];
+        this.categoryList = [];
+        this.allocatedAreasArray = [];
+      }
     },
     getStaff(id) {
       this.loading = true;
@@ -1339,6 +1453,7 @@ export default {
         (res) => {
           this.salutation = res.data.salutation;
           this.fullName = res.data.fullName;
+          this.tabValue = res.data.type;
           this.whatsAppNumber = res.data.whatsAppNumber;
           this.email = res.data.email;
           this.address = res.data.address;
@@ -1349,23 +1464,31 @@ export default {
           this.idNumber = res.data.idNumber;
           this.idType = res.data.idType;
           this.categories = res.data.categories;
+          if (this.propertyClass) {
+            this.categoryList = JSON.parse(JSON.stringify(SubCategoriesJson))[
+              this.propertyClass
+            ];
+          } else {
+            this.categoryList = [];
+          }
           if (res.data.categories.length > 0) {
             this.categories = res.data.categories;
           } else {
-            var array = JSON.parse(JSON.stringify(SubCategoriesJson))[
-              this.propertyClass
-            ];
-            for (let index = 0; index < array.length; index++) {
-              const element = array[index];
-              this.categories.push(element.value);
+            if (this.tabValue == StaffTypesEnums.BDE && this.propertyClass) {
+              var array = JSON.parse(JSON.stringify(SubCategoriesJson))[
+                this.propertyClass
+              ];
+              for (let index = 0; index < array.length; index++) {
+                const element = array[index];
+                this.categories.push(element.value);
+              }
             }
           }
           this.wholeCountry = res.data.wholeCountry;
           this.priceRangeMax = res.data.priceRangeMax;
           this.priceRangeMin = res.data.priceRangeMin;
-          this.categoryList = JSON.parse(JSON.stringify(SubCategoriesJson))[
-            this.propertyClass
-          ];
+          this.formattedPriceMin = this.formatPrice(this.priceRangeMin);
+          this.formattedPriceMax = this.formatPrice(this.priceRangeMax);
           this.contactNumbers = res.data.otherContactNumbers;
           if (this.contactNumbers.length == 0) {
             this.contactNumbers.push({
@@ -1514,6 +1637,21 @@ export default {
         }
       }, 100);
     },
+    hasAccess() {
+      if (this.tabValue != StaffTypesEnums.BDE) {
+        return true;
+      } else {
+        if (
+          this.propertyClass &&
+          this.transactionType &&
+          this.categories.length > 0 &&
+          this.priceRangeMax > 0 &&
+          this.priceRangeMin > 0
+        ) {
+          return true;
+        } else return false;
+      }
+    },
     createStaff() {
       this.$refs.formStaff.validate();
       this.scrollIntoErrorField();
@@ -1521,9 +1659,7 @@ export default {
         this.salutation &&
         this.fullName &&
         this.mobileNumber &&
-        this.propertyClass &&
-        this.transactionType &&
-        this.categories.length > 0 &&
+        this.hasAccess() &&
         (this.emails.length > 0
           ? this.emails.filter(
               (x) => x.name == "" && (x.type == "" || x.type == null)
@@ -1537,8 +1673,11 @@ export default {
           : true)
       ) {
         if (
-          (this.wholeCountry == false && this.allocatedAreasArray.length > 0) ||
-          this.wholeCountry
+          (this.tabValue == StaffTypesEnums.BDE &&
+            ((this.wholeCountry == false &&
+              this.allocatedAreasArray.length > 0) ||
+              this.wholeCountry)) ||
+          this.tabValue != StaffTypesEnums.BDE
         ) {
           this.setProcessing(true);
           const contactNumbers = this.contactNumbers.filter(
@@ -1600,9 +1739,7 @@ export default {
         this.salutation &&
         this.fullName &&
         this.mobileNumber &&
-        this.propertyClass &&
-        this.transactionType &&
-        this.categories.length > 0 &&
+        this.hasAccess() &&
         (this.emails.length > 0
           ? this.emails.filter(
               (x) => x.name == "" && (x.type == "" || x.type == null)
@@ -1616,8 +1753,11 @@ export default {
           : true)
       ) {
         if (
-          (this.wholeCountry == false && this.allocatedAreasArray.length > 0) ||
-          this.wholeCountry
+          (this.tabValue == StaffTypesEnums.BDE &&
+            ((this.wholeCountry == false &&
+              this.allocatedAreasArray.length > 0) ||
+              this.wholeCountry)) ||
+          this.tabValue != StaffTypesEnums.BDE
         ) {
           this.setProcessing(true);
           const contactNumbers = this.contactNumbers.filter(
@@ -1693,8 +1833,8 @@ export default {
       ];
       this.address = "";
       this.mobileNumber = "";
-      this.transactionType = "RENT";
-      this.propertyClass = PropertyTypeEnums.APARTMENT;
+      this.transactionType = "";
+      this.propertyClass = "";
       this.country = "";
       this.idNumber = "";
       this.documents = [];
@@ -1702,7 +1842,7 @@ export default {
       this.backObj = {};
       this.idType = "NIC";
       this.allocatedAreasArray = [];
-      this.tabValue = StaffTypesEnums.BDE;
+      this.tabValue = StaffTypesEnums.CEO;
       this.categories = [];
       this.wholeCountry = false;
     },
@@ -1861,6 +2001,10 @@ export default {
         this.propertyClass
       ];
       this.categories = [];
+      for (let index = 0; index < this.categoryList.length; index++) {
+        const element = this.categoryList[index];
+        this.categories.push(element.value);
+      }
     },
   },
 };

@@ -34,7 +34,7 @@
       Sales Division
       <!-- <div style="color: red">*</div> -->
     </div>
-    <v-radio-group inline hide-details v-model="inputObj.transactionType">
+    <v-radio-group inline hide-details v-model="inputObj.transactionType" @update:modelValue="transactionTypeChanged">
       <div
         style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center"
         v-for="(item, idx) in transactionTypes"
@@ -220,6 +220,7 @@
             bg-color="white"
             hide-details
             :disabled="!inputObj.sqftAreaFilter"
+            v-on:keypress="isNumberPositive($event)"
           ></v-text-field>
         </div>
       </div>
@@ -241,6 +242,7 @@
             bg-color="white"
             hide-details
             :disabled="!inputObj.sqftAreaFilter"
+            v-on:keypress="isNumberPositive($event)"
           ></v-text-field>
         </div>
       </div>
@@ -322,7 +324,7 @@
       </div>
     </div>
   </v-col>
-  <v-col cols="12" class="pb-0">
+  <v-col cols="12" class="pb-0" v-if="inputObj.transactionType == 'RENT'">
     <div style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center">
       <v-checkbox
         v-model="inputObj.foreignersOnly"
@@ -533,6 +535,7 @@
           bg-color="white"
           hide-details
           :disabled="!inputObj.noOfRoomsFilter"
+          v-on:keypress="isNumberPositive($event)"
         ></v-text-field>
       </div>
     </div>
@@ -577,6 +580,7 @@
           bg-color="white"
           hide-details
           :disabled="!inputObj.noOfAttachedBathroomsFilter"
+          v-on:keypress="isNumberPositive($event)"
         ></v-text-field>
       </div>
     </div>
@@ -620,6 +624,7 @@
           bg-color="white"
           hide-details
           :disabled="!inputObj.noOfParkingsFilter"
+          v-on:keypress="isNumberPositive($event)"
         ></v-text-field>
       </div>
     </div>
@@ -731,6 +736,14 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    isNumberPositive(e) {
+      let char = String.fromCharCode(e.keyCode);
+      if (/^[0-9]+$/.test(char)) return true;
+      else e.preventDefault();
+    },
+    transactionTypeChanged() {
+      this.inputObj.foreignersOnly = false;
+    },
     onInput(event, propertyKey) {
       let input = event.target.value.replace(/[^0-9.]/g, "");
       if (input.length > 1 && input.startsWith("0")) {

@@ -160,6 +160,7 @@
             bg-color="white"
             hide-details
             :disabled="!inputObj.landAreaPerchFilter"
+            v-on:keypress="isNumberPositive($event)"
           ></v-text-field>
         </div>
       </div>
@@ -181,6 +182,7 @@
             bg-color="white"
             hide-details
             :disabled="!inputObj.landAreaPerchFilter"
+            v-on:keypress="isNumberPositive($event)"
           ></v-text-field>
         </div>
       </div>
@@ -697,7 +699,7 @@ export default {
         "Residential",
         "Agricultural",
         "Commercial",
-        "Semi-commercial",
+        "Semi Commercial",
       ],
       directionsTypes: [
         "North",
@@ -759,6 +761,11 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    isNumberPositive(e) {
+      let char = String.fromCharCode(e.keyCode);
+      if (/^[0-9]+$/.test(char)) return true;
+      else e.preventDefault();
+    },
     onInput(event, propertyKey) {
       let input = event.target.value.replace(/[^0-9.]/g, "");
       if (input.length > 1 && input.startsWith("0")) {
