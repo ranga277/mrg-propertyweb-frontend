@@ -296,6 +296,8 @@
           :activeTab="activeTab"
           :tabType="tabType"
           :propertyDetailObj="propertyDetailObj"
+          :isPublic="isPublic"
+          :isBuyerRequirementMode="isBuyerRequirementMode"
         />
         <PropertyImagesComponent
           :activeTab="activeSubTab"
@@ -320,12 +322,16 @@
           :activeTab="activeTab"
           :tabType="tabType"
           :propertyDetailObj="propertyDetailObj"
+          :isPublic="isPublic"
+          :isBuyerRequirementMode="isBuyerRequirementMode"
         />
         <PromotionsComponent
           :activeTab="activeTab"
           :tabType="tabType"
           :propertyDetailObj="propertyDetailObj"
           :pid="propertyDetailObj.pid"
+          :isPublic="isPublic"
+          :isBuyerRequirementMode="isBuyerRequirementMode"
         />
       </div>
     </v-card>

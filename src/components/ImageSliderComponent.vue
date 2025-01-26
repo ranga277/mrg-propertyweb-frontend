@@ -83,6 +83,7 @@ export default {
     Navigation,
     Pagination,
   },
+  emits: ["current-slide-emitted"],
   props: {
     galleryHeight: Number,
     thumbnailHeight: Number,

@@ -191,7 +191,12 @@
                   >
                     <!-- {{ internalItem.value.allDetails.share }} -->
                     <v-checkbox-btn
-                      v-if="!internalItem.value.allDetails.share"
+                      v-if="
+                        !internalItem.value.allDetails.share &&
+                        internalItem.value.otherDetails &&
+                        internalItem.value.otherDetails.contactPersonName !=
+                          'Primary Agent'
+                      "
                       style="scale: 1.3"
                       :model-value="isSelected(internalItem)"
                       :color="primaryBtnColor"
@@ -225,19 +230,26 @@
                   <template v-slot:[`item.otherDetails`]="{ item }">
                     <h3 class="mb-0">
                       {{
-                        item.otherDetails.agentContactNo
-                          ? item.otherDetails.agentName +
+                        item.otherDetails.contactPersonContactNo
+                          ? item.otherDetails.contactPersonName +
                             " - " +
-                            item.otherDetails.agentContactNo
-                          : item.otherDetails.agentName
+                            item.otherDetails.contactPersonContactNo
+                          : item.otherDetails.contactPersonName
                       }}
                     </h3>
                   </template>
-                  <!-- <template v-slot:[`item.action`]="{ item }"
-                    ><v-btn v-if="item" variant="outlined" hide-details>
+                  <template v-slot:[`item.action`]="{ item }"
+                    ><v-btn
+                      v-if="
+                        item.otherDetails &&
+                        item.otherDetails.contactPersonName == 'Primary Agent'
+                      "
+                      variant="outlined"
+                      hide-details
+                    >
                       Request Permission
                     </v-btn>
-                  </template> -->
+                  </template>
                   <!-- <template v-slot:[`item.data-table-expand`]="{ item }">
                   <v-btn
                     v-if="item"
@@ -347,11 +359,12 @@ import Service from "@/services/api.service";
 import ApartmentRequirementModifyForm from "@/components/buyers/ApartmentRequirementModifyForm.vue";
 import EventBus from "@/commons/EventBus";
 import { mapActions } from "vuex";
-import { PropertyTypeEnums } from "@/commons/enums";
+import { PropertyTypeEnums, UserRoleEnums } from "@/commons/enums";
 import globals from "@/globals";
 import HouseRequirementModifyForm from "@/components/buyers/HouseRequirementModifyForm.vue";
 import LandRequirementModifyForm from "@/components/buyers/LandRequirementModifyForm.vue";
 import CommonFunctions from "@/commons/CommonFunctions";
+import { mapGetters } from "vuex";
 
 export default {
   data() {
@@ -433,6 +446,7 @@ export default {
       }
       return sharedCount;
     },
+    ...mapGetters(["getUser", "getUserDetails"]),
   },
 
   props: {
@@ -623,6 +637,95 @@ export default {
       }
       return returnBudget;
     },
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
+    setContactPersonName(item) {
+      if (
+        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      ) {
+        if (this.getUserDetails.transactionType == "RENT") {
+          if (item.rentAgentId == this.getUser.id) {
+            if (item.sellerName.length > 0) {
+              return item.sellerSalutation + " " + item.sellerName;
+            } else {
+              return "---";
+            }
+          } else {
+            return "Primary Agent";
+          }
+        } else if (this.getUserDetails.transactionType == "SELL") {
+          if (item.sellAgentId == this.getUser.id) {
+            if (item.sellerName.length > 0) {
+              return item.sellerSalutation + " " + item.sellerName;
+            } else {
+              return "---";
+            }
+          } else {
+            return "Primary Agent";
+          }
+        }
+      } else {
+        if (item.sellerName.length > 0) {
+          return item.sellerSalutation + " " + item.sellerName;
+        } else {
+          return "---";
+        }
+      }
+    },
+    setContactPersonContactNo(item) {
+      if (
+        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      ) {
+        if (this.getUserDetails.transactionType == "RENT") {
+          if (item.rentAgentId == this.getUser.id) {
+            if (item.sellerMobile && item.sellerMobile.length > 0) {
+              return item.sellerMobile;
+            } else {
+              return "---";
+            }
+          } else {
+            if (item.rentAgentName.length > 0) {
+              return (
+                item.rentAgentSalutation +
+                " " +
+                item.rentAgentName +
+                " - " +
+                item.rentAgetMobile
+              );
+            } else {
+              return "---";
+            }
+          }
+        } else if (this.getUserDetails.transactionType == "SELL") {
+          if (item.sellAgentId == this.getUser.id) {
+            if (item.sellerMobile && item.sellerMobile.length > 0) {
+              return item.sellerMobile;
+            } else {
+              return "---";
+            }
+          } else {
+            if (item.sellAgentName.length > 0) {
+              return (
+                item.sellAgentSalutation +
+                " " +
+                item.sellAgentName +
+                " - " +
+                item.sellAgetMobile
+              );
+            } else {
+              return "---";
+            }
+          }
+        }
+      } else {
+        if (item.sellerMobile && item.sellerMobile.length > 0) {
+          return item.sellerMobile;
+        } else {
+          return "---";
+        }
+      }
+    },
     searchBuyerRequirement(id, searchedTransactionType) {
       this.setProcessing(true);
       const options = {
@@ -651,33 +754,17 @@ export default {
                   propertyId: element.propertyId,
                   budget:
                     searchedTransactionType == "RENT"
-                      ? 
-                        CommonFunctions.numberWithCommas(
+                      ? CommonFunctions.numberWithCommas(
                           this.setBudget(searchedTransactionType, element)
-                        ) +
-                        "/month"
-                      : 
-                        CommonFunctions.numberWithCommas(
+                        ) + "/month"
+                      : CommonFunctions.numberWithCommas(
                           this.setBudget(searchedTransactionType, element)
                         ),
                 };
                 obj.otherDetails = {
-                  agentName:
-                    searchedTransactionType == "RENT"
-                      ? element.rentAgentName
-                        ? element.rentAgentName
-                        : ""
-                      : element.sellAgentName
-                      ? element.sellAgentName
-                      : "",
-                  agentContactNo:
-                    searchedTransactionType == "RENT"
-                      ? element.rentAgetMobile
-                        ? element.rentAgetMobile
-                        : ""
-                      : element.sellAgetMobile
-                      ? element.sellAgetMobile
-                      : "",
+                  contactPersonName: this.setContactPersonName(element),
+                  contactPersonContactNo:
+                    this.setContactPersonContactNo(element),
                 };
                 obj.allDetails = element;
                 obj.propertyId = element.pid;

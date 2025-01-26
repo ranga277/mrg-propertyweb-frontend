@@ -155,10 +155,12 @@ export default {
     activeTab: String,
     tabType: Object,
     propertyDetailObj: Object,
+    isPublic: Boolean,
+    isBuyerRequirementMode: Boolean
   },
   watch: {
     propertyDetailObj: function (val) {
-      if (Object.keys(val).length > 0) {
+      if (Object.keys(val).length > 0 && !this.isPublic) {
         this.getPropertyPermissionStatuses(val.pid);
       }
     },

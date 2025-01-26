@@ -154,10 +154,12 @@ export default {
     propertyDetailObj: Object,
     buyerId: String,
     pid: String,
+    isPublic: Boolean,
+    isBuyerRequirementMode: Boolean
   },
   watch: {
     propertyDetailObj: function (val) {
-      if (Object.keys(val).length > 0) {
+      if (Object.keys(val).length > 0 && !this.isPublic) {
         this.getPromotionsList();
       }
     },

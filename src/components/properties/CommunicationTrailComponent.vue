@@ -1074,10 +1074,12 @@ export default {
     activeTab: String,
     tabType: Object,
     propertyDetailObj: Object,
+    isPublic: Boolean,
+    isBuyerRequirementMode: Boolean
   },
   watch: {
     propertyDetailObj: function (val) {
-      if (Object.keys(val).length > 0) {
+      if (Object.keys(val).length > 0 && !this.isPublic) {
         console.log("propertyDetailObj communication trail: ", val);
         this.clearDocumnts();
         this.getCommunicationTrailsCount();
@@ -1147,7 +1149,7 @@ export default {
 
     console.log('USER>>>>>',this.getUser);
 
-    if (this.activeTab === this.tabType.COMMUNICATION_TRAIL) {
+    if (this.activeTab === this.tabType.COMMUNICATION_TRAIL && !this.isBuyerRequirementMode) {
       this.initializeGapi();
     }
 
