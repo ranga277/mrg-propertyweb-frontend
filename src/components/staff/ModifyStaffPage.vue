@@ -32,7 +32,7 @@
         </div>
       </v-col>
     </v-row>
-    <v-row class="mb-5 rowContainerWrapper" style="flex: 0">
+    <!-- <v-row class="mb-5 rowContainerWrapper" style="flex: 0">
       <v-spacer></v-spacer>
       <v-tabs
         v-model="tabValue"
@@ -53,7 +53,7 @@
         </template>
       </v-tabs>
       <v-spacer></v-spacer>
-    </v-row>
+    </v-row> -->
     <div style="height: 100px; overflow-y: auto; flex: 1 0 auto" class="my-2">
       <v-row
         class="rowContainerWrapper secondary-txt-color"
@@ -65,7 +65,7 @@
               class="rowContainerWrapper main-v-card-border-color-class"
               style="border-radius: 10px; background-color: white"
             >
-              <v-col cols="12" class="pb-0">
+              <v-col cols="8" class="pb-0">
                 <div class="pb-2" style="display: flex; gap: 5px">
                   Name
                   <div style="color: red">*</div>
@@ -97,6 +97,28 @@
                     required
                   ></v-text-field>
                 </div>
+              </v-col>
+              <v-col cols="4" class="pb-0">
+                <div class="pb-2" style="display: flex; gap: 5px">
+                  Role Type
+                  <div style="color: red">*</div>
+                </div>
+                <v-select
+                  class="custom-error-field"
+                  :items="tabs"
+                  v-model="tabValue"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
+                  hide-details
+                  placeholder="Select Role Type"
+                  item-title="name"
+                  item-value="value"
+                  :rules="[(value) => !!value || 'Required']"
+                  required
+                  @update:modelValue="tabValueChanged"
+                  :readonly="$route.params.id != 'x'"
+                ></v-select>
               </v-col>
               <v-col cols="6" class="pb-0">
                 <div class="pb-2" style="display: flex; gap: 5px">
@@ -1074,7 +1096,7 @@ export default {
           value: PropertyTypeEnums.APARTMENT,
         },
       ],
-      tabValue: StaffTypesEnums.CEO,
+      tabValue: null,
       tabs: [
         {
           name: "CEO",
@@ -1087,7 +1109,7 @@ export default {
           disabled: false,
         },
         {
-          name: "Trans Coordinator",
+          name: "Transaction Coordinator",
           value: StaffTypesEnums.TC,
           disabled: false,
         },
@@ -1410,8 +1432,7 @@ export default {
       this.frontObj = {};
       this.backObj = {};
     },
-    tabValueChanged(value) {
-      this.tabValue = value;
+    tabValueChanged() {
       if (this.tabValue == StaffTypesEnums.BDE) {
         this.propertyClass = PropertyTypeEnums.APARTMENT;
         this.transactionType = "RENT";
@@ -1659,6 +1680,7 @@ export default {
         this.salutation &&
         this.fullName &&
         this.mobileNumber &&
+        this.tabValue &&
         this.hasAccess() &&
         (this.emails.length > 0
           ? this.emails.filter(
@@ -1739,6 +1761,7 @@ export default {
         this.salutation &&
         this.fullName &&
         this.mobileNumber &&
+        this.tabValue &&
         this.hasAccess() &&
         (this.emails.length > 0
           ? this.emails.filter(
@@ -1842,7 +1865,7 @@ export default {
       this.backObj = {};
       this.idType = "NIC";
       this.allocatedAreasArray = [];
-      this.tabValue = StaffTypesEnums.CEO;
+      this.tabValue = null;
       this.categories = [];
       this.wholeCountry = false;
     },
