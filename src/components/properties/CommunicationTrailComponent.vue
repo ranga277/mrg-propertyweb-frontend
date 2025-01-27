@@ -103,9 +103,11 @@
                       </p>
                     </v-col>
                     <v-col cols="auto" class="ml-3">{{
-                      underScoreRemove(item.ownerName)
-                    }}</v-col>
-
+                     item.type == 'Promotion'? item.referenceId : underScoreRemove(item.ownerName)
+                    }}
+                   
+                  </v-col>
+                  
                     <v-col cols="auto" class="d-flex flex-column ml-auto">
                       <!-- Top Row -->
                       <v-row no-gutters>
@@ -145,7 +147,10 @@
                       </v-row>
                     </v-col>
                   </v-row>
+                  <v-row class="d-flex align-center mb-2" no-gutters v-if="item.type == 'Promotion'">
+                    <v-col cols="auto"><v-chip>{{ underScoreRemove(item.ownerName) }}</v-chip></v-col>
 
+                  </v-row> 
                   <v-row class="d-flex align-center mb-2" no-gutters>
                     <v-col cols="auto">
                       <v-chip
@@ -1645,8 +1650,7 @@ export default {
         options,
         (response) => {
           this.communicationTrailData = this.groupByActionAt(response.data);
-          console.log(response.data);
-          console.log(response.data);
+          console.log("Com Trail List>>>>",response.data);
         },
         (error) => {
           EventBus.emit("showToast", {
