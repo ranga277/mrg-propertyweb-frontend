@@ -55,8 +55,8 @@
                   class="mr-1 secondary-txt-color"
                   @click="tabChanged(item)"
                 >
-                <!-- {{item.promotionId}} -->
-                  Promo Item {{ item.index + 1 }}
+                {{item.promotionId == 1 ? 'NEW' : item.promotionId}}
+                  <!-- Promo Item {{ item.index + 1 }} -->
                 </v-tab>
               </template>
             </v-tabs>
@@ -268,7 +268,6 @@ export default {
       }
     },
   },
-  mounted() {},
   created() {
     //this.getPromotionsList();
   },
@@ -397,12 +396,24 @@ export default {
       });
       return fullTotal;
     },
-    refresh(id) {
-      console.log(id);
-      if (id == this.selectedTab && this.item.promotionId == this.selectedTab) {
+    refresh(obj) {
+      if (obj) {
         this.getPromotionsList();
+        this.selectedTab = this.promotionsList[this.promotionsList.length].id;
       }
     },
+    // refresh(id) {
+    //   console.log(id);
+    //   if (id == this.selectedTab && this.item.promotionId == this.selectedTab) {
+    //     this.getPromotionsList();
+    //   }
+    // },
+  },
+  mounted() {
+    EventBus.on("refresh-promotions-list", this.refresh);
+  },
+  beforeUnmount() {
+    EventBus.off("refresh-promotions-list", this.refresh);
   },
 };
 </script>
