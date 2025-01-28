@@ -336,6 +336,14 @@
       </div>
     </v-card>
   </v-row>
+  <ViewAcceptableLocationDialog
+    :title="'View Property Location'"
+    :isRadiusInputAvailable="false"
+    :showLocationsDialog="showLocationsDialog"
+    :locationPinsLimit="1"
+    :selectedLocationObj="selectedLocationObj"
+    @close-dialog-view-location="closeViewLocationsDialog"
+  />
 </template>
     
     <script>
@@ -354,6 +362,7 @@ import Service from "@/services/api.service";
 import { PropertyTypeEnums, UserRoleEnums } from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { mapGetters } from "vuex";
+import ViewAcceptableLocationDialog from "@/components/ViewAcceptableLocationDialog.vue";
 
 export default {
   data() {
@@ -361,7 +370,7 @@ export default {
       propertyDetailObj: {},
       propertyProjectDetailObj: {},
       showDetails: true,
-      activeTab: "COMMUNICATION_TRAIL",
+      activeTab: "",
       tabType: {
         PROPERTY_DOCS: "PROPERTY_DOCS",
         PROPERTY_INFO: "PROPERTY_INFO",
@@ -399,6 +408,8 @@ export default {
       activeSubTab: "",
       subTabs: [],
       primaryColor: ColorVariables.mainTxtColor,
+      showLocationsDialog: false,
+      selectedLocationObj: {},
     };
   },
 
@@ -411,6 +422,7 @@ export default {
     PropertyDocsAdditonalComponent,
     PropertyStateChangeComponent,
     PromotionsComponent,
+    ViewAcceptableLocationDialog,
   },
   props: {
     selectedProperty: Object,
@@ -418,7 +430,7 @@ export default {
     showOnlySubTabs: Boolean,
     isPublic: Boolean,
     scrollNotNeeded: Boolean,
-    isBuyerRequirementMode: Boolean
+    isBuyerRequirementMode: Boolean,
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
@@ -495,7 +507,23 @@ export default {
   methods: {
     ...mapActions(["setProcessing"]),
     viewLocation() {
-      console.log("View location clicked!");
+      var obj = {};
+      obj.lat = this.propertyDetailObj.locationLatitude;
+      obj.latitude = this.propertyDetailObj.locationLatitude;
+      obj.lng = this.propertyDetailObj.locationLongitude;
+      obj.longitude = this.propertyDetailObj.locationLongitude;
+      obj.cities = [];
+      obj.cities.push(this.propertyDetailObj.locationCity);
+      obj.province = this.propertyDetailObj.province;
+      obj.district = this.propertyDetailObj.district;
+      obj.dsDivision = this.propertyDetailObj.dsDivision;
+      obj.sortIndex = 0;
+      this.selectedLocationObj = obj;
+      this.showLocationsDialog = true;
+    },
+    closeViewLocationsDialog() {
+      this.showLocationsDialog = false;
+      this.selectedLocationObj = {};
     },
     getLocation(obj) {
       if (obj.province && obj.district && obj.locationCity && obj.dsDivision) {

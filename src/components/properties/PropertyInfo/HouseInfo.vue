@@ -208,7 +208,7 @@
         <div class="mr-2">Property Sub Categories:</div>
         <div style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px">
           <div
-            v-for="(item, idx) in categoryList"
+            v-for="(item, idx) in filterCategoryList(categoryList)"
             :key="idx"
             style="
               display: flex;
@@ -1110,6 +1110,28 @@ export default {
     this.setRentOrSell(this.dataObj.rentOrSell);
   },
   methods: {
+    filterCategoryList(list) {
+      if (
+        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      ) {
+        var tempArr = [];
+        if (this.getUserDetails.propertyClass == PropertyTypeEnums.HOUSE) {
+          for (let index = 0; index < list.length; index++) {
+            const element = list[index];
+            if (this.getUserDetails.categories.length > 0) {
+              if (this.getUserDetails.categories.includes(element.value)) {
+                tempArr.push(element);
+              }
+            } else {
+              break;
+            }
+          }
+        }
+        return tempArr;
+      } else {
+        return list;
+      }
+    },
     copyLocation(locationLatitude, locationLongitude) {
       if (!locationLatitude || !locationLongitude) {
         console.error("Invalid latitude or longitude");
@@ -1123,7 +1145,6 @@ export default {
       navigator.clipboard
         .writeText(googleMapsLink)
         .then(() => {
-          console.log("Google Maps link copied to clipboard:", googleMapsLink);
 
           // Update button text to "Copied"
           this.buttonText = "Copied";

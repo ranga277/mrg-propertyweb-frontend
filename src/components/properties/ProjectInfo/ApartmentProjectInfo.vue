@@ -104,14 +104,14 @@
               </div>
               <v-btn
                 v-if="
-                  isPublic == false || (isPublic && dataObj.isLocationCanShare)
+                  isPublic == false || (isPublic && unitRequestObj && unitRequestObj.isLocationCanShare)
                 "
                 :color="primaryColor"
                 style="color: white"
                 @click="
                   copyLocation(
-                    dataObj.locationLatitude,
-                    dataObj.locationLongitude
+                    unitRequestObj.locationLatitude,
+                    unitRequestObj.locationLongitude
                   )
                 "
                 outlined
@@ -905,6 +905,7 @@ export default {
     projectRequestObj: Object,
     isPublic: Boolean,
     selectedTower: String,
+    unitRequestObj: Object
   },
   watch: {
     projectRequestObj: {
@@ -945,7 +946,6 @@ export default {
       navigator.clipboard
         .writeText(googleMapsLink)
         .then(() => {
-          console.log("Google Maps link copied to clipboard:", googleMapsLink);
 
           // Update button text to "Copied"
           this.buttonText = "Copied";

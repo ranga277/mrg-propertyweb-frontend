@@ -514,7 +514,7 @@
                       "
                     >
                       <div
-                        v-for="(item, idx) in categoryList"
+                        v-for="(item, idx) in filterCategoryList(categoryList)"
                         :key="idx"
                         style="
                           display: flex;
@@ -3887,6 +3887,28 @@ export default {
     //     this.requestObj.parkings.length = val;
     //   }
     // },
+    filterCategoryList(list) {
+      if (
+        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      ) {
+        var tempArr = [];
+        if (this.getUserDetails.propertyClass == PropertyTypeEnums.HOUSE) {
+          for (let index = 0; index < list.length; index++) {
+            const element = list[index];
+            if (this.getUserDetails.categories.length > 0) {
+              if (this.getUserDetails.categories.includes(element.value)) {
+                tempArr.push(element);
+              }
+            } else {
+              break;
+            }
+          }
+        }
+        return tempArr;
+      } else {
+        return list;
+      }
+    },
     removeFloor(idx) {
       this.requestObj.floors.splice(idx, 1);
     },

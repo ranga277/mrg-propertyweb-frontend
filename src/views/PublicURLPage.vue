@@ -128,8 +128,14 @@
                   <h3 class="mb-0">
                     {{ "ID: " + item.propertyItemCol.propertyId }}
                   </h3>
-                  <h4 class="mb-0">
+                  <h4
+                    class="mb-0"
+                    v-if="item.propertyItemCol.projectName == 'No Project'"
+                  >
                     {{ "Project: " + item.propertyItemCol.projectName }}
+                  </h4>
+                  <h4 class="mb-0" v-if="item.propertyItemCol.name">
+                    {{ "Name: " + item.propertyItemCol.name }}
                   </h4>
                   <h4 class="mb-0">{{ item.propertyItemCol.budget }}</h4>
                 </template>
@@ -450,6 +456,9 @@ export default {
             this.items = [];
             if (response.data.length > 0) {
               await response.data.sort((a, b) => {
+              return b.createdAt - a.createdAt;
+            });
+              await response.data.sort((a, b) => {
                 return b.share - a.share;
               });
               await response.data.forEach((element) => {
@@ -473,6 +482,12 @@ export default {
                         : CommonFunctions.numberWithCommas(
                             this.setBudget(searchedTransactionType, element)
                           ),
+                    name:
+                      element.propertyClass == PropertyTypeEnums.HOUSE
+                        ? element.name
+                          ? element.name
+                          : "---"
+                        : "",
                   };
                   obj.otherDetails = {
                     contactPersonName: this.setContactPersonName(element),

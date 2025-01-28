@@ -203,7 +203,7 @@
         <div class="mr-2">Property Sub Categories:</div>
         <div style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px">
           <div
-            v-for="(item, idx) in categoryList"
+            v-for="(item, idx) in filterCategoryList(categoryList)"
             :key="idx"
             style="
               display: flex;
@@ -273,6 +273,7 @@
           :isPublic="isPublic"
           :projectRequestObj="propertyProjectRequestObj"
           :selectedTower="dataObj.towerNoOrName ? dataObj.towerNoOrName : null"
+          :unitRequestObj="dataObj"
         />
       </v-row>
 
@@ -1002,6 +1003,28 @@ export default {
     ...mapGetters(["getUser", "getUserDetails"]),
   },
   methods: {
+    filterCategoryList(list) {
+      if (
+        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      ) {
+        var tempArr = [];
+        if (this.getUserDetails.propertyClass == PropertyTypeEnums.APARTMENT) {
+          for (let index = 0; index < list.length; index++) {
+            const element = list[index];
+            if (this.getUserDetails.categories.length > 0) {
+              if (this.getUserDetails.categories.includes(element.value)) {
+                tempArr.push(element);
+              }
+            } else {
+              break;
+            }
+          }
+        }
+        return tempArr;
+      } else {
+        return list;
+      }
+    },
     checkUserPermissions(permission) {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },
