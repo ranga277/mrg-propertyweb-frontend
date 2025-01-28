@@ -728,9 +728,14 @@ class Service {
         CALLERS.caller(options, callback, errorCallback);
     }
 
-    rePublishPromotion(options, callback, errorCallback) {
+    savePromotion(options, callback, errorCallback) {
         options.url = `/properties/${options.id}/promotion/${options.promotionId}/republish`;
         options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+    rePublishPromotion(options, callback, errorCallback) {
+        options.url = `/properties/${options.id}/promotion/${options.promotionId}/republish`;
+        options.method = Methods.PUT;
         CALLERS.caller(options, callback, errorCallback);
     }
 
