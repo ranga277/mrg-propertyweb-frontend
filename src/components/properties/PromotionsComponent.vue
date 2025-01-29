@@ -113,7 +113,7 @@
                   </v-row>
                   <v-row v-for="costItem in promotionsList" :key="costItem.promotionId">
                     <v-col cols="6" 
-                      >{{costItem.promotionId}}</v-col
+                      >{{costItem.promotionType}}</v-col
                     >
                     <v-col
                       cols="6"
@@ -313,13 +313,14 @@ export default {
         this.promotionsList[this.promotionsList.length - 1].promotionId;
     },
     getPromotionsList() {
+      this.promotionsList = [];
       this.setProcessing(true);
       const options = {
         id: this.pid,
         data: {
-          descending: false,
+          // descending: false,
 
-          orderFields: ["createdAt asc"],
+          //  orderFields: ["createdAt asc"],
         },
       };
 
@@ -341,6 +342,9 @@ export default {
             // }
             console.log("Promotion list data", this.promotionsList);
             if (this.promotionsList.length > 0) {
+              if(this.selectedTab == 1) {
+                this.selectedTab = this.promotionsList[this.promotionsList.length-1].promotionId;
+              }
               if (this.selectedTab == "") {
                 this.promotionObj = this.promotionsList[0];
                 this.selectedTab = this.promotionsList[0].promotionId;
@@ -399,7 +403,7 @@ export default {
     refresh(obj) {
       if (obj) {
         this.getPromotionsList();
-        this.selectedTab = this.promotionsList[this.promotionsList.length].id;
+        this.selectedTab = obj.id;
       }
     },
     // refresh(id) {
