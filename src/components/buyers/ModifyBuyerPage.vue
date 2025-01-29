@@ -39,7 +39,7 @@
               class="rowContainerWrapper main-v-card-border-color-class"
               style="border-radius: 10px; background-color: white"
             >
-              <v-col cols="12" class="pb-0">
+              <v-col cols="12" mb="12" class="pb-0">
                 <div style="display: flex; align-items: center; gap: 10px">
                   <div class="pb-2 mr-4" style="display: flex; gap: 5px">
                     Name
@@ -319,9 +319,9 @@
                   ></v-text-field>
                 </div>
               </v-col>
-              <v-col cols="12" class="pb-0">
+              <v-col cols="12" mb="12" class="pb-0">
                 <div style="display: flex; gap: 3%">
-                  <div class="pb-2" style="display: flex; gap: 5px">
+                  <div class="pb-2 mr-4" style="display: flex; gap: 5px">
                     Address
                     <!-- <div style="color: red">*</div> -->
                   </div>
@@ -412,6 +412,7 @@
       >
         <v-col
           cols="12"
+          md="12"
           class="main-v-card-border-color-class"
           style="border-radius: 10px; background-color: white"
         >
@@ -584,6 +585,7 @@
       <v-row class="rowContainerWrapper px-3 pt-3 pb-1">
         <v-col
           cols="12"
+          md="12"
           class="main-v-card-border-color-class"
           style="border-radius: 10px; background-color: white"
         >
