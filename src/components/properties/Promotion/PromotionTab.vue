@@ -866,7 +866,7 @@
                 :style="{
                   backgroundColor: '#F4F6FB',
                 }"
-                v-for="(item, index) in promotionObj.summary"
+                v-for="(item, index) in (promotionObj?.summary || []).slice().reverse()"
                 :key="index"
               >
                 <v-col cols="12">

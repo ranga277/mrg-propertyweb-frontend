@@ -113,7 +113,7 @@
                   </v-row>
                   <v-row v-for="costItem in promotionsList" :key="costItem.promotionId">
                     <v-col cols="6" 
-                      >{{costItem.promotionId}}</v-col
+                      >{{costItem.promotionType}}</v-col
                     >
                     <v-col
                       cols="6"
@@ -342,6 +342,9 @@ export default {
             // }
             console.log("Promotion list data", this.promotionsList);
             if (this.promotionsList.length > 0) {
+              if(this.selectedTab == 1) {
+                this.selectedTab = this.promotionsList[this.promotionsList.length-1].promotionId;
+              }
               if (this.selectedTab == "") {
                 this.promotionObj = this.promotionsList[0];
                 this.selectedTab = this.promotionsList[0].promotionId;
