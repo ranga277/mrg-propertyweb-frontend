@@ -1157,8 +1157,8 @@ export default {
           `${today}T${this.promotionObj.publishTime}`
         ).getTime()/1000;
         this.promotionObj.publishTime = timeEpoch;
-        this.promotionObj.designCost = this.tempDesignCost;
-        this.promotionObj.publisingCost = this.tempPublishingCost;
+        this.promotionObj.designCost = Math.round(this.tempDesignCost);
+        this.promotionObj.publisingCost = Math.round(this.tempPublishingCost);
         const options = {
           data: this.promotionObj,
           id: this.pid,

@@ -313,13 +313,14 @@ export default {
         this.promotionsList[this.promotionsList.length - 1].promotionId;
     },
     getPromotionsList() {
+      this.promotionsList = [];
       this.setProcessing(true);
       const options = {
         id: this.pid,
         data: {
-          descending: false,
+          // descending: false,
 
-          orderFields: ["createdAt asc"],
+          //  orderFields: ["createdAt asc"],
         },
       };
 
@@ -399,7 +400,7 @@ export default {
     refresh(obj) {
       if (obj) {
         this.getPromotionsList();
-        this.selectedTab = this.promotionsList[this.promotionsList.length].id;
+        this.selectedTab = obj.id;
       }
     },
     // refresh(id) {
