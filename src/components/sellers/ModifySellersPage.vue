@@ -239,7 +239,7 @@
                   </v-col>
                   <v-col cols="12" md="12" class="pb-0">
                     <v-row class="d-flex align-center flex-wrap">
-                      <v-col cols="12" md="6">
+                      <v-col cols="12" md="4">
                         <div
                           style="display: flex; align-items: center; gap: 10px"
                         >
@@ -269,7 +269,7 @@
                   </v-col>
                   <v-col cols="12" md="12" class="pb-0">
                     <v-row class="d-flex align-center flex-wrap">
-                      <v-col cols="12" md="6">
+                      <v-col cols="12" md="5">
                         <div
                           style="
                             display: flex;
@@ -456,7 +456,7 @@
                       ></v-text-field>
                     </div>
                   </v-col>
-                  <v-col col="5" class="pb-0">
+                  <v-col class="pb-0">
                     <div style="display: flex; gap: 10px; align-items: center">
                       <div class="pb-2">Overseas Time Zone</div>
                       <v-autocomplete
@@ -473,7 +473,7 @@
                       ></v-autocomplete>
                     </div>
                   </v-col>
-                  <v-col sm="3" class="pb-0">
+                  <v-col class="pb-0">
                     <div style="display: flex; gap: 10px; align-items: center">
                       <div class="pb-2">Country</div>
                       <v-text-field
