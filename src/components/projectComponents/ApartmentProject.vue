@@ -15,13 +15,13 @@
               <v-row class="rowContainerWrapper">
                 <v-col style="display: flex; flex-direction: column; gap: 10px">
                   <v-row class="rowContainerWrapper align-center">
-                    <v-col class="pa-0 pr-2" cols="2">
+                    <v-col class="pa-0" cols="12" md="2">
                       <div style="display: flex; gap: 5px">
                         Project Name
                         <div style="color: red">*</div>
                       </div>
                     </v-col>
-                    <v-col class="pa-0 pl-2">
+                    <v-col class="pa-0" cols="12" md="10">
                       <v-text-field
                         class="custom-error-field"
                         hide-details
@@ -36,10 +36,10 @@
                     </v-col>
                   </v-row>
                   <v-row class="rowContainerWrapper align-center">
-                    <v-col class="pa-0 pr-2" cols="2">
+                    <v-col class="pa-0" cols="12" md="2">
                       <div>Developer</div>
                     </v-col>
-                    <v-col class="pa-0 pl-2">
+                    <v-col class="pa-0" cols="12" md="10">
                       <v-text-field
                         v-model="requestObj.company"
                         placeholder="Developer name"
@@ -51,10 +51,10 @@
                     </v-col>
                   </v-row>
                   <v-row class="rowContainerWrapper align-center">
-                    <v-col class="pa-0 pr-2" cols="2">
+                    <v-col class="pa-0" cols="12" md="2">
                       <div>Contractor</div>
                     </v-col>
-                    <v-col class="pa-0 pl-2">
+                    <v-col class="pa-0" cols="12" md="10">
                       <v-text-field
                         v-model="requestObj.contractor"
                         placeholder="Name of the contractor"
@@ -66,10 +66,10 @@
                     </v-col>
                   </v-row>
                   <v-row class="rowContainerWrapper align-center">
-                    <v-col class="pa-0 pr-2" cols="2">
+                    <v-col class="pa-0" cols="12" md="2">
                       <div>Project Address</div>
                     </v-col>
-                    <v-col class="pa-0 pl-2">
+                    <v-col class="pa-0" cols="12" md="10">
                       <v-text-field
                         v-model="requestObj.address"
                         placeholder="Address of the project location"
@@ -81,13 +81,13 @@
                     </v-col>
                   </v-row>
                   <v-row class="rowContainerWrapper align-center">
-                    <v-col class="pa-0 pr-2" cols="2">
+                    <v-col class="pa-0" cols="12" md="2">
                       <div style="display: flex; gap: 5px">
                         Location Pin
                         <div style="color: red">*</div>
                       </div>
                     </v-col>
-                    <v-col class="pa-0 pl-2">
+                    <v-col class="pa-0" cols="12" md="10">
                       <v-row class="rowContainerWrapper">
                         <v-text-field
                           class="custom-error-field"
@@ -131,10 +131,10 @@
                     </v-col>
                   </v-row>
                   <v-row class="rowContainerWrapper align-center">
-                    <v-col class="pa-0 pr-2" cols="2">
+                    <v-col class="pa-0" cols="12" md="2">
                       <div>Additional Notes</div>
                     </v-col>
-                    <v-col class="pa-0 pl-2">
+                    <v-col class="pa-0" cols="12" md="10">
                       <v-text-field
                         v-model="requestObj.additionalNotes"
                         placeholder="Notes"
@@ -147,16 +147,12 @@
                   </v-row>
                   <v-row class="rowContainerWrapper align-center">
                     <v-col
-                      class="pa-0"
+                      class="pa-0" cols="12" md="12"
                       style="display: flex; flex-direction: column; gap: 10px"
                     >
                       <v-row
                         class="rowContainerWrapper"
-                        style="
-                          border-bottom: 1px solid black;
-                          display: flex;
-                          gap: 10px;
-                        "
+                        style="display: flex; gap: 10px"
                       >
                         <div style="display: flex">Landmarks</div>
                         <v-row
@@ -178,10 +174,11 @@
                         </v-row>
                       </v-row>
                       <v-row class="rowContainerWrapper">
-                        <v-col class="pa-0">
+                        <v-col class="pa-0" cols="12" md="5">
                           <v-card
                             v-if="requestObj.landmarks.length > 0"
-                            style="width: 50%"
+                            class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
+                            variant="outlined"
                           >
                             <v-data-table
                               density="compact"
@@ -263,16 +260,12 @@
                   </v-col> -->
                   <v-row class="rowContainerWrapper align-center">
                     <v-col
-                      class="pa-0"
+                      class="pa-0" cols="12" md="12"
                       style="display: flex; flex-direction: column; gap: 10px"
                     >
                       <v-row
                         class="rowContainerWrapper"
-                        style="
-                          border-bottom: 1px solid black;
-                          display: flex;
-                          gap: 10px;
-                        "
+                        style="display: flex; gap: 10px"
                       >
                         <div style="display: flex">Towns</div>
                         <v-row
@@ -294,10 +287,11 @@
                         </v-row>
                       </v-row>
                       <v-row class="rowContainerWrapper">
-                        <v-col class="pa-0">
+                        <v-col class="pa-0" cols="12" md="5">
                           <v-card
                             v-if="requestObj.towns.length > 0"
-                            style="width: 50%"
+                            class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
+                            variant="outlined"
                           >
                             <v-data-table
                               density="compact"
@@ -397,16 +391,12 @@
                   </v-col> -->
                   <v-row class="rowContainerWrapper align-center">
                     <v-col
-                      class="pa-0"
+                      class="pa-0" cols="12" md="12"
                       style="display: flex; flex-direction: column; gap: 10px"
                     >
                       <v-row
                         class="rowContainerWrapper"
-                        style="
-                          border-bottom: 1px solid black;
-                          display: flex;
-                          gap: 10px;
-                        "
+                        style="display: flex; gap: 10px"
                       >
                         <div style="display: flex">Bus Stops</div>
                         <v-row
@@ -428,10 +418,11 @@
                         </v-row>
                       </v-row>
                       <v-row class="rowContainerWrapper">
-                        <v-col class="pa-0">
+                        <v-col class="pa-0" cols="12" md="5">
                           <v-card
                             v-if="requestObj.busStops.length > 0"
-                            style="width: 50%"
+                            class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
+                            variant="outlined"
                           >
                             <v-data-table
                               density="compact"
@@ -533,16 +524,12 @@
                   </v-col> -->
                   <v-row class="rowContainerWrapper align-center">
                     <v-col
-                      class="pa-0"
+                      class="pa-0" cols="12" md="12"
                       style="display: flex; flex-direction: column; gap: 10px"
                     >
                       <v-row
                         class="rowContainerWrapper"
-                        style="
-                          border-bottom: 1px solid black;
-                          display: flex;
-                          gap: 10px;
-                        "
+                        style="display: flex; gap: 10px"
                       >
                         <div style="display: flex">Railway Stations</div>
                         <v-row
@@ -564,10 +551,11 @@
                         </v-row>
                       </v-row>
                       <v-row class="rowContainerWrapper">
-                        <v-col class="pa-0">
+                        <v-col class="pa-0" cols="12" md="5">
                           <v-card
                             v-if="requestObj.railwayStations.length > 0"
-                            style="width: 50%"
+                            class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
+                            variant="outlined"
                           >
                             <v-data-table
                               density="compact"
@@ -673,16 +661,12 @@
                   </v-col> -->
                   <v-row class="rowContainerWrapper align-center">
                     <v-col
-                      class="pa-0"
+                      class="pa-0" cols="12" md="12"
                       style="display: flex; flex-direction: column; gap: 10px"
                     >
                       <v-row
                         class="rowContainerWrapper"
-                        style="
-                          border-bottom: 1px solid black;
-                          display: flex;
-                          gap: 10px;
-                        "
+                        style="display: flex; gap: 10px"
                       >
                         <div style="display: flex">Metro Stations</div>
                         <v-row
@@ -704,10 +688,11 @@
                         </v-row>
                       </v-row>
                       <v-row class="rowContainerWrapper">
-                        <v-col class="pa-0">
+                        <v-col class="pa-0" cols="12" md="5">
                           <v-card
                             v-if="requestObj.metroStations.length > 0"
-                            style="width: 50%"
+                            class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
+                            variant="outlined"
                           >
                             <v-data-table
                               density="compact"
@@ -813,12 +798,12 @@
 
                   <v-row
                     class="rowContainerWrapper"
-                    style="display: flex; align-items: center; width: 50%"
+                    style="display: flex; align-items: center;"
                   >
-                    <v-col class="pa-0 pr-2">
+                    <v-col class="pa-0" cols="12" md="2">
                       <div style="display: flex">Standby Generator</div>
                     </v-col>
-                    <v-col class="pa-0 pl-2">
+                    <v-col class="pa-0" cols="12" md="3">
                       <v-select
                         hide-details
                         placeholder="Standby Generator"
@@ -859,11 +844,12 @@
                     style="
                       display: flex;
                       align-items: center;
-                      justify-content: space-between;
-                      width: 50%;
                     "
                   >
+                  <v-col class="pa-0" cols="12" md="2">
                     <div style="display: flex">Parking</div>
+                  </v-col>
+                  <v-col class="pa-0" cols="12" md="3">
                     <div
                       class="d-flex align-center"
                       style="gap: 10px; justify-content: flex-end"
@@ -873,29 +859,29 @@
                         v-for="(item, idx) in requestObj.parking"
                         :key="idx"
                       >
-                        <div>{{ item.name }}</div>
                         <v-checkbox
                           v-model="item.selected"
                           hide-details
                           density="compact"
                           :color="primaryColor"
                         ></v-checkbox>
+                        <div>{{ item.name }}</div>
                       </div>
                     </div>
+                  </v-col>
+                    
                   </v-row>
 
                   <v-row
                     class="rowContainerWrapper"
                     style="
                       display: flex;
-                      justify-content: space-between;
-                      width: 50%;
                     "
                   >
-                    <v-col class="pa-0 pr-2">
+                    <v-col class="pa-0" cols="12" md="2">
                       <div style="display: flex">Garbage Collection</div>
                     </v-col>
-                    <v-col class="pa-0 pl-2">
+                    <v-col class="pa-0" cols="12" md="3">
                       <v-select
                         hide-details
                         placeholder="Standby Generator"
@@ -939,14 +925,12 @@
                     class="rowContainerWrapper"
                     style="
                       display: flex;
-                      justify-content: space-between;
-                      width: 50%;
                     "
                   >
-                    <v-col class="pa-0 pr-2">
+                    <v-col class="pa-0" cols="12" md="2">
                       <div style="display: flex">Pet Friendly</div>
                     </v-col>
-                    <v-col class="pa-0 pl-2">
+                    <v-col class="pa-0" cols="12" md="3">
                       <v-select
                         hide-details
                         placeholder="Standby Generator"
@@ -1119,9 +1103,8 @@
                     :key="idx"
                   >
                     <v-row class="rowContainerWrapper">
-                      <div
+                      <div class="main-v-card-border-color-class list-wrapper-background-color"
                         style="
-                          border: 1px solid black;
                           display: flex;
                           flex-direction: column;
                           gap: 10px;
@@ -1806,8 +1789,9 @@ export default {
     },
 
     save() {
+      this.$refs.formApartmentProject.validate();
+      this.scrollIntoErrorField();
       if (
-        this.$refs.formApartmentProject.validate() &&
         this.requestObj.name &&
         this.requestObj.locationCity &&
         this.requestObj.towers.length > 0 &&
@@ -1958,9 +1942,21 @@ export default {
         }
       );
     },
+    scrollIntoErrorField() {
+      setTimeout(() => {
+        const errorField = document.querySelector(
+          ".custom-error-field .v-field--error:not(.v-field--disabled) .v-field__outline"
+        );
+        if (errorField) {
+          // Scroll the element into view smoothly and align it to the center
+          errorField.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 100);
+    },
     update() {
+      this.$refs.formApartmentProject.validate();
+      this.scrollIntoErrorField();
       if (
-        this.$refs.formApartmentProject.validate() &&
         this.requestObj.name &&
         this.requestObj.locationCity &&
         this.requestObj.towers.length > 0 &&
