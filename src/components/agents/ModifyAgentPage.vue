@@ -263,7 +263,7 @@
                 </div>
               </v-col>
               <v-col cols="12" md="12" class="pb-0">
-                <div style="display: flex; align-items: center; gap: 10px">
+                <div style="display: flex; gap: 3%;">
                   <div class="pb-2 mr-4" style="display: flex; gap: 5px">
                     Address
                     <!-- <div style="color: red">*</div> -->
@@ -764,7 +764,7 @@
                 style="font-weight: 600; display: flex; background-color: white"
               >
                 <v-icon class="mr-3">mdi-upload</v-icon>
-                Upload New document
+                Upload
               </v-btn>
             </div>
           </div>
