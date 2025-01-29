@@ -815,8 +815,24 @@
                     class="rowContainerWrapper"
                     style="display: flex; align-items: center; width: 50%"
                   >
-                    <div style="display: flex">Standby Generator</div>
-                    <v-radio-group
+                    <v-col class="pa-0 pr-2">
+                      <div style="display: flex">Standby Generator</div>
+                    </v-col>
+                    <v-col class="pa-0 pl-2">
+                      <v-select
+                        hide-details
+                        placeholder="Standby Generator"
+                        variant="outlined"
+                        density="compact"
+                        item-title="name"
+                        item-value="value"
+                        :items="standByGeneratorList"
+                        v-model="requestObj.standByGenerator"
+                      >
+                      </v-select>
+                    </v-col>
+
+                    <!-- <v-radio-group
                       v-model="requestObj.standByGenerator"
                       :color="primaryColor"
                       inline
@@ -836,7 +852,7 @@
                           hide-details
                         ></v-radio>
                       </div>
-                    </v-radio-group>
+                    </v-radio-group> -->
                   </v-row>
                   <v-row
                     class="rowContainerWrapper"
@@ -876,8 +892,23 @@
                       width: 50%;
                     "
                   >
-                    <div style="display: flex">Garbage Collection</div>
-                    <v-radio-group
+                    <v-col class="pa-0 pr-2">
+                      <div style="display: flex">Garbage Collection</div>
+                    </v-col>
+                    <v-col class="pa-0 pl-2">
+                      <v-select
+                        hide-details
+                        placeholder="Standby Generator"
+                        variant="outlined"
+                        density="compact"
+                        item-title="name"
+                        item-value="value"
+                        :items="garbageCollectionList"
+                        v-model="requestObj.garbageCollection"
+                      >
+                      </v-select>
+                    </v-col>
+                    <!-- <v-radio-group
                       v-model="requestObj.garbageCollection"
                       inline
                       hide-details
@@ -902,7 +933,7 @@
                           hide-details
                         ></v-radio>
                       </div>
-                    </v-radio-group>
+                    </v-radio-group> -->
                   </v-row>
                   <v-row
                     class="rowContainerWrapper"
@@ -912,8 +943,23 @@
                       width: 50%;
                     "
                   >
-                    <div style="display: flex">Pet Friendly</div>
-                    <v-radio-group
+                    <v-col class="pa-0 pr-2">
+                      <div style="display: flex">Pet Friendly</div>
+                    </v-col>
+                    <v-col class="pa-0 pl-2">
+                      <v-select
+                        hide-details
+                        placeholder="Standby Generator"
+                        variant="outlined"
+                        density="compact"
+                        item-title="name"
+                        item-value="value"
+                        :items="petFriendlyList"
+                        v-model="requestObj.petFriendly"
+                      >
+                      </v-select>
+                    </v-col>
+                    <!-- <v-radio-group
                       v-model="requestObj.petFriendly"
                       inline
                       hide-details
@@ -925,7 +971,7 @@
                         <v-radio label="Yes" value="Yes" hide-details></v-radio>
                         <v-radio label="No" value="No" hide-details></v-radio>
                       </div>
-                    </v-radio-group>
+                    </v-radio-group> -->
                   </v-row>
 
                   <v-col class="pa-0">
@@ -1067,7 +1113,11 @@
                       </div>
                     </div>
                   </v-col> -->
-                  <v-col class="pa-0" v-for="(item, idx) in requestObj.towers" :key="idx">
+                  <v-col
+                    class="pa-0"
+                    v-for="(item, idx) in requestObj.towers"
+                    :key="idx"
+                  >
                     <v-row class="rowContainerWrapper">
                       <div
                         style="
@@ -1383,7 +1433,7 @@ export default {
         metroStations: [],
         waterSump: false,
         pressurePump: false,
-        standByGenerator: "FULL",
+        standByGenerator: null,
         parking: [
           {
             name: "Common",
@@ -1398,8 +1448,8 @@ export default {
             selected: false,
           },
         ],
-        garbageCollection: "Ground floor",
-        petFriendly: "Yes",
+        garbageCollection: null,
+        petFriendly: null,
         towers: [
           {
             name: "",
@@ -1583,6 +1633,19 @@ export default {
       metroStationsHeaders: [
         { title: "Metro Station", key: "name" },
         { title: "Distance", key: "distance" },
+      ],
+      standByGeneratorList: [
+        { name: "Full", value: "FULL" },
+        { name: "Partial", value: "PARTIAL" },
+      ],
+      garbageCollectionList: [
+        { name: "Shoot", value: "Shoot" },
+        { name: "Door to door collection", value: "Door to door collection" },
+        { name: "Ground floor", value: "Ground floor" },
+      ],
+      petFriendlyList: [
+        { name: "Yes", value: "Yes" },
+        { name: "No", value: "No" },
       ],
     };
   },
