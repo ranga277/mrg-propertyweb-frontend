@@ -81,47 +81,56 @@
                       >
                     </div>
                   </v-col>
-                  <v-col
-                    cols="12"
-                    md="9"
-                    class="pb-0"
-                    v-if="sourceType == 'Referral'"
-                  >
-                    <div style="display: flex; align-items: center; gap: 10px">
-                      <div class="pb-2 mr-4" style="display: flex; gap: 5px">
-                        Referral Name & Mobile
-                      </div>
-                      <v-select
-                        v-if="type == 'PERSONAL'"
-                        class="custom-error-field"
-                        :items="salutationList"
-                        v-model="sourceData.salutation"
-                        density="compact"
-                        variant="outlined"
-                        bg-color="white"
-                        hide-details
-                        style="max-width: max-content"
-                        :rules="[(value) => !!value || 'Required']"
-                        required
-                      ></v-select>
-                      <v-text-field
-                        placeholder="Name"
-                        density="compact"
-                        variant="outlined"
-                        bg-color="white"
-                        v-model="sourceData.name"
-                        hide-details
-                      ></v-text-field>
-                      <v-text-field
-                        placeholder="Phone Number"
-                        density="compact"
-                        variant="outlined"
-                        bg-color="white"
-                        v-model="sourceData.contactNumber"
-                        hide-details
-                        v-on:keypress="isNumberPhoneNumber($event)"
-                      ></v-text-field>
-                    </div>
+                  <v-col cols="12" md="12" class="pb-0">
+                    <v-row class="rowContainerWrapper">
+                      <v-col
+                        cols="12"
+                        md="7"
+                        class="pa-0"
+                        v-if="sourceType == 'Referral'"
+                      >
+                        <div
+                          style="display: flex; align-items: center; gap: 10px"
+                        >
+                          <div
+                            class="pb-2 mr-4"
+                            style="display: flex; gap: 5px"
+                          >
+                            Referral Name & Mobile
+                          </div>
+                          <v-select
+                            v-if="type == 'PERSONAL'"
+                            class="custom-error-field"
+                            :items="salutationList"
+                            v-model="sourceData.salutation"
+                            density="compact"
+                            variant="outlined"
+                            bg-color="white"
+                            hide-details
+                            style="max-width: max-content"
+                            :rules="[(value) => !!value || 'Required']"
+                            required
+                          ></v-select>
+                          <v-text-field
+                            placeholder="Name"
+                            density="compact"
+                            variant="outlined"
+                            bg-color="white"
+                            v-model="sourceData.name"
+                            hide-details
+                          ></v-text-field>
+                          <v-text-field
+                            placeholder="Phone Number"
+                            density="compact"
+                            variant="outlined"
+                            bg-color="white"
+                            v-model="sourceData.contactNumber"
+                            hide-details
+                            v-on:keypress="isNumberPhoneNumber($event)"
+                          ></v-text-field>
+                        </div>
+                      </v-col>
+                    </v-row>
                   </v-col>
                   <v-col cols="12" md="12" class="pb-0">
                     <div style="display: flex; flex-wrap: wrap; gap: 3%">
