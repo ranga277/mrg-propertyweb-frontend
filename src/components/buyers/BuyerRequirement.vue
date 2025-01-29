@@ -22,7 +22,7 @@
 
         <v-tabs
           v-model="selectedTab"
-          :items="requirementList"
+          :items="filterBuyerRequirementList(requirementList)"
           density="compact"
         >
           <template v-slot:tab="{ item }">
@@ -125,12 +125,14 @@
 
 <script>
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
-import { PropertyTypeEnums } from "@/commons/enums";
+import { PropertyTypeEnums, UserRoleEnums } from "@/commons/enums";
 import BuyerRequirementDialog from "@/components/buyers/BuyerRequirementDialog.vue";
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
 import { mapActions } from "vuex";
 import RequirementTab from "@/components/buyers/RequirementTab.vue";
+import CommonFunctions from "@/commons/CommonFunctions";
+import { mapGetters } from "vuex";
 
 export default {
   data() {
@@ -208,14 +210,76 @@ export default {
     BuyerRequirementDialog,
     RequirementTab,
   },
+  computed: {
+    ...mapGetters(["getUser", "getUserDetails"]),
+  },
   methods: {
     ...mapActions(["setProcessing"]),
+    filterBuyerRequirementList(list) {
+      if (
+        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      ) {
+        var tempArr = [];
+        if (list.length > 0) {
+          tempArr = list.filter(
+            (x) =>
+              x.propertyClass == this.getUserDetails.propertyClass &&
+              x.transactionType ==
+                this.checkBuyerRequirementTransactionType(
+                  this.getUserDetails.transactionType
+                ) &&
+              this.checkCategories(x.categories, this.getUserDetails.categories)
+          );
+        }
+        return tempArr;
+      } else {
+        return list;
+      }
+    },
+    checkCategories(array1, array2) {
+      if (array1.length > 0) {
+        const set1 = new Set(array1);
+        return array2.some((item) => set1.has(item));
+      } else {
+        return true;
+      }
+    },
+    checkBuyerRequirementTransactionType(type) {
+      if (type == "SELL") {
+        return "BUY";
+      } else if (type == "RENT") {
+        return "RENT";
+      }
+    },
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
     tabChanged(item) {
       this.selectedTab = item.buyerRequirementId;
       this.buyerRequirementObj = item;
       // this.refreshKey = Math.random();
     },
     searchEnterClicked() {},
+    setInitRequirementTab(requirementList) {
+      if (
+        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      ) {
+        var tempArr = [];
+        if (requirementList.length > 0) {
+          tempArr = requirementList.filter(
+            (x) =>
+              x.propertyClass == this.getUserDetails.propertyClass &&
+              x.transactionType ==
+                this.checkBuyerRequirementTransactionType(
+                  this.getUserDetails.transactionType
+                )
+          );
+        }
+        return tempArr;
+      } else {
+        return requirementList;
+      }
+    },
     getBuyerRequirementList() {
       this.setProcessing(true);
       const options = {
@@ -233,8 +297,15 @@ export default {
             this.requirementList = response.data;
             if (this.requirementList.length > 0) {
               if (this.selectedTab == "") {
-                this.buyerRequirementObj = this.requirementList[0];
-                this.selectedTab = this.requirementList[0].buyerRequirementId;
+                let tempArr = [];
+                tempArr = this.setInitRequirementTab(this.requirementList);
+                if (tempArr.length > 0) {
+                  this.buyerRequirementObj = tempArr[0];
+                  this.selectedTab = tempArr[0].buyerRequirementId;
+                } else {
+                  this.buyerRequirementObj = {};
+                  this.selectedTab = "";
+                }
               } else {
                 var findObj = this.requirementList.find(
                   (x) => x.buyerRequirementId == this.selectedTab
@@ -242,8 +313,15 @@ export default {
                 if (findObj) {
                   this.buyerRequirementObj = findObj;
                 } else {
-                  this.buyerRequirementObj = this.requirementList[0];
-                  this.selectedTab = this.requirementList[0].buyerRequirementId;
+                  let tempArr = [];
+                  tempArr = this.setInitRequirementTab(this.requirementList);
+                  if (tempArr.length > 0) {
+                    this.buyerRequirementObj = tempArr[0];
+                    this.selectedTab = tempArr[0].buyerRequirementId;
+                  } else {
+                    this.buyerRequirementObj = {};
+                    this.selectedTab = "";
+                  }
                 }
               }
             } else {
@@ -339,11 +417,17 @@ export default {
   },
   mounted() {
     EventBus.on("refresh-buyer-requirement-list", this.refresh);
-    EventBus.on("refresh-buyer-requirement-list-for-share", this.refreshAfterShare);
+    EventBus.on(
+      "refresh-buyer-requirement-list-for-share",
+      this.refreshAfterShare
+    );
   },
   beforeUnmount() {
     EventBus.off("refresh-buyer-requirement-list", this.refresh);
-    EventBus.off("refresh-buyer-requirement-list-for-share", this.refreshAfterShare);
+    EventBus.off(
+      "refresh-buyer-requirement-list-for-share",
+      this.refreshAfterShare
+    );
   },
 };
 </script>

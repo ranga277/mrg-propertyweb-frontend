@@ -7,7 +7,7 @@
     </div>
     <div style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px">
       <div
-        v-for="(item, idx) in categoryList"
+        v-for="(item, idx) in filterCategoryList(categoryList)"
         :key="idx"
         style="
           display: flex;
@@ -34,10 +34,15 @@
       Sales Division
       <!-- <div style="color: red">*</div> -->
     </div>
-    <v-radio-group inline hide-details v-model="inputObj.transactionType" @update:modelValue="transactionTypeChanged">
+    <v-radio-group
+      inline
+      hide-details
+      v-model="inputObj.transactionType"
+      @update:modelValue="transactionTypeChanged"
+    >
       <div
         style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center"
-        v-for="(item, idx) in transactionTypes"
+        v-for="(item, idx) in filterTransactionType(transactionTypes)"
         :key="idx"
       >
         <v-radio
@@ -672,9 +677,11 @@ import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&
 import Service from "@/services/api.service";
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
 import EventBus from "@/commons/EventBus";
-import { PropertyTypeEnums } from "@/commons/enums";
+import { PropertyTypeEnums, UserRoleEnums } from "@/commons/enums";
 import { mapActions } from "vuex";
+import { mapGetters } from "vuex";
 import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json";
+import CommonFunctions from "@/commons/CommonFunctions";
 
 export default {
   data() {
@@ -734,8 +741,56 @@ export default {
     requirementList: Array,
     requirementMode: String,
   },
+  computed: {
+    ...mapGetters(["getUser", "getUserDetails"]),
+  },
   methods: {
     ...mapActions(["setProcessing"]),
+    filterTransactionType(list) {
+      if (
+        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      ) {
+        var tempArr = [];
+        if (this.getUserDetails.propertyClass == PropertyTypeEnums.APARTMENT) {
+          tempArr = list.filter(x => x.value == this.checkBuyerRequirementTransactionType(this.getUserDetails.transactionType));
+        }
+        return tempArr;
+      } else {
+        return list;
+      }
+    },
+    checkBuyerRequirementTransactionType(type) {
+      if (type == "SELL") {
+        return "BUY";
+      } else if (type == "RENT") {
+        return "RENT";
+      }
+    },
+    filterCategoryList(list) {
+      if (
+        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      ) {
+        var tempArr = [];
+        if (this.getUserDetails.propertyClass == PropertyTypeEnums.APARTMENT) {
+          for (let index = 0; index < list.length; index++) {
+            const element = list[index];
+            if (this.getUserDetails.categories.length > 0) {
+              if (this.getUserDetails.categories.includes(element.value)) {
+                tempArr.push(element);
+              }
+            } else {
+              break;
+            }
+          }
+        }
+        return tempArr;
+      } else {
+        return list;
+      }
+    },
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
     isNumberPositive(e) {
       let char = String.fromCharCode(e.keyCode);
       if (/^[0-9]+$/.test(char)) return true;

@@ -70,7 +70,7 @@
                     align-items: center;
                     font-size: 15px;
                   "
-                  v-for="(item, idx) in propertyClasses"
+                  v-for="(item, idx) in filterPropertyClasses(propertyClasses)"
                   :key="idx"
                 >
                   <v-radio
@@ -482,9 +482,41 @@ export default {
         } else {
           this.items = [];
           this.selected = [];
-          this.requestObj = JSON.parse(
-            JSON.stringify(ApartmentBuyerRequirementCreateJson)
-          );
+          if (
+            this.checkUserPermissions([
+              UserRoleEnums.BDE,
+              UserRoleEnums.FRANCHISEE,
+            ])
+          ) {
+            if (
+              this.getUserDetails.propertyClass == PropertyTypeEnums.APARTMENT
+            ) {
+              this.requestObj = JSON.parse(
+                JSON.stringify(ApartmentBuyerRequirementCreateJson)
+              );
+            } else if (
+              this.getUserDetails.propertyClass == PropertyTypeEnums.HOUSE
+            ) {
+              this.requestObj = JSON.parse(
+                JSON.stringify(HouseBuyerRequirementCreateJson)
+              );
+            } else if (
+              this.getUserDetails.propertyClass == PropertyTypeEnums.LAND
+            ) {
+              this.requestObj = JSON.parse(
+                JSON.stringify(LandBuyerRequirementCreateJson)
+              );
+            }
+            this.requestObj.transactionType =
+              this.setBuyerRequirementTransactionType(
+                this.getUserDetails.transactionType
+              );
+          } else {
+            this.requestObj = JSON.parse(
+              JSON.stringify(ApartmentBuyerRequirementCreateJson)
+            );
+          }
+
           this.requestObj.buyerId = this.buyerId;
           this.buyerRequirementId = "";
           this.searchedTransactionType = "";
@@ -507,6 +539,41 @@ export default {
 
   methods: {
     ...mapActions(["setProcessing"]),
+    filterPropertyClasses(list) {
+      if (
+        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      ) {
+        var tempArr = [];
+        if (this.getUserDetails.propertyClass == PropertyTypeEnums.APARTMENT) {
+          tempArr = list.filter((x) => x.value == PropertyTypeEnums.APARTMENT);
+        } else if (
+          this.getUserDetails.propertyClass == PropertyTypeEnums.HOUSE
+        ) {
+          tempArr = list.filter((x) => x.value == PropertyTypeEnums.HOUSE);
+        } else if (
+          this.getUserDetails.propertyClass == PropertyTypeEnums.LAND
+        ) {
+          tempArr = list.filter((x) => x.value == PropertyTypeEnums.LAND);
+        } else if (
+          this.getUserDetails.propertyClass ==
+          PropertyTypeEnums.COMMERCIAL_PROPERTY
+        ) {
+          tempArr = list.filter(
+            (x) => x.value == PropertyTypeEnums.COMMERCIAL_PROPERTY
+          );
+        }
+        return tempArr;
+      } else {
+        return list;
+      }
+    },
+    setBuyerRequirementTransactionType(type) {
+      if (type == "SELL") {
+        return "BUY";
+      } else if (type == "RENT") {
+        return "RENT";
+      }
+    },
     formatProperties(value) {
       if (value == 0) return "";
       else return Math.round(value).toLocaleString("en-US");
