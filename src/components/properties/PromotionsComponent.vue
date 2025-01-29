@@ -15,19 +15,24 @@
     >
       <div style="font-weight: bold" class="py-3">Promotions List</div>
       <v-row style="flex: 0" class="pa-3">
-        <div
+        <v-col
+          cols="10"
           style="width: 1520px; border-radius: 5px"
           class="pa-1 d-flex main-v-card-border-color-class list-wrapper-background-color"
         >
-          <v-btn class="mr-1 main-bg-color-class" @click="addNewPromotion" :disabled="isAddButtonDisabled">
+          <v-btn
+            class="mr-1 main-bg-color-class"
+            @click="addNewPromotion"
+            :disabled="isAddButtonDisabled"
+          >
             <div class="d-flex flex-column align-center">
               <v-img src="@/assets/addIcon.svg" height="20" width="20"> </v-img>
             </div>
           </v-btn>
-          <v-card>
+          <v-card variant="flat" style="background-color: transparent;" class="ma-0 pa-0">
             <v-tabs
               v-model="selectedTab"
-              :items="promotionsList"
+              :items="promotionsWithIndex"
               density="compact"
               show-arrows
             >
@@ -50,16 +55,86 @@
                   class="mr-1 secondary-txt-color"
                   @click="tabChanged(item)"
                 >
-                  Promo Item {{}}
+                {{item.promotionId == 1 ? 'NEW' : item.promotionId}}
+                  <!-- Promo Item {{ item.index + 1 }} -->
                 </v-tab>
               </template>
             </v-tabs>
           </v-card>
-        </div>
+        </v-col>
+        <v-col
+          cols="2"
+          style="
+            color: #366bfd;
+            display: flex;
+            justify-content: end;
+            align-items: center;
+          "
+          class="py-3"
+          >Total: {{getFullTotal()}}
+          <!-- <v-btn
+            variant="plain"
+            density="compact"
+            icon="mdi-arrow-expand"
+            class="ml-2 mr-0"
+            @click="overlay = !overlay"
+          >
+          </v-btn> -->
+            <v-icon style="
+            icon-color: #366bfd;" class="ml-2 mr-0">mdi-arrow-expand</v-icon>
+
+            <v-overlay
+            v-model="overlay"
+              activator="parent"
+              location-strategy="connected"
+              scroll-strategy="close"
+            >
+              <v-card style="border-radius: 18px;width: 400px;" >
+                <v-card-title class="headline ma-3 d-flex">
+                  <v-spacer></v-spacer>
+                  <v-icon  @click="overlay = false" size="small">mdi-close</v-icon>
+                </v-card-title>
+
+                <v-card-text style="font-size: 15px;">
+                  <v-row>
+                    <v-col cols="6" style="font-weight: bold;"
+                      >Cost Breakdown</v-col
+                    >
+                    <v-col
+                      cols="6"
+                      style="
+                        display: flex;
+                        justify-content: right;
+                        align-items: center;
+                        font-weight: bold;
+                      "
+                      >{{getFullTotal()}}</v-col
+                    >
+                  </v-row>
+                  <v-row v-for="costItem in promotionsList" :key="costItem.promotionId">
+                    <v-col cols="6" 
+                      >{{costItem.promotionId}}</v-col
+                    >
+                    <v-col
+                      cols="6"
+                      style="
+                        display: flex;
+                        justify-content: right;
+                        align-items: center;
+                      "
+                      >
+                      {{ costItem.designCost+costItem.publisingCost+costItem.republishCost }}
+                      <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
+                      </v-col
+                    >
+                  </v-row>
+                </v-card-text>
+              </v-card>
+            </v-overlay>
+          
+          </v-col
+        >
       </v-row>
-      <!-- <li v-for="(item, idx) in promotionsList" :key="idx">
-  {{ idx }} {{ item }} 
-</li> -->
       <v-tabs-window
         v-model="selectedTab"
         style="flex: 1 0 auto; display: flex; flex-direction: column"
@@ -75,7 +150,7 @@
             :item="item"
             :selectedTab="selectedTab"
             :pid="propertyDetailObj.pid"
-            @addButtonDisable="isAddButtonDisabled=false"
+            @addButtonDisable="isAddButtonDisabled = false"
             @updatePromotionsList="getPromotionsList"
           />
         </v-tabs-window-item>
@@ -99,6 +174,21 @@
       </v-tabs-window>
     </div>
   </div>
+  <!-- <v-dialog max-width="400px" v-model="totalDialogVisible" content-class="bottom-dialog-hey" scrollable persistent hide-overlay full-width transition="dialog-bottom-transition">
+    <v-card style="border-radius:18px;">
+          <v-card-title class="headline ma-3 d-flex">
+            <v-spacer></v-spacer>
+            <v-icon @click="isActive.value = false">mdi-close</v-icon>
+          </v-card-title>
+
+          <v-card-text>
+            <v-row>
+              <v-col cols="6" style="font-weight: bold;">Cost Breakdown</v-col>
+              <v-col cols="6" style="display: flex; justify-content: right; align-items: center;">10000</v-col>
+            </v-row>
+          </v-card-text>
+    </v-card>
+  </v-dialog> -->
 </template>
 
 <script>
@@ -118,7 +208,7 @@ export default {
       isAddButtonDisabled: false,
       dataObj: {},
       id: "",
-       promotionObj: {
+      promotionObj: {
         promotionId: null,
         promotionType: "Paper Advertisement",
         paperName: "",
@@ -143,6 +233,8 @@ export default {
         },
         status: "",
       },
+      totalDialogVisible: false,
+       overlay: false,
     };
   },
   components: {
@@ -167,7 +259,6 @@ export default {
       if (Object.keys(val).length > 0) {
         // const dateEpoch = new Date(this.promotionObj.publishDate).getTime();
         // this.promotionObj.publishDate = dateEpoch;
-
         // const today = new Date().toISOString().split("T")[0];
         // const timeEpoch = new Date(
         //   `${today}T${this.promotionObj.publishTime}`
@@ -177,9 +268,16 @@ export default {
       }
     },
   },
-  mounted() {},
   created() {
     //this.getPromotionsList();
+  },
+  computed: {
+    promotionsWithIndex() {
+      return this.promotionsList.map((promotion, index) => ({
+        ...promotion,
+        index,
+      }));
+    },
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -191,7 +289,8 @@ export default {
     addNewPromotion() {
       //this.selectedTab = this.promotionsList[length-1].promotionId;
       this.isAddButtonDisabled = true;
-      this.promotionsList.push({ promotionId: 1,
+      this.promotionsList.push({
+        promotionId: 1,
         promotionType: "Paper Advertisement",
         paperName: "",
         siteName: "",
@@ -204,15 +303,14 @@ export default {
         publisingCost: 0.0,
         adContent: {
           text: "",
-          attachments: [
-            
-          ],
+          attachments: [],
         },
         finalAdImage: null,
         status: "",
-        });
-        this.selectedTab = this.promotionsList[this.promotionsList.length-1].promotionId;
-        
+        republishCost: 0.0,
+      });
+      this.selectedTab =
+        this.promotionsList[this.promotionsList.length - 1].promotionId;
     },
     getPromotionsList() {
       this.setProcessing(true);
@@ -230,17 +328,17 @@ export default {
         (response) => {
           if (response) {
             this.promotionsList = response.data;
-        //     for (let i = 0; i < this.promotionsList.length; i++) {
-        // const dateEpoch = new Date(this.promotionsList[i].publishDate).getTime();
-        // this.promotionsList[i].publishDate = dateEpoch;
+            //     for (let i = 0; i < this.promotionsList.length; i++) {
+            // const dateEpoch = new Date(this.promotionsList[i].publishDate).getTime();
+            // this.promotionsList[i].publishDate = dateEpoch;
 
-        // const today = new Date().toISOString().split("T")[0];
-        // const timeEpoch = new Date(
-        //   `${today}T${this.promotionsList[i].publishTime}`
-        // ).getTime();
-        // this.promotionsList[i].publishTime = timeEpoch;
-        //   break;
-        // }
+            // const today = new Date().toISOString().split("T")[0];
+            // const timeEpoch = new Date(
+            //   `${today}T${this.promotionsList[i].publishTime}`
+            // ).getTime();
+            // this.promotionsList[i].publishTime = timeEpoch;
+            //   break;
+            // }
             console.log("Promotion list data", this.promotionsList);
             if (this.promotionsList.length > 0) {
               if (this.selectedTab == "") {
@@ -261,6 +359,7 @@ export default {
               this.promotionObj = {};
               this.selectedTab = "";
             }
+            console.log("Promotion list data:::::", this.promotionsList);
             this.setProcessing(false);
           }
         },
@@ -274,14 +373,59 @@ export default {
         }
       );
     },
-    refresh(id) {
-      console.log(id);
-      if (id == this.selectedTab && this.item.promotionId == this.selectedTab) {
+    getFullTotal() {
+      var fullTotal = 0.0;
+      
+      this.promotionsList.forEach(element => {
+        if(this.promotionsList.promotionId == 1){
+          return fullTotal;
+        }
+        else {
+          if(isNaN(element.designCost)){
+          element.designCost = 0;
+        }
+        if(isNaN(element.publisingCost)){
+          element.publisingCost = 0;
+        }
+        if(isNaN(element.republishCost)){
+          element.republishCost = 0;
+        }
+        fullTotal += element.designCost+element.publisingCost+element.republishCost;
+        }
+        
+      });
+      return fullTotal;
+    },
+    refresh(obj) {
+      if (obj) {
         this.getPromotionsList();
+        this.selectedTab = this.promotionsList[this.promotionsList.length].id;
       }
     },
+    // refresh(id) {
+    //   console.log(id);
+    //   if (id == this.selectedTab && this.item.promotionId == this.selectedTab) {
+    //     this.getPromotionsList();
+    //   }
+    // },
+  },
+  mounted() {
+    EventBus.on("refresh-promotions-list", this.refresh);
+  },
+  beforeUnmount() {
+    EventBus.off("refresh-promotions-list", this.refresh);
   },
 };
 </script>
 
-<style></style>
+<style scoped>
+/* .custom-dialog {
+  position: absolute;
+    right: 0;
+    margin: 0;
+    min-height: 100%;
+}
+.absolute {
+  position: absolute;
+} */
+</style>

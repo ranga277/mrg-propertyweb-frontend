@@ -7,6 +7,11 @@
     <v-row class="mx-0 mb-0">
       <v-col class="pa-0" style="display: flex; flex-direction: column">
         <v-row
+          v-if="
+            item.status == 'Planning' ||
+            item.status == 'In progress' ||
+            item.status == ''
+          "
           class="rowContainerWrapper py-2 mt-1"
           style="
             display: flex;
@@ -30,6 +35,7 @@
             Cancel
           </v-btn>
           <v-btn
+            v-if="item.status == 'Planning' || item.status == 'In progress'"
             @click="deletePromotion"
             class="main-txt-color-class"
             variant="outlined"
@@ -40,7 +46,7 @@
               border-color: #e6e8eb;
             "
           >
-            <v-icon class="mr-3">mdi-window-close</v-icon>
+            <v-icon class="mr-3">mdi-delete</v-icon>
             Delete
           </v-btn>
           <v-btn
@@ -54,8 +60,33 @@
               color: #556b78;
             "
           >
-            <v-icon class="mr-3">mdi-download</v-icon>
+            <v-icon class="mr-3">mdi-content-save</v-icon>
             {{ item.promotionId != 1 ? "Update" : "Save" }}
+          </v-btn>
+        </v-row>
+        <v-row
+          v-if="item.status == 'Published' || item.status == 'Republished'"
+          class="rowContainerWrapper py-2 mt-1"
+          style="
+            display: flex;
+            flex: 0;
+            justify-content: end;
+            align-items: center;
+          "
+        >
+          <v-btn
+            @click="actionButtonClicked"
+            variant="outlined"
+            style="
+              font-weight: 600;
+              display: flex;
+              background-color: white;
+              border-color: #e6e8eb;
+              color: #556b78;
+            "
+          >
+            <v-icon class="mr-3">mdi-content-save</v-icon>
+            Save
           </v-btn>
         </v-row>
         <div style="display: flex; flex: 1 0 auto; height: 100px">
@@ -64,9 +95,8 @@
               cols="6"
               style="
                 border-right: 2px solid #e6e8eb;
-                display: flex;
                 flex-direction: column;
-                gap: 10px;
+                gap: 20px;
                 flex: 1 0 auto;
               "
             >
@@ -80,7 +110,12 @@
                 <v-col class="pa-0 pr-2" cols="5"> Promotion Type </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
                   <v-select
-                    :readonly="this.promotionObj.status === 'Published' || item.promotionId != 1"
+                    :readonly="
+                      item.promotionId != 1 ||
+                      this.promotionObj.status === 'Published' ||
+                      this.promotionObj.status === 'Re-publish In Progress' ||
+                      this.promotionObj.status === 'Republished'
+                    "
                     density="compact"
                     variant="outlined"
                     hide-details
@@ -109,7 +144,11 @@
                   <v-select
                     density="compact"
                     variant="outlined"
-                    :readonly="this.promotionObj.status === 'Published'"
+                    :readonly="
+                      this.promotionObj.status === 'Published' ||
+                      this.promotionObj.status === 'Re-publish In Progress' ||
+                      this.promotionObj.status === 'Republished'
+                    "
                     hide-details
                     v-model="promotionObj.paperName"
                     :items="['Lankadeepa']"
@@ -127,7 +166,11 @@
                   <v-select
                     density="compact"
                     variant="outlined"
-                    :readonly="this.promotionObj.status === 'Published'"
+                    :readonly="
+                      this.promotionObj.status === 'Published' ||
+                      this.promotionObj.status === 'Re-publish In Progress' ||
+                      this.promotionObj.status === 'Republished'
+                    "
                     hide-details
                     v-model="promotionObj.siteName"
                     :items="['Ikman.lk']"
@@ -145,7 +188,11 @@
                   <v-select
                     density="compact"
                     variant="outlined"
-                    :readonly="this.promotionObj.status === 'Published'"
+                    :readonly="
+                      this.promotionObj.status === 'Published' ||
+                      this.promotionObj.status === 'Re-publish In Progress' ||
+                      this.promotionObj.status === 'Republished'
+                    "
                     hide-details
                     v-model="promotionObj.platformName"
                     :items="['Facebook Marketplace']"
@@ -171,7 +218,11 @@
                     placeholder="Set a date"
                     bg-color="white"
                     :color="primaryColor"
-                    :readonly="this.promotionObj.status === 'Published'"
+                    :readonly="
+                      this.promotionObj.status === 'Published' ||
+                      this.promotionObj.status === 'Re-publish In Progress' ||
+                      this.promotionObj.status === 'Republished'
+                    "
                     v-model="promotionObj.publishDate"
                     prepend-icon=""
                     :hide-actions="true"
@@ -206,6 +257,11 @@
                     v-model="promotionObj.publishTime"
                     class="mr-3 rounded-lg pa-2"
                     style="width: 100%; height: 40px; border: 1px solid #556b78"
+                    :readonly="
+                      this.promotionObj.status === 'Published' ||
+                      this.promotionObj.status === 'Re-publish In Progress' ||
+                      this.promotionObj.status === 'Republished'
+                    "
                   />
                   <!-- <v-date-input
                     :readonly="this.promotionObj.status === 'Published'"
@@ -229,7 +285,11 @@
                 <v-col class="pa-0 pr-2" cols="5"> Ad Size </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
                   <v-select
-                    :readonly="this.promotionObj.status === 'Published'"
+                    :readonly="
+                      this.promotionObj.status === 'Published' ||
+                      this.promotionObj.status === 'Re-publish In Progress' ||
+                      this.promotionObj.status === 'Republished'
+                    "
                     v-model="promotionObj.adSize"
                     density="compact"
                     variant="outlined"
@@ -247,7 +307,11 @@
                 <v-col class="pa-0 pr-2" cols="5"> Quantity </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
                   <v-text-field
-                    :readonly="this.promotionObj.status === 'Published'"
+                    :readonly="
+                      this.promotionObj.status === 'Published' ||
+                      this.promotionObj.status === 'Re-publish In Progress' ||
+                      this.promotionObj.status === 'Republished'
+                    "
                     hide-details
                     variant="outlined"
                     v-model.number="promotionObj.quantity"
@@ -264,17 +328,16 @@
                 <v-col class="pa-0 pr-2" cols="5"> Design Cost </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
                   <v-text-field
-                    :readonly="this.promotionObj.status === 'Published'"
+                    :readonly="
+                      this.promotionObj.status === 'Published' ||
+                      this.promotionObj.status === 'Re-publish In Progress' ||
+                      this.promotionObj.status === 'Republished'
+                    "
                     hide-details
                     variant="outlined"
-                    v-model.number="promotionObj.designCost"
-                    type="number"
+                    v-model="formattedTempDesignCost"
+                    type="text"
                     density="compact"
-                    @input="
-                              onInput(
-                                $event
-                              )
-                            "
                   >
                   </v-text-field>
                 </v-col>
@@ -286,11 +349,15 @@
                 <v-col class="pa-0 pr-2" cols="5"> Publishing Cost </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
                   <v-text-field
-                    :readonly="this.promotionObj.status === 'Published'"
+                    :readonly="
+                      this.promotionObj.status === 'Published' ||
+                      this.promotionObj.status === 'Re-publish In Progress' ||
+                      this.promotionObj.status === 'Republished'
+                    "
                     hide-details
                     variant="outlined"
-                    v-model.number="promotionObj.publisingCost"
-                    type="number"
+                    v-model="formattedTempPublishingCost"
+                    type="text"
                     density="compact"
                   >
                   </v-text-field>
@@ -305,7 +372,11 @@
                 <v-col class="pa-0 pr-2" cols="5"> Text </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
                   <v-textarea
-                    :readonly="this.promotionObj.status === 'Published'"
+                    :readonly="
+                      this.promotionObj.status === 'Published' ||
+                      this.promotionObj.status === 'Re-publish In Progress' ||
+                      this.promotionObj.status === 'Republished'
+                    "
                     type="text"
                     v-model="promotionObj.adContent.text"
                     placeholder="Ad text content"
@@ -337,7 +408,11 @@
                   >
                     <v-btn
                       @click="selectFiles"
-                      :readonly="this.promotionObj.status === 'Published'"
+                      :readonly="
+                        this.promotionObj.status === 'Published' ||
+                        this.promotionObj.status === 'Re-publish In Progress' ||
+                        this.promotionObj.status === 'Republished'
+                      "
                       class="main-btn-theme-class"
                       variant="outlined"
                       style="
@@ -411,7 +486,12 @@
                           <v-icon
                             class="mr-3"
                             @click.stop="deleteAttachmentTemp(props.item)"
-                            :disabled="this.promotionObj.status === 'Published'"
+                            :disabled="
+                              this.promotionObj.status === 'Published' ||
+                              this.promotionObj.status ===
+                                'Re-publish In Progress' ||
+                              this.promotionObj.status === 'Republished'
+                            "
                             >mdi-window-close</v-icon
                           >
                           <!-- <v-btn
@@ -440,7 +520,6 @@
                     style="display: none"
                     @change="onFileChange"
                   />
-                  
                 </v-col>
               </v-row>
               <v-row
@@ -451,7 +530,11 @@
                 <v-col class="pa-0 pr-2" cols="5"> Link </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
                   <v-text-field
-                    :readonly="this.promotionObj.status === 'Published'"
+                    :readonly="
+                      this.promotionObj.status === 'Published' ||
+                      this.promotionObj.status === 'Re-publish In Progress' ||
+                      this.promotionObj.status === 'Republished'
+                    "
                     hide-details
                     variant="outlined"
                     v-model="promotionObj.adContent.link"
@@ -520,7 +603,11 @@
                           ></v-progress-circular>
 
                           <div
-                            v-else-if="!loading && promotionObj.finalAdImage && !(finalImage.length === 0)"
+                            v-else-if="
+                              !loading &&
+                              promotionObj.finalAdImage &&
+                              !(finalImage.length === 0)
+                            "
                             style="
                               display: flex;
                               flex-direction: column;
@@ -584,7 +671,13 @@
                                   <v-icon
                                     class="mr-3"
                                     @click.stop="removeFinalImage(props.item)"
-                                    :disabled="this.promotionObj.status === 'Published'"
+                                    :disabled="
+                                      this.promotionObj.status ===
+                                        'Published' ||
+                                      this.promotionObj.status ===
+                                        'Re-publish In Progress' ||
+                                      this.promotionObj.status === 'Republished'
+                                    "
                                     >mdi-window-close</v-icon
                                   >
                                   <!-- <v-btn
@@ -599,10 +692,12 @@
                                 </div>
                               </template>
                             </v-data-table>
-                            
                           </div>
                           <div
-                            v-if="!promotionObj.finalAdImage || finalImage.length === 0"
+                            v-if="
+                              !promotionObj.finalAdImage ||
+                              finalImage.length === 0
+                            "
                             class="drop-message"
                             style="
                               display: flex;
@@ -611,9 +706,14 @@
                             "
                           >
                             <v-icon size="60"> mdi-upload </v-icon>
-                            <p>Drag and drop files here</p>
+                            <!-- <p>Drag and drop files here</p> -->
                             <v-btn
-                              :readonly="this.promotionObj.status === 'Published'"
+                              :readonly="
+                                this.promotionObj.status === 'Published' ||
+                                this.promotionObj.status ===
+                                  'Re-publish In Progress' ||
+                                this.promotionObj.status === 'Repblished'
+                              "
                               variant="outlined"
                               :color="btnColor"
                               width="200px"
@@ -637,11 +737,27 @@
             </v-col>
             <v-col cols="6">
               <v-row
+                v-if="
+                  this.isUpdatedFinalAdImage &&
+                  this.promotionObj.status != 'Published' &&
+                  this.promotionObj.status != 'Re-publish In Progress' &&
+                  this.promotionObj.status != 'Republished'
+                "
                 class="rowContainerWrapper pb-2"
                 style="align-items: center"
               >
-                <div style="font-weight: bold" class="py-0">
-                  Ad Publishing State
+                <div
+                  style="
+                    display: grid;
+                    grid-template-rows: 1fr 1fr;
+                    row-gap: 5px;
+                    column-gap: 5px;
+                  "
+                >
+                  <div style="font-weight: bold" class="py-0">
+                    Ad Publishing State
+                  </div>
+                  <div class="py-0 pr-3">Confirm ad publishing state</div>
                 </div>
                 <v-spacer></v-spacer>
                 <v-btn
@@ -653,7 +769,12 @@
                 </v-btn>
                 <v-spacer></v-spacer>
               </v-row>
-              <div v-if="item.status == 'Published'">
+
+              <div
+                v-if="
+                  item.status == 'Published' || item.status == 'Republished'
+                "
+              >
                 <div style="font-weight: bold" class="py-0">Re-publish</div>
                 <v-row
                   class="rowContainerWrapper py-1"
@@ -700,14 +821,97 @@
                     <v-text-field
                       hide-details
                       variant="outlined"
-                      v-model.number="republishObj.publisingCost"
-                      type="number"
+                      v-model="formattedTempRepublishingCost"
+                    type="text"
                       density="compact"
                     >
                     </v-text-field>
                   </v-col>
                 </v-row>
               </div>
+              <v-row
+                v-if="item.status == 'Re-publish In Progress'"
+                class="rowContainerWrapper py-6"
+                style="align-items: center"
+              >
+                <div
+                  style="
+                    display: grid;
+                    grid-template-rows: 1fr 1fr;
+                    row-gap: 5px;
+                    column-gap: 5px;
+                  "
+                >
+                  <div style="font-weight: bold" class="pa-0 ma-0">
+                    Ad Re-publishing State
+                  </div>
+                  <div class="py-0 pr-3">Confirm ad re-publishing state</div>
+                </div>
+                <v-spacer></v-spacer>
+                <v-btn
+                  @click="rePublishPromotion"
+                  style="color: #556b78; font-weight: bold"
+                >
+                  {{
+                    item.status == "Re-publish In Progress"
+                      ? "Re-publish"
+                      : "Re-published"
+                  }}
+                </v-btn>
+                <v-spacer></v-spacer>
+              </v-row>
+              <div style="font-weight: bold" class="pa-0 my-3">Summary</div>
+              <v-row
+                class="align-top mb-3"
+                :style="{
+                  backgroundColor: '#F4F6FB',
+                }"
+                v-for="(item, index) in promotionObj.summary"
+                :key="index"
+              >
+                <v-col cols="12">
+                  <v-row class="d-flex align-center mb-1" no-gutters>
+                    <v-col cols="auto">
+                      <v-chip
+                        color="green lighten-4"
+                        text-color="green darken-2"
+                        >Promotion</v-chip
+                      >
+                    </v-col>
+
+                    <v-col cols="auto" class="ml-3">
+                      {{ item.referenceId }}
+                    </v-col>
+                  </v-row>
+
+                  <v-row class="d-flex align-center mb-2" no-gutters>
+                    <v-col cols="auto">
+                      <v-chip
+                        color="amber lighten-4"
+                        text-color="amber darken-2"
+                        >State</v-chip
+                      >
+                    </v-col>
+
+                    <v-col cols="auto" class="ml-3">
+                      {{ item.action }}
+                    </v-col>
+                  </v-row>
+                  <v-row no-gutters>
+                    <v-col cols="auto">{{ item.comment }} </v-col>
+                  </v-row>
+                </v-col>
+                <v-row no-gutters>
+                  <v-col cols="auto" class="d-flex flex-column ml-auto">
+                    <span style="font-size: 12px; margin: 5px"
+                      >Created at :
+                      {{
+                        getReadableDateTime(item.createdAt).slice(0, -3)
+                      }}</span
+                    >
+                  </v-col>
+                </v-row>
+              </v-row>
             </v-col>
           </v-row>
         </div>
@@ -772,6 +976,7 @@ export default {
         },
         finalAdImage: null,
         status: "",
+        republishCost: 0.0,
       },
       id: "",
 
@@ -824,6 +1029,11 @@ export default {
       showImageDialog: false,
       viewItem: {},
       communicationTrailData: [],
+      isRequiredFilled: false,
+      tempDesignCost: 0.0,
+      tempPublishingCost: 0.0,
+      tempRepublishCost: 0.0,
+      isUpdatedFinalAdImage: false,
     };
   },
   props: {
@@ -832,9 +1042,40 @@ export default {
     pid: String,
   },
   computed: {
-    domainUrl() {
-      // Combine protocol and host from window.location
-      return `${window.location.protocol}//${window.location.host}`;
+    formattedTempDesignCost: {
+      get() {
+        // Format the numeric value with commas
+        return this.tempDesignCost.toLocaleString("en-US");
+      },
+      set(value) {
+        // Remove commas and parse the string back into a number
+        const numericValue = parseFloat(value.replace(/,/g, ""));
+        this.tempDesignCost = isNaN(numericValue) ? 0 : numericValue;
+      },
+    },
+    formattedTempPublishingCost: {
+      get() {
+        // Format the numeric value with commas
+        return this.tempPublishingCost.toLocaleString("en-US");
+      },
+      set(value) {
+        // Remove commas and parse the string back into a number
+        const numericValue = parseFloat(value.replace(/,/g, ""));
+        this.tempPublishingCost = isNaN(numericValue) ? 0 : numericValue;
+      },
+    },
+    formattedTempRepublishingCost: {
+      get() {
+        // Format the numeric value with commas
+        return this.republishObj.publisingCost.toLocaleString("en-US");
+      },
+      set(value) {
+        // Remove commas and parse the string back into a number
+        const numericValue = parseFloat(value.replace(/,/g, ""));
+        this.republishObj.publisingCost = isNaN(numericValue)
+          ? 0
+          : numericValue;
+      },
     },
   },
   watch: {
@@ -872,7 +1113,6 @@ export default {
     if (this.item.promotionId != 1) {
       this.getPromotion();
     }
-    //this.getCommunicationTrailsCount();
   },
   mounted() {
     // EventBus.on(
@@ -892,8 +1132,11 @@ export default {
     ...mapActions(["setProcessing"]),
     actionButtonClicked() {
       if (this.item.promotionId != 1) {
-        if (this.item.status == "Published") {
-          this.rePublishPromotion();
+        if (
+          this.item.status == "Published" ||
+          this.item.status == "Republished"
+        ) {
+          this.savePromotion();
         } else {
           this.update();
         }
@@ -906,14 +1149,16 @@ export default {
         this.setProcessing(true);
         this.promotionObj.adContent.attachments = this.attachments;
         this.promotionObj.finalAdImage = this.finalImage[0];
-        const dateEpoch = new Date(this.promotionObj.publishDate).getTime();
+        const dateEpoch = new Date(this.promotionObj.publishDate).getTime()/1000;
         this.promotionObj.publishDate = dateEpoch;
 
         const today = new Date().toISOString().split("T")[0];
         const timeEpoch = new Date(
           `${today}T${this.promotionObj.publishTime}`
-        ).getTime();
+        ).getTime()/1000;
         this.promotionObj.publishTime = timeEpoch;
+        this.promotionObj.designCost = this.tempDesignCost;
+        this.promotionObj.publisingCost = this.tempPublishingCost;
         const options = {
           data: this.promotionObj,
           id: this.pid,
@@ -944,22 +1189,21 @@ export default {
       //console.log("final image documentId",this.documentId);
       if (this.$refs.formPromotion.validate()) {
         this.setProcessing(true);
-        //console.log("final image documentId",this.documentId);
-        //this.promotionObj.finalAdImage.documentId = this.documentId;
-
-        // this.promotionObj.adContent.attachments.push({
-        //   documentId: this.documentId,
-        // });
         this.promotionObj.adContent.attachments = this.attachments;
         this.promotionObj.finalAdImage = this.finalImage[0];
         this.finalImage = [];
-        const dateEpoch = new Date(this.promotionObj.publishDate).getTime();
+        const dateEpoch = new Date(this.promotionObj.publishDate).getTime()/1000;
         this.promotionObj.publishDate = dateEpoch;
+
         const today = new Date().toISOString().split("T")[0];
         const timeEpoch = new Date(
           `${today}T${this.promotionObj.publishTime}`
-        ).getTime();
+        ).getTime()/1000;
         this.promotionObj.publishTime = timeEpoch;
+        this.promotionObj.designCost = Math.round(this.tempDesignCost);
+        this.promotionObj.publisingCost = Math.round(this.tempPublishingCost);
+        // this.promotionObj.designCost = this.tempDesignCost.toLocaleString('en-US');
+        // this.promotionObj.publisingCost = 0;
         const options = {
           data: this.promotionObj,
           id: this.pid,
@@ -997,146 +1241,81 @@ export default {
       var isRequiredFilled = false;
       switch (this.promotionObj.promotionType) {
         case "Paper Advertisement":
-          if (
-            this.promotionObj.paperName != "" &&
-            this.promotionObj.publishDate != null &&
-            this.promotionObj.adSize != "" &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0 &&
-            this.promotionObj.adContent.text != "" &&
-            this.promotionObj.adContent.attachments != [] &&
-            this.promotionObj.finalAdImage.documentId != ""
-          ) {
+          if (this.isUpdatedFinalAdImage) {
             isRequiredFilled = true;
           } else {
             this.Alert.error(
-              "Please fill all required fields for the selected promotion type.!",
+              "Final Advertisement Image should be uploaded and saved!",
               true
             );
           }
           break;
         case "Website Advertisement":
-          if (
-            this.promotionObj.siteName != "" &&
-            this.promotionObj.publishDate != null &&
-            this.promotionObj.adSize != "" &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0 &&
-            this.promotionObj.adContent.text != "" &&
-            this.promotionObj.adContent.attachments != [] &&
-            this.promotionObj.finalAdImage.documentId != ""
-          ) {
+          if (this.isUpdatedFinalAdImage) {
             isRequiredFilled = true;
           } else {
             this.Alert.error(
-              "Please fill all required fields for the selected promotion type.!",
+              "Final Advertisement Image should be uploaded and saved!",
               true
             );
           }
           break;
         case "Social Media":
-          if (
-            this.promotionObj.platformName != "" &&
-            this.promotionObj.publishDate != null &&
-            this.promotionObj.adSize != "" &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0 &&
-            this.promotionObj.adContent.text != "" &&
-            this.promotionObj.adContent.link != "" &&
-            this.promotionObj.adContent.attachments.length != 0 &&
-            (this.promotionObj.finalAdImage)
-          ) {
+          if (this.isUpdatedFinalAdImage) {
             isRequiredFilled = true;
           } else {
             this.Alert.error(
-              "Please fill all required fields for the selected promotion type.!",
+              "Final Advertisement Image should be uploaded and saved!",
               true
             );
           }
           break;
         case "Onsite-Sign Board":
-          if (
-            this.promotionObj.adSize != "" &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0 &&
-            this.promotionObj.adContent.text != "" &&
-            this.promotionObj.adContent.attachments != [] &&
-            this.promotionObj.finalAdImage.documentId != ""
-          ) {
+          if (this.isUpdatedFinalAdImage) {
             isRequiredFilled = true;
           } else {
             this.Alert.error(
-              "Please fill all required fields for the selected promotion type.!",
+              "Final Advertisement Image should be uploaded and saved!",
               true
             );
           }
           break;
         case "Onsite-Banner":
-          if (
-            this.promotionObj.adSize != "" &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0 &&
-            this.promotionObj.adContent.text != "" &&
-            this.promotionObj.adContent.attachments != [] &&
-            this.promotionObj.finalAdImage.documentId != ""
-          ) {
+          if (this.isUpdatedFinalAdImage) {
             isRequiredFilled = true;
           } else {
             this.Alert.error(
-              "Please fill all required fields for the selected promotion type.!",
+              "Final Advertisement Image should be uploaded and saved!",
               true
             );
           }
           break;
         case "Onsite-Hoarding":
-          if (
-            this.promotionObj.adSize != "" &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0 &&
-            this.promotionObj.adContent.text != "" &&
-            this.promotionObj.adContent.attachments != [] &&
-            this.promotionObj.finalAdImage.documentId != ""
-          ) {
+          if (this.isUpdatedFinalAdImage) {
             isRequiredFilled = true;
           } else {
             this.Alert.error(
-              "Please fill all required fields for the selected promotion type.!",
+              "Final Advertisement Image should be uploaded and saved!",
               true
             );
           }
           break;
         case "Brochure":
-          if (
-            this.promotionObj.adSize != "" &&
-            this.promotionObj.quantity != 0 &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0 &&
-            this.promotionObj.adContent.text != "" &&
-            this.promotionObj.adContent.attachments != [] &&
-            this.promotionObj.finalAdImage.documentId != ""
-          ) {
+          if (this.isUpdatedFinalAdImage) {
             isRequiredFilled = true;
           } else {
             this.Alert.error(
-              "Please fill all required fields for the selected promotion type.!",
+              "Final Advertisement Image should be uploaded and saved!",
               true
             );
           }
           break;
         case "E-flyer":
-          if (
-            this.promotionObj.publishDate != "" &&
-            this.promotionObj.publishTime != "" &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0 &&
-            this.promotionObj.adContent.text != "" &&
-            this.promotionObj.adContent.attachments != [] &&
-            this.promotionObj.finalAdImage.documentId != ""
-          ) {
+          if (this.isUpdatedFinalAdImage) {
             isRequiredFilled = true;
           } else {
             this.Alert.error(
-              "Please fill all required fields for the selected promotion type.!",
+              "Final Advertisement Image should be uploaded and saved!",
               true
             );
           }
@@ -1159,6 +1338,7 @@ export default {
             console.log(res.data);
             this.Alert.success("Promotion published!", true);
             this.$emit("updatePromotionsList"), this.setProcessing(false);
+            this.getPromotion();
           },
           (error) => {
             console.log(error);
@@ -1170,6 +1350,133 @@ export default {
             this.setProcessing(false);
           }
         );
+      }
+    },
+    checkPublishReady() {
+      switch (this.promotionObj.promotionType) {
+        case "Paper Advertisement":
+          if (
+            this.promotionObj.paperName != "" &&
+            this.promotionObj.publishDate != null &&
+            this.promotionObj.adSize != "" &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0
+          ) {
+            this.isRequiredFilled = true;
+          } else {
+            this.Alert.error(
+              "Please fill and save all required fields for the selected promotion type.!",
+              true
+            );
+          }
+          break;
+        case "Website Advertisement":
+          if (
+            this.promotionObj.siteName != "" &&
+            this.promotionObj.publishDate != null &&
+            this.promotionObj.adSize != "" &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0
+          ) {
+            this.isRequiredFilled = true;
+          } else {
+            this.Alert.error(
+              "Please fill and save all required fields for the selected promotion type.!",
+              true
+            );
+          }
+          break;
+        case "Social Media":
+          if (
+            this.promotionObj.platformName != "" &&
+            this.promotionObj.publishDate != null &&
+            this.promotionObj.adSize != "" &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0
+          ) {
+            this.isRequiredFilled = true;
+          } else {
+            this.Alert.error(
+              "Please fill and save all required fields for the selected promotion type.!",
+              true
+            );
+          }
+          break;
+        case "Onsite-Sign Board":
+          if (
+            this.promotionObj.adSize != "" &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0
+          ) {
+            this.isRequiredFilled = true;
+          } else {
+            this.Alert.error(
+              "Please fill and save all required fields for the selected promotion type.!",
+              true
+            );
+          }
+          break;
+        case "Onsite-Banner":
+          if (
+            this.promotionObj.adSize != "" &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0
+          ) {
+            this.isRequiredFilled = true;
+          } else {
+            this.Alert.error(
+              "Please fill and save all required fields for the selected promotion type.!",
+              true
+            );
+          }
+          break;
+        case "Onsite-Hoarding":
+          if (
+            this.promotionObj.adSize != "" &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0
+          ) {
+            this.isRequiredFilled = true;
+          } else {
+            this.Alert.error(
+              "Please fill and save all required fields for the selected promotion type.!",
+              true
+            );
+          }
+          break;
+        case "Brochure":
+          if (
+            this.promotionObj.adSize != "" &&
+            this.promotionObj.quantity != 0 &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0
+          ) {
+            this.isRequiredFilled = true;
+          } else {
+            this.Alert.error(
+              "Please fill and save all required fields for the selected promotion type.!",
+              true
+            );
+          }
+          break;
+        case "E-flyer":
+          if (
+            this.promotionObj.publishDate != "" &&
+            this.promotionObj.publishTime != "" &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0
+          ) {
+            this.isRequiredFilled = true;
+          } else {
+            this.Alert.error(
+              "Please fill and save all required fields for the selected promotion type.!",
+              true
+            );
+          }
+          break;
+
+        default:
+          break;
       }
     },
     rePublishPromotion() {
@@ -1188,6 +1495,40 @@ export default {
           (res) => {
             console.log(res.data);
             this.Alert.success("Promotion republished!", true);
+            this.$emit("updatePromotionsList"), this.setProcessing(false);
+            this.republishObj.description = "";
+            this.republishObj.publisingCost = 0;
+            this.republishObj.republishDate = null;
+            this.getPromotion();
+          },
+          (error) => {
+            console.log(error);
+            EventBus.emit("showToast", {
+              type: "error",
+              message: error.response.data.fault.description,
+              toastId: "00002",
+            });
+            this.setProcessing(false);
+          }
+        );
+      }
+    },
+    savePromotion() {
+      if (this.$refs.formPromotion.validate()) {
+        this.setProcessing(true);
+        const dateEpoch = new Date(this.republishObj.republishDate).getTime();
+        this.republishObj.republishDate = dateEpoch;
+        const options = {
+          data: this.republishObj,
+          id: this.pid,
+          promotionId: this.item.promotionId,
+        };
+
+        Service.savePromotion(
+          options,
+          (res) => {
+            console.log(res.data);
+            this.Alert.success("Promotion saved!", true);
             this.$emit("updatePromotionsList"), this.setProcessing(false);
           },
           (error) => {
@@ -1269,13 +1610,21 @@ export default {
           console.log(res.data);
           this.promotionObj = res.data;
           this.promotionObj.publishDate =
-            this.item.publishDate != 0 ? new Date(this.item.publishDate) : null;
-          this.promotionObj.designCost = CommonFunctions.getArrayAsCommaSeperatedString(this.promotionObj.designCost);
+            this.item.publishDate != 0 ? new Date(this.item.publishDate*1000) : null;
+          //this.promotionObj.designCost = CommonFunctions.getArrayAsCommaSeperatedString(this.promotionObj.designCost);
           this.attachments = this.promotionObj.adContent.attachments;
+          this.tempDesignCost = this.promotionObj.designCost
+            .toString()
+            .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+          this.tempPublishingCost = this.promotionObj.publisingCost
+            .toString()
+            .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
           console.log("final image get", this.promotionObj.finalAdImage);
+          console.log("Status:::::::", this.promotionObj.status);
           if (!this.promotionObj.finalAdImage) {
             this.finalImage = [];
           } else {
+            this.isUpdatedFinalAdImage = true;
             if (this.promotionObj.finalAdImage == {}) {
               this.finalImage = [];
             } else {
@@ -1353,8 +1702,16 @@ export default {
       this.$refs.fileInputAddDocument.click();
     },
     selectFinalImage() {
+      this.checkPublishReady();
+      if (this.isRequiredFilled) {
+        this.$refs.fileInputAddFinalImage.click();
+      } else {
+        this.Alert.error(
+          "Promotion Item Details are required to upload the Final Ad Image!",
+          true
+        );
+      }
       // console.log("Select file");
-      this.$refs.fileInputAddFinalImage.click();
     },
     async onFileChange(e) {
       this.loading = true;
@@ -1564,96 +1921,50 @@ export default {
       this.showPdfDialog = false;
       this.viewItem = {};
     },
-    getCommunicationTrailsCount() {
-      const options = {
-        data: {
-          filterData: [
-            {
-              property: "propertyId",
-              value: this.pid,
-              operator: "CONTAINS",
-            },
-          ],
-        },
-      };
 
-      Service.getCommunicationTrailsCount(
-        options,
-        (response) => {
-          this.getCommunicationTrailsList(response.data.count);
-        },
-        (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
-          });
-        }
-      );
-    },
-
-    getCommunicationTrailsList(totalCount) {
-      const options = {
-        data: {
-          skip: 0,
-          limit: totalCount,
-          descending: false,
-          filterData: [
-            {
-              property: "propertyId",
-              value: this.propertyDetailObj.pid,
-              operator: "CONTAINS",
-            },
-          ],
-          orderFields: ["createdAt desc"],
-        },
-      };
-
-      Service.getCommunicationTrailsList(
-        options,
-        (response) => {
-          this.communicationTrailData = this.groupByActionAt(response.data);
-          console.log(response.data);
-          console.log(response.data);
-          this.filterPromotionData();
-          console.log("Filtered Promotion Data", this.communicationTrailData);
-        },
-        (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
-          });
-          console.log("error", error);
-        }
-      );
-    },
-    filterPromotionData() {
-      this.communicationTrailData = this.communicationTrailData.filter(
-        (element) => element.type !== "Promotion"
-      );
-      console.log("Filtered Promotion Data", this.communicationTrailData);
-    },
-    
     formatProperties(value) {
-      if(value == 0) return "";
+      if (value == 0) return "";
       else return Math.round(value).toLocaleString("en-US");
     },
-    onInput(event) {
-      let input = event.target.value.replace(/[^0-9.]/g, "");
-      if (input.length > 1 && input.startsWith("0")) {
-        input = input.slice(1);
-      }
+    // onInput(event) {
+    //   let input = event.target.value.replace(/[^0-9.]/g, ""); // Remove non-numeric characters except '.'
 
-      let [integer, decimal] = input.split(".");
+    //   // Split input into integer and decimal parts
+    //   let [integer, decimal] = input.split(".");
 
-      if (integer) {
-        integer = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-      }
+    //   // Format the integer part with commas
+    //   if (integer) {
+    //     integer = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    //   }
 
-      if (decimal) {
-        decimal = decimal.substring(0, 2);
-      }
+    //   // Limit the decimal part to two places
+    //   if (decimal) {
+    //     decimal = decimal.substring(0, 2);
+    //   }
+
+    //   // Combine formatted integer and decimal parts
+    //   const formattedValue = decimal ? `${integer}.${decimal}` : integer;
+
+    //   // Update the input field with the formatted value
+    //   event.target.value = formattedValue;
+    // },
+
+    // Format the input value with commas as the user types
+
+    underScoreRemove(item) {
+      return CommonFunctions.underScoreRemove(item);
+    },
+    getReadableTime(timestamp) {
+      return CommonFunctions.getReadableTime(timestamp);
+    },
+    getReadableDateTime(timestamp) {
+      // const commonFunctions = new CommonFunctions();
+      return CommonFunctions.getReadableDateTime(timestamp);
+    },
+    onInputInt(value) {
+      const parsedValue = parseFloat(value);
+      this.error = isNaN(parsedValue) && value !== "";
+      //this.promotionObj.publisingCost = parsedValue || null;
     },
   },
 };

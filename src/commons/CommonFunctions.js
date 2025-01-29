@@ -283,6 +283,7 @@ class CommonFunctions {
                     case 'image/jpg':
                     case 'image/jpeg':
                     case 'image/webp':
+                    case "application/pdf":
                         returnVal = true;
                         break;
 
