@@ -17,28 +17,33 @@
         <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
       </v-toolbar>
       <v-card-text class="mt-4 pb-0">
-        <v-container>
-          <div>Name</div>
-          <v-text-field
-            hide-details
-            variant="outlined"
-            density="compact"
-            v-model="inputMsg"
-            placeholder="Enter name"
-          >
-          </v-text-field>
-          <div v-if="addItemObj.showDistance">
-            <div class="pt-2">Distance (KM)</div>
+        <v-form ref="addItemRef">
+          <v-container>
+            <div>Name</div>
             <v-text-field
+              class="custom-error-field"
               hide-details
               variant="outlined"
               density="compact"
-              v-model.number="distance"
-              placeholder="Enter distance"
+              v-model="inputMsg"
+              placeholder="Enter name"
+              required
+              :rules="[(v) => !!v || '*Required']"
             >
             </v-text-field>
-          </div>
-        </v-container>
+            <div v-if="addItemObj.showDistance">
+              <div class="pt-2">Distance (KM)</div>
+              <v-text-field
+                hide-details
+                variant="outlined"
+                density="compact"
+                v-model.number="distance"
+                placeholder="Enter distance"
+              >
+              </v-text-field>
+            </div>
+          </v-container>
+        </v-form>
       </v-card-text>
 
       <v-card-actions class="px-9 pb-4 mt-5">
@@ -99,10 +104,18 @@ export default {
       this.distance = 0;
     },
     confirm() {
-      this.dialog = false;
-      this.$emit("confirm-clicked", this.inputMsg, this.addItemObj, this.distance);
-      this.inputMsg = "";
-      this.distance = 0;
+      this.$refs.addItemRef.validate();
+      if (this.inputMsg) {
+        this.dialog = false;
+        this.$emit(
+          "confirm-clicked",
+          this.inputMsg,
+          this.addItemObj,
+          this.distance
+        );
+        this.inputMsg = "";
+        this.distance = 0;
+      }
     },
   },
   created() {
