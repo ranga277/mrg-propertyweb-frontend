@@ -1090,6 +1090,7 @@
                             density="compact"
                             variant="outlined"
                             :items="directionList"
+                            placeholder="Select house direction"
                           >
                           </v-select>
                         </v-col>
@@ -3031,11 +3032,11 @@ export default {
         metroStations: [],
         houseAreaSqft: 0,
         landAreaPerch: 0,
-        houseDirection: "",
-        condition: "",
-        accessRoad: "",
+        houseDirection: null,
+        condition: null,
+        accessRoad: null,
         roadWidth: 0,
-        application: "",
+        application: null,
         views: [],
         noOfFloors: 0,
         floors: [],
