@@ -321,7 +321,7 @@
                       </v-select>
                     </v-col>
                   </v-row>
-                  <v-row class="rowContainerWrapper pt-2">
+                  <v-row class="rowContainerWrapper">
                     <v-col class="pa-0" cols="12" md="2">
                       <div class="" style="display: flex; gap: 5px">
                         Seller Status
