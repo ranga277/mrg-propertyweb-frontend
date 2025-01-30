@@ -1139,7 +1139,7 @@
                       >
                         <v-col class="pa-0" cols="12" md="2">
                           <div class="pb-2">
-                            Pets allowed 
+                            Pets allowed
                             <!-- {{ requestObj.petsAllowed }} -->
                           </div>
                         </v-col>
@@ -1372,13 +1372,13 @@
                             "
                             class="pb-2"
                           >
-                          <div
+                            <div
                               style="
                                 display: flex;
                                 align-items: center;
                                 gap: 10px;
                                 font-size: 16px;
-                                font-weight: bold
+                                font-weight: bold;
                               "
                             >
                               <div>
@@ -1392,7 +1392,7 @@
                             </div> -->
 
                             <v-spacer></v-spacer>
-                            
+
                             <div
                               style="
                                 display: flex;
@@ -1749,7 +1749,21 @@
                                     class="rowContainerWrapper"
                                     style="display: flex; align-items: center"
                                   >
-                                    <v-select
+                                  
+                                    <v-text-field
+                                      type="number"
+                                      min="12"
+                                      v-model.number="
+                                        requestObj.rentInformation
+                                          .minimumTermMonths
+                                      "
+                                      density="compact"
+                                      placeholder="Enter minimum term"
+                                      hide-details
+                                      variant="outlined"
+                                    >
+                                    </v-text-field>
+                                    <!-- <v-select
                                       class="mr-2"
                                       hide-details
                                       variant="outlined"
@@ -1763,7 +1777,14 @@
                                       ]"
                                       placeholder="Select minimum term"
                                     >
-                                    </v-select>
+                                    </v-select> -->
+                                  </v-row>
+                                </v-col>
+                                <v-col class="pa-0" cols="12" md="1" >
+                                  <v-row
+                                    class="rowContainerWrapper"
+                                    style="display: flex; align-items: center; justify-content: flex-end;"
+                                  >
                                     <div>Months</div>
                                   </v-row>
                                 </v-col>
@@ -1781,7 +1802,6 @@
                                     style="display: flex; align-items: center"
                                   >
                                     <v-select
-                                      class="mr-2"
                                       hide-details
                                       variant="outlined"
                                       v-model.number="
@@ -1795,6 +1815,13 @@
                                       placeholder="Select rent in advance"
                                     >
                                     </v-select>
+                                  </v-row>
+                                </v-col>
+                                <v-col class="pa-0" cols="12" md="1">
+                                  <v-row
+                                    class="rowContainerWrapper"
+                                    style="display: flex; align-items: center; justify-content: flex-end;"
+                                  >
                                     <div>Months</div>
                                   </v-row>
                                 </v-col>
@@ -1986,10 +2013,10 @@
                                   <v-select
                                     class="custom-error-field"
                                     hide-details
-                                    placeholder="Select Annual or Monthly"
+                                    placeholder="Select Annual, Quarterly or Monthly"
                                     variant="outlined"
                                     density="compact"
-                                    :items="['Annual', 'Monthly']"
+                                    :items="['Annual', 'Quarterly', 'Monthly']"
                                     v-model="
                                       requestObj.rentInformation
                                         .managementFeeType
@@ -2076,10 +2103,10 @@
                                   <v-select
                                     class="custom-error-field"
                                     hide-details
-                                    placeholder="Select Annual or Monthly"
+                                    placeholder="Select Annual, Quarterly or Monthly"
                                     variant="outlined"
                                     density="compact"
-                                    :items="['Annual', 'Monthly']"
+                                    :items="['Annual', 'Quarterly', 'Monthly']"
                                     v-model="
                                       requestObj.sellInformation
                                         .managementFeeType
@@ -4576,8 +4603,8 @@ export default {
     addFloors() {
       this.requestObj.noOfFloors++;
       var name = "";
-      if (this.requestObj.noOfFloors == 1){
-        name = "Ground Floor"
+      if (this.requestObj.noOfFloors == 1) {
+        name = "Ground Floor";
       } else {
         name = "Floor " + this.requestObj.noOfFloors;
       }
@@ -5047,18 +5074,18 @@ export default {
         }
       );
     },
-    resetSolar(val){
+    resetSolar(val) {
       console.log(val);
-      if(!val){
+      if (!val) {
         this.requestObj.solarType = null;
         this.requestObj.solarPowerValue = 0;
       }
     },
-    setElectricity(val){
-      if(!val){
+    setElectricity(val) {
+      if (!val) {
         this.requestObj.electricity = "Single Phase";
       }
-    }
+    },
   },
 };
 </script>
