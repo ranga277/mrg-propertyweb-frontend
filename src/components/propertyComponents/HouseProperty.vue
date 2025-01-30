@@ -1136,6 +1136,7 @@
                             density="compact"
                             variant="outlined"
                             :items="conditionList"
+                            placeholder="Select condition"
                           >
                           </v-select>
                         </v-col>
@@ -1151,6 +1152,7 @@
                             density="compact"
                             variant="outlined"
                             :items="accessRoadList"
+                            placeholder="Select access road type"
                           >
                           </v-select>
                         </v-col>
@@ -1188,6 +1190,7 @@
                             :items="applicationList"
                             item-title=""
                             item-value=""
+                            placeholder="Select application type"
                           >
                           </v-select>
                         </v-col>
@@ -1801,6 +1804,7 @@
                                       :items="[
                                         1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
                                       ]"
+                                      placeholder="Select minimum term"
                                     >
                                     </v-select>
                                     <div>Months</div>
@@ -1831,6 +1835,7 @@
                                       :items="[
                                         1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
                                       ]"
+                                      placeholder="Select rent in advance"
                                     >
                                     </v-select>
                                     <div>Months</div>

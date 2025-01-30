@@ -623,6 +623,7 @@
                         class="custom-error-field"
                         v-model="requestObj.towerNoOrName"
                         density="compact"
+                        placeholder="Select tower"
                         hide-details
                         variant="outlined"
                         :items="towerList"
@@ -802,6 +803,7 @@
                         density="compact"
                         hide-details
                         variant="outlined"
+                        placeholder="Enter unit number"
                       >
                       </v-text-field>
                     </v-col>
@@ -824,6 +826,7 @@
                         :disabled="Object.keys(selectedProject).length == 0"
                         required
                         :rules="requiredRule"
+                        placeholder="Select"
                       >
                       </v-autocomplete>
                       <v-text-field
@@ -834,6 +837,7 @@
                         density="compact"
                         hide-details
                         variant="outlined"
+                        placeholder="Enter floor number"
                         :disabled="Object.keys(selectedProject).length == 0"
                         v-on:keypress="isNumberPositive($event)"
                       >
@@ -1001,6 +1005,7 @@
                           'South East',
                           'South West',
                         ]"
+                        placeholder="Select unit direction"
                       >
                       </v-select>
                     </v-col>
@@ -1018,6 +1023,7 @@
                         hide-details
                         v-model="requestObj.condition"
                         :items="['Brand New', 'Refurbished', 'Used']"
+                        placeholder="Select condition"
                       >
                       </v-select>
                     </v-col>
@@ -1061,6 +1067,7 @@
                         hide-details
                         v-model="requestObj.occupation"
                         :items="['Vacant', 'Owner Occupied', 'Rented']"
+                        placeholder="Select occupied status"
                       >
                       </v-select>
                     </v-col>
@@ -1189,6 +1196,7 @@
                             hide-details
                             density="compact"
                             bg-color="white"
+                            placeholder="Enter slot identification"
                           ></v-text-field>
                         </v-row>
                       </v-col>
@@ -1254,6 +1262,7 @@
                                   :items="[
                                     1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
                                   ]"
+                                  placeholder="Select minimum term"
                                 >
                                 </v-select>
                                 <div>Months</div>
@@ -1284,6 +1293,7 @@
                                   :items="[
                                     1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
                                   ]"
+                                  placeholder="Select rent in advance"
                                 >
                                 </v-select>
                                 <div>Months</div>
