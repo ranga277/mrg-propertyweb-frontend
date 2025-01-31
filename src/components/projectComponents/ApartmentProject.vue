@@ -1254,6 +1254,7 @@
                                 item-value="name"
                                 v-model="item.deedStatus"
                                 required
+                                bg-color="white"
                                 :rules="requiredRule"
                               >
                               </v-select>

@@ -235,7 +235,7 @@
       </v-row>
       <v-row
         v-if="showProjectDetails"
-        class="rowContainerWrapper"
+        class="rowContainerWrapper pa-3"
         style="
           border-radius: 10px;
           border: 1px solid #d3d3d3;
@@ -546,7 +546,7 @@
     <div v-if="dataObj.rentOrSell == 'RENT' || dataObj.rentOrSell == 'BOTH'">
       <v-row
         class="rowContainerWrapper my-2"
-        style="font-size: 20px; border-bottom: 1px solid black"
+        style="font-weight: bold; font-size: 20px; border-bottom: 1px solid black"
       >
         For Rent
       </v-row>
@@ -717,7 +717,7 @@
     <div v-if="dataObj.rentOrSell == 'SELL' || dataObj.rentOrSell == 'BOTH'">
       <v-row
         class="rowContainerWrapper my-2"
-        style="font-size: 20px; border-bottom: 1px solid black"
+        style="font-weight: bold; font-size: 20px; border-bottom: 1px solid black"
       >
         For Sell
       </v-row>
@@ -859,7 +859,7 @@
     </div>
     <v-row
       class="rowContainerWrapper my-2"
-      style="font-size: 20px; border-bottom: 1px solid black"
+      style="font-weight: bold; font-size: 20px; border-bottom: 1px solid black"
     >
       Contact person details for inspection
     </v-row>

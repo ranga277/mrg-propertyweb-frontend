@@ -588,6 +588,7 @@ export default {
         type: this.tabValue,
       },
     });
+    this.setListDataHeaders(this.tabValue);
     this.tabs = [
       {
         name: "Land",

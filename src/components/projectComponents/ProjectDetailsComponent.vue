@@ -45,7 +45,7 @@
 
       <!-- {{ selectedProperty }} -->
       <div
-        class="main-v-card-border-color-class pa-2"
+        class="main-v-card-border-color-class pa-3"
         style="
           border-radius: 10px;
           background-color: white;
