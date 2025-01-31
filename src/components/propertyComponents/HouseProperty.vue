@@ -31,80 +31,79 @@
                           Sales Divition
                           <div style="color: red">*</div>
                         </div>
-                        
                       </v-row>
                     </v-col>
                     <v-col class="pa-0" cols="12" md="2">
                       <div>
-                          <v-radio-group
-                            class="custom-error-field"
-                            v-model="requestObj.rentOrSell"
-                            inline
-                            hide-details
-                            density="compact"
-                            style="display: flex"
-                            :color="primaryColor"
-                            :disabled="this.id != 'x'"
-                            @update:modelValue="
-                              setRentAndSell(requestObj.rentOrSell)
-                            "
-                            required
-                            :rules="requiredRule"
-                            ref="customValidationRefone"
-                          >
-                            <div style="display: flex; gap: 10px">
-                              <v-radio
-                                v-if="
-                                  checkUserPermissions([
-                                    UserRoleEnums.CEO,
-                                    UserRoleEnums.MANAGER,
-                                  ]) ||
-                                  (checkUserPermissions([
-                                    UserRoleEnums.BDE,
-                                    UserRoleEnums.FRANCHISEE,
-                                  ])
-                                    ? getUserDetails.transactionType == 'RENT'
-                                      ? true
-                                      : false
-                                    : false)
-                                "
-                                label="Rent"
-                                value="RENT"
-                                :readonly="
-                                  checkUserPermissions([
-                                    UserRoleEnums.BDE,
-                                    UserRoleEnums.FRANCHISEE,
-                                  ])
-                                "
-                              ></v-radio>
-                              <v-radio
-                                label="Sell"
-                                value="SELL"
-                                v-if="
-                                  checkUserPermissions([
-                                    UserRoleEnums.CEO,
-                                    UserRoleEnums.MANAGER,
-                                    UserRoleEnums.DATA_ENTRY,
-                                  ]) ||
-                                  (checkUserPermissions([
-                                    UserRoleEnums.BDE,
-                                    UserRoleEnums.FRANCHISEE,
-                                  ])
-                                    ? getUserDetails.transactionType == 'SELL'
-                                      ? true
-                                      : false
-                                    : false)
-                                "
-                                :readonly="
-                                  checkUserPermissions([
-                                    UserRoleEnums.BDE,
-                                    UserRoleEnums.FRANCHISEE,
-                                  ])
-                                "
-                              ></v-radio>
-                            </div>
-                          </v-radio-group>
-                          <!-- <div style="display: flex; align-items: center">
+                        <v-radio-group
+                          class="custom-error-field"
+                          v-model="requestObj.rentOrSell"
+                          inline
+                          hide-details
+                          density="compact"
+                          style="display: flex"
+                          :color="primaryColor"
+                          :disabled="this.id != 'x'"
+                          @update:modelValue="
+                            setRentAndSell(requestObj.rentOrSell)
+                          "
+                          required
+                          :rules="requiredRule"
+                          ref="customValidationRefone"
+                        >
+                          <div style="display: flex; gap: 10px">
+                            <v-radio
+                              v-if="
+                                checkUserPermissions([
+                                  UserRoleEnums.CEO,
+                                  UserRoleEnums.MANAGER,
+                                ]) ||
+                                (checkUserPermissions([
+                                  UserRoleEnums.BDE,
+                                  UserRoleEnums.FRANCHISEE,
+                                ])
+                                  ? getUserDetails.transactionType == 'RENT'
+                                    ? true
+                                    : false
+                                  : false)
+                              "
+                              label="Rent"
+                              value="RENT"
+                              :readonly="
+                                checkUserPermissions([
+                                  UserRoleEnums.BDE,
+                                  UserRoleEnums.FRANCHISEE,
+                                ])
+                              "
+                            ></v-radio>
+                            <v-radio
+                              label="Sell"
+                              value="SELL"
+                              v-if="
+                                checkUserPermissions([
+                                  UserRoleEnums.CEO,
+                                  UserRoleEnums.MANAGER,
+                                  UserRoleEnums.DATA_ENTRY,
+                                ]) ||
+                                (checkUserPermissions([
+                                  UserRoleEnums.BDE,
+                                  UserRoleEnums.FRANCHISEE,
+                                ])
+                                  ? getUserDetails.transactionType == 'SELL'
+                                    ? true
+                                    : false
+                                  : false)
+                              "
+                              :readonly="
+                                checkUserPermissions([
+                                  UserRoleEnums.BDE,
+                                  UserRoleEnums.FRANCHISEE,
+                                ])
+                              "
+                            ></v-radio>
+                          </div>
+                        </v-radio-group>
+                        <!-- <div style="display: flex; align-items: center">
                             <v-checkbox
                               v-if="
                                 checkUserPermissions([
@@ -167,7 +166,7 @@
                             >
                             </v-checkbox>
                           </div> -->
-                        </div>
+                      </div>
                     </v-col>
                     <v-col class="pa-0" cols="12" md="8">
                       <v-row
@@ -552,7 +551,7 @@
                 </v-row>
                 <v-row class="rowContainerWrapper">
                   <v-col class="px-0 pb-0">
-                    <v-row class="rowContainerWrapper">
+                    <!-- <v-row class="rowContainerWrapper">
                       <v-col class="pa-0" cols="12" md="2">
                         <div class="pb-2">Name</div>
                       </v-col>
@@ -566,8 +565,67 @@
                           hide-details
                         ></v-text-field>
                       </v-col>
+                    </v-row> -->
+                    <v-row class="rowContainerWrapper">
+                      <v-col class="pa-0" cols="12" md="2">
+                        <div class="pb-2">House Assessment Number</div>
+                      </v-col>
+                      <v-col class="pa-0" cols="12" md="3">
+                        <v-text-field
+                          v-model="requestObj.addressAssessmentNo"
+                          placeholder="Enter assessment number"
+                          density="compact"
+                          variant="outlined"
+                          bg-color="white"
+                          hide-details
+                        ></v-text-field>
+                      </v-col>
                     </v-row>
                     <v-row class="rowContainerWrapper pt-2">
+                      <v-col class="pa-0" cols="12" md="2">
+                        <div class="pb-2">Street Name</div>
+                      </v-col>
+                      <v-col class="pa-0" cols="12" md="3">
+                        <v-text-field
+                          v-model="requestObj.addressStreetName"
+                          placeholder="Enter street name"
+                          density="compact"
+                          variant="outlined"
+                          bg-color="white"
+                          hide-details
+                        ></v-text-field>
+                      </v-col>
+                    </v-row>
+                    <v-row class="rowContainerWrapper pt-2">
+                      <v-col class="pa-0" cols="12" md="2">
+                        <div class="pb-2">Town</div>
+                      </v-col>
+                      <v-col class="pa-0" cols="12" md="3">
+                        <v-autocomplete
+                          v-model="requestObj.addressTown"
+                          hide-details
+                          density="compact"
+                          variant="outlined"
+                          :items="townsList"
+                          placeholder="Select town"
+                        >
+                        </v-autocomplete>
+                      </v-col>
+                      <v-col
+                        class="py-0"
+                        cols="12"
+                        md="2"
+                        style="align-self: center"
+                      >
+                        <v-icon
+                          :color="primaryColor"
+                          size="40"
+                          @click="addNewItem('Towns')"
+                          >mdi-plus</v-icon
+                        >
+                      </v-col>
+                    </v-row>
+                    <!-- <v-row class="rowContainerWrapper pt-2">
                       <v-col class="pa-0" cols="12" md="2">
                         <div class="pb-2">House Address</div>
                       </v-col>
@@ -582,7 +640,7 @@
                           rows="2"
                         ></v-textarea>
                       </v-col>
-                    </v-row>
+                    </v-row> -->
                     <v-row
                       class="rowContainerWrapper pt-2"
                       style="display: flex; align-items: center; flex: 0"
@@ -673,291 +731,6 @@
                       </v-col>
                     </v-row>
 
-                    <v-row class="rowContainerWrapper pt-2">
-                      <v-col
-                        class="pa-0" cols="12" md="12"
-                        style="display: flex; flex-direction: column; gap: 10px"
-                      >
-                        <v-row
-                          class="rowContainerWrapper"
-                          style="display: flex; gap: 10px"
-                        >
-                          <div style="display: flex">Landmarks</div>
-                          <v-row
-                            class="rowContainerWrapper"
-                            @click="addNewItem('Landmark', true)"
-                          >
-                            <v-icon
-                              :color="primaryColor"
-                              class="pr-2"
-                              style="cursor: pointer"
-                              >mdi-plus</v-icon
-                            >
-                            <div
-                              :style="{ color: primaryColor }"
-                              style="cursor: pointer"
-                            >
-                              Add new
-                            </div>
-                          </v-row>
-                        </v-row>
-                        <v-row class="rowContainerWrapper">
-                          <v-col class="pa-0" cols="12" md="5">
-                            <v-card 
-                              v-if="requestObj.landmarks.length > 0"
-                              class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
-                              variant="outlined"
-                            >
-                              <v-data-table
-                                density="compact"
-                                :headers="landmarksHeaders"
-                                :items="requestObj.landmarks"
-                                :fixed-header="true"
-                                class="custom-table"
-                                hide-default-footer
-                              >
-                                <template v-slot:[`item.name`]="{ item }">
-                                  {{ item.name }}
-                                </template>
-                                <template v-slot:[`item.distance`]="{ item }">
-                                  {{ item.distance + " Km" }}
-                                </template>
-                              </v-data-table>
-                            </v-card>
-
-                            <!-- <div v-else>No Landmarks Added</div> -->
-                          </v-col>
-                        </v-row>
-                      </v-col>
-                    </v-row>
-                    <v-row class="rowContainerWrapper pt-2">
-                      <v-col
-                        class="pa-0" cols="12" md="12"
-                        style="display: flex; flex-direction: column; gap: 10px"
-                      >
-                        <v-row
-                          class="rowContainerWrapper"
-                          style="display: flex; gap: 10px"
-                        >
-                          <div style="display: flex">Towns</div>
-                          <v-row
-                            class="rowContainerWrapper"
-                            @click="addNewItem('Town', true)"
-                          >
-                            <v-icon
-                              :color="primaryColor"
-                              class="pr-2"
-                              style="cursor: pointer"
-                              >mdi-plus</v-icon
-                            >
-                            <div
-                              :style="{ color: primaryColor }"
-                              style="cursor: pointer"
-                            >
-                              Add new
-                            </div>
-                          </v-row>
-                        </v-row>
-                        <v-row class="rowContainerWrapper">
-                          <v-col class="pa-0" cols="12" md="5">
-                            <v-card
-                              v-if="requestObj.towns.length > 0"
-                              class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
-                              variant="outlined"
-                            >
-                              <v-data-table
-                                density="compact"
-                                :headers="townsHeaders"
-                                :items="requestObj.towns"
-                                :fixed-header="true"
-                                class="custom-table"
-                                hide-default-footer
-                              >
-                                <template v-slot:[`item.name`]="{ item }">
-                                  {{ item.name }}
-                                </template>
-                                <template v-slot:[`item.distance`]="{ item }">
-                                  {{ item.distance + " Km" }}
-                                </template>
-                              </v-data-table>
-                            </v-card>
-
-                            <!-- <div v-else>No Towns Added</div> -->
-                          </v-col>
-                        </v-row>
-                      </v-col>
-                    </v-row>
-                    <v-row class="rowContainerWrapper pt-2">
-                      <v-col
-                        class="pa-0" cols="12" md="12"
-                        style="display: flex; flex-direction: column; gap: 10px"
-                      >
-                        <v-row
-                          class="rowContainerWrapper"
-                          style="display: flex; gap: 10px"
-                        >
-                          <div style="display: flex">Bus Stops</div>
-                          <v-row
-                            class="rowContainerWrapper"
-                            @click="addNewItem('Bus Stop', true)"
-                          >
-                            <v-icon
-                              :color="primaryColor"
-                              class="pr-2"
-                              style="cursor: pointer"
-                              >mdi-plus</v-icon
-                            >
-                            <div
-                              :style="{ color: primaryColor }"
-                              style="cursor: pointer"
-                            >
-                              Add new
-                            </div>
-                          </v-row>
-                        </v-row>
-                        <v-row class="rowContainerWrapper">
-                          <v-col class="pa-0" cols="12" md="5">
-                            <v-card
-                              v-if="requestObj.busStops.length > 0"
-                              class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
-                              variant="outlined"
-                            >
-                              <v-data-table
-                                density="compact"
-                                :headers="busStopsHeaders"
-                                :items="requestObj.busStops"
-                                :fixed-header="true"
-                                class="custom-table"
-                                hide-default-footer
-                              >
-                                <template v-slot:[`item.name`]="{ item }">
-                                  {{ item.name }}
-                                </template>
-                                <template v-slot:[`item.distance`]="{ item }">
-                                  {{ item.distance + " Km" }}
-                                </template>
-                              </v-data-table>
-                            </v-card>
-
-                            <!-- <div v-else>No Bus Stops Added</div> -->
-                          </v-col>
-                        </v-row>
-                      </v-col>
-                    </v-row>
-                    <v-row class="rowContainerWrapper pt-2">
-                      <v-col cols="12" md="12"
-                        class="pa-0"
-                        style="display: flex; flex-direction: column; gap: 10px"
-                      >
-                        <v-row
-                          class="rowContainerWrapper"
-                          style="display: flex; gap: 10px"
-                        >
-                          <div style="display: flex">Railway Stations</div>
-                          <v-row
-                            class="rowContainerWrapper"
-                            @click="addNewItem('Railway Station', true)"
-                          >
-                            <v-icon
-                              :color="primaryColor"
-                              class="pr-2"
-                              style="cursor: pointer"
-                              >mdi-plus</v-icon
-                            >
-                            <div
-                              :style="{ color: primaryColor }"
-                              style="cursor: pointer"
-                            >
-                              Add new
-                            </div>
-                          </v-row>
-                        </v-row>
-                        <v-row class="rowContainerWrapper">
-                          <v-col class="pa-0" cols="12" md="5">
-                            <v-card
-                              v-if="requestObj.railwayStations.length > 0"
-                              class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
-                              variant="outlined"
-                            >
-                              <v-data-table
-                                density="compact"
-                                :headers="railwayStationsHeaders"
-                                :items="requestObj.railwayStations"
-                                :fixed-header="true"
-                                class="custom-table"
-                                hide-default-footer
-                              >
-                                <template v-slot:[`item.name`]="{ item }">
-                                  {{ item.name }}
-                                </template>
-                                <template v-slot:[`item.distance`]="{ item }">
-                                  {{ item.distance + " Km" }}
-                                </template>
-                              </v-data-table>
-                            </v-card>
-
-                            <!-- <div v-else>No Railway Stations Added</div> -->
-                          </v-col>
-                        </v-row>
-                      </v-col>
-                    </v-row>
-                    <v-row class="rowContainerWrapper pt-2">
-                      <v-col cols="12" md="12"
-                        class="pa-0"
-                        style="display: flex; flex-direction: column; gap: 10px"
-                      >
-                        <v-row
-                          class="rowContainerWrapper"
-                          style="display: flex; gap: 10px"
-                        >
-                          <div style="display: flex">Metro Stations</div>
-                          <v-row
-                            class="rowContainerWrapper"
-                            @click="addNewItem('Metro Station', true)"
-                          >
-                            <v-icon
-                              :color="primaryColor"
-                              class="pr-2"
-                              style="cursor: pointer"
-                              >mdi-plus</v-icon
-                            >
-                            <div
-                              :style="{ color: primaryColor }"
-                              style="cursor: pointer"
-                            >
-                              Add new
-                            </div>
-                          </v-row>
-                        </v-row>
-                        <v-row class="rowContainerWrapper">
-                          <v-col class="pa-0" cols="12" md="5">
-                            <v-card
-                              v-if="requestObj.metroStations.length > 0"
-                              class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
-                              variant="outlined"
-                            >
-                              <v-data-table
-                                density="compact"
-                                :headers="metroStationsHeaders"
-                                :items="requestObj.metroStations"
-                                :fixed-header="true"
-                                class="custom-table"
-                                hide-default-footer
-                              >
-                                <template v-slot:[`item.name`]="{ item }">
-                                  {{ item.name }}
-                                </template>
-                                <template v-slot:[`item.distance`]="{ item }">
-                                  {{ item.distance + " Km" }}
-                                </template>
-                              </v-data-table>
-                            </v-card>
-
-                            <!-- <div v-else>No Metro Stations Added</div> -->
-                          </v-col>
-                        </v-row>
-                      </v-col>
-                    </v-row>
                     <!-- <v-col v-for="(item, idx) in requestObj.towers" :key="idx">
                     <div
                       style="
@@ -1066,118 +839,116 @@
                     <v-col class="px-0 pb-0">
                       <v-row
                         class="rowContainerWrapper my-2"
-                        style="font-size: 20px; border-bottom: 1px solid black"
+                        style="font-size: 20px; border-bottom: 1px solid black; font-weight: bold;"
                       >
                         House Details
                       </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">House area sqft</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="1">
-                          <v-text-field
-                            v-model.number="requestObj.houseAreaSqft"
-                            min="0"
-                            type="number"
-                            label=""
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                            v-on:keypress="isNumberPositive($event)"
-                          ></v-text-field>
-                        </v-col>
-                      </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Land area perches</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="1">
-                          <v-text-field
-                            v-model.number="requestObj.landAreaPerch"
-                            min="0"
-                            type="number"
-                            label=""
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                            v-on:keypress="isNumberPositive($event)"
-                          ></v-text-field>
-                        </v-col>
-                      </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">House Direction</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="3">
-                          <v-select
-                            v-model="requestObj.houseDirection"
-                            hide-details
-                            density="compact"
-                            variant="outlined"
-                            :items="directionList"
-                          >
-                          </v-select>
-                        </v-col>
-                      </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Condition</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="3">
-                          <v-select
-                            v-model="requestObj.condition"
-                            hide-details
-                            density="compact"
-                            variant="outlined"
-                            :items="conditionList"
-                            placeholder="Select condition"
-                          >
-                          </v-select>
-                        </v-col>
-                      </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Access Road</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="3">
-                          <v-select
-                            v-model="requestObj.accessRoad"
-                            hide-details
-                            density="compact"
-                            variant="outlined"
-                            :items="accessRoadList"
-                            placeholder="Select access road type"
-                          >
-                          </v-select>
-                        </v-col>
-                      </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Road Width(ft)</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="1">
-                          <v-text-field
-                            type="number"
-                            label=""
-                            v-model.number="requestObj.roadWidth"
-                            min="0"
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                            v-on:keypress="isNumberPositive($event)"
-                          ></v-text-field>
-                        </v-col>
-                      </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
+                        <v-row
+                          class="rowContainerWrapper mt-4 mb-2"
+                          style="
+                            font-size: 18px;
+                            border-bottom: 1px solid gray;
+                          "
+                        >
+                          Room/Bathroom Breakdown
+                        </v-row>
+                        <v-row class="rowContainerWrapper pt-2" style="display: flex; align-items: center;">
+                          <v-col class="pa-0" cols="12" md="2">
+                            <div class="pb-2">Bedrooms</div>
+                          </v-col>
+                          <v-col class="pa-0" cols="12" md="1">
+                            <v-text-field
+                              v-model.number="requestObj.noOfBedrooms"
+                              min="0"
+                              type="number"
+                              label=""
+                              variant="outlined"
+                              density="compact"
+                              persistent-counter
+                              placeholder=""
+                              bg-color="white"
+                              hide-details
+                              v-on:keypress="isNumberPositive($event)"
+                            ></v-text-field>
+                          </v-col>
+                          <v-col class="pa-0 pl-4" cols="12" md="2">
+                            <div class="pb-2">No of ACs</div>
+                          </v-col>
+                          <v-col class="pa-0" cols="12" md="1">
+                            <v-text-field
+                              v-model.number="requestObj.noOfACs"
+                              min="0"
+                              type="number"
+                              label=""
+                              variant="outlined"
+                              density="compact"
+                              persistent-counter
+                              placeholder=""
+                              bg-color="white"
+                              hide-details
+                              v-on:keypress="isNumberPositive($event)"
+                            ></v-text-field>
+                          </v-col>
+                          <v-col class="pa-0 pl-4" cols="12" md="2">
+                            <div class="pb-2">Attached Bathrooms</div>
+                          </v-col>
+                          <v-col class="pa-0" cols="12" md="1">
+                            <v-text-field
+                              v-model.number="requestObj.noOfAttachedBathrooms"
+                              min="0"
+                              type="number"
+                              label=""
+                              variant="outlined"
+                              density="compact"
+                              persistent-counter
+                              placeholder=""
+                              bg-color="white"
+                              hide-details
+                              v-on:keypress="isNumberPositive($event)"
+                            ></v-text-field>
+                          </v-col>
+                          <v-col class="pa-0 pl-4" cols="12" md="2">
+                            <div class="pb-2">Common Bathrooms</div>
+                          </v-col>
+                          <v-col class="pa-0" cols="12" md="1">
+                            <v-text-field
+                              v-model.number="requestObj.noOfCommonBathrooms"
+                              min="0"
+                              type="number"
+                              label=""
+                              variant="outlined"
+                              density="compact"
+                              persistent-counter
+                              placeholder=""
+                              bg-color="white"
+                              hide-details
+                              v-on:keypress="isNumberPositive($event)"
+                            ></v-text-field>
+                          </v-col>
+                        </v-row>
+                        <v-row class="rowContainerWrapper pt-2" style="display: flex; align-items: center;">
+                          
+                          <v-col class="pa-0" cols="12" md="2">
+                            <div class="pb-2">Other Rooms</div>
+                          </v-col>
+                          <v-col class="pa-0" cols="12" md="1">
+                            <v-text-field
+                              v-model.number="requestObj.noOfOtherRooms"
+                              min="0"
+                              type="number"
+                              label=""
+                              variant="outlined"
+                              density="compact"
+                              persistent-counter
+                              placeholder=""
+                              bg-color="white"
+                              hide-details
+                              v-on:keypress="isNumberPositive($event)"
+                            ></v-text-field>
+                          </v-col>
+                        </v-row>
+
+                      <v-row class="rowContainerWrapper pt-4">
                         <v-col class="pa-0" cols="12" md="2">
                           <div class="pb-2">Application</div>
                         </v-col>
@@ -1197,36 +968,42 @@
                       </v-row>
                       <v-row class="rowContainerWrapper pt-2">
                         <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Views</div>
+                          <div class="pb-2">Land Extent</div>
                         </v-col>
-                        <v-col class="pa-0" cols="12" md="3">
-                          <v-combobox
-                            density="compact"
+                        <v-col class="pa-0" cols="12" md="1">
+                          <v-text-field
+                            v-model.number="requestObj.landAreaPerch"
+                            min="0"
+                            type="number"
+                            label=""
                             variant="outlined"
+                            density="compact"
+                            persistent-counter
+                            placeholder=""
+                            bg-color="white"
                             hide-details
-                            multiple
-                            placeholder="Views"
-                            v-model="requestObj.views"
-                            :items="viewsList"
-                            :item-color="primaryColor"
-                          ></v-combobox>
+                            v-on:keypress="isNumberPositive($event)"
+                          ></v-text-field>
                         </v-col>
                       </v-row>
                       <v-row class="rowContainerWrapper pt-2">
                         <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Other bath rooms</div>
+                          <div class="pb-2">House Area Sqft</div>
                         </v-col>
                         <v-col class="pa-0" cols="12" md="1">
                           <v-text-field
-                            v-model.number="requestObj.noOfOtherBathrooms"
-                            type="number"
+                            v-model.number="requestObj.houseAreaSqft"
                             min="0"
-                            hide-details
-                            density="compact"
+                            type="number"
+                            label=""
                             variant="outlined"
+                            density="compact"
+                            persistent-counter
+                            placeholder=""
+                            bg-color="white"
+                            hide-details
                             v-on:keypress="isNumberPositive($event)"
-                          >
-                          </v-text-field>
+                          ></v-text-field>
                         </v-col>
                       </v-row>
                       <v-row class="rowContainerWrapper pt-2">
@@ -1271,6 +1048,74 @@
                       </v-row>
                       <v-row class="rowContainerWrapper pt-2">
                         <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Access Road</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-select
+                            v-model="requestObj.accessRoad"
+                            hide-details
+                            density="compact"
+                            variant="outlined"
+                            :items="accessRoadList"
+                            placeholder="Select access road type"
+                          >
+                          </v-select>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Road Width(ft)</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="1">
+                          <v-text-field
+                            type="number"
+                            label=""
+                            v-model.number="requestObj.roadWidth"
+                            min="0"
+                            variant="outlined"
+                            density="compact"
+                            persistent-counter
+                            placeholder=""
+                            bg-color="white"
+                            hide-details
+                            v-on:keypress="isNumberPositive($event)"
+                          ></v-text-field>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Condition</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-select
+                            v-model="requestObj.condition"
+                            hide-details
+                            density="compact"
+                            variant="outlined"
+                            :items="conditionList"
+                            placeholder="Select condition"
+                          >
+                          </v-select>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">House Direction</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-select
+                            v-model="requestObj.houseDirection"
+                            hide-details
+                            density="compact"
+                            variant="outlined"
+                            :items="directionList"
+                            placeholder="Select house direction"
+                          >
+                          </v-select>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
                           <div style="display: flex; gap: 5px">
                             Furniture
                             <div style="color: red">*</div>
@@ -1306,6 +1151,27 @@
                           </v-select>
                         </v-col>
                       </v-row>
+
+                      <v-row
+                        class="rowContainerWrapper pt-2"
+                        v-if="requestObj.rentOrSell == 'RENT'"
+                      >
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">
+                            Pets allowed
+                            <!-- {{ requestObj.petsAllowed }} -->
+                          </div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-checkbox
+                            v-model="requestObj.petsAllowed"
+                            hide-details
+                            density="compact"
+                            :color="primaryColor"
+                          >
+                          </v-checkbox>
+                        </v-col>
+                      </v-row>
                       <v-row class="rowContainerWrapper pt-2">
                         <v-col class="pa-0" cols="12" md="2">
                           <div class="pb-2">Hot Water</div>
@@ -1338,12 +1204,22 @@
                       <v-row class="rowContainerWrapper pt-2">
                         <v-col class="pa-0" cols="12" md="2">
                           <div style="display: flex; gap: 5px">
-                            Electricity
-                            <div style="color: red">*</div>
+                            3-Phase
+                            <!-- {{ requestObj.electricity }} -->
+                            <!-- <div style="color: red">*</div> -->
                           </div>
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
-                          <v-select
+                          <v-checkbox
+                            v-model="requestObj.electricity"
+                            value="3-Phase"
+                            hide-details
+                            density="compact"
+                            :color="primaryColor"
+                            @update:modelValue="setElectricity"
+                          >
+                          </v-checkbox>
+                          <!-- <v-select
                             class="custom-error-field"
                             hide-details
                             placeholder="Select electricity type"
@@ -1365,9 +1241,121 @@
                             required
                             :rules="[isRequired]"
                           >
+                          </v-select> -->
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">
+                            Solar
+                            <!-- {{ requestObj.solar }} -->
+                          </div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-checkbox
+                            v-model="requestObj.solar"
+                            hide-details
+                            density="compact"
+                            :color="primaryColor"
+                            @update:modelValue="resetSolar"
+                          >
+                          </v-checkbox>
+                        </v-col>
+                      </v-row>
+                      <v-row
+                        class="rowContainerWrapper pt-2"
+                        v-if="requestObj.solar"
+                      >
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Solar Type</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-select
+                            class="custom-error-field"
+                            hide-details
+                            placeholder="Select solar type"
+                            variant="outlined"
+                            density="compact"
+                            :items="[
+                              {
+                                name: 'Grid Type',
+                                value: 'Grid Type',
+                              },
+                              {
+                                name: 'Off Grid',
+                                value: 'Off Grid',
+                              },
+                              {
+                                name: 'Grid Type & Off Grid',
+                                value: 'Grid Type & Off Grid',
+                              },
+                            ]"
+                            v-model="requestObj.solarType"
+                            item-title="name"
+                            item-value="value"
+                          >
                           </v-select>
                         </v-col>
                       </v-row>
+                      <v-row
+                        class="rowContainerWrapper pt-2"
+                        v-if="requestObj.solar"
+                      >
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Solar Power(kWh)</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="1">
+                          <v-text-field
+                            v-model.number="requestObj.solarPowerValue"
+                            type="number"
+                            min="0"
+                            label=""
+                            variant="outlined"
+                            density="compact"
+                            persistent-counter
+                            placeholder=""
+                            bg-color="white"
+                            hide-details
+                            v-on:keypress="isNumberPositive($event)"
+                          ></v-text-field>
+                        </v-col>
+                      </v-row>
+
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Views</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-combobox
+                            density="compact"
+                            variant="outlined"
+                            hide-details
+                            multiple
+                            placeholder="Views"
+                            v-model="requestObj.views"
+                            :items="viewsList"
+                            :item-color="primaryColor"
+                          ></v-combobox>
+                        </v-col>
+                      </v-row>
+                      <!-- <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Other bath rooms</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="1">
+                          <v-text-field
+                            v-model.number="requestObj.noOfOtherBathrooms"
+                            type="number"
+                            min="0"
+                            hide-details
+                            density="compact"
+                            variant="outlined"
+                            v-on:keypress="isNumberPositive($event)"
+                          >
+                          </v-text-field>
+                        </v-col>
+                      </v-row> -->
+
                       <v-row class="rowContainerWrapper pt-2">
                         <v-col class="pa-0" cols="12" md="2">
                           <div style="display: flex; gap: 5px">
@@ -1404,12 +1392,26 @@
                             class="pb-2"
                           >
                             <div
+                              style="
+                                display: flex;
+                                align-items: center;
+                                gap: 10px;
+                                font-size: 16px;
+                                font-weight: bold;
+                              "
+                            >
+                              <div>
+                                {{ item.name }}
+                              </div>
+                            </div>
+                            <!-- <div
                               style="display: flex; gap: 5px; font-weight: bold"
                             >
                               Floor {{ idx + 1 }}
-                            </div>
+                            </div> -->
 
                             <v-spacer></v-spacer>
+
                             <div
                               style="
                                 display: flex;
@@ -1419,44 +1421,18 @@
                               "
                             >
                               <div style="display: flex; gap: 5px">
-                                Name
-                                <div style="color: red">*</div>
-                              </div>
-                              <v-text-field
-                                class="mr-4 custom-error-field"
-                                v-model="item.name"
-                                variant="outlined"
-                                density="compact"
-                                persistent-counter
-                                placeholder="Enter floor name"
-                                bg-color="white"
-                                hide-details
-                                width="300px"
-                                required
-                                :rules="requiredRule"
-                              ></v-text-field>
-                            </div>
-                            <div
-                              style="
-                                display: flex;
-                                align-items: center;
-                                gap: 10px;
-                                font-size: 16px;
-                              "
-                            >
-                              <div style="display: flex; gap: 5px">
-                                Ground Type
+                                Flooring
                                 <div style="color: red">*</div>
                               </div>
                               <v-select
                                 class="custom-error-field"
                                 v-model="item.ground"
-                                placeholder="Select ground"
+                                placeholder="Select flooring"
                                 hide-details
                                 density="compact"
                                 :items="groundTypes"
                                 variant="outlined"
-                                width="200px"
+                                width="300px"
                                 required
                                 bg-color="white"
                                 :rules="[isRequired]"
@@ -1504,6 +1480,7 @@
                                     bg-color="white"
                                     hide-details
                                     v-on:keypress="isNumberPositive($event)"
+                                    @update:focused="setNumberOfBedRooms"
                                     style="width: 150px"
                                   ></v-text-field>
                                 </div>
@@ -1538,6 +1515,7 @@
                                       bg-color="white"
                                       hide-details
                                       v-on:keypress="isNumberPositive($event)"
+                                      @update:focused="setAttachedBathrooms"
                                       style="width: 150px"
                                     ></v-text-field>
                                   </div>
@@ -1569,6 +1547,7 @@
                                       bg-color="white"
                                       hide-details
                                       v-on:keypress="isNumberPositive($event)"
+                                      @update:focused="setNoOfAC"
                                       style="width: 150px"
                                     ></v-text-field>
                                   </div>
@@ -1685,6 +1664,7 @@
                                 hide-details
                                 :color="primaryColor"
                                 density="compact"
+                                @update:modelValue="resetManagementFee(item)"
                               ></v-checkbox>
                               <div>{{ item.name }}</div>
                             </div>
@@ -1792,7 +1772,26 @@
                                     class="rowContainerWrapper"
                                     style="display: flex; align-items: center"
                                   >
-                                    <v-select
+                                    <v-text-field
+                                      type="number"
+                                      min="12"
+                                      v-model.number="
+                                        requestObj.rentInformation
+                                          .minimumTermMonths
+                                      "
+                                      density="compact"
+                                      placeholder="Enter minimum term"
+                                      hide-details
+                                      variant="outlined"
+                                      :rules="[
+                                        (value) =>
+                                          value >= 12 ||
+                                          'Value must be at least 12',
+                                      ]"
+                                      @update:focused="enforceMinValue"
+                                    >
+                                    </v-text-field>
+                                    <!-- <v-select
                                       class="mr-2"
                                       hide-details
                                       variant="outlined"
@@ -1806,7 +1805,18 @@
                                       ]"
                                       placeholder="Select minimum term"
                                     >
-                                    </v-select>
+                                    </v-select> -->
+                                  </v-row>
+                                </v-col>
+                                <v-col class="pa-0" cols="12" md="1">
+                                  <v-row
+                                    class="rowContainerWrapper"
+                                    style="
+                                      display: flex;
+                                      align-items: center;
+                                      justify-content: flex-end;
+                                    "
+                                  >
                                     <div>Months</div>
                                   </v-row>
                                 </v-col>
@@ -1823,8 +1833,21 @@
                                     class="rowContainerWrapper"
                                     style="display: flex; align-items: center"
                                   >
-                                    <v-select
-                                      class="mr-2"
+                                    <v-text-field
+                                      v-model="
+                                        requestObj.rentInformation
+                                          .rentInAdvanceMonth
+                                      "
+                                      type="number"
+                                      min="0"
+                                      density="compact"
+                                      placeholder="Enter rent in advance"
+                                      hide-details
+                                      variant="outlined"
+                                      v-on:keypress="isNumberPositive($event)"
+                                    >
+                                    </v-text-field>
+                                    <!-- <v-select
                                       hide-details
                                       variant="outlined"
                                       v-model.number="
@@ -1832,12 +1855,20 @@
                                           .rentInAdvanceMonth
                                       "
                                       density="compact"
-                                      :items="[
-                                        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
-                                      ]"
                                       placeholder="Select rent in advance"
                                     >
-                                    </v-select>
+                                    </v-select> -->
+                                  </v-row>
+                                </v-col>
+                                <v-col class="pa-0" cols="12" md="1">
+                                  <v-row
+                                    class="rowContainerWrapper"
+                                    style="
+                                      display: flex;
+                                      align-items: center;
+                                      justify-content: flex-end;
+                                    "
+                                  >
                                     <div>Months</div>
                                   </v-row>
                                 </v-col>
@@ -1981,7 +2012,14 @@
                                 style="display: flex; align-items: center"
                                 v-if="
                                   !requestObj.rentInformation
-                                    .includeManagementFee
+                                    .includeManagementFee &&
+                                  requestObj.otherAmenities &&
+                                  requestObj.otherAmenities.find(
+                                    (e) => e.name == 'Gated Community'
+                                  ) &&
+                                  requestObj.otherAmenities.find(
+                                    (e) => e.name == 'Gated Community'
+                                  ).selected
                                 "
                               >
                                 <v-col class="pa-0" cols="12" md="2">
@@ -2029,10 +2067,10 @@
                                   <v-select
                                     class="custom-error-field"
                                     hide-details
-                                    placeholder="Select Annual or Monthly"
+                                    placeholder="Select Annual, Quarterly or Monthly"
                                     variant="outlined"
                                     density="compact"
-                                    :items="['Annual', 'Monthly']"
+                                    :items="['Annual', 'Quarterly', 'Monthly']"
                                     v-model="
                                       requestObj.rentInformation
                                         .managementFeeType
@@ -2068,7 +2106,14 @@
                                 style="display: flex; align-items: center"
                                 v-if="
                                   !requestObj.sellInformation
-                                    .includeManagementFee
+                                    .includeManagementFee &&
+                                  requestObj.otherAmenities &&
+                                  requestObj.otherAmenities.find(
+                                    (e) => e.name == 'Gated Community'
+                                  ) &&
+                                  requestObj.otherAmenities.find(
+                                    (e) => e.name == 'Gated Community'
+                                  ).selected
                                 "
                               >
                                 <v-col class="pa-0" cols="12" md="2">
@@ -2119,10 +2164,10 @@
                                   <v-select
                                     class="custom-error-field"
                                     hide-details
-                                    placeholder="Select Annual or Monthly"
+                                    placeholder="Select Annual, Quarterly or Monthly"
                                     variant="outlined"
                                     density="compact"
-                                    :items="['Annual', 'Monthly']"
+                                    :items="['Annual', 'Quarterly', 'Monthly']"
                                     v-model="
                                       requestObj.sellInformation
                                         .managementFeeType
@@ -2299,16 +2344,30 @@
                               gap: 10px;
                             "
                           >
-                            <v-checkbox
-                              :disabled="!requestObj.sellerId"
-                              v-model="requestObj.sameAsOwner"
-                              hide-details
-                              density="compact"
-                              label="Same as Owner"
-                              :color="primaryColor"
-                              @update:modelValue="setContactPerson"
+                            <v-row
+                              class="rowContainerWrapper"
+                              style="display: flex; gap: 20px"
                             >
-                            </v-checkbox>
+                              <v-checkbox
+                                :disabled="!requestObj.sellerId"
+                                v-model="requestObj.sameAsOwner"
+                                hide-details
+                                density="compact"
+                                label="Same as Owner"
+                                :color="primaryColor"
+                                @update:modelValue="setContactPerson"
+                              >
+                              </v-checkbox>
+                              <v-checkbox
+                                v-model="requestObj.keyIsAvailable"
+                                hide-details
+                                density="compact"
+                                label="Key is with us"
+                                :color="primaryColor"
+                              >
+                              </v-checkbox>
+                            </v-row>
+
                             <v-row class="rowContainerWrapper">
                               <v-col class="pa-0" cols="12" md="2">
                                 <div style="display: flex; gap: 5px">
@@ -2360,6 +2419,344 @@
                               </v-col>
                             </v-row>
                           </div>
+                        </v-col>
+                        <v-col class="px-0 pt-0" cols="12">
+                          <v-row
+                            class="rowContainerWrapper"
+                            style="
+                              font-size: 20px;
+                              border-bottom: 1px solid black;
+                            "
+                          >
+                            Landmarks and other details
+                          </v-row>
+                          <v-row class="rowContainerWrapper pt-2">
+                            <v-col
+                              class="pa-0"
+                              cols="12"
+                              md="12"
+                              style="
+                                display: flex;
+                                flex-direction: column;
+                                gap: 10px;
+                              "
+                            >
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="display: flex; gap: 10px"
+                              >
+                                <div style="display: flex">Landmarks</div>
+                                <v-row
+                                  class="rowContainerWrapper"
+                                  @click="addNewItem('Landmark', true)"
+                                >
+                                  <v-icon
+                                    :color="primaryColor"
+                                    class="pr-2"
+                                    style="cursor: pointer"
+                                    >mdi-plus</v-icon
+                                  >
+                                  <div
+                                    :style="{ color: primaryColor }"
+                                    style="cursor: pointer"
+                                  >
+                                    Add new
+                                  </div>
+                                </v-row>
+                              </v-row>
+                              <v-row class="rowContainerWrapper">
+                                <v-col class="pa-0" cols="12" md="5">
+                                  <v-card
+                                    v-if="requestObj.landmarks.length > 0"
+                                    class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
+                                    variant="outlined"
+                                  >
+                                    <v-data-table
+                                      density="compact"
+                                      :headers="landmarksHeaders"
+                                      :items="requestObj.landmarks"
+                                      :fixed-header="true"
+                                      class="custom-table"
+                                      hide-default-footer
+                                    >
+                                      <template v-slot:[`item.name`]="{ item }">
+                                        {{ item.name }}
+                                      </template>
+                                      <template
+                                        v-slot:[`item.distance`]="{ item }"
+                                      >
+                                        {{ item.distance + " Km" }}
+                                      </template>
+                                    </v-data-table>
+                                  </v-card>
+
+                                  <!-- <div v-else>No Landmarks Added</div> -->
+                                </v-col>
+                              </v-row>
+                            </v-col>
+                          </v-row>
+                          <v-row class="rowContainerWrapper pt-2">
+                            <v-col
+                              class="pa-0"
+                              cols="12"
+                              md="12"
+                              style="
+                                display: flex;
+                                flex-direction: column;
+                                gap: 10px;
+                              "
+                            >
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="display: flex; gap: 10px"
+                              >
+                                <div style="display: flex">Towns</div>
+                                <v-row
+                                  class="rowContainerWrapper"
+                                  @click="addNewItem('Town', true)"
+                                >
+                                  <v-icon
+                                    :color="primaryColor"
+                                    class="pr-2"
+                                    style="cursor: pointer"
+                                    >mdi-plus</v-icon
+                                  >
+                                  <div
+                                    :style="{ color: primaryColor }"
+                                    style="cursor: pointer"
+                                  >
+                                    Add new
+                                  </div>
+                                </v-row>
+                              </v-row>
+                              <v-row class="rowContainerWrapper">
+                                <v-col class="pa-0" cols="12" md="5">
+                                  <v-card
+                                    v-if="requestObj.towns.length > 0"
+                                    class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
+                                    variant="outlined"
+                                  >
+                                    <v-data-table
+                                      density="compact"
+                                      :headers="townsHeaders"
+                                      :items="requestObj.towns"
+                                      :fixed-header="true"
+                                      class="custom-table"
+                                      hide-default-footer
+                                    >
+                                      <template v-slot:[`item.name`]="{ item }">
+                                        {{ item.name }}
+                                      </template>
+                                      <template
+                                        v-slot:[`item.distance`]="{ item }"
+                                      >
+                                        {{ item.distance + " Km" }}
+                                      </template>
+                                    </v-data-table>
+                                  </v-card>
+
+                                  <!-- <div v-else>No Towns Added</div> -->
+                                </v-col>
+                              </v-row>
+                            </v-col>
+                          </v-row>
+                          <v-row class="rowContainerWrapper pt-2">
+                            <v-col
+                              class="pa-0"
+                              cols="12"
+                              md="12"
+                              style="
+                                display: flex;
+                                flex-direction: column;
+                                gap: 10px;
+                              "
+                            >
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="display: flex; gap: 10px"
+                              >
+                                <div style="display: flex">Bus Stops</div>
+                                <v-row
+                                  class="rowContainerWrapper"
+                                  @click="addNewItem('Bus Stop', true)"
+                                >
+                                  <v-icon
+                                    :color="primaryColor"
+                                    class="pr-2"
+                                    style="cursor: pointer"
+                                    >mdi-plus</v-icon
+                                  >
+                                  <div
+                                    :style="{ color: primaryColor }"
+                                    style="cursor: pointer"
+                                  >
+                                    Add new
+                                  </div>
+                                </v-row>
+                              </v-row>
+                              <v-row class="rowContainerWrapper">
+                                <v-col class="pa-0" cols="12" md="5">
+                                  <v-card
+                                    v-if="requestObj.busStops.length > 0"
+                                    class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
+                                    variant="outlined"
+                                  >
+                                    <v-data-table
+                                      density="compact"
+                                      :headers="busStopsHeaders"
+                                      :items="requestObj.busStops"
+                                      :fixed-header="true"
+                                      class="custom-table"
+                                      hide-default-footer
+                                    >
+                                      <template v-slot:[`item.name`]="{ item }">
+                                        {{ item.name }}
+                                      </template>
+                                      <template
+                                        v-slot:[`item.distance`]="{ item }"
+                                      >
+                                        {{ item.distance + " Km" }}
+                                      </template>
+                                    </v-data-table>
+                                  </v-card>
+
+                                  <!-- <div v-else>No Bus Stops Added</div> -->
+                                </v-col>
+                              </v-row>
+                            </v-col>
+                          </v-row>
+                          <v-row class="rowContainerWrapper pt-2">
+                            <v-col
+                              cols="12"
+                              md="12"
+                              class="pa-0"
+                              style="
+                                display: flex;
+                                flex-direction: column;
+                                gap: 10px;
+                              "
+                            >
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="display: flex; gap: 10px"
+                              >
+                                <div style="display: flex">
+                                  Railway Stations
+                                </div>
+                                <v-row
+                                  class="rowContainerWrapper"
+                                  @click="addNewItem('Railway Station', true)"
+                                >
+                                  <v-icon
+                                    :color="primaryColor"
+                                    class="pr-2"
+                                    style="cursor: pointer"
+                                    >mdi-plus</v-icon
+                                  >
+                                  <div
+                                    :style="{ color: primaryColor }"
+                                    style="cursor: pointer"
+                                  >
+                                    Add new
+                                  </div>
+                                </v-row>
+                              </v-row>
+                              <v-row class="rowContainerWrapper">
+                                <v-col class="pa-0" cols="12" md="5">
+                                  <v-card
+                                    v-if="requestObj.railwayStations.length > 0"
+                                    class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
+                                    variant="outlined"
+                                  >
+                                    <v-data-table
+                                      density="compact"
+                                      :headers="railwayStationsHeaders"
+                                      :items="requestObj.railwayStations"
+                                      :fixed-header="true"
+                                      class="custom-table"
+                                      hide-default-footer
+                                    >
+                                      <template v-slot:[`item.name`]="{ item }">
+                                        {{ item.name }}
+                                      </template>
+                                      <template
+                                        v-slot:[`item.distance`]="{ item }"
+                                      >
+                                        {{ item.distance + " Km" }}
+                                      </template>
+                                    </v-data-table>
+                                  </v-card>
+
+                                  <!-- <div v-else>No Railway Stations Added</div> -->
+                                </v-col>
+                              </v-row>
+                            </v-col>
+                          </v-row>
+                          <v-row class="rowContainerWrapper pt-2">
+                            <v-col
+                              cols="12"
+                              md="12"
+                              class="pa-0"
+                              style="
+                                display: flex;
+                                flex-direction: column;
+                                gap: 10px;
+                              "
+                            >
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="display: flex; gap: 10px"
+                              >
+                                <div style="display: flex">Metro Stations</div>
+                                <v-row
+                                  class="rowContainerWrapper"
+                                  @click="addNewItem('Metro Station', true)"
+                                >
+                                  <v-icon
+                                    :color="primaryColor"
+                                    class="pr-2"
+                                    style="cursor: pointer"
+                                    >mdi-plus</v-icon
+                                  >
+                                  <div
+                                    :style="{ color: primaryColor }"
+                                    style="cursor: pointer"
+                                  >
+                                    Add new
+                                  </div>
+                                </v-row>
+                              </v-row>
+                              <v-row class="rowContainerWrapper">
+                                <v-col class="pa-0" cols="12" md="5">
+                                  <v-card
+                                    v-if="requestObj.metroStations.length > 0"
+                                    class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
+                                    variant="outlined"
+                                  >
+                                    <v-data-table
+                                      density="compact"
+                                      :headers="metroStationsHeaders"
+                                      :items="requestObj.metroStations"
+                                      :fixed-header="true"
+                                      class="custom-table"
+                                      hide-default-footer
+                                    >
+                                      <template v-slot:[`item.name`]="{ item }">
+                                        {{ item.name }}
+                                      </template>
+                                      <template
+                                        v-slot:[`item.distance`]="{ item }"
+                                      >
+                                        {{ item.distance + " Km" }}
+                                      </template>
+                                    </v-data-table>
+                                  </v-card>
+
+                                  <!-- <div v-else>No Metro Stations Added</div> -->
+                                </v-col>
+                              </v-row>
+                            </v-col>
+                          </v-row>
                         </v-col>
                       </v-row>
                     </v-col>
@@ -2692,6 +3089,7 @@ import {
   FilteringOperators,
   SellerStatusEnums,
   UserRoleEnums,
+  CommonEnums,
 } from "@/commons/enums";
 import { mapActions } from "vuex";
 import CommonFunctions from "@/commons/CommonFunctions";
@@ -2724,7 +3122,9 @@ export default {
         district: "",
         dsDivision: "",
         isLocationCanShare: false,
-        address: "",
+        addressAssessmentNo: "",
+        addressStreetName: "",
+        addressTown: null,
         description: "",
         localAuthorityArea: "",
         landmarks: [],
@@ -2734,401 +3134,396 @@ export default {
         metroStations: [],
         houseAreaSqft: 0,
         landAreaPerch: 0,
-        houseDirection: "",
-        condition: "",
-        accessRoad: "",
+        houseDirection: null,
+        condition: null,
+        accessRoad: null,
         roadWidth: 0,
-        application: "",
+        application: null,
         views: [],
         noOfFloors: 0,
         floors: [],
-        noOfOtherBathrooms: 0,
+        noOfBedrooms: 0,
+        noOfACs: 0,
+        noOfAttachedBathrooms: 0,
+        noOfCommonBathrooms: 0,
+        noOfOtherRooms: 0,
+        // noOfOtherBathrooms: 0,
+        petsAllowed: false,
         noOfCoveredParkings: 0,
         noOfUnCoveredParkings: 0,
         furniture: null,
         hotWater: null,
-        electricity: null,
-        landmarksHeaders: [
-          { title: "Landmark", key: "name" },
-          { title: "Distance", key: "distance" },
-        ],
-        townsHeaders: [
-          { title: "Town", key: "name" },
-          { title: "Distance", key: "distance" },
-        ],
-        busStopsHeaders: [
-          { title: "BusStop", key: "name" },
-          { title: "Distance", key: "distance" },
-        ],
-        railwayStationsHeaders: [
-          { title: "Railway Station", key: "name" },
-          { title: "Distance", key: "distance" },
-        ],
-        metroStationsHeaders: [
-          { title: "Metro Station", key: "name" },
-          { title: "Distance", key: "distance" },
-        ],
+        electricity: "Single Phase",
+        solar: false,
+        solarType: null,
+        solarPowerValue: 0,
         indoorFeatures: [
-          {
-            name: "Maid Room",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Maid Toilet",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Driver Room",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Driver Toilet",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Store Room",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Laundry Room",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Office Room",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "TV Launge",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Inner Court Yard",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Build in Wardrobes",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Intercom",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Black Kitchen",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Pay TV",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Internet",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Cable TV",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Burglar Alarm System",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Pantry",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Microwave",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Dish Washer",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Hob",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Oven",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Refrigerator",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Dryer",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Jacuzzi",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Bathtub",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Shower Cubicles",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Grid Tied Solar Electricity",
-            selected: false,
-            checkBoxVisible: true,
-          },
+          // {
+          //   name: "Maid Room",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Maid Toilet",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Driver Room",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Driver Toilet",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Store Room",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Laundry Room",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Office Room",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "TV Launge",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Inner Court Yard",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Build in Wardrobes",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Intercom",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Black Kitchen",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Pay TV",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Internet",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Cable TV",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Burglar Alarm System",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Pantry",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Microwave",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Dish Washer",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Hob",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Oven",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Refrigerator",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Dryer",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Jacuzzi",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Bathtub",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Shower Cubicles",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Grid Tied Solar Electricity",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
         ],
         otherAmenities: [
-          {
-            name: "Backup Generator",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Basement",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Central Air Conditioning",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Designated parking",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Fire Alarm",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Fire Extinguisher",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Gate & Parapet Wall",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Gated Access",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Handicapped Access",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Hill View",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "H Owners Association",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Laundry Facilities",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Main Line Water",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Mountain View",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Ocean View",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Over Head Tank",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Parapet Wall",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Pets Allowed",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Pipe Bourne Water",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "River View",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Roller Door",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Roof Top",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Roof Top Entertainment",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Scenic Place",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "CCTV",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Well Water",
-            selected: false,
-            checkBoxVisible: true,
-          },
+          // {
+          //   name: "Gated Community",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Backup Generator",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Basement",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Central Air Conditioning",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Designated parking",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Fire Alarm",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Fire Extinguisher",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Gate & Parapet Wall",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Gated Access",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Handicapped Access",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Hill View",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "H Owners Association",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Laundry Facilities",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Main Line Water",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Mountain View",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Ocean View",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Over Head Tank",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Parapet Wall",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Pets Allowed",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Pipe Bourne Water",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "River View",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Roller Door",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Roof Top",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Roof Top Entertainment",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Scenic Place",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "CCTV",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Well Water",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
         ],
         sportingAndRecreational: [
-          {
-            name: "Badminton Court",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Basket Ball",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Club House",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Garden",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Gym",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Jogging Track",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Kids Play Area",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Play Ground",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Pool Table",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Putting Green/Golf",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Salon",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Sauna",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "SPA",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Squash",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Swimming Pool",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Table Tennis",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Tennis Court",
-            selected: false,
-            checkBoxVisible: true,
-          },
+          // {
+          //   name: "Badminton Court",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Basket Ball",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Club House",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Garden",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Gym",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Jogging Track",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Kids Play Area",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Play Ground",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Pool Table",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Putting Green/Golf",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Salon",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Sauna",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "SPA",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Squash",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Swimming Pool",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Table Tennis",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Tennis Court",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
         ],
         attachedPhotos: [],
         attachedVideos: [],
         inspectionPersonName: "",
         inspectionPersonContact: "",
         inspectionInstruction: "",
+        keyIsAvailable: false,
         sameAsOwner: false,
       },
       projectsList: [],
@@ -3154,6 +3549,26 @@ export default {
       changeAgentType: "RENT",
       tempSelectedAgent: {},
       categoryList: [],
+      landmarksHeaders: [
+        { title: "Landmark", key: "name" },
+        { title: "Distance", key: "distance" },
+      ],
+      townsHeaders: [
+        { title: "Town", key: "name" },
+        { title: "Distance", key: "distance" },
+      ],
+      busStopsHeaders: [
+        { title: "BusStop", key: "name" },
+        { title: "Distance", key: "distance" },
+      ],
+      railwayStationsHeaders: [
+        { title: "Railway Station", key: "name" },
+        { title: "Distance", key: "distance" },
+      ],
+      metroStationsHeaders: [
+        { title: "Metro Station", key: "name" },
+        { title: "Distance", key: "distance" },
+      ],
       directionList: [
         "North",
         "West",
@@ -3188,6 +3603,7 @@ export default {
         "Commercial",
         "Semi Commercial",
         "Main Road Facing",
+        "House and Land Value",
       ],
       accessRoadList: ["Carpetted", "Tar", "Concrete", "Gravel", "Brick"],
       indoorFeatures: [
@@ -3214,6 +3630,7 @@ export default {
         };
       }),
       hasError: false,
+      townsList: [],
     };
   },
   computed: {
@@ -3316,6 +3733,7 @@ export default {
     this.setType();
     this.getSellersCount();
     this.getAgentsCount();
+    this.getCommon("BOTH", CommonEnums.HOUSE_ADDRESS_TOWNS);
     if (this.id != "x") {
       this.getHouseDetails(this.id);
     } else {
@@ -3338,21 +3756,24 @@ export default {
         this.rent = false;
         this.sell = false;
       }
-      if (this.requestObj.indoorFeatures.length > 0) {
-        this.requestObj.indoorFeatures.sort((a, b) =>
-          a.name.localeCompare(b.name)
-        );
-      }
-      if (this.requestObj.otherAmenities.length > 0) {
-        this.requestObj.otherAmenities.sort((a, b) =>
-          a.name.localeCompare(b.name)
-        );
-      }
-      if (this.requestObj.sportingAndRecreational.length > 0) {
-        this.requestObj.sportingAndRecreational.sort((a, b) =>
-          a.name.localeCompare(b.name)
-        );
-      }
+      this.getCommon("ADD", CommonEnums.HOUSE_INDOOR_FEATURES);
+      this.getCommon("ADD", CommonEnums.HOUSE_OTHER_AMENITIES);
+      this.getCommon("ADD", CommonEnums.HOUSE_SPORTING_AND_RECREATIONAL);
+      // if (this.requestObj.indoorFeatures.length > 0) {
+      //   this.requestObj.indoorFeatures.sort((a, b) =>
+      //     a.name.localeCompare(b.name)
+      //   );
+      // }
+      // if (this.requestObj.otherAmenities.length > 0) {
+      //   this.requestObj.otherAmenities.sort((a, b) =>
+      //     a.name.localeCompare(b.name)
+      //   );
+      // }
+      // if (this.requestObj.sportingAndRecreational.length > 0) {
+      //   this.requestObj.sportingAndRecreational.sort((a, b) =>
+      //     a.name.localeCompare(b.name)
+      //   );
+      // }
     }
     this.categoryList = JSON.parse(JSON.stringify(SubCategoriesJson))[
       PropertyTypeEnums.HOUSE
@@ -3397,6 +3818,27 @@ export default {
     },
     removeFloor(idx) {
       this.requestObj.floors.splice(idx, 1);
+      this.requestObj.noOfFloors = this.requestObj.floors.length;
+      var totalBedrooms = 0;
+      var totalAttachedBathrooms = 0;
+      var totalACs = 0;
+      if (this.requestObj.floors.length > 0) {
+        for (let index = 0; index < this.requestObj.floors.length; index++) {
+          const element = this.requestObj.floors[index];
+          if (index == 0) {
+            element.name = "Ground Floor";
+          } else {
+            element.name = "Floor " + index;
+          }
+          totalBedrooms = totalBedrooms + element.noOfBedRooms;
+          totalAttachedBathrooms =
+            totalAttachedBathrooms + element.noOfAttachedBathrooms;
+          totalACs = totalACs + element.noOfACs;
+        }
+      }
+      this.requestObj.noOfBedrooms = totalBedrooms;
+      this.requestObj.noOfAttachedBathrooms = totalAttachedBathrooms;
+      this.requestObj.noOfACs = totalACs;
     },
     isNumberPositive(e) {
       let char = String.fromCharCode(e.keyCode);
@@ -3600,21 +4042,24 @@ export default {
               this.getAgent(this.requestObj.rentAgentId, "RENT");
             }
           }
-          if (this.requestObj.indoorFeatures.length > 0) {
-            this.requestObj.indoorFeatures.sort((a, b) =>
-              a.name.localeCompare(b.name)
-            );
-          }
-          if (this.requestObj.otherAmenities.length > 0) {
-            this.requestObj.otherAmenities.sort((a, b) =>
-              a.name.localeCompare(b.name)
-            );
-          }
-          if (this.requestObj.sportingAndRecreational.length > 0) {
-            this.requestObj.sportingAndRecreational.sort((a, b) =>
-              a.name.localeCompare(b.name)
-            );
-          }
+          this.getCommon("EDIT", CommonEnums.HOUSE_INDOOR_FEATURES);
+          this.getCommon("EDIT", CommonEnums.HOUSE_OTHER_AMENITIES);
+          this.getCommon("EDIT", CommonEnums.HOUSE_SPORTING_AND_RECREATIONAL);
+          // if (this.requestObj.indoorFeatures.length > 0) {
+          //   this.requestObj.indoorFeatures.sort((a, b) =>
+          //     a.name.localeCompare(b.name)
+          //   );
+          // }
+          // if (this.requestObj.otherAmenities.length > 0) {
+          //   this.requestObj.otherAmenities.sort((a, b) =>
+          //     a.name.localeCompare(b.name)
+          //   );
+          // }
+          // if (this.requestObj.sportingAndRecreational.length > 0) {
+          //   this.requestObj.sportingAndRecreational.sort((a, b) =>
+          //     a.name.localeCompare(b.name)
+          //   );
+          // }
           this.setProcessing(false);
         },
         (err) => {
@@ -4015,6 +4460,7 @@ export default {
           break;
 
         case "SELL":
+          this.requestObj.petsAllowed = false;
           this.idCode = "SH";
           this.defaultSellInformation();
           if (this.requestObj.rentInformation) {
@@ -4259,8 +4705,15 @@ export default {
     // },
     addFloors() {
       this.requestObj.noOfFloors++;
+      var name = "";
+      if (this.requestObj.noOfFloors == 1) {
+        name = "Ground Floor";
+      } else {
+        name = "Floor " + (this.requestObj.noOfFloors - 1);
+      }
+
       this.requestObj.floors.push({
-        name: "",
+        name: name,
         ground: null,
         noOfBedRooms: 0,
         noOfAttachedBathrooms: 0,
@@ -4309,29 +4762,42 @@ export default {
           });
           break;
         case "Indoor Features":
-          this.requestObj.indoorFeatures.push({
-            name: val,
-            selected: true,
-            checkBoxVisible: true,
-          });
+          this.createCommon(val, CommonEnums.HOUSE_INDOOR_FEATURES);
+          // this.requestObj.indoorFeatures.push({
+          //   name: val,
+          //   selected: true,
+          //   checkBoxVisible: true,
+          // });
 
           break;
 
         case "Other Amenities":
-          this.requestObj.otherAmenities.push({
-            name: val,
-            selected: true,
-            checkBoxVisible: true,
-          });
+          this.createCommon(val, CommonEnums.HOUSE_OTHER_AMENITIES);
+          // this.requestObj.otherAmenities.push({
+          //   name: val,
+          //   selected: true,
+          //   checkBoxVisible: true,
+          // });
 
           break;
 
         case "Sporting And Recreational":
-          this.requestObj.sportingAndRecreational.push({
-            name: val,
-            selected: true,
-            checkBoxVisible: true,
-          });
+          this.createCommon(val, CommonEnums.HOUSE_SPORTING_AND_RECREATIONAL);
+          // this.requestObj.sportingAndRecreational.push({
+          //   name: val,
+          //   selected: true,
+          //   checkBoxVisible: true,
+          // });
+
+          break;
+
+        case "Towns":
+          this.createCommon(val, CommonEnums.HOUSE_ADDRESS_TOWNS);
+          // this.requestObj.sportingAndRecreational.push({
+          //   name: val,
+          //   selected: true,
+          //   checkBoxVisible: true,
+          // });
 
           break;
 
@@ -4615,6 +5081,180 @@ export default {
       const input = event.target.value.replace(/\D/g, "");
       this.idValue = input.slice(0, 5);
     },
+    getCommon(mode, type) {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          type: type,
+        },
+      };
+      Service.getCommon(
+        options,
+        (res) => {
+          // console.log(res.data);
+          var data = res.data;
+          if (type == CommonEnums.HOUSE_INDOOR_FEATURES) {
+            for (let index = 0; index < data.length; index++) {
+              const element = data[index];
+              if (
+                !this.requestObj.indoorFeatures.find((e) => e.name == element)
+              ) {
+                this.requestObj.indoorFeatures.push({
+                  name: element,
+                  selected: false,
+                  // mode == "ADD" ? true : mode == "EDIT" ? false : true,
+                  checkBoxVisible: true,
+                });
+              }
+            }
+            if (mode != "BOTH") {
+              this.requestObj.indoorFeatures.sort((a, b) =>
+                a.name.localeCompare(b.name)
+              );
+            }
+          }
+          if (type == CommonEnums.HOUSE_OTHER_AMENITIES) {
+            for (let index = 0; index < data.length; index++) {
+              const element = data[index];
+              if (
+                !this.requestObj.otherAmenities.find((e) => e.name == element)
+              ) {
+                this.requestObj.otherAmenities.push({
+                  name: element,
+                  selected: false,
+                  // mode == "ADD" ? true : mode == "EDIT" ? false : true,
+                  checkBoxVisible: true,
+                });
+              }
+            }
+            if (mode != "BOTH") {
+              this.requestObj.otherAmenities.sort((a, b) =>
+                a.name.localeCompare(b.name)
+              );
+            }
+          }
+          if (type == CommonEnums.HOUSE_SPORTING_AND_RECREATIONAL) {
+            for (let index = 0; index < data.length; index++) {
+              const element = data[index];
+              if (
+                !this.requestObj.sportingAndRecreational.find(
+                  (e) => e.name == element
+                )
+              ) {
+                this.requestObj.sportingAndRecreational.push({
+                  name: element,
+                  selected: false,
+                  // mode == "ADD" ? true : mode == "EDIT" ? false : true,
+                  checkBoxVisible: true,
+                });
+              }
+            }
+            if (mode != "BOTH") {
+              this.requestObj.sportingAndRecreational.sort((a, b) =>
+                a.name.localeCompare(b.name)
+              );
+            }
+          }
+
+          if (type == CommonEnums.HOUSE_ADDRESS_TOWNS) {
+            if (mode == "BOTH") {
+              this.townsList = data;
+            }
+          }
+
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+        }
+      );
+    },
+    createCommon(name, type) {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          type: type,
+          name: name,
+        },
+      };
+      Service.createCommon(
+        options,
+        (res) => {
+          // console.log(res.data);
+          if (res) {
+            this.getCommon("BOTH", type);
+          }
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+        }
+      );
+    },
+    resetSolar(val) {
+      console.log(val);
+      if (!val) {
+        this.requestObj.solarType = null;
+        this.requestObj.solarPowerValue = 0;
+      }
+    },
+    setElectricity(val) {
+      if (!val) {
+        this.requestObj.electricity = "Single Phase";
+      }
+    },
+    enforceMinValue(val) {
+      if (!val) {
+        if (this.requestObj.rentInformation.minimumTermMonths < 12) {
+          this.requestObj.rentInformation.minimumTermMonths = 12;
+        }
+      }
+    },
+    setNumberOfBedRooms(val) {
+      if (!val) {
+        var totalBedRooms = 0;
+        for (let index = 0; index < this.requestObj.floors.length; index++) {
+          const element = this.requestObj.floors[index];
+          totalBedRooms = totalBedRooms + element.noOfBedRooms;
+        }
+        this.requestObj.noOfBedrooms = totalBedRooms;
+      }
+    },
+    setAttachedBathrooms(val) {
+      if (!val) {
+        var totalAttachedBathrooms = 0;
+        for (let index = 0; index < this.requestObj.floors.length; index++) {
+          const element = this.requestObj.floors[index];
+          totalAttachedBathrooms =
+            totalAttachedBathrooms + element.noOfAttachedBathrooms;
+        }
+        this.requestObj.noOfAttachedBathrooms = totalAttachedBathrooms;
+      }
+    },
+    setNoOfAC(val) {
+      if (!val) {
+        var totalACs = 0;
+        for (let index = 0; index < this.requestObj.floors.length; index++) {
+          const element = this.requestObj.floors[index];
+          totalACs = totalACs + element.noOfACs;
+        }
+        this.requestObj.noOfACs = totalACs;
+      }
+    },
+    resetManagementFee(item){
+      if (item.name == "Gated Community" && this.requestObj.rentOrSell == "RENT") {
+        this.requestObj.rentInformation.managementFee = 0;
+        this.requestObj.rentInformation.managementFeeFormatted = '';
+        this.requestObj.rentInformation.managementFeeType = null;
+      } else if (item.name == "Gated Community" && this.requestObj.rentOrSell == "SELL") {
+        this.requestObj.sellInformation.managementFee = 0;
+        this.requestObj.sellInformation.managementFeeFormatted = '';
+        this.requestObj.sellInformation.managementFeeType = null;
+      }
+
+    }
   },
 };
 </script>

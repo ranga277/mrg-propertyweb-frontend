@@ -58,15 +58,38 @@
           "
         >
           <div
-            style="font-weight: bold"
+            style="
+              font-weight: bold;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              flex: 1 0 auto;
+            "
             class="px-3 pt-3"
             :class="!showDetails ? 'pb-3' : ''"
           >
-            {{
-              propertyDetailObj.propertyId
-                ? "Property Information" + " - " + propertyDetailObj.propertyId
-                : "Property Information"
-            }}
+            <div>
+              {{
+                propertyDetailObj.propertyId
+                  ? "Property Information" +
+                    " - " +
+                    propertyDetailObj.propertyId
+                  : "Property Information"
+              }}
+            </div>
+
+            <v-icon
+              v-if="propertyDetailObj.keyIsAvailable"
+              color="white"
+              size="40"
+              style="
+                background-color: red;
+                border-radius: 50%;
+                padding: 30px;
+                margin-right: 3%;
+              "
+              >mdi-key</v-icon
+            >
           </div>
           <v-icon
             v-if="showDetails"
