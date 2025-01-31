@@ -611,13 +611,18 @@
                         >
                         </v-autocomplete>
                       </v-col>
-                      <v-col class="py-0" cols="12" md="2" style="align-self: center;">
-                        <v-icon
-                        :color="primaryColor"
-                        size="40"
-                        @click="addNewItem('Towns')"
-                        >mdi-plus</v-icon
+                      <v-col
+                        class="py-0"
+                        cols="12"
+                        md="2"
+                        style="align-self: center"
                       >
+                        <v-icon
+                          :color="primaryColor"
+                          size="40"
+                          @click="addNewItem('Towns')"
+                          >mdi-plus</v-icon
+                        >
                       </v-col>
                     </v-row>
                     <!-- <v-row class="rowContainerWrapper pt-2">
@@ -834,111 +839,116 @@
                     <v-col class="px-0 pb-0">
                       <v-row
                         class="rowContainerWrapper my-2"
-                        style="font-size: 20px; border-bottom: 1px solid black"
+                        style="font-size: 20px; border-bottom: 1px solid black; font-weight: bold;"
                       >
                         House Details
                       </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Bedrooms</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="1">
-                          <v-text-field
-                            v-model.number="requestObj.noOfBedrooms"
-                            min="0"
-                            type="number"
-                            label=""
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                            v-on:keypress="isNumberPositive($event)"
-                          ></v-text-field>
-                        </v-col>
-                      </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">No of ACs</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="1">
-                          <v-text-field
-                            v-model.number="requestObj.noOfACs"
-                            min="0"
-                            type="number"
-                            label=""
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                            v-on:keypress="isNumberPositive($event)"
-                          ></v-text-field>
-                        </v-col>
-                      </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Attached Bathrooms</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="1">
-                          <v-text-field
-                            v-model.number="requestObj.noOfAttachedBathrooms"
-                            min="0"
-                            type="number"
-                            label=""
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                            v-on:keypress="isNumberPositive($event)"
-                          ></v-text-field>
-                        </v-col>
-                      </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Common Bathrooms</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="1">
-                          <v-text-field
-                            v-model.number="requestObj.noOfCommonBathrooms"
-                            min="0"
-                            type="number"
-                            label=""
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                            v-on:keypress="isNumberPositive($event)"
-                          ></v-text-field>
-                        </v-col>
-                      </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Other Rooms</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="1">
-                          <v-text-field
-                            v-model.number="requestObj.noOfOtherRooms"
-                            min="0"
-                            type="number"
-                            label=""
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                            v-on:keypress="isNumberPositive($event)"
-                          ></v-text-field>
-                        </v-col>
-                      </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
+                        <v-row
+                          class="rowContainerWrapper mt-4 mb-2"
+                          style="
+                            font-size: 18px;
+                            border-bottom: 1px solid gray;
+                          "
+                        >
+                          Room/Bathroom Breakdown
+                        </v-row>
+                        <v-row class="rowContainerWrapper pt-2" style="display: flex; align-items: center;">
+                          <v-col class="pa-0" cols="12" md="2">
+                            <div class="pb-2">Bedrooms</div>
+                          </v-col>
+                          <v-col class="pa-0" cols="12" md="1">
+                            <v-text-field
+                              v-model.number="requestObj.noOfBedrooms"
+                              min="0"
+                              type="number"
+                              label=""
+                              variant="outlined"
+                              density="compact"
+                              persistent-counter
+                              placeholder=""
+                              bg-color="white"
+                              hide-details
+                              v-on:keypress="isNumberPositive($event)"
+                            ></v-text-field>
+                          </v-col>
+                          <v-col class="pa-0 pl-4" cols="12" md="2">
+                            <div class="pb-2">No of ACs</div>
+                          </v-col>
+                          <v-col class="pa-0" cols="12" md="1">
+                            <v-text-field
+                              v-model.number="requestObj.noOfACs"
+                              min="0"
+                              type="number"
+                              label=""
+                              variant="outlined"
+                              density="compact"
+                              persistent-counter
+                              placeholder=""
+                              bg-color="white"
+                              hide-details
+                              v-on:keypress="isNumberPositive($event)"
+                            ></v-text-field>
+                          </v-col>
+                          <v-col class="pa-0 pl-4" cols="12" md="2">
+                            <div class="pb-2">Attached Bathrooms</div>
+                          </v-col>
+                          <v-col class="pa-0" cols="12" md="1">
+                            <v-text-field
+                              v-model.number="requestObj.noOfAttachedBathrooms"
+                              min="0"
+                              type="number"
+                              label=""
+                              variant="outlined"
+                              density="compact"
+                              persistent-counter
+                              placeholder=""
+                              bg-color="white"
+                              hide-details
+                              v-on:keypress="isNumberPositive($event)"
+                            ></v-text-field>
+                          </v-col>
+                          <v-col class="pa-0 pl-4" cols="12" md="2">
+                            <div class="pb-2">Common Bathrooms</div>
+                          </v-col>
+                          <v-col class="pa-0" cols="12" md="1">
+                            <v-text-field
+                              v-model.number="requestObj.noOfCommonBathrooms"
+                              min="0"
+                              type="number"
+                              label=""
+                              variant="outlined"
+                              density="compact"
+                              persistent-counter
+                              placeholder=""
+                              bg-color="white"
+                              hide-details
+                              v-on:keypress="isNumberPositive($event)"
+                            ></v-text-field>
+                          </v-col>
+                        </v-row>
+                        <v-row class="rowContainerWrapper pt-2" style="display: flex; align-items: center;">
+                          
+                          <v-col class="pa-0" cols="12" md="2">
+                            <div class="pb-2">Other Rooms</div>
+                          </v-col>
+                          <v-col class="pa-0" cols="12" md="1">
+                            <v-text-field
+                              v-model.number="requestObj.noOfOtherRooms"
+                              min="0"
+                              type="number"
+                              label=""
+                              variant="outlined"
+                              density="compact"
+                              persistent-counter
+                              placeholder=""
+                              bg-color="white"
+                              hide-details
+                              v-on:keypress="isNumberPositive($event)"
+                            ></v-text-field>
+                          </v-col>
+                        </v-row>
+
+                      <v-row class="rowContainerWrapper pt-4">
                         <v-col class="pa-0" cols="12" md="2">
                           <div class="pb-2">Application</div>
                         </v-col>
@@ -1417,12 +1427,12 @@
                               <v-select
                                 class="custom-error-field"
                                 v-model="item.ground"
-                                placeholder="Select ground"
+                                placeholder="Select flooring"
                                 hide-details
                                 density="compact"
                                 :items="groundTypes"
                                 variant="outlined"
-                                width="200px"
+                                width="300px"
                                 required
                                 bg-color="white"
                                 :rules="[isRequired]"
@@ -1470,6 +1480,7 @@
                                     bg-color="white"
                                     hide-details
                                     v-on:keypress="isNumberPositive($event)"
+                                    @update:focused="setNumberOfBedRooms"
                                     style="width: 150px"
                                   ></v-text-field>
                                 </div>
@@ -1504,6 +1515,7 @@
                                       bg-color="white"
                                       hide-details
                                       v-on:keypress="isNumberPositive($event)"
+                                      @update:focused="setAttachedBathrooms"
                                       style="width: 150px"
                                     ></v-text-field>
                                   </div>
@@ -1535,6 +1547,7 @@
                                       bg-color="white"
                                       hide-details
                                       v-on:keypress="isNumberPositive($event)"
+                                      @update:focused="setNoOfAC"
                                       style="width: 150px"
                                     ></v-text-field>
                                   </div>
@@ -1651,6 +1664,7 @@
                                 hide-details
                                 :color="primaryColor"
                                 density="compact"
+                                @update:modelValue="resetManagementFee(item)"
                               ></v-checkbox>
                               <div>{{ item.name }}</div>
                             </div>
@@ -1758,7 +1772,6 @@
                                     class="rowContainerWrapper"
                                     style="display: flex; align-items: center"
                                   >
-                                  
                                     <v-text-field
                                       type="number"
                                       min="12"
@@ -1770,6 +1783,12 @@
                                       placeholder="Enter minimum term"
                                       hide-details
                                       variant="outlined"
+                                      :rules="[
+                                        (value) =>
+                                          value >= 12 ||
+                                          'Value must be at least 12',
+                                      ]"
+                                      @update:focused="enforceMinValue"
                                     >
                                     </v-text-field>
                                     <!-- <v-select
@@ -1789,10 +1808,14 @@
                                     </v-select> -->
                                   </v-row>
                                 </v-col>
-                                <v-col class="pa-0" cols="12" md="1" >
+                                <v-col class="pa-0" cols="12" md="1">
                                   <v-row
                                     class="rowContainerWrapper"
-                                    style="display: flex; align-items: center; justify-content: center;"
+                                    style="
+                                      display: flex;
+                                      align-items: center;
+                                      justify-content: flex-end;
+                                    "
                                   >
                                     <div>Months</div>
                                   </v-row>
@@ -1810,7 +1833,21 @@
                                     class="rowContainerWrapper"
                                     style="display: flex; align-items: center"
                                   >
-                                    <v-select
+                                    <v-text-field
+                                      v-model="
+                                        requestObj.rentInformation
+                                          .rentInAdvanceMonth
+                                      "
+                                      type="number"
+                                      min="0"
+                                      density="compact"
+                                      placeholder="Enter rent in advance"
+                                      hide-details
+                                      variant="outlined"
+                                      v-on:keypress="isNumberPositive($event)"
+                                    >
+                                    </v-text-field>
+                                    <!-- <v-select
                                       hide-details
                                       variant="outlined"
                                       v-model.number="
@@ -1818,18 +1855,19 @@
                                           .rentInAdvanceMonth
                                       "
                                       density="compact"
-                                      :items="[
-                                        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
-                                      ]"
                                       placeholder="Select rent in advance"
                                     >
-                                    </v-select>
+                                    </v-select> -->
                                   </v-row>
                                 </v-col>
                                 <v-col class="pa-0" cols="12" md="1">
                                   <v-row
                                     class="rowContainerWrapper"
-                                    style="display: flex; align-items: center; justify-content: center;"
+                                    style="
+                                      display: flex;
+                                      align-items: center;
+                                      justify-content: flex-end;
+                                    "
                                   >
                                     <div>Months</div>
                                   </v-row>
@@ -1974,7 +2012,14 @@
                                 style="display: flex; align-items: center"
                                 v-if="
                                   !requestObj.rentInformation
-                                    .includeManagementFee
+                                    .includeManagementFee &&
+                                  requestObj.otherAmenities &&
+                                  requestObj.otherAmenities.find(
+                                    (e) => e.name == 'Gated Community'
+                                  ) &&
+                                  requestObj.otherAmenities.find(
+                                    (e) => e.name == 'Gated Community'
+                                  ).selected
                                 "
                               >
                                 <v-col class="pa-0" cols="12" md="2">
@@ -2061,7 +2106,14 @@
                                 style="display: flex; align-items: center"
                                 v-if="
                                   !requestObj.sellInformation
-                                    .includeManagementFee
+                                    .includeManagementFee &&
+                                  requestObj.otherAmenities &&
+                                  requestObj.otherAmenities.find(
+                                    (e) => e.name == 'Gated Community'
+                                  ) &&
+                                  requestObj.otherAmenities.find(
+                                    (e) => e.name == 'Gated Community'
+                                  ).selected
                                 "
                               >
                                 <v-col class="pa-0" cols="12" md="2">
@@ -2292,16 +2344,30 @@
                               gap: 10px;
                             "
                           >
-                            <v-checkbox
-                              :disabled="!requestObj.sellerId"
-                              v-model="requestObj.sameAsOwner"
-                              hide-details
-                              density="compact"
-                              label="Same as Owner"
-                              :color="primaryColor"
-                              @update:modelValue="setContactPerson"
+                            <v-row
+                              class="rowContainerWrapper"
+                              style="display: flex; gap: 20px"
                             >
-                            </v-checkbox>
+                              <v-checkbox
+                                :disabled="!requestObj.sellerId"
+                                v-model="requestObj.sameAsOwner"
+                                hide-details
+                                density="compact"
+                                label="Same as Owner"
+                                :color="primaryColor"
+                                @update:modelValue="setContactPerson"
+                              >
+                              </v-checkbox>
+                              <v-checkbox
+                                v-model="requestObj.keyIsAvailable"
+                                hide-details
+                                density="compact"
+                                label="Key is with us"
+                                :color="primaryColor"
+                              >
+                              </v-checkbox>
+                            </v-row>
+
                             <v-row class="rowContainerWrapper">
                               <v-col class="pa-0" cols="12" md="2">
                                 <div style="display: flex; gap: 5px">
@@ -3092,366 +3158,372 @@ export default {
         solarType: null,
         solarPowerValue: 0,
         indoorFeatures: [
-          {
-            name: "Maid Room",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Maid Toilet",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Driver Room",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Driver Toilet",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Store Room",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Laundry Room",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Office Room",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "TV Launge",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Inner Court Yard",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Build in Wardrobes",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Intercom",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Black Kitchen",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Pay TV",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Internet",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Cable TV",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Burglar Alarm System",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Pantry",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Microwave",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Dish Washer",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Hob",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Oven",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Refrigerator",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Dryer",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Jacuzzi",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Bathtub",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Shower Cubicles",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Grid Tied Solar Electricity",
-            selected: false,
-            checkBoxVisible: true,
-          },
+          // {
+          //   name: "Maid Room",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Maid Toilet",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Driver Room",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Driver Toilet",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Store Room",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Laundry Room",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Office Room",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "TV Launge",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Inner Court Yard",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Build in Wardrobes",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Intercom",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Black Kitchen",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Pay TV",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Internet",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Cable TV",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Burglar Alarm System",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Pantry",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Microwave",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Dish Washer",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Hob",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Oven",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Refrigerator",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Dryer",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Jacuzzi",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Bathtub",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Shower Cubicles",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Grid Tied Solar Electricity",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
         ],
         otherAmenities: [
-          {
-            name: "Backup Generator",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Basement",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Central Air Conditioning",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Designated parking",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Fire Alarm",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Fire Extinguisher",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Gate & Parapet Wall",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Gated Access",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Handicapped Access",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Hill View",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "H Owners Association",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Laundry Facilities",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Main Line Water",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Mountain View",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Ocean View",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Over Head Tank",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Parapet Wall",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Pets Allowed",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Pipe Bourne Water",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "River View",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Roller Door",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Roof Top",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Roof Top Entertainment",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Scenic Place",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "CCTV",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Well Water",
-            selected: false,
-            checkBoxVisible: true,
-          },
+          // {
+          //   name: "Gated Community",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Backup Generator",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Basement",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Central Air Conditioning",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Designated parking",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Fire Alarm",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Fire Extinguisher",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Gate & Parapet Wall",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Gated Access",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Handicapped Access",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Hill View",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "H Owners Association",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Laundry Facilities",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Main Line Water",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Mountain View",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Ocean View",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Over Head Tank",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Parapet Wall",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Pets Allowed",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Pipe Bourne Water",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "River View",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Roller Door",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Roof Top",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Roof Top Entertainment",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Scenic Place",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "CCTV",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Well Water",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
         ],
         sportingAndRecreational: [
-          {
-            name: "Badminton Court",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Basket Ball",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Club House",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Garden",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Gym",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Jogging Track",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Kids Play Area",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Play Ground",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Pool Table",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Putting Green/Golf",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Salon",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Sauna",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "SPA",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Squash",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Swimming Pool",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Table Tennis",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Tennis Court",
-            selected: false,
-            checkBoxVisible: true,
-          },
+          // {
+          //   name: "Badminton Court",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Basket Ball",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Club House",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Garden",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Gym",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Jogging Track",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Kids Play Area",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Play Ground",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Pool Table",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Putting Green/Golf",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Salon",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Sauna",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "SPA",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Squash",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Swimming Pool",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Table Tennis",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
+          // {
+          //   name: "Tennis Court",
+          //   selected: false,
+          //   checkBoxVisible: true,
+          // },
         ],
         attachedPhotos: [],
         attachedVideos: [],
         inspectionPersonName: "",
         inspectionPersonContact: "",
         inspectionInstruction: "",
+        keyIsAvailable: false,
         sameAsOwner: false,
       },
       projectsList: [],
@@ -3558,7 +3630,7 @@ export default {
         };
       }),
       hasError: false,
-      townsList: []
+      townsList: [],
     };
   },
   computed: {
@@ -3747,6 +3819,26 @@ export default {
     removeFloor(idx) {
       this.requestObj.floors.splice(idx, 1);
       this.requestObj.noOfFloors = this.requestObj.floors.length;
+      var totalBedrooms = 0;
+      var totalAttachedBathrooms = 0;
+      var totalACs = 0;
+      if (this.requestObj.floors.length > 0) {
+        for (let index = 0; index < this.requestObj.floors.length; index++) {
+          const element = this.requestObj.floors[index];
+          if (index == 0) {
+            element.name = "Ground Floor";
+          } else {
+            element.name = "Floor " + index;
+          }
+          totalBedrooms = totalBedrooms + element.noOfBedRooms;
+          totalAttachedBathrooms =
+            totalAttachedBathrooms + element.noOfAttachedBathrooms;
+          totalACs = totalACs + element.noOfACs;
+        }
+      }
+      this.requestObj.noOfBedrooms = totalBedrooms;
+      this.requestObj.noOfAttachedBathrooms = totalAttachedBathrooms;
+      this.requestObj.noOfACs = totalACs;
     },
     isNumberPositive(e) {
       let char = String.fromCharCode(e.keyCode);
@@ -4617,7 +4709,7 @@ export default {
       if (this.requestObj.noOfFloors == 1) {
         name = "Ground Floor";
       } else {
-        name = "Floor " + this.requestObj.noOfFloors;
+        name = "Floor " + (this.requestObj.noOfFloors - 1);
       }
 
       this.requestObj.floors.push({
@@ -4698,8 +4790,8 @@ export default {
           // });
 
           break;
-        
-          case "Towns":
+
+        case "Towns":
           this.createCommon(val, CommonEnums.HOUSE_ADDRESS_TOWNS);
           // this.requestObj.sportingAndRecreational.push({
           //   name: val,
@@ -5113,6 +5205,56 @@ export default {
         this.requestObj.electricity = "Single Phase";
       }
     },
+    enforceMinValue(val) {
+      if (!val) {
+        if (this.requestObj.rentInformation.minimumTermMonths < 12) {
+          this.requestObj.rentInformation.minimumTermMonths = 12;
+        }
+      }
+    },
+    setNumberOfBedRooms(val) {
+      if (!val) {
+        var totalBedRooms = 0;
+        for (let index = 0; index < this.requestObj.floors.length; index++) {
+          const element = this.requestObj.floors[index];
+          totalBedRooms = totalBedRooms + element.noOfBedRooms;
+        }
+        this.requestObj.noOfBedrooms = totalBedRooms;
+      }
+    },
+    setAttachedBathrooms(val) {
+      if (!val) {
+        var totalAttachedBathrooms = 0;
+        for (let index = 0; index < this.requestObj.floors.length; index++) {
+          const element = this.requestObj.floors[index];
+          totalAttachedBathrooms =
+            totalAttachedBathrooms + element.noOfAttachedBathrooms;
+        }
+        this.requestObj.noOfAttachedBathrooms = totalAttachedBathrooms;
+      }
+    },
+    setNoOfAC(val) {
+      if (!val) {
+        var totalACs = 0;
+        for (let index = 0; index < this.requestObj.floors.length; index++) {
+          const element = this.requestObj.floors[index];
+          totalACs = totalACs + element.noOfACs;
+        }
+        this.requestObj.noOfACs = totalACs;
+      }
+    },
+    resetManagementFee(item){
+      if (item.name == "Gated Community" && this.requestObj.rentOrSell == "RENT") {
+        this.requestObj.rentInformation.managementFee = 0;
+        this.requestObj.rentInformation.managementFeeFormatted = '';
+        this.requestObj.rentInformation.managementFeeType = null;
+      } else if (item.name == "Gated Community" && this.requestObj.rentOrSell == "SELL") {
+        this.requestObj.sellInformation.managementFee = 0;
+        this.requestObj.sellInformation.managementFeeFormatted = '';
+        this.requestObj.sellInformation.managementFeeType = null;
+      }
+
+    }
   },
 };
 </script>
