@@ -110,8 +110,8 @@
                 style="color: white"
                 @click="
                   copyLocation(
-                    unitRequestObj.locationLatitude,
-                    unitRequestObj.locationLongitude
+                    dataObj.locationLatitude,
+                    dataObj.locationLongitude
                   )
                 "
                 outlined
