@@ -6,7 +6,7 @@
           <v-img
             :src="image.documentUrl"
             lazy-src="@/assets/placeholder.png"
-            height="350"
+            height="330"
             class="carousel__item"
             :style="{ 'min-height': galleryHeight + 'px', cursor: 'pointer' }"
             @click="selectImage"

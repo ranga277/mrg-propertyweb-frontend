@@ -38,15 +38,34 @@
         "
         >mdi-alert-circle</v-icon
       >
-      <div class="sold-badge" v-if="isSold">SOLD</div>
+      <v-icon
+        v-if="item.keyIsAvailable"
+        color="white"
+        size="30"
+        style="
+          position: absolute;
+          top: 5px;
+          right: 5px;
+          background-color: red;
+          border-radius: 50%;
+          padding: 20px;
+        "
+        >mdi-key</v-icon
+      >
+      <div class="sold-badge" v-if="item.status == PropertyStatusEnums.SOLD">
+        SOLD
+      </div>
     </template>
   </v-img>
 </template>
 
 <script>
+import { PropertyStatusEnums } from "@/commons/enums";
+
 export default {
   data() {
     return {
+      PropertyStatusEnums,
       isLoaded: false,
     };
   },
