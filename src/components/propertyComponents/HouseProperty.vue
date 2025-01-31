@@ -601,14 +601,23 @@
                         <div class="pb-2">Town</div>
                       </v-col>
                       <v-col class="pa-0" cols="12" md="3">
-                        <v-select
+                        <v-autocomplete
                           v-model="requestObj.addressTown"
                           hide-details
                           density="compact"
                           variant="outlined"
-                          :items="townList"
+                          :items="townsList"
+                          placeholder="Select town"
                         >
-                        </v-select>
+                        </v-autocomplete>
+                      </v-col>
+                      <v-col class="py-0" cols="12" md="2" style="align-self: center;">
+                        <v-icon
+                        :color="primaryColor"
+                        size="40"
+                        @click="addNewItem('Towns')"
+                        >mdi-plus</v-icon
+                      >
                       </v-col>
                     </v-row>
                     <!-- <v-row class="rowContainerWrapper pt-2">
@@ -1783,7 +1792,7 @@
                                 <v-col class="pa-0" cols="12" md="1" >
                                   <v-row
                                     class="rowContainerWrapper"
-                                    style="display: flex; align-items: center; justify-content: flex-end;"
+                                    style="display: flex; align-items: center; justify-content: center;"
                                   >
                                     <div>Months</div>
                                   </v-row>
@@ -1820,7 +1829,7 @@
                                 <v-col class="pa-0" cols="12" md="1">
                                   <v-row
                                     class="rowContainerWrapper"
-                                    style="display: flex; align-items: center; justify-content: flex-end;"
+                                    style="display: flex; align-items: center; justify-content: center;"
                                   >
                                     <div>Months</div>
                                   </v-row>
@@ -3049,7 +3058,7 @@ export default {
         isLocationCanShare: false,
         addressAssessmentNo: "",
         addressStreetName: "",
-        addressTown: "",
+        addressTown: null,
         description: "",
         localAuthorityArea: "",
         landmarks: [],
@@ -3549,6 +3558,7 @@ export default {
         };
       }),
       hasError: false,
+      townsList: []
     };
   },
   computed: {
@@ -3651,6 +3661,7 @@ export default {
     this.setType();
     this.getSellersCount();
     this.getAgentsCount();
+    this.getCommon("BOTH", CommonEnums.HOUSE_ADDRESS_TOWNS);
     if (this.id != "x") {
       this.getHouseDetails(this.id);
     } else {
@@ -4687,6 +4698,16 @@ export default {
           // });
 
           break;
+        
+          case "Towns":
+          this.createCommon(val, CommonEnums.HOUSE_ADDRESS_TOWNS);
+          // this.requestObj.sportingAndRecreational.push({
+          //   name: val,
+          //   selected: true,
+          //   checkBoxVisible: true,
+          // });
+
+          break;
 
         // case "Floors":
         //   this.requestObj.noOfFloors++;
@@ -5040,6 +5061,12 @@ export default {
               this.requestObj.sportingAndRecreational.sort((a, b) =>
                 a.name.localeCompare(b.name)
               );
+            }
+          }
+
+          if (type == CommonEnums.HOUSE_ADDRESS_TOWNS) {
+            if (mode == "BOTH") {
+              this.townsList = data;
             }
           }
 
