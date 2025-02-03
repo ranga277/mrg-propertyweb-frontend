@@ -793,23 +793,6 @@ export default {
         options,
         (response) => {
           this.propertyDetailObj = response.data;
-          if (this.propertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE) {
-            if (this.propertyDetailObj.indoorFeatures.length > 0) {
-              this.propertyDetailObj.indoorFeatures.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-            if (this.propertyDetailObj.otherAmenities.length > 0) {
-              this.propertyDetailObj.otherAmenities.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-            if (this.propertyDetailObj.sportingAndRecreational.length > 0) {
-              this.propertyDetailObj.sportingAndRecreational.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-          }
 
           this.setMainTabs(this.propertyDetailObj);
           EventBus.emit("property-detail-obj-emitted", this.propertyDetailObj);
@@ -841,23 +824,6 @@ export default {
         options,
         (response) => {
           this.propertyDetailObj = response.data;
-          if (this.propertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE) {
-            if (this.propertyDetailObj.indoorFeatures.length > 0) {
-              this.propertyDetailObj.indoorFeatures.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-            if (this.propertyDetailObj.otherAmenities.length > 0) {
-              this.propertyDetailObj.otherAmenities.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-            if (this.propertyDetailObj.sportingAndRecreational.length > 0) {
-              this.propertyDetailObj.sportingAndRecreational.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-          }
           this.setMainTabs(this.propertyDetailObj);
           EventBus.emit("property-detail-obj-emitted", this.propertyDetailObj);
           if (

@@ -2084,6 +2084,7 @@
                               class="rowContainerWrapper my-2"
                               style="
                                 font-size: 20px;
+                                font-weight: bold;
                                 border-bottom: 1px solid black;
                               "
                             >
@@ -2444,6 +2445,7 @@
                               class="rowContainerWrapper my-2"
                               style="
                                 font-size: 20px;
+                                font-weight: bold;
                                 border-bottom: 1px solid black;
                               "
                             >
@@ -2687,6 +2689,7 @@
                             class="rowContainerWrapper"
                             style="
                               font-size: 20px;
+                              font-weight: bold;
                               border-bottom: 1px solid black;
                             "
                           >
@@ -2780,6 +2783,7 @@
                             class="rowContainerWrapper"
                             style="
                               font-size: 20px;
+                              font-weight: bold;
                               border-bottom: 1px solid black;
                             "
                           >
@@ -3771,21 +3775,6 @@ export default {
         CommonEnums.HOUSE_OUTDOOR_AND_INFRASTRUCTURE
       );
       this.getCommon("ADD", CommonEnums.HOUSE_ADDITIONAL_FEATURES);
-      // if (this.requestObj.indoorFeatures.length > 0) {
-      //   this.requestObj.indoorFeatures.sort((a, b) =>
-      //     a.name.localeCompare(b.name)
-      //   );
-      // }
-      // if (this.requestObj.otherAmenities.length > 0) {
-      //   this.requestObj.otherAmenities.sort((a, b) =>
-      //     a.name.localeCompare(b.name)
-      //   );
-      // }
-      // if (this.requestObj.sportingAndRecreational.length > 0) {
-      //   this.requestObj.sportingAndRecreational.sort((a, b) =>
-      //     a.name.localeCompare(b.name)
-      //   );
-      // }
     }
     this.categoryList = JSON.parse(JSON.stringify(SubCategoriesJson))[
       PropertyTypeEnums.HOUSE
@@ -4066,21 +4055,6 @@ export default {
             CommonEnums.HOUSE_OUTDOOR_AND_INFRASTRUCTURE
           );
           this.getCommon("EDIT", CommonEnums.HOUSE_ADDITIONAL_FEATURES);
-          // if (this.requestObj.indoorFeatures.length > 0) {
-          //   this.requestObj.indoorFeatures.sort((a, b) =>
-          //     a.name.localeCompare(b.name)
-          //   );
-          // }
-          // if (this.requestObj.otherAmenities.length > 0) {
-          //   this.requestObj.otherAmenities.sort((a, b) =>
-          //     a.name.localeCompare(b.name)
-          //   );
-          // }
-          // if (this.requestObj.sportingAndRecreational.length > 0) {
-          //   this.requestObj.sportingAndRecreational.sort((a, b) =>
-          //     a.name.localeCompare(b.name)
-          //   );
-          // }
           this.setProcessing(false);
         },
         (err) => {
@@ -5219,7 +5193,7 @@ export default {
               const element = data[index];
               if (
                 !this.requestObj.outdoorAndInfrastructure.find(
-                  (e) => e.name == element
+                  (e) => e.name == element.name
                 )
               ) {
                 this.requestObj.outdoorAndInfrastructure.push({
