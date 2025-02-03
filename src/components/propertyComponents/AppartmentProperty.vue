@@ -751,7 +751,7 @@
 
                 <v-row
                   class="rowContainerWrapper my-2"
-                  style="font-size: 20px; border-bottom: 1px solid black"
+                  style="font-size: 20px; font-weight: bold; border-bottom: 1px solid black"
                 >
                   Unit Details
                   <!-- {{ requestObj }} -->
@@ -1209,6 +1209,7 @@
                           class="rowContainerWrapper my-2"
                           style="
                             font-size: 20px;
+                            font-weight: bold;
                             border-bottom: 1px solid black;
                           "
                         >
@@ -1559,6 +1560,7 @@
                           class="rowContainerWrapper my-2"
                           style="
                             font-size: 20px;
+                            font-weight: bold;
                             border-bottom: 1px solid black;
                           "
                         >
@@ -1927,7 +1929,7 @@
                     <v-col class="px-0 pt-0" cols="12">
                       <v-row
                         class="rowContainerWrapper"
-                        style="font-size: 20px; border-bottom: 1px solid black"
+                        style="font-size: 20px; font-weight: bold; border-bottom: 1px solid black"
                       >
                         Contact person details for inspection
                       </v-row>
