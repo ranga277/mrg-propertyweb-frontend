@@ -833,11 +833,11 @@
     </div>
     <v-col class="pa-0">
       <div
-        style="display: flex; border-bottom: 1px solid black; font-size: 20px"
+        style="display: flex; border-bottom: 1px solid black; font-weight: bold; font-size: 20px"
       >
         Indoor Features
       </div>
-      <div
+      <div v-if="dataObj.indoorFeatures.filter(item => item.selected).length > 0"
         style="
           display: grid;
           grid-template-columns: 1fr 1fr 1fr 1fr;
@@ -860,14 +860,25 @@
           <div>{{ item.name }}</div>
         </div>
       </div>
+      <div
+        v-else
+        style="
+          text-align: center;
+          border-radius: 10px;
+          border: 1px solid #d3d3d3;
+        "
+        class="mt-2"
+      >
+        No data available
+      </div>
     </v-col>
     <v-col class="pa-0">
       <div
-        style="display: flex; border-bottom: 1px solid black; font-size: 20px"
+        style="display: flex; border-bottom: 1px solid black; font-weight: bold; font-size: 20px"
       >
         Other Amenities
       </div>
-      <div
+      <div v-if="dataObj.otherAmenities.filter(item => item.selected).length > 0"
         style="
           display: grid;
           grid-template-columns: 1fr 1fr 1fr 1fr;
@@ -891,14 +902,25 @@
           <div>{{ item.name }}</div>
         </div>
       </div>
+      <div
+        v-else
+        style="
+          text-align: center;
+          border-radius: 10px;
+          border: 1px solid #d3d3d3;
+        "
+        class="mt-2"
+      >
+        No data available
+      </div>
     </v-col>
     <v-col class="pa-0">
       <div
-        style="display: flex; border-bottom: 1px solid black; font-size: 20px"
+        style="display: flex; border-bottom: 1px solid black; font-weight: bold; font-size: 20px"
       >
         Sporting and Recreational
       </div>
-      <div
+      <div v-if="dataObj.sportingAndRecreational.filter(item => item.selected).length > 0"
         style="
           display: grid;
           grid-template-columns: 1fr 1fr 1fr 1fr;
@@ -921,12 +943,23 @@
           <div> {{ item.name }}</div>
         </div>
       </div>
+      <div
+        v-else
+        style="
+          text-align: center;
+          border-radius: 10px;
+          border: 1px solid #d3d3d3;
+        "
+        class="mt-2"
+      >
+        No data available
+      </div>
     </v-col>
 
     <div v-if="dataObj.rentOrSell == 'RENT' || dataObj.rentOrSell == 'BOTH'">
       <v-row
         class="rowContainerWrapper my-2"
-        style="font-size: 20px; border-bottom: 1px solid black"
+        style="font-weight: bold; font-size: 20px; border-bottom: 1px solid black"
       >
         For Rent
       </v-row>
@@ -1085,7 +1118,7 @@
     <div v-if="dataObj.rentOrSell == 'SELL' || dataObj.rentOrSell == 'BOTH'">
       <v-row
         class="rowContainerWrapper my-2"
-        style="font-size: 20px; border-bottom: 1px solid black"
+        style="font-weight: bold; font-size: 20px; border-bottom: 1px solid black"
       >
         For Sell
       </v-row>
@@ -1167,7 +1200,7 @@
     </div>
     <v-row
       class="rowContainerWrapper my-2"
-      style="font-size: 20px; border-bottom: 1px solid black"
+      style="font-weight: bold; font-size: 20px; border-bottom: 1px solid black"
     >
       Contact person details for inspection
     </v-row>

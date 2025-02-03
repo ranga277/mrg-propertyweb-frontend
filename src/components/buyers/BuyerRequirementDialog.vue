@@ -224,13 +224,12 @@
                     </h3>
                     <h4
                       class="mb-0"
-                      v-if="item.propertyItemCol.projectName == 'No Project'"
                     >
                       {{ "Project: " + item.propertyItemCol.projectName }}
                     </h4>
-                    <h4 class="mb-0" v-if="item.propertyItemCol.name">
+                    <!-- <h4 class="mb-0" v-if="item.propertyItemCol.name">
                       {{ "Name: " + item.propertyItemCol.name }}
-                    </h4>
+                    </h4> -->
                     <h4 class="mb-0">{{ item.propertyItemCol.budget }}</h4>
                   </template>
                   <template v-slot:[`item.otherDetails`]="{ item }">
