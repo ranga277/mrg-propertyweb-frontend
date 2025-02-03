@@ -4529,7 +4529,7 @@ export default {
 
     defaultRentInformation() {
       this.requestObj.rentInformation = {
-        paymentStatus: "Balance to be paid",
+        paymentStatus: "Fully paid",
         onlyForeigners: false,
         minimumTermMonths: 0,
         rentInAdvanceMonth: 0,
@@ -4549,7 +4549,7 @@ export default {
     },
     defaultSellInformation() {
       this.requestObj.sellInformation = {
-        paymentStatus: "Balance to be paid",
+        paymentStatus: "Fully paid",
         deedStatus: "",
         price: 0,
         priceFormatted: "",
@@ -4911,14 +4911,6 @@ export default {
         ) {
           this.getNearestAgentFunction(this.requestObj);
         }
-      }
-    },
-    changeDeedSInHand(val) {
-      if (val) {
-        this.requestObj.sellInformation.deedStatus = "In Hand";
-        this.requestObj.sellInformation.paymentStatus = "Fully paid";
-      } else {
-        this.requestObj.sellInformation.deedStatus = "";
       }
     },
     setPropertyPriceUnfocused(val) {
