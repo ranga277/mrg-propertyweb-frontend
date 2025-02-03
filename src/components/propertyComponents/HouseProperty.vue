@@ -974,8 +974,6 @@
                             density="compact"
                             variant="outlined"
                             :items="applicationList"
-                            item-title=""
-                            item-value=""
                             placeholder="Select application type"
                           >
                           </v-select>
@@ -1280,10 +1278,10 @@
                       <v-row
                         class="rowContainerWrapper pt-2"
                         v-if="requestObj.solar"
-                        style="display: flex; align-items: center;"
+                        style="display: flex; align-items: center"
                       >
                         <v-col class="pa-0" cols="12" md="2">
-                          <div >Solar Type</div>
+                          <div>Solar Type</div>
                         </v-col>
                         <v-col class="pa-0" cols="12" md="2">
                           <v-select
@@ -1598,19 +1596,29 @@
                             >+ Add Floor</v-btn
                           >
                         </v-col>
-
+                        <v-col class="px-0 pt-0" cols="12">
+                          <v-row
+                            class="rowContainerWrapper my-2"
+                            style="
+                              font-size: 20px;
+                              font-weight: bold;
+                            "
+                          >
+                            Individual House Features
+                          </v-row>
+                        </v-col>
                         <v-col class="px-0 pt-0" cols="12">
                           <div
                             style="
                               display: flex;
                               border-bottom: 1px solid black;
-                              font-size: 20px;
+                              font-size: 18px;
                             "
                           >
-                            Indoor Features
+                          Living And Common Areas
                             <v-spacer></v-spacer>
                             <div
-                              @click="addNewItem('Indoor Features')"
+                              @click="addNewItem('Living And Common Areas')"
                               style="display: flex"
                             >
                               <v-icon
@@ -1637,7 +1645,7 @@
                             "
                           >
                             <div
-                              v-for="(item, idx) in requestObj.indoorFeatures"
+                              v-for="(item, idx) in requestObj.livingAndCommonAreas"
                               :key="idx"
                               class="d-flex align-center"
                             >
@@ -1656,13 +1664,13 @@
                             style="
                               display: flex;
                               border-bottom: 1px solid black;
-                              font-size: 20px;
+                              font-size: 18px;
                             "
                           >
-                            Other Amenities
+                          Bedrooms And Bathrooms
                             <v-spacer></v-spacer>
                             <div
-                              @click="addNewItem('Other Amenities')"
+                              @click="addNewItem('Bedrooms And Bathrooms')"
                               style="display: flex"
                             >
                               <v-icon
@@ -1689,7 +1697,7 @@
                             "
                           >
                             <div
-                              v-for="(item, idx) in requestObj.otherAmenities"
+                              v-for="(item, idx) in requestObj.bedroomsAndBathrooms"
                               :key="idx"
                               class="d-flex align-center"
                             >
@@ -1698,7 +1706,6 @@
                                 hide-details
                                 :color="primaryColor"
                                 density="compact"
-                                @update:modelValue="resetManagementFee(item)"
                               ></v-checkbox>
                               <div>{{ item.name }}</div>
                             </div>
@@ -1709,13 +1716,13 @@
                             style="
                               display: flex;
                               border-bottom: 1px solid black;
-                              font-size: 20px;
+                              font-size: 18px;
                             "
                           >
-                            Sporting and Recreational
+                          Kitchen And Dining
                             <v-spacer></v-spacer>
                             <div
-                              @click="addNewItem('Sporting And Recreational')"
+                              @click="addNewItem('Kitchen And Dining')"
                               style="display: flex"
                             >
                               <v-icon
@@ -1742,9 +1749,322 @@
                             "
                           >
                             <div
-                              v-for="(
-                                item, idx
-                              ) in requestObj.sportingAndRecreational"
+                              v-for="(item, idx) in requestObj.kitchenAndDining"
+                              :key="idx"
+                              class="d-flex align-center"
+                            >
+                              <v-checkbox
+                                v-model="item.selected"
+                                hide-details
+                                :color="primaryColor"
+                                density="compact"
+                              ></v-checkbox>
+                              <div>{{ item.name }}</div>
+                            </div>
+                          </div>
+                        </v-col>
+                        <v-col class="px-0 pt-0" cols="12">
+                          <div
+                            style="
+                              display: flex;
+                              border-bottom: 1px solid black;
+                              font-size: 18px;
+                            "
+                          >
+                          Laundry And Storage
+                            <v-spacer></v-spacer>
+                            <div
+                              @click="addNewItem('Laundry And Storage')"
+                              style="display: flex"
+                            >
+                              <v-icon
+                                :color="primaryColor"
+                                class="mr-2"
+                                style="cursor: pointer"
+                                >mdi-plus</v-icon
+                              >
+                              <div
+                                style="cursor: pointer"
+                                class="main-txt-color-class"
+                              >
+                                Add New
+                              </div>
+                            </div>
+                          </div>
+                          <div
+                            style="
+                              display: grid;
+                              grid-template-columns: 1fr 1fr 1fr 1fr;
+                              row-gap: 5px;
+                              column-gap: 5px;
+                              align-items: center;
+                            "
+                          >
+                            <div
+                              v-for="(item, idx) in requestObj.laundryAndStorage"
+                              :key="idx"
+                              class="d-flex align-center"
+                            >
+                              <v-checkbox
+                                v-model="item.selected"
+                                hide-details
+                                :color="primaryColor"
+                                density="compact"
+                              ></v-checkbox>
+                              <div>{{ item.name }}</div>
+                            </div>
+                          </div>
+                        </v-col>
+                        <v-col class="px-0 pt-0" cols="12">
+                          <div
+                            style="
+                              display: flex;
+                              border-bottom: 1px solid black;
+                              font-size: 18px;
+                            "
+                          >
+                          Staff And Service Quarters
+                            <v-spacer></v-spacer>
+                            <div
+                              @click="addNewItem('Staff And Service Quarters')"
+                              style="display: flex"
+                            >
+                              <v-icon
+                                :color="primaryColor"
+                                class="mr-2"
+                                style="cursor: pointer"
+                                >mdi-plus</v-icon
+                              >
+                              <div
+                                style="cursor: pointer"
+                                class="main-txt-color-class"
+                              >
+                                Add New
+                              </div>
+                            </div>
+                          </div>
+                          <div
+                            style="
+                              display: grid;
+                              grid-template-columns: 1fr 1fr 1fr 1fr;
+                              row-gap: 5px;
+                              column-gap: 5px;
+                              align-items: center;
+                            "
+                          >
+                            <div
+                              v-for="(item, idx) in requestObj.staffAndServiceQuarters"
+                              :key="idx"
+                              class="d-flex align-center"
+                            >
+                              <v-checkbox
+                                v-model="item.selected"
+                                hide-details
+                                :color="primaryColor"
+                                density="compact"
+                              ></v-checkbox>
+                              <div>{{ item.name }}</div>
+                            </div>
+                          </div>
+                        </v-col>
+                        <v-col class="px-0 pt-0" cols="12">
+                          <div
+                            style="
+                              display: flex;
+                              border-bottom: 1px solid black;
+                              font-size: 18px;
+                            "
+                          >
+                          Security And Safety
+                            <v-spacer></v-spacer>
+                            <div
+                              @click="addNewItem('Security And Safety')"
+                              style="display: flex"
+                            >
+                              <v-icon
+                                :color="primaryColor"
+                                class="mr-2"
+                                style="cursor: pointer"
+                                >mdi-plus</v-icon
+                              >
+                              <div
+                                style="cursor: pointer"
+                                class="main-txt-color-class"
+                              >
+                                Add New
+                              </div>
+                            </div>
+                          </div>
+                          <div
+                            style="
+                              display: grid;
+                              grid-template-columns: 1fr 1fr 1fr 1fr;
+                              row-gap: 5px;
+                              column-gap: 5px;
+                              align-items: center;
+                            "
+                          >
+                            <div
+                              v-for="(item, idx) in requestObj.securityAndSafety"
+                              :key="idx"
+                              class="d-flex align-center"
+                            >
+                              <v-checkbox
+                                v-model="item.selected"
+                                hide-details
+                                :color="primaryColor"
+                                density="compact"
+                              ></v-checkbox>
+                              <div>{{ item.name }}</div>
+                            </div>
+                          </div>
+                        </v-col>
+                        <v-col class="px-0 pt-0" cols="12">
+                          <div
+                            style="
+                              display: flex;
+                              border-bottom: 1px solid black;
+                              font-size: 18px;
+                            "
+                          >
+                          Utility And Technology
+                            <v-spacer></v-spacer>
+                            <div
+                              @click="addNewItem('Utility And Technology')"
+                              style="display: flex"
+                            >
+                              <v-icon
+                                :color="primaryColor"
+                                class="mr-2"
+                                style="cursor: pointer"
+                                >mdi-plus</v-icon
+                              >
+                              <div
+                                style="cursor: pointer"
+                                class="main-txt-color-class"
+                              >
+                                Add New
+                              </div>
+                            </div>
+                          </div>
+                          <div
+                            style="
+                              display: grid;
+                              grid-template-columns: 1fr 1fr 1fr 1fr;
+                              row-gap: 5px;
+                              column-gap: 5px;
+                              align-items: center;
+                            "
+                          >
+                            <div
+                              v-for="(item, idx) in requestObj.utilityAndTechnology"
+                              :key="idx"
+                              class="d-flex align-center"
+                            >
+                              <v-checkbox
+                                v-model="item.selected"
+                                hide-details
+                                :color="primaryColor"
+                                density="compact"
+                              ></v-checkbox>
+                              <div>{{ item.name }}</div>
+                            </div>
+                          </div>
+                        </v-col>
+                        <v-col class="px-0 pt-0" cols="12">
+                          <div
+                            style="
+                              display: flex;
+                              border-bottom: 1px solid black;
+                              font-size: 18px;
+                            "
+                          >
+                          Outdoor And Infrastructure
+                            <v-spacer></v-spacer>
+                            <div
+                              @click="addNewItem('Outdoor And Infrastructure',false,true)"
+                              style="display: flex"
+                            >
+                              <v-icon
+                                :color="primaryColor"
+                                class="mr-2"
+                                style="cursor: pointer"
+                                >mdi-plus</v-icon
+                              >
+                              <div
+                                style="cursor: pointer"
+                                class="main-txt-color-class"
+                              >
+                                Add New
+                              </div>
+                            </div>
+                          </div>
+                          <div
+                            style="
+                              display: grid;
+                              grid-template-columns: 1fr 1fr 1fr 1fr;
+                              row-gap: 5px;
+                              column-gap: 5px;
+                              align-items: center;
+                            "
+                          >
+                            <div
+                              v-for="(item, idx) in requestObj.outdoorAndInfrastructure"
+                              :key="idx"
+                              class="d-flex align-center"
+                            >
+                              <v-checkbox
+                                v-model="item.selected"
+                                hide-details
+                                :color="primaryColor"
+                                density="compact"
+                              ></v-checkbox>
+                              <div>{{ item.name }}</div>
+                              <v-icon v-if="item.gated" class="pl-2">
+                                mdi-alpha-g-circle
+                              </v-icon>
+                            </div>
+                          </div>
+                        </v-col>
+                        <v-col class="px-0 pt-0" cols="12">
+                          <div
+                            style="
+                              display: flex;
+                              border-bottom: 1px solid black;
+                              font-size: 18px;
+                            "
+                          >
+                          Additional Features
+                            <v-spacer></v-spacer>
+                            <div
+                              @click="addNewItem('Additional Features')"
+                              style="display: flex"
+                            >
+                              <v-icon
+                                :color="primaryColor"
+                                class="mr-2"
+                                style="cursor: pointer"
+                                >mdi-plus</v-icon
+                              >
+                              <div
+                                style="cursor: pointer"
+                                class="main-txt-color-class"
+                              >
+                                Add New
+                              </div>
+                            </div>
+                          </div>
+                          <div
+                            style="
+                              display: grid;
+                              grid-template-columns: 1fr 1fr 1fr 1fr;
+                              row-gap: 5px;
+                              column-gap: 5px;
+                              align-items: center;
+                            "
+                          >
+                            <div
+                              v-for="(item, idx) in requestObj.additionalFeatures"
                               :key="idx"
                               class="d-flex align-center"
                             >
@@ -1807,6 +2127,7 @@
                                     style="display: flex; align-items: center"
                                   >
                                     <v-text-field
+                                    class="custom-error-field"
                                       type="number"
                                       min="12"
                                       v-model.number="
@@ -2047,11 +2368,11 @@
                                 v-if="
                                   !requestObj.rentInformation
                                     .includeManagementFee &&
-                                  requestObj.otherAmenities &&
-                                  requestObj.otherAmenities.find(
+                                  requestObj.outdoorAndInfrastructure &&
+                                  requestObj.outdoorAndInfrastructure.find(
                                     (e) => e.name == 'Gated Community'
                                   ) &&
-                                  requestObj.otherAmenities.find(
+                                  requestObj.outdoorAndInfrastructure.find(
                                     (e) => e.name == 'Gated Community'
                                   ).selected
                                 "
@@ -2141,11 +2462,11 @@
                                 v-if="
                                   !requestObj.sellInformation
                                     .includeManagementFee &&
-                                  requestObj.otherAmenities &&
-                                  requestObj.otherAmenities.find(
+                                  requestObj.outdoorAndInfrastructure &&
+                                  requestObj.outdoorAndInfrastructure.find(
                                     (e) => e.name == 'Gated Community'
                                   ) &&
-                                  requestObj.otherAmenities.find(
+                                  requestObj.outdoorAndInfrastructure.find(
                                     (e) => e.name == 'Gated Community'
                                   ).selected
                                 "
@@ -3191,367 +3512,15 @@ export default {
         solar: false,
         solarType: null,
         solarPowerValue: 0,
-        indoorFeatures: [
-          // {
-          //   name: "Maid Room",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Maid Toilet",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Driver Room",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Driver Toilet",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Store Room",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Laundry Room",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Office Room",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "TV Launge",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Inner Court Yard",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Build in Wardrobes",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Intercom",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Black Kitchen",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Pay TV",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Internet",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Cable TV",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Burglar Alarm System",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Pantry",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Microwave",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Dish Washer",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Hob",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Oven",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Refrigerator",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Dryer",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Jacuzzi",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Bathtub",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Shower Cubicles",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Grid Tied Solar Electricity",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-        ],
-        otherAmenities: [
-          // {
-          //   name: "Gated Community",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Backup Generator",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Basement",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Central Air Conditioning",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Designated parking",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Fire Alarm",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Fire Extinguisher",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Gate & Parapet Wall",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Gated Access",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Handicapped Access",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Hill View",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "H Owners Association",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Laundry Facilities",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Main Line Water",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Mountain View",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Ocean View",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Over Head Tank",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Parapet Wall",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Pets Allowed",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Pipe Bourne Water",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "River View",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Roller Door",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Roof Top",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Roof Top Entertainment",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Scenic Place",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "CCTV",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Well Water",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-        ],
-        sportingAndRecreational: [
-          // {
-          //   name: "Badminton Court",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Basket Ball",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Club House",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Garden",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Gym",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Jogging Track",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Kids Play Area",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Play Ground",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Pool Table",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Putting Green/Golf",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Salon",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Sauna",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "SPA",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Squash",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Swimming Pool",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Table Tennis",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-          // {
-          //   name: "Tennis Court",
-          //   selected: false,
-          //   checkBoxVisible: true,
-          // },
-        ],
+        livingAndCommonAreas: [],
+        bedroomsAndBathrooms: [],
+        kitchenAndDining: [],
+        laundryAndStorage: [],
+        staffAndServiceQuarters: [],
+        securityAndSafety: [],
+        utilityAndTechnology: [],
+        outdoorAndInfrastructure: [],
+        additionalFeatures: [],
         attachedPhotos: [],
         attachedVideos: [],
         inspectionPersonName: "",
@@ -3790,9 +3759,18 @@ export default {
         this.rent = false;
         this.sell = false;
       }
-      this.getCommon("ADD", CommonEnums.HOUSE_INDOOR_FEATURES);
-      this.getCommon("ADD", CommonEnums.HOUSE_OTHER_AMENITIES);
-      this.getCommon("ADD", CommonEnums.HOUSE_SPORTING_AND_RECREATIONAL);
+      this.getCommon("ADD", CommonEnums.HOUSE_LIVING_AND_COMMON_AREAS);
+      this.getCommon("ADD", CommonEnums.HOUSE_BEDROOMS_AND_BATHROOMS);
+      this.getCommon("ADD", CommonEnums.HOUSE_KITCHEN_AND_DINING);
+      this.getCommon("ADD", CommonEnums.HOUSE_LAUNDRY_AND_STORAGE);
+      this.getCommon("ADD", CommonEnums.HOUSE_STAFF_AND_SERVICE_QUARTERS);
+      this.getCommon("ADD", CommonEnums.HOUSE_SECURITY_AND_SAFETY);
+      this.getCommon("ADD", CommonEnums.HOUSE_UTILITY_AND_TECHNOLOGY);
+      this.getCommonWithGated(
+        "ADD",
+        CommonEnums.HOUSE_OUTDOOR_AND_INFRASTRUCTURE
+      );
+      this.getCommon("ADD", CommonEnums.HOUSE_ADDITIONAL_FEATURES);
       // if (this.requestObj.indoorFeatures.length > 0) {
       //   this.requestObj.indoorFeatures.sort((a, b) =>
       //     a.name.localeCompare(b.name)
@@ -3971,12 +3949,12 @@ export default {
         this.validateRentOrSell() &&
         (this.requestObj.floors.length == 0 ||
           (this.requestObj.floors.length > 0 &&
-            this.requestObj.floors.find(
+            this.requestObj.floors.filter(
               (x) =>
-                (x.ground == null && x.name == null) ||
-                (x.ground == "" && x.name == "") ||
-                (x.ground == undefined && x.name == undefined)
-            ) == null))
+                (x.ground != null) &&
+                (x.ground != "" ) &&
+                (x.ground != undefined)
+            ).length == this.requestObj.floors.length))
       ) {
         this.setProcessing(true);
         this.updateActualValue("Save");
@@ -4076,9 +4054,18 @@ export default {
               this.getAgent(this.requestObj.rentAgentId, "RENT");
             }
           }
-          this.getCommon("EDIT", CommonEnums.HOUSE_INDOOR_FEATURES);
-          this.getCommon("EDIT", CommonEnums.HOUSE_OTHER_AMENITIES);
-          this.getCommon("EDIT", CommonEnums.HOUSE_SPORTING_AND_RECREATIONAL);
+          this.getCommon("EDIT", CommonEnums.HOUSE_LIVING_AND_COMMON_AREAS);
+          this.getCommon("EDIT", CommonEnums.HOUSE_BEDROOMS_AND_BATHROOMS);
+          this.getCommon("EDIT", CommonEnums.HOUSE_KITCHEN_AND_DINING);
+          this.getCommon("EDIT", CommonEnums.HOUSE_LAUNDRY_AND_STORAGE);
+          this.getCommon("EDIT", CommonEnums.HOUSE_STAFF_AND_SERVICE_QUARTERS);
+          this.getCommon("EDIT", CommonEnums.HOUSE_SECURITY_AND_SAFETY);
+          this.getCommon("EDIT", CommonEnums.HOUSE_UTILITY_AND_TECHNOLOGY);
+          this.getCommonWithGated(
+            "EDIT",
+            CommonEnums.HOUSE_OUTDOOR_AND_INFRASTRUCTURE
+          );
+          this.getCommon("EDIT", CommonEnums.HOUSE_ADDITIONAL_FEATURES);
           // if (this.requestObj.indoorFeatures.length > 0) {
           //   this.requestObj.indoorFeatures.sort((a, b) =>
           //     a.name.localeCompare(b.name)
@@ -4119,12 +4106,12 @@ export default {
         this.validateRentOrSell() &&
         (this.requestObj.floors.length == 0 ||
           (this.requestObj.floors.length > 0 &&
-            this.requestObj.floors.find(
+            this.requestObj.floors.filter(
               (x) =>
-                (x.ground == null && x.name == null) ||
-                (x.ground == "" && x.name == "") ||
-                (x.ground == undefined && x.name == undefined)
-            ) == null))
+                (x.ground != null) &&
+                (x.ground != "" ) &&
+                (x.ground != undefined)
+            ).length == this.requestObj.floors.length))
       ) {
         this.setProcessing(true);
         this.updateActualValue("Update");
@@ -4542,7 +4529,7 @@ export default {
 
     defaultRentInformation() {
       this.requestObj.rentInformation = {
-        paymentStatus: "Balance to be paid",
+        paymentStatus: "Fully paid",
         onlyForeigners: false,
         minimumTermMonths: 0,
         rentInAdvanceMonth: 0,
@@ -4562,7 +4549,7 @@ export default {
     },
     defaultSellInformation() {
       this.requestObj.sellInformation = {
-        paymentStatus: "Balance to be paid",
+        paymentStatus: "Fully paid",
         deedStatus: "",
         price: 0,
         priceFormatted: "",
@@ -4754,12 +4741,13 @@ export default {
         noOfACs: 0,
       });
     },
-    addNewItem(type, isDistanceAvailable = false) {
+    addNewItem(type, isDistanceAvailable = false, isGatedAvailable = false) {
       this.addItemObj.title = type;
       this.addItemObj.showDistance = isDistanceAvailable;
+      this.addItemObj.showGated = isGatedAvailable;
       this.viewDialog = true;
     },
-    pushAddItem(val, obj, dst) {
+    pushAddItem(val, obj, dst, gated) {
       switch (obj.title) {
         case "Landmark":
           this.requestObj.landmarks.push({
@@ -4795,43 +4783,50 @@ export default {
             distance: dst,
           });
           break;
-        case "Indoor Features":
-          this.createCommon(val, CommonEnums.HOUSE_INDOOR_FEATURES);
-          // this.requestObj.indoorFeatures.push({
-          //   name: val,
-          //   selected: true,
-          //   checkBoxVisible: true,
-          // });
+        case "Living And Common Areas":
+          this.createCommon(val, CommonEnums.HOUSE_LIVING_AND_COMMON_AREAS);
 
           break;
 
-        case "Other Amenities":
-          this.createCommon(val, CommonEnums.HOUSE_OTHER_AMENITIES);
-          // this.requestObj.otherAmenities.push({
-          //   name: val,
-          //   selected: true,
-          //   checkBoxVisible: true,
-          // });
+        case "Bedrooms And Bathrooms":
+          this.createCommon(val, CommonEnums.HOUSE_BEDROOMS_AND_BATHROOMS);
 
           break;
+        case "Kitchen And Dining":
+          this.createCommon(val, CommonEnums.HOUSE_KITCHEN_AND_DINING);
 
-        case "Sporting And Recreational":
-          this.createCommon(val, CommonEnums.HOUSE_SPORTING_AND_RECREATIONAL);
-          // this.requestObj.sportingAndRecreational.push({
-          //   name: val,
-          //   selected: true,
-          //   checkBoxVisible: true,
-          // });
+          break;
+        case "Laundry And Storage":
+          this.createCommon(val, CommonEnums.HOUSE_LAUNDRY_AND_STORAGE);
+
+          break;
+        case "Staff And Service Quarters":
+          this.createCommon(val, CommonEnums.HOUSE_STAFF_AND_SERVICE_QUARTERS);
+
+          break;
+        case "Security And Safety":
+          this.createCommon(val, CommonEnums.HOUSE_SECURITY_AND_SAFETY);
+
+          break;
+        case "Utility And Technology":
+          this.createCommon(val, CommonEnums.HOUSE_UTILITY_AND_TECHNOLOGY);
+
+          break;
+        case "Outdoor And Infrastructure":
+          this.createCommonWithGated(
+            val,
+            CommonEnums.HOUSE_OUTDOOR_AND_INFRASTRUCTURE,
+            gated
+          );
+
+          break;
+        case "Additional Features":
+          this.createCommon(val, CommonEnums.HOUSE_ADDITIONAL_FEATURES);
 
           break;
 
         case "Towns":
           this.createCommon(val, CommonEnums.HOUSE_ADDRESS_TOWNS);
-          // this.requestObj.sportingAndRecreational.push({
-          //   name: val,
-          //   selected: true,
-          //   checkBoxVisible: true,
-          // });
 
           break;
 
@@ -4916,14 +4911,6 @@ export default {
         ) {
           this.getNearestAgentFunction(this.requestObj);
         }
-      }
-    },
-    changeDeedSInHand(val) {
-      if (val) {
-        this.requestObj.sellInformation.deedStatus = "In Hand";
-        this.requestObj.sellInformation.paymentStatus = "Fully paid";
-      } else {
-        this.requestObj.sellInformation.deedStatus = "";
       }
     },
     setPropertyPriceUnfocused(val) {
@@ -5127,72 +5114,27 @@ export default {
         (res) => {
           // console.log(res.data);
           var data = res.data;
-          if (type == CommonEnums.HOUSE_INDOOR_FEATURES) {
-            for (let index = 0; index < data.length; index++) {
-              const element = data[index];
-              if (
-                !this.requestObj.indoorFeatures.find((e) => e.name == element)
-              ) {
-                this.requestObj.indoorFeatures.push({
-                  name: element,
-                  selected: false,
-                  // mode == "ADD" ? true : mode == "EDIT" ? false : true,
-                  checkBoxVisible: true,
-                });
-              }
-            }
-            if (mode != "BOTH") {
-              this.requestObj.indoorFeatures.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-          }
-          if (type == CommonEnums.HOUSE_OTHER_AMENITIES) {
-            for (let index = 0; index < data.length; index++) {
-              const element = data[index];
-              if (
-                !this.requestObj.otherAmenities.find((e) => e.name == element)
-              ) {
-                this.requestObj.otherAmenities.push({
-                  name: element,
-                  selected: false,
-                  // mode == "ADD" ? true : mode == "EDIT" ? false : true,
-                  checkBoxVisible: true,
-                });
-              }
-            }
-            if (mode != "BOTH") {
-              this.requestObj.otherAmenities.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-          }
-          if (type == CommonEnums.HOUSE_SPORTING_AND_RECREATIONAL) {
-            for (let index = 0; index < data.length; index++) {
-              const element = data[index];
-              if (
-                !this.requestObj.sportingAndRecreational.find(
-                  (e) => e.name == element
-                )
-              ) {
-                this.requestObj.sportingAndRecreational.push({
-                  name: element,
-                  selected: false,
-                  // mode == "ADD" ? true : mode == "EDIT" ? false : true,
-                  checkBoxVisible: true,
-                });
-              }
-            }
-            if (mode != "BOTH") {
-              this.requestObj.sportingAndRecreational.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-          }
-
           if (type == CommonEnums.HOUSE_ADDRESS_TOWNS) {
             if (mode == "BOTH") {
               this.townsList = data;
+            }
+          } else {
+            var hType = this.getFeatureKey(type);
+            for (let index = 0; index < data.length; index++) {
+              const element = data[index];
+              if (!this.requestObj[hType].find((e) => e.name == element)) {
+                this.requestObj[hType].push({
+                  name: element,
+                  selected: false,
+                  // mode == "ADD" ? true : mode == "EDIT" ? false : true,
+                  checkBoxVisible: true,
+                });
+              }
+            }
+            if (mode != "BOTH") {
+              this.requestObj[hType].sort((a, b) =>
+                a.name.localeCompare(b.name)
+              );
             }
           }
 
@@ -5203,6 +5145,39 @@ export default {
           this.setProcessing(false);
         }
       );
+    },
+    getFeatureKey(type) {
+      var returnVal = "";
+      switch (type) {
+        case CommonEnums.HOUSE_LIVING_AND_COMMON_AREAS:
+          returnVal = "livingAndCommonAreas";
+          break;
+        case CommonEnums.HOUSE_BEDROOMS_AND_BATHROOMS:
+          returnVal = "bedroomsAndBathrooms";
+          break;
+        case CommonEnums.HOUSE_KITCHEN_AND_DINING:
+          returnVal = "kitchenAndDining";
+          break;
+        case CommonEnums.HOUSE_LAUNDRY_AND_STORAGE:
+          returnVal = "laundryAndStorage";
+          break;
+        case CommonEnums.HOUSE_STAFF_AND_SERVICE_QUARTERS:
+          returnVal = "staffAndServiceQuarters";
+          break;
+        case CommonEnums.HOUSE_SECURITY_AND_SAFETY:
+          returnVal = "securityAndSafety";
+          break;
+        case CommonEnums.HOUSE_UTILITY_AND_TECHNOLOGY:
+          returnVal = "utilityAndTechnology";
+          break;
+        case CommonEnums.HOUSE_ADDITIONAL_FEATURES:
+          returnVal = "additionalFeatures";
+          break;
+
+        default:
+          break;
+      }
+      return returnVal;
     },
     createCommon(name, type) {
       this.setProcessing(true);
@@ -5218,6 +5193,74 @@ export default {
           // console.log(res.data);
           if (res) {
             this.getCommon("BOTH", type);
+          }
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+        }
+      );
+    },
+    getCommonWithGated(mode, type) {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          type: type,
+        },
+      };
+      Service.getCommonWithGated(
+        options,
+        (res) => {
+          // console.log(res.data);
+          var data = res.data;
+          if (type == CommonEnums.HOUSE_OUTDOOR_AND_INFRASTRUCTURE) {
+            for (let index = 0; index < data.length; index++) {
+              const element = data[index];
+              if (
+                !this.requestObj.outdoorAndInfrastructure.find(
+                  (e) => e.name == element
+                )
+              ) {
+                this.requestObj.outdoorAndInfrastructure.push({
+                  name: element.name,
+                  selected: false,
+                  // mode == "ADD" ? true : mode == "EDIT" ? false : true,
+                  checkBoxVisible: true,
+                  gated: element.gated,
+                });
+              }
+            }
+            if (mode != "BOTH") {
+              this.requestObj.outdoorAndInfrastructure.sort((a, b) =>
+                a.name.localeCompare(b.name)
+              );
+            }
+          }
+
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+        }
+      );
+    },
+    createCommonWithGated(name, type, gated) {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          type: type,
+          name: name,
+          gated: gated,
+        },
+      };
+      Service.createCommonWithGated(
+        options,
+        (res) => {
+          // console.log(res.data);
+          if (res) {
+            this.getCommonWithGated("BOTH", type);
           }
           this.setProcessing(false);
         },

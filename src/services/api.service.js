@@ -571,6 +571,18 @@ class Service {
         CALLERS.caller(options, callback, errorCallback);
     }
 
+    createCommonWithGated(options, callback, errorCallback) {
+        options.url = `/common/object/`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getCommonWithGated(options, callback, errorCallback) {
+        options.url = `/common/object/list`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
     //Google calendar
     createEvent(options, callback, errorCallback) {
         options.url = '/calendars/' +options.calendarId+ '/events';
