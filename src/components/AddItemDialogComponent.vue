@@ -42,6 +42,16 @@
               >
               </v-text-field>
             </div>
+            <div v-if="addItemObj.showGated">
+              <div class="pt-2">Gated Community Feature</div>
+              <v-checkbox
+                v-model="gated"
+                hide-details
+                density="compact"
+                :color="primaryColor"
+              >
+              </v-checkbox>
+            </div>
           </v-container>
         </v-form>
       </v-card-text>
@@ -75,13 +85,16 @@
 </template>
 
 <script>
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 export default {
   data() {
     return {
+      primaryColor: ColorVariables.mainTxtColor,
       dialog: false,
       key: Math.random(),
       inputMsg: "",
       distance: 0,
+      gated: false,
     };
   },
   watch: {
@@ -102,6 +115,7 @@ export default {
       this.$emit("cancel-clicked");
       this.inputMsg = "";
       this.distance = 0;
+      this.gated = false;
     },
     confirm() {
       this.$refs.addItemRef.validate();
@@ -111,10 +125,12 @@ export default {
           "confirm-clicked",
           this.inputMsg,
           this.addItemObj,
-          this.distance
+          this.distance,
+          this.gated
         );
         this.inputMsg = "";
         this.distance = 0;
+        this.gated = false;
       }
     },
   },
