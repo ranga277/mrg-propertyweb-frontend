@@ -2127,6 +2127,7 @@
                                     style="display: flex; align-items: center"
                                   >
                                     <v-text-field
+                                    class="custom-error-field"
                                       type="number"
                                       min="12"
                                       v-model.number="
@@ -3511,70 +3512,15 @@ export default {
         solar: false,
         solarType: null,
         solarPowerValue: 0,
-        livingAndCommonAreas: [
-          {
-            name: "TV Launge",
-            selected: false,
-            checkBoxVisible: true,
-          },
-        ],
-        bedroomsAndBathrooms: [
-          {
-            name: "TV Launge",
-            selected: false,
-            checkBoxVisible: true,
-          },
-        ],
-        kitchenAndDining: [
-          {
-            name: "TV Launge",
-            selected: false,
-            checkBoxVisible: true,
-          },
-        ],
-        laundryAndStorage: [
-          {
-            name: "TV Launge",
-            selected: false,
-            checkBoxVisible: true,
-          },
-        ],
-        staffAndServiceQuarters: [
-          {
-            name: "TV Launge",
-            selected: false,
-            checkBoxVisible: true,
-          },
-        ],
-        securityAndSafety: [
-          {
-            name: "TV Launge",
-            selected: false,
-            checkBoxVisible: true,
-          },
-        ],
-        utilityAndTechnology: [
-          {
-            name: "TV Launge",
-            selected: false,
-            checkBoxVisible: true,
-          },
-        ],
-        outdoorAndInfrastructure: [
-          {
-            name: "TV Launge",
-            selected: false,
-            checkBoxVisible: true,
-            gated: false,
-          },
-        ],
-        additionalFeatures: [
-          {
-            name: "TV Launge",
-            selected: false,
-            checkBoxVisible: true,
-          },
-        ],
+        livingAndCommonAreas: [],
+        bedroomsAndBathrooms: [],
+        kitchenAndDining: [],
+        laundryAndStorage: [],
+        staffAndServiceQuarters: [],
+        securityAndSafety: [],
+        utilityAndTechnology: [],
+        outdoorAndInfrastructure: [],
+        additionalFeatures: [],
         attachedPhotos: [],
         attachedVideos: [],
         inspectionPersonName: "",
