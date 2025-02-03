@@ -839,18 +839,15 @@
     </v-col>
     <v-col class="pa-0">
       <div
-        style="
-          display: flex;
-          border-bottom: 1px solid black;
-          font-size: 18px;
-        "
+        style="display: flex; border-bottom: 1px solid black; font-size: 18px"
       >
         Living And Common Areas
       </div>
       <div
         v-if="
-          dataObj.livingAndCommonAreas && dataObj.livingAndCommonAreas.filter((item) => item.selected).length >
-          0
+          dataObj.livingAndCommonAreas &&
+          dataObj.livingAndCommonAreas.filter((item) => item.selected).length >
+            0
         "
         style="
           display: grid;
@@ -890,18 +887,15 @@
     </v-col>
     <v-col class="pa-0">
       <div
-        style="
-          display: flex;
-          border-bottom: 1px solid black;
-          font-size: 18px;
-        "
+        style="display: flex; border-bottom: 1px solid black; font-size: 18px"
       >
         Bedrooms And Bathrooms
       </div>
       <div
         v-if="
-          dataObj.bedroomsAndBathrooms && dataObj.bedroomsAndBathrooms.filter((item) => item.selected).length >
-          0
+          dataObj.bedroomsAndBathrooms &&
+          dataObj.bedroomsAndBathrooms.filter((item) => item.selected).length >
+            0
         "
         style="
           display: grid;
@@ -941,17 +935,14 @@
     </v-col>
     <v-col class="pa-0">
       <div
-        style="
-          display: flex;
-          border-bottom: 1px solid black;
-          font-size: 18px;
-        "
+        style="display: flex; border-bottom: 1px solid black; font-size: 18px"
       >
         Kitchen And Dining
       </div>
       <div
         v-if="
-          dataObj.kitchenAndDining && dataObj.kitchenAndDining.filter((item) => item.selected).length > 0
+          dataObj.kitchenAndDining &&
+          dataObj.kitchenAndDining.filter((item) => item.selected).length > 0
         "
         style="
           display: grid;
@@ -991,17 +982,14 @@
     </v-col>
     <v-col class="pa-0">
       <div
-        style="
-          display: flex;
-          border-bottom: 1px solid black;
-          font-size: 18px;
-        "
+        style="display: flex; border-bottom: 1px solid black; font-size: 18px"
       >
         Laundry And Storage
       </div>
       <div
         v-if="
-          dataObj.laundryAndStorage && dataObj.laundryAndStorage.filter((item) => item.selected).length > 0
+          dataObj.laundryAndStorage &&
+          dataObj.laundryAndStorage.filter((item) => item.selected).length > 0
         "
         style="
           display: grid;
@@ -1041,17 +1029,14 @@
     </v-col>
     <v-col class="pa-0">
       <div
-        style="
-          display: flex;
-          border-bottom: 1px solid black;
-          font-size: 18px;
-        "
+        style="display: flex; border-bottom: 1px solid black; font-size: 18px"
       >
         Staff And Service Quarters
       </div>
       <div
         v-if="
-          dataObj.staffAndServiceQuarters && dataObj.staffAndServiceQuarters.filter((item) => item.selected)
+          dataObj.staffAndServiceQuarters &&
+          dataObj.staffAndServiceQuarters.filter((item) => item.selected)
             .length > 0
         "
         style="
@@ -1092,17 +1077,14 @@
     </v-col>
     <v-col class="pa-0">
       <div
-        style="
-          display: flex;
-          border-bottom: 1px solid black;
-          font-size: 18px;
-        "
+        style="display: flex; border-bottom: 1px solid black; font-size: 18px"
       >
         Security And Safety
       </div>
       <div
         v-if="
-          dataObj.securityAndSafety && dataObj.securityAndSafety.filter((item) => item.selected).length > 0
+          dataObj.securityAndSafety &&
+          dataObj.securityAndSafety.filter((item) => item.selected).length > 0
         "
         style="
           display: grid;
@@ -1142,18 +1124,15 @@
     </v-col>
     <v-col class="pa-0">
       <div
-        style="
-          display: flex;
-          border-bottom: 1px solid black;
-          font-size: 18px;
-        "
+        style="display: flex; border-bottom: 1px solid black; font-size: 18px"
       >
         Utility And Technology
       </div>
       <div
         v-if="
-          dataObj.utilityAndTechnology && dataObj.utilityAndTechnology.filter((item) => item.selected).length >
-          0
+          dataObj.utilityAndTechnology &&
+          dataObj.utilityAndTechnology.filter((item) => item.selected).length >
+            0
         "
         style="
           display: grid;
@@ -1206,17 +1185,14 @@
       "
     >
       <div
-        style="
-          display: flex;
-          border-bottom: 1px solid black;
-          font-size: 18px;
-        "
+        style="display: flex; border-bottom: 1px solid black; font-size: 18px"
       >
         Outdoor And Infrastructure
       </div>
       <div
         v-if="
-          dataObj.outdoorAndInfrastructure && dataObj.outdoorAndInfrastructure.filter((item) => item.selected)
+          dataObj.outdoorAndInfrastructure &&
+          dataObj.outdoorAndInfrastructure.filter((item) => item.selected)
             .length > 0
         "
         style="
@@ -1241,6 +1217,9 @@
             readonly
           ></v-checkbox>
           <div>{{ item.name }}</div>
+          <v-icon v-if="!isPublic && item.gated" class="pl-2">
+            mdi-alpha-g-circle
+          </v-icon>
         </div>
       </div>
       <div
@@ -1269,18 +1248,16 @@
       "
     >
       <div
-        style="
-          display: flex;
-          border-bottom: 1px solid black;
-          font-size: 18px;
-        "
+        style="display: flex; border-bottom: 1px solid black; font-size: 18px"
       >
         Outdoor And Infrastructure
       </div>
       <div
         v-if="
-          dataObj.outdoorAndInfrastructure && dataObj.outdoorAndInfrastructure.filter((item) => item.selected && item.gated == false)
-            .length > 0
+          dataObj.outdoorAndInfrastructure &&
+          dataObj.outdoorAndInfrastructure.filter(
+            (item) => item.selected && item.gated == false
+          ).length > 0
         "
         style="
           display: grid;
@@ -1318,26 +1295,32 @@
         No data available
       </div>
     </v-col>
-    <v-col class="pa-0" v-if="isPublic && dataObj.outdoorAndInfrastructure &&
+    <v-col
+      class="pa-0"
+      v-if="
+        isPublic &&
+        dataObj.outdoorAndInfrastructure &&
         dataObj.outdoorAndInfrastructure.find(
           (e) => e.name == 'Gated Community'
         ) &&
         dataObj.outdoorAndInfrastructure.find(
           (e) => e.name == 'Gated Community'
-        ).selected && dataObj.outdoorAndInfrastructure.filter((e) => e.selected && e.gated).length > 0">
+        ).selected &&
+        dataObj.outdoorAndInfrastructure.filter((e) => e.selected && e.gated)
+          .length > 0
+      "
+    >
       <div
-        style="
-          display: flex;
-          border-bottom: 1px solid black;
-          font-size: 18px;
-        "
+        style="display: flex; border-bottom: 1px solid black; font-size: 18px"
       >
         Gated Community Features
       </div>
       <div
         v-if="
-          dataObj.outdoorAndInfrastructure && dataObj.outdoorAndInfrastructure.filter((item) => item.selected && item.gated)
-            .length > 0
+          dataObj.outdoorAndInfrastructure &&
+          dataObj.outdoorAndInfrastructure.filter(
+            (item) => item.selected && item.gated
+          ).length > 0
         "
         style="
           display: grid;
@@ -1377,17 +1360,14 @@
     </v-col>
     <v-col class="pa-0">
       <div
-        style="
-          display: flex;
-          border-bottom: 1px solid black;
-          font-size: 18px;
-        "
+        style="display: flex; border-bottom: 1px solid black; font-size: 18px"
       >
         Additional Features
       </div>
       <div
         v-if="
-          dataObj.additionalFeatures && dataObj.additionalFeatures.filter((item) => item.selected).length > 0
+          dataObj.additionalFeatures &&
+          dataObj.additionalFeatures.filter((item) => item.selected).length > 0
         "
         style="
           display: grid;
