@@ -572,13 +572,13 @@ class Service {
     }
 
     createCommonWithGated(options, callback, errorCallback) {
-        options.url = `/common_object/`;
+        options.url = `/common/object/`;
         options.method = Methods.POST;
         CALLERS.caller(options, callback, errorCallback);
     }
 
     getCommonWithGated(options, callback, errorCallback) {
-        options.url = `/common_object/list`;
+        options.url = `/common/object/list`;
         options.method = Methods.POST;
         CALLERS.caller(options, callback, errorCallback);
     }
