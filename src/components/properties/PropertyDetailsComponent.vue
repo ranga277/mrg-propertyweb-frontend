@@ -793,53 +793,6 @@ export default {
         options,
         (response) => {
           this.propertyDetailObj = response.data;
-          if (this.propertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE) {
-            if (this.propertyDetailObj.livingAndCommonAreas.length > 0) {
-              this.propertyDetailObj.livingAndCommonAreas.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-            if (this.propertyDetailObj.bedroomsAndBathrooms.length > 0) {
-              this.propertyDetailObj.bedroomsAndBathrooms.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-            if (this.propertyDetailObj.kitchenAndDining.length > 0) {
-              this.propertyDetailObj.kitchenAndDining.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-            if (this.propertyDetailObj.laundryAndStorage.length > 0) {
-              this.propertyDetailObj.laundryAndStorage.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-            if (this.propertyDetailObj.staffAndServiceQuarters.length > 0) {
-              this.propertyDetailObj.staffAndServiceQuarters.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-            if (this.propertyDetailObj.securityAndSafety.length > 0) {
-              this.propertyDetailObj.securityAndSafety.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-            if (this.propertyDetailObj.utilityAndTechnology.length > 0) {
-              this.propertyDetailObj.utilityAndTechnology.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-            if (this.propertyDetailObj.outdoorAndInfrastructure.length > 0) {
-              this.propertyDetailObj.outdoorAndInfrastructure.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-            if (this.propertyDetailObj.additionalFeatures.length > 0) {
-              this.propertyDetailObj.additionalFeatures.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-          }
 
           this.setMainTabs(this.propertyDetailObj);
           EventBus.emit("property-detail-obj-emitted", this.propertyDetailObj);
@@ -871,53 +824,6 @@ export default {
         options,
         (response) => {
           this.propertyDetailObj = response.data;
-          if (this.propertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE) {
-            if (this.propertyDetailObj.livingAndCommonAreas.length > 0) {
-              this.propertyDetailObj.livingAndCommonAreas.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-            if (this.propertyDetailObj.bedroomsAndBathrooms.length > 0) {
-              this.propertyDetailObj.bedroomsAndBathrooms.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-            if (this.propertyDetailObj.kitchenAndDining.length > 0) {
-              this.propertyDetailObj.kitchenAndDining.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-            if (this.propertyDetailObj.laundryAndStorage.length > 0) {
-              this.propertyDetailObj.laundryAndStorage.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-            if (this.propertyDetailObj.staffAndServiceQuarters.length > 0) {
-              this.propertyDetailObj.staffAndServiceQuarters.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-            if (this.propertyDetailObj.securityAndSafety.length > 0) {
-              this.propertyDetailObj.securityAndSafety.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-            if (this.propertyDetailObj.utilityAndTechnology.length > 0) {
-              this.propertyDetailObj.utilityAndTechnology.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-            if (this.propertyDetailObj.outdoorAndInfrastructure.length > 0) {
-              this.propertyDetailObj.outdoorAndInfrastructure.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-            if (this.propertyDetailObj.additionalFeatures.length > 0) {
-              this.propertyDetailObj.additionalFeatures.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-          }
           this.setMainTabs(this.propertyDetailObj);
           EventBus.emit("property-detail-obj-emitted", this.propertyDetailObj);
           if (
