@@ -974,8 +974,6 @@
                             density="compact"
                             variant="outlined"
                             :items="applicationList"
-                            item-title=""
-                            item-value=""
                             placeholder="Select application type"
                           >
                           </v-select>
