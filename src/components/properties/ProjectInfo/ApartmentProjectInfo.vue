@@ -500,7 +500,7 @@
       </div>
     </v-row>
     <v-row class="rowContainerWrapper" v-if="!selectedTower">
-      <v-col class="pa-0" cols="12" md="2">
+      <v-col class="pa-0" cols="12" md="2" style="align-self: center;">
         <div>No. of Towers</div>
       </v-col>
       <v-col class="pa-0" cols="12" md="10">
@@ -529,7 +529,7 @@
         "
       >
         <v-row class="rowContainerWrapper pa-0">
-          <v-col class="pa-0" cols="12" md="2">
+          <v-col class="pa-0" cols="12" md="2" style="align-self: center;">
             <div>Tower No. Or Name :</div>
           </v-col>
           <v-col class="pa-0" cols="12" md="2">
@@ -545,7 +545,7 @@
               readonly
             ></v-text-field>
           </v-col>
-          <v-col class="pa-0 pl-4" cols="12" md="2">
+          <v-col class="pa-0 pl-4" cols="12" md="2" style="align-self: center;">
             <div>No. of Floors :</div>
           </v-col>
           <v-col class="pa-0" cols="12" md="2">
@@ -563,7 +563,7 @@
               readonly
             ></v-text-field>
           </v-col>
-          <v-col class="pa-0 pl-4" cols="12" md="2">
+          <v-col class="pa-0 pl-4" cols="12" md="2" style="align-self: center;">
             <div >Elevators :</div>
           </v-col>
           <v-col class="pa-0" cols="12" md="2">
