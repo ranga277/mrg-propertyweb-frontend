@@ -12,6 +12,105 @@
         class="rowContainerWrapper"
         style="display: flex; align-items: center; flex: 0"
       >
+        <v-col class="pa-0" cols="12" md="2">
+          <v-row
+            class="rowContainerWrapper"
+            style="display: flex; align-items: center; gap: 10px"
+          >
+            <div style="display: flex; gap: 5px">Sales Divition</div>
+          </v-row>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="2">
+          <div>
+            :
+            {{
+              dataObj.rentOrSell
+                ? dataObj.rentOrSell == "BOTH"
+                  ? "Rent or Sell"
+                  : dataObj.rentOrSell == "RENT"
+                  ? "Rent"
+                  : dataObj.rentOrSell == "SELL"
+                  ? "Sell"
+                  : "Undefined"
+                : "---"
+            }}
+            <!-- <div style="display: flex; align-items: center">
+                <v-checkbox
+                  class="mr-4"
+                  v-model="rent"
+                  density="compact"
+                  label="Rent"
+                  :color="primaryColor"
+                  hide-details
+                  readonly
+                >
+                </v-checkbox>
+                <v-checkbox
+                  v-model="sell"
+                  density="compact"
+                  label="Sell"
+                  :color="primaryColor"
+                  hide-details
+                  readonly
+                >
+                </v-checkbox>
+              </div> -->
+          </div>
+        </v-col>
+        <v-col class="pa-0" cols="8" md="8" style="display: flex">
+          <v-row
+            class="rowContainerWrapper d-flex align-center"
+            style="gap: 20px; align-items: center"
+          >
+            <v-row
+              v-if="
+                dataObj.rentAgentId &&
+                (dataObj.rentOrSell == 'RENT' || dataObj.rentOrSell == 'BOTH')
+              "
+              class="rowContainerWrapper d-flex align-center"
+              style="justify-content: flex-end; gap: 10px"
+            >
+              <div class="mr-2">Rent Franchisee :</div>
+              <div>
+                {{
+                  dataObj.rentAgentSalutation && dataObj.rentAgentName
+                    ? dataObj.rentAgentSalutation + " " + dataObj.rentAgentName
+                    : "---"
+                }}
+              </div>
+            </v-row>
+            <v-row
+              v-if="
+                dataObj.sellAgentId &&
+                (dataObj.rentOrSell == 'SELL' || dataObj.rentOrSell == 'BOTH')
+              "
+              class="rowContainerWrapper d-flex align-center"
+              style="justify-content: flex-end; gap: 10px"
+            >
+              <div class="mr-2">Sell Franchisee :</div>
+              <div>
+                {{
+                  dataObj.sellAgentSalutation && dataObj.sellAgentName
+                    ? dataObj.sellAgentSalutation + " " + dataObj.sellAgentName
+                    : "---"
+                }}
+              </div>
+            </v-row>
+          </v-row>
+        </v-col>
+      </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0" cols="12" md="2">
+          <div>ID</div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="10">
+          <div>: {{ dataObj.propertyId ? dataObj.propertyId : "---" }}</div>
+        </v-col>
+      </v-row>
+      <v-row
+        class="rowContainerWrapper"
+        style="display: flex; align-items: center; flex: 0"
+      >
         <v-col class="pa-0 pr-3">
           <v-row
             class="rowContainerWrapper d-flex align-center"
