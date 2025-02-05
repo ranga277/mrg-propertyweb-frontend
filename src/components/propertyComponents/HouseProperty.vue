@@ -1408,7 +1408,7 @@
                       >
                         <v-col class="pa-0" cols="12" md="2">
                           <div class="pb-2">
-                            Pets Allowed Conditions
+                            Conditions
                             <!-- {{ requestObj.petsAllowed }} -->
                           </div>
                         </v-col>
