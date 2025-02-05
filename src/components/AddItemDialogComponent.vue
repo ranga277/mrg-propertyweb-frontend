@@ -12,7 +12,6 @@
         <v-toolbar-title
           >Add {{ addItemObj.title ? addItemObj.title : "" }}</v-toolbar-title
         >
-        <v-spacer></v-spacer>
         <v-btn icon="mdi-close" @click="cancel"></v-btn>
         <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
       </v-toolbar>
