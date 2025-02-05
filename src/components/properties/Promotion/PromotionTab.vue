@@ -21,6 +21,7 @@
           "
         >
           <v-btn
+          :disabled="!isPromotionChanged"
             @click="cancel"
             class="main-txt-color-class"
             variant="outlined"
@@ -50,6 +51,7 @@
             Delete
           </v-btn>
           <v-btn
+            :disabled="(item.promotionId != 1 && !isPromotionChanged )"
             @click="actionButtonClicked"
             variant="outlined"
             style="
@@ -60,8 +62,8 @@
               color: #556b78;
             "
           >
-            <v-icon class="mr-3">mdi-content-save</v-icon>
-            {{ item.promotionId != 1 ? "Update" : "Save" }}
+            <v-icon class="mr-3" >mdi-content-save</v-icon>
+            {{item.promotionId != 1 ? "Update" : "Save" }}
           </v-btn>
         </v-row>
         <v-row
@@ -445,7 +447,7 @@
                       hide-default-footer
                       hide-default-header
                     >
-                      <template v-slot:[`item.name`]="props">
+                      <template v-slot:[`item.name`]="props">                       
                         <v-img
                           width="50"
                           v-if="
@@ -945,6 +947,7 @@ import { DateTime } from "luxon";
 import ImageViewerDialog from "@/components/mediaViewers/ImageViewerDialog.vue";
 import PdfViewerDialog from "@/components/mediaViewers/PdfViewerDialog.vue";
 
+
 export default {
   data() {
     return {
@@ -993,6 +996,7 @@ export default {
       finalImageUrl: "",
       detailObj: {},
       attachments: [],
+      prevAttachments:null,
       attachmentsTableHeaders: [
         {
           title: "Name",
@@ -1024,6 +1028,7 @@ export default {
           key: "action",
         },
       ],
+      isattachnemt:false,
       deletedAttachments: [],
       showPdfDialog: false,
       showImageDialog: false,
@@ -1034,6 +1039,7 @@ export default {
       tempPublishingCost: 0.0,
       tempRepublishCost: 0.0,
       isUpdatedFinalAdImage: false,
+      prePromotionObj:null,
     };
   },
   props: {
@@ -1042,16 +1048,40 @@ export default {
     pid: String,
   },
   computed: {
+    isPromotionChanged(){
+     
+      if(this.item.promotionId != 1){     
+      
+      return this.promotionObj.adSize!=this.item.adSize || this.promotionObj.paperName!=this.item.paperName || this.promotionObj.promotionType!=this.item.promotionType 
+      || (this.promotionObj.publishDate !=null && (new Date(this.promotionObj.publishDate).getTime()/1000)!= this.item.publishDate) 
+      || this.promotionObj.designCost!= (typeof this.tempDesignCost === "string" ? Math.round(parseFloat(this.tempDesignCost.replace(/,/g, ""))) : Math.round(parseFloat(this.tempDesignCost))) 
+      || this.promotionObj.publisingCost != (typeof this.tempPublishingCost === "string" ? Math.round(parseFloat(this.tempPublishingCost.replace(/,/g, ""))): Math.round(this.tempPublishingCost))
+      || this.promotionObj.adContent.text!=this.item.adContent.text  || this.isfinalAdImageChanged() || this.isattachnemt;
+      }else{
+        return  this.promotionObj.adSize || this.promotionObj.paperName || this.promotionObj.promotionType!="Paper Advertisement" || this.promotionObj.publishDate||  this.tempDesignCost !=0 
+        ||  this.tempPublishingCost !=0 || this.promotionObj.adContent.text || this.finalImage.length > 0|| this.attachments.length > 0;  
+      }
+    },
+    
+   
+
     formattedTempDesignCost: {
-      get() {
+
+
+    get() {
         // Format the numeric value with commas
-        return this.tempDesignCost.toLocaleString("en-US");
+        
+        return  this.tempDesignCost.toLocaleString("en-US");
       },
       set(value) {
         // Remove commas and parse the string back into a number
         const numericValue = parseFloat(value.replace(/,/g, ""));
+        
         this.tempDesignCost = isNaN(numericValue) ? 0 : numericValue;
+        
       },
+  
+  
     },
     formattedTempPublishingCost: {
       get() {
@@ -1077,8 +1107,11 @@ export default {
           : numericValue;
       },
     },
+    
+
   },
   watch: {
+ 
     selectedTab: function (val) {
       if (val && val == this.item.promotionId) {
         // this.getBuyerRequirement();
@@ -1086,13 +1119,19 @@ export default {
       }
     },
     promotionObj: function (val) {
+
       if (val && val == this.item.promotionId) {
         this.promotionObj = this.item;
+        
         this.promotionObj.publishDate =
           this.item.publishDate != 0 ? new Date(this.item.publishDate) : null;
         //this.getPromotion();
         // this.getBuyerRequirement();
         // this.getBuyerRequirementShareList();
+        this.tempDesignCost=this.item.designCost;
+        // console.log(this.item);
+        // console.log(this.promotionObj);
+
       }
     },
     // pid: function (val) {
@@ -1111,7 +1150,10 @@ export default {
     this.promotionObj.publishDate =
       this.item.publishDate != 0 ? new Date(this.item.publishDate) : null;
     if (this.item.promotionId != 1) {
-      this.getPromotion();
+      
+    this.getPromotion();
+
+    
     }
   },
   mounted() {
@@ -1157,6 +1199,7 @@ export default {
           `${today}T${this.promotionObj.publishTime}`
         ).getTime()/1000;
         this.promotionObj.publishTime = timeEpoch;
+        
         this.promotionObj.designCost = Math.round(this.tempDesignCost);
         this.promotionObj.publisingCost = Math.round(this.tempPublishingCost);
         const options = {
@@ -1200,8 +1243,8 @@ export default {
           `${today}T${this.promotionObj.publishTime}`
         ).getTime()/1000;
         this.promotionObj.publishTime = timeEpoch;
-        this.promotionObj.designCost = Math.round(this.tempDesignCost);
-        this.promotionObj.publisingCost = Math.round(this.tempPublishingCost);
+        this.promotionObj.designCost = typeof this.tempDesignCost === "string" ? Math.round(parseFloat(this.tempDesignCost.replace(/,/g, ""))) : Math.round(parseFloat(this.tempDesignCost)) ;
+        this.promotionObj.publisingCost = typeof this.tempPublishingCost === "string" ? Math.round(parseFloat(this.tempPublishingCost.replace(/,/g, ""))): Math.round(this.tempPublishingCost);
         // this.promotionObj.designCost = this.tempDesignCost.toLocaleString('en-US');
         // this.promotionObj.publisingCost = 0;
         const options = {
@@ -1608,11 +1651,13 @@ export default {
         options,
         (res) => {
           console.log(res.data);
+          
           this.promotionObj = res.data;
           this.promotionObj.publishDate =
             this.item.publishDate != 0 ? new Date(this.item.publishDate*1000) : null;
           //this.promotionObj.designCost = CommonFunctions.getArrayAsCommaSeperatedString(this.promotionObj.designCost);
           this.attachments = this.promotionObj.adContent.attachments;
+          
           this.tempDesignCost = this.promotionObj.designCost
             .toString()
             .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -1629,12 +1674,22 @@ export default {
               this.finalImage = [];
             } else {
               this.finalImage = [];
+              // this.getImage(this.promotionObj.finalAdImage.documentId);
+              
               this.finalImage.push(this.promotionObj.finalAdImage);
             }
           }
-
+         
           console.log("final image get", this.finalAdImage);
           //this.finalImage = this.promotionObj.finalAdImage;
+      
+          if(this.prePromotionObj==null || (this.prePromotionObj.promotionId!=this.promotionObj.promotionId)){           
+            this.prePromotionObj=this.promotionObj;
+
+          }
+          
+
+          
         },
         (error) => {
           console.log(error);
@@ -1648,6 +1703,25 @@ export default {
       );
     },
 
+    // getImage(documentId){     
+    //   const options = {          
+    //       id: documentId,     
+    //     };
+
+    //     Service.getDocument(
+    //       options,
+    //       (res) => {
+    //         console.log(res.data);
+    //         this.finalImage.push(res.data);           
+           
+    //       },
+    //       (error) => {
+    //         console.log(error);
+         
+    //       }
+    //     );
+
+    // },
     setCurrentTime() {
       // If actionTime is empty, set it to current time
       if (!this.actionTime) {
@@ -1773,12 +1847,15 @@ export default {
       this.detailObj = {};
     },
     deleteAttachmentTemp(item) {
+    
+      this.isattachnemt=true;
       //filter using document id
       //remove from temp array
       this.attachments = this.attachments.filter(
         (attachment) => attachment.documentId !== item.documentId
       );
       this.deletedAttachments.push(item);
+    
     },
     createDocument(file) {
       this.setProcessing(true);
@@ -1803,6 +1880,8 @@ export default {
             this.Alert.success("Document added successfully!", false);
             this.documentId = response.data.documentId;
             this.attachments.push(response.data);
+            this.isattachnemt=true;
+           
             //this.promotionObj.finalAdImage = response.data.documentId;
             console.log("event send", response.data);
             console.log("Got DocumentId", this.documentId);
@@ -1878,7 +1957,7 @@ export default {
             this.Alert.success("Document added successfully!", false);
             //this.documentId = response.data.documentId;
             this.finalImage.push(response.data);
-            this.promotionObj.finalAdImage = response.data;
+            // this.promotionObj.finalAdImage = response.data;
             //this.promotionObj.finalAdImage = response.data.documentId;
             console.log("event send", response.data.documentId);
             console.log("Got DocumentId", this.documentId);
@@ -1902,11 +1981,15 @@ export default {
       //filter using document id
       //remove from temp array
       this.finalImage = [];
-      this.promotionObj.finalAdImage = {};
+      // this.promotionObj.finalAdImage = {};
       this.deletedAttachments.push(item);
     },
     viewDocument(item) {
       this.viewItem = item;
+      // console.log(this.viewItem );
+
+   
+      
       if (item.mediaType == "image") {
         this.showImageDialog = true;
       } else if (item.mediaType == "pdf") {
@@ -1966,7 +2049,54 @@ export default {
       this.error = isNaN(parsedValue) && value !== "";
       //this.promotionObj.publisingCost = parsedValue || null;
     },
+
+
+    isAtachementChanged(){  
+      
+     
+     
+  // const prevAttachments = this.promotionObj.adContent.attachments || [];
+  const newAttachments = this.attachments || [];
+
+
+  // If lengths are different, change is detected
+
+  // console.log("hi");
+  // console.log(newAttachments);
+  // console.log(this.prevAttachments);
+  // return true;
+
+    const hasChanged = this.prevAttachments.some(
+    (prev) => !newAttachments.some((newAtt) => newAtt.documentId === prev.documentId)
+  );
+  this.isattachnemt=hasChanged;
+      
+    },
+    isfinalAdImageChanged(){
+
+      const  newImage= this.finalImage[0]?.documentId || null;
+      const prevImage = this.promotionObj.finalAdImage?.documentId || null;
+
+
+      
+    
+
+      if(prevImage && newImage){
+      return newImage != prevImage;
+      }else if((prevImage && !newImage) || (!prevImage && newImage) ){
+      return true;
+
+      }else{
+      return false;
+      }
+    
+
+
+
+  
   },
+  },
+
 };
 </script>
 
