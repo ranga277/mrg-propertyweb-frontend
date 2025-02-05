@@ -861,552 +861,14 @@
                         class="rowContainerWrapper pt-2"
                         style="display: flex; align-items: center"
                       >
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Bedrooms</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="1">
-                          <v-text-field
-                            v-model.number="requestObj.noOfBedrooms"
-                            min="0"
-                            type="number"
-                            label=""
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                            v-on:keypress="isNumberPositive($event)"
-                          ></v-text-field>
-                        </v-col>
-                        <v-col class="pa-0 pl-4" cols="12" md="2">
-                          <div class="pb-2">No of ACs</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="1">
-                          <v-text-field
-                            v-model.number="requestObj.noOfACs"
-                            min="0"
-                            type="number"
-                            label=""
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                            v-on:keypress="isNumberPositive($event)"
-                          ></v-text-field>
-                        </v-col>
-                        <v-col class="pa-0 pl-4" cols="12" md="2">
-                          <div class="pb-2">Attached Bathrooms</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="1">
-                          <v-text-field
-                            v-model.number="requestObj.noOfAttachedBathrooms"
-                            min="0"
-                            type="number"
-                            label=""
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                            v-on:keypress="isNumberPositive($event)"
-                          ></v-text-field>
-                        </v-col>
-                        <v-col class="pa-0 pl-4" cols="12" md="2">
-                          <div class="pb-2">Common Bathrooms</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="1">
-                          <v-text-field
-                            v-model.number="requestObj.noOfCommonBathrooms"
-                            min="0"
-                            type="number"
-                            label=""
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                            v-on:keypress="isNumberPositive($event)"
-                          ></v-text-field>
-                        </v-col>
-                      </v-row>
-                      <v-row
-                        class="rowContainerWrapper pt-2"
-                        style="display: flex; align-items: center"
-                      >
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Other Rooms</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="1">
-                          <v-text-field
-                            v-model.number="requestObj.noOfOtherRooms"
-                            min="0"
-                            type="number"
-                            label=""
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                            v-on:keypress="isNumberPositive($event)"
-                          ></v-text-field>
-                        </v-col>
-                      </v-row>
-                      <v-row
-                        class="rowContainerWrapper pt-2"
-                        style="font-size: 18px; border-bottom: 1px solid gray"
-                      >
-                      </v-row>
-
-                      <v-row class="rowContainerWrapper pt-4">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Application</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="3">
-                          <v-select
-                            v-model="requestObj.application"
-                            hide-details
-                            density="compact"
-                            variant="outlined"
-                            :items="applicationList"
-                            placeholder="Select application type"
+                        <v-col class="px-0 pt-0" cols="12">
+                          <v-btn
+                            style="display: flex"
+                            class="main-txt-color-class"
+                            @click="addFloors"
+                            >+ Add Floor</v-btn
                           >
-                          </v-select>
                         </v-col>
-                      </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Land Extent</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="1">
-                          <v-text-field
-                            v-model.number="requestObj.landAreaPerch"
-                            min="0"
-                            type="number"
-                            label=""
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                            v-on:keypress="isNumberPositive($event)"
-                          ></v-text-field>
-                        </v-col>
-                      </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">House Area Sqft</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="1">
-                          <v-text-field
-                            v-model.number="requestObj.houseAreaSqft"
-                            min="0"
-                            type="number"
-                            label=""
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                            v-on:keypress="isNumberPositive($event)"
-                          ></v-text-field>
-                        </v-col>
-                      </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Parking Covered</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="1">
-                          <v-text-field
-                            v-model.number="requestObj.noOfCoveredParkings"
-                            type="number"
-                            min="0"
-                            label=""
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                            v-on:keypress="isNumberPositive($event)"
-                          ></v-text-field>
-                        </v-col>
-                      </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Parking Uncovered</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="1">
-                          <v-text-field
-                            v-model.number="requestObj.noOfUnCoveredParkings"
-                            type="number"
-                            min="0"
-                            label=""
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                            v-on:keypress="isNumberPositive($event)"
-                          ></v-text-field>
-                        </v-col>
-                      </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Access Road</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="3">
-                          <v-select
-                            v-model="requestObj.accessRoad"
-                            hide-details
-                            density="compact"
-                            variant="outlined"
-                            :items="accessRoadList"
-                            placeholder="Select access road type"
-                          >
-                          </v-select>
-                        </v-col>
-                      </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Road Width(ft)</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="1">
-                          <v-text-field
-                            type="number"
-                            label=""
-                            v-model.number="requestObj.roadWidth"
-                            min="0"
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                            v-on:keypress="isNumberPositive($event)"
-                          ></v-text-field>
-                        </v-col>
-                      </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Condition</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="3">
-                          <v-select
-                            v-model="requestObj.condition"
-                            hide-details
-                            density="compact"
-                            variant="outlined"
-                            :items="conditionList"
-                            placeholder="Select condition"
-                          >
-                          </v-select>
-                        </v-col>
-                      </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">House Direction</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="3">
-                          <v-select
-                            v-model="requestObj.houseDirection"
-                            hide-details
-                            density="compact"
-                            variant="outlined"
-                            :items="directionList"
-                            placeholder="Select house direction"
-                          >
-                          </v-select>
-                        </v-col>
-                      </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div style="display: flex; gap: 5px">
-                            Furniture
-                            <div style="color: red">*</div>
-                          </div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="3">
-                          <v-select
-                            class="custom-error-field"
-                            hide-details
-                            placeholder="Select furniture type"
-                            variant="outlined"
-                            density="compact"
-                            :items="[
-                              {
-                                name: 'Unfurnished',
-                                value: 'Unfurnished',
-                              },
-                              {
-                                name: 'Furnished',
-                                value: 'Furnished',
-                              },
-                              {
-                                name: 'Semi Furnished',
-                                value: 'Semi Furnished',
-                              },
-                            ]"
-                            v-model="requestObj.furniture"
-                            item-title="name"
-                            item-value="value"
-                            required
-                            :rules="[isRequired]"
-                          >
-                          </v-select>
-                        </v-col>
-                      </v-row>
-
-                      <v-row
-                        class="rowContainerWrapper pt-2"
-                        v-if="requestObj.rentOrSell == 'RENT'"
-                      >
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">
-                            Pets Allowed
-                            <!-- {{ requestObj.petsAllowed }} -->
-                          </div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="3">
-                          <v-checkbox
-                            v-model="requestObj.petsAllowed"
-                            hide-details
-                            density="compact"
-                            :color="primaryColor"
-                          >
-                          </v-checkbox>
-                        </v-col>
-                      </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Hot Water</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="3">
-                          <v-select
-                            class="custom-error-field"
-                            hide-details
-                            placeholder="Select hot water type"
-                            variant="outlined"
-                            density="compact"
-                            :items="[
-                              {
-                                name: 'Geyser',
-                                value: 'Geyser',
-                              },
-                              {
-                                name: 'Solar',
-                                value: 'Solar',
-                              },
-                            ]"
-                            v-model="requestObj.hotWater"
-                            item-title="name"
-                            item-value="value"
-                            clearable
-                          >
-                          </v-select>
-                        </v-col>
-                      </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div style="display: flex; gap: 5px">
-                            3-Phase
-                            <!-- {{ requestObj.electricity }} -->
-                            <!-- <div style="color: red">*</div> -->
-                          </div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="3">
-                          <v-checkbox
-                            v-model="requestObj.electricity"
-                            value="3-Phase"
-                            hide-details
-                            density="compact"
-                            :color="primaryColor"
-                            @update:modelValue="setElectricity"
-                          >
-                          </v-checkbox>
-                          <!-- <v-select
-                            class="custom-error-field"
-                            hide-details
-                            placeholder="Select electricity type"
-                            variant="outlined"
-                            density="compact"
-                            :items="[
-                              {
-                                name: '3-Phase',
-                                value: '3-Phase',
-                              },
-                              {
-                                name: 'Single Phase',
-                                value: 'Single Phase',
-                              },
-                            ]"
-                            v-model="requestObj.electricity"
-                            item-title="name"
-                            item-value="value"
-                            required
-                            :rules="[isRequired]"
-                          >
-                          </v-select> -->
-                        </v-col>
-                      </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">
-                            Solar
-                            <!-- {{ requestObj.solar }} -->
-                          </div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="3">
-                          <v-checkbox
-                            v-model="requestObj.solar"
-                            hide-details
-                            density="compact"
-                            :color="primaryColor"
-                            @update:modelValue="resetSolar"
-                          >
-                          </v-checkbox>
-                        </v-col>
-                      </v-row>
-                      <v-row
-                        class="rowContainerWrapper pt-2"
-                        v-if="requestObj.solar"
-                        style="display: flex; align-items: center"
-                      >
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div>Solar Type</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="2">
-                          <v-select
-                            class="custom-error-field"
-                            hide-details
-                            placeholder="Select solar type"
-                            variant="outlined"
-                            density="compact"
-                            :items="[
-                              {
-                                name: 'Grid Type',
-                                value: 'Grid Type',
-                              },
-                              {
-                                name: 'Off Grid',
-                                value: 'Off Grid',
-                              },
-                              {
-                                name: 'Grid Type & Off Grid',
-                                value: 'Grid Type & Off Grid',
-                              },
-                            ]"
-                            v-model="requestObj.solarType"
-                            item-title="name"
-                            item-value="value"
-                          >
-                          </v-select>
-                        </v-col>
-                        <v-col class="pa-0 pl-4" cols="12" md="2">
-                          <div>Solar Power(kWh)</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="2">
-                          <v-text-field
-                            v-model.number="requestObj.solarPowerValue"
-                            type="number"
-                            min="0"
-                            label=""
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                            v-on:keypress="isNumberPositive($event)"
-                          ></v-text-field>
-                        </v-col>
-                      </v-row>
-                      <!-- <v-row
-                        class="rowContainerWrapper pt-2"
-                        v-if="requestObj.solar"
-                      >
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Solar Power(kWh)</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="1">
-                          <v-text-field
-                            v-model.number="requestObj.solarPowerValue"
-                            type="number"
-                            min="0"
-                            label=""
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                            v-on:keypress="isNumberPositive($event)"
-                          ></v-text-field>
-                        </v-col>
-                      </v-row> -->
-
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Views</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="3">
-                          <v-combobox
-                            density="compact"
-                            variant="outlined"
-                            hide-details
-                            multiple
-                            placeholder="Views"
-                            v-model="requestObj.views"
-                            :items="viewsList"
-                            :item-color="primaryColor"
-                          ></v-combobox>
-                        </v-col>
-                      </v-row>
-                      <!-- <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Other bath rooms</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="1">
-                          <v-text-field
-                            v-model.number="requestObj.noOfOtherBathrooms"
-                            type="number"
-                            min="0"
-                            hide-details
-                            density="compact"
-                            variant="outlined"
-                            v-on:keypress="isNumberPositive($event)"
-                          >
-                          </v-text-field>
-                        </v-col>
-                      </v-row> -->
-
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div style="display: flex; gap: 5px">
-                            No.of Floors
-                          </div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="1">
-                          <v-text-field
-                            v-model="requestObj.noOfFloors"
-                            hide-details
-                            density="compact"
-                            variant="outlined"
-                            readonly
-                          >
-                          </v-text-field>
-                        </v-col>
-                      </v-row>
-
-                      <v-row class="rowContainerWrapper pt-2">
                         <v-col
                           v-for="(item, idx) in requestObj.floors"
                           :key="idx"
@@ -1588,21 +1050,602 @@
                             </div>
                           </div>
                         </v-col>
-                        <v-col class="px-0 pt-0" cols="12">
-                          <v-btn
-                            style="display: flex"
-                            class="main-txt-color-class"
-                            @click="addFloors"
-                            >+ Add Floor</v-btn
-                          >
+                      </v-row>
+                      <v-row
+                        class="rowContainerWrapper pt-2"
+                        style="display: flex; align-items: center"
+                      >
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Bedrooms</div>
                         </v-col>
+                        <v-col class="pa-0" cols="12" md="1">
+                          <v-text-field
+                            v-model.number="requestObj.noOfBedrooms"
+                            min="0"
+                            type="number"
+                            label=""
+                            variant="outlined"
+                            density="compact"
+                            persistent-counter
+                            placeholder=""
+                            bg-color="white"
+                            hide-details
+                            v-on:keypress="isNumberPositive($event)"
+                          ></v-text-field>
+                        </v-col>
+                        <v-col class="pa-0 pl-4" cols="12" md="2">
+                          <div class="pb-2">No of ACs</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="1">
+                          <v-text-field
+                            v-model.number="requestObj.noOfACs"
+                            min="0"
+                            type="number"
+                            label=""
+                            variant="outlined"
+                            density="compact"
+                            persistent-counter
+                            placeholder=""
+                            bg-color="white"
+                            hide-details
+                            v-on:keypress="isNumberPositive($event)"
+                          ></v-text-field>
+                        </v-col>
+                        <v-col class="pa-0 pl-4" cols="12" md="2">
+                          <div class="pb-2">Attached Bathrooms</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="1">
+                          <v-text-field
+                            v-model.number="requestObj.noOfAttachedBathrooms"
+                            min="0"
+                            type="number"
+                            label=""
+                            variant="outlined"
+                            density="compact"
+                            persistent-counter
+                            placeholder=""
+                            bg-color="white"
+                            hide-details
+                            v-on:keypress="isNumberPositive($event)"
+                          ></v-text-field>
+                        </v-col>
+                        <v-col class="pa-0 pl-4" cols="12" md="2">
+                          <div class="pb-2">Common Bathrooms</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="1">
+                          <v-text-field
+                            v-model.number="requestObj.noOfCommonBathrooms"
+                            min="0"
+                            type="number"
+                            label=""
+                            variant="outlined"
+                            density="compact"
+                            persistent-counter
+                            placeholder=""
+                            bg-color="white"
+                            hide-details
+                            v-on:keypress="isNumberPositive($event)"
+                          ></v-text-field>
+                        </v-col>
+                      </v-row>
+                      <v-row
+                        class="rowContainerWrapper pt-2"
+                        style="display: flex; align-items: center"
+                      >
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Other Rooms</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="1">
+                          <v-text-field
+                            v-model.number="requestObj.noOfOtherRooms"
+                            min="0"
+                            type="number"
+                            label=""
+                            variant="outlined"
+                            density="compact"
+                            persistent-counter
+                            placeholder=""
+                            bg-color="white"
+                            hide-details
+                            v-on:keypress="isNumberPositive($event)"
+                          ></v-text-field>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div style="display: flex; gap: 5px">
+                            No.of Floors
+                          </div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="1">
+                          <v-text-field
+                            v-model="requestObj.noOfFloors"
+                            hide-details
+                            density="compact"
+                            variant="outlined"
+                            readonly
+                          >
+                          </v-text-field>
+                        </v-col>
+                      </v-row>
+                      <v-row
+                        class="rowContainerWrapper pt-2"
+                        style="font-size: 18px; border-bottom: 1px solid gray"
+                      >
+                      </v-row>
+
+                      <v-row class="rowContainerWrapper pt-4">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Application</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-select
+                            v-model="requestObj.application"
+                            hide-details
+                            density="compact"
+                            variant="outlined"
+                            :items="applicationList"
+                            item-title=""
+                            item-value=""
+                            placeholder="Select application type"
+                          >
+                          </v-select>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Land Extent (perches)</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="1">
+                          <v-text-field
+                            v-model.number="requestObj.landAreaPerch"
+                            min="0"
+                            type="number"
+                            label=""
+                            variant="outlined"
+                            density="compact"
+                            persistent-counter
+                            placeholder=""
+                            bg-color="white"
+                            hide-details
+                            v-on:keypress="isNumberPositive($event)"
+                          ></v-text-field>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Area Sqft</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="1">
+                          <v-text-field
+                            v-model.number="requestObj.houseAreaSqft"
+                            min="0"
+                            type="number"
+                            label=""
+                            variant="outlined"
+                            density="compact"
+                            persistent-counter
+                            placeholder=""
+                            bg-color="white"
+                            hide-details
+                            v-on:keypress="isNumberPositive($event)"
+                          ></v-text-field>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Condition</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-select
+                            v-model="requestObj.condition"
+                            hide-details
+                            density="compact"
+                            variant="outlined"
+                            :items="conditionList"
+                            placeholder="Select condition"
+                          >
+                          </v-select>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">House Direction</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-select
+                            v-model="requestObj.houseDirection"
+                            hide-details
+                            density="compact"
+                            variant="outlined"
+                            :items="directionList"
+                            placeholder="Select house direction"
+                          >
+                          </v-select>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div style="display: flex; gap: 5px">
+                            Furnished
+                            <div style="color: red">*</div>
+                          </div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-select
+                            class="custom-error-field"
+                            hide-details
+                            placeholder="Select furniture type"
+                            variant="outlined"
+                            density="compact"
+                            :items="[
+                              {
+                                name: 'Unfurnished',
+                                value: 'Unfurnished',
+                              },
+                              {
+                                name: 'Furnished',
+                                value: 'Furnished',
+                              },
+                              {
+                                name: 'Semi Furnished',
+                                value: 'Semi Furnished',
+                              },
+                            ]"
+                            v-model="requestObj.furniture"
+                            item-title="name"
+                            item-value="value"
+                            required
+                            :rules="[isRequired]"
+                          >
+                          </v-select>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Parking Covered</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="1">
+                          <v-text-field
+                            v-model.number="requestObj.noOfCoveredParkings"
+                            type="number"
+                            min="0"
+                            label=""
+                            variant="outlined"
+                            density="compact"
+                            persistent-counter
+                            placeholder=""
+                            bg-color="white"
+                            hide-details
+                            v-on:keypress="isNumberPositive($event)"
+                          ></v-text-field>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Parking Uncovered</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="1">
+                          <v-text-field
+                            v-model.number="requestObj.noOfUnCoveredParkings"
+                            type="number"
+                            min="0"
+                            label=""
+                            variant="outlined"
+                            density="compact"
+                            persistent-counter
+                            placeholder=""
+                            bg-color="white"
+                            hide-details
+                            v-on:keypress="isNumberPositive($event)"
+                          ></v-text-field>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Road Condition</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-select
+                            v-model="requestObj.accessRoad"
+                            hide-details
+                            density="compact"
+                            variant="outlined"
+                            :items="accessRoadList"
+                            placeholder="Select road condition"
+                          >
+                          </v-select>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Road Width(ft)</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="1">
+                          <v-text-field
+                            type="number"
+                            label=""
+                            v-model.number="requestObj.roadWidth"
+                            min="0"
+                            variant="outlined"
+                            density="compact"
+                            persistent-counter
+                            placeholder=""
+                            bg-color="white"
+                            hide-details
+                            v-on:keypress="isNumberPositive($event)"
+                          ></v-text-field>
+                        </v-col>
+                      </v-row>
+                      <v-row
+                        class="rowContainerWrapper pt-2"
+                        v-if="requestObj.rentOrSell == 'RENT'"
+                        style="
+                              display: flex;
+                              align-items: center;
+                            "
+                      >
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">
+                            Pets Allowed
+                            <!-- {{ requestObj.petsAllowed }} -->
+                          </div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-checkbox
+                            v-model="requestObj.petsAllowed"
+                            hide-details
+                            density="compact"
+                            :color="primaryColor"
+                            @update:modelValue="setPetsAllowedCondition"
+                          >
+                          </v-checkbox>
+                        </v-col>
+                      </v-row>
+                      <v-row
+                        class="rowContainerWrapper pt-2"
+                        v-if="requestObj.rentOrSell == 'RENT' && requestObj.petsAllowed"
+                      >
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">
+                            Pets Allowed Conditions
+                            <!-- {{ requestObj.petsAllowed }} -->
+                          </div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-textarea
+                            rows="2"
+                            v-model="requestObj.petsAllowedCondition"
+                            variant="outlined"
+                            density="compact"
+                            placeholder="Enter pets allowed condition"
+                            bg-color="white"
+                            hide-details
+                          ></v-textarea>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2" style="
+                              display: flex;
+                              align-items: center;
+                            ">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Hot Water</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-row
+                            class="rowContainerWrapper"
+                            style="
+                              display: flex;
+                              gap: 20px;
+                              align-items: center;
+                            "
+                          >
+                            <v-checkbox
+                              v-model="requestObj.hotWater"
+                              value="Geyser"
+                              label="Geyser"
+                              hide-details
+                              density="compact"
+                              :color="primaryColor"
+                            >
+                            </v-checkbox>
+                            <v-checkbox
+                              v-model="requestObj.hotWater"
+                              value="Solar"
+                              label="Solar"
+                              hide-details
+                              density="compact"
+                              :color="primaryColor"
+                            >
+                            </v-checkbox>
+                          </v-row>
+                        </v-col>
+                      </v-row>
+                      <v-row
+                        class="rowContainerWrapper pt-2"
+                        style="display: flex; align-items: center"
+                      >
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div style="display: flex; gap: 5px">
+                            3-Phase Electricity
+                            <!-- {{ requestObj.electricity }} -->
+                            <!-- <div style="color: red">*</div> -->
+                          </div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-checkbox
+                            v-model="requestObj.electricity"
+                            value="3-Phase"
+                            hide-details
+                            density="compact"
+                            :color="primaryColor"
+                            @update:modelValue="setElectricity"
+                          >
+                          </v-checkbox>
+                          <!-- <v-select
+                            class="custom-error-field"
+                            hide-details
+                            placeholder="Select electricity type"
+                            variant="outlined"
+                            density="compact"
+                            :items="[
+                              {
+                                name: '3-Phase',
+                                value: '3-Phase',
+                              },
+                              {
+                                name: 'Single Phase',
+                                value: 'Single Phase',
+                              },
+                            ]"
+                            v-model="requestObj.electricity"
+                            item-title="name"
+                            item-value="value"
+                            required
+                            :rules="[isRequired]"
+                          >
+                          </v-select> -->
+                        </v-col>
+                      </v-row>
+                      <v-row
+                        class="rowContainerWrapper pt-2"
+                        style="display: flex; align-items: center"
+                      >
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div>
+                            Solar Electricity
+                            <!-- {{ requestObj.solar }} -->
+                          </div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-checkbox
+                            v-model="requestObj.solar"
+                            hide-details
+                            density="compact"
+                            :color="primaryColor"
+                            @update:modelValue="resetSolar"
+                          >
+                          </v-checkbox>
+                        </v-col>
+                      </v-row>
+                      <v-row
+                        class="rowContainerWrapper pt-2"
+                        v-if="requestObj.solar"
+                        style="display: flex; align-items: center"
+                      >
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div>Type</div>
+                        </v-col>
+                        <v-col class="pa-0 pr-4" cols="12" md="2">
+                          <v-select
+                            class="custom-error-field"
+                            hide-details
+                            placeholder="Select solar type"
+                            variant="outlined"
+                            density="compact"
+                            :items="[
+                              {
+                                name: 'Grid Tied',
+                                value: 'Grid Tied',
+                              },
+                              {
+                                name: 'Off Grid',
+                                value: 'Off Grid',
+                              },
+                              {
+                                name: 'Grid Tied & Off Grid',
+                                value: 'Grid Tied & Off Grid',
+                              },
+                            ]"
+                            v-model="requestObj.solarType"
+                            item-title="name"
+                            item-value="value"
+                          >
+                          </v-select>
+                        </v-col>
+                        <v-col class="pa-0 pl-4" cols="12" md="2">
+                          <div>Power (kWh)</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="2">
+                          <v-text-field
+                            v-model.number="requestObj.solarPowerValue"
+                            type="number"
+                            min="0"
+                            label=""
+                            variant="outlined"
+                            density="compact"
+                            persistent-counter
+                            placeholder=""
+                            bg-color="white"
+                            hide-details
+                            v-on:keypress="isNumberPositive($event)"
+                          ></v-text-field>
+                        </v-col>
+                      </v-row>
+                      <!-- <v-row
+                        class="rowContainerWrapper pt-2"
+                        v-if="requestObj.solar"
+                      >
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Solar Power(kWh)</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="1">
+                          <v-text-field
+                            v-model.number="requestObj.solarPowerValue"
+                            type="number"
+                            min="0"
+                            label=""
+                            variant="outlined"
+                            density="compact"
+                            persistent-counter
+                            placeholder=""
+                            bg-color="white"
+                            hide-details
+                            v-on:keypress="isNumberPositive($event)"
+                          ></v-text-field>
+                        </v-col>
+                      </v-row> -->
+
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Views</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-combobox
+                            density="compact"
+                            variant="outlined"
+                            hide-details
+                            multiple
+                            placeholder="Views"
+                            v-model="requestObj.views"
+                            :items="viewsList"
+                            :item-color="primaryColor"
+                          ></v-combobox>
+                        </v-col>
+                      </v-row>
+                      <!-- <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Other bath rooms</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="1">
+                          <v-text-field
+                            v-model.number="requestObj.noOfOtherBathrooms"
+                            type="number"
+                            min="0"
+                            hide-details
+                            density="compact"
+                            variant="outlined"
+                            v-on:keypress="isNumberPositive($event)"
+                          >
+                          </v-text-field>
+                        </v-col>
+                      </v-row> -->
+
+                      <v-row class="rowContainerWrapper pt-2">
                         <v-col class="px-0 pt-0" cols="12">
                           <v-row
                             class="rowContainerWrapper my-2"
-                            style="
-                              font-size: 20px;
-                              font-weight: bold;
-                            "
+                            style="font-size: 20px; font-weight: bold"
                           >
                             Individual House Features
                           </v-row>
@@ -1613,10 +1656,11 @@
                               display: flex;
                               border-bottom: 1px solid black;
                               font-size: 18px;
+                              gap: 20px;
                             "
                           >
-                          Living And Common Areas
-                            <v-spacer></v-spacer>
+                            Living And Common Areas
+                            <!-- <v-spacer></v-spacer> -->
                             <div
                               @click="addNewItem('Living And Common Areas')"
                               style="display: flex"
@@ -1645,7 +1689,9 @@
                             "
                           >
                             <div
-                              v-for="(item, idx) in requestObj.livingAndCommonAreas"
+                              v-for="(
+                                item, idx
+                              ) in requestObj.livingAndCommonAreas"
                               :key="idx"
                               class="d-flex align-center"
                             >
@@ -1665,10 +1711,11 @@
                               display: flex;
                               border-bottom: 1px solid black;
                               font-size: 18px;
+                              gap: 20px;
                             "
                           >
-                          Bedrooms And Bathrooms
-                            <v-spacer></v-spacer>
+                            Bedrooms And Bathrooms
+                            <!-- <v-spacer></v-spacer> -->
                             <div
                               @click="addNewItem('Bedrooms And Bathrooms')"
                               style="display: flex"
@@ -1697,7 +1744,9 @@
                             "
                           >
                             <div
-                              v-for="(item, idx) in requestObj.bedroomsAndBathrooms"
+                              v-for="(
+                                item, idx
+                              ) in requestObj.bedroomsAndBathrooms"
                               :key="idx"
                               class="d-flex align-center"
                             >
@@ -1717,10 +1766,11 @@
                               display: flex;
                               border-bottom: 1px solid black;
                               font-size: 18px;
+                              gap: 20px;
                             "
                           >
-                          Kitchen And Dining
-                            <v-spacer></v-spacer>
+                            Kitchen And Dining
+                            <!-- <v-spacer></v-spacer> -->
                             <div
                               @click="addNewItem('Kitchen And Dining')"
                               style="display: flex"
@@ -1769,10 +1819,11 @@
                               display: flex;
                               border-bottom: 1px solid black;
                               font-size: 18px;
+                              gap: 20px;
                             "
                           >
-                          Laundry And Storage
-                            <v-spacer></v-spacer>
+                            Laundry And Storage
+                            <!-- <v-spacer></v-spacer> -->
                             <div
                               @click="addNewItem('Laundry And Storage')"
                               style="display: flex"
@@ -1801,7 +1852,9 @@
                             "
                           >
                             <div
-                              v-for="(item, idx) in requestObj.laundryAndStorage"
+                              v-for="(
+                                item, idx
+                              ) in requestObj.laundryAndStorage"
                               :key="idx"
                               class="d-flex align-center"
                             >
@@ -1821,10 +1874,11 @@
                               display: flex;
                               border-bottom: 1px solid black;
                               font-size: 18px;
+                              gap: 20px;
                             "
                           >
-                          Staff And Service Quarters
-                            <v-spacer></v-spacer>
+                            Staff And Service Quarters
+                            <!-- <v-spacer></v-spacer> -->
                             <div
                               @click="addNewItem('Staff And Service Quarters')"
                               style="display: flex"
@@ -1853,7 +1907,9 @@
                             "
                           >
                             <div
-                              v-for="(item, idx) in requestObj.staffAndServiceQuarters"
+                              v-for="(
+                                item, idx
+                              ) in requestObj.staffAndServiceQuarters"
                               :key="idx"
                               class="d-flex align-center"
                             >
@@ -1873,10 +1929,11 @@
                               display: flex;
                               border-bottom: 1px solid black;
                               font-size: 18px;
+                              gap: 20px;
                             "
                           >
-                          Security And Safety
-                            <v-spacer></v-spacer>
+                            Security And Safety
+                            <!-- <v-spacer></v-spacer> -->
                             <div
                               @click="addNewItem('Security And Safety')"
                               style="display: flex"
@@ -1905,7 +1962,9 @@
                             "
                           >
                             <div
-                              v-for="(item, idx) in requestObj.securityAndSafety"
+                              v-for="(
+                                item, idx
+                              ) in requestObj.securityAndSafety"
                               :key="idx"
                               class="d-flex align-center"
                             >
@@ -1925,10 +1984,11 @@
                               display: flex;
                               border-bottom: 1px solid black;
                               font-size: 18px;
+                              gap: 20px;
                             "
                           >
-                          Utility And Technology
-                            <v-spacer></v-spacer>
+                            Utility And Technology
+                            <!-- <v-spacer></v-spacer> -->
                             <div
                               @click="addNewItem('Utility And Technology')"
                               style="display: flex"
@@ -1957,7 +2017,9 @@
                             "
                           >
                             <div
-                              v-for="(item, idx) in requestObj.utilityAndTechnology"
+                              v-for="(
+                                item, idx
+                              ) in requestObj.utilityAndTechnology"
                               :key="idx"
                               class="d-flex align-center"
                             >
@@ -1977,12 +2039,19 @@
                               display: flex;
                               border-bottom: 1px solid black;
                               font-size: 18px;
+                              gap: 20px;
                             "
                           >
-                          Outdoor And Infrastructure
-                            <v-spacer></v-spacer>
+                            Outdoor And Infrastructure
+                            <!-- <v-spacer></v-spacer> -->
                             <div
-                              @click="addNewItem('Outdoor And Infrastructure',false,true)"
+                              @click="
+                                addNewItem(
+                                  'Outdoor And Infrastructure',
+                                  false,
+                                  true
+                                )
+                              "
                               style="display: flex"
                             >
                               <v-icon
@@ -2009,7 +2078,9 @@
                             "
                           >
                             <div
-                              v-for="(item, idx) in requestObj.outdoorAndInfrastructure"
+                              v-for="(
+                                item, idx
+                              ) in requestObj.outdoorAndInfrastructure"
                               :key="idx"
                               class="d-flex align-center"
                             >
@@ -2032,10 +2103,11 @@
                               display: flex;
                               border-bottom: 1px solid black;
                               font-size: 18px;
+                              gap: 20px;
                             "
                           >
-                          Additional Features
-                            <v-spacer></v-spacer>
+                            Additional Features
+                            <!-- <v-spacer></v-spacer> -->
                             <div
                               @click="addNewItem('Additional Features')"
                               style="display: flex"
@@ -2064,7 +2136,9 @@
                             "
                           >
                             <div
-                              v-for="(item, idx) in requestObj.additionalFeatures"
+                              v-for="(
+                                item, idx
+                              ) in requestObj.additionalFeatures"
                               :key="idx"
                               class="d-flex align-center"
                             >
@@ -3508,10 +3582,11 @@ export default {
         noOfOtherRooms: 0,
         // noOfOtherBathrooms: 0,
         petsAllowed: false,
+        petsAllowedCondition: null,
         noOfCoveredParkings: 0,
         noOfUnCoveredParkings: 0,
         furniture: null,
-        hotWater: null,
+        hotWater: [],
         electricity: "Single Phase",
         solar: false,
         solarType: null,
@@ -3610,9 +3685,9 @@ export default {
         "Commercial",
         "Semi Commercial",
         "Main Road Facing",
-        "House and Land Value",
+        "House @ Land Value",
       ],
-      accessRoadList: ["Carpetted", "Tar", "Concrete", "Gravel", "Brick"],
+      accessRoadList: ["Carpetted", "Concrete", "Gravel", "Interlock", "Tar"],
       indoorFeatures: [
         { name: "Maid's Room" },
         { name: "Maid's Toilet" },
@@ -3939,10 +4014,7 @@ export default {
         (this.requestObj.floors.length == 0 ||
           (this.requestObj.floors.length > 0 &&
             this.requestObj.floors.filter(
-              (x) =>
-                (x.ground != null) &&
-                (x.ground != "" ) &&
-                (x.ground != undefined)
+              (x) => x.ground != null && x.ground != "" && x.ground != undefined
             ).length == this.requestObj.floors.length))
       ) {
         this.setProcessing(true);
@@ -4081,10 +4153,7 @@ export default {
         (this.requestObj.floors.length == 0 ||
           (this.requestObj.floors.length > 0 &&
             this.requestObj.floors.filter(
-              (x) =>
-                (x.ground != null) &&
-                (x.ground != "" ) &&
-                (x.ground != undefined)
+              (x) => x.ground != null && x.ground != "" && x.ground != undefined
             ).length == this.requestObj.floors.length))
       ) {
         this.setProcessing(true);
@@ -5292,6 +5361,11 @@ export default {
           totalACs = totalACs + element.noOfACs;
         }
         this.requestObj.noOfACs = totalACs;
+      }
+    },
+    setPetsAllowedCondition(val){
+      if (!val) {
+        this.requestObj.petsAllowedCondition = null;
       }
     },
     resetManagementFee(item) {

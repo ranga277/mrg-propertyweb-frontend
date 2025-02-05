@@ -899,7 +899,7 @@ export default {
         "Commercial",
         "Semi Commercial",
         "Main Road Facing",
-        "House and Land Value",
+        "House @ Land Value",
       ],
       directionsTypes: [
         "North",

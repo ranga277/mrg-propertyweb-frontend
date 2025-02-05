@@ -349,6 +349,19 @@
                   }}
                 </div>
               </template>
+              <template v-slot:[`item.address`]="{ item }">
+                <div v-if="item.addressAssessmentNo">
+                  {{ item.addressAssessmentNo }}
+                  {{ item.addressStreetName || item.addressTown ? ',' : '' }}
+                </div>
+                <div v-if="item.addressStreetName">
+                  {{ item.addressStreetName }}
+                  {{ item.addressTown ? ',' : '' }}
+                </div>
+                <div v-if="item.addressTown">
+                  {{ item.addressTown }}
+                </div>
+              </template>
             </v-data-table>
 
             <!-- <v-row> -->
