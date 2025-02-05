@@ -147,7 +147,9 @@
                   </v-row>
                   <v-row class="rowContainerWrapper align-center">
                     <v-col
-                      class="pa-0" cols="12" md="12"
+                      class="pa-0"
+                      cols="12"
+                      md="12"
                       style="display: flex; flex-direction: column; gap: 10px"
                     >
                       <v-row
@@ -169,7 +171,7 @@
                             :style="{ color: primaryColor }"
                             style="cursor: pointer"
                           >
-                            Add new
+                            Add New
                           </div>
                         </v-row>
                       </v-row>
@@ -260,7 +262,9 @@
                   </v-col> -->
                   <v-row class="rowContainerWrapper align-center">
                     <v-col
-                      class="pa-0" cols="12" md="12"
+                      class="pa-0"
+                      cols="12"
+                      md="12"
                       style="display: flex; flex-direction: column; gap: 10px"
                     >
                       <v-row
@@ -282,7 +286,7 @@
                             :style="{ color: primaryColor }"
                             style="cursor: pointer"
                           >
-                            Add new
+                            Add New
                           </div>
                         </v-row>
                       </v-row>
@@ -391,7 +395,9 @@
                   </v-col> -->
                   <v-row class="rowContainerWrapper align-center">
                     <v-col
-                      class="pa-0" cols="12" md="12"
+                      class="pa-0"
+                      cols="12"
+                      md="12"
                       style="display: flex; flex-direction: column; gap: 10px"
                     >
                       <v-row
@@ -413,7 +419,7 @@
                             :style="{ color: primaryColor }"
                             style="cursor: pointer"
                           >
-                            Add new
+                            Add New
                           </div>
                         </v-row>
                       </v-row>
@@ -524,7 +530,9 @@
                   </v-col> -->
                   <v-row class="rowContainerWrapper align-center">
                     <v-col
-                      class="pa-0" cols="12" md="12"
+                      class="pa-0"
+                      cols="12"
+                      md="12"
                       style="display: flex; flex-direction: column; gap: 10px"
                     >
                       <v-row
@@ -546,7 +554,7 @@
                             :style="{ color: primaryColor }"
                             style="cursor: pointer"
                           >
-                            Add new
+                            Add New
                           </div>
                         </v-row>
                       </v-row>
@@ -661,7 +669,9 @@
                   </v-col> -->
                   <v-row class="rowContainerWrapper align-center">
                     <v-col
-                      class="pa-0" cols="12" md="12"
+                      class="pa-0"
+                      cols="12"
+                      md="12"
                       style="display: flex; flex-direction: column; gap: 10px"
                     >
                       <v-row
@@ -683,7 +693,7 @@
                             :style="{ color: primaryColor }"
                             style="cursor: pointer"
                           >
-                            Add new
+                            Add New
                           </div>
                         </v-row>
                       </v-row>
@@ -798,7 +808,7 @@
 
                   <v-row
                     class="rowContainerWrapper"
-                    style="display: flex; align-items: center;"
+                    style="display: flex; align-items: center"
                   >
                     <v-col class="pa-0" cols="12" md="2">
                       <div style="display: flex">Standby Generator</div>
@@ -841,43 +851,34 @@
                   </v-row>
                   <v-row
                     class="rowContainerWrapper"
-                    style="
-                      display: flex;
-                      align-items: center;
-                    "
+                    style="display: flex; align-items: center"
                   >
-                  <v-col class="pa-0" cols="12" md="2">
-                    <div style="display: flex">Parking</div>
-                  </v-col>
-                  <v-col class="pa-0" cols="12" md="3">
-                    <div
-                      class="d-flex align-center"
-                      style="gap: 10px; justify-content: flex-end"
-                    >
+                    <v-col class="pa-0" cols="12" md="2">
+                      <div style="display: flex">Parking</div>
+                    </v-col>
+                    <v-col class="pa-0" cols="12" md="5">
                       <div
                         class="d-flex align-center"
-                        v-for="(item, idx) in requestObj.parking"
-                        :key="idx"
+                        style="gap: 10px;"
                       >
-                        <v-checkbox
-                          v-model="item.selected"
-                          hide-details
-                          density="compact"
-                          :color="primaryColor"
-                        ></v-checkbox>
-                        <div>{{ item.name }}</div>
+                        <div
+                          class="d-flex align-center"
+                          v-for="(item, idx) in requestObj.parking"
+                          :key="idx"
+                        >
+                          <v-checkbox
+                            v-model="item.selected"
+                            hide-details
+                            density="compact"
+                            :color="primaryColor"
+                          ></v-checkbox>
+                          <div>{{ item.name }}</div>
+                        </div>
                       </div>
-                    </div>
-                  </v-col>
-                    
+                    </v-col>
                   </v-row>
 
-                  <v-row
-                    class="rowContainerWrapper"
-                    style="
-                      display: flex;
-                    "
-                  >
+                  <v-row class="rowContainerWrapper" style="display: flex">
                     <v-col class="pa-0" cols="12" md="2">
                       <div style="display: flex">Garbage Collection</div>
                     </v-col>
@@ -921,12 +922,7 @@
                       </div>
                     </v-radio-group> -->
                   </v-row>
-                  <v-row
-                    class="rowContainerWrapper"
-                    style="
-                      display: flex;
-                    "
-                  >
+                  <v-row class="rowContainerWrapper" style="display: flex">
                     <v-col class="pa-0" cols="12" md="2">
                       <div style="display: flex">Pet Friendly</div>
                     </v-col>
@@ -963,11 +959,10 @@
                       style="
                         display: flex;
                         border-bottom: 1px solid black;
-                        font-size: 18px;
+                        gap: 20px;
                       "
                     >
-                      Common Facilities
-                      <v-spacer></v-spacer>
+                      <div style="font-size: 18px">Common Facilities</div>
 
                       <div
                         :style="{ color: primaryColor }"
@@ -1011,11 +1006,10 @@
                       style="
                         display: flex;
                         border-bottom: 1px solid black;
-                        font-size: 18px;
+                        gap: 20px;
                       "
                     >
-                      Recreational Facilities
-                      <v-spacer></v-spacer>
+                      <div style="font-size: 18px">Recreational Facilities</div>
 
                       <div
                         :style="{ color: primaryColor }"
@@ -1103,7 +1097,8 @@
                     :key="idx"
                   >
                     <v-row class="rowContainerWrapper">
-                      <div class="main-v-card-border-color-class list-wrapper-background-color"
+                      <div
+                        class="main-v-card-border-color-class list-wrapper-background-color"
                         style="
                           display: flex;
                           flex-direction: column;
@@ -1266,10 +1261,10 @@
                             style="
                               display: flex;
                               border-bottom: 1px solid black;
+                              gap: 20px;
                             "
                           >
                             Tower Based Facilities
-                            <v-spacer></v-spacer>
 
                             <div
                               :style="{ color: primaryColor }"

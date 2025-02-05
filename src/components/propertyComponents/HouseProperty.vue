@@ -1386,12 +1386,12 @@
                             "
                       >
                         <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">
+                          <div >
                             Pets Allowed
                             <!-- {{ requestObj.petsAllowed }} -->
                           </div>
                         </v-col>
-                        <v-col class="pa-0" cols="12" md="3">
+                        <v-col class="pa-0 pr-4" cols="12" md="1">
                           <v-checkbox
                             v-model="requestObj.petsAllowed"
                             hide-details
@@ -1401,18 +1401,13 @@
                           >
                           </v-checkbox>
                         </v-col>
-                      </v-row>
-                      <v-row
-                        class="rowContainerWrapper pt-2"
-                        v-if="requestObj.rentOrSell == 'RENT' && requestObj.petsAllowed"
-                      >
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">
+                        <v-col class="pa-0 pl-4" cols="12" md="2" v-if="requestObj.rentOrSell == 'RENT' && requestObj.petsAllowed">
+                          <div >
                             Conditions
                             <!-- {{ requestObj.petsAllowed }} -->
                           </div>
                         </v-col>
-                        <v-col class="pa-0" cols="12" md="3">
+                        <v-col class="pa-0" cols="12" md="3" v-if="requestObj.rentOrSell == 'RENT' && requestObj.petsAllowed">
                           <v-textarea
                             rows="2"
                             v-model="requestObj.petsAllowedCondition"
@@ -1424,6 +1419,12 @@
                           ></v-textarea>
                         </v-col>
                       </v-row>
+                      <!-- <v-row
+                        class="rowContainerWrapper pt-2"
+                        v-if="requestObj.rentOrSell == 'RENT' && requestObj.petsAllowed"
+                      >
+                        
+                      </v-row> -->
                       <v-row class="rowContainerWrapper pt-2" style="
                               display: flex;
                               align-items: center;
@@ -1655,11 +1656,15 @@
                             style="
                               display: flex;
                               border-bottom: 1px solid black;
-                              font-size: 18px;
                               gap: 20px;
                             "
                           >
+                          <div style="
+                              font-size: 18px;
+                            ">
                             Living And Common Areas
+                          </div>
+                            
                             <!-- <v-spacer></v-spacer> -->
                             <div
                               @click="addNewItem('Living And Common Areas')"
@@ -1672,7 +1677,7 @@
                                 >mdi-plus</v-icon
                               >
                               <div
-                                style="cursor: pointer"
+                                style="cursor: pointer;"
                                 class="main-txt-color-class"
                               >
                                 Add New
@@ -1710,11 +1715,13 @@
                             style="
                               display: flex;
                               border-bottom: 1px solid black;
-                              font-size: 18px;
                               gap: 20px;
                             "
                           >
-                            Bedrooms And Bathrooms
+                          <div style="
+                              font-size: 18px;
+                            "> Bedrooms And Bathrooms</div>
+                           
                             <!-- <v-spacer></v-spacer> -->
                             <div
                               @click="addNewItem('Bedrooms And Bathrooms')"
@@ -1765,11 +1772,15 @@
                             style="
                               display: flex;
                               border-bottom: 1px solid black;
-                              font-size: 18px;
                               gap: 20px;
                             "
                           >
+                          <div style="
+                              font-size: 18px;
+                            ">
                             Kitchen And Dining
+                            </div>
+                            
                             <!-- <v-spacer></v-spacer> -->
                             <div
                               @click="addNewItem('Kitchen And Dining')"
@@ -1818,11 +1829,15 @@
                             style="
                               display: flex;
                               border-bottom: 1px solid black;
-                              font-size: 18px;
                               gap: 20px;
                             "
                           >
+                          <div style="
+                              font-size: 18px;
+                            ">
                             Laundry And Storage
+                            </div>
+                            
                             <!-- <v-spacer></v-spacer> -->
                             <div
                               @click="addNewItem('Laundry And Storage')"
@@ -1873,11 +1888,15 @@
                             style="
                               display: flex;
                               border-bottom: 1px solid black;
-                              font-size: 18px;
                               gap: 20px;
                             "
                           >
+                          <div style="
+                              font-size: 18px;
+                            ">
                             Staff And Service Quarters
+                            </div>
+                            
                             <!-- <v-spacer></v-spacer> -->
                             <div
                               @click="addNewItem('Staff And Service Quarters')"
@@ -1928,11 +1947,15 @@
                             style="
                               display: flex;
                               border-bottom: 1px solid black;
-                              font-size: 18px;
                               gap: 20px;
                             "
                           >
+                          <div style="
+                              font-size: 18px;
+                            ">
                             Security And Safety
+                            </div>
+                            
                             <!-- <v-spacer></v-spacer> -->
                             <div
                               @click="addNewItem('Security And Safety')"
@@ -1983,11 +2006,15 @@
                             style="
                               display: flex;
                               border-bottom: 1px solid black;
-                              font-size: 18px;
                               gap: 20px;
                             "
                           >
+                          <div style="
+                              font-size: 18px;
+                            ">
                             Utility And Technology
+                            </div>
+                            
                             <!-- <v-spacer></v-spacer> -->
                             <div
                               @click="addNewItem('Utility And Technology')"
@@ -2038,11 +2065,15 @@
                             style="
                               display: flex;
                               border-bottom: 1px solid black;
-                              font-size: 18px;
                               gap: 20px;
                             "
                           >
+                          <div style="
+                              font-size: 18px;
+                            ">
                             Outdoor And Infrastructure
+                            </div>
+                            
                             <!-- <v-spacer></v-spacer> -->
                             <div
                               @click="
@@ -2102,11 +2133,15 @@
                             style="
                               display: flex;
                               border-bottom: 1px solid black;
-                              font-size: 18px;
                               gap: 20px;
                             "
                           >
+                          <div style="
+                              font-size: 18px;
+                            ">
                             Additional Features
+                            </div>
+                            
                             <!-- <v-spacer></v-spacer> -->
                             <div
                               @click="addNewItem('Additional Features')"
@@ -2893,7 +2928,7 @@
                                     :style="{ color: primaryColor }"
                                     style="cursor: pointer"
                                   >
-                                    Add new
+                                    Add New
                                   </div>
                                 </v-row>
                               </v-row>
@@ -2958,7 +2993,7 @@
                                     :style="{ color: primaryColor }"
                                     style="cursor: pointer"
                                   >
-                                    Add new
+                                    Add New
                                   </div>
                                 </v-row>
                               </v-row>
@@ -3023,7 +3058,7 @@
                                     :style="{ color: primaryColor }"
                                     style="cursor: pointer"
                                   >
-                                    Add new
+                                    Add New
                                   </div>
                                 </v-row>
                               </v-row>
@@ -3090,7 +3125,7 @@
                                     :style="{ color: primaryColor }"
                                     style="cursor: pointer"
                                   >
-                                    Add new
+                                    Add New
                                   </div>
                                 </v-row>
                               </v-row>
@@ -3155,7 +3190,7 @@
                                     :style="{ color: primaryColor }"
                                     style="cursor: pointer"
                                   >
-                                    Add new
+                                    Add New
                                   </div>
                                 </v-row>
                               </v-row>
