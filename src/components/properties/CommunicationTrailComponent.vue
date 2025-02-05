@@ -1198,7 +1198,8 @@ export default {
           // );
            this.calendarId = this.getCalendarIdBySummary(
             response.data.items,
-            "Bimsara Event- MRG"
+            // "Bimsara Event- MRG"
+            "cal-prop-web"
           );
           if (this.calendarId) {
             this.fetchAppointments();
