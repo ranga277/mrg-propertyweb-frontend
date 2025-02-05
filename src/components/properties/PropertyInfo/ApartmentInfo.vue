@@ -959,6 +959,7 @@ export default {
       PropertyTypeEnums.APARTMENT
     ];
     this.setRentOrSell(this.dataObj.rentOrSell);
+    
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
