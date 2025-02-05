@@ -21,7 +21,7 @@
           "
         >
           <v-btn
-          :disabled="!isPromotionChanged"
+            :disabled="!isPromotionChanged"
             @click="cancel"
             class="main-txt-color-class"
             variant="outlined"
@@ -51,7 +51,7 @@
             Delete
           </v-btn>
           <v-btn
-            :disabled="(item.promotionId != 1 && !isPromotionChanged )"
+            :disabled="item.promotionId != 1 && !isPromotionChanged"
             @click="actionButtonClicked"
             variant="outlined"
             style="
@@ -62,8 +62,8 @@
               color: #556b78;
             "
           >
-            <v-icon class="mr-3" >mdi-content-save</v-icon>
-            {{item.promotionId != 1 ? "Update" : "Save" }}
+            <v-icon class="mr-3">mdi-content-save</v-icon>
+            {{ item.promotionId != 1 ? "Update" : "Save" }}
           </v-btn>
         </v-row>
         <v-row
@@ -551,7 +551,7 @@
                       hide-default-footer
                       hide-default-header
                     >
-                      <template v-slot:[`item.name`]="props">                       
+                      <template v-slot:[`item.name`]="props">
                         <v-img
                           width="50"
                           v-if="
@@ -712,7 +712,6 @@
                           <div
                             v-else-if="
                               !loading &&
-                              promotionObj.finalAdImage &&
                               !(finalImage.length === 0)
                             "
                             style="
@@ -802,7 +801,6 @@
                           </div>
                           <div
                             v-if="
-                              !promotionObj.finalAdImage ||
                               finalImage.length === 0
                             "
                             class="drop-message"
@@ -1040,7 +1038,6 @@
     @close-dialog="closePdfDialog"
   />
   <v-dialog
-    :key="key"
     :retain-focus="false"
     v-model="viewAddListItemDialog"
     persistent
@@ -1163,7 +1160,7 @@ export default {
       finalImageUrl: "",
       detailObj: {},
       attachments: [],
-      prevAttachments:null,
+      prevAttachments: null,
       attachmentsTableHeaders: [
         {
           title: "Name",
@@ -1195,7 +1192,7 @@ export default {
           key: "action",
         },
       ],
-      isattachnemt:false,
+      isattachnemt: false,
       deletedAttachments: [],
       showPdfDialog: false,
       showImageDialog: false,
@@ -1206,14 +1203,14 @@ export default {
       tempPublishingCost: 0.0,
       tempRepublishCost: 0.0,
       isUpdatedFinalAdImage: false,
-      prePromotionObj:null,
+      prePromotionObj: null,
       viewAddListItemDialog: false,
       paperNamesList: ["Lankadeepa"],
       siteNamesList: ["ikman.lk"],
       platformNamesList: ["Facebook Marketplace"],
       adSizeList: ["Size 1", "Size 2"],
       addItemObj: {},
-      inpuMsg: "",
+      inputMsg: "",
       addItemPromotionType: "Paper Advertisement",
     };
   },
@@ -1223,40 +1220,56 @@ export default {
     pid: String,
   },
   computed: {
-    isPromotionChanged(){
-     
-      if(this.item.promotionId != 1){     
-      
-      return this.promotionObj.adSize!=this.item.adSize || this.promotionObj.paperName!=this.item.paperName || this.promotionObj.promotionType!=this.item.promotionType 
-      || (this.promotionObj.publishDate !=null && (new Date(this.promotionObj.publishDate).getTime()/1000)!= this.item.publishDate) 
-      || this.promotionObj.designCost!= (typeof this.tempDesignCost === "string" ? Math.round(parseFloat(this.tempDesignCost.replace(/,/g, ""))) : Math.round(parseFloat(this.tempDesignCost))) 
-      || this.promotionObj.publisingCost != (typeof this.tempPublishingCost === "string" ? Math.round(parseFloat(this.tempPublishingCost.replace(/,/g, ""))): Math.round(this.tempPublishingCost))
-      || this.promotionObj.adContent.text!=this.item.adContent.text  || this.isfinalAdImageChanged() || this.isattachnemt;
-      }else{
-        return  this.promotionObj.adSize || this.promotionObj.paperName || this.promotionObj.promotionType!="Paper Advertisement" || this.promotionObj.publishDate||  this.tempDesignCost !=0 
-        ||  this.tempPublishingCost !=0 || this.promotionObj.adContent.text || this.finalImage.length > 0|| this.attachments.length > 0;  
+    isPromotionChanged() {
+      if (this.item.promotionId != 1) {
+        return (
+          this.promotionObj.adSize != this.item.adSize ||
+          this.promotionObj.paperName != this.item.paperName ||
+          this.promotionObj.promotionType != this.item.promotionType ||
+          (this.promotionObj.publishDate != null &&
+            new Date(this.promotionObj.publishDate).getTime() / 1000 !=
+              this.item.publishDate) ||
+          this.promotionObj.designCost !=
+            (typeof this.tempDesignCost === "string"
+              ? Math.round(parseFloat(this.tempDesignCost.replace(/,/g, "")))
+              : Math.round(parseFloat(this.tempDesignCost))) ||
+          this.promotionObj.publisingCost !=
+            (typeof this.tempPublishingCost === "string"
+              ? Math.round(
+                  parseFloat(this.tempPublishingCost.replace(/,/g, ""))
+                )
+              : Math.round(this.tempPublishingCost)) ||
+          this.promotionObj.adContent.text != this.item.adContent.text ||
+          this.isfinalAdImageChanged() ||
+          this.isattachnemt
+        );
+      } else {
+        return (
+          this.promotionObj.adSize ||
+          this.promotionObj.paperName ||
+          this.promotionObj.promotionType != "Paper Advertisement" ||
+          this.promotionObj.publishDate ||
+          this.tempDesignCost != 0 ||
+          this.tempPublishingCost != 0 ||
+          this.promotionObj.adContent.text ||
+          this.finalImage.length > 0 ||
+          this.attachments.length > 0
+        );
       }
     },
-    
-   
 
     formattedTempDesignCost: {
-
-
-    get() {
+      get() {
         // Format the numeric value with commas
-        
-        return  this.tempDesignCost.toLocaleString("en-US");
+
+        return this.tempDesignCost.toLocaleString("en-US");
       },
       set(value) {
         // Remove commas and parse the string back into a number
         const numericValue = parseFloat(value.replace(/,/g, ""));
-        
+
         this.tempDesignCost = isNaN(numericValue) ? 0 : numericValue;
-        
       },
-  
-  
     },
     formattedTempPublishingCost: {
       get() {
@@ -1282,11 +1295,8 @@ export default {
           : numericValue;
       },
     },
-    
-
   },
   watch: {
- 
     selectedTab: function (val) {
       if (val && val == this.item.promotionId) {
         // this.getBuyerRequirement();
@@ -1294,19 +1304,17 @@ export default {
       }
     },
     promotionObj: function (val) {
-
       if (val && val == this.item.promotionId) {
         this.promotionObj = this.item;
-        
+
         this.promotionObj.publishDate =
           this.item.publishDate != 0 ? new Date(this.item.publishDate) : null;
         //this.getPromotion();
         // this.getBuyerRequirement();
         // this.getBuyerRequirementShareList();
-        this.tempDesignCost=this.item.designCost;
+        this.tempDesignCost = this.item.designCost;
         // console.log(this.item);
         // console.log(this.promotionObj);
-
       }
     },
     // pid: function (val) {
@@ -1325,10 +1333,7 @@ export default {
     this.promotionObj.publishDate =
       this.item.publishDate != 0 ? new Date(this.item.publishDate) : null;
     if (this.item.promotionId != 1) {
-      
-    this.getPromotion();
-
-    
+      this.getPromotion();
     }
     this.getCommon("BOTH", CommonEnums.PROMOTION_PAPER_NAMES);
   },
@@ -1376,7 +1381,7 @@ export default {
           new Date(`${today}T${this.promotionObj.publishTime}`).getTime() /
           1000;
         this.promotionObj.publishTime = timeEpoch;
-        
+
         this.promotionObj.designCost = Math.round(this.tempDesignCost);
         this.promotionObj.publisingCost = Math.round(this.tempPublishingCost);
         const options = {
@@ -1421,8 +1426,14 @@ export default {
           new Date(`${today}T${this.promotionObj.publishTime}`).getTime() /
           1000;
         this.promotionObj.publishTime = timeEpoch;
-        this.promotionObj.designCost = typeof this.tempDesignCost === "string" ? Math.round(parseFloat(this.tempDesignCost.replace(/,/g, ""))) : Math.round(parseFloat(this.tempDesignCost)) ;
-        this.promotionObj.publisingCost = typeof this.tempPublishingCost === "string" ? Math.round(parseFloat(this.tempPublishingCost.replace(/,/g, ""))): Math.round(this.tempPublishingCost);
+        this.promotionObj.designCost =
+          typeof this.tempDesignCost === "string"
+            ? Math.round(parseFloat(this.tempDesignCost.replace(/,/g, "")))
+            : Math.round(parseFloat(this.tempDesignCost));
+        this.promotionObj.publisingCost =
+          typeof this.tempPublishingCost === "string"
+            ? Math.round(parseFloat(this.tempPublishingCost.replace(/,/g, "")))
+            : Math.round(this.tempPublishingCost);
         // this.promotionObj.designCost = this.tempDesignCost.toLocaleString('en-US');
         // this.promotionObj.publisingCost = 0;
         const options = {
@@ -1701,107 +1712,107 @@ export default {
       }
     },
     checkIsFilled() {
-  switch (this.promotionObj.promotionType) {
-    case "Paper Advertisement":
-      if (
-        this.promotionObj.paperName != "" &&
-        this.promotionObj.publishDate != null &&
-        this.promotionObj.adSize != "" &&
-        this.promotionObj.designCost != 0.0 &&
-        this.promotionObj.publisingCost != 0.0
-      ) {
-        return true;
-      } else {
-        return false;
-      }
+      switch (this.promotionObj.promotionType) {
+        case "Paper Advertisement":
+          if (
+            this.promotionObj.paperName != "" &&
+            this.promotionObj.publishDate != null &&
+            this.promotionObj.adSize != "" &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0
+          ) {
+            return true;
+          } else {
+            return false;
+          }
 
-    case "Website Advertisement":
-      if (
-        this.promotionObj.siteName != "" &&
-        this.promotionObj.publishDate != null &&
-        this.promotionObj.adSize != "" &&
-        this.promotionObj.designCost != 0.0 &&
-        this.promotionObj.publisingCost != 0.0
-      ) {
-        return true;
-      } else {
-        return false;
-      }
+        case "Website Advertisement":
+          if (
+            this.promotionObj.siteName != "" &&
+            this.promotionObj.publishDate != null &&
+            this.promotionObj.adSize != "" &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0
+          ) {
+            return true;
+          } else {
+            return false;
+          }
 
-    case "Social Media":
-      if (
-        this.promotionObj.platformName != "" &&
-        this.promotionObj.publishDate != null &&
-        this.promotionObj.adSize != "" &&
-        this.promotionObj.designCost != 0.0 &&
-        this.promotionObj.publisingCost != 0.0
-      ) {
-        return true;
-      } else {
-        return false;
-      }
+        case "Social Media":
+          if (
+            this.promotionObj.platformName != "" &&
+            this.promotionObj.publishDate != null &&
+            this.promotionObj.adSize != "" &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0
+          ) {
+            return true;
+          } else {
+            return false;
+          }
 
-    case "Onsite-Sign Board":
-      if (
-        this.promotionObj.adSize != "" &&
-        this.promotionObj.designCost != 0.0 &&
-        this.promotionObj.publisingCost != 0.0
-      ) {
-        return true;
-      } else {
-        return false;
-      }
+        case "Onsite-Sign Board":
+          if (
+            this.promotionObj.adSize != "" &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0
+          ) {
+            return true;
+          } else {
+            return false;
+          }
 
-    case "Onsite-Banner":
-      if (
-        this.promotionObj.adSize != "" &&
-        this.promotionObj.designCost != 0.0 &&
-        this.promotionObj.publisingCost != 0.0
-      ) {
-        return true;
-      } else {
-        return false;
-      }
+        case "Onsite-Banner":
+          if (
+            this.promotionObj.adSize != "" &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0
+          ) {
+            return true;
+          } else {
+            return false;
+          }
 
-    case "Onsite-Hoarding":
-      if (
-        this.promotionObj.adSize != "" &&
-        this.promotionObj.designCost != 0.0 &&
-        this.promotionObj.publisingCost != 0.0
-      ) {
-        return true;
-      } else {
-        return false;
-      }
+        case "Onsite-Hoarding":
+          if (
+            this.promotionObj.adSize != "" &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0
+          ) {
+            return true;
+          } else {
+            return false;
+          }
 
-    case "Brochure":
-      if (
-        this.promotionObj.adSize != "" &&
-        this.promotionObj.quantity != 0 &&
-        this.promotionObj.designCost != 0.0 &&
-        this.promotionObj.publisingCost != 0.0
-      ) {
-        return true;
-      } else {
-        return false;
-      }
+        case "Brochure":
+          if (
+            this.promotionObj.adSize != "" &&
+            this.promotionObj.quantity != 0 &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0
+          ) {
+            return true;
+          } else {
+            return false;
+          }
 
-    case "E-flyer":
-      if (
-        this.promotionObj.publishDate != "" &&
-        this.promotionObj.publishTime != "" &&
-        this.promotionObj.designCost != 0.0 &&
-        this.promotionObj.publisingCost != 0.0
-      ) {
-        return true;
-      } else {
-        return false;
-      }
+        case "E-flyer":
+          if (
+            this.promotionObj.publishDate != "" &&
+            this.promotionObj.publishTime != "" &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0
+          ) {
+            return true;
+          } else {
+            return false;
+          }
 
-    default:
-      return false;
-  }
-},
+        default:
+          return false;
+      }
+    },
 
     rePublishPromotion() {
       if (this.$refs.formPromotion.validate()) {
@@ -1932,7 +1943,7 @@ export default {
         options,
         (res) => {
           console.log(res.data);
-          
+
           this.promotionObj = res.data;
           this.promotionObj.publishDate =
             this.item.publishDate != 0
@@ -1940,7 +1951,7 @@ export default {
               : null;
           //this.promotionObj.designCost = CommonFunctions.getArrayAsCommaSeperatedString(this.promotionObj.designCost);
           this.attachments = this.promotionObj.adContent.attachments;
-          
+
           this.tempDesignCost = this.promotionObj.designCost
             .toString()
             .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -1958,21 +1969,20 @@ export default {
             } else {
               this.finalImage = [];
               // this.getImage(this.promotionObj.finalAdImage.documentId);
-              
+
               this.finalImage.push(this.promotionObj.finalAdImage);
             }
           }
-         
+
           console.log("final image get", this.finalAdImage);
           //this.finalImage = this.promotionObj.finalAdImage;
-      
-          if(this.prePromotionObj==null || (this.prePromotionObj.promotionId!=this.promotionObj.promotionId)){           
-            this.prePromotionObj=this.promotionObj;
 
+          if (
+            this.prePromotionObj == null ||
+            this.prePromotionObj.promotionId != this.promotionObj.promotionId
+          ) {
+            this.prePromotionObj = this.promotionObj;
           }
-          
-
-          
         },
         (error) => {
           console.log(error);
@@ -1986,21 +1996,21 @@ export default {
       );
     },
 
-    // getImage(documentId){     
-    //   const options = {          
-    //       id: documentId,     
+    // getImage(documentId){
+    //   const options = {
+    //       id: documentId,
     //     };
 
     //     Service.getDocument(
     //       options,
     //       (res) => {
     //         console.log(res.data);
-    //         this.finalImage.push(res.data);           
-           
+    //         this.finalImage.push(res.data);
+
     //       },
     //       (error) => {
     //         console.log(error);
-         
+
     //       }
     //     );
 
@@ -2130,15 +2140,13 @@ export default {
       this.detailObj = {};
     },
     deleteAttachmentTemp(item) {
-    
-      this.isattachnemt=true;
+      this.isattachnemt = true;
       //filter using document id
       //remove from temp array
       this.attachments = this.attachments.filter(
         (attachment) => attachment.documentId !== item.documentId
       );
       this.deletedAttachments.push(item);
-    
     },
     createDocument(file) {
       this.setProcessing(true);
@@ -2163,8 +2171,8 @@ export default {
             this.Alert.success("Document added successfully!", false);
             this.documentId = response.data.documentId;
             this.attachments.push(response.data);
-            this.isattachnemt=true;
-           
+            this.isattachnemt = true;
+
             //this.promotionObj.finalAdImage = response.data.documentId;
             console.log("event send", response.data);
             console.log("Got DocumentId", this.documentId);
@@ -2344,70 +2352,70 @@ export default {
       //this.promotionObj.publisingCost = parsedValue || null;
     },
     addNewItem(value) {
-      this.addItemObj.value = value;
-      this.addItemObj.promotionType = this.promotionObj.type;
-      //this.addItemPromotionType = type;
+      this.addItemObj.title = value;
       this.viewAddListItemDialog = true;
     },
-    getPaperNamesList() {
-      if (this.promotionObj.type == "Paper Advertisement") {
-        //get list API call
-        this.paperNamesList = [];
-      }
-    },
     pushAddItem() {
-      switch (this.addItemObj.promotionType) {
+      this.addItemObj.value = this.inputMsg;
+      switch (this.promotionObj.promotionType) {
         case "Paper Advertisement":
-          this.createCommon(this.addItemObj.value, CommonEnums.PROMOTION_PAPER_NAMES);
-          // this.requestObj.indoorFeatures.push({
-          //   name: val,
-          //   selected: true,
-          //   checkBoxVisible: true,
-          // });
-
+          this.createCommon(
+            this.addItemObj.value,
+            CommonEnums.PROMOTION_PAPER_NAMES
+          );
+          this.createCommon(
+            this.addItemObj.value,
+            CommonEnums.PROMOTION_PAPER_ADSIZES
+          );
           break;
 
-        case "Other Amenities":
-          this.createCommon(this.addItemObj.value, CommonEnums.HOUSE_OTHER_AMENITIES);
-          // this.requestObj.otherAmenities.push({
-          //   name: val,
-          //   selected: true,
-          //   checkBoxVisible: true,
-          // });
-
+        case "Web Advertisement":
+          this.createCommon(
+            this.addItemObj.value,
+            CommonEnums.PROMOTION_SITE_NAMES
+          );
+          this.createCommon(
+            this.addItemObj.value,
+            CommonEnums.PROMOTION_WEB_ADSIZES
+          );
           break;
 
-        case "Sporting And Recreational":
-          this.createCommon(this.addItemObj.value, CommonEnums.HOUSE_SPORTING_AND_RECREATIONAL);
-          // this.requestObj.sportingAndRecreational.push({
-          //   name: val,
-          //   selected: true,
-          //   checkBoxVisible: true,
-          // });
-
+        case "Social Media":
+          this.createCommon(
+            this.addItemObj.value,
+            CommonEnums.PROMOTION_PLATFORM_NAMES
+          );
+          this.createCommon(
+            this.addItemObj.value,
+            CommonEnums.PROMOTION_SOCIAL_MEDIA_ADSIZES
+          );
           break;
 
-          case "Towns":
-          this.createCommon(this.addItemObj.value, CommonEnums.HOUSE_ADDRESS_TOWNS);
-          // this.requestObj.sportingAndRecreational.push({
-          //   name: val,
-          //   selected: true,
-          //   checkBoxVisible: true,
-          // });
-
+        case "Onsite-Sign Board":
+          this.createCommon(
+            this.addItemObj.value,
+            CommonEnums.PROMOTION_ONSITE_SIGN_BOARD_ADSIZES
+          );
           break;
-
-        // case "Floors":
-        //   this.requestObj.noOfFloors++;
-        //   this.requestObj.floors.push({
-        //     name: val,
-        //     ground: null,
-        //     noOfBedRooms: 0,
-        //     noOfAttachedBathrooms: 0,
-        //     noOfACs: 0,
-        //   });
-        //   break;
-
+        case "Onsite-Banner":
+          this.createCommon(
+            this.addItemObj.value,
+            CommonEnums.PROMOTION_ONSITE_BANNER_ADSIZES
+          );
+          break;
+        case "Onsite-Hoarding":
+          this.createCommon(
+            this.addItemObj.value,
+            CommonEnums.PROMOTION_ONSITE_HOARDING_ADSIZES
+          );
+          break;
+        case "Brochure":
+          this.createCommon(
+            this.addItemObj.value,
+            CommonEnums.PROMOTION_BROCHURE_ADSIZES
+          );
+          break;
+        
         default:
           break;
       }
@@ -2417,12 +2425,11 @@ export default {
     closeAddItem() {
       this.viewAddListItemDialog = false;
       this.addItemObj = {};
+      this.inputMsg = "";
     },
     cancelAddItem() {
-      this.dialog = false;
-      this.$emit("cancel-clicked");
+      this.viewAddListItemDialog = false;
       this.inputMsg = "";
-      this.distance = 0;
     },
     getCommon(mode, type) {
       this.setProcessing(true);
@@ -2437,72 +2444,14 @@ export default {
           // console.log(res.data);
           var data = res.data;
           if (type == CommonEnums.PROMOTION_PAPER_NAMES) {
-            for (let index = 0; index < data.length; index++) {
-              const element = data[index];
-              if (
-                !this.requestObj.indoorFeatures.find((e) => e.name == element)
-              ) {
-                this.requestObj.indoorFeatures.push({
-                  name: element,
-                  selected: false,
-                  // mode == "ADD" ? true : mode == "EDIT" ? false : true,
-                  checkBoxVisible: true,
-                });
-              }
-            }
-            if (mode != "BOTH") {
-              this.requestObj.indoorFeatures.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
+            this.paperNamesList = [];
+            console.log("List", res.data);
+            this.paperNamesList = data;
           }
-          if (type == CommonEnums.HOUSE_OTHER_AMENITIES) {
-            for (let index = 0; index < data.length; index++) {
-              const element = data[index];
-              if (
-                !this.requestObj.otherAmenities.find((e) => e.name == element)
-              ) {
-                this.requestObj.otherAmenities.push({
-                  name: element,
-                  selected: false,
-                  // mode == "ADD" ? true : mode == "EDIT" ? false : true,
-                  checkBoxVisible: true,
-                });
-              }
-            }
-            if (mode != "BOTH") {
-              this.requestObj.otherAmenities.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-          }
-          if (type == CommonEnums.HOUSE_SPORTING_AND_RECREATIONAL) {
-            for (let index = 0; index < data.length; index++) {
-              const element = data[index];
-              if (
-                !this.requestObj.sportingAndRecreational.find(
-                  (e) => e.name == element
-                )
-              ) {
-                this.requestObj.sportingAndRecreational.push({
-                  name: element,
-                  selected: false,
-                  // mode == "ADD" ? true : mode == "EDIT" ? false : true,
-                  checkBoxVisible: true,
-                });
-              }
-            }
-            if (mode != "BOTH") {
-              this.requestObj.sportingAndRecreational.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-          }
-
-          if (type == CommonEnums.HOUSE_ADDRESS_TOWNS) {
-            if (mode == "BOTH") {
-              this.townsList = data;
-            }
+          if (type == CommonEnums.PROMOTION_PAPER_ADSIZES) {
+            this.adSizeList = [];
+            console.log("List", res.data);
+            this.adSizeList = data;
           }
 
           this.setProcessing(false);
@@ -2525,6 +2474,7 @@ export default {
         options,
         (res) => {
           // console.log(res.data);
+          console.log("Inside createCommon");
           if (res) {
             this.getCommon("BOTH", type);
           }
@@ -2537,53 +2487,38 @@ export default {
       );
     },
 
+    isAtachementChanged() {
+      // const prevAttachments = this.promotionObj.adContent.attachments || [];
+      const newAttachments = this.attachments || [];
 
-    isAtachementChanged(){  
-      
-     
-     
-  // const prevAttachments = this.promotionObj.adContent.attachments || [];
-  const newAttachments = this.attachments || [];
+      // If lengths are different, change is detected
 
+      // console.log("hi");
+      // console.log(newAttachments);
+      // console.log(this.prevAttachments);
+      // return true;
 
-  // If lengths are different, change is detected
-
-  // console.log("hi");
-  // console.log(newAttachments);
-  // console.log(this.prevAttachments);
-  // return true;
-
-    const hasChanged = this.prevAttachments.some(
-    (prev) => !newAttachments.some((newAtt) => newAtt.documentId === prev.documentId)
-  );
-  this.isattachnemt=hasChanged;
-      
+      const hasChanged = this.prevAttachments.some(
+        (prev) =>
+          !newAttachments.some(
+            (newAtt) => newAtt.documentId === prev.documentId
+          )
+      );
+      this.isattachnemt = hasChanged;
     },
-    isfinalAdImageChanged(){
-
-      const  newImage= this.finalImage[0]?.documentId || null;
+    isfinalAdImageChanged() {
+      const newImage = this.finalImage[0]?.documentId || null;
       const prevImage = this.promotionObj.finalAdImage?.documentId || null;
 
-
-      
-    
-
-      if(prevImage && newImage){
-      return newImage != prevImage;
-      }else if((prevImage && !newImage) || (!prevImage && newImage) ){
-      return true;
-
-      }else{
-      return false;
+      if (prevImage && newImage) {
+        return newImage != prevImage;
+      } else if ((prevImage && !newImage) || (!prevImage && newImage)) {
+        return true;
+      } else {
+        return false;
       }
-    
-
-
-
-  
+    },
   },
-  },
-
 };
 </script>
 

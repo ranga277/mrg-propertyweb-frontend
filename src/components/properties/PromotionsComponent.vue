@@ -1,78 +1,98 @@
 <template>
   <div
     v-if="activeTab === tabType.PROMOTIONS"
-    style="display: flex; flex-direction: column; flex: 1 0 auto"
+    style="display: flex; flex: 1 0 auto"
   >
-    <div
-      class="pa-3"
-      style="
-        display: flex;
-        flex-direction: column;
-        flex: 1 0 auto;
-        border-radius: 10px;
-        background-color: white;
-      "
+    <v-row
+      class="rowContainerWrapper mt-2"
+      :style="{ 'overflow-y': scrollNotNeeded ? 'none' : 'auto' }"
     >
-      <div style="font-weight: bold" class="py-3">Promotions List</div>
-      <v-row style="flex: 0" class="pa-3">
-        <v-col
-          cols="10"
-          style="width: 1520px; border-radius: 5px"
-          class="pa-1 d-flex main-v-card-border-color-class list-wrapper-background-color"
+      <v-col
+        class="pa-0"
+        style="display: flex; flex-direction: column; gap: 10px; flex: 1 0 auto"
+      >
+        <v-row
+          class="rowContainerWrapper"
+          style="border-radius: 10px; border: 1px solid #d3d3d3"
+          :style="{ 'overflow-y': scrollNotNeeded ? 'none' : 'auto' }"
         >
-          <v-btn
-            class="mr-1 main-bg-color-class"
-            @click="addNewPromotion"
-            :disabled="isAddButtonDisabled"
-          >
-            <div class="d-flex flex-column align-center">
-              <v-img src="@/assets/addIcon.svg" height="20" width="20"> </v-img>
-            </div>
-          </v-btn>
-          <v-card variant="flat" style="background-color: transparent;" class="ma-0 pa-0">
-            <v-tabs
-              v-model="selectedTab"
-              :items="promotionsWithIndex"
-              density="compact"
-              show-arrows
+          <v-col style="display: flex; flex-direction: column; gap: 10px">
+            <div
+              class="pa-3"
+              style="
+                display: flex;
+                flex-direction: column;
+                flex: 1 0 auto;
+                border-radius: 10px;
+                background-color: white;
+                height: 100px;
+              "
             >
-              <template v-slot:tab="{ item }">
-                <v-tab
-                  :value="item.promotionId"
-                  elevation="4"
-                  style="
-                    border-top-left-radius: 5px;
-                    border-top-right-radius: 5px;
-                    background-color: white;
-                    font-weight: bold;
-                  "
-                  :style="
-                    item.promotionId === selectedTab
-                      ? 'border: 2px solid;'
-                      : 'border: 1px solid gray ;'
-                  "
-                  selectedClass="custom-selectedTab"
-                  class="mr-1 secondary-txt-color"
-                  @click="tabChanged(item)"
+              <div style="font-weight: bold" class="py-3">Promotions List</div>
+              <v-row style="flex: 0" class="pa-3">
+                <v-col
+                  cols="10"
+                  style="width: 500px; border-radius: 5px"
+                  class="pa-1 d-flex main-v-card-border-color-class list-wrapper-background-color"
                 >
-                {{item.promotionId == 1 ? 'NEW' : item.promotionId}}
-                  <!-- Promo Item {{ item.index + 1 }} -->
-                </v-tab>
-              </template>
-            </v-tabs>
-          </v-card>
-        </v-col>
-        <v-col
-          cols="2"
-          style="
-            color: #366bfd;
-            display: flex;
-            justify-content: end;
-            align-items: center;
-          "
-          class="py-3"
-          >Total: {{getFullTotal()}}
-          <!-- <v-btn
+                  <v-btn
+                    class="mr-1 main-bg-color-class"
+                    @click="addNewPromotion"
+                    :disabled="isAddButtonDisabled"
+                  >
+                    <div class="d-flex flex-column align-center">
+                      <v-img src="@/assets/addIcon.svg" height="20" width="20">
+                      </v-img>
+                    </div>
+                  </v-btn>
+                  <v-card
+                    variant="flat"
+                    style="background-color: transparent"
+                    class="ma-0 pa-0"
+                  >
+                    <v-tabs
+                      v-model="selectedTab"
+                      :items="promotionsWithIndex"
+                      density="compact"
+                      show-arrows
+                    >
+                      <template v-slot:tab="{ item }">
+                        <v-tab
+                          :value="item.promotionId"
+                          elevation="4"
+                          style="
+                            border-top-left-radius: 5px;
+                            border-top-right-radius: 5px;
+                            background-color: white;
+                            font-weight: bold;
+                          "
+                          :style="
+                            item.promotionId === selectedTab
+                              ? 'border: 2px solid;'
+                              : 'border: 1px solid gray ;'
+                          "
+                          selectedClass="custom-selectedTab"
+                          class="mr-1 secondary-txt-color"
+                          @click="tabChanged(item)"
+                        >
+                          {{ item.promotionId == 1 ? "NEW" : item.promotionId }}
+                          <!-- Promo Item {{ item.index + 1 }} -->
+                        </v-tab>
+                      </template>
+                    </v-tabs>
+                  </v-card>
+                </v-col>
+                <v-col
+                  cols="2"
+                  style="
+                    color: #366bfd;
+                    display: flex;
+                    justify-content: end;
+                    align-items: center;
+                  "
+                  class="py-3"
+                  >Total: {{ getFullTotal() }}
+                  <!-- <v-btn
             variant="plain"
             density="compact"
             icon="mdi-arrow-expand"
@@ -80,99 +100,110 @@
             @click="overlay = !overlay"
           >
           </v-btn> -->
-            <v-icon style="
-            icon-color: #366bfd;" class="ml-2 mr-0">mdi-arrow-expand</v-icon>
+                  <v-icon style="icon-color: #366bfd" class="ml-2 mr-0"
+                    >mdi-arrow-expand</v-icon
+                  >
 
-            <v-overlay
-            v-model="overlay"
-              activator="parent"
-              location-strategy="connected"
-              scroll-strategy="close"
-            >
-              <v-card style="border-radius: 18px;width: 400px;" >
-                <v-card-title class="headline ma-3 d-flex">
-                  <v-spacer></v-spacer>
-                  <v-icon  @click="overlay = false" size="small">mdi-close</v-icon>
-                </v-card-title>
+                  <v-overlay
+                    v-model="overlay"
+                    activator="parent"
+                    location-strategy="connected"
+                    scroll-strategy="close"
+                  >
+                    <v-card style="border-radius: 18px; width: 400px">
+                      <v-card-title class="headline ma-3 d-flex">
+                        <v-spacer></v-spacer>
+                        <v-icon @click="overlay = false" size="small"
+                          >mdi-close</v-icon
+                        >
+                      </v-card-title>
 
-                <v-card-text style="font-size: 15px;">
-                  <v-row>
-                    <v-col cols="6" style="font-weight: bold;"
-                      >Cost Breakdown</v-col
-                    >
-                    <v-col
-                      cols="6"
-                      style="
-                        display: flex;
-                        justify-content: right;
-                        align-items: center;
-                        font-weight: bold;
-                      "
-                      >{{getFullTotal()}}</v-col
-                    >
-                  </v-row>
-                  <v-row v-for="costItem in promotionsList" :key="costItem.promotionId">
-                    <v-col cols="6" 
-                      >{{costItem.promotionType}}</v-col
-                    >
-                    <v-col
-                      cols="6"
-                      style="
-                        display: flex;
-                        justify-content: right;
-                        align-items: center;
-                      "
-                      >
-                      {{ costItem.designCost+costItem.publisingCost+costItem.republishCost }}
-                      <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
-                      </v-col
-                    >
-                  </v-row>
-                </v-card-text>
-              </v-card>
-            </v-overlay>
-          
-          </v-col
-        >
-      </v-row>
-      <v-tabs-window
-        v-model="selectedTab"
-        style="flex: 1 0 auto; display: flex; flex-direction: column"
-        class="custom-v-tab-window-class mt-1"
-      >
-        <v-tabs-window-item
-          style="display: flex; flex-direction: column; flex: 1 0 auto"
-          v-for="(item, n) in promotionsList"
-          :key="n"
-          :value="item.promotionId"
-        >
-          <PromotionTab
-            :item="item"
-            :selectedTab="selectedTab"
-            :pid="propertyDetailObj.pid"
-            @addButtonDisable="isAddButtonDisabled = false"
-            @updatePromotionsList="getPromotionsList"
-          />
-        </v-tabs-window-item>
-        <div
-          v-if="promotionsList.length == 0"
-          style="
-            height: 100%;
-            display: flex;
-            justify-content: center;
-            flex-direction: column;
-            align-items: center;
-            border-radius: 5px;
-          "
-          class="main-v-card-border-color-class"
-        >
-          <div style="font-size: 22px; font-weight: bold">
-            No promotions are available
-          </div>
-          <div style="font-size: 18px">Click '+' to add new promotion</div>
-        </div>
-      </v-tabs-window>
-    </div>
+                      <v-card-text style="font-size: 15px">
+                        <v-row>
+                          <v-col cols="6" style="font-weight: bold"
+                            >Cost Breakdown</v-col
+                          >
+                          <v-col
+                            cols="6"
+                            style="
+                              display: flex;
+                              justify-content: right;
+                              align-items: center;
+                              font-weight: bold;
+                            "
+                            >{{ getFullTotal() }}</v-col
+                          >
+                        </v-row>
+                        <v-row
+                          v-for="costItem in promotionsList"
+                          :key="costItem.promotionId"
+                        >
+                          <v-col cols="6">{{ costItem.promotionType }}</v-col>
+                          <v-col
+                            cols="6"
+                            style="
+                              display: flex;
+                              justify-content: right;
+                              align-items: center;
+                            "
+                          >
+                            {{
+                              costItem.designCost +
+                              costItem.publisingCost +
+                              costItem.republishCost
+                            }}
+                            <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
+                          </v-col>
+                        </v-row>
+                      </v-card-text>
+                    </v-card>
+                  </v-overlay>
+                </v-col>
+              </v-row>
+              <v-tabs-window
+                v-model="selectedTab"
+                style="flex: 1 0 auto; display: flex; flex-direction: column"
+                class="custom-v-tab-window-class mt-1"
+              >
+                <v-tabs-window-item
+                  style="display: flex; flex-direction: column; flex: 1 0 auto"
+                  v-for="(item, n) in promotionsList"
+                  :key="n"
+                  :value="item.promotionId"
+                >
+                  <PromotionTab
+                    :item="item"
+                    :selectedTab="selectedTab"
+                    :pid="propertyDetailObj.pid"
+                    @addButtonDisable="isAddButtonDisabled = false"
+                    @updatePromotionsList="getPromotionsList"
+                  />
+                </v-tabs-window-item>
+                <div
+                  v-if="promotionsList.length == 0"
+                  style="
+                    height: 100%;
+                    display: flex;
+                    justify-content: center;
+                    flex-direction: column;
+                    align-items: center;
+                    border-radius: 5px;
+                  "
+                  class="main-v-card-border-color-class"
+                >
+                  <div style="font-size: 22px; font-weight: bold">
+                    No promotions are available
+                  </div>
+                  <div style="font-size: 18px">
+                    Click '+' to add new promotion
+                  </div>
+                </div>
+              </v-tabs-window>
+            </div>
+          </v-col>
+        </v-row>
+      </v-col>
+    </v-row>
   </div>
   <!-- <v-dialog max-width="400px" v-model="totalDialogVisible" content-class="bottom-dialog-hey" scrollable persistent hide-overlay full-width transition="dialog-bottom-transition">
     <v-card style="border-radius:18px;">
@@ -234,7 +265,7 @@ export default {
         status: "",
       },
       totalDialogVisible: false,
-       overlay: false,
+      overlay: false,
     };
   },
   components: {
@@ -247,7 +278,8 @@ export default {
     buyerId: String,
     pid: String,
     isPublic: Boolean,
-    isBuyerRequirementMode: Boolean
+    isBuyerRequirementMode: Boolean,
+    scrollNotNeeded: Boolean,
   },
   watch: {
     propertyDetailObj: function (val) {
@@ -319,7 +351,6 @@ export default {
         id: this.pid,
         data: {
           // descending: false,
-
           //  orderFields: ["createdAt asc"],
         },
       };
@@ -342,8 +373,11 @@ export default {
             // }
             console.log("Promotion list data", this.promotionsList);
             if (this.promotionsList.length > 0) {
-              if(this.selectedTab == 1) {
-                this.selectedTab = this.promotionsList[this.promotionsList.length-1].promotionId;
+              if (this.selectedTab == 1) {
+                this.selectedTab =
+                  this.promotionsList[
+                    this.promotionsList.length - 1
+                  ].promotionId;
               }
               if (this.selectedTab == "") {
                 this.promotionObj = this.promotionsList[0];
@@ -379,24 +413,23 @@ export default {
     },
     getFullTotal() {
       var fullTotal = 0.0;
-      
-      this.promotionsList.forEach(element => {
-        if(this.promotionsList.promotionId == 1){
+
+      this.promotionsList.forEach((element) => {
+        if (this.promotionsList.promotionId == 1) {
           return fullTotal;
+        } else {
+          if (isNaN(element.designCost)) {
+            element.designCost = 0;
+          }
+          if (isNaN(element.publisingCost)) {
+            element.publisingCost = 0;
+          }
+          if (isNaN(element.republishCost)) {
+            element.republishCost = 0;
+          }
+          fullTotal +=
+            element.designCost + element.publisingCost + element.republishCost;
         }
-        else {
-          if(isNaN(element.designCost)){
-          element.designCost = 0;
-        }
-        if(isNaN(element.publisingCost)){
-          element.publisingCost = 0;
-        }
-        if(isNaN(element.republishCost)){
-          element.republishCost = 0;
-        }
-        fullTotal += element.designCost+element.publisingCost+element.republishCost;
-        }
-        
       });
       return fullTotal;
     },
