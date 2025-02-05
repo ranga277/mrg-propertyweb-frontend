@@ -14,6 +14,20 @@
             <div class="pa-0">
               <v-row class="rowContainerWrapper">
                 <v-col style="display: flex; flex-direction: column; gap: 10px">
+                  <v-row
+                    class="rowContainerWrapper mb-1"
+                    style="
+                      display: flex;
+                      align-items: center;
+                      justify-content: space-between;
+                      flex: 0;
+                      border-bottom: 1px solid black;
+                    "
+                  >
+                    <div style="font-weight: bold; font-size: 20px">
+                      General Details
+                    </div>
+                  </v-row>
                   <v-row class="rowContainerWrapper align-center">
                     <v-col class="pa-0" cols="12" md="2">
                       <div style="display: flex; gap: 5px">
@@ -857,10 +871,7 @@
                       <div style="display: flex">Parking</div>
                     </v-col>
                     <v-col class="pa-0" cols="12" md="5">
-                      <div
-                        class="d-flex align-center"
-                        style="gap: 10px;"
-                      >
+                      <div class="d-flex align-center" style="gap: 10px">
                         <div
                           class="d-flex align-center"
                           v-for="(item, idx) in requestObj.parking"
@@ -962,7 +973,9 @@
                         gap: 20px;
                       "
                     >
-                      <div style="font-size: 18px">Common Facilities</div>
+                      <div style="font-size: 18px; font-weight: bold">
+                        Common Facilities
+                      </div>
 
                       <div
                         :style="{ color: primaryColor }"
@@ -1009,7 +1022,9 @@
                         gap: 20px;
                       "
                     >
-                      <div style="font-size: 18px">Recreational Facilities</div>
+                      <div style="font-size: 18px; font-weight: bold">
+                        Recreational Facilities
+                      </div>
 
                       <div
                         :style="{ color: primaryColor }"
@@ -1054,6 +1069,7 @@
                         display: flex;
                         border-bottom: 1px solid black;
                         font-size: 18px;
+                        font-weight: bold;
                       "
                     >
                       Tower Details
