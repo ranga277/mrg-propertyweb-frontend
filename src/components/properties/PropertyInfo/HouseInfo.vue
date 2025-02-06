@@ -600,6 +600,25 @@
         </v-row>
       </v-col>
     </v-row>
+    <v-row
+      class="rowContainerWrapper"
+      v-if="
+        dataObj.application == 'House @ Land Value' &&
+        dataObj.referencePropertyId
+      "
+    >
+      <v-col class="pa-0" cols="12" md="2">
+        <v-row class="rowContainerWrapper">Related Land Property ID </v-row>
+      </v-col>
+      <v-col class="pa-0" cols="12" md="10">
+        <v-row class="rowContainerWrapper">
+          :
+          {{
+            dataObj.referencePropertyId ? dataObj.referencePropertyId : "---"
+          }}
+        </v-row>
+      </v-col>
+    </v-row>
     <v-row class="rowContainerWrapper">
       <v-col class="pa-0" cols="12" md="2">
         <v-row class="rowContainerWrapper"> Land Extent (perches) </v-row>
@@ -718,7 +737,6 @@
             density="compact"
             :color="primaryColor"
             readonly
-
           >
           </v-checkbox>
         </v-row>
@@ -736,7 +754,10 @@
       </v-col>
       <v-col class="pa-0" cols="12" md="10">
         <v-row class="rowContainerWrapper">
-          : {{ dataObj.petsAllowedCondition ? dataObj.petsAllowedCondition : "---" }}
+          :
+          {{
+            dataObj.petsAllowedCondition ? dataObj.petsAllowedCondition : "---"
+          }}
         </v-row>
       </v-col>
     </v-row>
@@ -807,7 +828,7 @@
         <v-row class="rowContainerWrapper">
           : {{ dataObj.solarType ? dataObj.solarType : "---" }}
         </v-row>
-      </v-col> 
+      </v-col>
     </v-row>
     <v-row class="rowContainerWrapper" v-if="dataObj.solar">
       <v-col class="pa-0" cols="12" md="2">

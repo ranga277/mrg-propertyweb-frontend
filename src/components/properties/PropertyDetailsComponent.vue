@@ -68,14 +68,46 @@
             class="px-3 pt-3"
             :class="!showDetails ? 'pb-3' : ''"
           >
-            <div>
-              {{
-                propertyDetailObj.propertyId
-                  ? "Property Information" +
-                    " - " +
-                    propertyDetailObj.propertyId
-                  : "Property Information"
-              }}
+            <div
+              style="
+                display: flex;
+                gap: 3%;
+                align-items: center;
+                flex: 1 0 auto;
+              "
+            >
+              <div>
+                {{
+                  propertyDetailObj.propertyId
+                    ? "Property Information" +
+                      " - " +
+                      propertyDetailObj.propertyId
+                    : "Property Information"
+                }}
+              </div>
+              <div
+                v-if="
+                  propertyDetailObj.referencePropertyId &&
+                  propertyDetailObj.application == 'House @ Land Value'
+                "
+              >
+                ->
+              </div>
+              <div :style="{color: primaryColor}"
+                v-if="
+                  propertyDetailObj.referencePropertyId &&
+                  propertyDetailObj.application == 'House @ Land Value'
+                "
+              >
+                {{
+                  propertyDetailObj.referencePropertyId &&
+                  propertyDetailObj.application == "House @ Land Value"
+                    ? "Related Land Property ID" +
+                      " - " +
+                      propertyDetailObj.referencePropertyId
+                    : ""
+                }}
+              </div>
             </div>
 
             <v-icon
@@ -261,7 +293,10 @@
         "
       >
         <div
-          v-if="!showOnlySubTabs"
+          v-if="
+            !showOnlySubTabs &&
+            propertyDetailObj.status != PropertyStatusEnums.INCOMPLETED
+          "
           style="display: flex; justify-content: center; align-items: center"
         >
           <div>
@@ -281,7 +316,8 @@
           v-if="
             activeTab != tabType.COMMUNICATION_TRAIL &&
             activeTab != tabType.STATE_CHANGE &&
-            activeTab != tabType.PROMOTIONS
+            activeTab != tabType.PROMOTIONS &&
+            propertyDetailObj.status != PropertyStatusEnums.INCOMPLETED
           "
         >
           <div>
@@ -382,7 +418,11 @@ import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&
 import EventBus from "@/commons/EventBus";
 import { mapActions } from "vuex";
 import Service from "@/services/api.service";
-import { PropertyTypeEnums, UserRoleEnums } from "@/commons/enums";
+import {
+  PropertyStatusEnums,
+  PropertyTypeEnums,
+  UserRoleEnums,
+} from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { mapGetters } from "vuex";
 import ViewAcceptableLocationDialog from "@/components/ViewAcceptableLocationDialog.vue";
@@ -390,6 +430,7 @@ import ViewAcceptableLocationDialog from "@/components/ViewAcceptableLocationDia
 export default {
   data() {
     return {
+      PropertyStatusEnums,
       propertyDetailObj: {},
       propertyProjectDetailObj: {},
       showDetails: true,
@@ -623,7 +664,6 @@ export default {
               this.activeTab = this.initSelectedTab
                 ? this.initSelectedTab
                 : "COMMUNICATION_TRAIL";
-              console.log("hdshksdh: ", this.activeTab);
               if (this.activeTab) {
                 this.changeTab(this.activeTab);
               }
@@ -794,7 +834,20 @@ export default {
         (response) => {
           this.propertyDetailObj = response.data;
 
-          this.setMainTabs(this.propertyDetailObj);
+          if (this.propertyDetailObj.status != PropertyStatusEnums.INCOMPLETED)
+            this.setMainTabs(this.propertyDetailObj);
+          else {
+            this.tabs = [
+              {
+                name: "Property Info",
+                value: "PROPERTY_INFO",
+              },
+            ];
+            this.activeTab = "PROPERTY_INFO";
+            if (this.activeTab) {
+              this.changeTab(this.activeTab);
+            }
+          }
           EventBus.emit("property-detail-obj-emitted", this.propertyDetailObj);
           if (
             this.propertyDetailObj.projectId &&
@@ -824,7 +877,20 @@ export default {
         options,
         (response) => {
           this.propertyDetailObj = response.data;
-          this.setMainTabs(this.propertyDetailObj);
+          if (this.propertyDetailObj.status != PropertyStatusEnums.INCOMPLETED)
+            this.setMainTabs(this.propertyDetailObj);
+          else {
+            this.tabs = [
+              {
+                name: "Property Info",
+                value: "PROPERTY_INFO",
+              },
+            ];
+            this.activeTab = "PROPERTY_INFO";
+            if (this.activeTab) {
+              this.changeTab(this.activeTab);
+            }
+          }
           EventBus.emit("property-detail-obj-emitted", this.propertyDetailObj);
           if (
             this.propertyDetailObj.projectId &&
