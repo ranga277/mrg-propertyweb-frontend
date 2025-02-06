@@ -2601,6 +2601,12 @@ export default {
           this.setProcessing(false);
         },
         (err) => {
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
           console.log(err);
           this.setProcessing(false);
         }
