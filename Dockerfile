@@ -5,7 +5,7 @@ FROM node:18-alpine AS build-stage
 WORKDIR /home/mrg
 
 # Ensure Vue CLI is installed globally(added 02/06/2025)
-RUN npm install -g @vue/cli
+#RUN npm install -g @vue/cli
 
 COPY package*.json ./
 RUN npm install
