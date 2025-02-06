@@ -95,7 +95,7 @@ import EventBus from "@/commons/EventBus";
 // import ApartmentProjectInfo from "@/components/properties/ProjectInfo/ApartmentProjectInfo.vue";
 import ApartmentInfo from "@/components/properties/PropertyInfo/ApartmentInfo.vue";
 import HouseInfo from "@/components/properties/PropertyInfo/HouseInfo.vue";
-import LandInfo from "@/components/properties/PropertyInfo/HouseInfo.vue";
+import LandInfo from "@/components/properties/PropertyInfo/LandInfo.vue";
 import { PropertyTypeEnums } from "@/commons/enums";
 
 export default {

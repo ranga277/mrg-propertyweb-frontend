@@ -8,166 +8,21 @@
         class="pa-0"
         style="display: flex; flex-direction: column; height: 100px; gap: 10px"
       >
-        <v-form ref="formLandProperty">
-          <div style="font-size: 16px" class="mb-2">
-            <!-- {{ requestObj }} -->
-            <div
-              style="
-                background-color: white;
-                display: flex;
-                flex-direction: column;
-                flex: 1 0 auto;
-              "
-            >
-              <v-col>
-                <!-- <v-row
-                  class="rowContainerWrapper my-2"
-                  style="font-size: 20px; border-bottom: 1px solid black"
-                >
-                  Land Location Details
-                  {{ requestObj }}
-                </v-row> -->
-                <v-row class="rowContainerWrapper">
-                  <v-col class="pa-0">
-                    <v-col>
-                      <v-row
-                        class="rowContainerWrapper"
-                        style="
-                          display: flex;
-                          align-items: center;
-                          flex: 0;
-                          justify-content: space-between;
-                        "
-                      >
-                        <div class="pb-2" style="display: flex; gap: 5px">
-                          Property Sub Categories
-                          <!-- <div style="color: red">*</div> -->
-                        </div>
-
-                        <!-- <v-radio-group
-                          class="custom-error-field"
-                          inline
-                          hide-details
-                          v-model="requestObj.category"
-                          :rules="requiredRule"
-                          required
-                          style="display: flex; justify-content: flex-end"
-                        >
-                          <div
-                            style="
-                              display: flex;
-                              gap: 5px;
-                              flex-wrap: wrap;
-                              align-items: center;
-                            "
-                            v-for="(item, idx) in categories"
-                            :key="idx"
-                          >
-                            <v-radio
-                              :color="primaryColor"
-                              :value="item.value"
-                              hide-details
-                            ></v-radio>
-                            {{ item.name }}
-                          </div>
-                        </v-radio-group> -->
-                      </v-row>
-                      <v-row class="rowContainerWrapper">
-                        <div
-                          style="
-                            display: flex;
-                            gap: 5px;
-                            flex-wrap: wrap;
-                            font-size: 15px;
-                          "
-                        >
-                          <div
-                            v-for="(item, idx) in categoryList"
-                            :key="idx"
-                            style="
-                              display: flex;
-                              gap: 10px;
-                              align-items: center;
-                              width: fit-content;
-                            "
-                          >
-                            <v-checkbox
-                              :color="primaryColor"
-                              v-model="requestObj.categories"
-                              :value="item.value"
-                              hide-details
-                              density="compact"
-                            ></v-checkbox>
-                            <div style="width: 100%">
-                              {{ item.name }}
-                            </div>
-                          </div>
-                        </div>
-                      </v-row>
-                    </v-col>
-                    <v-col>
-                      <div class="pb-2" style="display: flex; gap: 5px">
-                        Location Pin
-                        <div style="color: red">*</div>
-                      </div>
-                      <v-row
-                        class="rowContainerWrapper"
-                        style="padding-bottom: 5px"
-                      >
-                        <v-text-field
-                          class="custom-error-field"
-                          hide-details
-                          v-model="locationPinValue"
-                          placeholder="Location Details"
-                          density="compact"
-                          variant="outlined"
-                          bg-color="white"
-                          readonly
-                          :rules="requiredRule"
-                          required
-                        ></v-text-field>
-                        <!-- <v-text-field
-                        v-model.number="requestObj.locationLatitude"
-                        placeholder="Latitude"
-                        density="compact"
-                        variant="outlined"
-                        bg-color="white"
-                        hide-details
-                        readonly
-                      ></v-text-field>
-                      <v-text-field
-                        v-model.number="requestObj.locationLongitude"
-                        placeholder="Longitude"
-                        density="compact"
-                        variant="outlined"
-                        bg-color="white"
-                        hide-details
-                        readonly
-                      ></v-text-field> -->
-                        <v-icon
-                          :color="primaryColor"
-                          size="40"
-                          style="cursor: pointer"
-                          @click="onClickLocationPin"
-                          >mdi-map-marker-outline</v-icon
-                        ></v-row
-                      >
-                      <v-row
-                        class="rowContainerWrapper"
-                        style="
-                          display: flex;
-                          align-items: center;
-                          justify-content: flex-end;
-                        "
-                      >
-                        <v-checkbox
-                          hide-details
-                          :color="primaryColor"
-                          v-model="requestObj.isLocationCanShare"
-                          density="compact"
-                          label="Can share Location"
-                        ></v-checkbox>
-                      </v-row>
+        <div style="font-size: 16px" class="mb-2">
+          <!-- {{ requestObj }} -->
+          <div
+            style="
+              background-color: white;
+              display: flex;
+              flex-direction: column;
+              flex: 1 0 auto;
+            "
+          >
+            <v-col class="pb-0">
+              <v-form ref="formLandProperty">
+                <div style="display: flex; flex-direction: column; gap: 10px">
+                  <v-row class="rowContainerWrapper d-flex align-center">
+                    <v-col class="pa-0" cols="12" md="2">
                       <v-row
                         class="rowContainerWrapper"
                         style="display: flex; align-items: center; gap: 10px"
@@ -176,8 +31,79 @@
                           Sales Divition
                           <div style="color: red">*</div>
                         </div>
-                        <div>
-                          <div style="display: flex; align-items: center">
+                      </v-row>
+                    </v-col>
+                    <v-col class="pa-0" cols="12" md="2">
+                      <div>
+                        <v-radio-group
+                          class="custom-error-field"
+                          v-model="requestObj.rentOrSell"
+                          inline
+                          hide-details
+                          density="compact"
+                          style="display: flex"
+                          :color="primaryColor"
+                          :disabled="this.id != 'x'"
+                          @update:modelValue="
+                            setRentAndSell(requestObj.rentOrSell)
+                          "
+                          required
+                          :rules="requiredRule"
+                          ref="customValidationRefone"
+                        >
+                          <div style="display: flex; gap: 10px">
+                            <v-radio
+                              v-if="
+                                checkUserPermissions([
+                                  UserRoleEnums.CEO,
+                                  UserRoleEnums.MANAGER,
+                                ]) ||
+                                (checkUserPermissions([
+                                  UserRoleEnums.BDE,
+                                  UserRoleEnums.FRANCHISEE,
+                                ])
+                                  ? getUserDetails.transactionType == 'RENT'
+                                    ? true
+                                    : false
+                                  : false)
+                              "
+                              label="Rent"
+                              value="RENT"
+                              :readonly="
+                                checkUserPermissions([
+                                  UserRoleEnums.BDE,
+                                  UserRoleEnums.FRANCHISEE,
+                                ])
+                              "
+                            ></v-radio>
+                            <v-radio
+                              label="Sell"
+                              value="SELL"
+                              v-if="
+                                checkUserPermissions([
+                                  UserRoleEnums.CEO,
+                                  UserRoleEnums.MANAGER,
+                                  UserRoleEnums.DATA_ENTRY,
+                                ]) ||
+                                (checkUserPermissions([
+                                  UserRoleEnums.BDE,
+                                  UserRoleEnums.FRANCHISEE,
+                                ])
+                                  ? getUserDetails.transactionType == 'SELL'
+                                    ? true
+                                    : false
+                                  : false)
+                              "
+                              :readonly="
+                                checkUserPermissions([
+                                  UserRoleEnums.BDE,
+                                  UserRoleEnums.FRANCHISEE,
+                                ])
+                              "
+                            ></v-radio>
+                          </div>
+                        </v-radio-group>
+                        <!-- <div style="display: flex; align-items: center">
                             <v-checkbox
                               v-if="
                                 checkUserPermissions([
@@ -195,12 +121,12 @@
                                   : false)
                               "
                               class="mr-4"
-                              hide-details
                               v-model="rent"
                               density="compact"
                               label="Rent"
                               :color="primaryColor"
                               @update:model-value="setRentAndSell('Rent', rent)"
+                              hide-details
                               :readonly="
                                 checkUserPermissions([
                                   UserRoleEnums.BDE,
@@ -225,12 +151,12 @@
                                     : false
                                   : false)
                               "
-                              hide-details
                               v-model="sell"
                               density="compact"
                               label="Sell"
                               :color="primaryColor"
                               @update:model-value="setRentAndSell('Sell', sell)"
+                              hide-details
                               :readonly="
                                 checkUserPermissions([
                                   UserRoleEnums.BDE,
@@ -239,1029 +165,576 @@
                               "
                             >
                             </v-checkbox>
-                          </div>
-                        </div>
-                      </v-row>
-                      <div v-if="rent">
-                        <v-row
-                          class="rowContainerWrapper my-2"
-                          style="
-                            font-size: 20px;
-                            border-bottom: 1px solid black;
-                          "
-                        >
-                          Property rent information
-                        </v-row>
-                        <div
-                          style="
-                            display: flex;
-                            flex-direction: column;
-                            gap: 10px;
-                          "
-                        >
-                          <v-row
-                            class="rowContainerWrapper"
-                            style="
-                              display: flex;
-                              align-items: center;
-                              justify-content: space-between;
-                            "
-                          >
-                            <div>Foreigners only</div>
-                            <v-checkbox
-                              hide-details
-                              :color="primaryColor"
-                              v-model="
-                                requestObj.rentInformation.onlyForeigners
-                              "
-                              density="compact"
-                            ></v-checkbox>
-                          </v-row>
-                          <v-row
-                            class="rowContainerWrapper"
-                            style="display: flex; align-items: center"
-                          >
-                            <v-col class="pa-0 pr-3">
-                              <div>Minimum term</div>
-                            </v-col>
-                            <v-col class="pa-0 pl-3">
-                              <v-row
-                                class="rowContainerWrapper"
-                                style="display: flex; align-items: center"
-                              >
-                                <v-select
-                                  class="mr-2"
-                                  hide-details
-                                  variant="outlined"
-                                  v-model="
-                                    requestObj.rentInformation.minimumTermMonths
-                                  "
-                                  density="compact"
-                                  :items="[
-                                    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
-                                  ]"
-                                >
-                                </v-select>
-                                <div>Months</div>
-                              </v-row>
-                            </v-col>
-                          </v-row>
-                          <v-row
-                            class="rowContainerWrapper"
-                            style="display: flex; align-items: center"
-                          >
-                            <v-col class="pa-0 pr-3">
-                              <div>Rent in advance</div>
-                            </v-col>
-                            <v-col class="pa-0 pl-3">
-                              <v-row
-                                class="rowContainerWrapper"
-                                style="display: flex; align-items: center"
-                              >
-                                <v-select
-                                  class="mr-2"
-                                  hide-details
-                                  variant="outlined"
-                                  v-model="
-                                    requestObj.rentInformation
-                                      .rentInAdvanceMonth
-                                  "
-                                  density="compact"
-                                  :items="[
-                                    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
-                                  ]"
-                                >
-                                </v-select>
-                                <div>Months</div>
-                              </v-row>
-                            </v-col>
-                          </v-row>
-                          <v-row
-                            class="rowContainerWrapper"
-                            style="display: flex; align-items: center"
-                          >
-                            <v-col class="pa-0 pr-3">
-                              <div>Security Deposit</div>
-                            </v-col>
-                            <v-col class="pa-0 pl-3">
-                              <v-text-field
-                                v-model.number="
-                                  requestObj.rentInformation.securityDeposit
-                                "
-                                density="compact"
-                                hide-details
-                                type="number"
-                                min="0"
-                                variant="outlined"
-                              >
-                              </v-text-field>
-                            </v-col>
-                          </v-row>
-                          <v-row
-                            class="rowContainerWrapper"
-                            style="display: flex; align-items: center"
-                          >
-                            <v-col class="pa-0 pr-3">
-                              <v-row
-                                class="rowContainerWrapper"
-                                style="
-                                  display: flex;
-                                  align-items: center;
-                                  justify-content: space-between;
-                                "
-                              >
-                                <div>Monthly Rent</div>
-                                <v-checkbox
-                                  v-model="
-                                    requestObj.rentInformation
-                                      .includeManagementFee
-                                  "
-                                  density="compact"
-                                  hide-details
-                                  :color="primaryColor"
-                                  label="Including management fee"
-                                ></v-checkbox>
-                              </v-row>
-                            </v-col>
-                            <v-col class="pa-0 pl-3">
-                              <v-row
-                                class="rowContainerWrapper"
-                                style="
-                                  display: flex;
-                                  align-items: center;
-                                  justify-content: space-between;
-                                "
-                              >
-                                <v-text-field
-                                  v-model.number="
-                                    requestObj.rentInformation.rentFee
-                                  "
-                                  density="compact"
-                                  hide-details
-                                  type="number"
-                                  min="0"
-                                  variant="outlined"
-                                  @update:focused="setPropertyPriceUnfocused"
-                                >
-                                </v-text-field>
-                                <v-checkbox
-                                  v-model="
-                                    requestObj.rentInformation.negotiable
-                                  "
-                                  density="compact"
-                                  hide-details
-                                  label="Negotiable"
-                                  :color="primaryColor"
-                                ></v-checkbox>
-                              </v-row>
-                            </v-col>
-                          </v-row>
-                          <v-row
-                            class="rowContainerWrapper"
-                            style="display: flex; align-items: center"
-                            v-if="
-                              !requestObj.rentInformation.includeManagementFee
-                            "
-                          >
-                            <v-col class="pa-0 pr-3">
-                              <div>Management fee</div>
-                            </v-col>
-                            <v-col class="pa-0 pl-3">
-                              <v-text-field
-                                v-model.number="
-                                  requestObj.rentInformation.managementFee
-                                "
-                                density="compact"
-                                hide-details
-                                type="number"
-                                min="0"
-                                variant="outlined"
-                              >
-                              </v-text-field>
-                            </v-col>
-                          </v-row>
-                        </div>
+                          </div> -->
                       </div>
-                      <div v-if="sell">
-                        <v-row
-                          class="rowContainerWrapper my-2"
-                          style="
-                            font-size: 20px;
-                            border-bottom: 1px solid black;
-                          "
-                        >
-                          Property sell information
-                        </v-row>
-                        <div
-                          style="
-                            display: flex;
-                            flex-direction: column;
-                            gap: 10px;
-                          "
-                        >
-                          <v-row
-                            class="rowContainerWrapper"
-                            style="display: flex; align-items: center"
-                          >
-                            <v-col class="pa-0 pr-3"> Status of payment </v-col>
-                            <v-col class="pa-0 pl-3">
-                              <v-radio-group
-                                v-model="
-                                  requestObj.sellInformation.paymentStatus
-                                "
-                                inline
-                                hide-details
-                                density="compact"
-                                :color="primaryColor"
-                              >
-                                <div
-                                  style="
-                                    display: flex;
-                                    justify-content: flex-end;
-                                    flex: 1;
-                                    gap: 20px;
-                                  "
-                                >
-                                  <v-radio
-                                    label="Balance to be paid"
-                                    value="Balance to be paid"
-                                  ></v-radio>
-                                  <v-radio
-                                    label="Fully paid"
-                                    value="Fully paid"
-                                  ></v-radio>
-                                </div>
-                              </v-radio-group>
-                            </v-col>
-                          </v-row>
-
-                          <v-row
-                            class="rowContainerWrapper"
-                            style="display: flex; align-items: center"
-                            v-if="
-                              !requestObj.sellInformation.includeManagementFee
-                            "
-                          >
-                            <v-col class="pa-0 pr-3">
-                              <div>Management fee</div>
-                            </v-col>
-                            <v-col class="pa-0 pl-3">
-                              <v-text-field
-                                v-model.number="
-                                  requestObj.sellInformation.managementFee
-                                "
-                                density="compact"
-                                hide-details
-                                type="number"
-                                min="0"
-                                variant="outlined"
-                              >
-                              </v-text-field>
-                            </v-col>
-                          </v-row>
-                          <v-row
-                            class="rowContainerWrapper"
-                            style="display: flex; align-items: center"
-                          >
-                            <v-col class="pa-0 pr-3">
-                              <v-row
-                                class="rowContainerWrapper"
-                                style="
-                                  display: flex;
-                                  align-items: center;
-                                  justify-content: space-between;
-                                "
-                              >
-                                <div>Price</div>
-                                <!-- <v-checkbox
-                            v-model="
-                              requestObj.sellInformation.includeManagementFee
-                            "
-                            density="compact"
-                            hide-details
-                            :color="primaryColor"
-                            label="Including management fee"
-                          ></v-checkbox> -->
-                              </v-row>
-                            </v-col>
-                            <v-col class="pa-0 pl-3">
-                              <v-row
-                                class="rowContainerWrapper"
-                                style="
-                                  display: flex;
-                                  align-items: center;
-                                  justify-content: space-between;
-                                "
-                              >
-                                <v-text-field
-                                  v-model.number="
-                                    requestObj.sellInformation.price
-                                  "
-                                  density="compact"
-                                  hide-details
-                                  type="number"
-                                  min="0"
-                                  variant="outlined"
-                                  @update:focused="setPropertyPriceUnfocused"
-                                >
-                                </v-text-field>
-                                <v-checkbox
-                                  v-model="
-                                    requestObj.sellInformation.negotiable
-                                  "
-                                  density="compact"
-                                  hide-details
-                                  label="Negotiable"
-                                  :color="primaryColor"
-                                ></v-checkbox>
-                              </v-row>
-                            </v-col>
-                          </v-row>
-                        </div>
-                      </div>
+                    </v-col>
+                    <v-col class="pa-0" cols="12" md="8">
                       <v-row
                         class="rowContainerWrapper d-flex align-center"
-                        style="flex: 0"
+                        style="gap: 20px"
                       >
-                        <v-col v-if="rent || sell" class="pa-0 pt-2">
-                          <v-row
-                            class="rowContainerWrapper my-2"
-                            style="font-size: 20px"
-                          >
-                            Franchisee Information
-                          </v-row>
-                          <div
-                            style="
-                              display: flex;
-                              align-items: center;
-                              gap: 10px;
-                              border-top: 1px solid black;
+                        <v-row
+                          class="rowContainerWrapper d-flex align-center"
+                          v-if="requestObj.rentOrSell == 'RENT'"
+                          style="justify-content: flex-end"
+                        >
+                          <v-text-field
+                            class="mr-2 custom-error-field-rounded"
+                            label="Rent Franchisee"
+                            :model-value="
+                              rentAgent.agentId ? rentAgent.fullName : ''
                             "
-                            class="py-2"
-                          >
-                            <v-row
-                              class="rowContainerWrapper d-flex align-center"
-                              v-if="rent"
-                            >
-                              <v-text-field
-                                class="mr-2 custom-error-field-rounded"
-                                label="Rent Franchisee"
-                                :model-value="
-                                  rentAgent.agentId ? rentAgent.fullName : ''
-                                "
-                                hide-details
-                                rounded
-                                variant="solo"
-                                density="compact"
-                                bg-color="#E5322C1A"
-                                max-width="400px"
-                                required
-                                :rules="requiredRule"
-                              >
-                              </v-text-field>
-                              <div
-                                class="main-txt-color-class"
-                                style="
-                                  text-decoration: underline;
-                                  cursor: pointer;
-                                  font-weight: bold;
-                                "
-                                v-if="
-                                  checkUserPermissions([
-                                    UserRoleEnums.CEO,
-                                    UserRoleEnums.MANAGER,
-                                    UserRoleEnums.DATA_ENTRY,
-                                  ])
-                                "
-                                @click="openDrawer('RENT')"
-                              >
-                                Change
-                                <!-- {{ rentAgent }} -->
-                              </div>
-                            </v-row>
-                            <v-row
-                              v-if="sell"
-                              class="rowContainerWrapper d-flex align-center"
-                            >
-                              <v-text-field
-                                class="mr-2 custom-error-field-rounded"
-                                label="Sell Franchisee"
-                                :model-value="
-                                  sellAgent.agentId ? sellAgent.fullName : ''
-                                "
-                                hide-details
-                                rounded
-                                variant="solo"
-                                density="compact"
-                                bg-color="#E5322C1A"
-                                max-width="400px"
-                                required
-                                :rules="requiredRule"
-                              >
-                              </v-text-field>
-                              <div
-                                class="main-txt-color-class"
-                                style="
-                                  text-decoration: underline;
-                                  cursor: pointer;
-                                  font-weight: bold;
-                                "
-                                @click="openDrawer('SELL')"
-                                v-if="
-                                  checkUserPermissions([
-                                    UserRoleEnums.CEO,
-                                    UserRoleEnums.MANAGER,
-                                    UserRoleEnums.DATA_ENTRY,
-                                  ])
-                                "
-                              >
-                                Change
-                                <!-- {{ sellAgent }} -->
-                              </div>
-                            </v-row>
-                          </div>
-                        </v-col>
-                      </v-row>
-                    </v-col>
-                    <v-col>
-                      <v-row
-                        class="rowContainerWrapper pt-2"
-                        v-if="!this.$route.query.id"
-                        style="border-top: 1px solid black"
-                      >
-                        <v-col class="pa-0 pr-3" style="align-self: center">
-                          <div class="pb-2" style="display: flex; gap: 5px">
-                            Seller Name
-                            <div style="color: red">*</div>
-                          </div>
-                        </v-col>
-                        <v-col class="pa-0 pl-3">
-                          <v-select
-                            class="main-txt-color-class custom-error-field"
+                            readonly
                             hide-details
-                            placeholder="Select seller"
+                            rounded
                             variant="solo"
                             density="compact"
                             bg-color="#E5322C1A"
-                            :items="sellerList"
-                            v-model="requestObj.sellerId"
-                            item-title="fullName"
-                            item-value="sellerId"
+                            max-width="400px"
                             :rules="requiredRule"
                             required
+                            ref="customValidationReftwo"
                           >
-                          </v-select>
-                        </v-col>
-                      </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0 pr-3">
-                          <div>Seller Status</div>
-                        </v-col>
-                        <v-col class="pa-0 pl-3">
-                          <v-radio-group
-                            v-model="requestObj.ownership"
-                            inline
-                            hide-details
-                            density="compact"
-                            style="display: flex; justify-content: flex-end"
-                            :color="primaryColor"
+                          </v-text-field>
+                          <div
+                            v-if="
+                              checkUserPermissions([
+                                UserRoleEnums.CEO,
+                                UserRoleEnums.MANAGER,
+                                UserRoleEnums.DATA_ENTRY,
+                              ])
+                            "
+                            class="main-txt-color-class"
+                            style="
+                              text-decoration: underline;
+                              cursor: pointer;
+                              font-weight: bold;
+                            "
+                            @click="openDrawer('RENT')"
                           >
-                            <div style="display: flex; gap: 10px">
-                              <v-radio
-                                label="Absolute Owner"
-                                value="Absolute Owner"
-                              ></v-radio>
-                              <v-radio
-                                label="One of Owners"
-                                value="One of Owners"
-                              ></v-radio>
-                              <v-radio
-                                label="Power of attorney"
-                                value="Power of attorney"
-                              ></v-radio>
-                            </div>
-                          </v-radio-group>
-                        </v-col>
-                      </v-row>
-                      <v-row
-                        v-if="requestObj.ownership == 'One of Owners'"
-                        class="rowContainerWrapper"
-                        style="display: flex; align-items: center"
-                      >
-                        <v-col class="pa-0 pr-3">
-                          <v-row class="rowContainerWrapper">
-                            <!-- <v-icon color="primary" style="cursor: pointer"
-                        >mdi-plus</v-icon
-                      > -->
-                            <div>Owners</div>
-                          </v-row>
-                        </v-col>
-                        <v-col class="pa-0 pl-3">
+                            Change
+                          </div>
+                        </v-row>
+                        <v-row
+                          class="rowContainerWrapper d-flex align-center"
+                          v-if="requestObj.rentOrSell == 'SELL'"
+                          style="justify-content: flex-end"
+                        >
                           <v-text-field
-                            v-model="requestObj.owners"
-                            inline
+                            class="mr-2 custom-error-field-rounded"
+                            label="Sell Franchisee"
+                            :model-value="
+                              sellAgent.agentId ? sellAgent.fullName : ''
+                            "
+                            readonly
                             hide-details
+                            rounded
+                            variant="solo"
                             density="compact"
+                            bg-color="#E5322C1A"
+                            max-width="400px"
+                            :rules="requiredRule"
+                            required
+                            ref="customValidationRefthree"
+                          >
+                          </v-text-field>
+                          <div
+                            v-if="
+                              checkUserPermissions([
+                                UserRoleEnums.CEO,
+                                UserRoleEnums.MANAGER,
+                                UserRoleEnums.DATA_ENTRY,
+                              ])
+                            "
+                            class="main-txt-color-class"
+                            style="
+                              text-decoration: underline;
+                              cursor: pointer;
+                              font-weight: bold;
+                            "
+                            @click="openDrawer('SELL')"
+                          >
+                            Change
+                          </div>
+                        </v-row>
+                      </v-row>
+                    </v-col>
+                  </v-row>
+                  <v-row class="rowContainerWrapper d-flex align-center pb-0">
+                    <v-col class="pa-0" cols="12" md="2">
+                      <div style="display: flex; gap: 5px">Property ID</div>
+                    </v-col>
+                    <v-col cols="12" md="3" class="pa-0">
+                      <v-row class="rowContainerWrapper">
+                        <v-col class="pa-0" cols="12">
+                          <v-text-field
+                            :prefix="idCode"
+                            active
+                            placeholder="Enter ID (Optional)"
+                            class="custom-error-field"
+                            v-model="idValue"
+                            hide-details
                             variant="outlined"
+                            density="compact"
+                            :rules="[validateIdValue]"
+                            @input="restrictInput"
                           >
                           </v-text-field>
                         </v-col>
                       </v-row>
+                    </v-col>
+                  </v-row>
+
+                  <v-row
+                    class="rowContainerWrapper"
+                    v-if="!this.$route.query.id"
+                    style="display: flex; align-items: center"
+                  >
+                    <v-col
+                      class="pa-0"
+                      style="align-self: center"
+                      cols="12"
+                      md="2"
+                    >
+                      <div class="" style="display: flex; gap: 5px">
+                        Seller Name
+                        <div style="color: red">*</div>
+                      </div>
+                    </v-col>
+                    <v-col class="pa-0" cols="12" md="3">
+                      <v-select
+                        class="main-txt-color-class custom-error-field"
+                        hide-details
+                        placeholder="Select seller"
+                        variant="solo"
+                        density="compact"
+                        bg-color="#E5322C1A"
+                        :items="sellerList"
+                        v-model="requestObj.sellerId"
+                        item-title="fullName"
+                        item-value="sellerId"
+                        :rules="requiredRule"
+                        required
+                        @update:modelValue="sellerChanged"
+                      >
+                      </v-select>
+                    </v-col>
+                  </v-row>
+                  <v-row class="rowContainerWrapper">
+                    <v-col class="pa-0" cols="12" md="2">
+                      <div class="" style="display: flex; gap: 5px">
+                        Seller Status
+                        <div style="color: red">*</div>
+                      </div>
+                    </v-col>
+                    <v-col class="pa-0" cols="12" md="3">
+                      <v-select
+                        class="custom-error-field"
+                        hide-details
+                        placeholder="Select seller status"
+                        variant="outlined"
+                        density="compact"
+                        :items="sellerStatusList"
+                        v-model="requestObj.ownership"
+                        required
+                        :rules="requiredRule"
+                        @update:modelValue="sellerStatusChanged"
+                      >
+                      </v-select>
+                      <!-- <v-radio-group
+                        v-model="requestObj.ownership"
+                        inline
+                        hide-details
+                        density="compact"
+                        style="display: flex; justify-content: flex-end"
+                        :color="primaryColor"
+                      >
+                        <div style="display: flex; gap: 10px">
+                          <v-radio
+                            label="Absolute Owner"
+                            value="Absolute Owner"
+                          ></v-radio>
+                          <v-radio
+                            label="One of Owners"
+                            value="One of Owners"
+                          ></v-radio>
+                          <v-radio
+                            label="Power of attorney"
+                            value="Power of attorney"
+                          ></v-radio>
+                        </div>
+                      </v-radio-group> -->
+                    </v-col>
+                  </v-row>
+                  <v-row
+                    v-if="requestObj.ownership == 'One of Owners'"
+                    class="rowContainerWrapper"
+                    style="display: flex; align-items: center"
+                  >
+                    <v-col class="pa-0" cols="12" md="2">
+                      <v-row class="rowContainerWrapper">
+                        <!-- <v-icon color="primary" style="cursor: pointer"
+                        >mdi-plus</v-icon
+                      > -->
+                        <div>Owners</div>
+                      </v-row>
+                    </v-col>
+                    <v-col class="pa-0" cols="12" md="3">
+                      <v-text-field
+                        v-model="requestObj.owners"
+                        inline
+                        hide-details
+                        placeholder="Owners"
+                        density="compact"
+                        variant="outlined"
+                      >
+                      </v-text-field>
+                    </v-col>
+                  </v-row>
+                  <v-row
+                    v-if="requestObj.ownership == 'Power of attorney'"
+                    class="rowContainerWrapper"
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      align-items: center;
+                    "
+                  >
+                    <v-col class="pa-0" cols="12" md="2">
+                      <v-row class="rowContainerWrapper">
+                        <!-- <v-icon color="primary" style="cursor: pointer"
+                        >mdi-plus</v-icon
+                      > -->
+                        <div>Note</div>
+                      </v-row>
+                    </v-col>
+                    <v-col class="pa-0" cols="12" md="3">
+                      <v-text-field
+                        v-model="requestObj.note"
+                        inline
+                        hide-details
+                        placeholder="Note"
+                        density="compact"
+                        variant="outlined"
+                      >
+                      </v-text-field>
+                    </v-col>
+                  </v-row>
+                  <v-row
+                    class="rowContainerWrapper"
+                    style="display: flex; align-items: center"
+                  >
+                    <v-col class="pa-0" cols="12" md="2">
+                      <div class="" style="display: flex; gap: 5px">
+                        Exclusive Property
+                        <div style="color: red">*</div>
+                      </div>
+                    </v-col>
+                    <v-col class="pa-0" cols="12" md="3">
                       <v-row
-                        v-if="requestObj.ownership == 'Power of attorney'"
                         class="rowContainerWrapper"
+                        style="display: flex; justify-content: flex-end"
+                      >
+                        <v-select
+                          class="custom-error-field"
+                          hide-details
+                          placeholder="Select exclusive status"
+                          variant="outlined"
+                          density="compact"
+                          :items="exclusiveList"
+                          v-model="requestObj.exclusive"
+                          item-title="name"
+                          item-value="value"
+                          required
+                          :rules="[isRequired]"
+                        >
+                        </v-select>
+                        <!-- <v-checkbox
+                            v-model="requestObj.exclusive"
+                            hide-details
+                            density="compact"
+                            :color="primaryColor"
+                          >
+                          </v-checkbox> -->
+                      </v-row>
+                    </v-col>
+                  </v-row>
+                  <v-row
+                    class="rowContainerWrapper"
+                    style="
+                      display: flex;
+                      align-items: center;
+                      flex: 0;
+                      justify-content: space-between;
+                    "
+                  >
+                    <v-col class="pa-0" cols="12" md="2">
+                      <div style="display: flex; gap: 5px">
+                        Property Sub Categories
+                        <!-- {{ requestObj.category }} -->
+                        <div style="color: red">*</div>
+                      </div>
+                    </v-col>
+                    <v-col class="pa-0" cols="12" md="10">
+                      <div
                         style="
                           display: flex;
-                          justify-content: space-between;
-                          align-items: center;
+                          gap: 5px;
+                          flex-wrap: wrap;
+                          font-size: 15px;
                         "
                       >
-                        <div>notes</div>
-                        <v-icon :color="primaryColor" style="cursor: pointer"
-                          >mdi-upload</v-icon
+                        <div
+                          v-for="(item, idx) in filterCategoryList(
+                            categoryList
+                          )"
+                          :key="idx"
+                          style="
+                            display: flex;
+                            gap: 10px;
+                            align-items: center;
+                            width: fit-content;
+                          "
                         >
-                      </v-row>
-                      <v-row
-                        class="rowContainerWrapper"
-                        style="display: flex; align-items: center"
+                          <v-checkbox
+                            :color="primaryColor"
+                            v-model="requestObj.categories"
+                            :value="item.value"
+                            :label="item.name"
+                            hide-details
+                            density="compact"
+                            required
+                            :rules="requiredCategoriesRule"
+                            @update:model-value="selectSubCategories"
+                          ></v-checkbox>
+                          <!-- :error="hasError" -->
+                          <!-- <div style="width: 100%">
+                          {{ item.name }}
+                        </div> -->
+                        </div>
+                      </div>
+                    </v-col>
+                    <!-- <v-radio-group
+                      class="custom-error-field"
+                      inline
+                      hide-details
+                      v-model="requestObj.category"
+                      :rules="requiredRule"
+                      required
+                      style="display: flex; justify-content: flex-end"
+                    >
+                      <div
+                        style="
+                          display: flex;
+                          gap: 5px;
+                          flex-wrap: wrap;
+                          align-items: center;
+                        "
+                        v-for="(item, idx) in categories"
+                        :key="idx"
                       >
-                        <v-col class="pa-0 pr-3">
-                          <div>Exclusive Property</div>
-                        </v-col>
-                        <v-col class="pa-0 pl-3">
-                          <v-row
-                            class="rowContainerWrapper"
-                            style="display: flex; justify-content: flex-end"
-                          >
-                            <v-checkbox
-                              hide-details
-                              v-model="requestObj.exclusive"
-                              density="compact"
-                              :color="primaryColor"
-                            ></v-checkbox>
-                          </v-row>
-                        </v-col>
-                      </v-row>
-                    </v-col>
-                    <v-col>
-                      <div class="pb-2">Project Name</div>
-                      <v-text-field
-                        v-model="requestObj.name"
-                        class="pb-2"
-                        placeholder="First name Last name"
-                        density="compact"
-                        variant="outlined"
-                        bg-color="white"
-                        hide-details
-                      ></v-text-field>
-                    </v-col>
-                    <v-col>
-                      <div class="pb-2">Project Address</div>
-                      <v-text-field
-                        v-model="requestObj.address"
-                        class="pb-2"
-                        placeholder="Address of the project location"
-                        density="compact"
-                        variant="outlined"
-                        bg-color="white"
-                        hide-details
-                      ></v-text-field>
-                    </v-col>
-                    <v-col>
-                      <div class="pb-2">Description</div>
-                      <v-text-field
-                        v-model="requestObj.description"
-                        class="pb-2"
-                        placeholder="Description"
-                        density="compact"
-                        variant="outlined"
-                        bg-color="white"
-                        hide-details
-                      ></v-text-field>
-                    </v-col>
-                    <v-col>
-                      <div class="pb-2">Local Authority Area</div>
-                      <div>
+                        <v-radio
+                          :color="primaryColor"
+                          :value="item.value"
+                          hide-details
+                        ></v-radio>
+                        {{ item.name }}
+                      </div>
+                    </v-radio-group> -->
+                  </v-row>
+                </div>
+                <v-row
+                  class="rowContainerWrapper my-2"
+                  style="
+                    font-size: 20px;
+                    border-bottom: 1px solid black;
+                    font-weight: bold;
+                  "
+                >
+                  Land Location Details
+                </v-row>
+                <v-row class="rowContainerWrapper">
+                  <v-col class="px-0 pb-0">
+                    <v-row class="rowContainerWrapper">
+                      <v-col class="pa-0" cols="12" md="2">
+                        <div class="pb-2">Project Name</div>
+                      </v-col>
+                      <v-col class="pa-0" cols="12" md="3">
                         <v-text-field
-                          v-model="requestObj.localAuthorityArea"
-                          class="pb-2"
+                          v-model="requestObj.name"
+                          placeholder="Enter name"
+                          density="compact"
+                          variant="outlined"
+                          bg-color="white"
+                          hide-details
+                        ></v-text-field>
+                      </v-col>
+                    </v-row>
+                    <v-row class="rowContainerWrapper pt-2">
+                      <v-col class="pa-0" cols="12" md="2">
+                        <div class="pb-2">Land Assessment Number</div>
+                      </v-col>
+                      <v-col class="pa-0" cols="12" md="3">
+                        <v-text-field
+                          v-model="requestObj.addressAssessmentNo"
+                          placeholder="Enter assessment number"
+                          density="compact"
+                          variant="outlined"
+                          bg-color="white"
+                          hide-details
+                        ></v-text-field>
+                      </v-col>
+                    </v-row>
+                    <v-row class="rowContainerWrapper pt-2">
+                      <v-col class="pa-0" cols="12" md="2">
+                        <div class="pb-2">Street Name</div>
+                      </v-col>
+                      <v-col class="pa-0" cols="12" md="3">
+                        <v-text-field
+                          v-model="requestObj.addressStreetName"
+                          placeholder="Enter street name"
+                          density="compact"
+                          variant="outlined"
+                          bg-color="white"
+                          hide-details
+                        ></v-text-field>
+                      </v-col>
+                    </v-row>
+                    <v-row class="rowContainerWrapper pt-2">
+                      <v-col class="pa-0" cols="12" md="2">
+                        <div class="pb-2">Town</div>
+                      </v-col>
+                      <v-col class="pa-0" cols="12" md="3">
+                        <v-autocomplete
+                          v-model="requestObj.addressTown"
+                          hide-details
+                          density="compact"
+                          variant="outlined"
+                          :items="townsList"
+                          placeholder="Select town"
+                        >
+                        </v-autocomplete>
+                      </v-col>
+                      <v-col
+                        class="py-0"
+                        cols="12"
+                        md="2"
+                        style="align-self: center"
+                      >
+                        <v-icon
+                          :color="primaryColor"
+                          size="40"
+                          @click="addNewItem('Towns')"
+                          >mdi-plus</v-icon
+                        >
+                      </v-col>
+                    </v-row>
+                    <!-- <v-row class="rowContainerWrapper pt-2">
+                      <v-col class="pa-0" cols="12" md="2">
+                        <div class="pb-2">Project Address</div>
+                      </v-col>
+                      <v-col class="pa-0" cols="12" md="3">
+                        <v-textarea
+                          v-model="requestObj.address"
+                          placeholder="Address of the location"
+                          density="compact"
+                          variant="outlined"
+                          bg-color="white"
+                          hide-details
+                          rows="2"
+                        ></v-textarea>
+                      </v-col>
+                    </v-row> -->
+                    <v-row
+                      class="rowContainerWrapper pt-2"
+                      style="display: flex; align-items: center; flex: 0"
+                    >
+                      <v-col class="pa-0">
+                        <v-row class="rowContainerWrapper d-flex align-center">
+                          <v-col class="pa-0 pb-2" cols="12" md="2">
+                            <div style="display: flex; gap: 5px">
+                              Location Pin
+                              <div style="color: red">*</div>
+                            </div>
+                          </v-col>
+                          <v-col class="pa-0" cols="12" md="3">
+                            <v-row class="rowContainerWrapper">
+                              <v-textarea
+                                class="custom-error-field"
+                                hide-details
+                                v-model="locationPinValue"
+                                placeholder="Location Details"
+                                density="compact"
+                                variant="outlined"
+                                bg-color="white"
+                                readonly
+                                :rules="requiredRule"
+                                required
+                                rows="3"
+                              ></v-textarea>
+                            </v-row>
+                          </v-col>
+                          <v-col
+                            cols="12"
+                            md="7"
+                            style="display: flex; align-items: center"
+                          >
+                            <v-icon
+                              :color="primaryColor"
+                              size="40"
+                              style="cursor: pointer"
+                              @click="onClickLocationPin"
+                              >mdi-map-marker-outline</v-icon
+                            >
+                            <v-checkbox
+                              v-if="locationPinValue"
+                              class="ml-4"
+                              hide-details
+                              :color="primaryColor"
+                              v-model="requestObj.isLocationCanShare"
+                              density="compact"
+                              label="Can share Location"
+                            ></v-checkbox>
+                          </v-col>
+                        </v-row>
+                      </v-col>
+                    </v-row>
+
+                    <v-row class="rowContainerWrapper pt-2">
+                      <v-col class="pa-0" cols="12" md="2">
+                        <div class="pb-2">Description</div>
+                      </v-col>
+                      <v-col class="pa-0" cols="12" md="3">
+                        <v-textarea
+                          v-model="requestObj.description"
                           placeholder="Description"
                           density="compact"
                           variant="outlined"
                           bg-color="white"
                           hide-details
+                          rows="2"
+                        ></v-textarea>
+                      </v-col>
+                    </v-row>
+
+                    <v-row class="rowContainerWrapper pt-2">
+                      <v-col class="pa-0" cols="12" md="2">
+                        <div class="pb-2">Local Authority Area</div>
+                      </v-col>
+                      <v-col class="pa-0" cols="12" md="3">
+                        <v-text-field
+                          :value="requestObj.dsDivision"
+                          placeholder="Local Authority Area"
+                          density="compact"
+                          variant="outlined"
+                          bg-color="white"
+                          hide-details
+                          readonly
                         >
                         </v-text-field>
-                      </div>
-                    </v-col>
-                    <v-col style="">
-                      <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 1fr 0.5fr;
-                          row-gap: 5px;
-                          column-gap: 5px;
-                          align-items: center;
-                        "
-                      >
-                        <div>
-                          <div style="display: flex">Landmark</div>
-                        </div>
-                        <div>
-                          <v-row class="rowContainerWrapper">
-                            <div style="display: flex">Distance</div>
-                            <v-spacer></v-spacer>
-                            <v-row
-                              class="rowContainerWrapper"
-                              @click="addNewItem('Landmark', true)"
-                            >
-                              <v-spacer></v-spacer>
-                              <v-icon
-                                :color="primaryColor"
-                                class="mr-2"
-                                style="cursor: pointer"
-                                >mdi-plus</v-icon
-                              >
-                              <div
-                                style="cursor: pointer"
-                                class="main-txt-color-class"
-                              >
-                                Landmark
-                              </div>
-                            </v-row>
-                          </v-row>
-                        </div>
-                      </div>
-                    </v-col>
-                    <v-col
-                      v-for="(item, idx) in requestObj.landmarks"
-                      :key="idx"
-                      style=""
-                    >
-                      <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 1fr 0.5fr;
-                          row-gap: 5px;
-                          column-gap: 5px;
-                          align-items: center;
-                        "
-                      >
-                        <div>
-                          <v-text-field
-                            v-model="item.name"
-                            type="text"
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                          ></v-text-field>
-                        </div>
-                        <div>
-                          <div>
-                            <v-text-field
-                              v-model.number="item.distance"
-                              min="0"
-                              type="number"
-                              variant="outlined"
-                              density="compact"
-                              persistent-counter
-                              placeholder=""
-                              bg-color="white"
-                              hide-details
-                            ></v-text-field>
-                          </div>
-                        </div>
-                      </div>
-                    </v-col>
-                    <v-col>
-                      <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 1fr 0.5fr;
-                          row-gap: 5px;
-                          column-gap: 5px;
-                          align-items: center;
-                        "
-                      >
-                        <div style="padding-bottom: 5px; display: flex">
-                          Town
-                        </div>
-                        <div>
-                          <v-row
-                            class="rowContainerWrapper"
-                            style="padding-bottom: 5px"
-                          >
-                            <div style="display: flex">Distance</div>
-                            <v-spacer></v-spacer>
-                            <v-row
-                              class="rowContainerWrapper"
-                              @click="addNewItem('Town', true)"
-                            >
-                              <v-spacer></v-spacer>
-                              <v-icon
-                                :color="primaryColor"
-                                class="mr-2"
-                                style="cursor: pointer"
-                                >mdi-plus</v-icon
-                              >
-                              <div
-                                style="cursor: pointer"
-                                class="main-txt-color-class"
-                              >
-                                Town
-                              </div>
-                            </v-row>
-                          </v-row>
-                        </div>
-                      </div>
-                    </v-col>
-                    <v-col v-for="(item, idx) in requestObj.towns" :key="idx">
-                      <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 1fr 0.5fr;
-                          row-gap: 5px;
-                          column-gap: 5px;
-                          align-items: center;
-                        "
-                      >
-                        <div>
-                          <v-text-field
-                            v-model="item.name"
-                            type="text"
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                          ></v-text-field>
-                        </div>
-                        <div>
-                          <v-text-field
-                            v-model.number="item.distance"
-                            min="0"
-                            type="number"
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                          ></v-text-field>
-                        </div>
-                      </div>
-                    </v-col>
-                    <v-col>
-                      <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 1fr 0.5fr;
-                          row-gap: 5px;
-                          column-gap: 5px;
-                          align-items: center;
-                        "
-                      >
-                        <div style="padding-bottom: 5px; display: flex">
-                          Bus Stop
-                        </div>
-                        <div>
-                          <v-row
-                            class="rowContainerWrapper"
-                            style="padding-bottom: 5px"
-                          >
-                            <div style="display: flex">Distance</div>
-                            <v-spacer></v-spacer>
-                            <v-row
-                              class="rowContainerWrapper"
-                              @click="addNewItem('Bus Stop', true)"
-                            >
-                              <v-spacer></v-spacer>
-                              <v-icon
-                                :color="primaryColor"
-                                class="mr-2"
-                                style="cursor: pointer"
-                                >mdi-plus</v-icon
-                              >
-                              <div
-                                style="cursor: pointer"
-                                class="main-txt-color-class"
-                              >
-                                Bus stop
-                              </div>
-                            </v-row>
-                          </v-row>
-                        </div>
-                      </div>
-                    </v-col>
-                    <v-col
-                      v-for="(item, idx) in requestObj.busStops"
-                      :key="idx"
-                    >
-                      <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 1fr 0.5fr;
-                          row-gap: 5px;
-                          column-gap: 5px;
-                          align-items: center;
-                        "
-                      >
-                        <div>
-                          <v-text-field
-                            v-model="item.name"
-                            type="text"
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                          ></v-text-field>
-                        </div>
-                        <div>
-                          <v-text-field
-                            v-model.number="item.distance"
-                            min="0"
-                            type="number"
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                          ></v-text-field>
-                        </div>
-                      </div>
-                    </v-col>
-                    <v-col>
-                      <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 1fr 0.5fr;
-                          row-gap: 5px;
-                          column-gap: 5px;
-                          align-items: center;
-                        "
-                      >
-                        <div style="padding-bottom: 5px; display: flex">
-                          Railway station
-                        </div>
+                      </v-col>
+                    </v-row>
 
-                        <div>
-                          <v-row
-                            class="rowContainerWrapper"
-                            style="padding-bottom: 5px"
-                          >
-                            <div style="display: flex">Distance</div>
-                            <v-spacer></v-spacer>
-                            <v-row
-                              class="rowContainerWrapper"
-                              @click="addNewItem('Railway Station', true)"
-                            >
-                              <v-spacer></v-spacer>
-                              <v-icon
-                                :color="primaryColor"
-                                class="mr-2"
-                                style="cursor: pointer"
-                                >mdi-plus</v-icon
-                              >
-                              <div
-                                style="cursor: pointer"
-                                class="main-txt-color-class"
-                              >
-                                Railway station
-                              </div>
-                            </v-row>
-                          </v-row>
-                        </div>
-                      </div>
-                    </v-col>
-                    <v-col
-                      v-for="(item, idx) in requestObj.railwayStations"
-                      :key="idx"
-                    >
-                      <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 1fr 0.5fr;
-                          row-gap: 5px;
-                          column-gap: 5px;
-                          align-items: center;
-                        "
-                      >
-                        <div>
-                          <v-text-field
-                            v-model="item.name"
-                            type="text"
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                          ></v-text-field>
-                        </div>
-                        <div>
-                          <v-text-field
-                            v-model.number="item.distance"
-                            min="0"
-                            type="number"
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                          ></v-text-field>
-                        </div>
-                      </div>
-                    </v-col>
-                    <v-col>
-                      <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 1fr 0.5fr;
-                          row-gap: 5px;
-                          column-gap: 5px;
-                          align-items: center;
-                        "
-                      >
-                        <div style="padding-bottom: 5px; display: flex">
-                          Metro station
-                        </div>
-                        <div>
-                          <v-row
-                            class="rowContainerWrapper"
-                            style="padding-bottom: 5px"
-                          >
-                            <div style="display: flex">Distance</div>
-                            <v-spacer></v-spacer>
-                            <v-row
-                              class="rowContainerWrapper"
-                              @click="addNewItem('Metro Station', true)"
-                            >
-                              <v-spacer></v-spacer>
-                              <v-icon
-                                :color="primaryColor"
-                                class="mr-2"
-                                style="cursor: pointer"
-                                >mdi-plus</v-icon
-                              >
-                              <div
-                                style="cursor: pointer"
-                                class="main-txt-color-class"
-                              >
-                                Metro station
-                              </div>
-                            </v-row>
-                          </v-row>
-                        </div>
-                      </div>
-                    </v-col>
-                    <v-col
-                      v-for="(item, idx) in requestObj.metroStations"
-                      :key="idx"
-                    >
-                      <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 1fr 0.5fr;
-                          row-gap: 5px;
-                          column-gap: 5px;
-                          align-items: center;
-                        "
-                      >
-                        <div>
-                          <v-text-field
-                            v-model="item.name"
-                            type="text"
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                          ></v-text-field>
-                        </div>
-                        <div>
-                          <v-text-field
-                            v-model.number="item.distance"
-                            min="0"
-                            type="number"
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                          ></v-text-field>
-                        </div>
-                      </div>
-                    </v-col>
                     <!-- <v-col v-for="(item, idx) in requestObj.towers" :key="idx">
                     <div
                       style="
@@ -1366,352 +839,208 @@
                       </div>
                     </div>
                   </v-col> -->
-                    <v-row
-                      class="rowContainerWrapper my-2"
-                      style="font-size: 20px; border-bottom: 1px solid black"
-                    >
-                      Land Details
-                    </v-row>
-                    <v-col>
-                      <div
+
+                    <v-col class="px-0 pb-0">
+                      <v-row
+                        class="rowContainerWrapper my-2"
                         style="
-                          display: grid;
-                          grid-template-columns: 1fr 1fr;
-                          row-gap: 5px;
-                          column-gap: 24px;
-                          align-items: center;
+                          font-size: 20px;
+                          border-bottom: 1px solid black;
+                          font-weight: bold;
                         "
                       >
-                        <div>
-                          <div
-                            style="
-                              display: grid;
-                              grid-template-columns: 1fr 1fr;
-                              row-gap: 5px;
-                              column-gap: 5px;
-                              align-items: center;
-                            "
+                        Land Details
+                      </v-row>
+
+                      <v-row class="rowContainerWrapper pt-0">
+                        <v-col
+                          class="pa-0"
+                          cols="12"
+                          md="2"
+                          style="align-self: center"
+                        >
+                          <div>Approved Survey Plan</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-checkbox
+                            density="compact"
+                            hide-details
+                            v-model="requestObj.approvedSurveyPlan"
+                            :color="primaryColor"
+                            @update:modelValue="approvedSurveyChnaged"
+                          ></v-checkbox>
+                        </v-col>
+                      </v-row>
+
+                      <v-row
+                        class="rowContainerWrapper pt-2"
+                        v-if="requestObj.approvedSurveyPlan"
+                      >
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Approved Date</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-date-input
+                            placeholder="Approved Date of Survey Plan"
+                            density="compact"
+                            variant="outlined"
+                            bg-color="white"
+                            v-model="requestObj.approvedDate"
+                            prepend-icon=""
+                            :hide-actions="true"
+                            append-inner-icon="$calendar"
+                            hide-details
+                            @keydown.prevent
+                          ></v-date-input>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Land Extent (Perch)</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="1">
+                          <v-text-field
+                            v-model.number="requestObj.landAreaPerch"
+                            min="0"
+                            type="number"
+                            label=""
+                            variant="outlined"
+                            density="compact"
+                            persistent-counter
+                            placeholder=""
+                            bg-color="white"
+                            hide-details
+                            v-on:keypress="isNumberPositive($event)"
+                          ></v-text-field>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Land Shape</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-select
+                            v-model="requestObj.landShape"
+                            hide-details
+                            density="compact"
+                            variant="outlined"
+                            :items="landShapeList"
+                            placeholder="Select land shape"
                           >
-                            <v-checkbox
-                              density="compact"
-                              hide-details
-                              label="Approved Survey Plan"
-                              v-model="requestObj.approvedSurveyPlan"
-                              :color="primaryColor"
-                            ></v-checkbox>
-                          </div>
-                        </div>
-                        <div>
-                          <div
-                            style="
-                              display: grid;
-                              grid-template-columns: 1fr 1fr;
-                              row-gap: 5px;
-                              column-gap: 5px;
-                              align-items: center;
-                            "
+                          </v-select>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Land Direction</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-select
+                            v-model="requestObj.direction"
+                            hide-details
+                            density="compact"
+                            variant="outlined"
+                            :items="directionList"
+                            placeholder="Select land direction"
                           >
-                            <div>
-                              <div style="display: flex">Date</div>
-                            </div>
-                            <div>
-                              <div class="mb-0">
-                                <v-text-field
-                                  v-model.number="requestObj.approvedDate"
-                                  min="0"
-                                  type="number"
-                                  label=""
-                                  variant="outlined"
-                                  density="compact"
-                                  persistent-counter
-                                  placeholder=""
-                                  bg-color="white"
-                                  hide-details
-                                ></v-text-field>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </v-col>
-                    <v-col>
-                      <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 1fr 1fr;
-                          row-gap: 5px;
-                          column-gap: 24px;
-                          align-items: center;
-                        "
-                      >
-                        <div
-                          style="
-                            display: grid;
-                            grid-template-columns: 1fr 1fr;
-                            row-gap: 5px;
-                            column-gap: 5px;
-                            align-items: center;
-                          "
-                        >
-                          <div>
-                            <div style="display: flex">Land Area Perches</div>
-                          </div>
-                          <div>
-                            <div class="mb-0">
-                              <v-text-field
-                                v-model.number="requestObj.landAreaPerch"
-                                min="0"
-                                type="number"
-                                label=""
-                                variant="outlined"
-                                density="compact"
-                                persistent-counter
-                                placeholder=""
-                                bg-color="white"
-                                hide-details
-                              ></v-text-field>
-                            </div>
-                          </div>
-                        </div>
-                        <div
-                          style="
-                            display: grid;
-                            grid-template-columns: 1fr 1fr;
-                            row-gap: 5px;
-                            column-gap: 5px;
-                            align-items: center;
-                          "
-                        >
-                          <div>
-                            <div style="display: flex">Direction</div>
-                          </div>
-                          <div>
-                            <div class="mb-0">
-                              <v-select
-                                v-model="requestObj.direction"
-                                hide-details
-                                density="compact"
-                                variant="outlined"
-                                :items="directionList"
-                              >
-                              </v-select>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </v-col>
-                    <v-col>
-                      <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 1fr 1fr;
-                          row-gap: 5px;
-                          column-gap: 24px;
-                          align-items: center;
-                        "
-                      >
-                        <div
-                          style="
-                            display: grid;
-                            grid-template-columns: 1fr 1fr;
-                            row-gap: 5px;
-                            column-gap: 5px;
-                            align-items: center;
-                          "
-                        >
-                          <div>
-                            <div style="display: flex">Land Shape</div>
-                          </div>
-                          <div>
-                            <div class="mb-0">
-                              <v-select
-                                v-model="requestObj.landShape"
-                                hide-details
-                                density="compact"
-                                variant="outlined"
-                                :items="landShapeList"
-                              >
-                              </v-select>
-                            </div>
-                          </div>
-                        </div>
-                        <div
-                          style="
-                            display: grid;
-                            grid-template-columns: 1fr 1fr;
-                            row-gap: 5px;
-                            column-gap: 5px;
-                            align-items: center;
-                          "
-                        >
-                          <div>
-                            <div style="display: flex">Soil Condition</div>
-                          </div>
-                          <div>
-                            <div class="mb-0">
-                              <v-select
-                                v-model="requestObj.soilCondition"
-                                hide-details
-                                density="compact"
-                                variant="outlined"
-                                :items="soilConditionList"
-                              >
-                              </v-select>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </v-col>
-                    <v-col>
-                      <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 1fr 1fr;
-                          row-gap: 5px;
-                          column-gap: 24px;
-                          align-items: center;
-                        "
-                      >
-                        <div
-                          style="
-                            display: grid;
-                            grid-template-columns: 1fr 1fr;
-                            row-gap: 5px;
-                            column-gap: 5px;
-                            align-items: center;
-                          "
-                        >
-                          <div>
-                            <div style="display: flex">Access Road</div>
-                          </div>
-                          <div>
-                            <div class="mb-0">
-                              <v-select
-                                v-model="requestObj.accessRoad"
-                                hide-details
-                                density="compact"
-                                variant="outlined"
-                                :items="accessRoadList"
-                              >
-                              </v-select>
-                            </div>
-                          </div>
-                        </div>
-                        <div
-                          style="
-                            display: grid;
-                            grid-template-columns: 1fr 1fr;
-                            row-gap: 5px;
-                            column-gap: 5px;
-                            align-items: center;
-                          "
-                        >
-                          <div>
-                            <div style="display: flex">Road Width(ft)</div>
-                          </div>
-                          <div>
-                            <div class="mb-0">
-                              <v-text-field
-                                v-model.number="requestObj.roadWidth"
-                                min="0"
-                                type="number"
-                                label=""
-                                variant="outlined"
-                                density="compact"
-                                persistent-counter
-                                placeholder=""
-                                bg-color="white"
-                                hide-details
-                              ></v-text-field>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </v-col>
-                    <v-col>
-                      <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 1fr 1fr;
-                          row-gap: 5px;
-                          column-gap: 24px;
-                          align-items: center;
-                        "
-                      >
-                        <div
-                          style="
-                            display: grid;
-                            grid-template-columns: 1fr 1fr;
-                            row-gap: 5px;
-                            column-gap: 5px;
-                            align-items: center;
-                          "
-                        >
-                          <div>
-                            <div style="display: flex">Application</div>
-                          </div>
-                          <div>
-                            <div class="mb-0">
-                              <v-checkbox
-                                density="compact"
-                                hide-details
-                                label="Main road facing"
-                                v-model="requestObj.mainRoadFacing"
-                                :color="primaryColor"
-                              ></v-checkbox>
-                            </div>
-                          </div>
-                        </div>
-                        <div
-                          style="
-                            display: grid;
-                            row-gap: 5px;
-                            column-gap: 5px;
-                            align-items: center;
-                          "
-                        >
+                          </v-select>
+                        </v-col>
+                      </v-row>
+
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Soil Condition</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-select
+                            v-model="requestObj.soilCondition"
+                            hide-details
+                            density="compact"
+                            variant="outlined"
+                            :items="soilConditionList"
+                            placeholder="Select soil condition"
+                          >
+                          </v-select>
+                        </v-col>
+                      </v-row>
+
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Road Condition</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-select
+                            v-model="requestObj.accessRoad"
+                            hide-details
+                            density="compact"
+                            variant="outlined"
+                            :items="accessRoadList"
+                            placeholder="Select access road type"
+                          >
+                          </v-select>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Road Width(ft)</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="1">
+                          <v-text-field
+                            type="number"
+                            label=""
+                            v-model.number="requestObj.roadWidth"
+                            min="0"
+                            variant="outlined"
+                            density="compact"
+                            persistent-counter
+                            placeholder=""
+                            bg-color="white"
+                            hide-details
+                            v-on:keypress="isNumberPositive($event)"
+                          ></v-text-field>
+                        </v-col>
+                      </v-row>
+
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Application</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
                           <v-select
                             v-model="requestObj.application"
                             hide-details
                             density="compact"
                             variant="outlined"
                             :items="applicationList"
+                            placeholder="Select application type"
                           >
                           </v-select>
-                        </div>
-                      </div>
-                    </v-col>
-                    <v-col>
-                      <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 1fr 1fr;
-                          row-gap: 5px;
-                          column-gap: 24px;
-                          align-items: center;
-                        "
-                      >
-                        <div
+                        </v-col>
+                        <v-col
+                          class="pa-0"
+                          cols="12"
+                          md="3"
                           style="
-                            display: grid;
-                            grid-template-columns: 1fr 1fr;
-                            row-gap: 5px;
-                            column-gap: 5px;
+                            display: flex;
+                            justify-content: center;
                             align-items: center;
                           "
                         >
-                          <div>
-                            <div style="display: flex">Views</div>
-                          </div>
-                        </div>
-                        <div
-                          style="
-                            display: grid;
-                            row-gap: 5px;
-                            column-gap: 5px;
-                            align-items: center;
-                          "
-                        >
+                          <v-checkbox
+                            density="compact"
+                            hide-details
+                            label="Main Road Facing"
+                            v-model="requestObj.mainRoadFacing"
+                            :color="primaryColor"
+                          ></v-checkbox>
+                        </v-col>
+                      </v-row>
+
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Views</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
                           <v-combobox
                             density="compact"
                             variant="outlined"
@@ -1722,361 +1051,1256 @@
                             :items="viewsList"
                             :item-color="primaryColor"
                           ></v-combobox>
-                        </div>
-                      </div>
-                    </v-col>
-                    <!-- <v-col>
-                      <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 1fr 1fr;
-                          row-gap: 5px;
-                          column-gap: 5px;
-                          align-items: center;
-                        "
-                      >
-                        <div>
-                          <div style="display: flex">Views</div>
-                        </div>
-                        <div>
-                          <div class="mb-0">
-                            <v-combobox
-                              density="compact"
-                              variant="outlined"
-                              hide-details
-                              multiple
-                              placeholder="Views"
-                              v-model="requestObj.views"
-                              :items="viewsList"
-                            ></v-combobox>
-                          </div>
-                        </div>
-                      </div>
-                    </v-col> -->
-                    <v-col>
-                      <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 1fr 1fr;
-                          row-gap: 5px;
-                          column-gap: 24px;
-                          align-items: center;
-                        "
-                      >
-                        <div
-                          style="
-                            display: grid;
-                            grid-template-columns: 1fr 1fr;
-                            row-gap: 5px;
-                            column-gap: 5px;
-                            align-items: center;
-                          "
-                        >
-                          <div>
-                            <div style="display: flex">Neighborhood</div>
-                          </div>
-                          <div>
-                            <div class="mb-0">
-                              <v-select
-                                v-model="requestObj.neighbourhood"
-                                hide-details
-                                density="compact"
-                                variant="outlined"
-                                :items="neighbourhoodList"
-                              >
-                              </v-select>
-                            </div>
-                          </div>
-                        </div>
-                        <div
-                          style="
-                            display: grid;
-                            grid-template-columns: 1fr 1fr;
-                            row-gap: 5px;
-                            column-gap: 5px;
-                            align-items: center;
-                          "
-                        >
-                          <div>
-                            <div style="display: flex">
-                              Noise and Population
-                            </div>
-                          </div>
-                          <div>
-                            <div class="mb-0">
-                              <v-select
-                                v-model="requestObj.noiseAndPopulation"
-                                hide-details
-                                density="compact"
-                                variant="outlined"
-                                :items="noiseAndPopulationList"
-                              >
-                              </v-select>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </v-col>
-                    <v-col>
-                      <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 1fr 1fr;
-                          row-gap: 5px;
-                          column-gap: 24px;
-                          align-items: center;
-                        "
-                      >
-                        <div
-                          style="
-                            display: grid;
-                            grid-template-columns: 1fr 1fr;
-                            row-gap: 5px;
-                            column-gap: 5px;
-                            align-items: center;
-                          "
-                        >
-                          <div>
-                            <div style="display: flex">Level</div>
-                          </div>
-                          <div>
-                            <div class="mb-0">
-                              <v-select
-                                v-model="requestObj.level"
-                                hide-details
-                                density="compact"
-                                variant="outlined"
-                                :items="levelList"
-                              >
-                              </v-select>
-                            </div>
-                          </div>
-                        </div>
-                        <div
-                          style="
-                            display: grid;
-                            grid-template-columns: 1fr 1fr;
-                            row-gap: 5px;
-                            column-gap: 5px;
-                            align-items: center;
-                            align-items: center;
-                          "
-                        >
-                          <div>
-                            <div style="display: flex">Level Diff(ft)</div>
-                          </div>
-                          <div>
-                            <div>
-                              <div class="mb-0">
-                                <v-text-field
-                                  :disabled="requestObj.level == 'Road Level'"
-                                  v-model.number="requestObj.levelDifference"
-                                  min="0"
-                                  type="number"
-                                  label=""
-                                  variant="outlined"
-                                  density="compact"
-                                  persistent-counter
-                                  placeholder=""
-                                  bg-color="white"
-                                  hide-details
-                                ></v-text-field>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </v-col>
-                    <v-col>
-                      <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 1fr;
-                          row-gap: 5px;
-                          column-gap: 5px;
-                          align-items: center;
-                        "
-                      >
-                        <div
-                          style="
-                            display: grid;
-                            grid-template-columns: 1fr 1fr;
-                            row-gap: 5px;
-                            column-gap: 5px;
-                            align-items: center;
-                          "
-                        >
-                          <v-checkbox
-                            class=""
+                        </v-col>
+                      </v-row>
+
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Neighborhood</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-select
+                            v-model="requestObj.neighbourhood"
                             hide-details
-                            v-model="requestObj.floodRisk"
                             density="compact"
-                            label="Flood Risk"
+                            variant="outlined"
+                            :items="neighbourhoodList"
+                            placeholder="Select neighbourhood"
+                          >
+                          </v-select>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Noise and Population</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-select
+                            v-model="requestObj.noiseAndPopulation"
+                            hide-details
+                            density="compact"
+                            variant="outlined"
+                            :items="noiseAndPopulationList"
+                            placeholder="Select noise and population"
+                          >
+                          </v-select>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div style="display: flex; gap: 5px">
+                            Level
+                            <!-- <div style="color: red">*</div> -->
+                          </div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-select
+                            hide-details
+                            placeholder="Select level"
+                            variant="outlined"
+                            density="compact"
+                            :items="levelList"
+                            v-model="requestObj.level"
+                            @update:modelValue="levelChanged"
+                          >
+                          </v-select>
+                        </v-col>
+                      </v-row>
+
+                      <v-row
+                        class="rowContainerWrapper pt-2"
+                        v-if="
+                          requestObj.level && requestObj.level != 'Road Level'
+                        "
+                      >
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Level Diff(ft)</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="1">
+                          <v-text-field
+                            v-model.number="requestObj.levelDifference"
+                            min="0"
+                            type="number"
+                            label=""
+                            variant="outlined"
+                            density="compact"
+                            persistent-counter
+                            placeholder=""
+                            bg-color="white"
+                            hide-details
+                            v-on:keypress="isNumberPositive($event)"
+                          ></v-text-field>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">
+                            Flood Risk
+                            <!-- {{ requestObj.petsAllowed }} -->
+                          </div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-checkbox
+                            v-model="requestObj.floodRisk"
+                            hide-details
+                            density="compact"
                             :color="primaryColor"
                           >
                           </v-checkbox>
-                        </div>
-                      </div>
-                    </v-col>
-                    <v-col>
-                      <div
-                        style="
-                          display: flex;
-                          border-bottom: 1px solid black;
-                          font-size: 18px;
-                        "
-                      >
-                        Boundaries
-                        <v-spacer></v-spacer>
-                        <div
-                          @click="addNewItem('Boundary')"
-                          style="display: flex"
-                        >
-                          <v-icon
-                            :color="primaryColor"
-                            class="mr-2"
-                            style="cursor: pointer"
-                            >mdi-plus</v-icon
-                          >
+                        </v-col>
+                      </v-row>
+
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="px-0 pt-0" cols="12">
                           <div
-                            style="cursor: pointer"
-                            class="main-txt-color-class"
+                            style="
+                              display: flex;
+                              border-bottom: 1px solid black;
+                              align-items: center;
+                              gap: 10px;
+                            "
                           >
-                            Add New
+                            <div style="font-size: 20px">Boundries</div>
+                            <div
+                              @click="addNewItem('Boundary')"
+                              style="display: flex"
+                            >
+                              <v-icon
+                                :color="primaryColor"
+                                class="mr-2"
+                                style="cursor: pointer"
+                                >mdi-plus</v-icon
+                              >
+                              <div
+                                style="cursor: pointer"
+                                class="main-txt-color-class"
+                              >
+                                Add New
+                              </div>
+                            </div>
                           </div>
-                        </div>
-                      </div>
-                      <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 1fr 1fr 1fr 1fr;
-                          row-gap: 5px;
-                          column-gap: 5px;
-                          align-items: center;
-                        "
-                      >
-                        <div
-                          v-for="(item, idx) in requestObj.boundaries"
-                          :key="idx"
-                          class="d-flex align-center"
-                        >
-                          <v-checkbox
-                            v-model="item.selected"
-                            hide-details
-                            :color="primaryColor"
-                            density="compact"
-                          ></v-checkbox>
-                          <div>{{ item.name }}</div>
-                        </div>
-                      </div>
-                      <v-col class="pa-0">
-                        <div class="pb-2">Comment</div>
-                        <v-text-field
-                          v-model="requestObj.comment"
-                          class="pb-2"
-                          placeholder="Comment"
-                          density="compact"
-                          variant="outlined"
-                          bg-color="white"
-                          hide-details
-                        ></v-text-field>
-                      </v-col>
-                    </v-col>
-                    <v-col>
-                      <div
-                        style="
-                          display: flex;
-                          border-bottom: 1px solid black;
-                          font-size: 18px;
-                        "
-                      >
-                        Utilities & infrastructure
-                        <v-spacer></v-spacer>
-                        <div
-                          @click="addNewItem('Utility/Infrastructure')"
-                          style="display: flex"
-                        >
-                          <v-icon
-                            :color="primaryColor"
-                            class="mr-2"
-                            style="cursor: pointer"
-                            >mdi-plus</v-icon
-                          >
                           <div
-                            style="cursor: pointer"
-                            class="main-txt-color-class"
+                            style="
+                              display: grid;
+                              grid-template-columns: 1fr 1fr 1fr 1fr;
+                              row-gap: 5px;
+                              column-gap: 5px;
+                              align-items: center;
+                            "
                           >
-                            Add New
+                            <div
+                              v-for="(item, idx) in requestObj.boundaries"
+                              :key="idx"
+                              class="d-flex align-center"
+                            >
+                              <v-checkbox
+                                v-model="item.selected"
+                                hide-details
+                                :color="primaryColor"
+                                density="compact"
+                              ></v-checkbox>
+                              <div>{{ item.name }}</div>
+                            </div>
                           </div>
-                        </div>
-                      </div>
-                      <div
-                        style="
-                          display: grid;
-                          grid-template-columns: 1fr 1fr 1fr 1fr;
-                          row-gap: 5px;
-                          column-gap: 5px;
-                          align-items: center;
-                        "
-                      >
-                        <div
-                          v-for="(
-                            item, idx
-                          ) in requestObj.utilitiesAndInfrastructure"
-                          :key="idx"
-                          class="d-flex align-center"
-                        >
-                          <v-checkbox
-                            v-model="item.selected"
-                            hide-details
-                            :color="primaryColor"
-                            density="compact"
-                          ></v-checkbox>
-                          <div>{{ item.name }}</div>
-                        </div>
-                      </div>
+                        </v-col>
+                        <v-col class="px-0 pt-0" cols="12">
+                          <v-row class="rowContainerWrapper pt-2">
+                            <v-col class="pa-0" cols="12" md="2">
+                              <div class="pb-2">Comment</div>
+                            </v-col>
+                            <v-col class="pa-0" cols="12" md="3">
+                              <v-textarea
+                                v-model="requestObj.comment"
+                                placeholder="Comment"
+                                density="compact"
+                                variant="outlined"
+                                bg-color="white"
+                                hide-details
+                                rows="2"
+                              ></v-textarea>
+                            </v-col>
+                          </v-row>
+                        </v-col>
+                        <v-col class="px-0 pt-0" cols="12">
+                          <div
+                            style="
+                              display: flex;
+                              border-bottom: 1px solid black;
+                              align-items: center;
+                              gap: 10px;
+                            "
+                          >
+                            <div style="font-size: 20px">
+                              Utilities & Infrastructure
+                            </div>
+                            <div
+                              @click="addNewItem('Utility / Infrastructure')"
+                              style="display: flex"
+                            >
+                              <v-icon
+                                :color="primaryColor"
+                                class="mr-2"
+                                style="cursor: pointer"
+                                >mdi-plus</v-icon
+                              >
+                              <div
+                                style="cursor: pointer"
+                                class="main-txt-color-class"
+                              >
+                                Add New
+                              </div>
+                            </div>
+                          </div>
+                          <div
+                            style="
+                              display: grid;
+                              grid-template-columns: 1fr 1fr 1fr 1fr;
+                              row-gap: 5px;
+                              column-gap: 5px;
+                              align-items: center;
+                            "
+                          >
+                            <div
+                              v-for="(
+                                item, idx
+                              ) in requestObj.utilitiesAndInfrastructure"
+                              :key="idx"
+                              class="d-flex align-center"
+                            >
+                              <v-checkbox
+                                v-model="item.selected"
+                                hide-details
+                                :color="primaryColor"
+                                density="compact"
+                              ></v-checkbox>
+                              <div>{{ item.name }}</div>
+                            </div>
+                          </div>
+                        </v-col>
+                        <v-col class="px-0 pt-0" cols="12">
+                          <div v-if="requestObj.rentOrSell == 'RENT'">
+                            <v-row
+                              class="rowContainerWrapper my-2"
+                              style="
+                                font-size: 20px;
+                                font-weight: bold;
+                                border-bottom: 1px solid black;
+                              "
+                            >
+                              For Rent
+                            </v-row>
+                            <div
+                              style="
+                                display: flex;
+                                flex-direction: column;
+                                gap: 10px;
+                              "
+                            >
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="display: flex; align-items: center"
+                              >
+                                <v-col class="pa-0" cols="12" md="2">
+                                  <div>Foreigners Only</div>
+                                </v-col>
+                                <v-col class="pa-0" cols="12" md="3">
+                                  <v-checkbox
+                                    hide-details
+                                    v-model="
+                                      requestObj.rentInformation.onlyForeigners
+                                    "
+                                    density="compact"
+                                    :color="primaryColor"
+                                  ></v-checkbox>
+                                </v-col>
+                              </v-row>
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="display: flex; align-items: center"
+                              >
+                                <v-col class="pa-0" cols="12" md="2">
+                                  <div>Minimum Term</div>
+                                </v-col>
+                                <v-col class="pa-0" cols="12" md="2">
+                                  <v-row
+                                    class="rowContainerWrapper"
+                                    style="display: flex; align-items: center"
+                                  >
+                                    <v-text-field
+                                      type="number"
+                                      min="12"
+                                      v-model.number="
+                                        requestObj.rentInformation
+                                          .minimumTermMonths
+                                      "
+                                      density="compact"
+                                      placeholder="Enter minimum term"
+                                      hide-details
+                                      variant="outlined"
+                                      :rules="[
+                                        (value) =>
+                                          value >= 12 ||
+                                          'Value must be at least 12',
+                                      ]"
+                                      @update:focused="enforceMinValue"
+                                    >
+                                    </v-text-field>
+                                    <!-- <v-select
+                                      class="mr-2"
+                                      hide-details
+                                      variant="outlined"
+                                      v-model.number="
+                                        requestObj.rentInformation
+                                          .minimumTermMonths
+                                      "
+                                      density="compact"
+                                      :items="[
+                                        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+                                      ]"
+                                      placeholder="Select minimum term"
+                                    >
+                                    </v-select> -->
+                                  </v-row>
+                                </v-col>
+                                <v-col class="pa-0" cols="12" md="1">
+                                  <v-row
+                                    class="rowContainerWrapper"
+                                    style="
+                                      display: flex;
+                                      align-items: center;
+                                      justify-content: flex-end;
+                                    "
+                                  >
+                                    <div>Months</div>
+                                  </v-row>
+                                </v-col>
+                              </v-row>
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="display: flex; align-items: center"
+                              >
+                                <v-col class="pa-0" cols="12" md="2">
+                                  <div>Rent in Advance</div>
+                                </v-col>
+                                <v-col class="pa-0" cols="12" md="2">
+                                  <v-row
+                                    class="rowContainerWrapper"
+                                    style="display: flex; align-items: center"
+                                  >
+                                    <v-text-field
+                                      v-model="
+                                        requestObj.rentInformation
+                                          .rentInAdvanceMonth
+                                      "
+                                      type="number"
+                                      min="0"
+                                      density="compact"
+                                      placeholder="Enter rent in advance"
+                                      hide-details
+                                      variant="outlined"
+                                      v-on:keypress="isNumberPositive($event)"
+                                    >
+                                    </v-text-field>
+                                    <!-- <v-select
+                                      hide-details
+                                      variant="outlined"
+                                      v-model.number="
+                                        requestObj.rentInformation
+                                          .rentInAdvanceMonth
+                                      "
+                                      density="compact"
+                                      placeholder="Select rent in advance"
+                                    >
+                                    </v-select> -->
+                                  </v-row>
+                                </v-col>
+                                <v-col class="pa-0" cols="12" md="1">
+                                  <v-row
+                                    class="rowContainerWrapper"
+                                    style="
+                                      display: flex;
+                                      align-items: center;
+                                      justify-content: flex-end;
+                                    "
+                                  >
+                                    <div>Months</div>
+                                  </v-row>
+                                </v-col>
+                              </v-row>
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="display: flex; align-items: center"
+                              >
+                                <v-col class="pa-0" cols="12" md="2">
+                                  <div>Security Deposit</div>
+                                </v-col>
+                                <v-col class="pa-0" cols="12" md="3">
+                                  <v-text-field
+                                    v-model="
+                                      requestObj.rentInformation
+                                        .securityDepositFormatted
+                                    "
+                                    density="compact"
+                                    placeholder="Enter security deposit amount"
+                                    hide-details
+                                    variant="outlined"
+                                    @input="
+                                      onInput(
+                                        $event,
+                                        requestObj.rentOrSell,
+                                        'securityDeposit'
+                                      )
+                                    "
+                                    v-on:keypress="
+                                      blockFirstZero(
+                                        $event,
+                                        requestObj.rentOrSell,
+                                        'securityDeposit'
+                                      )
+                                    "
+                                  >
+                                  </v-text-field>
+                                </v-col>
+                              </v-row>
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="display: flex; align-items: center"
+                              >
+                                <v-col class="pa-0" cols="12" md="2">
+                                  <v-row
+                                    class="rowContainerWrapper"
+                                    style="
+                                      display: flex;
+                                      align-items: center;
+                                      justify-content: space-between;
+                                    "
+                                  >
+                                    <div style="display: flex; gap: 5px">
+                                      Monthly Rent
+                                      <div style="color: red">*</div>
+                                    </div>
+                                  </v-row>
+                                </v-col>
+                                <v-col class="pa-0" cols="12" md="3">
+                                  <v-row
+                                    class="rowContainerWrapper"
+                                    style="
+                                      display: flex;
+                                      align-items: center;
+                                      justify-content: space-between;
+                                    "
+                                  >
+                                    <v-text-field
+                                      class="custom-error-field"
+                                      v-model="
+                                        requestObj.rentInformation
+                                          .rentFeeFormatted
+                                      "
+                                      density="compact"
+                                      hide-details
+                                      placeholder="Enter rent fee amount"
+                                      variant="outlined"
+                                      @update:focused="
+                                        setPropertyPriceUnfocused
+                                      "
+                                      required
+                                      :rules="requiredRule"
+                                      @input="
+                                        onInput(
+                                          $event,
+                                          requestObj.rentOrSell,
+                                          'rentFee'
+                                        )
+                                      "
+                                      v-on:keypress="
+                                        blockFirstZero(
+                                          $event,
+                                          requestObj.rentOrSell,
+                                          'rentFee'
+                                        )
+                                      "
+                                    >
+                                    </v-text-field>
+                                  </v-row>
+                                </v-col>
+                                <v-col class="pa-0 pl-4" cols="12" md="7">
+                                  <div
+                                    style="
+                                      display: flex;
+                                      align-items: center;
+                                      gap: 3%;
+                                    "
+                                  >
+                                    <v-checkbox
+                                      v-model="
+                                        requestObj.rentInformation
+                                          .includeManagementFee
+                                      "
+                                      @click="
+                                        requestObj.rentInformation.managementFee = 0;
+                                        requestObj.rentInformation.managementFeeFormatted =
+                                          '';
+                                      "
+                                      density="compact"
+                                      hide-details
+                                      label="Including management fee"
+                                      :color="primaryColor"
+                                      @update:modelValue="
+                                        includeManagementFeeChanged('rent')
+                                      "
+                                    ></v-checkbox>
+                                    <v-checkbox
+                                      v-model="
+                                        requestObj.rentInformation.negotiable
+                                      "
+                                      density="compact"
+                                      hide-details
+                                      label="Negotiable"
+                                      :color="primaryColor"
+                                    ></v-checkbox>
+                                  </div>
+                                </v-col>
+                              </v-row>
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="display: flex; align-items: center"
+                              >
+                                <v-col class="pa-0" cols="12" md="2">
+                                  <v-row
+                                    class="rowContainerWrapper"
+                                    style="
+                                      display: flex;
+                                      align-items: center;
+                                      justify-content: space-between;
+                                    "
+                                  >
+                                    <div>Management Fee</div>
+                                  </v-row>
+                                </v-col>
+                                <v-col class="pa-0" cols="12" md="3">
+                                  <v-row class="rowContainerWrapper">
+                                    <v-text-field
+                                      v-model="
+                                        requestObj.rentInformation
+                                          .managementFeeFormatted
+                                      "
+                                      density="compact"
+                                      hide-details
+                                      placeholder="Enter management fee amount"
+                                      variant="outlined"
+                                      @input="
+                                        onInput(
+                                          $event,
+                                          requestObj.rentOrSell,
+                                          'managementFee'
+                                        )
+                                      "
+                                      v-on:keypress="
+                                        blockFirstZero(
+                                          $event,
+                                          requestObj.rentOrSell,
+                                          'managementFee'
+                                        )
+                                      "
+                                    >
+                                    </v-text-field>
+                                  </v-row>
+                                </v-col>
+                                <v-col class="pa-0 pl-4" cols="12" md="2">
+                                  <v-select
+                                    class="custom-error-field"
+                                    hide-details
+                                    placeholder="Select Annual, Quarterly or Monthly"
+                                    variant="outlined"
+                                    density="compact"
+                                    :items="['Annual', 'Quarterly', 'Monthly']"
+                                    v-model="
+                                      requestObj.rentInformation
+                                        .managementFeeType
+                                    "
+                                    :rules="[managementFeeRentTypeRule]"
+                                    required
+                                  >
+                                  </v-select>
+                                </v-col>
+                              </v-row>
+                            </div>
+                          </div>
+                          <div v-if="requestObj.rentOrSell == 'SELL'">
+                            <!-- {{ requestObj.sellInformation }} -->
+                            <v-row
+                              class="rowContainerWrapper my-2"
+                              style="
+                                font-size: 20px;
+                                font-weight: bold;
+                                border-bottom: 1px solid black;
+                              "
+                            >
+                              For Sell
+                            </v-row>
+                            <div
+                              style="
+                                display: flex;
+                                flex-direction: column;
+                                gap: 10px;
+                              "
+                            >
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="display: flex; align-items: center"
+                              >
+                                <v-col class="pa-0" cols="12" md="2">
+                                  <v-row
+                                    class="rowContainerWrapper"
+                                    style="
+                                      display: flex;
+                                      align-items: center;
+                                      justify-content: space-between;
+                                    "
+                                  >
+                                    <div>Management Fee</div>
+                                  </v-row>
+                                </v-col>
+                                <v-col class="pa-0" cols="12" md="3">
+                                  <v-row
+                                    class="rowContainerWrapper align-center justify-space-between"
+                                    style="gap: 20px"
+                                  >
+                                    <v-text-field
+                                      v-model="
+                                        requestObj.sellInformation
+                                          .managementFeeFormatted
+                                      "
+                                      density="compact"
+                                      hide-details
+                                      variant="outlined"
+                                      placeholder="Enter management fee amount"
+                                      @input="
+                                        onInput(
+                                          $event,
+                                          requestObj.rentOrSell,
+                                          'managementFee'
+                                        )
+                                      "
+                                      v-on:keypress="
+                                        blockFirstZero(
+                                          $event,
+                                          requestObj.rentOrSell,
+                                          'managementFee'
+                                        )
+                                      "
+                                    >
+                                    </v-text-field>
+                                  </v-row>
+                                </v-col>
+                                <v-col class="pa-0 pl-4" cols="12" md="2">
+                                  <v-select
+                                    class="custom-error-field"
+                                    hide-details
+                                    placeholder="Select Annual, Quarterly or Monthly"
+                                    variant="outlined"
+                                    density="compact"
+                                    :items="['Annual', 'Quarterly', 'Monthly']"
+                                    v-model="
+                                      requestObj.sellInformation
+                                        .managementFeeType
+                                    "
+                                    :rules="[managementFeeSellTypeRule]"
+                                    required
+                                  >
+                                  </v-select>
+                                </v-col>
+                              </v-row>
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="display: flex; align-items: center"
+                              >
+                                <v-col class="pa-0" cols="12" md="2">
+                                  <v-row
+                                    class="rowContainerWrapper"
+                                    style="
+                                      display: flex;
+                                      align-items: center;
+                                      justify-content: space-between;
+                                    "
+                                  >
+                                    <div style="display: flex; gap: 5px">
+                                      Price
+                                      <div style="color: red">*</div>
+                                    </div>
+                                  </v-row>
+                                </v-col>
+                                <v-col class="pa-0" cols="12" md="3">
+                                  <v-row
+                                    class="rowContainerWrapper"
+                                    style="
+                                      display: flex;
+                                      align-items: center;
+                                      justify-content: space-between;
+                                    "
+                                  >
+                                    <v-text-field
+                                      class="custom-error-field"
+                                      v-model="
+                                        requestObj.sellInformation
+                                          .priceFormatted
+                                      "
+                                      density="compact"
+                                      hide-details
+                                      placeholder="Enter price amount"
+                                      variant="outlined"
+                                      @update:focused="
+                                        setPropertyPriceUnfocused
+                                      "
+                                      required
+                                      :rules="requiredRule"
+                                      @input="
+                                        onInput(
+                                          $event,
+                                          requestObj.rentOrSell,
+                                          'price'
+                                        )
+                                      "
+                                      v-on:keypress="
+                                        blockFirstZero(
+                                          $event,
+                                          requestObj.rentOrSell,
+                                          'price'
+                                        )
+                                      "
+                                    >
+                                    </v-text-field>
+                                  </v-row>
+                                </v-col>
+                                <v-col class="pa-0 pl-4" cols="12" md="3">
+                                  <v-checkbox
+                                    v-model="
+                                      requestObj.sellInformation.negotiable
+                                    "
+                                    density="compact"
+                                    hide-details
+                                    label="Negotiable "
+                                    :color="primaryColor"
+                                  ></v-checkbox>
+                                </v-col>
+                              </v-row>
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="display: flex; align-items: center"
+                              >
+                                <v-col class="pa-0" cols="12" md="2">
+                                  <v-row
+                                    class="rowContainerWrapper"
+                                    style="
+                                      display: flex;
+                                      align-items: center;
+                                      justify-content: space-between;
+                                    "
+                                  >
+                                    <div style="display: flex; gap: 5px">
+                                      Price in Foreign Curency
+                                    </div>
+                                  </v-row>
+                                </v-col>
+                                <v-col class="pa-0" cols="12" md="5">
+                                  <v-row
+                                    class="rowContainerWrapper"
+                                    style="display: flex; align-items: center"
+                                  >
+                                    <v-col class="py-0 pl-0 pr-2" cols="4">
+                                      <v-autocomplete
+                                        class="custom-error-field"
+                                        placeholder="Select Currency"
+                                        v-model="
+                                          requestObj.sellInformation
+                                            .currencyType
+                                        "
+                                        :items="currencyList"
+                                        item-title="code"
+                                        item-value="code"
+                                        density="compact"
+                                        hide-details
+                                        variant="outlined"
+                                        :rules="[currencyValueTypeRule]"
+                                        required
+                                      >
+                                      </v-autocomplete>
+                                    </v-col>
+                                    <v-col class="pa-0" cols="8">
+                                      <v-text-field
+                                        class="custom-error-field"
+                                        v-model="
+                                          requestObj.sellInformation
+                                            .currencyValueFormatted
+                                        "
+                                        density="compact"
+                                        hide-details
+                                        placeholder="Enter foreign currency amount"
+                                        variant="outlined"
+                                        @input="
+                                          onInput(
+                                            $event,
+                                            requestObj.rentOrSell,
+                                            'currencyValue'
+                                          )
+                                        "
+                                        v-on:keypress="
+                                          blockFirstZero(
+                                            $event,
+                                            requestObj.rentOrSell,
+                                            'currencyValue'
+                                          )
+                                        "
+                                      >
+                                      </v-text-field>
+                                    </v-col>
+                                  </v-row>
+                                </v-col>
+                              </v-row>
+                            </div>
+                          </div>
+                        </v-col>
+                        <v-col class="px-0 pt-0" cols="12">
+                          <v-row
+                            class="rowContainerWrapper"
+                            style="
+                              font-size: 20px;
+                              font-weight: bold;
+                              border-bottom: 1px solid black;
+                            "
+                          >
+                            Contact Person Details for Inspection
+                          </v-row>
+                          <div
+                            style="
+                              display: flex;
+                              flex-direction: column;
+                              gap: 10px;
+                            "
+                          >
+                            <v-row
+                              class="rowContainerWrapper"
+                              style="display: flex; gap: 20px"
+                            >
+                              <v-checkbox
+                                :disabled="!requestObj.sellerId"
+                                v-model="requestObj.sameAsOwner"
+                                hide-details
+                                density="compact"
+                                label="Same as Owner"
+                                :color="primaryColor"
+                                @update:modelValue="setContactPerson"
+                              >
+                              </v-checkbox>
+                              <!-- <v-checkbox
+                                v-model="requestObj.keyIsAvailable"
+                                hide-details
+                                density="compact"
+                                label="Key is With Us"
+                                :color="primaryColor"
+                              >
+                              </v-checkbox> -->
+                            </v-row>
+
+                            <v-row class="rowContainerWrapper">
+                              <v-col class="pa-0" cols="12" md="2">
+                                <div style="display: flex; gap: 5px">
+                                  Contact Person Name
+                                </div>
+                              </v-col>
+                              <v-col class="pa-0" cols="12" md="3">
+                                <v-text-field
+                                  v-model="requestObj.inspectionPersonName"
+                                  density="compact"
+                                  variant="outlined"
+                                  hide-details
+                                  placeholder="Enter contact person name"
+                                  :readonly="requestObj.sameAsOwner"
+                                ></v-text-field>
+                              </v-col>
+                            </v-row>
+                            <v-row class="rowContainerWrapper">
+                              <v-col class="pa-0" cols="12" md="2">
+                                <div style="display: flex; gap: 5px">
+                                  Contact Person Contact
+                                </div>
+                              </v-col>
+                              <v-col class="pa-0" cols="12" md="3">
+                                <v-text-field
+                                  v-model="requestObj.inspectionPersonContact"
+                                  density="compact"
+                                  variant="outlined"
+                                  hide-details
+                                  placeholder="Enter contact person contact"
+                                  :readonly="requestObj.sameAsOwner"
+                                ></v-text-field>
+                              </v-col>
+                            </v-row>
+                            <v-row class="rowContainerWrapper">
+                              <v-col class="pa-0" cols="12" md="2">
+                                <div style="display: flex; gap: 5px">
+                                  Contact Person Instruction
+                                </div>
+                              </v-col>
+                              <v-col class="pa-0" cols="12" md="3">
+                                <v-text-field
+                                  v-model="requestObj.inspectionInstruction"
+                                  density="compact"
+                                  variant="outlined"
+                                  placeholder="Enter contact person instruction"
+                                  hide-details
+                                ></v-text-field>
+                              </v-col>
+                            </v-row>
+                          </div>
+                        </v-col>
+                        <v-col class="px-0 pt-0" cols="12">
+                          <v-row
+                            class="rowContainerWrapper"
+                            style="
+                              font-size: 20px;
+                              font-weight: bold;
+                              border-bottom: 1px solid black;
+                            "
+                          >
+                            Landmarks and Other Details
+                          </v-row>
+                          <v-row class="rowContainerWrapper pt-2">
+                            <v-col
+                              class="pa-0"
+                              cols="12"
+                              md="12"
+                              style="
+                                display: flex;
+                                flex-direction: column;
+                                gap: 10px;
+                              "
+                            >
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="display: flex; gap: 10px"
+                              >
+                                <div style="display: flex">Landmarks</div>
+                                <v-row
+                                  class="rowContainerWrapper"
+                                  @click="addNewItem('Landmark', true)"
+                                >
+                                  <v-icon
+                                    :color="primaryColor"
+                                    class="pr-2"
+                                    style="cursor: pointer"
+                                    >mdi-plus</v-icon
+                                  >
+                                  <div
+                                    :style="{ color: primaryColor }"
+                                    style="cursor: pointer"
+                                  >
+                                    Add new
+                                  </div>
+                                </v-row>
+                              </v-row>
+                              <v-row class="rowContainerWrapper">
+                                <v-col class="pa-0" cols="12" md="5">
+                                  <v-card
+                                    v-if="requestObj.landmarks.length > 0"
+                                    class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
+                                    variant="outlined"
+                                  >
+                                    <v-data-table
+                                      density="compact"
+                                      :headers="landmarksHeaders"
+                                      :items="requestObj.landmarks"
+                                      :fixed-header="true"
+                                      class="custom-table"
+                                      hide-default-footer
+                                    >
+                                      <template v-slot:[`item.name`]="{ item }">
+                                        {{ item.name }}
+                                      </template>
+                                      <template
+                                        v-slot:[`item.distance`]="{ item }"
+                                      >
+                                        {{ item.distance + " Km" }}
+                                      </template>
+                                    </v-data-table>
+                                  </v-card>
+
+                                  <!-- <div v-else>No Landmarks Added</div> -->
+                                </v-col>
+                              </v-row>
+                            </v-col>
+                          </v-row>
+                          <v-row class="rowContainerWrapper pt-2">
+                            <v-col
+                              class="pa-0"
+                              cols="12"
+                              md="12"
+                              style="
+                                display: flex;
+                                flex-direction: column;
+                                gap: 10px;
+                              "
+                            >
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="display: flex; gap: 10px"
+                              >
+                                <div style="display: flex">Towns</div>
+                                <v-row
+                                  class="rowContainerWrapper"
+                                  @click="addNewItem('Town', true)"
+                                >
+                                  <v-icon
+                                    :color="primaryColor"
+                                    class="pr-2"
+                                    style="cursor: pointer"
+                                    >mdi-plus</v-icon
+                                  >
+                                  <div
+                                    :style="{ color: primaryColor }"
+                                    style="cursor: pointer"
+                                  >
+                                    Add new
+                                  </div>
+                                </v-row>
+                              </v-row>
+                              <v-row class="rowContainerWrapper">
+                                <v-col class="pa-0" cols="12" md="5">
+                                  <v-card
+                                    v-if="requestObj.towns.length > 0"
+                                    class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
+                                    variant="outlined"
+                                  >
+                                    <v-data-table
+                                      density="compact"
+                                      :headers="townsHeaders"
+                                      :items="requestObj.towns"
+                                      :fixed-header="true"
+                                      class="custom-table"
+                                      hide-default-footer
+                                    >
+                                      <template v-slot:[`item.name`]="{ item }">
+                                        {{ item.name }}
+                                      </template>
+                                      <template
+                                        v-slot:[`item.distance`]="{ item }"
+                                      >
+                                        {{ item.distance + " Km" }}
+                                      </template>
+                                    </v-data-table>
+                                  </v-card>
+
+                                  <!-- <div v-else>No Towns Added</div> -->
+                                </v-col>
+                              </v-row>
+                            </v-col>
+                          </v-row>
+                          <v-row class="rowContainerWrapper pt-2">
+                            <v-col
+                              class="pa-0"
+                              cols="12"
+                              md="12"
+                              style="
+                                display: flex;
+                                flex-direction: column;
+                                gap: 10px;
+                              "
+                            >
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="display: flex; gap: 10px"
+                              >
+                                <div style="display: flex">Bus Stops</div>
+                                <v-row
+                                  class="rowContainerWrapper"
+                                  @click="addNewItem('Bus Stop', true)"
+                                >
+                                  <v-icon
+                                    :color="primaryColor"
+                                    class="pr-2"
+                                    style="cursor: pointer"
+                                    >mdi-plus</v-icon
+                                  >
+                                  <div
+                                    :style="{ color: primaryColor }"
+                                    style="cursor: pointer"
+                                  >
+                                    Add new
+                                  </div>
+                                </v-row>
+                              </v-row>
+                              <v-row class="rowContainerWrapper">
+                                <v-col class="pa-0" cols="12" md="5">
+                                  <v-card
+                                    v-if="requestObj.busStops.length > 0"
+                                    class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
+                                    variant="outlined"
+                                  >
+                                    <v-data-table
+                                      density="compact"
+                                      :headers="busStopsHeaders"
+                                      :items="requestObj.busStops"
+                                      :fixed-header="true"
+                                      class="custom-table"
+                                      hide-default-footer
+                                    >
+                                      <template v-slot:[`item.name`]="{ item }">
+                                        {{ item.name }}
+                                      </template>
+                                      <template
+                                        v-slot:[`item.distance`]="{ item }"
+                                      >
+                                        {{ item.distance + " Km" }}
+                                      </template>
+                                    </v-data-table>
+                                  </v-card>
+
+                                  <!-- <div v-else>No Bus Stops Added</div> -->
+                                </v-col>
+                              </v-row>
+                            </v-col>
+                          </v-row>
+                          <v-row class="rowContainerWrapper pt-2">
+                            <v-col
+                              cols="12"
+                              md="12"
+                              class="pa-0"
+                              style="
+                                display: flex;
+                                flex-direction: column;
+                                gap: 10px;
+                              "
+                            >
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="display: flex; gap: 10px"
+                              >
+                                <div style="display: flex">
+                                  Railway Stations
+                                </div>
+                                <v-row
+                                  class="rowContainerWrapper"
+                                  @click="addNewItem('Railway Station', true)"
+                                >
+                                  <v-icon
+                                    :color="primaryColor"
+                                    class="pr-2"
+                                    style="cursor: pointer"
+                                    >mdi-plus</v-icon
+                                  >
+                                  <div
+                                    :style="{ color: primaryColor }"
+                                    style="cursor: pointer"
+                                  >
+                                    Add new
+                                  </div>
+                                </v-row>
+                              </v-row>
+                              <v-row class="rowContainerWrapper">
+                                <v-col class="pa-0" cols="12" md="5">
+                                  <v-card
+                                    v-if="requestObj.railwayStations.length > 0"
+                                    class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
+                                    variant="outlined"
+                                  >
+                                    <v-data-table
+                                      density="compact"
+                                      :headers="railwayStationsHeaders"
+                                      :items="requestObj.railwayStations"
+                                      :fixed-header="true"
+                                      class="custom-table"
+                                      hide-default-footer
+                                    >
+                                      <template v-slot:[`item.name`]="{ item }">
+                                        {{ item.name }}
+                                      </template>
+                                      <template
+                                        v-slot:[`item.distance`]="{ item }"
+                                      >
+                                        {{ item.distance + " Km" }}
+                                      </template>
+                                    </v-data-table>
+                                  </v-card>
+
+                                  <!-- <div v-else>No Railway Stations Added</div> -->
+                                </v-col>
+                              </v-row>
+                            </v-col>
+                          </v-row>
+                          <v-row class="rowContainerWrapper pt-2">
+                            <v-col
+                              cols="12"
+                              md="12"
+                              class="pa-0"
+                              style="
+                                display: flex;
+                                flex-direction: column;
+                                gap: 10px;
+                              "
+                            >
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="display: flex; gap: 10px"
+                              >
+                                <div style="display: flex">Metro Stations</div>
+                                <v-row
+                                  class="rowContainerWrapper"
+                                  @click="addNewItem('Metro Station', true)"
+                                >
+                                  <v-icon
+                                    :color="primaryColor"
+                                    class="pr-2"
+                                    style="cursor: pointer"
+                                    >mdi-plus</v-icon
+                                  >
+                                  <div
+                                    :style="{ color: primaryColor }"
+                                    style="cursor: pointer"
+                                  >
+                                    Add new
+                                  </div>
+                                </v-row>
+                              </v-row>
+                              <v-row class="rowContainerWrapper">
+                                <v-col class="pa-0" cols="12" md="5">
+                                  <v-card
+                                    v-if="requestObj.metroStations.length > 0"
+                                    class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
+                                    variant="outlined"
+                                  >
+                                    <v-data-table
+                                      density="compact"
+                                      :headers="metroStationsHeaders"
+                                      :items="requestObj.metroStations"
+                                      :fixed-header="true"
+                                      class="custom-table"
+                                      hide-default-footer
+                                    >
+                                      <template v-slot:[`item.name`]="{ item }">
+                                        {{ item.name }}
+                                      </template>
+                                      <template
+                                        v-slot:[`item.distance`]="{ item }"
+                                      >
+                                        {{ item.distance + " Km" }}
+                                      </template>
+                                    </v-data-table>
+                                  </v-card>
+
+                                  <!-- <div v-else>No Metro Stations Added</div> -->
+                                </v-col>
+                              </v-row>
+                            </v-col>
+                          </v-row>
+                        </v-col>
+                      </v-row>
                     </v-col>
                   </v-col>
                 </v-row>
-                <v-row
-                  class="rowContainerWrapper my-2"
-                  style="font-size: 20px; border-bottom: 1px solid black"
-                >
-                  Inspection Information
-                </v-row>
-                <div style="display: flex; flex-direction: column; gap: 10px">
-                  <div>
-                    <div class="pb-2">Inspection Person name</div>
-                    <v-text-field
-                      v-model="requestObj.inspectionPersonName"
-                      density="compact"
-                      variant="outlined"
-                      hide-details
-                    ></v-text-field>
-                  </div>
-                  <div>
-                    <div class="pb-2">Inspection Person contact</div>
-                    <v-text-field
-                      v-model="requestObj.inspectionPersonContact"
-                      density="compact"
-                      variant="outlined"
-                      hide-details
-                    ></v-text-field>
-                  </div>
-                  <div>
-                    <div class="pb-2">Inspection instruction</div>
-                    <v-text-field
-                      v-model="requestObj.inspectionInstruction"
-                      variant="outlined"
-                      density="compact"
-                      hide-details
-                    ></v-text-field>
-                  </div>
-                </div>
-              </v-col>
-            </div>
+              </v-form>
+            </v-col>
           </div>
-        </v-form>
+        </div>
       </v-col>
     </v-row>
     <SetAcceptableLocation
@@ -2400,27 +2624,31 @@ import {
   FilteringOperators,
   SellerStatusEnums,
   UserRoleEnums,
+  CommonEnums,
 } from "@/commons/enums";
 import { mapActions } from "vuex";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { mapGetters } from "vuex";
 import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json";
+import currencyCodes from "currency-codes";
+
 export default {
   data() {
     return {
-      UserRoleEnums,
       showDialog: false,
+      UserRoleEnums,
       primaryColor: ColorVariables.mainTxtColor,
       requestObj: {
+        propertyId: null,
         categories: [],
         sellerId: null,
         rentAgentId: "",
         sellAgentId: "",
-        ownership: "Absolute Owner",
-        owners: "",
-        note: "",
+        ownership: null,
+        owners: null,
+        note: null,
         rentOrSell: "",
-        exclusive: false,
+        exclusive: null,
         name: "",
         locationLatitude: null,
         locationLongitude: null,
@@ -2429,7 +2657,9 @@ export default {
         district: "",
         dsDivision: "",
         isLocationCanShare: false,
-        address: "",
+        addressAssessmentNo: "",
+        addressStreetName: "",
+        addressTown: null,
         description: "",
         localAuthorityArea: "",
         landmarks: [],
@@ -2440,100 +2670,39 @@ export default {
         approvedSurveyPlan: false,
         approvedDate: null,
         landAreaPerch: 0,
-        direction: "",
-        landShape: "",
-        soilCondition: "",
-        accessRoad: "",
+        direction: null,
+        landShape: null,
+        soilCondition: null,
+        accessRoad: null,
         roadWidth: 0,
-        application: "",
+        application: null,
         mainRoadFacing: false,
-        neighbourhood: "",
-        noiseAndPopulation: "",
-        level: "",
+        neighbourhood: null,
+        noiseAndPopulation: null,
+        level: null,
         levelDifference: 0,
         floodRisk: false,
         views: [],
-        boundaries: [
-          {
-            name: "Parapet wall",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Boundary stones",
-            selected: true,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Permanent fence",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Live fence",
-            selected: true,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Undefined",
-            selected: false,
-            checkBoxVisible: true,
-          },
-        ],
+        boundaries: [],
         comment: "",
-        utilitiesAndInfrastructure: [
-          {
-            name: "Electricity",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Well water",
-            selected: true,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Pipe water",
-            selected: false,
-            checkBoxVisible: true,
-          },
-          {
-            name: "Sewage & Drainnage",
-            selected: true,
-            checkBoxVisible: true,
-          },
-        ],
+        utilitiesAndInfrastructure: [],
         attachedPhotos: [],
-        documents: [],
+        attachedVideos: [],
         inspectionPersonName: "",
         inspectionPersonContact: "",
         inspectionInstruction: "",
-        rentInformation: {
-          paymentStatus: "Fully paid",
-          onlyForeigners: true,
-          minimumTermMonths: 10,
-          rentInAdvanceMonth: 4,
-          securityDeposit: 10000,
-          rentFee: 100000,
-          includeManagementFee: true,
-          managementFee: 0,
-          negotiable: false,
-          includingSinkingFund: false,
-          sinkingFund: 0,
-        },
-        sellInformation: {
-          paymentStatus: "Fully paid",
-          deedStatus: "",
-          price: 100000,
-          includeManagementFee: true,
-          managementFee: 40000,
-          negotiable: false,
-          includingSinkingFund: false,
-          sinkingFund: 0,
-        },
+        sameAsOwner: false,
       },
-      projectsList: [],
       sellerList: [],
+      sellerStatusList: [
+        "Absolute Owner",
+        "One of Owners",
+        "Power of attorney",
+      ],
+      exclusiveList: [
+        { name: "Yes", value: true },
+        { name: "No", value: false },
+      ],
       rent: false,
       sell: false,
       sellAgent: {},
@@ -2546,6 +2715,26 @@ export default {
       changeAgentType: "RENT",
       tempSelectedAgent: {},
       categoryList: [],
+      landmarksHeaders: [
+        { title: "Landmarks", key: "name" },
+        { title: "Distance", key: "distance" },
+      ],
+      townsHeaders: [
+        { title: "Towns", key: "name" },
+        { title: "Distance", key: "distance" },
+      ],
+      busStopsHeaders: [
+        { title: "Bus Stops", key: "name" },
+        { title: "Distance", key: "distance" },
+      ],
+      railwayStationsHeaders: [
+        { title: "Railway Stations", key: "name" },
+        { title: "Distance", key: "distance" },
+      ],
+      metroStationsHeaders: [
+        { title: "Metro Stations", key: "name" },
+        { title: "Distance", key: "distance" },
+      ],
       directionList: [
         "North",
         "West",
@@ -2556,39 +2745,41 @@ export default {
         "South East",
         "South West",
       ],
-      conditionList: ["Brand new", "Refurbished", "Used"],
       viewsList: [
         "Sea View",
         "Mountain View",
         "River View",
         "Paddy Field View",
       ],
-      ground: ["Cut Cement", "Terrazzo"],
       applicationList: [
         "Residential",
         "Agricultural",
         "Commercial",
         "Semi Commercial",
       ],
-      accessRoadList: ["Carpetted", "Tar", "Concrete", "Gravel", "Brick"],
-      indoorFeatures: [
-        { name: "Maid's Room" },
-        { name: "Maid's Toilet" },
-        { name: "Driver's Room" },
-        { name: "Driver's Toilet" },
-        { name: "Store Room" },
-        { name: "Laundry Room" },
-      ],
-      landShapeList: ["Square"],
-      soilConditionList: ["Natural"],
-      neighbourhoodList: ["Residential"],
-      noiseAndPopulationList: ["Insignificant"],
-      levelList: ["Road Level", "Below Road Level", "Above Road Level"],
+      accessRoadList: ["Carpetted", "Concrete", "Gravel", "Interlock", "Tar"],
       // localAuthorityAreas: ["Gampaha", "Colombo"],
       viewDialog: false,
       addItemObj: {},
       requiredRule: [(v) => !!v || "*Required"],
+      data: {},
       locationPinValue: "",
+      idCode: "",
+      idValue: "",
+      currencyList: currencyCodes.codes().map((code) => {
+        const details = currencyCodes.code(code);
+        return {
+          code: details.code,
+          currency: details.currency,
+        };
+      }),
+      hasError: false,
+      townsList: [],
+      landShapeList: ["Square", "Rectangle", "Other"],
+      soilConditionList: ["Natural"],
+      neighbourhoodList: ["Residential", "Industrial", "Other"],
+      noiseAndPopulationList: ["Insignificant", "Medium", "High"],
+      levelList: ["Road Level", "Below Road Level", "Above Road Level"],
     };
   },
   computed: {
@@ -2612,8 +2803,55 @@ export default {
         );
       } else return "";
     },
-    // getParkings(){
-    // }
+    requiredRentOrSellRule() {
+      return [this.requestObj.rentOrSell != "" || "*Required"];
+    },
+    requiredCategoriesRule() {
+      return [this.requestObj.categories.length > 0 || "*Required"];
+    },
+    isRequired() {
+      return (value) => {
+        return value !== null && value !== undefined && value !== ""
+          ? true
+          : "This field is required";
+      };
+    },
+    managementFeeRentTypeRule() {
+      return (value) => {
+        // Check if managementFee is greater than 0
+        if (this.requestObj.rentInformation.managementFee > 0) {
+          return (
+            !!value ||
+            "Management Fee Type is required if Management Fee is greater than 0."
+          );
+        }
+        return true; // No validation needed if managementFee is 0 or less
+      };
+    },
+    managementFeeSellTypeRule() {
+      return (value) => {
+        // Check if managementFee is greater than 0
+        if (this.requestObj.sellInformation.managementFee > 0) {
+          return (
+            !!value ||
+            "Management Fee Type is required if Management Fee is greater than 0."
+          );
+        }
+        return true; // No validation needed if managementFee is 0 or less
+      };
+    },
+    currencyValueTypeRule() {
+      return (value) => {
+        // Check if managementFee is greater than 0
+        if (this.requestObj.sellInformation.currencyValue > 0) {
+          return (
+            !!value ||
+            "Currency Type is required if Currency value is greater than 0."
+          );
+        }
+        return true; // No validation needed if managementFee is 0 or less
+      };
+    },
   },
   watch: {
     computedLocation(newVal) {
@@ -2644,6 +2882,7 @@ export default {
     this.setType();
     this.getSellersCount();
     this.getAgentsCount();
+    this.getCommon("BOTH", CommonEnums.LAND_ADDRESS_TOWNS);
     if (this.id != "x") {
       this.getLandDetails(this.id);
     } else {
@@ -2653,17 +2892,21 @@ export default {
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
-        if (this.getUserDetails.transactionType == "RENT") {
-          this.rent = true;
-          this.setRentAndSell("Rent", true);
-        } else {
-          this.sell = true;
-          this.setRentAndSell("Sell", true);
-        }
+        this.setRentAndSell(this.getUserDetails.transactionType);
+        this.requestObj.rentOrSell = this.getUserDetails.transactionType;
+        // if (this.getUserDetails.transactionType == "RENT") {
+        //   this.rent = true;
+        //   this.setRentAndSell("Rent", true);
+        // } else {
+        //   this.sell = true;
+        //   this.setRentAndSell("Sell", true);
+        // }
       } else {
         this.rent = false;
         this.sell = false;
       }
+      this.getCommon("ADD", CommonEnums.LAND_BOUNDARIES);
+      this.getCommon("ADD", CommonEnums.LAND_UTILITIES_AND_INFRASTRUCTURE);
     }
     this.categoryList = JSON.parse(JSON.stringify(SubCategoriesJson))[
       PropertyTypeEnums.LAND
@@ -2684,6 +2927,71 @@ export default {
     //     this.requestObj.parkings.length = val;
     //   }
     // },
+    levelChanged() {
+      if (this.requestObj.level == "Road Level") {
+        this.requestObj.levelDifference = 0;
+      }
+    },
+    approvedSurveyChnaged() {
+      if (!this.requestObj.approvedSurveyPlan) {
+        this.requestObj.approvedDate = null;
+      }
+    },
+    filterCategoryList(list) {
+      if (
+        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      ) {
+        var tempArr = [];
+        if (this.getUserDetails.propertyClass == PropertyTypeEnums.LAND) {
+          for (let index = 0; index < list.length; index++) {
+            const element = list[index];
+            if (this.getUserDetails.categories.length > 0) {
+              if (this.getUserDetails.categories.includes(element.value)) {
+                tempArr.push(element);
+              }
+            } else {
+              break;
+            }
+          }
+        }
+        return tempArr;
+      } else {
+        return list;
+      }
+    },
+    isNumberPositive(e) {
+      let char = String.fromCharCode(e.keyCode);
+      if (/^[0-9]+$/.test(char)) return true;
+      else e.preventDefault();
+    },
+    sellerStatusChanged() {
+      this.requestObj.owners = null;
+      this.requestObj.note = null;
+    },
+    sellerChanged() {
+      if (this.requestObj.sameAsOwner) {
+        this.setContactPerson(this.requestObj.sameAsOwner);
+      }
+      // this.requestObj.sameAsOwner = false;
+      // this.requestObj.inspectionPersonName = "";
+      // this.requestObj.inspectionPersonContact = "";
+      // this.requestObj.inspectionInstruction = "";
+    },
+    includeManagementFeeChanged(type) {
+      if (type == "rent") {
+        if (this.requestObj.rentInformation.includeManagementFee) {
+          this.requestObj.rentInformation.managementFeeType = "Monthly";
+        } else {
+          this.requestObj.rentInformation.managementFeeType = null;
+        }
+      } else if (type == "sell") {
+        if (this.requestObj.sellInformation.includeManagementFee) {
+          this.requestObj.sellInformation.managementFeeType = "Monthly";
+        } else {
+          this.requestObj.sellInformation.managementFeeType = null;
+        }
+      }
+    },
     showConfirmationDialog(data) {
       this.data = data;
       this.showDialog = true;
@@ -2720,15 +3028,40 @@ export default {
         }
       }
     },
+    scrollIntoErrorField() {
+      setTimeout(() => {
+        const errorField = document.querySelector(
+          ".custom-error-field .v-field--error:not(.v-field--disabled) .v-field__outline"
+        );
+        if (errorField) {
+          // Scroll the element into view smoothly and align it to the center
+          errorField.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 100);
+    },
     save() {
+      this.$refs.formLandProperty.validate();
+      this.scrollIntoErrorField();
       if (
-        this.$refs.formLandProperty.validate() &&
+        (!this.idValue || /^\d{5}$/.test(this.idValue)) &&
         this.requestObj.sellerId &&
-        this.requestObj.locationCity
+        this.requestObj.locationCity &&
+        this.requestObj.rentOrSell &&
+        this.requestObj.categories.length > 0 &&
+        this.requestObj.ownership &&
+        this.requestObj.exclusive !== null &&
+        this.requestObj.exclusive !== "" &&
+        this.validateRentOrSell()
       ) {
         this.setProcessing(true);
+        this.updateActualValue("Save");
+        var reqObj = JSON.parse(JSON.stringify(this.requestObj));
+        if (this.requestObj.approvedDate) {
+          const dateEpoch = new Date(this.requestObj.approvedDate).getTime();
+          reqObj.approvedDate = dateEpoch;
+        }
         const options = {
-          data: this.requestObj,
+          data: reqObj,
         };
 
         Service.createLand(
@@ -2740,7 +3073,7 @@ export default {
             this.setProcessing(false);
           },
           (err) => {
-            console.log(err);
+            this.Alert.error(err.response.data.fault.description, true);
             this.setProcessing(false);
           }
         );
@@ -2755,16 +3088,24 @@ export default {
       Service.getLand(
         options,
         (res) => {
-          console.log(res.data);
           this.requestObj = res.data;
-          this.setRentAndSell("Get", this.requestObj.rentOrSell);
+          this.requestObj.approvedDate =
+            this.requestObj.approvedDate != 0
+              ? new Date(this.requestObj.approvedDate)
+              : null;
+          if (this.requestObj.propertyId) {
+            this.splitId(this.requestObj.propertyId);
+          }
           if (
             this.requestObj.rentOrSell &&
             this.requestObj.dsDivision &&
             this.requestObj.district &&
             this.requestObj.province &&
-            (this.requestObj.sellInformation.price > 0 ||
-              this.requestObj.rentInformation.rentFee > 0) &&
+            ((this.requestObj.sellInformation &&
+              this.requestObj.sellInformation.price > 0) ||
+              (this.requestObj.rentInformation &&
+                this.requestObj.rentInformation.rentFee > 0)) &&
+            this.requestObj.categories.length > 0 &&
             !this.requestObj.rentAgentId &&
             !this.requestObj.sellAgentId
           ) {
@@ -2774,12 +3115,39 @@ export default {
               // this.sellAgent = this.sellAgentsList.find(
               //   (item) => item.agentId == this.requestObj.sellAgentId
               // );
-
+              this.requestObj.sellInformation.priceFormatted =
+                this.formatProperties(this.requestObj.sellInformation.price);
+              this.requestObj.sellInformation.currencyValueFormatted =
+                this.formatProperties(
+                  this.requestObj.sellInformation.currencyValue
+                );
+              this.requestObj.sellInformation.managementFeeFormatted =
+                this.formatProperties(
+                  this.requestObj.sellInformation.managementFee
+                );
+              this.requestObj.sellInformation.sinkingFundFormatted =
+                this.formatProperties(
+                  this.requestObj.sellInformation.sinkingFund
+                );
               this.getAgent(this.requestObj.sellAgentId, "SELL");
             } else if (this.requestObj.rentOrSell == "RENT") {
               // this.rentAgent = this.rentAgentsList.find(
               //   (item) => item.agentId == this.requestObj.rentAgentId
               // );
+              this.requestObj.rentInformation.securityDepositFormatted =
+                this.formatProperties(
+                  this.requestObj.rentInformation.securityDeposit
+                );
+              this.requestObj.rentInformation.rentFeeFormatted =
+                this.formatProperties(this.requestObj.rentInformation.rentFee);
+              this.requestObj.rentInformation.managementFeeFormatted =
+                this.formatProperties(
+                  this.requestObj.rentInformation.managementFee
+                );
+              this.requestObj.rentInformation.sinkingFundFormatted =
+                this.formatProperties(
+                  this.requestObj.rentInformation.sinkingFund
+                );
               this.getAgent(this.requestObj.rentAgentId, "RENT");
             } else if (this.requestObj.rentOrSell == "BOTH") {
               // this.rentAgent = this.rentAgentsList.find(
@@ -2792,6 +3160,8 @@ export default {
               this.getAgent(this.requestObj.rentAgentId, "RENT");
             }
           }
+          this.getCommon("EDIT", CommonEnums.LAND_BOUNDARIES);
+          this.getCommon("EDIT", CommonEnums.LAND_UTILITIES_AND_INFRASTRUCTURE);
           this.setProcessing(false);
         },
         (err) => {
@@ -2801,14 +3171,28 @@ export default {
       );
     },
     update() {
+      this.$refs.formLandProperty.validate();
+      this.scrollIntoErrorField();
       if (
-        this.$refs.formLandProperty.validate() &&
+        /^\d{5}$/.test(this.idValue) &&
         this.requestObj.sellerId &&
-        this.requestObj.locationCity
+        this.requestObj.locationCity &&
+        this.requestObj.rentOrSell &&
+        this.requestObj.categories.length > 0 &&
+        this.requestObj.ownership &&
+        this.requestObj.exclusive !== null &&
+        this.requestObj.exclusive !== "" &&
+        this.validateRentOrSell()
       ) {
         this.setProcessing(true);
+        this.updateActualValue("Update");
+        var reqObj = JSON.parse(JSON.stringify(this.requestObj));
+        if (this.requestObj.approvedDate) {
+          const dateEpoch = new Date(this.requestObj.approvedDate).getTime();
+          reqObj.approvedDate = dateEpoch;
+        }
         const options = {
-          data: this.requestObj,
+          data: reqObj,
         };
 
         Service.updateLand(
@@ -2820,7 +3204,7 @@ export default {
             this.setProcessing(false);
           },
           (err) => {
-            console.log(err);
+            this.Alert.error(err.response.data.fault.description, true);
             this.setProcessing(false);
           }
         );
@@ -2995,7 +3379,8 @@ export default {
           this.requestObj.dsDivision,
           this.requestObj.district,
           this.requestObj.province,
-          this.requestObj.rentInformation.rentFee
+          this.requestObj.rentInformation.rentFee,
+          this.requestObj.categories
         );
       } else if (obj.rentOrSell == "SELL") {
         this.getClosestAgent(
@@ -3004,7 +3389,8 @@ export default {
           this.requestObj.dsDivision,
           this.requestObj.district,
           this.requestObj.province,
-          this.requestObj.sellInformation.price
+          this.requestObj.sellInformation.price,
+          this.requestObj.categories
         );
       } else if (obj.rentOrSell == "BOTH") {
         this.getClosestAgent(
@@ -3013,7 +3399,8 @@ export default {
           this.requestObj.dsDivision,
           this.requestObj.district,
           this.requestObj.province,
-          this.requestObj.rentInformation.rentFee
+          this.requestObj.rentInformation.rentFee,
+          this.requestObj.categories
         );
         this.getClosestAgent(
           PropertyTypeEnums.LAND,
@@ -3021,7 +3408,8 @@ export default {
           this.requestObj.dsDivision,
           this.requestObj.district,
           this.requestObj.province,
-          this.requestObj.sellInformation.price
+          this.requestObj.sellInformation.price,
+          this.requestObj.categories
         );
       }
     },
@@ -3106,13 +3494,214 @@ export default {
         }
       );
     },
-    getClosestAgent(pClass, tType, lng, lat) {
+    setRentAndSell(label) {
+      this.rentAgent = {};
+      this.sellAgent = {};
+      this.idCode = "";
+      switch (label) {
+        // case "Get":
+        //   this.rentAgent = {};
+        //   this.sellAgent = {};
+        //   if (val == "RENT") {
+        //     this.rent = true;
+        //   } else if (val == "SELL") {
+        //     this.sell = true;
+        //   } else if (val == "BOTH") {
+        //     this.rent = true;
+        //     this.sell = true;
+        //   }
+        //   break;
+
+        case "RENT":
+          this.idCode = "RL";
+          this.defaultRentInformation();
+          if (this.requestObj.sellInformation) {
+            delete this.requestObj.sellInformation;
+          }
+          // if (val == true) {
+          //   if (this.sell == true) {
+          //     this.requestObj.rentOrSell = "BOTH";
+          //   } else {
+          //     this.requestObj.rentOrSell = "RENT";
+          //   }
+          //   if (
+          //     this.requestObj.rentOrSell &&
+          //     this.requestObj.dsDivision &&
+          //     this.requestObj.district &&
+          //     this.requestObj.province &&
+          //     (this.requestObj.sellInformation.price > 0 ||
+          //       this.requestObj.rentInformation.rentFee > 0)
+          //   ) {
+          //     this.getNearestAgentFunction(this.requestObj);
+          //   }
+          // } else {
+          //   if (this.requestObj.rentInformation) {
+          //     delete this.requestObj.rentInformation;
+          //   }
+          //   if (this.sell == true) {
+          //     this.requestObj.rentOrSell = "SELL";
+          //     if (
+          //       this.requestObj.rentOrSell &&
+          //       this.requestObj.dsDivision &&
+          //       this.requestObj.district &&
+          //       this.requestObj.province &&
+          //       (this.requestObj.sellInformation.price > 0 ||
+          //         this.requestObj.rentInformation.rentFee > 0)
+          //     ) {
+          //       this.getNearestAgentFunction(this.requestObj);
+          //     }
+          //   } else {
+          //     this.requestObj.rentOrSell = "";
+          //   }
+          // }
+          break;
+
+        case "SELL":
+          this.requestObj.petsAllowed = false;
+          this.idCode = "SL";
+          this.defaultSellInformation();
+          if (this.requestObj.rentInformation) {
+            delete this.requestObj.rentInformation;
+          }
+          // if (val == true) {
+          //   if (this.rent == true) {
+          //     this.requestObj.rentOrSell = "BOTH";
+          //   } else {
+          //     this.requestObj.rentOrSell = "SELL";
+          //   }
+          //   if (
+          //     this.requestObj.rentOrSell &&
+          //     this.requestObj.dsDivision &&
+          //     this.requestObj.district &&
+          //     this.requestObj.province &&
+          //     (this.requestObj.sellInformation.price > 0 ||
+          //       this.requestObj.rentInformation.rentFee > 0)
+          //   ) {
+          //     this.getNearestAgentFunction(this.requestObj);
+          //   }
+          // } else {
+          //   if (this.rent == true) {
+          //     this.requestObj.rentOrSell = "RENT";
+          //     if (
+          //       this.requestObj.rentOrSell &&
+          //       this.requestObj.dsDivision &&
+          //       this.requestObj.district &&
+          //       this.requestObj.province &&
+          //       (this.requestObj.sellInformation.price > 0 ||
+          //         this.requestObj.rentInformation.rentFee > 0)
+          //     ) {
+          //       this.getNearestAgentFunction(this.requestObj);
+          //     }
+          //   } else {
+          //     this.requestObj.rentOrSell = "";
+          //   }
+          // }
+          break;
+
+        default:
+          break;
+      }
+    },
+
+    defaultRentInformation() {
+      this.requestObj.rentInformation = {
+        paymentStatus: "Fully paid",
+        onlyForeigners: false,
+        minimumTermMonths: 0,
+        rentInAdvanceMonth: 0,
+        securityDeposit: 0,
+        securityDepositFormatted: "",
+        rentFee: 0,
+        rentFeeFormatted: "",
+        includeManagementFee: false,
+        managementFee: 0,
+        managementFeeFormatted: "",
+        managementFeeType: null,
+        negotiable: false,
+        includingSinkingFund: false,
+        sinkingFund: 0,
+        sinkingFundFormatted: "",
+      };
+    },
+    defaultSellInformation() {
+      this.requestObj.sellInformation = {
+        paymentStatus: "Fully paid",
+        deedStatus: "",
+        price: 0,
+        priceFormatted: "",
+        includeManagementFee: false,
+        managementFeeType: null,
+        currencyType: null,
+        currencyValue: 0,
+        currencyValueFormatted: "",
+        managementFee: 0,
+        managementFeeFormatted: "",
+        negotiable: false,
+        includingSinkingFund: false,
+        sinkingFund: 0,
+        sinkingFundFormatted: "",
+      };
+    },
+    onInput(event, transactionType, propertyKey) {
+      let input = event.target.value.replace(/[^0-9.]/g, "");
+      if (input.length > 1 && input.startsWith("0")) {
+        input = input.slice(1);
+      }
+
+      let [integer, decimal] = input.split(".");
+
+      if (integer) {
+        integer = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      }
+
+      if (decimal) {
+        decimal = decimal.substring(0, 2);
+      }
+      if (transactionType == "SELL") {
+        this.requestObj.sellInformation[propertyKey + "Formatted"] = decimal
+          ? `${integer}.${decimal}`
+          : integer;
+        this.requestObj.sellInformation[propertyKey] = parseFloat(input) || 0;
+      } else if (transactionType == "RENT") {
+        this.requestObj.rentInformation[propertyKey + "Formatted"] = decimal
+          ? `${integer}.${decimal}`
+          : integer;
+        this.requestObj.rentInformation[propertyKey] = parseFloat(input) || 0;
+      }
+    },
+    blockFirstZero(event, transactionType, propertyKey) {
+      if (transactionType == "SELL") {
+        if (
+          this.requestObj.sellInformation[propertyKey + "Formatted"].length ===
+            0 &&
+          event.key === "0"
+        ) {
+          event.preventDefault();
+        }
+      } else if (transactionType == "RENT") {
+        if (
+          this.requestObj.rentInformation[propertyKey + "Formatted"].length ===
+            0 &&
+          event.key === "0"
+        ) {
+          event.preventDefault();
+        }
+      }
+    },
+    formatProperties(value) {
+      if (value == 0) return "";
+      else return Math.round(value).toLocaleString("en-US");
+    },
+    getClosestAgent(pClass, tType, div, dis, prov, price, categories) {
       const options = {
         data: {
           propertyClass: pClass,
           transactionType: tType,
-          longitude: lng,
-          latitude: lat,
+          dsDivision: div,
+          district: dis,
+          province: prov,
+          price: price,
+          categories: categories,
           filterData: [],
         },
       };
@@ -3147,136 +3736,6 @@ export default {
           });
         }
       );
-    },
-
-    defaultRentInformation() {
-      this.requestObj.rentInformation = {
-        paymentStatus: "Balance to be paid",
-        onlyForeigners: false,
-        minimumTermMonths: 0,
-        rentInAdvanceMonth: 0,
-        securityDeposit: 0,
-        rentFee: 0,
-        includeManagementFee: false,
-        managementFee: 0,
-        negotiable: false,
-        includingSinkingFund: false,
-        sinkingFund: 0,
-      };
-    },
-    defaultSellInformation() {
-      this.requestObj.sellInformation = {
-        paymentStatus: "Balance to be paid",
-        deedStatus: "",
-        price: 0,
-        includeManagementFee: false,
-        managementFee: 0,
-        negotiable: false,
-        includingSinkingFund: false,
-        sinkingFund: 0,
-      };
-    },
-
-    setRentAndSell(label, val) {
-      switch (label) {
-        case "Get":
-          this.rentAgent = {};
-          this.sellAgent = {};
-          if (val == "RENT") {
-            this.rent = true;
-          } else if (val == "SELL") {
-            this.sell = true;
-          } else if (val == "BOTH") {
-            this.rent = true;
-            this.sell = true;
-          }
-          break;
-
-        case "Rent":
-          if (val == true) {
-            this.rentAgent = {};
-            this.defaultRentInformation();
-            if (this.sell == true) {
-              this.requestObj.rentOrSell = "BOTH";
-            } else {
-              this.requestObj.rentOrSell = "RENT";
-            }
-            if (
-              this.requestObj.rentOrSell &&
-              this.requestObj.dsDivision &&
-              this.requestObj.district &&
-              this.requestObj.province &&
-              (this.requestObj.sellInformation.price > 0 ||
-                this.requestObj.rentInformation.rentFee > 0)
-            ) {
-              this.getNearestAgentFunction(this.requestObj);
-            }
-          } else {
-            if (this.requestObj.rentInformation) {
-              delete this.requestObj.rentInformation;
-            }
-            if (this.sell == true) {
-              this.requestObj.rentOrSell = "SELL";
-              if (
-                this.requestObj.rentOrSell &&
-                this.requestObj.dsDivision &&
-                this.requestObj.district &&
-                this.requestObj.province &&
-                (this.requestObj.sellInformation.price > 0 ||
-                  this.requestObj.rentInformation.rentFee > 0)
-              ) {
-                this.getNearestAgentFunction(this.requestObj);
-              }
-            } else {
-              this.requestObj.rentOrSell = "";
-            }
-          }
-          break;
-
-        case "Sell":
-          this.sellAgent = {};
-          this.defaultSellInformation();
-          if (val == true) {
-            if (this.rent == true) {
-              this.requestObj.rentOrSell = "BOTH";
-            } else {
-              this.requestObj.rentOrSell = "SELL";
-            }
-            if (
-              this.requestObj.rentOrSell &&
-              this.requestObj.dsDivision &&
-              this.requestObj.district &&
-              this.requestObj.province &&
-              (this.requestObj.sellInformation.price > 0 ||
-                this.requestObj.rentInformation.rentFee > 0)
-            ) {
-              this.getNearestAgentFunction(this.requestObj);
-            }
-          } else {
-            if (this.requestObj.sellInformation) {
-              delete this.requestObj.sellInformation;
-            }
-            if (this.rent == true) {
-              this.requestObj.rentOrSell = "RENT";
-              if (
-                this.requestObj.rentOrSell &&
-                this.requestObj.dsDivision &&
-                this.requestObj.district &&
-                this.requestObj.province &&
-                (this.requestObj.sellInformation.price > 0 ||
-                  this.requestObj.rentInformation.rentFee > 0)
-              ) {
-                this.getNearestAgentFunction(this.requestObj);
-              }
-            } else {
-              this.requestObj.rentOrSell = "";
-            }
-          }
-          break;
-
-        default:
-          break;
-      }
     },
     getFilteredAgentList(list, agent, staff) {
       console.log("FIlter", list, agent, staff);
@@ -3326,21 +3785,12 @@ export default {
     },
     closeNaviationDrawer() {
       this.drawer = false;
-      this.tempSelectedAgent = {};
     },
     openDrawer(type) {
+      this.tempSelectedAgent = {};
       this.changeAgentType = type;
       this.drawer = true;
     },
-    // changeNoOfFloors() {
-    //   this.requestObj.floors.push({
-    //     name: "",
-    //     ground: "",
-    //     noOfBedRooms: 0,
-    //     noOfAttachedBathrooms: 0,
-    //     noOfACs: 0,
-    //   });
-    // },
     addNewItem(type, isDistanceAvailable = false) {
       this.addItemObj.title = type;
       this.addItemObj.showDistance = isDistanceAvailable;
@@ -3383,20 +3833,17 @@ export default {
           });
           break;
         case "Boundary":
-          this.requestObj.boundaries.push({
-            name: val,
-            selected: true,
-            checkBoxVisible: true,
-          });
+          this.createCommon(val, CommonEnums.LAND_BOUNDARIES);
 
           break;
 
-        case "Utility/Infrastructure":
-          this.requestObj.utilitiesAndInfrastructure.push({
-            name: val,
-            selected: true,
-            checkBoxVisible: true,
-          });
+        case "Utility / Infrastructure":
+          this.createCommon(val, CommonEnums.LAND_UTILITIES_AND_INFRASTRUCTURE);
+
+          break;
+
+        case "Towns":
+          this.createCommon(val, CommonEnums.LAND_ADDRESS_TOWNS);
 
           break;
 
@@ -3456,30 +3903,297 @@ export default {
         this.requestObj.dsDivision = item.locations[0].dsDivision;
         this.requestObj.locationLatitude = item.locations[0].lat;
         this.requestObj.locationLongitude = item.locations[0].lng;
+        this.requestObj.localAuthorityArea = item.locations[0].dsDivision;
         if (
           this.requestObj.rentOrSell &&
           this.requestObj.dsDivision &&
           this.requestObj.district &&
           this.requestObj.province &&
-          (this.requestObj.sellInformation.price > 0 ||
-            this.requestObj.rentInformation.rentFee > 0)
+          ((this.requestObj.sellInformation &&
+            this.requestObj.sellInformation.price > 0) ||
+            (this.requestObj.rentInformation &&
+              this.requestObj.rentInformation.rentFee > 0)) &&
+          this.requestObj.categories.length > 0
         ) {
           this.getNearestAgentFunction(this.requestObj);
         }
       }
     },
     setPropertyPriceUnfocused(val) {
-      console.log("focused:", val);
+      // console.log("focused:", val);
       if (!val) {
+        // if (this.requestObj.categories.length === 0) {
+        //   this.hasError = true;
+        // } else {
+        //   this.hasError = false;
+        // }
+        this.$refs.formLandProperty.validate();
+        this.scrollIntoErrorField();
         if (
           this.requestObj.rentOrSell &&
           this.requestObj.dsDivision &&
           this.requestObj.district &&
           this.requestObj.province &&
-          (this.requestObj.sellInformation.price > 0 ||
-            this.requestObj.rentInformation.rentFee > 0)
+          ((this.requestObj.sellInformation &&
+            this.requestObj.sellInformation.price > 0) ||
+            (this.requestObj.rentInformation &&
+              this.requestObj.rentInformation.rentFee > 0)) &&
+          this.requestObj.categories.length > 0
         ) {
           this.getNearestAgentFunction(this.requestObj);
+        }
+      } else {
+        this.rentAgent = {};
+        this.requestObj.rentAgentId = "";
+        this.sellAgent = {};
+        this.requestObj.sellAgentId = "";
+      }
+    },
+    selectSubCategories() {
+      if (this.requestObj.categories.length > 0) this.hasError = false;
+      else {
+        this.hasError = true;
+        this.rentAgent = {};
+        this.requestObj.rentAgentId = "";
+        this.sellAgent = {};
+        this.requestObj.sellAgentId = "";
+      }
+      if (
+        this.requestObj.rentOrSell &&
+        this.requestObj.dsDivision &&
+        this.requestObj.district &&
+        this.requestObj.province &&
+        ((this.requestObj.sellInformation &&
+          this.requestObj.sellInformation.price > 0) ||
+          (this.requestObj.rentInformation &&
+            this.requestObj.rentInformation.rentFee > 0)) &&
+        this.requestObj.categories.length > 0
+      ) {
+        this.getNearestAgentFunction(this.requestObj);
+      }
+    },
+    validateRentOrSell() {
+      if (this.requestObj.rentOrSell) {
+        var valid = false;
+        switch (this.requestObj.rentOrSell) {
+          case "RENT":
+            if (
+              this.requestObj.rentAgentId &&
+              this.requestObj.rentInformation.rentFee > 0 &&
+              (this.requestObj.rentInformation.includeManagementFee
+                ? this.requestObj.rentInformation.managementFeeType != null
+                  ? true
+                  : false
+                : this.requestObj.rentInformation.managementFee > 0
+                ? this.requestObj.rentInformation.managementFeeType != null
+                  ? true
+                  : false
+                : true)
+            ) {
+              valid = true;
+            }
+            break;
+          case "SELL":
+            if (
+              this.requestObj.sellAgentId &&
+              this.requestObj.sellInformation.price > 0 &&
+              (this.requestObj.sellInformation.includeManagementFee
+                ? this.requestObj.sellInformation.managementFeeType != null
+                  ? true
+                  : false
+                : this.requestObj.sellInformation.managementFee > 0
+                ? this.requestObj.sellInformation.managementFeeType != null
+                  ? true
+                  : false
+                : true) &&
+              (this.requestObj.sellInformation.currencyValue == 0 ||
+                (this.requestObj.sellInformation.currencyValue > 0 &&
+                  this.requestObj.sellInformation.currencyType))
+            ) {
+              valid = true;
+            }
+            break;
+          case "BOTH":
+            if (
+              this.requestObj.rentAgentId &&
+              this.requestObj.sellAgentId &&
+              this.requestObj.rentInformation.rentFee > 0 &&
+              this.requestObj.sellInformation.price > 0 &&
+              (this.requestObj.rentInformation.includeManagementFee
+                ? this.requestObj.rentInformation.managementFeeType != null
+                  ? true
+                  : false
+                : this.requestObj.rentInformation.managementFee > 0
+                ? this.requestObj.rentInformation.managementFeeType != null
+                  ? true
+                  : false
+                : true) &&
+              (this.requestObj.sellInformation.includeManagementFee
+                ? this.requestObj.sellInformation.managementFeeType != null
+                  ? true
+                  : false
+                : this.requestObj.sellInformation.managementFee > 0
+                ? this.requestObj.sellInformation.managementFeeType != null
+                  ? true
+                  : false
+                : true) &&
+              (this.requestObj.sellInformation.currencyValue == 0 ||
+                (this.requestObj.sellInformation.currencyValue > 0 &&
+                  this.requestObj.sellInformation.currencyType))
+            ) {
+              valid = true;
+            }
+            break;
+
+          default:
+            break;
+        }
+        return valid;
+      }
+    },
+    setContactPerson(val) {
+      if (val) {
+        if (this.requestObj.sellerId) {
+          var seller = this.sellerList.find(
+            (e) => e.sellerId == this.requestObj.sellerId
+          );
+          //  console.log("seller", seller);
+          this.requestObj.inspectionPersonName = seller.fullName;
+          this.requestObj.inspectionPersonContact = seller.primaryContactNumber;
+        }
+      } else {
+        this.requestObj.inspectionPersonName = "";
+        this.requestObj.inspectionPersonContact = "";
+      }
+    },
+    splitId(val) {
+      const input = val;
+      const match = input.match(/^([A-Za-z]+)(\d+)$/);
+
+      if (match) {
+        const part1 = match[1];
+        const part2 = match[2];
+        this.idCode = part1;
+        this.idValue = part2;
+      } else {
+        this.idCode = "";
+        this.idValue = "";
+      }
+    },
+    updateActualValue(val) {
+      if (val == "Save") {
+        if (!this.idValue) {
+          this.requestObj.propertyId = "";
+        } else {
+          this.requestObj.propertyId = `${this.idCode}${this.idValue}`;
+        }
+      } else if (val == "Update") {
+        this.requestObj.propertyId = `${this.idCode}${this.idValue}`;
+      }
+    },
+    validateIdValue(value) {
+      if (this.id !== "x") {
+        if (!/^\d{5}$/.test(value)) {
+          return "ID value must be a 5-digit number.";
+        }
+        return true;
+      } else {
+        if (value && !/^\d{5}$/.test(value)) {
+          return "ID value must be a 5-digit number.";
+        }
+        return true;
+      }
+    },
+    restrictInput(event) {
+      const input = event.target.value.replace(/\D/g, "");
+      this.idValue = input.slice(0, 5);
+    },
+    getCommon(mode, type) {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          type: type,
+        },
+      };
+      Service.getCommon(
+        options,
+        (res) => {
+          // console.log(res.data);
+          var data = res.data;
+          if (type == CommonEnums.LAND_ADDRESS_TOWNS) {
+            if (mode == "BOTH") {
+              this.townsList = data;
+            }
+          } else {
+            var hType = this.getFeatureKey(type);
+            for (let index = 0; index < data.length; index++) {
+              const element = data[index];
+              if (!this.requestObj[hType].find((e) => e.name == element)) {
+                this.requestObj[hType].push({
+                  name: element,
+                  selected: false,
+                  // mode == "ADD" ? true : mode == "EDIT" ? false : true,
+                  checkBoxVisible: true,
+                });
+              }
+            }
+            if (mode != "BOTH") {
+              this.requestObj[hType].sort((a, b) =>
+                a.name.localeCompare(b.name)
+              );
+            }
+          }
+
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+        }
+      );
+    },
+    getFeatureKey(type) {
+      var returnVal = "";
+      switch (type) {
+        case CommonEnums.LAND_BOUNDARIES:
+          returnVal = "boundaries";
+          break;
+        case CommonEnums.LAND_UTILITIES_AND_INFRASTRUCTURE:
+          returnVal = "utilitiesAndInfrastructure";
+          break;
+
+        default:
+          break;
+      }
+      return returnVal;
+    },
+    createCommon(name, type) {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          type: type,
+          name: name,
+        },
+      };
+      Service.createCommon(
+        options,
+        (res) => {
+          // console.log(res.data);
+          if (res) {
+            this.getCommon("BOTH", type);
+          }
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+        }
+      );
+    },
+    enforceMinValue(val) {
+      if (!val) {
+        if (this.requestObj.rentInformation.minimumTermMonths < 12) {
+          this.requestObj.rentInformation.minimumTermMonths = 12;
         }
       }
     },

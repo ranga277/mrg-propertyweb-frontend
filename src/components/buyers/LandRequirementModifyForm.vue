@@ -136,7 +136,7 @@
         density="compact"
         @update:modelValue="landAreaPerchFilterChanged"
       ></v-checkbox>
-      Land Area (perches)
+      Land Extent (perches)
       <!-- <div style="color: red">*</div> -->
     </div>
   </v-col>
@@ -526,7 +526,7 @@
     style="display: flex; align-items: center; gap: 5%"
   >
     <div style="font-size: 16px; font-weight: bold; display: flex; gap: 5px">
-      Access Road
+      Road Condition
       <!-- <div style="color: red">*</div> -->
     </div>
     <div style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px">
@@ -713,8 +713,8 @@ export default {
         "South East",
         "South West",
       ],
-      roadAccessTypes: ["Carpted", "Tar", "Concrete", "Gravel", "Brick"],
-      levelTypes: ["Road level", "Lower", "Higher"],
+      roadAccessTypes: ["Carpetted", "Concrete", "Gravel", "Interlock", "Tar"],
+      levelTypes: ["Road Level", "Below Road Level", "Above Road Level"],
       headersLocation: [
         { title: "City", key: "cities" },
         // { title: "Latitude", key: "latitude" },
@@ -736,11 +736,7 @@ export default {
         "Undefined",
       ],
       soilConditionTypes: [
-        "Parapet wall",
-        "Boundary stones",
-        "Permanent fence",
-        "Live fence",
-        "Undefined",
+        "Natural"
       ],
       categoryList: [],
     };
