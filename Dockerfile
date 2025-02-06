@@ -1,7 +1,7 @@
 
 # Stage 1: Build the Vue.js app
 #FROM node:18-alpine AS build-stage
-FROM node:18-bullseye-slime AS build-stage
+FROM node:18-bullseye-slim AS build-stage
 WORKDIR /home/mrg
 
 COPY package*.json ./
