@@ -3667,23 +3667,23 @@ export default {
       tempSelectedAgent: {},
       categoryList: [],
       landmarksHeaders: [
-        { title: "Landmark", key: "name" },
+        { title: "Landmarks", key: "name" },
         { title: "Distance", key: "distance" },
       ],
       townsHeaders: [
-        { title: "Town", key: "name" },
+        { title: "Towns", key: "name" },
         { title: "Distance", key: "distance" },
       ],
       busStopsHeaders: [
-        { title: "BusStop", key: "name" },
+        { title: "Bus Stops", key: "name" },
         { title: "Distance", key: "distance" },
       ],
       railwayStationsHeaders: [
-        { title: "Railway Station", key: "name" },
+        { title: "Railway Stations", key: "name" },
         { title: "Distance", key: "distance" },
       ],
       metroStationsHeaders: [
-        { title: "Metro Station", key: "name" },
+        { title: "Metro Stations", key: "name" },
         { title: "Distance", key: "distance" },
       ],
       directionList: [

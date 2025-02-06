@@ -21,7 +21,7 @@
           "
         >
           <v-btn
-            :disabled="!isPromotionChanged"
+            :disabled="!isPromotionChanged && !(item.promotionId == 1)"
             @click="cancel"
             class="main-txt-color-class"
             variant="outlined"
@@ -133,7 +133,7 @@
                       'E-flyer',
                     ]"
                     
-                    @update:modelValue="promotionTypeChanged(promotionObj.promotionType)"
+                    
                   >
                   </v-select>
                 </v-col>
@@ -1129,8 +1129,8 @@ export default {
         siteName: "",
         platformName: "",
         quantity: 0,
-        publishDate: null,
-        publishTime: null,
+        publishDate: 0,
+        publishTime: 0,
         adSize: "",
         designCost: 0.0,
         publisingCost: 0.0,
@@ -1314,6 +1314,10 @@ export default {
         // console.log(this.promotionObj);
       }
     },
+    'promotionObj.promotionType'(newVal) {
+      this.promotionTypeChanged(newVal);
+    }
+    //@change:modelValue="promotionTypeChanged(promotionObj.promotionType)"
     // pid: function (val) {
     //   if (Object.keys(val).length > 0) {
     //     this.update();
@@ -1332,6 +1336,10 @@ export default {
     if (this.item.promotionId != 1) {
       this.getPromotion();
     }
+    if (this.promotionObj.promotionType == "Paper Advertisement") {
+            this.getCommon(CommonEnums.PROMOTION_PAPER_NAMES);
+            this.getCommon(CommonEnums.PROMOTION_PAPER_ADSIZES);
+          }
   },
   mounted() {
     // EventBus.on(
@@ -2593,6 +2601,12 @@ export default {
           this.setProcessing(false);
         },
         (err) => {
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
           console.log(err);
           this.setProcessing(false);
         }

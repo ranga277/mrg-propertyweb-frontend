@@ -315,121 +315,120 @@
           </v-row>
         </v-col>
       </v-row>
-      <v-card
-        v-if="dataObj.landmarks.length > 0"
-        class="mb-3"
-        variant="outlined"
-        color="#cbcbcb"
-        rounded="lg"
-      >
-        <v-data-table
-          density="compact"
-          :headers="landmarksHeaders"
-          :items="dataObj.landmarks"
-          :fixed-header="true"
-          class="custom-table"
-          hide-default-footer
-        >
-          <template v-slot:[`item.name`]="{ item }">
-            {{ item.name }}
-          </template>
-          <template v-slot:[`item.distance`]="{ item }">
-            {{ item.distance + " Km" }}
-          </template>
-        </v-data-table>
-      </v-card>
-      <v-card
-        v-if="dataObj.towns.length > 0"
-        class="mb-3"
-        variant="outlined"
-        color="#cbcbcb"
-        rounded="lg"
-      >
-        <v-data-table
-          density="compact"
-          :headers="townsHeaders"
-          :items="dataObj.towns"
-          :fixed-header="true"
-          class="custom-table"
-          hide-default-footer
-        >
-          <template v-slot:[`item.name`]="{ item }">
-            {{ item.name }}
-          </template>
-          <template v-slot:[`item.distance`]="{ item }">
-            {{ item.distance + " Km" }}
-          </template>
-        </v-data-table>
-      </v-card>
-      <v-card
-        v-if="dataObj.busStops.length > 0"
-        class="mb-3"
-        variant="outlined"
-        color="#cbcbcb"
-        rounded="lg"
-      >
-        <v-data-table
-          density="compact"
-          :headers="busStopsHeaders"
-          :items="dataObj.busStops"
-          :fixed-header="true"
-          class="custom-table"
-          hide-default-footer
-        >
-          <template v-slot:[`item.name`]="{ item }">
-            {{ item.name }}
-          </template>
-          <template v-slot:[`item.distance`]="{ item }">
-            {{ item.distance + " Km" }}
-          </template>
-        </v-data-table>
-      </v-card>
-      <v-card
+      <v-row class="rowContainerWrapper" v-if="dataObj.landmarks.length > 0">
+        <v-col class="pa-0" cols="12" md="5">
+          <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
+            <v-data-table
+              density="compact"
+              :headers="landmarksHeaders"
+              :items="dataObj.landmarks"
+              :fixed-header="true"
+              class="custom-table"
+              hide-default-footer
+            >
+              <template v-slot:[`item.name`]="{ item }">
+                {{ item.name }}
+              </template>
+              <template v-slot:[`item.distance`]="{ item }">
+                {{ item.distance + " Km" }}
+              </template>
+            </v-data-table>
+          </v-card>
+        </v-col>
+      </v-row>
+
+      <v-row class="rowContainerWrapper" v-if="dataObj.towns.length > 0">
+        <v-col class="pa-0" cols="12" md="5">
+          <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
+            <v-data-table
+              density="compact"
+              :headers="townsHeaders"
+              :items="dataObj.towns"
+              :fixed-header="true"
+              class="custom-table"
+              hide-default-footer
+            >
+              <template v-slot:[`item.name`]="{ item }">
+                {{ item.name }}
+              </template>
+              <template v-slot:[`item.distance`]="{ item }">
+                {{ item.distance + " Km" }}
+              </template>
+            </v-data-table>
+          </v-card>
+        </v-col>
+      </v-row>
+
+      <v-row class="rowContainerWrapper" v-if="dataObj.busStops.length > 0">
+        <v-col class="pa-0" cols="12" md="5">
+          <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
+            <v-data-table
+              density="compact"
+              :headers="busStopsHeaders"
+              :items="dataObj.busStops"
+              :fixed-header="true"
+              class="custom-table"
+              hide-default-footer
+            >
+              <template v-slot:[`item.name`]="{ item }">
+                {{ item.name }}
+              </template>
+              <template v-slot:[`item.distance`]="{ item }">
+                {{ item.distance + " Km" }}
+              </template>
+            </v-data-table>
+          </v-card>
+        </v-col>
+      </v-row>
+
+      <v-row
+        class="rowContainerWrapper"
         v-if="dataObj.railwayStations.length > 0"
-        class="mb-3"
-        variant="outlined"
-        color="#cbcbcb"
-        rounded="lg"
       >
-        <v-data-table
-          density="compact"
-          :headers="railwayStationsHeaders"
-          :items="dataObj.railwayStations"
-          :fixed-header="true"
-          class="custom-table"
-          hide-default-footer
-        >
-          <template v-slot:[`item.name`]="{ item }">
-            {{ item.name }}
-          </template>
-          <template v-slot:[`item.distance`]="{ item }">
-            {{ item.distance + " Km" }}
-          </template>
-        </v-data-table>
-      </v-card>
-      <v-card
+        <v-col class="pa-0" cols="12" md="5">
+          <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
+            <v-data-table
+              density="compact"
+              :headers="railwayStationsHeaders"
+              :items="dataObj.railwayStations"
+              :fixed-header="true"
+              class="custom-table"
+              hide-default-footer
+            >
+              <template v-slot:[`item.name`]="{ item }">
+                {{ item.name }}
+              </template>
+              <template v-slot:[`item.distance`]="{ item }">
+                {{ item.distance + " Km" }}
+              </template>
+            </v-data-table>
+          </v-card>
+        </v-col>
+      </v-row>
+      <v-row
+        class="rowContainerWrapper"
         v-if="dataObj.metroStations.length > 0"
-        class="mb-3"
-        variant="outlined"
-        color="#cbcbcb"
-        rounded="lg"
       >
-        <v-data-table
-          density="compact"
-          :headers="metroStationsHeaders"
-          :items="dataObj.metroStations"
-          :fixed-header="true"
-          class="custom-table"
-          hide-default-footer
-        >
-          <template v-slot:[`item.name`]="{ item }">
-            {{ item.name }}
-          </template>
-          <template v-slot:[`item.distance`]="{ item }">
-            {{ item.distance + " Km" }}
-          </template>
-        </v-data-table>
-      </v-card>
+        <v-col class="pa-0" cols="12" md="5">
+          <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
+            <v-data-table
+              density="compact"
+              :headers="metroStationsHeaders"
+              :items="dataObj.metroStations"
+              :fixed-header="true"
+              class="custom-table"
+              hide-default-footer
+            >
+              <template v-slot:[`item.name`]="{ item }">
+                {{ item.name }}
+              </template>
+              <template v-slot:[`item.distance`]="{ item }">
+                {{ item.distance + " Km" }}
+              </template>
+            </v-data-table>
+          </v-card>
+        </v-col>
+      </v-row>
     </div>
     <v-row
       class="rowContainerWrapper"
@@ -611,7 +610,7 @@
         </v-row>
       </v-col>
     </v-row>
-    <v-row class="rowContainerWrapper pt-4">
+    <v-row class="rowContainerWrapper">
       <v-col class="pa-0" cols="12" md="2">
         <v-row class="rowContainerWrapper"> Area Sqft </v-row>
       </v-col>
@@ -1761,15 +1760,15 @@ export default {
         { title: "Distance", key: "distance" },
       ],
       busStopsHeaders: [
-        { title: "BusStops", key: "name" },
+        { title: "Bus Stops", key: "name" },
         { title: "Distance", key: "distance" },
       ],
       railwayStationsHeaders: [
-        { title: "RailwayStations", key: "name" },
+        { title: "Railway Stations", key: "name" },
         { title: "Distance", key: "distance" },
       ],
       metroStationsHeaders: [
-        { title: "MetroStations", key: "name" },
+        { title: "Metro Stations", key: "name" },
         { title: "Distance", key: "distance" },
       ],
       rent: false,

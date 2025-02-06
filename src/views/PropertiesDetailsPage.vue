@@ -57,6 +57,8 @@
                   :selectedProperty="selectedProperty"
                   :isPublic="false"
                   :scrollNotNeeded="false"
+                  :isBuyerRequirementMode="false"
+                  
                 />
               </div>
             </v-row>

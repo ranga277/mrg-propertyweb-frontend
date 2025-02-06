@@ -138,8 +138,8 @@
                           v-for="costItem in promotionsList"
                           :key="costItem.promotionId"
                         >
-                          <v-col cols="6">{{ costItem.promotionType }}</v-col>
-                          <v-col
+                          <v-col cols="6" v-if="!(costItem.promotionId == 1)">{{ costItem.promotionType }}</v-col>
+                          <v-col v-if="!(costItem.promotionId == 1)"
                             cols="6"
                             style="
                               display: flex;
@@ -246,8 +246,8 @@ export default {
         siteName: "",
         platformName: "",
         quantity: 0,
-        publishDate: null,
-        publishTime: null,
+        publishDate: 0,
+        publishTime: 0,
         adSize: "",
         designCost: 0.0,
         publisingCost: 0.0,

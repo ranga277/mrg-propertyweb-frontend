@@ -404,7 +404,9 @@
 
                 <AddAppoinment
                   :dialogVisible="dialogVisible"
+                  :calanderList="calanderList"
                   @appointment-create-clicked="handleCreate"
+                
                 ></AddAppoinment>
                 <AddAction
                   :newEntryUserType="newEntryUserType"
@@ -797,8 +799,10 @@
               <!-- Appointment -->
 
               <AddAppoinment
+                :calanderList="calanderList"
                 :dialogVisible="dialogVisible"
                 @appointment-create-clicked="handleCreate"
+             
               ></AddAppoinment>
               <!-- Add -->
               <AddAction
@@ -1015,6 +1019,9 @@ export default {
   },
   data() {
     return {
+      selectedCalendar:null,
+      emailList: ["madu@gamil", "pasi@gail.com", "tharidu@gamail.com"],
+      calanderList:[],
       CommunicationTrailStateEnums,
       communicationTrailData: [],
       UserRoleEnums,
@@ -1072,7 +1079,8 @@ export default {
       activeListTab: "COMMUNICATION_TRAIL",
       primaryColor: ColorVariables.mainTxtColor,
       dialogVisible: false,
-      calendarId: null,
+      calendarId: null,    
+      
     };
   },
   props: {
@@ -1090,6 +1098,13 @@ export default {
         this.getCommunicationTrailsCount();
       }
     },
+
+    activeTab:function(val){
+      if (val === this.tabType.COMMUNICATION_TRAIL && !this.isBuyerRequirementMode) {
+      this.initializeGapi();
+    }
+
+    }
   },
 
   computed: {
@@ -1152,11 +1167,11 @@ export default {
     this.attachments = [];
     EventBus.on("property-status-change-emitted", this.statusChanged);
 
-    console.log('USER>>>>>',this.getUser);
+    console.log('USER>>>>>',this.getUser, this.activeTab);
 
-    if (this.activeTab === this.tabType.COMMUNICATION_TRAIL && !this.isBuyerRequirementMode) {
-      this.initializeGapi();
-    }
+    // if (this.activeTab === this.tabType.COMMUNICATION_TRAIL && !this.isBuyerRequirementMode) {
+    //   this.initializeGapi();
+    // }
 
     // this.fetchAppointments();
   },
@@ -1192,6 +1207,11 @@ export default {
         options,
         (response) => {
           console.log("Calendar list loaded>>>>>>");
+          console.log( response.data.items);
+          this.calanderList = response.data.items;
+
+      
+          
           // this.calendarId = this.getCalendarIdBySummary(
           //   response.data.items,
           //   "cal-prop-web"
@@ -1236,6 +1256,7 @@ export default {
         }
       );
     },
+ 
     createEvent(eventData) {
       this.dialogVisible = true;
       // Combine start date and time into ISO format
@@ -1249,7 +1270,9 @@ export default {
       // let datetimeEnd = endDateTime.toISOString();
 
       const options = {
-        calendarId: this.calendarId,
+        // calendarId: this.calendarId,
+       
+        calendarId: eventData.selectedCalendar? eventData.selectedCalendar: this.calendarId,
         data: {
           summary: eventData.title, // Event title
           description: `${this.propertyDetailObj.pid}:${eventData.description}`, // Event description
@@ -1263,7 +1286,8 @@ export default {
           },
         },
       };
-
+      // console.log(eventData.selectedCalendar);
+      // console.log(options);
       Service.createEvent(
         options,
         (response) => {
@@ -1282,7 +1306,7 @@ export default {
             message: error,
             toastId: "00003",
           });
-          console.log("Error creating event:", error);
+          console.log("Error creating event:", error);          
         }
       );
     },
@@ -1413,6 +1437,9 @@ export default {
         this.createEvent(eventData);
       }
     },
+    // handleSelectedCalandar(selectedCalendar){        
+    // this.selectedCalandar=selectedCalendar;
+    // },
 
     handleAdd() {
       this.createCommunicationTrail();
@@ -1851,7 +1878,9 @@ export default {
         ? segments[segments.length - 1].trim()
         : description;
     },
+
   },
+
 };
 </script>
 

@@ -645,7 +645,7 @@ export default {
         { title: "Distance", key: "distance" },
       ],
       busStopsHeaders: [
-        { title: "BusStops", key: "name" },
+        { title: "Bus Stops", key: "name" },
         { title: "Distance", key: "distance" },
       ],
       railwayStationsHeaders: [
