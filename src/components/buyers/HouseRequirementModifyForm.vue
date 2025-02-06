@@ -214,7 +214,7 @@
         density="compact"
         @update:modelValue="landAreaPerchFilterChanged"
       ></v-checkbox>
-      Land Area (perches)
+      Land Extent (perches)
       <!-- <div style="color: red">*</div> -->
     </div>
   </v-col>
@@ -520,7 +520,7 @@
     style="display: flex; align-items: center; gap: 5%"
   >
     <div style="font-size: 16px; font-weight: bold; display: flex; gap: 5px">
-      Access Road
+      Road Condition
       <!-- <div style="color: red">*</div> -->
     </div>
     <div style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px">
@@ -553,7 +553,7 @@
     style="display: flex; align-items: center; gap: 5%"
   >
     <div style="font-size: 16px; font-weight: bold; display: flex; gap: 5px">
-      Furnishing
+      Furnished
       <!-- <div style="color: red">*</div> -->
     </div>
     <div style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px">
@@ -911,7 +911,7 @@ export default {
         "South East",
         "South West",
       ],
-      roadAccessTypes: ["Carpetted", "Tar", "Concrete", "Gravel", "Brick"],
+      roadAccessTypes: ["Carpetted", "Concrete", "Gravel", "Interlock", "Tar"],
       otherTypes: ["Hot Water", "Maids Room", "Maids Toilet"],
       headersLocation: [
         { title: "City", key: "cities" },
