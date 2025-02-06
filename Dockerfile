@@ -1,7 +1,7 @@
 
 # Stage 1: Build the Vue.js app
-#FROM node:18-alpine AS build-stage
-FROM gcr.io/google-appengine/nodejs AS build-stage
+FROM node:18-alpine AS build-stage
+#FROM gcr.io/google-appengine/nodejs AS build-stage
 WORKDIR /home/mrg
 
 # Ensure Vue CLI is installed globally(added 02/06/2025)
@@ -13,7 +13,8 @@ COPY . .
 RUN npm run build
 
 # Stage 2: Serve with Node.js
-FROM gcr.io/google-appengine/nodejs AS production-stage
+#FROM gcr.io/google-appengine/nodejs AS production-stage
+FROM node:18-alpine AS production-stage
 WORKDIR /home/mrg
 
 # Copy the built files
