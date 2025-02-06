@@ -10,7 +10,7 @@ COPY . .
 RUN npm run build
 
 # Stage 2: Serve with Node.js
-FROM node:18-alpine AS production-stage
+FROM gcr.io/distroless/nodejs18 AS production-stage
 WORKDIR /home/mrg
 
 # Copy the built files
