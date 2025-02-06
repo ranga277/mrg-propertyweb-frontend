@@ -1,7 +1,7 @@
 
 # Stage 1: Build the Vue.js app
 #FROM node:18-alpine AS build-stage
-FROM gcr.io/distroless/nodejs18 AS build-stage
+FROM node:18-bullseye-slim AS build-stage
 WORKDIR /home/mrg
 
 COPY package*.json ./
@@ -10,7 +10,7 @@ COPY . .
 RUN npm run build
 
 # Stage 2: Serve with Node.js
-FROM gcr.io/distroless/nodejs18 AS production-stage
+FROM node:18-bullseye-slim AS production-stage
 WORKDIR /home/mrg
 
 # Copy the built files
