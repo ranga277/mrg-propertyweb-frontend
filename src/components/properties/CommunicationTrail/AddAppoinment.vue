@@ -99,10 +99,55 @@
               </v-col>
             </v-row> -->
 
+            <v-row class="d-flex" >
+              <v-col cols="8" class="d-flex" >
+                <label class="mr-3"><strong>Invitee</strong></label>
+<!-- 
+           <input type="text" placeholder="" v-model="eventData.Invitee"  class="rounded-lg pa-2" 
+                  style="
+                    width: 280px;
+                    height: 40px;
+                    border: none;
+                    outline: none;
+                    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+                   
+                  " /> -->
+
+                  <v-text-field 
+          v-model="inputEmail" 
+          label="Enter a Email"
+          clearable
+          :rules="emailRules"
+        ></v-text-field>
+        <v-btn color="primary" @click="addInvitee" class="ma-2" :disabled="!isEmailValid">Add</v-btn>
+
+       </v-col>
+                 
+      </v-row>
+    
+           
+      
+      <v-row  class="d-flex mt-1" no-gutters >
+        <v-col cols="12" class="d-flex align-center">
+        <v-chip-group>
+          <v-chip 
+            v-for="(invitee, index) in eventData.inviteesList" 
+            :key="index"
+            closable 
+            @click:close="removeInvitee(index)"
+          >
+            {{ invitee.email }}
+          </v-chip>
+        </v-chip-group>
+      </v-col>
+    </v-row>
+          
+       
+
             <!-- Location Selection -->
             <v-row class="d-flex ma-1">
               <div class="mr-3 d-flex align-center">
-                <label class="mr-r"><strong>Location</strong></label>
+                <label class="mr-r"><strong ><span class="mr-1">Location</span><span style="color: red">*</span></strong></label>
               </div>
 
               <div class="mr-3 d-flex align-center">
@@ -124,14 +169,43 @@
               </div>
             </v-row>
             <v-row class="ma-1" v-if="selectedLocation === 'setLocation'">
-              <input type="text" placeholder="Google Maps Location Coordinates" style="
-                  width: 750px;
+              <!-- <input type="text" placeholder="Google Maps Location Coordinates" style="
+                  width: 100% ;
                   height: 40px;
                   border: none;
                   outline: none;
                   box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-                " class="rounded-lg pa-2" />
+                " class="rounded-lg pa-2" /> -->                         
+                        
+                         
+                              <v-textarea
+                                class="custom-error-field"
+                                hide-details
+                                v-model="locationPinValue"
+                                placeholder="Location Details"
+                                density="compact"
+                                variant="solo"
+                                bg-color="white"
+                                readonly
+                                :rules="requiredRule"
+                                required
+                                rows="2"
+                               
+                              ></v-textarea>
+
+                              <v-icon
+                              
+                              size="40"
+                              style="cursor: pointer"
+                              @click="onClickLocationPin"
+                              >mdi-map-marker-outline</v-icon
+                            >
+ 
+                          
             </v-row>
+          
+
+  
             <v-row class="ma-1">
               <label class="mb-1 mt-3"><strong> General Note</strong> </label>
               <br />
@@ -177,14 +251,40 @@
         </v-card>
       </template>
     </v-dialog>
+
+    <SetAcceptableLocation
+     :title="'Set Acceptable Location'"
+      :locationSelectTopic="'Select Location'"
+      :isRadiusInputAvailable="false"
+      :showLoactionsDialog="showLoactionsDialog"
+      :locationPinsLimit="1"
+      :selectedLocationObj="selectedLocationObj"
+      @close-dialog-set-location="closeAddLocationsDialog"
+      @set-locations-emitted="setLocationsTriggered"
+      />
+
+
+    
   </div>
+
+
 </template>
 
 <script>
+
+import SetAcceptableLocation from '@/components/SetAcceptableLocation.vue';
 import { DateTime } from "luxon";
+
+
+
 export default {
   data() {
     return {
+      requiredRule: [(v) => !!v || "*Required"],
+      emailRules: [
+        // v => !!v || "Email is required",  
+        v => !v || /.+@.+\..+/.test(v) || "Enter a valid email address" 
+      ],
       // selectedCalendar:null,
       selectedLocation: "",
       eventData: {
@@ -194,12 +294,63 @@ export default {
         startTime: DateTime.now().setZone("Asia/Colombo").toFormat("HH:mm"),
         title: "",
         description: "",
-        selectedCalendar:""
+        selectedCalendar:"",
+       
+        requestObj: {        
+        locationLatitude: null,
+        locationLongitude: null,
+        locationCity:"",
+        province: "",
+        district: "",
+        dsDivision: "",
+        isLocationCanShare: false,
+        addressAssessmentNo: "",
+        addressStreetName: "",
+        addressTown: null,
+        localAuthorityArea:""        
+
+      },
+      inviteesList: [],
       },
       localDialogVisible: false,
+      showLoactionsDialog: false,
+      selectedLocationObj: {},
+    
+      locationPinValue:"",
+      inputEmail: "",
+      
 
       // emailList1: ["madu@gamil", "pasi@gail.com", "tharidu@gamail.com"]
     };
+  },
+  computed: {  
+    computedLocation() {
+      if (
+        this.eventData.requestObj.province &&
+        this.eventData.requestObj.district &&
+        this.eventData.requestObj.locationCity &&
+        this.eventData.requestObj.dsDivision
+      ) {
+        return (
+          this.eventData.requestObj.province +
+          ", " +
+          this.eventData.requestObj.district +
+          " District, " +
+          this.eventData.requestObj.locationCity +
+          " City, " +
+          this.eventData.requestObj.dsDivision +
+          " District Secretory Division"
+        );
+      } else return "";
+
+     
+    },
+    isEmailValid (){
+  
+    if (!this.inputEmail) return false;
+    return /.+@.+\..+/.test(this.inputEmail);
+
+    },
   },
   props: {
     dialogVisible: Boolean, 
@@ -225,16 +376,122 @@ export default {
     localDialogVisible(val) {
       this.$emit("update:dialogVisible", val); // Emit changes back to parent
     },
+    computedLocation(newVal) {
+      this.locationPinValue = newVal; // Update the value reactively
+    },
 
+  },
+  components: {
+    SetAcceptableLocation,  
   },
 
   methods: {
+
+    addInvitee() {
+      this.eventData.inviteesList=this.eventData.inviteesList ||[];
+      if (this.inputEmail.trim() !== "") {
+        this.eventData.inviteesList.push({email:this.inputEmail});
+        this.inputEmail = ""; // Clear the input field after adding
+      }
+    },
+    removeInvitee(index) {
+      this.eventData.inviteesList.splice(index, 1); // Remove item by index
+    },
+
+    resetForm() {
+    this.localDialogVisible= false
+    this.selectedLocation = {};
+    this.locationPinValue = null;
+    this.inviteesList=[],
+    this.inputEmail= null,
+    
+    this.eventData = {
+      startDate: DateTime.now().setZone("Asia/Colombo").toFormat("yyyy-MM-dd"),
+      startTime: DateTime.now().setZone("Asia/Colombo").toFormat("HH:mm"),
+      title: "",
+      description: "",
+      selectedCalendar: "",
+      Invitee: null,
+      requestObj: {
+        locationLatitude: null,
+        locationLongitude: null,
+        locationCity: "",
+        province: "",
+        district: "",
+        dsDivision: "",
+        isLocationCanShare: false,
+        addressAssessmentNo: "",
+        addressStreetName: "",
+        addressTown: null,
+        localAuthorityArea: "",
+      },
+    };
+
+    console.log("Form cleared!");
+  },
     handleClick() {
+  
       
       // console.log(this.selectedCalendar);
       this.$emit("appointment-create-clicked", this.eventData);
-      // this.$emit("selected-calandar", this.selectedCalendar);
 
+      // this.$emit("selected-calandar", this.selectedCalendar);
+     
+
+    },
+    openAddLocationsDialog(mode, item) {
+      if (mode == "VIEW") this.selectedLocationObj = item;
+      else this.selectedLocationObj = {};
+      this.showLoactionsDialog = true;
+    },
+    closeAddLocationsDialog() {
+      this.showLoactionsDialog = false;
+      this.selectedLocationObj = {};
+    },
+
+    onClickLocationPin() {
+      if (
+        this.eventData.requestObj.locationCity &&
+        this.eventData.requestObj.locationLatitude &&
+        this.eventData.requestObj.locationLongitude
+      ) {
+        var obj = {};
+        // cities: ["colombo"];
+        // lat: 6.891734636993747;
+        // latitude: 6.891734636993747;
+        // lng: 79.8775086912936;
+        // longitude: 79.8775086912936;
+        // radius: 0;
+        // sortIndex: 0;
+        obj.lat = parseFloat(this.eventData.requestObj.locationLatitude);
+        obj.latitude = parseFloat(this.eventData.requestObj.locationLatitude);
+        obj.lng = parseFloat(this.eventData.requestObj.locationLongitude);
+        obj.longitude = parseFloat(this.eventData.requestObj.locationLongitude);
+        obj.cities = [];
+        obj.cities.push(this.eventData.requestObj.locationCity);
+        obj.province = this.eventData.requestObj.province;
+        obj.district = this.eventData.requestObj.district;
+        obj.dsDivision = this.eventData.requestObj.dsDivision;
+        obj.sortIndex = 0;
+        this.openAddLocationsDialog("VIEW", obj);
+      } else {
+        this.openAddLocationsDialog("ADD");
+      }
+    },
+    setLocationsTriggered(item) {
+      if (item.locations.length > 0) 
+      {
+        console.log("setLocationsTriggered");
+        this.eventData.requestObj.locationCity = item.locations[0].cities[0];
+        this.eventData.requestObj.district = item.locations[0].district;
+        this.eventData.requestObj.province = item.locations[0].province;
+        this.eventData.requestObj.dsDivision = item.locations[0].dsDivision;
+        this.eventData.requestObj.locationLatitude = item.locations[0].lat;
+        this.eventData.requestObj.locationLongitude = item.locations[0].lng;
+        this.eventData.requestObj.localAuthorityArea = item.locations[0].dsDivision;
+       
+      }
+      
     },
   },
 
