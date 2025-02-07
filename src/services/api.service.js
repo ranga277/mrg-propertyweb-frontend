@@ -717,7 +717,7 @@ class Service {
             "Content-Type": "application/json"
         };
     
-        CALLERS.googleAPICaller(options, callback, errorCallback);
+        CALLERS.gmailAPICaller(options, callback, errorCallback);
     }
   
   
