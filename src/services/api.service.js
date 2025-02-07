@@ -26,6 +26,33 @@ class Service {
         CALLERS.callerWithoutToken(options, callback, errorCallback);
     }
 
+    //Accounts
+    createAccount(options, callback, errorCallback) {
+        options.url = `/accounts/`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+    getAccount(options, callback, errorCallback) {
+        options.url = `/accounts/${options.id}`;
+        options.method = Methods.GET;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+    changePassword(options, callback, errorCallback) {
+        options.url = `/accounts/change_password`;
+        options.method = Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+    getAccountList(options, callback, errorCallback) {
+        options.url = `/accounts/list`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+    getAccountListCount(options, callback, errorCallback) {
+        options.url = `/accounts/count`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
     // Sellers
     getSellersCount(options, callback, errorCallback) {
         options.url = `/sellers/count`;
