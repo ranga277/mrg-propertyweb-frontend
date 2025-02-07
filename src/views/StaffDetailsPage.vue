@@ -685,6 +685,7 @@
             User Account - {{ underScoreRemove(staffObj.type) }}
           </div>
         </v-row>
+
         <v-form ref="formUserAccount">
           <v-row
             v-if="!checkUserAccount(staffId)"
@@ -707,6 +708,20 @@
           <v-row
             v-if="checkUserAccount(staffId)"
             class="rowContainerWrapper pt-4"
+            style="
+              display: flex;
+              gap: 20px;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <v-col>
+              <div>Username : {{ account.username }}</div>
+            </v-col>
+          </v-row>
+          <v-row
+            v-if="checkUserAccount(staffId)"
+            class="rowContainerWrapper"
             style="display: flex; gap: 20px; align-items: center"
           >
             <v-col>

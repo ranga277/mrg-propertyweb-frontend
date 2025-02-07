@@ -712,6 +712,20 @@
           <v-row
             v-if="checkUserAccount(agentId)"
             class="rowContainerWrapper pt-4"
+            style="
+              display: flex;
+              gap: 20px;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <v-col>
+              <div>Username : {{ account.username }}</div>
+            </v-col>
+          </v-row>
+          <v-row
+            v-if="checkUserAccount(agentId)"
+            class="rowContainerWrapper"
             style="display: flex; gap: 20px; align-items: center"
           >
             <v-col>
