@@ -57,7 +57,7 @@
                                 checkUserPermissions([
                                   UserRoleEnums.CEO,
                                   UserRoleEnums.MANAGER,
-                                  UserRoleEnums.DATA_ENTRY
+                                  UserRoleEnums.DATA_ENTRY,
                                 ]) ||
                                 (checkUserPermissions([
                                   UserRoleEnums.BDE,
@@ -1210,12 +1210,18 @@
                             requestObj.referencePropertyId
                           "
                         >
-                          <li class="pb-2" style="font-weight: bold;" :style="{color: primaryColor}">Land Property ID : 
+                          <li
+                            class="pb-2"
+                            style="font-weight: bold"
+                            :style="{ color: primaryColor }"
+                          >
+                            Land Property ID :
                             {{
                               requestObj.referencePropertyId
                                 ? requestObj.referencePropertyId
                                 : "---"
-                            }}</li>
+                            }}
+                          </li>
                         </v-col>
                       </v-row>
                       <v-row class="rowContainerWrapper pt-2">
@@ -3566,6 +3572,47 @@
         </v-col>
       </v-card>
     </v-dialog>
+    <v-dialog v-model="showApplicationConfirmDialog" max-width="500px">
+      <v-card class="pa-2" style="border-radius: 5px">
+        <v-col
+          class="colContainerWrapper d-flex align-center justify-center pt-2"
+          style="flex: 0"
+        >
+          <div
+            class="mb-5"
+            style="font-size: 18px; display: flex; font-weight: bold"
+          >
+            Application type selected as 'House at Land Value'
+          </div>
+          <div
+            class="mb-5"
+            style="font-size: 14px; display: flex; text-align: center"
+          >
+            This will also create a land property record using the data you
+            entered. Would you like to continue?
+          </div>
+          <v-row
+            class="rowContainerWrapper d-flex align-center justify-center"
+            style="flex: 0"
+          >
+            <v-btn
+              color="white"
+              class="warning-button pl-8 pr-8 mx-2"
+              @click="closeApplicationConfirmDialog"
+            >
+              Cancel
+            </v-btn>
+            <v-btn
+              color="white"
+              class="active-button pl-8 pr-8 mx-2"
+              @click="confirmApplicationConfirmDialog"
+            >
+              Confirm
+            </v-btn>
+          </v-row>
+        </v-col>
+      </v-card>
+    </v-dialog>
   </div>
 </template>
 
@@ -3591,6 +3638,7 @@ import currencyCodes from "currency-codes";
 export default {
   data() {
     return {
+      showApplicationConfirmDialog: false,
       showDialog: false,
       UserRoleEnums,
       primaryColor: ColorVariables.mainTxtColor,
@@ -4034,6 +4082,32 @@ export default {
     setType() {
       this.requestObj.type = PropertyTypeEnums.HOUSE;
     },
+    closeApplicationConfirmDialog() {
+      this.showApplicationConfirmDialog = false;
+      this.setProcessing(false);
+    },
+    confirmApplicationConfirmDialog() {
+      const options = {
+        data: this.requestObj,
+      };
+
+      Service.createHouse(
+        options,
+        (res) => {
+          console.log(res.data);
+          this.Alert.success("House created!", true);
+          this.showApplicationConfirmDialog = false;
+          setTimeout(() => {
+            this.showConfirmationDialog(res.data);
+            this.setProcessing(false);
+          }, 1000);
+        },
+        (err) => {
+          this.Alert.error(err.response.data.fault.description, true);
+          this.setProcessing(false);
+        }
+      );
+    },
     actionButtonClicked(type) {
       if (type == PropertyTypeEnums.HOUSE) {
         if (this.id != "x") {
@@ -4077,23 +4151,30 @@ export default {
       ) {
         this.setProcessing(true);
         this.updateActualValue("Save");
-        const options = {
-          data: this.requestObj,
-        };
+        if (
+          this.$route.params.id == "x" &&
+          this.requestObj.application == "House @ Land Value"
+        ) {
+          this.showApplicationConfirmDialog = true;
+        } else {
+          const options = {
+            data: this.requestObj,
+          };
 
-        Service.createHouse(
-          options,
-          (res) => {
-            console.log(res.data);
-            this.Alert.success("House created!", true);
-            this.showConfirmationDialog(res.data);
-            this.setProcessing(false);
-          },
-          (err) => {
-            this.Alert.error(err.response.data.fault.description, true);
-            this.setProcessing(false);
-          }
-        );
+          Service.createHouse(
+            options,
+            (res) => {
+              console.log(res.data);
+              this.Alert.success("House created!", true);
+              this.showConfirmationDialog(res.data);
+              this.setProcessing(false);
+            },
+            (err) => {
+              this.Alert.error(err.response.data.fault.description, true);
+              this.setProcessing(false);
+            }
+          );
+        }
       }
     },
     getHouseDetails(id) {
