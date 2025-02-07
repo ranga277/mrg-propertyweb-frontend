@@ -21,7 +21,7 @@
           "
         >
           <v-btn
-            :disabled="!isPromotionChanged && !(item.promotionId == 1)"
+            :disabled=" !(item.promotionId == 1)"
             @click="cancel"
             class="main-txt-color-class"
             variant="outlined"
@@ -51,7 +51,7 @@
             Delete
           </v-btn>
           <v-btn
-            :disabled="item.promotionId != 1 && !isPromotionChanged"
+            :disabled="item.promotionId != 1 "
             @click="actionButtonClicked"
             variant="outlined"
             style="
@@ -1986,6 +1986,9 @@ export default {
           if(this.promotionObj.adContent) {
             this.attachments = this.promotionObj.adContent.attachments;
           }
+          // if(!this.promotionObj.adContent.text) {
+          //   this.promotionObj.adContent.text = "";
+          // }
           
 
           this.tempDesignCost = this.promotionObj.designCost

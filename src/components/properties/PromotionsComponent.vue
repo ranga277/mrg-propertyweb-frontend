@@ -138,7 +138,7 @@
                           v-for="costItem in promotionsList"
                           :key="costItem.promotionId"
                         >
-                          <v-col cols="6" v-if="!(costItem.promotionId == 1)">{{ costItem.promotionType }}</v-col>
+                          <v-col cols="6" v-if="!(costItem.promotionId == 1) && costItem.promotionType == 'Paper Advertisement'">{{ costItem.paperName }}</v-col>
                           <v-col v-if="!(costItem.promotionId == 1)"
                             cols="6"
                             style="
