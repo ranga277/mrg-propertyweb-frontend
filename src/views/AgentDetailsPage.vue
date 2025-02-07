@@ -27,7 +27,7 @@
               Franchisee Details
             </div>
           </div>
-          <div>
+          <div style="display: flex; gap: 20px">
             <v-btn
               v-if="
                 checkUserPermissions([UserRoleEnums.CEO, UserRoleEnums.MANAGER])
@@ -39,6 +39,37 @@
             >
               <v-icon class="mr-3">mdi-pencil</v-icon>
               Edit Franchisee
+            </v-btn>
+            <v-btn
+              v-if="
+                (checkUserPermissions([
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                ]) &&
+                  !checkUserAccount(agentId)) ||
+                (((getUser && getUser.id == agentId) ||
+                  checkUserPermissions([
+                    UserRoleEnums.CEO,
+                    UserRoleEnums.MANAGER,
+                  ])) &&
+                  checkUserAccount(agentId))
+              "
+              @click="openAccountDrawer"
+              class="main-btn-theme-class"
+              variant="outlined"
+              style="font-weight: 600; display: flex; background-color: white"
+            >
+              <v-icon class="mr-3">mdi-pencil</v-icon>
+              {{
+                ((getUser && getUser.id == agentId) ||
+                  checkUserPermissions([
+                    UserRoleEnums.CEO,
+                    UserRoleEnums.MANAGER,
+                  ])) &&
+                checkUserAccount(agentId)
+                  ? "Change Password"
+                  : "Create Account"
+              }}
             </v-btn>
           </div>
         </v-row>
@@ -572,7 +603,7 @@
   <VideoUploadNavigationDrawer />
   <ImageChangeOrderNavigationDrawer />
   <VideoChangeOrderNavigationDrawer />
-  <v-navigation-drawer
+  <!-- <v-navigation-drawer
     class="customNavigationDrawer navigation-drawer-background-class"
     v-model="drawer"
     location="right"
@@ -597,11 +628,165 @@
         Property Details
       </div>
     </v-row>
-    <!-- <PropertyDetailsComponent
+    <PropertyDetailsComponent
       :selectedProperty="selectedProperty"
       :isPublic="false"
       :scrollNotNeeded="false"
-    /> -->
+    />
+  </v-navigation-drawer> -->
+  <v-navigation-drawer
+    class="customNavigationDrawer"
+    v-model="drawer"
+    temporary
+    location="right"
+    width="500"
+    style="display: flex; flex-direction: column"
+    elevation="2"
+  >
+    <v-row
+      class="rowContainerWrapper px-1 pt-2 pb-0"
+      style="
+        display: flex;
+        gap: 10px;
+        flex: 0;
+        align-items: center;
+        font-weight: bold;
+      "
+    >
+      <v-icon @click="closeAccountDrawer"> mdi-close </v-icon>
+      <div class="main-txt-color-class" style="font-size: 18px">
+        {{
+          ((getUser && getUser.id == agentId) ||
+            checkUserPermissions([UserRoleEnums.CEO, UserRoleEnums.MANAGER])) &&
+          checkUserAccount(agentId)
+            ? "Change Password"
+            : "Create Account"
+        }}
+      </div>
+    </v-row>
+    <v-row
+      class="rowContainerWrapper"
+      style="
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0;
+      "
+    >
+      <v-icon size="200" color="#ababab"> mdi-account-circle </v-icon>
+    </v-row>
+    <v-row class="rowContainerWrapper" style="flex: 1">
+      <v-col>
+        <v-row
+          class="rowContainerWrapper pb-4"
+          style="
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          <div style="font-weight: bold; font-size: 18px">
+            User Account - FRANCHISEE
+          </div>
+        </v-row>
+        <v-form ref="formUserAccount">
+          <v-row
+            v-if="!checkUserAccount(agentId)"
+            class="rowContainerWrapper pt-4"
+            style="display: flex; gap: 20px; align-items: center"
+          >
+            <v-col>
+              <div>Username :</div>
+              <v-text-field
+                v-model="username"
+                inline
+                hide-details
+                placeholder="Enter Username"
+                density="compact"
+                variant="outlined"
+              >
+              </v-text-field>
+            </v-col>
+          </v-row>
+          <v-row
+            v-if="checkUserAccount(agentId)"
+            class="rowContainerWrapper pt-4"
+            style="display: flex; gap: 20px; align-items: center"
+          >
+            <v-col>
+              <div class="" style="display: flex; gap: 5px">
+                Password
+                <div style="color: red">*</div>
+              </div>
+              <v-text-field
+                v-model="password"
+                class="custom-error-field"
+                :append-icon="showPwd ? 'mdi-eye' : 'mdi-eye-off'"
+                @click:append="showPwd = !showPwd"
+                :type="showPwd ? 'text' : 'password'"
+                inline
+                hide-details
+                placeholder="Enter Password"
+                density="compact"
+                variant="outlined"
+                required
+                :rules="[rules.required]"
+              >
+              </v-text-field>
+            </v-col>
+          </v-row>
+          <v-row
+            v-if="checkUserAccount(agentId)"
+            class="rowContainerWrapper pt-4"
+            style="display: flex; gap: 20px; align-items: center"
+          >
+            <v-col>
+              <div class="" style="display: flex; gap: 5px">
+                Re-type Password
+                <div style="color: red">*</div>
+              </div>
+              <v-text-field
+                class="custom-error-field"
+                v-model="confirmPassword"
+                :append-icon="showConfPwd ? 'mdi-eye' : 'mdi-eye-off'"
+                @click:append="showConfPwd = !showConfPwd"
+                :type="showConfPwd ? 'text' : 'password'"
+                inline
+                hide-details
+                placeholder="Enter Confirm Password"
+                density="compact"
+                variant="outlined"
+                required
+                :rules="[rules.required, rules.checkPasswordMatch]"
+              >
+              </v-text-field>
+            </v-col>
+          </v-row>
+        </v-form>
+      </v-col>
+    </v-row>
+
+    <v-row
+      class="rowContainerWrapper pb-4"
+      style="
+        flex: 0;
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <v-btn @click="acoountActionButton">
+        {{
+          ((getUser && getUser.id == agentId) ||
+            checkUserPermissions([UserRoleEnums.CEO, UserRoleEnums.MANAGER])) &&
+          checkUserAccount(agentId)
+            ? "Change Password"
+            : "Create Account"
+        }}
+      </v-btn>
+    </v-row>
   </v-navigation-drawer>
 </template>
 
@@ -686,6 +871,18 @@ export default {
       searchStr: "",
       totalCount: 0,
       selectedProperty: {},
+      account: {},
+      username: null,
+      password: null,
+      confirmPassword: null,
+      showPwd: false,
+      showConfPwd: false,
+      requiredRule: [(v) => !!v || "*Required"],
+      rules: {
+        required: (value) => !!value || "Required.",
+        checkPasswordMatch: (value) =>
+          value == this.password || "Passwords Must Match",
+      },
     };
   },
 
@@ -708,6 +905,7 @@ export default {
 
   created() {
     this.setData();
+    this.getAccount();
   },
 
   methods: {
@@ -1074,12 +1272,12 @@ export default {
         }
       );
     },
-    closeNaviationDrawer() {
-      this.drawer = false;
-      EventBus.emit("close-property-detail-navigation-drawer");
-      this.selectedProperty = {};
-      this.reloadList();
-    },
+    // closeNaviationDrawer() {
+    //   this.drawer = false;
+    //   EventBus.emit("close-property-detail-navigation-drawer");
+    //   this.selectedProperty = {};
+    //   this.reloadList();
+    // },
     toggleDetails() {
       this.showDetails = !this.showDetails;
     },
@@ -1094,6 +1292,139 @@ export default {
       //if open in drawer below code should enable
       // this.selectedProperty = row.item;
       // this.drawer = true;
+    },
+    checkUserAccount(id) {
+      // console.log(id);
+      if (Object.keys(this.account).length > 0 && this.account.id == id) {
+        return true;
+      } else {
+        return false;
+      }
+    },
+    openAccountDrawer() {
+      this.drawer = true;
+    },
+    closeAccountDrawer() {
+      this.drawer = false;
+    },
+    acoountActionButton() {
+      this.$refs.formUserAccount.validate();
+      if (
+        this.checkUserAccount(this.agentId) &&
+        this.password &&
+        this.confirmPassword &&
+        this.password == this.confirmPassword
+      ) {
+        // console.log("Valid");
+        this.changePassword();
+      } else if (!this.checkUserAccount(this.agentId) && this.username) {
+        this.createAccount();
+      } else {
+        // console.log("Invalid");
+      }
+    },
+    getAccount() {
+      this.setProcessing(true);
+      this.loadingData = true;
+      const options = {
+        id: this.agentId,
+        data: {},
+      };
+
+      Service.getAccount(
+        options,
+        (response) => {
+          this.loadingData = false;
+          this.account = response.data;
+          this.setProcessing(false);
+        },
+        (error) => {
+          this.loadingData = false;
+          error;
+          // EventBus.emit("showToast", {
+          //   type: "error",
+          //   message: error,
+          //   toastId: "00002",
+          // });
+          this.setProcessing(false);
+        }
+      );
+    },
+    createAccount() {
+      this.setProcessing(true);
+      this.loadingData = true;
+      const options = {
+        data: {
+          id: this.agentId,
+          type: "AGENT",
+          roles: ["FRANCHISEE"],
+          username: this.username,
+          password: this.username,
+        },
+      };
+
+      Service.createAccount(
+        options,
+        (response) => {
+          this.loadingData = false;
+          this.account = response.data;
+          this.drawer = false;
+          this.setProcessing(false);
+          EventBus.emit("showToast", {
+            type: "success",
+            message: "Account Created Successfully !",
+            toastId: "00001",
+          });
+        },
+        (error) => {
+          this.loadingData = false;
+          error;
+          // EventBus.emit("showToast", {
+          //   type: "error",
+          //   message: error,
+          //   toastId: "00002",
+          // });
+          this.setProcessing(false);
+        }
+      );
+    },
+    changePassword() {
+      this.setProcessing(true);
+      this.loadingData = true;
+      const options = {
+        data: {
+          id: this.account.id,
+          username: this.account.username,
+          password: this.password,
+        },
+      };
+
+      Service.changePassword(
+        options,
+        (response) => {
+          this.loadingData = false;
+          response.data;
+          // this.account = response.data;
+
+          this.drawer = false;
+          this.setProcessing(false);
+          EventBus.emit("showToast", {
+            type: "success",
+            message: "Password Changed Successfully !",
+            toastId: "00002",
+          });
+        },
+        (error) => {
+          this.loadingData = false;
+          error;
+          // EventBus.emit("showToast", {
+          //   type: "error",
+          //   message: error,
+          //   toastId: "00002",
+          // });
+          this.setProcessing(false);
+        }
+      );
     },
   },
 };
