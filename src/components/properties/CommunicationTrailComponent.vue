@@ -30,7 +30,7 @@
                   UserRoleEnums.MANAGER,
                   UserRoleEnums.BDE,
                   UserRoleEnums.FRANCHISEE,
-                  UserRoleEnums.TC
+                  UserRoleEnums.TC,
                 ])
               "
               @click="addNewCommunicationTrailEntry()"
@@ -102,12 +102,14 @@
                         {{ item.type }} :
                       </p>
                     </v-col>
-                    <v-col cols="auto" class="ml-3">{{
-                     item.type == 'Promotion'? item.referenceId : underScoreRemove(item.ownerName)
-                    }}
-                   
-                  </v-col>
-                  
+                    <v-col cols="auto" class="ml-3"
+                      >{{
+                        item.type == "Promotion"
+                          ? item.referenceId
+                          : underScoreRemove(item.ownerName)
+                      }}
+                    </v-col>
+
                     <v-col cols="auto" class="d-flex flex-column ml-auto">
                       <!-- Top Row -->
                       <v-row no-gutters>
@@ -147,10 +149,17 @@
                       </v-row>
                     </v-col>
                   </v-row>
-                  <v-row class="d-flex align-center mb-2" no-gutters v-if="item.type == 'Promotion'">
-                    <v-col cols="auto"><v-chip>{{ underScoreRemove(item.ownerName) }}</v-chip></v-col>
-
-                  </v-row> 
+                  <v-row
+                    class="d-flex align-center mb-2"
+                    no-gutters
+                    v-if="item.type == 'Promotion'"
+                  >
+                    <v-col cols="auto"
+                      ><v-chip>{{
+                        underScoreRemove(item.ownerName)
+                      }}</v-chip></v-col
+                    >
+                  </v-row>
                   <v-row class="d-flex align-center mb-2" no-gutters>
                     <v-col cols="auto">
                       <v-chip
@@ -397,7 +406,7 @@
                       text-color="red darken-2"
                       v-if="newEntryUserType === 'Self'"
                     >
-                      {{this.getUser.roles[0]}}
+                      {{ this.getUser.roles[0] }}
                     </v-chip>
                   </v-col>
                 </v-row>
@@ -407,7 +416,6 @@
                   :calanderList="calanderList"
                   @appointment-create-clicked="handleCreate"
                   ref="childRef"
-                
                 ></AddAppoinment>
                 <AddAction
                   :newEntryUserType="newEntryUserType"
@@ -433,7 +441,7 @@
                         contain
                       />
                     </v-btn>
-                    
+
                     <input
                       ref="audioUploader"
                       type="file"
@@ -787,13 +795,13 @@
                     text-color="red darken-2"
                     v-if="newEntryUserType === 'Self'"
                   >
-                     {{this.getUser.roles[0]}}
+                    {{ this.getUser.roles[0] }}
                   </v-chip>
                   <v-chip
                     text-color="red darken-2"
                     v-if="newEntryUserType === 'Self'"
                   >
-                     {{this.getUser.username}}
+                    {{ this.getUser.username }}
                   </v-chip>
                 </v-col>
               </v-row>
@@ -803,8 +811,7 @@
                 :calanderList="calanderList"
                 :dialogVisible="dialogVisible"
                 @appointment-create-clicked="handleCreate"
-                 ref="childRef"
-             
+                ref="childRef"
               ></AddAppoinment>
               <!-- Add -->
               <AddAction
@@ -1021,9 +1028,9 @@ export default {
   },
   data() {
     return {
-      selectedCalendar:null,
+      selectedCalendar: null,
       emailList: ["madu@gamil", "pasi@gail.com", "tharidu@gamail.com"],
-      calanderList:[],
+      calanderList: [],
       CommunicationTrailStateEnums,
       communicationTrailData: [],
       UserRoleEnums,
@@ -1081,8 +1088,7 @@ export default {
       activeListTab: "COMMUNICATION_TRAIL",
       primaryColor: ColorVariables.mainTxtColor,
       dialogVisible: false,
-      calendarId: null,    
-      
+      calendarId: null,
     };
   },
   props: {
@@ -1090,7 +1096,7 @@ export default {
     tabType: Object,
     propertyDetailObj: Object,
     isPublic: Boolean,
-    isBuyerRequirementMode: Boolean
+    isBuyerRequirementMode: Boolean,
   },
   watch: {
     propertyDetailObj: function (val) {
@@ -1101,12 +1107,14 @@ export default {
       }
     },
 
-    activeTab:function(val){
-      if (val === this.tabType.COMMUNICATION_TRAIL && !this.isBuyerRequirementMode) {
-      this.initializeGapi();
-    }
-
-    }
+    activeTab: function (val) {
+      if (
+        val === this.tabType.COMMUNICATION_TRAIL &&
+        !this.isBuyerRequirementMode
+      ) {
+        this.initializeGapi();
+      }
+    },
   },
 
   computed: {
@@ -1169,7 +1177,7 @@ export default {
     this.attachments = [];
     EventBus.on("property-status-change-emitted", this.statusChanged);
 
-    console.log('USER>>>>>',this.getUser, this.activeTab);
+    console.log("USER>>>>>", this.getUser, this.activeTab);
 
     // if (this.activeTab === this.tabType.COMMUNICATION_TRAIL && !this.isBuyerRequirementMode) {
     //   this.initializeGapi();
@@ -1181,27 +1189,71 @@ export default {
     ...mapActions(["setProcessing"]),
     /*==================================================================================*/
     initializeGapi() {
-  // Check if the user is already logged in by checking sessionStorage
-  if (sessionStorage.getItem('loggedIn') === 'true') {
-    console.log("User is already signed in");
-    this.getCalendarsList();
-  } else {
-    Service.init(
-      () => {
-        console.log("GAPI initialized successfully");
-        Service.signIn(
+      // Check if the user is already logged in by checking sessionStorage
+      if (sessionStorage.getItem("loggedIn") === "true") {
+        console.log("User is already signed in");
+        this.getCalendarsList();
+      } else {
+        Service.init(
           () => {
-            // Set the logged-in status in sessionStorage
-            sessionStorage.setItem('loggedIn', 'true');
-            this.getCalendarsList();
+            console.log("GAPI initialized successfully");
+            Service.signIn(
+              () => {
+                // Set the logged-in status in sessionStorage
+                sessionStorage.setItem("loggedIn", "true");
+                this.getCalendarsList();
+              },
+              (error) => console.error("Sign-in error:", error)
+            );
           },
-          (error) => console.error("Sign-in error:", error)
+          (error) => console.error("Error initializing GAPI:", error)
         );
-      },
-      (error) => console.error("Error initializing GAPI:", error)
-    );
-  }
-},
+      }
+    },
+
+     sendEmail() {
+      const email = [
+        "To: ranga.welagedara@microrsg.com",
+        "From: me",
+        "Subject: Test Email",
+        "MIME-Version: 1.0",
+        "Content-Type: text/plain; charset=UTF-8",
+        "",
+        "Hello, this is a test email.",
+      ].join("\n");
+
+      // Encode email in Base64 URL-safe format
+      const base64EncodedEmail = btoa(email)
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/, "");
+
+      const options = {
+        data: JSON.stringify({
+          raw: base64EncodedEmail,
+        }),
+      };
+
+      Service.sendEmail(
+        options,
+        (response) => {
+          EventBus.emit("showToast", {
+            type: "success",
+            message: "Email sent!",
+            toastId: response.data.labelIds[0],
+          });
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00003",
+          });
+          console.log("Error creating event:", error);
+        }
+      );
+    },
+
 
     getCalendarsList() {
       const options = {};
@@ -1209,16 +1261,14 @@ export default {
         options,
         (response) => {
           console.log("Calendar list loaded>>>>>>");
-          console.log( response.data.items);
+          console.log(response.data.items);
           this.calanderList = response.data.items;
 
-      
-          
           // this.calendarId = this.getCalendarIdBySummary(
           //   response.data.items,
           //   "cal-prop-web"
           // );
-           this.calendarId = this.getCalendarIdBySummary(
+          this.calendarId = this.getCalendarIdBySummary(
             response.data.items,
             // "Bimsara Event- MRG"
             "cal-prop-web"
@@ -1236,7 +1286,7 @@ export default {
           console.log("error", error);
         }
       );
-    },   
+    },
     fetchAppointments() {
       const options = {
         data: {
@@ -1258,7 +1308,7 @@ export default {
         }
       );
     },
- 
+
     createEvent(eventData) {
       this.dialogVisible = true;
       // Combine start date and time into ISO format
@@ -1273,8 +1323,10 @@ export default {
 
       const options = {
         // calendarId: this.calendarId,
-       
-        calendarId: eventData.selectedCalendar? eventData.selectedCalendar: this.calendarId,
+
+        calendarId: eventData.selectedCalendar
+          ? eventData.selectedCalendar
+          : this.calendarId,
         data: {
           summary: eventData.title, // Event title
           description: `${this.propertyDetailObj.pid}:${eventData.description}`, // Event description
@@ -1286,9 +1338,10 @@ export default {
             dateTime: datetimeStart, // Replace with dynamic end time
             timeZone: "Asia/Colombo", // Adjust timezone as needed
           },
-          ...(eventData.requestObj.locationLatitude && eventData.requestObj.locationLongitude && {
-            location: `https://maps.google.com/?q=${eventData.requestObj.locationLatitude},${eventData.requestObj.locationLongitude}`,
-          }),
+          ...(eventData.requestObj.locationLatitude &&
+            eventData.requestObj.locationLongitude && {
+              location: `https://maps.google.com/?q=${eventData.requestObj.locationLatitude},${eventData.requestObj.locationLongitude}`,
+            }),
           // location:  this.eventData.requestObj.province +
           // " " +
           // this.eventData.requestObj.district +
@@ -1296,10 +1349,10 @@ export default {
           // this.eventData.requestObj.locationCity +
           // " " +
           // this.eventData.requestObj.dsDivision ,
-          ...(eventData.inviteesList?.length > 0 && { attendees:eventData.inviteesList })
-          
+          ...(eventData.inviteesList?.length > 0 && {
+            attendees: eventData.inviteesList,
+          }),
         },
-        
       };
       console.log(eventData.requestObj);
       console.log(options);
@@ -1312,13 +1365,11 @@ export default {
             toastId: "00002",
           });
           console.log("Event created:", response.data);
-          
 
           this.$refs.childRef.resetForm();
 
           // this.dialogVisible = false;
           this.fetchAppointments();
-         
         },
         (error) => {
           EventBus.emit("showToast", {
@@ -1326,14 +1377,13 @@ export default {
             message: error,
             toastId: "00003",
           });
-          console.log("Error creating event:", error);          
+          console.log("Error creating event:", error);
         }
       );
       // this.dialogVisible = false;
       // this.$refs.childRef.resetForm();
-     
     },
-    
+
     getCalendarIdBySummary(calendars, summary) {
       const calendar = calendars.find(
         (calendar) => calendar.summary.toLowerCase() === summary.toLowerCase()
@@ -1460,7 +1510,7 @@ export default {
         this.createEvent(eventData);
       }
     },
-    // handleSelectedCalandar(selectedCalendar){        
+    // handleSelectedCalandar(selectedCalendar){
     // this.selectedCalandar=selectedCalendar;
     // },
 
@@ -1701,7 +1751,7 @@ export default {
         options,
         (response) => {
           this.communicationTrailData = this.groupByActionAt(response.data);
-          console.log("Com Trail List>>>>",response.data);
+          console.log("Com Trail List>>>>", response.data);
         },
         (error) => {
           EventBus.emit("showToast", {
@@ -1901,9 +1951,7 @@ export default {
         ? segments[segments.length - 1].trim()
         : description;
     },
-
   },
-
 };
 </script>
 
