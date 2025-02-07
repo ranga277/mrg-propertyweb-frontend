@@ -110,7 +110,14 @@
                     location-strategy="connected"
                     scroll-strategy="close"
                   >
-                    <v-card style="border-radius: 18px; width: 400px;max-height: 80vh; overflow: hidden;">
+                    <v-card
+                      style="
+                        border-radius: 18px;
+                        width: 400px;
+                        max-height: 80vh;
+                        overflow: hidden;
+                      "
+                    >
                       <v-card-title class="headline ma-3 d-flex">
                         <v-spacer></v-spacer>
                         <v-icon @click="overlay = false" size="small"
@@ -118,7 +125,14 @@
                         >
                       </v-card-title>
 
-                      <v-card-text style="font-size: 15px; overflow-y: auto; max-height: 60vh; padding-right: 10px;">
+                      <v-card-text
+                        style="
+                          font-size: 15px;
+                          overflow-y: auto;
+                          max-height: 60vh;
+                          padding-right: 10px;
+                        "
+                      >
                         <v-row>
                           <v-col cols="6" style="font-weight: bold"
                             >Cost Breakdown</v-col
@@ -146,7 +160,9 @@
                               align-items: center;
                               font-weight: bold;
                             "
-                            >{{ getSelectedTypeTotal("Paper Advertisement") }}</v-col
+                            >{{
+                              getSelectedTypeTotal("Paper Advertisement")
+                            }}</v-col
                           >
                         </v-row>
                         <v-row
@@ -159,7 +175,11 @@
                               !(costItem.promotionId == 1) &&
                               costItem.promotionType == 'Paper Advertisement'
                             "
-                            >{{ costItem.paperName == "" ? costItem.promotionId : costItem.paperName }}</v-col
+                            >{{
+                              costItem.paperName == ""
+                                ? costItem.promotionId
+                                : costItem.paperName
+                            }}</v-col
                           >
                           <v-col
                             v-if="
@@ -193,7 +213,9 @@
                               align-items: center;
                               font-weight: bold;
                             "
-                            >{{ getSelectedTypeTotal("Website Advertisement") }}</v-col
+                            >{{
+                              getSelectedTypeTotal("Website Advertisement")
+                            }}</v-col
                           >
                         </v-row>
                         <v-row
@@ -206,7 +228,11 @@
                               !(costItem.promotionId == 1) &&
                               costItem.promotionType == 'Website Advertisement'
                             "
-                            >{{ costItem.siteName == "" ? costItem.promotionId : costItem.siteName}}</v-col
+                            >{{
+                              costItem.siteName == ""
+                                ? costItem.promotionId
+                                : costItem.siteName
+                            }}</v-col
                           >
                           <v-col
                             v-if="
@@ -253,7 +279,11 @@
                               !(costItem.promotionId == 1) &&
                               costItem.promotionType == 'Social Media'
                             "
-                            >{{ costItem.platformName == "" ? costItem.promotionId : costItem.platformName}}</v-col
+                            >{{
+                              costItem.platformName == ""
+                                ? costItem.promotionId
+                                : costItem.platformName
+                            }}</v-col
                           >
                           <v-col
                             v-if="
@@ -287,7 +317,9 @@
                               align-items: center;
                               font-weight: bold;
                             "
-                            >{{ getSelectedTypeTotal("Onsite-Sign Board") }}</v-col
+                            >{{
+                              getSelectedTypeTotal("Onsite-Sign Board")
+                            }}</v-col
                           >
                         </v-row>
                         <v-row
@@ -381,7 +413,9 @@
                               align-items: center;
                               font-weight: bold;
                             "
-                            >{{ getSelectedTypeTotal("Onsite-Hoarding") }}</v-col
+                            >{{
+                              getSelectedTypeTotal("Onsite-Hoarding")
+                            }}</v-col
                           >
                         </v-row>
                         <v-row
@@ -394,7 +428,7 @@
                               !(costItem.promotionId == 1) &&
                               costItem.promotionType == 'Onsite-Hoarding'
                             "
-                            >{{ costItem.promotionId}}</v-col
+                            >{{ costItem.promotionId }}</v-col
                           >
                           <v-col
                             v-if="
@@ -416,7 +450,7 @@
                             <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
                           </v-col>
                         </v-row>
-                        
+
                         <v-row>
                           <v-col cols="6" style="font-weight: bold"
                             >Brochure</v-col
@@ -745,8 +779,12 @@ export default {
                   this.selectedTab = this.promotionObj.promotionId;
                 } else {
                   //if(emittedSelectedTab == "NEW")
-                  this.promotionObj = this.promotionsList[this.promotionsList.length - 1];
-                  this.selectedTab = this.promotionsList[this.promotionsList.length - 1].promotionId;
+                  this.promotionObj =
+                    this.promotionsList[this.promotionsList.length - 1];
+                  this.selectedTab =
+                    this.promotionsList[
+                      this.promotionsList.length - 1
+                    ].promotionId;
                 }
               }
             } else {
@@ -797,22 +835,24 @@ export default {
           return fullTotal;
         } else {
           if (element.promotionType === type) {
-          if (isNaN(element.designCost)) {
-            element.designCost = 0;
+            if (isNaN(element.designCost)) {
+              element.designCost = 0;
+            }
+            if (isNaN(element.publisingCost)) {
+              element.publisingCost = 0;
+            }
+            if (isNaN(element.republishCost)) {
+              element.republishCost = 0;
+            }
+            fullTotal +=
+              element.designCost +
+              element.publisingCost +
+              element.republishCost;
           }
-          if (isNaN(element.publisingCost)) {
-            element.publisingCost = 0;
-          }
-          if (isNaN(element.republishCost)) {
-            element.republishCost = 0;
-          }
-          fullTotal +=
-            element.designCost + element.publisingCost + element.republishCost;
-        }
         }
       });
       return fullTotal;
-    },  
+    },
     // refresh(obj) {
     //   if (obj) {
     //     this.getPromotionsList();
