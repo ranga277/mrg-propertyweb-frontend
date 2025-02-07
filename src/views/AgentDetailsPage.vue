@@ -42,17 +42,18 @@
             </v-btn>
             <v-btn
               v-if="
-                (checkUserPermissions([
+                ((checkUserPermissions([
                   UserRoleEnums.CEO,
                   UserRoleEnums.MANAGER,
                 ]) &&
                   !checkUserAccount(agentId)) ||
-                (((getUser && getUser.id == agentId) ||
-                  checkUserPermissions([
-                    UserRoleEnums.CEO,
-                    UserRoleEnums.MANAGER,
-                  ])) &&
-                  checkUserAccount(agentId))
+                  (((getUser && getUser.id == agentId) ||
+                    checkUserPermissions([
+                      UserRoleEnums.CEO,
+                      UserRoleEnums.MANAGER,
+                    ])) &&
+                    checkUserAccount(agentId))) &&
+                !hideAccountBtn
               "
               @click="openAccountDrawer"
               class="main-btn-theme-class"
@@ -720,9 +721,14 @@
             "
           >
             <v-col>
-              <v-row  class="rowContainerWrapper" style="display: flex; gap: 20px; align-items: center">
-                <div style="font-weight: bold;">Username : </div>
-                <div :style="{ fontWeight: 'bold', color: primaryColor }"> {{ account.username }}</div>
+              <v-row
+                class="rowContainerWrapper"
+                style="display: flex; gap: 20px; align-items: center"
+              >
+                <div style="font-weight: bold">Username :</div>
+                <div :style="{ fontWeight: 'bold', color: primaryColor }">
+                  {{ account.username }}
+                </div>
               </v-row>
             </v-col>
           </v-row>
@@ -902,6 +908,7 @@ export default {
         checkPasswordMatch: (value) =>
           value == this.password || "Passwords Must Match",
       },
+      hideAccountBtn: true,
     };
   },
 
@@ -924,7 +931,6 @@ export default {
 
   created() {
     this.setData();
-    this.getAccount();
   },
 
   methods: {
@@ -1014,6 +1020,11 @@ export default {
           this.setProcessing(false);
           this.getPropertiesCount();
           this.getPropertiesList(this.currentPage, this.itemsPerPage);
+          if (this.agentObj.hasAccount) {
+            this.getAccount();
+          } else {
+            this.hideAccountBtn = false;
+          }
         },
         (error) => {
           this.loadingData = false;
@@ -1355,6 +1366,7 @@ export default {
         (response) => {
           this.loadingData = false;
           this.account = response.data;
+          this.hideAccountBtn = false;
           this.setProcessing(false);
         },
         (error) => {
