@@ -134,12 +134,320 @@
                             >{{ getFullTotal() }}</v-col
                           >
                         </v-row>
+                        <v-row>
+                          <v-col cols="6" style="font-weight: bold"
+                            >Newspaper</v-col
+                          >
+                          <v-col
+                            cols="6"
+                            style="
+                              display: flex;
+                              justify-content: right;
+                              align-items: center;
+                              font-weight: bold;
+                            "
+                            >{{ getSelectedTypeTotal("Paper Advertisement") }}</v-col
+                          >
+                        </v-row>
                         <v-row
                           v-for="costItem in promotionsList"
                           :key="costItem.promotionId"
                         >
-                          <v-col cols="6" v-if="!(costItem.promotionId == 1) && costItem.promotionType == 'Paper Advertisement'">{{ costItem.paperName }}</v-col>
-                          <v-col v-if="!(costItem.promotionId == 1)"
+                          <v-col
+                            cols="6"
+                            v-if="
+                              !(costItem.promotionId == 1) &&
+                              costItem.promotionType == 'Paper Advertisement'
+                            "
+                            >{{ costItem.paperName }}</v-col
+                          >
+                          <v-col
+                            v-if="
+                              !(costItem.promotionId == 1) &&
+                              costItem.promotionType == 'Paper Advertisement'
+                            "
+                            cols="6"
+                            style="
+                              display: flex;
+                              justify-content: right;
+                              align-items: center;
+                            "
+                          >
+                            {{
+                              costItem.designCost +
+                              costItem.publisingCost +
+                              costItem.republishCost
+                            }}
+                            <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
+                          </v-col>
+                        </v-row>
+                        <v-row>
+                          <v-col cols="6" style="font-weight: bold"
+                            >Website Advertisement</v-col
+                          >
+                          <v-col
+                            cols="6"
+                            style="
+                              display: flex;
+                              justify-content: right;
+                              align-items: center;
+                              font-weight: bold;
+                            "
+                            >{{ getSelectedTypeTotal("Website Advertisement") }}</v-col
+                          >
+                        </v-row>
+                        <v-row
+                          v-for="costItem in promotionsList"
+                          :key="costItem.promotionId"
+                        >
+                          <v-col
+                            cols="6"
+                            v-if="
+                              !(costItem.promotionId == 1) &&
+                              costItem.promotionType == 'Website Advertisement'
+                            "
+                            >{{ costItem.siteName}}</v-col
+                          >
+                          <v-col
+                            v-if="
+                              !(costItem.promotionId == 1) &&
+                              costItem.promotionType == 'Website Advertisement'
+                            "
+                            cols="6"
+                            style="
+                              display: flex;
+                              justify-content: right;
+                              align-items: center;
+                            "
+                          >
+                            {{
+                              costItem.designCost +
+                              costItem.publisingCost +
+                              costItem.republishCost
+                            }}
+                            <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
+                          </v-col>
+                        </v-row>
+                        <v-row>
+                          <v-col cols="6" style="font-weight: bold"
+                            >Social Media</v-col
+                          >
+                          <v-col
+                            cols="6"
+                            style="
+                              display: flex;
+                              justify-content: right;
+                              align-items: center;
+                              font-weight: bold;
+                            "
+                            >{{ getSelectedTypeTotal("Social Media") }}</v-col
+                          >
+                        </v-row>
+                        <v-row
+                          v-for="costItem in promotionsList"
+                          :key="costItem.promotionId"
+                        >
+                          <v-col
+                            cols="6"
+                            v-if="
+                              !(costItem.promotionId == 1) &&
+                              costItem.promotionType == 'Social Media'
+                            "
+                            >{{ costItem.platformName }}</v-col
+                          >
+                          <v-col
+                            v-if="
+                              !(costItem.promotionId == 1) &&
+                              costItem.promotionType == 'Social Media'
+                            "
+                            cols="6"
+                            style="
+                              display: flex;
+                              justify-content: right;
+                              align-items: center;
+                            "
+                          >
+                            {{
+                              costItem.designCost +
+                              costItem.publisingCost +
+                              costItem.republishCost
+                            }}
+                            <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
+                          </v-col>
+                        </v-row>
+                        <v-row>
+                          <v-col cols="6" style="font-weight: bold"
+                            >Onsite-Sign Board</v-col
+                          >
+                          <v-col
+                            cols="6"
+                            style="
+                              display: flex;
+                              justify-content: right;
+                              align-items: center;
+                              font-weight: bold;
+                            "
+                            >{{ getSelectedTypeTotal("Onsite-Sign Board") }}</v-col
+                          >
+                        </v-row>
+                        <v-row
+                          v-for="costItem in promotionsList"
+                          :key="costItem.promotionId"
+                        >
+                          <v-col
+                            cols="6"
+                            v-if="
+                              !(costItem.promotionId == 1) &&
+                              costItem.promotionType == 'Onsite-Sign Board'
+                            "
+                            >{{ costItem.promotionId }}</v-col
+                          >
+                          <v-col
+                            v-if="
+                              !(costItem.promotionId == 1) &&
+                              costItem.promotionType == 'Onsite-Sign Board'
+                            "
+                            cols="6"
+                            style="
+                              display: flex;
+                              justify-content: right;
+                              align-items: center;
+                            "
+                          >
+                            {{
+                              costItem.designCost +
+                              costItem.publisingCost +
+                              costItem.republishCost
+                            }}
+                            <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
+                          </v-col>
+                        </v-row>
+                        <v-row>
+                          <v-col cols="6" style="font-weight: bold"
+                            >Onsite-Sign Board</v-col
+                          >
+                          <v-col
+                            cols="6"
+                            style="
+                              display: flex;
+                              justify-content: right;
+                              align-items: center;
+                              font-weight: bold;
+                            "
+                            >{{ getSelectedTypeTotal("Onsite-Sign Board") }}</v-col
+                          >
+                        </v-row>
+                        <v-row
+                          v-for="costItem in promotionsList"
+                          :key="costItem.promotionId"
+                        >
+                          <v-col
+                            cols="6"
+                            v-if="
+                              !(costItem.promotionId == 1) &&
+                              costItem.promotionType == 'Onsite-Sign Board'
+                            "
+                            >{{ costItem.promotionId }}</v-col
+                          >
+                          <v-col
+                            v-if="
+                              !(costItem.promotionId == 1) &&
+                              costItem.promotionType == 'Onsite-Sign Board'
+                            "
+                            cols="6"
+                            style="
+                              display: flex;
+                              justify-content: right;
+                              align-items: center;
+                            "
+                          >
+                            {{
+                              costItem.designCost +
+                              costItem.publisingCost +
+                              costItem.republishCost
+                            }}
+                            <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
+                          </v-col>
+                        </v-row>
+                        <v-row>
+                          <v-col cols="6" style="font-weight: bold"
+                            >Onsite-Sign Board</v-col
+                          >
+                          <v-col
+                            cols="6"
+                            style="
+                              display: flex;
+                              justify-content: right;
+                              align-items: center;
+                              font-weight: bold;
+                            "
+                            >{{ getSelectedTypeTotal("Onsite-Banner") }}</v-col
+                          >
+                        </v-row>
+                        <v-row
+                          v-for="costItem in promotionsList"
+                          :key="costItem.promotionId"
+                        >
+                          <v-col
+                            cols="6"
+                            v-if="
+                              !(costItem.promotionId == 1) &&
+                              costItem.promotionType == 'Onsite-Banner'
+                            "
+                            >{{ costItem.promotionId }}</v-col
+                          >
+                          <v-col
+                            v-if="
+                              !(costItem.promotionId == 1) &&
+                              costItem.promotionType == 'Onsite-Banner'
+                            "
+                            cols="6"
+                            style="
+                              display: flex;
+                              justify-content: right;
+                              align-items: center;
+                            "
+                          >
+                            {{
+                              costItem.designCost +
+                              costItem.publisingCost +
+                              costItem.republishCost
+                            }}
+                            <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
+                          </v-col>
+                        </v-row>
+                        <v-row>
+                          <v-col cols="6" style="font-weight: bold"
+                            >Onsite-Hoarding</v-col
+                          >
+                          <v-col
+                            cols="6"
+                            style="
+                              display: flex;
+                              justify-content: right;
+                              align-items: center;
+                              font-weight: bold;
+                            "
+                            >{{ getSelectedTypeTotal("Onsite-Hoarding") }}</v-col
+                          >
+                        </v-row>
+                        <v-row
+                          v-for="costItem in promotionsList"
+                          :key="costItem.promotionId"
+                        >
+                          <v-col
+                            cols="6"
+                            v-if="
+                              !(costItem.promotionId == 1) &&
+                              costItem.promotionType == 'Onsite-Hoarding'
+                            "
+                            >{{ costItem.promotionId}}</v-col
+                          >
+                          <v-col
+                            v-if="
+                              !(costItem.promotionId == 1) &&
+                              costItem.promotionType == 'Onsite-Hoarding'
+                            "
                             cols="6"
                             style="
                               display: flex;
@@ -287,7 +595,6 @@ export default {
         this.getPromotionsList();
       }
     },
-    
   },
   created() {
     //this.getPromotionsList();
@@ -337,7 +644,7 @@ export default {
     getPromotionsList(emittedSelectedTab) {
       console.log("selected tab before getlist tab", this.selectedTab);
       this.promotionsList = [];
-      
+
       console.log("selected tab after getlist tab", this.selectedTab);
       this.setProcessing(true);
       const options = {
@@ -364,7 +671,11 @@ export default {
             // this.promotionsList[i].publishTime = timeEpoch;
             //   break;
             // }
-            console.log("Promotion list data", this.promotionsList,this.selectedTab);
+            console.log(
+              "Promotion list data",
+              this.promotionsList,
+              this.selectedTab
+            );
             if (this.promotionsList.length > 0) {
               // if (this.selectedTab == 1) {    //NEW item
               //   this.selectedTab =
@@ -372,8 +683,9 @@ export default {
               //       this.promotionsList.length - 1
               //     ].promotionId;
               // }
-              console.log("selected tab",this.selectedTab)
-              if (!this.selectedTab) {   //onload
+              console.log("selected tab", this.selectedTab);
+              if (!this.selectedTab) {
+                //onload
                 this.promotionObj = this.promotionsList[0];
                 this.selectedTab = this.promotionsList[0].promotionId;
               } else {
@@ -383,7 +695,7 @@ export default {
                 console.log("Test tab", findObj);
                 if (findObj) {
                   this.promotionObj = findObj;
-                  this.selectedTab = this.promotionObj.promotionId
+                  this.selectedTab = this.promotionObj.promotionId;
                 } else {
                   this.promotionObj = this.promotionsList[0];
                   this.selectedTab = this.promotionsList[0].promotionId;
@@ -429,6 +741,28 @@ export default {
       });
       return fullTotal;
     },
+    getSelectedTypeTotal(type) {
+      var fullTotal = 0.0;
+
+      this.promotionsList.forEach((element) => {
+        if (this.promotionsList.promotionId == 1 && this.promotionObj.promotionType == type) {
+          return fullTotal;
+        } else {
+          if (isNaN(element.designCost)) {
+            element.designCost = 0;
+          }
+          if (isNaN(element.publisingCost)) {
+            element.publisingCost = 0;
+          }
+          if (isNaN(element.republishCost)) {
+            element.republishCost = 0;
+          }
+          fullTotal +=
+            element.designCost + element.publisingCost + element.republishCost;
+        }
+      });
+      return fullTotal;
+    },  
     // refresh(obj) {
     //   if (obj) {
     //     this.getPromotionsList();
