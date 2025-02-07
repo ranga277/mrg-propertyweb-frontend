@@ -318,6 +318,7 @@
             activeTab != tabType.COMMUNICATION_TRAIL &&
             activeTab != tabType.STATE_CHANGE &&
             activeTab != tabType.PROMOTIONS &&
+            activeTab != tabType.SALES_AGREEMENT &&
             propertyDetailObj.status != PropertyStatusEnums.INCOMPLETED
           "
         >
@@ -1090,6 +1091,7 @@ export default {
           this.subTabs = [];
           this.activeSubTab = "";
           break;
+
         case "SALES_AGREEMENT":
           this.subTabs = [];
           this.activeSubTab = "";
