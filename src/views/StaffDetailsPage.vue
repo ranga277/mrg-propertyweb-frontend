@@ -716,7 +716,10 @@
             "
           >
             <v-col>
-              <div>Username : {{ account.username }}</div>
+              <v-row  class="rowContainerWrapper" style="display: flex; gap: 20px; align-items: center">
+                <div style="font-weight: bold;">Username : </div>
+                <div :style="{ fontWeight: 'bold', color: primaryColor }"> {{ account.username }}</div>
+              </v-row>
             </v-col>
           </v-row>
           <v-row
@@ -820,10 +823,12 @@ import {
   StaffTypesEnums,
   UserRoleEnums,
 } from "@/commons/enums";
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 
 export default {
   data() {
     return {
+      primaryColor: ColorVariables.mainTxtColor,
       UserRoleEnums,
       statuses: ["DRAFT", "RUNNING", "APPROVED"],
       filteredStatus: null,
