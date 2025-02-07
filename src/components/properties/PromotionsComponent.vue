@@ -52,7 +52,7 @@
                   >
                     <v-tabs
                       v-model="selectedTab"
-                      :items="promotionsWithIndex"
+                      :items="promotionsList"
                       density="compact"
                       show-arrows
                     >
@@ -138,7 +138,7 @@
                           v-for="costItem in promotionsList"
                           :key="costItem.promotionId"
                         >
-                          <v-col cols="6" v-if="!(costItem.promotionId == 1)">{{ costItem.promotionType }}</v-col>
+                          <v-col cols="6" v-if="!(costItem.promotionId == 1) && costItem.promotionType == 'Paper Advertisement'">{{ costItem.paperName }}</v-col>
                           <v-col v-if="!(costItem.promotionId == 1)"
                             cols="6"
                             style="
@@ -173,7 +173,6 @@
                 >
                   <PromotionTab
                     :item="item"
-                    :selectedTab="selectedTab"
                     :pid="propertyDetailObj.pid"
                     @addButtonDisable="isAddButtonDisabled = false"
                     @updatePromotionsList="getPromotionsList"
@@ -255,17 +254,18 @@ export default {
           text: "",
           attachments: [
             {
-              documentId: "72c4dc40-450e-4dfd-9303-71ea5d4634cd",
+              documentId: "",
             },
           ],
         },
         finalAdImage: {
-          documentId: "72c4dc40-450e-4dfd-9303-71ea5d4634cd",
+          documentId: "",
         },
         status: "",
       },
       totalDialogVisible: false,
       overlay: false,
+      x: "",
     };
   },
   components: {
@@ -287,33 +287,23 @@ export default {
         this.getPromotionsList();
       }
     },
-    promotionsList: function (val) {
-      if (Object.keys(val).length > 0) {
-        // const dateEpoch = new Date(this.promotionObj.publishDate).getTime();
-        // this.promotionObj.publishDate = dateEpoch;
-        // const today = new Date().toISOString().split("T")[0];
-        // const timeEpoch = new Date(
-        //   `${today}T${this.promotionObj.publishTime}`
-        // ).getTime();
-        // this.promotionObj.publishTime = timeEpoch;
-        //this.getPromotionsList();
-      }
-    },
+    
   },
   created() {
     //this.getPromotionsList();
   },
   computed: {
-    promotionsWithIndex() {
-      return this.promotionsList.map((promotion, index) => ({
-        ...promotion,
-        index,
-      }));
-    },
+    // promotionsWithIndex() {
+    //   return this.promotionsList.map((promotion, index) => ({
+    //     ...promotion,
+    //     index,
+    //   }));
+    // },
   },
   methods: {
     ...mapActions(["setProcessing"]),
     tabChanged(item) {
+      //this.x = item.promotionId;
       this.selectedTab = item.promotionId;
       this.promotionObj = item;
       // this.refreshKey = Math.random();
@@ -322,7 +312,7 @@ export default {
       //this.selectedTab = this.promotionsList[length-1].promotionId;
       this.isAddButtonDisabled = true;
       this.promotionsList.push({
-        promotionId: 1,
+        promotionId: "1",
         promotionType: "Paper Advertisement",
         paperName: "",
         siteName: "",
@@ -344,21 +334,24 @@ export default {
       this.selectedTab =
         this.promotionsList[this.promotionsList.length - 1].promotionId;
     },
-    getPromotionsList() {
+    getPromotionsList(emittedSelectedTab) {
+      console.log("selected tab before getlist tab", this.selectedTab);
       this.promotionsList = [];
+      
+      console.log("selected tab after getlist tab", this.selectedTab);
       this.setProcessing(true);
       const options = {
         id: this.pid,
-        data: {
-          // descending: false,
-          //  orderFields: ["createdAt asc"],
-        },
+        data: {},
       };
-
+      console.log("Before response", this.selectedTab);
       Service.getPromotionsList(
         options,
         (response) => {
           if (response) {
+            console.log("emitted tab", emittedSelectedTab);
+            this.selectedTab = emittedSelectedTab;
+            console.log("After response", this.selectedTab);
             this.promotionsList = response.data;
             //     for (let i = 0; i < this.promotionsList.length; i++) {
             // const dateEpoch = new Date(this.promotionsList[i].publishDate).getTime();
@@ -371,23 +364,26 @@ export default {
             // this.promotionsList[i].publishTime = timeEpoch;
             //   break;
             // }
-            console.log("Promotion list data", this.promotionsList);
+            console.log("Promotion list data", this.promotionsList,this.selectedTab);
             if (this.promotionsList.length > 0) {
-              if (this.selectedTab == 1) {
-                this.selectedTab =
-                  this.promotionsList[
-                    this.promotionsList.length - 1
-                  ].promotionId;
-              }
-              if (this.selectedTab == "") {
+              // if (this.selectedTab == 1) {    //NEW item
+              //   this.selectedTab =
+              //     this.promotionsList[
+              //       this.promotionsList.length - 1
+              //     ].promotionId;
+              // }
+              console.log("selected tab",this.selectedTab)
+              if (!this.selectedTab) {   //onload
                 this.promotionObj = this.promotionsList[0];
                 this.selectedTab = this.promotionsList[0].promotionId;
               } else {
                 var findObj = this.promotionsList.find(
                   (x) => x.promotionId == this.selectedTab
                 );
+                console.log("Test tab", findObj);
                 if (findObj) {
                   this.promotionObj = findObj;
+                  this.selectedTab = this.promotionObj.promotionId
                 } else {
                   this.promotionObj = this.promotionsList[0];
                   this.selectedTab = this.promotionsList[0].promotionId;
@@ -433,12 +429,12 @@ export default {
       });
       return fullTotal;
     },
-    refresh(obj) {
-      if (obj) {
-        this.getPromotionsList();
-        this.selectedTab = obj.id;
-      }
-    },
+    // refresh(obj) {
+    //   if (obj) {
+    //     this.getPromotionsList();
+    //     this.selectedTab = obj.id;
+    //   }
+    // },
     // refresh(id) {
     //   console.log(id);
     //   if (id == this.selectedTab && this.item.promotionId == this.selectedTab) {
@@ -446,12 +442,12 @@ export default {
     //   }
     // },
   },
-  mounted() {
-    EventBus.on("refresh-promotions-list", this.refresh);
-  },
-  beforeUnmount() {
-    EventBus.off("refresh-promotions-list", this.refresh);
-  },
+  // mounted() {
+  //   EventBus.on("refresh-promotions-list", this.refresh);
+  // },
+  // beforeUnmount() {
+  //   EventBus.off("refresh-promotions-list", this.refresh);
+  // },
 };
 </script>
 

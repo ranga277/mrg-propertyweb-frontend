@@ -55,6 +55,7 @@
                                 checkUserPermissions([
                                   UserRoleEnums.CEO,
                                   UserRoleEnums.MANAGER,
+                                  UserRoleEnums.DATA_ENTRY
                                 ]) ||
                                 (checkUserPermissions([
                                   UserRoleEnums.BDE,

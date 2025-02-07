@@ -708,7 +708,17 @@ class Service {
       });
   }
   
-  
+     //Gmail
+     sendEmail(options, callback, errorCallback) {
+        options.url = "/users/me/messages/send";
+        options.method = Methods.POST;
+        options.headers = {
+            Authorization: `Bearer ${gapi.auth.getToken().access_token}`, // Attach OAuth 2.0 token
+            "Content-Type": "application/json"
+        };
+    
+        CALLERS.gmailAPICaller(options, callback, errorCallback);
+    }
   
   
 

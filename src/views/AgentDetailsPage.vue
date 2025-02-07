@@ -712,6 +712,23 @@
           <v-row
             v-if="checkUserAccount(agentId)"
             class="rowContainerWrapper pt-4"
+            style="
+              display: flex;
+              gap: 20px;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <v-col>
+              <v-row  class="rowContainerWrapper" style="display: flex; gap: 20px; align-items: center">
+                <div style="font-weight: bold;">Username : </div>
+                <div :style="{ fontWeight: 'bold', color: primaryColor }"> {{ account.username }}</div>
+              </v-row>
+            </v-col>
+          </v-row>
+          <v-row
+            v-if="checkUserAccount(agentId)"
+            class="rowContainerWrapper"
             style="display: flex; gap: 20px; align-items: center"
           >
             <v-col>
@@ -805,11 +822,13 @@ import VideoUploadNavigationDrawer from "@/components/VideoUploadNavigationDrawe
 import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavigationDrawer.vue";
 import VideoChangeOrderNavigationDrawer from "@/components/VideoChangeOrderNavigationDrawer.vue";
 import { PropertyStatusEnums, UserRoleEnums } from "@/commons/enums";
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import { mapGetters } from "vuex";
 
 export default {
   data() {
     return {
+      primaryColor: ColorVariables.mainTxtColor,
       UserRoleEnums,
       statuses: ["DRAFT", "RUNNING", "APPROVED"],
       filteredStatus: null,

@@ -685,6 +685,7 @@
             User Account - {{ underScoreRemove(staffObj.type) }}
           </div>
         </v-row>
+
         <v-form ref="formUserAccount">
           <v-row
             v-if="!checkUserAccount(staffId)"
@@ -707,6 +708,23 @@
           <v-row
             v-if="checkUserAccount(staffId)"
             class="rowContainerWrapper pt-4"
+            style="
+              display: flex;
+              gap: 20px;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <v-col>
+              <v-row  class="rowContainerWrapper" style="display: flex; gap: 20px; align-items: center">
+                <div style="font-weight: bold;">Username : </div>
+                <div :style="{ fontWeight: 'bold', color: primaryColor }"> {{ account.username }}</div>
+              </v-row>
+            </v-col>
+          </v-row>
+          <v-row
+            v-if="checkUserAccount(staffId)"
+            class="rowContainerWrapper"
             style="display: flex; gap: 20px; align-items: center"
           >
             <v-col>
@@ -805,10 +823,12 @@ import {
   StaffTypesEnums,
   UserRoleEnums,
 } from "@/commons/enums";
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 
 export default {
   data() {
     return {
+      primaryColor: ColorVariables.mainTxtColor,
       UserRoleEnums,
       statuses: ["DRAFT", "RUNNING", "APPROVED"],
       filteredStatus: null,
