@@ -1,5 +1,5 @@
 <template>
-    <div v-if="activeTab === tabType.SALES_AGREEMRNT">
+    <div v-if="activeTab === tabType.SALES_AGREEMENT">
 
         <v-row class="rowContainerWrapper" style="display: flex; flex: 1 0 auto; margin-bottom: 0px;">
             <!-- <div class="rowContainerWrapper" style="display: flex; flex: 1 0 auto; margin-bottom: 0px;"> -->
