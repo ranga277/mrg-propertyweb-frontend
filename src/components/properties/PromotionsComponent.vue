@@ -704,7 +704,6 @@ export default {
         options,
         (response) => {
           if (response) {
-            console.log("emitted tab", emittedSelectedTab);
             this.selectedTab = emittedSelectedTab;
             console.log("After response", this.selectedTab);
             this.promotionsList = response.data;
@@ -745,8 +744,9 @@ export default {
                   this.promotionObj = findObj;
                   this.selectedTab = this.promotionObj.promotionId;
                 } else {
-                  this.promotionObj = this.promotionsList[0];
-                  this.selectedTab = this.promotionsList[0].promotionId;
+                  //if(emittedSelectedTab == "NEW")
+                  this.promotionObj = this.promotionsList[this.promotionsList.length - 1];
+                  this.selectedTab = this.promotionsList[this.promotionsList.length - 1].promotionId;
                 }
               }
             } else {
