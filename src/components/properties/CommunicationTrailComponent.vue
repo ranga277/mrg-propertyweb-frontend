@@ -406,6 +406,7 @@
                   :dialogVisible="dialogVisible"
                   :calanderList="calanderList"
                   @appointment-create-clicked="handleCreate"
+                  ref="childRef"
                 
                 ></AddAppoinment>
                 <AddAction
@@ -802,6 +803,7 @@
                 :calanderList="calanderList"
                 :dialogVisible="dialogVisible"
                 @appointment-create-clicked="handleCreate"
+                 ref="childRef"
              
               ></AddAppoinment>
               <!-- Add -->
@@ -1284,10 +1286,23 @@ export default {
             dateTime: datetimeStart, // Replace with dynamic end time
             timeZone: "Asia/Colombo", // Adjust timezone as needed
           },
+          ...(eventData.requestObj.locationLatitude && eventData.requestObj.locationLongitude && {
+            location: `https://maps.google.com/?q=${eventData.requestObj.locationLatitude},${eventData.requestObj.locationLongitude}`,
+          }),
+          // location:  this.eventData.requestObj.province +
+          // " " +
+          // this.eventData.requestObj.district +
+          // "  " +
+          // this.eventData.requestObj.locationCity +
+          // " " +
+          // this.eventData.requestObj.dsDivision ,
+          ...(eventData.inviteesList?.length > 0 && { attendees:eventData.inviteesList })
+          
         },
+        
       };
-      // console.log(eventData.selectedCalendar);
-      // console.log(options);
+      console.log(eventData.requestObj);
+      console.log(options);
       Service.createEvent(
         options,
         (response) => {
@@ -1297,8 +1312,13 @@ export default {
             toastId: "00002",
           });
           console.log("Event created:", response.data);
-          this.dialogVisible = false;
+          
+
+          this.$refs.childRef.resetForm();
+
+          // this.dialogVisible = false;
           this.fetchAppointments();
+         
         },
         (error) => {
           EventBus.emit("showToast", {
@@ -1309,6 +1329,9 @@ export default {
           console.log("Error creating event:", error);          
         }
       );
+      // this.dialogVisible = false;
+      // this.$refs.childRef.resetForm();
+     
     },
     
     getCalendarIdBySummary(calendars, summary) {
