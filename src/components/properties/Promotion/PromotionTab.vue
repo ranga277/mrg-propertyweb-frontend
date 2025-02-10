@@ -156,6 +156,13 @@
                       variant="outlined"
                       :items="paperNamesList"
                       placeholder="Select paper name"
+                      :rules="[(v) => !!v || 'This field is required']"
+                      :error="isSubmitted && !selectedItem"
+                      :error-messages="
+                        isSubmitted && !selectedItem
+                          ? 'This field is required'
+                          : ''
+                      "
                     >
                     </v-autocomplete>
                     <v-icon
@@ -210,6 +217,13 @@
                       variant="outlined"
                       :items="siteNamesList"
                       placeholder="Select site name"
+                      :rules="[(v) => !!v || 'This field is required']"
+                      :error="isSubmitted && !selectedItem"
+                      :error-messages="
+                        isSubmitted && !selectedItem
+                          ? 'This field is required'
+                          : ''
+                      "
                     >
                     </v-autocomplete>
                     <v-icon
@@ -256,6 +270,13 @@
                       variant="outlined"
                       :items="platformNamesList"
                       placeholder="Select platform"
+                      :rules="[(v) => !!v || 'This field is required']"
+                      :error="isSubmitted && !selectedItem"
+                      :error-messages="
+                        isSubmitted && !selectedItem
+                          ? 'This field is required'
+                          : ''
+                      "
                     >
                     </v-autocomplete>
                     <v-icon
@@ -1214,6 +1235,7 @@ export default {
       addItemObj: {},
       inputMsg: "",
       addItemPromotionType: "Paper Advertisement",
+      isSubmitted: false,
     };
   },
   props: {
@@ -1380,7 +1402,32 @@ export default {
           this.update();
         }
       } else {
+        this.isSubmitted = true;
+        if (
+          this.promotionObj.promotionType == "Paper Advertisement" &&
+          this.promotionObj.paperName == ""
+        ) {
+          return; // Prevent saving if field is empty
+        }
+        if (
+          this.promotionObj.promotionType == "Website Advertisement" &&
+          this.promotionObj.siteName == ""
+        ) {
+          return; // Prevent saving if field is empty
+        }
+        if (
+          this.promotionObj.promotionType == "Social Media" &&
+          this.promotionObj.platformName == ""
+        ) {
+          return; // Prevent saving if field is empty
+        }
+        // if (this.promotionObj.paperName == "" && this.promotionObj.siteName== "" && this.promotionObj.platformName == "") {
+        //   return; // Prevent saving if field is empty
+        // }
+
+        // Call save method if validation passes
         this.save();
+        this.isSubmitted = false;
       }
     },
     save() {
@@ -1417,7 +1464,7 @@ export default {
             console.log(res.data);
             this.Alert.success("Promotion created!", true);
             this.$emit("addButtonDisable");
-            this.$emit("updatePromotionsList");
+            this.$emit("updatePromotionsList", "NEW");
             this.deletedAttachments.forEach((element) => {
               this.deleteDocument(element);
             });
@@ -2031,7 +2078,7 @@ export default {
             this.getCommon(CommonEnums.PROMOTION_PAPER_NAMES);
             this.getCommon(CommonEnums.PROMOTION_PAPER_ADSIZES);
           }
-          if (this.promotionObj.promotionType == "Web Advertisement") {
+          if (this.promotionObj.promotionType == "Website Advertisement") {
             this.getCommon(CommonEnums.PROMOTION_SITE_NAMES);
             this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
           }
