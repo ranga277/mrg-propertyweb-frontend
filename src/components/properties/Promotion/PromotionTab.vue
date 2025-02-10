@@ -1227,6 +1227,7 @@ export default {
       tempRepublishCost: 0.0,
       isUpdatedFinalAdImage: false,
       prePromotionObj: null,
+      prePublishTime: 0,
       viewAddListItemDialog: false,
       paperNamesList: [],
       siteNamesList: [],
@@ -1244,8 +1245,17 @@ export default {
   },
   computed: {
     isPromotionChanged() {
+      // console.log(
+      //   "PromotionObj publishTime",
+      //   new Date(
+      //     `${new Date().toISOString().split("T")[0]}T${
+      //       this.promotionObj.publishTime
+      //     }`
+      //   ).getTime() / 1000
+      // );
+       //console.log("prePublishTime", this.prePublishTime);
+       //console.log("PromotionObj publishTime 0", this.promotionObj.publishTime);
       if (this.item.promotionId != 1) {
-        //if(this.promotionObj.promotionType == "Paper Advertisement") {
         return (
           this.promotionObj.adSize != this.item.adSize ||
           this.promotionObj.paperName != this.item.paperName ||
@@ -1255,9 +1265,16 @@ export default {
           (this.promotionObj.publishDate != null &&
             new Date(this.promotionObj.publishDate).getTime() / 1000 !=
               this.item.publishDate) ||
-          (this.promotionObj.publishTime != null &&
-            new Date(this.promotionObj.publishTime).getTime() / 1000 !=
-              this.item.publishTime) ||
+          (this.prePublishTime == 0 && (this.promotionObj.promotionType == "E-flyer") &&
+            this.promotionObj.publishTime != this.prePublishTime) ||
+          (this.prePublishTime != 0 && (this.promotionObj.promotionType == "E-flyer") &&
+            new Date(
+              `${new Date().toISOString().split("T")[0]}T${
+                this.promotionObj.publishTime
+              }`
+            ).getTime() /
+              1000 !=
+              this.prePublishTime) ||
           this.promotionObj.designCost !=
             (typeof this.tempDesignCost === "string"
               ? Math.round(parseFloat(this.tempDesignCost.replace(/,/g, "")))
@@ -1269,22 +1286,15 @@ export default {
                 )
               : Math.round(this.tempPublishingCost)) ||
           this.promotionObj.quantity != this.item.quantity ||
-          this.promotionObj.adContent.text != this.item.adContent.text ||
+          ((this.promotionObj.promotionType != "E-flyer") && this.promotionObj.adContent.text != this.item.adContent.text) ||
           this.isfinalAdImageChanged() ||
           this.isattachnemt
         );
         //}
       } else {
         return (
-          // this.promotionObj.adSize ||
-          // this.promotionObj.paperName ||
           this.promotionObj.promotionType != "Paper Advertisement"
-          // this.promotionObj.publishDate ||
-          // this.tempDesignCost != 0 ||
-          // this.tempPublishingCost != 0 ||
-          // this.promotionObj.adContent.text ||
-          // this.finalImage.length > 0 ||
-          // this.attachments.length > 0
+          
         );
       }
     },
@@ -1364,6 +1374,11 @@ export default {
   },
   emits: ["addButtonDisable", "updatePromotionsList"],
   created() {
+    //console.log("Created item publishTime", this.item.publishTime);
+    if (this.item.publishTime) {
+      this.prePublishTime = this.item.publishTime;
+    }
+    //console.log("Pre item publishTime", this.item.publishTime);
     this.promotionObj = this.item;
     this.promotionObj.publishDate =
       this.item.publishDate != 0 ? new Date(this.item.publishDate) : null;
@@ -1374,6 +1389,7 @@ export default {
       this.getCommon(CommonEnums.PROMOTION_PAPER_NAMES);
       this.getCommon(CommonEnums.PROMOTION_PAPER_ADSIZES);
     }
+    //console.log("Created item publishTime", this.prePublishTime);
   },
   mounted() {
     // EventBus.on(
@@ -1532,7 +1548,7 @@ export default {
             });
             this.finalImage = [];
             //this.getPromotion();
-            //this.getPromotion();
+            this.getPromotion();
             this.finalImage = [];
             //this.selectedTab = this.promotionObj.promotionId
           },
@@ -2034,7 +2050,7 @@ export default {
               ? this.getReadablePublishTime(
                   this.promotionObj.publishTime * 1000
                 )
-              : null;
+              : 0;
           //this.promotionObj.designCost = CommonFunctions.getArrayAsCommaSeperatedString(this.promotionObj.designCost);
           if (this.promotionObj.adContent) {
             this.attachments = this.promotionObj.adContent.attachments;
