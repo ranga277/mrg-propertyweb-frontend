@@ -100,7 +100,7 @@
             @click="overlay = !overlay"
           >
           </v-btn> -->
-                  <v-icon style="icon-color: #366bfd" class="ml-2 mr-0"
+                  <v-icon color="#366bfd" class="ml-2 mr-0"
                     >mdi-arrow-expand</v-icon
                   >
 
@@ -148,7 +148,10 @@
                             >{{ getFullTotal() }}</v-col
                           >
                         </v-row>
-                        <v-row>
+                        <v-row
+                          v-if="
+                            getSelectedTypeTotal('Paper Advertisement')?.list?.length > 0"
+                        >
                           <v-col cols="6" style="font-weight: bold"
                             >Newspaper</v-col
                           >
@@ -162,10 +165,12 @@
                             "
                             >{{
                               getSelectedTypeTotal("Paper Advertisement")
+                                .fullTotal
                             }}</v-col
                           >
                         </v-row>
-                        <v-row style="justify-content: center">
+                        <v-row v-if="
+                            getSelectedTypeTotal('Paper Advertisement')?.list?.length > 0" style="justify-content: center">
                           <v-icon
                             v-if="showPaperCostDetails"
                             color="#B12721"
@@ -223,7 +228,12 @@
                             </v-col>
                           </v-row>
                         </div>
-                        <v-row>
+                        <v-row
+                          v-if="
+                            getSelectedTypeTotal('Website Advertisement')
+                              ?.list?.length > 0
+                          "
+                        >
                           <v-col cols="6" style="font-weight: bold"
                             >Website Advertisement</v-col
                           >
@@ -237,10 +247,14 @@
                             "
                             >{{
                               getSelectedTypeTotal("Website Advertisement")
+                                .fullTotal
                             }}</v-col
                           >
                         </v-row>
-                        <v-row style="justify-content: center">
+                        <v-row v-if="
+                            getSelectedTypeTotal('Website Advertisement')
+                              ?.list?.length > 0
+                          " style="justify-content: center">
                           <v-icon
                             v-if="showWebCostDetails"
                             color="#B12721"
@@ -300,7 +314,9 @@
                             </v-col>
                           </v-row>
                         </div>
-                        <v-row>
+                        <v-row
+                          v-if="getSelectedTypeTotal('Social Media')?.list?.length > 0"
+                        >
                           <v-col cols="6" style="font-weight: bold"
                             >Social Media</v-col
                           >
@@ -312,10 +328,12 @@
                               align-items: center;
                               font-weight: bold;
                             "
-                            >{{ getSelectedTypeTotal("Social Media") }}</v-col
+                            >{{
+                              getSelectedTypeTotal("Social Media").fullTotal
+                            }}</v-col
                           >
                         </v-row>
-                        <v-row style="justify-content: center">
+                        <v-row v-if="getSelectedTypeTotal('Social Media')?.list?.length > 0" style="justify-content: center">
                           <v-icon
                             v-if="showSocialMediaCostDetails"
                             color="#B12721"
@@ -373,7 +391,11 @@
                             </v-col>
                           </v-row>
                         </div>
-                        <v-row>
+                        <v-row
+                          v-if="
+                            getSelectedTypeTotal('Onsite-Sign Board')?.list?.length > 0
+                          "
+                        >
                           <v-col cols="6" style="font-weight: bold"
                             >Onsite-Sign Board</v-col
                           >
@@ -387,10 +409,13 @@
                             "
                             >{{
                               getSelectedTypeTotal("Onsite-Sign Board")
+                                .fullTotal
                             }}</v-col
                           >
                         </v-row>
-                        <v-row style="justify-content: center">
+                        <v-row v-if="
+                            getSelectedTypeTotal('Onsite-Sign Board')?.list?.length > 0
+                          " style="justify-content: center">
                           <v-icon
                             v-if="showSignBoardCostDetails"
                             color="#B12721"
@@ -444,7 +469,11 @@
                             </v-col>
                           </v-row>
                         </div>
-                        <v-row>
+                        <v-row
+                          v-if="
+                            getSelectedTypeTotal('Onsite-Banner')?.list?.length > 0
+                          "
+                        >
                           <v-col cols="6" style="font-weight: bold"
                             >Onsite-Banner</v-col
                           >
@@ -456,10 +485,14 @@
                               align-items: center;
                               font-weight: bold;
                             "
-                            >{{ getSelectedTypeTotal("Onsite-Banner") }}</v-col
+                            >{{
+                              getSelectedTypeTotal("Onsite-Banner").fullTotal
+                            }}</v-col
                           >
                         </v-row>
-                        <v-row style="justify-content: center">
+                        <v-row v-if="
+                            getSelectedTypeTotal('Onsite-Banner')?.list?.length > 0
+                          " style="justify-content: center">
                           <v-icon
                             v-if="showBannerCostDetails"
                             color="#B12721"
@@ -513,7 +546,11 @@
                             </v-col>
                           </v-row>
                         </div>
-                        <v-row>
+                        <v-row
+                          v-if="
+                            getSelectedTypeTotal('Onsite-Hoarding')?.list?.length > 0
+                          "
+                        >
                           <v-col cols="6" style="font-weight: bold"
                             >Onsite-Hoarding</v-col
                           >
@@ -526,11 +563,13 @@
                               font-weight: bold;
                             "
                             >{{
-                              getSelectedTypeTotal("Onsite-Hoarding")
+                              getSelectedTypeTotal("Onsite-Hoarding").fullTotal
                             }}</v-col
                           >
                         </v-row>
-                        <v-row style="justify-content: center">
+                        <v-row v-if="
+                            getSelectedTypeTotal('Onsite-Hoarding')?.list?.length > 0
+                          " style="justify-content: center">
                           <v-icon
                             v-if="showHoardingCostDetails"
                             color="#B12721"
@@ -584,7 +623,9 @@
                             </v-col>
                           </v-row>
                         </div>
-                        <v-row>
+                        <v-row
+                          v-if="getSelectedTypeTotal('Brochure')?.list?.length > 0"
+                        >
                           <v-col cols="6" style="font-weight: bold"
                             >Brochure</v-col
                           >
@@ -596,10 +637,12 @@
                               align-items: center;
                               font-weight: bold;
                             "
-                            >{{ getSelectedTypeTotal("Brochure") }}</v-col
+                            >{{
+                              getSelectedTypeTotal("Brochure").fullTotal
+                            }}</v-col
                           >
                         </v-row>
-                        <v-row style="justify-content: center">
+                        <v-row v-if="getSelectedTypeTotal('Brochure')?.list?.length > 0" style="justify-content: center">
                           <v-icon
                             v-if="showBrochureCostDetails"
                             color="#B12721"
@@ -653,7 +696,9 @@
                             </v-col>
                           </v-row>
                         </div>
-                        <v-row>
+                        <v-row
+                          v-if="getSelectedTypeTotal('E-flyer')?.list?.length > 0"
+                        >
                           <v-col cols="6" style="font-weight: bold"
                             >E-flyer</v-col
                           >
@@ -665,10 +710,12 @@
                               align-items: center;
                               font-weight: bold;
                             "
-                            >{{ getSelectedTypeTotal("E-flyer") }}</v-col
+                            >{{
+                              getSelectedTypeTotal("E-flyer").fullTotal
+                            }}</v-col
                           >
                         </v-row>
-                        <v-row style="justify-content: center">
+                        <v-row v-if="getSelectedTypeTotal('E-flyer')?.list?.length > 0" style="justify-content: center">
                           <v-icon
                             v-if="showEflyerCostDetails"
                             color="#B12721"
@@ -1013,13 +1060,18 @@ export default {
       return fullTotal;
     },
     getSelectedTypeTotal(type) {
-      var fullTotal = 0.0;
+      var subTypeObj = {
+    fullTotal: 0.0,
+    list: []
+  };
 
       this.promotionsList.forEach((element) => {
+        
         if (this.promotionsList.promotionId == 1) {
-          return fullTotal;
+          return;
         } else {
           if (element.promotionType === type) {
+            subTypeObj.list.push(element);
             if (isNaN(element.designCost)) {
               element.designCost = 0;
             }
@@ -1029,14 +1081,15 @@ export default {
             if (isNaN(element.republishCost)) {
               element.republishCost = 0;
             }
-            fullTotal +=
+            subTypeObj.fullTotal +=
               element.designCost +
               element.publisingCost +
               element.republishCost;
+            subTypeObj.list.push(element);
           }
         }
       });
-      return fullTotal;
+      return subTypeObj;
     },
     toggleDetails(type) {
       switch (type) {

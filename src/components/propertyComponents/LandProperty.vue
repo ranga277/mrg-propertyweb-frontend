@@ -57,7 +57,7 @@
                                 checkUserPermissions([
                                   UserRoleEnums.CEO,
                                   UserRoleEnums.MANAGER,
-                                  UserRoleEnums.DATA_ENTRY
+                                  UserRoleEnums.DATA_ENTRY,
                                 ]) ||
                                 (checkUserPermissions([
                                   UserRoleEnums.BDE,
@@ -556,7 +556,7 @@
                 </v-row>
                 <v-row class="rowContainerWrapper">
                   <v-col class="px-0 pb-0">
-                    <v-row class="rowContainerWrapper">
+                    <!-- <v-row class="rowContainerWrapper">
                       <v-col class="pa-0" cols="12" md="2">
                         <div class="pb-2">Project Name</div>
                       </v-col>
@@ -570,10 +570,10 @@
                           hide-details
                         ></v-text-field>
                       </v-col>
-                    </v-row>
+                    </v-row> -->
                     <v-row class="rowContainerWrapper pt-2">
                       <v-col class="pa-0" cols="12" md="2">
-                        <div class="pb-2">Land Assessment Number</div>
+                        <div class="pb-2">Assessment Number</div>
                       </v-col>
                       <v-col class="pa-0" cols="12" md="3">
                         <v-text-field
@@ -700,24 +700,6 @@
                         </v-row>
                       </v-col>
                     </v-row>
-
-                    <v-row class="rowContainerWrapper pt-2">
-                      <v-col class="pa-0" cols="12" md="2">
-                        <div class="pb-2">Description</div>
-                      </v-col>
-                      <v-col class="pa-0" cols="12" md="3">
-                        <v-textarea
-                          v-model="requestObj.description"
-                          placeholder="Description"
-                          density="compact"
-                          variant="outlined"
-                          bg-color="white"
-                          hide-details
-                          rows="2"
-                        ></v-textarea>
-                      </v-col>
-                    </v-row>
-
                     <v-row class="rowContainerWrapper pt-2">
                       <v-col class="pa-0" cols="12" md="2">
                         <div class="pb-2">Local Authority Area</div>
@@ -852,6 +834,24 @@
                       >
                         Land Details
                       </v-row>
+                      <v-row class="rowContainerWrapper pt-0">
+                        <v-col
+                          class="pa-0"
+                          cols="12"
+                          md="2"
+                          style="align-self: center"
+                        >
+                          <div>House @ Land Value</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-checkbox
+                            density="compact"
+                            hide-details
+                            v-model="requestObj.houseAtLandValue"
+                            :color="primaryColor"
+                          ></v-checkbox>
+                        </v-col>
+                      </v-row>
 
                       <v-row class="rowContainerWrapper pt-0">
                         <v-col
@@ -878,7 +878,7 @@
                         v-if="requestObj.approvedSurveyPlan"
                       >
                         <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Approved Date</div>
+                          <div class="pb-2">Date of Survey</div>
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-date-input
@@ -894,16 +894,47 @@
                             @keydown.prevent
                           ></v-date-input>
                         </v-col>
+                        <v-col
+                          class="pa-0 pl-4"
+                          cols="12"
+                          md="2"
+                          style="align-self: center"
+                          v-if="
+                            approvedYearsDifference !== null &&
+                            approvedYearsDifference > 10
+                          "
+                        >
+                          <li
+                            style="font-weight: bold"
+                            :style="{ color: primaryColor }"
+                          >
+                            Resurvey required
+                          </li>
+                        </v-col>
                       </v-row>
                       <v-row class="rowContainerWrapper pt-2">
                         <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Land Extent (Perch)</div>
+                          <div class="pb-2">Permitted Use</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-select
+                            v-model="requestObj.permittedUse"
+                            hide-details
+                            density="compact"
+                            variant="outlined"
+                            :items="permittedUseList"
+                            placeholder="Select permitted use"
+                          >
+                          </v-select>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Extent (Perch)</div>
                         </v-col>
                         <v-col class="pa-0" cols="12" md="1">
                           <v-text-field
                             v-model.number="requestObj.landAreaPerch"
-                            min="0"
-                            type="number"
                             label=""
                             variant="outlined"
                             density="compact"
@@ -911,13 +942,31 @@
                             placeholder=""
                             bg-color="white"
                             hide-details
-                            v-on:keypress="isNumberPositive($event)"
+                            v-on:keypress="isFloatNumber($event)"
                           ></v-text-field>
                         </v-col>
                       </v-row>
                       <v-row class="rowContainerWrapper pt-2">
                         <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Land Shape</div>
+                          <div class="pb-2">Price Per Perch</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="1">
+                          <v-text-field
+                            v-model.number="requestObj.pricePerPerch"
+                            label=""
+                            variant="outlined"
+                            density="compact"
+                            persistent-counter
+                            placeholder=""
+                            bg-color="white"
+                            hide-details
+                            v-on:keypress="isFloatNumber($event)"
+                          ></v-text-field>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Shape</div>
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-select
@@ -926,14 +975,22 @@
                             density="compact"
                             variant="outlined"
                             :items="landShapeList"
+                            item-title="name"
+                            item-value="name"
                             placeholder="Select land shape"
                           >
+                            <template v-slot:item="{ props, item }">
+                              <v-list-item
+                                v-bind="props"
+                                :append-icon="item.raw.icon"
+                              ></v-list-item>
+                            </template>
                           </v-select>
                         </v-col>
                       </v-row>
                       <v-row class="rowContainerWrapper pt-2">
                         <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Land Direction</div>
+                          <div class="pb-2">Direction</div>
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-select
@@ -962,6 +1019,23 @@
                             placeholder="Select soil condition"
                           >
                           </v-select>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Road Frontage</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-text-field
+                            v-model="requestObj.roadFrontage"
+                            label=""
+                            variant="outlined"
+                            density="compact"
+                            placeholder=""
+                            bg-color="white"
+                            hide-details
+                          >
+                          </v-text-field>
                         </v-col>
                       </v-row>
 
@@ -1073,7 +1147,7 @@
                       </v-row>
                       <v-row class="rowContainerWrapper pt-2">
                         <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Noise and Population</div>
+                          <div class="pb-2">Noise and Pollution</div>
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-select
@@ -1082,7 +1156,7 @@
                             density="compact"
                             variant="outlined"
                             :items="noiseAndPopulationList"
-                            placeholder="Select noise and population"
+                            placeholder="Select noise and pollution"
                           >
                           </v-select>
                         </v-col>
@@ -1115,7 +1189,7 @@
                         "
                       >
                         <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Level Diff(ft)</div>
+                          <div class="pb-2">Level Difference(ft)</div>
                         </v-col>
                         <v-col class="pa-0" cols="12" md="1">
                           <v-text-field
@@ -1133,6 +1207,7 @@
                           ></v-text-field>
                         </v-col>
                       </v-row>
+
                       <v-row class="rowContainerWrapper pt-2">
                         <v-col class="pa-0" cols="12" md="2">
                           <div class="pb-2">
@@ -1532,7 +1607,7 @@
                                       gap: 3%;
                                     "
                                   >
-                                    <v-checkbox
+                                    <!-- <v-checkbox
                                       v-model="
                                         requestObj.rentInformation
                                           .includeManagementFee
@@ -1549,7 +1624,7 @@
                                       @update:modelValue="
                                         includeManagementFeeChanged('rent')
                                       "
-                                    ></v-checkbox>
+                                    ></v-checkbox> -->
                                     <v-checkbox
                                       v-model="
                                         requestObj.rentInformation.negotiable
@@ -1562,7 +1637,7 @@
                                   </div>
                                 </v-col>
                               </v-row>
-                              <v-row
+                              <!-- <v-row
                                 class="rowContainerWrapper"
                                 style="display: flex; align-items: center"
                               >
@@ -1624,7 +1699,7 @@
                                   >
                                   </v-select>
                                 </v-col>
-                              </v-row>
+                              </v-row> -->
                             </div>
                           </div>
                           <div v-if="requestObj.rentOrSell == 'SELL'">
@@ -1646,7 +1721,7 @@
                                 gap: 10px;
                               "
                             >
-                              <v-row
+                              <!-- <v-row
                                 class="rowContainerWrapper"
                                 style="display: flex; align-items: center"
                               >
@@ -1711,7 +1786,7 @@
                                   >
                                   </v-select>
                                 </v-col>
-                              </v-row>
+                              </v-row> -->
                               <v-row
                                 class="rowContainerWrapper"
                                 style="display: flex; align-items: center"
@@ -2294,6 +2369,24 @@
                             </v-col>
                           </v-row>
                         </v-col>
+                        <v-col class="px-0" cols="12">
+                          <v-row class="rowContainerWrapper pt-2">
+                            <v-col class="pa-0" cols="12" md="2">
+                              <div class="pb-2">Comments</div>
+                            </v-col>
+                            <v-col class="pa-0" cols="12" md="3">
+                              <v-textarea
+                                v-model="requestObj.description"
+                                placeholder="Comments"
+                                density="compact"
+                                variant="outlined"
+                                bg-color="white"
+                                hide-details
+                                rows="2"
+                              ></v-textarea>
+                            </v-col>
+                          </v-row>
+                        </v-col>
                       </v-row>
                     </v-col>
                   </v-col>
@@ -2693,6 +2786,10 @@ export default {
         inspectionPersonContact: "",
         inspectionInstruction: "",
         sameAsOwner: false,
+        permittedUse: null,
+        roadFrontage: null,
+        pricePerPerch: null,
+        houseAtLandValue: false,
       },
       sellerList: [],
       sellerStatusList: [
@@ -2758,7 +2855,13 @@ export default {
         "Commercial",
         "Semi Commercial",
       ],
-      accessRoadList: ["Carpetted", "Concrete", "Gravel", "Interlock", "Tar"],
+      accessRoadList: [
+        "Carpetted",
+        "Tared",
+        "Interlock paved",
+        "Concreted",
+        "Gravel",
+      ],
       // localAuthorityAreas: ["Gampaha", "Colombo"],
       viewDialog: false,
       addItemObj: {},
@@ -2776,15 +2879,33 @@ export default {
       }),
       hasError: false,
       townsList: [],
-      landShapeList: ["Square", "Rectangle", "Other"],
-      soilConditionList: ["Natural"],
-      neighbourhoodList: ["Residential", "Industrial", "Other"],
+      landShapeList: [
+        { name: "Square", icon: "mdi-square-outline" },
+        { name: "Rectangle", icon: "mdi-rectangle-outline" },
+        { name: "Trapezoid", icon: "mdi-rectangle-outline" },
+        { name: "Parallelogram", icon: "mdi-rectangle-outline" },
+        { name: "Circle", icon: "mdi-rectangle-outline" },
+        { name: "Ellipse", icon: "mdi-rectangle-outline" },
+        { name: "Rectangular Pentagon", icon: "mdi-rectangle-outline" },
+        { name: "Triangle", icon: "mdi-rectangle-outline" },
+        { name: "L Shape", icon: "mdi-rectangle-outline" },
+      ],
+      soilConditionList: ["Natural gravel", "Filled", "Marshy", "Sandy"],
+      neighbourhoodList: ["Residential", "Commercial", "Aggricultural"],
       noiseAndPopulationList: ["Insignificant", "Medium", "High"],
-      levelList: ["Road Level", "Below Road Level", "Above Road Level"],
+      levelList: ["Road Level", "Above Road Level", "Below Road Level"],
+      permittedUseList: ["use1", "use2"],
     };
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
+    approvedYearsDifference() {
+      if (!this.requestObj.approvedDate) return null;
+      const approvedDate = new Date(this.requestObj.approvedDate);
+      const currentDate = new Date();
+      const diffYears = currentDate.getFullYear() - approvedDate.getFullYear();
+      return diffYears;
+    },
     computedLocation() {
       if (
         this.requestObj.province &&
@@ -2964,6 +3085,17 @@ export default {
       let char = String.fromCharCode(e.keyCode);
       if (/^[0-9]+$/.test(char)) return true;
       else e.preventDefault();
+    },
+    isFloatNumber(e) {
+      let char = String.fromCharCode(e.keyCode);
+      let inputValue = e.target.value;
+      if (/^[0-9]$/.test(char)) {
+        return true;
+      }
+      if (char === "." && inputValue.length > 0 && !inputValue.includes(".")) {
+        return true;
+      }
+      e.preventDefault();
     },
     sellerStatusChanged() {
       this.requestObj.owners = null;
