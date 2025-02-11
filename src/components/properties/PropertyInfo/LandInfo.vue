@@ -460,7 +460,8 @@
         </v-row>
       </v-col>
     </v-row>
-    <v-row v-if="dataObj.approvedSurveyPlan"
+    <v-row
+      v-if="dataObj.approvedSurveyPlan"
       class="rowContainerWrapper"
       style="display: flex; align-items: center"
     >
@@ -473,7 +474,35 @@
           style="display: flex; align-items: center"
         >
           :
-          {{ dataObj.approvedDate != 0? getApprovedDate(dataObj.approvedDate) : "---" }}
+          {{
+            dataObj.approvedDate != 0
+              ? getApprovedDate(dataObj.approvedDate)
+              : "---"
+          }}
+        </v-row>
+      </v-col>
+    </v-row>
+    <v-row
+      class="rowContainerWrapper"
+      style="display: flex; align-items: center"
+      v-if="approvedYearsDifference !== null && approvedYearsDifference > 10"
+    >
+      <v-col class="pa-0" cols="12" md="2">
+        <v-row class="rowContainerWrapper"> Resurvey Required </v-row>
+      </v-col>
+      <v-col class="pa-0" cols="12" md="10">
+        <v-row
+          class="rowContainerWrapper"
+          style="display: flex; align-items: center;"
+        >
+          :
+          <v-checkbox-btn
+            hide-details
+            density="compact"
+            :model-value="true"
+            :color="primaryColor"
+            readonly
+          ></v-checkbox-btn>
         </v-row>
       </v-col>
     </v-row>
@@ -597,7 +626,8 @@
       </v-col>
       <v-col class="pa-0" cols="12" md="10">
         <v-row class="rowContainerWrapper">
-          : {{ dataObj.noiseAndPopulation ? dataObj.noiseAndPopulation : "---" }}
+          :
+          {{ dataObj.noiseAndPopulation ? dataObj.noiseAndPopulation : "---" }}
         </v-row>
       </v-col>
     </v-row>
@@ -611,7 +641,7 @@
         </v-row>
       </v-col>
     </v-row>
-    
+
     <v-row class="rowContainerWrapper" v-if="dataObj.level != 'Road Level'">
       <v-col class="pa-0" cols="12" md="2">
         <v-row class="rowContainerWrapper"> Level Diff(ft) </v-row>
@@ -645,7 +675,7 @@
           </v-checkbox>
         </v-row>
       </v-col>
-    </v-row>  
+    </v-row>
     <v-col class="pa-0">
       <div
         style="
@@ -900,9 +930,7 @@
         <v-row
           class="rowContainerWrapper"
           style="display: flex; align-items: center"
-          v-if="
-            !dataObj.rentInformation.includeManagementFee
-          "
+          v-if="!dataObj.rentInformation.includeManagementFee"
         >
           <v-col class="pa-0" cols="12" md="2">
             <div>Management Fee :</div>
@@ -935,9 +963,7 @@
         <v-row
           class="rowContainerWrapper"
           style="display: flex; align-items: center"
-          v-if="
-            !dataObj.sellInformation.includeManagementFee
-          "
+          v-if="!dataObj.sellInformation.includeManagementFee"
         >
           <v-col class="pa-0" cols="12" md="2">
             <div>Management Fee</div>
@@ -1115,6 +1141,13 @@ export default {
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
+    approvedYearsDifference() {
+      if (!this.dataObj.approvedDate) return null;
+      const approvedDate = new Date(this.dataObj.approvedDate);
+      const currentDate = new Date();
+      const diffYears = currentDate.getFullYear() - approvedDate.getFullYear();
+      return diffYears;
+    },
   },
   created() {
     this.dataObj = this.unitRequestObj;
@@ -1125,7 +1158,7 @@ export default {
   },
   methods: {
     getApprovedDate(epoch) {
-      return CommonFunctions.getReadableDate(epoch/1000);
+      return CommonFunctions.getReadableDate(epoch / 1000);
     },
     filterCategoryList(list) {
       if (
