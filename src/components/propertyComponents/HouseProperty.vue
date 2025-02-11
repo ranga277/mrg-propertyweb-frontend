@@ -1240,7 +1240,7 @@
                             placeholder=""
                             bg-color="white"
                             hide-details
-                            v-on:keypress="isNumberPositive($event)"
+                            v-on:keypress="isFloatNumber($event)"
                           ></v-text-field>
                         </v-col>
                       </v-row>
@@ -1667,6 +1667,23 @@
                             :items="viewsList"
                             :item-color="primaryColor"
                           ></v-combobox>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-2">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Year of construction</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="1">
+                          <v-text-field
+                            class="custom-error-field"
+                            v-model.number="requestObj.yearOfConstruction"
+                            hide-details
+                            variant="outlined"
+                            density="compact"
+                            :rules="[yearRule]"
+                            @keypress="isYearValid"
+                            required
+                          ></v-text-field>
                         </v-col>
                       </v-row>
                       <!-- <v-row class="rowContainerWrapper pt-2">
@@ -3713,6 +3730,7 @@ export default {
         inspectionInstruction: "",
         keyIsAvailable: false,
         sameAsOwner: false,
+        yearOfConstruction: null,
       },
       projectsList: [],
       sellerList: [],
@@ -3891,6 +3909,9 @@ export default {
         return true; // No validation needed if managementFee is 0 or less
       };
     },
+    yearRule() {
+      return (v) => (v >= 1800 && v <= new Date().getFullYear()) || "Enter a valid year";
+    }
   },
   watch: {
     computedLocation(newVal) {
@@ -4027,6 +4048,17 @@ export default {
       if (/^[0-9]+$/.test(char)) return true;
       else e.preventDefault();
     },
+    isFloatNumber(e) {
+      let char = String.fromCharCode(e.keyCode);
+      let inputValue = e.target.value;
+      if (/^[0-9]$/.test(char)) {
+        return true;
+      }
+      if (char === "." && inputValue.length > 0 && !inputValue.includes(".")) {
+        return true;
+      }
+      e.preventDefault();
+    },
     sellerStatusChanged() {
       this.requestObj.owners = null;
       this.requestObj.note = null;
@@ -4142,6 +4174,7 @@ export default {
         this.requestObj.electricity &&
         this.requestObj.exclusive !== null &&
         this.requestObj.exclusive !== "" &&
+        this.validateYear() &&
         this.validateRentOrSell() &&
         (this.requestObj.floors.length == 0 ||
           (this.requestObj.floors.length > 0 &&
@@ -4288,6 +4321,7 @@ export default {
         this.requestObj.electricity &&
         this.requestObj.exclusive !== null &&
         this.requestObj.exclusive !== "" &&
+        this.validateYear() &&
         this.validateRentOrSell() &&
         (this.requestObj.floors.length == 0 ||
           (this.requestObj.floors.length > 0 &&
@@ -5524,6 +5558,23 @@ export default {
         this.requestObj.sellInformation.managementFeeType = null;
       }
     },
+    isYearValid(e) {
+      let char = String.fromCharCode(e.keyCode);
+      if (!/^[0-9]$/.test(char)) {
+        e.preventDefault();
+      }
+    },
+    validateYear(){
+      if (this.requestObj.yearOfConstruction) {
+        if (this.requestObj.yearOfConstruction >= 1800 && this.requestObj.yearOfConstruction <= new Date().getFullYear()) {
+          return true;
+        } else {
+          return false;
+        }
+      } else{
+        return true;
+      }
+    }
   },
 };
 </script>
