@@ -100,7 +100,7 @@
             @click="overlay = !overlay"
           >
           </v-btn> -->
-                  <v-icon style="icon-color: #366bfd" class="ml-2 mr-0"
+                  <v-icon color="#366bfd" class="ml-2 mr-0"
                     >mdi-arrow-expand</v-icon
                   >
 

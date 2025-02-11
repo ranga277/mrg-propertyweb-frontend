@@ -894,6 +894,23 @@
                             @keydown.prevent
                           ></v-date-input>
                         </v-col>
+                        <v-col
+                          class="pa-0 pl-4"
+                          cols="12"
+                          md="2"
+                          style="align-self: center"
+                          v-if="
+                            approvedYearsDifference !== null &&
+                            approvedYearsDifference > 10
+                          "
+                        >
+                          <li
+                            style="font-weight: bold"
+                            :style="{ color: primaryColor }"
+                          >
+                            Resurvey required
+                          </li>
+                        </v-col>
                       </v-row>
                       <v-row class="rowContainerWrapper pt-2">
                         <v-col class="pa-0" cols="12" md="2">
@@ -1190,8 +1207,6 @@
                           ></v-text-field>
                         </v-col>
                       </v-row>
-
-                      
 
                       <v-row class="rowContainerWrapper pt-2">
                         <v-col class="pa-0" cols="12" md="2">
@@ -2840,7 +2855,13 @@ export default {
         "Commercial",
         "Semi Commercial",
       ],
-      accessRoadList: ["Carpetted", "Tared", "Interlock paved", "Concreted", "Gravel"],
+      accessRoadList: [
+        "Carpetted",
+        "Tared",
+        "Interlock paved",
+        "Concreted",
+        "Gravel",
+      ],
       // localAuthorityAreas: ["Gampaha", "Colombo"],
       viewDialog: false,
       addItemObj: {},
@@ -2878,6 +2899,13 @@ export default {
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
+    approvedYearsDifference() {
+      if (!this.requestObj.approvedDate) return null;
+      const approvedDate = new Date(this.requestObj.approvedDate);
+      const currentDate = new Date();
+      const diffYears = currentDate.getFullYear() - approvedDate.getFullYear();
+      return diffYears;
+    },
     computedLocation() {
       if (
         this.requestObj.province &&
@@ -4302,7 +4330,6 @@ export default {
         }
       }
     },
-    
   },
 };
 </script>
