@@ -673,9 +673,15 @@ class Service {
       .signIn({
         prompt: 'select_account', // Prevents the consent screen if the user is already logged in
       })
-      .then(() => {
+      .then((user) => {
+        console.log("emailUser1:",user.getBasicProfile());
+        const userProfile=user.getBasicProfile();
+        const userEmail=userProfile.getEmail();
+        console.log("emailUser2:",userEmail);
+
         // Set the logged-in status in sessionStorage after successful sign-in
         sessionStorage.setItem('loggedIn', 'true');
+        sessionStorage.setItem('userEmail',  userEmail);
         callback();
       })
       .catch((error) => errorCallback(error));
@@ -699,6 +705,7 @@ class Service {
       .then(() => {
         // Clear the sessionStorage logged-in status
         sessionStorage.removeItem('loggedIn');
+        sessionStorage.removeItem('userEmail');
         console.log("User signed out successfully");
         if (callback) callback();
       })
@@ -797,6 +804,16 @@ class Service {
     getPromotion(options, callback, errorCallback) {
         options.url = `/properties/${options.id}/promotion/${options.promotionId}`;
         options.method = Methods.GET;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+    getEmailTempalte(options, callback, errorCallback) {
+        options.url = "/common/list";
+        options.method =Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+    getEmailTempalteDetail(options, callback, errorCallback) {
+        options.url = "/common/object/detail";
+        options.method =Methods.POST;
         CALLERS.caller(options, callback, errorCallback);
     }
 
