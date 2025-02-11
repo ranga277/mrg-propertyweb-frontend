@@ -1156,7 +1156,7 @@
                             density="compact"
                             variant="outlined"
                             :items="noiseAndPopulationList"
-                            placeholder="Select noise and population"
+                            placeholder="Select noise and pollution"
                           >
                           </v-select>
                         </v-col>
