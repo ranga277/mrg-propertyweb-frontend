@@ -550,7 +550,7 @@
           </v-col>
           <v-col class="pa-0" cols="12" md="2">
             <v-text-field
-              v-model.number="item.noOfElevators"
+              v-model.number="item.noOfFloors"
               type="number"
               min="0"
               label=""
