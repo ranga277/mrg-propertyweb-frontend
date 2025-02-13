@@ -182,12 +182,12 @@
                     </v-col>
                     <v-col class="d-flex" cols="10">
 
+
                         <strong class="ma-1">:</strong>
                         <div class="ma-1" style="width:100%; max-width:500px; min-width:300px;">
+                            <!-- {{ this.propertyDetailObj.landAreaPerch }} -->
 
-                            <v-text-field v-model="subject.subject" hide-details="auto"
-                            readonly
-                                variant="outlined"></v-text-field>
+                            <v-text-field v-model="emailSubject" hide-details="auto" variant="outlined"></v-text-field>
 
 
 
@@ -257,10 +257,16 @@ export default {
             emailTempalteDetail: null,
             emailTempalteDetailBody: null,
             subjects: [
-                { propertyCategory: "HOUSE", subject: "This is the subject of property Category HOUSE" },
-                { propertyCategory: "APARTMENT", subject: "This is the subject of property Category APARTMENT" }
+                { propertyCategory: "HOUSE", type: "SELL", subject: "SALE OF " + this.propertyDetailObj.landAreaPerch + "PERCH LAND AT NO ." + this.propertyDetailObj.addressAssessmentNo + "," + this.propertyDetailObj.addressStreetName + "," + this.propertyDetailObj.addressTown + "- OWNED BY " + this.propertyDetailObj.sellerSalutation + " " + this.propertyDetailObj.sellerName },
+                { propertyCategory: "HOUSE", type: "RENT", subject: "This is the subject of property Category HOUSE_RENT" },
+                { propertyCategory: "APARTMENT", type: "SELL", subject: "This is the subject of property Category APARTMENT_SELL" },
+                { propertyCategory: "APARTMENT", type: "RENT", subject: "This is the subject of property Category APARTMENT_RENT" },
+                { propertyCategory: "LAND", type: "SELL", subject: "This is the subject of property Category LAND_SELL" },
+                { propertyCategory: "LAND", type: "RENT", subject: "This is the subject of property Category LAND_RENT" },
             ],
             subject: '',
+            emailSubject: '',
+
 
 
 
@@ -407,7 +413,7 @@ export default {
                     "To: " + this.primaryTo.join(", "),
                     "From:" + this.userEmail,
                     "Cc:" + this.ccTo.join(","),
-                    "Subject: Test Email",
+                    "Subject:" + this.emailSubject,
                     "MIME-Version: 1.0",
                     "Content-Type: text/html; charset=UTF-8",
                     "",
@@ -673,8 +679,30 @@ export default {
 
         },
         setSubject() {
+            if (!this.propertyDetailObj) return;
 
-            this.subject = this.subjects.find(sub => sub.propertyCategory === this.propertyDetailObj.propertyClass);
+            this.subjects = [
+                {
+                    propertyCategory: "HOUSE", type: "SELL",
+                    subject: "SALE OF " + this.propertyDetailObj.landAreaPerch + " PERCH LAND AT NO. " +
+                        this.propertyDetailObj.addressAssessmentNo + ", " +
+                        this.propertyDetailObj.addressStreetName + ", " +
+                        this.propertyDetailObj.addressTown + " - OWNED BY " +
+                        this.propertyDetailObj.sellerSalutation + " " +
+                        this.propertyDetailObj.sellerName
+                },
+                { propertyCategory: "HOUSE", type: "RENT", subject: "This is the subject of property Category HOUSE_RENT" },
+                { propertyCategory: "APARTMENT", type: "SELL", subject: "This is the subject of property Category APARTMENT_SELL" },
+                { propertyCategory: "APARTMENT", type: "RENT", subject: "This is the subject of property Category APARTMENT_RENT" },
+                { propertyCategory: "LAND", type: "SELL", subject: "This is the subject of property Category LAND_SELL" },
+                { propertyCategory: "LAND", type: "RENT", subject: "This is the subject of property Category LAND_RENT" },
+            ];
+
+
+
+            this.subject = this.subjects.find(sub => sub.propertyCategory === this.propertyDetailObj.propertyClass &&
+                sub.type === this.propertyDetailObj.rentOrSell);
+            this.emailSubject = this.subject?.subject.toUpperCase() || "";
 
         },
 
