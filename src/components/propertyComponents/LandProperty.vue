@@ -979,11 +979,23 @@
                             item-value="name"
                             placeholder="Select land shape"
                           >
+                            <template v-slot:selection="{ item }">
+                              <span v-html="item.raw.svg" class="mr-2"></span>
+                              {{ item.raw.name }}
+                            </template>
                             <template v-slot:item="{ props, item }">
                               <v-list-item
                                 v-bind="props"
-                                :append-icon="item.raw.icon"
-                              ></v-list-item>
+                                style="
+                                  display: flex;
+                                  align-items: center;
+                                  gap: 3%;
+                                "
+                              >
+                                <template v-slot:prepend>
+                                  <span v-html="item.raw.svg"></span>
+                                </template>
+                              </v-list-item>
                             </template>
                           </v-select>
                         </v-col>
@@ -2880,16 +2892,62 @@ export default {
       hasError: false,
       townsList: [],
       landShapeList: [
-        { name: "Square", icon: "mdi-square-outline" },
-        { name: "Rectangle", icon: "mdi-rectangle-outline" },
-        { name: "Trapezoid", icon: "mdi-rectangle-outline" },
-        { name: "Parallelogram", icon: "mdi-rectangle-outline" },
-        { name: "Circle", icon: "mdi-rectangle-outline" },
-        { name: "Ellipse", icon: "mdi-rectangle-outline" },
-        { name: "Rectangular Pentagon", icon: "mdi-rectangle-outline" },
-        { name: "Triangle", icon: "mdi-rectangle-outline" },
-        { name: "L Shape", icon: "mdi-rectangle-outline" },
+        {
+          name: "Square",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="16" height="16" stroke="black" stroke-width="2"/>
+          </svg>`,
+        },
+        {
+          name: "Rectangle",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="7" width="18" height="10" stroke="black" stroke-width="2"/>
+          </svg>`,
+        },
+        {
+          name: "Trapezoid",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="6,18 18,18 20,6 4,6" stroke="black" stroke-width="2" fill="none"/>
+          </svg>`,
+        },
+        {
+          name: "Parallelogram",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="5,18 19,18 14,6 0,6" stroke="black" stroke-width="2" fill="none"/>
+          </svg>`,
+        },
+        {
+          name: "Circle",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="8" stroke="black" stroke-width="2"/>
+          </svg>`,
+        },
+        {
+          name: "Ellipse",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="12" cy="12" rx="9" ry="6" stroke="black" stroke-width="2"/>
+          </svg>`,
+        },
+        {
+          name: "Rectangular Pentagon",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="12,3 22,9 18,20 6,20 2,9" stroke="black" stroke-width="2" fill="none"/>
+          </svg>`,
+        },
+        {
+          name: "Triangle",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="12,4 20,18 4,18" stroke="black" stroke-width="2" fill="none"/>
+          </svg>`,
+        },
+        {
+          name: "L Shape",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4 H12 V16 H20 V20 H4 Z" stroke="black" stroke-width="2" fill="none"/>
+          </svg>`,
+        },
       ],
+
       soilConditionList: ["Natural gravel", "Filled", "Marshy", "Sandy"],
       neighbourhoodList: ["Residential", "Commercial", "Aggricultural"],
       noiseAndPopulationList: ["Insignificant", "Medium", "High"],
