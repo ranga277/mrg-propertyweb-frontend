@@ -218,7 +218,7 @@
       </v-row> -->
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
-          <v-row class="rowContainerWrapper"> Land Assessment Number </v-row>
+          <v-row class="rowContainerWrapper"> Assessment Number </v-row>
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
           <v-row class="rowContainerWrapper">
@@ -290,16 +290,6 @@
             <v-icon left>mdi-content-copy</v-icon>
             {{ buttonText }}
           </v-btn>
-        </v-col>
-      </v-row>
-      <v-row class="rowContainerWrapper">
-        <v-col class="pa-0" cols="12" md="2">
-          <v-row class="rowContainerWrapper"> Description </v-row>
-        </v-col>
-        <v-col class="pa-0" cols="12" md="10">
-          <v-row class="rowContainerWrapper">
-            : {{ dataObj.description ? dataObj.description : "---" }}
-          </v-row>
         </v-col>
       </v-row>
       <v-row class="rowContainerWrapper">
@@ -508,7 +498,7 @@
     </v-row>
     <v-row class="rowContainerWrapper">
       <v-col class="pa-0" cols="12" md="2">
-        <v-row class="rowContainerWrapper"> Land Extent (perches) </v-row>
+        <v-row class="rowContainerWrapper"> Extent (perches) </v-row>
       </v-col>
       <v-col class="pa-0" cols="12" md="10">
         <v-row class="rowContainerWrapper">
@@ -516,9 +506,29 @@
         </v-row>
       </v-col>
     </v-row>
+    <v-row class="rowContainerWrapper" v-if="dataObj.rentOrSell == 'SELL'">
+      <v-col class="pa-0" cols="12" md="2">
+        <v-row class="rowContainerWrapper"> Price Per Perch </v-row>
+      </v-col>
+      <v-col class="pa-0" cols="12" md="10">
+        <v-row class="rowContainerWrapper">
+          : {{ dataObj.pricePerPerch ? getWithCommas(dataObj.pricePerPerch) : "---" }}
+        </v-row>
+      </v-col>
+    </v-row>
+    <v-row class="rowContainerWrapper" v-if="dataObj.rentOrSell == 'SELL'">
+      <v-col class="pa-0" cols="12" md="2">
+        <v-row class="rowContainerWrapper"> Total Value </v-row>
+      </v-col>
+      <v-col class="pa-0" cols="12" md="10">
+        <v-row class="rowContainerWrapper">
+          : {{ dataObj.totalValue ? getWithCommas(dataObj.totalValue) : "---" }}
+        </v-row>
+      </v-col>
+    </v-row>
     <v-row class="rowContainerWrapper">
       <v-col class="pa-0" cols="12" md="2">
-        <v-row class="rowContainerWrapper"> Land Shape </v-row>
+        <v-row class="rowContainerWrapper"> Shape </v-row>
       </v-col>
       <v-col class="pa-0" cols="12" md="10">
         <v-row class="rowContainerWrapper">
@@ -528,7 +538,7 @@
     </v-row>
     <v-row class="rowContainerWrapper">
       <v-col class="pa-0" cols="12" md="2">
-        <v-row class="rowContainerWrapper"> Land Direction </v-row>
+        <v-row class="rowContainerWrapper"> Direction </v-row>
       </v-col>
       <v-col class="pa-0" cols="12" md="10">
         <v-row class="rowContainerWrapper">
@@ -543,6 +553,16 @@
       <v-col class="pa-0" cols="12" md="10">
         <v-row class="rowContainerWrapper">
           : {{ dataObj.soilCondition ? dataObj.soilCondition : "---" }}
+        </v-row>
+      </v-col>
+    </v-row>
+    <v-row class="rowContainerWrapper">
+      <v-col class="pa-0" cols="12" md="2">
+        <v-row class="rowContainerWrapper"> Road Frontage </v-row>
+      </v-col>
+      <v-col class="pa-0" cols="12" md="10">
+        <v-row class="rowContainerWrapper">
+          : {{ dataObj.roadFrontage ? dataObj.roadFrontage : "---" }}
         </v-row>
       </v-col>
     </v-row>
@@ -571,12 +591,39 @@
         <v-row class="rowContainerWrapper"> Application </v-row>
       </v-col>
       <v-col class="pa-0" cols="12" md="10">
-        <v-row class="rowContainerWrapper">
-          : {{ dataObj.application ? dataObj.application : "---" }}
-        </v-row>
+        <div style="display: flex; align-items: center">
+            :
+            <div
+              style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px"
+            >
+              <div
+                v-for="(item, idx) in filterCategoryList(applicationList)"
+                :key="idx"
+                style="
+                  display: flex;
+                  gap: 10px;
+                  align-items: center;
+                  width: fit-content;
+                "
+              >
+                <v-checkbox
+                  :color="primaryColor"
+                  v-model="dataObj.application"
+                  :value="item.value"
+                  :label="item.name"
+                  hide-details
+                  density="compact"
+                  readonly
+                ></v-checkbox>
+                <!-- <div style="width: 100%">
+                          {{ item.name }}
+                        </div> -->
+              </div>
+            </div>
+          </div>
       </v-col>
     </v-row>
-    <v-row
+    <!-- <v-row
       class="rowContainerWrapper"
       style="display: flex; align-items: center"
     >
@@ -597,6 +644,49 @@
             readonly
           >
           </v-checkbox>
+        </v-row>
+      </v-col>
+    </v-row> -->
+    <v-row
+      class="rowContainerWrapper"
+      style="display: flex; align-items: center"
+    >
+      <v-col class="pa-0" cols="12" md="2">
+        <v-row class="rowContainerWrapper"> House @ Land value </v-row>
+      </v-col>
+      <v-col class="pa-0" cols="12" md="10">
+        <v-row
+          class="rowContainerWrapper"
+          style="display: flex; align-items: center"
+        >
+          :
+          <v-checkbox
+            v-model="dataObj.houseAtLandValue"
+            hide-details
+            density="compact"
+            :color="primaryColor"
+            readonly
+          >
+          </v-checkbox>
+        </v-row>
+      </v-col>
+    </v-row>
+    <v-row
+      class="rowContainerWrapper"
+      v-if="
+        dataObj.houseAtLandValue &&
+        dataObj.referencePropertyId
+      "
+    >
+      <v-col class="pa-0" cols="12" md="2">
+        <v-row class="rowContainerWrapper">Related House Property ID </v-row>
+      </v-col>
+      <v-col class="pa-0" cols="12" md="10">
+        <v-row class="rowContainerWrapper">
+          :
+          {{
+            dataObj.referencePropertyId ? dataObj.referencePropertyId : "---"
+          }}
         </v-row>
       </v-col>
     </v-row>
@@ -622,7 +712,7 @@
     </v-row>
     <v-row class="rowContainerWrapper">
       <v-col class="pa-0" cols="12" md="2">
-        <v-row class="rowContainerWrapper"> Noise and Population </v-row>
+        <v-row class="rowContainerWrapper"> Noise and Pollution </v-row>
       </v-col>
       <v-col class="pa-0" cols="12" md="10">
         <v-row class="rowContainerWrapper">
@@ -1080,6 +1170,16 @@
         </v-col>
       </v-row>
     </div>
+    <v-row class="rowContainerWrapper pt-4">
+        <v-col class="pa-0" cols="12" md="2">
+          <v-row class="rowContainerWrapper"> Comments </v-row>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="10">
+          <v-row class="rowContainerWrapper">
+            : {{ dataObj.description ? dataObj.description : "---" }}
+          </v-row>
+        </v-col>
+      </v-row>
   </v-col>
 </template>
 
@@ -1099,6 +1199,28 @@ export default {
       btnColor: ColorVariables.mainBtnColor,
       dataObj: {},
       categoryList: [],
+      applicationList: [
+        {
+          name: "Residential",
+          value: "RESIDENTIAL",
+        },
+        {
+          name: "Agricultural",
+          value: "AGRICULTURAL",
+        },
+        {
+          name: "Commercial",
+          value: "COMMERCIAL",
+        },
+        {
+          name: "Semi Commercial",
+          value: "SEMI_COMMERCIAL",
+        },
+        {
+          name: "Main Road Facing",
+          value: "MAIN_ROAD_FACING",
+        },
+      ],
       landmarksHeaders: [
         { title: "Landmarks", key: "name" },
         { title: "Distance", key: "distance" },

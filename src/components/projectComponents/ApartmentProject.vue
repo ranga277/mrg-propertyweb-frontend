@@ -1606,6 +1606,11 @@ export default {
           selected: false,
           checkBoxVisible: false,
         },
+        {
+          name: "Under Sales Agreement",
+          selected: false,
+          checkBoxVisible: false,
+        },
       ],
       locationPinValue: "",
       selectedTowerIdx: null,

@@ -1075,7 +1075,7 @@
                           ></v-text-field>
                         </v-col>
                         <v-col class="pa-0 pl-4" cols="12" md="2">
-                          <div class="pb-2">No of ACs</div>
+                          <div class="pb-2">No. of ACs</div>
                         </v-col>
                         <v-col class="pa-0" cols="12" md="1">
                           <v-text-field
@@ -1155,7 +1155,7 @@
                       <v-row class="rowContainerWrapper pt-2">
                         <v-col class="pa-0" cols="12" md="2">
                           <div style="display: flex; gap: 5px">
-                            No.of Floors
+                            No. of Floors
                           </div>
                         </v-col>
                         <v-col class="pa-0" cols="12" md="1">
@@ -1175,29 +1175,72 @@
                       >
                       </v-row>
 
-                      <v-row class="rowContainerWrapper pt-4">
+                      <v-row class="rowContainerWrapper pt-4" style="display: flex; align-items: center">
                         <v-col class="pa-0" cols="12" md="2">
                           <div class="pb-2">Application</div>
                         </v-col>
+                        
+                        <v-col class="pa-0" cols="12" md="10">
+                          <div
+                            style="
+                              display: flex;
+                              gap: 10px;
+                              flex-wrap: wrap;
+                              font-size: 15px;
+                            "
+                          >
+                            <div
+                              v-for="(item, idx) in filterCategoryList(
+                                applicationList
+                              )"
+                              :key="idx"
+                              style="
+                                display: flex;
+                                gap: 10px;
+                                align-items: center;
+                                width: fit-content;
+                              "
+                            >
+                              <v-checkbox
+                                :color="primaryColor"
+                                v-model="requestObj.application"
+                                :value="item.value"
+                                :label="item.name"
+                                hide-details
+                                density="compact"
+                              ></v-checkbox>
+                              <!-- :error="hasError" -->
+                              <!-- <div style="width: 100%">
+                          {{ item.name }}
+                        </div> -->
+                            </div>
+                          </div>
+                        </v-col>
+                        
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-0">
+                        <v-col
+                          class="pa-0"
+                          cols="12"
+                          md="2"
+                          style="align-self: center"
+                        >
+                          <div>House @ Land Value</div>
+                        </v-col>
                         <v-col class="pa-0" cols="12" md="3">
-                          <v-select
-                            v-model="requestObj.application"
-                            hide-details
-                            density="compact"
-                            variant="outlined"
-                            :items="applicationList"
-                            item-title=""
-                            item-value=""
-                            placeholder="Select application type"
-                            :readonly="
+                          <v-checkbox
+                          :readonly="
                               $route.query.id != 'x' &&
-                              requestObj.application == 'House @ Land Value' &&
+                              requestObj.houseAtLandValue &&
                               requestObj.referencePropertyId
                                 ? true
                                 : false
                             "
-                          >
-                          </v-select>
+                            density="compact"
+                            hide-details
+                            v-model="requestObj.houseAtLandValue"
+                            :color="primaryColor"
+                          ></v-checkbox>
                         </v-col>
                         <v-col
                           class="pa-0 pl-4"
@@ -1206,7 +1249,7 @@
                           style="align-self: center"
                           v-if="
                             $route.query.id != 'x' &&
-                            requestObj.application == 'House @ Land Value' &&
+                            requestObj.houseAtLandValue &&
                             requestObj.referencePropertyId
                           "
                         >
@@ -1671,7 +1714,7 @@
                       </v-row>
                       <v-row class="rowContainerWrapper pt-2">
                         <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Year of construction</div>
+                          <div class="pb-2">Year of Construction</div>
                         </v-col>
                         <v-col class="pa-0" cols="12" md="1">
                           <v-text-field
@@ -3599,7 +3642,7 @@
             class="mb-5"
             style="font-size: 18px; display: flex; font-weight: bold"
           >
-            Application type selected as 'House at Land Value'
+            Selected 'House at Land Value'
           </div>
           <div
             class="mb-5"
@@ -3694,7 +3737,7 @@ export default {
         condition: null,
         accessRoad: null,
         roadWidth: 0,
-        application: null,
+        application: [],
         views: [],
         noOfFloors: 0,
         floors: [],
@@ -3731,6 +3774,7 @@ export default {
         keyIsAvailable: false,
         sameAsOwner: false,
         yearOfConstruction: null,
+        houseAtLandValue: false,
       },
       projectsList: [],
       sellerList: [],
@@ -3805,11 +3849,22 @@ export default {
         "Other",
       ],
       applicationList: [
-        "Residential",
-        "Commercial",
-        "Semi Commercial",
-        "Main Road Facing",
-        "House @ Land Value",
+        {
+          name: "Residential",
+          value: "RESIDENTIAL",
+        },
+        {
+          name: "Agricultural",
+          value: "AGRICULTURAL",
+        },
+        {
+          name: "Commercial",
+          value: "COMMERCIAL",
+        },
+        {
+          name: "Semi Commercial",
+          value: "SEMI_COMMERCIAL",
+        },
       ],
       accessRoadList: ["Carpetted", "Concrete", "Gravel", "Interlock", "Tar"],
       indoorFeatures: [
@@ -4052,6 +4107,9 @@ export default {
       let char = String.fromCharCode(e.keyCode);
       let inputValue = e.target.value;
       if (/^[0-9]$/.test(char)) {
+        if (inputValue.length === 0 && char === "0") {
+          e.preventDefault();
+        }
         return true;
       }
       if (char === "." && inputValue.length > 0 && !inputValue.includes(".")) {
@@ -4186,7 +4244,7 @@ export default {
         this.updateActualValue("Save");
         if (
           this.$route.params.id == "x" &&
-          this.requestObj.application == "House @ Land Value"
+          this.requestObj.houseAtLandValue
         ) {
           this.showApplicationConfirmDialog = true;
         } else {
