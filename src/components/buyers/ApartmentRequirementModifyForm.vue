@@ -971,6 +971,8 @@ export default {
         this.inputObj.budgetMin = 0;
         this.inputObj.budgetMaxFormatted = "";
         this.inputObj.budgetMinFormatted = "";
+        this.inputObj.expectedBudget = 0;
+        this.inputObj.expectedBudgetFormatted = "";
       }
     },
     preferedProjectChanged() {
