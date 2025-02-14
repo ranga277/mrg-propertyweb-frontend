@@ -630,6 +630,7 @@
     <v-row
       class="rowContainerWrapper"
       style="display: flex; align-items: center"
+      v-if="dataObj.rentOrSell == 'SELL'"
     >
       <v-col class="pa-0" cols="12" md="2">
         <v-row class="rowContainerWrapper"> House @ Land value </v-row>
