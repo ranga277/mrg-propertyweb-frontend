@@ -2079,7 +2079,7 @@ export default {
     cancel() {
       this.setProcessing(false);
       this.$emit("addButtonDisable"),
-        this.$emit("updatePromotionsList"),
+        this.$emit("updatePromotionsList", this.item.promotionId);
         this.setProcessing(false);
     },
 
