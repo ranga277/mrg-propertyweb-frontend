@@ -1175,11 +1175,14 @@
                       >
                       </v-row>
 
-                      <v-row class="rowContainerWrapper pt-4" style="display: flex; align-items: center">
+                      <v-row
+                        class="rowContainerWrapper pt-4"
+                        style="display: flex; align-items: center"
+                      >
                         <v-col class="pa-0" cols="12" md="2">
                           <div class="pb-2">Application</div>
                         </v-col>
-                        
+
                         <v-col class="pa-0" cols="12" md="10">
                           <div
                             style="
@@ -1190,9 +1193,7 @@
                             "
                           >
                             <div
-                              v-for="(item, idx) in filterCategoryList(
-                                applicationList
-                              )"
+                              v-for="(item, idx) in applicationList"
                               :key="idx"
                               style="
                                 display: flex;
@@ -1216,7 +1217,6 @@
                             </div>
                           </div>
                         </v-col>
-                        
                       </v-row>
                       <v-row class="rowContainerWrapper pt-0">
                         <v-col
@@ -1229,7 +1229,7 @@
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-checkbox
-                          :readonly="
+                            :readonly="
                               $route.query.id != 'x' &&
                               requestObj.houseAtLandValue &&
                               requestObj.referencePropertyId
@@ -3854,16 +3854,16 @@ export default {
           value: "RESIDENTIAL",
         },
         {
-          name: "Agricultural",
-          value: "AGRICULTURAL",
-        },
-        {
           name: "Commercial",
           value: "COMMERCIAL",
         },
         {
           name: "Semi Commercial",
           value: "SEMI_COMMERCIAL",
+        },
+        {
+          name: "Main Road Facing",
+          value: "MAIN_ROAD_FACING",
         },
       ],
       accessRoadList: ["Carpetted", "Concrete", "Gravel", "Interlock", "Tar"],
@@ -3965,8 +3965,9 @@ export default {
       };
     },
     yearRule() {
-      return (v) => (v >= 1800 && v <= new Date().getFullYear()) || "Enter a valid year";
-    }
+      return (v) =>
+        (v >= 1800 && v <= new Date().getFullYear()) || "Enter a valid year";
+    },
   },
   watch: {
     computedLocation(newVal) {
@@ -4242,10 +4243,7 @@ export default {
       ) {
         this.setProcessing(true);
         this.updateActualValue("Save");
-        if (
-          this.$route.params.id == "x" &&
-          this.requestObj.houseAtLandValue
-        ) {
+        if (this.$route.params.id == "x" && this.requestObj.houseAtLandValue) {
           this.showApplicationConfirmDialog = true;
         } else {
           const options = {
@@ -5622,17 +5620,20 @@ export default {
         e.preventDefault();
       }
     },
-    validateYear(){
+    validateYear() {
       if (this.requestObj.yearOfConstruction) {
-        if (this.requestObj.yearOfConstruction >= 1800 && this.requestObj.yearOfConstruction <= new Date().getFullYear()) {
+        if (
+          this.requestObj.yearOfConstruction >= 1800 &&
+          this.requestObj.yearOfConstruction <= new Date().getFullYear()
+        ) {
           return true;
         } else {
           return false;
         }
-      } else{
+      } else {
         return true;
       }
-    }
+    },
   },
 };
 </script>

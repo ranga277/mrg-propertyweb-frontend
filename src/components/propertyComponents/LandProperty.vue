@@ -1134,9 +1134,7 @@
                             "
                           >
                             <div
-                              v-for="(item, idx) in filterCategoryList(
-                                applicationList
-                              )"
+                              v-for="(item, idx) in applicationList"
                               :key="idx"
                               style="
                                 display: flex;
