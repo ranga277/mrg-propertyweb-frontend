@@ -493,12 +493,12 @@
         <v-checkbox
           :color="primaryBtnColor"
           v-model="inputObj.application"
-          :value="item"
+          :value="item.value"
           hide-details
           density="compact"
         ></v-checkbox>
         <div style="width: 100%">
-          {{ item }}
+          {{ item.name }}
         </div>
       </div>
     </div>
@@ -946,11 +946,22 @@ export default {
       electricityTypes: ["3-Phase", "Single Phase"],
       conditionTypes: ["Brand New", "Refurbished", "Used"],
       applicationTypes: [
-        "Residential",
-        "Commercial",
-        "Semi Commercial",
-        "Main Road Facing",
-        "House @ Land Value",
+        {
+          name: "Residential",
+          value: "RESIDENTIAL",
+        },
+        {
+          name: "Commercial",
+          value: "COMMERCIAL",
+        },
+        {
+          name: "Semi Commercial",
+          value: "SEMI_COMMERCIAL",
+        },
+        {
+          name: "Main Road Facing",
+          value: "MAIN_ROAD_FACING",
+        },
       ],
       directionsTypes: [
         "North",

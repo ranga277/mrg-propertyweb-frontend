@@ -5,7 +5,7 @@
   "categories": [],
   "transactionType": "RENT",
   "acceptableLocations": [],
-  "age": null,
+  "age": "",
   "sqftAreaFilter": false,
   "sqftAreaMin": 0,
   "sqftAreaMax": 0,

@@ -601,7 +601,7 @@
               style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px"
             >
               <div
-                v-for="(item, idx) in filterCategoryList(applicationList)"
+                v-for="(item, idx) in applicationList"
                 :key="idx"
                 style="
                   display: flex;
@@ -1852,16 +1852,16 @@ export default {
           value: "RESIDENTIAL",
         },
         {
-          name: "Agricultural",
-          value: "AGRICULTURAL",
-        },
-        {
           name: "Commercial",
           value: "COMMERCIAL",
         },
         {
           name: "Semi Commercial",
           value: "SEMI_COMMERCIAL",
+        },
+        {
+          name: "Main Road Facing",
+          value: "MAIN_ROAD_FACING",
         },
       ],
     };

@@ -369,12 +369,12 @@
         <v-checkbox
           :color="primaryBtnColor"
           v-model="inputObj.application"
-          :value="item"
+          :value="item.value"
           hide-details
           density="compact"
         ></v-checkbox>
         <div style="width: 100%">
-          {{ item }}
+          {{ item.name }}
         </div>
       </div>
     </div>
@@ -725,10 +725,26 @@ export default {
       noiseAndPopulationTypes: ["Insignificant", "Medium", "High"],
       landShapeTypes: ["Square", "Rectangle", "Other"],
       applicationTypes: [
-        "Residential",
-        "Agricultural",
-        "Commercial",
-        "Semi Commercial",
+      {
+          name: "Residential",
+          value: "RESIDENTIAL",
+        },
+        {
+          name: "Agricultural",
+          value: "AGRICULTURAL",
+        },
+        {
+          name: "Commercial",
+          value: "COMMERCIAL",
+        },
+        {
+          name: "Semi Commercial",
+          value: "SEMI_COMMERCIAL",
+        },
+        {
+          name: "Main Road Facing",
+          value: "MAIN_ROAD_FACING",
+        },
       ],
       directionsTypes: [
         "North",
