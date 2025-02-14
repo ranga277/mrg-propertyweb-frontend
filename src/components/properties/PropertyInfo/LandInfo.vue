@@ -597,7 +597,7 @@
               style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px"
             >
               <div
-                v-for="(item, idx) in filterCategoryList(applicationList)"
+                v-for="(item, idx) in applicationList"
                 :key="idx"
                 style="
                   display: flex;
