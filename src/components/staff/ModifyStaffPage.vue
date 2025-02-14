@@ -638,7 +638,8 @@
       </v-row>
       <v-row class="rowContainerWrapper px-3 pt-3 pb-1">
         <v-col
-          cols="12" md="12"
+          cols="12"
+          md="12"
           class="main-v-card-border-color-class"
           style="border-radius: 10px; background-color: white"
         >
@@ -810,7 +811,8 @@
       </v-row>
       <v-row class="rowContainerWrapper px-3 pt-3 pb-1">
         <v-col
-          cols="12" md="12"
+          cols="12"
+          md="12"
           class="main-v-card-border-color-class"
           style="border-radius: 10px; background-color: white"
         >
@@ -1220,7 +1222,7 @@ export default {
     }
   },
   methods: {
-    ...mapActions(["setProcessing"]),
+    ...mapActions(["setProcessing", "setUserDetails"]),
     blockFirstZeroMax(event) {
       if (this.formattedPriceMax.length === 0 && event.key === "0") {
         event.preventDefault();
@@ -1827,6 +1829,9 @@ export default {
           Service.updateStaff(
             options,
             (response) => {
+              if (this.getUser && this.getUser.id == options.data.staffId) {
+                this.setUserDetails(response.data);
+              }
               this.$router.push("/staff/" + response.data.staffId);
               setTimeout(() => {
                 this.resetData();

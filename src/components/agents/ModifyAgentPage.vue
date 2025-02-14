@@ -1137,7 +1137,7 @@ export default {
     }
   },
   methods: {
-    ...mapActions(["setProcessing"]),
+    ...mapActions(["setProcessing", "setUserDetails"]),
     blockFirstZeroMax(event) {
       if (this.formattedPriceMax.length === 0 && event.key === "0") {
         event.preventDefault();
@@ -1677,6 +1677,9 @@ export default {
           Service.updateAgent(
             options,
             (response) => {
+              if (this.getUser && this.getUser.id == options.data.agentId) {
+                this.setUserDetails(response.data);
+              }
               this.$router.push("/agents/" + response.data.agentId);
               setTimeout(() => {
                 this.resetData();
