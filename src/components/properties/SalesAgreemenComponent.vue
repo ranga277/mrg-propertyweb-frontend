@@ -10,6 +10,7 @@
                     <v-col cols="2">
                         <div class="ma-1">
                             <strong>Name</strong>
+                            
                         </div>
 
                     </v-col>
@@ -20,10 +21,10 @@
 
 
                         <div class="ma-1">
-                            <p>{{ propertyDetailObj.sellerSalutation }}</p>
+                            <p  style="color:black;">{{ propertyDetailObj.sellerSalutation }}</p>
 
                         </div>
-                        <div class="ma-1">
+                        <div class="ma-1" style="color:black;">
                             <p>{{ propertyDetailObj.sellerName }}</p>
                         </div>
                     </v-col>
@@ -38,14 +39,15 @@
                     <v-col class="d-flex" cols="10">
 
                         <strong class="ma-1">:</strong>
+                        <!-- {{ this.propertyDetailObj }} -->
 
 
 
-                        <div class="ma-1">
+                        <div class="ma-1"  style="color:black;" >
                             <p>{{ getUserDetails.salutation }}</p>
 
                         </div>
-                        <div class="ma-1">
+                        <div class="ma-1"  style="color:black;">
                             <p> {{ getUserDetails.fullName }}</p>
                         </div>
                     </v-col>
@@ -217,17 +219,22 @@
                 <strong>Email Preview</strong>
                 <div style="border:1px solid; border-radius: 5px; padding: 10px;">
 
-                    <div class="ma-1 d-flex">
+                    <!-- <div class="ma-1 d-flex">
                         <p class="ma-1">Dear</p>
                         <p class="ma-1">{{ propertyDetailObj.sellerSalutation }}</p>
                         <p class="ma-1">{{ propertyDetailObj.sellerName }}</p>
 
-                    </div>
+                    </div> -->
+                  
 
+    <!-- Use v-html to render the HTML string -->
+    <div v-html="emailTempalteDetailBody"></div>
+
+<!-- 
                     <v-textarea v-model="emailTempalteDetailBody" density="compact" variant="plain" bg-color="white"
                         readonly>
 
-                    </v-textarea>
+                    </v-textarea> -->
                     <!-- <v-img v-if="imageUrl" :src="imageUrl" max-width="200"></v-img>  -->
                 </div>
                 <div class="d-flex justify-center align-center ma-1">
@@ -256,13 +263,15 @@ export default {
             userEmail: null,
             emailTempalteDetail: null,
             emailTempalteDetailBody: null,
+            project:null,
             subjects: [
-                { propertyCategory: "HOUSE", type: "SELL", subject: "SALE OF " + this.propertyDetailObj.landAreaPerch + "PERCH LAND AT NO ." + this.propertyDetailObj.addressAssessmentNo + "," + this.propertyDetailObj.addressStreetName + "," + this.propertyDetailObj.addressTown + "- OWNED BY " + this.propertyDetailObj.sellerSalutation + " " + this.propertyDetailObj.sellerName },
-                { propertyCategory: "HOUSE", type: "RENT", subject: "This is the subject of property Category HOUSE_RENT" },
-                { propertyCategory: "APARTMENT", type: "SELL", subject: "This is the subject of property Category APARTMENT_SELL" },
-                { propertyCategory: "APARTMENT", type: "RENT", subject: "This is the subject of property Category APARTMENT_RENT" },
-                { propertyCategory: "LAND", type: "SELL", subject: "This is the subject of property Category LAND_SELL" },
-                { propertyCategory: "LAND", type: "RENT", subject: "This is the subject of property Category LAND_RENT" },
+        //    {propertyCategory: "HOUSE", type: "SELL", subject: "SALE OF " + this.propertyDetailObj.landAreaPerch + "PERCH LAND AT NO ." + this.propertyDetailObj.addressAssessmentNo + "," + this.propertyDetailObj.addressStreetName + "," + this.propertyDetailObj.addressTown + "- OWNED BY " + this.propertyDetailObj.sellerSalutation + " " + this.propertyDetailObj.sellerName },                
+        //     { propertyCategory: "HOUSE", type: "RENT", subject: "LEASE OF " + this.propertyDetailObj.landAreaPerch + "PERCH LAND AT NO ." + this.propertyDetailObj.addressAssessmentNo + "," + this.propertyDetailObj.addressStreetName + "," + this.propertyDetailObj.addressTown + "- OWNED BY " + this.propertyDetailObj.sellerSalutation + " " + this.propertyDetailObj.sellerName },
+          
+        //         { propertyCategory: "APARTMENT", type: "SELL", subject: "This is the subject of property Category APARTMENT_SELL" },
+        //         { propertyCategory: "APARTMENT", type: "RENT", subject: "This is the subject of property Category APARTMENT_RENT" },
+        //         { propertyCategory: "LAND", type: "SELL", subject: "This is the subject of property Category LAND_SELL" },
+        //         { propertyCategory: "LAND", type: "RENT", subject: "This is the subject of property Category LAND_RENT" },
             ],
             subject: '',
             emailSubject: '',
@@ -337,8 +346,17 @@ export default {
             handler(newVal) {
                 if (newVal) {
                     // console.log("Updated propertyDetailObj:", newVal);
-                    this.getSeller();
-                    this.setSubject();
+                    if(newVal.sellerId){
+                        this.getSeller();
+                    }               
+                   
+
+                    if(newVal.projectId){
+                       this.getProject();                        
+                    }
+                
+                   
+                   
 
                 }
             },
@@ -348,7 +366,7 @@ export default {
             handler(newVal) {
                 if (newVal) {
                     // console.log("Updated propertyDetailObj:", newVal);
-                    this.getAccount();
+                    // this.getAccount();
 
                 }
             },
@@ -395,6 +413,10 @@ export default {
             console.log("login user Email1", sessionStorage.getItem('userEmail'));
             this.userEmail = sessionStorage.getItem('userEmail') ? sessionStorage.getItem('userEmail') : null;
             console.log("login user Email2", this.userEmail);
+//             const encodedBody = btoa(
+//   new TextEncoder().encode(this.emailTempalteDetailBody).reduce((data, byte) => data + String.fromCharCode(byte), "")
+// );
+
 
             if (this.userEmail) {
 
@@ -421,9 +443,9 @@ export default {
                 ].join("\n");
                 console.log(email);
 
-
+              
                 // Encode email in Base64 URL-safe format
-                const base64EncodedEmail = btoa(email)
+                const base64EncodedEmail = btoa(unescape(encodeURIComponent(email)))
                     .replace(/\+/g, "-")
                     .replace(/\//g, "_")
                     .replace(/=+$/, "");
@@ -562,11 +584,11 @@ export default {
         },
 
         getSeller() {
-
-
+            
             const options = {
-                id: this.propertyDetailObj.sellerId,
+                id:this.propertyDetailObj.sellerId,
             };
+            console.log(options);
             Service.getSeller(
                 options,
                 (response) => {
@@ -575,6 +597,7 @@ export default {
                     this.categorizeToEmails();
                     this.setToemails = this.selerEmails;
                     console.log(this.seller);
+                    this.setSubject();
 
                 },
                 (error) => {
@@ -649,7 +672,8 @@ export default {
 
         },
         getEmailTempalteDetail() {
-
+            console.log("getEmailTempalte");
+          
             const options = {
                 data: {
                     type: "AGREEMENT_TEMPLATE",
@@ -661,14 +685,24 @@ export default {
             };
 
             Service.getEmailTempalteDetail(
+            
                 options,
                 (response) => {
 
 
                     console.log("getEmailTempalte");
-                    console.log(response.data);
+                    // console.log(response.data);
                     this.emailTempalteDetail = response.data;
                     this.emailTempalteDetailBody = this.emailTempalteDetail.body;
+                    // this.emailTempalteDetailBody = this.emailTempalteDetail.body.datareplace("{{name}}",this.getUserDetails.fullName);
+                    const sellerName= this.propertyDetailObj.sellerSalutation+" "+this.propertyDetailObj.sellerName;
+                    const senderName=this.getUserDetails.salutation +" "+this.getUserDetails.fullName
+                    if (this.emailTempalteDetailBody) {
+                        this.emailTempalteDetailBody = this.emailTempalteDetailBody.replace("SellerName",sellerName ).replace("SenderName",senderName );
+                        // const base64Encoded = btoa(unescape(encodeURIComponent(this.emailTempalteDetailBody)));
+} else {
+  console.error("emailTempalteDetailBodydata is undefined or null");
+}
 
                 },
                 (error) => {
@@ -682,21 +716,53 @@ export default {
             if (!this.propertyDetailObj) return;
 
             this.subjects = [
-                {
-                    propertyCategory: "HOUSE", type: "SELL",
-                    subject: "SALE OF " + this.propertyDetailObj.landAreaPerch + " PERCH LAND AT NO. " +
-                        this.propertyDetailObj.addressAssessmentNo + ", " +
-                        this.propertyDetailObj.addressStreetName + ", " +
-                        this.propertyDetailObj.addressTown + " - OWNED BY " +
-                        this.propertyDetailObj.sellerSalutation + " " +
-                        this.propertyDetailObj.sellerName
-                },
-                { propertyCategory: "HOUSE", type: "RENT", subject: "This is the subject of property Category HOUSE_RENT" },
-                { propertyCategory: "APARTMENT", type: "SELL", subject: "This is the subject of property Category APARTMENT_SELL" },
-                { propertyCategory: "APARTMENT", type: "RENT", subject: "This is the subject of property Category APARTMENT_RENT" },
-                { propertyCategory: "LAND", type: "SELL", subject: "This is the subject of property Category LAND_SELL" },
-                { propertyCategory: "LAND", type: "RENT", subject: "This is the subject of property Category LAND_RENT" },
-            ];
+            // {propertyCategory: "HOUSE", type: "SELL", subject: "SALE OF " + this.propertyDetailObj.landAreaPerch + "PERCH LAND AT NO ." + this.propertyDetailObj.addressAssessmentNo + "," + this.propertyDetailObj.addressStreetName + "," + this.propertyDetailObj.addressTown + "- OWNED BY " + this.propertyDetailObj.sellerSalutation + " " + this.propertyDetailObj.sellerName },
+    {
+        propertyCategory: "HOUSE", type: "SELL",
+        subject: "SALE OF HOUSE AT" +
+            (this.propertyDetailObj.addressAssessmentNo ? this.propertyDetailObj.addressAssessmentNo + ", " : "") +
+            (this.propertyDetailObj.addressStreetName ? this.propertyDetailObj.addressStreetName + ", " : "") +
+            (this.propertyDetailObj.addressTown ? this.propertyDetailObj.addressTown + " " : "") +
+            (this.propertyDetailObj.sellerSalutation && this.propertyDetailObj.sellerName ? "- OWNED BY " + this.propertyDetailObj.sellerSalutation + " " + this.propertyDetailObj.sellerName : "")
+    },
+    {
+        propertyCategory: "HOUSE", type:"RENT",
+        subject: "LEASE OF HOUSE AT " +
+            (this.propertyDetailObj.addressAssessmentNo ? this.propertyDetailObj.addressAssessmentNo + ", " : "") +
+            (this.propertyDetailObj.addressStreetName ? this.propertyDetailObj.addressStreetName + ", " : "") +
+            (this.propertyDetailObj.addressTown ? this.propertyDetailObj.addressTown + " " : "") +
+            (this.propertyDetailObj.sellerSalutation && this.propertyDetailObj.sellerName ? "- OWNED BY " + this.propertyDetailObj.sellerSalutation + " " + this.propertyDetailObj.sellerName : "")
+    },
+    {
+        propertyCategory: "APARTMENT", type:"SELL",
+        subject: "SALE OF APARTMENT AT " +
+            // (this.project?.address? this.project.address  : "") +         
+            
+            (this.propertyDetailObj.sellerSalutation && this.propertyDetailObj.sellerName ? "- OWNED BY " + this.propertyDetailObj.sellerSalutation + " " + this.propertyDetailObj.sellerName : "")
+    },
+    {
+        propertyCategory: "APARTMENT", type:"RENT",
+        subject: "LEASE OF APARTMENT AT " +
+        (this.project?.address? this.project.address: "") +    
+            (this.propertyDetailObj.sellerSalutation && this.propertyDetailObj.sellerName ? "- OWNED BY " + this.propertyDetailObj.sellerSalutation + " " + this.propertyDetailObj.sellerName : "")
+    },
+    {
+        propertyCategory: "LAND", type: "SELL",
+        subject: "SALE OF LAND AT " +
+            (this.propertyDetailObj.addressAssessmentNo ? this.propertyDetailObj.addressAssessmentNo + ", " : "") +
+            (this.propertyDetailObj.addressStreetName ? this.propertyDetailObj.addressStreetName + ", " : "") +
+            (this.propertyDetailObj.addressTown ? this.propertyDetailObj.addressTown + " " : "") +
+            (this.propertyDetailObj.sellerSalutation && this.propertyDetailObj.sellerName ? "- OWNED BY " + this.propertyDetailObj.sellerSalutation + " " + this.propertyDetailObj.sellerName : "")
+    },
+    {
+        propertyCategory: "LAND", type: "RENT",
+        subject: "LEASE OF LAND AT " +
+            (this.propertyDetailObj.addressAssessmentNo ? this.propertyDetailObj.addressAssessmentNo + ", " : "") +
+            (this.propertyDetailObj.addressStreetName ? this.propertyDetailObj.addressStreetName + ", " : "") +
+            (this.propertyDetailObj.addressTown ? this.propertyDetailObj.addressTown + " " : "") +
+            (this.propertyDetailObj.sellerSalutation && this.propertyDetailObj.sellerName ? "- OWNED BY " + this.propertyDetailObj.sellerSalutation + " " + this.propertyDetailObj.sellerName : "")
+    }
+];
 
 
 
@@ -705,6 +771,34 @@ export default {
             this.emailSubject = this.subject?.subject.toUpperCase() || "";
 
         },
+        getProject(){
+            console.log('getProject');
+            console.log(this.propertyDetailObj.projectId);
+            const options = {
+                id:this.propertyDetailObj.projectId,        
+
+            };
+
+
+            Service. getApartmentProject(
+                options,
+                (response) => {
+
+
+                 
+                    this.project = response.data;
+                    console.log(this.project.address);
+                    this.setSubject();
+
+                
+
+                },
+                (error) => {
+                    console.log("Error creating event:", error);
+                }
+            );
+
+        }
 
 
 
@@ -715,9 +809,14 @@ export default {
 
 
 };
-</script>
+</script >
+
 
 <style scoped>
+p{
+    color:black;
+    margin: 0;
+}
 .custom-textarea {
     max-height: 600px;
     overflow-y: auto;

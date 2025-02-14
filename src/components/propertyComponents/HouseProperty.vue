@@ -1218,7 +1218,7 @@
                           </div>
                         </v-col>
                       </v-row>
-                      <v-row class="rowContainerWrapper pt-0">
+                      <v-row class="rowContainerWrapper pt-0" v-if="requestObj.rentOrSell == 'SELL'">
                         <v-col
                           class="pa-0"
                           cols="12"
@@ -4701,6 +4701,7 @@ export default {
 
         case "RENT":
           this.idCode = "LH";
+          this.requestObj.houseAtLandValue = false;
           this.defaultRentInformation();
           if (this.requestObj.sellInformation) {
             delete this.requestObj.sellInformation;
