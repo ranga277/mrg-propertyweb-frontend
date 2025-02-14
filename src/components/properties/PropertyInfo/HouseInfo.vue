@@ -595,15 +595,66 @@
         <v-row class="rowContainerWrapper"> Application </v-row>
       </v-col>
       <v-col class="pa-0" cols="12" md="10">
-        <v-row class="rowContainerWrapper">
-          : {{ dataObj.application ? dataObj.application : "---" }}
+        <div style="display: flex; align-items: center">
+            :
+            <div
+              style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px"
+            >
+              <div
+                v-for="(item, idx) in filterCategoryList(applicationList)"
+                :key="idx"
+                style="
+                  display: flex;
+                  gap: 10px;
+                  align-items: center;
+                  width: fit-content;
+                "
+              >
+                <v-checkbox
+                  :color="primaryColor"
+                  v-model="dataObj.application"
+                  :value="item.value"
+                  :label="item.name"
+                  hide-details
+                  density="compact"
+                  readonly
+                ></v-checkbox>
+                <!-- <div style="width: 100%">
+                          {{ item.name }}
+                        </div> -->
+              </div>
+            </div>
+          </div>
+      </v-col>
+    </v-row>
+    <v-row
+      class="rowContainerWrapper"
+      style="display: flex; align-items: center"
+    >
+      <v-col class="pa-0" cols="12" md="2">
+        <v-row class="rowContainerWrapper"> House @ Land value </v-row>
+      </v-col>
+      <v-col class="pa-0" cols="12" md="10">
+        <v-row
+          class="rowContainerWrapper"
+          style="display: flex; align-items: center"
+        >
+          :
+          <v-checkbox
+            v-model="dataObj.houseAtLandValue"
+            hide-details
+            density="compact"
+            :color="primaryColor"
+            readonly
+          >
+          </v-checkbox>
         </v-row>
       </v-col>
     </v-row>
     <v-row
       class="rowContainerWrapper"
       v-if="
-        dataObj.application == 'House @ Land Value' &&
+        dataObj.houseAtLandValue &&
         dataObj.referencePropertyId
       "
     >
@@ -1795,6 +1846,24 @@ export default {
       rent: false,
       sell: false,
       buttonText: "Copy",
+      applicationList: [
+        {
+          name: "Residential",
+          value: "RESIDENTIAL",
+        },
+        {
+          name: "Agricultural",
+          value: "AGRICULTURAL",
+        },
+        {
+          name: "Commercial",
+          value: "COMMERCIAL",
+        },
+        {
+          name: "Semi Commercial",
+          value: "SEMI_COMMERCIAL",
+        },
+      ],
     };
   },
   props: {

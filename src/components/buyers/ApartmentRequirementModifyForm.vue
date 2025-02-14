@@ -176,6 +176,24 @@
     </div>
   </v-col>
   <v-col cols="12" class="pb-0">
+    <div style="font-size: 16px; font-weight: bold; display: flex; gap: 5px">
+      Age
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr">
+      <v-text-field
+        v-model.number="inputObj.age"
+        type="number"
+        variant="outlined"
+        density="compact"
+        persistent-counter
+        placeholder="Age"
+        bg-color="white"
+        hide-details
+        v-on:keypress="isNumberPositive($event)"
+      ></v-text-field>
+    </div>
+  </v-col>
+  <v-col cols="12" class="pb-0">
     <div
       style="
         font-size: 16px;
@@ -284,6 +302,33 @@
               ></v-range-slider>
             </v-col> -->
   <v-col cols="12" class="pb-0 pt-1">
+    <div
+      style="display: grid; grid-template-columns: 1fr 1fr; column-gap: 5%"
+      class="pb-1"
+    >
+      <div>
+        <div
+          style="font-size: 16px; padding-bottom: 5px; display: flex; gap: 5px"
+        >
+          Expected Budget
+          <!-- <div style="color: red">*</div> -->
+        </div>
+        <div style="flex: 1 0 auto">
+          <v-text-field
+            v-model="inputObj.expectedBudgetFormatted"
+            placeholder="Enter budget"
+            variant="outlined"
+            density="compact"
+            bg-color="white"
+            hide-details
+            :disabled="!inputObj.budgetFilter"
+            @input="onInput($event, 'expectedBudget')"
+            v-on:keypress="blockFirstZero($event, 'expectedBudget')"
+            @update:focused="setexpectedBudgetUnfocused"
+          ></v-text-field>
+        </div>
+      </div>
+    </div>
     <div style="display: grid; grid-template-columns: 1fr 1fr; column-gap: 5%">
       <div>
         <div
@@ -746,6 +791,18 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    setexpectedBudgetUnfocused() {
+      if (this.inputObj.expectedBudget) {
+        this.inputObj.budgetMin = this.inputObj.expectedBudget * 0.8; // 20% less
+        this.inputObj.budgetMinFormatted = this.formatProperties(
+          this.inputObj.budgetMin
+        );
+        this.inputObj.budgetMax = this.inputObj.expectedBudget * 1.2; // 20% more
+        this.inputObj.budgetMaxFormatted = this.formatProperties(
+          this.inputObj.budgetMax
+        );
+      }
+    },
     filterTransactionType(list) {
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
@@ -798,6 +855,10 @@ export default {
     },
     transactionTypeChanged() {
       this.inputObj.foreignersOnly = false;
+    },
+    formatProperties(value) {
+      if (value == 0) return "";
+      else return value.toLocaleString("en-US");
     },
     onInput(event, propertyKey) {
       let input = event.target.value.replace(/[^0-9.]/g, "");
@@ -910,6 +971,8 @@ export default {
         this.inputObj.budgetMin = 0;
         this.inputObj.budgetMaxFormatted = "";
         this.inputObj.budgetMinFormatted = "";
+        this.inputObj.expectedBudget = 0;
+        this.inputObj.expectedBudgetFormatted = "";
       }
     },
     preferedProjectChanged() {

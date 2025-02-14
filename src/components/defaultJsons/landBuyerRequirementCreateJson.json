@@ -9,6 +9,8 @@
   "landAreaPerchMin": 0,
   "landAreaPerchMax": 0,
   "budgetFilter": false,
+  "expectedBudget": 0,
+  "expectedBudgetFormatted": "",
   "budgetMin": 0,
   "budgetMinFormatted": "",
   "budgetMax": 0,

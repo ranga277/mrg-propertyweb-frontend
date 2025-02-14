@@ -7,43 +7,66 @@
         <v-row class="rowContainerWrapper" style="display: flex; flex: 1 0 auto; margin-bottom: 0px;">
             <v-col cols="7">
                 <v-row no-gutters>
-                    <div class="ma-1">
-                        <strong>Name</strong>
-                    </div>
+                    <v-col cols="2">
+                        <div class="ma-1">
+                            <strong>Name</strong>
+                        </div>
 
-                    <div class="ma-1">
-                        <p>{{ propertyDetailObj.sellerSalutation }}</p>
+                    </v-col>
+                    <v-col class="d-flex" cols="10">
 
-                    </div>
-                    <div class="ma-1">
-                        <p>{{ propertyDetailObj.sellerName }}</p>
-                    </div>
+                        <strong class="ma-1">:</strong>
+
+
+
+                        <div class="ma-1">
+                            <p>{{ propertyDetailObj.sellerSalutation }}</p>
+
+                        </div>
+                        <div class="ma-1">
+                            <p>{{ propertyDetailObj.sellerName }}</p>
+                        </div>
+                    </v-col>
 
                 </v-row>
                 <v-row no-gutters>
-                    <div class="ma-1">
-                        <strong> Sender Name</strong>
-                    </div>
+                    <v-col cols="2">
+                        <div class="ma-1">
+                            <strong>Sender Name</strong>
+                        </div>
+                    </v-col>
+                    <v-col class="d-flex" cols="10">
 
-                    <div class="ma-1">
-                        <p>{{ getUserDetails.salutation }}</p>
+                        <strong class="ma-1">:</strong>
 
-                    </div>
-                    <div class="ma-1">
-                        <p> {{ getUserDetails.fullName }}</p>
-                    </div>
+
+
+                        <div class="ma-1">
+                            <p>{{ getUserDetails.salutation }}</p>
+
+                        </div>
+                        <div class="ma-1">
+                            <p> {{ getUserDetails.fullName }}</p>
+                        </div>
+                    </v-col>
 
                 </v-row>
 
 
                 <v-row no-gutters>
-                    <div class="ma-1">
-                        <strong> Primary</strong>
-                    </div>
+                    <v-col cols="2">
+                        <div class="ma-1">
+                            <strong> Primary</strong>
+                        </div>
 
-                    <div class="ma-1" style="width:100%; max-width:500px; min-width:300px; ">
+                    </v-col>
+                    <v-col class="d-flex" cols="10">
 
-                        <!-- <v-combobox
+                        <strong class="ma-1">:</strong>
+
+                        <div class="ma-1" style="width:100%; max-width:500px; min-width:300px; ">
+
+                            <!-- <v-combobox
     v-model="inputToEmail"
     :items="primarySetToemails"
     label="Select or Type an Email"
@@ -54,18 +77,21 @@
     :rules="emailRules"
     @update:modelValue="handlePrimaryToEmailInput"
   ></v-combobox> -->
-                        <v-combobox v-model="primaryTo" multiple variant="outlined" chips closable-chips hide-selected>
-                        </v-combobox>
+                            <v-combobox v-model="primaryTo" multiple variant="outlined" chips closable-chips
+                                hide-selected>
+                            </v-combobox>
 
-                    </div>
-                    <!-- <div class="ma-1">
+                        </div>
+                        <!-- <div class="ma-1">
 <v-btn color="primary" @click="addToEmails" class="ma-2" :disabled="!isEmailValid">
   Add
 </v-btn>
                     </div> -->
 
-
+                    </v-col>
                 </v-row>
+
+
 
                 <!--                         
                 <v-row  no-gutters >
@@ -86,12 +112,16 @@
 
 
                 <v-row no-gutters class="ma-0 pa-0">
-                    <div class=" mr-10">
-                        <strong> CC</strong>
-                    </div>
+                    <v-col cols="2">
+                        <div class="ma-1">
+                            <strong> CC</strong>
+                        </div>
+                    </v-col>
+                    <v-col class="d-flex" cols="10">
 
-                    <div class="ma-1" style="width:100%; max-width:500px; min-width:300px; ">
-                        <!-- <v-combobox
+                        <strong class="ma-1">:</strong>
+                        <div class="ma-1" style="width:100%; max-width:500px; min-width:300px; ">
+                            <!-- <v-combobox
     v-model="inputToCCEmail"
     :items="ccSetToemails"
     label="Select or Type an Email"
@@ -102,15 +132,15 @@
     :rules="emailRules"
     @update:modelValue="handleCCToEmailInput"
   ></v-combobox> -->
-                        <v-combobox v-model="ccTo" multiple variant="outlined" chips closable-chips>
-                        </v-combobox>
-                    </div>
-                    <!-- <div class="ma-1">
+                            <v-combobox v-model="ccTo" multiple variant="outlined" chips closable-chips>
+                            </v-combobox>
+                        </div>
+                        <!-- <div class="ma-1">
 <v-btn color="primary" @click="addToCCEmails" class="ma-2" :disabled="!isEmailValid2">
   Add
 </v-btn>
 </div> -->
-
+                    </v-col>
                 </v-row>
                 <!-- <v-row  no-gutters class="ma-0 pa-0 ml-12" >
        
@@ -127,7 +157,7 @@
    
     </v-row> -->
 
-
+                <!-- 
                 <v-row no-gutters>
 
                     <div class="ma-1 ">
@@ -142,8 +172,29 @@
 
                     </div>
 
-                </v-row>
+                </v-row> -->
+                <v-row no-gutters>
+                    <v-col cols="2">
 
+                        <div class="ma-1 ">
+                            <strong> Subject</strong>
+                        </div>
+                    </v-col>
+                    <v-col class="d-flex" cols="10">
+
+
+                        <strong class="ma-1">:</strong>
+                        <div class="ma-1" style="width:100%; max-width:500px; min-width:300px;">
+                            <!-- {{ this.propertyDetailObj.landAreaPerch }} -->
+
+                            <v-text-field v-model="emailSubject" hide-details="auto" variant="outlined"></v-text-field>
+
+
+
+
+                        </div>
+                    </v-col>
+                </v-row>
 
 
             </v-col>
@@ -173,8 +224,8 @@
 
                     </div>
 
-                    <v-textarea v-model="emailTempalteDetailBody" density="compact" variant="plain"
-                        bg-color="white" readonly>
+                    <v-textarea v-model="emailTempalteDetailBody" density="compact" variant="plain" bg-color="white"
+                        readonly>
 
                     </v-textarea>
                     <!-- <v-img v-if="imageUrl" :src="imageUrl" max-width="200"></v-img>  -->
@@ -203,8 +254,21 @@ export default {
             primarySetToemails: [],
             ccSetToemails: [],
             userEmail: null,
-            emailTempalteDetail:null,
-            emailTempalteDetailBody:null,
+            emailTempalteDetail: null,
+            emailTempalteDetailBody: null,
+            subjects: [
+                { propertyCategory: "HOUSE", type: "SELL", subject: "SALE OF " + this.propertyDetailObj.landAreaPerch + "PERCH LAND AT NO ." + this.propertyDetailObj.addressAssessmentNo + "," + this.propertyDetailObj.addressStreetName + "," + this.propertyDetailObj.addressTown + "- OWNED BY " + this.propertyDetailObj.sellerSalutation + " " + this.propertyDetailObj.sellerName },
+                { propertyCategory: "HOUSE", type: "RENT", subject: "This is the subject of property Category HOUSE_RENT" },
+                { propertyCategory: "APARTMENT", type: "SELL", subject: "This is the subject of property Category APARTMENT_SELL" },
+                { propertyCategory: "APARTMENT", type: "RENT", subject: "This is the subject of property Category APARTMENT_RENT" },
+                { propertyCategory: "LAND", type: "SELL", subject: "This is the subject of property Category LAND_SELL" },
+                { propertyCategory: "LAND", type: "RENT", subject: "This is the subject of property Category LAND_RENT" },
+            ],
+            subject: '',
+            emailSubject: '',
+
+
+
 
             primaryToEmails: [],
             ccToEmails: [],
@@ -274,6 +338,7 @@ export default {
                 if (newVal) {
                     // console.log("Updated propertyDetailObj:", newVal);
                     this.getSeller();
+                    this.setSubject();
 
                 }
             },
@@ -348,7 +413,7 @@ export default {
                     "To: " + this.primaryTo.join(", "),
                     "From:" + this.userEmail,
                     "Cc:" + this.ccTo.join(","),
-                    "Subject: Test Email",
+                    "Subject:" + this.emailSubject,
                     "MIME-Version: 1.0",
                     "Content-Type: text/html; charset=UTF-8",
                     "",
@@ -558,11 +623,11 @@ export default {
         getEmailTempalte() {
 
             const options = {
-                data:{
-                    type:"AGREEMENT_TEMPLATE"
+                data: {
+                    type: "AGREEMENT_TEMPLATE"
 
                 }
-                
+
             };
 
 
@@ -586,13 +651,13 @@ export default {
         getEmailTempalteDetail() {
 
             const options = {
-                data:{
-                    type:"AGREEMENT_TEMPLATE",
+                data: {
+                    type: "AGREEMENT_TEMPLATE",
                     name: this.selectedEmailType,
 
                 }
-               
-                
+
+
             };
 
             Service.getEmailTempalteDetail(
@@ -602,8 +667,8 @@ export default {
 
                     console.log("getEmailTempalte");
                     console.log(response.data);
-                    this.emailTempalteDetail= response.data;
-                    this.emailTempalteDetailBody=this.emailTempalteDetail.body;
+                    this.emailTempalteDetail = response.data;
+                    this.emailTempalteDetailBody = this.emailTempalteDetail.body;
 
                 },
                 (error) => {
@@ -611,6 +676,33 @@ export default {
                 }
             );
 
+
+        },
+        setSubject() {
+            if (!this.propertyDetailObj) return;
+
+            this.subjects = [
+                {
+                    propertyCategory: "HOUSE", type: "SELL",
+                    subject: "SALE OF " + this.propertyDetailObj.landAreaPerch + " PERCH LAND AT NO. " +
+                        this.propertyDetailObj.addressAssessmentNo + ", " +
+                        this.propertyDetailObj.addressStreetName + ", " +
+                        this.propertyDetailObj.addressTown + " - OWNED BY " +
+                        this.propertyDetailObj.sellerSalutation + " " +
+                        this.propertyDetailObj.sellerName
+                },
+                { propertyCategory: "HOUSE", type: "RENT", subject: "This is the subject of property Category HOUSE_RENT" },
+                { propertyCategory: "APARTMENT", type: "SELL", subject: "This is the subject of property Category APARTMENT_SELL" },
+                { propertyCategory: "APARTMENT", type: "RENT", subject: "This is the subject of property Category APARTMENT_RENT" },
+                { propertyCategory: "LAND", type: "SELL", subject: "This is the subject of property Category LAND_SELL" },
+                { propertyCategory: "LAND", type: "RENT", subject: "This is the subject of property Category LAND_RENT" },
+            ];
+
+
+
+            this.subject = this.subjects.find(sub => sub.propertyCategory === this.propertyDetailObj.propertyClass &&
+                sub.type === this.propertyDetailObj.rentOrSell);
+            this.emailSubject = this.subject?.subject.toUpperCase() || "";
 
         },
 

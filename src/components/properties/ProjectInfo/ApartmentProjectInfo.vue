@@ -100,11 +100,30 @@
                     unitRequestObj.isLocationCanShare)
                 "
                 :color="primaryColor"
+                @click="
+                  viewLocation
+                "
+                variant="outlined"
+              >
+                <v-icon left>mdi-map-marker</v-icon>
+                View
+              </v-btn>
+            </div>
+
+            <div>
+              <v-btn
+                v-if="
+                  isPublic == false ||
+                  (isPublic &&
+                    unitRequestObj &&
+                    unitRequestObj.isLocationCanShare)
+                "
+                :color="primaryColor"
                 style="color: white"
                 @click="
                   copyLocation(
-                    unitRequestObj.locationLatitude,
-                    unitRequestObj.locationLongitude
+                    dataObj.locationLatitude,
+                    dataObj.locationLongitude
                   )
                 "
                 outlined
@@ -113,6 +132,7 @@
                 {{ buttonText }}
               </v-btn>
             </div>
+            
           </div>
         </v-col>
       </v-row>
@@ -400,7 +420,9 @@
     </v-row>
     <div>
       <div
-        v-if="dataObj.commonFacilities.filter(item => item.selected).length > 0"
+        v-if="
+          dataObj.commonFacilities.filter((item) => item.selected).length > 0
+        "
         style="
           display: grid;
           grid-template-columns: 1fr 1fr 1fr 1fr;
@@ -409,7 +431,9 @@
         "
       >
         <div
-          v-for="(item, idx) in dataObj.commonFacilities.filter(item => item.selected)"
+          v-for="(item, idx) in dataObj.commonFacilities.filter(
+            (item) => item.selected
+          )"
           :key="idx"
           class="d-flex align-center"
         >
@@ -450,7 +474,9 @@
     </v-row>
     <div>
       <div
-        v-if="dataObj.additionalFeatures.filter(item => item.selected).length > 0"
+        v-if="
+          dataObj.additionalFeatures.filter((item) => item.selected).length > 0
+        "
         style="
           display: grid;
           grid-template-columns: 1fr 1fr 1fr 1fr;
@@ -459,7 +485,9 @@
         "
       >
         <div
-          v-for="(item, idx) in dataObj.additionalFeatures.filter(item => item.selected)"
+          v-for="(item, idx) in dataObj.additionalFeatures.filter(
+            (item) => item.selected
+          )"
           :key="idx"
           class="d-flex align-center"
         >
@@ -500,7 +528,7 @@
       </div>
     </v-row>
     <v-row class="rowContainerWrapper" v-if="!selectedTower">
-      <v-col class="pa-0" cols="12" md="2" style="align-self: center;">
+      <v-col class="pa-0" cols="12" md="2" style="align-self: center">
         <div>No. of Towers</div>
       </v-col>
       <v-col class="pa-0" cols="12" md="10">
@@ -529,7 +557,7 @@
         "
       >
         <v-row class="rowContainerWrapper pa-0">
-          <v-col class="pa-0" cols="12" md="2" style="align-self: center;">
+          <v-col class="pa-0" cols="12" md="2" style="align-self: center">
             <div>Tower No. Or Name :</div>
           </v-col>
           <v-col class="pa-0" cols="12" md="2">
@@ -545,12 +573,12 @@
               readonly
             ></v-text-field>
           </v-col>
-          <v-col class="pa-0 pl-4" cols="12" md="2" style="align-self: center;">
+          <v-col class="pa-0 pl-4" cols="12" md="2" style="align-self: center">
             <div>No. of Floors :</div>
           </v-col>
           <v-col class="pa-0" cols="12" md="2">
             <v-text-field
-              v-model.number="item.noOfElevators"
+              v-model.number="item.noOfFloors"
               type="number"
               min="0"
               label=""
@@ -563,8 +591,8 @@
               readonly
             ></v-text-field>
           </v-col>
-          <v-col class="pa-0 pl-4" cols="12" md="2" style="align-self: center;">
-            <div >Elevators :</div>
+          <v-col class="pa-0 pl-4" cols="12" md="2" style="align-self: center">
+            <div>Elevators :</div>
           </v-col>
           <v-col class="pa-0" cols="12" md="2">
             <v-text-field
@@ -621,6 +649,14 @@
       </v-col>
     </div>
   </v-col>
+  <ViewAcceptableLocationDialog
+    :title="'View Project Location'"
+    :isRadiusInputAvailable="false"
+    :showLocationsDialog="showLocationsDialog"
+    :locationPinsLimit="1"
+    :selectedLocationObj="selectedLocationObj"
+    @close-dialog-view-location="closeViewLocationsDialog"
+  />
 </template>
 
 <script>
@@ -628,6 +664,7 @@ import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&
 import { CommonEnums } from "@/commons/enums";
 import Service from "@/services/api.service";
 import { mapActions } from "vuex";
+import ViewAcceptableLocationDialog from "@/components/ViewAcceptableLocationDialog.vue";
 
 export default {
   data() {
@@ -685,6 +722,8 @@ export default {
         },
       ],
       buttonText: "Copy",
+      showLocationsDialog: false,
+      selectedLocationObj: {},
     };
   },
   props: {
@@ -692,6 +731,9 @@ export default {
     isPublic: Boolean,
     selectedTower: String,
     unitRequestObj: Object,
+  },
+  components: {
+    ViewAcceptableLocationDialog,
   },
   watch: {
     projectRequestObj: {
@@ -719,6 +761,25 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    viewLocation() {
+      var obj = {};
+      obj.lat = this.dataObj.locationLatitude;
+      obj.latitude = this.dataObj.locationLatitude;
+      obj.lng = this.dataObj.locationLongitude;
+      obj.longitude = this.dataObj.locationLongitude;
+      obj.cities = [];
+      obj.cities.push(this.dataObj.locationCity);
+      obj.province = this.dataObj.province;
+      obj.district = this.dataObj.district;
+      obj.dsDivision = this.dataObj.dsDivision;
+      obj.sortIndex = 0;
+      this.selectedLocationObj = obj;
+      this.showLocationsDialog = true;
+    },
+    closeViewLocationsDialog() {
+      this.showLocationsDialog = false;
+      this.selectedLocationObj = {};
+    },
     copyLocation(locationLatitude, locationLongitude) {
       if (!locationLatitude || !locationLongitude) {
         console.error("Invalid latitude or longitude");

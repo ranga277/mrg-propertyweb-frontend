@@ -472,7 +472,7 @@
                     <v-col class="pa-0" cols="12" md="2">
                       <div style="display: flex; gap: 5px">
                         Property Sub Categories
-                        <!-- {{ requestObj.category }} -->
+                        {{ requestObj.category }}
                         <div style="color: red">*</div>
                       </div>
                     </v-col>
@@ -841,25 +841,6 @@
                           md="2"
                           style="align-self: center"
                         >
-                          <div>House @ Land Value</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="3">
-                          <v-checkbox
-                            density="compact"
-                            hide-details
-                            v-model="requestObj.houseAtLandValue"
-                            :color="primaryColor"
-                          ></v-checkbox>
-                        </v-col>
-                      </v-row>
-
-                      <v-row class="rowContainerWrapper pt-0">
-                        <v-col
-                          class="pa-0"
-                          cols="12"
-                          md="2"
-                          style="align-self: center"
-                        >
                           <div>Approved Survey Plan</div>
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
@@ -943,16 +924,20 @@
                             bg-color="white"
                             hide-details
                             v-on:keypress="isFloatNumber($event)"
+                            @update:focused="updateTotalValue"
                           ></v-text-field>
                         </v-col>
                       </v-row>
-                      <v-row class="rowContainerWrapper pt-2">
+                      <v-row
+                        v-if="requestObj.rentOrSell == 'SELL'"
+                        class="rowContainerWrapper pt-2"
+                      >
                         <v-col class="pa-0" cols="12" md="2">
                           <div class="pb-2">Price Per Perch</div>
                         </v-col>
-                        <v-col class="pa-0" cols="12" md="1">
+                        <v-col class="pa-0" cols="12" md="2">
                           <v-text-field
-                            v-model.number="requestObj.pricePerPerch"
+                            v-model="requestObj.pricePerPerchFormatted"
                             label=""
                             variant="outlined"
                             density="compact"
@@ -960,7 +945,51 @@
                             placeholder=""
                             bg-color="white"
                             hide-details
-                            v-on:keypress="isFloatNumber($event)"
+                            v-on:keypress="
+                              blockFirstZero(
+                                $event,
+                                'PRICE_PER_PERCH',
+                                'pricePerPerch'
+                              )
+                            "
+                            @update:focused="updateTotalValue"
+                            @input="
+                              onInput(
+                                $event,
+                                'PRICE_PER_PERCH',
+                                'pricePerPerch'
+                              )
+                            "
+                          ></v-text-field>
+                        </v-col>
+                      </v-row>
+                      <v-row
+                        v-if="requestObj.rentOrSell == 'SELL'"
+                        class="rowContainerWrapper pt-2"
+                      >
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Total Value</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="2">
+                          <v-text-field
+                            v-model="requestObj.totalValueFormatted"
+                            label=""
+                            variant="outlined"
+                            density="compact"
+                            persistent-counter
+                            placeholder=""
+                            bg-color="white"
+                            hide-details
+                            v-on:keypress="
+                              blockFirstZero(
+                                $event,
+                                'TOTAL_VALUE',
+                                'totalValue'
+                              )
+                            "
+                            @input="
+                              onInput($event, 'TOTAL_VALUE', 'totalValue')
+                            "
                           ></v-text-field>
                         </v-col>
                       </v-row>
@@ -979,11 +1008,23 @@
                             item-value="name"
                             placeholder="Select land shape"
                           >
+                            <template v-slot:selection="{ item }">
+                              <span v-html="item.raw.svg" class="mr-2"></span>
+                              {{ item.raw.name }}
+                            </template>
                             <template v-slot:item="{ props, item }">
                               <v-list-item
                                 v-bind="props"
-                                :append-icon="item.raw.icon"
-                              ></v-list-item>
+                                style="
+                                  display: flex;
+                                  align-items: center;
+                                  gap: 3%;
+                                "
+                              >
+                                <template v-slot:prepend>
+                                  <span v-html="item.raw.svg"></span>
+                                </template>
+                              </v-list-item>
                             </template>
                           </v-select>
                         </v-col>
@@ -1076,11 +1117,50 @@
                         </v-col>
                       </v-row>
 
-                      <v-row class="rowContainerWrapper pt-2">
+                      <v-row
+                        class="rowContainerWrapper pt-2"
+                        style="display: flex; align-items: center"
+                      >
                         <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Application</div>
+                          <div class="">Application</div>
                         </v-col>
-                        <v-col class="pa-0" cols="12" md="3">
+                        <v-col class="pa-0" cols="12" md="10">
+                          <div
+                            style="
+                              display: flex;
+                              gap: 10px;
+                              flex-wrap: wrap;
+                              font-size: 15px;
+                            "
+                          >
+                            <div
+                              v-for="(item, idx) in filterCategoryList(
+                                applicationList
+                              )"
+                              :key="idx"
+                              style="
+                                display: flex;
+                                gap: 10px;
+                                align-items: center;
+                                width: fit-content;
+                              "
+                            >
+                              <v-checkbox
+                                :color="primaryColor"
+                                v-model="requestObj.application"
+                                :value="item.value"
+                                :label="item.name"
+                                hide-details
+                                density="compact"
+                              ></v-checkbox>
+                              <!-- :error="hasError" -->
+                              <!-- <div style="width: 100%">
+                          {{ item.name }}
+                        </div> -->
+                            </div>
+                          </div>
+                        </v-col>
+                        <!-- <v-col class="pa-0" cols="12" md="3">
                           <v-select
                             v-model="requestObj.application"
                             hide-details
@@ -1090,8 +1170,8 @@
                             placeholder="Select application type"
                           >
                           </v-select>
-                        </v-col>
-                        <v-col
+                        </v-col> -->
+                        <!-- <v-col
                           class="pa-0"
                           cols="12"
                           md="3"
@@ -1108,6 +1188,55 @@
                             v-model="requestObj.mainRoadFacing"
                             :color="primaryColor"
                           ></v-checkbox>
+                        </v-col> -->
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-0">
+                        <v-col
+                          class="pa-0"
+                          cols="12"
+                          md="2"
+                          style="align-self: center"
+                        >
+                          <div>House @ Land Value</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="3">
+                          <v-checkbox
+                            :readonly="
+                              $route.query.id != 'x' &&
+                              requestObj.houseAtLandValue &&
+                              requestObj.referencePropertyId
+                                ? true
+                                : false
+                            "
+                            density="compact"
+                            hide-details
+                            v-model="requestObj.houseAtLandValue"
+                            :color="primaryColor"
+                          ></v-checkbox>
+                        </v-col>
+                        <v-col
+                          class="pa-0 pl-4"
+                          cols="12"
+                          md="4"
+                          style="align-self: center"
+                          v-if="
+                            $route.query.id != 'x' &&
+                            requestObj.houseAtLandValue &&
+                            requestObj.referencePropertyId
+                          "
+                        >
+                          <li
+                            class="pb-2"
+                            style="font-weight: bold"
+                            :style="{ color: primaryColor }"
+                          >
+                            House Property ID :
+                            {{
+                              requestObj.referencePropertyId
+                                ? requestObj.referencePropertyId
+                                : "---"
+                            }}
+                          </li>
                         </v-col>
                       </v-row>
 
@@ -1174,6 +1303,7 @@
                             placeholder="Select level"
                             variant="outlined"
                             density="compact"
+                            clearable
                             :items="levelList"
                             v-model="requestObj.level"
                             @update:modelValue="levelChanged"
@@ -1184,9 +1314,7 @@
 
                       <v-row
                         class="rowContainerWrapper pt-2"
-                        v-if="
-                          requestObj.level && requestObj.level != 'Road Level'
-                        "
+                        v-if="requestObj.level"
                       >
                         <v-col class="pa-0" cols="12" md="2">
                           <div class="pb-2">Level Difference(ft)</div>
@@ -2704,6 +2832,47 @@
         </v-col>
       </v-card>
     </v-dialog>
+    <v-dialog v-model="showApplicationConfirmDialog" max-width="500px">
+      <v-card class="pa-2" style="border-radius: 5px">
+        <v-col
+          class="colContainerWrapper d-flex align-center justify-center pt-2"
+          style="flex: 0"
+        >
+          <div
+            class="mb-5"
+            style="font-size: 18px; display: flex; font-weight: bold"
+          >
+            Selected 'House at Land Value'
+          </div>
+          <div
+            class="mb-5"
+            style="font-size: 14px; display: flex; text-align: center"
+          >
+            This will also create a land property record using the data you
+            entered. Would you like to continue?
+          </div>
+          <v-row
+            class="rowContainerWrapper d-flex align-center justify-center"
+            style="flex: 0"
+          >
+            <v-btn
+              color="white"
+              class="warning-button pl-8 pr-8 mx-2"
+              @click="closeApplicationConfirmDialog"
+            >
+              Cancel
+            </v-btn>
+            <v-btn
+              color="white"
+              class="active-button pl-8 pr-8 mx-2"
+              @click="confirmApplicationConfirmDialog"
+            >
+              Confirm
+            </v-btn>
+          </v-row>
+        </v-col>
+      </v-card>
+    </v-dialog>
   </div>
 </template>
 
@@ -2730,6 +2899,7 @@ export default {
   data() {
     return {
       showDialog: false,
+      showApplicationConfirmDialog: false,
       UserRoleEnums,
       primaryColor: ColorVariables.mainTxtColor,
       requestObj: {
@@ -2763,13 +2933,13 @@ export default {
         metroStations: [],
         approvedSurveyPlan: false,
         approvedDate: null,
-        landAreaPerch: 0,
+        landAreaPerch: null,
         direction: null,
         landShape: null,
         soilCondition: null,
         accessRoad: null,
         roadWidth: 0,
-        application: null,
+        application: [],
         mainRoadFacing: false,
         neighbourhood: null,
         noiseAndPopulation: null,
@@ -2788,7 +2958,10 @@ export default {
         sameAsOwner: false,
         permittedUse: null,
         roadFrontage: null,
-        pricePerPerch: null,
+        pricePerPerch: 0,
+        pricePerPerchFormatted: "",
+        totalValue: 0,
+        totalValueFormatted: "",
         houseAtLandValue: false,
       },
       sellerList: [],
@@ -2850,10 +3023,26 @@ export default {
         "Paddy Field View",
       ],
       applicationList: [
-        "Residential",
-        "Agricultural",
-        "Commercial",
-        "Semi Commercial",
+        {
+          name: "Residential",
+          value: "RESIDENTIAL",
+        },
+        {
+          name: "Agricultural",
+          value: "AGRICULTURAL",
+        },
+        {
+          name: "Commercial",
+          value: "COMMERCIAL",
+        },
+        {
+          name: "Semi Commercial",
+          value: "SEMI_COMMERCIAL",
+        },
+        {
+          name: "Main Road Facing",
+          value: "MAIN_ROAD_FACING",
+        },
       ],
       accessRoadList: [
         "Carpetted",
@@ -2880,21 +3069,67 @@ export default {
       hasError: false,
       townsList: [],
       landShapeList: [
-        { name: "Square", icon: "mdi-square-outline" },
-        { name: "Rectangle", icon: "mdi-rectangle-outline" },
-        { name: "Trapezoid", icon: "mdi-rectangle-outline" },
-        { name: "Parallelogram", icon: "mdi-rectangle-outline" },
-        { name: "Circle", icon: "mdi-rectangle-outline" },
-        { name: "Ellipse", icon: "mdi-rectangle-outline" },
-        { name: "Rectangular Pentagon", icon: "mdi-rectangle-outline" },
-        { name: "Triangle", icon: "mdi-rectangle-outline" },
-        { name: "L Shape", icon: "mdi-rectangle-outline" },
+        {
+          name: "Square",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="16" height="16" stroke="black" stroke-width="2"/>
+          </svg>`,
+        },
+        {
+          name: "Rectangle",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="7" width="18" height="10" stroke="black" stroke-width="2"/>
+          </svg>`,
+        },
+        {
+          name: "Trapezoid",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="6,18 18,18 20,6 4,6" stroke="black" stroke-width="2" fill="none"/>
+          </svg>`,
+        },
+        {
+          name: "Parallelogram",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="5,18 19,18 14,6 0,6" stroke="black" stroke-width="2" fill="none"/>
+          </svg>`,
+        },
+        {
+          name: "Circle",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="8" stroke="black" stroke-width="2"/>
+          </svg>`,
+        },
+        {
+          name: "Ellipse",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="12" cy="12" rx="9" ry="6" stroke="black" stroke-width="2"/>
+          </svg>`,
+        },
+        {
+          name: "Rectangular Pentagon",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="12,3 22,9 18,20 6,20 2,9" stroke="black" stroke-width="2" fill="none"/>
+          </svg>`,
+        },
+        {
+          name: "Triangle",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="12,4 20,18 4,18" stroke="black" stroke-width="2" fill="none"/>
+          </svg>`,
+        },
+        {
+          name: "L Shape",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4 H12 V16 H20 V20 H4 Z" stroke="black" stroke-width="2" fill="none"/>
+          </svg>`,
+        },
       ],
+
       soilConditionList: ["Natural gravel", "Filled", "Marshy", "Sandy"],
       neighbourhoodList: ["Residential", "Commercial", "Aggricultural"],
       noiseAndPopulationList: ["Insignificant", "Medium", "High"],
-      levelList: ["Road Level", "Above Road Level", "Below Road Level"],
-      permittedUseList: ["use1", "use2"],
+      levelList: ["Above", "Below"],
+      permittedUseList: ["Residential", "Commercial Properties", "Mixed"],
     };
   },
   computed: {
@@ -3090,6 +3325,9 @@ export default {
       let char = String.fromCharCode(e.keyCode);
       let inputValue = e.target.value;
       if (/^[0-9]$/.test(char)) {
+        if (inputValue.length === 0 && char === "0") {
+          e.preventDefault();
+        }
         return true;
       }
       if (char === "." && inputValue.length > 0 && !inputValue.includes(".")) {
@@ -3188,28 +3426,32 @@ export default {
       ) {
         this.setProcessing(true);
         this.updateActualValue("Save");
-        var reqObj = JSON.parse(JSON.stringify(this.requestObj));
-        if (this.requestObj.approvedDate) {
-          const dateEpoch = new Date(this.requestObj.approvedDate).getTime();
-          reqObj.approvedDate = dateEpoch;
-        }
-        const options = {
-          data: reqObj,
-        };
-
-        Service.createLand(
-          options,
-          (res) => {
-            console.log(res.data);
-            this.Alert.success("Land created!", true);
-            this.showConfirmationDialog(res.data);
-            this.setProcessing(false);
-          },
-          (err) => {
-            this.Alert.error(err.response.data.fault.description, true);
-            this.setProcessing(false);
+        if (this.$route.params.id == "x" && this.requestObj.houseAtLandValue) {
+          this.showApplicationConfirmDialog = true;
+        } else {
+          var reqObj = JSON.parse(JSON.stringify(this.requestObj));
+          if (this.requestObj.approvedDate) {
+            const dateEpoch = new Date(this.requestObj.approvedDate).getTime();
+            reqObj.approvedDate = dateEpoch;
           }
-        );
+          const options = {
+            data: reqObj,
+          };
+
+          Service.createLand(
+            options,
+            (res) => {
+              console.log(res.data);
+              this.Alert.success("Land created!", true);
+              this.showConfirmationDialog(res.data);
+              this.setProcessing(false);
+            },
+            (err) => {
+              this.Alert.error(err.response.data.fault.description, true);
+              this.setProcessing(false);
+            }
+          );
+        }
       }
     },
     getLandDetails(id) {
@@ -3226,6 +3468,12 @@ export default {
             this.requestObj.approvedDate != 0
               ? new Date(this.requestObj.approvedDate)
               : null;
+          this.requestObj.pricePerPerchFormatted = this.formatProperties(
+            this.requestObj.pricePerPerch
+          );
+          this.requestObj.totalValueFormatted = this.formatProperties(
+            this.requestObj.totalValue
+          );
           if (this.requestObj.propertyId) {
             this.splitId(this.requestObj.propertyId);
           }
@@ -3647,6 +3895,10 @@ export default {
 
         case "RENT":
           this.idCode = "RL";
+          this.requestObj.pricePerPerch = 0;
+          this.requestObj.pricePerPerchFormatted = "";
+          this.requestObj.totalValue = 0;
+          this.requestObj.totalValueFormatted = "";
           this.defaultRentInformation();
           if (this.requestObj.sellInformation) {
             delete this.requestObj.sellInformation;
@@ -3800,6 +4052,16 @@ export default {
           ? `${integer}.${decimal}`
           : integer;
         this.requestObj.rentInformation[propertyKey] = parseFloat(input) || 0;
+      } else if (transactionType == "PRICE_PER_PERCH") {
+        this.requestObj[propertyKey + "Formatted"] = decimal
+          ? `${integer}.${decimal}`
+          : integer;
+        this.requestObj[propertyKey] = parseFloat(input) || 0;
+      } else if (transactionType == "TOTAL_VALUE") {
+        this.requestObj[propertyKey + "Formatted"] = decimal
+          ? `${integer}.${decimal}`
+          : integer;
+        this.requestObj[propertyKey] = parseFloat(input) || 0;
       }
     },
     blockFirstZero(event, transactionType, propertyKey) {
@@ -3815,6 +4077,20 @@ export default {
         if (
           this.requestObj.rentInformation[propertyKey + "Formatted"].length ===
             0 &&
+          event.key === "0"
+        ) {
+          event.preventDefault();
+        }
+      } else if (transactionType == "PRICE_PER_PERCH") {
+        if (
+          this.requestObj[propertyKey + "Formatted"].length === 0 &&
+          event.key === "0"
+        ) {
+          event.preventDefault();
+        }
+      } else if (transactionType == "TOTAL_VALUE") {
+        if (
+          this.requestObj[propertyKey + "Formatted"].length === 0 &&
           event.key === "0"
         ) {
           event.preventDefault();
@@ -4329,6 +4605,48 @@ export default {
           this.requestObj.rentInformation.minimumTermMonths = 12;
         }
       }
+    },
+    updateTotalValue(val) {
+      if (!val) {
+        if (this.requestObj.landAreaPerch && this.requestObj.pricePerPerch) {
+          this.requestObj.totalValue =
+            this.requestObj.landAreaPerch * this.requestObj.pricePerPerch;
+          this.requestObj.totalValueFormatted = this.formatProperties(
+            this.requestObj.totalValue
+          );
+        }
+      }
+    },
+    closeApplicationConfirmDialog() {
+      this.showApplicationConfirmDialog = false;
+      this.setProcessing(false);
+    },
+    confirmApplicationConfirmDialog() {
+      var reqObj = JSON.parse(JSON.stringify(this.requestObj));
+      if (this.requestObj.approvedDate) {
+        const dateEpoch = new Date(this.requestObj.approvedDate).getTime();
+        reqObj.approvedDate = dateEpoch;
+      }
+      const options = {
+        data: reqObj,
+      };
+
+      Service.createLand(
+        options,
+        (res) => {
+          console.log(res.data);
+          this.Alert.success("Land created!", true);
+          this.showApplicationConfirmDialog = false;
+          setTimeout(() => {
+            this.showConfirmationDialog(res.data);
+            this.setProcessing(false);
+          }, 1000);
+        },
+        (err) => {
+          this.Alert.error(err.response.data.fault.description, true);
+          this.setProcessing(false);
+        }
+      );
     },
   },
 };

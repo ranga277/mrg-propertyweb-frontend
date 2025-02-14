@@ -3818,6 +3818,9 @@ export default {
           this.requestObj.towerNoOrName,
           this.selectedProject.towers
         );
+        if (tower.noOfFloors > 0) {
+          this.floorList.push("G");
+        }
         for (let index = 0; index < tower.noOfFloors; index++) {
           this.floorList.push(index + 1);
         }
