@@ -56,7 +56,7 @@
                     <v-col class="pa-0" cols="12" md="10">
                       <v-text-field
                         v-model="requestObj.company"
-                        placeholder="Developer name"
+                        placeholder="Developer Name"
                         density="compact"
                         variant="outlined"
                         bg-color="white"
@@ -71,7 +71,7 @@
                     <v-col class="pa-0" cols="12" md="10">
                       <v-text-field
                         v-model="requestObj.contractor"
-                        placeholder="Name of the contractor"
+                        placeholder="Name of The Contractor"
                         density="compact"
                         variant="outlined"
                         bg-color="white"
@@ -86,7 +86,7 @@
                     <v-col class="pa-0" cols="12" md="10">
                       <v-text-field
                         v-model="requestObj.address"
-                        placeholder="Address of the project location"
+                        placeholder="Address of The Project Location"
                         density="compact"
                         variant="outlined"
                         bg-color="white"
@@ -97,7 +97,7 @@
                   <v-row class="rowContainerWrapper align-center">
                     <v-col class="pa-0" cols="12" md="2">
                       <div style="display: flex; gap: 5px">
-                        Location Pin
+                        Location
                         <div style="color: red">*</div>
                       </div>
                     </v-col>
@@ -896,7 +896,7 @@
                     <v-col class="pa-0" cols="12" md="3">
                       <v-select
                         hide-details
-                        placeholder="Standby Generator"
+                        placeholder="Garbage Collection"
                         variant="outlined"
                         density="compact"
                         item-title="name"
@@ -940,7 +940,7 @@
                     <v-col class="pa-0" cols="12" md="3">
                       <v-select
                         hide-details
-                        placeholder="Standby Generator"
+                        placeholder="Pet Friendly"
                         variant="outlined"
                         density="compact"
                         item-title="name"
@@ -1257,7 +1257,7 @@
                               <v-select
                                 class="custom-error-field"
                                 hide-details
-                                placeholder="Select deed status"
+                                placeholder="Select Deed Status"
                                 variant="outlined"
                                 density="compact"
                                 :items="deedsList"
@@ -1269,6 +1269,32 @@
                                 :rules="requiredRule"
                               >
                               </v-select>
+                            </div>
+                            <div
+                              style="
+                                display: grid;
+                                grid-template-columns: 1fr 3fr;
+                                row-gap: 5px;
+                                column-gap: 5px;
+                                align-items: center;
+                              "
+                            >
+                              <div style="display: flex; gap: 5px">
+                                Year of Construction
+                                <div style="color: red">*</div>
+                                <!-- {{ requestObj.deeds }} -->
+                              </div>
+                              <v-text-field
+                                class="custom-error-field"
+                                v-model.number="item.yearOfConstruction"
+                                hide-details
+                                variant="outlined"
+                                density="compact"
+                                bg-color="white"
+                                :rules="[yearRule]"
+                                @keypress="isYearValid"
+                                required
+                              ></v-text-field>
                             </div>
                           </div>
                         </div>
@@ -1587,22 +1613,22 @@ export default {
       requiredRule: [(v) => !!v || "*Required"],
       deedsList: [
         {
-          name: "Deed ready",
+          name: "Deed Ready",
           selected: false,
           checkBoxVisible: true,
         },
         {
-          name: "COC available",
+          name: "COC Available",
           selected: false,
           checkBoxVisible: false,
         },
         {
-          name: "CMAC available",
+          name: "CMAC Available",
           selected: false,
           checkBoxVisible: false,
         },
         {
-          name: "CDD available",
+          name: "CDD Available",
           selected: false,
           checkBoxVisible: false,
         },
@@ -1640,8 +1666,8 @@ export default {
       ],
       garbageCollectionList: [
         { name: "Shoot", value: "Shoot" },
-        { name: "Door to door collection", value: "Door to door collection" },
-        { name: "Ground floor", value: "Ground floor" },
+        { name: "Door to Door Collection", value: "Door to door collection" },
+        { name: "Ground Floor", value: "Ground floor" },
       ],
       petFriendlyList: [
         { name: "Yes", value: "Yes" },
@@ -1668,6 +1694,11 @@ export default {
           " District Secretory Division"
         );
       } else return "";
+    },
+    yearRule() {
+      return (v) =>
+        (v >= 1800 && v <= new Date().getFullYear()) ||
+        "Enter a valid year";
     },
   },
   props: {
@@ -1796,6 +1827,7 @@ export default {
         noOfElevators: 0,
         features: [],
         deedStatus: null,
+        yearOfConstruction: null,
       });
     },
     setNoOfTowers() {
@@ -2079,7 +2111,8 @@ export default {
         var isValid = true;
         for (let index = 0; index < this.requestObj.towers.length; index++) {
           const element = this.requestObj.towers[index];
-          if (!element.noOfFloors > 0 || !element.name || !element.deedStatus) {
+          if (!element.noOfFloors > 0 || !element.name || !element.deedStatus || !element.yearOfConstruction || !(element.yearOfConstruction >= 1800 &&
+          element.yearOfConstruction <= new Date().getFullYear())) {
             isValid = false;
           }
         }
@@ -2088,6 +2121,12 @@ export default {
         valid = true;
       }
       return valid;
+    },
+    isYearValid(e) {
+      let char = String.fromCharCode(e.keyCode);
+      if (!/^[0-9]$/.test(char)) {
+        e.preventDefault();
+      }
     },
   },
 };

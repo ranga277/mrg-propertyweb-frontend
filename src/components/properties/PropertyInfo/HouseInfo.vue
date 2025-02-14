@@ -143,7 +143,7 @@
         </v-col>
       </v-row>
       <v-row
-        v-if="dataObj.ownership == 'Power of attorney'"
+        v-if="dataObj.ownership == 'Power of Attorney'"
         class="rowContainerWrapper"
       >
         <v-col class="pa-0" cols="12" md="2">
@@ -252,7 +252,7 @@
       </v-row>
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
-          <v-row class="rowContainerWrapper"> Location Pin </v-row>
+          <v-row class="rowContainerWrapper"> Location </v-row>
         </v-col>
         <v-col
           class="pa-0"
@@ -483,7 +483,7 @@
                 class="rowContainerWrapper"
                 style="display: flex; align-items: center"
               >
-                <v-col class="pa-0 pr-2" cols="5"> Number of Bedrooms </v-col>
+                <v-col class="pa-0 pr-2" cols="5"> No. of Bedrooms </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
                   : {{ item.noOfBedRooms ? item.noOfBedRooms : "---" }}
                 </v-col>
@@ -510,7 +510,7 @@
                 class="rowContainerWrapper"
                 style="display: flex; align-items: center"
               >
-                <v-col class="pa-0 pr-2" cols="5"> Number of A/C </v-col>
+                <v-col class="pa-0 pr-2" cols="5"> No. of A/Cs</v-col>
                 <v-col class="pa-0 pl-2" cols="7">
                   : {{ item.noOfACs ? item.noOfACs : "---" }}
                 </v-col>
@@ -525,7 +525,7 @@
       style="display: flex; align-items: center"
     >
       <v-col class="pa-0" cols="12" md="2">
-        <div>Bedrooms</div>
+        <div>Total Bedrooms</div>
       </v-col>
       <v-col class="pa-0" cols="12" md="1">
         <v-row class="rowContainerWrapper">
@@ -533,7 +533,7 @@
         </v-row>
       </v-col>
       <v-col class="pa-0 pl-4" cols="12" md="2">
-        <div>No of ACs</div>
+        <div>Total A/Cs</div>
       </v-col>
       <v-col class="pa-0" cols="12" md="1">
         <v-row class="rowContainerWrapper">
@@ -541,7 +541,7 @@
         </v-row>
       </v-col>
       <v-col class="pa-0 pl-4" cols="12" md="2">
-        <div>Attached Bathrooms</div>
+        <div>Total Attached Bathrooms</div>
       </v-col>
       <v-col class="pa-0" cols="12" md="1">
         <v-row class="rowContainerWrapper">
@@ -899,6 +899,16 @@
       <v-col class="pa-0" cols="12" md="10">
         <v-row class="rowContainerWrapper">
           : {{ dataObj.views.length > 0 ? dataObj.views.join(", ") : "---" }}
+        </v-row>
+      </v-col>
+    </v-row>
+    <v-row class="rowContainerWrapper">
+      <v-col class="pa-0" cols="12" md="2">
+        <v-row class="rowContainerWrapper"> Age </v-row>
+      </v-col>
+      <v-col class="pa-0" cols="12" md="10">
+        <v-row class="rowContainerWrapper">
+          : {{ dataObj.yearOfConstruction ? claculateAge(dataObj.yearOfConstruction) : "---" }}
         </v-row>
       </v-col>
     </v-row>
@@ -1883,6 +1893,7 @@ export default {
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
+    
   },
   created() {
     this.dataObj = this.unitRequestObj;
@@ -2012,6 +2023,12 @@ export default {
         this.rent = true;
         this.sell = true;
       }
+    },
+    claculateAge(year) {
+      if (!year) return null;
+      const currentDate = new Date();
+      const diffYears = currentDate.getFullYear() - year;
+      return (diffYears + " Years");
     },
   },
 };

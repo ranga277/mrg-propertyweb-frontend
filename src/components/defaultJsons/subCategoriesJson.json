@@ -17,7 +17,7 @@
             "value": "INDUSTRIAL"
         },
         {
-            "name": "Leisure properties",
+            "name": "Leisure Properties",
             "value": "LEISURE_PROPERTIES"
         }
         
@@ -73,7 +73,7 @@
     ],
     "COMMERCIAL_PROPERTY": [
         {
-            "name": "Office buildings",
+            "name": "Office Buildings",
             "value": "OFFICE_BUILDINGS"
         },
         {
@@ -85,15 +85,15 @@
             "value": "RESTAURANTS"
         },
         {
-            "name": "Shopping complex",
+            "name": "Shopping Complex",
             "value": "SHOPPING_COMPLEX"
         },
         {
-            "name": "warehouse",
+            "name": "Warehouse",
             "value": "WAREHOUSE"
         },
         {
-            "name": "factory buildings",
+            "name": "Factory Buildings",
             "value": "FACTORY_BUILDINGS"
         }
         

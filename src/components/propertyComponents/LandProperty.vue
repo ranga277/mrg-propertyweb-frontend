@@ -306,7 +306,7 @@
                       <v-select
                         class="main-txt-color-class custom-error-field"
                         hide-details
-                        placeholder="Select seller"
+                        placeholder="Select Seller"
                         variant="solo"
                         density="compact"
                         bg-color="#E5322C1A"
@@ -332,7 +332,7 @@
                       <v-select
                         class="custom-error-field"
                         hide-details
-                        placeholder="Select seller status"
+                        placeholder="Select Seller Status"
                         variant="outlined"
                         density="compact"
                         :items="sellerStatusList"
@@ -360,8 +360,8 @@
                             value="One of Owners"
                           ></v-radio>
                           <v-radio
-                            label="Power of attorney"
-                            value="Power of attorney"
+                            label="Power of Attorney"
+                            value="Power of Attorney"
                           ></v-radio>
                         </div>
                       </v-radio-group> -->
@@ -393,7 +393,7 @@
                     </v-col>
                   </v-row>
                   <v-row
-                    v-if="requestObj.ownership == 'Power of attorney'"
+                    v-if="requestObj.ownership == 'Power of Attorney'"
                     class="rowContainerWrapper"
                     style="
                       display: flex;
@@ -439,7 +439,7 @@
                         <v-select
                           class="custom-error-field"
                           hide-details
-                          placeholder="Select exclusive status"
+                          placeholder="Select Exclusive Status"
                           variant="outlined"
                           density="compact"
                           :items="exclusiveList"
@@ -578,7 +578,7 @@
                       <v-col class="pa-0" cols="12" md="3">
                         <v-text-field
                           v-model="requestObj.addressAssessmentNo"
-                          placeholder="Enter assessment number"
+                          placeholder="Enter Assessment Number"
                           density="compact"
                           variant="outlined"
                           bg-color="white"
@@ -593,7 +593,7 @@
                       <v-col class="pa-0" cols="12" md="3">
                         <v-text-field
                           v-model="requestObj.addressStreetName"
-                          placeholder="Enter street name"
+                          placeholder="Enter Street Name"
                           density="compact"
                           variant="outlined"
                           bg-color="white"
@@ -612,7 +612,7 @@
                           density="compact"
                           variant="outlined"
                           :items="townsList"
-                          placeholder="Select town"
+                          placeholder="Select Town"
                         >
                         </v-autocomplete>
                       </v-col>
@@ -654,7 +654,7 @@
                         <v-row class="rowContainerWrapper d-flex align-center">
                           <v-col class="pa-0 pb-2" cols="12" md="2">
                             <div style="display: flex; gap: 5px">
-                              Location Pin
+                              Location
                               <div style="color: red">*</div>
                             </div>
                           </v-col>
@@ -694,7 +694,7 @@
                               :color="primaryColor"
                               v-model="requestObj.isLocationCanShare"
                               density="compact"
-                              label="Can share Location"
+                              label="Can Share Location"
                             ></v-checkbox>
                           </v-col>
                         </v-row>
@@ -889,7 +889,7 @@
                             style="font-weight: bold"
                             :style="{ color: primaryColor }"
                           >
-                            Resurvey required
+                            Resurvey Required
                           </li>
                         </v-col>
                       </v-row>
@@ -904,7 +904,7 @@
                             density="compact"
                             variant="outlined"
                             :items="permittedUseList"
-                            placeholder="Select permitted use"
+                            placeholder="Select Permitted Use"
                           >
                           </v-select>
                         </v-col>
@@ -1006,7 +1006,7 @@
                             :items="landShapeList"
                             item-title="name"
                             item-value="name"
-                            placeholder="Select land shape"
+                            placeholder="Select Land Shape"
                           >
                             <template v-slot:selection="{ item }">
                               <span v-html="item.raw.svg" class="mr-2"></span>
@@ -1040,7 +1040,7 @@
                             density="compact"
                             variant="outlined"
                             :items="directionList"
-                            placeholder="Select land direction"
+                            placeholder="Select Land Direction"
                           >
                           </v-select>
                         </v-col>
@@ -1057,14 +1057,14 @@
                             density="compact"
                             variant="outlined"
                             :items="soilConditionList"
-                            placeholder="Select soil condition"
+                            placeholder="Select Soil Condition"
                           >
                           </v-select>
                         </v-col>
                       </v-row>
                       <v-row class="rowContainerWrapper pt-2">
                         <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Road Frontage</div>
+                          <div class="pb-2">Road Frontage(ft)</div>
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-text-field
@@ -1091,7 +1091,7 @@
                             density="compact"
                             variant="outlined"
                             :items="accessRoadList"
-                            placeholder="Select access road type"
+                            placeholder="Select Access Road Type"
                           >
                           </v-select>
                         </v-col>
@@ -1267,7 +1267,7 @@
                             density="compact"
                             variant="outlined"
                             :items="neighbourhoodList"
-                            placeholder="Select neighbourhood"
+                            placeholder="Select Neighbourhood"
                           >
                           </v-select>
                         </v-col>
@@ -1283,7 +1283,7 @@
                             density="compact"
                             variant="outlined"
                             :items="noiseAndPopulationList"
-                            placeholder="Select noise and pollution"
+                            placeholder="Select Noise and pollution"
                           >
                           </v-select>
                         </v-col>
@@ -1298,7 +1298,7 @@
                         <v-col class="pa-0" cols="12" md="3">
                           <v-select
                             hide-details
-                            placeholder="Select level"
+                            placeholder="Select Level"
                             variant="outlined"
                             density="compact"
                             clearable
@@ -1536,7 +1536,7 @@
                                           .minimumTermMonths
                                       "
                                       density="compact"
-                                      placeholder="Enter minimum term"
+                                      placeholder="Enter Minimum Term"
                                       hide-details
                                       variant="outlined"
                                       :rules="[
@@ -1597,7 +1597,7 @@
                                       type="number"
                                       min="0"
                                       density="compact"
-                                      placeholder="Enter rent in advance"
+                                      placeholder="Enter Rent in Advance"
                                       hide-details
                                       variant="outlined"
                                       v-on:keypress="isNumberPositive($event)"
@@ -1643,7 +1643,7 @@
                                         .securityDepositFormatted
                                     "
                                     density="compact"
-                                    placeholder="Enter security deposit amount"
+                                    placeholder="Enter Security Deposit Amount"
                                     hide-details
                                     variant="outlined"
                                     @input="
@@ -1700,7 +1700,7 @@
                                       "
                                       density="compact"
                                       hide-details
-                                      placeholder="Enter rent fee amount"
+                                      placeholder="Enter Rent Fee Amount"
                                       variant="outlined"
                                       @update:focused="
                                         setPropertyPriceUnfocused
@@ -1949,7 +1949,7 @@
                                       "
                                       density="compact"
                                       hide-details
-                                      placeholder="Enter price amount"
+                                      placeholder="Enter Price Amount"
                                       variant="outlined"
                                       @update:focused="
                                         setPropertyPriceUnfocused
@@ -2037,7 +2037,7 @@
                                         "
                                         density="compact"
                                         hide-details
-                                        placeholder="Enter foreign currency amount"
+                                        placeholder="Enter Foreign Currency Amount"
                                         variant="outlined"
                                         @input="
                                           onInput(
@@ -2116,7 +2116,7 @@
                                   density="compact"
                                   variant="outlined"
                                   hide-details
-                                  placeholder="Enter contact person name"
+                                  placeholder="Enter Contact Person Name"
                                   :readonly="requestObj.sameAsOwner"
                                 ></v-text-field>
                               </v-col>
@@ -2133,7 +2133,7 @@
                                   density="compact"
                                   variant="outlined"
                                   hide-details
-                                  placeholder="Enter contact person contact"
+                                  placeholder="Enter Contact Person Contact"
                                   :readonly="requestObj.sameAsOwner"
                                 ></v-text-field>
                               </v-col>
@@ -2149,7 +2149,7 @@
                                   v-model="requestObj.inspectionInstruction"
                                   density="compact"
                                   variant="outlined"
-                                  placeholder="Enter contact person instruction"
+                                  placeholder="Enter Contact Person Instruction"
                                   hide-details
                                 ></v-text-field>
                               </v-col>
@@ -2197,7 +2197,7 @@
                                     :style="{ color: primaryColor }"
                                     style="cursor: pointer"
                                   >
-                                    Add new
+                                    Add New
                                   </div>
                                 </v-row>
                               </v-row>
@@ -2262,7 +2262,7 @@
                                     :style="{ color: primaryColor }"
                                     style="cursor: pointer"
                                   >
-                                    Add new
+                                    Add New
                                   </div>
                                 </v-row>
                               </v-row>
@@ -2327,7 +2327,7 @@
                                     :style="{ color: primaryColor }"
                                     style="cursor: pointer"
                                   >
-                                    Add new
+                                    Add New
                                   </div>
                                 </v-row>
                               </v-row>
@@ -2394,7 +2394,7 @@
                                     :style="{ color: primaryColor }"
                                     style="cursor: pointer"
                                   >
-                                    Add new
+                                    Add New
                                   </div>
                                 </v-row>
                               </v-row>
@@ -2459,7 +2459,7 @@
                                     :style="{ color: primaryColor }"
                                     style="cursor: pointer"
                                   >
-                                    Add new
+                                    Add New
                                   </div>
                                 </v-row>
                               </v-row>
@@ -2500,7 +2500,7 @@
                             <v-col class="pa-0" cols="12" md="2">
                               <div class="pb-2">Comments</div>
                             </v-col>
-                            <v-col class="pa-0" cols="12" md="3">
+                            <v-col class="pa-0" cols="12" md="10">
                               <v-textarea
                                 v-model="requestObj.description"
                                 placeholder="Comments"
@@ -2966,7 +2966,7 @@ export default {
       sellerStatusList: [
         "Absolute Owner",
         "One of Owners",
-        "Power of attorney",
+        "Power of Attorney",
       ],
       exclusiveList: [
         { name: "Yes", value: true },
@@ -3045,7 +3045,7 @@ export default {
       accessRoadList: [
         "Carpetted",
         "Tared",
-        "Interlock paved",
+        "Interlock Paved",
         "Concreted",
         "Gravel",
       ],
@@ -3123,7 +3123,7 @@ export default {
         },
       ],
 
-      soilConditionList: ["Natural gravel", "Filled", "Marshy", "Sandy"],
+      soilConditionList: ["Natural Gravel", "Filled", "Marshy", "Sandy"],
       neighbourhoodList: ["Residential", "Commercial", "Aggricultural"],
       noiseAndPopulationList: ["Insignificant", "Medium", "High"],
       levelList: ["Above", "Below"],

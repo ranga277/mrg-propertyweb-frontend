@@ -306,7 +306,7 @@
                       <v-select
                         class="main-txt-color-class custom-error-field"
                         hide-details
-                        placeholder="Select seller"
+                        placeholder="Select Seller"
                         variant="solo"
                         density="compact"
                         bg-color="#E5322C1A"
@@ -332,7 +332,7 @@
                       <v-select
                         class="custom-error-field"
                         hide-details
-                        placeholder="Select seller status"
+                        placeholder="Select Seller Status"
                         variant="outlined"
                         density="compact"
                         :items="sellerStatusList"
@@ -360,8 +360,8 @@
                             value="One of Owners"
                           ></v-radio>
                           <v-radio
-                            label="Power of attorney"
-                            value="Power of attorney"
+                            label="Power of Attorney"
+                            value="Power of Attorney"
                           ></v-radio>
                         </div>
                       </v-radio-group> -->
@@ -393,7 +393,7 @@
                     </v-col>
                   </v-row>
                   <v-row
-                    v-if="requestObj.ownership == 'Power of attorney'"
+                    v-if="requestObj.ownership == 'Power of Attorney'"
                     class="rowContainerWrapper"
                     style="
                       display: flex;
@@ -439,7 +439,7 @@
                         <v-select
                           class="custom-error-field"
                           hide-details
-                          placeholder="Select exclusive status"
+                          placeholder="Select Exclusive Status"
                           variant="outlined"
                           density="compact"
                           :items="exclusiveList"
@@ -578,7 +578,7 @@
                       <v-col class="pa-0" cols="12" md="3">
                         <v-text-field
                           v-model="requestObj.addressAssessmentNo"
-                          placeholder="Enter assessment number"
+                          placeholder="Enter Assessment Number"
                           density="compact"
                           variant="outlined"
                           bg-color="white"
@@ -593,7 +593,7 @@
                       <v-col class="pa-0" cols="12" md="3">
                         <v-text-field
                           v-model="requestObj.addressStreetName"
-                          placeholder="Enter street name"
+                          placeholder="Enter Street Name"
                           density="compact"
                           variant="outlined"
                           bg-color="white"
@@ -612,7 +612,7 @@
                           density="compact"
                           variant="outlined"
                           :items="townsList"
-                          placeholder="Select town"
+                          placeholder="Select Town"
                         >
                         </v-autocomplete>
                       </v-col>
@@ -654,7 +654,7 @@
                         <v-row class="rowContainerWrapper d-flex align-center">
                           <v-col class="pa-0 pb-2" cols="12" md="2">
                             <div style="display: flex; gap: 5px">
-                              Location Pin
+                              Location
                               <div style="color: red">*</div>
                             </div>
                           </v-col>
@@ -922,7 +922,7 @@
                               <v-select
                                 class="custom-error-field"
                                 v-model="item.ground"
-                                placeholder="Select flooring"
+                                placeholder="Select Flooring"
                                 hide-details
                                 density="compact"
                                 :items="groundTypes"
@@ -960,7 +960,7 @@
                                 "
                               >
                                 <div style="display: flex">
-                                  Number of bed rooms
+                                  No. of Bedrooms
                                 </div>
                                 <div class="mb-0">
                                   <v-text-field
@@ -991,7 +991,7 @@
                               >
                                 <div>
                                   <div style="display: flex">
-                                    Attached bath rooms
+                                    Attached Bathrooms
                                   </div>
                                 </div>
                                 <div>
@@ -1026,7 +1026,7 @@
                                 "
                               >
                                 <div>
-                                  <div style="display: flex">Number of A/C</div>
+                                  <div style="display: flex">No. of A/Cs</div>
                                 </div>
                                 <div>
                                   <div class="mb-0">
@@ -1057,7 +1057,7 @@
                         style="display: flex; align-items: center"
                       >
                         <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Bedrooms</div>
+                          <div class="pb-2">Total Bedrooms</div>
                         </v-col>
                         <v-col class="pa-0" cols="12" md="1">
                           <v-text-field
@@ -1075,7 +1075,7 @@
                           ></v-text-field>
                         </v-col>
                         <v-col class="pa-0 pl-4" cols="12" md="2">
-                          <div class="pb-2">No. of ACs</div>
+                          <div class="pb-2">Total A/Cs</div>
                         </v-col>
                         <v-col class="pa-0" cols="12" md="1">
                           <v-text-field
@@ -1093,7 +1093,7 @@
                           ></v-text-field>
                         </v-col>
                         <v-col class="pa-0 pl-4" cols="12" md="2">
-                          <div class="pb-2">Attached Bathrooms</div>
+                          <div class="pb-2">Total Attached Bathrooms</div>
                         </v-col>
                         <v-col class="pa-0" cols="12" md="1">
                           <v-text-field
@@ -1269,13 +1269,11 @@
                       </v-row>
                       <v-row class="rowContainerWrapper pt-2">
                         <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Land Extent (perches)</div>
+                          <div class="pb-2">Land Extent(Perch)</div>
                         </v-col>
                         <v-col class="pa-0" cols="12" md="1">
                           <v-text-field
                             v-model.number="requestObj.landAreaPerch"
-                            min="0"
-                            type="number"
                             label=""
                             variant="outlined"
                             density="compact"
@@ -1318,7 +1316,7 @@
                             density="compact"
                             variant="outlined"
                             :items="conditionList"
-                            placeholder="Select condition"
+                            placeholder="Select Condition"
                           >
                           </v-select>
                         </v-col>
@@ -1334,7 +1332,7 @@
                             density="compact"
                             variant="outlined"
                             :items="directionList"
-                            placeholder="Select house direction"
+                            placeholder="Select House Direction"
                           >
                           </v-select>
                         </v-col>
@@ -1350,7 +1348,7 @@
                           <v-select
                             class="custom-error-field"
                             hide-details
-                            placeholder="Select furniture type"
+                            placeholder="Select Furniture Type"
                             variant="outlined"
                             density="compact"
                             :items="[
@@ -1427,7 +1425,7 @@
                             density="compact"
                             variant="outlined"
                             :items="accessRoadList"
-                            placeholder="Select road condition"
+                            placeholder="Select Road Condition"
                           >
                           </v-select>
                         </v-col>
@@ -1501,7 +1499,7 @@
                             v-model="requestObj.petsAllowedCondition"
                             variant="outlined"
                             density="compact"
-                            placeholder="Enter pets allowed condition"
+                            placeholder="Enter Pets Allowed Condition"
                             bg-color="white"
                             hide-details
                           ></v-textarea>
@@ -1629,7 +1627,7 @@
                           <v-select
                             class="custom-error-field"
                             hide-details
-                            placeholder="Select solar type"
+                            placeholder="Select Solar Type"
                             variant="outlined"
                             density="compact"
                             :items="[
@@ -2334,7 +2332,7 @@
                                           .minimumTermMonths
                                       "
                                       density="compact"
-                                      placeholder="Enter minimum term"
+                                      placeholder="Enter Minimum Term"
                                       hide-details
                                       variant="outlined"
                                       :rules="[
@@ -2395,7 +2393,7 @@
                                       type="number"
                                       min="0"
                                       density="compact"
-                                      placeholder="Enter rent in advance"
+                                      placeholder="Enter Rent in Advance"
                                       hide-details
                                       variant="outlined"
                                       v-on:keypress="isNumberPositive($event)"
@@ -2441,7 +2439,7 @@
                                         .securityDepositFormatted
                                     "
                                     density="compact"
-                                    placeholder="Enter security deposit amount"
+                                    placeholder="Enter Security Deposit Amount"
                                     hide-details
                                     variant="outlined"
                                     @input="
@@ -2498,7 +2496,7 @@
                                       "
                                       density="compact"
                                       hide-details
-                                      placeholder="Enter rent fee amount"
+                                      placeholder="Enter Rent Fee Amount"
                                       variant="outlined"
                                       @update:focused="
                                         setPropertyPriceUnfocused
@@ -2597,7 +2595,7 @@
                                       "
                                       density="compact"
                                       hide-details
-                                      placeholder="Enter management fee amount"
+                                      placeholder="Enter Management Fee Amount"
                                       variant="outlined"
                                       @input="
                                         onInput(
@@ -2696,7 +2694,7 @@
                                       density="compact"
                                       hide-details
                                       variant="outlined"
-                                      placeholder="Enter management fee amount"
+                                      placeholder="Enter Management Fee Amount"
                                       @input="
                                         onInput(
                                           $event,
@@ -2769,7 +2767,7 @@
                                       "
                                       density="compact"
                                       hide-details
-                                      placeholder="Enter price amount"
+                                      placeholder="Enter Price Amount"
                                       variant="outlined"
                                       @update:focused="
                                         setPropertyPriceUnfocused
@@ -2857,7 +2855,7 @@
                                         "
                                         density="compact"
                                         hide-details
-                                        placeholder="Enter foreign currency amount"
+                                        placeholder="Enter Foreign Currency Amount"
                                         variant="outlined"
                                         @input="
                                           onInput(
@@ -2936,7 +2934,7 @@
                                   density="compact"
                                   variant="outlined"
                                   hide-details
-                                  placeholder="Enter contact person name"
+                                  placeholder="Enter Contact Person Name"
                                   :readonly="requestObj.sameAsOwner"
                                 ></v-text-field>
                               </v-col>
@@ -2953,7 +2951,7 @@
                                   density="compact"
                                   variant="outlined"
                                   hide-details
-                                  placeholder="Enter contact person contact"
+                                  placeholder="Enter Contact Person Contact"
                                   :readonly="requestObj.sameAsOwner"
                                 ></v-text-field>
                               </v-col>
@@ -2969,7 +2967,7 @@
                                   v-model="requestObj.inspectionInstruction"
                                   density="compact"
                                   variant="outlined"
-                                  placeholder="Enter contact person instruction"
+                                  placeholder="Enter Contact Person Instruction"
                                   hide-details
                                 ></v-text-field>
                               </v-col>
@@ -3781,7 +3779,7 @@ export default {
       sellerStatusList: [
         "Absolute Owner",
         "One of Owners",
-        "Power of attorney",
+        "Power of Attorney",
       ],
       exclusiveList: [
         { name: "Yes", value: true },
@@ -3837,16 +3835,7 @@ export default {
         "Paddy Field View",
       ],
       groundTypes: [
-        "Cut Cement",
-        "Terrazzo",
-        "Hardwood",
-        "Laminate",
-        "Stone",
-        "Concrete",
-        "Tile",
-        "Carpet",
-        "Polished Concrete",
-        "Other",
+        "Carpet", "Concrete", "Cut Cement", "Hardwood", "Laminate", "Polished Concrete", "Stone", "Terrazzo", "Tile", "Other"
       ],
       applicationList: [
         {
@@ -3867,14 +3856,14 @@ export default {
         },
       ],
       accessRoadList: ["Carpetted", "Concrete", "Gravel", "Interlock", "Tar"],
-      indoorFeatures: [
-        { name: "Maid's Room" },
-        { name: "Maid's Toilet" },
-        { name: "Driver's Room" },
-        { name: "Driver's Toilet" },
-        { name: "Store Room" },
-        { name: "Laundry Room" },
-      ],
+      // indoorFeatures: [
+      //   { name: "Maid's Room" },
+      //   { name: "Maid's Toilet" },
+      //   { name: "Driver's Room" },
+      //   { name: "Driver's Toilet" },
+      //   { name: "Store Room" },
+      //   { name: "Laundry Room" },
+      // ],
       // localAuthorityAreas: ["Gampaha", "Colombo"],
       viewDialog: false,
       addItemObj: {},
@@ -3966,7 +3955,8 @@ export default {
     },
     yearRule() {
       return (v) =>
-        (v >= 1800 && v <= new Date().getFullYear()) || "Enter a valid year";
+        (v >= 1800 && v <= new Date().getFullYear()) ||
+        "Enter a valid year";
     },
   },
   watch: {
@@ -5622,8 +5612,8 @@ export default {
       }
     },
     validateYear() {
-      if (this.requestObj.yearOfConstruction) {
         if (
+          this.requestObj.yearOfConstruction &&
           this.requestObj.yearOfConstruction >= 1800 &&
           this.requestObj.yearOfConstruction <= new Date().getFullYear()
         ) {
@@ -5631,9 +5621,6 @@ export default {
         } else {
           return false;
         }
-      } else {
-        return true;
-      }
     },
   },
 };

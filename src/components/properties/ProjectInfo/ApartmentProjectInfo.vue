@@ -68,7 +68,7 @@
       </v-row>
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2" style="align-self: center">
-          <div>Location Pin</div>
+          <div>Location</div>
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
           <div style="display: flex; align-items: center; gap: 3%">
@@ -558,65 +558,37 @@
       >
         <v-row class="rowContainerWrapper pa-0">
           <v-col class="pa-0" cols="12" md="2" style="align-self: center">
-            <div>Tower No. Or Name :</div>
+            <div>Tower No. or Name </div>
           </v-col>
           <v-col class="pa-0" cols="12" md="2">
-            <v-text-field
-              class="custom-error-field"
-              v-model="item.name"
-              label=""
-              variant="outlined"
-              density="compact"
-              placeholder=""
-              bg-color="white"
-              hide-details
-              readonly
-            ></v-text-field>
+            : {{ item.name ? item.name : "---" }}
           </v-col>
           <v-col class="pa-0 pl-4" cols="12" md="2" style="align-self: center">
-            <div>No. of Floors :</div>
+            <div>No. of Floors </div>
           </v-col>
           <v-col class="pa-0" cols="12" md="2">
-            <v-text-field
-              v-model.number="item.noOfFloors"
-              type="number"
-              min="0"
-              label=""
-              variant="outlined"
-              density="compact"
-              persistent-counter
-              placeholder=""
-              bg-color="white"
-              hide-details
-              readonly
-            ></v-text-field>
+            : {{ item.noOfFloors ? item.noOfFloors : "---" }}
           </v-col>
           <v-col class="pa-0 pl-4" cols="12" md="2" style="align-self: center">
-            <div>Elevators :</div>
+            <div>Elevators </div>
           </v-col>
           <v-col class="pa-0" cols="12" md="2">
-            <v-text-field
-              v-model.number="item.noOfElevators"
-              type="number"
-              min="0"
-              label=""
-              variant="outlined"
-              density="compact"
-              persistent-counter
-              placeholder=""
-              bg-color="white"
-              hide-details
-              readonly
-            ></v-text-field>
+            : {{ item.noOfElevators ? item.noOfElevators : "---" }}
           </v-col>
         </v-row>
 
         <v-row class="rowContainerWrapper">
-          <v-col class="pa-0" cols="2">
-            <div>Deed Status :</div>
+          <v-col class="pa-0" cols="12" md="2">
+            <div>Deed Status </div>
           </v-col>
-          <v-col class="pa-0" cols="10">
-            {{ item.deedStatus ? item.deedStatus : "---" }}
+          <v-col class="pa-0" cols="12" md="2">
+            : {{ item.deedStatus ? item.deedStatus : "---" }}
+          </v-col>
+          <v-col class="pa-0 pl-4" cols="12" md="2">
+            <div>Age </div>
+          </v-col>
+          <v-col class="pa-0" cols="12" md="2">
+            : {{ item.yearOfConstruction ? claculateAge(item.yearOfConstruction) : "---" }}
           </v-col>
         </v-row>
 
@@ -874,6 +846,12 @@ export default {
       } else {
         return towers;
       }
+    },
+    claculateAge(year) {
+      if (!year) return null;
+      const currentDate = new Date();
+      const diffYears = currentDate.getFullYear() - year;
+      return (diffYears + " Years");
     },
   },
   created() {
