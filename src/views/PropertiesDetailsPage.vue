@@ -58,7 +58,6 @@
                   :isPublic="false"
                   :scrollNotNeeded="false"
                   :isBuyerRequirementMode="false"
-                  
                 />
               </div>
             </v-row>
@@ -187,6 +186,7 @@ export default {
     editProperty() {
       switch (this.$route.query.last) {
         case "p_d":
+        case "d_l":
           this.$router.push({
             path: "/properties/modify/" + this.$route.params.id,
             query: {
@@ -234,6 +234,9 @@ export default {
           break;
         case "b_d":
           this.$router.push("/buyers/" + this.$route.query.id);
+          break;
+        case "d_l":
+          this.$router.push("/");
           break;
 
         default:

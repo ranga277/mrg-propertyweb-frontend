@@ -83,9 +83,7 @@
         variant="outlined"
         style="font-weight: bold"
         >{{
-          $route.params.id != "x"
-            ? "Update Property"
-            : "Create Property"
+          $route.params.id != "x" ? "Update Property" : "Create Property"
         }}</v-btn
       >
     </v-row>
@@ -115,22 +113,22 @@ export default {
         {
           name: "Land",
           value: PropertyTypeEnums.LAND,
-          disabled: true
+          disabled: true,
         },
         {
           name: "Commercial Property",
           value: PropertyTypeEnums.COMMERCIAL_PROPERTY,
-          disabled: true
+          disabled: true,
         },
         {
           name: "House",
           value: PropertyTypeEnums.HOUSE,
-          disabled: true
+          disabled: true,
         },
         {
           name: "Apartment",
           value: PropertyTypeEnums.APARTMENT,
-          disabled: true
+          disabled: true,
         },
       ],
     };
@@ -208,7 +206,10 @@ export default {
   },
   methods: {
     actionButtonClicked() {
-      EventBus.emit("property-create-update-action-btn-clicked", this.$route.query.type);
+      EventBus.emit(
+        "property-create-update-action-btn-clicked",
+        this.$route.query.type
+      );
     },
     checkUserPermissions(permission) {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
@@ -242,6 +243,7 @@ export default {
         // );
         switch (this.$route.query.last) {
           case "p_d":
+          case "d_l":
             this.$router.push({
               path:
                 "/properties/" +

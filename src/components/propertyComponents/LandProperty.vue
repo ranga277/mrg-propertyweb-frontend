@@ -3605,6 +3605,7 @@ export default {
         // );
         switch (this.$route.query.last) {
           case "p_d":
+          case "d_l":
             this.$router.push({
               path:
                 "/properties/" +
