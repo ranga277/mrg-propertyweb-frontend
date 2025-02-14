@@ -199,7 +199,6 @@ import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&
 import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
 import ApartmentBuyerRequirementCreateJson from "@/components/defaultJsons/apartmentBuyerRequirementCreateJson.json";
 import Service from "@/services/api.service";
-import EventBus from "@/commons/EventBus";
 import { mapActions } from "vuex";
 import {
   PropertyTypeEnums,

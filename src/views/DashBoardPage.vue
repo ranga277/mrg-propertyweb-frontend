@@ -213,7 +213,6 @@
 
 <script>
 import CommonFunctions from "@/commons/CommonFunctions";
-import EventBus from "@/commons/EventBus";
 import globals from "@/globals";
 import Service from "@/services/api.service";
 import { PropertyStatusEnums, UserRoleEnums } from "@/commons/enums";

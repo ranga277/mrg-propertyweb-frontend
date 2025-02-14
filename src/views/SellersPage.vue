@@ -432,7 +432,6 @@
 
 <script>
 import Service from "@/services/api.service";
-import EventBus from "@/commons/EventBus";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { SellerStatusEnums, UserRoleEnums } from "@/commons/enums";
 import { mapGetters } from "vuex";

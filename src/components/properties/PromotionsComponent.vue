@@ -837,7 +837,6 @@
 
 <script>
 import Service from "@/services/api.service";
-import EventBus from "@/commons/EventBus";
 //import { PropertyTypeEnums } from "@/commons/enums";
 import { mapActions } from "vuex";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";

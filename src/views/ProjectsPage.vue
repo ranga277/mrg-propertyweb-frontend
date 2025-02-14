@@ -428,7 +428,6 @@
 
 <script>
 import Service from "@/services/api.service";
-import EventBus from "@/commons/EventBus";
 import CommonFunctions from "@/commons/CommonFunctions";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import { PropertyTypeEnums, UserRoleEnums } from "@/commons/enums";
