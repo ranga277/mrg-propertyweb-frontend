@@ -34,14 +34,15 @@
               variant="outlined"
               style="font-weight: 600; display: flex; background-color: white"
               v-if="
-                checkUserPermissions([
-                  UserRoleEnums.CEO,
-                  UserRoleEnums.MANAGER,
-                  UserRoleEnums.BDE,
-                  UserRoleEnums.FRANCHISEE,
-                  UserRoleEnums.DATA_ENTRY,
-                ])
-              "
+        checkUserPermissions([
+          UserRoleEnums.CEO,
+          UserRoleEnums.MANAGER,
+          UserRoleEnums.DATA_ENTRY,
+        ]) ? true : checkUserPermissions([
+          UserRoleEnums.BDE,
+          UserRoleEnums.FRANCHISEE,
+        ]) ? getUserDetails && getUserDetails.propertyClass == PropertyTypeEnums.APARTMENT ? true :false :false
+      "
             >
               Edit Project Info
             </v-btn>
@@ -84,7 +85,6 @@
 </template>
   
   <script>
-import EventBus from "../commons/EventBus";
 import { mapActions } from "vuex";
 // import StateChangeDrawer from "@/components/StateChangeDrawer.vue";
 import NewDocumentUploadNavigationDrawer from "@/components/NewDocumentUploadNavigationDrawer.vue";
@@ -93,7 +93,7 @@ import VideoUploadNavigationDrawer from "@/components/VideoUploadNavigationDrawe
 import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavigationDrawer.vue";
 import VideoChangeOrderNavigationDrawer from "@/components/VideoChangeOrderNavigationDrawer.vue";
 import ProjectDetailsComponent from "@/components/projectComponents/ProjectDetailsComponent.vue";
-import { UserRoleEnums } from "@/commons/enums";
+import { UserRoleEnums,PropertyTypeEnums } from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { mapGetters } from "vuex";
 
@@ -101,6 +101,7 @@ export default {
   data() {
     return {
       UserRoleEnums,
+      PropertyTypeEnums,
       projectId: null,
       loading: false,
       loadingData: false,
@@ -119,7 +120,7 @@ export default {
     ProjectDetailsComponent,
   },
   computed: {
-    ...mapGetters(["getUser"]),
+    ...mapGetters(["getUser","getUserDetails"]),
   },
 
   created() {
@@ -132,11 +133,9 @@ export default {
         propertyClass: this.$route.params.class,
       };
     } else {
-      EventBus.emit("showToast", {
-        type: "error",
-        message: "Property ID not found",
-        toastId: "00001",
-      });
+      this.Alert.error("Property ID not found !",
+            true
+          );
     }
   },
 

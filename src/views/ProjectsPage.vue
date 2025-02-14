@@ -57,10 +57,11 @@
         checkUserPermissions([
           UserRoleEnums.CEO,
           UserRoleEnums.MANAGER,
+          UserRoleEnums.DATA_ENTRY,
+        ]) ? true : checkUserPermissions([
           UserRoleEnums.BDE,
           UserRoleEnums.FRANCHISEE,
-          UserRoleEnums.DATA_ENTRY,
-        ])
+        ]) ? getUserDetails && getUserDetails.propertyClass == PropertyTypeEnums.APARTMENT ? true :false :false
       "
           >
             <v-icon class="mr-3">mdi-plus-box</v-icon>
@@ -437,6 +438,7 @@ export default {
   data() {
     return {
       UserRoleEnums,
+      PropertyTypeEnums,
       primaryColor: ColorVariables.mainTxtColor,
       items: [],
       loading: false,
@@ -483,7 +485,7 @@ export default {
     totalPages() {
       return Math.ceil(this.totalCount / this.itemsPerPage);
     },
-    ...mapGetters(["getUser"]),
+    ...mapGetters(["getUser","getUserDetails"]),
   },
   created() {
     this.getListData(this.tabValue);
@@ -639,11 +641,12 @@ export default {
           this.totalCount = response.data.count;
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
         }
       );
     },
@@ -709,11 +712,12 @@ export default {
           this.loading = false;
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
           console.log("error", error);
           this.loading = false;
         }

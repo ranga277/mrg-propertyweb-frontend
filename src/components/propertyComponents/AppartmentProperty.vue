@@ -2967,11 +2967,13 @@ export default {
           this.getApartmentProjectList(response.data.count);
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
-          });
+          
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
         }
       );
     },
@@ -2998,11 +3000,12 @@ export default {
           // this.projectsList.push({ name: "No Project", projectId: "" });
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
           console.log("error", error);
         }
       );
@@ -3058,11 +3061,12 @@ export default {
           this.getSellersList(response.data.count);
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
         }
       );
     },
@@ -3114,11 +3118,12 @@ export default {
           this.sellerList = response.data;
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
           console.log("error", error);
         }
       );
@@ -3481,11 +3486,12 @@ export default {
           }
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
         }
       );
     },

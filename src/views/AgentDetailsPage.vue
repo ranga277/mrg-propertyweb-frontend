@@ -820,7 +820,6 @@
 </template>
 
 <script>
-import EventBus from "@/commons/EventBus";
 import { mapActions } from "vuex";
 import Service from "@/services/api.service";
 import CommonFunctions from "@/commons/CommonFunctions";
@@ -951,11 +950,9 @@ export default {
         this.agentId = agentId;
         this.getAgent();
       } else {
-        EventBus.emit("showToast", {
-          type: "error",
-          message: "Agent ID not found",
-          toastId: "00001",
-        });
+        this.Alert.error("Agent ID not found !",
+            true
+          );
       }
     },
     refreshStatusChanges() {
@@ -1034,11 +1031,12 @@ export default {
         },
         (error) => {
           this.loadingData = false;
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00002",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
           this.setProcessing(false);
         }
       );
@@ -1161,11 +1159,12 @@ export default {
           this.totalCount = response.data.count;
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
         }
       );
     },
@@ -1298,11 +1297,12 @@ export default {
           this.loading = false;
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
           console.log("error", error);
           this.loading = false;
         }
@@ -1377,12 +1377,12 @@ export default {
         },
         (error) => {
           this.loadingData = false;
-          error;
-          // EventBus.emit("showToast", {
-          //   type: "error",
-          //   message: error,
-          //   toastId: "00002",
-          // });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
           this.setProcessing(false);
         }
       );
@@ -1407,20 +1407,16 @@ export default {
           this.account = response.data;
           this.drawer = false;
           this.setProcessing(false);
-          EventBus.emit("showToast", {
-            type: "success",
-            message: "Account Created Successfully !",
-            toastId: "00001",
-          });
+          this.Alert.success("Account Created Successfully !", false);
         },
         (error) => {
           this.loadingData = false;
-          error;
-          // EventBus.emit("showToast", {
-          //   type: "error",
-          //   message: error,
-          //   toastId: "00002",
-          // });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
           this.setProcessing(false);
         }
       );
@@ -1445,20 +1441,16 @@ export default {
 
           this.drawer = false;
           this.setProcessing(false);
-          EventBus.emit("showToast", {
-            type: "success",
-            message: "Password Changed Successfully !",
-            toastId: "00002",
-          });
+          this.Alert.success("Password Changed Successfully !", false);
         },
         (error) => {
           this.loadingData = false;
-          error;
-          // EventBus.emit("showToast", {
-          //   type: "error",
-          //   message: error,
-          //   toastId: "00002",
-          // });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
           this.setProcessing(false);
         }
       );

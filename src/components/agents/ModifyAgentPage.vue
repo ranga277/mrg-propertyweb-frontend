@@ -1604,11 +1604,12 @@ export default {
             },
             (error) => {
               console.log(error);
-              EventBus.emit("showToast", {
-                type: "error",
-                message: error.response.data.fault.description,
-                toastId: "00002",
-              });
+              this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
               this.setProcessing(false);
             }
           );
@@ -1688,11 +1689,12 @@ export default {
             },
             (error) => {
               console.log(error);
-              EventBus.emit("showToast", {
-                type: "error",
-                message: error.response.data.fault.description,
-                toastId: "00002",
-              });
+              this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
               this.setProcessing(false);
             }
           );

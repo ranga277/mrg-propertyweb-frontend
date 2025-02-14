@@ -141,7 +141,6 @@
 import Service from "../services/api.service";
 import { mapActions } from "vuex";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
-import EventBus from "../commons/EventBus";
 
 export default {
   data() {
@@ -207,18 +206,17 @@ export default {
         (response) => {
           this.setUserDetails(response.data);
           this.$router.push("/");
-          EventBus.emit("showToast", {
-            type: "success",
-            message: "Welcome to Bimsara User Portal!",
-            toastId: "00001",
-          });
+          this.Alert.success("Welcome to Bimsara User Portal!",
+            false
+          );
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00002",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
         }
       );
     },
@@ -233,18 +231,17 @@ export default {
         (response) => {
           this.setUserDetails(response.data);
           this.$router.push("/");
-          EventBus.emit("showToast", {
-            type: "success",
-            message: "Welcome to Bimsara User Portal!",
-            toastId: "00001",
-          });
+          this.Alert.success("Welcome to Bimsara User Portal!",
+            false
+          );
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00002",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
         }
       );
     },
