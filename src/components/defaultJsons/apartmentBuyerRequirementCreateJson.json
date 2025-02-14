@@ -6,7 +6,7 @@
   "transactionType": "RENT",
   "acceptableLocations": [],
   "preferedProjectId": null,
-  "age": null,
+  "age": "",
   "lookForOther": false,
   "budgetFilter": false,
   "expectedBudget": 0,
