@@ -143,7 +143,7 @@
         </v-col>
       </v-row>
       <v-row
-        v-if="dataObj.ownership == 'Power of attorney'"
+        v-if="dataObj.ownership == 'Power of Attorney'"
         class="rowContainerWrapper"
       >
         <v-col class="pa-0" cols="12" md="2">
@@ -252,7 +252,7 @@
       </v-row>
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
-          <v-row class="rowContainerWrapper"> Location Pin </v-row>
+          <v-row class="rowContainerWrapper"> Location </v-row>
         </v-col>
         <v-col
           class="pa-0"

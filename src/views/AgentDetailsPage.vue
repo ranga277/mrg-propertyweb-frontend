@@ -31,6 +31,12 @@
             <v-btn
               v-if="
                 checkUserPermissions([UserRoleEnums.CEO, UserRoleEnums.MANAGER])
+                  ? true
+                  : checkUserPermissions([UserRoleEnums.FRANCHISEE])
+                  ? getUser && getUser.id == agentId
+                    ? true
+                    : false
+                  : false
               "
               @click="editAgent"
               class="main-btn-theme-class"

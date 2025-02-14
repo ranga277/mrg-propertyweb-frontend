@@ -55,7 +55,7 @@
                                 checkUserPermissions([
                                   UserRoleEnums.CEO,
                                   UserRoleEnums.MANAGER,
-                                  UserRoleEnums.DATA_ENTRY
+                                  UserRoleEnums.DATA_ENTRY,
                                 ]) ||
                                 (checkUserPermissions([
                                   UserRoleEnums.BDE,
@@ -304,7 +304,7 @@
                       <v-select
                         class="main-txt-color-class custom-error-field"
                         hide-details
-                        placeholder="Select seller"
+                        placeholder="Select Seller"
                         variant="solo"
                         density="compact"
                         bg-color="#E5322C1A"
@@ -330,7 +330,7 @@
                       <v-select
                         class="custom-error-field"
                         hide-details
-                        placeholder="Select seller status"
+                        placeholder="Select Seller Status"
                         variant="outlined"
                         density="compact"
                         :items="sellerStatusList"
@@ -358,8 +358,8 @@
                             value="One of Owners"
                           ></v-radio>
                           <v-radio
-                            label="Power of attorney"
-                            value="Power of attorney"
+                            label="Power of Attorney"
+                            value="Power of Attorney"
                           ></v-radio>
                         </div>
                       </v-radio-group> -->
@@ -391,7 +391,7 @@
                     </v-col>
                   </v-row>
                   <v-row
-                    v-if="requestObj.ownership == 'Power of attorney'"
+                    v-if="requestObj.ownership == 'Power of Attorney'"
                     class="rowContainerWrapper"
                     style="
                       display: flex;
@@ -437,7 +437,7 @@
                         <v-select
                           class="custom-error-field"
                           hide-details
-                          placeholder="Select exclusive status"
+                          placeholder="Select Exclusive Status"
                           variant="outlined"
                           density="compact"
                           :items="exclusiveList"
@@ -589,7 +589,7 @@
                         required
                         ref="customValidationReffour"
                       >
-                        project
+                        Project
                       </v-autocomplete>
                     </v-col>
                     <v-col class="pa-0 pl-4" cols="12" md="2">
@@ -601,7 +601,7 @@
                         "
                       >
                         <div class="" style="display: flex; gap: 5px">
-                          Tower number or name
+                          Tower Number or Name
                           <div style="color: red">*</div>
                         </div>
                       </v-row>
@@ -624,7 +624,7 @@
                         class="custom-error-field"
                         v-model="requestObj.towerNoOrName"
                         density="compact"
-                        placeholder="Select tower"
+                        placeholder="Select Tower"
                         hide-details
                         variant="outlined"
                         :items="towerList"
@@ -752,7 +752,11 @@
 
                 <v-row
                   class="rowContainerWrapper my-2"
-                  style="font-size: 20px; font-weight: bold; border-bottom: 1px solid black"
+                  style="
+                    font-size: 20px;
+                    font-weight: bold;
+                    border-bottom: 1px solid black;
+                  "
                 >
                   Unit Details
                   <!-- {{ requestObj }} -->
@@ -764,7 +768,7 @@
                   >
                     <v-col class="pa-0" cols="12" md="2">
                       <div class="" style="display: flex; gap: 5px">
-                        Tower number or name
+                        Tower Number or Name
                       </div>
                     </v-col>
                     <v-col class="pa-0" cols="12" md="3">
@@ -792,19 +796,33 @@
                         >
                         </v-select> -->
                     </v-col>
+                    <v-col
+                      v-if="requestObj.towerNoOrName"
+                      class="pa-0 pl-4"
+                      cols="12"
+                      md="3"
+                      style="align-self: center"
+                    >
+                      <li
+                        style="font-weight: bold"
+                        :style="{ color: primaryColor }"
+                      >
+                        Tower Age : {{ age }}
+                      </li>
+                    </v-col>
                   </v-row>
                   <v-row
                     class="rowContainerWrapper"
                     style="display: flex; align-items: center"
                   >
-                    <v-col class="pa-0" cols="12" md="2"> Unit number </v-col>
+                    <v-col class="pa-0" cols="12" md="2"> Unit Number </v-col>
                     <v-col class="pa-0" cols="12" md="3">
                       <v-text-field
                         v-model="requestObj.unitNo"
                         density="compact"
                         hide-details
                         variant="outlined"
-                        placeholder="Enter unit number"
+                        placeholder="Enter Unit Number"
                       >
                       </v-text-field>
                     </v-col>
@@ -814,7 +832,7 @@
                     class="rowContainerWrapper"
                     style="display: flex; align-items: center"
                   >
-                    <v-col class="pa-0" cols="12" md="2"> Floor number </v-col>
+                    <v-col class="pa-0" cols="12" md="2"> Floor Number </v-col>
                     <v-col class="pa-0" cols="12" md="1">
                       <v-autocomplete
                         class="custom-error-field"
@@ -827,7 +845,7 @@
                         :disabled="Object.keys(selectedProject).length == 0"
                         required
                         :rules="requiredRule"
-                        placeholder="Select"
+                        placeholder="Enter Floor Number"
                       >
                       </v-autocomplete>
                       <v-text-field
@@ -838,7 +856,7 @@
                         density="compact"
                         hide-details
                         variant="outlined"
-                        placeholder="Enter floor number"
+                        placeholder="Enter Floor Number"
                         :disabled="Object.keys(selectedProject).length == 0"
                         v-on:keypress="isNumberPositive($event)"
                       >
@@ -850,7 +868,7 @@
                     style="display: flex; align-items: center"
                   >
                     <v-col class="pa-0" cols="12" md="2">
-                      Number of units on the floor
+                      Number of Units on the Floor
                     </v-col>
                     <v-col class="pa-0" cols="12" md="1">
                       <v-text-field
@@ -870,7 +888,7 @@
                     style="display: flex; align-items: center"
                   >
                     <v-col class="pa-0" cols="12" md="2">
-                      Number of rooms
+                      Number of Rooms
                     </v-col>
                     <v-col class="pa-0" cols="12" md="1">
                       <v-text-field
@@ -948,7 +966,7 @@
                     style="display: flex; align-items: center"
                   >
                     <v-col class="pa-0" cols="12" md="2">
-                      Unit area sqft
+                      Unit Area Sqft
                     </v-col>
                     <v-col class="pa-0" cols="12" md="1">
                       <v-text-field
@@ -988,7 +1006,7 @@
                     style="display: flex; align-items: center"
                   >
                     <v-col class="pa-0" cols="12" md="2">
-                      Unit direction
+                      Unit Direction
                     </v-col>
                     <v-col class="pa-0" cols="12" md="3">
                       <v-select
@@ -1006,7 +1024,7 @@
                           'South East',
                           'South West',
                         ]"
-                        placeholder="Select unit direction"
+                        placeholder="Select Unit Direction"
                       >
                       </v-select>
                     </v-col>
@@ -1024,7 +1042,7 @@
                         hide-details
                         v-model="requestObj.condition"
                         :items="['Brand New', 'Refurbished', 'Used']"
-                        placeholder="Select condition"
+                        placeholder="Select Condition"
                       >
                       </v-select>
                     </v-col>
@@ -1068,7 +1086,7 @@
                         hide-details
                         v-model="requestObj.occupation"
                         :items="['Vacant', 'Owner Occupied', 'Rented']"
-                        placeholder="Select occupied status"
+                        placeholder="Select Occupied Status"
                       >
                       </v-select>
                     </v-col>
@@ -1078,12 +1096,17 @@
                     class="rowContainerWrapper"
                     style="display: flex; align-items: center"
                   >
-                    <v-col class="pa-0" cols="12" md="2"> Furniture </v-col>
+                    <v-col class="pa-0" cols="12" md="2">
+                      <div style="display: flex; gap: 5px">
+                        Furniture
+                        <div style="color: red">*</div>
+                      </div>
+                    </v-col>
                     <v-col class="pa-0" cols="12" md="3">
                       <v-select
                         class="custom-error-field"
                         hide-details
-                        placeholder="Select furniture type"
+                        placeholder="Select Furniture Type"
                         variant="outlined"
                         density="compact"
                         :items="[
@@ -1140,7 +1163,7 @@
                     style="display: flex; align-items: center"
                   >
                     <v-col class="pa-0" cols="12" md="2">
-                      Number of Parking(assigned)
+                      Number of Parking(Assigned)
                     </v-col>
                     <v-col class="pa-0" cols="12" md="1">
                       <v-text-field
@@ -1190,14 +1213,14 @@
                           class="rowContainerWrapper"
                           style="display: flex; align-items: center; gap: 10px"
                         >
-                          Slot identification
+                          Slot Identification
                           <v-text-field
                             v-model="item.identification"
                             variant="outlined"
                             hide-details
                             density="compact"
                             bg-color="white"
-                            placeholder="Enter slot identification"
+                            placeholder="Enter Slot Identification"
                           ></v-text-field>
                         </v-row>
                       </v-col>
@@ -1228,7 +1251,7 @@
                             style="display: flex; align-items: center"
                           >
                             <v-col class="pa-0" cols="12" md="2">
-                              <div>Foreigners only</div>
+                              <div>Foreigners Only</div>
                             </v-col>
                             <v-col class="pa-0" cols="12" md="3">
                               <v-checkbox
@@ -1246,7 +1269,7 @@
                             style="display: flex; align-items: center"
                           >
                             <v-col class="pa-0" cols="12" md="2">
-                              <div>Minimum term</div>
+                              <div>Minimum Term</div>
                             </v-col>
                             <v-col class="pa-0" cols="12" md="2">
                               <v-row
@@ -1264,7 +1287,7 @@
                                   :items="[
                                     1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
                                   ]"
-                                  placeholder="Select minimum term"
+                                  placeholder="Select Minimum Term"
                                 >
                                 </v-select>
                                 <div>Months</div>
@@ -1276,7 +1299,7 @@
                             style="display: flex; align-items: center"
                           >
                             <v-col class="pa-0" cols="12" md="2">
-                              <div>Rent in advance</div>
+                              <div>Rent in Advance</div>
                             </v-col>
                             <v-col class="pa-0" cols="12" md="2">
                               <v-row
@@ -1295,7 +1318,7 @@
                                   :items="[
                                     1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
                                   ]"
-                                  placeholder="Select rent in advance"
+                                  placeholder="Select Rent in Advance"
                                 >
                                 </v-select>
                                 <div>Months</div>
@@ -1316,7 +1339,7 @@
                                     .securityDepositFormatted
                                 "
                                 density="compact"
-                                placeholder="Enter security deposit amount"
+                                placeholder="Enter Security Deposit Amount"
                                 hide-details
                                 variant="outlined"
                                 @input="
@@ -1372,7 +1395,7 @@
                                   "
                                   density="compact"
                                   hide-details
-                                  placeholder="Enter rent fee amount"
+                                  placeholder="Enter Rent Fee Amount"
                                   variant="outlined"
                                   @update:focused="setPropertyPriceUnfocused"
                                   required
@@ -1461,7 +1484,7 @@
                                   "
                                   density="compact"
                                   hide-details
-                                  placeholder="Enter management fee amount"
+                                  placeholder="Enter Management Fee Amount"
                                   variant="outlined"
                                   @input="
                                     onInput(
@@ -1523,7 +1546,7 @@
                             "
                           >
                             <v-col class="pa-0" cols="12" md="2">
-                              <div>Sinking fund</div>
+                              <div>Sinking Fund</div>
                             </v-col>
                             <v-col class="pa-0" cols="12" md="3">
                               <v-text-field
@@ -1533,7 +1556,7 @@
                                 "
                                 density="compact"
                                 hide-details
-                                placeholder="Enter sinking fund amount"
+                                placeholder="Enter Sinking Fund Amount"
                                 variant="outlined"
                                 @input="
                                   onInput(
@@ -1583,13 +1606,13 @@
                               ) &&
                               selectedProject.towers.find(
                                 (e) => e.name == requestObj.towerNoOrName
-                              ).deedStatus == 'Deed ready'
+                              ).deedStatus == 'Deed Ready'
                             "
                             class="rowContainerWrapper"
                             style="display: flex; align-items: center"
                           >
                             <v-col class="pa-0" cols="12" md="2">
-                              Deed status
+                              Deed Status
                             </v-col>
                             <v-col class="pa-0" cols="12" md="3">
                               <v-checkbox
@@ -1634,7 +1657,7 @@
                             style="display: flex; align-items: center"
                           >
                             <v-col class="pa-0" cols="12" md="2">
-                              Status of payment
+                              Status of Payment
                             </v-col>
                             <v-col class="pa-0" cols="12" md="3">
                               <v-radio-group
@@ -1695,7 +1718,7 @@
                                   density="compact"
                                   hide-details
                                   variant="outlined"
-                                  placeholder="Enter management fee amount"
+                                  placeholder="Enter Management Fee Amount"
                                   @input="
                                     onInput(
                                       $event,
@@ -1739,7 +1762,7 @@
                             "
                           >
                             <v-col class="pa-0" cols="12" md="2">
-                              <div>Sinking fund</div>
+                              <div>Sinking Fund</div>
                             </v-col>
                             <v-col class="pa-0" cols="12" md="3">
                               <v-text-field
@@ -1749,7 +1772,7 @@
                                 "
                                 density="compact"
                                 hide-details
-                                placeholder="Enter sinking fund amount"
+                                placeholder="Enter Sinking Fund Amount"
                                 variant="outlined"
                                 @input="
                                   onInput(
@@ -1804,7 +1827,7 @@
                                   "
                                   density="compact"
                                   hide-details
-                                  placeholder="Enter price amount"
+                                  placeholder="Enter Price Amount"
                                   variant="outlined"
                                   @update:focused="setPropertyPriceUnfocused"
                                   required
@@ -1887,7 +1910,7 @@
                                     "
                                     density="compact"
                                     hide-details
-                                    placeholder="Enter foreign currency amount"
+                                    placeholder="Enter Foreign Currency Amount"
                                     variant="outlined"
                                     @input="
                                       onInput(
@@ -1930,9 +1953,13 @@
                     <v-col class="px-0 pt-0" cols="12">
                       <v-row
                         class="rowContainerWrapper"
-                        style="font-size: 20px; font-weight: bold; border-bottom: 1px solid black"
+                        style="
+                          font-size: 20px;
+                          font-weight: bold;
+                          border-bottom: 1px solid black;
+                        "
                       >
-                        Contact person details for inspection
+                        Contact Person Details for Inspection
                       </v-row>
                       <div
                         style="display: flex; flex-direction: column; gap: 10px"
@@ -1950,7 +1977,7 @@
                         <v-row class="rowContainerWrapper">
                           <v-col class="pa-0" cols="12" md="2">
                             <div style="display: flex; gap: 5px">
-                              Contact person name
+                              Contact Person Name
                             </div>
                           </v-col>
                           <v-col class="pa-0" cols="12" md="3">
@@ -1959,7 +1986,7 @@
                               density="compact"
                               variant="outlined"
                               hide-details
-                              placeholder="Enter contact person name"
+                              placeholder="Enter Contact Person Name"
                               :readonly="requestObj.sameAsOwner"
                             ></v-text-field>
                           </v-col>
@@ -1967,7 +1994,7 @@
                         <v-row class="rowContainerWrapper">
                           <v-col class="pa-0" cols="12" md="2">
                             <div style="display: flex; gap: 5px">
-                              Contact person contact
+                              Contact Person Contact
                             </div>
                           </v-col>
                           <v-col class="pa-0" cols="12" md="3">
@@ -1976,7 +2003,7 @@
                               density="compact"
                               variant="outlined"
                               hide-details
-                              placeholder="Enter contact person contact"
+                              placeholder="Enter Contact Person Contact"
                               :readonly="requestObj.sameAsOwner"
                             ></v-text-field>
                           </v-col>
@@ -1984,7 +2011,7 @@
                         <v-row class="rowContainerWrapper">
                           <v-col class="pa-0" cols="12" md="2">
                             <div style="display: flex; gap: 5px">
-                              Contact person instruction
+                              Contact Person Instruction
                             </div>
                           </v-col>
                           <v-col class="pa-0" cols="12" md="3">
@@ -1992,7 +2019,7 @@
                               v-model="requestObj.inspectionInstruction"
                               density="compact"
                               variant="outlined"
-                              placeholder="Enter contact person instruction"
+                              placeholder="Enter Contact Person Instruction"
                               hide-details
                             ></v-text-field>
                           </v-col>
@@ -2418,13 +2445,14 @@ export default {
         maidToiletAndBathroom: false,
         exclusive: null,
         sameAsOwner: false,
+        yearOfConstruction: null,
       },
       projectsList: [],
       sellerList: [],
       sellerStatusList: [
         "Absolute Owner",
         "One of Owners",
-        "Power of attorney",
+        "Power of Attorney",
       ],
       exclusiveList: [
         { name: "Yes", value: true },
@@ -2449,22 +2477,22 @@ export default {
       showProjectDetails: false,
       deedsList: [
         {
-          name: "Deed ready",
+          name: "Deed Ready",
           selected: false,
           checkBoxVisible: true,
         },
         {
-          name: "COC available",
+          name: "COC Available",
           selected: false,
           checkBoxVisible: false,
         },
         {
-          name: "CMAC available",
+          name: "CMAC Available",
           selected: false,
           checkBoxVisible: false,
         },
         {
-          name: "CDD available",
+          name: "CDD Available",
           selected: false,
           checkBoxVisible: false,
         },
@@ -2481,6 +2509,7 @@ export default {
         };
       }),
       hasError: false,
+      age: 0,
     };
   },
   mounted() {
@@ -3537,6 +3566,8 @@ export default {
       this.requestObj.towerNoOrName = null;
       this.requestObj.floorNo = null;
       this.floorList = [];
+      this.requestObj.yearOfConstruction = null;
+      this.age = 0;
       this.towerList = [];
       if (this.sell) {
         this.requestObj.sellInformation.deedStatus = "";
@@ -3813,6 +3844,8 @@ export default {
         var tower = this.selectedProject.towers.find(
           (e) => e.name === this.requestObj.towerNoOrName
         );
+        this.requestObj.yearOfConstruction = tower.yearOfConstruction;
+        this.age = this.claculateAge(this.requestObj.yearOfConstruction);
         console.log(
           "tower",
           tower,
@@ -3884,6 +3917,12 @@ export default {
     restrictInput(event) {
       const input = event.target.value.replace(/\D/g, "");
       this.idValue = input.slice(0, 5);
+    },
+    claculateAge(year) {
+      if (!year) return null;
+      const currentDate = new Date();
+      const diffYears = currentDate.getFullYear() - year;
+      return diffYears + " Years";
     },
   },
 };

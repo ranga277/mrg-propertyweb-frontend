@@ -31,6 +31,17 @@
             <v-btn
               v-if="
                 checkUserPermissions([UserRoleEnums.CEO, UserRoleEnums.MANAGER])
+                  ? true
+                  : checkUserPermissions([
+                      UserRoleEnums.STAFF,
+                      UserRoleEnums.BDE,
+                      UserRoleEnums.DATA_ENTRY,
+                      UserRoleEnums.TC,
+                    ])
+                  ? getUser && getUser.id == staffId
+                    ? true
+                    : false
+                  : false
               "
               @click="editStaff"
               class="main-btn-theme-class"
