@@ -420,8 +420,8 @@ export default {
 
 
       }else if(newVal==='bimsaraHO'){
-        this.eventData. requestObj.locationLatitude=6.918753883159079;
-        this.eventData. requestObj.locationLongitude=79.89489003067902;
+        this.eventData. requestObj.locationLatitude=6.918645239515895;
+        this.eventData. requestObj.locationLongitude=79.89480650658733;
 
       }
     }
