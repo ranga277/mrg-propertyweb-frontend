@@ -727,6 +727,16 @@ class Service {
         CALLERS.gmailAPICaller(options, callback, errorCallback);
     }
   
+    fetchSignature(options, callback, errorCallback) {
+        options.url = "/users/me/settings/sendAs";
+        options.method = Methods.GET;
+        options.headers = {
+          Authorization: `Bearer ${gapi.auth.getToken().access_token}`, // Attach OAuth 2.0 token
+          "Content-Type": "application/json",
+        };
+      
+        CALLERS.gmailAPICaller(options, callback, errorCallback);
+      }
   
 
     getAppointmentsList(options, callback, errorCallback) {
