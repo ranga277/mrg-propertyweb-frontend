@@ -1,74 +1,66 @@
 <template>
+  <div
+    v-if="activeTab === tabType.SALES_AGREEMENT"
+    style="display: flex; flex-direction: column; flex: 1 0 auto"
+    class="scrollable-div"
+  >
+    <v-row
+      class="rowContainerWrapper"
+      style="display: flex; flex: 1 0 auto; margin-bottom: 0px"
+    >
+      <v-col cols="7">
+        <v-row no-gutters>
+          <v-col cols="2">
+            <div class="ma-1">
+              <strong>Name</strong>
+            </div>
+          </v-col>
+          <v-col class="d-flex" cols="10">
+            <strong class="ma-1">:</strong>
 
-    <div v-if="activeTab === tabType.SALES_AGREEMENT" style="display: flex; flex-direction: column; flex: 1 0 auto"
-        class="scrollable-div">
+            <div class="ma-1">
+              <p style="color: black">
+                {{ propertyDetailObj.sellerSalutation }}
+              </p>
+            </div>
+            <div class="ma-1" style="color: black">
+              <p>{{ propertyDetailObj.sellerName }}</p>
+            </div>
+          </v-col>
+        </v-row>
+        <v-row no-gutters>
+          <v-col cols="2">
+            <div class="ma-1">
+              <strong>Sender Name</strong>
+            </div>
+          </v-col>
+          <v-col class="d-flex" cols="10">
+            <strong class="ma-1">:</strong>
+            <!-- {{ this.propertyDetailObj }} -->
 
+            <div class="ma-1" style="color: black">
+              <p>{{ getUserDetails.salutation }}</p>
+            </div>
+            <div class="ma-1" style="color: black">
+              <p>{{ getUserDetails.fullName }}</p>
+            </div>
+          </v-col>
+        </v-row>
 
-        <v-row class="rowContainerWrapper" style="display: flex; flex: 1 0 auto; margin-bottom: 0px;">
-            <v-col cols="7">
-                <v-row no-gutters>
-                    <v-col cols="2">
-                        <div class="ma-1">
-                            <strong>Name</strong>
-                            
-                        </div>
+        <v-row no-gutters>
+          <v-col cols="2">
+            <div class="ma-1">
+              <strong> Primary</strong>
+            </div>
+          </v-col>
+          <v-col class="d-flex" cols="10">
+            <strong class="ma-1">:</strong>
 
-                    </v-col>
-                    <v-col class="d-flex" cols="10">
-
-                        <strong class="ma-1">:</strong>
-
-
-
-                        <div class="ma-1">
-                            <p  style="color:black;">{{ propertyDetailObj.sellerSalutation }}</p>
-
-                        </div>
-                        <div class="ma-1" style="color:black;">
-                            <p>{{ propertyDetailObj.sellerName }}</p>
-                        </div>
-                    </v-col>
-
-                </v-row>
-                <v-row no-gutters>
-                    <v-col cols="2">
-                        <div class="ma-1">
-                            <strong>Sender Name</strong>
-                        </div>
-                    </v-col>
-                    <v-col class="d-flex" cols="10">
-
-                        <strong class="ma-1">:</strong>
-                        <!-- {{ this.propertyDetailObj }} -->
-
-
-
-                        <div class="ma-1"  style="color:black;" >
-                            <p>{{ getUserDetails.salutation }}</p>
-
-                        </div>
-                        <div class="ma-1"  style="color:black;">
-                            <p> {{ getUserDetails.fullName }}</p>
-                        </div>
-                    </v-col>
-
-                </v-row>
-
-
-                <v-row no-gutters>
-                    <v-col cols="2">
-                        <div class="ma-1">
-                            <strong> Primary</strong>
-                        </div>
-
-                    </v-col>
-                    <v-col class="d-flex" cols="10">
-
-                        <strong class="ma-1">:</strong>
-
-                        <div class="ma-1" style="width:100%; max-width:500px; min-width:300px; ">
-
-                            <!-- <v-combobox
+            <div
+              class="ma-1"
+              style="width: 100%; max-width: 500px; min-width: 300px"
+            >
+              <!-- <v-combobox
     v-model="inputToEmail"
     :items="primarySetToemails"
     label="Select or Type an Email"
@@ -79,23 +71,25 @@
     :rules="emailRules"
     @update:modelValue="handlePrimaryToEmailInput"
   ></v-combobox> -->
-                            <v-combobox v-model="primaryTo" multiple variant="outlined" chips closable-chips
-                                hide-selected>
-                            </v-combobox>
-
-                        </div>
-                        <!-- <div class="ma-1">
+              <v-combobox
+                v-model="primaryTo"
+                multiple
+                variant="outlined"
+                chips
+                closable-chips
+                hide-selected
+              >
+              </v-combobox>
+            </div>
+            <!-- <div class="ma-1">
 <v-btn color="primary" @click="addToEmails" class="ma-2" :disabled="!isEmailValid">
   Add
 </v-btn>
                     </div> -->
+          </v-col>
+        </v-row>
 
-                    </v-col>
-                </v-row>
-
-
-
-                <!--                         
+        <!--                         
                 <v-row  no-gutters >
         <v-col cols="12" class="d-flex align-center ml-12">
         <v-chip-group>
@@ -112,18 +106,19 @@
       </v-col>
     </v-row> -->
 
-
-                <v-row no-gutters class="ma-0 pa-0">
-                    <v-col cols="2">
-                        <div class="ma-1">
-                            <strong> CC</strong>
-                        </div>
-                    </v-col>
-                    <v-col class="d-flex" cols="10">
-
-                        <strong class="ma-1">:</strong>
-                        <div class="ma-1" style="width:100%; max-width:500px; min-width:300px; ">
-                            <!-- <v-combobox
+        <v-row no-gutters class="ma-0 pa-0">
+          <v-col cols="2">
+            <div class="ma-1">
+              <strong> CC</strong>
+            </div>
+          </v-col>
+          <v-col class="d-flex" cols="10">
+            <strong class="ma-1">:</strong>
+            <div
+              class="ma-1"
+              style="width: 100%; max-width: 500px; min-width: 300px"
+            >
+              <!-- <v-combobox
     v-model="inputToCCEmail"
     :items="ccSetToemails"
     label="Select or Type an Email"
@@ -134,17 +129,23 @@
     :rules="emailRules"
     @update:modelValue="handleCCToEmailInput"
   ></v-combobox> -->
-                            <v-combobox v-model="ccTo" multiple variant="outlined" chips closable-chips>
-                            </v-combobox>
-                        </div>
-                        <!-- <div class="ma-1">
+              <v-combobox
+                v-model="ccTo"
+                multiple
+                variant="outlined"
+                chips
+                closable-chips
+              >
+              </v-combobox>
+            </div>
+            <!-- <div class="ma-1">
 <v-btn color="primary" @click="addToCCEmails" class="ma-2" :disabled="!isEmailValid2">
   Add
 </v-btn>
 </div> -->
-                    </v-col>
-                </v-row>
-                <!-- <v-row  no-gutters class="ma-0 pa-0 ml-12" >
+          </v-col>
+        </v-row>
+        <!-- <v-row  no-gutters class="ma-0 pa-0 ml-12" >
        
         <v-chip-group>
           <v-chip 
@@ -159,7 +160,7 @@
    
     </v-row> -->
 
-                <!-- 
+        <!-- 
                 <v-row no-gutters>
 
                     <div class="ma-1 ">
@@ -175,677 +176,696 @@
                     </div>
 
                 </v-row> -->
-                <v-row no-gutters>
-                    <v-col cols="2">
+        <v-row no-gutters>
+          <v-col cols="2">
+            <div class="ma-1">
+              <strong> Subject</strong>
+            </div>
+          </v-col>
+          <v-col class="d-flex" cols="10">
+            <strong class="ma-1">:</strong>
+            <div
+              class="ma-1"
+              style="width: 100%; max-width: 500px; min-width: 300px"
+            >
+              <!-- {{ this.propertyDetailObj.landAreaPerch }} -->
 
-                        <div class="ma-1 ">
-                            <strong> Subject</strong>
-                        </div>
-                    </v-col>
-                    <v-col class="d-flex" cols="10">
-
-
-                        <strong class="ma-1">:</strong>
-                        <div class="ma-1" style="width:100%; max-width:500px; min-width:300px;">
-                            <!-- {{ this.propertyDetailObj.landAreaPerch }} -->
-
-                            <v-text-field v-model="emailSubject" hide-details="auto" variant="outlined"></v-text-field>
-
-
-
-
-                        </div>
-                    </v-col>
-                </v-row>
-
-
-            </v-col>
-            <v-col cols="3">
-
-                <div>
-                    <v-select v-model="selectedEmailType" :items="emailTemplates" item-title="name" item-value="id"
-                        variant="solo" label="Select Email Type" @update:modelValue="updateText"></v-select>
-
-                </div>
-
-
-            </v-col>
-
+              <v-text-field
+                v-model="emailSubject"
+                hide-details="auto"
+                variant="outlined"
+              ></v-text-field>
+            </div>
+          </v-col>
         </v-row>
-        <!-- </div> -->
-        <v-row class="rowContainerWrapper mt-0" style="display: flex; flex: 1 0 auto; margin-top: 0;">
-
-            <v-col cols="12">
-                <strong>Email Preview</strong>
-                <div style="border:1px solid; border-radius: 5px; padding: 10px;">
-
-                    <!-- <div class="ma-1 d-flex">
+      </v-col>
+      <v-col cols="3">
+        <div>
+          <v-select
+            v-model="selectedEmailType"
+            :items="emailTemplates"
+            item-title="name"
+            item-value="id"
+            variant="solo"
+            label="Select Email Type"
+            @update:modelValue="updateText"
+          ></v-select>
+        </div>
+      </v-col>
+    </v-row>
+    <!-- </div> -->
+    <v-row
+      class="rowContainerWrapper mt-0"
+      style="display: flex; flex: 1 0 auto; margin-top: 0"
+    >
+      <v-col cols="12">
+        <strong>Email Preview</strong>
+        <div style="border: 1px solid; border-radius: 5px; padding: 10px">
+          <!-- <div class="ma-1 d-flex">
                         <p class="ma-1">Dear</p>
                         <p class="ma-1">{{ propertyDetailObj.sellerSalutation }}</p>
                         <p class="ma-1">{{ propertyDetailObj.sellerName }}</p>
 
                     </div> -->
-                  
 
-    <!-- Use v-html to render the HTML string -->
-    <div v-html="emailTempalteDetailBody"></div>
+          <!-- Use v-html to render the HTML string -->
+          <div v-html="emailTempalteDetailBody"></div>
 
-<!-- 
+          <!-- 
                     <v-textarea v-model="emailTempalteDetailBody" density="compact" variant="plain" bg-color="white"
                         readonly>
 
                     </v-textarea> -->
-                    <!-- <v-img v-if="imageUrl" :src="imageUrl" max-width="200"></v-img>  -->
-                </div>
-                <div class="d-flex justify-center align-center ma-1">
-                    <v-btn @click="sendEmail"> Send Email </v-btn>
-                </div>
-
-
-            </v-col>
-
-        </v-row>
-    </div>
-
+          <!-- <v-img v-if="imageUrl" :src="imageUrl" max-width="200"></v-img>  -->
+        </div>
+        <div class="d-flex justify-center align-center ma-1">
+          <v-btn @click="sendEmail"> Send Email </v-btn>
+        </div>
+      </v-col>
+    </v-row>
+  </div>
 </template>
 <script>
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
 import { mapActions, mapGetters } from "vuex";
 export default {
-    data() {
-        return {
-            // emailTypeDescription:"",
-            selectedEmailType: null,
-            selectedItem: "",
-            primarySetToemails: [],
-            ccSetToemails: [],
-            userEmail: null,
-            emailTempalteDetail: null,
-            emailTempalteDetailBody: null,
-            project:null,
-            subjects: [
-        //    {propertyCategory: "HOUSE", type: "SELL", subject: "SALE OF " + this.propertyDetailObj.landAreaPerch + "PERCH LAND AT NO ." + this.propertyDetailObj.addressAssessmentNo + "," + this.propertyDetailObj.addressStreetName + "," + this.propertyDetailObj.addressTown + "- OWNED BY " + this.propertyDetailObj.sellerSalutation + " " + this.propertyDetailObj.sellerName },                
+  data() {
+    return {
+      // emailTypeDescription:"",
+      selectedEmailType: null,
+      selectedItem: "",
+      primarySetToemails: [],
+      ccSetToemails: [],
+      userEmail: null,
+      emailTempalteDetail: null,
+      emailTempalteDetailBody: null,
+      project: null,
+      subjects: [
+        //    {propertyCategory: "HOUSE", type: "SELL", subject: "SALE OF " + this.propertyDetailObj.landAreaPerch + "PERCH LAND AT NO ." + this.propertyDetailObj.addressAssessmentNo + "," + this.propertyDetailObj.addressStreetName + "," + this.propertyDetailObj.addressTown + "- OWNED BY " + this.propertyDetailObj.sellerSalutation + " " + this.propertyDetailObj.sellerName },
         //     { propertyCategory: "HOUSE", type: "RENT", subject: "LEASE OF " + this.propertyDetailObj.landAreaPerch + "PERCH LAND AT NO ." + this.propertyDetailObj.addressAssessmentNo + "," + this.propertyDetailObj.addressStreetName + "," + this.propertyDetailObj.addressTown + "- OWNED BY " + this.propertyDetailObj.sellerSalutation + " " + this.propertyDetailObj.sellerName },
-          
         //         { propertyCategory: "APARTMENT", type: "SELL", subject: "This is the subject of property Category APARTMENT_SELL" },
         //         { propertyCategory: "APARTMENT", type: "RENT", subject: "This is the subject of property Category APARTMENT_RENT" },
         //         { propertyCategory: "LAND", type: "SELL", subject: "This is the subject of property Category LAND_SELL" },
         //         { propertyCategory: "LAND", type: "RENT", subject: "This is the subject of property Category LAND_RENT" },
-            ],
-            subject: '',
-            emailSubject: '',
+      ],
+      subject: "",
+      emailSubject: "",
 
+      primaryToEmails: [],
+      ccToEmails: [],
+      primaryTo: [],
+      ccTo: [],
 
-
-
-            primaryToEmails: [],
-            ccToEmails: [],
-            primaryTo: [],
-            ccTo: [],
-
-            emailTypes: [
-                { id: 1, name: "Work", description: "This is the description of work" },
-                { id: 2, name: "Personal", description: "This is the Personal email type" },
-                { id: 3, name: "Other", description: "This is the Other category" },
-            ],
-            emailTemplates: [],
-
-
-            seller: null,
-            emailContent: {
-                form: null,
-                to: null,
-                emailTypeDescription: "",
-                subject: ""
-
-
-            },
-
-            inputToEmail: "",
-            inputToCCEmail: "",
-            emailList: [
-                "john@example.com",
-                "jane@example.com",
-                "doe@example.com",
-            ],
-            isEmailValid: false,
-            isEmailValid2: false,
-
-            emailRules: [
-                // v => !!v || "Email is required",
-                v => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || "Enter a valid email", // Email format validation
-            ],
-
-        };
-    },
-    props: {
-        activeTab: String,
-        tabType: Object,
-        propertyDetailObj: Object,
-        // isPublic: Boolean,
-        // isBuyerRequirementMode: Boolean
-    },
-    mounted() {
-        this.getEmailTempalte();
-
-
-    },
-    computed: {
-        ...mapGetters(["getUser", "getUserDetails"]),
-        //     isEmailValid (){
-
-        //   if (!this.inputEmail) return false;
-        //   return /.+@.+\..+/.test(this.inputEmail);
-
-        //   },
-
-    },
-    watch: {
-        propertyDetailObj: {
-            handler(newVal) {
-                if (newVal) {
-                    // console.log("Updated propertyDetailObj:", newVal);
-                    if(newVal.sellerId){
-                        this.getSeller();
-                    }               
-                   
-
-                    if(newVal.projectId){
-                       this.getProject();                        
-                    }
-                
-                   
-                   
-
-                }
-            },
-            immediate: true
+      emailTypes: [
+        { id: 1, name: "Work", description: "This is the description of work" },
+        {
+          id: 2,
+          name: "Personal",
+          description: "This is the Personal email type",
         },
-        getUserDetails: {
-            handler(newVal) {
-                if (newVal) {
-                    // console.log("Updated propertyDetailObj:", newVal);
-                    // this.getAccount();
-
-                }
-            },
-            immediate: true
-
-        },
-
-        selectedEmailType(newVal) {
-            if (newVal) {
-                this.getEmailTempalteDetail();
-            }
-        },
-        //            
-    },
-
-
-    methods: {
-
-        ...mapActions(["setProcessing"]),
-        selectSignature() {
-            this.$refs.fileInput.click();
-        },
-        handleFileUpload(event) {
-            const file = event.target.files[0];
-            if (file) {
-                // this.imageUrl = URL.createObjectURL(file); // Show preview
-                console.log("Selected File:", file);
-            }
-        },
-        updateText() {
-            this.selectedItem = this.emailTypes.find(item => item.id === this.selectedEmailType);
-            this.emailContent.emailTypeDescription = this.selectedItem ? this.selectedItem.description : "";
-
-        },
-        handleEmailInput(newEmails) {
-            this.primaryTo = newEmails.filter(email => this.isValidEmail(email)); // Allow only valid emails
-
-        },
-        isValidEmail(email) {
-            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-        },
-
-        sendEmail() {
-            console.log("login user Email1", sessionStorage.getItem('userEmail'));
-            this.userEmail = sessionStorage.getItem('userEmail') ? sessionStorage.getItem('userEmail') : null;
-            console.log("login user Email2", this.userEmail);
-//             const encodedBody = btoa(
-//   new TextEncoder().encode(this.emailTempalteDetailBody).reduce((data, byte) => data + String.fromCharCode(byte), "")
-// );
-
-
-            if (this.userEmail) {
-
-                // console.log("hiii")
-                //   const email = [
-                //     "To: mrana@ou.ac.lk",
-                //     "From: me",
-                //     "Subject: Test Email",
-                //     "MIME-Version: 1.0",
-                //     "Content-Type: text/plain; charset=UTF-8",
-                //     "",
-                //     "Hello, this is a test email.",
-                //   ].join("\n");
-
-                const email = [
-                    "To: " + this.primaryTo.join(", "),
-                    "From:" + this.userEmail,
-                    "Cc:" + this.ccTo.join(","),
-                    "Subject:" + this.emailSubject,
-                    "MIME-Version: 1.0",
-                    "Content-Type: text/html; charset=UTF-8",
-                    "",
-                    this.emailTempalteDetailBody,
-                ].join("\n");
-                console.log(email);
-
-              
-                // Encode email in Base64 URL-safe format
-                const base64EncodedEmail = btoa(unescape(encodeURIComponent(email)))
-                    .replace(/\+/g, "-")
-                    .replace(/\//g, "_")
-                    .replace(/=+$/, "");
-
-                const options = {
-                    data: JSON.stringify({
-                        raw: base64EncodedEmail,
-                    }),
-                };
-
-                Service.sendEmail(
-                    options,
-                    (response) => {
-                        EventBus.emit("showToast", {
-                            type: "success",
-                            message: "Email sent!",
-                            toastId: response.data.labelIds[0],
-                        });
-                    },
-                    (error) => {
-                        EventBus.emit("showToast", {
-                            type: "error",
-                            message: error,
-                            toastId: "00003",
-                        });
-                        console.log("Error creating event:", error);
-                    }
-                );
-            } else {
-                EventBus.emit("showToast", {
-                    type: "error",
-                    message: "You are not logged into your Gmail account.",
-                    toastId: "00003",
-                });
-
-            }
-        },
-        handlePrimaryToEmailInput(value) {
-
-
-
-            this.isEmailValid = /.+@.+\..+/.test(value);
-
-
-
-        },
-        handleCCToEmailInput(value) {
-
-
-
-            this.isEmailValid2 = /.+@.+\..+/.test(value);
-
-
-
-        },
-        addToEmails() {
-
-            const emailExists = this.primaryTo.some(email => email === this.inputToEmail);
-
-            if (!emailExists && this.inputToEmail) {
-                // Add the email only if it doesn't exist and is not empty
-                this.primaryTo.push(this.inputToEmail);
-            }
-
-            // this.primarySetToemails = this.primarySetToemails.filter(emailObj => emailObj !== this.inputToEmail);
-            this.inputToEmail = "";
-            this.isEmailValid = false;
-
-        },
-        removePrimaryTo(emailToRemove) {
-            //     const emailExists = this.primaryToEmails.some(email => email === this.primaryTo[index]);
-            //     if (emailExists) {
-            //   // Add the email only if it doesn't exist and is not empty
-            //   this.primarySetToemails.push(this.primaryTo[index]);
-            //     }
-            this.primaryTo = this.primaryTo.filter(email => email !== emailToRemove);
-            console.log(this.primaryTo);
-
-
-
-
-        },
-
-
-        addToCCEmails() {
-
-            const emailExists = this.ccTo.some(email => email === this.inputToCCEmail);
-
-            if (!emailExists && this.inputToCCEmail) {
-                // Add the email only if it doesn't exist and is not empty
-                this.ccTo.push(this.inputToCCEmail);
-            }
-
-            //    this.ccSetToemails = this.ccSetToemails.filter(emailObj => emailObj !== this.inputToCCEmail);
-            this.inputToCCEmail = "";
-            this.isEmailValid2 = false;
-
-        },
-        removeCCTo(index) {
-            //    const emailExists = this.ccToEmails.some(email => email === this.ccTo[index]);
-            //    if (emailExists) {
-            //  // Add the email only if it doesn't exist and is not empty
-            //  this.ccSetToemails.push(this.ccTo[index]);
-            //    }
-
-
-            this.ccTo.splice(index, 1);
-
-
-        },
-        // handleBlur() {
-        //   // If the typed email is valid, allow the Add button to be enabled
-        // //   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        //   this.isEmailValid = true;
-        // },
-        // handleFocus() {
-        //   // Allow typing and prevent input from disappearing
-        // //   this.isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.inputEmail);
-        //   this.isEmailValid = true;
-        // },
-        getEmailTypes() {
-            // const options={};
-            // Service.getEmailTypes(
-            //     options,
-            //     (resopnse) => {
-            //         this.emailTypes=resopnse.data;
-
-            //     },
-            //     (error)=>{
-            //         console.log(error);
-            //     }
-            // )
-
-
-
-        },
-
-        getSeller() {
-            
-            const options = {
-                id:this.propertyDetailObj.sellerId,
-            };
-            console.log(options);
-            Service.getSeller(
-                options,
-                (response) => {
-                    this.seller = response.data;
-
-                    this.categorizeToEmails();
-                    this.setToemails = this.selerEmails;
-                    console.log(this.seller);
-                    this.setSubject();
-
-                },
-                (error) => {
-                    console.log("Error creating event:", error);
-                }
-            );
-
-        },
-
-        getAccount() {
-            // console.log(this.getUserDetails);   
-
-            // const options = {
-            //         id: this.getUser.id,
-            //         };
-            //         Service.getAgent(
-            //         options,
-            //         (response) => {
-            //          this.Account=response.data;  
-            //         //  console.log("hiiiiiiihiiiiiiiiiiii");  
-            //         //  console.log(this.Account);              
-
-            //         //  this.categorizeToEmails();
-            //         //  this.setToemails=this.selerEmails;
-            //         //  console.log(this.seller);
-
-            //         },
-            //         (error) => {      
-            //           console.log("Error creating event:", error);
-            //         }
-            //       );   
-
-
-
-        },
-
-        categorizeToEmails() {
-            // Separate emails into Primary and CC arrays
-            this.primaryToEmails = this.seller.emails.filter(email => email.type === 'Primary').map(email => email.name);
-            //   this.primarySetToemails=this.primaryToEmails;
-            this.primaryTo = this.primaryToEmails,
-                this.ccToEmails = this.seller.emails.filter(email => email.type === 'CC').map(email => email.name);
-            //   this.ccSetToemails=this.ccToEmails;
-            this.ccTo = this.ccToEmails;
-        },
-        getEmailTempalte() {
-
-            const options = {
-                data: {
-                    type: "AGREEMENT_TEMPLATE"
-
-                }
-
-            };
-
-
-            Service.getEmailTempalte(
-                options,
-                (response) => {
-
-
-                    console.log("getEmailTempalte");
-                    console.log(response.data);
-                    this.emailTemplates = response.data;
-
-                },
-                (error) => {
-                    console.log("Error creating event:", error);
-                }
-            );
-
-
-        },
-        getEmailTempalteDetail() {
-            console.log("getEmailTempalte");
-          
-            const options = {
-                data: {
-                    type: "AGREEMENT_TEMPLATE",
-                    name: this.selectedEmailType,
-
-                }
-
-
-            };
-
-            Service.getEmailTempalteDetail(
-            
-                options,
-                (response) => {
-
-
-                    console.log("getEmailTempalte");
-                    // console.log(response.data);
-                    this.emailTempalteDetail = response.data;
-                    this.emailTempalteDetailBody = this.emailTempalteDetail.body;
-                    // this.emailTempalteDetailBody = this.emailTempalteDetail.body.datareplace("{{name}}",this.getUserDetails.fullName);
-                    const sellerName= this.propertyDetailObj.sellerSalutation+" "+this.propertyDetailObj.sellerName;
-                    const senderName=this.getUserDetails.salutation +" "+this.getUserDetails.fullName
-                    if (this.emailTempalteDetailBody) {
-                        this.emailTempalteDetailBody = this.emailTempalteDetailBody.replace("SellerName",sellerName ).replace("SenderName",senderName );
-                        // const base64Encoded = btoa(unescape(encodeURIComponent(this.emailTempalteDetailBody)));
-} else {
-  console.error("emailTempalteDetailBodydata is undefined or null");
-}
-
-                },
-                (error) => {
-                    console.log("Error creating event:", error);
-                }
-            );
-
-
-        },
-        setSubject() {
-            if (!this.propertyDetailObj) return;
-
-            this.subjects = [
-            // {propertyCategory: "HOUSE", type: "SELL", subject: "SALE OF " + this.propertyDetailObj.landAreaPerch + "PERCH LAND AT NO ." + this.propertyDetailObj.addressAssessmentNo + "," + this.propertyDetailObj.addressStreetName + "," + this.propertyDetailObj.addressTown + "- OWNED BY " + this.propertyDetailObj.sellerSalutation + " " + this.propertyDetailObj.sellerName },
-    {
-        propertyCategory: "HOUSE", type: "SELL",
-        subject: "SALE OF HOUSE AT" +
-            (this.propertyDetailObj.addressAssessmentNo ? this.propertyDetailObj.addressAssessmentNo + ", " : "") +
-            (this.propertyDetailObj.addressStreetName ? this.propertyDetailObj.addressStreetName + ", " : "") +
-            (this.propertyDetailObj.addressTown ? this.propertyDetailObj.addressTown + " " : "") +
-            (this.propertyDetailObj.sellerSalutation && this.propertyDetailObj.sellerName ? "- OWNED BY " + this.propertyDetailObj.sellerSalutation + " " + this.propertyDetailObj.sellerName : "")
-    },
-    {
-        propertyCategory: "HOUSE", type:"RENT",
-        subject: "LEASE OF HOUSE AT " +
-            (this.propertyDetailObj.addressAssessmentNo ? this.propertyDetailObj.addressAssessmentNo + ", " : "") +
-            (this.propertyDetailObj.addressStreetName ? this.propertyDetailObj.addressStreetName + ", " : "") +
-            (this.propertyDetailObj.addressTown ? this.propertyDetailObj.addressTown + " " : "") +
-            (this.propertyDetailObj.sellerSalutation && this.propertyDetailObj.sellerName ? "- OWNED BY " + this.propertyDetailObj.sellerSalutation + " " + this.propertyDetailObj.sellerName : "")
-    },
-    {
-        propertyCategory: "APARTMENT", type:"SELL",
-        subject: "SALE OF APARTMENT AT " +
-            // (this.project?.address? this.project.address  : "") +         
-            
-            (this.propertyDetailObj.sellerSalutation && this.propertyDetailObj.sellerName ? "- OWNED BY " + this.propertyDetailObj.sellerSalutation + " " + this.propertyDetailObj.sellerName : "")
-    },
-    {
-        propertyCategory: "APARTMENT", type:"RENT",
-        subject: "LEASE OF APARTMENT AT " +
-        (this.project?.address? this.project.address: "") +    
-            (this.propertyDetailObj.sellerSalutation && this.propertyDetailObj.sellerName ? "- OWNED BY " + this.propertyDetailObj.sellerSalutation + " " + this.propertyDetailObj.sellerName : "")
-    },
-    {
-        propertyCategory: "LAND", type: "SELL",
-        subject: "SALE OF LAND AT " +
-            (this.propertyDetailObj.addressAssessmentNo ? this.propertyDetailObj.addressAssessmentNo + ", " : "") +
-            (this.propertyDetailObj.addressStreetName ? this.propertyDetailObj.addressStreetName + ", " : "") +
-            (this.propertyDetailObj.addressTown ? this.propertyDetailObj.addressTown + " " : "") +
-            (this.propertyDetailObj.sellerSalutation && this.propertyDetailObj.sellerName ? "- OWNED BY " + this.propertyDetailObj.sellerSalutation + " " + this.propertyDetailObj.sellerName : "")
-    },
-    {
-        propertyCategory: "LAND", type: "RENT",
-        subject: "LEASE OF LAND AT " +
-            (this.propertyDetailObj.addressAssessmentNo ? this.propertyDetailObj.addressAssessmentNo + ", " : "") +
-            (this.propertyDetailObj.addressStreetName ? this.propertyDetailObj.addressStreetName + ", " : "") +
-            (this.propertyDetailObj.addressTown ? this.propertyDetailObj.addressTown + " " : "") +
-            (this.propertyDetailObj.sellerSalutation && this.propertyDetailObj.sellerName ? "- OWNED BY " + this.propertyDetailObj.sellerSalutation + " " + this.propertyDetailObj.sellerName : "")
-    }
-];
-
-
-
-            this.subject = this.subjects.find(sub => sub.propertyCategory === this.propertyDetailObj.propertyClass &&
-                sub.type === this.propertyDetailObj.rentOrSell);
-            this.emailSubject = this.subject?.subject.toUpperCase() || "";
-
-        },
-        getProject(){
-            console.log('getProject');
-            console.log(this.propertyDetailObj.projectId);
-            const options = {
-                id:this.propertyDetailObj.projectId,        
-
-            };
-
-
-            Service. getApartmentProject(
-                options,
-                (response) => {
-
-
-                 
-                    this.project = response.data;
-                    console.log(this.project.address);
-                    this.setSubject();
-
-                
-
-                },
-                (error) => {
-                    console.log("Error creating event:", error);
-                }
-            );
-
+        { id: 3, name: "Other", description: "This is the Other category" },
+      ],
+      emailTemplates: [],
+
+      seller: null,
+      emailContent: {
+        form: null,
+        to: null,
+        emailTypeDescription: "",
+        subject: "",
+      },
+
+      inputToEmail: "",
+      inputToCCEmail: "",
+      emailList: ["john@example.com", "jane@example.com", "doe@example.com"],
+      isEmailValid: false,
+      isEmailValid2: false,
+
+      emailRules: [
+        // v => !!v || "Email is required",
+        (v) =>
+          !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || "Enter a valid email", // Email format validation
+      ],
+    };
+  },
+  props: {
+    activeTab: String,
+    tabType: Object,
+    propertyDetailObj: Object,
+    // isPublic: Boolean,
+    // isBuyerRequirementMode: Boolean
+  },
+  mounted() {
+    this.getEmailTempalte();
+  },
+  computed: {
+    ...mapGetters(["getUser", "getUserDetails"]),
+    //     isEmailValid (){
+
+    //   if (!this.inputEmail) return false;
+    //   return /.+@.+\..+/.test(this.inputEmail);
+
+    //   },
+  },
+  watch: {
+    propertyDetailObj: {
+      handler(newVal) {
+        if (newVal) {
+          // console.log("Updated propertyDetailObj:", newVal);
+          if (newVal.sellerId) {
+            this.getSeller();
+          }
+
+          if (newVal.projectId) {
+            this.getProject();
+          }
         }
-
-
-
-
+      },
+      immediate: true,
+    },
+    getUserDetails: {
+      handler(newVal) {
+        if (newVal) {
+          // console.log("Updated propertyDetailObj:", newVal);
+          // this.getAccount();
+        }
+      },
+      immediate: true,
     },
 
+    selectedEmailType(newVal) {
+      if (newVal) {
+        this.getEmailTempalteDetail();
+      }
+    },
+    //
+  },
 
+  methods: {
+    ...mapActions(["setProcessing"]),
+    selectSignature() {
+      this.$refs.fileInput.click();
+    },
+    handleFileUpload(event) {
+      const file = event.target.files[0];
+      if (file) {
+        // this.imageUrl = URL.createObjectURL(file); // Show preview
+        console.log("Selected File:", file);
+      }
+    },
+    updateText() {
+      this.selectedItem = this.emailTypes.find(
+        (item) => item.id === this.selectedEmailType
+      );
+      this.emailContent.emailTypeDescription = this.selectedItem
+        ? this.selectedItem.description
+        : "";
 
+      this.fetchSignature();
+    },
+    fetchSignature() {
+      Service.fetchSignature(
+        {},
+        (resopnse) => {
+          //   console.log(">>>>>>>>Signature", signature);
+          const signature = resopnse.data.sendAs[0].signature;
 
+          if (this.emailTempalteDetailBody) {
+            this.emailTempalteDetailBody = this.emailTempalteDetailBody.replace(
+              "SenderName",
+              signature
+            ); // Append signature here
+          } else {
+            console.error("emailTempalteDetailBodydata is undefined or null");
+          }
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: "Error fetching signature: " + error,
+            toastId: "00003",
+          });
+          console.log("Error fetching signature:", error);
+        }
+      );
+    },
+    handleEmailInput(newEmails) {
+      this.primaryTo = newEmails.filter((email) => this.isValidEmail(email)); // Allow only valid emails
+    },
+    isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    },
+
+    sendEmail() {
+      console.log("login user Email1", sessionStorage.getItem("userEmail"));
+      this.userEmail = sessionStorage.getItem("userEmail")
+        ? sessionStorage.getItem("userEmail")
+        : null;
+      console.log("login user Email2", this.userEmail);
+      //             const encodedBody = btoa(
+      //   new TextEncoder().encode(this.emailTempalteDetailBody).reduce((data, byte) => data + String.fromCharCode(byte), "")
+      // );
+
+      if (this.userEmail) {
+        // console.log("hiii")
+        //   const email = [
+        //     "To: mrana@ou.ac.lk",
+        //     "From: me",
+        //     "Subject: Test Email",
+        //     "MIME-Version: 1.0",
+        //     "Content-Type: text/plain; charset=UTF-8",
+        //     "",
+        //     "Hello, this is a test email.",
+        //   ].join("\n");
+
+        const email = [
+          "To: " + this.primaryTo.join(", "),
+          "From:" + this.userEmail,
+          "Cc:" + this.ccTo.join(","),
+          "Subject:" + this.emailSubject,
+          "MIME-Version: 1.0",
+          "Content-Type: text/html; charset=UTF-8",
+          "",
+          this.emailTempalteDetailBody,
+        ].join("\n");
+        console.log(email);
+
+        // Encode email in Base64 URL-safe format
+        const base64EncodedEmail = btoa(unescape(encodeURIComponent(email)))
+          .replace(/\+/g, "-")
+          .replace(/\//g, "_")
+          .replace(/=+$/, "");
+
+        const options = {
+          data: JSON.stringify({
+            raw: base64EncodedEmail,
+          }),
+        };
+
+        Service.sendEmail(
+          options,
+          (response) => {
+            EventBus.emit("showToast", {
+              type: "success",
+              message: "Email sent!",
+              toastId: response.data.labelIds[0],
+            });
+          },
+          (error) => {
+            EventBus.emit("showToast", {
+              type: "error",
+              message: error,
+              toastId: "00003",
+            });
+            console.log("Error creating event:", error);
+          }
+        );
+      } else {
+        EventBus.emit("showToast", {
+          type: "error",
+          message: "You are not logged into your Gmail account.",
+          toastId: "00003",
+        });
+      }
+    },
+    handlePrimaryToEmailInput(value) {
+      this.isEmailValid = /.+@.+\..+/.test(value);
+    },
+    handleCCToEmailInput(value) {
+      this.isEmailValid2 = /.+@.+\..+/.test(value);
+    },
+    addToEmails() {
+      const emailExists = this.primaryTo.some(
+        (email) => email === this.inputToEmail
+      );
+
+      if (!emailExists && this.inputToEmail) {
+        // Add the email only if it doesn't exist and is not empty
+        this.primaryTo.push(this.inputToEmail);
+      }
+
+      // this.primarySetToemails = this.primarySetToemails.filter(emailObj => emailObj !== this.inputToEmail);
+      this.inputToEmail = "";
+      this.isEmailValid = false;
+    },
+    removePrimaryTo(emailToRemove) {
+      //     const emailExists = this.primaryToEmails.some(email => email === this.primaryTo[index]);
+      //     if (emailExists) {
+      //   // Add the email only if it doesn't exist and is not empty
+      //   this.primarySetToemails.push(this.primaryTo[index]);
+      //     }
+      this.primaryTo = this.primaryTo.filter(
+        (email) => email !== emailToRemove
+      );
+      console.log(this.primaryTo);
+    },
+
+    addToCCEmails() {
+      const emailExists = this.ccTo.some(
+        (email) => email === this.inputToCCEmail
+      );
+
+      if (!emailExists && this.inputToCCEmail) {
+        // Add the email only if it doesn't exist and is not empty
+        this.ccTo.push(this.inputToCCEmail);
+      }
+
+      //    this.ccSetToemails = this.ccSetToemails.filter(emailObj => emailObj !== this.inputToCCEmail);
+      this.inputToCCEmail = "";
+      this.isEmailValid2 = false;
+    },
+    removeCCTo(index) {
+      //    const emailExists = this.ccToEmails.some(email => email === this.ccTo[index]);
+      //    if (emailExists) {
+      //  // Add the email only if it doesn't exist and is not empty
+      //  this.ccSetToemails.push(this.ccTo[index]);
+      //    }
+
+      this.ccTo.splice(index, 1);
+    },
+    // handleBlur() {
+    //   // If the typed email is valid, allow the Add button to be enabled
+    // //   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    //   this.isEmailValid = true;
+    // },
+    // handleFocus() {
+    //   // Allow typing and prevent input from disappearing
+    // //   this.isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.inputEmail);
+    //   this.isEmailValid = true;
+    // },
+    getEmailTypes() {
+      // const options={};
+      // Service.getEmailTypes(
+      //     options,
+      //     (resopnse) => {
+      //         this.emailTypes=resopnse.data;
+      //     },
+      //     (error)=>{
+      //         console.log(error);
+      //     }
+      // )
+    },
+
+    getSeller() {
+      const options = {
+        id: this.propertyDetailObj.sellerId,
+      };
+      console.log(options);
+      Service.getSeller(
+        options,
+        (response) => {
+          this.seller = response.data;
+
+          this.categorizeToEmails();
+          this.setToemails = this.selerEmails;
+          console.log(this.seller);
+          this.setSubject();
+        },
+        (error) => {
+          console.log("Error creating event:", error);
+        }
+      );
+    },
+
+    getAccount() {
+      // console.log(this.getUserDetails);
+      // const options = {
+      //         id: this.getUser.id,
+      //         };
+      //         Service.getAgent(
+      //         options,
+      //         (response) => {
+      //          this.Account=response.data;
+      //         //  console.log("hiiiiiiihiiiiiiiiiiii");
+      //         //  console.log(this.Account);
+      //         //  this.categorizeToEmails();
+      //         //  this.setToemails=this.selerEmails;
+      //         //  console.log(this.seller);
+      //         },
+      //         (error) => {
+      //           console.log("Error creating event:", error);
+      //         }
+      //       );
+    },
+
+    categorizeToEmails() {
+      // Separate emails into Primary and CC arrays
+      this.primaryToEmails = this.seller.emails
+        .filter((email) => email.type === "Primary")
+        .map((email) => email.name);
+      //   this.primarySetToemails=this.primaryToEmails;
+      (this.primaryTo = this.primaryToEmails),
+        (this.ccToEmails = this.seller.emails
+          .filter((email) => email.type === "CC")
+          .map((email) => email.name));
+      //   this.ccSetToemails=this.ccToEmails;
+      this.ccTo = this.ccToEmails;
+    },
+    getEmailTempalte() {
+      const options = {
+        data: {
+          type: "AGREEMENT_TEMPLATE",
+        },
+      };
+
+      Service.getEmailTempalte(
+        options,
+        (response) => {
+          console.log("getEmailTempalte");
+          console.log(response.data);
+          this.emailTemplates = response.data;
+        },
+        (error) => {
+          console.log("Error creating event:", error);
+        }
+      );
+    },
+    getEmailTempalteDetail() {
+      console.log("getEmailTempalte");
+
+      const options = {
+        data: {
+          type: "AGREEMENT_TEMPLATE",
+          name: this.selectedEmailType,
+        },
+      };
+
+      Service.getEmailTempalteDetail(
+        options,
+        (response) => {
+          console.log("getEmailTempalte");
+          // console.log(response.data);
+          this.emailTempalteDetail = response.data;
+          this.emailTempalteDetailBody = this.emailTempalteDetail.body;
+          // this.emailTempalteDetailBody = this.emailTempalteDetail.body.datareplace("{{name}}",this.getUserDetails.fullName);
+          const sellerName =
+            this.propertyDetailObj.sellerSalutation +
+            " " +
+            this.propertyDetailObj.sellerName;
+        //   const senderName =
+        //     this.getUserDetails.salutation + " " + this.getUserDetails.fullName;
+          if (this.emailTempalteDetailBody) {
+            this.emailTempalteDetailBody = this.emailTempalteDetailBody
+              .replace("SellerName", sellerName);
+            //   .replace("SenderName", senderName);
+            // const base64Encoded = btoa(unescape(encodeURIComponent(this.emailTempalteDetailBody)));
+          } else {
+            console.error("emailTempalteDetailBodydata is undefined or null");
+          }
+        },
+        (error) => {
+          console.log("Error creating event:", error);
+        }
+      );
+    },
+    setSubject() {
+      if (!this.propertyDetailObj) return;
+
+      this.subjects = [
+        // {propertyCategory: "HOUSE", type: "SELL", subject: "SALE OF " + this.propertyDetailObj.landAreaPerch + "PERCH LAND AT NO ." + this.propertyDetailObj.addressAssessmentNo + "," + this.propertyDetailObj.addressStreetName + "," + this.propertyDetailObj.addressTown + "- OWNED BY " + this.propertyDetailObj.sellerSalutation + " " + this.propertyDetailObj.sellerName },
+        {
+          propertyCategory: "HOUSE",
+          type: "SELL",
+          subject:
+            "SALE OF HOUSE AT" +
+            (this.propertyDetailObj.addressAssessmentNo
+              ? this.propertyDetailObj.addressAssessmentNo + ", "
+              : "") +
+            (this.propertyDetailObj.addressStreetName
+              ? this.propertyDetailObj.addressStreetName + ", "
+              : "") +
+            (this.propertyDetailObj.addressTown
+              ? this.propertyDetailObj.addressTown + " "
+              : "") +
+            (this.propertyDetailObj.sellerSalutation &&
+            this.propertyDetailObj.sellerName
+              ? "- OWNED BY " +
+                this.propertyDetailObj.sellerSalutation +
+                " " +
+                this.propertyDetailObj.sellerName
+              : ""),
+        },
+        {
+          propertyCategory: "HOUSE",
+          type: "RENT",
+          subject:
+            "LEASE OF HOUSE AT " +
+            (this.propertyDetailObj.addressAssessmentNo
+              ? this.propertyDetailObj.addressAssessmentNo + ", "
+              : "") +
+            (this.propertyDetailObj.addressStreetName
+              ? this.propertyDetailObj.addressStreetName + ", "
+              : "") +
+            (this.propertyDetailObj.addressTown
+              ? this.propertyDetailObj.addressTown + " "
+              : "") +
+            (this.propertyDetailObj.sellerSalutation &&
+            this.propertyDetailObj.sellerName
+              ? "- OWNED BY " +
+                this.propertyDetailObj.sellerSalutation +
+                " " +
+                this.propertyDetailObj.sellerName
+              : ""),
+        },
+        {
+          propertyCategory: "APARTMENT",
+          type: "SELL",
+          subject:
+            "SALE OF APARTMENT AT " +
+            // (this.project?.address? this.project.address  : "") +
+
+            (this.propertyDetailObj.sellerSalutation &&
+            this.propertyDetailObj.sellerName
+              ? "- OWNED BY " +
+                this.propertyDetailObj.sellerSalutation +
+                " " +
+                this.propertyDetailObj.sellerName
+              : ""),
+        },
+        {
+          propertyCategory: "APARTMENT",
+          type: "RENT",
+          subject:
+            "LEASE OF APARTMENT AT " +
+            (this.project?.address ? this.project.address : "") +
+            (this.propertyDetailObj.sellerSalutation &&
+            this.propertyDetailObj.sellerName
+              ? "- OWNED BY " +
+                this.propertyDetailObj.sellerSalutation +
+                " " +
+                this.propertyDetailObj.sellerName
+              : ""),
+        },
+        {
+          propertyCategory: "LAND",
+          type: "SELL",
+          subject:
+            "SALE OF LAND AT " +
+            (this.propertyDetailObj.addressAssessmentNo
+              ? this.propertyDetailObj.addressAssessmentNo + ", "
+              : "") +
+            (this.propertyDetailObj.addressStreetName
+              ? this.propertyDetailObj.addressStreetName + ", "
+              : "") +
+            (this.propertyDetailObj.addressTown
+              ? this.propertyDetailObj.addressTown + " "
+              : "") +
+            (this.propertyDetailObj.sellerSalutation &&
+            this.propertyDetailObj.sellerName
+              ? "- OWNED BY " +
+                this.propertyDetailObj.sellerSalutation +
+                " " +
+                this.propertyDetailObj.sellerName
+              : ""),
+        },
+        {
+          propertyCategory: "LAND",
+          type: "RENT",
+          subject:
+            "LEASE OF LAND AT " +
+            (this.propertyDetailObj.addressAssessmentNo
+              ? this.propertyDetailObj.addressAssessmentNo + ", "
+              : "") +
+            (this.propertyDetailObj.addressStreetName
+              ? this.propertyDetailObj.addressStreetName + ", "
+              : "") +
+            (this.propertyDetailObj.addressTown
+              ? this.propertyDetailObj.addressTown + " "
+              : "") +
+            (this.propertyDetailObj.sellerSalutation &&
+            this.propertyDetailObj.sellerName
+              ? "- OWNED BY " +
+                this.propertyDetailObj.sellerSalutation +
+                " " +
+                this.propertyDetailObj.sellerName
+              : ""),
+        },
+      ];
+
+      this.subject = this.subjects.find(
+        (sub) =>
+          sub.propertyCategory === this.propertyDetailObj.propertyClass &&
+          sub.type === this.propertyDetailObj.rentOrSell
+      );
+      this.emailSubject = this.subject?.subject.toUpperCase() || "";
+    },
+    getProject() {
+      console.log("getProject");
+      console.log(this.propertyDetailObj.projectId);
+      const options = {
+        id: this.propertyDetailObj.projectId,
+      };
+
+      Service.getApartmentProject(
+        options,
+        (response) => {
+          this.project = response.data;
+          console.log(this.project.address);
+          this.setSubject();
+        },
+        (error) => {
+          console.log("Error creating event:", error);
+        }
+      );
+    },
+  },
 };
 </script >
 
 
 <style scoped>
-p{
-    color:black;
-    margin: 0;
+p {
+  color: black;
+  margin: 0;
 }
 .custom-textarea {
-    max-height: 600px;
-    overflow-y: auto;
+  max-height: 600px;
+  overflow-y: auto;
 }
 
 .rowContainerWrapper {
-    margin: 0 !important;
-    padding: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 .scrollable-div {
-
-
-    display: flex;
-    flex: 1 0 auto;
-    margin-bottom: 0px;
-    height: 400px;
-    overflow-y: auto;
+  display: flex;
+  flex: 1 0 auto;
+  margin-bottom: 0px;
+  height: 400px;
+  overflow-y: auto;
 }
 
 wrapped-combobox .v-input__control {
-    white-space: normal;
-    /* Allows wrapping */
-    width: 100%;
-    /* Ensures the combobox can expand to fit the content */
+  white-space: normal;
+  /* Allows wrapping */
+  width: 100%;
+  /* Ensures the combobox can expand to fit the content */
 }
 
 .wrapped-combobox .v-combobox__input {
-    min-width: 100%;
-    /* Allow it to grow horizontally */
+  min-width: 100%;
+  /* Allow it to grow horizontally */
 }
 </style>
