@@ -1352,6 +1352,7 @@ export default {
           ...(eventData.inviteesList?.length > 0 && {
             attendees: eventData.inviteesList,
           }),
+            // sendUpdates: "all"
         },
       };
       console.log(eventData.requestObj);

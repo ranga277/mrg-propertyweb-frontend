@@ -612,7 +612,7 @@ class Service {
 
     //Google calendar
     createEvent(options, callback, errorCallback) {
-        options.url = '/calendars/' +options.calendarId+ '/events';
+        options.url = '/calendars/' +options.calendarId+ '/events?sendUpdates=all';
         options.method = Methods.POST;
         options.headers = {
             Authorization: `Bearer ${gapi.auth.getToken().access_token}`, // Attach OAuth 2.0 token
