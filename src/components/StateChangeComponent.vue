@@ -71,7 +71,6 @@
 
 <script>
 import StateChangeDrawer from "@/components/StateChangeDrawer.vue";
-import EventBus from "@/commons/EventBus";
 import Service from "@/services/api.service";
 import { mapGetters } from "vuex";
 import CommonFunctions from "@/commons/CommonFunctions";
@@ -158,11 +157,12 @@ export default {
           this.statusObj = response.data;
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00002",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
         }
       );
     },
@@ -210,11 +210,12 @@ export default {
           this.statusObj = response.data;
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00002",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
         }
       );
     },
@@ -267,11 +268,12 @@ export default {
           this.statusObj = response.data;
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00002",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
         }
       );
     },
@@ -317,11 +319,12 @@ export default {
           this.statusObj = response.data;
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00002",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
         }
       );
     },
@@ -337,11 +340,12 @@ export default {
           this.statusObj = response.data;
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00002",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
         }
       );
     },

@@ -1098,7 +1098,7 @@
                   >
                     <v-col class="pa-0" cols="12" md="2">
                       <div style="display: flex; gap: 5px">
-                        Furniture
+                        Furnished
                         <div style="color: red">*</div>
                       </div>
                     </v-col>
@@ -2967,11 +2967,13 @@ export default {
           this.getApartmentProjectList(response.data.count);
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
-          });
+          
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
         }
       );
     },
@@ -2998,11 +3000,12 @@ export default {
           // this.projectsList.push({ name: "No Project", projectId: "" });
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
           console.log("error", error);
         }
       );
@@ -3058,11 +3061,12 @@ export default {
           this.getSellersList(response.data.count);
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
         }
       );
     },
@@ -3114,11 +3118,12 @@ export default {
           this.sellerList = response.data;
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
           console.log("error", error);
         }
       );
@@ -3481,11 +3486,12 @@ export default {
           }
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
         }
       );
     },
@@ -3921,7 +3927,10 @@ export default {
     claculateAge(year) {
       if (!year) return null;
       const currentDate = new Date();
-      const diffYears = currentDate.getFullYear() - year;
+      var diffYears = currentDate.getFullYear() - year;
+      if(diffYears == 0){
+        diffYears = "< 1"
+      }
       return diffYears + " Years";
     },
   },

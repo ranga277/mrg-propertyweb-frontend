@@ -124,11 +124,9 @@ export default {
         propertyClass: this.$route.params.class,
       };
     } else {
-      EventBus.emit("showToast", {
-        type: "error",
-        message: "Property ID not found",
-        toastId: "00001",
-      });
+      this.Alert.error("Property ID not found !",
+            true
+          );
     }
   },
   mounted() {

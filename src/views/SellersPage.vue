@@ -432,7 +432,6 @@
 
 <script>
 import Service from "@/services/api.service";
-import EventBus from "@/commons/EventBus";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { SellerStatusEnums, UserRoleEnums } from "@/commons/enums";
 import { mapGetters } from "vuex";
@@ -675,11 +674,12 @@ export default {
           this.totalCount = response.data.count;
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
         }
       );
     },
@@ -768,11 +768,12 @@ export default {
           this.loading = false;
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
           console.log("error", error);
           this.loading = false;
         }

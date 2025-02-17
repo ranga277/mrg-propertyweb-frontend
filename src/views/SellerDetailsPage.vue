@@ -1000,11 +1000,9 @@ export default {
         this.sellerId = sellerId;
         this.getSeller();
       } else {
-        EventBus.emit("showToast", {
-          type: "error",
-          message: "Seller ID not found",
-          toastId: "00001",
-        });
+        this.Alert.error("Seller ID not found !",
+            true
+          );
       }
     },
     refreshStatusChanges() {
@@ -1148,11 +1146,12 @@ export default {
           this.totalCount = response.data.count;
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
         }
       );
     },
@@ -1232,11 +1231,12 @@ export default {
           this.loading = false;
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
           console.log("error", error);
           this.loading = false;
         }
@@ -1264,11 +1264,12 @@ export default {
         },
         (error) => {
           this.loadingData = false;
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00002",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
           this.setProcessing(false);
         }
       );

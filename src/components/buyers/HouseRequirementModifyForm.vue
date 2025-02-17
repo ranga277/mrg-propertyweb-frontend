@@ -131,15 +131,14 @@
     </div>
     <div style="display: grid; grid-template-columns: 1fr 1fr">
       <v-text-field
-        v-model.number="inputObj.age"
-        type="number"
+        v-model="inputObj.age"
         variant="outlined"
         density="compact"
         persistent-counter
         placeholder="Age"
         bg-color="white"
         hide-details
-        v-on:keypress="isNumberPositive($event)"
+        v-on:keypress="isNumberPositiveWithoutZero($event)"
       ></v-text-field>
     </div>
   </v-col>
@@ -943,7 +942,8 @@ export default {
         },
       ],
       furnishingTypes: ["Furnished", "Semi Furnished", "Unfurnished"],
-      electricityTypes: ["3-Phase", "Single Phase"],
+      // electricityTypes: ["3-Phase", "Single Phase"],
+      electricityTypes: ["3-Phase"],
       conditionTypes: ["Brand New", "Refurbished", "Used"],
       applicationTypes: [
         {
@@ -1073,6 +1073,17 @@ export default {
       let char = String.fromCharCode(e.keyCode);
       if (/^[0-9]+$/.test(char)) return true;
       else e.preventDefault();
+    },
+    isNumberPositiveWithoutZero(e) {
+      let char = String.fromCharCode(e.keyCode);
+      if (!/^[0-9]$/.test(char)) {
+        e.preventDefault();
+        return;
+      }
+      let input = e.target.value;
+      if (input.length === 0 && char === "0") {
+        e.preventDefault();
+      }
     },
     transactionTypeChanged() {
       this.inputObj.foreignersOnly = false;

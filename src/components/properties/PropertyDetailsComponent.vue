@@ -883,11 +883,12 @@ export default {
           this.setProcessing(false);
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00002",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
           this.setProcessing(false);
         }
       );
@@ -926,11 +927,12 @@ export default {
           this.setProcessing(false);
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00002",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
           this.setProcessing(false);
         }
       );
@@ -951,11 +953,12 @@ export default {
           this.setProcessing(false);
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00002",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
           this.setProcessing(false);
         }
       );
@@ -974,11 +977,12 @@ export default {
           this.setProcessing(false);
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00002",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
           this.setProcessing(false);
         }
       );
@@ -1001,11 +1005,12 @@ export default {
           // this.setProcessing(false);
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00002",
-          });
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
           // this.setProcessing(false);
         }
       );
@@ -1028,11 +1033,13 @@ export default {
           // this.setProcessing(false);
         },
         (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00002",
-          });
+          
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
           // this.setProcessing(false);
         }
       );
