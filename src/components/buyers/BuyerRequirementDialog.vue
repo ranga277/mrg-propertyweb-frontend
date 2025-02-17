@@ -255,6 +255,7 @@
                       Request Permission
                     </v-btn>
                   </template>
+                 
                   <!-- <template v-slot:[`item.data-table-expand`]="{ item }">
                   <v-btn
                     v-if="item"
@@ -272,6 +273,7 @@
                         :colspan="columns.length"
                         style="padding-left: 0; padding-right: 0"
                       >
+                     
                         <PropertyDetailsComponent
                           :isPublic="false"
                           :isBuyerRequirementMode="true"
@@ -851,7 +853,8 @@ export default {
                 obj.shareInterestStatus = element.shareInterestStatus;
                 if (element.previewImageUrl)
                   obj.imageUrl = globals.API_URL + element.previewImageUrl;
-                this.items.push(obj);
+                // this.items.push(obj);
+                this.items.unshift(obj);
               });
             }
             this.setProcessing(false);

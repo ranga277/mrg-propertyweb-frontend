@@ -30,13 +30,15 @@
           <div style="display: flex; gap: 20px">
             <v-btn
               v-if="
-                checkUserPermissions([UserRoleEnums.CEO, UserRoleEnums.MANAGER])
-                  ? true
-                  : checkUserPermissions([UserRoleEnums.FRANCHISEE])
-                  ? getUser && getUser.id == agentId
-                    ? true
-                    : false
-                  : false
+                // checkUserPermissions([UserRoleEnums.CEO, UserRoleEnums.MANAGER])
+                //   ? true
+                //   : checkUserPermissions([UserRoleEnums.FRANCHISEE])
+                //   ? getUser && getUser.id == agentId
+                //     ? true
+                //     : false
+                //   : false
+                  checkUserPermissions([UserRoleEnums.CEO, UserRoleEnums.MANAGER])
+                 
               "
               @click="editAgent"
               class="main-btn-theme-class"
@@ -58,9 +60,12 @@
                       UserRoleEnums.CEO,
                       UserRoleEnums.MANAGER,
                     ])) &&
-                    checkUserAccount(agentId))) &&
-                !hideAccountBtn
-              "
+                    checkUserAccount(agentId)))  &&
+                !hideAccountBtn         
+                              
+                
+              "            
+             
               @click="openAccountDrawer"
               class="main-btn-theme-class"
               variant="outlined"
@@ -1337,6 +1342,7 @@ export default {
         return false;
       }
     },
+    
     openAccountDrawer() {
       this.drawer = true;
     },

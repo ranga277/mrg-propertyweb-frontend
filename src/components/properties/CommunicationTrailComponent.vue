@@ -170,7 +170,7 @@
                     </v-col>
 
                     <v-col cols="auto" class="ml-3">
-                      {{ getReadableTime(item.actionAt).slice(0, -3) }}
+                      {{ getReadableTime(item.actionAt)}}
                     </v-col>
                   </v-row>
                   <v-row no-gutters>
@@ -184,11 +184,20 @@
                   </v-row>
                 </v-col>
                 <v-row no-gutters>
-                  <v-col cols="auto" class="d-flex flex-column ml-auto">
+                  <v-col v-if=item.updatedAt cols="auto" class="d-flex flex-column ">
                     <span style="font-size: 12px; margin: 5px"
+                      >Updated At :                    
+                      {{
+                        
+                        getReadableDateTime(item.updatedAt)
+                      }}</span
+                    >
+                  </v-col>
+                  <v-col cols="auto" class="d-flex flex-column ml-auto">
+                    <span style="font-size: 12px; margin: 5px; color:#7925ea"
                       >Created at :
                       {{
-                        getReadableDateTime(item.createdAt).slice(0, -3)
+                        getReadableDateTime(item.createdAt)
                       }}</span
                     >
                   </v-col>
@@ -1464,13 +1473,19 @@ export default {
       }, {});
 
       // Sort the objects inside each group by "createdAt"
-      Object.keys(grouped).forEach((date) => {
-        grouped[date].sort((a, b) => a.actionAt - b.actionAt);
+      // Object.keys(grouped).forEach((date) => {
+      //   grouped[date].sort((a, b) => a.actionAt - b.actionAt);
+      // });
+       Object.keys(grouped).forEach((date) => {
+        grouped[date].sort((a, b) => b.actionAt - a.actionAt);
       });
 
       // Sort the keys (dates) in descending order
+      // const sortedKeys = Object.keys(grouped).sort(
+      //   (a, b) => new Date(b) - new Date(a)
+      // );
       const sortedKeys = Object.keys(grouped).sort(
-        (a, b) => new Date(b) - new Date(a)
+        (a, b) => new Date(a) - new Date(b)
       );
 
       // Rebuild the object with sorted keys
