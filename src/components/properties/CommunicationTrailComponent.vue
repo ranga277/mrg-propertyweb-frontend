@@ -654,6 +654,7 @@
                       "
                       class="position-relative"
                     >
+                    <div>
                       <v-img
                         :src="getMedia(document.documentId, true)"
                         aspect-ratio="1.5"
@@ -663,7 +664,13 @@
                         "
                         style="cursor: pointer"
                       ></v-img>
+                      <p>{{ document.name }}</p>
+
+                    </div>
+                    
+                      
                     </v-col>
+                    
                     <!-- Audio Thumbnails with Play Button -->
                     <v-col
                       cols="2"
@@ -679,9 +686,9 @@
                         style="cursor: pointer"
                       >
                         <div class="audio-thumbnail-inner">
-                          <v-icon size="48" class="audio-icon"
+                          <!-- <v-icon size="48" class="audio-icon"
                             >mdi-play-circle</v-icon
-                          >
+                          > -->
                           <v-icon size="48" class="audio-icon"
                             >mdi-play-circle</v-icon
                           >
@@ -945,14 +952,20 @@
                             <p>{{ document.name }}</p>
                           </div>
                         </div>
-                        <v-img
-                          v-if="document.mediaType === 'image'"
+                        <div  v-if="document.mediaType === 'image'">
+                          <v-img
+                         
                           :src="getMedia(document.documentId, true)"
                           aspect-ratio="1.5"
                           class="rounded-lg"
                         >
                         </v-img>
+                        <p>{{ document.name }}</p>
+
+                        </div>
+                        
                       </v-col>
+                    
                     </v-row>
                   </div>
                 </div>
@@ -1830,7 +1843,7 @@ export default {
     uploadImage(image, mediaType) {
       this.setProcessing(true);
       let formData = new FormData();
-      formData.append("name", "sample");
+      formData.append("name", image.name.slice(0, 17)+"...");
       formData.append("description", "sample description");
       if (image) {
         formData.append("file", image);
