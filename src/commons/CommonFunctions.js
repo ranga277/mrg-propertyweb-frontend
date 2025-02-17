@@ -72,15 +72,23 @@ class CommonFunctions {
         // Minutes part from the timestamp
         var minutes = "0" + date.getMinutes();
         // Seconds part from the timestamp
-        var seconds = "0" + date.getSeconds();
+        // var seconds = "0" + date.getSeconds();
+
+        let newformat = hours >= 12 ? "PM" : "AM";
+            // Find current hour in AM-PM Format
+            hours = hours % 12;
+            // To display "0" as "12"
+            hours = hours ? hours : 12;
+            minutes = minutes < 10 ? "0" + minutes : minutes;
 
         // Will display time in 10:30:23 format
         var formattedTime =
-            hours +
-            ":" +
-            minutes.substr(-2) +
-            ":" +
-            seconds.substr(-2);
+             hours +
+                ":" +
+                minutes.toString().substr(-2) +
+                " " +
+                newformat
+            // seconds.substr(-2);
 
         return formattedTime;
     }
