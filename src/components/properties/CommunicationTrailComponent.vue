@@ -540,13 +540,18 @@
                             <p>{{ document.name }}</p>
                           </div>
                         </div>
-                        <v-img
+                        <div>
+                          <v-img
                           v-if="document.mediaType === 'image'"
                           :src="getMedia(document.documentId, true)"
                           aspect-ratio="1.5"
                           class="rounded-lg"
                         >
                         </v-img>
+                        <p>{{ document.name }}</p>
+
+                        </div>
+                    
                       </v-col>
                     </v-row>
                   </div>
