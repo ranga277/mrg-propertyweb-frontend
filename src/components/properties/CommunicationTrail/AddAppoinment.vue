@@ -167,8 +167,9 @@
               <div class="mr-3 d-flex align-center">
                 <label class="mr-r"
                   ><strong
-                    ><span class="mr-1">Location</span
-                    ><span style="color: red">*</span></strong
+                    ><span class="mr-1">Location</span>
+                    <!-- <span style="color: red">*</span> -->
+                    </strong
                   ></label
                 >
               </div>
@@ -384,6 +385,7 @@ export default {
   },
   props: {
     dialogVisible: Boolean,
+    propertyDetailObj:Object,
     calanderList: Array,
   },
   watch: {
@@ -408,6 +410,22 @@ export default {
     computedLocation(newVal) {
       this.locationPinValue = newVal; // Update the value reactively
     },
+    selectedLocation(newVal){
+      
+      if(newVal==='propertyLocation'){
+
+        this.eventData. requestObj.locationLatitude=this.propertyDetailObj.locationLatitude;
+        this.eventData. requestObj.locationLongitude=this.propertyDetailObj.locationLongitude;
+       
+
+
+      }else if(newVal==='bimsaraHO'){
+        this.eventData. requestObj.locationLatitude=6.918753883159079;
+        this.eventData. requestObj.locationLongitude=79.89489003067902;
+
+      }
+    }
+
   },
   components: {
     SetAcceptableLocation,

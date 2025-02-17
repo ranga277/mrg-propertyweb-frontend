@@ -414,6 +414,7 @@
                 <AddAppoinment
                   :dialogVisible="dialogVisible"
                   :calanderList="calanderList"
+                  :propertyDetailObj="propertyDetailObj"
                   @appointment-create-clicked="handleCreate"
                   ref="childRef"
                 ></AddAppoinment>
@@ -810,6 +811,7 @@
               <AddAppoinment
                 :calanderList="calanderList"
                 :dialogVisible="dialogVisible"
+                :propertyDetailObj="propertyDetailObj"
                 @appointment-create-clicked="handleCreate"
                 ref="childRef"
               ></AddAppoinment>
