@@ -2109,7 +2109,8 @@ export default {
           (res) => {
             console.log(res.data);
             this.Alert.success("Promotion deleted!", true);
-            this.$emit("updatePromotionsList"), this.setProcessing(false);
+            //this.$emit("updatePromotionsList"), this.setProcessing(false);
+            this.$emit("updatePromotionsList", "DELETE OCCURED");
           },
           (error) => {
             console.log(error);

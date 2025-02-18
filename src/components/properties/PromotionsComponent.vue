@@ -53,6 +53,7 @@
                     <v-tabs
                       v-model="selectedTab"
                       :items="promotionsList"
+                      key="tabs-key"
                       density="compact"
                       show-arrows
                     >
@@ -847,6 +848,7 @@ export default {
     return {
       btnColor: ColorVariables.mainBtnColor,
       selectedTab: "",
+      tabsKey: 0,
       promotionsList: [],
       isAddButtonDisabled: false,
       dataObj: {},
@@ -1001,6 +1003,14 @@ export default {
                 this.promotionObj = this.promotionsList[0];
                 this.selectedTab = this.promotionsList[0].promotionId;
               } else {
+                if (this.selectedTab == "DELETE OCCURED") {
+                  this.promotionObj =
+                    this.promotionsList[this.promotionsList.length - 1];
+                  this.selectedTab =
+                    this.promotionsList[
+                      this.promotionsList.length - 1
+                    ].promotionId;
+                }
                 var findObj = this.promotionsList.find(
                   (x) => x.promotionId == this.selectedTab
                 );
@@ -1024,6 +1034,7 @@ export default {
             }
             console.log("Promotion list data:::::", this.promotionsList);
             this.setProcessing(false);
+            this.refreshTabs();
           }
         },
         (error) => {
@@ -1121,6 +1132,9 @@ export default {
           break;
       }
     },
+    refreshTabs() {
+    this.tabsKey++; // Force re-render
+  }
     // refresh(obj) {
     //   if (obj) {
     //     this.getPromotionsList();
