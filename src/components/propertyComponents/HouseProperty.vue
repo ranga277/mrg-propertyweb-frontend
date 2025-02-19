@@ -5494,8 +5494,8 @@ export default {
       var exists = false;
 
       if (type == CommonEnums.HOUSE_ADDRESS_TOWNS) {
-        exists = this.townsHeaders.some(
-          (feature) => feature.name.toLowerCase().replace(/\s+/g, "") === normalizedFeature
+        exists = this.townsList.some(
+          (feature) => feature.toLowerCase().replace(/\s+/g, "") === normalizedFeature
         );
       } else {
         var hType = this.getFeatureKey(type);
