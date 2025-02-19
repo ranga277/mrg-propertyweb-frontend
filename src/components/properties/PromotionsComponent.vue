@@ -957,6 +957,27 @@ export default {
         this.promotionsList[this.promotionsList.length - 1].promotionId;
     },
     getPromotionsList(emittedSelectedTab) {
+      if(emittedSelectedTab == "DELETE OCCURED") {
+        for (let i = 0; i < this.promotionsList.length; i++) {
+          if(this.promotionsList[i].promotionId == this.selectedTab) {
+            if(i==0){
+              emittedSelectedTab = this.promotionsList[i+1].promotionId;
+            } else {
+              emittedSelectedTab = this.promotionsList[i-1].promotionId;
+            }
+            
+          }
+      }
+        var findObj = this.promotionsList.find(
+                  (x) => x.promotionId == this.selectedTab
+                );
+                console.log("Test tab", findObj);
+                if (findObj) {
+                  this.promotionObj = findObj;
+                  this.selectedTab = this.promotionObj.promotionId;
+                }
+      }
+      
       console.log("selected tab before getlist tab", this.selectedTab);
       this.promotionsList = [];
 
@@ -1003,14 +1024,14 @@ export default {
                 this.promotionObj = this.promotionsList[0];
                 this.selectedTab = this.promotionsList[0].promotionId;
               } else {
-                if (this.selectedTab == "DELETE OCCURED") {
-                  this.promotionObj =
-                    this.promotionsList[this.promotionsList.length - 1];
-                  this.selectedTab =
-                    this.promotionsList[
-                      this.promotionsList.length - 1
-                    ].promotionId;
-                }
+                // if (this.selectedTab == "DELETE OCCURED") {
+                //   this.promotionObj =
+                //     this.promotionsList[this.promotionsList.length - 1];
+                //   this.selectedTab =
+                //     this.promotionsList[
+                //       this.promotionsList.length - 1
+                //     ].promotionId;
+                // }
                 var findObj = this.promotionsList.find(
                   (x) => x.promotionId == this.selectedTab
                 );
