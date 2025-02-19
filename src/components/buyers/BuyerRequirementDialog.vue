@@ -216,9 +216,37 @@
                     <TableThumbnailImageComponent :item="item" />
                   </template>
                   <template v-slot:[`item.propertyItemCol`]="{ item }">
-                    <h2 class="mb-0">
-                      {{ "City: " + item.propertyItemCol.city }}
-                    </h2>
+                    <v-tooltip class="custom-tooltip" >
+  <template v-slot:activator="{ props }" >
+    <span v-bind="props">
+      <h2 class="mb-0" >
+        {{ "City: " + item.propertyItemCol.city }}
+      </h2>
+    </span>
+  </template>
+
+  <v-card  class="pa-3" elevation="3"
+  style="background-color:#faefce; color:#e74b02; width: 100%; max-width: none; min-width: 200px; min-height: 100%;">
+    <!-- <v-card-title>City Details</v-card-title> -->
+    <v-card-text>
+      <div v-for="(requirement, index) in trueAttributes " :key="index"  >
+        <div v-if=" requirement.value==='age'" class="d-flex">
+          <strong>{{ requirement.label }} : </strong>
+          <p class="ml-1">{{claculateAge(item.allDetails.yearOfConstruction) }}</p>
+        </div>
+        <div v-else class="d-flex">
+          <strong>{{ requirement.label }} : </strong>
+          <p class="ml-1">{{ getNestedValue(item.allDetails, requirement.type) }}</p>
+
+        </div>
+       
+      </div>
+      
+       
+    </v-card-text>
+  </v-card>
+</v-tooltip>
+                   
                     <h3 class="mb-0">
                       {{ "ID: " + item.propertyItemCol.propertyId }}
                     </h3>
@@ -232,6 +260,7 @@
                     </h4> -->
                     <h4 class="mb-0">{{ item.propertyItemCol.budget }}</h4>
                   </template>
+             
                   <template v-slot:[`item.otherDetails`]="{ item }">
                     <h3 class="mb-0">
                       {{
@@ -274,14 +303,28 @@
                         style="padding-left: 0; padding-right: 0"
                       >
                      
-                        <PropertyDetailsComponent
+
+                     
+                        
+           
+     
+                      
+
+      <PropertyDetailsComponent
                           :isPublic="false"
                           :isBuyerRequirementMode="true"
                           :scrollNotNeeded="true"
                           :selectedProperty="item.allDetails"
                           :initSelectedTab="'PROPERTY_INFO'"
-                          :showOnlySubTabs="true"
-                        />
+                          :showOnlySubTabs="true"                        
+                        /> 
+
+    
+    
+
+       
+
+
                       </td>
                     </tr>
                   </template>
@@ -431,6 +474,9 @@ export default {
       ],
       buyerRequirementId: "",
       searchedTransactionType: "",
+      propertyDetailObj:null,
+      trueAttributes:[],
+      valueMappingAttributes:[],
     };
   },
   components: {
@@ -453,6 +499,8 @@ export default {
       }
       return sharedCount;
     },
+
+
     ...mapGetters(["getUser", "getUserDetails"]),
   },
 
@@ -528,18 +576,34 @@ export default {
   },
   mounted() {
     EventBus.on("refresh-buyer-requirement-list", this.refresh);
+  
+    
   },
   beforeUnmount() {
     EventBus.off("refresh-buyer-requirement-list", this.refresh);
+    EventBus.off("property-detail-obj-emitted", (data) => {
+      this.propertyDetailObj = data; 
+    });
+   
   },
   created() {
     this.requestObj.buyerId = this.buyerId;
+    EventBus.on("property-detail-obj-emitted", (data) => {
+     
+      this.propertyDetailObj = data; 
+      console.log(this.propertyDetailObj);
+    });
+   
   },
 
   emits: ["close-dialog-property-list"],
 
   methods: {
     ...mapActions(["setProcessing"]),
+
+    getNestedValue(obj, path) {
+    return path.split('.').reduce((acc, key) => acc && acc[key], obj);
+  },
     filterPropertyClasses(list) {
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
@@ -659,6 +723,7 @@ export default {
               });
             }
             this.requestObj = response.data;
+            
             this.requestObj.budgetMinFormatted = this.formatProperties(
               this.requestObj.budgetMin
             );
@@ -694,13 +759,13 @@ export default {
         case "SELL":
           returnBudget =
             Object.keys(item.sellInformation).length > 0
-              ? item.sellInformation.price
-              : 0;
+              ? item.sellInformation.price 
+                :0;
           break;
         case "RENT":
           returnBudget =
             Object.keys(item.rentInformation).length > 0
-              ? item.rentInformation.rentFee
+              ? item.rentInformation.rentFee 
               : 0;
           break;
 
@@ -798,6 +863,22 @@ export default {
         }
       }
     },
+    async getProject(projectId) {
+  return new Promise((resolve, reject) => {
+    const options = { id: projectId, data: {} };
+
+    Service.getApartmentProject(
+      options,
+      (response) => {
+        resolve(response.data); // Correctly return response data
+      },
+      (error) => {
+        console.error(error);
+        reject(error);
+      }
+    );
+  });
+},
     searchBuyerRequirement(id, searchedTransactionType) {
       this.setProcessing(true);
       const options = {
@@ -809,6 +890,7 @@ export default {
         options,
         async (response) => {
           if (response.data) {
+           
             this.selected = [];
             this.items = [];
             if (response.data.length > 0) {
@@ -816,6 +898,7 @@ export default {
                 return b.share - a.share;
               });
               await response.data.forEach((element) => {
+                console.log("search BuyerRequirement: " + JSON.stringify(element, null, 2))
                 var obj = {};
                 obj.propertyItemCol = {
                   city: element.locationCity,
@@ -849,6 +932,20 @@ export default {
                 obj.shareInterestStatus = element.shareInterestStatus;
                 if (element.previewImageUrl)
                   obj.imageUrl = globals.API_URL + element.previewImageUrl;
+
+                if(element.projectId){              
+                  this.getProject(element.projectId)
+    .then((data) => {
+      obj.projectDetails = data;
+      console.log("projectDetails", obj.projectDetails);
+    })
+    .catch((error) => {
+      console.error("Failed to fetch project details:", error);
+    });
+                }  
+
+
+
                 // this.items.push(obj);
                 this.items.unshift(obj);
               });
@@ -862,7 +959,132 @@ export default {
         }
       );
     },
+
+
     searchClicked(propertyClass) {
+      console.log("getBuyerRequirement" + JSON.stringify(this.requestObj, null, 2));
+      const labelMapping = {
+        propertyClass:"Property Class",
+        categories:"Categories",
+        transactionType:"Sales Divition",
+        acceptableLocations:"City",
+        preferedProjectId:"Project Id",
+        age: "Age", 
+  budgetFilter: "Price",
+  sqftAreaFilter: "Square Footage",
+  foreignersOnly: "Foreigners Only",
+  condition: "Condition",
+  unitDirection:"Direction",
+  furnishing: "Furniture",
+  occupation: "Occupation",
+  views: "Views",
+  noOfRoomsFilter: "Number of Rooms",
+  noOfAttachedBathroomsFilter: "Number of Attached Bathrooms",
+  noOfParkingsFilter: "Parking Spaces",
+  maidsRoom: "Maid's Room",
+  maidToiletAndBathroom: "Maid's Bathroom",
+
+  landAreaPerchFilte:"Land Area",
+  electricity:"Electricity",
+  application:"Application",
+  houseDirection:"House Direction",
+  accessRoad:"Access Road",
+  hotWater:"Hot Water",
+  noOfCoveredParkings:"Number of Covered Parkings",
+  noOfUnCoveredParkings:"Number of Uncovered Parkings",
+
+  approvedSurveyPlan:"Approved Survey Plan",
+  landShapes:"Land Shapes",
+  floodRisk:"FloodR isk",
+  neighbourhood:"Neighbourhood",
+  direction:"Direction",
+  noiseAndPopulation:"Noise And Population",
+  level:"Level",
+  utilitiesAndInfrastructure:"Utilities And Infrastructure",
+  boundaries:"Boundaries",
+  soilCondition:"SoilCondition"
+};
+
+const valueMapping = {
+  propertyClass: "propertyClass",
+  categories: "categories",
+  transactionType:"rentOrSell",
+  acceptableLocations: "locationCity",
+  preferedProjectId: "projectId",
+  age:"age",
+  budgetFilter: this.requestObj.transactionType==="RENT"? "rentInformation.rentFee" : "sellInformation.price" ,
+  sqftAreaFilter: "unitAreaSqft",
+  foreignersOnly: "rentInformation.onlyForeigners",
+  condition: "condition",
+  unitDirection:"unitDirection",
+  furnishing: "furniture",
+  occupation: "occupation",
+  views: "views",
+  noOfRoomsFilter: "noOfRooms",
+  noOfAttachedBathroomsFilter: "noOfAttachedBathrooms",
+  noOfParkingsFilter: "noOfParkings",
+  maidsRoom: "maidRoom",
+  maidToiletAndBathroom: "maidRoom",
+
+  landAreaPerchFilte:"landAreaPerch",
+  electricity:"electricity",
+  application:"application",
+  houseDirection:"houseDirection",
+  accessRoad:"accessRoad",
+  hotWater:"hotWater",
+  noOfCoveredParkings:"noOfCoveredParkings",
+  noOfUnCoveredParkings:"noOfUnCoveredParkings",
+
+  approvedSurveyPlan:"approvedSurveyPlan",
+  landShapes:"landShapes",
+  floodRisk:"floodRisk",
+  neighbourhood:"neighbourhood",
+  direction:"direction",
+  noiseAndPopulation:"noiseAndPopulation",
+  level:"level",
+  utilitiesAndInfrastructure:"utilitiesAndInfrastructure",
+  boundaries:"boundaries",
+  soilCondition:"soilCondition"
+
+
+};
+// this.trueAttributes = Object.entries(this.requestObj).reduce((acc, [key, value]) => {
+//   if (value==true) {
+//     acc.push({
+//       label: labelMapping[key] || key,
+//       value: key,
+//     });
+//   }
+//   return acc;
+// }, []);
+
+// this.valueMappingAttributes = Object.entries(this.requestObj).reduce((acc, [key, value]) => {
+//   if (value==true) {
+//     acc.push({
+//       label: valueMapping[key] || key,
+//       value: key,
+//     });
+//   }
+//   return acc;
+// }, []);
+this.trueAttributes  = Object.entries(this.requestObj).reduce(
+  (acc, [key, value]) => {
+    if ((value === true && key!='lookForOther') || ["age", "preferedProjectId","unitDirection","condition","furnishing","occupation","views"].includes(key)) {
+      acc.push({
+        label: labelMapping[key] ,
+        value: key,
+        type: valueMapping[key] , // Identifies it as a true attribute
+      });
+
+      
+    }
+    return acc;
+  },
+  [] // Initial accumulator as an empty array
+);
+console.log(this.trueAttributes);
+           
+
       EventBus.emit("search-clicked-emitted", propertyClass);
     },
     onSelect(item, event) {
@@ -877,8 +1099,26 @@ export default {
       this.searchedTransactionType = "";
       this.selected = [];
     },
+    claculateAge(year) {
+      console.log("year",year);
+      if (!year) return null;
+      const currentDate = new Date();
+      var diffYears = currentDate.getFullYear() - year;
+      if(diffYears == 0){
+        diffYears = "< 1"
+      }
+      return diffYears + " Years";
+    },
+  
   },
+
 };
 </script>
 
-<style scoped></style>
+<style scoped>
+.custom-tooltip {
+  --v-theme-surface-variant: #f5e6b8 !important; 
+}
+
+
+</style>
