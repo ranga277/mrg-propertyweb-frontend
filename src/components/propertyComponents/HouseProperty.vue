@@ -5495,12 +5495,12 @@ export default {
 
       if (type == CommonEnums.HOUSE_ADDRESS_TOWNS) {
         exists = this.townsHeaders.some(
-          (feature) => feature.name.toLowerCase() === normalizedFeature
+          (feature) => feature.name.toLowerCase().replace(/\s+/g, "") === normalizedFeature
         );
       } else {
         var hType = this.getFeatureKey(type);
         exists = this.requestObj[hType].some(
-          (feature) => feature.name.toLowerCase() === normalizedFeature
+          (feature) => feature.name.toLowerCase().replace(/\s+/g, "") === normalizedFeature
         );
       }
 
@@ -5588,7 +5588,7 @@ export default {
       const normalizedFeature = name.trim().toLowerCase().replace(/\s+/g, "");
 
       const exists = this.outdoorAndInfrastructure.some(
-        (feature) => feature.name.toLowerCase() === normalizedFeature
+        (feature) => feature.name.toLowerCase().replace(/\s+/g, "") === normalizedFeature
       );
       if (exists) {
         // console.log("------FEATURE EXISTS------");
