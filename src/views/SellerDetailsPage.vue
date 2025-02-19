@@ -24,7 +24,7 @@
               style="font-size: 23px; font-weight: bold"
               class="main-txt-color-class"
             >
-              Seller Details
+              {{ getTitle('Seller') }} Details
             </div>
           </div>
           <div>
@@ -43,7 +43,7 @@
               style="font-weight: 600; display: flex; background-color: white"
             >
               <v-icon class="mr-3">mdi-pencil</v-icon>
-              Edit Seller
+              Edit {{ getTitle('Seller') }}
             </v-btn>
           </div>
         </v-row>
@@ -63,7 +63,7 @@
                 "
               >
                 <div style="font-weight: bold" class="px-3 pt-3">
-                  Seller Information
+                  {{ getTitle('Seller') }} Information
                 </div>
                 <v-icon
                   v-if="showDetails"
@@ -847,6 +847,7 @@ import {
   PropertyStatusEnums,
   PropertyTypeEnums,
   SellerStatusEnums,
+  StaffTypesEnums,
   UserRoleEnums,
 } from "@/commons/enums";
 import { mapGetters } from "vuex";
@@ -1000,7 +1001,8 @@ export default {
         this.sellerId = sellerId;
         this.getSeller();
       } else {
-        this.Alert.error("Seller ID not found !",
+        var errmsg = this.getTitle('Seller') + " ID not found !";
+        this.Alert.error(errmsg,
             true
           );
       }
@@ -1283,6 +1285,21 @@ export default {
     toggleDetails() {
       this.showDetails = !this.showDetails;
     },
+    getTitle(title){
+      if(this.getUser.type == "AGENT" || (this.getUser.type == "STAFF" && this.getUser.roles.some(
+          (role) => role === StaffTypesEnums.BDE
+        ))){
+        if (this.getUserDetails.transactionType == "RENT") {
+          return "Landlord";
+        } else if (this.getUserDetails.transactionType == "SELL") {
+          return "Seller";
+        } else {
+          return title;
+        }
+      }else{
+        return title;
+      }
+    }
   },
 };
 </script>
