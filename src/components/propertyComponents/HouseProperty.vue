@@ -959,9 +959,7 @@
                                   gap: 10px;
                                 "
                               >
-                                <div style="display: flex">
-                                  No. of Bedrooms
-                                </div>
+                                <div style="display: flex">No. of Bedrooms</div>
                                 <div class="mb-0">
                                   <v-text-field
                                     v-model.number="item.noOfBedRooms"
@@ -1218,7 +1216,10 @@
                           </div>
                         </v-col>
                       </v-row>
-                      <v-row class="rowContainerWrapper pt-0" v-if="requestObj.rentOrSell == 'SELL'">
+                      <v-row
+                        class="rowContainerWrapper pt-0"
+                        v-if="requestObj.rentOrSell == 'SELL'"
+                      >
                         <v-col
                           class="pa-0"
                           cols="12"
@@ -3835,7 +3836,16 @@ export default {
         "Paddy Field View",
       ],
       groundTypes: [
-        "Carpet", "Concrete", "Cut Cement", "Hardwood", "Laminate", "Polished Concrete", "Stone", "Terrazzo", "Tile", "Other"
+        "Carpet",
+        "Concrete",
+        "Cut Cement",
+        "Hardwood",
+        "Laminate",
+        "Polished Concrete",
+        "Stone",
+        "Terrazzo",
+        "Tile",
+        "Other",
       ],
       applicationList: [
         {
@@ -3955,8 +3965,7 @@ export default {
     },
     yearRule() {
       return (v) =>
-        (v >= 1800 && v <= new Date().getFullYear()) ||
-        "Enter a valid year";
+        (v >= 1800 && v <= new Date().getFullYear()) || "Enter a valid year";
     },
   },
   watch: {
@@ -5446,28 +5455,89 @@ export default {
       }
       return returnVal;
     },
+    getReadableFeatureKey(type) {
+      var returnVal = "";
+      switch (type) {
+        case CommonEnums.HOUSE_LIVING_AND_COMMON_AREAS:
+          returnVal = "Living And Common Areas";
+          break;
+        case CommonEnums.HOUSE_BEDROOMS_AND_BATHROOMS:
+          returnVal = "Bedrooms And Bathrooms";
+          break;
+        case CommonEnums.HOUSE_KITCHEN_AND_DINING:
+          returnVal = "Kitchen And Dining";
+          break;
+        case CommonEnums.HOUSE_LAUNDRY_AND_STORAGE:
+          returnVal = "Laundry And Storage";
+          break;
+        case CommonEnums.HOUSE_STAFF_AND_SERVICE_QUARTERS:
+          returnVal = "Staff And Service Quarters";
+          break;
+        case CommonEnums.HOUSE_SECURITY_AND_SAFETY:
+          returnVal = "Security And Safety";
+          break;
+        case CommonEnums.HOUSE_UTILITY_AND_TECHNOLOGY:
+          returnVal = "Utility And Technology";
+          break;
+        case CommonEnums.HOUSE_ADDITIONAL_FEATURES:
+          returnVal = "Additional Features";
+          break;
+
+        default:
+          break;
+      }
+      return returnVal;
+    },
     createCommon(name, type) {
       this.setProcessing(true);
-      const options = {
-        data: {
-          type: type,
-          name: name,
-        },
-      };
-      Service.createCommon(
-        options,
-        (res) => {
-          // console.log(res.data);
-          if (res) {
-            this.getCommon("BOTH", type);
-          }
-          this.setProcessing(false);
-        },
-        (err) => {
-          console.log(err);
-          this.setProcessing(false);
+      const normalizedFeature = name.trim().toLowerCase().replace(/\s+/g, "");
+      var exists = false;
+
+      if (type == CommonEnums.HOUSE_ADDRESS_TOWNS) {
+        exists = this.townsHeaders.some(
+          (feature) => feature.name.toLowerCase() === normalizedFeature
+        );
+      } else {
+        var hType = this.getFeatureKey(type);
+        exists = this.requestObj[hType].some(
+          (feature) => feature.name.toLowerCase() === normalizedFeature
+        );
+      }
+
+      if (exists) {
+        // console.log("------FEATURE EXISTS------");
+        if (type == CommonEnums.HOUSE_ADDRESS_TOWNS) {
+          this.Alert.error("Alredy Existing in Towns !", true);
+        } else {
+          this.Alert.error(
+            "Alredy Existing in " + this.getReadableFeatureKey(type) + " !",
+            true
+          );
         }
-      );
+
+        this.setProcessing(false);
+      } else {
+        const options = {
+          data: {
+            type: type,
+            name: name,
+          },
+        };
+        Service.createCommon(
+          options,
+          (res) => {
+            // console.log(res.data);
+            if (res) {
+              this.getCommon("BOTH", type);
+            }
+            this.setProcessing(false);
+          },
+          (err) => {
+            console.log(err);
+            this.setProcessing(false);
+          }
+        );
+      }
     },
     getCommonWithGated(mode, type) {
       this.setProcessing(true);
@@ -5515,27 +5585,41 @@ export default {
     },
     createCommonWithGated(name, type, gated) {
       this.setProcessing(true);
-      const options = {
-        data: {
-          type: type,
-          name: name,
-          gated: gated,
-        },
-      };
-      Service.createCommonWithGated(
-        options,
-        (res) => {
-          // console.log(res.data);
-          if (res) {
-            this.getCommonWithGated("BOTH", type);
-          }
-          this.setProcessing(false);
-        },
-        (err) => {
-          console.log(err);
-          this.setProcessing(false);
-        }
+      const normalizedFeature = name.trim().toLowerCase().replace(/\s+/g, "");
+
+      const exists = this.outdoorAndInfrastructure.some(
+        (feature) => feature.name.toLowerCase() === normalizedFeature
       );
+      if (exists) {
+        // console.log("------FEATURE EXISTS------");
+        this.Alert.error(
+          "Alredy Existing in Outdoor And Infrastructure !",
+          true
+        );
+        this.setProcessing(false);
+      } else {
+        const options = {
+          data: {
+            type: type,
+            name: name,
+            gated: gated,
+          },
+        };
+        Service.createCommonWithGated(
+          options,
+          (res) => {
+            // console.log(res.data);
+            if (res) {
+              this.getCommonWithGated("BOTH", type);
+            }
+            this.setProcessing(false);
+          },
+          (err) => {
+            console.log(err);
+            this.setProcessing(false);
+          }
+        );
+      }
     },
     resetSolar(val) {
       console.log(val);
@@ -5616,15 +5700,15 @@ export default {
       }
     },
     validateYear() {
-        if (
-          this.requestObj.yearOfConstruction &&
-          this.requestObj.yearOfConstruction >= 1800 &&
-          this.requestObj.yearOfConstruction <= new Date().getFullYear()
-        ) {
-          return true;
-        } else {
-          return false;
-        }
+      if (
+        this.requestObj.yearOfConstruction &&
+        this.requestObj.yearOfConstruction >= 1800 &&
+        this.requestObj.yearOfConstruction <= new Date().getFullYear()
+      ) {
+        return true;
+      } else {
+        return false;
+      }
     },
   },
 };
