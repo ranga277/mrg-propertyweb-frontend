@@ -619,17 +619,13 @@ export default {
         case "SELL":
           returnBudget =
             Object.keys(item.sellInformation).length > 0
-              ? item.sellInformation.price +
-                item.sellInformation.managementFee +
-                item.sellInformation.sinkingFund
+              ? item.sellInformation.price
               : 0;
           break;
         case "RENT":
           returnBudget =
             Object.keys(item.rentInformation).length > 0
-              ? item.rentInformation.rentFee +
-                item.rentInformation.managementFee +
-                item.rentInformation.sinkingFund
+              ? item.rentInformation.rentFee
               : 0;
           break;
 
