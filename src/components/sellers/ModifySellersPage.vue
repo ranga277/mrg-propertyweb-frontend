@@ -2120,9 +2120,9 @@ export default {
       this.$refs.nicFrontUpload.value = null;
     },
     getTitle(title){
-      if(this.getUser.type == "AGENT" || (this.getUser.type == "STAFF" && this.getUser.roles.some(
+      if(this.getUser && (this.getUser.type == "AGENT" || (this.getUser.type == "STAFF" && this.getUser.roles.some(
           (role) => role === StaffTypesEnums.BDE
-        ))){
+        )))){
         if (this.getUserDetails.transactionType == "RENT") {
           return "Landlord";
         } else if (this.getUserDetails.transactionType == "SELL") {
