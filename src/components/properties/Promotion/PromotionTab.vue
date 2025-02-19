@@ -1783,9 +1783,9 @@ export default {
           if (
             this.promotionObj.paperName != "" &&
             this.promotionObj.publishDate != null &&
-            this.promotionObj.adSize != "" &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0
+            this.promotionObj.adSize != "" 
+            // this.promotionObj.designCost != 0.0 &&
+            // this.promotionObj.publisingCost != 0.0
           ) {
             this.isRequiredFilled = true;
           } else {
@@ -1799,9 +1799,9 @@ export default {
           if (
             this.promotionObj.siteName != "" &&
             this.promotionObj.publishDate != null &&
-            this.promotionObj.adSize != "" &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0
+            this.promotionObj.adSize != "" 
+            // this.promotionObj.designCost != 0.0 &&
+            // this.promotionObj.publisingCost != 0.0
           ) {
             this.isRequiredFilled = true;
           } else {
@@ -1815,9 +1815,9 @@ export default {
           if (
             this.promotionObj.platformName != "" &&
             this.promotionObj.publishDate != null &&
-            this.promotionObj.adSize != "" &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0
+            this.promotionObj.adSize != "" 
+            // this.promotionObj.designCost != 0.0 &&
+            // this.promotionObj.publisingCost != 0.0
           ) {
             this.isRequiredFilled = true;
           } else {
@@ -1829,9 +1829,9 @@ export default {
           break;
         case "Onsite-Sign Board":
           if (
-            this.promotionObj.adSize != "" &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0
+            this.promotionObj.adSize != "" 
+            // this.promotionObj.designCost != 0.0 &&
+            // this.promotionObj.publisingCost != 0.0
           ) {
             this.isRequiredFilled = true;
           } else {
@@ -1843,9 +1843,9 @@ export default {
           break;
         case "Onsite-Banner":
           if (
-            this.promotionObj.adSize != "" &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0
+            this.promotionObj.adSize != "" 
+            // this.promotionObj.designCost != 0.0 &&
+            // this.promotionObj.publisingCost != 0.0
           ) {
             this.isRequiredFilled = true;
           } else {
@@ -1857,9 +1857,9 @@ export default {
           break;
         case "Onsite-Hoarding":
           if (
-            this.promotionObj.adSize != "" &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0
+            this.promotionObj.adSize != "" 
+            // this.promotionObj.designCost != 0.0 &&
+            // this.promotionObj.publisingCost != 0.0
           ) {
             this.isRequiredFilled = true;
           } else {
@@ -1872,9 +1872,9 @@ export default {
         case "Brochure":
           if (
             this.promotionObj.adSize != "" &&
-            this.promotionObj.quantity != 0 &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0
+            this.promotionObj.quantity != 0 
+            // this.promotionObj.designCost != 0.0 &&
+            // this.promotionObj.publisingCost != 0.0
           ) {
             this.isRequiredFilled = true;
           } else {
@@ -1887,9 +1887,9 @@ export default {
         case "E-flyer":
           if (
             this.promotionObj.publishDate != null &&
-            this.promotionObj.publishTime != "" &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0
+            this.promotionObj.publishTime != "" 
+            // this.promotionObj.designCost != 0.0 &&
+            // this.promotionObj.publisingCost != 0.0
           ) {
             this.isRequiredFilled = true;
           } else {
@@ -1910,9 +1910,9 @@ export default {
           if (
             this.promotionObj.paperName != "" &&
             this.promotionObj.publishDate != null &&
-            this.promotionObj.adSize != "" &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0
+            this.promotionObj.adSize != "" 
+            // this.promotionObj.designCost != 0.0 &&
+            // this.promotionObj.publisingCost != 0.0
           ) {
             return true;
           } else {
@@ -1923,9 +1923,9 @@ export default {
           if (
             this.promotionObj.siteName != "" &&
             this.promotionObj.publishDate != null &&
-            this.promotionObj.adSize != "" &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0
+            this.promotionObj.adSize != "" 
+            // this.promotionObj.designCost != 0.0 &&
+            // this.promotionObj.publisingCost != 0.0
           ) {
             return true;
           } else {
@@ -1936,9 +1936,9 @@ export default {
           if (
             this.promotionObj.platformName != "" &&
             this.promotionObj.publishDate != null &&
-            this.promotionObj.adSize != "" &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0
+            this.promotionObj.adSize != "" 
+            // this.promotionObj.designCost != 0.0 &&
+            // this.promotionObj.publisingCost != 0.0
           ) {
             return true;
           } else {
@@ -1947,9 +1947,9 @@ export default {
 
         case "Onsite-Sign Board":
           if (
-            this.promotionObj.adSize != "" &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0
+            this.promotionObj.adSize != "" 
+            // this.promotionObj.designCost != 0.0 &&
+            // this.promotionObj.publisingCost != 0.0
           ) {
             return true;
           } else {
@@ -1958,9 +1958,9 @@ export default {
 
         case "Onsite-Banner":
           if (
-            this.promotionObj.adSize != "" &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0
+            this.promotionObj.adSize != "" 
+            // this.promotionObj.designCost != 0.0 &&
+            // this.promotionObj.publisingCost != 0.0
           ) {
             return true;
           } else {
@@ -1969,9 +1969,9 @@ export default {
 
         case "Onsite-Hoarding":
           if (
-            this.promotionObj.adSize != "" &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0
+            this.promotionObj.adSize != "" 
+            // this.promotionObj.designCost != 0.0 &&
+            // this.promotionObj.publisingCost != 0.0
           ) {
             return true;
           } else {
@@ -1981,9 +1981,9 @@ export default {
         case "Brochure":
           if (
             this.promotionObj.adSize != "" &&
-            this.promotionObj.quantity != 0 &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0
+            this.promotionObj.quantity != 0 
+            // this.promotionObj.designCost != 0.0 &&
+            // this.promotionObj.publisingCost != 0.0
           ) {
             return true;
           } else {
@@ -1993,9 +1993,9 @@ export default {
         case "E-flyer":
           if (
             this.promotionObj.publishDate != null &&
-            this.promotionObj.publishTime != "" &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0
+            this.promotionObj.publishTime != "" 
+            // this.promotionObj.designCost != 0.0 &&
+            // this.promotionObj.publisingCost != 0.0
           ) {
             return true;
           } else {
@@ -2109,7 +2109,8 @@ export default {
           (res) => {
             console.log(res.data);
             this.Alert.success("Promotion deleted!", true);
-            this.$emit("updatePromotionsList"), this.setProcessing(false);
+            //this.$emit("updatePromotionsList"), this.setProcessing(false);
+            this.$emit("updatePromotionsList", "DELETE OCCURED");
           },
           (error) => {
             console.log(error);
