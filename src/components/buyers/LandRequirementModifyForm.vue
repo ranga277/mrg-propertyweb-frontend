@@ -84,7 +84,7 @@
             v-if="props"
             style="display: flex; align-items: center; gap: 5%; flex-wrap: wrap"
           >
-          <v-btn
+            <v-btn
               @click.stop="openAddLocationsDialog('VIEW', props.item)"
               icon
               density="compact"
@@ -256,6 +256,7 @@
         </div>
         <div style="flex: 1 0 auto">
           <v-text-field
+            class="custom-error-field"
             v-model="inputObj.budgetMinFormatted"
             placeholder="Enter budget min amount"
             variant="outlined"
@@ -265,6 +266,9 @@
             :disabled="!inputObj.budgetFilter"
             @input="onInput($event, 'budgetMin')"
             v-on:keypress="blockFirstZero($event, 'budgetMin')"
+            :error="minPriceError"
+            :error-messages="minPriceErrorMsg"
+            @blur="validateMinPrice"
           ></v-text-field>
         </div>
       </div>
@@ -277,6 +281,7 @@
         </div>
         <div style="flex: 1 0 auto">
           <v-text-field
+            class="custom-error-field"
             v-model="inputObj.budgetMaxFormatted"
             placeholder="Enter budget max amount"
             variant="outlined"
@@ -286,6 +291,9 @@
             :disabled="!inputObj.budgetFilter"
             @input="onInput($event, 'budgetMax')"
             v-on:keypress="blockFirstZero($event, 'budgetMax')"
+            :error="maxPriceError"
+            :error-messages="maxPriceErrorMsg"
+            @blur="validateMaxPrice"
           ></v-text-field>
         </div>
       </div>
@@ -311,7 +319,15 @@
       Land Shape
       <!-- <div style="color: red">*</div> -->
     </div>
-    <div style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px">
+    <div
+      style="
+        display: flex;
+        gap: 5px;
+        flex-direction: column;
+        flex-wrap: wrap;
+        font-size: 15px;
+      "
+    >
       <div
         v-for="(item, idx) in landShapeTypes"
         :key="idx"
@@ -325,12 +341,13 @@
         <v-checkbox
           :color="primaryBtnColor"
           v-model="inputObj.landShapes"
-          :value="item"
+          :value="item.name"
           hide-details
           density="compact"
         ></v-checkbox>
-        <div style="width: 100%">
-          {{ item }}
+        <div style="width: 100%; display: flex; align-items: center; gap: 10px">
+          {{ item.name }}
+          <span v-html="item.svg" class="mr-2"></span>
         </div>
       </div>
     </div>
@@ -451,7 +468,7 @@
     style="display: flex; align-items: center; gap: 5%"
   >
     <div style="font-size: 16px; font-weight: bold; display: flex; gap: 5px">
-      Noise and Population
+      Noise and Pollution
       <!-- <div style="color: red">*</div> -->
     </div>
     <div style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px">
@@ -537,13 +554,7 @@
         hide-details
         multiple
         placeholder="Views"
-        :items="[
-          'Sea View',
-          'Mountain View',
-          'River View',
-          'Paddy Field View',
-          'City View',
-        ]"
+        :items="['Sea View', 'Mountain View', 'River View', 'Paddy Field View']"
       ></v-combobox>
     </div>
   </v-col>
@@ -723,9 +734,64 @@ export default {
       ],
       neighbourhoodTypes: ["Residential", "Industrial", "Other"],
       noiseAndPopulationTypes: ["Insignificant", "Medium", "High"],
-      landShapeTypes: ["Square", "Rectangle", "Other"],
+      landShapeTypes: [
+        {
+          name: "Square",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="16" height="16" stroke="black" stroke-width="2"/>
+          </svg>`,
+        },
+        {
+          name: "Rectangle",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="7" width="18" height="10" stroke="black" stroke-width="2"/>
+          </svg>`,
+        },
+        {
+          name: "Trapezoid",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="6,18 18,18 20,6 4,6" stroke="black" stroke-width="2" fill="none"/>
+          </svg>`,
+        },
+        {
+          name: "Parallelogram",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="5,18 19,18 14,6 0,6" stroke="black" stroke-width="2" fill="none"/>
+          </svg>`,
+        },
+        {
+          name: "Circle",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="8" stroke="black" stroke-width="2"/>
+          </svg>`,
+        },
+        {
+          name: "Ellipse",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="12" cy="12" rx="9" ry="6" stroke="black" stroke-width="2"/>
+          </svg>`,
+        },
+        {
+          name: "Rectangular Pentagon",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="12,3 22,9 18,20 6,20 2,9" stroke="black" stroke-width="2" fill="none"/>
+          </svg>`,
+        },
+        {
+          name: "Triangle",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="12,4 20,18 4,18" stroke="black" stroke-width="2" fill="none"/>
+          </svg>`,
+        },
+        {
+          name: "L Shape",
+          svg: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4 H12 V16 H20 V20 H4 Z" stroke="black" stroke-width="2" fill="none"/>
+          </svg>`,
+        },
+      ],
       applicationTypes: [
-      {
+        {
           name: "Residential",
           value: "RESIDENTIAL",
         },
@@ -756,8 +822,14 @@ export default {
         "South East",
         "South West",
       ],
-      roadAccessTypes: ["Carpetted", "Concrete", "Gravel", "Interlock", "Tar"],
-      levelTypes: ["Road Level", "Below Road Level", "Above Road Level"],
+      roadAccessTypes: [
+        "Carpetted",
+        "Tared",
+        "Interlock Paved",
+        "Concreted",
+        "Gravel",
+      ],
+      levelTypes: ["Above", "Below"],
       headersLocation: [
         { title: "City", key: "cities" },
         // { title: "Latitude", key: "latitude" },
@@ -767,21 +839,23 @@ export default {
       ],
       otherTypes: [
         "Electricity",
-        "Sewage and drainage",
-        "Well water",
-        "Pipe water",
+        "Sewage and Drainage",
+        "Well Water",
+        "Pipe Borne Water",
       ],
       boundriesTypes: [
-        "Parapet wall",
-        "Boundary stones",
-        "Permanent fence",
-        "Live fence",
+        "Parapet Wall",
+        "Boundary Stones",
+        "Permanent Fence",
+        "Live Fence",
         "Undefined",
       ],
-      soilConditionTypes: [
-        "Natural"
-      ],
+      soilConditionTypes: ["Natural Gravel", "Filled", "Marshy", "Sandy"],
       categoryList: [],
+      minPriceError: false,
+      maxPriceError: false,
+      minPriceErrorMsg: "",
+      maxPriceErrorMsg: "",
     };
   },
   components: {
@@ -815,6 +889,8 @@ export default {
         this.inputObj.budgetMaxFormatted = this.formatProperties(
           this.inputObj.budgetMax
         );
+        this.validateMinPrice();
+        this.validateMaxPrice();
       }
     },
     filterTransactionType(list) {
@@ -823,7 +899,13 @@ export default {
       ) {
         var tempArr = [];
         if (this.getUserDetails.propertyClass == PropertyTypeEnums.LAND) {
-          tempArr = list.filter(x => x.value == this.checkBuyerRequirementTransactionType(this.getUserDetails.transactionType));
+          tempArr = list.filter(
+            (x) =>
+              x.value ==
+              this.checkBuyerRequirementTransactionType(
+                this.getUserDetails.transactionType
+              )
+          );
         }
         return tempArr;
       } else {
@@ -917,14 +999,14 @@ export default {
       }
     },
     budgetFilterChanged() {
-      if (!this.inputObj.budgetFilter) {
-        this.inputObj.budgetMax = 0;
-        this.inputObj.budgetMin = 0;
-        this.inputObj.budgetMaxFormatted = "";
-        this.inputObj.budgetMinFormatted = "";
-        this.inputObj.expectedBudget = 0;
-        this.inputObj.expectedBudgetFormatted = "";
-      }
+      this.inputObj.budgetMax = 0;
+      this.inputObj.budgetMin = 0;
+      this.inputObj.budgetMaxFormatted = "";
+      this.inputObj.budgetMinFormatted = "";
+      this.inputObj.expectedBudget = 0;
+      this.inputObj.expectedBudgetFormatted = "";
+      this.validateMinPrice();
+      this.validateMaxPrice();
     },
     openAddLocationsDialog(mode, item) {
       if (mode == "VIEW") this.selectedLocationObj = item;
@@ -1008,8 +1090,100 @@ export default {
     },
     searchClicked(propertyClass) {
       if (propertyClass == PropertyTypeEnums.LAND) {
-        if (this.requirementMode == "NEW") this.createBuyerRequirement();
-        else this.updateBuyerRequirement();
+        if (this.minPriceError || this.maxPriceError) {
+          console.log("ERRORR---", this.minPriceError, this.maxPriceError);
+          this.scrollIntoErrorField();
+        } else {
+          if (this.requirementMode == "NEW") this.createBuyerRequirement();
+          else this.updateBuyerRequirement();
+        }
+      }
+    },
+    scrollIntoErrorField() {
+      setTimeout(() => {
+        const errorField = document.querySelector(
+          ".custom-error-field .v-field--error:not(.v-field--disabled) .v-field__outline"
+        );
+        if (errorField) {
+          // Scroll the element into view smoothly and align it to the center
+          errorField.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 100);
+    },
+    validateMinPrice() {
+      if (this.inputObj.expectedBudget && this.inputObj.expectedBudget !== 0) {
+        if (!this.inputObj.budgetMin || this.inputObj.budgetMin <= 0) {
+          this.minPriceError = true;
+          this.minPriceErrorMsg = "Minimum Budget cannot be empty or 0.";
+        } else if (this.inputObj.budgetMin > this.inputObj.expectedBudget) {
+          this.minPriceError = true;
+          this.minPriceErrorMsg =
+            "Minimum Budget cannot be greater than Expected Budget.";
+        } else {
+          this.minPriceError = false;
+          this.minPriceErrorMsg = "";
+        }
+      } else if (
+        this.inputObj.budgetFilter &&
+        (!this.inputObj.expectedBudget || this.inputObj.expectedBudget == 0)
+      ) {
+        if (!this.inputObj.budgetMin || this.inputObj.budgetMin <= 0) {
+          this.minPriceError = true;
+          this.minPriceErrorMsg = "Minimum Budget cannot be empty or 0.";
+        } else if (this.inputObj.budgetMax) {
+          if (this.inputObj.budgetMin > this.inputObj.budgetMax) {
+            this.minPriceError = true;
+            this.minPriceErrorMsg =
+              "Minimum Budget cannot be greater than Maximum Budget.";
+          } else {
+            this.minPriceError = false;
+            this.minPriceErrorMsg = "";
+          }
+        } else {
+            this.minPriceError = false;
+            this.minPriceErrorMsg = "";
+          }
+      } else {
+        this.minPriceError = false;
+        this.minPriceErrorMsg = "";
+      }
+    },
+    validateMaxPrice() {
+      if (this.inputObj.expectedBudget && this.inputObj.expectedBudget !== 0) {
+        if (!this.inputObj.budgetMax) {
+          this.maxPriceError = true;
+          this.maxPriceErrorMsg = "Maximum Budget cannot be empty.";
+        } else if (this.inputObj.budgetMax < this.inputObj.expectedBudget) {
+          this.maxPriceError = true;
+          this.maxPriceErrorMsg =
+            "Maximum Budget cannot be less than Expected Budget.";
+        } else {
+          this.maxPriceError = false;
+          this.maxPriceErrorMsg = "";
+        }
+      } else if (
+        this.inputObj.budgetFilter &&
+        (!this.inputObj.expectedBudget || this.inputObj.expectedBudget == 0)
+      ) {
+        if (!this.inputObj.budgetMax) {
+          this.maxPriceError = true;
+          this.maxPriceErrorMsg = "Maximum Budget cannot be empty.";
+        } else if (this.inputObj.budgetMin) {
+          if (this.inputObj.budgetMax < this.inputObj.budgetMin) {
+            this.maxPriceError = true;
+            this.maxPriceErrorMsg =
+              "Maximum Budget cannot be less than Minimum Budget.";
+          } else {
+            this.maxPriceError = false;
+            this.maxPriceErrorMsg = "";
+          }
+        } else {
+            this.minPriceError = false;
+            this.minPriceErrorMsg = "";
+          }
+      } else {
+        this.maxPriceError = false;
+        this.maxPriceErrorMsg = "";
       }
     },
   },
