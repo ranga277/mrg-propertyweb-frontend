@@ -357,6 +357,7 @@
         </div>
         <div style="flex: 1 0 auto">
           <v-text-field
+            class="custom-error-field"
             v-model="inputObj.budgetMinFormatted"
             placeholder="Enter budget min amount"
             variant="outlined"
@@ -366,6 +367,9 @@
             :disabled="!inputObj.budgetFilter"
             @input="onInput($event, 'budgetMin')"
             v-on:keypress="blockFirstZero($event, 'budgetMin')"
+            :error="minPriceError"
+            :error-messages="minPriceErrorMsg"
+            @blur="validateMinPrice"
           ></v-text-field>
         </div>
       </div>
@@ -378,6 +382,7 @@
         </div>
         <div style="flex: 1 0 auto">
           <v-text-field
+            class="custom-error-field"
             v-model="inputObj.budgetMaxFormatted"
             placeholder="Enter budget max amount"
             variant="outlined"
@@ -387,6 +392,9 @@
             :disabled="!inputObj.budgetFilter"
             @input="onInput($event, 'budgetMax')"
             v-on:keypress="blockFirstZero($event, 'budgetMax')"
+            :error="maxPriceError"
+            :error-messages="maxPriceErrorMsg"
+            @blur="validateMaxPrice"
           ></v-text-field>
         </div>
       </div>
@@ -983,6 +991,10 @@ export default {
         { title: "Actions", key: "action" },
       ],
       categoryList: [],
+      minPriceError: false,
+      maxPriceError: false,
+      minPriceErrorMsg: "",
+      maxPriceErrorMsg: "",
     };
   },
   components: {
@@ -1016,6 +1028,8 @@ export default {
         this.inputObj.budgetMaxFormatted = this.formatProperties(
           this.inputObj.budgetMax
         );
+        this.validateMinPrice();
+        this.validateMaxPrice();
       }
     },
     filterTransactionType(list) {
@@ -1165,14 +1179,14 @@ export default {
       }
     },
     budgetFilterChanged() {
-      if (!this.inputObj.budgetFilter) {
-        this.inputObj.budgetMax = 0;
-        this.inputObj.budgetMin = 0;
-        this.inputObj.budgetMaxFormatted = "";
-        this.inputObj.budgetMinFormatted = "";
-        this.inputObj.expectedBudget = 0;
-        this.inputObj.expectedBudgetFormatted = "";
-      }
+      this.inputObj.budgetMax = 0;
+      this.inputObj.budgetMin = 0;
+      this.inputObj.budgetMaxFormatted = "";
+      this.inputObj.budgetMinFormatted = "";
+      this.inputObj.expectedBudget = 0;
+      this.inputObj.expectedBudgetFormatted = "";
+      this.validateMinPrice();
+      this.validateMaxPrice();
     },
     openAddLocationsDialog(mode, item) {
       if (mode == "VIEW") this.selectedLocationObj = item;
@@ -1256,8 +1270,100 @@ export default {
     },
     searchClicked(propertyClass) {
       if (propertyClass == PropertyTypeEnums.HOUSE) {
-        if (this.requirementMode == "NEW") this.createBuyerRequirement();
-        else this.updateBuyerRequirement();
+        if (this.minPriceError || this.maxPriceError) {
+          console.log("ERRORR---", this.minPriceError, this.maxPriceError);
+          this.scrollIntoErrorField();
+        } else {
+          if (this.requirementMode == "NEW") this.createBuyerRequirement();
+          else this.updateBuyerRequirement();
+        }
+      }
+    },
+    scrollIntoErrorField() {
+      setTimeout(() => {
+        const errorField = document.querySelector(
+          ".custom-error-field .v-field--error:not(.v-field--disabled) .v-field__outline"
+        );
+        if (errorField) {
+          // Scroll the element into view smoothly and align it to the center
+          errorField.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 100);
+    },
+    validateMinPrice() {
+      if (this.inputObj.expectedBudget && this.inputObj.expectedBudget !== 0) {
+        if (!this.inputObj.budgetMin || this.inputObj.budgetMin <= 0) {
+          this.minPriceError = true;
+          this.minPriceErrorMsg = "Minimum Budget cannot be empty or 0.";
+        } else if (this.inputObj.budgetMin > this.inputObj.expectedBudget) {
+          this.minPriceError = true;
+          this.minPriceErrorMsg =
+            "Minimum Budget cannot be greater than Expected Budget.";
+        } else {
+          this.minPriceError = false;
+          this.minPriceErrorMsg = "";
+        }
+      } else if (
+        this.inputObj.budgetFilter &&
+        (!this.inputObj.expectedBudget || this.inputObj.expectedBudget == 0)
+      ) {
+        if (!this.inputObj.budgetMin || this.inputObj.budgetMin <= 0) {
+          this.minPriceError = true;
+          this.minPriceErrorMsg = "Minimum Budget cannot be empty or 0.";
+        } else if (this.inputObj.budgetMax) {
+          if (this.inputObj.budgetMin > this.inputObj.budgetMax) {
+            this.minPriceError = true;
+            this.minPriceErrorMsg =
+              "Minimum Budget cannot be greater than Maximum Budget.";
+          } else {
+            this.minPriceError = false;
+            this.minPriceErrorMsg = "";
+          }
+        } else {
+            this.minPriceError = false;
+            this.minPriceErrorMsg = "";
+          }
+      } else {
+        this.minPriceError = false;
+        this.minPriceErrorMsg = "";
+      }
+    },
+    validateMaxPrice() {
+      if (this.inputObj.expectedBudget && this.inputObj.expectedBudget !== 0) {
+        if (!this.inputObj.budgetMax) {
+          this.maxPriceError = true;
+          this.maxPriceErrorMsg = "Maximum Budget cannot be empty.";
+        } else if (this.inputObj.budgetMax < this.inputObj.expectedBudget) {
+          this.maxPriceError = true;
+          this.maxPriceErrorMsg =
+            "Maximum Budget cannot be less than Expected Budget.";
+        } else {
+          this.maxPriceError = false;
+          this.maxPriceErrorMsg = "";
+        }
+      } else if (
+        this.inputObj.budgetFilter &&
+        (!this.inputObj.expectedBudget || this.inputObj.expectedBudget == 0)
+      ) {
+        if (!this.inputObj.budgetMax) {
+          this.maxPriceError = true;
+          this.maxPriceErrorMsg = "Maximum Budget cannot be empty.";
+        } else if (this.inputObj.budgetMin) {
+          if (this.inputObj.budgetMax < this.inputObj.budgetMin) {
+            this.maxPriceError = true;
+            this.maxPriceErrorMsg =
+              "Maximum Budget cannot be less than Minimum Budget.";
+          } else {
+            this.maxPriceError = false;
+            this.maxPriceErrorMsg = "";
+          }
+        } else {
+            this.minPriceError = false;
+            this.minPriceErrorMsg = "";
+          }
+      } else {
+        this.maxPriceError = false;
+        this.maxPriceErrorMsg = "";
       }
     },
   },

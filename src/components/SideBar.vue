@@ -29,7 +29,7 @@
           :active="item.value == selectedNav.name ? true : false"
           :prepend-icon="item.prependIcon"
           active-class="main-item-active-class"
-          :title="item.title"
+          :title="item.title == 'Sellers' ? getTitle(item.title) : item.title"
           :value="item.value"
           :append-icon="item.appendIcon"
         >
@@ -136,7 +136,7 @@
 
 <script>
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
-import { UserRoleEnums } from "@/commons/enums";
+import { StaffTypesEnums, UserRoleEnums } from "@/commons/enums";
 import { mapGetters, mapActions } from "vuex";
 import CommonFunctions from "@/commons/CommonFunctions";
 import EventBus from "@/commons/EventBus";
@@ -426,6 +426,21 @@ export default {
     checkUserPermissions(permission) {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },
+    getTitle(title){
+      if(this.getUser && (this.getUser.type == "AGENT" || (this.getUser.type == "STAFF" && this.getUser.roles.some(
+          (role) => role === StaffTypesEnums.BDE
+        )))){
+        if (this.getUserDetails.transactionType == "RENT") {
+          return "Landlords";
+        } else if (this.getUserDetails.transactionType == "SELL") {
+          return "Sellers";
+        } else {
+          return title;
+        }
+      }else{
+        return title;
+      }
+    }
   },
   mounted() {
     EventBus.on("redirect-to-dashbaord-by-default", this.goToDefaultRoute);

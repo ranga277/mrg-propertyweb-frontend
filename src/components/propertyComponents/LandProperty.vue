@@ -4579,28 +4579,71 @@ export default {
       }
       return returnVal;
     },
+    getReadableFeatureKey(type) {
+      var returnVal = "";
+      switch (type) {
+        case CommonEnums.LAND_BOUNDARIES:
+          returnVal = "boundaries";
+          break;
+        case CommonEnums.LAND_UTILITIES_AND_INFRASTRUCTURE:
+          returnVal = "utilitiesAndInfrastructure";
+          break;
+
+        default:
+          break;
+      }
+      return returnVal;
+    },
     createCommon(name, type) {
       this.setProcessing(true);
-      const options = {
-        data: {
-          type: type,
-          name: name,
-        },
-      };
-      Service.createCommon(
-        options,
-        (res) => {
-          // console.log(res.data);
-          if (res) {
-            this.getCommon("BOTH", type);
-          }
-          this.setProcessing(false);
-        },
-        (err) => {
-          console.log(err);
-          this.setProcessing(false);
+      const normalizedFeature = name.trim().toLowerCase().replace(/\s+/g, "");
+      var exists = false;
+
+      if (type == CommonEnums.HOUSE_ADDRESS_TOWNS) {
+        exists = this.townsList.some(
+          (feature) => feature.toLowerCase().replace(/\s+/g, "") === normalizedFeature
+        );
+      } else {
+        var hType = this.getFeatureKey(type);
+        exists = this.requestObj[hType].some(
+          (feature) => feature.name.toLowerCase().replace(/\s+/g, "") === normalizedFeature
+        );
+      }
+
+      if (exists) {
+        // console.log("------FEATURE EXISTS------");
+        if (type == CommonEnums.HOUSE_ADDRESS_TOWNS) {
+          this.Alert.error("Alredy Existing in Towns !", true);
+        } else {
+          this.Alert.error(
+            "Alredy Existing in " + this.getReadableFeatureKey(type) + " !",
+            true
+          );
         }
-      );
+
+        this.setProcessing(false);
+      } else {
+        const options = {
+          data: {
+            type: type,
+            name: name,
+          },
+        };
+        Service.createCommon(
+          options,
+          (res) => {
+            // console.log(res.data);
+            if (res) {
+              this.getCommon("BOTH", type);
+            }
+            this.setProcessing(false);
+          },
+          (err) => {
+            console.log(err);
+            this.setProcessing(false);
+          }
+        );
+      }
     },
     enforceMinValue(val) {
       if (!val) {

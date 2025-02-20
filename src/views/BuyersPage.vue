@@ -7,6 +7,7 @@
         checkUserPermissions([
           UserRoleEnums.BDE,
           UserRoleEnums.FRANCHISEE,
+          UserRoleEnums.MANAGER,
           UserRoleEnums.CEO,
           UserRoleEnums.DATA_ENTRY,
         ])

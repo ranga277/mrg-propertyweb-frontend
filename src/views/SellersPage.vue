@@ -69,7 +69,7 @@
             @click="addNew"
           >
             <v-icon class="mr-3">mdi-plus-box</v-icon>
-            New Seller
+            New {{ getTitle("Seller") }}
           </v-btn>
         </div>
       </v-col>
@@ -433,7 +433,7 @@
 <script>
 import Service from "@/services/api.service";
 import CommonFunctions from "@/commons/CommonFunctions";
-import { SellerStatusEnums, UserRoleEnums } from "@/commons/enums";
+import { SellerStatusEnums, StaffTypesEnums, UserRoleEnums } from "@/commons/enums";
 import { mapGetters } from "vuex";
 
 export default {
@@ -488,7 +488,7 @@ export default {
     totalPages() {
       return Math.ceil(this.totalCount / this.itemsPerPage);
     },
-    ...mapGetters(["getUser"]),
+    ...mapGetters(["getUser","getUserDetails"]),
   },
   created() {
     this.getSellersCount();
@@ -785,6 +785,21 @@ export default {
       this.getSellersCount();
       this.getSellersList(this.currentPage, this.itemsPerPage);
     },
+    getTitle(title){
+      if(this.getUser && (this.getUser.type == "AGENT" || (this.getUser.type == "STAFF" && this.getUser.roles.some(
+          (role) => role === StaffTypesEnums.BDE
+        )))){
+        if (this.getUserDetails.transactionType == "RENT") {
+          return "Landlord";
+        } else if (this.getUserDetails.transactionType == "SELL") {
+          return "Seller";
+        } else {
+          return title;
+        }
+      }else{
+        return title;
+      }
+    }
   },
 };
 </script>

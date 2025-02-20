@@ -33,7 +33,7 @@
                   class="main-txt-color-class"
                 >
                   {{
-                    $route.params.id != "x" ? "Update Seller" : "Add New Seller"
+                    $route.params.id != "x" ? "Update " + getTitle('Seller') : "Add New " + getTitle('Seller')
                   }}
                 </div>
               </div>
@@ -135,7 +135,7 @@
                   <v-col cols="12" md="12" class="pb-0">
                     <div style="display: flex; flex-wrap: wrap; gap: 3%">
                       <div class="pb-2" style="display: flex; gap: 5px">
-                        Seller Type
+                        Type
                         <div style="color: red">*</div>
                       </div>
                       <div>
@@ -440,7 +440,7 @@
                   </v-col>
                   <v-col cols="5" class="pb-0">
                     <div style="display: flex; gap: 10px; align-items: center">
-                      <div class="pb-2">Seller's Overseas Number</div>
+                      <div class="pb-2">Overseas Number</div>
                       <vue-tel-input
                         style="width: min-content"
                         v-model="overseasNumber.countryCode"
@@ -1099,7 +1099,7 @@
             variant="outlined"
             style="font-weight: bold"
             >{{
-              $route.params.id != "x" ? "Update Seller" : "Create Seller"
+              $route.params.id != "x" ? "Update "+ getTitle('Seller') : "Create "+ getTitle('Seller')
             }}</v-btn
           >
         </v-row>
@@ -1139,6 +1139,7 @@ import {
   UserRoleEnums,
   DocumentStatusEnums,
   CommonEnums,
+  StaffTypesEnums,
 } from "@/commons/enums";
 import { mapGetters } from "vuex";
 import OtherRelatedDocumentUploadNavigationDrawer from "@/components/OtherRelatedDocumentUploadNavigationDrawer.vue";
@@ -1266,7 +1267,7 @@ export default {
     AddItemDialog,
   },
   computed: {
-    ...mapGetters(["getUser"]),
+    ...mapGetters(["getUser","getUserDetails"]),
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -2118,6 +2119,21 @@ export default {
       this.frontObj = {};
       this.$refs.nicFrontUpload.value = null;
     },
+    getTitle(title){
+      if(this.getUser && (this.getUser.type == "AGENT" || (this.getUser.type == "STAFF" && this.getUser.roles.some(
+          (role) => role === StaffTypesEnums.BDE
+        )))){
+        if (this.getUserDetails.transactionType == "RENT") {
+          return "Landlord";
+        } else if (this.getUserDetails.transactionType == "SELL") {
+          return "Seller";
+        } else {
+          return title;
+        }
+      }else{
+        return title;
+      }
+    }
   },
 };
 </script>
