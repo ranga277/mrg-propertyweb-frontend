@@ -1,172 +1,96 @@
 <template>
   <v-dialog v-model="dialog" max-width="1870" height="100vh" persistent>
-    <v-card
-      class="pa-2"
-      style="display: flex; flex-direction: column; flex: 1 0 auto"
-    >
-      <v-row
-        class="rowContainerWrapper px-3"
-        style="
+    <v-card class="pa-2" style="display: flex; flex-direction: column; flex: 1 0 auto">
+      <v-row class="rowContainerWrapper px-3" style="
           display: flex;
           justify-content: space-between;
           align-items: center;
           flex: 0;
           font-weight: bold;
-        "
-      >
+        ">
         <div style="font-size: 18px" class="main-txt-color-class">
           {{
             buyerRequirementObjWithLimitedProperties.name
               ? buyerRequirementObjWithLimitedProperties.name +
-                " - Property List"
+              " - Property List"
               : "RQ " + (requirementList.length + 1) + " - Property List"
           }}
         </div>
         <v-icon @click="closePopup"> mdi-close </v-icon>
       </v-row>
       <v-row class="rowContainerWrapper pt-2" style="flex: 1 0 auto">
-        <v-col
-          cols="4"
-          class="rowContainerWrapper py-0"
-          style="display: flex; flex-direction: column; flex: 1 0 auto"
-        >
-          <v-row
-            class="rowContainerWrapper py-3 main-v-card-border-color-class"
-            align="center"
-            style="
+        <v-col cols="4" class="rowContainerWrapper py-0" style="display: flex; flex-direction: column; flex: 1 0 auto">
+          <v-row class="rowContainerWrapper py-3 main-v-card-border-color-class" align="center" style="
               flex: 1 0 auto;
               overflow-y: auto;
               height: 100px;
               border-radius: 10px;
               align-content: flex-start;
               background-color: white;
-            "
-          >
+            ">
             <!-- {{requestObj}} -->
             <v-col cols="12" class="pb-0 pt-0">
-              <div
-                style="
+              <div style="
                   font-size: 16px;
                   font-weight: bold;
                   display: flex;
                   gap: 5px;
-                "
-              >
+                ">
                 Property Category
                 <!-- <div style="color: red">*</div> -->
               </div>
-              <v-radio-group
-                inline
-                hide-details
-                v-model="requestObj.propertyClass"
-                :disabled="requirementMode == 'EDIT'"
-                @update:modelValue="propertyClassChanged"
-              >
-                <div
-                  style="
+              <v-radio-group inline hide-details v-model="requestObj.propertyClass"
+                :disabled="requirementMode == 'EDIT'" @update:modelValue="propertyClassChanged">
+                <div style="
                     display: flex;
                     gap: 5px;
                     flex-wrap: wrap;
                     align-items: center;
                     font-size: 15px;
-                  "
-                  v-for="(item, idx) in filterPropertyClasses(propertyClasses)"
-                  :key="idx"
-                >
-                  <v-radio
-                    :color="primaryBtnColor"
-                    :value="item.value"
-                    hide-details
-                  ></v-radio>
+                  " v-for="(item, idx) in filterPropertyClasses(propertyClasses)" :key="idx">
+                  <v-radio :color="primaryBtnColor" :value="item.value" hide-details></v-radio>
                   {{ item.name }}
                 </div>
               </v-radio-group>
             </v-col>
-            <ApartmentRequirementModifyForm
-              v-if="requestObj.propertyClass == PropertyTypeEnums.APARTMENT"
-              :requestObj="requestObj"
-              :requirementList="requirementList"
-              :requirementMode="requirementMode"
-            />
-            <HouseRequirementModifyForm
-              v-if="requestObj.propertyClass == PropertyTypeEnums.HOUSE"
-              :requestObj="requestObj"
-              :requirementList="requirementList"
-              :requirementMode="requirementMode"
-            />
-            <LandRequirementModifyForm
-              v-if="requestObj.propertyClass == PropertyTypeEnums.LAND"
-              :requestObj="requestObj"
-              :requirementList="requirementList"
-              :requirementMode="requirementMode"
-            />
+            <ApartmentRequirementModifyForm v-if="requestObj.propertyClass == PropertyTypeEnums.APARTMENT"
+              :requestObj="requestObj" :requirementList="requirementList" :requirementMode="requirementMode" />
+            <HouseRequirementModifyForm v-if="requestObj.propertyClass == PropertyTypeEnums.HOUSE"
+              :requestObj="requestObj" :requirementList="requirementList" :requirementMode="requirementMode" />
+            <LandRequirementModifyForm v-if="requestObj.propertyClass == PropertyTypeEnums.LAND"
+              :requestObj="requestObj" :requirementList="requirementList" :requirementMode="requirementMode" />
           </v-row>
-          <v-row
-            class="mx-0 mt-2 mb-0 py-2 main-v-card-border-color-class list-wrapper-background-color"
-            style="flex: 0; border-radius: 10px"
-            justify="center"
-            align="center"
-          >
-            <v-btn
-              class="main-btn-theme-class"
-              variant="outlined"
+          <v-row class="mx-0 mt-2 mb-0 py-2 main-v-card-border-color-class list-wrapper-background-color"
+            style="flex: 0; border-radius: 10px" justify="center" align="center">
+            <v-btn class="main-btn-theme-class" variant="outlined"
               style="font-weight: 600; display: flex; background-color: white"
-              @click="searchClicked(requestObj.propertyClass)"
-              >Search</v-btn
-            >
+              @click="searchClicked(requestObj.propertyClass)">Search</v-btn>
           </v-row>
         </v-col>
-        <v-col
-          cols="8"
-          class="rowContainerWrapper py-0"
-          style="display: flex; flex-direction: column; flex: 1 0 auto"
-        >
-          <div
-            style="
+        <v-col cols="8" class="rowContainerWrapper py-0" style="display: flex; flex-direction: column; flex: 1 0 auto">
+          <div style="
               display: flex;
               flex-direction: column;
               flex: 1 0 auto;
               width: 100%;
-            "
-          >
-            <v-card
-              variant="outlined"
-              color="#cbcbcb"
-              rounded="lg"
-              style="
+            ">
+            <v-card variant="outlined" color="#cbcbcb" rounded="lg" style="
                 background-color: white;
                 display: flex;
                 flex-direction: column;
                 flex: 1 0 auto;
-              "
-            >
-              <div
-                style="
+              ">
+              <div style="
                   display: flex;
                   flex-direction: column;
                   flex: 1 0 auto;
                   color: #001d5a;
-                "
-              >
+                ">
                 <!-- {{selected}} -->
-                <v-data-table
-                  style="flex: 1 0 auto; height: 100px; overflow-y: auto"
-                  v-model="selected"
-                  v-model:expanded="expanded"
-                  :headers="headers"
-                  :loading="loading"
-                  :items="items"
-                  :fixed-header="true"
-                  item-value="propertyId"
-                  return-object
-                  :items-per-page="itemsPerPage"
-                  class="custom-table py-1"
-                  hide-default-footer
-                  hide-default-header
-                  show-expand
-                  show-select
-                  select-strategy="page"
-                >
+                <v-data-table style="flex: 1 0 auto; height: 100px; overflow-y: auto" v-model="selected"
+                  v-model:expanded="expanded" :headers="headers" :loading="loading" :items="items" :fixed-header="true"
+                  item-value="propertyId" return-object :items-per-page="itemsPerPage" class="custom-table py-1"
+                  hide-default-footer hide-default-header show-expand show-select select-strategy="page" hover>
                   <!-- <template
                     v-slot:[`header.data-table-select`]="{
                       allSelected,
@@ -182,33 +106,21 @@
                     ></v-checkbox-btn>
                   </template> -->
 
-                  <template
-                    v-slot:[`item.data-table-select`]="{
-                      internalItem,
-                      isSelected,
-                      toggleSelect,
-                    }"
-                  >
+                  <template v-slot:[`item.data-table-select`]="{
+                    internalItem,
+                    isSelected,
+                    toggleSelect,
+                  }">
                     <!-- {{ internalItem.value.allDetails.share }} -->
-                    <v-checkbox-btn
-                      v-if="
-                        !internalItem.value.allDetails.share &&
-                        internalItem.value.otherDetails &&
-                        internalItem.value.otherDetails.contactPersonName !=
-                          'Primary Agent'
-                      "
-                      style="scale: 1.3"
-                      :model-value="isSelected(internalItem)"
-                      :color="primaryBtnColor"
-                      @update:model-value="toggleSelect(internalItem)"
-                    ></v-checkbox-btn>
-                    <v-checkbox-btn
-                      v-else
-                      style="scale: 1.3"
-                      :model-value="internalItem.value.allDetails.share"
-                      :color="secondaryBtnColor"
-                      readonly
-                    ></v-checkbox-btn>
+                    <v-checkbox-btn v-if="
+                      !internalItem.value.allDetails.share &&
+                      internalItem.value.otherDetails &&
+                      internalItem.value.otherDetails.contactPersonName !=
+                      'Primary Agent'
+                    " style="scale: 1.3" :model-value="isSelected(internalItem)" :color="primaryBtnColor"
+                      @update:model-value="toggleSelect(internalItem)"></v-checkbox-btn>
+                    <v-checkbox-btn v-else style="scale: 1.3" :model-value="internalItem.value.allDetails.share"
+                      :color="secondaryBtnColor" readonly></v-checkbox-btn>
                   </template>
                   <template v-slot:[`item.image`]="{ item }">
                     <!-- <img :src="item.image" style="width: 50px; height: 50px" /> -->
@@ -216,75 +128,91 @@
                     <TableThumbnailImageComponent :item="item" />
                   </template>
                   <template v-slot:[`item.propertyItemCol`]="{ item }">
-                    <v-tooltip class="custom-tooltip" >
-  <template v-slot:activator="{ props }" >
-    <span v-bind="props">
-      <h2 class="mb-0" >
-        {{ "City: " + item.propertyItemCol.city }}
-      </h2>
-    </span>
-  </template>
-
-  <v-card  class="pa-3" elevation="3"
-  style="background-color:#faefce; color:#e74b02; width: 100%; max-width: none; min-width: 200px; min-height: 100%;">
-    <!-- <v-card-title>City Details</v-card-title> -->
-    <v-card-text>
-      <div v-for="(requirement, index) in trueAttributes " :key="index"  >
-        <div v-if=" requirement.value==='age'" class="d-flex">
-          <strong>{{ requirement.label }} : </strong>
-          <p class="ml-1">{{claculateAge(item.allDetails.yearOfConstruction) }}</p>
-        </div>
-        <div v-else class="d-flex">
-          <strong>{{ requirement.label }} : </strong>
-          <p class="ml-1">{{ getNestedValue(item.allDetails, requirement.type) }}</p>
-
-        </div>
-       
-      </div>
-      
-       
-    </v-card-text>
-  </v-card>
-</v-tooltip>
-                   
-                    <h3 class="mb-0">
-                      {{ "ID: " + item.propertyItemCol.propertyId }}
-                    </h3>
-                    <h4
-                      class="mb-0"
-                    >
-                      {{ "Project: " + item.propertyItemCol.projectName }}
-                    </h4>
-                    <!-- <h4 class="mb-0" v-if="item.propertyItemCol.name">
+                    <v-tooltip v-if="trueAttributes.length > 0" class="custom-tooltip">
+                      <template v-slot:activator="{ props }">
+                        <span v-bind="props">
+                          <h2 class="mb-0">
+                            {{ "City: " + item.propertyItemCol.city }}
+                          </h2>
+                          <h3 class="mb-0">
+                            {{ "ID: " + item.propertyItemCol.propertyId }}
+                            <h4 class="mb-0">
+                              {{ "Project: " + item.propertyItemCol.projectName }}
+                            </h4>
+                            <!-- <h4 class="mb-0" v-if="item.propertyItemCol.name">
                       {{ "Name: " + item.propertyItemCol.name }}
                     </h4> -->
-                    <h4 class="mb-0">{{ item.propertyItemCol.budget }}</h4>
+                            <h4 class="mb-0">{{ item.propertyItemCol.budget }}</h4>
+                          </h3>
+                        </span>
+                      </template>
+
+                      <v-card class="pa-3" elevation="3"
+                        style="background-color:#faefce; color:#e74b02; width: 100%; max-width: none; min-width: 200px; min-height: 100%;">
+                        <!-- <v-card-title>City Details</v-card-title> -->
+                        <v-card-text>
+                          <div v-for="(requirement, index) in trueAttributes" :key="index" class='mt-1'>
+                            <div v-if="requirement.value === 'age'" class="d-flex">
+                              <strong>{{ requirement.label }} : </strong>
+                              <p class="ml-1">{{ claculateAge(item.allDetails.yearOfConstruction) }}</p>
+                            </div>
+                            <div v-else class="d-flex">
+                              <strong
+                                v-if="(requestObj.propertyClass === 'APARTMENT' && requirement.label === 'Parking Spaces') || (requirement.label != 'Parking Spaces')"
+                                class="ml-1">
+                                {{ requirement.label }} :
+                              </strong>
+                              <input type="checkbox" class="ml-1"
+                                v-if="typeof getNestedValue(item.allDetails, requirement.type) === 'boolean'"
+                                :checked="getNestedValue(item.allDetails, requirement.type)" />
+
+
+
+                              <ul v-else-if="Array.isArray(getNestedValue(item.allDetails, requirement.type))"
+                                class="d-flex" style="list-style-type: none; gap:8px;">
+                                <li v-for="(val, index) in getNestedValue(item.allDetails, requirement.type)"
+                                  :key="index" class="ml-2">
+                                  {{ val }}
+                                </li>
+                              </ul>
+                              <p v-else>
+                                {{ getNestedValue(item.allDetails, requirement.type) }}
+                              </p>
+
+
+
+                            </div>
+
+                          </div>
+
+
+                        </v-card-text>
+                      </v-card>
+                    </v-tooltip>
+
+
+
                   </template>
-             
+
                   <template v-slot:[`item.otherDetails`]="{ item }">
                     <h3 class="mb-0">
                       {{
                         item.otherDetails.contactPersonContactNo
                           ? item.otherDetails.contactPersonName +
-                            " - " +
-                            item.otherDetails.contactPersonContactNo
+                          " - " +
+                          item.otherDetails.contactPersonContactNo
                           : item.otherDetails.contactPersonName
                       }}
                     </h3>
                   </template>
-                  <template v-slot:[`item.action`]="{ item }"
-                    ><v-btn
-                      v-if="
-                        item.otherDetails &&
-                        item.otherDetails.contactPersonName == 'Primary Agent'
-                      "
-                      variant="outlined"
-                      hide-details
-                    >
+                  <template v-slot:[`item.action`]="{ item }"><v-btn v-if="
+                    item.otherDetails &&
+                    item.otherDetails.contactPersonName == 'Primary Agent'
+                  " variant="outlined" hide-details>
                       Request Permission
                     </v-btn>
                   </template>
-                 
+
                   <!-- <template v-slot:[`item.data-table-expand`]="{ item }">
                   <v-btn
                     v-if="item"
@@ -298,31 +226,23 @@
                 </template> -->
                   <template v-slot:expanded-row="{ columns, item }">
                     <tr v-if="item">
-                      <td
-                        :colspan="columns.length"
-                        style="padding-left: 0; padding-right: 0"
-                      >
-                     
+                      <td :colspan="columns.length" style="padding-left: 0; padding-right: 0">
 
-                     
-                        
-           
-     
-                      
 
-      <PropertyDetailsComponent
-                          :isPublic="false"
-                          :isBuyerRequirementMode="true"
-                          :scrollNotNeeded="true"
-                          :selectedProperty="item.allDetails"
-                          :initSelectedTab="'PROPERTY_INFO'"
-                          :showOnlySubTabs="true"                        
-                        /> 
 
-    
-    
 
-       
+
+
+
+
+                        <PropertyDetailsComponent :isPublic="false" :isBuyerRequirementMode="true"
+                          :scrollNotNeeded="true" :selectedProperty="item.allDetails" :initSelectedTab="'PROPERTY_INFO'"
+                          :showOnlySubTabs="true" />
+
+
+
+
+
 
 
                       </td>
@@ -331,30 +251,23 @@
                 </v-data-table>
               </div>
             </v-card>
-            <v-row
-              class="rowContainerWrapper"
-              style="
+            <v-row class="rowContainerWrapper" style="
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
                 flex: 0;
-              "
-            >
+              ">
               <v-col class="px-0" cols="7">
                 <div style="font-weight: bold">
                   Total items: {{ items.length }}
                 </div>
               </v-col>
-              <v-col
-                class="px-0"
-                cols="5"
-                style="
+              <v-col class="px-0" cols="5" style="
                   display: flex;
                   align-items: center;
                   justify-content: flex-end;
                   gap: 3%;
-                "
-              >
+                ">
                 <div style="font-weight: bold">
                   Selected items: {{ selected.length }}
                 </div>
@@ -363,32 +276,15 @@
                 </div>
               </v-col>
             </v-row>
-            <v-row
-              class="rowContainerWrapper pa-2 main-v-card-border-color-class list-wrapper-background-color"
-              style="flex: 0; border-radius: 10px"
-              justify="space-between"
-              align="center"
-            >
-              <v-text-field
-                :value="
-                  buyerRequirementId
-                    ? domainUrl + '/#/public/' + buyerRequirementId
-                    : ''
-                "
-                hide-details
-                variant="outlined"
-                density="compact"
-                bg-color="white"
-                readonly
-              ></v-text-field>
-              <v-btn
-                class="ml-4 main-btn-theme-class"
-                variant="outlined"
-                style="font-weight: 600; display: flex; background-color: white"
-                @click="shareProperties"
-                :disabled="selected.length == 0"
-                >Share</v-btn
-              >
+            <v-row class="rowContainerWrapper pa-2 main-v-card-border-color-class list-wrapper-background-color"
+              style="flex: 0; border-radius: 10px" justify="space-between" align="center">
+              <v-text-field :value="buyerRequirementId
+                ? domainUrl + '/#/public/' + buyerRequirementId
+                : ''
+                " hide-details variant="outlined" density="compact" bg-color="white" readonly></v-text-field>
+              <v-btn class="ml-4 main-btn-theme-class" variant="outlined"
+                style="font-weight: 600; display: flex; background-color: white" @click="shareProperties"
+                :disabled="selected.length == 0">Share</v-btn>
             </v-row>
           </div>
         </v-col>
@@ -474,9 +370,9 @@ export default {
       ],
       buyerRequirementId: "",
       searchedTransactionType: "",
-      propertyDetailObj:null,
-      trueAttributes:[],
-      valueMappingAttributes:[],
+      propertyDetailObj: null,
+      trueAttributes: [],
+      valueMappingAttributes: [],
     };
   },
   components: {
@@ -521,7 +417,7 @@ export default {
             this.buyerRequirementObjWithLimitedProperties.buyerRequirementId;
           this.searchedTransactionType =
             this.buyerRequirementObjWithLimitedProperties.transactionType ==
-            "BUY"
+              "BUY"
               ? "SELL"
               : "RENT";
           this.searchBuyerRequirement(
@@ -576,24 +472,24 @@ export default {
   },
   mounted() {
     EventBus.on("refresh-buyer-requirement-list", this.refresh);
-  
-    
+
+
   },
   beforeUnmount() {
     EventBus.off("refresh-buyer-requirement-list", this.refresh);
     EventBus.off("property-detail-obj-emitted", (data) => {
-      this.propertyDetailObj = data; 
+      this.propertyDetailObj = data;
     });
-   
+
   },
   created() {
     this.requestObj.buyerId = this.buyerId;
     EventBus.on("property-detail-obj-emitted", (data) => {
-     
-      this.propertyDetailObj = data; 
-      console.log(this.propertyDetailObj);
+
+      this.propertyDetailObj = data;
+      // console.log(this.propertyDetailObj);
     });
-   
+
   },
 
   emits: ["close-dialog-property-list"],
@@ -602,8 +498,8 @@ export default {
     ...mapActions(["setProcessing"]),
 
     getNestedValue(obj, path) {
-    return path.split('.').reduce((acc, key) => acc && acc[key], obj);
-  },
+      return path.split('.').reduce((acc, key) => acc && acc[key], obj);
+    },
     filterPropertyClasses(list) {
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
@@ -723,7 +619,7 @@ export default {
               });
             }
             this.requestObj = response.data;
-            
+
             this.requestObj.budgetMinFormatted = this.formatProperties(
               this.requestObj.budgetMin
             );
@@ -759,13 +655,13 @@ export default {
         case "SELL":
           returnBudget =
             Object.keys(item.sellInformation).length > 0
-              ? item.sellInformation.price 
-                :0;
+              ? item.sellInformation.price
+              : 0;
           break;
         case "RENT":
           returnBudget =
             Object.keys(item.rentInformation).length > 0
-              ? item.rentInformation.rentFee 
+              ? item.rentInformation.rentFee
               : 0;
           break;
 
@@ -864,21 +760,21 @@ export default {
       }
     },
     async getProject(projectId) {
-  return new Promise((resolve, reject) => {
-    const options = { id: projectId, data: {} };
+      return new Promise((resolve, reject) => {
+        const options = { id: projectId, data: {} };
 
-    Service.getApartmentProject(
-      options,
-      (response) => {
-        resolve(response.data); // Correctly return response data
-      },
-      (error) => {
-        console.error(error);
-        reject(error);
-      }
-    );
-  });
-},
+        Service.getApartmentProject(
+          options,
+          (response) => {
+            resolve(response.data); // Correctly return response data
+          },
+          (error) => {
+            console.error(error);
+            reject(error);
+          }
+        );
+      });
+    },
     searchBuyerRequirement(id, searchedTransactionType) {
       this.setProcessing(true);
       const options = {
@@ -890,7 +786,7 @@ export default {
         options,
         async (response) => {
           if (response.data) {
-           
+
             this.selected = [];
             this.items = [];
             if (response.data.length > 0) {
@@ -898,7 +794,7 @@ export default {
                 return b.share - a.share;
               });
               await response.data.forEach((element) => {
-                console.log("search BuyerRequirement: " + JSON.stringify(element, null, 2))
+                // console.log("search BuyerRequirement: " + JSON.stringify(element, null, 2))
                 var obj = {};
                 obj.propertyItemCol = {
                   city: element.locationCity,
@@ -910,11 +806,11 @@ export default {
                   budget:
                     searchedTransactionType == "RENT"
                       ? CommonFunctions.numberWithCommas(
-                          this.setBudget(searchedTransactionType, element)
-                        ) + "/month"
+                        this.setBudget(searchedTransactionType, element)
+                      ) + "/month"
                       : CommonFunctions.numberWithCommas(
-                          this.setBudget(searchedTransactionType, element)
-                        ),
+                        this.setBudget(searchedTransactionType, element)
+                      ),
                   name:
                     element.propertyClass == PropertyTypeEnums.HOUSE
                       ? element.name
@@ -933,16 +829,16 @@ export default {
                 if (element.previewImageUrl)
                   obj.imageUrl = globals.API_URL + element.previewImageUrl;
 
-                if(element.projectId){              
-                  this.getProject(element.projectId)
-    .then((data) => {
-      obj.projectDetails = data;
-      console.log("projectDetails", obj.projectDetails);
-    })
-    .catch((error) => {
-      console.error("Failed to fetch project details:", error);
-    });
-                }  
+                // if (element.projectId) {
+                //   this.getProject(element.projectId)
+                //     .then((data) => {
+                //       obj.projectDetails = data;
+                //       // console.log("projectDetails", obj.projectDetails);
+                //     })
+                //     .catch((error) => {
+                //       console.error("Failed to fetch project details:", error);
+                //     });
+                // }
 
 
 
@@ -964,126 +860,138 @@ export default {
     searchClicked(propertyClass) {
       console.log("getBuyerRequirement" + JSON.stringify(this.requestObj, null, 2));
       const labelMapping = {
-        propertyClass:"Property Class",
-        categories:"Categories",
-        transactionType:"Sales Divition",
-        acceptableLocations:"City",
-        preferedProjectId:"Project Id",
-        age: "Age", 
-  budgetFilter: "Price",
-  sqftAreaFilter: "Square Footage",
-  foreignersOnly: "Foreigners Only",
-  condition: "Condition",
-  unitDirection:"Direction",
-  furnishing: "Furniture",
-  occupation: "Occupation",
-  views: "Views",
-  noOfRoomsFilter: "Number of Rooms",
-  noOfAttachedBathroomsFilter: "Number of Attached Bathrooms",
-  noOfParkingsFilter: "Parking Spaces",
-  maidsRoom: "Maid's Room",
-  maidToiletAndBathroom: "Maid's Bathroom",
-
-  landAreaPerchFilte:"Land Area",
-  electricity:"Electricity",
-  application:"Application",
-  houseDirection:"House Direction",
-  accessRoad:"Access Road",
-  hotWater:"Hot Water",
-  noOfCoveredParkings:"Number of Covered Parkings",
-  noOfUnCoveredParkings:"Number of Uncovered Parkings",
-
-  approvedSurveyPlan:"Approved Survey Plan",
-  landShapes:"Land Shapes",
-  floodRisk:"FloodR isk",
-  neighbourhood:"Neighbourhood",
-  direction:"Direction",
-  noiseAndPopulation:"Noise And Population",
-  level:"Level",
-  utilitiesAndInfrastructure:"Utilities And Infrastructure",
-  boundaries:"Boundaries",
-  soilCondition:"SoilCondition"
-};
-
-const valueMapping = {
-  propertyClass: "propertyClass",
-  categories: "categories",
-  transactionType:"rentOrSell",
-  acceptableLocations: "locationCity",
-  preferedProjectId: "projectId",
-  age:"age",
-  budgetFilter: this.requestObj.transactionType==="RENT"? "rentInformation.rentFee" : "sellInformation.price" ,
-  sqftAreaFilter: "unitAreaSqft",
-  foreignersOnly: "rentInformation.onlyForeigners",
-  condition: "condition",
-  unitDirection:"unitDirection",
-  furnishing: "furniture",
-  occupation: "occupation",
-  views: "views",
-  noOfRoomsFilter: "noOfRooms",
-  noOfAttachedBathroomsFilter: "noOfAttachedBathrooms",
-  noOfParkingsFilter: "noOfParkings",
-  maidsRoom: "maidRoom",
-  maidToiletAndBathroom: "maidRoom",
-
-  landAreaPerchFilte:"landAreaPerch",
-  electricity:"electricity",
-  application:"application",
-  houseDirection:"houseDirection",
-  accessRoad:"accessRoad",
-  hotWater:"hotWater",
-  noOfCoveredParkings:"noOfCoveredParkings",
-  noOfUnCoveredParkings:"noOfUnCoveredParkings",
-
-  approvedSurveyPlan:"approvedSurveyPlan",
-  landShapes:"landShapes",
-  floodRisk:"floodRisk",
-  neighbourhood:"neighbourhood",
-  direction:"direction",
-  noiseAndPopulation:"noiseAndPopulation",
-  level:"level",
-  utilitiesAndInfrastructure:"utilitiesAndInfrastructure",
-  boundaries:"boundaries",
-  soilCondition:"soilCondition"
+        propertyClass: "Property Class",
+        categories: "Categories",
+        transactionType: "Sales Divition",
+        acceptableLocations: "City",
+        preferedProjectId: "Project Name",
+        age: "Age",
+        budgetFilter: "Price",
+        sqftAreaFilter: "Square Footage",
+        foreignersOnly: "Foreigners Only",
+        condition: "Condition",
+        unitDirection: "Direction",
+        furnishing: "Furniture",
+        occupation: "Occupation",
+        views: "Views",
+        noOfRoomsFilter: "Number of Rooms",
+        noOfAttachedBathroomsFilter: "Number of Attached Bathrooms",
+        noOfParkingsFilter: "Parking Spaces",
+        maidsRoom: "Maid's Room",
+        maidToiletAndBathroom: "Maid's Bathroom",
 
 
-};
-// this.trueAttributes = Object.entries(this.requestObj).reduce((acc, [key, value]) => {
-//   if (value==true) {
-//     acc.push({
-//       label: labelMapping[key] || key,
-//       value: key,
-//     });
-//   }
-//   return acc;
-// }, []);
 
-// this.valueMappingAttributes = Object.entries(this.requestObj).reduce((acc, [key, value]) => {
-//   if (value==true) {
-//     acc.push({
-//       label: valueMapping[key] || key,
-//       value: key,
-//     });
-//   }
-//   return acc;
-// }, []);
-this.trueAttributes  = Object.entries(this.requestObj).reduce(
-  (acc, [key, value]) => {
-    if ((value === true && key!='lookForOther') || ["age", "preferedProjectId","unitDirection","condition","furnishing","occupation","views"].includes(key)) {
-      acc.push({
-        label: labelMapping[key] ,
-        value: key,
-        type: valueMapping[key] , // Identifies it as a true attribute
-      });
+        landAreaPerchFilter: "Land Area (perches)",
+        electricity: "Electricity",
+        application: "Application",
+        houseDirection: "Direction",
+        accessRoad: "Access Road",
+        hotWater: "Hot Water",
+        noOfFloorsFilter: "Multiple Floors",
+        noOfCoveredParkings: "Number of Covered Parkings",
+        noOfUnCoveredParkings: "Number of Uncovered Parkings",
 
-      
-    }
-    return acc;
-  },
-  [] // Initial accumulator as an empty array
-);
-console.log(this.trueAttributes);
-           
+        approvedSurveyPlan: "Approved Survey Plan",
+        landShapes: "Land Shapes",
+        floodRisk: "FloodR isk",
+        neighbourhood: "Neighbourhood",
+        direction: "Direction",
+        noiseAndPopulation: "Noise And Population",
+        level: "Level",
+        utilitiesAndInfrastructure: "Utilities And Infrastructure",
+        boundaries: "Boundaries",
+        soilCondition: "SoilCondition"
+      };
+
+      const valueMapping = {
+        propertyClass: "propertyClass",
+        categories: "categories",
+        transactionType: "rentOrSell",
+        acceptableLocations: "dsDivision",
+        preferedProjectId: "projectName",
+        age: "age",
+        budgetFilter: this.requestObj.transactionType === "RENT" ? "rentInformation.rentFee" : "sellInformation.price",
+        sqftAreaFilter: this.requestObj.propertyClass === "APARTMENT" ? "unitAreaSqft" : "houseAreaSqft",
+        foreignersOnly: "rentInformation.onlyForeigners",
+        condition: "condition",
+        unitDirection: "unitDirection",
+        furnishing: "furniture",
+        occupation: "occupation",
+        views: "views",
+        noOfRoomsFilter: "noOfRooms",
+        noOfAttachedBathroomsFilter: "noOfAttachedBathrooms",
+        noOfParkingsFilter: "noOfParkings",
+        maidsRoom: "maidRoom",
+        maidToiletAndBathroom: "maidRoom",
+        // acceptableLocations:'dsDivision',
+
+        landAreaPerchFilter: "landAreaPerch",
+        electricity: "electricity",
+        application: "application",
+        houseDirection: this.requestObj.propertyClass === "HOUSE" ? "houseDirection" : "direction",
+        accessRoad: "accessRoad",
+        hotWater: "hotWater",
+        noOfFloorsFilter: "noOfFloors",
+        noOfCoveredParkings: "noOfCoveredParkings",
+        noOfUnCoveredParkings: "noOfUnCoveredParkings",
+
+        approvedSurveyPlan: "approvedSurveyPlan",
+        landShapes: "landShape",
+        floodRisk: "floodRisk",
+        neighbourhood: "neighbourhood",
+        direction: "direction",
+        noiseAndPopulation: "noiseAndPopulation",
+        level: "level",
+        utilitiesAndInfrastructure: "utilitiesAndInfrastructure",
+        boundaries: "boundaries",
+        soilCondition: "soilCondition"
+
+
+      };
+      // this.trueAttributes = Object.entries(this.requestObj).reduce((acc, [key, value]) => {
+      //   if (value==true) {
+      //     acc.push({
+      //       label: labelMapping[key] || key,
+      //       value: key,
+      //     });
+      //   }
+      //   return acc;
+      // }, []);
+
+      // this.valueMappingAttributes = Object.entries(this.requestObj).reduce((acc, [key, value]) => {
+      //   if (value==true) {
+      //     acc.push({
+      //       label: valueMapping[key] || key,
+      //       value: key,
+      //     });
+      //   }
+      //   return acc;
+      // }, []);
+      this.trueAttributes = Object.entries(this.requestObj).reduce(
+        (acc, [key, value]) => {
+          // if ((value === true && key != 'lookForOther') || ["age", "preferedProjectId", "unitDirection", "condition", "furnishing", "occupation", "views"].includes(key)) {
+          if (
+            (value === true && key !== "lookForOther") ||
+            (["age", "preferedProjectId", "unitDirection", "condition", "furnishing", "occupation", "views", "electricity", "houseDirection", "application", "accessRoad", "noOfCoveredParkings", "noOfUnCoveredParkings", "categories", "landShapes", "acceptableLocations", "noiseAndPopulation"].includes(key) &&
+              value !== undefined && value !== null && value !== "" && !(Array.isArray(value) && value.length === 0))
+          ) {
+
+
+            acc.push({
+              label: labelMapping[key],
+              value: key,
+              type: valueMapping[key], // Identifies it as a true attribute
+            });
+
+
+          }
+          return acc;
+        },
+        [] // Initial accumulator as an empty array
+      );
+      console.log(this.trueAttributes);
+
 
       EventBus.emit("search-clicked-emitted", propertyClass);
     },
@@ -1098,18 +1006,19 @@ console.log(this.trueAttributes);
       this.buyerRequirementId = "";
       this.searchedTransactionType = "";
       this.selected = [];
+      this.trueAttributes = [];
     },
     claculateAge(year) {
-      console.log("year",year);
+      // console.log("year", year);
       if (!year) return null;
       const currentDate = new Date();
       var diffYears = currentDate.getFullYear() - year;
-      if(diffYears == 0){
+      if (diffYears == 0) {
         diffYears = "< 1"
       }
       return diffYears + " Years";
     },
-  
+
   },
 
 };
@@ -1117,8 +1026,6 @@ console.log(this.trueAttributes);
 
 <style scoped>
 .custom-tooltip {
-  --v-theme-surface-variant: #f5e6b8 !important; 
+  --v-theme-surface-variant: #f5e6b8 !important;
 }
-
-
 </style>

@@ -667,7 +667,7 @@ export default {
                   value: "PROMOTIONS",
                 },
                 {
-                  name: "Sales Agreement",
+                  name: "Commission Agreement",
                   value: "SALES_AGREEMENT",
                 },
               ];
@@ -731,7 +731,7 @@ export default {
                   value: "PROMOTIONS",
                 },
                 {
-                  name: "Sales Agreement",
+                  name: "Commission Agreement",
                   value: "SALES_AGREEMENT",
                 },
               ];
@@ -812,7 +812,7 @@ export default {
                 ? []
                 : [
                     {
-                      name: "Sales Agreement",
+                      name: "Commission Agreement",
                       value: "SALES_AGREEMENT",
                     },
                   ]),
