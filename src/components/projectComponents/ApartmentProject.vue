@@ -1697,8 +1697,7 @@ export default {
     },
     yearRule() {
       return (v) =>
-        (v >= 1800 && v <= new Date().getFullYear()) ||
-        "Enter a valid year";
+        (v >= 1800 && v <= new Date().getFullYear()) || "Enter a valid year";
     },
   },
   props: {
@@ -1968,28 +1967,89 @@ export default {
         }
       );
     },
+    getFeatureKey(type) {
+      var returnVal = "";
+      switch (type) {
+        case CommonEnums.APARTMENT_PROJECT_COMMON_FACILITIES:
+          returnVal = "Common Facilities";
+          break;
+        case CommonEnums.APARTMENT_PROJECT_RECREATIONAL_FACILITIES:
+          returnVal = "Recreational Facilities";
+          break;
+
+        default:
+          break;
+      }
+      return returnVal;
+    },
+    getReadableFeatureKey(type) {
+      var returnVal = "";
+      switch (type) {
+        case CommonEnums.APARTMENT_PROJECT_COMMON_FACILITIES:
+          returnVal = "Common Facilities";
+          break;
+        case CommonEnums.APARTMENT_PROJECT_RECREATIONAL_FACILITIES:
+          returnVal = "Recreational Facilities";
+          break;
+
+        default:
+          break;
+      }
+      return returnVal;
+    },
     createCommon(name, type) {
       this.setProcessing(true);
-      const options = {
-        data: {
-          type: type,
-          name: name,
-        },
-      };
-      Service.createCommon(
-        options,
-        (res) => {
-          // console.log(res.data);
-          if (res) {
-            this.getCommon("BOTH", type);
+      const normalizedFeature = name.trim().toLowerCase().replace(/\s+/g, "");
+      var exists = false;
+
+      
+      if (type == CommonEnums.APARTMENT_PROJECT_COMMON_FACILITIES) {
+        exists = this.requestObj.commonFacilities.some((feature) => feature.name.toLowerCase().replace(/\s+/g, "") === normalizedFeature);
+      } else if (
+        type == CommonEnums.APARTMENT_PROJECT_RECREATIONAL_FACILITIES
+      ) {
+        exists = this.requestObj.additionalFeatures.some(
+          (feature) => feature.name.toLowerCase().replace(/\s+/g, "") === normalizedFeature
+        );
+      } else {
+        var hType = this.getFeatureKey(type);
+        exists = this.requestObj[hType].some(
+          (feature) =>
+            feature.name.toLowerCase().replace(/\s+/g, "") === normalizedFeature
+        );
+      }
+
+      if (exists) {
+        // console.log("------FEATURE EXISTS------");
+
+        this.Alert.error(
+          "Alredy Existing in " + this.getReadableFeatureKey(type) + " !",
+          true
+        );
+
+        this.setProcessing(false);
+      } else {
+        const options = {
+          data: {
+            type: type,
+            name: name,
+          },
+        };
+        Service.createCommon(
+          options,
+          (res) => {
+            // console.log(res.data);
+            if (res) {
+              this.getCommon("BOTH", type);
+            }
+            this.setProcessing(false);
+          },
+          (err) => {
+            console.log(err);
+            this.setProcessing(false);
           }
-          this.setProcessing(false);
-        },
-        (err) => {
-          console.log(err);
-          this.setProcessing(false);
-        }
-      );
+        );
+      }
     },
     scrollIntoErrorField() {
       setTimeout(() => {
@@ -2111,8 +2171,16 @@ export default {
         var isValid = true;
         for (let index = 0; index < this.requestObj.towers.length; index++) {
           const element = this.requestObj.towers[index];
-          if (!element.noOfFloors > 0 || !element.name || !element.deedStatus || !element.yearOfConstruction || !(element.yearOfConstruction >= 1800 &&
-          element.yearOfConstruction <= new Date().getFullYear())) {
+          if (
+            !element.noOfFloors > 0 ||
+            !element.name ||
+            !element.deedStatus ||
+            !element.yearOfConstruction ||
+            !(
+              element.yearOfConstruction >= 1800 &&
+              element.yearOfConstruction <= new Date().getFullYear()
+            )
+          ) {
             isValid = false;
           }
         }
@@ -2132,5 +2200,4 @@ export default {
 };
 </script>
 
-<style>
-</style>
+<style></style>
