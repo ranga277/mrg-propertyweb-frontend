@@ -4,10 +4,7 @@
     style="display: flex; flex-direction: column; flex: 1 0 auto"
     class="scrollable-div"
   >
-    <v-row
-      class="rowContainerWrapper"
-      style="display: flex; flex: 1 0 auto; margin-bottom: 0px"
-    >
+  <v-row no-gutters >
       <v-col cols="7">
         <v-row no-gutters>
           <v-col cols="2">
@@ -176,10 +173,11 @@
                     </div>
 
                 </v-row> -->
-        <v-row no-gutters>
+
+                <v-row no-gutters class="ma-0 pa-0">
           <v-col cols="2">
             <div class="ma-1">
-              <strong> Subject</strong>
+              <strong> ICC</strong>
             </div>
           </v-col>
           <v-col class="d-flex" cols="10">
@@ -188,16 +186,34 @@
               class="ma-1"
               style="width: 100%; max-width: 500px; min-width: 300px"
             >
-              <!-- {{ this.propertyDetailObj.landAreaPerch }} -->
+              <!-- <v-combobox
+    v-model="inputToCCEmail"
+    :items="ccSetToemails"
+    label="Select or Type an Email"
+  
 
-              <v-text-field
-                v-model="emailSubject"
-                hide-details="auto"
+    clearable
+    variant="solo"
+    :rules="emailRules"
+    @update:modelValue="handleCCToEmailInput"
+  ></v-combobox> -->
+              <v-combobox
+                v-model= "IccTo"
+                multiple
                 variant="outlined"
-              ></v-text-field>
+                chips
+                closable-chips
+              >
+              </v-combobox>
             </div>
+            <!-- <div class="ma-1">
+<v-btn color="primary" @click="addToCCEmails" class="ma-2" :disabled="!isEmailValid2">
+  Add
+</v-btn>
+</div> -->
           </v-col>
         </v-row>
+        
       </v-col>
       <v-col cols="3">
         <div>
@@ -207,13 +223,38 @@
             item-title="name"
             item-value="id"
             variant="solo"
-            label="Select Email Type"
+            label="Select Commission Agreement"
             @update:modelValue="updateText"
           ></v-select>
         </div>
       </v-col>
     </v-row>
     <!-- </div> -->
+
+   <v-row no-gutters>
+      <v-col cols="1">
+        <div class="ma-1">
+              <strong> Subject</strong>
+            </div>
+          </v-col>
+          <v-col class="d-flex" cols="9">
+            <strong class="ma-1">:</strong>
+            <div
+              class="ma-2"
+              style="width:100%;"
+            >
+              <!-- {{ this.propertyDetailObj.landAreaPerch }} -->
+
+              <v-text-field
+                v-model="emailSubject"
+                hide-details="auto"
+                variant="outlined"
+              ></v-text-field>
+            </div>
+      </v-col>
+    </v-row>
+
+    
     <v-row
       class="rowContainerWrapper mt-0"
       style="display: flex; flex: 1 0 auto; margin-top: 0"
@@ -276,6 +317,7 @@ export default {
       ccToEmails: [],
       primaryTo: [],
       ccTo: [],
+      IccTo:[],
 
       emailTypes: [
         { id: 1, name: "Work", description: "This is the description of work" },
@@ -287,6 +329,7 @@ export default {
         { id: 3, name: "Other", description: "This is the Other category" },
       ],
       emailTemplates: [],
+
 
       seller: null,
       emailContent: {
@@ -307,6 +350,16 @@ export default {
         (v) =>
           !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || "Enter a valid email", // Email format validation
       ],
+
+
+      commissionAgreemetICC: {
+        "Commission Agreement - Land Sales":["bimsara@bimsara.com","apartmanets@bimsara.com","houses@bimsara.com","lands@bimsara.com"] ,
+        "Commission Agreement - Land Sales2":["mrana@ou.ac.lk","pasi@gmail.com"]
+
+      }
+        
+        
+      
     };
   },
   props: {
@@ -356,9 +409,11 @@ export default {
 
     selectedEmailType(newVal) {
       if (newVal) {
+        this.IccTo=this.selectedEmailType && this.commissionAgreemetICC[this.selectedEmailType] ? this.commissionAgreemetICC[this.selectedEmailType]:[];
         this.getEmailTempalteDetail();
       }
     },
+
     //
   },
 
@@ -438,11 +493,14 @@ export default {
         //     "",
         //     "Hello, this is a test email.",
         //   ].join("\n");
-
+  //       const Icc = this.selectedEmailType && this.commissionAgreemetICC[this.selectedEmailType]
+  // ? ","+ this.commissionAgreemetICC[this.selectedEmailType].join(",")
+  // : "";
+       
         const email = [
           "To: " + this.primaryTo.join(", "),
           "From:" + this.userEmail,
-          "Cc:" + this.ccTo.join(","),
+          "Cc:" + this.ccTo.join(",")+","+ this.IccTo.join(","),
           "Subject:" + this.emailSubject,
           "MIME-Version: 1.0",
           "Content-Type: text/html; charset=UTF-8",
@@ -840,6 +898,7 @@ p {
   margin: 0;
 }
 .custom-textarea {
+ 
   max-height: 600px;
   overflow-y: auto;
 }
@@ -850,6 +909,7 @@ p {
 }
 
 .scrollable-div {
+  
   display: flex;
   flex: 1 0 auto;
   margin-bottom: 0px;

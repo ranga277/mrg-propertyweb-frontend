@@ -4482,15 +4482,15 @@ export default {
               groupingOperator: "OR",
               group: "status",
             },
-            {
-              property: "own",
-              value: this.isfilterByOwn([
-                UserRoleEnums.BDE,
-                UserRoleEnums.FRANCHISEE,
-              ]),
-              operator: FilteringOperators.CUSTOM,
-              groupingOperator: "AND",
-            },
+            // {
+            //   property: "own",
+            //   value: this.isfilterByOwn([
+            //     UserRoleEnums.BDE,
+            //     UserRoleEnums.FRANCHISEE,
+            //   ]),
+            //   operator: FilteringOperators.CUSTOM,
+            //   groupingOperator: "AND",
+            // },
           ],
         },
       };
@@ -4538,15 +4538,15 @@ export default {
               groupingOperator: "OR",
               group: "status",
             },
-            {
-              property: "own",
-              value: this.isfilterByOwn([
-                UserRoleEnums.BDE,
-                UserRoleEnums.FRANCHISEE,
-              ]),
-              operator: FilteringOperators.CUSTOM,
-              groupingOperator: "AND",
-            },
+            // {
+            //   property: "own",
+            //   value: this.isfilterByOwn([
+            //     UserRoleEnums.BDE,
+            //     UserRoleEnums.FRANCHISEE,
+            //   ]),
+            //   operator: FilteringOperators.CUSTOM,
+            //   groupingOperator: "AND",
+            // },
           ],
           orderFields: ["createdAt desc"],
         },

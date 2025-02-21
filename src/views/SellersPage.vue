@@ -620,15 +620,15 @@ export default {
                 ? this.FilteringOperators.STRING_EQUAL
                 : this.FilteringOperators.STRING_NOT_EQUAL,
             },
-            {
-              property: "own",
-              value: this.isfilterByOwn([
-                UserRoleEnums.BDE,
-                UserRoleEnums.FRANCHISEE,
-              ]),
-              operator: this.FilteringOperators.CUSTOM,
-              groupingOperator: "AND",
-            },
+            // {
+            //   property: "own",
+            //   value: this.isfilterByOwn([
+            //     UserRoleEnums.BDE,
+            //     UserRoleEnums.FRANCHISEE,
+            //   ]),
+            //   operator: this.FilteringOperators.CUSTOM,
+            //   groupingOperator: "AND",
+            // },
             {
               property: "createdBy",
               value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
@@ -699,15 +699,15 @@ export default {
                 ? this.FilteringOperators.STRING_EQUAL
                 : this.FilteringOperators.STRING_NOT_EQUAL,
             },
-            {
-              property: "own",
-              value: this.isfilterByOwn([
-                UserRoleEnums.BDE,
-                UserRoleEnums.FRANCHISEE,
-              ]),
-              operator: this.FilteringOperators.CUSTOM,
-              groupingOperator: "AND",
-            },
+            // {
+            //   property: "own",
+            //   value: this.isfilterByOwn([
+            //     UserRoleEnums.BDE,
+            //     UserRoleEnums.FRANCHISEE,
+            //   ]),
+            //   operator: this.FilteringOperators.CUSTOM,
+            //   groupingOperator: "AND",
+            // },
             {
               property: "createdBy",
               value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
