@@ -257,7 +257,7 @@
       <v-col cols="1">
        
     
-                    <v-icon left small class="mr-1" @click="triggerFileInput('fileUploader')">mdi-paperclip</v-icon>
+                    <v-icon left small class="ml-3" @click="triggerFileInput('fileUploader')">mdi-paperclip</v-icon>
                 
                     <input
                       ref="fileUploader"
@@ -268,9 +268,12 @@
                     />
     
         </v-col>
+        <strong class="ma-1">:</strong>
+       
 
-        <v-col cols='10'>
-          <div style="border: 1px solid gray; border-radius: 5px; min-height: 53px; padding: 8px;">
+        <v-col cols='9'>
+         
+          <div style="border: 1px solid gray; border-radius: 5px; min-height: 53px; padding: 8px; width:97%;"  class="ml-2 mr-3" >
       <!-- Display selected files as chips -->
       <v-chip
         v-for="(file, index) in files"
@@ -283,6 +286,9 @@
         <v-icon @click="removeFile(index)" class="ml-2" color="blue">mdi-close</v-icon>
       </v-chip>
           </div>
+      </v-col >
+      <v-col cols='1'>
+
       </v-col>
     </v-row>
 
@@ -327,6 +333,7 @@ export default {
     return {
       // emailTypeDescription:"",
       files: [],
+      signature:null,
       selectedEmailType: null,
       selectedItem: "",
       primarySetToemails: [],
@@ -405,6 +412,7 @@ export default {
   },
   mounted() {
     this.getEmailTempalte();
+
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
@@ -441,15 +449,17 @@ export default {
       immediate: true,
     },
 
-    selectedEmailType(newVal) {
-      if (newVal) {
-        this.IccTo=this.selectedEmailType && this.commissionAgreemetICC[this.selectedEmailType] ? this.commissionAgreemetICC[this.selectedEmailType]:[];
-        this.getEmailTempalteDetail();
-      }
-    },
+    // selectedEmailType(newVal) {
+    //   if (newVal) {
+    //     this.IccTo=this.selectedEmailType && this.commissionAgreemetICC[this.selectedEmailType] ? this.commissionAgreemetICC[this.selectedEmailType]:[];
+    //     this.getEmailTempalteDetail();
+    //   }
+    // },
 
     //
+
   },
+
 
   methods: {
     ...mapActions(["setProcessing"]),
@@ -478,30 +488,65 @@ console.log(this.files);
 
     },
     updateText() {
-      this.selectedItem = this.emailTypes.find(
-        (item) => item.id === this.selectedEmailType
-      );
-      this.emailContent.emailTypeDescription = this.selectedItem
-        ? this.selectedItem.description
-        : "";
+      // this.selectedItem = this.emailTypes.find(
+      //   (item) => item.id === this.selectedEmailType
+      // );
+      // this.emailContent.emailTypeDescription = this.selectedItem
+      //   ? this.selectedItem.description
+      //   : "";
 
-      this.fetchSignature();
+        this.IccTo=this.selectedEmailType && this.commissionAgreemetICC[this.selectedEmailType] ? this.commissionAgreemetICC[this.selectedEmailType]:[];
+        if(sessionStorage.getItem("userEmail")){
+          this.fetchSignature();
+
+        }  else{
+          this.selectedEmailType=null;
+          this.emailTempalteDetailBody="";
+          this.IccTo=null;
+          EventBus.emit("showToast", {
+          type: "error",
+          message: "You are not logged into your Gmail account.",
+          toastId: "00003",
+        });
+
+        }  
+
+      
     },
+    // fetchSignature() {
+    //   Service.fetchSignature(
+    //     {},
+    //     (resopnse) => {
+    //       //   console.log(">>>>>>>>Signature", signature);
+    //       const signature = resopnse.data.sendAs[0].signature;
+
+    //       if (this.emailTempalteDetailBody) {
+    //         this.emailTempalteDetailBody = this.emailTempalteDetailBody.replace(
+    //           "SenderName",
+    //           signature
+    //         ); // Append signature here
+    //       } else {
+    //         console.error("emailTempalteDetailBodydata is undefined or null");
+    //       }
+    //     },
+    //     (error) => {
+    //       EventBus.emit("showToast", {
+    //         type: "error",
+    //         message: "Error fetching signature: " + error,
+    //         toastId: "00003",
+    //       });
+    //       console.log("Error fetching signature:", error);
+    //     }
+    //   );
+    // },
     fetchSignature() {
-      Service.fetchSignature(
+       Service.fetchSignature(
         {},
         (resopnse) => {
           //   console.log(">>>>>>>>Signature", signature);
-          const signature = resopnse.data.sendAs[0].signature;
-
-          if (this.emailTempalteDetailBody) {
-            this.emailTempalteDetailBody = this.emailTempalteDetailBody.replace(
-              "SenderName",
-              signature
-            ); // Append signature here
-          } else {
-            console.error("emailTempalteDetailBodydata is undefined or null");
-          }
+           this.signature = resopnse.data.sendAs[0].signature;
+           this.getEmailTempalteDetail();
+       
         },
         (error) => {
           EventBus.emit("showToast", {
@@ -512,7 +557,9 @@ console.log(this.files);
           console.log("Error fetching signature:", error);
         }
       );
+
     },
+
     handleEmailInput(newEmails) {
       this.primaryTo = newEmails.filter((email) => this.isValidEmail(email)); // Allow only valid emails
     },
@@ -659,6 +706,12 @@ console.log(emailString);
               message: "Email sent!",
               toastId: response.data.labelIds[0],
             });
+            this.emailTempalteDetailBody="";
+            this.selectedEmailType=null;
+            this.files=[];
+            this.primaryTo = this.primaryToEmails;
+            this.ccTo = this.ccToEmails;
+            this.IccTo=null;
           },
           (error) => {
             EventBus.emit("showToast", {
@@ -803,7 +856,8 @@ console.log(emailString);
         .filter((email) => email.type === "Primary")
         .map((email) => email.name);
       //   this.primarySetToemails=this.primaryToEmails;
-      (this.primaryTo = this.primaryToEmails),
+      this.primaryTo = this.primaryToEmails;
+
         (this.ccToEmails = this.seller.emails
           .filter((email) => email.type === "CC")
           .map((email) => email.name));
@@ -855,8 +909,8 @@ console.log(emailString);
         //     this.getUserDetails.salutation + " " + this.getUserDetails.fullName;
           if (this.emailTempalteDetailBody) {
             this.emailTempalteDetailBody = this.emailTempalteDetailBody
-              .replace("SellerName", sellerName);
-            //   .replace("SenderName", senderName);
+              .replace("SellerName", sellerName)
+              .replace("SenderName", this.signature);
             // const base64Encoded = btoa(unescape(encodeURIComponent(this.emailTempalteDetailBody)));
           } else {
             console.error("emailTempalteDetailBodydata is undefined or null");
