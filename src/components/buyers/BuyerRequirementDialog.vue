@@ -136,6 +136,7 @@
                           </h2>
                           <h3 class="mb-0">
                             {{ "ID: " + item.propertyItemCol.propertyId }}
+                          </h3>
                             <h4 class="mb-0">
                               {{ "Project: " + item.propertyItemCol.projectName }}
                             </h4>
@@ -143,7 +144,7 @@
                       {{ "Name: " + item.propertyItemCol.name }}
                     </h4> -->
                             <h4 class="mb-0">{{ item.propertyItemCol.budget }}</h4>
-                          </h3>
+                         
                         </span>
                       </template>
 
