@@ -2985,7 +2985,7 @@ export default {
           limit: totalCount,
           descending: false,
           filterData: [],
-          orderFields: ["createdAt desc"],
+          orderFields: ["name desc"]
         },
       };
 

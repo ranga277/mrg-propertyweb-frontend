@@ -1749,13 +1749,24 @@ export default {
     pushAddItem(val, obj, dst) {
       switch (obj.title) {
         case "Tower Based Facility":
-          console.log(val, this.selectedTowerIdx);
-          this.requestObj.towers[this.selectedTowerIdx].features.push({
-            name: val,
-            selected: true,
-            checkBoxVisible: true,
-          });
+          if (
+            this.requestObj.towers[this.selectedTowerIdx].features.some(
+              (feature) =>
+                feature.name.toLowerCase().replace(/\s+/g, "") ===
+                val.trim().toLowerCase().replace(/\s+/g, "")
+            )
+          ) {
+            // console.log("------FEATURE EXISTS------");
 
+            this.Alert.error("Alredy Existing in Tower Based Facilities !", true);
+          } else {
+            console.log(val, this.selectedTowerIdx);
+            this.requestObj.towers[this.selectedTowerIdx].features.push({
+              name: val,
+              selected: true,
+              checkBoxVisible: true,
+            });
+          }
           break;
         case "Common Facility":
           this.createCommon(
@@ -2002,14 +2013,17 @@ export default {
       const normalizedFeature = name.trim().toLowerCase().replace(/\s+/g, "");
       var exists = false;
 
-      
       if (type == CommonEnums.APARTMENT_PROJECT_COMMON_FACILITIES) {
-        exists = this.requestObj.commonFacilities.some((feature) => feature.name.toLowerCase().replace(/\s+/g, "") === normalizedFeature);
+        exists = this.requestObj.commonFacilities.some(
+          (feature) =>
+            feature.name.toLowerCase().replace(/\s+/g, "") === normalizedFeature
+        );
       } else if (
         type == CommonEnums.APARTMENT_PROJECT_RECREATIONAL_FACILITIES
       ) {
         exists = this.requestObj.additionalFeatures.some(
-          (feature) => feature.name.toLowerCase().replace(/\s+/g, "") === normalizedFeature
+          (feature) =>
+            feature.name.toLowerCase().replace(/\s+/g, "") === normalizedFeature
         );
       } else {
         var hType = this.getFeatureKey(type);

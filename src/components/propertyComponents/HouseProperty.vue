@@ -937,6 +937,7 @@
                             <v-icon
                               class="ml-6"
                               :color="primaryColor"
+                              :disabled="idx !== (requestObj.floors.length - 1)"
                               @click="removeFloor(idx)"
                             >
                               mdi-close
@@ -4083,11 +4084,11 @@ export default {
       if (this.requestObj.floors.length > 0) {
         for (let index = 0; index < this.requestObj.floors.length; index++) {
           const element = this.requestObj.floors[index];
-          if (index == 0) {
-            element.name = "Ground Floor";
-          } else {
-            element.name = "Floor " + index;
-          }
+          // if (index == 0) {
+          //   element.name = "Ground Floor";
+          // } else {
+          //   element.name = "Floor " + index;
+          // }
           totalBedrooms = totalBedrooms + element.noOfBedRooms;
           totalAttachedBathrooms =
             totalAttachedBathrooms + element.noOfAttachedBathrooms;
