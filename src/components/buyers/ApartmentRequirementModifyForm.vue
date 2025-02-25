@@ -1098,7 +1098,7 @@ export default {
     searchClicked(propertyClass) {
       if (propertyClass == PropertyTypeEnums.APARTMENT) {
         if (this.minPriceError || this.maxPriceError) {
-          console.log("ERRORR---", this.minPriceError, this.maxPriceError);
+          // console.log("ERRORR---", this.minPriceError, this.maxPriceError);
           this.scrollIntoErrorField();
         } else {
           if (this.requirementMode == "NEW") this.createBuyerRequirement();
@@ -1122,10 +1122,10 @@ export default {
         if (!this.inputObj.budgetMin || this.inputObj.budgetMin <= 0) {
           this.minPriceError = true;
           this.minPriceErrorMsg = "Minimum Budget cannot be empty or 0.";
-        } else if (this.inputObj.budgetMin > this.inputObj.expectedBudget) {
+        } else if (this.inputObj.budgetMin >= this.inputObj.expectedBudget) {
           this.minPriceError = true;
           this.minPriceErrorMsg =
-            "Minimum Budget cannot be greater than Expected Budget.";
+            "Minimum Budget cannot be greater than or equal to Expected Budget.";
         } else {
           this.minPriceError = false;
           this.minPriceErrorMsg = "";
@@ -1138,10 +1138,10 @@ export default {
           this.minPriceError = true;
           this.minPriceErrorMsg = "Minimum Budget cannot be empty or 0.";
         } else if (this.inputObj.budgetMax) {
-          if (this.inputObj.budgetMin > this.inputObj.budgetMax) {
+          if (this.inputObj.budgetMin >= this.inputObj.budgetMax) {
             this.minPriceError = true;
             this.minPriceErrorMsg =
-              "Minimum Budget cannot be greater than Maximum Budget.";
+              "Minimum Budget cannot be greater than or equal to Maximum Budget.";
           } else {
             this.minPriceError = false;
             this.minPriceErrorMsg = "";
@@ -1160,10 +1160,10 @@ export default {
         if (!this.inputObj.budgetMax) {
           this.maxPriceError = true;
           this.maxPriceErrorMsg = "Maximum Budget cannot be empty.";
-        } else if (this.inputObj.budgetMax < this.inputObj.expectedBudget) {
+        } else if (this.inputObj.budgetMax <= this.inputObj.expectedBudget) {
           this.maxPriceError = true;
           this.maxPriceErrorMsg =
-            "Maximum Budget cannot be less than Expected Budget.";
+            "Maximum Budget cannot be less than or equal to Expected Budget.";
         } else {
           this.maxPriceError = false;
           this.maxPriceErrorMsg = "";
@@ -1176,10 +1176,10 @@ export default {
           this.maxPriceError = true;
           this.maxPriceErrorMsg = "Maximum Budget cannot be empty.";
         } else if (this.inputObj.budgetMin) {
-          if (this.inputObj.budgetMax < this.inputObj.budgetMin) {
+          if (this.inputObj.budgetMax <= this.inputObj.budgetMin) {
             this.maxPriceError = true;
             this.maxPriceErrorMsg =
-              "Maximum Budget cannot be less than Minimum Budget.";
+              "Maximum Budget cannot be less than or equal to Minimum Budget.";
           } else {
             this.maxPriceError = false;
             this.maxPriceErrorMsg = "";
