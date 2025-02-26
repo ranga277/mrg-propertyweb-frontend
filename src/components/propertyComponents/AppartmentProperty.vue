@@ -2985,7 +2985,7 @@ export default {
           limit: totalCount,
           descending: false,
           filterData: [],
-          orderFields: ["name desc"]
+          orderFields: ["createdAt desc"]
         },
       };
 
@@ -2997,6 +2997,7 @@ export default {
             element.nameWithId = element.projectId + " - " + element.name;
           }
           this.projectsList = response.data;
+          this.projectsList.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
           // this.projectsList.push({ name: "No Project", projectId: "" });
         },
         (error) => {
