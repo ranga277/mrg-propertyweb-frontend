@@ -286,7 +286,10 @@
 
                   <v-row
                     class="rowContainerWrapper"
-                    v-if="!this.$route.query.id"
+                    v-if="
+                      !this.$route.query.id &&
+                      !checkUserPermissions([UserRoleEnums.FRANCHISEE])
+                    "
                     style="display: flex; align-items: center"
                   >
                     <v-col
@@ -2967,7 +2970,6 @@ export default {
           this.getApartmentProjectList(response.data.count);
         },
         (error) => {
-          
           this.Alert.error(
             error.response
               ? error.response.data.fault.description
@@ -2985,7 +2987,7 @@ export default {
           limit: totalCount,
           descending: false,
           filterData: [],
-          orderFields: ["name desc"]
+          orderFields: ["createdAt desc"],
         },
       };
 
@@ -2997,6 +2999,9 @@ export default {
             element.nameWithId = element.projectId + " - " + element.name;
           }
           this.projectsList = response.data;
+          this.projectsList.sort((a, b) =>
+            a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
+          );
           // this.projectsList.push({ name: "No Project", projectId: "" });
         },
         (error) => {
@@ -3928,8 +3933,8 @@ export default {
       if (!year) return null;
       const currentDate = new Date();
       var diffYears = currentDate.getFullYear() - year;
-      if(diffYears == 0){
-        diffYears = "< 1"
+      if (diffYears == 0) {
+        diffYears = "< 1";
       }
       return diffYears + " Years";
     },

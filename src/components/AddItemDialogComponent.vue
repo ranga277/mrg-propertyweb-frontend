@@ -38,6 +38,7 @@
                 density="compact"
                 v-model.number="distance"
                 placeholder="Enter distance"
+                v-on:keypress="isFloatNumber($event)"
               >
               </v-text-field>
             </div>
@@ -131,6 +132,20 @@ export default {
         this.distance = 0;
         this.gated = false;
       }
+    },
+    isFloatNumber(e) {
+      let char = String.fromCharCode(e.keyCode);
+      let inputValue = e.target.value;
+      if (/^[0-9]$/.test(char)) {
+        // if (inputValue.length === 0 && char === "0") {
+        //   e.preventDefault();
+        // }
+        return true;
+      }
+      if (char === "." && inputValue.length > 0 && !inputValue.includes(".")) {
+        return true;
+      }
+      e.preventDefault();
     },
   },
   created() {
