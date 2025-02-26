@@ -114,12 +114,12 @@
           <div
             :style="{
               color:
-                setSellerName(dataObj) == 'Private Seller' ? '#B12721' : '',
+                setSeller(dataObj) == 'Private Seller' ? '#B12721' : '',
               fontWeight:
-                setSellerName(dataObj) == 'Private Seller' ? 'bold' : '',
+                setSeller(dataObj) == 'Private Seller' ? 'bold' : '',
             }"
           >
-            : {{ setSellerName(dataObj) }}
+            : {{ setSeller(dataObj) }}
           </div>
         </v-col>
       </v-row>
@@ -920,6 +920,8 @@ import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json"
 import { UserRoleEnums } from "@/commons/enums";
 import { mapGetters } from "vuex";
 import ApartmentProjectInfo from "@/components/properties/ProjectInfo/ApartmentProjectInfo.vue";
+import Service from "@/services/api.service";
+import { mapActions } from "vuex";
 
 export default {
   data() {
@@ -933,6 +935,8 @@ export default {
       rent: false,
       sell: false,
       showProjectDetails: false,
+      sellerObj: {},
+      sellerVal: "",
     };
   },
   components: {
@@ -964,16 +968,19 @@ export default {
   },
   created() {
     this.dataObj = this.unitRequestObj;
+    this.getSeller(this.dataObj.sellerId);
     this.propertyProjectRequestObj = this.projectRequestObj;
     this.categoryList = JSON.parse(JSON.stringify(SubCategoriesJson))[
       PropertyTypeEnums.APARTMENT
     ];
     this.setRentOrSell(this.dataObj.rentOrSell);
+    
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
   },
   methods: {
+    ...mapActions(["setProcessing"]),
     filterCategoryList(list) {
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
@@ -999,63 +1006,147 @@ export default {
     checkUserPermissions(permission) {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },
+    setSeller(item) {
+      this.setProcessing(true);
+      this.getSeller(item.sellerId);
+      this.setProcessing(false);
+      return this.sellerVal;
+    },
     setSellerName(item) {
+     console.log("Get seller",this.sellerObj.type);
+     
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
         if (this.getUserDetails.transactionType == "RENT") {
           if (item.rentAgentId == this.getUser.id) {
             if ((item.sellerSalutation + " " + item.sellerName).length > 22) {
-              return (
+              if(this.sellerObj.type == "COOPERATE") {
+                this.sellerVal =  (
+                (item.sellerName).substring(
+                  0,
+                  21
+                ) + "..."
+              );
+              } else {
+                this.sellerVal =  (
                 (item.sellerSalutation + " " + item.sellerName).substring(
                   0,
                   21
                 ) + "..."
               );
+              }
+              // return (
+              //   (item.sellerSalutation + " " + item.sellerName).substring(
+              //     0,
+              //     21
+              //   ) + "..."
+              // );
             } else {
               if (item.sellerName.length > 0) {
-                return item.sellerSalutation + " " + item.sellerName;
+                if(this.sellerObj.type == "COOPERATE") {
+                this.sellerVal =  item.sellerName;
               } else {
-                return "---";
+                this.sellerVal =  item.sellerSalutation + " " + item.sellerName;
+              }
+              } else {
+                this.sellerVal =  "---";
               }
             }
           } else {
-            return "Private Seller";
+            this.sellerVal =  "Private Seller";
           }
         } else if (this.getUserDetails.transactionType == "SELL") {
           if (item.sellAgentId == this.getUser.id) {
             if ((item.sellerSalutation + " " + item.sellerName).length > 22) {
-              return (
+              if(this.sellerObj.type == "COOPERATE") {
+                this.sellerVal =  (
+                (item.sellerName).substring(
+                  0,
+                  21
+                ) + "..."
+              );
+              } else {
+                this.sellerVal =  (
                 (item.sellerSalutation + " " + item.sellerName).substring(
                   0,
                   21
                 ) + "..."
               );
+              }
             } else {
               if (item.sellerName.length > 0) {
-                return item.sellerSalutation + " " + item.sellerName;
+                if(this.sellerObj.type == "COOPERATE") {
+                this.sellerVal =  item.sellerName;
               } else {
-                return "---";
+                this.sellerVal =  item.sellerSalutation + " " + item.sellerName;
+              }
+              } else {
+                this.sellerVal =  "---";
               }
             }
           } else {
-            return "Private Seller";
+            this.sellerVal =  "Private Seller";
           }
         }
       } else {
         if ((item.sellerSalutation + " " + item.sellerName).length > 22) {
-          return (
-            (item.sellerSalutation + " " + item.sellerName).substring(0, 21) +
-            "..."
-          );
+          if(this.sellerObj.type == "COOPERATE") {
+                this.sellerVal =  (
+                (item.sellerName).substring(
+                  0,
+                  21
+                ) + "..."
+              );
+              } else {
+                this.sellerVal =  (
+                (item.sellerSalutation + " " + item.sellerName).substring(
+                  0,
+                  21
+                ) + "..."
+              );
+              }
         } else {
           if (item.sellerName.length > 0) {
-            return item.sellerSalutation + " " + item.sellerName;
+            if(this.sellerObj.type == "COOPERATE") {
+                this.sellerVal =  item.sellerName;
+              } else {
+                this.sellerVal =  item.sellerSalutation + " " + item.sellerName;
+              }
           } else {
-            return "---";
+            this.sellerVal =  "---";
           }
         }
       }
+    },
+    getSeller(item) {
+      //this.setProcessing(true);
+      this.loadingData = true;
+      const options = {
+        id: item,
+        data: {},
+      };
+
+      Service.getSeller(
+        options,
+        (response) => {
+          this.loadingData = false;
+          this.sellerObj = response.data;
+          //this.setProcessing(false);
+          this.setSellerName(this.dataObj);
+        },
+        (error) => {
+          this.loadingData = false;
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+          //this.setProcessing(false);
+        }
+      );
+      
     },
     getWithCommas(data) {
       return CommonFunctions.numberWithCommas(data);
