@@ -27,6 +27,7 @@ import PopupTestPage from "@/views/PopupTestPage.vue";
 import PromotionsPage from '@/views/PromotionsPage.vue';
 import CalendarPage from '@/views/CalendarPage.vue';
 import ProjectDetailsPage from '@/views/ProjectDetailsPage.vue'
+import CallListPage from '@/views/CallListPage.vue';
 
 const routes = [
   {
@@ -165,6 +166,11 @@ const routes = [
     path: "/promotions",
     name: "PromotionsPage",
     component: PromotionsPage
+  },
+  {
+    path: "/call_list",
+    name: "CallListPage",
+    component: CallListPage
   },
 
 ];
