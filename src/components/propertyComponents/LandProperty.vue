@@ -288,7 +288,10 @@
 
                   <v-row
                     class="rowContainerWrapper"
-                    v-if="!this.$route.query.id"
+                    v-if="
+                      !this.$route.query.id &&
+                      !checkUserPermissions([UserRoleEnums.FRANCHISEE])
+                    "
                     style="display: flex; align-items: center"
                   >
                     <v-col
@@ -2189,16 +2192,16 @@
                                 <div
                                   class="rowContainerWrapper"
                                   @click="addNewItem('Landmark', true)"
-                                  style="display: flex; align-items: center; cursor: pointer"
+                                  style="
+                                    display: flex;
+                                    align-items: center;
+                                    cursor: pointer;
+                                  "
                                 >
-                                  <v-icon
-                                    :color="primaryColor"
-                                    class="pr-2"
+                                  <v-icon :color="primaryColor" class="pr-2"
                                     >mdi-plus</v-icon
                                   >
-                                  <div
-                                    :style="{ color: primaryColor }"
-                                  >
+                                  <div :style="{ color: primaryColor }">
                                     Add New
                                   </div>
                                 </div>
@@ -2285,16 +2288,16 @@
                                 <div
                                   class="rowContainerWrapper"
                                   @click="addNewItem('Town', true)"
-                                  style="display: flex; align-items: center; cursor: pointer"
+                                  style="
+                                    display: flex;
+                                    align-items: center;
+                                    cursor: pointer;
+                                  "
                                 >
-                                  <v-icon
-                                    :color="primaryColor"
-                                    class="pr-2"
+                                  <v-icon :color="primaryColor" class="pr-2"
                                     >mdi-plus</v-icon
                                   >
-                                  <div
-                                    :style="{ color: primaryColor }"
-                                  >
+                                  <div :style="{ color: primaryColor }">
                                     Add New
                                   </div>
                                 </div>
@@ -2381,16 +2384,16 @@
                                 <div
                                   class="rowContainerWrapper"
                                   @click="addNewItem('Bus Stop', true)"
-                                  style="display: flex; align-items: center; cursor: pointer"
+                                  style="
+                                    display: flex;
+                                    align-items: center;
+                                    cursor: pointer;
+                                  "
                                 >
-                                  <v-icon
-                                    :color="primaryColor"
-                                    class="pr-2"
+                                  <v-icon :color="primaryColor" class="pr-2"
                                     >mdi-plus</v-icon
                                   >
-                                  <div
-                                    :style="{ color: primaryColor }"
-                                  >
+                                  <div :style="{ color: primaryColor }">
                                     Add New
                                   </div>
                                 </div>
@@ -2479,16 +2482,16 @@
                                 <div
                                   class="rowContainerWrapper"
                                   @click="addNewItem('Railway Station', true)"
-                                  style="display: flex; align-items: center; cursor: pointer"
+                                  style="
+                                    display: flex;
+                                    align-items: center;
+                                    cursor: pointer;
+                                  "
                                 >
-                                  <v-icon
-                                    :color="primaryColor"
-                                    class="pr-2"
+                                  <v-icon :color="primaryColor" class="pr-2"
                                     >mdi-plus</v-icon
                                   >
-                                  <div
-                                    :style="{ color: primaryColor }"
-                                  >
+                                  <div :style="{ color: primaryColor }">
                                     Add New
                                   </div>
                                 </div>
@@ -2543,7 +2546,9 @@
                                           icon
                                           color="red"
                                           size="30"
-                                          @click="deleteItem(item, 'railwayStations')"
+                                          @click="
+                                            deleteItem(item, 'railwayStations')
+                                          "
                                         >
                                           <v-icon size="20">mdi-delete</v-icon>
                                         </v-btn>
@@ -2575,16 +2580,16 @@
                                 <div
                                   class="rowContainerWrapper"
                                   @click="addNewItem('Metro Station', true)"
-                                  style="display: flex; align-items: center; cursor: pointer"
+                                  style="
+                                    display: flex;
+                                    align-items: center;
+                                    cursor: pointer;
+                                  "
                                 >
-                                  <v-icon
-                                    :color="primaryColor"
-                                    class="pr-2"
+                                  <v-icon :color="primaryColor" class="pr-2"
                                     >mdi-plus</v-icon
                                   >
-                                  <div
-                                    :style="{ color: primaryColor }"
-                                  >
+                                  <div :style="{ color: primaryColor }">
                                     Add New
                                   </div>
                                 </div>
@@ -2639,7 +2644,9 @@
                                           icon
                                           color="red"
                                           size="30"
-                                          @click="deleteItem(item, 'metroStations')"
+                                          @click="
+                                            deleteItem(item, 'metroStations')
+                                          "
                                         >
                                           <v-icon size="20">mdi-delete</v-icon>
                                         </v-btn>
