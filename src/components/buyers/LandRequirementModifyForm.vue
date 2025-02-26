@@ -151,16 +151,20 @@
         </div>
         <div style="flex: 1 0 auto">
           <v-text-field
+            class="custom-error-field"
             v-model.number="inputObj.landAreaPerchMin"
             type="number"
+            min="0"
             variant="outlined"
             density="compact"
             persistent-counter
             placeholder="Number"
             bg-color="white"
-            hide-details
             :disabled="!inputObj.landAreaPerchFilter"
             v-on:keypress="isNumberPositive($event)"
+            :error="minAreaPerchError"
+            :error-messages="minAreaPerchErrorMsg"
+            @blur="validateOnBlurAreaPerch"
           ></v-text-field>
         </div>
       </div>
@@ -173,16 +177,20 @@
         </div>
         <div style="flex: 1 0 auto">
           <v-text-field
+            class="custom-error-field"
             v-model.number="inputObj.landAreaPerchMax"
             type="number"
+            min="0"
             variant="outlined"
             density="compact"
             persistent-counter
             placeholder="Number"
             bg-color="white"
-            hide-details
             :disabled="!inputObj.landAreaPerchFilter"
             v-on:keypress="isNumberPositive($event)"
+            :error="maxAreaPerchError"
+            :error-messages="maxAreaPerchErrorMsg"
+            @blur="validateOnBlurAreaPerch"
           ></v-text-field>
         </div>
       </div>
@@ -262,13 +270,12 @@
             variant="outlined"
             density="compact"
             bg-color="white"
-            hide-details
             :disabled="!inputObj.budgetFilter"
             @input="onInput($event, 'budgetMin')"
             v-on:keypress="blockFirstZero($event, 'budgetMin')"
             :error="minPriceError"
             :error-messages="minPriceErrorMsg"
-            @blur="validateMinPrice"
+            @blur="validateOnBlur"
           ></v-text-field>
         </div>
       </div>
@@ -287,13 +294,12 @@
             variant="outlined"
             density="compact"
             bg-color="white"
-            hide-details
             :disabled="!inputObj.budgetFilter"
             @input="onInput($event, 'budgetMax')"
             v-on:keypress="blockFirstZero($event, 'budgetMax')"
             :error="maxPriceError"
             :error-messages="maxPriceErrorMsg"
-            @blur="validateMaxPrice"
+            @blur="validateOnBlur"
           ></v-text-field>
         </div>
       </div>
@@ -856,6 +862,10 @@ export default {
       maxPriceError: false,
       minPriceErrorMsg: "",
       maxPriceErrorMsg: "",
+      minAreaPerchError: false,
+      maxAreaPerchError: false,
+      minAreaPerchErrorMsg: "",
+      maxAreaPerchErrorMsg: "",
     };
   },
   components: {
@@ -993,10 +1003,9 @@ export default {
       }
     },
     landAreaPerchFilterChanged() {
-      if (!this.inputObj.landAreaPerchFilter) {
-        this.inputObj.landAreaPerchMax = 0;
-        this.inputObj.landAreaPerchMin = 0;
-      }
+      this.inputObj.landAreaPerchMax = 0;
+      this.inputObj.landAreaPerchMin = 0;
+      this.validateOnBlurAreaPerch();
     },
     budgetFilterChanged() {
       this.inputObj.budgetMax = 0;
@@ -1090,7 +1099,12 @@ export default {
     },
     searchClicked(propertyClass) {
       if (propertyClass == PropertyTypeEnums.LAND) {
-        if (this.minPriceError || this.maxPriceError) {
+        if (
+          this.minPriceError ||
+          this.maxPriceError ||
+          this.minAreaPerchError ||
+          this.maxAreaPerchError
+        ) {
           // console.log("ERRORR---", this.minPriceError, this.maxPriceError);
           this.scrollIntoErrorField();
         } else {
@@ -1110,15 +1124,19 @@ export default {
         }
       }, 100);
     },
+    validateOnBlur() {
+      this.validateMinPrice();
+      this.validateMaxPrice();
+    },
     validateMinPrice() {
       if (this.inputObj.expectedBudget && this.inputObj.expectedBudget !== 0) {
         if (!this.inputObj.budgetMin || this.inputObj.budgetMin <= 0) {
           this.minPriceError = true;
           this.minPriceErrorMsg = "Minimum Budget cannot be empty or 0.";
-        } else if (this.inputObj.budgetMin >= this.inputObj.expectedBudget) {
+        } else if (this.inputObj.budgetMin > this.inputObj.expectedBudget) {
           this.minPriceError = true;
           this.minPriceErrorMsg =
-            "Minimum Budget cannot be greater than or equal to Expected Budget.";
+            "Minimum Budget cannot be greater than Expected Budget.";
         } else {
           this.minPriceError = false;
           this.minPriceErrorMsg = "";
@@ -1140,9 +1158,9 @@ export default {
             this.minPriceErrorMsg = "";
           }
         } else {
-            this.minPriceError = false;
-            this.minPriceErrorMsg = "";
-          }
+          this.minPriceError = false;
+          this.minPriceErrorMsg = "";
+        }
       } else {
         this.minPriceError = false;
         this.minPriceErrorMsg = "";
@@ -1153,10 +1171,10 @@ export default {
         if (!this.inputObj.budgetMax) {
           this.maxPriceError = true;
           this.maxPriceErrorMsg = "Maximum Budget cannot be empty.";
-        } else if (this.inputObj.budgetMax <= this.inputObj.expectedBudget) {
+        } else if (this.inputObj.budgetMax < this.inputObj.expectedBudget) {
           this.maxPriceError = true;
           this.maxPriceErrorMsg =
-            "Maximum Budget cannot be less than or equal to Expected Budget.";
+            "Maximum Budget cannot be less than Expected Budget.";
         } else {
           this.maxPriceError = false;
           this.maxPriceErrorMsg = "";
@@ -1178,12 +1196,76 @@ export default {
             this.maxPriceErrorMsg = "";
           }
         } else {
-            this.minPriceError = false;
-            this.minPriceErrorMsg = "";
-          }
+          this.minPriceError = false;
+          this.minPriceErrorMsg = "";
+        }
       } else {
         this.maxPriceError = false;
         this.maxPriceErrorMsg = "";
+      }
+    },
+    validateOnBlurAreaPerch() {
+      this.validateMinAreaPerch();
+      this.validateMaxAreaPerch();
+    },
+    validateMinAreaPerch() {
+      if (this.inputObj.landAreaPerchFilter) {
+        if (
+          !this.inputObj.landAreaPerchMin ||
+          this.inputObj.landAreaPerchMin <= 0
+        ) {
+          this.minAreaPerchError = true;
+          this.minAreaPerchErrorMsg =
+            "Minimum Extent Perches cannot be empty or 0.";
+        } else if (
+          this.inputObj.landAreaPerchMax ||
+          this.inputObj.landAreaPerchMax == 0
+        ) {
+          if (
+            this.inputObj.landAreaPerchMin >= this.inputObj.landAreaPerchMax
+          ) {
+            this.minAreaPerchError = true;
+            this.minAreaPerchErrorMsg =
+              "Minimum Extent Perches cannot be greater than or equal to Maximum Extent Perches.";
+          } else {
+            this.minAreaPerchError = false;
+            this.minAreaPerchErrorMsg = "";
+          }
+        } else {
+          this.minAreaPerchError = false;
+          this.minAreaPerchErrorMsg = "";
+        }
+      } else {
+        this.minAreaPerchError = false;
+        this.minAreaPerchErrorMsg = "";
+      }
+    },
+    validateMaxAreaPerch() {
+      if (this.inputObj.landAreaPerchFilter) {
+        if (!this.inputObj.landAreaPerchMax) {
+          this.maxAreaPerchError = true;
+          this.maxAreaPerchErrorMsg = "Maximum Extent Perches cannot be empty.";
+        } else if (
+          this.inputObj.landAreaPerchMin ||
+          this.inputObj.landAreaPerchMin == 0
+        ) {
+          if (
+            this.inputObj.landAreaPerchMax <= this.inputObj.landAreaPerchMin
+          ) {
+            this.maxAreaPerchError = true;
+            this.maxAreaPerchErrorMsg =
+              "Maximum Extent Perches cannot be less than or equal to Minimum Extent Perches.";
+          } else {
+            this.maxAreaPerchError = false;
+            this.maxAreaPerchErrorMsg = "";
+          }
+        } else {
+          this.maxAreaPerchError = false;
+          this.maxAreaPerchErrorMsg = "";
+        }
+      } else {
+        this.maxAreaPerchError = false;
+        this.maxAreaPerchErrorMsg = "";
       }
     },
   },
