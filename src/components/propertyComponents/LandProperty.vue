@@ -4586,7 +4586,7 @@ export default {
           returnVal = "boundaries";
           break;
         case CommonEnums.LAND_UTILITIES_AND_INFRASTRUCTURE:
-          returnVal = "utilitiesAndInfrastructure";
+          returnVal = "Utilities and Infrastructure";
           break;
 
         default:
