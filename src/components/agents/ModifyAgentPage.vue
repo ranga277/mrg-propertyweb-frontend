@@ -263,7 +263,7 @@
                 </div>
               </v-col>
               <v-col cols="12" md="12" class="pb-0">
-                <div style="display: flex; gap: 3%;">
+                <div style="display: flex; gap: 3%">
                   <div class="pb-2 mr-4" style="display: flex; gap: 5px">
                     Address
                     <!-- <div style="color: red">*</div> -->
@@ -487,6 +487,9 @@
                       required
                       @input="onInputPriceMin"
                       v-on:keypress="blockFirstZeroMin"
+                      :error="minPriceError"
+                      :error-messages="minPriceErrorMsg"
+                      @blur="validateOnBlur"
                     ></v-text-field>
                   </div>
                   <div style="display: flex; align-items: center; gap: 10px">
@@ -504,6 +507,9 @@
                       required
                       @input="onInputPriceMax"
                       v-on:keypress="blockFirstZeroMax"
+                      :error="maxPriceError"
+                      :error-messages="maxPriceErrorMsg"
+                      @blur="validateOnBlur"
                     ></v-text-field>
                   </div>
                 </div>
@@ -1099,6 +1105,10 @@ export default {
         "Please enter a valid email",
       formattedPriceMin: "",
       formattedPriceMax: "",
+      minPriceError: false,
+      maxPriceError: false,
+      minPriceErrorMsg: "",
+      maxPriceErrorMsg: "",
     };
   },
   mounted() {
@@ -1165,6 +1175,7 @@ export default {
       }
       this.formattedPriceMax = decimal ? `${integer}.${decimal}` : integer;
       this.priceRangeMax = parseFloat(input) || 0;
+      this.validateOnBlur();
     },
     onInputPriceMin(event) {
       let input = event.target.value.replace(/[^0-9.]/g, "");
@@ -1183,6 +1194,7 @@ export default {
       }
       this.formattedPriceMin = decimal ? `${integer}.${decimal}` : integer;
       this.priceRangeMin = parseFloat(input) || 0;
+      this.validateOnBlur();
     },
     formatPrice(value) {
       return Math.round(value).toLocaleString("en-US");
@@ -1539,6 +1551,8 @@ export default {
     },
     createAgent() {
       this.$refs.formAgent.validate();
+      this.validateMaxPrice();
+      this.validateMinPrice();
       this.scrollIntoErrorField();
       if (
         this.salutation &&
@@ -1547,8 +1561,8 @@ export default {
         this.propertyClass &&
         this.transactionType &&
         this.categories.length > 0 &&
-        this.priceRangeMax > 0 &&
-        this.priceRangeMin > 0 &&
+        !this.minPriceError && 
+        !this.maxPriceError &&
         (this.emails.length > 0
           ? this.emails.filter(
               (x) => x.name == "" && (x.type == "" || x.type == null)
@@ -1605,11 +1619,11 @@ export default {
             (error) => {
               console.log(error);
               this.Alert.error(
-            error.response
-              ? error.response.data.fault.description
-              : "Something went wrong !",
-            true
-          );
+                error.response
+                  ? error.response.data.fault.description
+                  : "Something went wrong !",
+                true
+              );
               this.setProcessing(false);
             }
           );
@@ -1620,6 +1634,8 @@ export default {
     },
     updateAgent() {
       this.$refs.formAgent.validate();
+      this.validateMaxPrice();
+      this.validateMinPrice();
       this.scrollIntoErrorField();
       if (
         this.salutation &&
@@ -1628,8 +1644,8 @@ export default {
         this.propertyClass &&
         this.transactionType &&
         this.categories.length > 0 &&
-        this.priceRangeMax > 0 &&
-        this.priceRangeMin > 0 &&
+        !this.minPriceError && 
+        !this.maxPriceError &&
         (this.emails.length > 0
           ? this.emails.filter(
               (x) => x.name == "" && (x.type == "" || x.type == null)
@@ -1690,11 +1706,11 @@ export default {
             (error) => {
               console.log(error);
               this.Alert.error(
-            error.response
-              ? error.response.data.fault.description
-              : "Something went wrong !",
-            true
-          );
+                error.response
+                  ? error.response.data.fault.description
+                  : "Something went wrong !",
+                true
+              );
               this.setProcessing(false);
             }
           );
@@ -1900,6 +1916,46 @@ export default {
         const element = this.categoryList[index];
         this.categories.push(element.value);
       }
+    },
+    validateOnBlur(){
+      this.validateMinPrice();
+      this.validateMaxPrice();
+    },
+    validateMinPrice() {
+      if (!this.priceRangeMin || this.priceRangeMin <= 0) {
+        this.minPriceError = true;
+        this.minPriceErrorMsg = "Minimum Price cannot be empty or 0.";
+      } else if (this.priceRangeMax) {
+        if (this.priceRangeMin >= this.priceRangeMax) {
+          this.minPriceError = true;
+          this.minPriceErrorMsg =
+            "Minimum Price cannot be greater than or equal Maximum Price.";
+        } else {
+          this.minPriceError = false;
+          this.minPriceErrorMsg = "";
+        }
+      } else {
+        this.minPriceError = false;
+        this.minPriceErrorMsg = "";
+      }
+    },
+    validateMaxPrice() {
+        if (!this.priceRangeMax) {
+          this.maxPriceError = true;
+          this.maxPriceErrorMsg = "Maximum Price cannot be empty.";
+        } else if (this.priceRangeMin) {
+          if (this.priceRangeMax <= this.priceRangeMin) {
+            this.maxPriceError = true;
+            this.maxPriceErrorMsg =
+              "Maximum Price cannot be less than or equal to Minimum Price.";
+          } else {
+            this.maxPriceError = false;
+            this.maxPriceErrorMsg = "";
+          }
+        } else {
+          this.minPriceError = false;
+          this.minPriceErrorMsg = "";
+        }
     },
   },
 };

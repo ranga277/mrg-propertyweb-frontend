@@ -288,7 +288,9 @@
 
                   <v-row
                     class="rowContainerWrapper"
-                    v-if="!this.$route.query.id"
+                    v-if="!this.$route.query.id && !checkUserPermissions([
+                                UserRoleEnums.FRANCHISEE
+                              ])"
                     style="display: flex; align-items: center"
                   >
                     <v-col
@@ -937,6 +939,7 @@
                             <v-icon
                               class="ml-6"
                               :color="primaryColor"
+                              :disabled="idx !== requestObj.floors.length - 1"
                               @click="removeFloor(idx)"
                             >
                               mdi-close
@@ -3002,23 +3005,22 @@
                                 style="display: flex; gap: 10px"
                               >
                                 <div style="display: flex">Landmarks</div>
-                                <v-row
+                                <div
                                   class="rowContainerWrapper"
                                   @click="addNewItem('Landmark', true)"
+                                  style="display: flex; align-items: center; cursor: pointer"
                                 >
                                   <v-icon
                                     :color="primaryColor"
                                     class="pr-2"
-                                    style="cursor: pointer"
                                     >mdi-plus</v-icon
                                   >
                                   <div
                                     :style="{ color: primaryColor }"
-                                    style="cursor: pointer"
                                   >
                                     Add New
                                   </div>
-                                </v-row>
+                                </div>
                               </v-row>
                               <v-row class="rowContainerWrapper">
                                 <v-col class="pa-0" cols="12" md="5">
@@ -3036,12 +3038,44 @@
                                       hide-default-footer
                                     >
                                       <template v-slot:[`item.name`]="{ item }">
-                                        {{ item.name }}
+                                        <v-text-field
+                                          v-model="item.name"
+                                          label="Edit Name"
+                                          variant="underlined"
+                                          density="compact"
+                                          hide-details
+                                          single-line
+                                          dense
+                                        ></v-text-field>
                                       </template>
                                       <template
                                         v-slot:[`item.distance`]="{ item }"
                                       >
-                                        {{ item.distance + " Km" }}
+                                        <v-text-field
+                                          v-model="item.distance"
+                                          label="Edit Distance"
+                                          variant="underlined"
+                                          density="compact"
+                                          hide-details
+                                          single-line
+                                          dense
+                                          suffix="Km"
+                                          v-on:keypress="
+                                            isFloatNumberDistance($event)
+                                          "
+                                        ></v-text-field>
+                                      </template>
+                                      <template
+                                        v-slot:[`item.actions`]="{ item }"
+                                      >
+                                        <v-btn
+                                          icon
+                                          color="red"
+                                          size="30"
+                                          @click="deleteItem(item, 'landmarks')"
+                                        >
+                                          <v-icon size="20">mdi-delete</v-icon>
+                                        </v-btn>
                                       </template>
                                     </v-data-table>
                                   </v-card>
@@ -3067,23 +3101,22 @@
                                 style="display: flex; gap: 10px"
                               >
                                 <div style="display: flex">Towns</div>
-                                <v-row
+                                <div
                                   class="rowContainerWrapper"
                                   @click="addNewItem('Town', true)"
+                                  style="display: flex; align-items: center; cursor: pointer"
                                 >
                                   <v-icon
                                     :color="primaryColor"
                                     class="pr-2"
-                                    style="cursor: pointer"
                                     >mdi-plus</v-icon
                                   >
                                   <div
                                     :style="{ color: primaryColor }"
-                                    style="cursor: pointer"
                                   >
                                     Add New
                                   </div>
-                                </v-row>
+                                </div>
                               </v-row>
                               <v-row class="rowContainerWrapper">
                                 <v-col class="pa-0" cols="12" md="5">
@@ -3101,12 +3134,44 @@
                                       hide-default-footer
                                     >
                                       <template v-slot:[`item.name`]="{ item }">
-                                        {{ item.name }}
+                                        <v-text-field
+                                          v-model="item.name"
+                                          label="Edit Name"
+                                          variant="underlined"
+                                          density="compact"
+                                          hide-details
+                                          single-line
+                                          dense
+                                        ></v-text-field>
                                       </template>
                                       <template
                                         v-slot:[`item.distance`]="{ item }"
                                       >
-                                        {{ item.distance + " Km" }}
+                                        <v-text-field
+                                          v-model="item.distance"
+                                          label="Edit Distance"
+                                          variant="underlined"
+                                          density="compact"
+                                          hide-details
+                                          single-line
+                                          dense
+                                          suffix="Km"
+                                          v-on:keypress="
+                                            isFloatNumberDistance($event)
+                                          "
+                                        ></v-text-field>
+                                      </template>
+                                      <template
+                                        v-slot:[`item.actions`]="{ item }"
+                                      >
+                                        <v-btn
+                                          icon
+                                          color="red"
+                                          size="30"
+                                          @click="deleteItem(item, 'towns')"
+                                        >
+                                          <v-icon size="20">mdi-delete</v-icon>
+                                        </v-btn>
                                       </template>
                                     </v-data-table>
                                   </v-card>
@@ -3132,23 +3197,22 @@
                                 style="display: flex; gap: 10px"
                               >
                                 <div style="display: flex">Bus Stops</div>
-                                <v-row
+                                <div
                                   class="rowContainerWrapper"
                                   @click="addNewItem('Bus Stop', true)"
+                                  style="display: flex; align-items: center; cursor: pointer"
                                 >
                                   <v-icon
                                     :color="primaryColor"
                                     class="pr-2"
-                                    style="cursor: pointer"
                                     >mdi-plus</v-icon
                                   >
                                   <div
                                     :style="{ color: primaryColor }"
-                                    style="cursor: pointer"
                                   >
                                     Add New
                                   </div>
-                                </v-row>
+                                </div>
                               </v-row>
                               <v-row class="rowContainerWrapper">
                                 <v-col class="pa-0" cols="12" md="5">
@@ -3166,12 +3230,44 @@
                                       hide-default-footer
                                     >
                                       <template v-slot:[`item.name`]="{ item }">
-                                        {{ item.name }}
+                                        <v-text-field
+                                          v-model="item.name"
+                                          label="Edit Name"
+                                          variant="underlined"
+                                          density="compact"
+                                          hide-details
+                                          single-line
+                                          dense
+                                        ></v-text-field>
                                       </template>
                                       <template
                                         v-slot:[`item.distance`]="{ item }"
                                       >
-                                        {{ item.distance + " Km" }}
+                                        <v-text-field
+                                          v-model="item.distance"
+                                          label="Edit Distance"
+                                          variant="underlined"
+                                          density="compact"
+                                          hide-details
+                                          single-line
+                                          dense
+                                          suffix="Km"
+                                          v-on:keypress="
+                                            isFloatNumberDistance($event)
+                                          "
+                                        ></v-text-field>
+                                      </template>
+                                      <template
+                                        v-slot:[`item.actions`]="{ item }"
+                                      >
+                                        <v-btn
+                                          icon
+                                          color="red"
+                                          size="30"
+                                          @click="deleteItem(item, 'busStops')"
+                                        >
+                                          <v-icon size="20">mdi-delete</v-icon>
+                                        </v-btn>
                                       </template>
                                     </v-data-table>
                                   </v-card>
@@ -3199,23 +3295,22 @@
                                 <div style="display: flex">
                                   Railway Stations
                                 </div>
-                                <v-row
+                                <div
                                   class="rowContainerWrapper"
                                   @click="addNewItem('Railway Station', true)"
+                                  style="display: flex; align-items: center; cursor: pointer"
                                 >
                                   <v-icon
                                     :color="primaryColor"
                                     class="pr-2"
-                                    style="cursor: pointer"
                                     >mdi-plus</v-icon
                                   >
                                   <div
                                     :style="{ color: primaryColor }"
-                                    style="cursor: pointer"
                                   >
                                     Add New
                                   </div>
-                                </v-row>
+                                </div>
                               </v-row>
                               <v-row class="rowContainerWrapper">
                                 <v-col class="pa-0" cols="12" md="5">
@@ -3233,12 +3328,46 @@
                                       hide-default-footer
                                     >
                                       <template v-slot:[`item.name`]="{ item }">
-                                        {{ item.name }}
+                                        <v-text-field
+                                          v-model="item.name"
+                                          label="Edit Name"
+                                          variant="underlined"
+                                          density="compact"
+                                          hide-details
+                                          single-line
+                                          dense
+                                        ></v-text-field>
                                       </template>
                                       <template
                                         v-slot:[`item.distance`]="{ item }"
                                       >
-                                        {{ item.distance + " Km" }}
+                                        <v-text-field
+                                          v-model="item.distance"
+                                          label="Edit Distance"
+                                          variant="underlined"
+                                          density="compact"
+                                          hide-details
+                                          single-line
+                                          dense
+                                          suffix="Km"
+                                          v-on:keypress="
+                                            isFloatNumberDistance($event)
+                                          "
+                                        ></v-text-field>
+                                      </template>
+                                      <template
+                                        v-slot:[`item.actions`]="{ item }"
+                                      >
+                                        <v-btn
+                                          icon
+                                          color="red"
+                                          size="30"
+                                          @click="
+                                            deleteItem(item, 'railwayStations')
+                                          "
+                                        >
+                                          <v-icon size="20">mdi-delete</v-icon>
+                                        </v-btn>
                                       </template>
                                     </v-data-table>
                                   </v-card>
@@ -3264,23 +3393,22 @@
                                 style="display: flex; gap: 10px"
                               >
                                 <div style="display: flex">Metro Stations</div>
-                                <v-row
+                                <div
                                   class="rowContainerWrapper"
                                   @click="addNewItem('Metro Station', true)"
+                                  style="display: flex; align-items: center; cursor: pointer"
                                 >
                                   <v-icon
                                     :color="primaryColor"
                                     class="pr-2"
-                                    style="cursor: pointer"
                                     >mdi-plus</v-icon
                                   >
                                   <div
                                     :style="{ color: primaryColor }"
-                                    style="cursor: pointer"
                                   >
                                     Add New
                                   </div>
-                                </v-row>
+                                </div>
                               </v-row>
                               <v-row class="rowContainerWrapper">
                                 <v-col class="pa-0" cols="12" md="5">
@@ -3298,12 +3426,46 @@
                                       hide-default-footer
                                     >
                                       <template v-slot:[`item.name`]="{ item }">
-                                        {{ item.name }}
+                                        <v-text-field
+                                          v-model="item.name"
+                                          label="Edit Name"
+                                          variant="underlined"
+                                          density="compact"
+                                          hide-details
+                                          single-line
+                                          dense
+                                        ></v-text-field>
                                       </template>
                                       <template
                                         v-slot:[`item.distance`]="{ item }"
                                       >
-                                        {{ item.distance + " Km" }}
+                                        <v-text-field
+                                          v-model="item.distance"
+                                          label="Edit Distance"
+                                          variant="underlined"
+                                          density="compact"
+                                          hide-details
+                                          single-line
+                                          dense
+                                          suffix="Km"
+                                          v-on:keypress="
+                                            isFloatNumberDistance($event)
+                                          "
+                                        ></v-text-field>
+                                      </template>
+                                      <template
+                                        v-slot:[`item.actions`]="{ item }"
+                                      >
+                                        <v-btn
+                                          icon
+                                          color="red"
+                                          size="30"
+                                          @click="
+                                            deleteItem(item, 'metroStations')
+                                          "
+                                        >
+                                          <v-icon size="20">mdi-delete</v-icon>
+                                        </v-btn>
                                       </template>
                                     </v-data-table>
                                   </v-card>
@@ -3801,22 +3963,27 @@ export default {
       landmarksHeaders: [
         { title: "Landmarks", key: "name" },
         { title: "Distance", key: "distance" },
+        { title: "", key: "actions", sortable: false },
       ],
       townsHeaders: [
         { title: "Towns", key: "name" },
         { title: "Distance", key: "distance" },
+        { title: "", key: "actions", sortable: false },
       ],
       busStopsHeaders: [
         { title: "Bus Stops", key: "name" },
         { title: "Distance", key: "distance" },
+        { title: "", key: "actions", sortable: false },
       ],
       railwayStationsHeaders: [
         { title: "Railway Stations", key: "name" },
         { title: "Distance", key: "distance" },
+        { title: "", key: "actions", sortable: false },
       ],
       metroStationsHeaders: [
         { title: "Metro Stations", key: "name" },
         { title: "Distance", key: "distance" },
+        { title: "", key: "actions", sortable: false },
       ],
       directionList: [
         "North",
@@ -4083,11 +4250,11 @@ export default {
       if (this.requestObj.floors.length > 0) {
         for (let index = 0; index < this.requestObj.floors.length; index++) {
           const element = this.requestObj.floors[index];
-          if (index == 0) {
-            element.name = "Ground Floor";
-          } else {
-            element.name = "Floor " + index;
-          }
+          // if (index == 0) {
+          //   element.name = "Ground Floor";
+          // } else {
+          //   element.name = "Floor " + index;
+          // }
           totalBedrooms = totalBedrooms + element.noOfBedRooms;
           totalAttachedBathrooms =
             totalAttachedBathrooms + element.noOfAttachedBathrooms;
@@ -5495,12 +5662,14 @@ export default {
 
       if (type == CommonEnums.HOUSE_ADDRESS_TOWNS) {
         exists = this.townsList.some(
-          (feature) => feature.toLowerCase().replace(/\s+/g, "") === normalizedFeature
+          (feature) =>
+            feature.toLowerCase().replace(/\s+/g, "") === normalizedFeature
         );
       } else {
         var hType = this.getFeatureKey(type);
         exists = this.requestObj[hType].some(
-          (feature) => feature.name.toLowerCase().replace(/\s+/g, "") === normalizedFeature
+          (feature) =>
+            feature.name.toLowerCase().replace(/\s+/g, "") === normalizedFeature
         );
       }
 
@@ -5588,7 +5757,8 @@ export default {
       const normalizedFeature = name.trim().toLowerCase().replace(/\s+/g, "");
 
       const exists = this.outdoorAndInfrastructure.some(
-        (feature) => feature.name.toLowerCase().replace(/\s+/g, "") === normalizedFeature
+        (feature) =>
+          feature.name.toLowerCase().replace(/\s+/g, "") === normalizedFeature
       );
       if (exists) {
         // console.log("------FEATURE EXISTS------");
@@ -5709,6 +5879,26 @@ export default {
       } else {
         return false;
       }
+    },
+    deleteItem(item, arrayName) {
+      const index = this.requestObj[arrayName].findIndex((obj) => obj === item);
+      if (index !== -1) {
+        this.requestObj[arrayName].splice(index, 1);
+      }
+    },
+    isFloatNumberDistance(e) {
+      let char = String.fromCharCode(e.keyCode);
+      let inputValue = e.target.value;
+      if (/^[0-9]$/.test(char)) {
+        // if (inputValue.length === 0 && char === "0") {
+        //   e.preventDefault();
+        // }
+        return true;
+      }
+      if (char === "." && inputValue.length > 0 && !inputValue.includes(".")) {
+        return true;
+      }
+      e.preventDefault();
     },
   },
 };
