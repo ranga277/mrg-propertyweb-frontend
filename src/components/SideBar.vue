@@ -334,6 +334,18 @@ export default {
             UserRoleEnums.FRANCHISEE,
           ],
         },
+        {
+          title: "Call List",
+          value: "Call List",
+          prependIcon: "mdi-phone",
+          appendIcon: "mdi-chevron-right",
+          activeColor: "#19CAD0",
+          baseColor: "#3A3A3A",
+          redirect: "/call_list",
+          permission: [
+            UserRoleEnums.CEO,
+          ],
+        },
       ],
       selectedNav: {
         name: "Dashboard",
