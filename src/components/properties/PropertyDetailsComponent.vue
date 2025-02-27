@@ -111,6 +111,39 @@
               </div>
             </div>
 
+            <v-btn
+              @click="getCommonWithGated(CommonEnums.PROPERTY_SELECTION_CRITERIA_DOC)"
+              color="primary"
+              class="mr-2"
+              variant="text"
+              
+            >
+              <span class="text-decoration-underline">
+                Property Selection Criteria
+              </span>
+            </v-btn>
+            <v-btn
+              @click="getCommonWithGated(CommonEnums.DATA_VERIFICATION_PROCESS_DOC)"
+              color="primary"
+              class="mr-2"
+              variant="text"
+            >
+            <span class="text-decoration-underline">
+              Data Verification Process
+            </span>
+            </v-btn>
+            <v-btn
+              @click="getCommonWithGated(CommonEnums.COMPANY_INTRODUCTION_CRITERIA_DOC)"
+              color="primary"
+              class="mr-2"
+              variant="text"
+            >
+            <span class="text-decoration-underline">
+              Company Introduction Criteria
+            </span>
+            </v-btn>
+            
+
             <v-icon
               v-if="propertyDetailObj.keyIsAvailable"
               color="white"
@@ -186,7 +219,7 @@
                 </div>
               </div>
             </v-col>
-            <v-col cols="4">
+            <!-- <v-col cols="4">
               <div
                 style="
                   display: flex;
@@ -202,8 +235,8 @@
                   }}
                 </div>
               </div>
-            </v-col>
-            <v-col cols="4" class="pt-0">
+            </v-col> -->
+            <!-- <v-col cols="4" class="pt-0">
               <div
                 style="
                   display: flex;
@@ -221,8 +254,8 @@
                   }}
                 </div>
               </div>
-            </v-col>
-            <v-col cols="4" class="pt-0">
+            </v-col> -->
+            <!-- <v-col cols="4" class="pt-0">
               <div
                 style="
                   display: flex;
@@ -244,17 +277,17 @@
                         : "Undefined"
                       : "---"
                   }}
-                  <!-- {{
+                   {{
                     propertyDetailObj.rentOrSell
                       ? propertyDetailObj.rentOrSell == "BOTH"
                         ? "BOTH RENT AND SELL"
                         : propertyDetailObj.rentOrSell
                       : "---"
-                  }} -->
+                  }} 
                 </div>
               </div>
-            </v-col>
-            <v-col cols="4" class="pt-0">
+            </v-col> -->
+            <v-col cols="4">
               <div
                 style="
                   display: flex;
@@ -303,7 +336,7 @@
           <div>
             <v-tabs v-model="activeTab" :items="tabs" :color="primaryColor">
               <template v-slot:tab="{ item }">
-                <v-tab :value="item.value" @click="changeTab(item.value)">
+                <v-tab :value="item.value" @click="changeTab(item.value)"  density='compact' height="25">
                   <div class="d-flex flex-column">
                     <span>{{ item.name }}</span>
                   </div>
@@ -313,7 +346,7 @@
           </div>
         </div>
         <div
-          style="display: flex; justify-content: center; align-items: center"
+          style="display: flex; justify-content: center; align-items: center; height: 25px;"
           v-if="
             activeTab != tabType.COMMUNICATION_TRAIL &&
             activeTab != tabType.STATE_CHANGE &&
@@ -329,7 +362,12 @@
               :items="subTabs"
             >
               <template v-slot:tab="{ item }">
-                <v-tab :value="item.value" @click="changeSubTab(item.value)">
+                <v-tab 
+                  :value="item.value" 
+                  @click="changeSubTab(item.value)" 
+                  density='compact'
+                  height="25"
+                >
                   <div class="d-flex flex-column">
                     <span>{{ item.name }}</span>
                   </div>
@@ -410,6 +448,126 @@
     :selectedLocationObj="selectedLocationObj"
     @close-dialog-view-location="closeViewLocationsDialog"
   />
+
+  <v-dialog
+    v-model="showPropertySelectionCriteria"
+    max-width="800"
+    persistent
+    hide-overlay
+  >
+    <v-card>
+      <v-card-title class="headline">{{ propertySelectionCriteria.name }}</v-card-title>
+      <v-card-text>
+        <v-row>
+          <v-col cols="12">
+            <v-textarea
+              v-model="propertySelectionCriteria.body"
+              label="Property Selection Criteria"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
+              readonly
+              rows="5"
+              hide-details
+            ></v-textarea>
+          </v-col>
+        </v-row>
+      </v-card-text>
+      <v-card-actions>
+        <v-spacer></v-spacer>
+        
+        <v-btn
+          color="blue darken-1"
+          text
+          @click="showPropertySelectionCriteria = false"
+        >
+          Close
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+
+  </v-dialog>
+
+  <v-dialog
+    v-model="showDataVerificationProcess"
+    max-width="800"
+    persistent
+    hide-overlay
+  >
+    <v-card>
+      <v-card-title class="headline"> {{ dataVerificationProcess.name }} </v-card-title>
+      <v-card-text>
+        <v-row>
+          <v-col cols="12">
+            <v-textarea
+              v-model="dataVerificationProcess.body"
+              label="Data Verification Process"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
+              rows="5"
+              readonly
+              hide-details
+            ></v-textarea>
+          </v-col>
+        </v-row>
+      </v-card-text>
+      <v-card-actions>
+        <v-spacer></v-spacer>
+        
+        <v-btn
+          color="blue darken-1"
+          text
+          @click="showDataVerificationProcess = false"
+        >
+          Close
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+
+  <v-dialog
+    v-model="showCompanyIntroductionCriteria"
+    max-width="800"
+    persistent
+    hide-overlay
+  >
+
+  <v-card>
+    <v-card-title class="headline">
+      {{ companyIntroductionCriteria.name }}
+    </v-card-title>
+    <v-card-text>
+      <v-row>
+        <v-col cols="12">
+          <v-textarea
+            v-model="companyIntroductionCriteria.body"
+            label="Company Introduction Criteria"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
+            readonly
+            rows="5"
+            hide-details
+          ></v-textarea>
+        </v-col>
+      </v-row>
+    </v-card-text>
+    <v-card-actions>
+      <v-spacer></v-spacer>
+      
+      <v-btn
+        color="blue darken-1"
+        text
+        @click="showCompanyIntroductionCriteria = false"
+      >
+        Close
+      </v-btn>
+    </v-card-actions>
+  </v-card>
+
+  </v-dialog> 
+
 </template>
 
 <script>
@@ -426,6 +584,9 @@ import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&
 import EventBus from "@/commons/EventBus";
 import { mapActions } from "vuex";
 import Service from "@/services/api.service";
+import {CommonEnums} from "@/commons/enums";
+
+
 import {
   PropertyStatusEnums,
   PropertyTypeEnums,
@@ -483,6 +644,15 @@ export default {
       primaryColor: ColorVariables.mainTxtColor,
       showLocationsDialog: false,
       selectedLocationObj: {},
+      
+      CommonEnums,
+      showPropertySelectionCriteria: false,
+      showDataVerificationProcess: false,
+      showCompanyIntroductionCriteria: false,
+
+      propertySelectionCriteria: null,
+      dataVerificationProcess: null,
+      companyIntroductionCriteria: null,
     };
   },
 
@@ -1111,6 +1281,60 @@ export default {
     getWithCommas(data) {
       return CommonFunctions.numberWithCommas(data);
     },
+
+    getCommonWithGated(type){
+
+      CommonEnums;
+
+      this.setProcessing(true);
+      const options = {
+        data: {
+          type: type,
+        },
+      };
+
+      Service.getCommonWithGated(
+        options,
+        (response) => {
+          this.setProcessing(false);
+          console.log("response", response.data);
+
+          switch (type) {
+            case CommonEnums.PROPERTY_SELECTION_CRITERIA_DOC:
+              if(response.data && response.data.length > 0){
+                this.propertySelectionCriteria = response.data[0];
+              }
+              this.showPropertySelectionCriteria = true;
+              break;
+            case CommonEnums.DATA_VERIFICATION_PROCESS_DOC:
+              if(response.data && response.data.length > 0){
+                this.dataVerificationProcess = response.data[0];
+              }
+            this.showDataVerificationProcess = true;
+              break;
+            case CommonEnums.COMPANY_INTRODUCTION_CRITERIA_DOC:
+              if(response.data && response.data.length > 0){
+                this.companyIntroductionCriteria = response.data[0];
+              }
+              this.showCompanyIntroductionCriteria = true;
+              break;
+            default:
+              break;
+          }
+          // this.commonWithGated = response.data;
+        },
+        (error) => {
+          this.setProcessing(false);
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+
+    }
   },
 };
 </script>
