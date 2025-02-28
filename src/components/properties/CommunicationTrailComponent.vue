@@ -540,7 +540,7 @@
                             <v-icon size="40" class="audio-icon"
                               >mdi-play-circle</v-icon
                             >
-                            <p>{{ document.name }}</p>
+                            <!-- <p>{{ document.name }}</p> -->
                           </div>
                         </div>
                         <div>
@@ -961,7 +961,7 @@
                             <v-icon size="40" class="audio-icon"
                               >mdi-play-circle</v-icon
                             >
-                            <p>{{ document.name }}</p>
+                            <!-- <p>{{ document.name }}</p> -->
                           </div>
                         </div>
                         <div  v-if="document.mediaType === 'image'">
@@ -984,9 +984,10 @@
               </div>
 
               <div>
-                <v-btn class="mt-2" @click="handleAdd" :disabled="!action">
-                  Add</v-btn
-                >
+                <v-btn class="mt-2" @click="handleAdd" :disabled="disableAdd()">
+  Add
+</v-btn>
+
               </div>
             </div>
           </div>
@@ -1215,6 +1216,12 @@ export default {
         this.initializeGapi();
       }
     },
+  
+   newEntryUserType(newValue, oldValue) {
+      if (newValue !== oldValue) {
+        this.action=null;
+      }
+    },
   },
 
   computed: {
@@ -1319,6 +1326,16 @@ export default {
           (error) => console.error("Error initializing GAPI:", error)
         );
       }
+    },
+    disableAdd(){
+      if(this.newEntryUserType === 'Buyer' && !this.selectedBuyerId ){  
+        console.log(this.selectedBuyerId);    
+      
+        return true
+      }else{
+        return !this.action
+      }
+
     },
 
      sendEmail() {

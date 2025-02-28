@@ -25,7 +25,7 @@
         Image Change Order
       </div>
     </v-row>
-    <v-row
+    <v-row 
       class="rowContainerWrapper"
       style="display: flex; flex-direction: column; flex: 1 0 auto"
     >

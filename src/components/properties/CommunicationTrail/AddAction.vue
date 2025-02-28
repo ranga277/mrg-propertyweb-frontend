@@ -21,15 +21,8 @@
             {{ action.type }}
           </v-chip>
 
-          <input
-      v-if="actionTime"
-      type="datetime-local"
-      name="datetime"
-      v-model="actionTime"
-      class="mr-3"
-      @input="sendActionTime"
-  
-    />
+          <input v-if="actionTime" type="datetime-local" name="datetime" v-model="actionTime" class="mr-3"
+            @input="sendActionTime"   :readonly="action?.type === 'Call Recording'" />
           <v-icon v-else class="mr-3" @click="
             showDateTimeInput = true;
           setCurrentTime();
@@ -124,6 +117,7 @@
       </div>
     </div>
   </div>
+  
   <v-dialog v-model="callerListDialog" style="max-width: 80%;">
     <v-card>
       <v-card-title>Caller List</v-card-title>
@@ -386,10 +380,24 @@ export default {
     },
     addBuyerItem(type, color) {
       // this.buyerItem = { type, color };
-      this.isBuyerItemSelected = true;
-      this.action = { type, color };
 
-      EventBus.emit("actionEvent", this.action);
+      this.action = { type, color };
+    
+
+      if (type === "Call Recording") {
+        this.switchIgnore=false;
+        this.switchInsert=false;
+        this.getCallerList()
+       
+
+      } else {
+        this.isBuyerItemSelected = true;
+
+        EventBus.emit("actionEvent", this.action);
+
+      }
+      
+      
     },
     removeBuyerItem() {
       // this.buyerItem = null;
@@ -402,10 +410,12 @@ export default {
     addSellerItem(type, color) {
       // this.sellerItem = { type, color }; 
       this.action = { type, color };
+   
       if (type === "Call Recording") {
         this.switchIgnore=false;
         this.switchInsert=false;
         this.getCallerList()
+        this.isSellerItemSelected = true;
 
       } else {
         this.isSellerItemSelected = true;
@@ -537,7 +547,17 @@ export default {
       }
     },
     hadleCaller() {
-      this.isSellerItemSelected = true;
+      if(this.newEntryUserType === 'Buyer'){
+          this.isBuyerItemSelected = true;
+
+      }else{
+          this.isSellerItemSelected = true;
+
+      }
+   
+    
+    
+
       this.comment = this.selectedCaller.note;
       this.callerListDialog = false;    
       this.getCallRecording();
