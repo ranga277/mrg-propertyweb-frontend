@@ -62,6 +62,7 @@
               font-weight: bold;
               display: flex;
               align-items: center;
+              gap: 5px;
               justify-content: space-between;
               flex: 1 0 auto;
             "
@@ -112,37 +113,46 @@
             </div>
 
             <v-btn
-              @click="getCommonWithGated(CommonEnums.PROPERTY_SELECTION_CRITERIA_DOC)"
+              @click="
+                getCommonWithGated(CommonEnums.PROPERTY_SELECTION_CRITERIA_DOC)
+              "
               color="primary"
-              class="mr-2"
               variant="text"
-              
+              density="compact"
+              class="px-1"
             >
               <span class="text-decoration-underline">
                 Property Selection Criteria
               </span>
             </v-btn>
             <v-btn
-              @click="getCommonWithGated(CommonEnums.DATA_VERIFICATION_PROCESS_DOC)"
+              @click="
+                getCommonWithGated(CommonEnums.DATA_VERIFICATION_PROCESS_DOC)
+              "
               color="primary"
-              class="mr-2"
               variant="text"
+              density="compact"
+              class="px-1"
             >
-            <span class="text-decoration-underline">
-              Data Verification Process
-            </span>
+              <span class="text-decoration-underline">
+                Data Verification Process
+              </span>
             </v-btn>
             <v-btn
-              @click="getCommonWithGated(CommonEnums.COMPANY_INTRODUCTION_CRITERIA_DOC)"
+              @click="
+                getCommonWithGated(
+                  CommonEnums.COMPANY_INTRODUCTION_CRITERIA_DOC
+                )
+              "
               color="primary"
-              class="mr-2"
               variant="text"
+              density="compact"
+              class="px-1"
             >
-            <span class="text-decoration-underline">
-              Company Introduction Criteria
-            </span>
+              <span class="text-decoration-underline">
+                Company Introduction Criteria
+              </span>
             </v-btn>
-            
 
             <v-icon
               v-if="propertyDetailObj.keyIsAvailable"
@@ -312,6 +322,85 @@
                 </div>
               </div>
             </v-col>
+            <v-col cols="4">
+              <div
+                style="
+                  display: flex;
+                  gap: 3%;
+                  align-items: center;
+                  flex-wrap: wrap;
+                "
+              >
+                <div class="info-header">Commission Agreement Status :</div>
+                <div class="info-text" style="display: flex; gap: 2px">
+                  {{
+                    propertyDetailObj.commissionAgreementStatus
+                      ? propertyDetailObj.commissionAgreementStatus
+                      : "---"
+                  }}
+                  <div
+                    class="info-text"
+                    v-if="
+                      propertyDetailObj.commissionAgreementStatus &&
+                      (propertyDetailObj.commissionAgreementStatus ==
+                        'Informed' ||
+                        propertyDetailObj.commissionAgreementStatus == 'Signed')
+                    "
+                  >
+                    {{
+                      propertyDetailObj.commissionAgreementInformedMethod
+                        ? " - " +
+                          propertyDetailObj.commissionAgreementInformedMethod
+                        : ""
+                    }}
+                  </div>
+                </div>
+              </div>
+            </v-col>
+            <v-col cols="4">
+              <div style="display: flex; gap: 3%; align-items: center">
+                <div class="info-header">Property Inspection Status :</div>
+                <div class="info-text">
+                  {{
+                    propertyDetailObj.propertyInspectionStatus
+                      ? propertyDetailObj.propertyInspectionStatus
+                      : "---"
+                  }}
+                </div>
+              </div>
+            </v-col>
+            <v-col cols="4">
+              <div style="display: flex; gap: 3%; align-items: center">
+                <div class="info-header">Property Grade :</div>
+                <div class="info-text">
+                  {{
+                    propertyDetailObj.propertyGrade
+                      ? propertyDetailObj.propertyGrade
+                      : "---"
+                  }}
+                </div>
+              </div>
+            </v-col>
+            <v-col cols="4">
+              <div style="display: flex; gap: 3%; align-items: center">
+                <div class="info-header">Promotional Target Budget :</div>
+                <div class="info-text">
+                  {{
+                    propertyDetailObj.promotionalTargetBudget > 0
+                      ? getWithCommas(propertyDetailObj.promotionalTargetBudget)
+                      : "---"
+                  }}
+                </div>
+              </div>
+            </v-col>
+            <v-col cols="4">
+              <div style="display: flex; gap: 3%; align-items: center">
+                <div class="info-header">Promotional Deadline :</div>
+                <div class="info-text">
+                  {{ formatPromotionDate(propertyDetailObj.promotionDeadline) }}
+                </div>
+              </div>
+            </v-col>
           </v-row>
         </div>
       </div>
@@ -336,7 +425,12 @@
           <div>
             <v-tabs v-model="activeTab" :items="tabs" :color="primaryColor">
               <template v-slot:tab="{ item }">
-                <v-tab :value="item.value" @click="changeTab(item.value)"  density='compact' height="25">
+                <v-tab
+                  :value="item.value"
+                  @click="changeTab(item.value)"
+                  density="compact"
+                  height="25"
+                >
                   <div class="d-flex flex-column">
                     <span>{{ item.name }}</span>
                   </div>
@@ -346,7 +440,12 @@
           </div>
         </div>
         <div
-          style="display: flex; justify-content: center; align-items: center; height: 25px;"
+          style="
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 25px;
+          "
           v-if="
             activeTab != tabType.COMMUNICATION_TRAIL &&
             activeTab != tabType.STATE_CHANGE &&
@@ -362,10 +461,10 @@
               :items="subTabs"
             >
               <template v-slot:tab="{ item }">
-                <v-tab 
-                  :value="item.value" 
-                  @click="changeSubTab(item.value)" 
-                  density='compact'
+                <v-tab
+                  :value="item.value"
+                  @click="changeSubTab(item.value)"
+                  density="compact"
                   height="25"
                 >
                   <div class="d-flex flex-column">
@@ -456,7 +555,9 @@
     hide-overlay
   >
     <v-card>
-      <v-card-title class="headline">{{ propertySelectionCriteria.name }}</v-card-title>
+      <v-card-title class="headline">{{
+        propertySelectionCriteria.name
+      }}</v-card-title>
       <v-card-text>
         <v-row>
           <v-col cols="12">
@@ -475,7 +576,7 @@
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        
+
         <v-btn
           color="blue darken-1"
           text
@@ -485,7 +586,6 @@
         </v-btn>
       </v-card-actions>
     </v-card>
-
   </v-dialog>
 
   <v-dialog
@@ -495,7 +595,9 @@
     hide-overlay
   >
     <v-card>
-      <v-card-title class="headline"> {{ dataVerificationProcess.name }} </v-card-title>
+      <v-card-title class="headline">
+        {{ dataVerificationProcess.name }}
+      </v-card-title>
       <v-card-text>
         <v-row>
           <v-col cols="12">
@@ -514,7 +616,7 @@
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        
+
         <v-btn
           color="blue darken-1"
           text
@@ -532,42 +634,39 @@
     persistent
     hide-overlay
   >
+    <v-card>
+      <v-card-title class="headline">
+        {{ companyIntroductionCriteria.name }}
+      </v-card-title>
+      <v-card-text>
+        <v-row>
+          <v-col cols="12">
+            <v-textarea
+              v-model="companyIntroductionCriteria.body"
+              label="Company Introduction Criteria"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
+              readonly
+              rows="5"
+              hide-details
+            ></v-textarea>
+          </v-col>
+        </v-row>
+      </v-card-text>
+      <v-card-actions>
+        <v-spacer></v-spacer>
 
-  <v-card>
-    <v-card-title class="headline">
-      {{ companyIntroductionCriteria.name }}
-    </v-card-title>
-    <v-card-text>
-      <v-row>
-        <v-col cols="12">
-          <v-textarea
-            v-model="companyIntroductionCriteria.body"
-            label="Company Introduction Criteria"
-            density="compact"
-            variant="outlined"
-            bg-color="white"
-            readonly
-            rows="5"
-            hide-details
-          ></v-textarea>
-        </v-col>
-      </v-row>
-    </v-card-text>
-    <v-card-actions>
-      <v-spacer></v-spacer>
-      
-      <v-btn
-        color="blue darken-1"
-        text
-        @click="showCompanyIntroductionCriteria = false"
-      >
-        Close
-      </v-btn>
-    </v-card-actions>
-  </v-card>
-
-  </v-dialog> 
-
+        <v-btn
+          color="blue darken-1"
+          text
+          @click="showCompanyIntroductionCriteria = false"
+        >
+          Close
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
 </template>
 
 <script>
@@ -584,8 +683,7 @@ import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&
 import EventBus from "@/commons/EventBus";
 import { mapActions } from "vuex";
 import Service from "@/services/api.service";
-import {CommonEnums} from "@/commons/enums";
-
+import { CommonEnums } from "@/commons/enums";
 
 import {
   PropertyStatusEnums,
@@ -602,7 +700,7 @@ export default {
       PropertyStatusEnums,
       propertyDetailObj: {},
       propertyProjectDetailObj: {},
-      showDetails: true,
+      showDetails: false,
       activeTab: "",
       tabType: {
         PROPERTY_DOCS: "PROPERTY_DOCS",
@@ -644,7 +742,7 @@ export default {
       primaryColor: ColorVariables.mainTxtColor,
       showLocationsDialog: false,
       selectedLocationObj: {},
-      
+
       CommonEnums,
       showPropertySelectionCriteria: false,
       showDataVerificationProcess: false,
@@ -1199,7 +1297,6 @@ export default {
           // this.setProcessing(false);
         },
         (error) => {
-          
           this.Alert.error(
             error.response
               ? error.response.data.fault.description
@@ -1282,8 +1379,7 @@ export default {
       return CommonFunctions.numberWithCommas(data);
     },
 
-    getCommonWithGated(type){
-
+    getCommonWithGated(type) {
       CommonEnums;
 
       this.setProcessing(true);
@@ -1301,19 +1397,19 @@ export default {
 
           switch (type) {
             case CommonEnums.PROPERTY_SELECTION_CRITERIA_DOC:
-              if(response.data && response.data.length > 0){
+              if (response.data && response.data.length > 0) {
                 this.propertySelectionCriteria = response.data[0];
               }
               this.showPropertySelectionCriteria = true;
               break;
             case CommonEnums.DATA_VERIFICATION_PROCESS_DOC:
-              if(response.data && response.data.length > 0){
+              if (response.data && response.data.length > 0) {
                 this.dataVerificationProcess = response.data[0];
               }
-            this.showDataVerificationProcess = true;
+              this.showDataVerificationProcess = true;
               break;
             case CommonEnums.COMPANY_INTRODUCTION_CRITERIA_DOC:
-              if(response.data && response.data.length > 0){
+              if (response.data && response.data.length > 0) {
                 this.companyIntroductionCriteria = response.data[0];
               }
               this.showCompanyIntroductionCriteria = true;
@@ -1333,8 +1429,40 @@ export default {
           );
         }
       );
+    },
+    formatPromotionDate(epoch) {
+      if (!epoch) return "---";
 
-    }
+      const deadlineDate = new Date(epoch * 1000);
+      const currentDate = new Date();
+
+      deadlineDate.setHours(0, 0, 0, 0);
+      currentDate.setHours(0, 0, 0, 0);
+
+      // Calculate the time difference in days
+      const diffTime = Math.floor(
+        (deadlineDate - currentDate) / (1000 * 60 * 60 * 24)
+      );
+
+      // Format date as DD/MM/YY
+      const formattedDate = deadlineDate.toLocaleDateString("en-US", {
+        month: "2-digit",
+        day: "2-digit",
+        year: "2-digit",
+      });
+
+      if (diffTime == 1) {
+        return `${formattedDate} (${diffTime} day left)`;
+      } else if (diffTime > 1) {
+        return `${formattedDate} (${diffTime} days left)`;
+      } else if (diffTime == -1) {
+        return `${formattedDate} (${Math.abs(diffTime)} day ago)`;
+      } else if (diffTime < -1) {
+        return `${formattedDate} (${Math.abs(diffTime)} days ago)`;
+      } else {
+        return `${formattedDate} (Today)`;
+      }
+    },
   },
 };
 </script>
