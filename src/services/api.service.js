@@ -610,6 +610,12 @@ class Service {
         CALLERS.caller(options, callback, errorCallback);
     }
 
+    deleteCommon(options, callback, errorCallback) {
+        options.url = `/common/`;
+        options.method = Methods.DELETE;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
     //Google calendar
     createEvent(options, callback, errorCallback) {
         options.url = '/calendars/' +options.calendarId+ '/events?sendUpdates=all';
