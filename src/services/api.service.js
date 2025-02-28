@@ -826,6 +826,26 @@ class Service {
         options.method =Methods.POST;
         CALLERS.caller(options, callback, errorCallback);
     }
+    getCallerList(options, callback, errorCallback) {
+        options.url = `/communication_trails/recording/${options.id}/list`;
+        options.method =Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    getCallRecording(options, callback, errorCallback){
+        options.url = `/recording?recording=/${options.id}`;
+        options.method =Methods.GET;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+    
+    updateRecodingState(options, callback, errorCallback){
+        options.url = `/communication_trails/recording/${options.id}/attach`;
+        options.method =Methods.PUT;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+    
+
 
 }
 

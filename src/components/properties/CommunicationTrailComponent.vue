@@ -409,6 +409,7 @@
                       >
                         Seller
                       </v-chip>
+                      <!-- <v-btn>Add Call Record</v-btn> -->
                     </div>
                     <v-chip
                       color="blue lighten-4 ma-1"
@@ -417,7 +418,9 @@
                     >
                       {{ this.getUser.roles[0] }}
                     </v-chip>
+                   
                   </v-col>
+                 
                 </v-row>
 
                 <AddAppoinment
@@ -569,7 +572,7 @@
               <div v-if="selectedCommunicationTrailEntry.attachments != null">
                 <div class="d-flex align-center">
                   <div v-if="isMediaTypePresent('audio')">
-                    <v-btn class="ma-1" @click="attachment = 'audio'">
+                    <v-btn class="ma-1" @click="attachment ='audio'">
                       <v-img
                         src="@/assets/img/audioAttahment.svg"
                         width="32"
@@ -826,6 +829,10 @@
                     {{ this.getUser.username }}
                   </v-chip>
                 </v-col>
+                <!-- <v-col cols="6"  class="d-flex justify-end" >
+                    <v-btn  @click="callerListDialog=true">Add Call Recording</v-btn>
+                  </v-col> -->
+                
               </v-row>
               <!-- Appointment -->
 
@@ -1033,7 +1040,62 @@
         </div>
       </v-col>
     </v-row>
+   
+
   </div>
+  <v-dialog v-model="callerListDialog">
+  <v-card>
+    <v-card-title>Caller List</v-card-title>
+    <v-card-text>
+      <v-container>
+        <v-text-field 
+          v-model="searchCaller"
+          label="Search Caller"
+          prepend-inner-icon="mdi-magnify"
+          clearable
+        ></v-text-field>
+        <v-row v-for="(caller, index) in filteredCallers" :key="index" @click="selectedCaller = caller" class="caller-item" no-gutters>
+          <v-col cols="2">
+            <strong>{{ caller.name ? caller.name : "Unsaved Number" }}</strong>
+            <p>{{ caller.phone ? caller.phone : "" }}</p>
+          </v-col>
+          <v-col cols="9">
+            
+            <v-text-field :value="caller.note" readonly variant="solo"></v-text-field>
+
+
+          </v-col>
+          <v-col cols="1" class="d-flex justify-end">
+            <v-icon color="green" size="32px">{{"mdi-headphones"}}</v-icon>
+
+          </v-col>
+
+        </v-row>
+      </v-container>
+
+      <v-divider class="my-3"></v-divider>
+      <v-card v-if="selectedCaller" class="selected-caller pa-3">
+        <v-card-title>Selected Caller</v-card-title>
+        <v-card-text>
+          <div class="d-flex">
+            <div class="mr-3">
+              <strong>{{ selectedCaller.name || "Unsaved Number" }}</strong>
+              <p>{{ selectedCaller.phone || "No phone number" }}</p>
+
+            </div>
+        
+          <v-text-field :value="selectedCaller.note" readonly variant="solo"></v-text-field>
+          </div>
+        </v-card-text>
+      </v-card>
+
+    </v-card-text>
+    <v-card-actions>
+      <v-btn variant="text" @click="callerListDialog = false">OK</v-btn>
+      <v-btn variant="text" @click="callerListDialog = false">Close</v-btn>
+    </v-card-actions>
+  </v-card>
+</v-dialog>
 </template>
 
 <script>
@@ -1118,6 +1180,15 @@ export default {
       primaryColor: ColorVariables.mainTxtColor,
       dialogVisible: false,
       calendarId: null,
+      callerListDialog:false,
+      callerList:[{name:"madushan", phone:"0756432788",note:"this is the call recordoing of madushan"},
+      {name:"dasun", phone:"0777862788", note:"this is the call recordoing of dasun"},
+      {name:"kalum", phone:"0787862788", note:"this is the call recordoing of kalum"},
+      {name:"", phone:"077868700", note:"this is the call recordoing of Unkonwn"}
+    ],
+    selectedCaller:null,
+    searchCaller:null,
+
     };
   },
   props: {
@@ -1186,6 +1257,16 @@ export default {
       );
 
       return groupedAppointments;
+    },
+
+    filteredCallers() {
+      if (!this.searchCaller) return this.callerList;
+      const query = this.searchCaller.toLowerCase();
+      return this.callerList.filter(
+        (caller) =>
+          caller.name?.toLowerCase().includes(query) ||
+          caller.phone?.toLowerCase().includes(query)
+      );
     },
   },
 
@@ -1445,8 +1526,10 @@ export default {
       }
     },
     isMediaTypePresent(mediaType) {
+     
       return this.selectedCommunicationTrailEntry.attachments.some(
         (doc) => doc.mediaType === mediaType
+   
       );
     },
 
@@ -1551,6 +1634,9 @@ export default {
     // },
 
     handleAdd() {
+      if(this.action.type==="Call Recording"){
+        this.updateRecordingSate();
+      }
       this.createCommunicationTrail();
       this.clearDocumnts();
     },
@@ -1577,15 +1663,22 @@ export default {
 
     handleAction(action) {
       this.action = action;
+
+      if(this.action?.type ==='Call Recording' && this.action.selectedCaller){
+      // console.log(this.action.selectedCaller.recordingFile);
+      this.uploadImage(this.action.selectedCaller?.recordingFile,'audio');
+      }
     },
     handleComment(comment) {
       this.comment = comment;
+      console.log(this.comment);
     },
     handleActionTime(actionTime) {
       this.actionTime = new Date(actionTime).getTime() / 1000;
       console.log(this.actionTime);
     },
     getEnrty() {
+      console.log(this.selectedCommunicationTrailEntry);
       this.attachments = this.selectedCommunicationTrailEntry.attachments;
       this.newEntryUserType = this.selectedCommunicationTrailEntry.type;
       this.action = { type: this.selectedCommunicationTrailEntry.type };
@@ -1821,6 +1914,7 @@ export default {
     // },
 
     handleFileUpload(e, mediaType, type = "UPLOAD") {
+    
       const files = Array.from(e.target.files || e.dataTransfer.files); // Convert FileList to Array
 
       if (!files.length) return;
@@ -1846,6 +1940,7 @@ export default {
       return CommonFunctions.getMediaType(file);
     },
     uploadImage(image, mediaType) {
+    
       this.setProcessing(true);
       let formData = new FormData();
       formData.append("name", image.name.slice(0, 17)+"...");
@@ -1987,7 +2082,28 @@ export default {
         ? segments[segments.length - 1].trim()
         : description;
     },
+    updateRecordingSate(){
+    const options = {
+      id:this.action.selectedCaller.recordingId,
+        data: {
+          attach: true,
+        },
+      };
+
+      Service.updateRecodingState(
+        options,
+        (response) => {
+          console.log("updated the Sate of Recording "+response.data.recordingId);
+        },
+        (error) => {
+          
+          console.log("error", error);
+        }
+      );
+  }
   },
+  
+ 
 };
 </script>
 
@@ -2036,5 +2152,13 @@ custom-combobox-container {
   border-radius: 10px;
   border: 1px solid #8080804f;
   margin-top: 5px;
+}
+.caller-item {
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.caller-item:hover {
+  background-color: #f0f0f0;
 }
 </style>
