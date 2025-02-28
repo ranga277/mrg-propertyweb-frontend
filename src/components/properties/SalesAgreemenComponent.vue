@@ -14,11 +14,8 @@
 
             <div class="ma-1">
               <p style="color: black">
-                {{ propertyDetailObj.sellerSalutation }}
+                {{ setSellerName(propertyDetailObj) }}
               </p>
-            </div>
-            <div class="ma-1" style="color: black">
-              <p>{{ propertyDetailObj.sellerName }}</p>
             </div>
           </v-col>
         </v-row>
@@ -783,6 +780,18 @@ export default {
       );
     },
 
+    setSellerName(item) {
+      if (item.sellerName.length > 0) {
+                if (this.seller.type == "COOPERATE") {
+                  return item.sellerName;
+                } else {
+                  return item.sellerSalutation + " " + item.sellerName;
+                }
+              } else {
+                return  "---";
+              }
+    },
+
     getAccount() {
       // console.log(this.getUserDetails);
       // const options = {
@@ -855,10 +864,7 @@ export default {
           this.emailTempalteDetail = response.data;
           this.emailTempalteDetailBody = this.emailTempalteDetail.body;
           // this.emailTempalteDetailBody = this.emailTempalteDetail.body.datareplace("{{name}}",this.getUserDetails.fullName);
-          const sellerName =
-            this.propertyDetailObj.sellerSalutation +
-            " " +
-            this.propertyDetailObj.sellerName;
+          const sellerName =this.setSellerName(this.propertyDetailObj);
           //   const senderName =
           //     this.getUserDetails.salutation + " " + this.getUserDetails.fullName;
           if (this.emailTempalteDetailBody) {
@@ -897,9 +903,7 @@ export default {
             (this.propertyDetailObj.sellerSalutation &&
               this.propertyDetailObj.sellerName
               ? "- OWNED BY " +
-              this.propertyDetailObj.sellerSalutation +
-              " " +
-              this.propertyDetailObj.sellerName
+              this.setSellerName(this.propertyDetailObj)
               : "")+
              (this.propertyDetailObj.propertyId
              ?"("+this.propertyDetailObj.propertyId+")"
@@ -923,9 +927,7 @@ export default {
             (this.propertyDetailObj.sellerSalutation &&
               this.propertyDetailObj.sellerName
               ? "- OWNED BY " +
-              this.propertyDetailObj.sellerSalutation +
-              " " +
-              this.propertyDetailObj.sellerName
+              this.setSellerName(this.propertyDetailObj)
               : "") +
               (this.propertyDetailObj.propertyId
              ?"("+this.propertyDetailObj.propertyId+")"
@@ -941,9 +943,7 @@ export default {
             (this.propertyDetailObj.sellerSalutation &&
               this.propertyDetailObj.sellerName
               ? "- OWNED BY " +
-              this.propertyDetailObj.sellerSalutation +
-              " " +
-              this.propertyDetailObj.sellerName
+              this.setSellerName(this.propertyDetailObj)
               : "")+
               (this.propertyDetailObj.propertyId
              ?"("+this.propertyDetailObj.propertyId+")"
@@ -958,9 +958,7 @@ export default {
             (this.propertyDetailObj.sellerSalutation &&
               this.propertyDetailObj.sellerName
               ? "- OWNED BY " +
-              this.propertyDetailObj.sellerSalutation +
-              " " +
-              this.propertyDetailObj.sellerName
+              this.setSellerName(this.propertyDetailObj)
               : "")+
               (this.propertyDetailObj.propertyId
              ?" ("+this.propertyDetailObj.propertyId+")"
@@ -983,9 +981,7 @@ export default {
             (this.propertyDetailObj.sellerSalutation &&
               this.propertyDetailObj.sellerName
               ? "- OWNED BY " +
-              this.propertyDetailObj.sellerSalutation +
-              " " +
-              this.propertyDetailObj.sellerName
+              this.setSellerName(this.propertyDetailObj)
               : "")+
               (this.propertyDetailObj.propertyId
              ?"("+this.propertyDetailObj.propertyId+")"
@@ -1008,9 +1004,7 @@ export default {
             (this.propertyDetailObj.sellerSalutation &&
               this.propertyDetailObj.sellerName
               ? "- OWNED BY " +
-              this.propertyDetailObj.sellerSalutation +
-              " " +
-              this.propertyDetailObj.sellerName
+              this.setSellerName(this.propertyDetailObj)
               : "")+
               (this.propertyDetailObj.propertyId
              ?"("+this.propertyDetailObj.propertyId+")"
