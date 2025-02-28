@@ -334,6 +334,7 @@ export default {
             UserRoleEnums.FRANCHISEE,
           ],
         },
+  
         {
           title: "Call List",
           value: "Call List",
@@ -344,6 +345,10 @@ export default {
           redirect: "/call_list",
           permission: [
             UserRoleEnums.CEO,
+            UserRoleEnums.MANAGER,
+            UserRoleEnums.BDE,
+            UserRoleEnums.FRANCHISEE,
+
           ],
         },
       ],
