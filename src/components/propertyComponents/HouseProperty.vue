@@ -288,9 +288,10 @@
 
                   <v-row
                     class="rowContainerWrapper"
-                    v-if="!this.$route.query.id && !checkUserPermissions([
-                                UserRoleEnums.FRANCHISEE
-                              ])"
+                    v-if="
+                      !this.$route.query.id &&
+                      !checkUserPermissions([UserRoleEnums.FRANCHISEE])
+                    "
                     style="display: flex; align-items: center"
                   >
                     <v-col
@@ -546,6 +547,145 @@
                     </v-radio-group> -->
                   </v-row>
                 </div>
+                <v-row
+                  class="rowContainerWrapper pt-2"
+                  style="display: flex; align-items: center"
+                >
+                  <v-col class="pa-0" cols="12" md="2">
+                    Commission Agreement Status
+                  </v-col>
+                  <v-col class="pa-0" cols="12" md="3">
+                    <v-select
+                      density="compact"
+                      variant="outlined"
+                      hide-details
+                      v-model="requestObj.commissionAgreementStatus"
+                      :items="['Sent', 'Informed', 'Signed']"
+                      placeholder="Select Commission Agreement Status"
+                      @update:modelValue="
+                        updateCommissionAgreementInformedMethod
+                      "
+                    >
+                    </v-select>
+                  </v-col>
+                </v-row>
+                <v-row
+                  class="rowContainerWrapper pt-2"
+                  style="display: flex; align-items: center"
+                  v-if="
+                    requestObj.commissionAgreementStatus == 'Informed' ||
+                    requestObj.commissionAgreementStatus == 'Signed'
+                  "
+                >
+                  <v-col class="pa-0" cols="12" md="2">
+                    Commission Agreement Informed Method
+                  </v-col>
+                  <v-col class="pa-0" cols="12" md="3">
+                    <v-select
+                      density="compact"
+                      variant="outlined"
+                      hide-details
+                      :disabled="
+                        requestObj.commissionAgreementStatus == 'Signed'
+                      "
+                      v-model="requestObj.commissionAgreementInformedMethod"
+                      :items="['Mobile Call', 'Whatsapp']"
+                      placeholder="Select Commission Agreement Informed Method"
+                    >
+                    </v-select>
+                  </v-col>
+                </v-row>
+                <v-row
+                  class="rowContainerWrapper pt-2"
+                  style="display: flex; align-items: center"
+                >
+                  <v-col class="pa-0" cols="12" md="2">
+                    Property Inspection Status
+                  </v-col>
+                  <v-col class="pa-0" cols="12" md="3">
+                    <v-select
+                      density="compact"
+                      variant="outlined"
+                      hide-details
+                      v-model="requestObj.propertyInspectionStatus"
+                      :items="['Done', 'Dispense With']"
+                      placeholder="Select Property Inspection Status"
+                    >
+                    </v-select>
+                  </v-col>
+                </v-row>
+                <v-row
+                  class="rowContainerWrapper pt-2"
+                  style="display: flex; align-items: center"
+                >
+                  <v-col class="pa-0" cols="12" md="2"> Property Grade </v-col>
+                  <v-col class="pa-0" cols="12" md="3">
+                    <v-select
+                      density="compact"
+                      variant="outlined"
+                      hide-details
+                      v-model="requestObj.propertyGrade"
+                      :items="['High', 'Medium', 'Low']"
+                      placeholder="Select Property Grade"
+                    >
+                    </v-select>
+                  </v-col>
+                </v-row>
+                <v-row
+                  class="rowContainerWrapper pt-2"
+                  style="display: flex; align-items: center"
+                >
+                  <v-col class="pa-0" cols="12" md="2">
+                    Promotional Target Budget
+                  </v-col>
+                  <v-col class="pa-0" cols="12" md="3">
+                    <v-text-field
+                      v-model="requestObj.promotionalTargetBudgetFormatted"
+                      label=""
+                      variant="outlined"
+                      density="compact"
+                      persistent-counter
+                      placeholder=""
+                      bg-color="white"
+                      hide-details
+                      v-on:keypress="
+                        blockFirstZero(
+                          $event,
+                          'PROMOTIONAL_TARGET_BUDGET',
+                          'promotionalTargetBudget'
+                        )
+                      "
+                      @input="
+                        onInput(
+                          $event,
+                          'PROMOTIONAL_TARGET_BUDGET',
+                          'promotionalTargetBudget'
+                        )
+                      "
+                    ></v-text-field>
+                  </v-col>
+                </v-row>
+                <v-row
+                  class="rowContainerWrapper pt-2"
+                  style="display: flex; align-items: center"
+                >
+                  <v-col class="pa-0" cols="12" md="2">
+                    Promotional Deadline
+                  </v-col>
+                  <v-col class="pa-0" cols="12" md="3">
+                    <v-date-input
+                      v-model="requestObj.promotionDeadline"
+                      label="Select a date"
+                      prepend-icon=""
+                      variant="outlined"
+                      density="compact"
+                      append-inner-icon="$calendar"
+                      hide-details
+                      :hide-actions="true"
+                      style="border-radius: 5px"
+                    ></v-date-input>
+                  </v-col>
+                </v-row>
                 <v-row
                   class="rowContainerWrapper my-2"
                   style="
@@ -3008,16 +3148,16 @@
                                 <div
                                   class="rowContainerWrapper"
                                   @click="addNewItem('Landmark', true)"
-                                  style="display: flex; align-items: center; cursor: pointer"
+                                  style="
+                                    display: flex;
+                                    align-items: center;
+                                    cursor: pointer;
+                                  "
                                 >
-                                  <v-icon
-                                    :color="primaryColor"
-                                    class="pr-2"
+                                  <v-icon :color="primaryColor" class="pr-2"
                                     >mdi-plus</v-icon
                                   >
-                                  <div
-                                    :style="{ color: primaryColor }"
-                                  >
+                                  <div :style="{ color: primaryColor }">
                                     Add New
                                   </div>
                                 </div>
@@ -3104,16 +3244,16 @@
                                 <div
                                   class="rowContainerWrapper"
                                   @click="addNewItem('Town', true)"
-                                  style="display: flex; align-items: center; cursor: pointer"
+                                  style="
+                                    display: flex;
+                                    align-items: center;
+                                    cursor: pointer;
+                                  "
                                 >
-                                  <v-icon
-                                    :color="primaryColor"
-                                    class="pr-2"
+                                  <v-icon :color="primaryColor" class="pr-2"
                                     >mdi-plus</v-icon
                                   >
-                                  <div
-                                    :style="{ color: primaryColor }"
-                                  >
+                                  <div :style="{ color: primaryColor }">
                                     Add New
                                   </div>
                                 </div>
@@ -3200,16 +3340,16 @@
                                 <div
                                   class="rowContainerWrapper"
                                   @click="addNewItem('Bus Stop', true)"
-                                  style="display: flex; align-items: center; cursor: pointer"
+                                  style="
+                                    display: flex;
+                                    align-items: center;
+                                    cursor: pointer;
+                                  "
                                 >
-                                  <v-icon
-                                    :color="primaryColor"
-                                    class="pr-2"
+                                  <v-icon :color="primaryColor" class="pr-2"
                                     >mdi-plus</v-icon
                                   >
-                                  <div
-                                    :style="{ color: primaryColor }"
-                                  >
+                                  <div :style="{ color: primaryColor }">
                                     Add New
                                   </div>
                                 </div>
@@ -3298,16 +3438,16 @@
                                 <div
                                   class="rowContainerWrapper"
                                   @click="addNewItem('Railway Station', true)"
-                                  style="display: flex; align-items: center; cursor: pointer"
+                                  style="
+                                    display: flex;
+                                    align-items: center;
+                                    cursor: pointer;
+                                  "
                                 >
-                                  <v-icon
-                                    :color="primaryColor"
-                                    class="pr-2"
+                                  <v-icon :color="primaryColor" class="pr-2"
                                     >mdi-plus</v-icon
                                   >
-                                  <div
-                                    :style="{ color: primaryColor }"
-                                  >
+                                  <div :style="{ color: primaryColor }">
                                     Add New
                                   </div>
                                 </div>
@@ -3396,16 +3536,16 @@
                                 <div
                                   class="rowContainerWrapper"
                                   @click="addNewItem('Metro Station', true)"
-                                  style="display: flex; align-items: center; cursor: pointer"
+                                  style="
+                                    display: flex;
+                                    align-items: center;
+                                    cursor: pointer;
+                                  "
                                 >
-                                  <v-icon
-                                    :color="primaryColor"
-                                    class="pr-2"
+                                  <v-icon :color="primaryColor" class="pr-2"
                                     >mdi-plus</v-icon
                                   >
-                                  <div
-                                    :style="{ color: primaryColor }"
-                                  >
+                                  <div :style="{ color: primaryColor }">
                                     Add New
                                   </div>
                                 </div>
@@ -3936,6 +4076,13 @@ export default {
         sameAsOwner: false,
         yearOfConstruction: null,
         houseAtLandValue: false,
+        commissionAgreementStatus: null,
+        propertyInspectionStatus: null,
+        commissionAgreementInformedMethod: null,
+        propertyGrade: null,
+        promotionalTargetBudget: 0,
+        promotionalTargetBudgetFormatted: "",
+        promotionDeadline: 0,
       },
       projectsList: [],
       sellerList: [],
@@ -4409,6 +4556,9 @@ export default {
       ) {
         this.setProcessing(true);
         this.updateActualValue("Save");
+        const dateEpoch =
+          new Date(this.requestObj.promotionDeadline).getTime() / 1000;
+        this.requestObj.promotionDeadline = dateEpoch;
         if (this.$route.params.id == "x" && this.requestObj.houseAtLandValue) {
           this.showApplicationConfirmDialog = true;
         } else {
@@ -4442,6 +4592,12 @@ export default {
         options,
         (res) => {
           this.requestObj = res.data;
+          this.requestObj.promotionDeadline =
+            this.requestObj.promotionDeadline != 0
+              ? new Date(this.requestObj.promotionDeadline * 1000)
+              : null;
+          this.requestObj.promotionalTargetBudgetFormatted =
+            this.formatProperties(this.requestObj.promotionalTargetBudget);
           if (this.requestObj.propertyId) {
             this.splitId(this.requestObj.propertyId);
           }
@@ -4553,6 +4709,9 @@ export default {
       ) {
         this.setProcessing(true);
         this.updateActualValue("Update");
+        const dateEpoch =
+          new Date(this.requestObj.promotionDeadline).getTime() / 1000;
+        this.requestObj.promotionDeadline = dateEpoch;
         const options = {
           data: this.requestObj,
         };
@@ -5033,6 +5192,11 @@ export default {
           ? `${integer}.${decimal}`
           : integer;
         this.requestObj.rentInformation[propertyKey] = parseFloat(input) || 0;
+      } else if (transactionType == "PROMOTIONAL_TARGET_BUDGET") {
+        this.requestObj[propertyKey + "Formatted"] = decimal
+          ? `${integer}.${decimal}`
+          : integer;
+        this.requestObj[propertyKey] = parseFloat(input) || 0;
       }
     },
     blockFirstZero(event, transactionType, propertyKey) {
@@ -5048,6 +5212,13 @@ export default {
         if (
           this.requestObj.rentInformation[propertyKey + "Formatted"].length ===
             0 &&
+          event.key === "0"
+        ) {
+          event.preventDefault();
+        }
+      } else if (transactionType == "PROMOTIONAL_TARGET_BUDGET") {
+        if (
+          this.requestObj[propertyKey + "Formatted"].length === 0 &&
           event.key === "0"
         ) {
           event.preventDefault();
@@ -5899,6 +6070,11 @@ export default {
         return true;
       }
       e.preventDefault();
+    },
+    updateCommissionAgreementInformedMethod(val) {
+      if (val == "Sent") {
+        this.requestObj.commissionAgreementInformedMethod = null;
+      }
     },
   },
 };

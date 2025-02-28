@@ -331,13 +331,12 @@
                 <div
                   v-if="item"
                   :style="{
-                    color:
-                      setSellerName(item) == 'Private Seller' ? '#B12721' : '',
+                    color: item.sellerName == 'Private Seller' ? '#B12721' : '',
                     fontWeight:
-                      setSellerName(item) == 'Private Seller' ? 'bold' : '',
+                      item.sellerName == 'Private Seller' ? 'bold' : '',
                   }"
                 >
-                  {{ setSellerName(item) }}
+                  {{ item.sellerName }}
                 </div>
               </template>
               <template v-slot:[`item.inspectionPersonName`]="{ item }">
@@ -352,11 +351,11 @@
               <template v-slot:[`item.address`]="{ item }">
                 <div v-if="item.addressAssessmentNo">
                   {{ item.addressAssessmentNo }}
-                  {{ item.addressStreetName || item.addressTown ? ',' : '' }}
+                  {{ item.addressStreetName || item.addressTown ? "," : "" }}
                 </div>
                 <div v-if="item.addressStreetName">
                   {{ item.addressStreetName }}
-                  {{ item.addressTown ? ',' : '' }}
+                  {{ item.addressTown ? "," : "" }}
                 </div>
                 <div v-if="item.addressTown">
                   {{ item.addressTown }}
@@ -464,8 +463,8 @@
     <ImageUploadNavigationDrawer />
   </div>
 </template>
-  
-  <script>
+
+<script>
 import Service from "@/services/api.service";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import {
@@ -479,6 +478,7 @@ import TableThumbnailImageComponent from "@/components/TableThumbnailImageCompon
 import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
 import EventBus from "@/commons/EventBus";
 import { mapGetters } from "vuex";
+import { mapActions } from "vuex";
 
 export default {
   data() {
@@ -566,6 +566,8 @@ export default {
           disabled: true,
         },
       ],
+      sellerObj: {},
+      sellerVal: "",
     };
   },
   components: {
@@ -578,9 +580,13 @@ export default {
     },
     ...mapGetters(["getUser", "getUserDetails"]),
   },
-  mounted() {
+  async mounted() {
     EventBus.on("refresh-data-after-defaultImageUploaderOpen", this.reloadList);
+    this.setProcessing(true);
+    await this.processItems();
+    this.setProcessing(false);
   },
+
   beforeUnmount() {
     EventBus.off(
       "refresh-data-after-defaultImageUploaderOpen",
@@ -656,64 +662,99 @@ export default {
     this.getListData(this.tabValue);
   },
   methods: {
+    ...mapActions(["setProcessing"]),
+    async processItems() {
+      if (this.items && this.items.length > 0) {
+        console.log("Processing");
+        await Promise.all(
+          this.items.map(async (item) => {
+            item.sellerName = await this.setSeller(item);
+          })
+        );
+      }
+    },
+
+    async setSeller(item) {
+      console.log("Item", item);
+      const sellerVal = await this.getSeller(item);
+      return sellerVal;
+    },
+
+    async getSeller(item) {
+      this.loading = true;
+      const options = {
+        id: item.sellerId,
+        data: {},
+      };
+
+      return new Promise((resolve, reject) => {
+        Service.getSeller(
+          options,
+          async (response) => {
+            this.loading = false;
+            this.sellerObj = response.data;
+            this.sellerVal = await this.setSellerName(item);
+            resolve(this.sellerVal);
+          },
+          (error) => {
+            this.loading = false;
+            this.Alert.error(
+              error.response
+                ? error.response.data.fault.description
+                : "Something went wrong!",
+              true
+            );
+            reject(error);
+          }
+        );
+      });
+    },
+
     setSellerName(item) {
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
-        if (this.getUserDetails.transactionType == "RENT") {
-          if (item.rentAgentId == this.getUser.id) {
-            if ((item.sellerSalutation + " " + item.sellerName).length > 22) {
-              return (
-                (item.sellerSalutation + " " + item.sellerName).substring(
-                  0,
-                  21
-                ) + "..."
-              );
-            } else {
-              if (item.sellerName.length > 0) {
-                return item.sellerSalutation + " " + item.sellerName;
-              } else {
-                return "---";
-              }
-            }
+        if (this.getUserDetails.transactionType === "RENT") {
+          if (item.rentAgentId === this.getUser.id) {
+            return this.formatSellerName(item);
           } else {
             return "Private Seller";
           }
-        } else if (this.getUserDetails.transactionType == "SELL") {
-          if (item.sellAgentId == this.getUser.id) {
-            if ((item.sellerSalutation + " " + item.sellerName).length > 22) {
-              return (
-                (item.sellerSalutation + " " + item.sellerName).substring(
-                  0,
-                  21
-                ) + "..."
-              );
-            } else {
-              if (item.sellerName.length > 0) {
-                return item.sellerSalutation + " " + item.sellerName;
-              } else {
-                return "---";
-              }
-            }
+        } else if (this.getUserDetails.transactionType === "SELL") {
+          if (item.sellAgentId === this.getUser.id) {
+            return this.formatSellerName(item);
           } else {
             return "Private Seller";
           }
         }
       } else {
-        if ((item.sellerSalutation + " " + item.sellerName).length > 22) {
+        return this.formatSellerName(item);
+      }
+    },
+
+    formatSellerName(item) {
+      if ((item.sellerSalutation + " " + item.sellerName).length > 22) {
+        if (this.sellerObj.type === "COOPERATE") {
+          return item.sellerName.substring(0, 21) + "...";
+        } else {
           return (
             (item.sellerSalutation + " " + item.sellerName).substring(0, 21) +
             "..."
           );
-        } else {
-          if (item.sellerName.length > 0) {
-            return item.sellerSalutation + " " + item.sellerName;
+        }
+      } else {
+        if (item.sellerName.length > 0) {
+          if (this.sellerObj.type === "COOPERATE") {
+            return item.sellerName;
           } else {
-            return "---";
+            return item.sellerSalutation + " " + item.sellerName;
           }
+        } else {
+          return "---";
         }
       }
     },
+
     checkUserPermissions(permission) {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },
@@ -1079,7 +1120,7 @@ export default {
 
       Service.getApartmentsList(
         options,
-        (response) => {
+        async (response) => {
           // console.log("response", response);
           if (response.data.length > 0) {
             response.data.forEach((element) => {
@@ -1091,6 +1132,9 @@ export default {
             });
           }
           this.items = response.data;
+          this.setProcessing(true);
+          await this.processItems();
+          this.setProcessing(false);
           this.loading = false;
         },
         (error) => {
@@ -1317,7 +1361,7 @@ export default {
 
       Service.getHousesList(
         options,
-        (response) => {
+        async (response) => {
           // console.log("response", response);
           if (response.data.length > 0) {
             response.data.forEach((element) => {
@@ -1329,6 +1373,9 @@ export default {
             });
           }
           this.items = response.data;
+          this.setProcessing(true);
+          await this.processItems();
+          this.setProcessing(false);
           this.loading = false;
         },
         (error) => {
@@ -1541,7 +1588,7 @@ export default {
 
       Service.getLandsList(
         options,
-        (response) => {
+        async (response) => {
           // console.log("response", response);
           if (response.data.length > 0) {
             response.data.forEach((element) => {
@@ -1553,6 +1600,9 @@ export default {
             });
           }
           this.items = response.data;
+          this.setProcessing(true);
+          await this.processItems();
+          this.setProcessing(false);
           this.loading = false;
         },
         (error) => {

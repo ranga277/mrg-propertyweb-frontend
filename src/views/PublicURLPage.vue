@@ -266,6 +266,8 @@ export default {
         { name: "Apartment", value: PropertyTypeEnums.APARTMENT },
       ],
       buyerRequirementId: "",
+      sellerObj: {},
+      sellerVal: "",
     };
   },
   components: {
@@ -356,38 +358,97 @@ export default {
     checkUserPermissions(permission) {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },
-    setContactPersonName(item) {
+    async setSeller(item) {
+      console.log("Item", item);
+      this.setProcessing(true);
+
+      // Wait for getSeller to complete before returning sellerVal
+      const sellerVal = await this.getSeller(item);
+
+      this.setProcessing(false);
+      return sellerVal; // Return the updated seller value
+    },
+    async getSeller(item) {
+      this.loadingData = true;
+      const options = {
+        id: item.sellerId,
+        data: {},
+      };
+
+      return new Promise((resolve, reject) => {
+        Service.getSeller(
+          options,
+          async (response) => {
+            this.loadingData = false;
+            this.sellerObj = response.data;
+
+            // Wait for setContactPersonName to complete and update sellerVal
+            this.sellerVal = await this.setContactPersonName(item);
+            resolve(this.sellerVal); // Resolve the Promise with the updated value
+          },
+          (error) => {
+            this.loadingData = false;
+            this.Alert.error(
+              error.response
+                ? error.response.data.fault.description
+                : "Something went wrong!",
+              true
+            );
+            reject(error); // Reject the Promise if there's an error
+          }
+        );
+      });
+    },
+
+    async setContactPersonName(item) {
+      console.log("sellerObj", this.sellerObj.type);
+      console.log("Item get seller", item);
+
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
         if (this.getUserDetails.transactionType == "RENT") {
           if (item.rentAgentId == this.getUser.id) {
             if (item.sellerName.length > 0) {
-              return item.sellerSalutation + " " + item.sellerName;
+              if (this.sellerObj.type == "COOPERATE") {
+                this.sellerVal = item.sellerName;
+              } else {
+                this.sellerVal = item.sellerSalutation + " " + item.sellerName;
+              }
             } else {
-              return "---";
+              this.sellerVal = "---";
             }
           } else {
-            return "Primary Agent";
+            this.sellerVal = "Primary Agent";
           }
         } else if (this.getUserDetails.transactionType == "SELL") {
           if (item.sellAgentId == this.getUser.id) {
             if (item.sellerName.length > 0) {
-              return item.sellerSalutation + " " + item.sellerName;
+              if (this.sellerObj.type == "COOPERATE") {
+                this.sellerVal = item.sellerName;
+              } else {
+                this.sellerVal = item.sellerSalutation + " " + item.sellerName;
+              }
             } else {
-              return "---";
+              this.sellerVal = "---";
             }
           } else {
-            return "Primary Agent";
+            this.sellerVal = "Primary Agent";
           }
         }
       } else {
         if (item.sellerName.length > 0) {
-          return item.sellerSalutation + " " + item.sellerName;
+          if (this.sellerObj.type == "COOPERATE") {
+            this.sellerVal = item.sellerName;
+          } else {
+            this.sellerVal = item.sellerSalutation + " " + item.sellerName;
+          }
         } else {
-          return "---";
+          this.sellerVal = "---";
         }
       }
+      return this.sellerVal;
+      //this.setProcessing(false);
     },
     setContactPersonContactNo(item) {
       if (
@@ -460,7 +521,7 @@ export default {
               await response.data.sort((a, b) => {
                 return b.share - a.share;
               });
-              await response.data.forEach((element) => {
+              await response.data.forEach(async (element) => {
                 if (
                   element.shareInterestStatus !=
                   ShareInterestStatusEnums.NOT_INTERESTED
@@ -489,7 +550,7 @@ export default {
                         : "",
                   };
                   obj.otherDetails = {
-                    contactPersonName: this.setContactPersonName(element),
+                    contactPersonName: await this.setSeller(element),
                     contactPersonContactNo:
                       this.setContactPersonContactNo(element),
                   };
