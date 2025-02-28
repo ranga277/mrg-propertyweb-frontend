@@ -137,6 +137,7 @@
 
           <v-text-field v-model="searchCaller" label="Search Caller" prepend-inner-icon="mdi-magnify"
             clearable></v-text-field>
+            <v-sheet class="scrollable-list">
           <v-row v-for="(caller, index) in filteredCallers" :key="index" @click="selectedCaller = caller"
             class="caller-item" no-gutters>
             <v-col cols="2">
@@ -155,6 +156,7 @@
             </v-col>
 
           </v-row>
+        </v-sheet>
         </v-container>
 
         <v-divider class="my-3"></v-divider>
@@ -172,7 +174,7 @@
               <div class="ml-3">
                 <audio ref="dialogAudioPlayer" controls>
                   <source
-                    :src="`http://propertyweb-api-d.microrsg.com/recording?recording=/${selectedCaller.recording}`" />
+                    :src="`${apiUrl}/recording?recording=/${selectedCaller.recording}`" />
                   Your browser does not support the audio element.
                 </audio>
               </div>
@@ -196,6 +198,7 @@
   </v-dialog>
 </template>
 <script>
+import globals from '@/globals';
 import Service from "@/services/api.service";
 
 import EventBus from "@/commons/EventBus";
@@ -214,12 +217,13 @@ export default {
   data() {
     // const currentTime = new Date().toISOString().slice(0, 16);
     return {
+      
       CommunicationTrailStateEnums,
       attachment: null,
       action: null,
       actionType: "Seller",
       comment: "",
-
+   
       buyerActions: [
         { action: "Called", color: "pink" },
         { action: "Link Shared", color: "pink" },
@@ -312,6 +316,9 @@ export default {
           caller.phone?.toLowerCase().includes(query)
       );
     },
+    apiUrl() {
+      return globals.API_URL; // Now used inside computed
+    }
   },
 
   watch: {
@@ -415,7 +422,8 @@ export default {
         this.switchIgnore=false;
         this.switchInsert=false;
         this.getCallerList()
-        this.isSellerItemSelected = true;
+        
+       
 
       } else {
         this.isSellerItemSelected = true;
@@ -552,6 +560,7 @@ export default {
 
       }else{
           this.isSellerItemSelected = true;
+         
 
       }
    
@@ -669,5 +678,10 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator {
 
 .caller-item:hover {
   background-color: #f0f0f0;
+}
+.scrollable-list {
+  max-height: 600px;
+  overflow-y: auto;
+  padding: 10px;
 }
 </style>
