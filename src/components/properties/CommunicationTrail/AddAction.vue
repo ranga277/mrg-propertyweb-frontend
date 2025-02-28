@@ -6,16 +6,9 @@
       <div class="pa-2 rounded-lg ma-1" style="border: gainsboro solid 1px">
         <!-- Tags -->
         <div class="d-flex flex-wrap mt-4">
-          <v-chip
-            v-for="action of buyerActions"
-            :key="action.action"
-            :color="action.color + ' lighten-3 ma-1'"
-            prepend-icon="mdi-plus"
-            @click="addBuyerItem(action.action, action.color)"
-            :disabled="isBuyerItemSelected"
-            v-show="EntryAction != 'UPDATE'"
-            >{{ action.action }}</v-chip
-          >
+          <v-chip v-for="action of buyerActions" :key="action.action" :color="action.color + ' lighten-3 ma-1'"
+            prepend-icon="mdi-plus" @click="addBuyerItem(action.action, action.color)" :disabled="isBuyerItemSelected"
+            v-show="EntryAction != 'UPDATE'">{{ action.action }}</v-chip>
         </div>
 
         <!-- Inputs Section -->
@@ -29,39 +22,25 @@
           </v-chip>
 
           <input
-            v-if="actionTime"
-            type="datetime-local"
-            name="datetime"
-            v-model="actionTime"
-            class="mr-3"
-            @input="sendActionTime"
-          />
-          <v-icon
-            v-else
-            class="mr-3"
-            @click="
-              showDateTimeInput = true;
-              setCurrentTime();
-            "
-          >
+      v-if="actionTime"
+      type="datetime-local"
+      name="datetime"
+      v-model="actionTime"
+      class="mr-3"
+      @input="sendActionTime"
+  
+    />
+          <v-icon v-else class="mr-3" @click="
+            showDateTimeInput = true;
+          setCurrentTime();
+          ">
             mdi-calendar
           </v-icon>
-          <v-text-field
-            label="comment"
-            variant="solo"
-            class="ma-2"
-            v-model="comment"
-            @input="sendComment"
-          >
+          <v-text-field label="comment" variant="solo" class="ma-2" v-model="comment" @input="sendComment"> 
           </v-text-field>
 
-          <v-icon
-            class="ml-2"
-            @click="removeBuyerItem()"
-            v-show="EntryAction != 'UPDATE'"
-          >
-            mdi-close</v-icon
-          >
+          <v-icon class="ml-2" @click="removeBuyerItem()" v-show="EntryAction != 'UPDATE'">
+            mdi-close</v-icon>
         </div>
       </div>
     </div>
@@ -73,15 +52,9 @@
         <!-- Tags -->
 
         <div class="d-flex flex-wrap mt-4">
-          <v-chip
-            v-for="action of sellerActions"
-            :key="action.action"
-            :color="action.color + ' lighten-3 ma-1'"
-            prepend-icon="mdi-plus"
-            @click="addSellerItem(action.action, action.color)"
-            :disabled="isSellerItemSelected"
-            >{{ action.action }}</v-chip
-          >
+          <v-chip v-for="action of sellerActions" :key="action.action" :color="action.color + ' lighten-3 ma-1'"
+            prepend-icon="mdi-plus" @click="addSellerItem(action.action, action.color)"
+            :disabled="isSellerItemSelected">{{ action.action }}</v-chip>
         </div>
 
         <!-- Inputs Section -->
@@ -94,36 +67,20 @@
             {{ action.type }}
           </v-chip>
 
-          <input
-            v-if="actionTime"
-            type="datetime-local"
-            name="datetime"
-            v-model="actionTime"
-            class="mr-3"
-            @input="sendActionTime"
-          />
-          <v-icon
-            v-else
-            class="mr-3"
-            @click="
-              showDateTimeInput = true;
-              setCurrentTime();
-            "
-          >
+          <input v-if="actionTime" type="datetime-local" name="datetime" v-model="actionTime" class="mr-3"
+            @input="sendActionTime"   :readonly="action?.type === 'Call Recording'" />
+          <v-icon v-else class="mr-3" @click="
+            showDateTimeInput = true;
+          setCurrentTime();
+          ">
             mdi-calendar
           </v-icon>
 
-          <v-text-field
-            label="comment"
-            variant="solo"
-            class="ma-2"
-            v-model="comment"
-            @input="sendComment"
-          ></v-text-field>
+          <v-text-field label="comment" variant="solo" class="ma-2" v-model="comment"
+            @input="sendComment"></v-text-field>
 
           <v-icon class="ml-2" @click="removeSellerItem(index)">
-            mdi-close</v-icon
-          >
+            mdi-close</v-icon>
         </div>
       </div>
     </div>
@@ -135,15 +92,10 @@
         <!-- Tags -->
 
         <div class="d-flex flex-wrap mt-4">
-          <v-chip
-            v-for="action in selfActions[getUser.roles[0]]"
-            :key="action.action"
-            :color="action.color + ' lighten-3 ma-1'"
-            prepend-icon="mdi-plus"
-            @click="addSelfItem(action.action, action.color)"
-            :disabled="isSelfItemSelected"
-            >{{ action.action }}</v-chip
-          >
+          <v-chip v-for="action in selfActions[getUser.roles[0]]" :key="action.action"
+            :color="action.color + ' lighten-3 ma-1'" prepend-icon="mdi-plus"
+            @click="addSelfItem(action.action, action.color)" :disabled="isSelfItemSelected">{{ action.action
+            }}</v-chip>
         </div>
 
         <!-- Inputs Section -->
@@ -156,43 +108,107 @@
             {{ action.type }}
           </v-chip>
 
-          <input
-            v-if="actionTime"
-            type="datetime-local"
-            name="datetime"
-            v-model="actionTime"
-            class="mr-3"
-            @input="sendActionTime"
-          />
-          <v-icon
-            v-else
-            class="mr-3"
-            @click="
-              showDateTimeInput = true;
-              setCurrentTime();
-            "
-          >
+          <input v-if="actionTime" type="datetime-local" name="datetime" v-model="actionTime" class="mr-3"
+            @input="sendActionTime" />
+          <v-icon v-else class="mr-3" @click="
+            showDateTimeInput = true;
+          setCurrentTime();
+          ">
             mdi-calendar
           </v-icon>
-          <v-text-field
-            label="comment"
-            variant="solo"
-            class="ma-2"
-            v-model="comment"
-            @input="sendComment"
-          ></v-text-field>
+          <v-text-field label="comment" variant="solo" class="ma-2" v-model="comment"
+            @input="sendComment"></v-text-field>
 
           <v-icon class="ml-2" @click="removeSelfItem()"> mdi-close</v-icon>
         </div>
       </div>
     </div>
   </div>
+  <v-dialog v-model="callerListDialog" style="max-width: 80%;">
+    <v-card>
+      <v-card-title>Caller List</v-card-title>
+      <v-card-text>
+        <v-container>
+          <div class="d-flex justify-end">
+            <div class="d-flex mr-4 align-center">
+              <label class="mb-5 mr-2">Ignore</label>
+              <v-switch v-model="switchIgnore" color="primary"></v-switch>
+            </div>
+
+            <div class="d-flex mr-4 align-center" v-if="!switchIgnore">
+              <label class="mb-5 mr-2">Attached</label>
+              <v-switch v-model="switchInsert" color="primary"></v-switch>
+            </div>
+          </div>
+
+          <v-text-field v-model="searchCaller" label="Search Caller" prepend-inner-icon="mdi-magnify"
+            clearable></v-text-field>
+          <v-row v-for="(caller, index) in filteredCallers" :key="index" @click="selectedCaller = caller"
+            class="caller-item" no-gutters>
+            <v-col cols="2">
+              <strong>{{ caller.contactName ? caller.contactName : "Unsaved Number" }}</strong>
+              <p>{{ caller.mobileNumber ? caller.mobileNumber : "" }}</p>
+            </v-col>
+            <v-col cols="9">
+
+              <v-text-field :value="caller.note" readonly variant="solo"></v-text-field>
+
+
+            </v-col>
+            <v-col cols="1" class="d-flex justify-end">
+              <v-icon color="green" size="32px" @click="handleMediaPreview">{{ "mdi-headphones" }}</v-icon>
+
+            </v-col>
+
+          </v-row>
+        </v-container>
+
+        <v-divider class="my-3"></v-divider>
+        <v-card v-if="selectedCaller" class="selected-caller pa-3">
+          <v-card-title>Selected Caller</v-card-title>
+          <v-card-text>
+            <div class="d-flex">
+              <div class="mr-3">
+                <strong>{{ selectedCaller.contactName || "Unsaved Number" }}</strong>
+                <p>{{ selectedCaller.mobileNumber || "No phone number" }}</p>
+
+              </div>
+
+              <v-text-field :value="selectedCaller.note" readonly variant="solo"></v-text-field>
+              <div class="ml-3">
+                <audio ref="dialogAudioPlayer" controls>
+                  <source
+                    :src="`http://propertyweb-api-d.microrsg.com/recording?recording=/${selectedCaller.recording}`" />
+                  Your browser does not support the audio element.
+                </audio>
+              </div>
+            </div>
+
+          </v-card-text>
+
+
+        </v-card>
+
+
+      </v-card-text>
+      <v-card-actions>
+        <v-btn variant="text" @click="hadleCaller" :disabled="selectedCaller == null">OK</v-btn>
+        <v-btn variant="text" @click="callerListDialog = false">Close</v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+  <v-dialog v-model="mediaPreviewDialog" max-width="1024">
+
+  </v-dialog>
 </template>
 <script>
+import Service from "@/services/api.service";
+
 import EventBus from "@/commons/EventBus";
 import { CommunicationTrailStateEnums } from "@/commons/enums";
 import { mapGetters } from "vuex";
 import { DateTime } from "luxon";
+
 
 export default {
   props: [
@@ -219,6 +235,7 @@ export default {
         { action: "Agreed to buy", color: "green" },
         { action: "Declined", color: "orange" },
         { action: "Complained", color: "red" },
+        { action: "Call Recording", color: "green" },
       ],
       sellerActions: [
         { action: "Called", color: "pink" },
@@ -229,6 +246,7 @@ export default {
         { action: "Exclusive Agreed", color: "orange" },
         { action: "Terms shared", color: "orange" },
         { action: "Document shared", color: "yellow-darken-2" },
+        { action: "Call Recording", color: "green" },
       ],
       selfActions: {
         FRANCHISEE: [
@@ -277,16 +295,35 @@ export default {
       // currentTime,
       actionTime: null,
       showDateTimeInput: false,
+      callerListDialog: false,
+      callerList: [{ name: "madushan", phone: "0756432788", note: "this is the call recording of madushan" },
+      { name: "dasun", phone: "0777862788", note: "this is the call recording of dasun" },
+      { name: "kalum", phone: "0787862788", note: "this is the call recording of kalum" },
+      { name: "", phone: "077868700", note: "this is the call recording of Unknown" }
+      ],
+      selectedCaller: null,
+      searchCaller: null,
+      switchIgnore: false,
+      switchInsert: false
     };
   },
   computed: {
     ...mapGetters(["getUser"]),
+    filteredCallers() {
+      if (!this.searchCaller) return this.callerList;
+      const query = this.searchCaller.toLowerCase();
+      return this.callerList.filter(
+        (caller) =>
+          caller.name?.toLowerCase().includes(query) ||
+          caller.phone?.toLowerCase().includes(query)
+      );
+    },
   },
 
   watch: {
-    actionTime(val) {
-      console.log(">>>>", val);
-    },
+    // actionTime(val) {
+    //   console.log(">>>>", val);
+    // },
     newEntryUserType() {
       this.action = null;
       this.isBuyerItemSelected = false;
@@ -304,6 +341,29 @@ export default {
       this.comment = "";
       this.actionTime = null;
     },
+    comment(newValue, oldValue) {
+      if (newValue !== oldValue) {
+        this.sendComment();
+      }
+    },
+    actionTime(newValue, oldValue) {
+      if (newValue !== oldValue) {
+        this.sendActionTime();
+      }
+    },
+    switchIgnore(newValue, oldValue){
+      if (newValue !== oldValue) {
+        this.getCallerList();
+        this.selectedCaller=null;
+      }
+        },
+
+    switchInsert(newValue, oldValue){
+      if (newValue !== oldValue) {
+        this.getCallerList();
+        this.selectedCaller=null;
+      }
+    },
   },
   mounted() {
     this.updateAttributes();
@@ -318,6 +378,11 @@ export default {
         // Format as 'YYYY-MM-DDTHH:mm' for datetime-local input
         this.actionTime = now.toFormat("yyyy-MM-dd'T'HH:mm");
       }
+    },
+    setActionTime(epoch) {
+      if (!epoch) return;
+      const date = new Date(epoch)
+      this.actionTime = date.toISOString().slice(0, 16); // Convert to "yyyy-MM-dd'T'HH:mm"
     },
     addBuyerItem(type, color) {
       // this.buyerItem = { type, color };
@@ -335,10 +400,21 @@ export default {
       EventBus.emit("actionEvent", this.action);
     },
     addSellerItem(type, color) {
-      // this.sellerItem = { type, color };
-      this.isSellerItemSelected = true;
+      // this.sellerItem = { type, color }; 
       this.action = { type, color };
-      EventBus.emit("actionEvent", this.action);
+      if (type === "Call Recording") {
+        this.switchIgnore=false;
+        this.switchInsert=false;
+        this.getCallerList()
+
+      } else {
+        this.isSellerItemSelected = true;
+
+        EventBus.emit("actionEvent", this.action);
+
+      }
+
+
     },
     removeSellerItem() {
       // this.sellerItem = null;
@@ -364,6 +440,7 @@ export default {
       EventBus.emit("actionEvent", this.action);
     },
     sendComment() {
+      console.log(this.comment);
       EventBus.emit("commentSubmitted", this.comment);
     },
     sendActionTime() {
@@ -459,13 +536,118 @@ export default {
           .slice(0, 16);
       }
     },
+    hadleCaller() {
+      this.isSellerItemSelected = true;
+      this.comment = this.selectedCaller.note;
+      this.callerListDialog = false;    
+      this.getCallRecording();
+      this.setActionTime((this.selectedCaller.callEndedAt-this.selectedCaller.callDuration+ 5.5*60*60)*1000  )
+
+      // EventBus.emit("actionEvent", this.action);
+
+
+    },
+
+    getCallerList() {
+
+      const options = {
+        id: this.getUser.roles[0] === 'FRANCHISEE' ? this.getUser.id : "ALL",
+        data: {
+          filterData: [
+            {
+              property: "ignored",
+              value:this.switchIgnore,
+              operator: "EQUAL"
+            },
+            {
+            property: "attached",
+            value: this.switchInsert,
+            operator: "EQUAL",
+            groupingOperator: "AND"
+        }
+        
+         
+          ]
+        }
+
+      };
+      Service.getCallerList(
+        options,
+        (response) => {
+          this.callerList = response.data;
+          this.callerListDialog = true;
+
+        },
+        (error) => {
+          console.log(error);
+        });
+    },
+
+    handleMediaPreview() {
+      console.log("handleMediaPreview");
+
+
+      // Play the audio immediately when clicked
+      this.$nextTick(() => {
+        const audioElement = this.$refs.dialogAudioPlayer;
+        if (audioElement) {
+          audioElement.play();
+        }
+      });
+
+      // this.mediaPreviewDialog = true;
+    },
+    getCallRecording() {
+    const options = {
+        id: this.selectedCaller.recording,
+        responseType: 'blob'
+    };
+
+    Service.getCallRecording(
+        options,
+        (response) => {
+            // Convert response data to a Blob
+            let blob = new Blob([response.data], { type: "audio/mp3" });
+
+            // Convert Blob to a File
+            let file = new File([blob], ""+this.selectedCaller.recording , { type: "audio/mp3" })
+            this.selectedCaller.recordingFile=file;
+
+            this.action.selectedCaller = this.selectedCaller;
+
+            console.log("File object:", file); 
+
+            EventBus.emit("actionEvent", this.action);
+            
+        },
+        (error) => {
+            console.error(error);
+        }
+    );
+},
+
+
+
+
+
   },
 };
 </script>
 <style scoped>
 /* Adjust the calendar icon size */
 input[type="datetime-local"]::-webkit-calendar-picker-indicator {
-  width: 24px; /* Set desired width */
-  height: 24px; /* Set desired height */
+  width: 24px;
+  /* Set desired width */
+  height: 24px;
+  /* Set desired height */
+}
+
+.caller-item {
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.caller-item:hover {
+  background-color: #f0f0f0;
 }
 </style>
