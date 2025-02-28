@@ -124,10 +124,10 @@
       <v-card-text>
         <v-container>
           <div class="d-flex justify-end">
-            <div class="d-flex mr-4 align-center">
+            <!-- <div class="d-flex mr-4 align-center">
               <label class="mb-5 mr-2">Ignore</label>
               <v-switch v-model="switchIgnore" color="primary"></v-switch>
-            </div>
+            </div> -->
 
             <div class="d-flex mr-4 align-center" v-if="!switchIgnore">
               <label class="mb-5 mr-2">Attached</label>
@@ -171,10 +171,11 @@
               </div>
 
               <v-text-field :value="selectedCaller.note" readonly variant="solo"></v-text-field>
-              <div class="ml-3">
+              <div class="ml-3">              
                 <audio ref="dialogAudioPlayer" controls>
                   <source
-                    :src="`${apiUrl}/recording?recording=/${selectedCaller.recording}`" />
+                  :src="`${apiUrl}/recording?recording=${selectedCaller.recording}`"
+/>
                   Your browser does not support the audio element.
                 </audio>
               </div>
@@ -312,8 +313,8 @@ export default {
       const query = this.searchCaller.toLowerCase();
       return this.callerList.filter(
         (caller) =>
-          caller.name?.toLowerCase().includes(query) ||
-          caller.phone?.toLowerCase().includes(query)
+        caller.contactName?.toLowerCase().includes(query) ||
+        caller.mobileNumber?.toLowerCase().includes(query)
       );
     },
     apiUrl() {
@@ -365,7 +366,26 @@ export default {
         this.selectedCaller=null;
       }
     },
-  },
+    selectedCaller(newValue, oldValue){
+      if(newValue !== oldValue){
+        this.$nextTick(() => {
+        const audioElement = this.$refs.dialogAudioPlayer;
+        if (audioElement) {
+          audioElement.load();
+        }
+      });
+      }
+
+    }
+   
+    
+
+    
+  
+},
+  
+
+  
   mounted() {
     this.updateAttributes();
   },
