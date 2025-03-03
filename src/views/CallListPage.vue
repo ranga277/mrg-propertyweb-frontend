@@ -10,8 +10,18 @@
           <v-col>
         <v-container>
           <div class="d-flex justify-end">
-            <div class="d-flex mr-4 align-center">
-              <label class="mb-5 mr-2">Ignore</label>
+            <div 
+            v-if= "checkUserPermissions([
+                  UserRoleEnums.CEO,
+                
+                ])"
+
+            
+            class="d-flex mr-4 align-center">
+              <label class="mb-5 mr-2"
+             
+              
+              >Ignore</label>
               <v-switch v-model="switchIgnore" color="primary"></v-switch>
             </div>
 
@@ -53,7 +63,7 @@
      
 
         <v-divider class="my-3"></v-divider>
-        <v-row style="height:20%;">
+        <v-row style="flex-basis: 20%;">
           <v-col>
         <v-card v-if="selectedCaller" class="selected-caller pa-3">
           <v-card-title>Selected Caller</v-card-title>
@@ -102,15 +112,18 @@
 </template>
 <script>
   import Service from "@/services/api.service";
+  import { UserRoleEnums } from "@/commons/enums";
 
 import EventBus from "@/commons/EventBus";
 import { mapGetters } from "vuex";
 import globals from '@/globals';
+import CommonFunctions from "@/commons/CommonFunctions";
 export default {
 
 
   data() {
       return {
+          UserRoleEnums,
           callerListDialog: false,
           callerList: [{ name: "madushan", phone: "0756432788", note: "this is the call recordoing of madushan" },
           { name: "dasun", phone: "0777862788", note: "this is the call recordoing of dasun" },
@@ -248,8 +261,12 @@ options,
 }
 );
 },
-
+checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
   }
+
+  
 };
 
 </script>
