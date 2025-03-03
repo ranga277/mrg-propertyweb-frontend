@@ -333,25 +333,44 @@
               >
                 <div class="info-header">Commission Agreement Status :</div>
                 <div class="info-text" style="display: flex; gap: 2px">
-                  {{
-                    propertyDetailObj.commissionAgreementStatus
-                      ? propertyDetailObj.commissionAgreementStatus
-                      : "---"
-                  }}
                   <div
                     class="info-text"
                     v-if="
                       propertyDetailObj.commissionAgreementStatus &&
                       (propertyDetailObj.commissionAgreementStatus ==
-                        'Informed' ||
-                        propertyDetailObj.commissionAgreementStatus == 'Signed')
+                        'SENT')
                     "
                   >
-                    {{
-                      propertyDetailObj.commissionAgreementInformedMethod
-                        ? " - " +
-                          propertyDetailObj.commissionAgreementInformedMethod
-                        : ""
+                    Sent
+                  </div>
+                  <div
+                    class="info-text"
+                    v-else-if="
+                      propertyDetailObj.commissionAgreementStatus &&
+                      (propertyDetailObj.commissionAgreementStatus ==
+                        'INFORMED')
+                    "
+                  >
+                    {{"Sent -> Informed " +
+                      (propertyDetailObj.commissionAgreementInformedMethod
+                        ? "(" +
+                          propertyDetailObj.commissionAgreementInformedMethod + ")"
+                        : "")
+                    }}
+                  </div>
+                  <div
+                    class="info-text"
+                    v-else-if="
+                      propertyDetailObj.commissionAgreementStatus &&
+                      (propertyDetailObj.commissionAgreementStatus ==
+                        'SIGNED')
+                    "
+                  >
+                    {{"Sent -> Informed " +
+                      (propertyDetailObj.commissionAgreementInformedMethod
+                        ? "(" +
+                          propertyDetailObj.commissionAgreementInformedMethod + ")"
+                        : "") + " -> Signed"
                     }}
                   </div>
                 </div>
