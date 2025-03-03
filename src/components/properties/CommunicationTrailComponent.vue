@@ -961,7 +961,7 @@
                             <v-icon size="40" class="audio-icon"
                               >mdi-play-circle</v-icon
                             >
-                            <!-- <p>{{ document.name }}</p> -->
+                            <p>{{ document.name }}</p>
                           </div>
                         </div>
                         <div  v-if="document.mediaType === 'image'">

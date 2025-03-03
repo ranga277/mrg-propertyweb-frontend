@@ -139,7 +139,9 @@
             clearable></v-text-field>
             <v-sheet class="scrollable-list">
           <v-row v-for="(caller, index) in filteredCallers" :key="index" @click="selectedCaller = caller"
-            class="caller-item" no-gutters>
+            class="caller-item" no-gutters
+            :class="{ 'selected-caller-backgroun': selectedCaller === caller }"
+            >
             <v-col cols="2">
               <strong>{{ caller.contactName ? caller.contactName : "Unsaved Number" }}</strong>
               <p>{{ caller.mobileNumber ? caller.mobileNumber : "" }}</p>
@@ -690,8 +692,14 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator {
   height: 24px;
   /* Set desired height */
 }
+.selected-caller-backgroun {
+  background-color: #bbc6d1 !important;/* Vuetify primary blue */
+  color: black;
+   
+}
 
 .caller-item {
+  padding: 10px;
   cursor: pointer;
   transition: background-color 0.3s ease-in-out;
 }
