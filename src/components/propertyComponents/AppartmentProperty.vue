@@ -787,7 +787,10 @@
                           hide-details
                           density="compact"
                           @update:modelValue="
-                            updateCommissionAgreementMethod(isCommissionAgreementSent, 'SENT')
+                            updateCommissionAgreementMethod(
+                              isCommissionAgreementSent,
+                              'SENT'
+                            )
                           "
                         ></v-checkbox>
                         <v-checkbox
@@ -801,7 +804,10 @@
                           hide-details
                           density="compact"
                           @update:modelValue="
-                            updateCommissionAgreementMethod(isCommissionAgreementInformed, 'INFORMED')
+                            updateCommissionAgreementMethod(
+                              isCommissionAgreementInformed,
+                              'INFORMED'
+                            )
                           "
                         ></v-checkbox>
                         <v-checkbox
@@ -809,13 +815,17 @@
                           v-model="isCommissionAgreementSigned"
                           :disabled="
                             !isCommissionAgreementSent ||
-                            !isCommissionAgreementInformed
+                            !isCommissionAgreementInformed ||
+                            !requestObj.commissionAgreementInformedMethod
                           "
                           label="Signed"
                           hide-details
                           density="compact"
                           @update:modelValue="
-                            updateCommissionAgreementMethod(isCommissionAgreementSigned, 'SIGNED')
+                            updateCommissionAgreementMethod(
+                              isCommissionAgreementSigned,
+                              'SIGNED'
+                            )
                           "
                         ></v-checkbox>
                       </div>
@@ -832,15 +842,18 @@
                   </v-col>
                   <v-col class="pa-0" cols="12" md="3">
                     <v-select
+                      class="custom-error-field"
                       density="compact"
                       variant="outlined"
                       hide-details
-                      :disabled="
-                        isCommissionAgreementSigned
-                      "
+                      :disabled="isCommissionAgreementSigned"
                       v-model="requestObj.commissionAgreementInformedMethod"
                       :items="['Mobile Call', 'Whatsapp']"
                       placeholder="Select Commission Agreement Informed Method"
+                      :error="commissionAgreementInformedMethodError"
+                      @update:modelValue="
+                        validateCommissionAgreementInformedMethod
+                      "
                     >
                     </v-select>
                   </v-col>
@@ -2707,6 +2720,7 @@ export default {
       isCommissionAgreementSent: false,
       isCommissionAgreementInformed: false,
       isCommissionAgreementSigned: false,
+      commissionAgreementInformedMethodError: false,
     };
   },
   mounted() {
@@ -2949,7 +2963,8 @@ export default {
           (this.towerList.length > 0 &&
             this.requestObj.towerNoOrName &&
             this.requestObj.floorNo)) &&
-        this.validateRentOrSell()
+        this.validateRentOrSell() &&
+        !this.commissionAgreementInformedMethodError
       ) {
         this.setProcessing(true);
         this.updateActualValue("Save");
@@ -2986,7 +3001,9 @@ export default {
         options,
         (res) => {
           this.requestObj = res.data;
-          this.setCommissionAgreementMethod(this.requestObj.commissionAgreementStatus);
+          this.setCommissionAgreementMethod(
+            this.requestObj.commissionAgreementStatus
+          );
           this.requestObj.promotionDeadline =
             this.requestObj.promotionDeadline != 0
               ? new Date(this.requestObj.promotionDeadline * 1000)
@@ -3092,7 +3109,8 @@ export default {
           (this.towerList.length > 0 &&
             this.requestObj.towerNoOrName &&
             this.requestObj.floorNo)) &&
-        this.validateRentOrSell()
+        this.validateRentOrSell() &&
+        !this.commissionAgreementInformedMethodError
       ) {
         this.setProcessing(true);
         this.updateActualValue("Update");
@@ -4174,32 +4192,45 @@ export default {
     updateCommissionAgreementMethod(val, type) {
       if (val) {
         this.requestObj.commissionAgreementStatus = type;
+        if (this.isCommissionAgreementInformed) {
+          this.validateCommissionAgreementInformedMethod();
+        }
       } else if (!val) {
-        if (this.isCommissionAgreementInformed){
-          this.requestObj.commissionAgreementStatus = 'INFORMED';
-        } else if (this.isCommissionAgreementSent){
-          this.requestObj.commissionAgreementStatus = 'SENT';
+        if (this.isCommissionAgreementInformed) {
+          this.requestObj.commissionAgreementStatus = "INFORMED";
+        } else if (this.isCommissionAgreementSent) {
+          this.requestObj.commissionAgreementStatus = "SENT";
         } else {
           this.requestObj.commissionAgreementStatus = null;
         }
-        
       }
       if (type === "INFORMED") {
         this.requestObj.commissionAgreementInformedMethod = null;
       }
     },
-    setCommissionAgreementMethod(status){
-      if(status == 'SENT'){
+    setCommissionAgreementMethod(status) {
+      if (status == "SENT") {
         this.isCommissionAgreementSent = true;
-      } else if ( status == 'INFORMED'){
+      } else if (status == "INFORMED") {
         this.isCommissionAgreementSent = true;
         this.isCommissionAgreementInformed = true;
-      } else if ( status == 'SIGNED'){
+      } else if (status == "SIGNED") {
         this.isCommissionAgreementSent = true;
         this.isCommissionAgreementInformed = true;
         this.isCommissionAgreementSigned = true;
       }
-    }
+    },
+    validateCommissionAgreementInformedMethod() {
+      if (this.isCommissionAgreementInformed) {
+        if (this.requestObj.commissionAgreementInformedMethod) {
+          this.commissionAgreementInformedMethodError = false;
+        } else {
+          this.commissionAgreementInformedMethodError = true;
+        }
+      } else {
+        this.commissionAgreementInformedMethodError = false;
+      }
+    },
   },
 };
 </script>

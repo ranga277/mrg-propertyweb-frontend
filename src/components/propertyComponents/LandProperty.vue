@@ -604,7 +604,8 @@
                           v-model="isCommissionAgreementSigned"
                           :disabled="
                             !isCommissionAgreementSent ||
-                            !isCommissionAgreementInformed
+                            !isCommissionAgreementInformed ||
+                            !requestObj.commissionAgreementInformedMethod
                           "
                           label="Signed"
                           hide-details
@@ -627,6 +628,7 @@
                   </v-col>
                   <v-col class="pa-0" cols="12" md="3">
                     <v-select
+                    class="custom-error-field"
                       density="compact"
                       variant="outlined"
                       hide-details
@@ -636,6 +638,10 @@
                       v-model="requestObj.commissionAgreementInformedMethod"
                       :items="['Mobile Call', 'Whatsapp']"
                       placeholder="Select Commission Agreement Informed Method"
+                      :error="commissionAgreementInformedMethodError"
+                      @update:modelValue="
+                        validateCommissionAgreementInformedMethod
+                      "
                     >
                     </v-select>
                   </v-col>
@@ -3492,6 +3498,7 @@ export default {
       isCommissionAgreementSent: false,
       isCommissionAgreementInformed: false,
       isCommissionAgreementSigned: false,
+      commissionAgreementInformedMethodError: false,
     };
   },
   computed: {
@@ -3784,7 +3791,8 @@ export default {
         this.requestObj.ownership &&
         this.requestObj.exclusive !== null &&
         this.requestObj.exclusive !== "" &&
-        this.validateRentOrSell()
+        this.validateRentOrSell() &&
+        !this.commissionAgreementInformedMethodError
       ) {
         this.setProcessing(true);
         this.updateActualValue("Save");
@@ -3935,7 +3943,8 @@ export default {
         this.requestObj.ownership &&
         this.requestObj.exclusive !== null &&
         this.requestObj.exclusive !== "" &&
-        this.validateRentOrSell()
+        this.validateRentOrSell() &&
+        !this.commissionAgreementInformedMethodError
       ) {
         this.setProcessing(true);
         this.updateActualValue("Update");
@@ -5108,6 +5117,9 @@ export default {
     updateCommissionAgreementMethod(val, type) {
       if (val) {
         this.requestObj.commissionAgreementStatus = type;
+        if (this.isCommissionAgreementInformed) {
+          this.validateCommissionAgreementInformedMethod();
+        }
       } else if (!val) {
         if (this.isCommissionAgreementInformed){
           this.requestObj.commissionAgreementStatus = 'INFORMED';
@@ -5133,7 +5145,18 @@ export default {
         this.isCommissionAgreementInformed = true;
         this.isCommissionAgreementSigned = true;
       }
-    }
+    },
+    validateCommissionAgreementInformedMethod() {
+      if (this.isCommissionAgreementInformed) {
+        if (this.requestObj.commissionAgreementInformedMethod) {
+          this.commissionAgreementInformedMethodError = false;
+        } else {
+          this.commissionAgreementInformedMethodError = true;
+        }
+      } else {
+        this.commissionAgreementInformedMethodError = false;
+      }
+    },
   },
 };
 </script>
