@@ -554,28 +554,73 @@
                   <v-col class="pa-0" cols="12" md="2">
                     Commission Agreement Status
                   </v-col>
-                  <v-col class="pa-0" cols="12" md="3">
-                    <v-select
-                      density="compact"
-                      variant="outlined"
-                      hide-details
-                      v-model="requestObj.commissionAgreementStatus"
-                      :items="['Sent', 'Informed', 'Signed']"
-                      placeholder="Select Commission Agreement Status"
-                      @update:modelValue="
-                        updateCommissionAgreementInformedMethod
+                  <v-col class="pa-0" cols="12" md="4">
+                    <div
+                      style="
+                        display: flex;
+                        gap: 5px;
+                        flex-wrap: wrap;
+                        font-size: 15px;
                       "
                     >
-                    </v-select>
+                      <div
+                        style="
+                          display: flex;
+                          gap: 10px;
+                          align-items: center;
+                          width: fit-content;
+                        "
+                      >
+                        <v-checkbox
+                          :color="primaryColor"
+                          v-model="isCommissionAgreementSent"
+                          :disabled="
+                            isCommissionAgreementInformed ||
+                            isCommissionAgreementSigned
+                          "
+                          label="Sent"
+                          hide-details
+                          density="compact"
+                          @update:modelValue="
+                            updateCommissionAgreementMethod(isCommissionAgreementSent, 'SENT')
+                          "
+                        ></v-checkbox>
+                        <v-checkbox
+                          :color="primaryColor"
+                          v-model="isCommissionAgreementInformed"
+                          :disabled="
+                            !isCommissionAgreementSent ||
+                            isCommissionAgreementSigned
+                          "
+                          label="Informed"
+                          hide-details
+                          density="compact"
+                          @update:modelValue="
+                            updateCommissionAgreementMethod(isCommissionAgreementInformed, 'INFORMED')
+                          "
+                        ></v-checkbox>
+                        <v-checkbox
+                          :color="primaryColor"
+                          v-model="isCommissionAgreementSigned"
+                          :disabled="
+                            !isCommissionAgreementSent ||
+                            !isCommissionAgreementInformed
+                          "
+                          label="Signed"
+                          hide-details
+                          density="compact"
+                          @update:modelValue="
+                            updateCommissionAgreementMethod(isCommissionAgreementSigned, 'SIGNED')
+                          "
+                        ></v-checkbox>
+                      </div>
+                    </div>
                   </v-col>
                 </v-row>
                 <v-row
                   class="rowContainerWrapper pt-2"
                   style="display: flex; align-items: center"
-                  v-if="
-                    requestObj.commissionAgreementStatus == 'Informed' ||
-                    requestObj.commissionAgreementStatus == 'Signed'
-                  "
+                  v-if="isCommissionAgreementInformed"
                 >
                   <v-col class="pa-0" cols="12" md="2">
                     Commission Agreement Informed Method
@@ -586,7 +631,7 @@
                       variant="outlined"
                       hide-details
                       :disabled="
-                        requestObj.commissionAgreementStatus == 'Signed'
+                        isCommissionAgreementSigned
                       "
                       v-model="requestObj.commissionAgreementInformedMethod"
                       :items="['Mobile Call', 'Whatsapp']"
@@ -4205,6 +4250,9 @@ export default {
       }),
       hasError: false,
       townsList: [],
+      isCommissionAgreementSent: false,
+      isCommissionAgreementInformed: false,
+      isCommissionAgreementSigned: false,
     };
   },
   computed: {
@@ -4592,6 +4640,7 @@ export default {
         options,
         (res) => {
           this.requestObj = res.data;
+          this.setCommissionAgreementMethod(this.requestObj.commissionAgreementStatus);
           this.requestObj.promotionDeadline =
             this.requestObj.promotionDeadline != 0
               ? new Date(this.requestObj.promotionDeadline * 1000)
@@ -6071,11 +6120,35 @@ export default {
       }
       e.preventDefault();
     },
-    updateCommissionAgreementInformedMethod(val) {
-      if (val == "Sent") {
+    updateCommissionAgreementMethod(val, type) {
+      if (val) {
+        this.requestObj.commissionAgreementStatus = type;
+      } else if (!val) {
+        if (this.isCommissionAgreementInformed){
+          this.requestObj.commissionAgreementStatus = 'INFORMED';
+        } else if (this.isCommissionAgreementSent){
+          this.requestObj.commissionAgreementStatus = 'SENT';
+        } else {
+          this.requestObj.commissionAgreementStatus = null;
+        }
+        
+      }
+      if (type === "INFORMED") {
         this.requestObj.commissionAgreementInformedMethod = null;
       }
     },
+    setCommissionAgreementMethod(status){
+      if(status == 'SENT'){
+        this.isCommissionAgreementSent = true;
+      } else if ( status == 'INFORMED'){
+        this.isCommissionAgreementSent = true;
+        this.isCommissionAgreementInformed = true;
+      } else if ( status == 'SIGNED'){
+        this.isCommissionAgreementSent = true;
+        this.isCommissionAgreementInformed = true;
+        this.isCommissionAgreementSigned = true;
+      }
+    }
   },
 };
 </script>
