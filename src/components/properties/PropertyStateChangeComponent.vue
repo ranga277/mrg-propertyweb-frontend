@@ -158,6 +158,33 @@
       </v-col>
     </v-card>
   </v-dialog>
+  <v-dialog v-model="showDialogPropertyStatus" max-width="368px">
+    <v-card class="pa-2" style="border-radius: 5px">
+      <v-col
+        class="colContainerWrapper d-flex align-center justify-center pt-2"
+        style="flex: 0"
+      >
+        <div
+          class="mb-5"
+          style="font-size: 18px; display: flex; font-weight: bold"
+        >
+          {{propertyStatusFaultMsg}} Please update it to continue
+        </div>
+        <v-row
+          class="rowContainerWrapper d-flex align-center justify-center"
+          style="flex: 0"
+        >
+          <v-btn
+            color="white"
+            class="warning-button pl-8 pr-8 mx-2"
+            @click="closeDialogPropertyStatus"
+          >
+            OK
+          </v-btn>
+        </v-row>
+      </v-col>
+    </v-card>
+  </v-dialog>
 </template>
 
 <script>
@@ -177,6 +204,8 @@ export default {
       showDialog: false,
       showDialogInactive: false,
       showDialogNoAddressAssessmentNo: false,
+      showDialogPropertyStatus: false,
+      propertyStatusFaultMsg: null,
     };
   },
   props: {
@@ -283,6 +312,9 @@ export default {
             this.showDialogInactive = true;
           } else if (error.response.data.fault.code == 521) {
             this.showDialogNoAddressAssessmentNo = true;
+          } else if (error.response.data.fault.code == 522) {
+            this.propertyStatusFaultMsg = error.response.data.fault.description.replace("Action not allowed. ", "");
+            this.showDialogPropertyStatus = true;
           } else {
             this.Alert.error(
             error.response
@@ -390,6 +422,10 @@ export default {
     },
     closeDialogNoAddressAssessmentNo() {
       this.showDialogNoAddressAssessmentNo = false;
+    },
+    closeDialogPropertyStatus() {
+      this.showDialogPropertyStatus = false;
+      this.propertyStatusFaultMsg = null;
     },
   },
 };
