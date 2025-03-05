@@ -1,109 +1,247 @@
 <template>
   <div class="content-wrap">
     <v-row class="rowContainerWrapper">
-      <v-col cols="12" class="colContainerWrapper pa-3">
-   
-    <v-card style="height: 100%; ">
-      <v-card-title>Caller List</v-card-title>
-      <v-card-text>
-        <v-row style="height:80%;" >
-          <v-col>
-        <v-container>
-          <div class="d-flex justify-end">
-            <div 
-            v-if= "checkUserPermissions([
-                  UserRoleEnums.CEO,
-                
-                ])"
+      <v-col cols="12" class="colContainerWrapper pa-3" style="height: 100vh;  ">
 
-            
-            class="d-flex mr-4 align-center">
-              <label class="mb-5 mr-2"
-             
-              
-              >Ignore</label>
-              <v-switch v-model="switchIgnore" color="primary"></v-switch>
-            </div>
-
-            <div class="d-flex mr-4 align-center" v-if="!switchIgnore">
-              <label class="mb-5 mr-2">Attached</label>
-              <v-switch v-model="switchInsert" color="primary"></v-switch>
-            </div>
-          </div>
-          
-          <v-text-field v-model="searchCaller" label="Search Caller" prepend-inner-icon="mdi-magnify"
-            clearable></v-text-field>
-            <v-container style="overflow-y: auto;" >
-          <v-row v-for="(caller, index) in filteredCallers" :key="index" @click="selectedCaller = caller"
-            class="caller-item" no-gutters>
-            <v-col cols="2">
-              <strong>{{ caller.contactName ? caller.contactName : "Unsaved Number" }}</strong>
-              <p>{{ caller.mobileNumber ? caller.mobileNumber : "" }}</p>
-            </v-col>
-            <v-col cols="9">
-
-              <v-text-field :value="caller.note" readonly variant="solo"></v-text-field>
-
-
-            </v-col>
-            <v-col cols="1" class="d-flex justify-end">
-              <v-icon color="green" size="32px" @click="handleMediaPreview">{{ "mdi-headphones" }}</v-icon>
-
-            </v-col>
-          
-          </v-row>
-        </v-container>
-     
-          
-        </v-container>
-      </v-col>
-      </v-row>
-     
-
-     
-
-        <v-divider class="my-3"></v-divider>
-        <v-row style="flex-basis: 20%;">
-          <v-col>
-        <v-card v-if="selectedCaller" class="selected-caller pa-3">
-          <v-card-title>Selected Caller</v-card-title>
+        <v-card style="height: 100%; overflow-y: scroll;">
+          <v-card-title>Caller List</v-card-title>
           <v-card-text>
-            <div class="d-flex">
-              <div class="mr-3">
-                <strong>{{ selectedCaller.contactName || "Unsaved Number" }}</strong>
-                <p>{{ selectedCaller.mobileNumber || "No phone number" }}</p>
+            <v-row style="height:80%;">
+              <v-col>
+                <v-container>
+                  <div class="d-flex justify-end">
+                    <div v-if="checkUserPermissions([
+                      UserRoleEnums.CEO,
 
-              </div>
+                    ])" class="d-flex mr-4 align-center">
+                      <label class="mb-5 mr-2">Ignore</label>
+                      <v-switch v-model="switchIgnore" color="primary" density="compact"></v-switch>
+                    </div>
 
-              <v-text-field :value="selectedCaller.note" readonly variant="solo"></v-text-field>
-              <div class="ml-3">              
-                <audio ref="dialogAudioPlayer" controls>
-                  <source
-                  :src="`${apiUrl}/recording?recording=${selectedCaller.recording}`"
-/>
-                  Your browser does not support the audio element.
-                </audio>
-              </div>
-            </div>
+                    <div class="d-flex mr-4 align-center" v-if="!switchIgnore">
+                      <label class="mb-5 mr-2">Attached</label>
+                      <v-switch v-model="switchInsert" color="primary" density="compact"></v-switch>
+                    </div>
+                  </div>
+
+                  <v-text-field 
+                  variant="outlined" density="compact" hide-details single-line dense
+                  v-model="searchCaller" label="Search Caller" prepend-inner-icon="mdi-magnify"
+                    clearable></v-text-field>
+                  <v-container style="overflow-y: auto;">
+                    <v-row v-for="(caller, index) in filteredCallers" :key="index" @click="selectedCaller = caller"
+                      class="caller-item pa-3"
+                      :style="{ backgroundColor: selectedCaller ? selectedCaller.recordingId === caller.recordingId ? '#f0f0f0' : '' : '' }"
+                      no-gutters>
+                      <v-col cols="2">
+                        <strong>{{ caller.contactName ? caller.contactName : "Unsaved Number" }}</strong>
+                        <p>{{ caller.mobileNumber ? caller.mobileNumber : "" }}</p>
+                      </v-col>
+                      <v-col cols="9">
+
+                        <v-text-field :value="caller.note" readonly variant="solo"></v-text-field>
+
+
+                      </v-col>
+                      <v-col cols="1" class="d-flex justify-end">
+                        <v-icon color="green" size="32px" @click="handleMediaPreview">{{ "mdi-headphones" }}</v-icon>
+
+                      </v-col>
+
+                    </v-row>
+                  </v-container>
+
+
+                </v-container>
+              </v-col>
+              <v-col v-if="selectedCaller">
+                <v-row class="d-flex justify-end">
+                  <v-btn variant="flat" density="compact" size="x-large" @click="selectedCaller = null; selectedProperty = null; selectedBuyerId = null">
+                    <v-icon>mdi-close</v-icon>
+                  </v-btn>
+                </v-row>
+                <v-row class="pt-6 text-h6 pb-3">
+                  Select Property
+                </v-row>
+
+                <v-row class="pt-3">
+                  Property Class
+                </v-row>
+                <!--  BDE, FRANCHISEE-->
+                <v-row >
+                  <v-select 
+                  :disabled="isPropertyDetailsDisabled"
+                  item-title="name" item-value="value" v-model="propertyClass"
+                    :items="[{ name: 'Apartment', value: PropertyTypeEnums.APARTMENT }, { name: 'Land', value: PropertyTypeEnums.LAND }, { name: 'House', value: PropertyTypeEnums.HOUSE }, { name: 'Commercial', value: PropertyTypeEnums.COMMERCIAL_PROPERTY }]"
+                    variant="outlined" density="compact" hide-details dense></v-select>
+                </v-row>
+
+                <v-row class="pt-3">
+                  Select Transaction Type
+                </v-row>
+
+                <v-row>
+                  <v-select 
+                  :disabled="isPropertyDetailsDisabled"
+                  item-title="name" item-value="value" v-model="transactionType"
+                    :items="[{ name: 'Rent', value: 'RENT', }, { name: 'Sell', value: 'SELL', }, {name: 'Both' , value : ''}]" variant="outlined"
+                    density="compact" hide-details dense></v-select>
+                </v-row>
+
+                <v-row class="pt-3">
+                  Property List
+                </v-row>
+
+                <v-row>
+                  <v-text-field label="Search" variant="outlined" density="compact" hide-details single-line
+                    v-model="searchStr" @keydown.enter="searchEnterClicked()" @click:append-inner="searchEnterClicked"
+                    append-inner-icon="mdi-magnify" dense></v-text-field>
+                </v-row>
+
+                <v-row>
+                  <v-col style="height:400px; overflow-y: scroll;">
+                    <v-row v-for="(item, index) in items" :key="index" @click="selectedProperty = item; entryUserType = CommunicationTrailStateEnums.SELLER">
+                      <v-card 
+                        class="pa-2 mx-auto mt-2" 
+                        width="100%" 
+                        outlined
+                        height="100px"
+                        style="cursor: pointer;"
+                        :color="selectedProperty ? selectedProperty.propertyId == item.propertyId ? '#b6b2b2' : '' : ''">
+
+                        <v-card-title>
+                          <div class="d-flex justify-start align-center">
+                            <div> Property ID : {{ item.propertyId }}</div>
+                          </div>
+
+                        </v-card-title>
+
+                        <v-card-text>
+                          <div> Project Name :  {{ item.projectName }}</div>
+                         <div>
+                          Seller Name : {{ item.sellerName }}
+                         </div>
+                        </v-card-text>
+                      </v-card>
+                    </v-row>
+                  </v-col>
+
+                </v-row>
+
+                <v-row>
+                  <div style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  " class="main-btn-theme-class">
+                    <div>
+                      <v-btn density="compact" style="min-width: 0; padding: 0; margin: 5px">
+                        <v-icon style="min-width: 0; padding: 0">mdi-tune</v-icon>
+                      </v-btn>
+
+                      <v-btn density="compact" style="min-width: 0; padding: 0; margin: 5px" @click="reloadList">
+                        <v-icon style="min-width: 0; padding: 0">mdi-refresh</v-icon>
+                      </v-btn>
+                    </div>
+
+                    <div>
+                      <div class="pagination">
+                        <v-btn variant="text" @click="firstPage" :disabled="currentPage === 1">
+                          <v-icon>mdi-page-first</v-icon>
+                        </v-btn>
+                        <v-btn variant="text" @click="prevPage" :disabled="currentPage === 1">
+                          <v-icon>mdi-chevron-left</v-icon>
+                        </v-btn>
+                        <span> {{ currentPage }} of {{ totalPages }}</span>
+                        <v-btn variant="text" @click="nextPage" :disabled="currentPage === totalPages">
+                          <v-icon>mdi-chevron-right</v-icon>
+                        </v-btn>
+                        <v-btn variant="text" @click="lastPage" :disabled="currentPage === totalPages">
+                          <v-icon>mdi-page-last</v-icon>
+                        </v-btn>
+                      </div>
+                    </div>
+                  </div>
+                </v-row>
+
+                <!-- <v-row>
+                  <v-btn @click="navigateToPropertyDetails">Navigate to Property Details</v-btn>
+                </v-row> -->
+
+              </v-col>
+            </v-row>
+
+            <v-divider class="my-3"></v-divider>
+            <v-row style="flex-basis: 20%;" v-if="selectedCaller">
+              <v-col>
+                <v-card class="selected-caller pa-3">
+
+                  <div class="pa-3 mb-3">
+                    <v-row>
+                      <v-row>
+                        <v-btn-toggle :disabled="!selectedProperty" v-model="entryUserType" mandatory color="primary"
+                          variant="outlined" divided>
+                          <v-btn :value="CommunicationTrailStateEnums.SELLER"> Seller </v-btn>
+                          <v-btn :value="CommunicationTrailStateEnums.BUYER"> Buyer</v-btn>
+                          <v-btn :value="CommunicationTrailStateEnums.SELF"> Self </v-btn>
+                        </v-btn-toggle>
+
+                        <div class="ml-3 d-flex align-center "
+                          v-if="entryUserType === CommunicationTrailStateEnums.BUYER">
+                          <span>
+                            {{ buyersList.length != 0 ? "Select Buyer" : "No Buyers" }}
+                          </span>
+                          <v-combobox v-if="buyersList.length != 0" v-model="selectedBuyerId" :items="buyersList"
+                            style="width: 250px" item-value="buyerId" item-title="displayText" class="ml-3"
+                            variant="outlined" dense density="compact" hide-details></v-combobox>
+
+                        </div>
+                      </v-row>
+
+
+                      <v-btn color="primary" @click="addEntryToTrail()"
+                        :disabled="!selectedCaller || !selectedProperty || (entryUserType === CommunicationTrailStateEnums.BUYER ? !selectedBuyerId : false)">Add to Trail</v-btn>
+
+                    </v-row>
+                  </div>
+                  <v-card-title>
+                    <span>Selected Caller </span>
+                  </v-card-title>
+                  <v-card-text>
+                    <div class="d-flex">
+                      <div class="mr-3">
+                        <strong>{{ selectedCaller.contactName || "Unsaved Number" }}</strong>
+                        <p>{{ selectedCaller.mobileNumber || "No phone number" }}</p>
+
+                      </div>
+
+                      <v-text-field :value="selectedCaller.note" readonly variant="solo"></v-text-field>
+                      <div class="ml-3">
+                        <audio ref="dialogAudioPlayer" controls>
+                          <source :src="`${apiUrl}/recording?recording=${selectedCaller.recording}`" />
+                          Your browser does not support the audio element.
+                        </audio>
+                      </div>
+                    </div>
+
+                  </v-card-text>
+                </v-card>
+
+
+              </v-col>
+            </v-row>
 
           </v-card-text>
-
-
+          <!-- <v-card-actions>
+            <v-btn variant="text" @click="hadleCaller" :disabled="selectedCaller == null">OK</v-btn>
+            <v-btn variant="text" @click="callerListDialog = false">Close</v-btn>
+          </v-card-actions> -->
         </v-card>
+
+
+
       </v-col>
-      </v-row>
-
-      </v-card-text>
-      <!-- <v-card-actions>
-        <v-btn variant="text" @click="hadleCaller" :disabled="selectedCaller == null">OK</v-btn>
-        <v-btn variant="text" @click="callerListDialog = false">Close</v-btn>
-      </v-card-actions> -->
-    </v-card>
-
-
-
-</v-col>
-</v-row>
+    </v-row>
 
 
 
@@ -111,62 +249,109 @@
   </div>
 </template>
 <script>
-  import Service from "@/services/api.service";
-  import { UserRoleEnums } from "@/commons/enums";
+import Service from "@/services/api.service";
+import { UserRoleEnums } from "@/commons/enums";
 
-import EventBus from "@/commons/EventBus";
 import { mapGetters } from "vuex";
 import globals from '@/globals';
 import CommonFunctions from "@/commons/CommonFunctions";
+import { mapActions } from "vuex";
+import {
+  CommunicationTrailStateEnums,
+  FilteringOperators,
+  PropertyTypeEnums
+} from "@/commons/enums";
+
+
 export default {
 
-
   data() {
-      return {
-          UserRoleEnums,
-          callerListDialog: false,
-          callerList: [{ name: "madushan", phone: "0756432788", note: "this is the call recordoing of madushan" },
-          { name: "dasun", phone: "0777862788", note: "this is the call recordoing of dasun" },
-          { name: "kalum", phone: "0787862788", note: "this is the call recordoing of kalum" },
-          { name: "", phone: "077868700", note: "this is the call recordoing of Unkonwn" }
-          ],
-          selectedCaller: null,
-          searchCaller: null,     
+    return {
+      UserRoleEnums,
+      callerListDialog: false,
+      callerList: [{ name: "madushan", phone: "0756432788", note: "this is the call recordoing of madushan" },
+      { name: "dasun", phone: "0777862788", note: "this is the call recordoing of dasun" },
+      { name: "kalum", phone: "0787862788", note: "this is the call recordoing of kalum" },
+      { name: "", phone: "077868700", note: "this is the call recordoing of Unkonwn" }
+      ],
+      selectedCaller: null,
+      searchCaller: null,
       switchIgnore: false,
-      switchInsert: false
-      };
+      switchInsert: false,
+
+      totalCount: 0,
+      currentPage: 1,
+      itemsPerPage: 6,
+      loading: false,
+      items: [],
+
+      selectedBuyerId: null,
+      buyersList: [],
+
+      transactionType: '',
+      propertyClass: PropertyTypeEnums.APARTMENT,
+      searchStr: null,
+      PropertyTypeEnums,
+
+      selectedProperty: null,
+      actionTimeAt: null,
+
+      entryUserType: CommunicationTrailStateEnums.SELLER,
+      CommunicationTrailStateEnums,
+
+      attachments: [],
+
+
+    };
   },
-  mounted(){
+
+  components: {
+
+  },
+  mounted() {
     this.getCallerList()
-
-  },
-  watch:{
-      switchIgnore(newValue, oldValue){
-    if (newValue !== oldValue) {
-      this.getCallerList();
-      this.selectedCaller=null;
+    this.getListData(this.propertyClass);
+    if(!this.getUser.roles.includes(UserRoleEnums.CEO)){
+      this.transactionType = this.getUserDetails.transactionType;
+      this.propertyClass = this.getUserDetails.propertyClass;
     }
-      },
-
-  switchInsert(newValue, oldValue){
-    if (newValue !== oldValue) {
-      this.getCallerList();
-      this.selectedCaller=null;
-    }
+    console.log(this.getUserDetails);
   },
-  selectedCaller(newValue, oldValue){
-      if(newValue !== oldValue){
-        this.$nextTick(() => {
-        const audioElement = this.$refs.dialogAudioPlayer;
-        if (audioElement) {
-          audioElement.load();
-        }
-      });
+  watch: {
+    switchIgnore(newValue, oldValue) {
+      if (newValue !== oldValue) {
+        this.getCallerList();
+        this.selectedCaller = null;
       }
+    },
+
+    switchInsert(newValue, oldValue) {
+      if (newValue !== oldValue) {
+        this.getCallerList();
+        this.selectedCaller = null;
+      }
+    },
+    selectedCaller(newValue, oldValue) {
+      if (newValue !== oldValue) {
+        this.$nextTick(() => {
+          const audioElement = this.$refs.dialogAudioPlayer;
+          if (audioElement) {
+            audioElement.load();
+          }
+        });
+      }
+    },
+
+    entryUserType(newValue, oldValue) {
+      if (newValue !== oldValue) {
+        if (newValue === CommunicationTrailStateEnums.BUYER) {
+          this.getPopertyBuyerList();
+        }
+      }
+    },
   },
-  },
-  computed:{
-    ...mapGetters(["getUser"]),
+  computed: {
+    ...mapGetters(["getUser","getUserDetails"]),
     filteredCallers() {
       if (!this.searchCaller) return this.callerList;
       const query = this.searchCaller.toLowerCase();
@@ -179,105 +364,807 @@ export default {
     apiUrl() {
       return globals.API_URL; // Now used inside computed
     },
-   
-},
-  methods:{
-      getCallerList() {
-
-const options = {
-id: this.getUser.roles[0] === 'FRANCHISEE' ? this.getUser.id : "ALL",
-data: {
-  filterData: [
-    {
-      property: "ignored",
-      value:this.switchIgnore? this.switchIgnore: false ,
-      operator: "EQUAL"
+    totalPages() {
+      return Math.ceil(this.totalCount / this.itemsPerPage);
     },
-    {
-    property: "attached",
-    value: this.switchInsert? this.switchInsert: false ,
-    operator: "EQUAL",
-    groupingOperator: "AND"
-}
 
+    isPropertyDetailsDisabled(){
 
+      if(this.getUser.roles.includes(UserRoleEnums.CEO)){
+        return false;
+      }else if(this.getUser.roles.includes(UserRoleEnums.BDE) || this.getUser.roles.includes(UserRoleEnums.FRANCHISEE)){
+        return true;
+      } else {
+        return true;
+      }
+    }
 
- 
-  ]
-}
+  },
+  methods: {
+    ...mapActions(["setProcessing"]),
+    getCallerList() {
 
-};
-Service.getCallerList(
-options,
-(response) => {
-  this.callerList = response.data;
-  this.callerListDialog = true;
+      const options = {
+        id: this.getUser.roles[0] === 'FRANCHISEE' ? this.getUser.id : "ALL",
+        data: {
+          filterData: [
+            {
+              property: "ignored",
+              value: this.switchIgnore ? this.switchIgnore : false,
+              operator: "EQUAL"
+            },
+            {
+              property: "attached",
+              value: this.switchInsert ? this.switchInsert : false,
+              operator: "EQUAL",
+              groupingOperator: "AND"
+            }
+          ]
+        }
 
-},
-(error) => {
-  console.log(error);
-});
-},
+      };
+      Service.getCallerList(
+        options,
+        (response) => {
+          this.callerList = response.data;
+          this.callerListDialog = true;
 
-handleMediaPreview() {
-console.log("handleMediaPreview");
+        },
+        (error) => {
+          console.log(error);
+        });
+    },
 
-
-// Play the audio immediately when clicked
-this.$nextTick(() => {
-const audioElement = this.$refs.dialogAudioPlayer;
-if (audioElement) {
-  audioElement.play();
-}
-});
-
-// this.mediaPreviewDialog = true;
-},
-getCallRecording() {
-const options = {
-id: this.selectedCaller.recording,
-responseType: 'blob'
-};
-
-Service.getCallRecording(
-options,
-(response) => {
-    // Convert response data to a Blob
-    let blob = new Blob([response.data], { type: "audio/mp3" });
-
-    // Convert Blob to a File
-    let file = new File([blob], ""+this.selectedCaller.recording , { type: "audio/mp3" })
-    this.selectedCaller.recordingFile=file;
-
-    this.action.selectedCaller = this.selectedCaller;
-
-    console.log("File object:", file); 
-
-    EventBus.emit("actionEvent", this.action);
-    
-},
-(error) => {
-    console.error(error);
-}
-);
-},
-checkUserPermissions(permission) {
+    checkUserPermissions(permission) {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },
+
+    handleMediaPreview() {
+      console.log("handleMediaPreview");
+
+
+      // Play the audio immediately when clicked
+      this.$nextTick(() => {
+        const audioElement = this.$refs.dialogAudioPlayer;
+        if (audioElement) {
+          audioElement.play();
+        }
+      });
+
+      // this.mediaPreviewDialog = true;
+    },
+    getCallRecording() {
+      console.log("getCallRecording");
+      const options = {
+        id: this.selectedCaller.recording,
+        responseType: 'blob'
+      };
+
+      Service.getCallRecording(
+        options,
+        (response) => {
+          // Convert response data to a Blob
+          let blob = new Blob([response.data], { type: "audio/mp3" });
+
+          // Convert Blob to a File
+          let file = new File([blob], "" + this.selectedCaller.recording, { type: "audio/mp3" })
+          this.selectedCaller.recordingFile = file;
+          // this.action.selectedCaller = this.selectedCaller;
+
+          console.log("getCallRecording", this.selectedCaller.recordingFile);
+          this.uploadImage(this.selectedCaller.recordingFile, 'audio');
+        },
+        (error) => {
+          console.error("getCallRecording - ", error);
+        }
+      );
+    },
+
+    addEntryToTrail() {
+      console.log("addEntryToTrail", this.selectedCaller);
+      this.getCallRecording();
+    },
+
+    addCommunicationTrail() {
+      // this.uploadImage(this.selectedCaller.recordingFile, "audio");
+      console.log("addCommunicationTrail");
+      console.log(this.selectedProperty);
+      this.actionTimeAt = Math.floor(new Date().getTime() / 1000);
+      this.setProcessing(true);
+      const options = {
+        data: {
+          propertyId: this.selectedProperty.pid,
+          type: this.entryUserType,
+          ownerId:
+            this.entryUserType === CommunicationTrailStateEnums.SELLER
+              ? this.selectedProperty.sellerId
+              : this.entryUserType === CommunicationTrailStateEnums.BUYER
+                ? this.selectedBuyerId.buyerId
+                : "1234",
+          ownerName:
+            this.entryUserType === CommunicationTrailStateEnums.SELLER
+              ? this.selectedProperty.sellerName
+              : this.entryUserType === CommunicationTrailStateEnums.BUYER
+                ? this.selectedBuyerId.displayText.split(" - ")[0]
+                : "1234",
+          action: "Call Recording",
+          comment: this.selectedCaller.note,
+          actionAt: this.actionTimeAt,
+          attachments: this.attachments,
+        },
+      };
+      console.log(options.data);
+      this.setProcessing(false);
+
+      Service.createCommunicationTrail(
+        options,
+        (response) => {
+          console.log(response);
+          // this.getCommunicationTrailsCount();
+          this.setProcessing(false);
+          this.attachments = [];
+          this.selectedCaller = null;
+          this.selectedProperty = null;
+          this.selectedBuyerId = null;
+          this.entryUserType = CommunicationTrailStateEnums.SELLER;
+          this.resetFilter();
+          this.getCallerList();
+
+        },
+        (error) => {
+          console.log(error);
+
+          this.setProcessing(false);
+        }
+      );
+    },
+
+    navigateToPropertyDetails() {
+      console.log("SELECTED CALLER", this.selectedCaller);
+      window.sessionStorage.setItem(
+        "selectedCaller",
+        JSON.stringify(this.selectedCaller)
+      );
+      this.$router.push(
+        {
+          path: "/properties/" + "460cbb41-74a4-4646-a420-840be4bff986" + "/APARTMENT",
+          query: {
+            last: "p_d",
+            recording: this.selectedCaller.recording,
+            agentId: this.selectedCaller.agentId,
+
+          },
+
+
+
+        }
+      );
+    },
+
+    uploadImage(image, mediaType) {
+      console.log("uploadImage", image);
+      this.setProcessing(true);
+      let formData = new FormData();
+      formData.append("name", image.name.slice(0, 17) + "...");
+      formData.append("description", "sample description");
+      if (image) {
+        formData.append("file", image);
+        formData.append("mediaType", mediaType);
+      }
+      formData.append("type", "COM_TRAIL_DOC");
+      const options = {
+        data: formData,
+      };
+      Service.createDocument(
+        options,
+        (response) => {
+          if (response.status === 200) {
+            var obj = response.data;
+
+            const options = {
+              isThumb: true,
+              id: response.data.documentId,
+            };
+            obj.documentUrl =
+              Service.getMedia(options) + "&random=" + Math.random();
+
+            this.attachments.push(obj);
+            // console.log(this.attachments);
+            this.setProcessing(false);
+            // obj = {};
+            console.log("upload Completed");
+            this.updateRecordingSate();
+
+          }
+        },
+        (error) => {
+          this.setProcessing(false);
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "createDocument - Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+
+    updateRecordingSate() {
+      console.log("updateRecordingSate");
+      const options = {
+        id: this.selectedCaller.recordingId,
+        data: {
+          attach: true,
+        },
+      };
+
+      Service.updateRecodingState(
+        options,
+        (response) => {
+          response;
+          console.log("updateRecodingState - response", response);
+          this.addCommunicationTrail();
+        },
+        (error) => {
+
+          console.log("updateRecodingState - error", error);
+        }
+      );
+    },
+
+    getPopertyBuyerList() {
+      // console.log("hiii");
+
+      const options = {
+        id: this.selectedProperty.pid,
+        data: {},
+      };
+
+      Service.getPopertiBuyerList(
+        options,
+        (response) => {
+          const buyers = [];
+
+          response.data.forEach((element) => {
+            buyers.push({
+              buyerId: element.buyerId,
+              displayText: `${element.fullName} - ${element.mobileNumber}`,
+            });
+          });
+
+          this.buyersList = buyers;
+
+          console.log("buyerList", typeof this.buyersList, response.data);
+
+        },
+        (error) => {
+          console.log(error);
+
+        }
+      );
+    },
+
+    searchEnterClicked() {
+      this.currentPage = 1;
+      this.getListData(this.propertyClass);
+    },
+
+    nextPage() {
+      if (this.currentPage < this.totalPages) {
+        this.currentPage++;
+        this.getListData(this.propertyClass);
+      }
+    },
+
+    lastPage() {
+      this.currentPage = this.totalPages;
+      this.getListData(this.propertyClass);
+    },
+
+    firstPage() {
+      this.currentPage = 1;
+      this.getListData(this.propertyClass);
+    },
+    prevPage() {
+      if (this.currentPage > 1) {
+        this.currentPage--;
+        this.getListData(this.propertyClass);
+      }
+    },
+
+    reloadList() {
+      this.getListData(this.propertyClass);
+    },
+
+    resetFilter() {
+      this.currentPage = 1;
+      this.searchStr = "";
+      this.transactionType = "";
+      this.propertyClass = PropertyTypeEnums.APARTMENT;
+      this.getListData(this.propertyClass);
+    },
+
+    getListData(tabValue) {
+      switch (tabValue) {
+        case PropertyTypeEnums.APARTMENT:
+          this.getApartmentsCount();
+          this.getApartmentsList(this.currentPage, this.itemsPerPage);
+          break;
+        case PropertyTypeEnums.LAND:
+          this.getLandsCount();
+          this.getLandsList(this.currentPage, this.itemsPerPage);
+          break;
+        case PropertyTypeEnums.COMMERCIAL_PROPERTY:
+          break;
+        case PropertyTypeEnums.HOUSE:
+          this.getHousesCount();
+          this.getHousesList(this.currentPage, this.itemsPerPage);
+          break;
+
+        default:
+          break;
+      }
+    },
+
+    getApartmentsCount() {
+      var options = {
+        data: {
+          filterData: [
+            {
+              property: "rentOrSell",
+              value: this.transactionType,
+              operator: FilteringOperators.STRING_EQUAL,
+              group: "rentOrSell",
+            },
+            // {
+            //   property: "rentOrSell",
+            //   value: "BOTH",
+            //   operator: FilteringOperators.STRING_EQUAL,
+            //   groupingOperator: "OR",
+            //   group: "rentOrSell",
+            // },
+
+            {
+              property: "propertyId",
+              value: this.searchStr,
+              operator: FilteringOperators.CONTAINS,
+              group: "search",
+              groupingOperator: "OR",
+            },
+            {
+              property: "sellerName",
+              value: this.searchStr,
+              operator: FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "projectName",
+              value: this.searchStr,
+              operator: FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "locationCity",
+              value: this.searchStr,
+              operator: FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
+            },
+          ],
+        },
+      };
+
+      Service.getApartmentsCount(
+        options,
+        (response) => {
+          // console.log("response", response);
+          this.totalCount = response.data.count;
+        },
+        (error) => {
+          console.log("error", error);
+        }
+      );
+    },
+
+
+    getApartmentsList(currentPage, itemsPerPage) {
+      FilteringOperators;
+      this.loading = true;
+      var options = {
+        data: {
+          skip: (currentPage - 1) * itemsPerPage, // 1-> 0-10 , 2-> 10-20
+          limit: itemsPerPage,
+          descending: false,
+          filterData: [
+            {
+              property: "rentOrSell",
+              value: this.transactionType,
+              operator: FilteringOperators.STRING_EQUAL,
+              group: "rentOrSell",
+            },
+            // {
+            //   property: "rentOrSell",
+            //   value: "BOTH",
+            //   operator: FilteringOperators.STRING_EQUAL,
+            //   groupingOperator: "OR",
+            //   group: "rentOrSell",
+            // },
+            // {
+            //   property: "propertyClass",
+            //   value: this.propertyClass,
+            //   operator: FilteringOperators.STRING_EQUAL,
+            //   group: "propertyClass",
+            // },
+            {
+              property: "propertyId",
+              value: this.searchStr,
+              operator: FilteringOperators.CONTAINS,
+              group: "search",
+              groupingOperator: "AND",
+            },
+            {
+              property: "sellerName",
+              value: this.searchStr,
+              operator: FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "projectName",
+              value: this.searchStr,
+              operator: FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "locationCity",
+              value: this.searchStr,
+              operator: FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
+            },
+
+          ],
+          orderFields: ["createdAt desc"],
+        },
+      };
+
+
+      Service.getApartmentsList(
+        options,
+        async (response) => {
+          // console.log("response", response);
+          if (response.data.length > 0) {
+            response.data.forEach((element) => {
+              element.createdAtReadable = CommonFunctions.getReadableDateTime(
+                element.createdAt
+              );
+              if (element.previewImageUrl)
+                element.imageUrl = globals.API_URL + element.previewImageUrl;
+            });
+          }
+          this.items = response.data;
+          this.setProcessing(true);
+          // await this.processItems();
+          this.setProcessing(false);
+          this.loading = false;
+        },
+        (error) => {
+          console.log("error", error);
+          this.loading = false;
+        }
+      );
+    },
+
+    getLandsCount() {
+      var options = {
+        data: {
+          filterData: [
+            {
+              property: "rentOrSell",
+              value: this.transactionType,
+              operator: FilteringOperators.STRING_EQUAL,
+              group: "rentOrSell",
+            },
+            // {
+            //   property: "rentOrSell",
+            //   value: "BOTH",
+            //   operator: FilteringOperators.STRING_EQUAL,
+            //   groupingOperator: "OR",
+            //   group: "rentOrSell",
+            // },
+            // {
+            //   property: "propertyClass",
+            //   value: this.propertyClass,
+            //   operator: FilteringOperators.STRING_EQUAL,
+            //   group: "propertyClass",
+            // },
+            {
+              property: "propertyId",
+              value: this.searchStr,
+              operator: FilteringOperators.CONTAINS,
+              group: "search",
+              groupingOperator: "OR",
+            },
+            {
+              property: "sellerName",
+              value: this.searchStr,
+              operator: FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "projectName",
+              value: this.searchStr,
+              operator: FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "locationCity",
+              value: this.searchStr,
+              operator: FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
+            },
+          ],
+        },
+      };
+
+      Service.getLandsCount(
+        options,
+        (response) => {
+          // console.log("response", response);
+          this.totalCount = response.data.count;
+        },
+        (error) => {
+          console.log("error", error);
+        }
+      );
+
+    },
+
+    getLandsList(currentPage, itemsPerPage) {
+      this.setProcessing(true);
+      var options = {
+        data: {
+          skip: (currentPage - 1) * itemsPerPage, // 1-> 0-10 , 2-> 10-20
+          limit: itemsPerPage,
+          descending: false,
+          orderFields: ["createdAt desc"],
+          filterData: [
+            {
+              property: "rentOrSell",
+              value: this.transactionType,
+              operator: FilteringOperators.STRING_EQUAL,
+              group: "rentOrSell",
+            },
+            // {
+            //   property: "rentOrSell",
+            //   value: "BOTH",
+            //   operator: FilteringOperators.STRING_EQUAL,
+            //   groupingOperator: "OR",
+            //   group: "rentOrSell",
+            // },
+            // {
+            //   property: "propertyClass",
+            //   value: this.propertyClass,
+            //   operator: FilteringOperators.STRING_EQUAL,
+            //   group: "propertyClass",
+            // },
+            {
+              property: "propertyId",
+              value: this.searchStr,
+              operator: FilteringOperators.CONTAINS,
+              group: "search",
+              groupingOperator: "OR",
+            },
+            {
+              property: "sellerName",
+              value: this.searchStr,
+              operator: FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "projectName",
+              value: this.searchStr,
+              operator: FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "locationCity",
+              value: this.searchStr,
+              operator: FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
+            },
+          ],
+        },
+      };
+
+
+      Service.getLandsList(
+        options,
+        async (response) => {
+          // console.log("response", response);
+          if (response.data.length > 0) {
+            response.data.forEach((element) => {
+              element.createdAtReadable = CommonFunctions.getReadableDateTime(
+                element.createdAt
+              );
+              if (element.previewImageUrl)
+                element.imageUrl = globals.API_URL + element.previewImageUrl;
+            });
+          }
+          this.items = response.data;
+          this.setProcessing(false);
+        },
+        (error) => {
+          console.log("error", error);
+          this.setProcessing(false);
+        }
+      );
+    },
+
+    getHousesCount() {
+      var options = {
+        data: {
+          filterData: [],
+        },
+      };
+
+
+      options.data.filterData = [
+        {
+          property: "rentOrSell",
+          value: this.transactionType,
+          operator: FilteringOperators.STRING_EQUAL,
+          group: "rentOrSell",
+        },
+        {
+          property: "propertyId",
+          value: this.searchStr,
+          operator: FilteringOperators.CONTAINS,
+          groupingOperator: "OR",
+          group: "search",
+
+        },
+        {
+          property: "sellerName",
+          value: this.searchStr,
+          operator: FilteringOperators.CONTAINS,
+          groupingOperator: "OR",
+          group: "search",
+        },
+        {
+          property: "projectName",
+          value: this.searchStr,
+          operator: FilteringOperators.CONTAINS,
+          groupingOperator: "OR",
+          group: "search",
+        },
+        {
+          property: "locationCity",
+          value: this.searchStr,
+          operator: FilteringOperators.CONTAINS,
+          groupingOperator: "OR",
+          group: "search",
+        },
+      ];
+
+
+      Service.getHousesCount(
+        options,
+        (response) => {
+          // console.log("response", response);
+          this.totalCount = response.data.count;
+        },
+        (error) => {
+          console.log("error", error);
+        }
+      );
+    },
+
+    getHousesList(currentPage, itemsPerPage) {
+      this.loading = true;
+      var options = {
+        data: {
+          skip: (currentPage - 1) * itemsPerPage, // 1-> 0-10 , 2-> 10-20
+          limit: itemsPerPage,
+          descending: false,
+          filterData: [],
+          orderFields: ["createdAt desc"],
+        },
+      };
+
+
+      options.data.filterData = [
+        {
+          property: "propertyId",
+          value: this.searchStr,
+          operator: FilteringOperators.CONTAINS,
+          group: "search",
+
+        },
+        {
+          property: "rentOrSell",
+          value: this.transactionType,
+          operator: FilteringOperators.STRING_EQUAL,
+          groupingOperator: "OR",
+          group: "rentOrSell",
+        },
+        {
+          property: "sellerName",
+          value: this.searchStr,
+          operator: FilteringOperators.CONTAINS,
+          groupingOperator: "OR",
+          group: "search",
+        },
+        {
+          property: "projectName",
+          value: this.searchStr,
+          operator: FilteringOperators.CONTAINS,
+          groupingOperator: "OR",
+          group: "search",
+        },
+        {
+          property: "locationCity",
+          value: this.searchStr,
+          operator: FilteringOperators.CONTAINS,
+          groupingOperator: "OR",
+          group: "search",
+        },
+      ];
+
+
+      Service.getHousesList(
+        options,
+        async (response) => {
+          // console.log("response", response);
+          if (response.data.length > 0) {
+            response.data.forEach((element) => {
+              element.createdAtReadable = CommonFunctions.getReadableDateTime(
+                element.createdAt
+              );
+              if (element.previewImageUrl)
+                element.imageUrl = globals.API_URL + element.previewImageUrl;
+            });
+          }
+          this.items = response.data;
+
+          this.setProcessing(false);
+          this.loading = false;
+        },
+        (error) => {
+          console.log("error", error);
+          this.loading = false;
+        }
+      );
+    },
+
+
+
   }
 
-  
+
 };
 
 </script>
 <style scoped>
 .caller-item {
-cursor: pointer;
-transition: background-color 0.3s ease-in-out;
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.caller-item-selected {
+  background-color: #f0f0f0;
 }
 
 .caller-item:hover {
-background-color: #f0f0f0;
+  background-color: #f0f0f0;
 }
-
 </style>
