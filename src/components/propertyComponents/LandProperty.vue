@@ -3322,7 +3322,7 @@ export default {
         propertyGrade: null,
         promotionalTargetBudget: 0,
         promotionalTargetBudgetFormatted: "",
-        promotionDeadline: 0,
+        promotionDeadline: null,
       },
       sellerList: [],
       sellerStatusList: [
@@ -4868,7 +4868,11 @@ export default {
             (e) => e.sellerId == this.requestObj.sellerId
           );
           //  console.log("seller", seller);
-          this.requestObj.inspectionPersonName = seller.fullName;
+          if (seller.type == "COOPERATE") {
+            this.requestObj.inspectionPersonName = seller.authorizedPerson;
+          } else {
+            this.requestObj.inspectionPersonName = seller.fullName;
+          }
           this.requestObj.inspectionPersonContact = seller.primaryContactNumber;
         }
       } else {
