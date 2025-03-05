@@ -744,6 +744,7 @@
             v-else-if="
               selectedCommunicationTrailEntry == null &&
               newCommunicationTrailEntry != null
+             
             "
           >
             <!-- change New Entry -->
@@ -826,7 +827,7 @@
                     text-color="red darken-2"
                     v-if="newEntryUserType === 'Self'"
                   >
-                    {{ this.getUser.username }}
+                    {{ this.user.fullName }}
                   </v-chip>
                 </v-col>
                 <!-- <v-col cols="6"  class="d-flex justify-end" >
@@ -835,6 +836,7 @@
                 
               </v-row>
               <!-- Appointment -->
+        
 
               <AddAppoinment
                 :calanderList="calanderList"
@@ -1113,6 +1115,7 @@ import AddAction from "./CommunicationTrail/AddAction.vue";
 import AddAppoinment from "./CommunicationTrail/AddAppoinment.vue";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 
+
 export default {
   components: {
     AddAction,
@@ -1189,6 +1192,7 @@ export default {
     ],
     selectedCaller:null,
     searchCaller:null,
+    user:null,
 
     };
   },
@@ -1226,6 +1230,7 @@ export default {
 
   computed: {
     ...mapGetters(["getUser"]),
+    
     sortedAppointments() {
       const prefix = this.propertyDetailObj.pid + ":"; // Replace with your desired prefix
 
@@ -1289,18 +1294,29 @@ export default {
     EventBus.off("property-status-change-emitted", this.statusChanged);
   },
   mounted() {
+
     this.newCommunicationTrailEntry = null;
     this.selectedCommunicationTrailEntry = null;
     this.attachments = [];
     EventBus.on("property-status-change-emitted", this.statusChanged);
 
     console.log("USER>>>>>", this.getUser, this.activeTab);
+    this.getUserDetails();
 
     // if (this.activeTab === this.tabType.COMMUNICATION_TRAIL && !this.isBuyerRequirementMode) {
     //   this.initializeGapi();
     // }
 
     // this.fetchAppointments();
+
+    
+   
+        // this.newCommunicationTrailEntry = {
+        //   date: new Date(),
+        //   message: `${CommunicationTrailStateEnums.PROMO} - 1`,
+        // }
+
+      
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -1623,6 +1639,7 @@ export default {
       return CommonFunctions.getReadableTime(timestamp);
     },
     addNewCommunicationTrailEntry() {
+     
       this.selectedCommunicationTrailEntry = null;
       this.newCommunicationTrailEntry = {
         date: new Date(),
@@ -1673,6 +1690,7 @@ export default {
       this.newEntryUserType = CommunicationTrailStateEnums.SELLER;
       this.updatedOn = false;
       this.newCommunicationTrailEntry = null;
+    
     },
     removeAttachment(index) {
       this.attachments.splice(index, 1);
@@ -1746,13 +1764,13 @@ export default {
               ? this.propertyDetailObj.sellerId
               : this.newEntryUserType === "Buyer"
               ? this.selectedBuyerId.buyerId
-              : "1234",
+              : this.getUser.id,
           ownerName:
             this.newEntryUserType === "Seller"
               ? this.propertyDetailObj.sellerName
               : this.newEntryUserType === "Buyer"
               ? this.selectedBuyerId.displayText.split(" - ")[0]
-              : "1234",
+              : this.user.fullName,
           action: this.action.type,
           comment: this.comment,
           actionAt: this.actionTime,
@@ -2117,7 +2135,44 @@ export default {
           console.log("error", error);
         }
       );
+  },
+  getUserDetails(){
+    const options = {
+      id:this.getUser.id,
+      
+      };
+      if(this.getUser.roles[0]===UserRoleEnums.FRANCHISEE){
+        Service.getAgent(
+        options,
+        (response) => {
+          this.user=response.data;
+          console.log(this.user);
+        },
+        (error) => {
+          
+          console.log("error", error);
+        }
+      );
+
+      }else{
+        Service.getStaff(
+        options,
+        (response) => {
+          this.user=response.data;
+          console.log(this.user);
+        },
+        (error) => {
+          
+          console.log("error", error);
+        }
+      );
+
+      }
+
+      
+
   }
+ 
   },
   
  
