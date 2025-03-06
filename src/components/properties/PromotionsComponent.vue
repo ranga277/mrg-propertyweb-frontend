@@ -76,7 +76,7 @@
                           class="mr-1 secondary-txt-color"
                           @click="tabChanged(item)"
                         >
-                          {{ item.promotionId == 1 ? "NEW" : item.promotionId }}
+                          {{ item.promotionId == 1 ? "NEW" : getTabValue(item) }}
                           <!-- Promo Item {{ item.index + 1 }} -->
                         </v-tab>
                       </template>
@@ -929,6 +929,20 @@ export default {
       this.selectedTab = item.promotionId;
       this.promotionObj = item;
       // this.refreshKey = Math.random();
+    },
+    getTabValue(item) {
+      if(item.promotionType == "Paper Advertisement") {
+        return item.paperName;
+      }
+      else if(item.promotionType == "Website Advertisement") {
+        return item.siteName;
+      }
+      else if(item.promotionType == "Social Media") {
+        return item.platformName;
+      }
+      else {
+        return item.promotionType
+      }
     },
     addNewPromotion() {
       //this.selectedTab = this.promotionsList[length-1].promotionId;
