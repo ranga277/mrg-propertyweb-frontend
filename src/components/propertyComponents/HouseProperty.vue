@@ -547,196 +547,213 @@
                     </v-radio-group> -->
                   </v-row>
                 </div>
-                <v-row
-                  class="rowContainerWrapper pt-2"
-                  style="display: flex; align-items: center"
+                <div
+                  v-if="
+                    requestObj.status != PropertyStatusEnums.REGISTERED &&
+                    this.id != 'x'
+                  "
                 >
-                  <v-col class="pa-0" cols="12" md="2">
-                    Commission Agreement Status
-                  </v-col>
-                  <v-col class="pa-0" cols="12" md="4">
-                    <div
-                      style="
-                        display: flex;
-                        gap: 5px;
-                        flex-wrap: wrap;
-                        font-size: 15px;
-                      "
-                    >
+                  <v-row
+                    class="rowContainerWrapper pt-2"
+                    style="display: flex; align-items: center"
+                  >
+                    <v-col class="pa-0" cols="12" md="2">
+                      Commission Agreement Status
+                    </v-col>
+                    <v-col class="pa-0" cols="12" md="4">
                       <div
                         style="
                           display: flex;
-                          gap: 10px;
-                          align-items: center;
-                          width: fit-content;
+                          gap: 5px;
+                          flex-wrap: wrap;
+                          font-size: 15px;
                         "
                       >
-                        <v-checkbox
-                          :color="primaryColor"
-                          v-model="isCommissionAgreementSent"
-                          :disabled="
-                            isCommissionAgreementInformed ||
-                            isCommissionAgreementSigned
+                        <div
+                          style="
+                            display: flex;
+                            gap: 10px;
+                            align-items: center;
+                            width: fit-content;
                           "
-                          label="Sent"
-                          hide-details
-                          density="compact"
-                          @update:modelValue="
-                            updateCommissionAgreementMethod(isCommissionAgreementSent, 'SENT')
-                          "
-                        ></v-checkbox>
-                        <v-checkbox
-                          :color="primaryColor"
-                          v-model="isCommissionAgreementInformed"
-                          :disabled="
-                            !isCommissionAgreementSent ||
-                            isCommissionAgreementSigned
-                          "
-                          label="Informed"
-                          hide-details
-                          density="compact"
-                          @update:modelValue="
-                            updateCommissionAgreementMethod(isCommissionAgreementInformed, 'INFORMED')
-                          "
-                        ></v-checkbox>
-                        <v-checkbox
-                          :color="primaryColor"
-                          v-model="isCommissionAgreementSigned"
-                          :disabled="
-                            !isCommissionAgreementSent ||
-                            !isCommissionAgreementInformed ||
-                            !requestObj.commissionAgreementInformedMethod
-                          "
-                          label="Signed"
-                          hide-details
-                          density="compact"
-                          @update:modelValue="
-                            updateCommissionAgreementMethod(isCommissionAgreementSigned, 'SIGNED')
-                          "
-                        ></v-checkbox>
+                        >
+                          <v-checkbox
+                            :color="primaryColor"
+                            v-model="isCommissionAgreementSent"
+                            :disabled="
+                              isCommissionAgreementInformed ||
+                              isCommissionAgreementSigned
+                            "
+                            label="Sent"
+                            hide-details
+                            density="compact"
+                            @update:modelValue="
+                              updateCommissionAgreementMethod(
+                                isCommissionAgreementSent,
+                                'SENT'
+                              )
+                            "
+                          ></v-checkbox>
+                          <v-checkbox
+                            :color="primaryColor"
+                            v-model="isCommissionAgreementInformed"
+                            :disabled="
+                              !isCommissionAgreementSent ||
+                              isCommissionAgreementSigned
+                            "
+                            label="Informed"
+                            hide-details
+                            density="compact"
+                            @update:modelValue="
+                              updateCommissionAgreementMethod(
+                                isCommissionAgreementInformed,
+                                'INFORMED'
+                              )
+                            "
+                          ></v-checkbox>
+                          <v-checkbox
+                            :color="primaryColor"
+                            v-model="isCommissionAgreementSigned"
+                            :disabled="
+                              !isCommissionAgreementSent ||
+                              !isCommissionAgreementInformed ||
+                              !requestObj.commissionAgreementInformedMethod
+                            "
+                            label="Signed"
+                            hide-details
+                            density="compact"
+                            @update:modelValue="
+                              updateCommissionAgreementMethod(
+                                isCommissionAgreementSigned,
+                                'SIGNED'
+                              )
+                            "
+                          ></v-checkbox>
+                        </div>
                       </div>
-                    </div>
-                  </v-col>
-                </v-row>
-                <v-row
-                  class="rowContainerWrapper pt-2"
-                  style="display: flex; align-items: center"
-                  v-if="isCommissionAgreementInformed"
-                >
-                  <v-col class="pa-0" cols="12" md="2">
-                    Commission Agreement Informed Method
-                  </v-col>
-                  <v-col class="pa-0" cols="12" md="3">
-                    <v-select
-                      class="custom-error-field"
-                      density="compact"
-                      variant="outlined"
-                      hide-details
-                      :disabled="
-                        isCommissionAgreementSigned
-                      "
-                      v-model="requestObj.commissionAgreementInformedMethod"
-                      :items="['Mobile Call', 'Whatsapp']"
-                      placeholder="Select Commission Agreement Informed Method"
-                      :error="commissionAgreementInformedMethodError"
-                      @update:modelValue="
-                        validateCommissionAgreementInformedMethod
-                      "
-                    >
-                    </v-select>
-                  </v-col>
-                </v-row>
-                <v-row
-                  class="rowContainerWrapper pt-2"
-                  style="display: flex; align-items: center"
-                >
-                  <v-col class="pa-0" cols="12" md="2">
-                    Property Inspection Status
-                  </v-col>
-                  <v-col class="pa-0" cols="12" md="3">
-                    <v-select
-                      density="compact"
-                      variant="outlined"
-                      hide-details
-                      v-model="requestObj.propertyInspectionStatus"
-                      :items="['Done', 'Dispense With']"
-                      placeholder="Select Property Inspection Status"
-                    >
-                    </v-select>
-                  </v-col>
-                </v-row>
-                <v-row
-                  class="rowContainerWrapper pt-2"
-                  style="display: flex; align-items: center"
-                >
-                  <v-col class="pa-0" cols="12" md="2"> Property Grade </v-col>
-                  <v-col class="pa-0" cols="12" md="3">
-                    <v-select
-                      density="compact"
-                      variant="outlined"
-                      hide-details
-                      v-model="requestObj.propertyGrade"
-                      :items="['High', 'Medium', 'Low']"
-                      placeholder="Select Property Grade"
-                    >
-                    </v-select>
-                  </v-col>
-                </v-row>
-                <v-row
-                  class="rowContainerWrapper pt-2"
-                  style="display: flex; align-items: center"
-                >
-                  <v-col class="pa-0" cols="12" md="2">
-                    Promotional Target Budget
-                  </v-col>
-                  <v-col class="pa-0" cols="12" md="3">
-                    <v-text-field
-                      v-model="requestObj.promotionalTargetBudgetFormatted"
-                      label=""
-                      variant="outlined"
-                      density="compact"
-                      persistent-counter
-                      placeholder=""
-                      bg-color="white"
-                      hide-details
-                      v-on:keypress="
-                        blockFirstZero(
-                          $event,
-                          'PROMOTIONAL_TARGET_BUDGET',
-                          'promotionalTargetBudget'
-                        )
-                      "
-                      @input="
-                        onInput(
-                          $event,
-                          'PROMOTIONAL_TARGET_BUDGET',
-                          'promotionalTargetBudget'
-                        )
-                      "
-                    ></v-text-field>
-                  </v-col>
-                </v-row>
-                <v-row
-                  class="rowContainerWrapper pt-2"
-                  style="display: flex; align-items: center"
-                >
-                  <v-col class="pa-0" cols="12" md="2">
-                    Promotional Deadline
-                  </v-col>
-                  <v-col class="pa-0" cols="12" md="3">
-                    <v-date-input
-                      v-model="requestObj.promotionDeadline"
-                      label="Select a date"
-                      prepend-icon=""
-                      variant="outlined"
-                      density="compact"
-                      append-inner-icon="$calendar"
-                      hide-details
-                      :hide-actions="true"
-                      style="border-radius: 5px"
-                    ></v-date-input>
-                  </v-col>
-                </v-row>
+                    </v-col>
+                  </v-row>
+                  <v-row
+                    class="rowContainerWrapper pt-2"
+                    style="display: flex; align-items: center"
+                    v-if="isCommissionAgreementInformed"
+                  >
+                    <v-col class="pa-0" cols="12" md="2">
+                      Commission Agreement Informed Method
+                    </v-col>
+                    <v-col class="pa-0" cols="12" md="3">
+                      <v-select
+                        class="custom-error-field"
+                        density="compact"
+                        variant="outlined"
+                        hide-details
+                        :disabled="isCommissionAgreementSigned"
+                        v-model="requestObj.commissionAgreementInformedMethod"
+                        :items="['Mobile Call', 'Whatsapp']"
+                        placeholder="Select Commission Agreement Informed Method"
+                        :error="commissionAgreementInformedMethodError"
+                        @update:modelValue="
+                          validateCommissionAgreementInformedMethod
+                        "
+                      >
+                      </v-select>
+                    </v-col>
+                  </v-row>
+                  <v-row
+                    class="rowContainerWrapper pt-2"
+                    style="display: flex; align-items: center"
+                  >
+                    <v-col class="pa-0" cols="12" md="2">
+                      Property Inspection Status
+                    </v-col>
+                    <v-col class="pa-0" cols="12" md="3">
+                      <v-select
+                        density="compact"
+                        variant="outlined"
+                        hide-details
+                        v-model="requestObj.propertyInspectionStatus"
+                        :items="['Done', 'Dispense With']"
+                        placeholder="Select Property Inspection Status"
+                      >
+                      </v-select>
+                    </v-col>
+                  </v-row>
+                  <v-row
+                    class="rowContainerWrapper pt-2"
+                    style="display: flex; align-items: center"
+                  >
+                    <v-col class="pa-0" cols="12" md="2">
+                      Property Grade
+                    </v-col>
+                    <v-col class="pa-0" cols="12" md="3">
+                      <v-select
+                        density="compact"
+                        variant="outlined"
+                        hide-details
+                        v-model="requestObj.propertyGrade"
+                        :items="['High', 'Medium', 'Low']"
+                        placeholder="Select Property Grade"
+                      >
+                      </v-select>
+                    </v-col>
+                  </v-row>
+                  <v-row
+                    class="rowContainerWrapper pt-2"
+                    style="display: flex; align-items: center"
+                  >
+                    <v-col class="pa-0" cols="12" md="2">
+                      Promotional Target Budget
+                    </v-col>
+                    <v-col class="pa-0" cols="12" md="3">
+                      <v-text-field
+                        v-model="requestObj.promotionalTargetBudgetFormatted"
+                        label=""
+                        variant="outlined"
+                        density="compact"
+                        persistent-counter
+                        placeholder=""
+                        bg-color="white"
+                        hide-details
+                        v-on:keypress="
+                          blockFirstZero(
+                            $event,
+                            'PROMOTIONAL_TARGET_BUDGET',
+                            'promotionalTargetBudget'
+                          )
+                        "
+                        @input="
+                          onInput(
+                            $event,
+                            'PROMOTIONAL_TARGET_BUDGET',
+                            'promotionalTargetBudget'
+                          )
+                        "
+                      ></v-text-field>
+                    </v-col>
+                  </v-row>
+                  <v-row
+                    class="rowContainerWrapper pt-2"
+                    style="display: flex; align-items: center"
+                  >
+                    <v-col class="pa-0" cols="12" md="2">
+                      Promotional Deadline
+                    </v-col>
+                    <v-col class="pa-0" cols="12" md="3">
+                      <v-date-input
+                        v-model="requestObj.promotionDeadline"
+                        label="Select a date"
+                        prepend-icon=""
+                        variant="outlined"
+                        density="compact"
+                        append-inner-icon="$calendar"
+                        hide-details
+                        :hide-actions="true"
+                        style="border-radius: 5px"
+                      ></v-date-input>
+                    </v-col>
+                  </v-row>
+                </div>
+
                 <v-row
                   class="rowContainerWrapper my-2"
                   style="
@@ -4040,6 +4057,7 @@ import {
   SellerStatusEnums,
   UserRoleEnums,
   CommonEnums,
+  PropertyStatusEnums,
 } from "@/commons/enums";
 import { mapActions } from "vuex";
 import CommonFunctions from "@/commons/CommonFunctions";
@@ -4050,6 +4068,7 @@ import currencyCodes from "currency-codes";
 export default {
   data() {
     return {
+      PropertyStatusEnums,
       showApplicationConfirmDialog: false,
       showDialog: false,
       UserRoleEnums,
@@ -4608,7 +4627,7 @@ export default {
             this.requestObj.floors.filter(
               (x) => x.ground != null && x.ground != "" && x.ground != undefined
             ).length == this.requestObj.floors.length)) &&
-            !this.commissionAgreementInformedMethodError
+        !this.commissionAgreementInformedMethodError
       ) {
         this.setProcessing(true);
         this.updateActualValue("Save");
@@ -4648,7 +4667,9 @@ export default {
         options,
         (res) => {
           this.requestObj = res.data;
-          this.setCommissionAgreementMethod(this.requestObj.commissionAgreementStatus);
+          this.setCommissionAgreementMethod(
+            this.requestObj.commissionAgreementStatus
+          );
           this.requestObj.promotionDeadline =
             this.requestObj.promotionDeadline != 0
               ? new Date(this.requestObj.promotionDeadline * 1000)
@@ -4763,7 +4784,7 @@ export default {
             this.requestObj.floors.filter(
               (x) => x.ground != null && x.ground != "" && x.ground != undefined
             ).length == this.requestObj.floors.length)) &&
-            !this.commissionAgreementInformedMethodError
+        !this.commissionAgreementInformedMethodError
       ) {
         this.setProcessing(true);
         this.updateActualValue("Update");
@@ -6134,32 +6155,31 @@ export default {
       e.preventDefault();
     },
     updateCommissionAgreementMethod(val, type) {
+      if (type == "INFORMED") {
+        this.validateCommissionAgreementInformedMethod();
+      }
       if (val) {
         this.requestObj.commissionAgreementStatus = type;
-        if (this.isCommissionAgreementInformed) {
-          this.validateCommissionAgreementInformedMethod();
-        }
       } else if (!val) {
-        if (this.isCommissionAgreementInformed){
-          this.requestObj.commissionAgreementStatus = 'INFORMED';
-        } else if (this.isCommissionAgreementSent){
-          this.requestObj.commissionAgreementStatus = 'SENT';
+        if (this.isCommissionAgreementInformed) {
+          this.requestObj.commissionAgreementStatus = "INFORMED";
+        } else if (this.isCommissionAgreementSent) {
+          this.requestObj.commissionAgreementStatus = "SENT";
         } else {
           this.requestObj.commissionAgreementStatus = null;
         }
-        
       }
       if (type === "INFORMED") {
         this.requestObj.commissionAgreementInformedMethod = null;
       }
     },
-    setCommissionAgreementMethod(status){
-      if(status == 'SENT'){
+    setCommissionAgreementMethod(status) {
+      if (status == "SENT") {
         this.isCommissionAgreementSent = true;
-      } else if ( status == 'INFORMED'){
+      } else if (status == "INFORMED") {
         this.isCommissionAgreementSent = true;
         this.isCommissionAgreementInformed = true;
-      } else if ( status == 'SIGNED'){
+      } else if (status == "SIGNED") {
         this.isCommissionAgreementSent = true;
         this.isCommissionAgreementInformed = true;
         this.isCommissionAgreementSigned = true;
