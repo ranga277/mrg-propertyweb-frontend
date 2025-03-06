@@ -4042,6 +4042,47 @@
         </v-col>
       </v-card>
     </v-dialog>
+    <v-dialog v-model="showFeatureExistsConfirmDialog" max-width="500px">
+      <v-card class="pa-2" style="border-radius: 5px">
+        <v-col
+          class="colContainerWrapper d-flex align-center justify-center pt-2"
+          style="flex: 0"
+        >
+          <div
+            class="mb-5"
+            style="font-size: 18px; display: flex; font-weight: bold"
+          >
+            Already exsists in another feature list!
+          </div>
+          <div
+            class="mb-5"
+            style="font-size: 14px; display: flex; text-align: center"
+          >
+            <!-- This will also create a land property record using the data you entered.  -->
+            Would you like to continue?
+          </div>
+          <v-row
+            class="rowContainerWrapper d-flex align-center justify-center"
+            style="flex: 0"
+          >
+            <v-btn
+              color="white"
+              class="warning-button pl-8 pr-8 mx-2"
+              @click="closeFeatureExistsConfirmDialog"
+            >
+              Cancel
+            </v-btn>
+            <v-btn
+              color="white"
+              class="active-button pl-8 pr-8 mx-2"
+              @click="confirmFeatureExistsConfirmDialog"
+            >
+              Confirm
+            </v-btn>
+          </v-row>
+        </v-col>
+      </v-card>
+    </v-dialog>
   </div>
 </template>
 
@@ -4279,6 +4320,8 @@ export default {
       isCommissionAgreementInformed: false,
       isCommissionAgreementSigned: false,
       commissionAgreementInformedMethodError: false,
+      showFeatureExistsConfirmDialog: false,
+      featureExistsData: {},
     };
   },
   computed: {
@@ -4555,7 +4598,18 @@ export default {
     closeDialog() {
       this.showDialog = false;
       this.data = {};
-      this.goToBackPage();
+    },
+    confirmFeatureExistsConfirmDialog() {
+      this.setProcessing(true);
+      setTimeout(() => {
+        this.showFeatureExistsConfirmDialog = false;
+        this.createCommon(this.featureExistsData.name, this.featureExistsData.type);
+        this.setProcessing(false);
+        this.featureExistsData = {};
+      }, 500);
+    },
+    closeFeatureExistsConfirmDialog() {
+      this.showFeatureExistsConfirmDialog = false;
     },
     setType() {
       this.requestObj.type = PropertyTypeEnums.HOUSE;
@@ -5477,32 +5531,32 @@ export default {
           });
           break;
         case "Living And Common Areas":
-          this.createCommon(val, CommonEnums.HOUSE_LIVING_AND_COMMON_AREAS);
+          this.createCommonValidate(val, CommonEnums.HOUSE_LIVING_AND_COMMON_AREAS);
 
           break;
 
         case "Bedrooms And Bathrooms":
-          this.createCommon(val, CommonEnums.HOUSE_BEDROOMS_AND_BATHROOMS);
+          this.createCommonValidate(val, CommonEnums.HOUSE_BEDROOMS_AND_BATHROOMS);
 
           break;
         case "Kitchen And Dining":
-          this.createCommon(val, CommonEnums.HOUSE_KITCHEN_AND_DINING);
+          this.createCommonValidate(val, CommonEnums.HOUSE_KITCHEN_AND_DINING);
 
           break;
         case "Laundry And Storage":
-          this.createCommon(val, CommonEnums.HOUSE_LAUNDRY_AND_STORAGE);
+          this.createCommonValidate(val, CommonEnums.HOUSE_LAUNDRY_AND_STORAGE);
 
           break;
         case "Staff And Service Quarters":
-          this.createCommon(val, CommonEnums.HOUSE_STAFF_AND_SERVICE_QUARTERS);
+          this.createCommonValidate(val, CommonEnums.HOUSE_STAFF_AND_SERVICE_QUARTERS);
 
           break;
         case "Security And Safety":
-          this.createCommon(val, CommonEnums.HOUSE_SECURITY_AND_SAFETY);
+          this.createCommonValidate(val, CommonEnums.HOUSE_SECURITY_AND_SAFETY);
 
           break;
         case "Utility And Technology":
-          this.createCommon(val, CommonEnums.HOUSE_UTILITY_AND_TECHNOLOGY);
+          this.createCommonValidate(val, CommonEnums.HOUSE_UTILITY_AND_TECHNOLOGY);
 
           break;
         case "Outdoor And Infrastructure":
@@ -5514,12 +5568,12 @@ export default {
 
           break;
         case "Additional Features":
-          this.createCommon(val, CommonEnums.HOUSE_ADDITIONAL_FEATURES);
+          this.createCommonValidate(val, CommonEnums.HOUSE_ADDITIONAL_FEATURES);
 
           break;
 
         case "Towns":
-          this.createCommon(val, CommonEnums.HOUSE_ADDRESS_TOWNS);
+          this.createCommonValidate(val, CommonEnums.HOUSE_ADDRESS_TOWNS);
 
           break;
 
@@ -5909,10 +5963,11 @@ export default {
       }
       return returnVal;
     },
-    createCommon(name, type) {
+    createCommonValidate(name, type) {
       this.setProcessing(true);
       const normalizedFeature = name.trim().toLowerCase().replace(/\s+/g, "");
       var exists = false;
+      var existsInOther = false;
 
       if (type == CommonEnums.HOUSE_ADDRESS_TOWNS) {
         exists = this.townsList.some(
@@ -5930,37 +5985,94 @@ export default {
       if (exists) {
         // console.log("------FEATURE EXISTS------");
         if (type == CommonEnums.HOUSE_ADDRESS_TOWNS) {
-          this.Alert.error("Alredy Existing in Towns !", true);
+          this.Alert.error("Already Existing in Towns !", true);
         } else {
           this.Alert.error(
-            "Alredy Existing in " + this.getReadableFeatureKey(type) + " !",
+            "Already Existing in " + this.getReadableFeatureKey(type) + " !",
             true
           );
         }
 
         this.setProcessing(false);
       } else {
-        const options = {
-          data: {
-            type: type,
-            name: name,
-          },
-        };
-        Service.createCommon(
-          options,
-          (res) => {
-            // console.log(res.data);
-            if (res) {
-              this.getCommon("BOTH", type);
-            }
-            this.setProcessing(false);
-          },
-          (err) => {
-            console.log(err);
-            this.setProcessing(false);
-          }
-        );
+        //
+        existsInOther =
+        this.requestObj["livingAndCommonAreas"].some(
+            (feature) =>
+              feature.name.toLowerCase().replace(/\s+/g, "") ===
+              normalizedFeature
+          ) ||
+          this.requestObj["bedroomsAndBathrooms"].some(
+            (feature) =>
+              feature.name.toLowerCase().replace(/\s+/g, "") ===
+              normalizedFeature
+          ) ||
+          this.requestObj["kitchenAndDining"].some(
+            (feature) =>
+              feature.name.toLowerCase().replace(/\s+/g, "") ===
+              normalizedFeature
+          ) ||
+          this.requestObj["laundryAndStorage"].some(
+            (feature) =>
+              feature.name.toLowerCase().replace(/\s+/g, "") ===
+              normalizedFeature
+          ) ||
+          this.requestObj["staffAndServiceQuarters"].some(
+            (feature) =>
+              feature.name.toLowerCase().replace(/\s+/g, "") ===
+              normalizedFeature
+          ) ||
+          this.requestObj["securityAndSafety"].some(
+            (feature) =>
+              feature.name.toLowerCase().replace(/\s+/g, "") ===
+              normalizedFeature
+          ) ||
+          this.requestObj["utilityAndTechnology"].some(
+            (feature) =>
+              feature.name.toLowerCase().replace(/\s+/g, "") ===
+              normalizedFeature
+          ) ||
+          this.requestObj["outdoorAndInfrastructure"].some(
+        (feature) =>
+          feature.name.toLowerCase().replace(/\s+/g, "") === normalizedFeature
+      ) ||
+          this.requestObj["additionalFeatures"].some(
+            (feature) =>
+              feature.name.toLowerCase().replace(/\s+/g, "") ===
+              normalizedFeature
+          );
+        if (existsInOther) {
+          this.showFeatureExistsConfirmDialog = true;
+          // this.Alert.error("Already Existing in another feature list!", true);
+          this.featureExistsData.name = name;
+          this.featureExistsData.type = type;
+          this.setProcessing(false);
+        } else {
+          this.createCommon(name, type);
+        }
       }
+    },
+    createCommon(name, type) {
+      const options = {
+            data: {
+              type: type,
+              name: name,
+            },
+          };
+          Service.createCommon(
+            options,
+            (res) => {
+              // console.log(res.data);
+              if (res) {
+                this.getCommon("BOTH", type);
+              }
+              this.setProcessing(false);
+            },
+            (err) => {
+              console.log(err);
+              this.setProcessing(false);
+            }
+          );
     },
     getCommonWithGated(mode, type) {
       this.setProcessing(true);
@@ -6010,14 +6122,14 @@ export default {
       this.setProcessing(true);
       const normalizedFeature = name.trim().toLowerCase().replace(/\s+/g, "");
 
-      const exists = this.outdoorAndInfrastructure.some(
+      const exists = this.requestObj["outdoorAndInfrastructure"].some(
         (feature) =>
           feature.name.toLowerCase().replace(/\s+/g, "") === normalizedFeature
       );
       if (exists) {
         // console.log("------FEATURE EXISTS------");
         this.Alert.error(
-          "Alredy Existing in Outdoor And Infrastructure !",
+          "Already Existing in Outdoor And Infrastructure !",
           true
         );
         this.setProcessing(false);

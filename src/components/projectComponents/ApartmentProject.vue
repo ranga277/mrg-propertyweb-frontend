@@ -1555,6 +1555,47 @@
       @confirm-clicked="pushAddItem"
     />
   </div>
+  <v-dialog v-model="showFeatureExistsConfirmDialog" max-width="500px">
+      <v-card class="pa-2" style="border-radius: 5px">
+        <v-col
+          class="colContainerWrapper d-flex align-center justify-center pt-2"
+          style="flex: 0"
+        >
+          <div
+            class="mb-5"
+            style="font-size: 18px; display: flex; font-weight: bold"
+          >
+            Already exsists in another feature list!
+          </div>
+          <div
+            class="mb-5"
+            style="font-size: 14px; display: flex; text-align: center"
+          >
+            <!-- This will also create a land property record using the data you entered.  -->
+            Would you like to continue?
+          </div>
+          <v-row
+            class="rowContainerWrapper d-flex align-center justify-center"
+            style="flex: 0"
+          >
+            <v-btn
+              color="white"
+              class="warning-button pl-8 pr-8 mx-2"
+              @click="closeFeatureExistsConfirmDialog"
+            >
+              Cancel
+            </v-btn>
+            <v-btn
+              color="white"
+              class="active-button pl-8 pr-8 mx-2"
+              @click="confirmFeatureExistsConfirmDialog"
+            >
+              Confirm
+            </v-btn>
+          </v-row>
+        </v-col>
+      </v-card>
+    </v-dialog>
 </template>
 
 <script>
@@ -1813,6 +1854,8 @@ export default {
         { name: "Yes", value: "Yes" },
         { name: "No", value: "No" },
       ],
+      showFeatureExistsConfirmDialog: false,
+      featureExistsData: {},
     };
   },
   computed: {
@@ -1912,14 +1955,14 @@ export default {
           }
           break;
         case "Common Facility":
-          this.createCommon(
+          this.createCommonValidate(
             val,
             CommonEnums.APARTMENT_PROJECT_COMMON_FACILITIES
           );
 
           break;
         case "Recreational Facility":
-          this.createCommon(
+          this.createCommonValidate(
             val,
             CommonEnums.APARTMENT_PROJECT_RECREATIONAL_FACILITIES
           );
@@ -1971,6 +2014,18 @@ export default {
     closeAddItem() {
       this.viewDialog = false;
       this.addItemObj = {};
+    },
+    confirmFeatureExistsConfirmDialog() {
+      this.setProcessing(true);
+      setTimeout(() => {
+        this.showFeatureExistsConfirmDialog = false;
+        this.createCommon(this.featureExistsData.name, this.featureExistsData.type);
+        this.setProcessing(false);
+        this.featureExistsData = {};
+      }, 500);
+    },
+    closeFeatureExistsConfirmDialog() {
+      this.showFeatureExistsConfirmDialog = false;
     },
     changeNoOfTowers() {
       this.requestObj.towers.push({
@@ -2151,10 +2206,11 @@ export default {
       }
       return returnVal;
     },
-    createCommon(name, type) {
+    createCommonValidate(name, type) {
       this.setProcessing(true);
       const normalizedFeature = name.trim().toLowerCase().replace(/\s+/g, "");
       var exists = false;
+      var existsInOther = false;
 
       if (type == CommonEnums.APARTMENT_PROJECT_COMMON_FACILITIES) {
         exists = this.requestObj.commonFacilities.some(
@@ -2186,27 +2242,54 @@ export default {
 
         this.setProcessing(false);
       } else {
-        const options = {
-          data: {
-            type: type,
-            name: name,
-          },
-        };
-        Service.createCommon(
-          options,
-          (res) => {
-            // console.log(res.data);
-            if (res) {
-              this.getCommon("BOTH", type);
-            }
-            this.setProcessing(false);
-          },
-          (err) => {
-            console.log(err);
-            this.setProcessing(false);
-          }
-        );
+        existsInOther =
+        this.requestObj.commonFacilities.some(
+            (feature) =>
+              feature.name.toLowerCase().replace(/\s+/g, "") ===
+              normalizedFeature
+          ) ||
+          this.requestObj.additionalFeatures.some(
+            (feature) =>
+              feature.name.toLowerCase().replace(/\s+/g, "") ===
+              normalizedFeature
+          ); 
+          // (this.requestObj.towers[this.selectedTowerIdx].features.length != 0) && (this.requestObj.towers[this.selectedTowerIdx].features.some(
+          //   (feature) =>
+          //     feature.name.toLowerCase().replace(/\s+/g, "") ===
+          //     normalizedFeature
+          // ));
+        if (existsInOther) {
+          this.showFeatureExistsConfirmDialog = true;
+          // this.Alert.error("Already Existing in another feature list!", true);
+          this.featureExistsData.name = name;
+          this.featureExistsData.type = type;
+          this.setProcessing(false);
+        } else {
+          this.createCommon(name, type);
+        }
       }
+    },
+    createCommon(name, type) {
+      const options = {
+            data: {
+              type: type,
+              name: name,
+            },
+          };
+          Service.createCommon(
+            options,
+            (res) => {
+              // console.log(res.data);
+              if (res) {
+                this.getCommon("BOTH", type);
+              }
+              this.setProcessing(false);
+            },
+            (err) => {
+              console.log(err);
+              this.setProcessing(false);
+            }
+          );
     },
     scrollIntoErrorField() {
       setTimeout(() => {
