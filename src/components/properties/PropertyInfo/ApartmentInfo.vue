@@ -1,12 +1,12 @@
 <template>
   <v-col
-    style="display: flex; flex-direction: column; gap: 10px"
+    style="display: flex; flex-direction: column; gap: 4px"
     :style="{
       height: isBuyerRequirementMode ? 'none' : '100px',
       flex: isBuyerRequirementMode ? 'none' : '1 0 auto',
     }"
   >
-    <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
       <v-row
         class="rowContainerWrapper"
         style="display: flex; align-items: center; flex: 0"
@@ -16,7 +16,7 @@
             class="rowContainerWrapper"
             style="display: flex; align-items: center; gap: 10px"
           >
-            <div style="display: flex; gap: 5px">Sales Divition</div>
+            <div style="display: flex; gap: 5px;">Sales Divi</div>
           </v-row>
         </v-col>
         <v-col class="pa-0" cols="12" md="2">
@@ -269,14 +269,14 @@
       style="
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 4px;
         border-top: 1px solid black;
       "
       class="pt-3"
     >
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
-          <div>Tower Number or Name</div>
+          <div>Tower Number/Name</div>
         </v-col>
         <v-col class="pa-0" cols="12" md="2">
           <div>
@@ -285,12 +285,12 @@
         </v-col>
         <v-col
           v-if="dataObj.towerNoOrName"
-          class="pa-0 pl-4"
+          class="pa-0 pl-4 "
           cols="12"
           md="3"
           style="align-self: center"
         >
-          <li style="font-weight: bold" :style="{ color: primaryColor }">
+          <li style="font-weight: bold; list-style-type: none;" :style="{ color: primaryColor }">
             Tower Age : {{ dataObj.yearOfConstruction ? claculateAge(dataObj.yearOfConstruction) : "---" }}
           </li>
         </v-col>
@@ -313,7 +313,7 @@
       </v-row>
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
-          <div>Number of Units on the Floor</div>
+          <div>No of Units on the Floor</div>
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
           <div>
@@ -472,7 +472,7 @@
           >
           </v-checkbox>
         </v-col>
-        <v-col class="pa-0" cols="12" md="2">
+        <v-col class="pa-0" cols="12" md="3">
           <v-checkbox
             v-model="dataObj.maidToiletAndBathroom"
             readonly
@@ -486,73 +486,104 @@
         </v-col>
       </v-row>
       <v-row class="rowContainerWrapper">
-        <v-col class="pa-0" cols="12" md="2">
+        <v-col class="pa-0" cols="12" md="3">
           Number of Parking(Assigned)</v-col
         >
-        <v-col class="pa-0" cols="12" md="10">
+        <v-col class="pa-0" cols="12" md="9">
           : {{ dataObj.noOfParkings ? dataObj.noOfParkings : "---" }}
         </v-col>
       </v-row>
-      <div
-        v-for="(item, n) in dataObj.parkings"
-        :key="n"
-        style="display: flex; flex-direction: column; gap: 10px"
-        class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
-      >
-        <v-row
-          class="rowContainerWrapper"
-          style="display: flex; align-items: center"
+
+        <v-row>
+          <v-table class="ml-3" density="compact" style="border: 2px; border-color: #d3d3d3; border-style: solid; border-radius: 10px;">
+            <thead>
+              <tr>
+                <th class="text-left">
+                  Covered
+                </th>
+                <th class="text-left">
+                  Uncovered
+                </th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td >
+                    {{ getGroupedParkingSlots('Covered').map(item => item.identification).join(', ') }}
+                </td>
+
+                <td >
+                    {{ getGroupedParkingSlots('Uncovered').map(item => item.identification).join(', ') }}
+                </td>
+              </tr>
+            </tbody>
+
+          </v-table>
+        </v-row>
+
+      <!-- <div>------</div>
+
+        <div
+          v-for="(item, n) in dataObj.parkings"
+          :key="n"
+          style="display: flex; flex-direction: column; gap: 10px"
+          class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
         >
-          <v-col class="pa-0" cols="12" md="3">
-            <v-radio-group
-              v-model="item.covered"
-              inline
-              hide-details
-              density="compact"
-              bg-color="white"
-              :color="primaryColor"
-              readonly
-            >
-              <v-radio label="Covered" value="Covered"></v-radio>
-              <v-radio
-                class="ml-2"
-                label="Uncovered"
-                value="Uncovered"
-              ></v-radio>
-            </v-radio-group>
-          </v-col>
-          <v-col class="pa-0" cols="12" md="4">
-            <v-row
-              class="rowContainerWrapper"
-              style="display: flex; align-items: center; gap: 10px"
-            >
-              Slot Identification
-              <v-text-field
-                v-model="item.identification"
-                variant="outlined"
+          <v-row
+            class="rowContainerWrapper"
+            style="display: flex; align-items: center"
+          >
+            <v-col class="pa-0" cols="12" md="3">
+              <v-radio-group
+                v-model="item.covered"
+                inline
                 hide-details
                 density="compact"
                 bg-color="white"
-                placeholder="Enter slot identification"
+                :color="primaryColor"
                 readonly
-              ></v-text-field>
-            </v-row>
-          </v-col>
-        </v-row>
-      </div>
-      <!-- <v-row
-                class="rowContainerWrapper"
-                style="
-                  display: flex;
-                  align-items: center;
-                  justify-content: space-between;
-                "
               >
-                Layout of the unit
-                <div style="text-decoration: underline; color: #366bfd">
-                  View layout
-                </div>
-              </v-row> -->
+                <v-radio label="Covered" value="Covered"></v-radio>
+                <v-radio
+                  class="ml-2"
+                  label="Uncovered"
+                  value="Uncovered"
+                ></v-radio>
+              </v-radio-group>
+            </v-col>
+            <v-col class="pa-0" cols="12" md="4">
+              <v-row
+                class="rowContainerWrapper"
+                style="display: flex; align-items: center; gap: 10px"
+              >
+                Slot Identification
+                <v-text-field
+                  v-model="item.identification"
+                  variant="outlined"
+                  hide-details
+                  density="compact"
+                  bg-color="white"
+                  placeholder="Enter slot identification"
+                  readonly
+                ></v-text-field>
+              </v-row>
+            </v-col>
+          </v-row>
+        </div> -->
+        <!-- <v-row
+                  class="rowContainerWrapper"
+                  style="
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                  "
+                >
+                  Layout of the unit
+                  <div style="text-decoration: underline; color: #366bfd">
+                    View layout
+                  </div>
+                </v-row> -->
     </div>
     <div v-if="dataObj.rentOrSell == 'RENT' || dataObj.rentOrSell == 'BOTH'">
       <v-row
@@ -565,7 +596,7 @@
       >
         For Rent
       </v-row>
-      <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
         <!-- <v-row
           class="rowContainerWrapper"
           style="display: flex; align-items: center"
@@ -736,7 +767,7 @@
       >
         For Sell
       </v-row>
-      <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
         <v-row class="rowContainerWrapper">
           <v-col class="pa-0" cols="12" md="2" style="align-self: center">
             <div>Deed Status</div>
@@ -874,9 +905,9 @@
     >
       Contact Person Details for Inspection
     </v-row>
-    <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
       <v-row class="rowContainerWrapper">
-        <v-col class="pa-0" cols="12" md="2"> Inspection Person Name </v-col>
+        <v-col class="pa-0" cols="12" md="3"> Inspection Person Name </v-col>
         <v-col class="pa-0" cols="12" md="10">
           :
           {{
@@ -1173,6 +1204,20 @@ export default {
       }
       return (diffYears + " Years");
     },
+
+    getGroupedParkingSlots(type){
+
+      var slots = [];
+     
+
+      if(type == "Covered"){
+        slots = this.dataObj.parkings.filter((item) => item.covered == "Covered");
+      } else {
+        slots = this.dataObj.parkings.filter((item) => item.covered == "Uncovered");
+      }
+
+      return slots;
+    }
   },
 };
 </script>
