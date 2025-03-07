@@ -4,7 +4,7 @@
     style="
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 4px;
       height: 100px;
       flex: 1 0 auto;
     "
@@ -21,7 +21,7 @@
     >
       <div style="font-weight: bold; font-size: 20px">General Details</div>
     </v-row>
-    <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
           <div>Project Id</div>

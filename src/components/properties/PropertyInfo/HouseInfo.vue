@@ -1,12 +1,12 @@
 <template>
   <v-col
-    style="display: flex; flex-direction: column; gap: 10px"
+    style="display: flex; flex-direction: column; gap: 4px"
     :style="{
       height: isBuyerRequirementMode ? 'none' : '100px',
       flex: isBuyerRequirementMode ? 'none' : '1 0 auto',
     }"
   >
-    <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
       <v-row
         class="rowContainerWrapper"
         style="display: flex; align-items: center; flex: 0"
@@ -205,7 +205,7 @@
     >
       House Location Details
     </v-row>
-    <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
       <!-- <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
           <div>Name</div>
@@ -442,7 +442,7 @@
     >
       Room/Bathroom Breakdown
     </v-row>
-    <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
       <div v-if="dataObj.floors.length > 0" style="border-radius: 10px">
         <v-col
           v-for="(item, idx) in dataObj.floors"
@@ -1519,7 +1519,7 @@
       >
         For Rent
       </v-row>
-      <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
         <!-- <v-row
           class="rowContainerWrapper"
           style="display: flex; align-items: center"
@@ -1685,7 +1685,7 @@
       >
         For Sell
       </v-row>
-      <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
         <v-row
           class="rowContainerWrapper"
           style="display: flex; align-items: center"
@@ -1771,7 +1771,7 @@
     >
       Contact person details for inspection
     </v-row>
-    <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
       <v-row
         class="rowContainerWrapper"
         style="display: flex; align-items: center"

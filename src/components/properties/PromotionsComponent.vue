@@ -76,7 +76,9 @@
                           class="mr-1 secondary-txt-color"
                           @click="tabChanged(item)"
                         >
-                          {{ item.promotionId == 1 ? "NEW" : getTabValue(item) }}
+                          {{
+                            item.promotionId == 1 ? "NEW" : getTabValue(item)
+                          }}
                           <!-- Promo Item {{ item.index + 1 }} -->
                         </v-tab>
                       </template>
@@ -92,7 +94,7 @@
                     align-items: center;
                   "
                   class="py-3"
-                  >Total: {{ getFullTotal() }}
+                  >Total: {{ getWithCommas(getFullTotal()) }}
                   <!-- <v-btn
             variant="plain"
             density="compact"
@@ -146,12 +148,14 @@
                               align-items: center;
                               font-weight: bold;
                             "
-                            >{{ getFullTotal() }}</v-col
+                            >{{ getWithCommas(getFullTotal()) }}</v-col
                           >
                         </v-row>
                         <v-row
                           v-if="
-                            getSelectedTypeTotal('Paper Advertisement')?.list?.length > 0"
+                            getSelectedTypeTotal('Paper Advertisement')?.list
+                              ?.length > 0
+                          "
                         >
                           <v-col cols="6" style="font-weight: bold"
                             >Newspaper</v-col
@@ -165,13 +169,18 @@
                               font-weight: bold;
                             "
                             >{{
-                              getSelectedTypeTotal("Paper Advertisement")
-                                .fullTotal
+                              getWithCommas(getSelectedTypeTotal("Paper Advertisement")
+                                .fullTotal)
                             }}</v-col
                           >
                         </v-row>
-                        <v-row v-if="
-                            getSelectedTypeTotal('Paper Advertisement')?.list?.length > 0" style="justify-content: center">
+                        <v-row
+                          v-if="
+                            getSelectedTypeTotal('Paper Advertisement')?.list
+                              ?.length > 0
+                          "
+                          style="justify-content: center"
+                        >
                           <v-icon
                             v-if="showPaperCostDetails"
                             color="#B12721"
@@ -221,9 +230,9 @@
                               "
                             >
                               {{
-                                costItem.designCost +
+                                getWithCommas(costItem.designCost +
                                 costItem.publisingCost +
-                                costItem.republishCost
+                                costItem.republishCost)
                               }}
                               <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
                             </v-col>
@@ -231,8 +240,8 @@
                         </div>
                         <v-row
                           v-if="
-                            getSelectedTypeTotal('Website Advertisement')
-                              ?.list?.length > 0
+                            getSelectedTypeTotal('Website Advertisement')?.list
+                              ?.length > 0
                           "
                         >
                           <v-col cols="6" style="font-weight: bold"
@@ -247,15 +256,18 @@
                               font-weight: bold;
                             "
                             >{{
-                              getSelectedTypeTotal("Website Advertisement")
-                                .fullTotal
+                              getWithCommas(getSelectedTypeTotal("Website Advertisement")
+                                .fullTotal)
                             }}</v-col
                           >
                         </v-row>
-                        <v-row v-if="
-                            getSelectedTypeTotal('Website Advertisement')
-                              ?.list?.length > 0
-                          " style="justify-content: center">
+                        <v-row
+                          v-if="
+                            getSelectedTypeTotal('Website Advertisement')?.list
+                              ?.length > 0
+                          "
+                          style="justify-content: center"
+                        >
                           <v-icon
                             v-if="showWebCostDetails"
                             color="#B12721"
@@ -307,16 +319,19 @@
                               "
                             >
                               {{
-                                costItem.designCost +
+                                getWithCommas(costItem.designCost +
                                 costItem.publisingCost +
-                                costItem.republishCost
+                                costItem.republishCost)
                               }}
                               <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
                             </v-col>
                           </v-row>
                         </div>
                         <v-row
-                          v-if="getSelectedTypeTotal('Social Media')?.list?.length > 0"
+                          v-if="
+                            getSelectedTypeTotal('Social Media')?.list?.length >
+                            0
+                          "
                         >
                           <v-col cols="6" style="font-weight: bold"
                             >Social Media</v-col
@@ -330,11 +345,17 @@
                               font-weight: bold;
                             "
                             >{{
-                              getSelectedTypeTotal("Social Media").fullTotal
+                              getWithCommas(getSelectedTypeTotal("Social Media").fullTotal)
                             }}</v-col
                           >
                         </v-row>
-                        <v-row v-if="getSelectedTypeTotal('Social Media')?.list?.length > 0" style="justify-content: center">
+                        <v-row
+                          v-if="
+                            getSelectedTypeTotal('Social Media')?.list?.length >
+                            0
+                          "
+                          style="justify-content: center"
+                        >
                           <v-icon
                             v-if="showSocialMediaCostDetails"
                             color="#B12721"
@@ -384,9 +405,9 @@
                               "
                             >
                               {{
-                                costItem.designCost +
+                                getWithCommas(costItem.designCost +
                                 costItem.publisingCost +
-                                costItem.republishCost
+                                costItem.republishCost)
                               }}
                               <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
                             </v-col>
@@ -394,7 +415,8 @@
                         </div>
                         <v-row
                           v-if="
-                            getSelectedTypeTotal('Onsite-Sign Board')?.list?.length > 0
+                            getSelectedTypeTotal('Onsite-Sign Board')?.list
+                              ?.length > 0
                           "
                         >
                           <v-col cols="6" style="font-weight: bold"
@@ -409,14 +431,18 @@
                               font-weight: bold;
                             "
                             >{{
-                              getSelectedTypeTotal("Onsite-Sign Board")
-                                .fullTotal
+                              getWithCommas(getSelectedTypeTotal("Onsite-Sign Board")
+                                .fullTotal)
                             }}</v-col
                           >
                         </v-row>
-                        <v-row v-if="
-                            getSelectedTypeTotal('Onsite-Sign Board')?.list?.length > 0
-                          " style="justify-content: center">
+                        <v-row
+                          v-if="
+                            getSelectedTypeTotal('Onsite-Sign Board')?.list
+                              ?.length > 0
+                          "
+                          style="justify-content: center"
+                        >
                           <v-icon
                             v-if="showSignBoardCostDetails"
                             color="#B12721"
@@ -462,9 +488,9 @@
                               "
                             >
                               {{
-                                costItem.designCost +
+                                getWithCommas(costItem.designCost +
                                 costItem.publisingCost +
-                                costItem.republishCost
+                                costItem.republishCost)
                               }}
                               <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
                             </v-col>
@@ -472,7 +498,8 @@
                         </div>
                         <v-row
                           v-if="
-                            getSelectedTypeTotal('Onsite-Banner')?.list?.length > 0
+                            getSelectedTypeTotal('Onsite-Banner')?.list
+                              ?.length > 0
                           "
                         >
                           <v-col cols="6" style="font-weight: bold"
@@ -487,13 +514,17 @@
                               font-weight: bold;
                             "
                             >{{
-                              getSelectedTypeTotal("Onsite-Banner").fullTotal
+                              getWithCommas(getSelectedTypeTotal("Onsite-Banner").fullTotal)
                             }}</v-col
                           >
                         </v-row>
-                        <v-row v-if="
-                            getSelectedTypeTotal('Onsite-Banner')?.list?.length > 0
-                          " style="justify-content: center">
+                        <v-row
+                          v-if="
+                            getSelectedTypeTotal('Onsite-Banner')?.list
+                              ?.length > 0
+                          "
+                          style="justify-content: center"
+                        >
                           <v-icon
                             v-if="showBannerCostDetails"
                             color="#B12721"
@@ -539,9 +570,9 @@
                               "
                             >
                               {{
-                                costItem.designCost +
+                                getWithCommas(costItem.designCost +
                                 costItem.publisingCost +
-                                costItem.republishCost
+                                costItem.republishCost)
                               }}
                               <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
                             </v-col>
@@ -549,7 +580,8 @@
                         </div>
                         <v-row
                           v-if="
-                            getSelectedTypeTotal('Onsite-Hoarding')?.list?.length > 0
+                            getSelectedTypeTotal('Onsite-Hoarding')?.list
+                              ?.length > 0
                           "
                         >
                           <v-col cols="6" style="font-weight: bold"
@@ -564,13 +596,17 @@
                               font-weight: bold;
                             "
                             >{{
-                              getSelectedTypeTotal("Onsite-Hoarding").fullTotal
+                              getWithCommas(getSelectedTypeTotal("Onsite-Hoarding").fullTotal)
                             }}</v-col
                           >
                         </v-row>
-                        <v-row v-if="
-                            getSelectedTypeTotal('Onsite-Hoarding')?.list?.length > 0
-                          " style="justify-content: center">
+                        <v-row
+                          v-if="
+                            getSelectedTypeTotal('Onsite-Hoarding')?.list
+                              ?.length > 0
+                          "
+                          style="justify-content: center"
+                        >
                           <v-icon
                             v-if="showHoardingCostDetails"
                             color="#B12721"
@@ -616,16 +652,18 @@
                               "
                             >
                               {{
-                                costItem.designCost +
+                                getWithCommas(costItem.designCost +
                                 costItem.publisingCost +
-                                costItem.republishCost
+                                costItem.republishCost)
                               }}
                               <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
                             </v-col>
                           </v-row>
                         </div>
                         <v-row
-                          v-if="getSelectedTypeTotal('Brochure')?.list?.length > 0"
+                          v-if="
+                            getSelectedTypeTotal('Brochure')?.list?.length > 0
+                          "
                         >
                           <v-col cols="6" style="font-weight: bold"
                             >Brochure</v-col
@@ -639,11 +677,16 @@
                               font-weight: bold;
                             "
                             >{{
-                              getSelectedTypeTotal("Brochure").fullTotal
+                              getWithCommas(getSelectedTypeTotal("Brochure").fullTotal)
                             }}</v-col
                           >
                         </v-row>
-                        <v-row v-if="getSelectedTypeTotal('Brochure')?.list?.length > 0" style="justify-content: center">
+                        <v-row
+                          v-if="
+                            getSelectedTypeTotal('Brochure')?.list?.length > 0
+                          "
+                          style="justify-content: center"
+                        >
                           <v-icon
                             v-if="showBrochureCostDetails"
                             color="#B12721"
@@ -689,16 +732,18 @@
                               "
                             >
                               {{
-                                costItem.designCost +
+                                getWithCommas(costItem.designCost +
                                 costItem.publisingCost +
-                                costItem.republishCost
+                                costItem.republishCost)
                               }}
                               <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
                             </v-col>
                           </v-row>
                         </div>
                         <v-row
-                          v-if="getSelectedTypeTotal('E-flyer')?.list?.length > 0"
+                          v-if="
+                            getSelectedTypeTotal('E-flyer')?.list?.length > 0
+                          "
                         >
                           <v-col cols="6" style="font-weight: bold"
                             >E-flyer</v-col
@@ -712,11 +757,16 @@
                               font-weight: bold;
                             "
                             >{{
-                              getSelectedTypeTotal("E-flyer").fullTotal
+                              getWithCommas(getSelectedTypeTotal("E-flyer").fullTotal)
                             }}</v-col
                           >
                         </v-row>
-                        <v-row v-if="getSelectedTypeTotal('E-flyer')?.list?.length > 0" style="justify-content: center">
+                        <v-row
+                          v-if="
+                            getSelectedTypeTotal('E-flyer')?.list?.length > 0
+                          "
+                          style="justify-content: center"
+                        >
                           <v-icon
                             v-if="showEflyerCostDetails"
                             color="#B12721"
@@ -762,9 +812,9 @@
                               "
                             >
                               {{
-                                costItem.designCost +
+                                getWithCommas(costItem.designCost +
                                 costItem.publisingCost +
-                                costItem.republishCost
+                                costItem.republishCost)
                               }}
                               <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
                             </v-col>
@@ -842,6 +892,7 @@ import Service from "@/services/api.service";
 import { mapActions } from "vuex";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import PromotionTab from "@/components/properties/Promotion/PromotionTab.vue";
+import CommonFunctions from "@/commons/CommonFunctions";
 
 export default {
   data() {
@@ -912,6 +963,7 @@ export default {
     },
   },
   created() {
+    this.getFullTotal();
     //this.getPromotionsList();
   },
   computed: {
@@ -922,6 +974,13 @@ export default {
     //   }));
     // },
   },
+  mounted() {
+    this.getFullTotal();
+
+    setInterval(() => {
+      this.getFullTotal();
+    }, 1000);
+  },
   methods: {
     ...mapActions(["setProcessing"]),
     tabChanged(item) {
@@ -931,17 +990,14 @@ export default {
       // this.refreshKey = Math.random();
     },
     getTabValue(item) {
-      if(item.promotionType == "Paper Advertisement") {
+      if (item.promotionType == "Paper Advertisement") {
         return item.paperName;
-      }
-      else if(item.promotionType == "Website Advertisement") {
+      } else if (item.promotionType == "Website Advertisement") {
         return item.siteName;
-      }
-      else if(item.promotionType == "Social Media") {
+      } else if (item.promotionType == "Social Media") {
         return item.platformName;
-      }
-      else {
-        return item.promotionType
+      } else {
+        return item.promotionType;
       }
     },
     addNewPromotion() {
@@ -971,27 +1027,26 @@ export default {
         this.promotionsList[this.promotionsList.length - 1].promotionId;
     },
     getPromotionsList(emittedSelectedTab) {
-      if(emittedSelectedTab == "DELETE OCCURED") {
+      if (emittedSelectedTab == "DELETE OCCURED") {
         for (let i = 0; i < this.promotionsList.length; i++) {
-          if(this.promotionsList[i].promotionId == this.selectedTab) {
-            if(i==0){
-              emittedSelectedTab = this.promotionsList[i+1].promotionId;
+          if (this.promotionsList[i].promotionId == this.selectedTab) {
+            if (i == 0) {
+              emittedSelectedTab = this.promotionsList[i + 1].promotionId;
             } else {
-              emittedSelectedTab = this.promotionsList[i-1].promotionId;
+              emittedSelectedTab = this.promotionsList[i - 1].promotionId;
             }
-            
           }
-      }
+        }
         var findObj = this.promotionsList.find(
-                  (x) => x.promotionId == this.selectedTab
-                );
-                console.log("Test tab", findObj);
-                if (findObj) {
-                  this.promotionObj = findObj;
-                  this.selectedTab = this.promotionObj.promotionId;
-                }
+          (x) => x.promotionId == this.selectedTab
+        );
+        console.log("Test tab", findObj);
+        if (findObj) {
+          this.promotionObj = findObj;
+          this.selectedTab = this.promotionObj.promotionId;
+        }
       }
-      
+
       console.log("selected tab before getlist tab", this.selectedTab);
       this.promotionsList = [];
 
@@ -1084,6 +1139,7 @@ export default {
       );
     },
     getFullTotal() {
+      this.setProcessing(true);
       var fullTotal = 0.0;
 
       this.promotionsList.forEach((element) => {
@@ -1103,16 +1159,17 @@ export default {
             element.designCost + element.publisingCost + element.republishCost;
         }
       });
+      this.$emit("update-total", fullTotal);
+      this.setProcessing(false);
       return fullTotal;
     },
     getSelectedTypeTotal(type) {
       var subTypeObj = {
-    fullTotal: 0.0,
-    list: []
-  };
+        fullTotal: 0.0,
+        list: [],
+      };
 
       this.promotionsList.forEach((element) => {
-        
         if (this.promotionsList.promotionId == 1) {
           return;
         } else {
@@ -1168,8 +1225,11 @@ export default {
       }
     },
     refreshTabs() {
-    this.tabsKey++; // Force re-render
-  }
+      this.tabsKey++; // Force re-render
+    },
+    getWithCommas(data) {
+      return CommonFunctions.numberWithCommas(data);
+    },
     // refresh(obj) {
     //   if (obj) {
     //     this.getPromotionsList();

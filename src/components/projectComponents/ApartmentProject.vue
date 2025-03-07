@@ -174,18 +174,16 @@
                         <div
                           class="rowContainerWrapper"
                           @click="addNewItem('Landmark', true)"
-                          style="display: flex; align-items: center; cursor: pointer"
+                          style="
+                            display: flex;
+                            align-items: center;
+                            cursor: pointer;
+                          "
                         >
-                          <v-icon
-                            :color="primaryColor"
-                            class="pr-2"
+                          <v-icon :color="primaryColor" class="pr-2"
                             >mdi-plus</v-icon
                           >
-                          <div
-                            :style="{ color: primaryColor }"
-                          >
-                            Add New
-                          </div>
+                          <div :style="{ color: primaryColor }">Add New</div>
                         </div>
                       </v-row>
                       <v-row class="rowContainerWrapper">
@@ -232,7 +230,7 @@
                                   icon
                                   color="red"
                                   size="30"
-                                  @click="deleteItem(item,'landmarks')"
+                                  @click="deleteItem(item, 'landmarks')"
                                 >
                                   <v-icon size="20">mdi-delete</v-icon>
                                 </v-btn>
@@ -316,18 +314,16 @@
                         <div
                           class="rowContainerWrapper"
                           @click="addNewItem('Town', true)"
-                          style="display: flex; align-items: center; cursor: pointer"
+                          style="
+                            display: flex;
+                            align-items: center;
+                            cursor: pointer;
+                          "
                         >
-                          <v-icon
-                            :color="primaryColor"
-                            class="pr-2"
+                          <v-icon :color="primaryColor" class="pr-2"
                             >mdi-plus</v-icon
                           >
-                          <div
-                            :style="{ color: primaryColor }"
-                          >
-                            Add New
-                          </div>
+                          <div :style="{ color: primaryColor }">Add New</div>
                         </div>
                       </v-row>
                       <v-row class="rowContainerWrapper">
@@ -345,7 +341,7 @@
                               class="custom-table"
                               hide-default-footer
                             >
-                            <template v-slot:[`item.name`]="{ item }">
+                              <template v-slot:[`item.name`]="{ item }">
                                 <v-text-field
                                   v-model="item.name"
                                   label="Edit Name"
@@ -374,7 +370,7 @@
                                   icon
                                   color="red"
                                   size="30"
-                                  @click="deleteItem(item,'towns')"
+                                  @click="deleteItem(item, 'towns')"
                                 >
                                   <v-icon size="20">mdi-delete</v-icon>
                                 </v-btn>
@@ -476,18 +472,16 @@
                         <div
                           class="rowContainerWrapper"
                           @click="addNewItem('Bus Stop', true)"
-                          style="display: flex; align-items: center; cursor: pointer"
+                          style="
+                            display: flex;
+                            align-items: center;
+                            cursor: pointer;
+                          "
                         >
-                          <v-icon
-                            :color="primaryColor"
-                            class="pr-2"
+                          <v-icon :color="primaryColor" class="pr-2"
                             >mdi-plus</v-icon
                           >
-                          <div
-                            :style="{ color: primaryColor }"
-                          >
-                            Add New
-                          </div>
+                          <div :style="{ color: primaryColor }">Add New</div>
                         </div>
                       </v-row>
                       <v-row class="rowContainerWrapper">
@@ -505,7 +499,7 @@
                               class="custom-table"
                               hide-default-footer
                             >
-                            <template v-slot:[`item.name`]="{ item }">
+                              <template v-slot:[`item.name`]="{ item }">
                                 <v-text-field
                                   v-model="item.name"
                                   label="Edit Name"
@@ -534,7 +528,7 @@
                                   icon
                                   color="red"
                                   size="30"
-                                  @click="deleteItem(item,'busStops')"
+                                  @click="deleteItem(item, 'busStops')"
                                 >
                                   <v-icon size="20">mdi-delete</v-icon>
                                 </v-btn>
@@ -638,18 +632,16 @@
                         <div
                           class="rowContainerWrapper"
                           @click="addNewItem('Railway Station', true)"
-                          style="display: flex; align-items: center; cursor: pointer"
+                          style="
+                            display: flex;
+                            align-items: center;
+                            cursor: pointer;
+                          "
                         >
-                          <v-icon
-                            :color="primaryColor"
-                            class="pr-2"
+                          <v-icon :color="primaryColor" class="pr-2"
                             >mdi-plus</v-icon
                           >
-                          <div
-                            :style="{ color: primaryColor }"
-                          >
-                            Add New
-                          </div>
+                          <div :style="{ color: primaryColor }">Add New</div>
                         </div>
                       </v-row>
                       <v-row class="rowContainerWrapper">
@@ -667,7 +659,7 @@
                               class="custom-table"
                               hide-default-footer
                             >
-                            <template v-slot:[`item.name`]="{ item }">
+                              <template v-slot:[`item.name`]="{ item }">
                                 <v-text-field
                                   v-model="item.name"
                                   label="Edit Name"
@@ -696,7 +688,7 @@
                                   icon
                                   color="red"
                                   size="30"
-                                  @click="deleteItem(item,'railwayStations')"
+                                  @click="deleteItem(item, 'railwayStations')"
                                 >
                                   <v-icon size="20">mdi-delete</v-icon>
                                 </v-btn>
@@ -804,18 +796,16 @@
                         <div
                           class="rowContainerWrapper"
                           @click="addNewItem('Metro Station', true)"
-                          style="display: flex; align-items: center; cursor: pointer"
+                          style="
+                            display: flex;
+                            align-items: center;
+                            cursor: pointer;
+                          "
                         >
-                          <v-icon
-                            :color="primaryColor"
-                            class="pr-2"
+                          <v-icon :color="primaryColor" class="pr-2"
                             >mdi-plus</v-icon
                           >
-                          <div
-                            :style="{ color: primaryColor }"
-                          >
-                            Add New
-                          </div>
+                          <div :style="{ color: primaryColor }">Add New</div>
                         </div>
                       </v-row>
                       <v-row class="rowContainerWrapper">
@@ -833,7 +823,7 @@
                               class="custom-table"
                               hide-default-footer
                             >
-                            <template v-slot:[`item.name`]="{ item }">
+                              <template v-slot:[`item.name`]="{ item }">
                                 <v-text-field
                                   v-model="item.name"
                                   label="Edit Name"
@@ -862,7 +852,7 @@
                                   icon
                                   color="red"
                                   size="30"
-                                  @click="deleteItem(item,'metroStations')"
+                                  @click="deleteItem(item, 'metroStations')"
                                 >
                                   <v-icon size="20">mdi-delete</v-icon>
                                 </v-btn>
@@ -1556,46 +1546,46 @@
     />
   </div>
   <v-dialog v-model="showFeatureExistsConfirmDialog" max-width="500px">
-      <v-card class="pa-2" style="border-radius: 5px">
-        <v-col
-          class="colContainerWrapper d-flex align-center justify-center pt-2"
+    <v-card class="pa-2" style="border-radius: 5px">
+      <v-col
+        class="colContainerWrapper d-flex align-center justify-center pt-2"
+        style="flex: 0"
+      >
+        <div
+          class="mb-5"
+          style="font-size: 18px; display: flex; font-weight: bold"
+        >
+          Already exsists in {{ExistingFeature}}!
+        </div>
+        <div
+          class="mb-5"
+          style="font-size: 14px; display: flex; text-align: center"
+        >
+          <!-- This will also create a land property record using the data you entered.  -->
+          Would you like to continue?
+        </div>
+        <v-row
+          class="rowContainerWrapper d-flex align-center justify-center"
           style="flex: 0"
         >
-          <div
-            class="mb-5"
-            style="font-size: 18px; display: flex; font-weight: bold"
+          <v-btn
+            color="white"
+            class="warning-button pl-8 pr-8 mx-2"
+            @click="closeFeatureExistsConfirmDialog"
           >
-            Already exsists in another feature list!
-          </div>
-          <div
-            class="mb-5"
-            style="font-size: 14px; display: flex; text-align: center"
+            Cancel
+          </v-btn>
+          <v-btn
+            color="white"
+            class="active-button pl-8 pr-8 mx-2"
+            @click="confirmFeatureExistsConfirmDialog"
           >
-            <!-- This will also create a land property record using the data you entered.  -->
-            Would you like to continue?
-          </div>
-          <v-row
-            class="rowContainerWrapper d-flex align-center justify-center"
-            style="flex: 0"
-          >
-            <v-btn
-              color="white"
-              class="warning-button pl-8 pr-8 mx-2"
-              @click="closeFeatureExistsConfirmDialog"
-            >
-              Cancel
-            </v-btn>
-            <v-btn
-              color="white"
-              class="active-button pl-8 pr-8 mx-2"
-              @click="confirmFeatureExistsConfirmDialog"
-            >
-              Confirm
-            </v-btn>
-          </v-row>
-        </v-col>
-      </v-card>
-    </v-dialog>
+            Confirm
+          </v-btn>
+        </v-row>
+      </v-col>
+    </v-card>
+  </v-dialog>
 </template>
 
 <script>
@@ -1856,6 +1846,8 @@ export default {
       ],
       showFeatureExistsConfirmDialog: false,
       featureExistsData: {},
+      ExistingFeature: "",
+      includedTowerBasedFacilities: false,
     };
   },
   computed: {
@@ -1952,6 +1944,7 @@ export default {
               selected: true,
               checkBoxVisible: true,
             });
+            this.includedTowerBasedFacilities = true;
           }
           break;
         case "Common Facility":
@@ -2019,7 +2012,10 @@ export default {
       this.setProcessing(true);
       setTimeout(() => {
         this.showFeatureExistsConfirmDialog = false;
-        this.createCommon(this.featureExistsData.name, this.featureExistsData.type);
+        this.createCommon(
+          this.featureExistsData.name,
+          this.featureExistsData.type
+        );
         this.setProcessing(false);
         this.featureExistsData = {};
       }, 500);
@@ -2242,22 +2238,41 @@ export default {
 
         this.setProcessing(false);
       } else {
-        existsInOther =
-        this.requestObj.commonFacilities.some(
+        // (this.requestObj.towers[this.selectedTowerIdx].features.length != 0) && (this.requestObj.towers[this.selectedTowerIdx].features.some(
+        //   (feature) =>
+        //     feature.name.toLowerCase().replace(/\s+/g, "") ===
+        //     normalizedFeature
+        // ));
+        if (
+          this.requestObj.commonFacilities.some(
             (feature) =>
               feature.name.toLowerCase().replace(/\s+/g, "") ===
               normalizedFeature
-          ) ||
+          )
+        ) {
+          existsInOther = true;
+          this.ExistingFeature = "Common Facilities";
+        } else if (
           this.requestObj.additionalFeatures.some(
             (feature) =>
               feature.name.toLowerCase().replace(/\s+/g, "") ===
               normalizedFeature
-          ); 
-          // (this.requestObj.towers[this.selectedTowerIdx].features.length != 0) && (this.requestObj.towers[this.selectedTowerIdx].features.some(
-          //   (feature) =>
-          //     feature.name.toLowerCase().replace(/\s+/g, "") ===
-          //     normalizedFeature
-          // ));
+          )
+        ) {
+          existsInOther = true;
+          this.ExistingFeature = "Recreational Features";
+        }
+        else if (
+          (this.includedTowerBasedFacilities == true) && (this.requestObj.towers[this.selectedTowerIdx].features.some(
+          (feature) =>
+            feature.name.toLowerCase().replace(/\s+/g, "") ===
+            normalizedFeature
+        ))
+        ) {
+          existsInOther = true;
+          this.ExistingFeature = "Tower Based Facilities";
+        }
+
         if (existsInOther) {
           this.showFeatureExistsConfirmDialog = true;
           // this.Alert.error("Already Existing in another feature list!", true);
@@ -2271,25 +2286,25 @@ export default {
     },
     createCommon(name, type) {
       const options = {
-            data: {
-              type: type,
-              name: name,
-            },
-          };
-          Service.createCommon(
-            options,
-            (res) => {
-              // console.log(res.data);
-              if (res) {
-                this.getCommon("BOTH", type);
-              }
-              this.setProcessing(false);
-            },
-            (err) => {
-              console.log(err);
-              this.setProcessing(false);
-            }
-          );
+        data: {
+          type: type,
+          name: name,
+        },
+      };
+      Service.createCommon(
+        options,
+        (res) => {
+          // console.log(res.data);
+          if (res) {
+            this.getCommon("BOTH", type);
+          }
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+        }
+      );
     },
     scrollIntoErrorField() {
       setTimeout(() => {
@@ -2436,10 +2451,8 @@ export default {
         e.preventDefault();
       }
     },
-    deleteItem(item,arrayName) {
-      const index = this.requestObj[arrayName].findIndex(
-        (obj) => obj === item
-      );
+    deleteItem(item, arrayName) {
+      const index = this.requestObj[arrayName].findIndex((obj) => obj === item);
       if (index !== -1) {
         this.requestObj[arrayName].splice(index, 1);
       }
@@ -2462,4 +2475,20 @@ export default {
 };
 </script>
 
-<style></style>
+<style scoped>
+.active-button {
+  background-color: white !important;
+  color: #0b2f74 !important;
+  border-radius: 10px;
+  margin: 5px;
+  font-weight: bold;
+}
+
+.warning-button {
+  background-color: white !important;
+  color: #aa0011 !important;
+  border-radius: 10px;
+  margin: 5px;
+  font-weight: bold;
+}
+</style>

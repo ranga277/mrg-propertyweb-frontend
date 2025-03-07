@@ -3253,7 +3253,7 @@
             class="mb-5"
             style="font-size: 18px; display: flex; font-weight: bold"
           >
-            Already exsists in another feature list!
+            Already exsists in {{ExistingFeature}}!
           </div>
           <div
             class="mb-5"
@@ -3561,6 +3561,7 @@ export default {
       commissionAgreementInformedMethodError: false,
       showFeatureExistsConfirmDialog: false,
       featureExistsData: {},
+      ExistingFeature: "",
     };
   },
   computed: {
@@ -5104,17 +5105,25 @@ export default {
 
         this.setProcessing(false);
       } else {
-        existsInOther =
-        this.requestObj["boundaries"].some(
+        if (
+          this.requestObj["boundaries"].some(
             (feature) =>
               feature.name.toLowerCase().replace(/\s+/g, "") ===
               normalizedFeature
-          ) ||
+          )
+        ) {
+          existsInOther = true;
+          this.ExistingFeature = "Boundaries";
+        } else if (
           this.requestObj["utilitiesAndInfrastructure"].some(
             (feature) =>
               feature.name.toLowerCase().replace(/\s+/g, "") ===
               normalizedFeature
-          );
+          )
+        ) {
+          existsInOther = true;
+          this.ExistingFeature = "Utilities And Infrastructure";
+        }
         if (existsInOther) {
           this.showFeatureExistsConfirmDialog = true;
           // this.Alert.error("Already Existing in another feature list!", true);
