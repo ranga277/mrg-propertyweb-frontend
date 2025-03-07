@@ -1847,6 +1847,7 @@ export default {
       showFeatureExistsConfirmDialog: false,
       featureExistsData: {},
       ExistingFeature: "",
+      includedTowerBasedFacilities: false,
     };
   },
   computed: {
@@ -1943,6 +1944,7 @@ export default {
               selected: true,
               checkBoxVisible: true,
             });
+            this.includedTowerBasedFacilities = true;
           }
           break;
         case "Common Facility":
@@ -2260,6 +2262,17 @@ export default {
           existsInOther = true;
           this.ExistingFeature = "Recreational Features";
         }
+        else if (
+          (this.includedTowerBasedFacilities == true) && (this.requestObj.towers[this.selectedTowerIdx].features.some(
+          (feature) =>
+            feature.name.toLowerCase().replace(/\s+/g, "") ===
+            normalizedFeature
+        ))
+        ) {
+          existsInOther = true;
+          this.ExistingFeature = "Tower Based Facilities";
+        }
+
         if (existsInOther) {
           this.showFeatureExistsConfirmDialog = true;
           // this.Alert.error("Already Existing in another feature list!", true);
