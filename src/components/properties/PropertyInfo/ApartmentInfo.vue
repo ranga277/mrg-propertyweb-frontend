@@ -770,7 +770,7 @@
     <div style="display: flex; flex-direction: column; gap: 4px">
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0 text-label-style" cols="12" md="3"> Inspection Person Name </v-col>
-        <v-col class="pa-0 text-value-style" cols="12" md="10">
+        <v-col class="pa-0 text-value-style" cols="12" md="9">
           :
           {{
             dataObj.inspectionPersonName ? dataObj.inspectionPersonName : "---"
@@ -778,8 +778,8 @@
         </v-col>
       </v-row>
       <v-row class="rowContainerWrapper">
-        <v-col class="pa-0 text-label-style" cols="12" md="2"> Inspection Person Contact </v-col>
-        <v-col class="pa-0 text-value-style" cols="12" md="10">
+        <v-col class="pa-0 text-label-style" cols="12" md="3"> Inspection Person Contact </v-col>
+        <v-col class="pa-0 text-value-style" cols="12" md="9">
           :
           {{
             dataObj.inspectionPersonContact
@@ -789,10 +789,10 @@
         </v-col>
       </v-row>
       <v-row class="rowContainerWrapper">
-        <v-col class="pa-0 text-label-style" cols="12" md="2">
+        <v-col class="pa-0 text-label-style" cols="12" md="3">
           Inspection Person Instruction
         </v-col>
-        <v-col class="pa-0 text-value-style" cols="12" md="10">
+        <v-col class="pa-0 text-value-style" cols="12" md="9">
           :
           {{
             dataObj.inspectionInstruction

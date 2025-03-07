@@ -1,14 +1,6 @@
 <template>
-  <v-row
-    class="rowContainerWrapper"
-    style="display: flex; flex-direction: column; flex: 1 0 auto"
-  >
-    <v-card
-      class="pa-2"
-      style="display: flex; flex-direction: column; flex: 1 0 auto"
-      flat
-      color="transparent"
-    >
+  <v-row class="rowContainerWrapper" style="display: flex; flex-direction: column; flex: 1 0 auto">
+    <v-card class="pa-2" style="display: flex; flex-direction: column; flex: 1 0 auto" flat color="transparent">
       <!-- <v-row
         class="rowContainerWrapper mt-2"
         style="background-color: #f9fafc; flex: 0"
@@ -43,427 +35,349 @@
           <span> 100k/month </span>
         </v-col>
       </v-row> -->
-      <div
-        class="main-v-card-border-color-class"
-        style="border-radius: 10px; background-color: white"
-        v-if="!showOnlySubTabs"
-      >
-        <v-row
-          class="rowContainerWrapper"
-          style="
+      <div class="main-v-card-border-color-class" style="border-radius: 10px; background-color: white"
+        v-if="!showOnlySubTabs">
+        <v-row class="rowContainerWrapper" style="
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex: 0;
-          "
-        >
-          <div
-            style="
+          ">
+          <div style="
               font-weight: bold;
               display: flex;
               align-items: center;
               gap: 5px;
               justify-content: space-between;
               flex: 1 0 auto;
-            "
-            class="px-3 pt-3"
-            :class="!showDetails ? 'pb-3' : ''"
-          >
-            <div
-              style="
+            " class="px-3 pt-3" :class="!showDetails ? 'pb-3' : ''">
+            <div style="
                 display: flex;
                 gap: 3%;
                 align-items: center;
                 flex: 1 0 auto;
-              "
-            >
+              ">
               <div>
                 {{
                   propertyDetailObj.propertyId
                     ? "Property Information" +
-                      " - " +
-                      propertyDetailObj.propertyId
+                    " - " +
+                    propertyDetailObj.propertyId
                     : "Property Information"
                 }}
               </div>
-              <div
-                v-if="
-                  propertyDetailObj.referencePropertyId &&
-                  propertyDetailObj.application == 'House @ Land Value'
-                "
-              >
+              <div v-if="
+                propertyDetailObj.referencePropertyId &&
+                propertyDetailObj.application == 'House @ Land Value'
+              ">
                 ->
               </div>
-              <div
-                :style="{ color: primaryColor }"
-                v-if="
-                  propertyDetailObj.referencePropertyId &&
-                  propertyDetailObj.application == 'House @ Land Value'
-                "
-              >
+              <div :style="{ color: primaryColor }" v-if="
+                propertyDetailObj.referencePropertyId &&
+                propertyDetailObj.application == 'House @ Land Value'
+              ">
                 {{
                   propertyDetailObj.referencePropertyId &&
-                  propertyDetailObj.application == "House @ Land Value"
+                    propertyDetailObj.application == "House @ Land Value"
                     ? "Related Land Property ID" +
-                      " - " +
-                      propertyDetailObj.referencePropertyId
+                    " - " +
+                    propertyDetailObj.referencePropertyId
                     : ""
                 }}
               </div>
             </div>
 
-            <v-btn
-              @click="
-                getCommonWithGated(CommonEnums.PROPERTY_SELECTION_CRITERIA_DOC)
-              "
-              color="primary"
-              variant="text"
-              density="compact"
-              class="px-1"
-            >
+            <v-btn @click="
+              getCommonWithGated(CommonEnums.PROPERTY_SELECTION_CRITERIA_DOC)
+              " color="primary" variant="text" density="compact" class="px-1">
               <span class="text-decoration-underline">
                 Property Selection Criteria
               </span>
             </v-btn>
-            <v-btn
-              @click="
-                getCommonWithGated(CommonEnums.DATA_VERIFICATION_PROCESS_DOC)
-              "
-              color="primary"
-              variant="text"
-              density="compact"
-              class="px-1"
-            >
+            <v-btn @click="
+              getCommonWithGated(CommonEnums.DATA_VERIFICATION_PROCESS_DOC)
+              " color="primary" variant="text" density="compact" class="px-1">
               <span class="text-decoration-underline">
                 Data Verification Process
               </span>
             </v-btn>
-            <v-btn
-              @click="
-                getCommonWithGated(
-                  CommonEnums.COMPANY_INTRODUCTION_CRITERIA_DOC
-                )
-              "
-              color="primary"
-              variant="text"
-              density="compact"
-              class="px-1"
-            >
+            <v-btn @click="
+              getCommonWithGated(
+                CommonEnums.COMPANY_INTRODUCTION_CRITERIA_DOC
+              )
+              " color="primary" variant="text" density="compact" class="px-1">
               <span class="text-decoration-underline">
                 Company Introduction Criteria
               </span>
             </v-btn>
 
-            <v-icon
-              v-if="propertyDetailObj.keyIsAvailable"
-              color="white"
-              size="40"
-              style="
+            <v-icon v-if="propertyDetailObj.keyIsAvailable" color="white" size="40" style="
                 background-color: red;
                 border-radius: 50%;
                 padding: 30px;
                 margin-right: 3%;
-              "
-              >mdi-key</v-icon
-            >
+              ">mdi-key</v-icon>
           </div>
-          <v-icon
-            v-if="showDetails"
-            style="border-radius: 5px; cursor: pointer"
-            size="30"
-            @click="toggleDetails"
-            class="pr-3"
-            >mdi-chevron-up</v-icon
-          >
-          <v-icon
-            v-if="!showDetails"
-            style="border-radius: 5px; cursor: pointer"
-            size="30"
-            class="pr-3"
-            @click="toggleDetails"
-            >mdi-chevron-down</v-icon
-          >
+          <v-icon v-if="showDetails" style="border-radius: 5px; cursor: pointer" size="30" @click="toggleDetails"
+            class="pr-3">mdi-chevron-up</v-icon>
+          <v-icon v-if="!showDetails" style="border-radius: 5px; cursor: pointer" size="30" class="pr-3"
+            @click="toggleDetails">mdi-chevron-down</v-icon>
         </v-row>
         <div v-if="showDetails" style="flex: 0">
-          <v-row class="rowContainerWrapper">
-            <v-col cols="4">
-              <div style="display: flex; gap: 3%; align-items: center">
-                <div class="info-header">City / Town :</div>
-                <div class="info-text">
-                  {{
-                    propertyDetailObj.locationCity
-                      ? propertyDetailObj.locationCity
-                      : "---"
-                  }}
-                </div>
-              </div>
-            </v-col>
-            <v-col cols="4">
-              <div
-                style="
+
+          <div style="
+              display: flex;
+              flex-direction: row;
+            " class="pt-2 px-3 pb-3">
+
+            <div style="
                   display: flex;
-                  gap: 3%;
-                  align-items: center;
-                  flex-wrap: wrap;
-                "
-              >
-                <div class="info-header">Location/map :</div>
-                <div class="info-text">
-                  <!-- {{
-                    propertyDetailObj.province &&
-                    propertyDetailObj.district &&
-                    propertyDetailObj.locationCity &&
-                    propertyDetailObj.dsDivision
-                      ? getLocation(propertyDetailObj)
-                      : "---"
-                  }} -->
-                  <v-btn
-                    :color="primaryColor"
-                    @click="viewLocation"
-                    variant="outlined"
-                    density="compact"
-                  >
-                    View
-                    <v-icon class="ml-2">mdi-map-marker</v-icon>
-                  </v-btn>
-                </div>
-              </div>
-            </v-col>
-            <!-- <v-col cols="4">
-              <div
-                style="
-                  display: flex;
-                  gap: 3%;
-                  align-items: center;
-                  flex-wrap: wrap;
-                "
-              >
-                <div class="info-header">State :</div>
-                <div class="info-text">
-                  {{
-                    propertyDetailObj.status ? propertyDetailObj.status : "---"
-                  }}
-                </div>
-              </div>
-            </v-col> -->
-            <!-- <v-col cols="4" class="pt-0">
-              <div
-                style="
-                  display: flex;
-                  gap: 3%;
-                  align-items: center;
-                  flex-wrap: wrap;
-                "
-              >
-                <div class="info-header">Property Category :</div>
-                <div class="info-text">
-                  {{
-                    propertyDetailObj.propertyClass
-                      ? propertyDetailObj.propertyClass
-                      : "---"
-                  }}
-                </div>
-              </div>
-            </v-col> -->
-            <!-- <v-col cols="4" class="pt-0">
-              <div
-                style="
-                  display: flex;
-                  gap: 3%;
-                  align-items: center;
-                  flex-wrap: wrap;
-                "
-              >
-                <div class="info-header">Sales Division :</div>
-                <div class="info-text">
-                  {{
-                    propertyDetailObj.rentOrSell
-                      ? propertyDetailObj.rentOrSell == "BOTH"
-                        ? "Rent or Sell"
-                        : propertyDetailObj.rentOrSell == "RENT"
-                        ? "Rent"
-                        : propertyDetailObj.rentOrSell == "SELL"
-                        ? "Sell"
-                        : "Undefined"
-                      : "---"
-                  }}
-                   {{
-                    propertyDetailObj.rentOrSell
-                      ? propertyDetailObj.rentOrSell == "BOTH"
-                        ? "BOTH RENT AND SELL"
-                        : propertyDetailObj.rentOrSell
-                      : "---"
-                  }} 
-                </div>
-              </div>
-            </v-col> -->
-            <v-col cols="4">
-              <div
-                style="
-                  display: flex;
-                  gap: 3%;
-                  align-items: center;
-                  flex-wrap: wrap;
-                "
-              >
-                <div class="info-header">Price :</div>
-                <div class="info-text">
-                  {{
-                    setBudget(propertyDetailObj.rentOrSell, propertyDetailObj) >
-                    0
-                      ? getWithCommas(
-                          setBudget(
-                            propertyDetailObj.rentOrSell,
-                            propertyDetailObj
+                  flex-direction: column;
+                  gap:3px;
+                  width: 50%;
+              ">
+
+              <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                <v-col class="pa-0" cols="12" md="5">
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">City / Town</div>
+                  </v-row>
+                </v-col>
+                <v-col class="pa-0" cols="12" md="7">
+                  <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                    <div class="info-text">
+                      : {{
+                        propertyDetailObj.locationCity
+                          ? propertyDetailObj.locationCity
+                          : "---"
+                      }}
+                    </div>
+                  </v-row>
+                </v-col>
+              </v-row>
+              <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                <v-col class="pa-0" cols="12" md="5">
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Location/map :</div>
+
+                  </v-row>
+                </v-col>
+                <v-col class="pa-0" cols="12" md="7">
+                  <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                    <div class="info-text">
+                      <!-- {{
+                          propertyDetailObj.province &&
+                          propertyDetailObj.district &&
+                          propertyDetailObj.locationCity &&
+                          propertyDetailObj.dsDivision
+                            ? getLocation(propertyDetailObj)
+                            : "---"
+                        }} -->
+                      : <v-btn :color="primaryColor" @click="viewLocation" variant="outlined" density="compact">
+                        View
+                        <v-icon class="ml-2">mdi-map-marker</v-icon>
+                      </v-btn>
+                    </div>
+                  </v-row>
+                </v-col>
+              </v-row>
+              <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                <v-col class="pa-0" cols="12" md="5">
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Price</div>
+                  </v-row>
+                </v-col>
+                <v-col class="pa-0" cols="12" md="7">
+                  <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                    <div class="info-text">
+                      : {{
+                        setBudget(propertyDetailObj.rentOrSell, propertyDetailObj) >
+                          0
+                          ? getWithCommas(
+                            setBudget(
+                              propertyDetailObj.rentOrSell,
+                              propertyDetailObj
+                            )
                           )
-                        )
-                      : "---"
-                  }}
-                </div>
-              </div>
-            </v-col>
-            <v-col cols="4">
-              <div
-                style="
-                  display: flex;
-                  gap: 3%;
-                  align-items: center;
-                  flex-wrap: wrap;
-                "
-              >
-                <div class="info-header">Commission Agreement Status :</div>
-                <div class="info-text" style="display: flex; gap: 2px">
-                  <div
-                    class="info-text"
-                    v-if="
+                          : "---"
+                      }}
+                    </div>
+                  </v-row>
+                </v-col>
+              </v-row>
+              <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                <v-col class="pa-0" cols="12" md="5">
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Commission Agreement Status</div>
+                  </v-row>
+                </v-col>
+                <v-col class="pa-0" cols="12" md="7">
+                  <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+
+                    <div class="info-text" v-if="
                       propertyDetailObj.commissionAgreementStatus &&
                       (propertyDetailObj.commissionAgreementStatus ==
                         'SENT')
-                    "
-                  >
-                    Sent
-                  </div>
-                  <div
-                    class="info-text"
-                    v-else-if="
+                    ">
+                      : Sent
+                    </div>
+                    <div class="info-text" v-else-if="
                       propertyDetailObj.commissionAgreementStatus &&
                       (propertyDetailObj.commissionAgreementStatus ==
                         'INFORMED')
-                    "
-                  >
-                    {{"Sent -> Informed " +
-                      (propertyDetailObj.commissionAgreementInformedMethod
-                        ? "(" +
+                    ">
+                      : {{ "Sent -> Informed " +
+                        (propertyDetailObj.commissionAgreementInformedMethod
+                          ? "(" +
                           propertyDetailObj.commissionAgreementInformedMethod + ")"
-                        : "")
-                    }}
-                  </div>
-                  <div
-                    class="info-text"
-                    v-else-if="
+                          : "")
+                      }}
+                    </div>
+                    <div class="info-text" v-else-if="
                       propertyDetailObj.commissionAgreementStatus &&
                       (propertyDetailObj.commissionAgreementStatus ==
                         'SIGNED')
-                    "
-                  >
-                    {{"Sent -> Informed " +
-                      (propertyDetailObj.commissionAgreementInformedMethod
-                        ? "(" +
+                    ">
+                      : {{ "Sent -> Informed " +
+                        (propertyDetailObj.commissionAgreementInformedMethod
+                          ? "(" +
                           propertyDetailObj.commissionAgreementInformedMethod + ")"
-                        : "") + " -> Signed"
-                    }}
-                  </div>
-                </div>
-              </div>
-            </v-col>
-            <v-col cols="4">
-              <div style="display: flex; gap: 3%; align-items: center">
-                <div class="info-header">Property Inspection Status :</div>
-                <div class="info-text">
-                  {{
-                    propertyDetailObj.propertyInspectionStatus
-                      ? propertyDetailObj.propertyInspectionStatus
-                      : "---"
-                  }}
-                </div>
-              </div>
-            </v-col>
-            <v-col cols="4">
-              <div style="display: flex; gap: 3%; align-items: center">
-                <div class="info-header">Property Grade :</div>
-                <div class="info-text">
-                  {{
-                    propertyDetailObj.propertyGrade
-                      ? propertyDetailObj.propertyGrade
-                      : "---"
-                  }}
-                </div>
-              </div>
-            </v-col>
-            <v-col cols="4">
-              <div style="display: flex; gap: 3%; align-items: center">
-                <div class="info-header">Promotional Target Budget :</div>
-                <div class="info-text">
-                  {{
-                    propertyDetailObj.promotionalTargetBudget > 0
-                      ? getWithCommas(propertyDetailObj.promotionalTargetBudget)
-                      : "---"
-                  }}
-                </div>
-              </div>
-            </v-col>
-            <v-col cols="4">
-              <div style="display: flex; gap: 3%; align-items: center">
-                <div class="info-header">Promotional Deadline :</div>
-                <div class="info-text">
-                  {{ formatPromotionDate(propertyDetailObj.promotionDeadline) }}
-                </div>
-              </div>
-            </v-col>
-            <v-col cols="4">
-              <div style="display: flex; gap: 3%; align-items: center">
-                <div class="info-header">Promotional Total Cost :</div>
-                <div class="info-text">
-                  
-                  {{ getWithCommas(fullPromotionTotal) }}
-                  <!-- {{
-                    propertyDetailObj.promotionalTargetBudget > 0
-                      ? getWithCommas(propertyDetailObj.promotionalTargetBudget)
-                      : "---"
-                  }} -->
-                </div>
-              </div>
-            </v-col>
-          </v-row>
+                          : "") + " -> Signed"
+                      }}
+                    </div>
+                  </v-row>
+                </v-col>
+              </v-row>
+              <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                <v-col class="pa-0" cols="12" md="5">
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Property Inspection Status</div>
+                  </v-row>
+                </v-col>
+                <v-col class="pa-0" cols="12" md="7">
+                  <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                    <div class="info-text">
+                      : {{
+                        propertyDetailObj.propertyInspectionStatus
+                          ? propertyDetailObj.propertyInspectionStatus
+                          : "---"
+                      }}
+                    </div>
+                  </v-row>
+                </v-col>
+              </v-row>
+             
+
+            </div>
+
+            <div style="
+                  display: flex;
+                  flex-direction: column;
+                  width: 50%;
+              ">
+              <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                <v-col class="pa-0" cols="12" md="5">
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Property Grade</div>
+
+
+                  </v-row>
+                </v-col>
+                <v-col class="pa-0" cols="12" md="7">
+                  <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                    <div class="info-text">
+                      : {{
+                        propertyDetailObj.propertyGrade
+                          ? propertyDetailObj.propertyGrade
+                          : "---"
+                      }}
+                    </div>
+                  </v-row>
+                </v-col>
+              </v-row>
+              
+              <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                <v-col class="pa-0" cols="12" md="5">
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Promotional Deadline</div>
+                  </v-row>
+                </v-col>
+                <v-col class="pa-0" cols="12" md="7">
+                  <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                    <div class="info-text">
+                      <span>: {{ formatPromotionDate(propertyDetailObj.promotionDeadline) }}</span> 
+                      <span style="color: #93211c;"> ({{ getDaysLeft(propertyDetailObj.promotionDeadline) }})</span> 
+                    </div>
+                  </v-row>
+                </v-col>
+              </v-row>
+              <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                <v-col class="pa-0" cols="12" md="5">
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Promotional Target Budget</div>
+                  </v-row>
+                </v-col>
+                <v-col class="pa-0" cols="12" md="7">
+                  <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                    <div class="info-text">
+                      : {{
+                        propertyDetailObj.promotionalTargetBudget > 0
+                          ? getWithCommas(propertyDetailObj.promotionalTargetBudget)
+                          : "---"
+                      }}
+                    </div>
+                  </v-row>
+                </v-col>
+              </v-row>
+              <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                <v-col class="pa-0" cols="12" md="5">
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Promotional Total Cost</div>
+                  </v-row>
+                </v-col>
+                <v-col class="pa-0" cols="12" md="7">
+                  <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                    <div class="info-text">
+                      : {{ getWithCommas(fullPromotionTotal) }}
+                      <!-- {{
+                          propertyDetailObj.promotionalTargetBudget > 0
+                            ? getWithCommas(propertyDetailObj.promotionalTargetBudget)
+                            : "---"
+                        }} -->
+                    </div>
+                  </v-row>
+                </v-col>
+              </v-row>
+
+              <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                <v-col class="pa-0" cols="12" md="5"></v-col>
+                <v-col class="pa-0" cols="12" md="7"></v-col>
+              </v-row>
+            </div>
+
+
+          </div>
+    
+
         </div>
       </div>
       <!-- {{ selectedProperty }} -->
-      <div
-        class="main-v-card-border-color-class pa-2 mt-2"
-        style="
+      <div class="main-v-card-border-color-class pa-2 mt-2" style="
           border-radius: 10px;
           background-color: white;
           display: flex;
           flex-direction: column;
           flex: 1 0 auto;
-        "
-      >
-        <div
-          v-if="
-            !showOnlySubTabs &&
-            propertyDetailObj.status != PropertyStatusEnums.INCOMPLETED
-          "
-          style="display: flex; justify-content: center; align-items: center"
-        >
+        ">
+        <div v-if="
+          !showOnlySubTabs &&
+          propertyDetailObj.status != PropertyStatusEnums.INCOMPLETED
+        " style="display: flex; justify-content: center; align-items: center">
           <div>
             <v-tabs v-model="activeTab" :items="tabs" :color="primaryColor">
               <template v-slot:tab="{ item }">
-                <v-tab
-                  :value="item.value"
-                  @click="changeTab(item.value)"
-                  density="compact"
-                  height="25"
-                >
+                <v-tab :value="item.value" @click="changeTab(item.value)" density="compact" height="25"
+                  style="border-bottom: 0.9px; border-bottom-color: #666666; border-bottom-style: solid;">
                   <div class="d-flex flex-column">
                     <span>{{ item.name }}</span>
                   </div>
@@ -472,34 +386,23 @@
             </v-tabs>
           </div>
         </div>
-        <div
-          style="
+        <div style="
             display: flex;
             justify-content: center;
             align-items: center;
             height: 25px;
-          "
-          v-if="
+          " v-if="
             activeTab != tabType.COMMUNICATION_TRAIL &&
             activeTab != tabType.STATE_CHANGE &&
             activeTab != tabType.PROMOTIONS &&
             activeTab != tabType.SALES_AGREEMENT &&
             propertyDetailObj.status != PropertyStatusEnums.INCOMPLETED
-          "
-        >
+          ">
           <div>
-            <v-tabs
-              :color="primaryColor"
-              v-model="activeSubTab"
-              :items="subTabs"
-            >
+            <v-tabs :color="primaryColor" v-model="activeSubTab" :items="subTabs">
               <template v-slot:tab="{ item }">
-                <v-tab
-                  :value="item.value"
-                  @click="changeSubTab(item.value)"
-                  density="compact"
-                  height="25"
-                >
+                <v-tab :value="item.value" @click="changeSubTab(item.value)" density="compact" height="25"
+                  style="border-bottom: 0.9px; border-bottom-color: #666666; border-bottom-style: solid;">
                   <div class="d-flex flex-column">
                     <span>{{ item.name }}</span>
                   </div>
@@ -509,198 +412,61 @@
           </div>
         </div>
 
-        <PropertyDocsPredefinedComponent
-          :activeTab="activeSubTab"
-          :tabType="tabType"
-          :propertyDetailObj="propertyDetailObj"
-        />
-        <PropertyInfoComponent
-          :activeTab="activeSubTab"
-          :tabType="tabType"
-          :isPublic="isPublic"
-          :scrollNotNeeded="scrollNotNeeded"
-          :isBuyerRequirementMode="isBuyerRequirementMode"
-          :propertyDetailObj="propertyDetailObj"
-          :propertyProjectDetailObj="propertyProjectDetailObj"
-        />
-        <CommunicationTrailComponent
-          :activeTab="activeTab"
-          :tabType="tabType"
-          :propertyDetailObj="propertyDetailObj"
-          :isPublic="isPublic"
-          :isBuyerRequirementMode="isBuyerRequirementMode"
-        />
-        <PropertyImagesComponent
-          :activeTab="activeSubTab"
-          :tabType="tabType"
-          :propertyDetailObj="propertyDetailObj"
-          :showOnlySubTabs="showOnlySubTabs"
-          :isBuyerRequirementMode="isBuyerRequirementMode"
-        />
-        <PropertyVideosComponent
-          :activeTab="activeSubTab"
-          :tabType="tabType"
-          :propertyDetailObj="propertyDetailObj"
-          :showOnlySubTabs="showOnlySubTabs"
-          :isBuyerRequirementMode="isBuyerRequirementMode"
-        />
-        <PropertyDocsAdditonalComponent
-          :activeTab="activeSubTab"
-          :tabType="tabType"
-          :propertyDetailObj="propertyDetailObj"
-        />
-        <PropertyStateChangeComponent
-          :activeTab="activeTab"
-          :tabType="tabType"
-          :propertyDetailObj="propertyDetailObj"
-          :isPublic="isPublic"
-          :isBuyerRequirementMode="isBuyerRequirementMode"
-        />
-        <PromotionsComponent
-          :activeTab="activeTab"
-          :tabType="tabType"
-          :propertyDetailObj="propertyDetailObj"
-          :pid="propertyDetailObj.pid"
-          :isPublic="isPublic"
-          :isBuyerRequirementMode="isBuyerRequirementMode"
-           @update-total="updateTotal"
-        />
-        <SalesAgreemenComponent
-          :activeTab="activeTab"
-          :tabType="tabType"
-          :propertyDetailObj="propertyDetailObj"
-        />
+        <PropertyDocsPredefinedComponent :activeTab="activeSubTab" :tabType="tabType"
+          :propertyDetailObj="propertyDetailObj" />
+        <PropertyInfoComponent :activeTab="activeSubTab" :tabType="tabType" :isPublic="isPublic"
+          :scrollNotNeeded="scrollNotNeeded" :isBuyerRequirementMode="isBuyerRequirementMode"
+          :propertyDetailObj="propertyDetailObj" :propertyProjectDetailObj="propertyProjectDetailObj" />
+        <CommunicationTrailComponent :activeTab="activeTab" :tabType="tabType" :propertyDetailObj="propertyDetailObj"
+          :isPublic="isPublic" :isBuyerRequirementMode="isBuyerRequirementMode" />
+        <PropertyImagesComponent :activeTab="activeSubTab" :tabType="tabType" :propertyDetailObj="propertyDetailObj"
+          :showOnlySubTabs="showOnlySubTabs" :isBuyerRequirementMode="isBuyerRequirementMode" />
+        <PropertyVideosComponent :activeTab="activeSubTab" :tabType="tabType" :propertyDetailObj="propertyDetailObj"
+          :showOnlySubTabs="showOnlySubTabs" :isBuyerRequirementMode="isBuyerRequirementMode" />
+        <PropertyDocsAdditonalComponent :activeTab="activeSubTab" :tabType="tabType"
+          :propertyDetailObj="propertyDetailObj" />
+        <PropertyStateChangeComponent :activeTab="activeTab" :tabType="tabType" :propertyDetailObj="propertyDetailObj"
+          :isPublic="isPublic" :isBuyerRequirementMode="isBuyerRequirementMode" />
+        <PromotionsComponent :activeTab="activeTab" :tabType="tabType" :propertyDetailObj="propertyDetailObj"
+          :pid="propertyDetailObj.pid" :isPublic="isPublic" :isBuyerRequirementMode="isBuyerRequirementMode"
+          @update-total="updateTotal" />
+        <SalesAgreemenComponent :activeTab="activeTab" :tabType="tabType" :propertyDetailObj="propertyDetailObj" />
       </div>
     </v-card>
   </v-row>
-  <ViewAcceptableLocationDialog
-    :title="'View Property Location'"
-    :isRadiusInputAvailable="false"
-    :showLocationsDialog="showLocationsDialog"
-    :locationPinsLimit="1"
-    :selectedLocationObj="selectedLocationObj"
-    @close-dialog-view-location="closeViewLocationsDialog"
-  />
+  <ViewAcceptableLocationDialog :title="'View Property Location'" :isRadiusInputAvailable="false"
+    :showLocationsDialog="showLocationsDialog" :locationPinsLimit="1" :selectedLocationObj="selectedLocationObj"
+    @close-dialog-view-location="closeViewLocationsDialog" />
 
-  <v-dialog
-    v-model="showPropertySelectionCriteria"
-    max-width="800"
-    persistent
-    hide-overlay
-  >
-    <v-card>
-      <v-card-title class="headline">{{
-        propertySelectionCriteria.name
-      }}</v-card-title>
-      <v-card-text>
-        <v-row>
-          <v-col cols="12">
-            <v-textarea
-              v-model="propertySelectionCriteria.body"
-              label="Property Selection Criteria"
-              density="compact"
-              variant="outlined"
-              bg-color="white"
-              readonly
-              rows="5"
-              hide-details
-            ></v-textarea>
-          </v-col>
-        </v-row>
-      </v-card-text>
-      <v-card-actions>
-        <v-spacer></v-spacer>
-
-        <v-btn
-          color="blue darken-1"
-          text
-          @click="showPropertySelectionCriteria = false"
-        >
-          Close
-        </v-btn>
-      </v-card-actions>
-    </v-card>
-  </v-dialog>
-
-  <v-dialog
-    v-model="showDataVerificationProcess"
-    max-width="800"
-    persistent
-    hide-overlay
-  >
+  <v-dialog v-model="showCriteriaDialog" max-width="800" persistent hide-overlay>
     <v-card>
       <v-card-title class="headline">
-        {{ dataVerificationProcess.name }}
+        {{ criteriaText.name }}
       </v-card-title>
       <v-card-text>
         <v-row>
           <v-col cols="12">
-            <v-textarea
-              v-model="dataVerificationProcess.body"
-              label="Data Verification Process"
-              density="compact"
-              variant="outlined"
-              bg-color="white"
-              rows="5"
-              readonly
-              hide-details
-            ></v-textarea>
+            <v-textarea v-model="criteriaText.body" label="Criteria" density="compact" variant="outlined"
+              bg-color="white" readonly rows="5" hide-details></v-textarea>
           </v-col>
         </v-row>
-      </v-card-text>
-      <v-card-actions>
-        <v-spacer></v-spacer>
-
-        <v-btn
-          color="blue darken-1"
-          text
-          @click="showDataVerificationProcess = false"
-        >
-          Close
-        </v-btn>
-      </v-card-actions>
-    </v-card>
-  </v-dialog>
-
-  <v-dialog
-    v-model="showCompanyIntroductionCriteria"
-    max-width="800"
-    persistent
-    hide-overlay
-  >
-    <v-card>
-      <v-card-title class="headline">
-        {{ companyIntroductionCriteria.name }}
-      </v-card-title>
-      <v-card-text>
         <v-row>
-          <v-col cols="12">
-            <v-textarea
-              v-model="companyIntroductionCriteria.body"
-              label="Company Introduction Criteria"
-              density="compact"
-              variant="outlined"
-              bg-color="white"
-              readonly
-              rows="5"
-              hide-details
-            ></v-textarea>
-          </v-col>
+          <div class="pa-5">
+            <div v-html="text"></div>
+          </div>
         </v-row>
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
 
-        <v-btn
-          color="blue darken-1"
-          text
-          @click="showCompanyIntroductionCriteria = false"
-        >
+        <v-btn color="blue darken-1" text @click="showCriteriaDialog = false">
           Close
         </v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
+
+
 </template>
 
 <script>
@@ -778,13 +544,9 @@ export default {
       selectedLocationObj: {},
 
       CommonEnums,
-      showPropertySelectionCriteria: false,
-      showDataVerificationProcess: false,
-      showCompanyIntroductionCriteria: false,
-
-      propertySelectionCriteria: null,
-      dataVerificationProcess: null,
-      companyIntroductionCriteria: null,
+      showCriteriaDialog: false,
+      criteriaText: "",
+      selectedCriteriaType: "",
       fullPromotionTotal: 0,
     };
   },
@@ -1081,11 +843,11 @@ export default {
               ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
                 ? []
                 : [
-                    {
-                      name: "Communication Trail",
-                      value: "COMMUNICATION_TRAIL",
-                    },
-                  ]),
+                  {
+                    name: "Communication Trail",
+                    value: "COMMUNICATION_TRAIL",
+                  },
+                ]),
               {
                 name: "Property Docs",
                 value: "PROPERTY_DOCS",
@@ -1097,34 +859,34 @@ export default {
               ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
                 ? []
                 : [
-                    {
-                      name: "State Change",
-                      value: "STATE_CHANGE",
-                    },
-                  ]),
+                  {
+                    name: "State Change",
+                    value: "STATE_CHANGE",
+                  },
+                ]),
 
               ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
                 ? []
                 : [
-                    {
-                      name: "Promotions",
-                      value: "PROMOTIONS",
-                    },
-                  ]),
+                  {
+                    name: "Promotions",
+                    value: "PROMOTIONS",
+                  },
+                ]),
               ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
                 ? []
                 : [
-                    {
-                      name: "Commission Agreement",
-                      value: "SALES_AGREEMENT",
-                    },
-                  ]),
+                  {
+                    name: "Commission Agreement",
+                    value: "SALES_AGREEMENT",
+                  },
+                ]),
             ];
             this.activeTab = this.initSelectedTab
               ? this.initSelectedTab
               : this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-              ? "PROPERTY_DOCS"
-              : "COMMUNICATION_TRAIL";
+                ? "PROPERTY_DOCS"
+                : "COMMUNICATION_TRAIL";
             if (this.activeTab) {
               this.changeTab(this.activeTab);
             }
@@ -1433,21 +1195,24 @@ export default {
           switch (type) {
             case CommonEnums.PROPERTY_SELECTION_CRITERIA_DOC:
               if (response.data && response.data.length > 0) {
-                this.propertySelectionCriteria = response.data[0];
+                this.criteriaText = response.data[0];
               }
-              this.showPropertySelectionCriteria = true;
+              this.selectedCriteriaType = CommonEnums.PROPERTY_SELECTION_CRITERIA_DOC;
+              this.showCriteriaDialog = true;
               break;
             case CommonEnums.DATA_VERIFICATION_PROCESS_DOC:
               if (response.data && response.data.length > 0) {
-                this.dataVerificationProcess = response.data[0];
+                this.criteriaText = response.data[0];
               }
-              this.showDataVerificationProcess = true;
+              this.selectedCriteriaType = CommonEnums.DATA_VERIFICATION_PROCESS_DOC;
+              this.showCriteriaDialog = true;
               break;
             case CommonEnums.COMPANY_INTRODUCTION_CRITERIA_DOC:
               if (response.data && response.data.length > 0) {
-                this.companyIntroductionCriteria = response.data[0];
+                this.criteriaText = response.data[0];
               }
-              this.showCompanyIntroductionCriteria = true;
+              this.selectedCriteriaType = CommonEnums.COMPANY_INTRODUCTION_CRITERIA_DOC;
+              this.showCriteriaDialog = true;
               break;
             default:
               break;
@@ -1487,19 +1252,47 @@ export default {
       });
 
       if (diffTime == 1) {
-        return `${formattedDate} (${diffTime} day left)`;
+        return `${formattedDate}`;
       } else if (diffTime > 1) {
-        return `${formattedDate} (${diffTime} days left)`;
+        return `${formattedDate}`;
       } else if (diffTime == -1) {
-        return `${formattedDate} (${Math.abs(diffTime)} day ago)`;
+        return `${formattedDate} `;
       } else if (diffTime < -1) {
-        return `${formattedDate} (${Math.abs(diffTime)} days ago)`;
+        return `${formattedDate}`;
       } else {
-        return `${formattedDate} (Today)`;
+        return `${formattedDate}`;
       }
     },
+
+    getDaysLeft(epoch){
+      if (!epoch) return "---";
+
+      const deadlineDate = new Date(epoch * 1000);
+      const currentDate = new Date();
+
+      deadlineDate.setHours(0, 0, 0, 0);
+      currentDate.setHours(0, 0, 0, 0);
+
+      // Calculate the time difference in days
+      const diffTime = Math.floor(
+        (deadlineDate - currentDate) / (1000 * 60 * 60 * 24)
+      );
+
+      if (diffTime == 1) {
+        return `${diffTime} day left`;
+      } else if (diffTime > 1) {
+        return `${diffTime} days left`;
+      } else if (diffTime == -1) {
+        return `${Math.abs(diffTime)} day ago`;
+      } else if (diffTime < -1) {
+        return `${Math.abs(diffTime)} days ago`;
+      } else {
+        return `Today`;
+      }
+    },
+
     updateTotal(value) {
-      this.fullPromotionTotal = value; 
+      this.fullPromotionTotal = value;
     },
   },
 };
