@@ -420,6 +420,20 @@
                 </div>
               </div>
             </v-col>
+            <v-col cols="4">
+              <div style="display: flex; gap: 3%; align-items: center">
+                <div class="info-header">Promotional Total Cost :</div>
+                <div class="info-text">
+                  
+                  {{ getWithCommas(fullPromotionTotal) }}
+                  <!-- {{
+                    propertyDetailObj.promotionalTargetBudget > 0
+                      ? getWithCommas(propertyDetailObj.promotionalTargetBudget)
+                      : "---"
+                  }} -->
+                </div>
+              </div>
+            </v-col>
           </v-row>
         </div>
       </div>
@@ -549,6 +563,7 @@
           :pid="propertyDetailObj.pid"
           :isPublic="isPublic"
           :isBuyerRequirementMode="isBuyerRequirementMode"
+           @update-total="updateTotal"
         />
         <SalesAgreemenComponent
           :activeTab="activeTab"
@@ -770,6 +785,7 @@ export default {
       propertySelectionCriteria: null,
       dataVerificationProcess: null,
       companyIntroductionCriteria: null,
+      fullPromotionTotal: 0,
     };
   },
 
@@ -1481,6 +1497,9 @@ export default {
       } else {
         return `${formattedDate} (Today)`;
       }
+    },
+    updateTotal(value) {
+      this.fullPromotionTotal = value; 
     },
   },
 };

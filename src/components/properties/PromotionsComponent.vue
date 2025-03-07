@@ -912,6 +912,7 @@ export default {
     },
   },
   created() {
+    this.getFullTotal();
     //this.getPromotionsList();
   },
   computed: {
@@ -921,6 +922,13 @@ export default {
     //     index,
     //   }));
     // },
+  },
+  mounted() {
+    this.getFullTotal(); 
+
+    setInterval(() => {
+      this.getFullTotal();
+    }, 1000);
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -1084,6 +1092,7 @@ export default {
       );
     },
     getFullTotal() {
+      this.setProcessing(true);
       var fullTotal = 0.0;
 
       this.promotionsList.forEach((element) => {
@@ -1103,6 +1112,8 @@ export default {
             element.designCost + element.publisingCost + element.republishCost;
         }
       });
+      this.$emit("update-total", fullTotal);
+      this.setProcessing(false);
       return fullTotal;
     },
     getSelectedTypeTotal(type) {
