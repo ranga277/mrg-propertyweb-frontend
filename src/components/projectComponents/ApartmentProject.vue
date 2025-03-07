@@ -1938,13 +1938,41 @@ export default {
               true
             );
           } else {
-            console.log(val, this.selectedTowerIdx);
+            if (
+          this.requestObj.commonFacilities.some(
+            (feature) =>
+              feature.name.toLowerCase().replace(/\s+/g, "") ===
+              val.trim().toLowerCase().replace(/\s+/g, "")
+          )
+        ) {
+          var existsInOther = true;
+          this.ExistingFeature = "Common Facilities";
+        } else if (
+          this.requestObj.additionalFeatures.some(
+            (feature) =>
+              feature.name.toLowerCase().replace(/\s+/g, "") ===
+              val.trim().toLowerCase().replace(/\s+/g, "")
+          )
+        ) {
+          existsInOther = true;
+          this.ExistingFeature = "Recreational Features";
+        }
+        if (existsInOther) {
+          this.showFeatureExistsConfirmDialog = true;
+          // this.Alert.error("Already Existing in another feature list!", true);
+          this.featureExistsData.name = val;
+          this.featureExistsData.type = "Tower Based Facility";
+          this.setProcessing(false);
+        } else {
+          console.log(val, this.selectedTowerIdx);
             this.requestObj.towers[this.selectedTowerIdx].features.push({
               name: val,
               selected: true,
               checkBoxVisible: true,
             });
             this.includedTowerBasedFacilities = true;
+        }
+            
           }
           break;
         case "Common Facility":
@@ -2010,15 +2038,32 @@ export default {
     },
     confirmFeatureExistsConfirmDialog() {
       this.setProcessing(true);
-      setTimeout(() => {
+      
+      
+        setTimeout(() => {
         this.showFeatureExistsConfirmDialog = false;
+        if(this.featureExistsData.type == "Tower Based Facility") {
+        console.log(this.featureExistsData.name, this.selectedTowerIdx);
+            this.requestObj.towers[this.selectedTowerIdx].features.push({
+              name: this.featureExistsData.name,
+              selected: true,
+              checkBoxVisible: true,
+            });
+            this.includedTowerBasedFacilities = true;
+            
+      }
+      else {
         this.createCommon(
           this.featureExistsData.name,
           this.featureExistsData.type
         );
+      }
+        
         this.setProcessing(false);
         this.featureExistsData = {};
       }, 500);
+      
+      
     },
     closeFeatureExistsConfirmDialog() {
       this.showFeatureExistsConfirmDialog = false;
