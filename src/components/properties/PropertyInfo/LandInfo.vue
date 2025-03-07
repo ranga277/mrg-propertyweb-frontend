@@ -251,95 +251,7 @@
           </v-row>
         </v-col>
       </v-row>
-      <v-row class="rowContainerWrapper" v-if="dataObj.landmarks.length > 0">
-        <v-col class="pa-0" cols="12" md="5">
-          <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
-            <v-data-table density="compact" :headers="landmarksHeaders" :items="dataObj.landmarks" :fixed-header="true"
-              class="custom-table" hide-default-footer>
-              <template v-slot:[`item.name`]="{ item }">
-                <span class="text-label-style">{{ item.name }}</span>
-              </template>
-              <template v-slot:[`item.distance`]="{ item }">
-                {{ item.distance + " Km" }}
-              </template>
-            </v-data-table>
-          </v-card>
-        </v-col>
-      </v-row>
-
-      <v-row class="rowContainerWrapper" v-if="dataObj.towns.length > 0">
-        <v-col class="pa-0" cols="12" md="5">
-          <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
-            <v-data-table density="compact" :headers="townsHeaders" :items="dataObj.towns" :fixed-header="true"
-              class="custom-table" hide-default-footer>
-              <template v-slot:[`item.name`]="{ item }">
-                <span class="text-label-style">
-                  {{ item.name }}
-                </span>
-              </template>
-              <template v-slot:[`item.distance`]="{ item }">
-                {{ item.distance + " Km" }}
-              </template>
-            </v-data-table>
-          </v-card>
-        </v-col>
-      </v-row>
-
-      <v-row class="rowContainerWrapper" v-if="dataObj.busStops.length > 0">
-        <v-col class="pa-0" cols="12" md="5">
-          <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
-            <v-data-table density="compact" :headers="busStopsHeaders" :items="dataObj.busStops" :fixed-header="true"
-              class="custom-table" hide-default-footer>
-              <template v-slot:[`item.name`]="{ item }">
-                <span class="text-label-style">
-                  {{ item.name }}
-                </span>
-              </template>
-              <template v-slot:[`item.distance`]="{ item }">
-                {{ item.distance + " Km" }}
-              </template>
-            </v-data-table>
-          </v-card>
-        </v-col>
-      </v-row>
-
-      <v-row class="rowContainerWrapper" v-if="dataObj.railwayStations.length > 0">
-        <v-col class="pa-0" cols="12" md="5">
-          <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
-            <v-data-table density="compact" :headers="railwayStationsHeaders" :items="dataObj.railwayStations"
-              :fixed-header="true" class="custom-table" hide-default-footer>
-              <template v-slot:[`item.name`]="{ item }">
-                <span class="text-label-style">
-                  {{ item.name }}
-
-                </span>
-              </template>
-              <template v-slot:[`item.distance`]="{ item }">
-                {{ item.distance + " Km" }}
-              </template>
-            </v-data-table>
-          </v-card>
-        </v-col>
-      </v-row>
-      <v-row class="rowContainerWrapper" v-if="dataObj.metroStations.length > 0">
-        <v-col class="pa-0" cols="12" md="5">
-          <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
-            <v-data-table density="compact" :headers="metroStationsHeaders" :items="dataObj.metroStations"
-              :fixed-header="true" class="custom-table" hide-default-footer>
-              <template v-slot:[`item.name`]="{ item }">
-                <span class="text-label-style">
-                  {{ item.name }}
-
-                </span>
-              </template>
-              <template v-slot:[`item.distance`]="{ item }">
-                {{ item.distance + " Km" }}
-              </template>
-            </v-data-table>
-          </v-card>
-        </v-col>
-      </v-row>
-    </div>
+     
     <v-row class="rowContainerWrapper" style="font-size: 20px; border-bottom: 1px solid black; font-weight: bold">
       Land Details
     </v-row>
@@ -941,6 +853,104 @@
         </v-col>
       </v-row>
     </div>
+
+
+    <v-row class="rowContainerWrapper my-2 text-label-style"
+      style="font-weight: bold; font-size: 20px; border-bottom: 1px solid black">
+      Landmarks and Other Details
+    </v-row>
+
+    <v-row class="rowContainerWrapper" v-if="dataObj.landmarks.length > 0">
+        <v-col class="pa-0" cols="12" md="5">
+          <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
+            <v-data-table density="compact" :headers="landmarksHeaders" :items="dataObj.landmarks" :fixed-header="true"
+              class="custom-table" hide-default-footer>
+              <template v-slot:[`item.name`]="{ item }">
+                <span class="text-label-style">{{ item.name }}</span>
+              </template>
+              <template v-slot:[`item.distance`]="{ item }">
+                {{ item.distance + " Km" }}
+              </template>
+            </v-data-table>
+          </v-card>
+        </v-col>
+      </v-row>
+
+      <v-row class="rowContainerWrapper" v-if="dataObj.towns.length > 0">
+        <v-col class="pa-0" cols="12" md="5">
+          <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
+            <v-data-table density="compact" :headers="townsHeaders" :items="dataObj.towns" :fixed-header="true"
+              class="custom-table" hide-default-footer>
+              <template v-slot:[`item.name`]="{ item }">
+                <span class="text-label-style">
+                  {{ item.name }}
+                </span>
+              </template>
+              <template v-slot:[`item.distance`]="{ item }">
+                {{ item.distance + " Km" }}
+              </template>
+            </v-data-table>
+          </v-card>
+        </v-col>
+      </v-row>
+
+      <v-row class="rowContainerWrapper" v-if="dataObj.busStops.length > 0">
+        <v-col class="pa-0" cols="12" md="5">
+          <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
+            <v-data-table density="compact" :headers="busStopsHeaders" :items="dataObj.busStops" :fixed-header="true"
+              class="custom-table" hide-default-footer>
+              <template v-slot:[`item.name`]="{ item }">
+                <span class="text-label-style">
+                  {{ item.name }}
+                </span>
+              </template>
+              <template v-slot:[`item.distance`]="{ item }">
+                {{ item.distance + " Km" }}
+              </template>
+            </v-data-table>
+          </v-card>
+        </v-col>
+      </v-row>
+
+      <v-row class="rowContainerWrapper" v-if="dataObj.railwayStations.length > 0">
+        <v-col class="pa-0" cols="12" md="5">
+          <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
+            <v-data-table density="compact" :headers="railwayStationsHeaders" :items="dataObj.railwayStations"
+              :fixed-header="true" class="custom-table" hide-default-footer>
+              <template v-slot:[`item.name`]="{ item }">
+                <span class="text-label-style">
+                  {{ item.name }}
+
+                </span>
+              </template>
+              <template v-slot:[`item.distance`]="{ item }">
+                {{ item.distance + " Km" }}
+              </template>
+            </v-data-table>
+          </v-card>
+        </v-col>
+      </v-row>
+      <v-row class="rowContainerWrapper" v-if="dataObj.metroStations.length > 0">
+        <v-col class="pa-0" cols="12" md="5">
+          <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
+            <v-data-table density="compact" :headers="metroStationsHeaders" :items="dataObj.metroStations"
+              :fixed-header="true" class="custom-table" hide-default-footer>
+              <template v-slot:[`item.name`]="{ item }">
+                <span class="text-label-style">
+                  {{ item.name }}
+
+                </span>
+              </template>
+              <template v-slot:[`item.distance`]="{ item }">
+                {{ item.distance + " Km" }}
+              </template>
+            </v-data-table>
+          </v-card>
+        </v-col>
+      </v-row>
+    </div>
+
+
     <v-row class="rowContainerWrapper pt-4">
       <v-col class="pa-0" cols="12" md="2">
         <v-row class="rowContainerWrapper text-label-style"> Comments </v-row>
