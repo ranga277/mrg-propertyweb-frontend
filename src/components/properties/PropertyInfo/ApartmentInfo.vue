@@ -1086,14 +1086,4 @@ export default {
 
 <style scoped>
 
-.text-value-style {
-  color: rgb(196, 94, 11);
-  font-weight: bold;
-}
-
-.text-label-style {
-  font-weight: bold;
-  color: black;
-}
-
 </style>
