@@ -423,13 +423,19 @@
                  
                 </v-row>
 
-                <AddAppoinment
-                  :dialogVisible="dialogVisible"
-                  :calanderList="calanderList"
-                  :propertyDetailObj="propertyDetailObj"
-                  @appointment-create-clicked="handleCreate"
-                  ref="childRef"
-                ></AddAppoinment>
+              
+                <AddAppoinment  v-if="newEntryUserType != 'Buyer'"
+                :calanderList="calanderList"
+                :dialogVisible="dialogVisible"
+                :propertyDetailObj="propertyDetailObj"
+                @appointment-create-clicked="handleCreate"
+                ref="childRef"
+              ></AddAppoinment>
+
+
+        <AddBuyerAppointment  v-if="newEntryUserType == 'Buyer'">
+
+        </AddBuyerAppointment>
                 <AddAction
                   :newEntryUserType="newEntryUserType"
                   :resetKey="resetKey"
@@ -568,6 +574,7 @@
 
             <div v-if="!updatedOn">
               <span class="font-weight-black text-caption">Attachments</span>
+            
 
               <div v-if="selectedCommunicationTrailEntry.attachments != null">
                 <div class="d-flex align-center">
@@ -838,13 +845,20 @@
               <!-- Appointment -->
         
 
-              <AddAppoinment
+              <AddAppoinment  v-if="newEntryUserType != 'Buyer'"
                 :calanderList="calanderList"
                 :dialogVisible="dialogVisible"
                 :propertyDetailObj="propertyDetailObj"
                 @appointment-create-clicked="handleCreate"
                 ref="childRef"
               ></AddAppoinment>
+
+
+        <AddBuyerAppointment  v-if="newEntryUserType == 'Buyer'">
+
+        </AddBuyerAppointment>
+        
+
               <!-- Add -->
               <AddAction
                 :newEntryUserType="newEntryUserType"
@@ -1113,6 +1127,7 @@ import CommonFunctions from "@/commons/CommonFunctions";
 import { mapActions, mapGetters } from "vuex";
 import AddAction from "./CommunicationTrail/AddAction.vue";
 import AddAppoinment from "./CommunicationTrail/AddAppoinment.vue";
+import AddBuyerAppointment from "./CommunicationTrail/AddBuyerAppointment.vue";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 
 
@@ -1120,6 +1135,7 @@ export default {
   components: {
     AddAction,
     AddAppoinment,
+    AddBuyerAppointment
   },
   data() {
     return {
@@ -1193,6 +1209,7 @@ export default {
     selectedCaller:null,
     searchCaller:null,
     user:null,
+  
 
     };
   },
