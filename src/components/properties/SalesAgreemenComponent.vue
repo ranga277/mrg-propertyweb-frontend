@@ -1,266 +1,287 @@
 <template>
   <div v-if="activeTab === tabType.SALES_AGREEMENT" style="display: flex; flex-direction: column; flex: 1 0 auto"
     class="scrollable-div">
-    <v-row no-gutters>
-      <v-col cols="7">
-        <v-row no-gutters>
-          <v-col cols="2">
-            <div class="ma-1">
-              <strong>Name</strong>
-            </div>
-          </v-col>
-          <v-col class="d-flex" cols="10">
-            <strong class="ma-1">:</strong>
+    <v-row class="rowContainerWrapper  ma-0 pa-0">
+      <v-col>
+        <v-row>
+          <v-col cols="7" md="7">
+            <v-row no-gutters>
+              <v-col md="3">
+                <div class="ma-1">
+                  <span class="label-text-style">Seller Name</span>
+                </div>
+              </v-col>
+              <v-col class="d-flex align-center" md="9">
+                <span class="text-label-style ma-1">:</span>
 
-            <div class="ma-1">
-              <p style="color: black">
-                {{ setSellerName(propertyDetailObj) }}
-              </p>
-            </div>
-          </v-col>
-        </v-row>
-        <v-row no-gutters>
-          <v-col cols="2">
-            <div class="ma-1">
-              <strong>Sender Name</strong>
-            </div>
-          </v-col>
-          <v-col class="d-flex" cols="10">
-            <strong class="ma-1">:</strong>
-            <!-- {{ this.propertyDetailObj }} -->
-
-            <div class="ma-1" style="color: black">
-              <p>{{ getUserDetails.salutation }}</p>
-            </div>
-            <div class="ma-1" style="color: black">
-              <p>{{ getUserDetails.fullName }}</p>
-            </div>
-          </v-col>
-        </v-row>
-
-        <v-row no-gutters>
-          <v-col cols="2">
-            <div class="ma-1">
-              <strong> Primary</strong>
-            </div>
-          </v-col>
-          <v-col class="d-flex" cols="10">
-            <strong class="ma-1">:</strong>
-
-            <div class="ma-1" style="width: 100%; max-width: 500px; min-width: 300px">
-              <!-- <v-combobox
-    v-model="inputToEmail"
-    :items="primarySetToemails"
-    label="Select or Type an Email"
-  
-
-    clearable
-   variant="solo"
-    :rules="emailRules"
-    @update:modelValue="handlePrimaryToEmailInput"
-  ></v-combobox> -->
-              <v-combobox v-model="primaryTo" multiple variant="outlined" chips closable-chips hide-selected>
-              </v-combobox>
-            </div>
-            <!-- <div class="ma-1">
-<v-btn color="primary" @click="addToEmails" class="ma-2" :disabled="!isEmailValid">
-  Add
-</v-btn>
-                    </div> -->
-          </v-col>
-        </v-row>
-
-        <!--                         
-                <v-row  no-gutters >
-        <v-col cols="12" class="d-flex align-center ml-12">
-        <v-chip-group>
+                <div class=" d-flex align-center">
+                  <p style="color: black; font-size: 13px;">{{ this.seller ? this.seller.salutation :  '' }}</p>
+                  <p style="color: black;font-size: 13px;">
+                    {{ setSellerName(propertyDetailObj) }}
+                  </p>
+                </div>
+              </v-col>
+            </v-row>
             
-          <v-chip 
-            v-for="(email, index) in primaryTo" 
-            :key="index"
-            closable 
-            @click:close="removePrimaryTo(email)"
-          >
-            {{ email }}
-          </v-chip>
-        </v-chip-group>
-      </v-col>
-    </v-row> -->
+            <v-row no-gutters>
+              <v-col md="3">
+                <div class="ma-1">
+                  <span class="label-text-style">Sender Name</span>
+                </div>
+              </v-col>
+              <v-col class="d-flex align-center" md="9">
+                <span class="text-label-style ma-1">:</span>
+                <!-- {{ this.propertyDetailObj }} -->
 
-        <v-row no-gutters class="ma-0 pa-0">
-          <v-col cols="2">
-            <div class="ma-1">
-              <strong> CC</strong>
-            </div>
+                <div class="" style="color: black; font-size: 13px;">
+                  <p>{{ getUserDetails.salutation }}</p>
+                </div>
+                <div class="" style="color: black;font-size: 13px;">
+                  <p>{{ getUserDetails.fullName }}</p>
+                </div>
+              </v-col>
+            </v-row>
           </v-col>
-          <v-col class="d-flex" cols="10">
-            <strong class="ma-1">:</strong>
-            <div class="ma-1" style="width: 100%; max-width: 500px; min-width: 300px">
-              <!-- <v-combobox
-    v-model="inputToCCEmail"
-    :items="ccSetToemails"
-    label="Select or Type an Email"
-  
+          <v-col cols="1" md="1">
 
-    clearable
-    variant="solo"
-    :rules="emailRules"
-    @update:modelValue="handleCCToEmailInput"
-  ></v-combobox> -->
-              <v-combobox v-model="ccTo" multiple variant="outlined" chips closable-chips>
-              </v-combobox>
-            </div>
-            <!-- <div class="ma-1">
-<v-btn color="primary" @click="addToCCEmails" class="ma-2" :disabled="!isEmailValid2">
-  Add
-</v-btn>
-</div> -->
           </v-col>
-        </v-row>
-        <!-- <v-row  no-gutters class="ma-0 pa-0 ml-12" >
-       
-        <v-chip-group>
-          <v-chip 
-            v-for="(email, index) in ccTo" 
-            :key="index"
-            closable 
-            @click:close="removeCCTo(index)"
-          >
-            {{ email }}
-          </v-chip>
-        </v-chip-group>
-   
-    </v-row> -->
-
-        <!-- 
-                <v-row no-gutters>
-
-                    <div class="ma-1 ">
-                        <strong> Sender's E signature:</strong>
-                    </div>
-                    <div class="ma-1">
-                        <v-btn @click="selectSignature">signature</v-btn>
-                        <input type="file" ref="fileInput" accept="image/*" style="display: none"
-                            @change="handleFileUpload">
-
-
-
-                    </div>
-
-                </v-row> -->
-
-        <v-row no-gutters class="ma-0 pa-0">
-          <v-col cols="2">
-            <div class="ma-1">
-              <strong> ICC</strong>
+          <v-col cols="4" md="4">
+            <div class="mt-1">
+              <v-select v-model="selectedEmailType" :items="emailTemplates" item-title="name" item-value="id"
+                variant="outlined" density="compact" hide-details label="Select Commission Agreement"
+                @update:modelValue="updateText"></v-select>
             </div>
-          </v-col>
-          <v-col class="d-flex" cols="10">
-            <strong class="ma-1">:</strong>
-            <div class="ma-1" style="width: 100%; max-width: 500px; min-width: 300px">
-              <!-- <v-combobox
-    v-model="inputToCCEmail"
-    :items="ccSetToemails"
-    label="Select or Type an Email"
-  
-
-    clearable
-    variant="solo"
-    :rules="emailRules"
-    @update:modelValue="handleCCToEmailInput"
-  ></v-combobox> -->
-              <v-combobox v-model="IccTo" multiple variant="outlined" chips closable-chips>
-              </v-combobox>
-            </div>
-            <!-- <div class="ma-1">
-<v-btn color="primary" @click="addToCCEmails" class="ma-2" :disabled="!isEmailValid2">
-  Add
-</v-btn>
-</div> -->
           </v-col>
         </v-row>
 
-      </v-col>
-      <v-col cols="3">
-        <div>
-          <v-select v-model="selectedEmailType" :items="emailTemplates" item-title="name" item-value="id" variant="solo"
-            label="Select Commission Agreement" @update:modelValue="updateText"></v-select>
-        </div>
-      </v-col>
-    </v-row>
-    <!-- </div> -->
+        <v-row>
+              <v-divider class="mb-5"></v-divider>
+        </v-row>
 
-    <v-row no-gutters>
-      <v-col cols="1">
-        <div class="ma-1">
-          <strong> Subject</strong>
-        </div>
-      </v-col>
-      <v-col class="d-flex" cols="9">
-        <strong class="ma-1">:</strong>
-        <div class="ma-2" style="width:100%;">
-          <!-- {{ this.propertyDetailObj.landAreaPerch }} -->
+        <v-row no-gutters class="ma-0 pa-0 mt-1">
+          <v-col cols="12" md="12">
 
-          <v-text-field v-model="emailSubject" hide-details="auto" variant="outlined"></v-text-field>
-        </div>
-      </v-col>
-    </v-row>
-    <v-row no-gutters>
-      <v-col cols="1">
+            <v-row no-gutters>
+              <v-col md="1">
+                <div class="ma-1">
+                  <span class="label-text-style"> Primary</span>
+                </div>
+              </v-col>
+              <v-col class="d-flex" md="11">
+                <span class="text-label-style ma-1">:</span>
+
+                <div style="width: 100%; min-width: 300px" v-if="primaryTo.length > 0">
+                  <!-- <v-combobox
+                    v-model="inputToEmail"
+                    :items="primarySetToemails"
+                    label="Select or Type an Email"
+                  
+
+                    clearable
+                  variant="solo"
+                    :rules="emailRules"
+                    @update:modelValue="handlePrimaryToEmailInput"
+                  ></v-combobox> -->
+                  <v-combobox v-model="primaryTo" multiple variant="underlined" chips closable-chips hide-selected
+                    hide-details density="compact">
+                  </v-combobox>
+                </div>
+                <!-- <div class="ma-1">
+              <v-btn color="primary" @click="addToEmails" class="ma-2" :disabled="!isEmailValid">
+                Add
+              </v-btn>
+                                  </div> -->
+              </v-col>
+            </v-row>
+
+            <!--                         
+                        <v-row  no-gutters >
+                <v-col cols="12" class="d-flex align-center ml-12">
+                <v-chip-group>
+                    
+                  <v-chip 
+                    v-for="(email, index) in primaryTo" 
+                    :key="index"
+                    closable 
+                    @click:close="removePrimaryTo(email)"
+                  >
+                    {{ email }}
+                  </v-chip>
+                </v-chip-group>
+              </v-col>
+            </v-row> -->
+
+            <v-row no-gutters class="ma-0 pa-0 mt-1 ml-1">
+              <v-col cols="1" md="1">
+                <div>
+                  <span class="label-text-style"> CC</span>
+                </div>
+              </v-col>
+              <v-col class="d-flex" cols="11" md="11">
+                <span class="label-text-style">:</span>
+                <div class="ml-1" style="width: 100%; min-width: 300px">
+                  <!-- <v-combobox
+                    v-model="inputToCCEmail"
+                    :items="ccSetToemails"
+                    label="Select or Type an Email"
+                  
+
+                    clearable
+                    variant="solo"
+                    :rules="emailRules"
+                    @update:modelValue="handleCCToEmailInput"
+                  ></v-combobox> -->
+                  <v-combobox v-model="ccTo" multiple variant="underlined" chips closable-chips density="compact"
+                    hide-details>
+                  </v-combobox>
+                </div>
+                <!-- <div class="ma-1">
+                <v-btn color="primary" @click="addToCCEmails" class="ma-2" :disabled="!isEmailValid2">
+                  Add
+                </v-btn>
+                </div> -->
+              </v-col>
+            </v-row>
+            <!-- <v-row  no-gutters class="ma-0 pa-0 ml-12" >
+                      
+                        <v-chip-group>
+                          <v-chip 
+                            v-for="(email, index) in ccTo" 
+                            :key="index"
+                            closable 
+                            @click:close="removeCCTo(index)"
+                          >
+                            {{ email }}
+                          </v-chip>
+                        </v-chip-group>
+                  
+                    </v-row> -->
+
+            <!-- 
+                                <v-row no-gutters>
+
+                                    <div class="ma-1 ">
+                                        <span class="label-text-style"> Sender's E signature:</span>
+                                    </div>
+                                    <div class="ma-1">
+                                        <v-btn @click="selectSignature">signature</v-btn>
+                                        <input type="file" ref="fileInput" accept="image/*" style="display: none"
+                                            @change="handleFileUpload">
 
 
-        <v-icon left small class="ml-3" @click="triggerFileInput('fileUploader')">mdi-paperclip</v-icon>
 
-        <input ref="fileUploader" type="file" multiple style="display: none"
-          @change="handleFileUpload($event, 'image')" />
+                                    </div>
 
-      </v-col>
-      <strong class="ma-1">:</strong>
+                                </v-row> -->
+
+            <v-row no-gutters class="ma-0 pa-0 mt-1 ml-1">
+              <v-col cols="1" md="1">
+                <div>
+                  <span class="label-text-style"> ICC</span>
+                </div>
+              </v-col>
+              <v-col cols="11" class="d-flex" md="11">
+                <span class="label-text-style">:</span>
+                <div class="ml-1" style="width: 100%; min-width: 300px">
+                  <!-- <v-combobox
+                  v-model="inputToCCEmail"
+                  :items="ccSetToemails"
+                  label="Select or Type an Email"
+                
+
+                  clearable
+                  variant="solo"
+                  :rules="emailRules"
+                  @update:modelValue="handleCCToEmailInput"
+                ></v-combobox> -->
+                  <v-combobox v-model="IccTo" multiple variant="underlined" chips closable-chips density="compact"
+                    hide-details>
+                  </v-combobox>
+                </div>
+                <!-- <div class="ma-1">
+              <v-btn color="primary" @click="addToCCEmails" class="ma-2" :disabled="!isEmailValid2">
+                Add
+              </v-btn>
+              </div> -->
+              </v-col>
+            </v-row>
 
 
-      <v-col cols='9'>
+            <v-row  no-gutters class="ma-0 pa-0 mt-1 ml-1">
+              <v-col cols="1" md="1">
+                <div>
+                  <span class="label-text-style"> Subject</span>
+                </div>
+              </v-col>
+              <v-col class="d-flex align-center" cols="11" md="11">
+                <span class="label-text-style">:</span>
+                <div class="ml-1" style="width:100%;">
+                  <!-- {{ this.propertyDetailObj.landAreaPerch }} -->
 
-        <div style="border: 1px solid gray; border-radius: 5px; min-height: 53px; padding: 8px; width:97%;"
-          class="ml-2 mr-3">
-          <!-- Display selected files as chips -->
-          <v-chip v-for="(file, index) in files" :key="index" class="ma-1" color="primary">
-            {{ file.name }}
-            <v-icon @click="removeFile(index)" class="ml-2" color="blue">mdi-close</v-icon>
-          </v-chip>
-        </div>
-      </v-col>
-      <v-col cols='1'>
+                  <v-text-field v-model="emailSubject" hide-details variant="underlined" density="compact"
+                    class="pa-0"></v-text-field>
+                </div>
+              </v-col>
+            </v-row>
+          </v-col>
+        </v-row>
 
-      </v-col>
-    </v-row>
+        <v-row no-gutters class="ma-0 pa-0 mt-1">
+          <v-col cols="12" md="12">
+            <v-row>
+              <v-col cols="1" md="1">
+                <v-icon left small class="ml-3" @click="triggerFileInput('fileUploader')">mdi-paperclip</v-icon>
+                <input ref="fileUploader" type="file" multiple style="display: none"
+                  @change="handleFileUpload($event, 'image')" />
+              </v-col>
+              <v-col class="d-flex align-center" cols='11' md='11'>
+                <span class="label-text-style">:</span>
+                <div style=" min-height: 40px; padding: 4px; width:100%;"
+                  class="ml-1">
+                  <!-- Display selected files as chips -->
+                  <v-chip v-for="(file, index) in files" :key="index" class="pa-1" color="primary">
+                    {{ file.name }}
+                    <v-icon @click="removeFile(index)" class="ml-2" color="blue">mdi-close</v-icon>
+                  </v-chip>
+                </div>
+              </v-col>
+            </v-row>
+          </v-col>
+
+        </v-row>
 
 
-    <v-row class="rowContainerWrapper mt-0" style="display: flex; flex: 1 0 auto; margin-top: 0">
-      <v-col cols="12">
-        <strong>Email Preview</strong>
-        <div style="border: 1px solid; border-radius: 5px; padding: 10px">
-          <!-- <div class="ma-1 d-flex">
+        <v-row style="display: flex; flex: 1 0 auto; margin-top: 0">
+          <v-col cols="12" md="12">
+            <span class="label-text-style">Email Preview</span>
+            <div style="background-color: rgba(245, 245, 245, 0.5); border: 1px solid ; border-color: gainsboro; border-radius: 5px; min-height: 180px; padding: 10px">
+              <!-- <div class="ma-1 d-flex">
                         <p class="ma-1">Dear</p>
                         <p class="ma-1">{{ propertyDetailObj.sellerSalutation }}</p>
                         <p class="ma-1">{{ propertyDetailObj.sellerName }}</p>
 
                     </div> -->
 
-          <!-- Use v-html to render the HTML string -->
-          <div v-html="emailTempalteDetailBody"></div>
+              <!-- Use v-html to render the HTML string -->
+              <div v-html="emailTempalteDetailBody"></div>
 
-          <!-- 
+              <!-- 
                     <v-textarea v-model="emailTempalteDetailBody" density="compact" variant="plain" bg-color="white"
                         readonly>
 
                     </v-textarea> -->
-          <!-- <v-img v-if="imageUrl" :src="imageUrl" max-width="200"></v-img>  -->
-        </div>
-        <div class="d-flex justify-center align-center ma-1">
-          <v-btn @click="sendEmail"> Send Email </v-btn>
-        </div>
+              <!-- <v-img v-if="imageUrl" :src="imageUrl" max-width="200"></v-img>  -->
+            </div>
+            <div class="d-flex justify-center align-center ma-1">
+              <v-btn :disabled="!primaryTo.length || !emailSubject || !emailTempalteDetailBody" @click="sendEmail"> Send
+                Email </v-btn>
+            </div>
+          </v-col>
+        </v-row>
+
       </v-col>
     </v-row>
+    <!-- </div> -->
   </div>
 </template>
 <script>
@@ -364,7 +385,7 @@ export default {
   },
   watch: {
     propertyDetailObj: {
-      
+
       handler(newVal) {
         console.log(newVal);
         if (newVal) {
@@ -649,11 +670,11 @@ export default {
           options,
           (response) => {
             EventBus.emit("showToast", {
-              type: "update", 
+              type: "update",
               message: "Email sent! " + response.data.labelIds[0],
-              toastId: "00001", 
+              toastId: "00001",
               updateTo: "success",
-              autoClose: 5000, 
+              autoClose: 5000,
             });
             this.emailTempalteDetailBody = "";
             this.selectedEmailType = null;
@@ -664,10 +685,10 @@ export default {
           },
           (error) => {
             EventBus.emit("showToast", {
-              type: "update", 
+              type: "update",
               message: error,
               toastId: "00001",
-              updateTo: "error", 
+              updateTo: "error",
               autoClose: 5000,
             });
             console.log("Error creating event:", error);
@@ -782,14 +803,18 @@ export default {
 
     setSellerName(item) {
       if (item.sellerName.length > 0) {
-                if (this.seller.type == "COOPERATE") {
-                  return item.sellerName;
-                } else {
-                  return item.sellerSalutation + " " + item.sellerName;
-                }
-              } else {
-                return  "---";
-              }
+        console.log(">>>>>>>>> item.sellerName", this.seller);
+        if (this.seller) {
+
+          if (this.seller.type == "COOPERATE") {
+            return item.sellerName;
+          } else {
+            return item.sellerSalutation + " " + item.sellerName;
+          }
+        }
+      } else {
+        return "---";
+      }
     },
 
     getAccount() {
@@ -864,7 +889,7 @@ export default {
           this.emailTempalteDetail = response.data;
           this.emailTempalteDetailBody = this.emailTempalteDetail.body;
           // this.emailTempalteDetailBody = this.emailTempalteDetail.body.datareplace("{{name}}",this.getUserDetails.fullName);
-          const sellerName =this.setSellerName(this.propertyDetailObj);
+          const sellerName = this.setSellerName(this.propertyDetailObj);
           //   const senderName =
           //     this.getUserDetails.salutation + " " + this.getUserDetails.fullName;
           if (this.emailTempalteDetailBody) {
@@ -904,11 +929,11 @@ export default {
               this.propertyDetailObj.sellerName
               ? "- OWNED BY " +
               this.setSellerName(this.propertyDetailObj)
-              : "")+
-             (this.propertyDetailObj.propertyId
-             ?"("+this.propertyDetailObj.propertyId+")"
-             :""),    
-              
+              : "") +
+            (this.propertyDetailObj.propertyId
+              ? "(" + this.propertyDetailObj.propertyId + ")"
+              : ""),
+
         },
         {
           propertyCategory: "HOUSE",
@@ -929,9 +954,9 @@ export default {
               ? "- OWNED BY " +
               this.setSellerName(this.propertyDetailObj)
               : "") +
-              (this.propertyDetailObj.propertyId
-             ?"("+this.propertyDetailObj.propertyId+")"
-             :""),
+            (this.propertyDetailObj.propertyId
+              ? "(" + this.propertyDetailObj.propertyId + ")"
+              : ""),
         },
         {
           propertyCategory: "APARTMENT",
@@ -944,10 +969,10 @@ export default {
               this.propertyDetailObj.sellerName
               ? "- OWNED BY " +
               this.setSellerName(this.propertyDetailObj)
-              : "")+
-              (this.propertyDetailObj.propertyId
-             ?"("+this.propertyDetailObj.propertyId+")"
-             :""),
+              : "") +
+            (this.propertyDetailObj.propertyId
+              ? "(" + this.propertyDetailObj.propertyId + ")"
+              : ""),
         },
         {
           propertyCategory: "APARTMENT",
@@ -959,10 +984,10 @@ export default {
               this.propertyDetailObj.sellerName
               ? "- OWNED BY " +
               this.setSellerName(this.propertyDetailObj)
-              : "")+
-              (this.propertyDetailObj.propertyId
-             ?" ("+this.propertyDetailObj.propertyId+")"
-             :""),
+              : "") +
+            (this.propertyDetailObj.propertyId
+              ? " (" + this.propertyDetailObj.propertyId + ")"
+              : ""),
         },
         {
           propertyCategory: "LAND",
@@ -982,10 +1007,10 @@ export default {
               this.propertyDetailObj.sellerName
               ? "- OWNED BY " +
               this.setSellerName(this.propertyDetailObj)
-              : "")+
-              (this.propertyDetailObj.propertyId
-             ?"("+this.propertyDetailObj.propertyId+")"
-             :""),
+              : "") +
+            (this.propertyDetailObj.propertyId
+              ? "(" + this.propertyDetailObj.propertyId + ")"
+              : ""),
         },
         {
           propertyCategory: "LAND",
@@ -1005,10 +1030,10 @@ export default {
               this.propertyDetailObj.sellerName
               ? "- OWNED BY " +
               this.setSellerName(this.propertyDetailObj)
-              : "")+
-              (this.propertyDetailObj.propertyId
-             ?"("+this.propertyDetailObj.propertyId+")"
-             :""),
+              : "") +
+            (this.propertyDetailObj.propertyId
+              ? "(" + this.propertyDetailObj.propertyId + ")"
+              : ""),
         },
       ];
 
@@ -1079,5 +1104,16 @@ wrapped-combobox .v-input__control {
 .wrapped-combobox .v-combobox__input {
   min-width: 100%;
   /* Allow it to grow horizontally */
+}
+
+.v-text-field .v-field--active input,
+.v-text-field .v-field--no-label input {
+  padding: 0px;
+  font-size: 13px;
+}
+
+.label-text-style {
+  font-size: 14px;
+  font-weight: bold;
 }
 </style>
