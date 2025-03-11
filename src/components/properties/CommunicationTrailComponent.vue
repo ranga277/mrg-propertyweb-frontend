@@ -16,8 +16,8 @@
             style="background-color: #eae0d5"
           >
             <div>
-              <v-icon color="grey mr-2">mdi-file-document</v-icon>
-              <span>Communication Trail</span>
+              <!-- <v-icon color="grey mr-2">mdi-file-document</v-icon> -->
+              <span style="font-size: 18px;">Communication Trail</span>
             </div>
 
             <v-btn
@@ -74,8 +74,9 @@
                   backgroundColor:
                     selectedCommunicationTrailEntry === item
                       ? '#E4E6F0'
-                      : '#F4F6FB',
+                      : '#F9FAFC',
                 }"
+                 style="border-radius: 10px;"
                 v-for="(item, index) in data"
                 :key="index"
                 @click="
@@ -87,7 +88,8 @@
               >
                 <v-col cols="12">
                   <v-row
-                    class="d-flex align-center justify-space-between ma-1"
+                    class="d-flex align-center justify-space-between"
+                   
                     no-gutters
                   >
                     <v-col
@@ -99,15 +101,27 @@
                           color: item.type === 'Buyer' ? '#42a5f5' : '#ef5350',
                         }"
                       >
-                        {{ item.type }} :
+                        <v-chip 
+                          color="#1A237E"
+                        v-if="item.type === 'Property State'">
+                          <span style="font-size:14px;">
+                          {{ item.type }} :
+                          </span>
+                        </v-chip>
+                          <span style="font-size:14px;" v-else>
+                          {{ item.type }} :
+                          </span>
                       </p>
                     </v-col>
                     <v-col cols="auto" class="ml-3"
-                      >{{
+                      >
+                      <span style="font-size:14px">
+                        {{
                         item.type == "Promotion"
                           ? item.referenceId
                           : underScoreRemove(item.ownerName)
                       }}
+                      </span>
                     </v-col>
 
                     <v-col cols="auto" class="d-flex flex-column ml-auto">
@@ -133,7 +147,7 @@
                                 >{{ count }}</span
                               >
                             </template>
-                            <v-icon color="green" size="32px">
+                            <v-icon color="green" size="26px">
                               {{
                                 mediaType === "audio"
                                   ? "mdi-headphones"
@@ -160,12 +174,12 @@
                       }}</v-chip></v-col
                     >
                   </v-row>
-                  <v-row class="d-flex align-center mb-2" no-gutters>
+                  <v-row class="d-flex align-center mb-2" no-gutters v-if="item.action !== 'State'">
                     <v-col cols="auto">
                       <v-chip
-                        color="amber lighten-4"
+                        :color="getChipColor(item.type, item.action)"
                         text-color="amber darken-2"
-                        >{{ item.action }}</v-chip
+                        >{{item.action }}</v-chip
                       >
                     </v-col>
 
@@ -176,28 +190,27 @@
                   <v-row no-gutters>
                     <v-col cols="auto"
                       >{{
-                        item.comment?.length > 40
-                          ? item.comment.slice(0, 36) + " ..."
+                        item.comment?.length > 34
+                          ? item.comment.slice(0, 34) + " ..."
                           : item.comment
                       }}
                     </v-col>
                   </v-row>
                 </v-col>
                 <v-row no-gutters>
-                  <v-col v-if=item.updatedAt cols="auto" class="d-flex flex-column ">
-                    <span style="font-size: 12px; margin: 5px"
-                      >Updated At :                    
-                      {{
-                        
-                        getReadableDateTime(item.updatedAt)
-                      }}</span
+                  <v-col cols="auto" class="d-flex flex-column ml-auto">
+                    <span style="font-size: 12px; color:#7925ea"
+                    >Created at :
+                    {{
+                      getReadableDateTime(item.createdAt)
+                    }}</span
                     >
                   </v-col>
-                  <v-col cols="auto" class="d-flex flex-column ml-auto">
-                    <span style="font-size: 12px; margin: 5px; color:#7925ea"
-                      >Created at :
+                  <v-col v-if=item.updatedAt cols="auto" class="d-flex flex-column ml-auto ">
+                    <span style="font-size: 12px;"
+                      >Updated At :                    
                       {{
-                        getReadableDateTime(item.createdAt)
+                        getReadableDateTime(item.updatedAt)
                       }}</span
                     >
                   </v-col>
@@ -347,7 +360,8 @@
                     class="ml-auto"
                   >
                     <v-btn
-                      style="color: #0000a0"
+                      style="color: #0000a0; padding: 3px;"
+
                       @click="(updatedOn = true), getEnrty()"
                       >Update Entry</v-btn
                     >
@@ -1088,6 +1102,9 @@
           label="Search Caller"
           prepend-inner-icon="mdi-magnify"
           clearable
+          variant="outlined"
+          hide-details
+          density="compact"
         ></v-text-field>
         <v-row v-for="(caller, index) in filteredCallers" :key="index" @click="selectedCaller = caller" class="caller-item" no-gutters>
           <v-col cols="2">
@@ -1147,6 +1164,7 @@ import AddAction from "./CommunicationTrail/AddAction.vue";
 import AddAppoinment from "./CommunicationTrail/AddAppoinment.vue";
 import AddBuyerAppointment from "./CommunicationTrail/AddBuyerAppointment.vue";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+import {buyerActions, sellerActions, selfActions} from "@/commons/CommonChipStyles";
 
 
 export default {
@@ -1227,7 +1245,10 @@ export default {
     selectedCaller:null,
     searchCaller:null,
     user:null,
-  
+        
+    buyerActions,
+    sellerActions,
+    selfActions,
 
     };
   },
@@ -2334,6 +2355,27 @@ export default {
 
       
 
+  },
+
+
+  getChipColor(type,action){
+    if(type === 'Buyer'){
+      const res = buyerActions.find((item) => item.action === action);
+      if(res){
+        return res.color;
+      }
+    } else if(type === 'Seller'){
+      const res = sellerActions.find((item) => item.action === action);
+      if(res){
+        return res.color;
+      }
+    }else if(type === 'Self'){
+      const res = selfActions.find((item) => item.action === action);
+      if(res){
+        return res.color;
+      }
+    }
+    return '#37474f';
   }
  
   },
@@ -2344,7 +2386,7 @@ export default {
 
 <style scoped>
 .selectedNewEntryUserType {
-  background-color: cadetblue;
+  background-color: rgb(95, 158, 160);
 }
 
 custom-combobox-container {
@@ -2391,6 +2433,7 @@ custom-combobox-container {
 .caller-item {
   cursor: pointer;
   transition: background-color 0.3s ease-in-out;
+  background-color: #f0f0f0;
 }
 
 .caller-item:hover {

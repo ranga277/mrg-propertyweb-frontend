@@ -3,7 +3,7 @@
   <v-navigation-drawer
     v-model="drawer"
     app
-    width="306"
+    width="280"
     v-if="
       getUser != null &&
       getUserDetails != null &&
@@ -34,7 +34,7 @@
           :append-icon="item.appendIcon"
         >
           <template v-slot:title="props">
-            <span style="font-size: 17px; font-weight: bold">{{
+            <span style="font-size: 15px; font-weight: bold">{{
               props.title
             }}</span>
           </template></v-list-item
@@ -59,7 +59,7 @@
               variant="tonal"
             >
               <template v-slot:title="props">
-                <span style="font-size: 17px; font-weight: bold">{{
+                <span style="font-size: 15px; font-weight: bold">{{
                   props.title
                 }}</span>
               </template>
@@ -81,7 +81,7 @@
                 :append-icon="itemdetail.appendIcon"
               >
                 <template v-slot:title="props">
-                  <span style="font-size: 17px; font-weight: bold">{{
+                  <span style="font-size: 15px; font-weight: bold">{{
                     props.title
                   }}</span>
                 </template>
@@ -336,8 +336,8 @@ export default {
         },
   
         {
-          title: "Call List",
-          value: "Call List",
+          title: "Call Recordings",
+          value: "Call Recordings",
           prependIcon: "mdi-phone",
           appendIcon: "mdi-chevron-right",
           activeColor: "#19CAD0",

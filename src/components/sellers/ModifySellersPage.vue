@@ -56,12 +56,12 @@
                 >
                   <v-col cols="12" md="5" class="pb-0">
                     <div style="display: flex; align-items: center; gap: 3%">
-                      <div class="pb-2" style="display: flex; gap: 5px">
+                      <div class="pb-2" style="display: flex; gap: 5px; font-size: 15px;" >
                         Source
                         <div style="color: red">*</div>
                       </div>
                       <v-select
-                        class="custom-error-field"
+                        class="custom-error-field text-body-2	"
                         v-model="sourceType"
                         :items="sourceList"
                         placeholder="Select the source"
@@ -94,7 +94,7 @@
                         >
                           <div
                             class="pb-2 mr-4"
-                            style="display: flex; gap: 5px"
+                            style="display: flex; gap: 5px; font-size: 14px;"
                           >
                             Referral Name & Mobile
                           </div>
@@ -133,8 +133,8 @@
                     </v-row>
                   </v-col>
                   <v-col cols="12" md="12" class="pb-0">
-                    <div style="display: flex; flex-wrap: wrap; gap: 3%">
-                      <div class="pb-2" style="display: flex; gap: 5px">
+                    <div style="display: flex; flex-wrap: wrap; gap: 2%">
+                      <div class="pb-2" style="display: flex; gap: 5px;font-size: 14px;">
                         Type
                         <div style="color: red">*</div>
                       </div>
@@ -153,6 +153,7 @@
                               gap: 5px;
                               flex-wrap: wrap;
                               align-items: center;
+                              font-size: 14px;
                             "
                           >
                             <v-radio
@@ -180,7 +181,7 @@
                   </v-col>
                   <v-col cols="12" md="12" class="pb-0">
                     <div style="display: flex; align-items: center; gap: 10px">
-                      <div class="pb-2 mr-4" style="display: flex; gap: 5px">
+                      <div class="pb-2 mr-4" style="display: flex; gap: 5px; font-size: 14px;">
                         Name
                         <!-- <div style="color: red">*</div> -->
                       </div>
@@ -219,7 +220,7 @@
                     class="pb-0"
                   >
                     <div style="display: flex; align-items: center; gap: 10px">
-                      <div class="pb-2 mr-4" style="display: flex; gap: 5px">
+                      <div class="pb-2 mr-4" style="display: flex; gap: 5px; font-size: 14px;">
                         Authorized Person
                         <!-- <div style="color: red">*</div> -->
                       </div>
@@ -248,7 +249,7 @@
                   </v-col>
                   <v-col cols="12" md="12" class="pb-0">
                     <v-row class="d-flex align-center flex-wrap">
-                      <v-col cols="12" md="4">
+                      <v-col cols="12" md="8">
                         <div
                           style="display: flex; align-items: center; gap: 10px"
                         >
@@ -259,32 +260,34 @@
                             Primary Contact Number
                             <div style="color: red">*</div>
                           </div>
-                          <v-text-field
-                            class="custom-error-field"
-                            placeholder="Primary Contact"
-                            density="compact"
-                            variant="outlined"
-                            bg-color="white"
-                            v-model="primaryContact"
-                            hide-details
-                            :rules="requiredRule"
-                            required
-                            @update:modelValue="primaryContactChanged"
-                            v-on:keypress="isNumberPhoneNumber($event)"
-                          ></v-text-field>
+                          <div style="width: 140px;">
+                            <v-text-field
+                              class="custom-error-field"
+                              placeholder="Primary Contact"
+                              density="compact"
+                              variant="outlined"
+                              bg-color="white"
+                              v-model="primaryContact"
+                              hide-details
+                              :rules="requiredRule"
+                              required
+                              @update:modelValue="primaryContactChanged"
+                              v-on:keypress="isNumberPhoneNumber($event)"
+                            ></v-text-field>
+                          </div>
                         </div>
                       </v-col>
                     </v-row>
                   </v-col>
                   <v-col cols="12" md="12" class="pb-0">
                     <v-row class="d-flex align-center flex-wrap">
-                      <v-col cols="12" md="5">
+                      <v-col cols="12" md="8">
                         <div
                           style="
                             display: flex;
                             flex-wrap: wrap;
                             align-items: center;
-                            justify-content: space-between;
+                            gap: 10px;
                           "
                         >
                           <div
@@ -294,41 +297,46 @@
                             Whatsapp Number
                             <!-- <div style="color: red">*</div> -->
                           </div>
-                          <v-text-field
+                          <div style="
+                          margin-left: 9%;
+                          width: 320px; display: flex; align-items: center; justify-content: start;">
+                            <v-text-field
                             class="custom-error-field"
                             v-model="whatsAppNumber"
-                            placeholder="Whatsapp Number"
+                            placeholder="Whatsapp"
                             density="compact"
                             variant="outlined"
                             bg-color="white"
                             hide-details
                             :readonly="sameAsMobile"
                             v-on:keypress="isNumberPhoneNumber($event)"
-                          ></v-text-field>
-                          <div
-                            style="
-                              display: flex;
-                              gap: 5%;
-                              align-items: center;
-                              justify-content: flex-end;
-                              width: 180px;
-                              text-align: end;
-                            "
-                          >
-                            <v-checkbox
-                              :color="primaryColor"
-                              v-model="sameAsMobile"
-                              hide-details
-                              density="compact"
-                              @update:modelValue="sameAsMobileChanged"
-                            ></v-checkbox>
-                            <div>Same as Mobile</div>
+                            ></v-text-field>
+                            <div
+                              style="
+                                display: flex;
+                                gap: 5%;
+                                align-items: center;
+                                justify-content: flex-end;
+                                width: 180px;
+                                text-align: end;
+                              "
+                            >
+                              <v-checkbox
+                                :color="primaryColor"
+                                v-model="sameAsMobile"
+                                hide-details
+                                density="compact"
+                                @update:modelValue="sameAsMobileChanged"
+                              ></v-checkbox>
+                              <div>Same as Mobile</div>
+                            </div>
                           </div>
+                         
                         </div>
                       </v-col>
                     </v-row>
                   </v-col>
-                  <v-col cols="12" md="8" class="pb-0">
+                  <v-col cols="12" md="7" class="pb-0">
                     <div
                       class="pb-2"
                       style="display: flex; align-items: center; gap: 3%"
@@ -364,6 +372,7 @@
                         bg-color="white"
                         v-model="item.name"
                         hide-details
+                        style="max-width: 300px"
                       ></v-text-field>
                       <v-text-field
                         class="mb-2"
@@ -373,6 +382,7 @@
                         v-model="item.contactNumber"
                         bg-color="white"
                         hide-details
+                        style="max-width: 140px"
                         v-on:keypress="isNumberPhoneNumber($event)"
                       ></v-text-field>
                       <v-icon
@@ -384,7 +394,8 @@
                       >
                     </div>
                   </v-col>
-                  <v-col cols="12" md="8" class="pb-0">
+                  <v-col cols="12" md="2" class="pb-0"></v-col>
+                  <v-col cols="12" md="7" class="pb-0">
                     <div
                       class="pb-2"
                       style="display: flex; gap: 3%; align-items: center"
@@ -424,7 +435,7 @@
                         hide-details
                         clearable
                         placeholder="Select email type"
-                        style="width: min-content"
+                         style="max-width: 170px;width: min-content"
                         :disabled="!item.name"
                       ></v-select>
                       <!-- :rules="requiredRule"
@@ -438,7 +449,11 @@
                       >
                     </div>
                   </v-col>
+                  <v-col cols="2" class="pb-0"></v-col>
                   <v-col cols="5" class="pb-0">
+
+                    
+
                     <div style="display: flex; gap: 10px; align-items: center">
                       <div class="pb-2">Overseas Number</div>
                       <vue-tel-input
@@ -2147,5 +2162,9 @@ export default {
 .advertisement-note {
   background-color: rgb(252, 200, 69);
   padding: 5px;
+}
+
+::v-deep(.v-select__selection) {
+  font-size: 14px;
 }
 </style>
