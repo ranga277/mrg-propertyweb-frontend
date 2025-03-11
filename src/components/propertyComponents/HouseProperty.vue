@@ -4634,8 +4634,7 @@ export default {
           this.Alert.success("House created!", true);
           this.showApplicationConfirmDialog = false;
           setTimeout(() => {
-            // this.showConfirmationDialog(res.data);
-            this.goToBackPage();
+            this.showConfirmationDialog(res.data);
             this.setProcessing(false);
           }, 1000);
         },
@@ -4705,7 +4704,8 @@ export default {
             (res) => {
               console.log(res.data);
               this.Alert.success("House created!", true);
-              this.showConfirmationDialog(res.data);
+              // this.showConfirmationDialog(res.data);
+              this.goToBackPage();
               this.setProcessing(false);
             },
             (err) => {
