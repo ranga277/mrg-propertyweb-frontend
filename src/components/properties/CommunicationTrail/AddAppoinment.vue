@@ -2,12 +2,12 @@
   <div>
     <v-dialog max-width="800px" v-model="localDialogVisible">
       <!-- Activator Button -->
-      <!-- <template v-slot:activator="{ props: activatorProps }">
+      <template v-slot:activator="{ props: activatorProps }">
         <v-btn class="ma-1" v-bind="activatorProps">
           <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon>
           Appointment
         </v-btn>
-      </template> -->
+      </template>
 
       <!-- Dialog Content -->
       <template v-slot:default="{ isActive }">
