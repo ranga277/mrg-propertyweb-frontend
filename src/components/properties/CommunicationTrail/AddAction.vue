@@ -6,7 +6,8 @@
       <div class="pa-2 rounded-lg ma-1" style="border: gainsboro solid 1px">
         <!-- Tags -->
         <div class="d-flex flex-wrap mt-4">
-          <v-chip v-for="action of buyerActions" :key="action.action" :color="action.color + ' lighten-3 ma-1'"
+          <v-chip v-for="action of buyerActions" :key="action.action" :color="action.color"
+          class=" ma-1"
             prepend-icon="mdi-plus" @click="addBuyerItem(action.action, action.color)" :disabled="isBuyerItemSelected"
             v-show="EntryAction != 'UPDATE'">{{ action.action }}</v-chip>
         </div>
@@ -29,7 +30,7 @@
           ">
             mdi-calendar
           </v-icon>
-          <v-text-field label="comment" variant="solo" class="ma-2" v-model="comment" @input="sendComment"> 
+          <v-text-field label="comment" density="compact" class="ma-2" v-model="comment" @input="sendComment" hide-details variant="outlined" > 
           </v-text-field>
 
           <v-icon class="ml-2" @click="removeBuyerItem()" v-show="EntryAction != 'UPDATE'">
@@ -45,7 +46,8 @@
         <!-- Tags -->
 
         <div class="d-flex flex-wrap mt-4">
-          <v-chip v-for="action of sellerActions" :key="action.action" :color="action.color + ' lighten-3 ma-1'"
+          <v-chip v-for="action of sellerActions" :key="action.action" :color="action.color"
+            class="ma-1"
             prepend-icon="mdi-plus" @click="addSellerItem(action.action, action.color)"
             :disabled="isSellerItemSelected">{{ action.action }}</v-chip>
         </div>
@@ -62,14 +64,19 @@
 
           <input v-if="actionTime" type="datetime-local" name="datetime" v-model="actionTime" class="mr-3"
             @input="sendActionTime"   :readonly="action?.type === 'Call Recording'" />
-          <v-icon v-else class="mr-3" @click="
+          <v-btn v-else class="mr-3" 
+            icon
+          @click="
             showDateTimeInput = true;
           setCurrentTime();
           ">
+            <v-icon  >
             mdi-calendar
           </v-icon>
+          </v-btn>
 
-          <v-text-field label="comment" variant="solo" class="ma-2" v-model="comment"
+          <v-text-field label="comment" variant="outlined" class="ma-2" v-model="comment"
+            hide-details density="compact"
             @input="sendComment"></v-text-field>
 
           <v-icon class="ml-2" @click="removeSellerItem(index)">
@@ -86,7 +93,8 @@
 
         <div class="d-flex flex-wrap mt-4">
           <v-chip v-for="action in selfActions[getUser.roles[0]]" :key="action.action"
-            :color="action.color + ' lighten-3 ma-1'" prepend-icon="mdi-plus"
+            :color="action.color" prepend-icon="mdi-plus"
+            class=" ma-1"
             @click="addSelfItem(action.action, action.color)" :disabled="isSelfItemSelected">{{ action.action
             }}</v-chip>
         </div>
@@ -118,81 +126,111 @@
     </div>
   </div>
   
-  <v-dialog v-model="callerListDialog" style="max-width: 80%;">
+  <v-dialog v-model="callerListDialog" style="max-width: 80%; max-height: 100vh;">
     <v-card>
-      <v-card-title>Caller List</v-card-title>
-      <v-card-text>
-        <v-container>
-          <div class="d-flex justify-end">
+      <v-card-title class="pa-0 ma-0 pl-3 pt-3">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>Call Recordings</div>
+          <div class="d-flex mr-4 align-center" v-if="!switchIgnore">
+                <label class="mr-2" style="font-size: 15px;">Attached</label>
+                <v-switch v-model="switchInsert" color="primary" density="compact" hide-details></v-switch>
+              </div>
+        </div>
+        
+      </v-card-title>
+      <v-card-text class="pa-0 ma-0">
+        <v-container style="max-height: 50vh; overflow: auto;" class="pa-0 ma-0 px-5">
+          <!-- <div class="d-flex justify-end" > -->
             <!-- <div class="d-flex mr-4 align-center">
               <label class="mb-5 mr-2">Ignore</label>
               <v-switch v-model="switchIgnore" color="primary"></v-switch>
             </div> -->
 
-            <div class="d-flex mr-4 align-center" v-if="!switchIgnore">
-              <label class="mb-5 mr-2">Attached</label>
-              <v-switch v-model="switchInsert" color="primary"></v-switch>
-            </div>
-          </div>
+            
+          <!-- </div> -->
 
-          <v-text-field v-model="searchCaller" label="Search Caller" prepend-inner-icon="mdi-magnify"
+          <v-text-field 
+            v-model="searchCaller" 
+            label="Search Caller" 
+            prepend-inner-icon="mdi-magnify"
+            variant="outlined"
+            hide-details
+            density="compact"
             clearable></v-text-field>
             <v-sheet class="scrollable-list">
           <v-row v-for="(caller, index) in filteredCallers" :key="index" @click="selectedCaller = caller"
-            class="caller-item" no-gutters
+            class="caller-item mb-1" no-gutters
             :class="{ 'selected-caller-backgroun': selectedCaller === caller }"
             >
-            <v-col cols="2">
+            <v-col md="2" class="pl-3">
               <strong>{{ caller.contactName ? caller.contactName : "Unsaved Number" }}</strong>
               <p>{{ caller.mobileNumber ? caller.mobileNumber : "" }}</p>
             </v-col>
-            <v-col cols="9">
+            <v-col md="10" class="d-flex align-center pr-3" >
 
-              <v-text-field :value="caller.note" readonly variant="solo"></v-text-field>
+              <v-text-field 
+                :value="caller.note" 
+                readonly  
+                variant="outlined"
+                hide-details
+                bg-color="white"
+                density="compact"></v-text-field>
 
+                <v-icon class="ml-2" color="green" size="32px" @click="handleMediaPreview">{{ "mdi-headphones" }}</v-icon>
 
             </v-col>
-            <v-col cols="1" class="d-flex justify-end">
-              <v-icon color="green" size="32px" @click="handleMediaPreview">{{ "mdi-headphones" }}</v-icon>
+        
 
-            </v-col>
-
-          </v-row>
-        </v-sheet>
+            </v-row>
+          </v-sheet>
         </v-container>
 
-        <v-divider class="my-3"></v-divider>
-        <v-card v-if="selectedCaller" class="selected-caller pa-3">
-          <v-card-title>Selected Caller</v-card-title>
-          <v-card-text>
-            <div class="d-flex">
-              <div class="mr-3">
-                <strong>{{ selectedCaller.contactName || "Unsaved Number" }}</strong>
-                <p>{{ selectedCaller.mobileNumber || "No phone number" }}</p>
-
-              </div>
-
-              <v-text-field :value="selectedCaller.note" readonly variant="solo"></v-text-field>
-              <div class="ml-3">              
-                <audio ref="dialogAudioPlayer" controls>
-                  <source
-                  :src="`${apiUrl}/recording?recording=${selectedCaller.recording}`"
-/>
-                  Your browser does not support the audio element.
-                </audio>
-              </div>
-            </div>
-
-          </v-card-text>
-
-
-        </v-card>
-
-
       </v-card-text>
-      <v-card-actions>
-        <v-btn variant="text" @click="hadleCaller" :disabled="selectedCaller == null">OK</v-btn>
-        <v-btn variant="text" @click="callerListDialog = false">Close</v-btn>
+      <v-card-actions style="max-height: 30vh;">
+
+        <v-col>
+          <v-divider class="my-3"></v-divider>
+
+          <v-row>
+            <v-card v-if="selectedCaller" class="selected-caller pa-3" style="width: 100%;">
+              <v-card-title>Selected Caller</v-card-title>
+              <v-card-text>
+                <div class="d-flex">
+                  <div class="mr-3">
+                    <strong>{{ selectedCaller.contactName || "Unsaved Number" }}</strong>
+                    <p>{{ selectedCaller.mobileNumber || "No phone number" }}</p>
+
+                  </div>
+
+                  <v-text-field 
+                  :value="selectedCaller.note" 
+                  readonly 
+                  variant="outlined"
+                  hide-details
+                  density="compact"
+                  ></v-text-field>
+                  <div class="ml-3">              
+                    <audio ref="dialogAudioPlayer" controls>
+                      <source
+                      :src="`${apiUrl}/recording?recording=${selectedCaller.recording}`" />
+                      Your browser does not support the audio element.
+                    </audio>
+                  </div>
+                </div>
+              </v-card-text>
+            </v-card>
+          </v-row>
+          <v-row class="pa-1">
+            <v-spacer></v-spacer>
+            <v-btn  variant="outlined" @click="hadleCaller" :disabled="selectedCaller == null">OK</v-btn>
+            <v-btn  class="ml-1" variant="outlined" @click="callerListDialog = false">Close</v-btn>
+          </v-row>
+        </v-col>
+
+       
+        
+        
+        
       </v-card-actions>
     </v-card>
   </v-dialog>
@@ -208,6 +246,7 @@ import EventBus from "@/commons/EventBus";
 import { CommunicationTrailStateEnums } from "@/commons/enums";
 import { mapGetters } from "vuex";
 import { DateTime } from "luxon";
+import {buyerActions, sellerActions, selfActions} from "@/commons/CommonChipStyles";
 
 
 export default {
@@ -227,66 +266,9 @@ export default {
       actionType: "Seller",
       comment: "",
    
-      buyerActions: [
-        { action: "Called", color: "pink" },
-        { action: "Link Shared", color: "pink" },
-        { action: "Visit", color: "blue" },
-        { action: "No interest", color: "pink" },
-        { action: "Offer", color: "purple" },
-        { action: "Agreed to buy", color: "green" },
-        { action: "Declined", color: "orange" },
-        { action: "Complained", color: "red" },
-        { action: "Call Recording", color: "green" },
-      ],
-      sellerActions: [
-        { action: "Called", color: "pink" },
-        { action: "Offer decline", color: "orange" },
-        { action: "Close", color: "orange" },
-        { action: "Visit", color: "blue" },
-        { action: "Non Exclusive Agreed", color: "orange" },
-        { action: "Exclusive Agreed", color: "orange" },
-        { action: "Terms shared", color: "orange" },
-        { action: "Document shared", color: "yellow-darken-2" },
-        { action: "Call Recording", color: "green" },
-      ],
-      selfActions: {
-        FRANCHISEE: [
-          { action: "Inspection", color: "blue" },
-          { action: "Call Seller", color: "blue" },
-          { action: "Documents Collected", color: "green" },
-          { action: "Promo", color: "pink" },
-          { action: "Call Buyer", color: "blue" },
-          { action: "Documents Requested", color: "orange" },
-          { action: "Information Requested", color: "orange" },
-          { action: "Terms shared", color: "orange" },
-        ],
-        MANAGER: [
-          { action: "Call Franchisee", color: "blue" },
-          { action: "Call Seller", color: "blue" },
-          { action: "Call Buyer", color: "blue" },
-          { action: "Documents Collected", color: "orange" },
-          { action: "Call TC", color: "orange" },
-        ],
-        CEO: [
-          { action: "Call Franchisee", color: "blue" },
-          { action: "Call Seller", color: "blue" },
-          { action: "Call Buyer", color: "blue" },
-          { action: "Documents Collected", color: "orange" },
-          { action: "Call TC", color: "orange" },
-        ],
-        SUPER_ADMIN: [],
-        STAFF_GENERAL: [],
-        TC: [
-          { action: "Call Seller", color: "blue" },
-          { action: "Call Buyer", color: "blue" },
-          { action: "Call Attorney", color: "blue" },
-          { action: "Documents Collected", color: "orange" },
-          { action: "Transaction Completed", color: "green" },
-          { action: "Call Manager", color: "blue" },
-        ],
-        BDE: [],
-        DATA_ENTRY: [],
-      },
+      buyerActions: buyerActions,
+      sellerActions: sellerActions,
+      selfActions: selfActions,
 
       isBuyerItemSelected: false,
       isSellerItemSelected: false,
@@ -453,6 +435,8 @@ export default {
         EventBus.emit("actionEvent", this.action);
 
       }
+
+      this.setCurrentTime();
 
 
     },
@@ -699,9 +683,15 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator {
 }
 
 .caller-item {
-  padding: 10px;
+  padding: 3px;
   cursor: pointer;
   transition: background-color 0.3s ease-in-out;
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+  background-color: #f0f0f0;
 }
 
 .caller-item:hover {
