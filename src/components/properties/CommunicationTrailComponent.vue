@@ -1164,7 +1164,7 @@ import AddAction from "./CommunicationTrail/AddAction.vue";
 import AddAppoinment from "./CommunicationTrail/AddAppoinment.vue";
 import AddBuyerAppointment from "./CommunicationTrail/AddBuyerAppointment.vue";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
-import {buyerActions, sellerActions, selfActions} from "@/commons/CommonChipStyles";
+import {buyerActions, sellerActions, selfActions as slfAc} from "@/commons/CommonChipStyles";
 
 
 export default {
@@ -1248,7 +1248,7 @@ export default {
         
     buyerActions,
     sellerActions,
-    selfActions,
+    selfActions : [],
 
     };
   },
@@ -1350,7 +1350,7 @@ export default {
     EventBus.off("property-status-change-emitted", this.statusChanged);
   },
   mounted() {
-
+    this.selfActions = slfAc[this.getUser.roles[0]];
     this.newCommunicationTrailEntry = null;
     this.selectedCommunicationTrailEntry = null;
     this.attachments = [];
@@ -2370,7 +2370,7 @@ export default {
         return res.color;
       }
     }else if(type === 'Self'){
-      const res = selfActions.find((item) => item.action === action);
+      const res = this.selfActions.find((item) => item.action === action);
       if(res){
         return res.color;
       }
