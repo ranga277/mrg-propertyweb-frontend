@@ -2991,8 +2991,9 @@ export default {
         Service.createApartment(
           options,
           (res) => {
+            res;
             this.Alert.success("Apartment created!", true);
-            this.showConfirmationDialog(res.data);
+            //this.showConfirmationDialog(res.data);
             this.setProcessing(false);
           },
           (err) => {

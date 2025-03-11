@@ -4,7 +4,7 @@
     style="display: flex; flex: 1 0 auto"
   >
     <v-card
-      style="display: flex; flex-direction: column; flex: 1 0 auto"
+      style="display: flex; flex-direction: column; width: 100%;"
       flat
       color="transparent"
     >
