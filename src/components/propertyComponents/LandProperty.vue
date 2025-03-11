@@ -3891,7 +3891,8 @@ export default {
             (res) => {
               console.log(res.data);
               this.Alert.success("Land created!", true);
-              this.showConfirmationDialog(res.data);
+              // this.showConfirmationDialog(res.data);
+              this.goToBackPage();
               this.setProcessing(false);
             },
             (err) => {
@@ -5196,7 +5197,8 @@ export default {
           this.Alert.success("Land created!", true);
           this.showApplicationConfirmDialog = false;
           setTimeout(() => {
-            this.showConfirmationDialog(res.data);
+            // this.showConfirmationDialog(res.data);
+            this.goToBackPage();
             this.setProcessing(false);
           }, 1000);
         },

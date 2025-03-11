@@ -3,9 +3,9 @@
       <v-dialog max-width="800px" v-model="localDialogVisible">
         <!-- Activator Button -->
         <template v-slot:activator="{ props: activatorProps }">
-          <v-btn class="ma-1" v-bind="activatorProps">
-            <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon>
-            Appointment
+          <v-btn class="ma-1" v-bind="activatorProps" @click="setData">
+            <!-- <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon> -->
+            Create Appoinment
           </v-btn>
         </template>
   
@@ -118,36 +118,43 @@
               </v-row> -->
   
               <v-row class="d-flex">
-                <v-col cols="8" class="d-flex">
-                  <label class="mr-3"><strong>Invitee</strong></label>
-                  <!-- 
-             <input type="text" placeholder="" v-model="eventData.Invitee"  class="rounded-lg pa-2" 
-                    style="
-                      width: 280px;
-                      height: 40px;
-                      border: none;
-                      outline: none;
-                      box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-                     
-                    " /> -->
+                <v-col cols="3" class="d-flex">
+                  <v-chip 
+                  color="#32C818"
+                  text-color="amber darken-2"
+                  >Seller/Landlord</v-chip>        
   
-                  <v-text-field
-                    v-model="inputEmail"
-                    label="Enter a Email"
-                    clearable
-                    :rules="emailRules"
-                  ></v-text-field>
-                  <v-btn
-                    color="primary"
-                    @click="addInvitee"
-                    class="ma-2"
-                    :disabled="!isEmailValid"
-                    >Add</v-btn
-                  >
+                </v-col>
+                <v-col cols="4">
+                  <p>{{ propertyDetailObj.sellerName}}</p>
+                </v-col>
+              </v-row>
+              <v-row class="d-flex">
+                <v-col cols="3" class="d-flex">
+                  <v-chip 
+                  color="#1C6BF7"
+                  text-color="amber darken-2"
+                  >Buyer/Tenant</v-chip>          
+  
+                </v-col>
+                <v-col cols="4">
+                  <p>{{appointmentDetails.buyer.displayText}}</p>
+                </v-col>
+              </v-row>
+              <v-row class="d-flex" v-if="appointmentDetails.type == 'Accompanied'">
+                <v-col cols="3" class="d-flex">
+                  <v-chip 
+                      
+                  color="#C8A218"
+                  text-color="amber darken-2"
+                  >Field Officer</v-chip>   
+                </v-col>
+                <v-col cols="4">
+                  <p>{{ appointmentDetails.officer}}</p>
                 </v-col>
               </v-row>
   
-              <v-row class="d-flex mt-1" no-gutters>
+              <!-- <v-row class="d-flex mt-1" no-gutters>
                 <v-col cols="12" class="d-flex align-center">
                   <v-chip-group>
                     <v-chip
@@ -160,7 +167,7 @@
                     </v-chip>
                   </v-chip-group>
                 </v-col>
-              </v-row>
+              </v-row> -->
   
               <!-- Location Selection -->
               <v-row class="d-flex ma-1">
@@ -311,6 +318,7 @@
   </template>
   
   <script>
+  import Service from "@/services/api.service";
   import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
   import { DateTime } from "luxon";
   
@@ -387,6 +395,11 @@
       dialogVisible: Boolean,
       propertyDetailObj:Object,
       calanderList: Array,
+      appointmentDetails:Object
+    },
+    mounted(){
+      
+
     },
     watch: {
       dialogVisible(val) {
@@ -432,6 +445,39 @@
     },
   
     methods: {
+      setData(){      
+      this.eventData.startDate=this.appointmentDetails.date;
+      this.eventData.startTime=this.appointmentDetails.time;
+      console.log(this.appointmentDetails.buyer);
+      const buyerEmail= this.appointmentDetails.buyer.buyerEmails.length>0? this.appointmentDetails.buyer.buyerEmails[0]: "";
+      this.eventData.inviteesList.push(buyerEmail);
+      
+      this.getSeller();
+
+      },
+
+      getSeller() {
+      const options = {
+        id: this.propertyDetailObj.sellerId,
+      };
+      console.log(options);
+      Service.getSeller(
+        options,
+        (response) => {
+          // this.seller = response.data;
+          this.eventData.inviteesList.push({ email: response.data.emails
+        .filter((email) => email.type === "Primary")
+        .map((email) => email.name) })
+        console.log("inviteesList",this.eventData.inviteesList);
+
+         
+        
+        },
+        (error) => {
+          console.log("Error creating event:", error);
+        }
+      );
+    },
       addInvitee() {
         this.eventData.inviteesList = this.eventData.inviteesList || [];
         if (this.inputEmail.trim() !== "") {
@@ -476,7 +522,7 @@
         console.log("Form cleared!");
       },
       handleClick() {
-        // console.log(this.selectedCalendar);
+        console.log(this.eventData);
         this.$emit("appointment-create-clicked", this.eventData);
   
         // this.$emit("selected-calandar", this.selectedCalendar);
