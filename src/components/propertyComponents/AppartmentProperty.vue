@@ -2994,6 +2994,7 @@ export default {
             res;
             this.Alert.success("Apartment created!", true);
             //this.showConfirmationDialog(res.data);
+            this.goToBackPage();
             this.setProcessing(false);
           },
           (err) => {
