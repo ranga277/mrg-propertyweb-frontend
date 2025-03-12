@@ -69,6 +69,7 @@
                         variant="outlined"
                         bg-color="white"
                         hide-details
+                        max-width="140px"
                         @update:modelValue="sourceChanged"
                         :rules="requiredRule"
                         required
