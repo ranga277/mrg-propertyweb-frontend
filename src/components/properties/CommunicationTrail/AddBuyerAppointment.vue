@@ -8,8 +8,8 @@
         </v-btn>
 
         <v-container>
-            <v-expansion-panels v-model="openPanel" >
-                <v-expansion-panel  v-for="appointment, index in buyerAppoinments" :key="index" class="ma-0">
+            <v-expansion-panels v-model="openPanel">
+                <v-expansion-panel v-for="appointment, index in buyerAppoinments" :key="index" class="ma-0">
                     <v-expansion-panel-title>
                         Apponinment {{ index + 1 }}
                     </v-expansion-panel-title>
@@ -79,9 +79,8 @@
                                             item-value="staffId"
                                             item-title="displayText"
                                                 variant="solo" dense readonly class="ma-0 pa-0"></v-select> -->
-                                                <v-combobox v-model="appointment.data.accompaniedInfo.fieldOfficer" :items="officerList"  variant="solo" 
-                                                dense readonly
-                                                item-value="staffId"
+                                            <v-combobox v-model="appointment.data.accompaniedInfo.fieldOfficer"
+                                                :items="officerList" variant="solo" dense readonly item-value="staffId"
                                                 item-title="displayText"></v-combobox>
                                         </v-col>
                                         <v-col cols="12" md="6">
@@ -297,11 +296,11 @@
                         </v-row>
                     </v-expansion-panel-text>
                 </v-expansion-panel>
-            <!-- </v-expansion-panels> -->
-        <!-- </v-container>
+                <!-- </v-expansion-panels> -->
+                <!-- </v-container>
         <v-container class="ma-0" v-if="addAppointmet"> -->
-            <!-- <v-container class="ma-0"> -->
-            <!-- <v-expansion-panels> -->
+                <!-- <v-container class="ma-0"> -->
+                <!-- <v-expansion-panels> -->
                 <v-expansion-panel v-if="addAppointmet">
                     <v-expansion-panel-title>
                         Apponinment {{ this.appointmentCouut }}
@@ -365,15 +364,15 @@
 
                                     <v-row no-gutters class="ml-2 mr-2">
                                         <v-col cols="12" md="6">
-                                            <v-combobox v-model="selectedOfficer" :items="officerList"  variant="solo" dense  item-value="staffId"
-                                            item-title="displayText"></v-combobox>
-<!--                  
+                                            <v-combobox v-model="selectedOfficer" :items="officerList" variant="solo"
+                                                dense item-value="staffId" item-title="displayText"></v-combobox>
+                                            <!--                  
                                             <v-select :items="officerList" variant="solo" dense
                                             item-value="staffId"
                                             item-title="displayText"
                                                 v-model="selectedOfficer" class="ma-0 pa-0"></v-select> -->
                                         </v-col>
-                                        
+
                                         <v-col cols="12" md="6">
                                             <v-checkbox label="Field Officer available" color="red-darken-3" dense
                                                 v-model="isFieldOfficerAvailable" class="ma-0 pa-0"></v-checkbox>
@@ -601,7 +600,7 @@
                         <v-row no-gutters>
                             <v-col cols="12">
                                 <v-checkbox label="Employee verification" color="red-darken-3" dense
-                                    class="ma-0 pa-0"></v-checkbox>
+                                    v-model="Employeeverify.isEmployeeverify" class="ma-0 pa-0"></v-checkbox>
                             </v-col>
 
                         </v-row>
@@ -609,7 +608,7 @@
                             <v-label>Employee or Company Status</v-label>
                             <v-col cols="12">
 
-                                <v-radio-group color="red-darken-3">
+                                <v-radio-group color="red-darken-3" v-model="Employeeverify.companyStatus">
                                     <v-radio label="Satisfied" value="Satisfied"></v-radio>
                                     <v-radio label="Not Satisfied" value="Not Satisfied"></v-radio>
                                     <v-radio label="Radio Three" value="Not applicable"></v-radio>
@@ -621,7 +620,7 @@
                             <v-label>Current Landlord Verification</v-label>
                             <v-col cols="12">
 
-                                <v-radio-group color="red-darken-3">
+                                <v-radio-group color="red-darken-3" v-model="Employeeverify.landlordVerification">
                                     <v-radio label="Satisfied" value="Satisfied"></v-radio>
                                     <v-radio label="Not Satisfied" value="Not Satisfied"></v-radio>
                                     <v-radio label="Radio Three" value="Not applicable"></v-radio>
@@ -633,7 +632,7 @@
                             <v-label>Referral Check</v-label>
                             <v-col cols="12">
 
-                                <v-radio-group color="red-darken-3">
+                                <v-radio-group color="red-darken-3" v-model="Employeeverify.referralCheck">
                                     <v-radio label="Satisfied" value="Satisfied"></v-radio>
                                     <v-radio label="Not Satisfied" value="Not Satisfied"></v-radio>
                                     <v-radio label="Radio Three" value="Not applicable"></v-radio>
@@ -647,7 +646,8 @@
                                 <v-label>Form 15:</v-label>
                             </v-col>
                             <v-col cols="12" md="9">
-                                <v-radio-group class="d-inline-flex" color="red-darken-3" row.>
+                                <v-radio-group class="d-inline-flex" color="red-darken-3"
+                                    v-model="Employeeverify.form15" row.>
                                     <v-radio label="Pending" value="Pending"></v-radio>
                                     <v-radio label="Completed" value="Completed"></v-radio>
                                 </v-radio-group>
@@ -658,7 +658,8 @@
                                 <v-label>Form 01:</v-label>
                             </v-col>
                             <v-col cols="12" md="9">
-                                <v-radio-group class="d-inline-flex" color="red-darken-3" row>
+                                <v-radio-group class="d-inline-flex" color="red-darken-3"
+                                    v-model="Employeeverify.form01" row>
                                     <v-radio label="Pending" value="Pending"></v-radio>
                                     <v-radio label="Completed" value="Completed"></v-radio>
                                 </v-radio-group>
@@ -669,7 +670,8 @@
                                 <v-label>Form 20:</v-label>
                             </v-col>
                             <v-col cols="12" md="9">
-                                <v-radio-group class="d-inline-flex" color="red-darken-3" row>
+                                <v-radio-group class="d-inline-flex" color="red-darken-3"
+                                    v-model="Employeeverify.form20" row>
                                     <v-radio label="Pending" value="Pending"></v-radio>
                                     <v-radio label="Completed" value="Completed"></v-radio>
                                 </v-radio-group>
@@ -680,7 +682,8 @@
                                 <v-label>Board Resolution:</v-label>
                             </v-col>
                             <v-col cols="12" md="9">
-                                <v-radio-group class="d-inline-flex" color="red-darken-3" row>
+                                <v-radio-group class="d-inline-flex" color="red-darken-3"
+                                    v-model="Employeeverify.boardResolution" row>
                                     <v-radio label="Pending" value="Pending"></v-radio>
                                     <v-radio label="Completed" value="Completed"></v-radio>
                                 </v-radio-group>
@@ -691,7 +694,8 @@
                                 <v-label>Articles:</v-label>
                             </v-col>
                             <v-col cols="12" md="9">
-                                <v-radio-group class="d-inline-flex" color="red-darken-3" row>
+                                <v-radio-group class="d-inline-flex" color="red-darken-3"
+                                    v-model="Employeeverify.Articles" row>
                                     <v-radio label="Pending" value="Pending"></v-radio>
                                     <v-radio label="Completed" value="Completed"></v-radio>
                                 </v-radio-group>
@@ -936,7 +940,14 @@
                         </v-expansion-panel-text>
                     </v-expansion-panel>
                 </v-expansion-panels>
+
+
+                <v-row>
+                    inventory
+                </v-row>
             </v-container>
+
+
 
         </v-row>
 
@@ -1064,7 +1075,19 @@ export default {
             officerList: ["officer 1", "officer 2"],
             selectedOfficer: null,
             openPanel: null,
-            addpanal:null
+            addpanal: null,
+
+            Employeeverify: {
+                isEmployeeverify: false,
+                companyStatus: null,
+                landlordVerification: null,
+                referralCheck: null,
+
+
+                Articles: null,
+
+            },
+
         }
 
     },
@@ -1104,7 +1127,7 @@ export default {
         },
 
         handleCreate(eventData) {
-        
+
 
             eventData.accompaniedInfo = {};
             eventData.unaccompaniedInfo = {};
@@ -1114,8 +1137,8 @@ export default {
             eventData.pid = this.propertyDetailObj.pid;
             eventData.sellerId = this.propertyDetailObj.sellerId;
             eventData.buyerId = this.selectedBuyer.buyerId;
-            eventData.title=this.formattedAppointmentTitle();
-       
+            eventData.title = this.formattedAppointmentTitle();
+
             eventData.appointmentType = this.slectedAppinmentType;
             eventData.accompaniedInfo.isDateSet = this.isDateSet;
             eventData.accompaniedInfo.isLandlordAvaliable = this.isLandlordAvaliable;
@@ -1166,94 +1189,94 @@ export default {
         },
         updateAppoinment(appointment) {
 
-            
-          
+
+
             const getOptions = (appointment) => {
-  const baseData = {
-    pid: this.propertyDetailObj.pid,
-    buyerId: this.selectedBuyer.buyerId,
-    sellerId: this.propertyDetailObj.sellerId,
-    id: appointment.id,
-    name: "appointment",
-    data: {
-      summary: appointment.data.summary,
-      description: appointment.data.description,
-      startTime: appointment.data.startTime,
-      endTime: appointment.data.endTime,
-      location: appointment.data.endTime,
-      attendees: appointment.data.attendees,
-      type: appointment.data.type,
-      isLandlordTenantsContactsChecked: appointment.data.isLandlordTenantsContactsChecked,
-      isPropertyRefIdChecked: appointment.data.isPropertyRefIdChecked,
-      isGooglePinChecked: appointment.data.isGooglePinChecked,
-      landlordConfirmedViaEmail: appointment.data.landlordConfirmedViaEmail,
-      tenantConfirmedViaEmail: appointment.data.tenantConfirmedViaEmail,
-      fieldOfficerConfirmedViaEmail: appointment.data.fieldOfficerConfirmedViaEmail,
-      fieldOfficerConfirmedViaMobile: appointment.data.fieldOfficerConfirmedViaMobile,
-      landlordConfirmedViaMobile: appointment.data.landlordConfirmedViaMobile,
-      tenantConfirmedViaMobile: appointment.data.tenantConfirmedViaMobile,
-    },
-  };
+                const baseData = {
+                    pid: this.propertyDetailObj.pid,
+                    buyerId: this.selectedBuyer.buyerId,
+                    sellerId: this.propertyDetailObj.sellerId,
+                    id: appointment.id,
+                    name: "appointment",
+                    data: {
+                        summary: appointment.data.summary,
+                        description: appointment.data.description,
+                        startTime: appointment.data.startTime,
+                        endTime: appointment.data.endTime,
+                        location: appointment.data.endTime,
+                        attendees: appointment.data.attendees,
+                        type: appointment.data.type,
+                        isLandlordTenantsContactsChecked: appointment.data.isLandlordTenantsContactsChecked,
+                        isPropertyRefIdChecked: appointment.data.isPropertyRefIdChecked,
+                        isGooglePinChecked: appointment.data.isGooglePinChecked,
+                        landlordConfirmedViaEmail: appointment.data.landlordConfirmedViaEmail,
+                        tenantConfirmedViaEmail: appointment.data.tenantConfirmedViaEmail,
+                        fieldOfficerConfirmedViaEmail: appointment.data.fieldOfficerConfirmedViaEmail,
+                        fieldOfficerConfirmedViaMobile: appointment.data.fieldOfficerConfirmedViaMobile,
+                        landlordConfirmedViaMobile: appointment.data.landlordConfirmedViaMobile,
+                        tenantConfirmedViaMobile: appointment.data.tenantConfirmedViaMobile,
+                    },
+                };
 
-  if (appointment.data.type === "Accompanied") {
-    baseData.data.accompaniedInfo = {
-      isDateSet: appointment.data.accompaniedInfo?.isDateSet || false,
-      isLandlordAvaliable: appointment.data.accompaniedInfo?.isLandlordAvaliable || false,
-      isTenantAvailable: appointment.data.accompaniedInfo?.isTenantAvailable || false,
-      isFieldOfficerAvailable: appointment.data.accompaniedInfo?.isFieldOfficerAvailable || false,
-      fieldOfficer: appointment.data.accompaniedInfo?.fieldOfficer || null,
-      isKeyWithUs: appointment.data.accompaniedInfo?.isKeyWithUs || false,
-      isKeyWithLandlord: appointment.data.accompaniedInfo?.isKeyWithLandlord || false,
-    };
-  } else {
-    baseData.data.unaccompaniedInfo = {
-      tenantName: appointment.data.unaccompaniedInfo?.tenantName || "",
-      isTenantNameChecked: appointment.data.unaccompaniedInfo?.isTenantNameChecked || false,
-      tenantNIC: appointment.data.unaccompaniedInfo?.tenantNIC || "",
-      isTenantNICChecked: appointment.data.unaccompaniedInfo?.isTenantNICChecked || false,
-      vehicleNumber: appointment.data.unaccompaniedInfo?.vehicleNumber || "",
-      isVehicleNumberChecked: appointment.data.unaccompaniedInfo?.isVehicleNumberChecked || false,
-      landlordContact: appointment.data.unaccompaniedInfo?.landlordContact || false,
-      isTenantInformed: appointment.data.unaccompaniedInfo?.isTenantInformed || false,
-      tenantInformed: appointment.data.unaccompaniedInfo?.tenantInformed || false,
-    };
-  }
+                if (appointment.data.type === "Accompanied") {
+                    baseData.data.accompaniedInfo = {
+                        isDateSet: appointment.data.accompaniedInfo?.isDateSet || false,
+                        isLandlordAvaliable: appointment.data.accompaniedInfo?.isLandlordAvaliable || false,
+                        isTenantAvailable: appointment.data.accompaniedInfo?.isTenantAvailable || false,
+                        isFieldOfficerAvailable: appointment.data.accompaniedInfo?.isFieldOfficerAvailable || false,
+                        fieldOfficer: appointment.data.accompaniedInfo?.fieldOfficer || null,
+                        isKeyWithUs: appointment.data.accompaniedInfo?.isKeyWithUs || false,
+                        isKeyWithLandlord: appointment.data.accompaniedInfo?.isKeyWithLandlord || false,
+                    };
+                } else {
+                    baseData.data.unaccompaniedInfo = {
+                        tenantName: appointment.data.unaccompaniedInfo?.tenantName || "",
+                        isTenantNameChecked: appointment.data.unaccompaniedInfo?.isTenantNameChecked || false,
+                        tenantNIC: appointment.data.unaccompaniedInfo?.tenantNIC || "",
+                        isTenantNICChecked: appointment.data.unaccompaniedInfo?.isTenantNICChecked || false,
+                        vehicleNumber: appointment.data.unaccompaniedInfo?.vehicleNumber || "",
+                        isVehicleNumberChecked: appointment.data.unaccompaniedInfo?.isVehicleNumberChecked || false,
+                        landlordContact: appointment.data.unaccompaniedInfo?.landlordContact || false,
+                        isTenantInformed: appointment.data.unaccompaniedInfo?.isTenantInformed || false,
+                        tenantInformed: appointment.data.unaccompaniedInfo?.tenantInformed || false,
+                    };
+                }
 
-  return { data: baseData };
-};
+                return { data: baseData };
+            };
 
-const options = getOptions(appointment);
-
-
+            const options = getOptions(appointment);
 
 
-           
+
+
+
 
             Service.AddAppointmentEvent(options,
-(response) => {
-  console.log("createDBEntrey")
-  console.log(response);
- this.grtApppintments();
+                (response) => {
+                    console.log("createDBEntrey")
+                    console.log(response);
+                    this.grtApppintments();
 
- this.closePanal();
- 
-},
-(error) => {
-  console.log("createDBEntreyError")
-  EventBus.emit("showToast", {
-    type: "error",
-    message: error,
-    toastId: "00001",
-  });
-}
-);
+                    this.closePanal();
+
+                },
+                (error) => {
+                    console.log("createDBEntreyError")
+                    EventBus.emit("showToast", {
+                        type: "error",
+                        message: error,
+                        toastId: "00001",
+                    });
+                }
+            );
 
 
         },
-        closePanal(){
+        closePanal() {
             // if (this.openPanel === index) {
-        this.openPanel = null; // Close only if it's the currently open one
-    //   }
+            this.openPanel = null; // Close only if it's the currently open one
+            //   }
         },
 
         grtApppintments() {
@@ -1278,49 +1301,49 @@ const options = getOptions(appointment);
             );
 
         },
-        clearAddBuyer(){
-            this.addAppointmet=false; 
-            
-            this.isDateSet=false;
-            this.isLandlordAvaliable=false;
-            this.isTenantAvailable=false;
-            this.isFieldOfficerAvailable= false;
-            this.fieldOfficer=null;
-            this.isKeyWithUs= false;
-            this.isKeyWithLandlord= false;
-            this.isTenantNameChecked=false;
-            this.tenantName= null;
-            this.isTenantNICChecked= false;
-            this.tenantNIC= null;
-            this.vehicleNumber=null;
-            this.isLandlordInformed=false;
+        clearAddBuyer() {
+            this.addAppointmet = false;
 
-            this.tenantInformed=null;
-            this.isVehicleNumberChecked=false;
-            this.isTenantInformed=false;
-            this.landlordContact=null;
-            this.selectedOfficer= null;
-            this.slectedAppinmentType=null;
+            this.isDateSet = false;
+            this.isLandlordAvaliable = false;
+            this.isTenantAvailable = false;
+            this.isFieldOfficerAvailable = false;
+            this.fieldOfficer = null;
+            this.isKeyWithUs = false;
+            this.isKeyWithLandlord = false;
+            this.isTenantNameChecked = false;
+            this.tenantName = null;
+            this.isTenantNICChecked = false;
+            this.tenantNIC = null;
+            this.vehicleNumber = null;
+            this.isLandlordInformed = false;
+
+            this.tenantInformed = null;
+            this.isVehicleNumberChecked = false;
+            this.isTenantInformed = false;
+            this.landlordContact = null;
+            this.selectedOfficer = null;
+            this.slectedAppinmentType = null;
 
         },
-        getStaffList(){
-            const options={
+        getStaffList() {
+            const options = {
                 data: {
                 }
             }
             Service.getStaffList(
                 options,
 
-                (response) =>{
-                   
+                (response) => {
+
                     this.officerList = response.data.map((staff) => ({
-            satffId:staff.staffId, // Ensure this matches the correct field for the unique ID
-            staffEmails: staff.emails,
-            displayText: `${staff.fullName} - ${staff.mobileNumber}`, // Combine full name and mobile number
-          }));
+                        satffId: staff.staffId, // Ensure this matches the correct field for the unique ID
+                        staffEmails: staff.emails,
+                        displayText: `${staff.fullName} - ${staff.mobileNumber}`, // Combine full name and mobile number
+                    }));
 
                 },
-                (error)=>{
+                (error) => {
                     console.log(error);
 
                 }
@@ -1328,21 +1351,21 @@ const options = getOptions(appointment);
 
         },
         formattedAppointmentTitle() {
-    const type = this.slectedAppinmentType;
-    const formattedType = type ? type.charAt(0).toUpperCase() + type.slice(1).toLowerCase() : "";
-    const officer=this.selectedOfficer? "/ "+this.selectedOfficer.displayText :"";
+            const type = this.slectedAppinmentType;
+            const formattedType = type ? type.charAt(0).toUpperCase() + type.slice(1).toLowerCase() : "";
+            const officer = this.selectedOfficer ? "/ " + this.selectedOfficer.displayText : "";
 
-    const title=`${formattedType}-${this.propertyDetailObj.propertyId} / 
+            const title = `${formattedType}-${this.propertyDetailObj.propertyId} / 
             ${this.propertyDetailObj.sellerName} / 
             ${this.selectedBuyer.displayText} 
             ${officer}`;
-  
-    
-    return title;
-        }
-      
 
-    
+
+            return title;
+        }
+
+
+
 
 
     }
