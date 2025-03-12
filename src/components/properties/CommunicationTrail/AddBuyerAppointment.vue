@@ -942,12 +942,14 @@
                 </v-expansion-panels>
 
 
+            </v-container>
+            
+            <v-container class="ma-0 mb-3">
                 <v-row>
                     inventory
                 </v-row>
+
             </v-container>
-
-
 
         </v-row>
 
