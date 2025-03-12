@@ -56,7 +56,7 @@
                 >
                   <v-col cols="12" md="5" class="pb-0">
                     <div style="display: flex; align-items: center; gap: 3%">
-                      <div class="pb-2" style="display: flex; gap: 5px; font-size: 15px;" >
+                      <div class="pb-2 label-text-style" style="display: flex; gap: 5px;" >
                         Source
                         <div style="color: red">*</div>
                       </div>
@@ -85,7 +85,7 @@
                     <v-row class="rowContainerWrapper">
                       <v-col
                         cols="12"
-                        md="7"
+                        md="9"
                         class="pa-0"
                         v-if="sourceType == 'Referral'"
                       >
@@ -93,8 +93,8 @@
                           style="display: flex; align-items: center; gap: 10px"
                         >
                           <div
-                            class="pb-2 mr-4"
-                            style="display: flex; gap: 5px; font-size: 14px;"
+                            class="pb-2 mr-4 label-text-style"
+                            style="display: flex; gap: 5px;"
                           >
                             Referral Name & Mobile
                           </div>
@@ -126,6 +126,7 @@
                             bg-color="white"
                             v-model="sourceData.contactNumber"
                             hide-details
+                            max-width="125px"
                             v-on:keypress="isNumberPhoneNumber($event)"
                           ></v-text-field>
                         </div>
@@ -133,8 +134,8 @@
                     </v-row>
                   </v-col>
                   <v-col cols="12" md="12" class="pb-0">
-                    <div style="display: flex; flex-wrap: wrap; gap: 2%">
-                      <div class="pb-2" style="display: flex; gap: 5px;font-size: 14px;">
+                    <div style="display: flex; flex-wrap: wrap; gap: 3%">
+                      <div class="pb-2 label-text-style" style="display: flex; gap: 5px;">
                         Type
                         <div style="color: red">*</div>
                       </div>
@@ -180,8 +181,8 @@
                     </div>
                   </v-col>
                   <v-col cols="12" md="12" class="pb-0">
-                    <div style="display: flex; align-items: center; gap: 10px">
-                      <div class="pb-2 mr-4" style="display: flex; gap: 5px; font-size: 14px;">
+                    <div style="display: flex; align-items: center; gap: 3%">
+                      <div class="pb-2 label-text-style" style="display: flex; gap: 5px;">
                         Name
                         <!-- <div style="color: red">*</div> -->
                       </div>
@@ -220,7 +221,7 @@
                     class="pb-0"
                   >
                     <div style="display: flex; align-items: center; gap: 10px">
-                      <div class="pb-2 mr-4" style="display: flex; gap: 5px; font-size: 14px;">
+                      <div class="pb-2 mr-4 label-text-style" style="display: flex; gap: 5px;">
                         Authorized Person
                         <!-- <div style="color: red">*</div> -->
                       </div>
@@ -254,7 +255,7 @@
                           style="display: flex; align-items: center; gap: 10px"
                         >
                           <div
-                            class="pb-2 mr-4"
+                            class="pb-2 mr-4 label-text-style"
                             style="display: flex; gap: 5px"
                           >
                             Primary Contact Number
@@ -291,14 +292,14 @@
                           "
                         >
                           <div
-                            class="pb-2 mr-4"
+                            class="pb-2 mr-4 label-text-style"
                             style="display: flex; gap: 5px"
                           >
                             Whatsapp Number
                             <!-- <div style="color: red">*</div> -->
                           </div>
                           <div style="
-                          margin-left: 9%;
+                          margin-left: 8%;
                           width: 320px; display: flex; align-items: center; justify-content: start;">
                             <v-text-field
                             class="custom-error-field"
@@ -328,7 +329,7 @@
                                 density="compact"
                                 @update:modelValue="sameAsMobileChanged"
                               ></v-checkbox>
-                              <div>Same as Mobile</div>
+                              <div class="label-text-style">Same as Mobile</div>
                             </div>
                           </div>
                          
@@ -341,7 +342,7 @@
                       class="pb-2"
                       style="display: flex; align-items: center; gap: 3%"
                     >
-                      <div>Other Numbers</div>
+                      <div class="label-text-style">Other Numbers</div>
                       <v-icon
                         :color="primaryColor"
                         style="cursor: pointer"
@@ -397,10 +398,10 @@
                   <v-col cols="12" md="2" class="pb-0"></v-col>
                   <v-col cols="12" md="7" class="pb-0">
                     <div
-                      class="pb-2"
+                      class="pb-2 label-text-style"
                       style="display: flex; gap: 3%; align-items: center"
                     >
-                      <div>Emails</div>
+                      <div >Emails</div>
                       <v-icon
                         :color="primaryColor"
                         style="cursor: pointer"
@@ -455,7 +456,7 @@
                     
 
                     <div style="display: flex; gap: 10px; align-items: center">
-                      <div class="pb-2">Overseas Number</div>
+                      <div class="pb-2 label-text-style">Overseas Number</div>
                       <vue-tel-input
                         style="width: min-content"
                         v-model="overseasNumber.countryCode"
@@ -482,7 +483,7 @@
                   </v-col>
                   <v-col class="pb-0">
                     <div style="display: flex; gap: 10px; align-items: center">
-                      <div class="pb-2">Overseas Time Zone</div>
+                      <div class="pb-2 label-text-style">Overseas Time Zone</div>
                       <v-autocomplete
                         :items="overseasNumber.timeZonesList"
                         v-model="overseasNumber.timeZone"
@@ -499,7 +500,7 @@
                   </v-col>
                   <v-col class="pb-0">
                     <div style="display: flex; gap: 10px; align-items: center">
-                      <div class="pb-2">Country</div>
+                      <div class="pb-2 label-text-style">Country</div>
                       <v-text-field
                         v-model="overseasNumber.country"
                         placeholder="Country Auto Generated"
@@ -528,7 +529,7 @@
                   </v-col> -->
                   <v-col cols="12" mb="12" class="pb-0">
                     <div style="display: flex; gap: 3%">
-                      <div class="pb-2 mr-4" style="display: flex; gap: 5px">
+                      <div class="pb-2 mr-4 label-text-style" style="display: flex; gap: 5px">
                         Address
                         <!-- <div style="color: red">*</div> -->
                       </div>
@@ -585,7 +586,7 @@
                         density="compact"
                         @update:modelValue="isIdNumberAvailableChanged"
                       ></v-checkbox>
-                      <div style="display: flex; gap: 5px">
+                      <div style="display: flex; gap: 5px" class=" label-text-style">
                         NIC / Passport Number / Business Registration Number
                         <!-- <div style="color: red">*</div> -->
                       </div>
@@ -749,7 +750,7 @@
             >
               <div
                 style="font-size: 18px; font-weight: bold"
-                class="secondary-txt-color mb-2"
+                class="secondary-txt-color mb-2  label-text-style"
               >
                 NIC / Passport Number / Business Registration Number
               </div>
@@ -942,7 +943,7 @@
                 "
                 class="secondary-txt-color mb-2"
               >
-                <div>Related Documents</div>
+                <div class=" label-text-style">Related Documents</div>
                 <div>
                   <v-btn
                     @click="openDrawerNavigation"
@@ -2166,5 +2167,9 @@ export default {
 
 ::v-deep(.v-select__selection) {
   font-size: 14px;
+}
+
+.label-text-style{
+  font-size: 15px;
 }
 </style>
