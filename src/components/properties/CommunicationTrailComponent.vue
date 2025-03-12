@@ -361,7 +361,7 @@
                   >
                     <v-btn
                       style="color: #0000a0; padding: 3px;"
-
+                      min-width="100px"
                       @click="(updatedOn = true), getEnrty()"
                       >Update Entry</v-btn
                     >
@@ -379,6 +379,7 @@
                   >
                     <v-btn
                       style="color: #0000a0"
+                      min-width="100px"
                       @click="(updatedOn = true), getEnrty()"
                       >Update Entry</v-btn
                     >
@@ -393,6 +394,7 @@
                     "
                   >
                     <v-btn style="color: red" @click="updatedOn = false"
+                    min-width="100px"
                       >Delete Entry</v-btn
                     >
                   </v-col>
@@ -467,72 +469,76 @@
                   "
                   EntryAction="UPDATE"
                 />
+                <div  class="d-flex align-center ">
+                  <h4 class="mt-3 mr-3">Attachments</h4>
 
-                <h4 class="mt-6">Attachments</h4>
+                    <div  class="mr-2">
+                      <v-btn
+                          @click="triggerFileInput('audioUploader')"
+                          style="height: 28px;"
+                        >
+                          <v-img
+                            src="@/assets/img/communicationTrailAddAttachmentAudio.svg"
+                            width="25"
+                            height="25"
+                            contain
+                          />
+                        </v-btn>
+  
+                        <input
+                          ref="audioUploader"
+                          type="file"
+                          accept="audio/*"
+                          style="display: none"
+                          @change="handleFileUpload($event, 'audio')"
+                        />
+                      </div>
+                      <div class="mr-2">
+                        <v-btn
+                          @click="triggerFileInput('imageUploader')"
+                          style="height: 28px;"
+                        >
+                          <v-img
+                            src="@/assets/img/communicationTrailAddAttachmentImage.svg"
+                            width="25"
+                            height="25"
+                            contain
+                          />
+                        </v-btn>
+                        <input
+                          ref="imageUploader"
+                          type="file"
+                          accept="image/*"
+                          multiple
+                          style="display: none"
+                          @change="handleFileUpload($event, 'image')"
+                        />
+                      </div>
+                      <div class="mr-2">
+                        <v-btn
+                          @click="triggerFileInput('linkUploader')"
+                          style="height: 28px;"
+                        >
+                          <v-img
+                            src="@/assets/img/communicationTrailAddAttachmentLink.svg"
+                            width="25"
+                            height="25"
+                            contain
+                          />
+                        </v-btn>
+                        <input
+                          ref="linkUploader"
+                          type="file"
+                          accept=".url,.webloc"
+                          style="display: none"
+                          @change="handleFileUpload($event, 'link')"
+                        />
+                      </div>
+
+                </div>
 
                 <div class="d-flex align-center" style="margin-top: 10px">
-                  <div class="mr-2">
-                    <v-btn
-                      @click="triggerFileInput('audioUploader')"
-                      style="height: 40px; width: 40px"
-                    >
-                      <v-img
-                        src="@/assets/img/communicationTrailAddAttachmentAudio.svg"
-                        width="32"
-                        height="32"
-                        contain
-                      />
-                    </v-btn>
-
-                    <input
-                      ref="audioUploader"
-                      type="file"
-                      accept="audio/*"
-                      style="display: none"
-                      @change="handleFileUpload($event, 'audio')"
-                    />
-                  </div>
-                  <div class="mr-2">
-                    <v-btn
-                      @click="triggerFileInput('imageUploader')"
-                      style="height: 40px; width: 40px"
-                    >
-                      <v-img
-                        src="@/assets/img/communicationTrailAddAttachmentImage.svg"
-                        width="32"
-                        height="32"
-                        contain
-                      />
-                    </v-btn>
-                    <input
-                      ref="imageUploader"
-                      type="file"
-                      accept="image/*"
-                      multiple
-                      style="display: none"
-                      @change="handleFileUpload($event, 'image')"
-                    />
-                  </div>
-                  <div class="mr-2">
-                    <v-btn
-                      @click="triggerFileInput('linkUploader')"
-                      style="height: 40px; width: 40px"
-                    >
-                      <v-img
-                        src="@/assets/img/communicationTrailAddAttachmentLink.svg"
-                        width="32"
-                        height="32"
-                        contain
-                      />
-                    </v-btn>
-                    <input
-                      ref="linkUploader"
-                      type="file"
-                      accept=".url,.webloc"
-                      style="display: none"
-                      @change="handleFileUpload($event, 'link')"
-                    />
-                  </div>
+                 
                   <div
                     class="pa-2 rounded-lg mt-2 ml-5"
                     style="
@@ -818,7 +824,7 @@
             </div>
 
             <div>
-              <v-row class="d-flex align-cente mt-4">
+              <v-row class="d-flex align-cente mt-2">
                 <v-col cols="6" class="ma-0 pr-0 no-gutters">
                   <div class="d-flex" v-if="newEntryUserType === 'Buyer'">
                     <v-chip
@@ -834,6 +840,10 @@
                       style="width: 250px"
                       item-value="buyerId"
                       item-title="displayText"
+                      label="Select Buyer"
+                      hide-details
+                      density="compact"
+                      variant="outlined"
                     ></v-combobox>
                   </div>
 
@@ -889,7 +899,6 @@
         >
 
         </AddBuyerAppointment>
-        
 
               <!-- Add -->
               <AddAction
@@ -899,81 +908,89 @@
               />
 
               <!-- Attachments -->
-              <h4 class="mt-6">Attachments</h4>
+               <div class="d-flex align-center ">
+                 <h4 class="mt-3 mr-3">Attachments</h4>
+
+                 <div class="mr-2" style="margin-top: 10px">
+                    <v-btn
+                      @click="triggerFileInput('audioUploader')"
+                      style="height: 28px;"
+                      
+                    >
+                      <v-img
+                        src="@/assets/img/communicationTrailAddAttachmentAudio.svg"
+                        width="25"
+                        height="25"
+                        contain
+                      />
+                    </v-btn>
+                    <input
+                      ref="audioUploader"
+                      type="file"
+                      accept="audio/*"
+                      multiple
+                      style="display: none"
+                      @change="handleFileUpload($event, 'audio')"
+                    />
+                  </div>
+                  <div class="mr-2" style="margin-top: 10px">
+                    <v-btn
+                      @click="triggerFileInput('imageUploader')"
+                      multiple
+                      style="height: 28px;"
+                      
+                    >
+                      <v-img
+                        src="@/assets/img/communicationTrailAddAttachmentImage.svg"
+                        width="25"
+                        height="25"
+                        contain
+                      />
+                    </v-btn>
+                    <input
+                      ref="imageUploader"
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      style="display: none"
+                      @change="
+                        handleFileUpload($event, 'image'), (attachment = 'image')
+                      "
+                    />
+                  </div>
+
+                  <div class="mr-2"  style="margin-top: 10px">
+                    <v-btn
+                      @click="triggerFileInput('linkUploader')"
+                      multiple
+                      style="height: 28px;"
+                      density="compact"
+                      
+                    >
+                      <v-img
+                        src="@/assets/img/communicationTrailAddAttachmentLink.svg"
+                        width="25"
+                        height="25"
+                        contain
+                      />
+                    </v-btn>
+                    <input
+                      ref="linkUploader"
+                      type="file"
+                      accept=".url,.webloc"
+                      style="display: none"
+                      @change="handleFileUpload($event, 'link')"
+                    />
+                </div>
+               </div>
 
               <div class="d-flex align-center" style="margin-top: 10px">
-                <div class="mr-2">
-                  <v-btn
-                    @click="triggerFileInput('audioUploader')"
-                    style="height: 40px; width: 40px"
-                  >
-                    <v-img
-                      src="@/assets/img/communicationTrailAddAttachmentAudio.svg"
-                      width="32"
-                      height="32"
-                      contain
-                    />
-                  </v-btn>
-                  <input
-                    ref="audioUploader"
-                    type="file"
-                    accept="audio/*"
-                    multiple
-                    style="display: none"
-                    @change="handleFileUpload($event, 'audio')"
-                  />
-                </div>
-                <div class="mr-2">
-                  <v-btn
-                    @click="triggerFileInput('imageUploader')"
-                    multiple
-                    style="height: 40px; width: 40px"
-                  >
-                    <v-img
-                      src="@/assets/img/communicationTrailAddAttachmentImage.svg"
-                      width="32"
-                      height="32"
-                      contain
-                    />
-                  </v-btn>
-                  <input
-                    ref="imageUploader"
-                    type="file"
-                    accept="image/*"
-                    multiple
-                    style="display: none"
-                    @change="
-                      handleFileUpload($event, 'image'), (attachment = 'image')
-                    "
-                  />
-                </div>
-
-                <div class="mr-2">
-                  <v-btn
-                    @click="triggerFileInput('linkUploader')"
-                    multiple
-                    style="height: 40px; width: 40px"
-                  >
-                    <v-img
-                      src="@/assets/img/communicationTrailAddAttachmentLink.svg"
-                      width="32"
-                      height="32"
-                      contain
-                    />
-                  </v-btn>
-                  <input
-                    ref="linkUploader"
-                    type="file"
-                    accept=".url,.webloc"
-                    style="display: none"
-                    @change="handleFileUpload($event, 'link')"
-                  />
-                </div>
+                
                 <div
                   class="pa-2 rounded-lg mt-2 ml-5"
                   style="
                     border: gainsboro solid 1px;
-                    min-height: 100px;
+                    min-height: 150px;
                     width: 600px;
                     font-size: 12px;
                   "
@@ -1032,10 +1049,9 @@
               </div>
 
               <div>
-                <v-btn class="mt-2" @click="handleAdd" :disabled="disableAdd()">
-  Add
-</v-btn>
-
+                <v-btn class="mt-2" @click="handleAdd" :disabled="disableAdd()" id="attachmentAddButton">
+                  Add
+                </v-btn>
               </div>
             </div>
           </div>
@@ -1794,10 +1810,16 @@ export default {
       );
 
       // Rebuild the object with sorted keys
-      const sortedGrouped = {};
+      let sortedGrouped = {};
       sortedKeys.forEach((key) => {
         sortedGrouped[key] = grouped[key];
       });
+
+      //Reverse the object
+      sortedGrouped = Object.keys(sortedGrouped).reverse().reduce((acc, key) => {
+        acc[key] = sortedGrouped[key];
+        return acc;
+      }, {});
 
       return sortedGrouped;
     },
@@ -2099,7 +2121,8 @@ export default {
         options,
         (response) => {
           this.communicationTrailData = this.groupByActionAt(response.data);
-          console.log("Com Trail List>>>>", response.data);
+          
+          console.log("Com Trail List>>>>", typeof this.communicationTrailData, " = ", this.communicationTrailData.length);
         },
         (error) => {
           EventBus.emit("showToast", {
@@ -2150,7 +2173,7 @@ export default {
         };
         reader.readAsDataURL(file);
       });
-
+      document.getElementById("attachmentAddButton").scrollIntoView();
       // Reset the input so that re-selecting the same files triggers the change event again
       e.target.value = "";
     },

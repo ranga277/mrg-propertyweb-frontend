@@ -6,8 +6,7 @@
       <div class="pa-2 rounded-lg ma-1" style="border: gainsboro solid 1px">
         <!-- Tags -->
         <div class="d-flex flex-wrap mt-4">
-          <v-chip v-for="action of buyerActions" :key="action.action" :color="action.color"
-          class=" ma-1"
+          <v-chip v-for="action of buyerActions" :key="action.action" :color="action.color" class=" ma-1"
             prepend-icon="mdi-plus" @click="addBuyerItem(action.action, action.color)" :disabled="isBuyerItemSelected"
             v-show="EntryAction != 'UPDATE'">{{ action.action }}</v-chip>
         </div>
@@ -23,14 +22,15 @@
           </v-chip>
 
           <input v-if="actionTime" type="datetime-local" name="datetime" v-model="actionTime" class="mr-3"
-            @input="sendActionTime"   :readonly="action?.type === 'Call Recording'" />
+            @input="sendActionTime" :readonly="action?.type === 'Call Recording'" />
           <v-icon v-else class="mr-3" @click="
             showDateTimeInput = true;
-          setCurrentTime();
-          ">
+            setCurrentTime();
+            ">
             mdi-calendar
           </v-icon>
-          <v-text-field label="comment" density="compact" class="ma-2" v-model="comment" @input="sendComment" hide-details variant="outlined" > 
+          <v-text-field label="comment" density="compact" class="ma-2" v-model="comment" @input="sendComment"
+            hide-details variant="outlined">
           </v-text-field>
 
           <v-icon class="ml-2" @click="removeBuyerItem()" v-show="EntryAction != 'UPDATE'">
@@ -42,45 +42,48 @@
     <div v-if="newEntryUserType == 'Seller'">
       <!-- Date and Contact Info -->
 
-      <div class="pa-2 rounded-lg ma-1" style="border: gainsboro solid 1px">
+      <div class="pa-1 rounded-lg ma-1" style="border: gainsboro solid 1px">
         <!-- Tags -->
 
-        <div class="d-flex flex-wrap mt-4">
-          <v-chip v-for="action of sellerActions" :key="action.action" :color="action.color"
-            class="ma-1"
+        <div class="d-flex flex-wrap">
+          <v-chip v-for="action of sellerActions" :key="action.action" :color="action.color" class="ma-1"
             prepend-icon="mdi-plus" @click="addSellerItem(action.action, action.color)"
             :disabled="isSellerItemSelected">{{ action.action }}</v-chip>
         </div>
 
         <!-- Inputs Section -->
 
-        <div v-if="isSellerItemSelected" class="d-flex align-center mb-3">
+        <div v-if="isSellerItemSelected" class=" mb-3">
+          <v-divider class="mt-3 mb-3"></v-divider>
+          <div class="d-flex align-center justify-space-between pl-2 pr-2">
+           <div class="d-flex align-center ">
+              <v-chip :color="action.color" text-color="white" small class="mr-2">
+                {{ action.type }}
+              </v-chip>
+
+              <div class="d-flex align-center" style="border: 1px solid; border-radius: 5px; border-color: black;">
+                <input v-if="actionTime" type="datetime-local" name="datetime" v-model="actionTime" class="mr-3"
+                  @input="sendActionTime" :readonly="action?.type === 'Call Recording'" style="border: 0px transparent;" />
+                <v-btn v-else class="mr-3" icon @click="
+                  showDateTimeInput = true;
+                setCurrentTime();
+                ">
+                  <v-icon>
+                    mdi-calendar
+                  </v-icon>
+                </v-btn>
+              </div>
+           </div>
+            <v-icon class="ml-2" @click="removeSellerItem(index)">
+              mdi-close</v-icon>
+          </div>
+          <div class="d-flex align-center">
+            <v-text-field label="comment" variant="outlined" class="mt-2 ml-2 mr-2" v-model="comment" hide-details
+              density="compact" @input="sendComment"></v-text-field>
+          </div>
           <!-- <v-chip :color="sellerItem.color" text-color="white" small class="mr-3">
                         {{ sellerItem.type }}
                     </v-chip> -->
-          <v-chip :color="action.color" text-color="white" small class="mr-2">
-            {{ action.type }}
-          </v-chip>
-
-          <input v-if="actionTime" type="datetime-local" name="datetime" v-model="actionTime" class="mr-3"
-            @input="sendActionTime"   :readonly="action?.type === 'Call Recording'" />
-          <v-btn v-else class="mr-3" 
-            icon
-          @click="
-            showDateTimeInput = true;
-          setCurrentTime();
-          ">
-            <v-icon  >
-            mdi-calendar
-          </v-icon>
-          </v-btn>
-
-          <v-text-field label="comment" variant="outlined" class="ma-2" v-model="comment"
-            hide-details density="compact"
-            @input="sendComment"></v-text-field>
-
-          <v-icon class="ml-2" @click="removeSellerItem(index)">
-            mdi-close</v-icon>
         </div>
       </div>
     </div>
@@ -92,10 +95,9 @@
         <!-- Tags -->
 
         <div class="d-flex flex-wrap mt-4">
-          <v-chip v-for="action in selfActions[getUser.roles[0]]" :key="action.action"
-            :color="action.color" prepend-icon="mdi-plus"
-            class=" ma-1"
-            @click="addSelfItem(action.action, action.color)" :disabled="isSelfItemSelected">{{ action.action
+          <v-chip v-for="action in selfActions[getUser.roles[0]]" :key="action.action" :color="action.color"
+            prepend-icon="mdi-plus" class=" ma-1" @click="addSelfItem(action.action, action.color)"
+            :disabled="isSelfItemSelected">{{ action.action
             }}</v-chip>
         </div>
 
@@ -125,61 +127,49 @@
       </div>
     </div>
   </div>
-  
+
   <v-dialog v-model="callerListDialog" style="max-width: 80%; max-height: 100vh;">
     <v-card>
       <v-card-title class="pa-0 ma-0 pl-3 pt-3">
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <div>Call Recordings</div>
           <div class="d-flex mr-4 align-center" v-if="!switchIgnore">
-                <label class="mr-2" style="font-size: 15px;">Attached</label>
-                <v-switch v-model="switchInsert" color="primary" density="compact" hide-details></v-switch>
-              </div>
+            <label class="mr-2" style="font-size: 15px;">Attached</label>
+            <v-switch v-model="switchInsert" color="primary" density="compact" hide-details></v-switch>
+          </div>
         </div>
-        
+
       </v-card-title>
       <v-card-text class="pa-0 ma-0">
         <v-container style="max-height: 50vh; overflow: auto;" class="pa-0 ma-0 px-5">
           <!-- <div class="d-flex justify-end" > -->
-            <!-- <div class="d-flex mr-4 align-center">
+          <!-- <div class="d-flex mr-4 align-center">
               <label class="mb-5 mr-2">Ignore</label>
               <v-switch v-model="switchIgnore" color="primary"></v-switch>
             </div> -->
 
-            
+
           <!-- </div> -->
 
-          <v-text-field 
-            v-model="searchCaller" 
-            label="Search Caller" 
-            prepend-inner-icon="mdi-magnify"
-            variant="outlined"
-            hide-details
-            density="compact"
-            clearable></v-text-field>
-            <v-sheet class="scrollable-list">
-          <v-row v-for="(caller, index) in filteredCallers" :key="index" @click="selectedCaller = caller"
-            class="caller-item mb-1" no-gutters
-            :class="{ 'selected-caller-backgroun': selectedCaller === caller }"
-            >
-            <v-col md="2" class="pl-3">
-              <strong>{{ caller.contactName ? caller.contactName : "Unsaved Number" }}</strong>
-              <p>{{ caller.mobileNumber ? caller.mobileNumber : "" }}</p>
-            </v-col>
-            <v-col md="10" class="d-flex align-center pr-3" >
+          <v-text-field v-model="searchCaller" label="Search Caller" prepend-inner-icon="mdi-magnify" variant="outlined"
+            hide-details density="compact" clearable></v-text-field>
+          <v-sheet class="scrollable-list">
+            <v-row v-for="(caller, index) in filteredCallers" :key="index" @click="selectedCaller = caller"
+              class="caller-item mb-1" no-gutters :class="{ 'selected-caller-backgroun': selectedCaller === caller }">
+              <v-col md="2" class="pl-3">
+                <strong>{{ caller.contactName ? caller.contactName : "Unsaved Number" }}</strong>
+                <p>{{ caller.mobileNumber ? caller.mobileNumber : "" }}</p>
+              </v-col>
+              <v-col md="10" class="d-flex align-center pr-3">
 
-              <v-text-field 
-                :value="caller.note" 
-                readonly  
-                variant="outlined"
-                hide-details
-                bg-color="white"
-                density="compact"></v-text-field>
+                <v-text-field :value="caller.note" readonly variant="outlined" hide-details bg-color="white"
+                  density="compact"></v-text-field>
 
-                <v-icon class="ml-2" color="green" size="32px" @click="handleMediaPreview">{{ "mdi-headphones" }}</v-icon>
+                <v-icon class="ml-2" color="green" size="32px" @click="handleMediaPreview">{{ "mdi-headphones"
+                  }}</v-icon>
 
-            </v-col>
-        
+              </v-col>
+
 
             </v-row>
           </v-sheet>
@@ -202,17 +192,11 @@
 
                   </div>
 
-                  <v-text-field 
-                  :value="selectedCaller.note" 
-                  readonly 
-                  variant="outlined"
-                  hide-details
-                  density="compact"
-                  ></v-text-field>
-                  <div class="ml-3">              
+                  <v-text-field :value="selectedCaller.note" readonly variant="outlined" hide-details
+                    density="compact"></v-text-field>
+                  <div class="ml-3">
                     <audio ref="dialogAudioPlayer" controls>
-                      <source
-                      :src="`${apiUrl}/recording?recording=${selectedCaller.recording}`" />
+                      <source :src="`${apiUrl}/recording?recording=${selectedCaller.recording}`" />
                       Your browser does not support the audio element.
                     </audio>
                   </div>
@@ -222,15 +206,15 @@
           </v-row>
           <v-row class="pa-1">
             <v-spacer></v-spacer>
-            <v-btn  variant="outlined" @click="hadleCaller" :disabled="selectedCaller == null">OK</v-btn>
-            <v-btn  class="ml-1" variant="outlined" @click="callerListDialog = false">Close</v-btn>
+            <v-btn variant="outlined" @click="hadleCaller" :disabled="selectedCaller == null">OK</v-btn>
+            <v-btn class="ml-1" variant="outlined" @click="callerListDialog = false">Close</v-btn>
           </v-row>
         </v-col>
 
-       
-        
-        
-        
+
+
+
+
       </v-card-actions>
     </v-card>
   </v-dialog>
@@ -246,7 +230,7 @@ import EventBus from "@/commons/EventBus";
 import { CommunicationTrailStateEnums } from "@/commons/enums";
 import { mapGetters } from "vuex";
 import { DateTime } from "luxon";
-import {buyerActions, sellerActions, selfActions} from "@/commons/CommonChipStyles";
+import { buyerActions, sellerActions, selfActions } from "@/commons/CommonChipStyles";
 
 
 export default {
@@ -259,13 +243,13 @@ export default {
   data() {
     // const currentTime = new Date().toISOString().slice(0, 16);
     return {
-      
+
       CommunicationTrailStateEnums,
       attachment: null,
       action: null,
       actionType: "Seller",
       comment: "",
-   
+
       buyerActions: buyerActions,
       sellerActions: sellerActions,
       selfActions: selfActions,
@@ -297,8 +281,8 @@ export default {
       const query = this.searchCaller.toLowerCase();
       return this.callerList.filter(
         (caller) =>
-        caller.contactName?.toLowerCase().includes(query) ||
-        caller.mobileNumber?.toLowerCase().includes(query)
+          caller.contactName?.toLowerCase().includes(query) ||
+          caller.mobileNumber?.toLowerCase().includes(query)
       );
     },
     apiUrl() {
@@ -337,39 +321,39 @@ export default {
         this.sendActionTime();
       }
     },
-    switchIgnore(newValue, oldValue){
+    switchIgnore(newValue, oldValue) {
       if (newValue !== oldValue) {
         this.getCallerList();
-        this.selectedCaller=null;
-      }
-        },
-
-    switchInsert(newValue, oldValue){
-      if (newValue !== oldValue) {
-        this.getCallerList();
-        this.selectedCaller=null;
+        this.selectedCaller = null;
       }
     },
-    selectedCaller(newValue, oldValue){
-      if(newValue !== oldValue){
+
+    switchInsert(newValue, oldValue) {
+      if (newValue !== oldValue) {
+        this.getCallerList();
+        this.selectedCaller = null;
+      }
+    },
+    selectedCaller(newValue, oldValue) {
+      if (newValue !== oldValue) {
         this.$nextTick(() => {
-        const audioElement = this.$refs.dialogAudioPlayer;
-        if (audioElement) {
-          audioElement.load();
-        }
-      });
+          const audioElement = this.$refs.dialogAudioPlayer;
+          if (audioElement) {
+            audioElement.load();
+          }
+        });
       }
 
     }
-   
-    
 
-    
-  
-},
-  
 
-  
+
+
+
+  },
+
+
+
   mounted() {
     this.updateAttributes();
   },
@@ -393,13 +377,13 @@ export default {
       // this.buyerItem = { type, color };
 
       this.action = { type, color };
-    
+
 
       if (type === "Call Recording") {
-        this.switchIgnore=false;
-        this.switchInsert=false;
+        this.switchIgnore = false;
+        this.switchInsert = false;
         this.getCallerList()
-       
+
 
       } else {
         this.isBuyerItemSelected = true;
@@ -407,8 +391,8 @@ export default {
         EventBus.emit("actionEvent", this.action);
 
       }
-      
-      
+
+
     },
     removeBuyerItem() {
       // this.buyerItem = null;
@@ -421,13 +405,13 @@ export default {
     addSellerItem(type, color) {
       // this.sellerItem = { type, color }; 
       this.action = { type, color };
-   
+
       if (type === "Call Recording") {
-        this.switchIgnore=false;
-        this.switchInsert=false;
+        this.switchIgnore = false;
+        this.switchInsert = false;
         this.getCallerList()
-        
-       
+
+
 
       } else {
         this.isSellerItemSelected = true;
@@ -561,22 +545,22 @@ export default {
       }
     },
     hadleCaller() {
-      if(this.newEntryUserType === 'Buyer'){
-          this.isBuyerItemSelected = true;
+      if (this.newEntryUserType === 'Buyer') {
+        this.isBuyerItemSelected = true;
 
-      }else{
-          this.isSellerItemSelected = true;
-         
+      } else {
+        this.isSellerItemSelected = true;
+
 
       }
-   
-    
-    
+
+
+
 
       this.comment = this.selectedCaller.note;
-      this.callerListDialog = false;    
+      this.callerListDialog = false;
       this.getCallRecording();
-      this.setActionTime((this.selectedCaller.callEndedAt-this.selectedCaller.callDuration+ 5.5*60*60)*1000  )
+      this.setActionTime((this.selectedCaller.callEndedAt - this.selectedCaller.callDuration + 5.5 * 60 * 60) * 1000)
 
       // EventBus.emit("actionEvent", this.action);
 
@@ -591,17 +575,17 @@ export default {
           filterData: [
             {
               property: "ignored",
-              value:this.switchIgnore,
+              value: this.switchIgnore,
               operator: "EQUAL"
             },
             {
-            property: "attached",
-            value: this.switchInsert,
-            operator: "EQUAL",
-            groupingOperator: "AND"
-        }
-        
-         
+              property: "attached",
+              value: this.switchInsert,
+              operator: "EQUAL",
+              groupingOperator: "AND"
+            }
+
+
           ]
         }
 
@@ -633,33 +617,33 @@ export default {
       // this.mediaPreviewDialog = true;
     },
     getCallRecording() {
-    const options = {
+      const options = {
         id: this.selectedCaller.recording,
         responseType: 'blob'
-    };
+      };
 
-    Service.getCallRecording(
+      Service.getCallRecording(
         options,
         (response) => {
-            // Convert response data to a Blob
-            let blob = new Blob([response.data], { type: "audio/mp3" });
+          // Convert response data to a Blob
+          let blob = new Blob([response.data], { type: "audio/mp3" });
 
-            // Convert Blob to a File
-            let file = new File([blob], ""+this.selectedCaller.recording , { type: "audio/mp3" })
-            this.selectedCaller.recordingFile=file;
+          // Convert Blob to a File
+          let file = new File([blob], "" + this.selectedCaller.recording, { type: "audio/mp3" })
+          this.selectedCaller.recordingFile = file;
 
-            this.action.selectedCaller = this.selectedCaller;
+          this.action.selectedCaller = this.selectedCaller;
 
-            console.log("File object:", file); 
+          console.log("File object:", file);
 
-            EventBus.emit("actionEvent", this.action);
-            
+          EventBus.emit("actionEvent", this.action);
+
         },
         (error) => {
-            console.error(error);
+          console.error(error);
         }
-    );
-},
+      );
+    },
 
 
 
@@ -676,10 +660,12 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator {
   height: 24px;
   /* Set desired height */
 }
+
 .selected-caller-backgroun {
-  background-color: #bbc6d1 !important;/* Vuetify primary blue */
+  background-color: #bbc6d1 !important;
+  /* Vuetify primary blue */
   color: black;
-   
+
 }
 
 .caller-item {
@@ -697,9 +683,14 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator {
 .caller-item:hover {
   background-color: #f0f0f0;
 }
+
 .scrollable-list {
   max-height: 600px;
   overflow-y: auto;
   padding: 10px;
+}
+
+textarea:focus, input:focus{
+    outline: none;
 }
 </style>
