@@ -1,7 +1,7 @@
 <template>
   <div class="content-wrap">
     <v-row class="rowContainerWrapper">
-      <v-col cols="12" class="colContainerWrapper pa-3" >
+      <v-col cols="12" class="colContainerWrapper pa-3">
 
         <v-card style="height:100vh;">
           <v-card-title>
@@ -20,9 +20,7 @@
 
                     ])" class="d-flex mr-4 align-center">
                       <label class=" mr-2">Ignore</label>
-                      <v-switch 
-                      hide-details
-                      v-model="switchIgnore" color="primary" density="compact"></v-switch>
+                      <v-switch hide-details v-model="switchIgnore" color="primary" density="compact"></v-switch>
                     </div>
 
                     <div class="d-flex mr-4 align-center" v-if="!switchIgnore">
@@ -31,7 +29,7 @@
                     </div>
                   </div>
 
-                  <v-text-field variant="outlined" density="compact" hide-details single-line dense 
+                  <v-text-field variant="outlined" density="compact" hide-details single-line dense
                     v-model="searchCaller" label="Search Caller" prepend-inner-icon="mdi-magnify"
                     clearable></v-text-field>
                   <v-container style="overflow-y: auto;">
@@ -45,15 +43,14 @@
                       </v-col>
                       <v-col md="10" class="d-flex align-center pr-3">
 
-                        <v-text-field 
-                        bg-color="white"
-                        dense density="compact" variant="outlined" hide-details :value="caller.note"
-                          readonly></v-text-field>
+                        <v-text-field bg-color="white" dense density="compact" variant="outlined" hide-details
+                          :value="caller.note" readonly></v-text-field>
 
-                          <v-icon class="ml-2" color="green" size="32px" @click="handleMediaPreview">{{ "mdi-headphones" }}</v-icon>
+                        <v-icon class="ml-2" color="green" size="32px" @click="handleMediaPreview">{{ "mdi-headphones"
+                          }}</v-icon>
 
                       </v-col>
-                      
+
 
                     </v-row>
                   </v-container>
@@ -64,17 +61,16 @@
 
             </v-row>
             <v-divider class="my-3"></v-divider>
-            <v-row  style="flex-basis: 20%; height: 25vh;" v-if="selectedCaller">
+            <v-row style="flex-basis: 20%; height: 25vh;" v-if="selectedCaller">
               <v-col>
                 <v-card class="selected-caller pa-3">
 
                   <div class="pa-3 mb-3">
                     <v-row>
                       <v-row align-content="center">
-                        <v-btn-toggle :disabled="!selectedProperty" v-model="entryUserType" mandatory  color="rgb(95, 158, 160)"
-                          density="compact"
-                          style="border: 1px solid; border-color: gainsboro;"
-                          variant="flat" divided>
+                        <v-btn-toggle :disabled="!selectedProperty" v-model="entryUserType" mandatory
+                          color="rgb(95, 158, 160)" density="compact"
+                          style="border: 1px solid; border-color: gainsboro;" variant="flat" divided>
                           <v-btn :value="CommunicationTrailStateEnums.SELLER"> Seller </v-btn>
                           <v-btn :value="CommunicationTrailStateEnums.BUYER"> Buyer</v-btn>
                           <v-btn :value="CommunicationTrailStateEnums.SELF"> Self </v-btn>
@@ -87,6 +83,7 @@
                           </span>
                           <v-combobox v-if="buyersList.length != 0" v-model="selectedBuyerId" :items="buyersList"
                             style="width: 250px" item-value="buyerId" item-title="displayText" class="ml-3"
+                            placeholder="No Buyer Selected"
                             variant="outlined" dense density="compact" hide-details></v-combobox>
 
                         </div>
@@ -103,19 +100,20 @@
                     <div class="d-flex align-center justify-space-between">
                       <span>Selected Caller </span>
                       <div>
-                        Property ID : 
-                        
+                        Property ID :
+
                         <span v-if="selectedProperty">
                           {{ selectedProperty.propertyId }}
                         </span>
                         <span v-else style="color: red;">
                           No Property Selected
                         </span>
-                        
-                        <v-btn class="ml-2" variant="outlined" @click="drawer = true;"> {{ selectedProperty ? 'Change' : 'Add' }} </v-btn>
+
+                        <v-btn class="ml-2" variant="outlined" @click="drawer = true;"> {{ selectedProperty ? 'Change' :
+                          'Add' }} </v-btn>
                       </div>
                     </div>
-                    
+
                   </v-card-title>
                   <v-card-text>
                     <div class="d-flex">
@@ -165,8 +163,7 @@
         <v-col v-if="selectedCaller" style="border-left-style: solid; border-left-color: #c6c2c2;">
           <div class="pa-3">
             <v-row class="d-flex justify-end">
-              <v-btn variant="outlined" density="compact" size="x-large"
-                @click="drawer = false">
+              <v-btn variant="outlined" density="compact" size="x-large" @click="drawer = false">
                 <!-- @click="selectedCaller = null; selectedProperty = null; selectedBuyerId = null"> -->
                 <v-icon>mdi-close</v-icon>
               </v-btn>
@@ -192,8 +189,7 @@
 
             <v-row>
               <v-select :disabled="isPropertyDetailsDisabled" item-title="name" item-value="value"
-                v-model="transactionType"
-                :items="[{ name: 'Rent', value: 'RENT', }, { name: 'Sell', value: 'SELL', }, { name: 'Both', value: '' }]"
+                v-model="transactionType" :items="[{ name: 'Rent', value: 'RENT', }, { name: 'Sell', value: 'SELL', }]"
                 variant="outlined" density="compact" hide-details dense></v-select>
             </v-row>
 
@@ -210,7 +206,7 @@
             <v-row>
               <v-col style="height:400px; overflow-y: scroll;">
                 <v-row v-for="(item, index) in items" :key="index"
-                  @click="selectedProperty = item; entryUserType = CommunicationTrailStateEnums.SELLER">
+                  @click="selectedProperty = item; entryUserType = CommunicationTrailStateEnums.SELLER; drawer = false">
                   <v-card class="pa-2 mx-auto mt-2" width="100%" outlined height="100px" style="cursor: pointer;"
                     :color="selectedProperty ? selectedProperty.propertyId == item.propertyId ? '#b6b2b2' : '' : ''">
 
@@ -233,39 +229,35 @@
 
             </v-row>
 
-            <v-row>
-              <div style="
+            <v-row style="
                     display: flex;
-                    justify-content: start;
+                    justify-content: space-between;
                     align-items: center;
                   " class="main-btn-theme-class">
-                <div>
-                  <v-btn density="compact" style="min-width: 0; padding: 0; margin: 5px">
-                    <v-icon style="min-width: 0; padding: 0">mdi-tune</v-icon>
-                  </v-btn>
+              <div>
+                <v-btn density="compact" style="min-width: 0; padding: 0; margin: 5px">
+                  <v-icon style="min-width: 0; padding: 0">mdi-tune</v-icon>
+                </v-btn>
 
-                  <v-btn density="compact" style="min-width: 0; padding: 0; margin: 5px" @click="reloadList">
-                    <v-icon style="min-width: 0; padding: 0">mdi-refresh</v-icon>
-                  </v-btn>
-                </div>
+                <v-btn density="compact" style="min-width: 0; padding: 0; margin: 5px" @click="reloadList">
+                  <v-icon style="min-width: 0; padding: 0">mdi-refresh</v-icon>
+                </v-btn>
+              </div>
 
-                <div>
-                  <div class="pagination" style="display: flex; align-items: center; justify-content: center;">
-                    <v-btn variant="text" @click="firstPage" :disabled="currentPage === 1">
-                      <v-icon>mdi-page-first</v-icon>
-                    </v-btn>
-                    <v-btn variant="text" @click="prevPage" :disabled="currentPage === 1">
-                      <v-icon>mdi-chevron-left</v-icon>
-                    </v-btn>
-                    <span> {{ currentPage }} of {{ totalPages }}</span>
-                    <v-btn variant="text" @click="nextPage" :disabled="currentPage === totalPages">
-                      <v-icon>mdi-chevron-right</v-icon>
-                    </v-btn>
-                    <v-btn variant="text" @click="lastPage" :disabled="currentPage === totalPages">
-                      <v-icon>mdi-page-last</v-icon>
-                    </v-btn>
-                  </div>
-                </div>
+              <div class="pagination" style="display: flex; align-items: center; justify-content: center;">
+                <v-btn variant="text" @click="firstPage" :disabled="currentPage === 1">
+                  <v-icon>mdi-page-first</v-icon>
+                </v-btn>
+                <v-btn variant="text" @click="prevPage" :disabled="currentPage === 1">
+                  <v-icon>mdi-chevron-left</v-icon>
+                </v-btn>
+                <span> {{ currentPage }} of {{ totalPages }}</span>
+                <v-btn variant="text" @click="nextPage" :disabled="currentPage === totalPages">
+                  <v-icon>mdi-chevron-right</v-icon>
+                </v-btn>
+                <v-btn variant="text" @click="lastPage" :disabled="currentPage === totalPages">
+                  <v-icon>mdi-page-last</v-icon>
+                </v-btn>
               </div>
             </v-row>
           </div>
@@ -323,7 +315,7 @@ export default {
       selectedBuyerId: null,
       buyersList: [],
 
-      transactionType: '',
+      transactionType: 'RENT',
       propertyClass: PropertyTypeEnums.APARTMENT,
       searchStr: null,
       PropertyTypeEnums,
@@ -538,6 +530,8 @@ export default {
       };
       console.log(options.data);
       this.setProcessing(false);
+
+      this.Alert.success("Added to Communication Trail", false);
 
       Service.createCommunicationTrail(
         options,
@@ -1198,11 +1192,11 @@ export default {
 
 </script>
 <style scoped>
-
 .selected-caller-background {
-  background-color: #bbc6d1 !important;/* Vuetify primary blue */
+  background-color: #bbc6d1 !important;
+  /* Vuetify primary blue */
   color: black;
-   
+
 }
 
 .caller-item {
@@ -1221,7 +1215,5 @@ export default {
   background-color: #f0f0f0;
 }
 
-.caller-item:hover {
-  
-}
+.caller-item:hover {}
 </style>
