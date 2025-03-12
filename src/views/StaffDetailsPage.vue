@@ -105,7 +105,17 @@
                   class="px-3 pt-3"
                   :class="!showDetails ? 'pb-3' : ''"
                 >
-                  Staff Member Information
+                
+                  <span>
+                    Staff Member Information
+                  </span>
+                  <span v-if="!showDetails">
+                    &nbsp; : &nbsp; {{
+                      staffObj.fullName && staffObj.salutation
+                            ? staffObj.salutation + " " + staffObj.fullName
+                            : "---"
+                    }}
+                  </span>
                 </div>
                 <v-icon
                   v-if="showDetails"
@@ -126,7 +136,7 @@
               </v-row>
               <div v-if="showDetails" style="flex: 0">
                 <v-row class="rowContainerWrapper">
-                  <v-col cols="3">
+                  <v-col cols="6" style="padding-top:0px;">
                     <div style="display: flex; gap: 3%; align-items: center">
                       <div class="info-header">Name :</div>
                       <div class="info-text">
@@ -138,7 +148,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="3">
+                  <v-col cols="6" style="padding-top:0px;">
                     <div
                       style="
                         display: flex;
@@ -184,7 +194,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="3">
+                  <v-col cols="6" style="padding-top:0px;">
                     <div
                       style="
                         display: flex;
@@ -201,7 +211,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="3">
+                  <v-col cols="6" style="padding-top:0px;">
                     <div
                       style="
                         display: flex;
@@ -220,7 +230,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="3">
+                  <v-col cols="6" style="padding-top:0px;">
                     <div
                       style="
                         display: flex;
@@ -235,7 +245,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="3">
+                  <v-col cols="6" style="padding-top:0px;">
                     <div
                       style="
                         display: flex;
@@ -254,7 +264,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="3">
+                  <v-col cols="6" style="padding-top:0px;">
                     <div
                       style="
                         display: flex;
@@ -273,7 +283,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="3">
+                  <v-col cols="6" style="padding-top:0px;">
                     <div
                       style="
                         display: flex;
@@ -897,13 +907,13 @@ export default {
         //   minWidth: "150px",
         // },
       ],
-      itemsPerPage: 4,
+      itemsPerPage: 5,
       loading: false,
       loadingData: false,
       items: [],
       currentPage: 1,
       drawer: false,
-      showDetails: true,
+      showDetails: false,
       searchStr: "",
       totalCount: 0,
       selectedProperty: {},

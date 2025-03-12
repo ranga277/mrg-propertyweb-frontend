@@ -29,12 +29,13 @@
               </v-row> -->
   
               <v-row class="ma-1">
-                <label class="mb-1 mt-3"><strong> Title</strong> </label>
-                <br />
+                <!-- <label class="mb-1 mt-3"><strong> Title</strong> </label>
+                <br /> -->
+                <Strong>{{ formattedAppointmentTitle }}</Strong>
   
-                <input
+                <!-- <input
                   type="text"
-                  placeholder="Appointment Title"
+                  
                   v-model="eventData.title"
                   style="
                     width: 500px;
@@ -44,7 +45,8 @@
                     box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
                   "
                   class="rounded-lg pa-2"
-                />
+                  readonly
+                /> -->
               </v-row>
               <!-- Date and Time Inputs -->
               <v-row class="align-center justify-left">
@@ -150,7 +152,7 @@
                   >Field Officer</v-chip>   
                 </v-col>
                 <v-col cols="4">
-                  <p>{{ appointmentDetails.officer}}</p>
+                  <p>{{ appointmentDetails.officer?.displayText}}</p>
                 </v-col>
               </v-row>
   
@@ -390,6 +392,20 @@
         if (!this.inputEmail) return false;
         return /.+@.+\..+/.test(this.inputEmail);
       },
+
+      formattedAppointmentTitle() {
+    const type = this.appointmentDetails.type;
+    const formattedType = type ? type.charAt(0).toUpperCase() + type.slice(1).toLowerCase() : "";
+    const officer=this.appointmentDetails.officer? "/ "+this.appointmentDetails.officer?.displayText :"";
+
+    const title=`${formattedType}-${this.propertyDetailObj.propertyId} / 
+            ${this.propertyDetailObj.sellerName} / 
+            ${this.appointmentDetails.buyer.displayText} 
+            ${officer}`;
+  
+    
+    return title;
+  }
     },
     props: {
       dialogVisible: Boolean,
@@ -398,7 +414,9 @@
       appointmentDetails:Object
     },
     mounted(){
+   
       
+     
 
     },
     watch: {
@@ -437,9 +455,17 @@
           this.eventData. requestObj.locationLongitude=79.89480650658733;
   
         }
-      }
+      },
+     
+    
+  },
+        
+        
+     
   
-    },
+  
+
+ 
     components: {
       SetAcceptableLocation,
     },
@@ -448,9 +474,16 @@
       setData(){      
       this.eventData.startDate=this.appointmentDetails.date;
       this.eventData.startTime=this.appointmentDetails.time;
+    
       console.log(this.appointmentDetails.buyer);
-      const buyerEmail= this.appointmentDetails.buyer.buyerEmails.length>0? this.appointmentDetails.buyer.buyerEmails[0]: "";
-      this.eventData.inviteesList.push(buyerEmail);
+
+      if(this.appointmentDetails.buyer.buyerEmails.length>0){
+        this.eventData.inviteesList.push(this.appointmentDetails.buyer.buyerEmails[0]);
+
+        
+      }
+ 
+      
       
       this.getSeller();
 
@@ -579,6 +612,7 @@
             item.locations[0].dsDivision;
         }
       },
+
     },
   };
   </script>

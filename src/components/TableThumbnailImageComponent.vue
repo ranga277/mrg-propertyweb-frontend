@@ -4,9 +4,9 @@
     style="border-radius: 15px; position: relative; overflow: hidden"
     :src="item.imageUrl"
     lazy-src="../assets/placeholder.png"
-    max-height="100"
-    max-width="120"
-    min-width="120"
+    max-height="50"
+    max-width="60"
+    min-width="60"
     cover
     @load="load(item)"
     @error="error(item)"
@@ -20,7 +20,9 @@
           indeterminate
           color="blue-grey darken-1"
         ></v-progress-circular>
-        {{ item.imageUrl ? "" : "No Image" }}
+        <span style="text-align: center;">
+          {{ item.imageUrl ? "" : "No Image" }}
+        </span>
       </v-row>
     </template>
     <template v-slot:default>
