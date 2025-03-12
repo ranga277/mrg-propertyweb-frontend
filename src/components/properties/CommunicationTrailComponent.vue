@@ -1,42 +1,27 @@
 <template>
-  <div
-    v-if="activeTab === tabType.COMMUNICATION_TRAIL"
-    style="display: flex; flex-direction: column; flex: 1 0 auto"
-  >
+  <div v-if="activeTab === tabType.COMMUNICATION_TRAIL" style="display: flex; flex-direction: column; flex: 1 0 auto">
     <v-row class="rowContainerWrapper" style="display: flex; flex: 1 0 auto">
       <!-- change the Communication Trail card -->
-      <v-col
-        cols="4"
-        class="pl-0 pr-1"
-        style="display: flex; flex-direction: column; flex: 1 0 auto"
-      >
+      <v-col cols="4" class="pl-0 pr-1" style="display: flex; flex-direction: column; flex: 1 0 auto">
         <v-card class="mb-4" elevation="2" style="border-radius: 15px">
-          <v-card-title
-            class="d-flex justify-space-between align-center"
-            style="background-color: #eae0d5"
-          >
+          <v-card-title class="d-flex justify-space-between align-center" style="background-color: #eae0d5">
             <div>
               <!-- <v-icon color="grey mr-2">mdi-file-document</v-icon> -->
               <span style="font-size: 18px;">Communication Trail</span>
             </div>
 
-            <v-btn
-              v-if="
-                selectedCommunicationTrailEntry != null &&
-                newCommunicationTrailEntry == null &&
-                !updatedOn &&
-                checkUserPermissions([
-                  UserRoleEnums.CEO,
-                  UserRoleEnums.MANAGER,
-                  UserRoleEnums.BDE,
-                  UserRoleEnums.FRANCHISEE,
-                  UserRoleEnums.TC,
-                ])
-              "
-              @click="addNewCommunicationTrailEntry()"
-              size="25"
-              class="rounded-lg"
-            >
+            <v-btn v-if="
+              selectedCommunicationTrailEntry != null &&
+              newCommunicationTrailEntry == null &&
+              !updatedOn &&
+              checkUserPermissions([
+                UserRoleEnums.CEO,
+                UserRoleEnums.MANAGER,
+                UserRoleEnums.BDE,
+                UserRoleEnums.FRANCHISEE,
+                UserRoleEnums.TC,
+              ])
+            " @click="addNewCommunicationTrailEntry()" size="25" class="rounded-lg">
               <v-icon color="grey-1">mdi-plus</v-icon>
             </v-btn>
           </v-card-title>
@@ -50,112 +35,71 @@
             </template>
           </v-tabs>
         </v-card>
-        <v-card
-          outlined
-          class="px-0 py-0"
-          style="flex: 1 0 auto; overflow-y: auto; height: 100px"
-          v-if="activeListTab == tabType.COMMUNICATION_TRAIL"
-        >
-          <template
-            v-for="(data, actionAt) in communicationTrailData"
-            :key="actionAt"
-          >
-            <div
-              style="padding: 20px 20px 0 20px; border-bottom: 1px solid #ccc"
-            >
+        <v-card outlined class="px-0 py-0" style="flex: 1 0 auto; overflow-y: auto; height: 100px"
+          v-if="activeListTab == tabType.COMMUNICATION_TRAIL">
+          <template v-for="(data, actionAt) in communicationTrailData" :key="actionAt">
+            <div style="padding: 20px 20px 0 20px; border-bottom: 1px solid #ccc">
               <v-row>
                 <v-col cols="12">
                   <strong>{{ actionAt }}</strong>
                 </v-col>
               </v-row>
-              <v-row
-                class="align-top mb-3"
-                :style="{
-                  backgroundColor:
-                    selectedCommunicationTrailEntry === item
-                      ? '#E4E6F0'
-                      : '#F9FAFC',
-                }"
-                 style="border-radius: 10px;"
-                v-for="(item, index) in data"
-                :key="index"
-                @click="
+              <v-row class="align-top mb-3" :style="{
+                backgroundColor:
+                  selectedCommunicationTrailEntry === item
+                    ? '#E4E6F0'
+                    : '#F9FAFC',
+              }" style="border-radius: 10px;" v-for="(item, index) in data" :key="index" @click="
                   selectedCommunicationTrailEntry = item;
-                  newCommunicationTrailEntry = null;
-                  updatedOn = false;
-                  this.attachments = [];
-                "
-              >
+                newCommunicationTrailEntry = null;
+                updatedOn = false;
+                this.attachments = [];
+                ">
                 <v-col cols="12">
-                  <v-row
-                    class="d-flex align-center justify-space-between"
-                   
-                    no-gutters
-                  >
-                    <v-col
-                      cols="auto"
-                      style="display: flex; align-items: center; gap: 4px"
-                    >
-                      <p
-                        :style="{
-                          color: item.type === 'Buyer' ? '#42a5f5' : '#ef5350',
-                        }"
-                      >
-                        <v-chip 
-                          color="#1A237E"
-                        v-if="item.type === 'Property State'">
+                  <v-row class="d-flex align-center justify-space-between" no-gutters>
+                    <v-col cols="auto" style="display: flex; align-items: center; gap: 4px">
+                      <p :style="{
+                        color: item.type === 'Buyer' ? '#42a5f5' : '#ef5350',
+                      }">
+                        <v-chip color="#1A237E" v-if="item.type === 'Property State'">
                           <span style="font-size:14px;">
-                          {{ item.type }} :
+                            {{ item.type }} :
                           </span>
                         </v-chip>
-                          <span style="font-size:14px;" v-else>
+                        <span style="font-size:14px;" v-else>
                           {{ item.type }} :
-                          </span>
+                        </span>
                       </p>
                     </v-col>
-                    <v-col cols="auto" class="ml-3"
-                      >
+                    <v-col cols="auto" class="ml-3">
                       <span style="font-size:14px">
                         {{
-                        item.type == "Promotion"
-                          ? item.referenceId
-                          : underScoreRemove(item.ownerName)
-                      }}
+                          item.type == "Promotion"
+                            ? item.referenceId
+                            : underScoreRemove(item.ownerName)
+                        }}
                       </span>
                     </v-col>
 
                     <v-col cols="auto" class="d-flex flex-column ml-auto">
                       <!-- Top Row -->
                       <v-row no-gutters>
-                        <div
-                          v-for="(count, mediaType) in groupAttachments(
-                            item.attachments
-                          )"
-                          :key="mediaType"
-                        >
-                          <v-badge
-                            v-if="count > 0"
-                            :value="count"
-                            color="white"
-                            overlap
-                            bottom
-                            right
-                          >
+                        <div v-for="(count, mediaType) in groupAttachments(
+                          item.attachments
+                        )" :key="mediaType">
+                          <v-badge v-if="count > 0" :value="count" color="white" overlap bottom right>
                             <template v-slot:badge>
-                              <span
-                                style="font-size: 12px; font-weight: bold"
-                                >{{ count }}</span
-                              >
+                              <span style="font-size: 12px; font-weight: bold">{{ count }}</span>
                             </template>
                             <v-icon color="green" size="26px">
                               {{
                                 mediaType === "audio"
                                   ? "mdi-headphones"
                                   : mediaType === "image"
-                                  ? "mdi-image"
-                                  : "mdi-link-variant"
-                                  ? "mdi-image"
-                                  : "mdi-link-variant"
+                                    ? "mdi-image"
+                                    : "mdi-link-variant"
+                                      ? "mdi-image"
+                                      : "mdi-link-variant"
                               }}
                             </v-icon>
                           </v-badge>
@@ -163,83 +107,57 @@
                       </v-row>
                     </v-col>
                   </v-row>
-                  <v-row
-                    class="d-flex align-center mb-2"
-                    no-gutters
-                    v-if="item.type == 'Promotion'"
-                  >
-                    <v-col cols="auto"
-                      ><v-chip>{{
-                        underScoreRemove(item.ownerName)
-                      }}</v-chip></v-col
-                    >
+                  <v-row class="d-flex align-center mb-2" no-gutters v-if="item.type == 'Promotion'">
+                    <v-col cols="auto"><v-chip>{{
+                      underScoreRemove(item.ownerName)
+                    }}</v-chip></v-col>
                   </v-row>
                   <v-row class="d-flex align-center mb-2" no-gutters v-if="item.action !== 'State'">
                     <v-col cols="auto">
-                      <v-chip
-                        :color="getChipColor(item.type, item.action)"
-                        text-color="amber darken-2"
-                        >{{item.action }}</v-chip
-                      >
+                      <v-chip :color="getChipColor(item.type, item.action)" text-color="amber darken-2">{{ item.action
+                        }}</v-chip>
                     </v-col>
 
                     <v-col cols="auto" class="ml-3">
-                      {{ getReadableTime(item.actionAt)}}
+                      {{ getReadableTime(item.actionAt) }}
                     </v-col>
                   </v-row>
                   <v-row no-gutters>
-                    <v-col cols="auto"
-                      >{{
-                        item.comment?.length > 34
-                          ? item.comment.slice(0, 34) + " ..."
-                          : item.comment
-                      }}
+                    <v-col cols="auto">{{
+                      item.comment?.length > 34
+                        ? item.comment.slice(0, 34) + " ..."
+                        : item.comment
+                    }}
                     </v-col>
                   </v-row>
                 </v-col>
                 <v-row no-gutters>
                   <v-col cols="auto" class="d-flex flex-column ml-auto">
-                    <span style="font-size: 12px; color:#7925ea"
-                    >Created at :
-                    {{
-                      getReadableDateTime(item.createdAt)
-                    }}</span
-                    >
+                    <span style="font-size: 12px; color:#7925ea">Created at :
+                      {{
+                        getReadableDateTime(item.createdAt)
+                      }}</span>
                   </v-col>
                   <v-col v-if=item.updatedAt cols="auto" class="d-flex flex-column ml-auto ">
-                    <span style="font-size: 12px;"
-                      >Updated At :                    
+                    <span style="font-size: 12px;">Updated At :
                       {{
                         getReadableDateTime(item.updatedAt)
-                      }}</span
-                    >
+                      }}</span>
                   </v-col>
                 </v-row>
               </v-row>
             </div>
           </template>
         </v-card>
-        <v-card
-          outlined
-          class="px-0 py-0"
-          style="flex: 1 0 auto; overflow-y: auto; height: 100px"
-          v-else
-        >
+        <v-card outlined class="px-0 py-0" style="flex: 1 0 auto; overflow-y: auto; height: 100px" v-else>
           <div>
             <v-list class="appointment-list">
               <h4 class="appointment-list-title">Appointments</h4>
 
-              <template
-                v-for="(appointmentsList, groupedDate) in sortedAppointments"
-                :key="groupedDate"
-              >
+              <template v-for="(appointmentsList, groupedDate) in sortedAppointments" :key="groupedDate">
                 <div class="date-group">
                   <h5 class="appointment-list-title">{{ groupedDate }}</h5>
-                  <v-list-item
-                    v-for="(appointment, index) in appointmentsList"
-                    :key="index"
-                    class="appointment-item"
-                  >
+                  <v-list-item v-for="(appointment, index) in appointmentsList" :key="index" class="appointment-item">
                     <v-card class="w-100">
                       <v-card-text>
                         <div class="d-flex justify-space-between align-center">
@@ -252,24 +170,16 @@
                               formattedAppointment(appointment).time
                             }}</span>
                           </div>
-                          <v-chip
-                            color="blue lighten-4"
-                            text-color="blue"
-                            small
-                            >{{ appointment.eventType }}</v-chip
-                          >
+                          <v-chip color="blue lighten-4" text-color="blue" small>{{ appointment.eventType }}</v-chip>
                         </div>
                         <div class="mt-2">
                           <strong>{{ appointment.summary }}</strong>
                         </div>
-                        <div
-                          class="pa-2 rounded-lg mt-2 ml-5"
-                          style="
+                        <div class="pa-2 rounded-lg mt-2 ml-5" style="
                             border: gainsboro solid 1px;
                             min-height: 50px;
                             font-size: 12px;
-                          "
-                        >
+                          ">
                           {{ getLastSegment(appointment.description) }}
                         </div>
                       </v-card-text>
@@ -281,26 +191,17 @@
           </div>
         </v-card>
       </v-col>
-      <v-col
-        cols="8"
-        class="pl-1 pr-0"
-        style="display: flex; flex-direction: column; flex: 1 0 auto"
-      >
-        <div
-          class="pa-3"
-          style="
+      <v-col cols="8" class="pl-1 pr-0" style="display: flex; flex-direction: column; flex: 1 0 auto">
+        <div class="pa-3" style="
             border: gainsboro solid 1px;
             flex: 1 0 auto;
             overflow-y: auto;
             height: 100px;
-          "
-        >
-          <div
-            v-if="
-              selectedCommunicationTrailEntry != null &&
-              newCommunicationTrailEntry == null
-            "
-          >
+          ">
+          <div v-if="
+            selectedCommunicationTrailEntry != null &&
+            newCommunicationTrailEntry == null
+          ">
             <div v-if="!updatedOn">
               <span class="font-weight-black"> Preview </span>
 
@@ -308,14 +209,12 @@
                 <v-row class="d-flex align-start pa-0">
                   <v-col md="8">
                     <v-row class="d-flex align-center pa-0 ma-1">
-                      <p
-                        :style="{
-                          color:
-                            selectedCommunicationTrailEntry.type === 'Buyer'
-                              ? '#42a5f5'
-                              : '#ef5350',
-                        }"
-                      >
+                      <p :style="{
+                        color:
+                          selectedCommunicationTrailEntry.type === 'Buyer'
+                            ? '#42a5f5'
+                            : '#ef5350',
+                      }">
                         {{ selectedCommunicationTrailEntry.type }} :
                       </p>
                       <!-- <span v-if="selectedCommunicationTrailEntry.type=='Property State'" class="ml-1">
@@ -328,11 +227,8 @@
                       }}</span>
                     </v-row>
                     <v-row class="d-flex align-center pa-0 ma-1">
-                      <v-chip
-                        color="amber lighten-4 mr-1"
-                        text-color="amber darken-2"
-                        >{{ selectedCommunicationTrailEntry.action }}</v-chip
-                      >
+                      <v-chip color="amber lighten-4 mr-1" text-color="amber darken-2">{{
+                        selectedCommunicationTrailEntry.action }}</v-chip>
                       <span>{{
                         getReadableDateTime(
                           selectedCommunicationTrailEntry.actionAt
@@ -347,56 +243,34 @@
                       </v-col>
                     </v-row>
                   </v-col>
-                  <v-col
-                    cols="2"
-                    v-if="
-                      checkUserPermissions([
-                        UserRoleEnums.CEO,
-                        UserRoleEnums.MANAGER,
-                        UserRoleEnums.BDE,
-                        UserRoleEnums.FRANCHISEE,
-                      ])
-                    "
-                    class="ml-auto"
-                  >
-                    <v-btn
-                      style="color: #0000a0; padding: 3px;"
-                      min-width="100px"
-                      @click="(updatedOn = true), getEnrty()"
-                      >Update Entry</v-btn
-                    >
+                  <v-col cols="2" v-if="
+                    checkUserPermissions([
+                      UserRoleEnums.CEO,
+                      UserRoleEnums.MANAGER,
+                      UserRoleEnums.BDE,
+                      UserRoleEnums.FRANCHISEE,
+                    ])
+                  " class="ml-auto">
+                    <v-btn style="color: #0000a0; padding: 3px;" min-width="100px"
+                      @click="(updatedOn = true), getEnrty()">Update Entry</v-btn>
                   </v-col>
-                  <v-col
-                    cols="2"
-                    v-if="
-                      checkUserPermissions([UserRoleEnums.TC]) &&
-                      (propertyDetailObj.status ===
-                        PropertyStatusEnums.TRANSACTION_PENDING ||
-                        propertyDetailObj.status ===
-                          PropertyStatusEnums.TRANSACTION_COMPLETED)
-                    "
-                    class="ml-auto"
-                  >
-                    <v-btn
-                      style="color: #0000a0"
-                      min-width="100px"
-                      @click="(updatedOn = true), getEnrty()"
-                      >Update Entry</v-btn
-                    >
+                  <v-col cols="2" v-if="
+                    checkUserPermissions([UserRoleEnums.TC]) &&
+                    (propertyDetailObj.status ===
+                      PropertyStatusEnums.TRANSACTION_PENDING ||
+                      propertyDetailObj.status ===
+                      PropertyStatusEnums.TRANSACTION_COMPLETED)
+                  " class="ml-auto">
+                    <v-btn style="color: #0000a0" min-width="100px" @click="(updatedOn = true), getEnrty()">Update
+                      Entry</v-btn>
                   </v-col>
-                  <v-col
-                    cols="2"
-                    v-if="
-                      checkUserPermissions([
-                        UserRoleEnums.CEO,
-                        UserRoleEnums.MANAGER,
-                      ])
-                    "
-                  >
-                    <v-btn style="color: red" @click="updatedOn = false"
-                    min-width="100px"
-                      >Delete Entry</v-btn
-                    >
+                  <v-col cols="2" v-if="
+                    checkUserPermissions([
+                      UserRoleEnums.CEO,
+                      UserRoleEnums.MANAGER,
+                    ])
+                  ">
+                    <v-btn style="color: red" @click="updatedOn = false" min-width="100px">Delete Entry</v-btn>
                   </v-col>
                 </v-row>
               </div>
@@ -408,188 +282,102 @@
                 <v-row class="d-flex align-cente mt-2">
                   <v-col cols="6" class="ma-0 pr-0 no-gutters">
                     <div class="d-flex" v-if="newEntryUserType === 'Buyer'">
-                      <v-chip
-                        color="blue lighten-4 mb-1 mr-2"
-                        text-color="red darken-2"
-                        v-if="newEntryUserType === 'Buyer'"
-                      >
+                      <v-chip color="blue lighten-4 mb-1 mr-2" text-color="red darken-2"
+                        v-if="newEntryUserType === 'Buyer'">
                         Buyer
                       </v-chip>
                       <p>{{ selectedCommunicationTrailEntry.ownerName }}</p>
                     </div>
 
                     <div class="d-flex" v-if="newEntryUserType === 'Seller'">
-                      <v-chip
-                        color="red lighten-4 mb-1 mr-2"
-                        text-color="red darken-2"
-                      >
+                      <v-chip color="red lighten-4 mb-1 mr-2" text-color="red darken-2">
                         Seller
                       </v-chip>
                       <!-- <v-btn>Add Call Record</v-btn> -->
                     </div>
-                    <v-chip
-                      color="blue lighten-4 ma-1"
-                      text-color="red darken-2"
-                      v-if="newEntryUserType === 'Self'"
-                    >
+                    <v-chip color="blue lighten-4 ma-1" text-color="red darken-2" v-if="newEntryUserType === 'Self'">
                       {{ this.getUser.roles[0] }}
                     </v-chip>
-                   
+
                   </v-col>
-                 
+
                 </v-row>
 
-              
-                <AddAppoinment  v-if="newEntryUserType != 'Buyer'"
-                :calanderList="calanderList"
-                :dialogVisible="dialogVisible"
-                :propertyDetailObj="propertyDetailObj"
-                @appointment-create-clicked="handleCreate"
-                ref="childRef"
-              ></AddAppoinment>
+
+                <AddAppoinment v-if="newEntryUserType != 'Buyer'" :calanderList="calanderList"
+                  :dialogVisible="dialogVisible" :propertyDetailObj="propertyDetailObj"
+                  @appointment-create-clicked="handleCreate" ref="childRef">
+                </AddAppoinment>
 
 
-        <AddBuyerAppointment  v-if="newEntryUserType == 'Buyer'"
-        :calanderList="calanderList"
-                :dialogVisible="dialogVisible"
-                :propertyDetailObj="propertyDetailObj"
-                :selectedBuyer="selectedBuyerId"                
-                ref="childRef"
-                @buyer-appointment-create-clicked="handleCreateBuyerAppointment"
-                
-        
-        >
+                <AddBuyerAppointment v-if="newEntryUserType == 'Buyer'" :calanderList="calanderList"
+                  :dialogVisible="dialogVisible" :propertyDetailObj="propertyDetailObj" :selectedBuyer="selectedBuyerId"
+                  ref="childRef" @buyer-appointment-create-clicked="handleCreateBuyerAppointment">
 
-        </AddBuyerAppointment>
-                <AddAction
-                  :newEntryUserType="newEntryUserType"
-                  :resetKey="resetKey"
-                  :selectedCommunicationTrailEntry="
-                    selectedCommunicationTrailEntry
-                  "
-                  EntryAction="UPDATE"
-                />
-                <div  class="d-flex align-center ">
+                </AddBuyerAppointment>
+                <AddAction :newEntryUserType="newEntryUserType" :resetKey="resetKey" :selectedCommunicationTrailEntry="selectedCommunicationTrailEntry
+                  " EntryAction="UPDATE" />
+                <div class="d-flex align-center ">
                   <h4 class="mt-3 mr-3">Attachments</h4>
 
-                    <div  class="mr-2">
-                      <v-btn
-                          @click="triggerFileInput('audioUploader')"
-                          style="height: 28px;"
-                        >
-                          <v-img
-                            src="@/assets/img/communicationTrailAddAttachmentAudio.svg"
-                            width="25"
-                            height="25"
-                            contain
-                          />
-                        </v-btn>
-  
-                        <input
-                          ref="audioUploader"
-                          type="file"
-                          accept="audio/*"
-                          style="display: none"
-                          @change="handleFileUpload($event, 'audio')"
-                        />
-                      </div>
-                      <div class="mr-2">
-                        <v-btn
-                          @click="triggerFileInput('imageUploader')"
-                          style="height: 28px;"
-                        >
-                          <v-img
-                            src="@/assets/img/communicationTrailAddAttachmentImage.svg"
-                            width="25"
-                            height="25"
-                            contain
-                          />
-                        </v-btn>
-                        <input
-                          ref="imageUploader"
-                          type="file"
-                          accept="image/*"
-                          multiple
-                          style="display: none"
-                          @change="handleFileUpload($event, 'image')"
-                        />
-                      </div>
-                      <div class="mr-2">
-                        <v-btn
-                          @click="triggerFileInput('linkUploader')"
-                          style="height: 28px;"
-                        >
-                          <v-img
-                            src="@/assets/img/communicationTrailAddAttachmentLink.svg"
-                            width="25"
-                            height="25"
-                            contain
-                          />
-                        </v-btn>
-                        <input
-                          ref="linkUploader"
-                          type="file"
-                          accept=".url,.webloc"
-                          style="display: none"
-                          @change="handleFileUpload($event, 'link')"
-                        />
-                      </div>
+                  <div class="mr-2">
+                    <v-btn @click="triggerFileInput('audioUploader')" style="height: 28px;">
+                      <v-img src="@/assets/img/communicationTrailAddAttachmentAudio.svg" width="25" height="25"
+                        contain />
+                    </v-btn>
+
+                    <input ref="audioUploader" type="file" accept="audio/*" style="display: none"
+                      @change="handleFileUpload($event, 'audio')" />
+                  </div>
+                  <div class="mr-2">
+                    <v-btn @click="triggerFileInput('imageUploader')" style="height: 28px;">
+                      <v-img src="@/assets/img/communicationTrailAddAttachmentImage.svg" width="25" height="25"
+                        contain />
+                    </v-btn>
+                    <input ref="imageUploader" type="file" accept="image/*" multiple style="display: none"
+                      @change="handleFileUpload($event, 'image')" />
+                  </div>
+                  <div class="mr-2">
+                    <v-btn @click="triggerFileInput('linkUploader')" style="height: 28px;">
+                      <v-img src="@/assets/img/communicationTrailAddAttachmentLink.svg" width="25" height="25"
+                        contain />
+                    </v-btn>
+                    <input ref="linkUploader" type="file" accept=".url,.webloc" style="display: none"
+                      @change="handleFileUpload($event, 'link')" />
+                  </div>
 
                 </div>
 
                 <div class="d-flex align-center" style="margin-top: 10px">
-                 
-                  <div
-                    class="pa-2 rounded-lg mt-2 ml-5"
-                    style="
+
+                  <div class="pa-2 rounded-lg mt-2 ml-5" style="
                       border: gainsboro solid 1px;
                       min-height: 100px;
                       width: 600px;
                       font-size: 12px;
-                    "
-                  >
+                    ">
                     <v-row>
-                      <v-col
-                        v-for="(document, index) in attachments"
-                        :key="index"
-                        cols="2"
-                        class="position-relative"
-                      >
-                        <v-btn
-                          icon
-                          size="small"
-                          class="position-absolute top-1 right-0"
-                          @click="removeAttachment(index)"
-                          style="z-index: 1; width: 25px; height: 25px"
-                        >
+                      <v-col v-for="(document, index) in attachments" :key="index" cols="2" class="position-relative">
+                        <v-btn icon size="small" class="position-absolute top-1 right-0"
+                          @click="removeAttachment(index)" style="z-index: 1; width: 25px; height: 25px">
                           <v-icon>mdi-close</v-icon>
                         </v-btn>
-                        <div
-                          v-if="document.mediaType === 'audio'"
-                          class="audio-thumbnail"
-                          @click="
-                            handleMediaPreview(document.documentId, 'audio')
-                          "
-                        >
+                        <div v-if="document.mediaType === 'audio'" class="audio-thumbnail" @click="
+                          handleMediaPreview(document.documentId, 'audio')
+                          ">
                           <div class="audio-thumbnail-inner">
-                            <v-icon size="40" class="audio-icon"
-                              >mdi-play-circle</v-icon
-                            >
+                            <v-icon size="40" class="audio-icon">mdi-play-circle</v-icon>
                             <!-- <p>{{ document.name }}</p> -->
                           </div>
                         </div>
                         <div>
-                          <v-img
-                          v-if="document.mediaType === 'image'"
-                          :src="getMedia(document.documentId, true)"
-                          aspect-ratio="1.5"
-                          class="rounded-lg"
-                        >
-                        </v-img>
-                        <p>{{ document.name }}</p>
+                          <v-img v-if="document.mediaType === 'image'" :src="getMedia(document.documentId, true)"
+                            aspect-ratio="1.5" class="rounded-lg">
+                          </v-img>
+                          <p>{{ document.name }}</p>
 
                         </div>
-                    
+
                       </v-col>
                     </v-row>
                   </div>
@@ -603,40 +391,25 @@
 
             <div v-if="!updatedOn">
               <span class="font-weight-black text-caption">Attachments</span>
-            
+
 
               <div v-if="selectedCommunicationTrailEntry.attachments != null">
                 <div class="d-flex align-center">
                   <div v-if="isMediaTypePresent('audio')">
-                    <v-btn class="ma-1" @click="attachment ='audio'">
-                      <v-img
-                        src="@/assets/img/audioAttahment.svg"
-                        width="32"
-                        height="32"
-                        contain
-                      />
+                    <v-btn class="ma-1" @click="attachment = 'audio'">
+                      <v-img src="@/assets/img/audioAttahment.svg" width="32" height="32" contain />
                     </v-btn>
                   </div>
 
                   <div v-if="isMediaTypePresent('image')">
                     <v-btn class="ma-1" @click="attachment = 'image'">
-                      <v-img
-                        src="@/assets/img/imageAttachment.svg"
-                        width="32"
-                        height="32"
-                        contain
-                      />
+                      <v-img src="@/assets/img/imageAttachment.svg" width="32" height="32" contain />
                     </v-btn>
                   </div>
 
                   <div v-if="isMediaTypePresent('link')">
                     <v-btn class="ma-1" @click="attachment = 'link'">
-                      <v-img
-                        src="@/assets/img/linkAttachment.svg"
-                        width="32"
-                        height="32"
-                        contain
-                      />
+                      <v-img src="@/assets/img/linkAttachment.svg" width="32" height="32" contain />
                     </v-btn>
                   </div>
                 </div>
@@ -644,98 +417,58 @@
               <div v-else>
                 <div>
                   <v-btn class="ma-1" @click="attachment = 'audio'">
-                    <v-img
-                      src="@/assets/img/audioAttahment.svg"
-                      width="32"
-                      height="32"
-                      contain
-                    />
+                    <v-img src="@/assets/img/audioAttahment.svg" width="32" height="32" contain />
                   </v-btn>
                 </div>
 
                 <div>
                   <v-btn class="ma-1" @click="attachment = 'image'">
-                    <v-img
-                      src="@/assets/img/imageAttachment.svg"
-                      width="32"
-                      height="32"
-                      contain
-                    />
+                    <v-img src="@/assets/img/imageAttachment.svg" width="32" height="32" contain />
                   </v-btn>
                 </div>
 
                 <div>
                   <v-btn class="ma-1" @click="attachment = 'link'">
-                    <v-img
-                      src="@/assets/img/linkAttachment.svg"
-                      width="32"
-                      height="32"
-                      contain
-                    />
+                    <v-img src="@/assets/img/linkAttachment.svg" width="32" height="32" contain />
                   </v-btn>
                 </div>
               </div>
-              <div
-                class="pa-2 rounded-lg mt-2 ml-5"
-                style="
+              <div class="pa-2 rounded-lg mt-2 ml-5" style="
                   border: gainsboro solid 1px;
                   min-height: 100px;
                   width: 600px;
                   font-size: 12px;
-                "
-              >
+                ">
                 <v-row>
-                  <template
-                    v-for="(
-                      document, index
-                    ) in selectedCommunicationTrailEntry.attachments"
-                    :key="index"
-                  >
-                    <v-col
-                      cols="2"
-                      v-if="
-                        attachment == 'image' && document.mediaType === 'image'
-                      "
-                      class="position-relative"
-                    >
-                    <div>
-                      <v-img
-                        :src="getMedia(document.documentId, true)"
-                        aspect-ratio="1.5"
-                        class="rounded-lg"
-                        @click="
+                  <template v-for="(
+document, index
+                    ) in selectedCommunicationTrailEntry.attachments" :key="index">
+                    <v-col cols="2" v-if="
+                      attachment == 'image' && document.mediaType === 'image'
+                    " class="position-relative">
+                      <div>
+                        <v-img :src="getMedia(document.documentId, true)" aspect-ratio="1.5" class="rounded-lg" @click="
                           handleMediaPreview(document.documentId, 'image')
-                        "
-                        style="cursor: pointer"
-                      ></v-img>
-                      <p>{{ document.name }}</p>
+                          " style="cursor: pointer"></v-img>
+                        <p>{{ document.name }}</p>
 
-                    </div>
-                    
-                      
+                      </div>
+
+
                     </v-col>
-                    
+
                     <!-- Audio Thumbnails with Play Button -->
-                    <v-col
-                      cols="2"
-                      v-if="
-                        attachment == 'audio' && document.mediaType === 'audio'
-                      "
-                    >
-                      <div
-                        class="audio-thumbnail"
-                        @click="
-                          handleMediaPreview(document.documentId, 'audio')
-                        "
-                        style="cursor: pointer"
-                      >
+                    <v-col cols="2" v-if="
+                      attachment == 'audio' && document.mediaType === 'audio'
+                    ">
+                      <div class="audio-thumbnail" @click="
+                        handleMediaPreview(document.documentId, 'audio')
+                        " style="cursor: pointer">
                         <div class="audio-thumbnail-inner">
                           <!-- <v-icon size="48" class="audio-icon"
                             >mdi-play-circle</v-icon
                           > -->
-                          <v-icon size="48" class="audio-icon"
-                            >mdi-play-circle</v-icon
-                          >
+                          <v-icon size="48" class="audio-icon">mdi-play-circle</v-icon>
                           <p>{{ document.name }}</p>
                         </div>
                       </div>
@@ -754,18 +487,10 @@
                     </v-card-actions>
                     <v-card-text class="d-flex justify-center">
                       <!-- Image Viewer -->
-                      <img
-                        v-if="selectedMedia.type === 'image'"
-                        :src="selectedMedia.src"
-                        alt="Full View"
-                        style="max-width: 100%; height: auto"
-                      />
+                      <img v-if="selectedMedia.type === 'image'" :src="selectedMedia.src" alt="Full View"
+                        style="max-width: 100%; height: auto" />
                       <!-- Audio Player -->
-                      <audio
-                        v-else-if="selectedMedia.type === 'audio'"
-                        ref="dialogAudioPlayer"
-                        controls
-                      >
+                      <audio v-else-if="selectedMedia.type === 'audio'" ref="dialogAudioPlayer" controls>
                         <source :src="selectedMedia.src" type="audio/mp3" />
                         Your browser does not support the audio element.
                       </audio>
@@ -776,273 +501,143 @@
               </div>
             </div>
           </div>
-          <div
-            v-else-if="
-              selectedCommunicationTrailEntry == null &&
-              newCommunicationTrailEntry != null
-             
-            "
-          >
+          <div v-else-if="
+            selectedCommunicationTrailEntry == null &&
+            newCommunicationTrailEntry != null
+
+          ">
             <!-- change New Entry -->
             <div class="font-weight-black">New Entry</div>
             <div class="d-flex align-center justify-left pt-2">
-              <v-btn
-                class="mx-1"
-                :class="
-                  newEntryUserType == CommunicationTrailStateEnums.SELLER
+              <v-btn class="mx-1" :class="newEntryUserType == CommunicationTrailStateEnums.SELLER
+                  ? 'selectedNewEntryUserType'
+                  : ''
+                " @click="newEntryUserType = CommunicationTrailStateEnums.SELLER">Seller</v-btn>
+              <v-btn class="mx-1" @click="
+                () => {
+                  newEntryUserType = CommunicationTrailStateEnums.BUYER;
+                  getPopertiBuyerList();
+                }
+              " :class="newEntryUserType == CommunicationTrailStateEnums.BUYER
                     ? 'selectedNewEntryUserType'
                     : ''
-                "
-                @click="newEntryUserType = CommunicationTrailStateEnums.SELLER"
-                >Seller</v-btn
-              >
-              <v-btn
-                class="mx-1"
-                @click="
-                  () => {
-                    newEntryUserType = CommunicationTrailStateEnums.BUYER;
-                    getPopertiBuyerList();
-                  }
-                "
-                :class="
-                  newEntryUserType == CommunicationTrailStateEnums.BUYER
-                    ? 'selectedNewEntryUserType'
-                    : ''
-                "
-                >Buyer</v-btn
-              >
-              <v-btn
-                class="mx-1"
-                @click="newEntryUserType = CommunicationTrailStateEnums.SELF"
-                :class="
-                  newEntryUserType == CommunicationTrailStateEnums.SELF
-                    ? 'selectedNewEntryUserType'
-                    : ''
-                "
-                >Self</v-btn
-              >
+                  ">Buyer</v-btn>
+              <v-btn class="mx-1" @click="newEntryUserType = CommunicationTrailStateEnums.SELF" :class="newEntryUserType == CommunicationTrailStateEnums.SELF
+                  ? 'selectedNewEntryUserType'
+                  : ''
+                ">Self</v-btn>
             </div>
 
             <div>
               <v-row class="d-flex align-cente mt-2">
                 <v-col cols="6" class="ma-0 pr-0 no-gutters">
                   <div class="d-flex" v-if="newEntryUserType === 'Buyer'">
-                    <v-chip
-                      color="blue lighten-4 mb-1 mr-2"
-                      text-color="red darken-2"
-                      v-if="newEntryUserType === 'Buyer'"
-                    >
+                    <v-chip color="blue lighten-4 mb-1 mr-2" text-color="red darken-2"
+                      v-if="newEntryUserType === 'Buyer'">
                       Buyer
                     </v-chip>
-                    <v-combobox
-                      v-model="selectedBuyerId"
-                      :items="buyerList"
-                      style="width: 250px"
-                      item-value="buyerId"
-                      item-title="displayText"
-                      label="Select Buyer"
-                      hide-details
-                      density="compact"
-                      variant="outlined"
-                    ></v-combobox>
+                    <v-combobox v-model="selectedBuyerId" :items="buyerList" style="width: 250px" item-value="buyerId"
+                      item-title="displayText" label="Select Buyer" hide-details density="compact"
+                      variant="outlined"></v-combobox>
                   </div>
 
                   <div class="d-flex" v-if="newEntryUserType === 'Seller'">
-                    <v-chip
-                      color="red lighten-4 mb-1 mr-2"
-                      text-color="red darken-2"
-                    >
+                    <v-chip color="red lighten-4 mb-1 mr-2" text-color="red darken-2">
                       Seller
                     </v-chip>
                     <strong>{{ this.propertyDetailObj.sellerName }}</strong>
                   </div>
-                  <v-chip
-                    color="blue lighten-4 ma-1"
-                    text-color="red darken-2"
-                    v-if="newEntryUserType === 'Self'"
-                  >
+                  <v-chip color="blue lighten-4 ma-1" text-color="red darken-2" v-if="newEntryUserType === 'Self'">
                     {{ this.getUser.roles[0] }}
                   </v-chip>
-                  <v-chip
-                    text-color="red darken-2"
-                    v-if="newEntryUserType === 'Self'"
-                  >
+                  <v-chip text-color="red darken-2" v-if="newEntryUserType === 'Self'">
                     {{ this.user.fullName }}
                   </v-chip>
                 </v-col>
                 <!-- <v-col cols="6"  class="d-flex justify-end" >
                     <v-btn  @click="callerListDialog=true">Add Call Recording</v-btn>
                   </v-col> -->
-                
+
               </v-row>
               <!-- Appointment -->
-        
-
-              <AddAppoinment  v-if="newEntryUserType != 'Buyer'"
-                :calanderList="calanderList"
-                :dialogVisible="dialogVisible"
-                :propertyDetailObj="propertyDetailObj"
-                @appointment-create-clicked="handleCreate"
-                ref="childRef"
-              ></AddAppoinment>
 
 
-        <AddBuyerAppointment  v-if="newEntryUserType == 'Buyer'"
-        
-        :calanderList="calanderList"
-                :dialogVisible="dialogVisible"
-                :propertyDetailObj="propertyDetailObj"
-                 :selectedBuyer="selectedBuyerId"
-                 @buyer-appointment-create-clicked="handleCreateBuyerAppointment"
-                ref="childRef"
-        
-        >
+              <AddAppoinment v-if="newEntryUserType != 'Buyer'" :calanderList="calanderList"
+                :dialogVisible="dialogVisible" :propertyDetailObj="propertyDetailObj"
+                @appointment-create-clicked="handleCreate" ref="childRef">
+              </AddAppoinment>
 
-        </AddBuyerAppointment>
+
+              <AddBuyerAppointment v-if="newEntryUserType == 'Buyer'" :calanderList="calanderList"
+                :dialogVisible="dialogVisible" :propertyDetailObj="propertyDetailObj" :selectedBuyer="selectedBuyerId"
+                @buyer-appointment-create-clicked="handleCreateBuyerAppointment" ref="childRef">
+
+              </AddBuyerAppointment>
 
               <!-- Add -->
-              <AddAction
-                :newEntryUserType="newEntryUserType"
-                :resetKey="resetKey"
-                EntryAction="ADD"
-              />
+              <AddAction :newEntryUserType="newEntryUserType" :resetKey="resetKey" EntryAction="ADD" />
 
               <!-- Attachments -->
-               <div class="d-flex align-center ">
-                 <h4 class="mt-3 mr-3">Attachments</h4>
+              <div class="d-flex align-center ">
+                <h4 class="mt-3 mr-3">Attachments</h4>
 
-                 <div class="mr-2" style="margin-top: 10px">
-                    <v-btn
-                      @click="triggerFileInput('audioUploader')"
-                      style="height: 28px;"
-                      
-                    >
-                      <v-img
-                        src="@/assets/img/communicationTrailAddAttachmentAudio.svg"
-                        width="25"
-                        height="25"
-                        contain
-                      />
-                    </v-btn>
-                    <input
-                      ref="audioUploader"
-                      type="file"
-                      accept="audio/*"
-                      multiple
-                      style="display: none"
-                      @change="handleFileUpload($event, 'audio')"
-                    />
-                  </div>
-                  <div class="mr-2" style="margin-top: 10px">
-                    <v-btn
-                      @click="triggerFileInput('imageUploader')"
-                      multiple
-                      style="height: 28px;"
-                      
-                    >
-                      <v-img
-                        src="@/assets/img/communicationTrailAddAttachmentImage.svg"
-                        width="25"
-                        height="25"
-                        contain
-                      />
-                    </v-btn>
-                    <input
-                      ref="imageUploader"
-                      type="file"
-                      accept="image/*"
-                      multiple
-                      style="display: none"
-                      @change="
-                        handleFileUpload($event, 'image'), (attachment = 'image')
-                      "
-                    />
-                  </div>
-
-                  <div class="mr-2"  style="margin-top: 10px">
-                    <v-btn
-                      @click="triggerFileInput('linkUploader')"
-                      multiple
-                      style="height: 28px;"
-                      density="compact"
-                      
-                    >
-                      <v-img
-                        src="@/assets/img/communicationTrailAddAttachmentLink.svg"
-                        width="25"
-                        height="25"
-                        contain
-                      />
-                    </v-btn>
-                    <input
-                      ref="linkUploader"
-                      type="file"
-                      accept=".url,.webloc"
-                      style="display: none"
-                      @change="handleFileUpload($event, 'link')"
-                    />
+                <div class="mr-2" style="margin-top: 10px">
+                  <v-btn @click="triggerFileInput('audioUploader')" style="height: 28px;">
+                    <v-img src="@/assets/img/communicationTrailAddAttachmentAudio.svg" width="25" height="25" contain />
+                  </v-btn>
+                  <input ref="audioUploader" type="file" accept="audio/*" multiple style="display: none"
+                    @change="handleFileUpload($event, 'audio')" />
                 </div>
-               </div>
+                <div class="mr-2" style="margin-top: 10px">
+                  <v-btn @click="triggerFileInput('imageUploader')" multiple style="height: 28px;">
+                    <v-img src="@/assets/img/communicationTrailAddAttachmentImage.svg" width="25" height="25" contain />
+                  </v-btn>
+                  <input ref="imageUploader" type="file" accept="image/*" multiple style="display: none" @change="
+                    handleFileUpload($event, 'image'), (attachment = 'image')
+                    " />
+                </div>
+
+                <div class="mr-2" style="margin-top: 10px">
+                  <v-btn @click="triggerFileInput('linkUploader')" multiple style="height: 28px;" density="compact">
+                    <v-img src="@/assets/img/communicationTrailAddAttachmentLink.svg" width="25" height="25" contain />
+                  </v-btn>
+                  <input ref="linkUploader" type="file" accept=".url,.webloc" style="display: none"
+                    @change="handleFileUpload($event, 'link')" />
+                </div>
+              </div>
 
               <div class="d-flex align-center" style="margin-top: 10px">
-                
-                <div
-                  class="pa-2 rounded-lg mt-2 ml-5"
-                  style="
+
+                <div class="pa-2 rounded-lg mt-2 ml-5" style="
                     border: gainsboro solid 1px;
                     min-height: 150px;
                     width: 600px;
                     font-size: 12px;
-                  "
-                >
+                  ">
                   <div>
                     <v-row>
-                      <v-col
-                        v-for="(document, index) in attachments"
-                        :key="index"
-                        cols="2"
-                        class="position-relative"
-                      >
-                        <v-btn
-                          icon
-                          size="small"
-                          class="position-absolute top-1 right-0"
-                          @click="removeAttachment(index)"
-                          style="z-index: 1; width: 25px; height: 25px"
-                        >
+                      <v-col v-for="(document, index) in attachments" :key="index" cols="2" class="position-relative">
+                        <v-btn icon size="small" class="position-absolute top-1 right-0"
+                          @click="removeAttachment(index)" style="z-index: 1; width: 25px; height: 25px">
                           <v-icon>mdi-close</v-icon>
                         </v-btn>
-                        <div
-                          v-if="document.mediaType === 'audio'"
-                          class="audio-thumbnail"
-                          @click="
-                            handleMediaPreview(document.documentId, 'audio')
-                          "
-                        >
-                          <div
-                            class="audio-thumbnail-inner"
-                            style="cursor: pointer"
-                          >
-                            <v-icon size="40" class="audio-icon"
-                              >mdi-play-circle</v-icon
-                            >
+                        <div v-if="document.mediaType === 'audio'" class="audio-thumbnail" @click="
+                          handleMediaPreview(document.documentId, 'audio')
+                          ">
+                          <div class="audio-thumbnail-inner" style="cursor: pointer">
+                            <v-icon size="40" class="audio-icon">mdi-play-circle</v-icon>
                             <p>{{ document.name }}</p>
                           </div>
                         </div>
-                        <div  v-if="document.mediaType === 'image'">
-                          <v-img
-                         
-                          :src="getMedia(document.documentId, true)"
-                          aspect-ratio="1.5"
-                          class="rounded-lg"
-                        >
-                        </v-img>
-                        <p>{{ document.name }}</p>
+                        <div v-if="document.mediaType === 'image'">
+                          <v-img :src="getMedia(document.documentId, true)" aspect-ratio="1.5" class="rounded-lg">
+                          </v-img>
+                          <p>{{ document.name }}</p>
 
                         </div>
-                        
+
                       </v-col>
-                    
+
                     </v-row>
                   </div>
                 </div>
@@ -1055,43 +650,29 @@
               </div>
             </div>
           </div>
-          <div
-            v-else-if="
-              checkUserPermissions([
-                UserRoleEnums.CEO,
-                UserRoleEnums.MANAGER,
-                UserRoleEnums.BDE,
-                UserRoleEnums.FRANCHISEE,
-                UserRoleEnums.TC,
-              ])
-            "
-          >
+          <div v-else-if="
+            checkUserPermissions([
+              UserRoleEnums.CEO,
+              UserRoleEnums.MANAGER,
+              UserRoleEnums.BDE,
+              UserRoleEnums.FRANCHISEE,
+              UserRoleEnums.TC,
+            ])
+          ">
             <div class="d-flex align-center justify-left pt-2">
-              <v-btn
-                class="mx-1"
-                @click="
-                  newEntryUserType = CommunicationTrailStateEnums.SELLER;
-                  addNewCommunicationTrailEntry();
-                "
-                >Seller</v-btn
-              >
-              <v-btn
-                class="mx-1"
-                @click="
-                  newEntryUserType = CommunicationTrailStateEnums.BUYER;
-                  addNewCommunicationTrailEntry();
-                  getPopertiBuyerList();
-                "
-                >Buyer</v-btn
-              >
-              <v-btn
-                class="mx-1"
-                @click="
-                  newEntryUserType = CommunicationTrailStateEnums.SELF;
-                  addNewCommunicationTrailEntry();
-                "
-                >Self</v-btn
-              >
+              <v-btn class="mx-1" @click="
+                newEntryUserType = CommunicationTrailStateEnums.SELLER;
+              addNewCommunicationTrailEntry();
+              ">Seller</v-btn>
+              <v-btn class="mx-1" @click="
+                newEntryUserType = CommunicationTrailStateEnums.BUYER;
+              addNewCommunicationTrailEntry();
+              getPopertiBuyerList();
+              ">Buyer</v-btn>
+              <v-btn class="mx-1" @click="
+                newEntryUserType = CommunicationTrailStateEnums.SELF;
+              addNewCommunicationTrailEntry();
+              ">Self</v-btn>
             </div>
 
             <div></div>
@@ -1105,65 +686,59 @@
         </div>
       </v-col>
     </v-row>
-   
+
 
   </div>
   <v-dialog v-model="callerListDialog">
-  <v-card>
-    <v-card-title>Caller List</v-card-title>
-    <v-card-text>
-      <v-container>
-        <v-text-field 
-          v-model="searchCaller"
-          label="Search Caller"
-          prepend-inner-icon="mdi-magnify"
-          clearable
-          variant="outlined"
-          hide-details
-          density="compact"
-        ></v-text-field>
-        <v-row v-for="(caller, index) in filteredCallers" :key="index" @click="selectedCaller = caller" class="caller-item" no-gutters>
-          <v-col cols="2">
-            <strong>{{ caller.name ? caller.name : "Unsaved Number" }}</strong>
-            <p>{{ caller.phone ? caller.phone : "" }}</p>
-          </v-col>
-          <v-col cols="9">
-            
-            <v-text-field :value="caller.note" readonly variant="solo"></v-text-field>
+    <v-card>
+      <v-card-title>Caller List</v-card-title>
+      <v-card-text>
+        <v-container>
+          <v-text-field v-model="searchCaller" label="Search Caller" prepend-inner-icon="mdi-magnify" clearable
+            variant="outlined" hide-details density="compact"></v-text-field>
+          <v-row v-for="(caller, index) in filteredCallers" :key="index" @click="selectedCaller = caller"
+            class="caller-item" no-gutters>
+            <v-col cols="2">
+              <strong>{{ caller.name ? caller.name : "Unsaved Number" }}</strong>
+              <p>{{ caller.phone ? caller.phone : "" }}</p>
+            </v-col>
+            <v-col cols="9">
+
+              <v-text-field :value="caller.note" readonly variant="solo"></v-text-field>
 
 
-          </v-col>
-          <v-col cols="1" class="d-flex justify-end">
-            <v-icon color="green" size="32px">{{"mdi-headphones"}}</v-icon>
+            </v-col>
+            <v-col cols="1" class="d-flex justify-end">
+              <v-icon color="green" size="32px">{{ "mdi-headphones" }}</v-icon>
 
-          </v-col>
+            </v-col>
 
-        </v-row>
-      </v-container>
+          </v-row>
+        </v-container>
 
-      <v-divider class="my-3"></v-divider>
-      <v-card v-if="selectedCaller" class="selected-caller pa-3">
-        <v-card-title>Selected Caller</v-card-title>
-        <v-card-text>
-          <div class="d-flex">
-            <div class="mr-3">
-              <strong>{{ selectedCaller.name || "Unsaved Number" }}</strong>
-              <p>{{ selectedCaller.phone || "No phone number" }}</p>
+        <v-divider class="my-3"></v-divider>
+        <v-card v-if="selectedCaller" class="selected-caller pa-3">
+          <v-card-title>Selected Caller</v-card-title>
+          <v-card-text>
+            <div class="d-flex">
+              <div class="mr-3">
+                <strong>{{ selectedCaller.name || "Unsaved Number" }}</strong>
+                <p>{{ selectedCaller.phone || "No phone number" }}</p>
 
+              </div>
+
+              <v-text-field :value="selectedCaller.note" readonly variant="solo"></v-text-field>
             </div>
-        
-          <v-text-field :value="selectedCaller.note" readonly variant="solo"></v-text-field>
-          </div>
-        </v-card-text>
-      </v-card>
+          </v-card-text>
+        </v-card>
 
-    </v-card-text>
-    <v-card-actions>
-      <v-btn variant="text" @click="callerListDialog = false">OK</v-btn>
-      <v-btn variant="text" @click="callerListDialog = false">Close</v-btn>
-    </v-card-actions>
-  </v-card>
-</v-dialog>
+      </v-card-text>
+      <v-card-actions>
+        <v-btn variant="text" @click="callerListDialog = false">OK</v-btn>
+        <v-btn variant="text" @click="callerListDialog = false">Close</v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
 </template>
 
 <script>
@@ -1180,7 +755,7 @@ import AddAction from "./CommunicationTrail/AddAction.vue";
 import AddAppoinment from "./CommunicationTrail/AddAppoinment.vue";
 import AddBuyerAppointment from "./CommunicationTrail/AddBuyerAppointment.vue";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
-import {buyerActions, sellerActions, selfActions as slfAc} from "@/commons/CommonChipStyles";
+import { buyerActions, sellerActions, selfActions as slfAc } from "@/commons/CommonChipStyles";
 
 
 export default {
@@ -1252,19 +827,19 @@ export default {
       primaryColor: ColorVariables.mainTxtColor,
       dialogVisible: false,
       calendarId: null,
-      callerListDialog:false,
-      callerList:[{name:"madushan", phone:"0756432788",note:"this is the call recordoing of madushan"},
-      {name:"dasun", phone:"0777862788", note:"this is the call recordoing of dasun"},
-      {name:"kalum", phone:"0787862788", note:"this is the call recordoing of kalum"},
-      {name:"", phone:"077868700", note:"this is the call recordoing of Unkonwn"}
-    ],
-    selectedCaller:null,
-    searchCaller:null,
-    user:null,
-        
-    buyerActions,
-    sellerActions,
-    selfActions : [],
+      callerListDialog: false,
+      callerList: [{ name: "madushan", phone: "0756432788", note: "this is the call recordoing of madushan" },
+      { name: "dasun", phone: "0777862788", note: "this is the call recordoing of dasun" },
+      { name: "kalum", phone: "0787862788", note: "this is the call recordoing of kalum" },
+      { name: "", phone: "077868700", note: "this is the call recordoing of Unkonwn" }
+      ],
+      selectedCaller: null,
+      searchCaller: null,
+      user: null,
+
+      buyerActions,
+      sellerActions,
+      selfActions: [],
 
     };
   },
@@ -1292,17 +867,17 @@ export default {
         this.initializeGapi();
       }
     },
-  
-   newEntryUserType(newValue, oldValue) {
+
+    newEntryUserType(newValue, oldValue) {
       if (newValue !== oldValue) {
-        this.action=null;
+        this.action = null;
       }
     },
   },
 
   computed: {
     ...mapGetters(["getUser"]),
-    
+
     sortedAppointments() {
       const prefix = this.propertyDetailObj.pid + ":"; // Replace with your desired prefix
 
@@ -1381,14 +956,14 @@ export default {
 
     // this.fetchAppointments();
 
-    
-   
-        // this.newCommunicationTrailEntry = {
-        //   date: new Date(),
-        //   message: `${CommunicationTrailStateEnums.PROMO} - 1`,
-        // }
 
-      
+
+    // this.newCommunicationTrailEntry = {
+    //   date: new Date(),
+    //   message: `${CommunicationTrailStateEnums.PROMO} - 1`,
+    // }
+
+
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -1415,18 +990,18 @@ export default {
         );
       }
     },
-    disableAdd(){
-      if(this.newEntryUserType === 'Buyer' && !this.selectedBuyerId ){  
-        console.log(this.selectedBuyerId);    
-      
+    disableAdd() {
+      if (this.newEntryUserType === 'Buyer' && !this.selectedBuyerId) {
+        console.log(this.selectedBuyerId);
+
         return true
-      }else{
+      } else {
         return !this.action
       }
 
     },
 
-     sendEmail() {
+    sendEmail() {
       const email = [
         "To: ranga.welagedara@microrsg.com",
         "From: me",
@@ -1504,7 +1079,7 @@ export default {
     },
     fetchAppointments() {
       console.log("hlkkkkkkk")
- 
+
       const options = {
         data: {
           calendarId: this.calendarId,
@@ -1558,8 +1133,8 @@ export default {
           },
           ...(eventData.requestObj.locationLatitude &&
             eventData.requestObj.locationLongitude && {
-              location: `https://maps.google.com/?q=${eventData.requestObj.locationLatitude},${eventData.requestObj.locationLongitude}`,
-            }),
+            location: `https://maps.google.com/?q=${eventData.requestObj.locationLatitude},${eventData.requestObj.locationLongitude}`,
+          }),
           // location:  this.eventData.requestObj.province +
           // " " +
           // this.eventData.requestObj.district +
@@ -1570,7 +1145,7 @@ export default {
           ...(eventData.inviteesList?.length > 0 && {
             attendees: eventData.inviteesList,
           }),
-            // sendUpdates: "all"
+          // sendUpdates: "all"
         },
       };
       console.log(eventData.requestObj);
@@ -1585,15 +1160,19 @@ export default {
           });
           console.log("Event created:", response);
 
-          // this.$refs.childRef.resetForm();
+          this.$refs.childRef.resetForm();
 
           // this.dialogVisible = false;
           this.fetchAppointments();
-          
-          if(this.newEntryUserType === 'Buyer'){
-            
+          this.$refs.childRef.closePanal();
+
+          this.$refs.childRef.clearAddBuyer();
+
+          if (this.newEntryUserType === 'Buyer') {
+
             console.log("createDBEntrey")
             this.createDBEntrey(eventData, response.data);
+
           }
         },
         (error) => {
@@ -1608,100 +1187,102 @@ export default {
       // this.dialogVisible = false;
       // this.$refs.childRef.resetForm();
     },
-    createDBEntrey(eventData ,response){
+    createDBEntrey(eventData, response) {
 
       console.log("createDBEntrey")
 
-      const options1 = {        
+      const options1 = {
         data: {
-      pid: eventData.pid,
-     buyerId: eventData.buyerId,
-    sellerId: eventData.sellerId ,   
-    name: "appointment",
-    data: {
-        summary: response.summary,
-        description: response.description,
-        startTime :response.startTime ,
-        endTime: response.endTime,
-        location: response.location,
-        attendees:response.attendees,
-        type:eventData.appointmentType,
-        accompaniedInfo: {
-            isDateSet: eventData.accompaniedInfo.isDateSet,
-            isLandlordAvaliable: eventData.accompaniedInfo.isLandlordAvaliable,
-            isTenantAvailable: eventData.accompaniedInfo.isTenantAvailable,
-            isFieldOfficerAvailable: eventData.accompaniedInfo.isFieldOfficerAvailable,
-            fieldOfficer:  eventData.accompaniedInfo.fieldOfficer,
-            isKeyWithUs:  eventData.accompaniedInfo.isKeyWithUs,
-            isKeyWithLandlord: eventData.accompaniedInfo.isKeyWithLandlord,
-        },   
-        isLandlordTenantsContactsChecked: eventData.isLandlordTenantsContactsChecked,
-        isPropertyRefIdChecked:eventData.isPropertyRefIdChecked,
-        isGooglePinChecked:eventData.isGooglePinChecked,
-        landlordConfirmedViaEmail: eventData.landlordConfirmedViaEmail,
-        tenantConfirmedViaEmail:eventData.tenantConfirmedViaEmail,
-        fieldOfficerConfirmedViaEmail: eventData.fieldOfficerConfirmedViaEmai,
-        fieldOfficerConfirmedViaMobile:eventData.fieldOfficerConfirmedViaMobile,
-        landlordConfirmedViaMobile:  eventData.landlordConfirmedViaMobile,
-        tenantConfirmedViaMobile: eventData.tenantConfirmedViaMobile,
-    }
+          pid: eventData.pid,
+          buyerId: eventData.buyerId,
+          sellerId: eventData.sellerId,
+          name: "appointment",
+          data: {
+            summary: response.summary,
+            description: response.description,
+            startTime: response.startTime,
+            endTime: response.endTime,
+            location: response.location,
+            attendees: response.attendees,
+            type: eventData.appointmentType,
+            accompaniedInfo: {
+              isDateSet: eventData.accompaniedInfo.isDateSet,
+              isLandlordAvaliable: eventData.accompaniedInfo.isLandlordAvaliable,
+              isTenantAvailable: eventData.accompaniedInfo.isTenantAvailable,
+              isFieldOfficerAvailable: eventData.accompaniedInfo.isFieldOfficerAvailable,
+              fieldOfficer: eventData.accompaniedInfo.fieldOfficer,
+              isKeyWithUs: eventData.accompaniedInfo.isKeyWithUs,
+              isKeyWithLandlord: eventData.accompaniedInfo.isKeyWithLandlord,
+            },
+            isLandlordTenantsContactsChecked: eventData.isLandlordTenantsContactsChecked,
+            isPropertyRefIdChecked: eventData.isPropertyRefIdChecked,
+            isGooglePinChecked: eventData.isGooglePinChecked,
+            landlordConfirmedViaEmail: eventData.landlordConfirmedViaEmail,
+            tenantConfirmedViaEmail: eventData.tenantConfirmedViaEmail,
+            fieldOfficerConfirmedViaEmail: eventData.fieldOfficerConfirmedViaEmai,
+            fieldOfficerConfirmedViaMobile: eventData.fieldOfficerConfirmedViaMobile,
+            landlordConfirmedViaMobile: eventData.landlordConfirmedViaMobile,
+            tenantConfirmedViaMobile: eventData.tenantConfirmedViaMobile,
+          }
 
         },
       };
-      const options2 = {        
+      const options2 = {
         data: {
-      pid: eventData.pid,
-     buyerId: eventData.buyerId,
-    sellerId: eventData.sellerId ,   
-    name: "appointment",
-    data: {
-        summary: response.summary,
-        description: response.description,
-        startTime :response.startTime,
-        endTime: response.endTime,
-        location: response.location,
-        attendees:response.attendees,
-        type:eventData.appointmentType,    
-        unaccompaniedInfo: {
-    tenantName: eventData.unaccompaniedInfo?.tenantName || "",
-    isTenantNameChecked: eventData.unaccompaniedInfo?.isTenantNameChecked || false,
-    tenantNIC: this.tenantNIC,
-    isTenantNICChecked: eventData.unaccompaniedInfo?.isTenantNICChecked || false,
-    vehicleNumber: eventData.unaccompaniedInfo?.vehicleNumber || "",
-    isVehicleNumberChecked: eventData.unaccompaniedInfo?.isVehicleNumberChecked || false,
-    
-    landlordInformed: {
-        startTime:  response.startTime ,
-        endTime: response.endTime
-    },
+          pid: eventData.pid,
+          buyerId: eventData.buyerId,
+          sellerId: eventData.sellerId,
+          name: "appointment",
+          data: {
+            summary: response.summary,
+            description: response.description,
+            startTime: response.startTime,
+            endTime: response.endTime,
+            location: response.location,
+            attendees: response.attendees,
+            type: eventData.appointmentType,
+            unaccompaniedInfo: {
+              tenantName: eventData.unaccompaniedInfo?.tenantName || "",
+              isTenantNameChecked: eventData.unaccompaniedInfo?.isTenantNameChecked || false,
+              tenantNIC: this.tenantNIC,
+              isTenantNICChecked: eventData.unaccompaniedInfo?.isTenantNICChecked || false,
+              vehicleNumber: eventData.unaccompaniedInfo?.vehicleNumber || "",
+              isVehicleNumberChecked: eventData.unaccompaniedInfo?.isVehicleNumberChecked || false,
 
-          
-            landlordContact: eventData.unaccompaniedInfo?.landlordContact || "",
-            isTenantInformed: eventData.unaccompaniedInfo?.isTenantInformed || false,
-        },
-    
-        isLandlordTenantsContactsChecked: eventData.isLandlordTenantsContactsChecked,
-        isPropertyRefIdChecked:eventData.isPropertyRefIdChecked,
-        isGooglePinChecked:eventData.isGooglePinChecked,
-        landlordConfirmedViaEmail: eventData.landlordConfirmedViaEmail,
-        tenantConfirmedViaEmail:eventData.tenantConfirmedViaEmail,
-        fieldOfficerConfirmedViaEmail: eventData.fieldOfficerConfirmedViaEmai,
-        fieldOfficerConfirmedViaMobile:eventData.fieldOfficerConfirmedViaMobile,
-        landlordConfirmedViaMobile:  eventData.landlordConfirmedViaMobile,
-        tenantConfirmedViaMobile: eventData.tenantConfirmedViaMobile,
-    }
+              landlordInformed: {
+                startTime: response.startTime,
+                endTime: response.endTime
+              },
+
+
+              landlordContact: eventData.unaccompaniedInfo?.landlordContact || "",
+              isTenantInformed: eventData.unaccompaniedInfo?.isTenantInformed || false,
+            },
+
+            isLandlordTenantsContactsChecked: eventData.isLandlordTenantsContactsChecked,
+            isPropertyRefIdChecked: eventData.isPropertyRefIdChecked,
+            isGooglePinChecked: eventData.isGooglePinChecked,
+            landlordConfirmedViaEmail: eventData.landlordConfirmedViaEmail,
+            tenantConfirmedViaEmail: eventData.tenantConfirmedViaEmail,
+            fieldOfficerConfirmedViaEmail: eventData.fieldOfficerConfirmedViaEmai,
+            fieldOfficerConfirmedViaMobile: eventData.fieldOfficerConfirmedViaMobile,
+            landlordConfirmedViaMobile: eventData.landlordConfirmedViaMobile,
+            tenantConfirmedViaMobile: eventData.tenantConfirmedViaMobile,
+          }
 
         },
       };
-  const options= eventData.appointmentType==='Accompanied'? options1 : options2
-  
-  Service.AddAppointmentEvent(
+      const options = eventData.appointmentType === 'Accompanied' ? options1 : options2
+
+      Service.AddAppointmentEvent(
 
         options,
         (response) => {
           console.log("createDBEntrey")
-          console.log( response);          
-       
+          console.log(response);
+          this.$refs.childRef.grtApppintments();
+
+
         },
         (error) => {
           console.log("createDBEntreyError")
@@ -1734,9 +1315,9 @@ export default {
           : appointment.start.date,
         time: appointment.start.dateTime
           ? new Date(appointment.start.dateTime).toLocaleTimeString([], {
-              hour: "2-digit",
-              minute: "2-digit",
-            })
+            hour: "2-digit",
+            minute: "2-digit",
+          })
           : "All Day",
       };
     },
@@ -1746,10 +1327,10 @@ export default {
       }
     },
     isMediaTypePresent(mediaType) {
-     
+
       return this.selectedCommunicationTrailEntry.attachments.some(
         (doc) => doc.mediaType === mediaType
-   
+
       );
     },
 
@@ -1797,7 +1378,7 @@ export default {
       // Object.keys(grouped).forEach((date) => {
       //   grouped[date].sort((a, b) => a.actionAt - b.actionAt);
       // });
-       Object.keys(grouped).forEach((date) => {
+      Object.keys(grouped).forEach((date) => {
         grouped[date].sort((a, b) => b.actionAt - a.actionAt);
       });
 
@@ -1832,7 +1413,7 @@ export default {
       return CommonFunctions.getReadableTime(timestamp);
     },
     addNewCommunicationTrailEntry() {
-     
+
       this.selectedCommunicationTrailEntry = null;
       this.newCommunicationTrailEntry = {
         date: new Date(),
@@ -1852,7 +1433,7 @@ export default {
     // },
 
     handleCreate(eventData) {
-   
+
       if (this.calendarId) {
         this.createEvent(eventData);
       }
@@ -1864,15 +1445,15 @@ export default {
     handleCreateBuyerAppointment(eventData) {
       console.log("handleCreateBuyerAppointment");
       console.log(eventData);
-    
+
       if (this.calendarId) {
-       
+
         this.createEvent(eventData);
       }
     },
 
     handleAdd() {
-      if(this.action.type==="Call Recording"){
+      if (this.action.type === "Call Recording") {
         this.updateRecordingSate();
       }
       this.createCommunicationTrail();
@@ -1894,7 +1475,7 @@ export default {
       this.newEntryUserType = CommunicationTrailStateEnums.SELLER;
       this.updatedOn = false;
       this.newCommunicationTrailEntry = null;
-    
+
     },
     removeAttachment(index) {
       this.attachments.splice(index, 1);
@@ -1903,9 +1484,9 @@ export default {
     handleAction(action) {
       this.action = action;
 
-      if(this.action?.type ==='Call Recording' && this.action.selectedCaller){
-      // console.log(this.action.selectedCaller.recordingFile);
-      this.uploadImage(this.action.selectedCaller?.recordingFile,'audio');
+      if (this.action?.type === 'Call Recording' && this.action.selectedCaller) {
+        // console.log(this.action.selectedCaller.recordingFile);
+        this.uploadImage(this.action.selectedCaller?.recordingFile, 'audio');
       }
     },
     handleComment(comment) {
@@ -1937,10 +1518,10 @@ export default {
       Service.getPopertiBuyerList(
         options,
         (response) => {
-          console.log( response.data);
+          console.log(response.data);
           this.buyerList = response.data.map((buyer) => ({
             buyerId: buyer.buyerId, // Ensure this matches the correct field for the unique ID
-            buyerEmails:buyer.emails ,
+            buyerEmails: buyer.emails,
             displayText: `${buyer.fullName} - ${buyer.mobileNumber}`, // Combine full name and mobile number
           }));
           // this.buyerList = JSON.parse(JSON.stringify(response.data));
@@ -1969,14 +1550,14 @@ export default {
             this.newEntryUserType === "Seller"
               ? this.propertyDetailObj.sellerId
               : this.newEntryUserType === "Buyer"
-              ? this.selectedBuyerId.buyerId
-              : this.getUser.id,
+                ? this.selectedBuyerId.buyerId
+                : this.getUser.id,
           ownerName:
             this.newEntryUserType === "Seller"
               ? this.propertyDetailObj.sellerName
               : this.newEntryUserType === "Buyer"
-              ? this.selectedBuyerId.displayText.split(" - ")[0]
-              : this.user.fullName,
+                ? this.selectedBuyerId.displayText.split(" - ")[0]
+                : this.user.fullName,
           action: this.action.type,
           comment: this.comment,
           actionAt: this.actionTime,
@@ -2031,14 +1612,14 @@ export default {
             this.newEntryUserType === "Seller"
               ? this.propertyDetailObj.sellerId
               : this.newEntryUserType === "Buyer"
-              ? this.selectedCommunicationTrailEntry.ownerId
-              : "1234",
+                ? this.selectedCommunicationTrailEntry.ownerId
+                : "1234",
           ownerName:
             this.newEntryUserType === "Seller"
               ? this.propertyDetailObj.sellerName
               : this.newEntryUserType === "Buyer"
-              ? this.selectedCommunicationTrailEntry.ownerName
-              : "1234",
+                ? this.selectedCommunicationTrailEntry.ownerName
+                : "1234",
           action: this.action.type,
           comment: this.comment,
           actionAt: new Date(this.actionTime).getTime(),
@@ -2121,7 +1702,7 @@ export default {
         options,
         (response) => {
           this.communicationTrailData = this.groupByActionAt(response.data);
-          
+
           console.log("Com Trail List>>>>", typeof this.communicationTrailData, " = ", this.communicationTrailData.length);
         },
         (error) => {
@@ -2156,7 +1737,7 @@ export default {
     // },
 
     handleFileUpload(e, mediaType, type = "UPLOAD") {
-    
+
       const files = Array.from(e.target.files || e.dataTransfer.files); // Convert FileList to Array
 
       if (!files.length) return;
@@ -2182,10 +1763,10 @@ export default {
       return CommonFunctions.getMediaType(file);
     },
     uploadImage(image, mediaType) {
-    
+
       this.setProcessing(true);
       let formData = new FormData();
-      formData.append("name", image.name.slice(0, 17)+"...");
+      formData.append("name", image.name.slice(0, 17) + "...");
       formData.append("description", "sample description");
       if (image) {
         formData.append("file", image);
@@ -2324,9 +1905,9 @@ export default {
         ? segments[segments.length - 1].trim()
         : description;
     },
-    updateRecordingSate(){
-    const options = {
-      id:this.action.selectedCaller.recordingId,
+    updateRecordingSate() {
+      const options = {
+        id: this.action.selectedCaller.recordingId,
         data: {
           attach: true,
         },
@@ -2335,75 +1916,75 @@ export default {
       Service.updateRecodingState(
         options,
         (response) => {
-          console.log("updated the Sate of Recording "+response.data.recordingId);
+          console.log("updated the Sate of Recording " + response.data.recordingId);
         },
         (error) => {
-          
+
           console.log("error", error);
         }
       );
-  },
-  getUserDetails(){
-    const options = {
-      id:this.getUser.id,
-      
+    },
+    getUserDetails() {
+      const options = {
+        id: this.getUser.id,
+
       };
-      if(this.getUser.roles[0]===UserRoleEnums.FRANCHISEE){
+      if (this.getUser.roles[0] === UserRoleEnums.FRANCHISEE) {
         Service.getAgent(
-        options,
-        (response) => {
-          this.user=response.data;
-          console.log(this.user);
-        },
-        (error) => {
-          
-          console.log("error", error);
-        }
-      );
+          options,
+          (response) => {
+            this.user = response.data;
+            console.log(this.user);
+          },
+          (error) => {
 
-      }else{
+            console.log("error", error);
+          }
+        );
+
+      } else {
         Service.getStaff(
-        options,
-        (response) => {
-          this.user=response.data;
-          console.log(this.user);
-        },
-        (error) => {
-          
-          console.log("error", error);
+          options,
+          (response) => {
+            this.user = response.data;
+            console.log(this.user);
+          },
+          (error) => {
+
+            console.log("error", error);
+          }
+        );
+
+      }
+
+
+
+    },
+
+
+    getChipColor(type, action) {
+      if (type === 'Buyer') {
+        const res = buyerActions.find((item) => item.action === action);
+        if (res) {
+          return res.color;
         }
-      );
-
+      } else if (type === 'Seller') {
+        const res = sellerActions.find((item) => item.action === action);
+        if (res) {
+          return res.color;
+        }
+      } else if (type === 'Self') {
+        const res = this.selfActions.find((item) => item.action === action);
+        if (res) {
+          return res.color;
+        }
       }
-
-      
-
-  },
-
-
-  getChipColor(type,action){
-    if(type === 'Buyer'){
-      const res = buyerActions.find((item) => item.action === action);
-      if(res){
-        return res.color;
-      }
-    } else if(type === 'Seller'){
-      const res = sellerActions.find((item) => item.action === action);
-      if(res){
-        return res.color;
-      }
-    }else if(type === 'Self'){
-      const res = this.selfActions.find((item) => item.action === action);
-      if(res){
-        return res.color;
-      }
+      return '#37474f';
     }
-    return '#37474f';
-  }
- 
+
   },
-  
- 
+
+
 };
 </script>
 
@@ -2437,22 +2018,27 @@ custom-combobox-container {
 }
 
 .appointment-list {
-  background-color: #e3f2fd; /* Light blue background similar to your sample */
+  background-color: #e3f2fd;
+  /* Light blue background similar to your sample */
   margin-top: 10px;
   border-radius: 8px;
 }
+
 .appointment-item {
   margin-bottom: 16px;
   padding: 10px;
 }
+
 .appointment-list-title {
   padding-left: 15px;
 }
+
 .date-group {
   border-radius: 10px;
   border: 1px solid #8080804f;
   margin-top: 5px;
 }
+
 .caller-item {
   cursor: pointer;
   transition: background-color 0.3s ease-in-out;
