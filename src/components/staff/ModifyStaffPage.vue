@@ -67,7 +67,7 @@
             >
               <v-col cols="12" md="12" class="pb-0">
                 <div style="display: flex; align-items: center; gap: 10px">
-                  <div class="pb-2 mr-4" style="display: flex; gap: 5px">
+                  <div class="pb-2 mr-4 label-text-style" style="display: flex; gap: 5px">
                     Name
                     <div style="color: red">*</div>
                   </div>
@@ -100,7 +100,7 @@
               </v-col>
               <v-col cols="12" md="4" class="pb-0">
                 <div style="display: flex; align-items: center; gap: 10px">
-                  <div class="pb-2 mr-4" style="display: flex; gap: 5px">
+                  <div class="pb-2 mr-4 label-text-style" style="display: flex; gap: 5px">
                     Role Type
                     <div style="color: red">*</div>
                   </div>
@@ -126,8 +126,8 @@
               <v-col cols="12" md="12" class="pb-0">
                 <v-row class="d-flex align-center flex-wrap">
                   <v-col cols="12" md="4">
-                    <div style="display: flex; align-items: center; gap: 10px">
-                      <div class="pb-2 mr-4" style="display: flex; gap: 5px">
+                    <div style="display: flex; align-items: center; gap: 20px">
+                      <div class="pb-2 label-text-style" style="display: flex; gap: 5px">
                         Mobile Number
                         <div style="color: red">*</div>
                       </div>
@@ -143,6 +143,7 @@
                         hide-details
                         :rules="requiredRule"
                         required
+                        max-width="140"
                         @update:modelValue="mobileNumberChanged"
                         v-on:keypress="isNumberPhoneNumber($event)"
                       ></v-text-field>
@@ -152,16 +153,16 @@
               </v-col>
               <v-col cols="12" md="12" class="pb-0">
                 <v-row class="d-flex align-center flex-wrap">
-                  <v-col cols="12" md="5">
+                  <v-col cols="12" md="6">
                     <div
                       style="
                         display: flex;
                         flex-wrap: wrap;
                         align-items: center;
-                        justify-content: space-between;
+                        gap: 2px;
                       "
                     >
-                      <div class="pb-2 mr-4" style="display: flex; gap: 5px">
+                      <div class="pb-2 mr-2 label-text-style" style="display: flex; gap: 5px">
                         Whatsapp Number
                         <!-- <div style="color: red">*</div> -->
                       </div>
@@ -173,6 +174,7 @@
                         variant="outlined"
                         bg-color="white"
                         hide-details
+                        max-width="140"
                         :readonly="sameAsMobile"
                         v-on:keypress="isNumberPhoneNumber($event)"
                       ></v-text-field>
@@ -201,7 +203,7 @@
               </v-col>
               <v-col cols="12" md="8" class="pb-0">
                 <div
-                  class="pb-2"
+                  class="pb-2 label-text-style"
                   style="display: flex; gap: 3%; align-items: center"
                 >
                   <div>Other Numbers</div>
@@ -244,6 +246,7 @@
                     v-model="item.contactNumber"
                     bg-color="white"
                     hide-details
+                    max-width="160"
                     v-on:keypress="isNumberPhoneNumber($event)"
                   ></v-text-field>
                   <v-icon
@@ -257,7 +260,7 @@
               </v-col>
               <v-col cols="12" md="8" class="pb-0">
                 <div
-                  class="pb-2"
+                  class="pb-2 label-text-style"
                   style="display: flex; gap: 3%; align-items: center"
                 >
                   <div>Emails</div>
@@ -294,6 +297,7 @@
                     bg-color="white"
                     hide-details
                     clearable
+                    max-width="160"
                     placeholder="Select email type"
                     style="width: min-content"
                     :disabled="!item.name"
@@ -311,7 +315,7 @@
               </v-col>
               <v-col cols="12" md="12" class="pb-0">
                 <div style="display: flex; gap: 3%">
-                  <div class="pb-2 mr-4" style="display: flex; gap: 5px">
+                  <div class="pb-2 mr-4 label-text-style" style="display: flex; gap: 5px">
                     Address
                     <!-- <div style="color: red">*</div> -->
                   </div>
@@ -334,7 +338,7 @@
               >
                 <v-row class="d-flex align-center flex-wrap">
                   <v-col cols="12" md="6">
-                    <div class="pb-2" style="display: flex; gap: 5px">
+                    <div class="pb-2 label-text-style" style="display: flex; gap: 5px">
                       NIC / Passport Number / Business Registration Number
                       <!-- <div style="color: red">*</div> -->
                     </div>
@@ -414,7 +418,7 @@
                 class="pb-0"
                 v-if="tabValue == StaffTypesEnums.BDE"
               >
-                <div class="pb-2" style="display: flex; gap: 5px">
+                <div class="pb-2 label-text-style" style="display: flex; gap: 5px">
                   Sales Division
                   <div style="color: red">*</div>
                 </div>
@@ -450,7 +454,7 @@
                 class="pb-0"
                 v-if="tabValue == StaffTypesEnums.BDE"
               >
-                <div class="pb-2" style="display: flex; gap: 5px">
+                <div class="pb-2 label-text-style" style="display: flex; gap: 5px">
                   Property Category
                   <div style="color: red">*</div>
                 </div>
@@ -487,7 +491,7 @@
                 class="pb-0"
                 v-if="tabValue == StaffTypesEnums.BDE"
               >
-                <div class="pb-2" style="display: flex; gap: 5px">
+                <div class="pb-2 label-text-style" style="display: flex; gap: 5px">
                   Property Sub Categories
                   <div style="color: red">*</div>
                 </div>
@@ -527,7 +531,7 @@
                 class="pb-0"
                 v-if="tabValue == StaffTypesEnums.BDE"
               >
-                <div class="pb-2" style="display: flex; gap: 5px">
+                <div class="pb-2 label-text-style" style="display: flex; gap: 5px">
                   Assign Price Range
                   <div style="color: red">*</div>
                 </div>
@@ -539,7 +543,7 @@
                     gap: 10px;
                   "
                 >
-                  <div style="display: flex; align-items: center; gap: 10px">
+                  <div class=" label-text-style" style="display: flex; align-items: center; gap: 10px">
                     Min
                     <v-text-field
                       class="custom-error-field"
@@ -556,7 +560,7 @@
                       v-on:keypress="blockFirstZeroMin"
                     ></v-text-field>
                   </div>
-                  <div style="display: flex; align-items: center; gap: 10px">
+                  <div class=" label-text-style" style="display: flex; align-items: center; gap: 10px">
                     Max
                     <v-text-field
                       class="custom-error-field"
@@ -577,7 +581,7 @@
               </v-col>
               <v-col
                 cols="12"
-                class="pb-3 pt-5"
+                class="pb-3 pt-5 label-text-style"
                 v-if="tabValue == StaffTypesEnums.BDE"
               >
                 <div
@@ -644,8 +648,8 @@
           style="border-radius: 10px; background-color: white"
         >
           <div
-            style="font-size: 18px; font-weight: bold"
-            class="secondary-txt-color mb-2"
+            style="font-weight: bold"
+            class="secondary-txt-color mb-2 label-text-style"
           >
             NIC / Passport Number / Business Registration Number
           </div>
@@ -826,7 +830,7 @@
             "
             class="secondary-txt-color mb-2"
           >
-            <div>Related Documents</div>
+            <div class=" label-text-style">Related Documents</div>
             <div>
               <v-btn
                 @click="openDrawerNavigation"
@@ -2085,5 +2089,9 @@ export default {
   /* border: 1px solid #0b2f74 !important; */
   border-radius: 10px !important;
   color: white;
+}
+
+.label-text-style{
+  font-size: 15px;
 }
 </style>

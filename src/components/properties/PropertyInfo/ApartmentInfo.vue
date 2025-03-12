@@ -121,8 +121,9 @@
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Notes</div>
         </v-col>
+        {{  }}
         <v-col class="pa-0" cols="12" md="10">
-          <div class="text-value-style">: {{ dataObj.notes ? dataObj.notes : "---" }}</div>
+          <div class="text-value-style">: {{ dataObj.note ? dataObj.note : "---" }}</div>
         </v-col>
       </v-row>
       <v-row class="rowContainerWrapper">

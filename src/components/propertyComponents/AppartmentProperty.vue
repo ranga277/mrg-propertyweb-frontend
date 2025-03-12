@@ -181,7 +181,7 @@
                             class="mr-2 custom-error-field-rounded"
                             label="Rent Franchisee"
                             :model-value="
-                              rentAgent.agentId ? rentAgent.fullName : ''
+                              rentAgent.agentId ? rentAgent.salutation + rentAgent.fullName  : ''
                             "
                             readonly
                             hide-details
@@ -398,7 +398,6 @@
                     class="rowContainerWrapper"
                     style="
                       display: flex;
-                      justify-content: space-between;
                       align-items: center;
                     "
                   >
@@ -2276,7 +2275,7 @@
                 size="40"
                 color="black"
               ></v-avatar>
-              {{ rentAgent.fullName }}
+              {{ rentAgent.salutation + rentAgent.fullName }}
             </div>
           </div>
           <div v-else-if="changeAgentType == 'SELL' && sellAgent.fullName">
@@ -2286,7 +2285,7 @@
                 size="40"
                 color="black"
               ></v-avatar>
-              {{ sellAgent.fullName }}
+              {{ sellAgent.salutation + sellAgent.fullName }}
             </div>
           </div>
           <div v-else>No Franchisee Selected</div>

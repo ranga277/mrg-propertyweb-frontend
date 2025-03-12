@@ -41,7 +41,7 @@
             >
               <v-col cols="12" mb="12" class="pb-0">
                 <div style="display: flex; align-items: center; gap: 10px">
-                  <div class="pb-2 mr-4" style="display: flex; gap: 5px">
+                  <div class="pb-2 mr-4 label-text-style" style="display: flex; gap: 5px">
                     Name
                     <div style="color: red">*</div>
                   </div>
@@ -74,9 +74,9 @@
               </v-col>
               <v-col cols="12" md="12" class="pb-0">
                 <v-row class="d-flex align-center flex-wrap">
-                  <v-col cols="12" md="4">
-                    <div style="display: flex; align-items: center; gap: 10px">
-                      <div class="pb-2 mr-4" style="display: flex; gap: 5px">
+                  <v-col cols="12" md="5">
+                    <div style="display: flex; align-items: center; gap: 18px">
+                      <div class="pb-2  label-text-style" style="display: flex; gap: 5px">
                         Mobile Number
                         <div style="color: red">*</div>
                       </div>
@@ -92,6 +92,7 @@
                         hide-details
                         :rules="requiredRule"
                         required
+                        max-width="140"
                         @update:modelValue="mobileNumberChanged"
                         v-on:keypress="isNumberPhoneNumber($event)"
                       ></v-text-field>
@@ -101,16 +102,15 @@
               </v-col>
               <v-col cols="12" md="12" class="pb-0">
                 <v-row class="d-flex align-center flex-wrap">
-                  <v-col cols="12" md="5">
+                  <v-col cols="12" md="6">
                     <div
                       style="
                         display: flex;
                         flex-wrap: wrap;
                         align-items: center;
-                        justify-content: space-between;
                       "
                     >
-                      <div class="pb-2 mr-4" style="display: flex; gap: 5px">
+                      <div class="pb-2 mr-2 label-text-style" style="display: flex; gap: 5px">
                         Whatsapp Number
                         <!-- <div style="color: red">*</div> -->
                       </div>
@@ -122,6 +122,7 @@
                         variant="outlined"
                         bg-color="white"
                         hide-details
+                        max-width="140"
                         :readonly="sameAsMobile"
                         v-on:keypress="isNumberPhoneNumber($event)"
                       ></v-text-field>
@@ -142,7 +143,7 @@
                           density="compact"
                           @update:modelValue="sameAsMobileChanged"
                         ></v-checkbox>
-                        <div>Same as Mobile</div>
+                        <div class="label-text-style">Same as Mobile</div>
                       </div>
                     </div>
                   </v-col>
@@ -150,7 +151,7 @@
               </v-col>
               <v-col cols="12" md="8" class="pb-0">
                 <div
-                  class="pb-2"
+                  class="pb-2 label-text-style"
                   style="display: flex; gap: 3%; align-items: center"
                 >
                   <div>Other Numbers</div>
@@ -193,6 +194,7 @@
                     v-model="item.contactNumber"
                     bg-color="white"
                     hide-details
+                    max-width="140"
                     v-on:keypress="isNumberPhoneNumber($event)"
                   ></v-text-field>
                   <v-icon
@@ -206,7 +208,7 @@
               </v-col>
               <v-col cols="12" md="8" class="pb-0">
                 <div
-                  class="pb-2"
+                  class="pb-2 label-text-style"
                   style="display: flex; gap: 3%; align-items: center"
                 >
                   <div>Emails</div>
@@ -243,6 +245,7 @@
                     bg-color="white"
                     hide-details
                     clearable
+                    max-width="160"
                     placeholder="Select email type"
                     style="width: min-content"
                     :disabled="!item.name"
@@ -260,7 +263,7 @@
               </v-col>
               <v-col cols="5" class="pb-0">
                 <div style="display: flex; gap: 10px; align-items: center">
-                  <div class="pb-2">Buyer's Overseas Number</div>
+                  <div class="pb-2 label-text-style">Buyer's Overseas Number</div>
                   <vue-tel-input
                     style="width: min-content"
                     v-model="overseasNumber.countryCode"
@@ -286,7 +289,7 @@
               </v-col>
               <v-col class="pb-0">
                 <div style="display: flex; gap: 10px; align-items: center">
-                  <div class="pb-2">Overseas Time Zone</div>
+                  <div class="pb-2 label-text-style">Overseas Time Zone</div>
                   <v-autocomplete
                     :items="overseasNumber.timeZonesList"
                     v-model="overseasNumber.timeZone"
@@ -303,7 +306,7 @@
               </v-col>
               <v-col class="pb-0">
                 <div style="display: flex; gap: 10px; align-items: center">
-                  <div class="pb-2">Country</div>
+                  <div class="pb-2 label-text-style">Country</div>
                   <v-text-field
                     v-model="overseasNumber.country"
                     placeholder="Country Auto Generated"
@@ -321,7 +324,7 @@
               </v-col>
               <v-col cols="12" mb="12" class="pb-0">
                 <div style="display: flex; gap: 3%">
-                  <div class="pb-2 mr-4" style="display: flex; gap: 5px">
+                  <div class="pb-2 mr-4 label-text-style" style="display: flex; gap: 5px">
                     Address
                     <!-- <div style="color: red">*</div> -->
                   </div>
@@ -352,7 +355,7 @@
                     density="compact"
                     @update:modelValue="isIdNumberAvailableChanged"
                   ></v-checkbox>
-                  <div style="display: flex; gap: 5px">
+                  <div class="label-text-style" style="display: flex; gap: 5px">
                     NIC / Passport Number / Business Registration Number
                     <!-- <div style="color: red">*</div> -->
                   </div>
@@ -599,7 +602,7 @@
             "
             class="secondary-txt-color mb-2"
           >
-            <div>Related Documents</div>
+            <div class="label-text-style">Related Documents</div>
             <div>
               <v-btn
                 @click="openDrawerNavigation"
@@ -1585,5 +1588,9 @@ export default {
   border-radius: 10px;
   margin: 5px;
   font-weight: bold;
+}
+
+.label-text-style{
+  font-size: 15px;
 }
 </style>

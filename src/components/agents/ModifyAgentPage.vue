@@ -45,7 +45,7 @@
             >
               <v-col cols="12" class="pb-0">
                 <div style="display: flex; align-items: center; gap: 10px">
-                  <div class="pb-2 mr-4" style="display: flex; gap: 5px">
+                  <div class="pb-2 mr-2 label-text-style" style="display: flex; gap: 5px">
                     Name
                     <div style="color: red">*</div>
                   </div>
@@ -79,8 +79,8 @@
               <v-col cols="12" md="12" class="pb-0">
                 <v-row class="d-flex align-center flex-wrap">
                   <v-col cols="12" md="4">
-                    <div style="display: flex; align-items: center; gap: 10px">
-                      <div class="pb-2 mr-4" style="display: flex; gap: 5px">
+                    <div style="display: flex; align-items: center; gap: 18px">
+                      <div class="pb-2 label-text-style" style="display: flex; gap: 5px">
                         Mobile Number
                         <div style="color: red">*</div>
                       </div>
@@ -96,6 +96,7 @@
                         hide-details
                         :rules="requiredRule"
                         required
+                        max-width="140"
                         @update:modelValue="mobileNumberChanged"
                         v-on:keypress="isNumberPhoneNumber($event)"
                       ></v-text-field>
@@ -105,16 +106,15 @@
               </v-col>
               <v-col cols="12" md="12" class="pb-0">
                 <v-row class="d-flex align-center flex-wrap">
-                  <v-col cols="12" md="5">
+                  <v-col cols="12" md="6">
                     <div
                       style="
                         display: flex;
                         flex-wrap: wrap;
                         align-items: center;
-                        justify-content: space-between;
                       "
                     >
-                      <div class="pb-2 mr-4" style="display: flex; gap: 5px">
+                      <div class="pb-2 mr-2 label-text-style" style="display: flex; gap: 5px">
                         Whatsapp Number
                         <!-- <div style="color: red">*</div> -->
                       </div>
@@ -126,6 +126,7 @@
                         variant="outlined"
                         bg-color="white"
                         hide-details
+                        max-width="140"
                         :readonly="sameAsMobile"
                         v-on:keypress="isNumberPhoneNumber($event)"
                       ></v-text-field>
@@ -146,7 +147,7 @@
                           density="compact"
                           @update:modelValue="sameAsMobileChanged"
                         ></v-checkbox>
-                        <div>Same as Mobile</div>
+                        <div class="label-text-style">Same as Mobile</div>
                       </div>
                     </div>
                   </v-col>
@@ -154,7 +155,7 @@
               </v-col>
               <v-col cols="12" md="8" class="pb-0">
                 <div
-                  class="pb-2"
+                  class="pb-2 label-text-style"
                   style="display: flex; gap: 3%; align-items: center"
                 >
                   <div>Other Numbers</div>
@@ -197,6 +198,7 @@
                     v-model="item.contactNumber"
                     bg-color="white"
                     hide-details
+                    max-width="140"
                     v-on:keypress="isNumberPhoneNumber($event)"
                   ></v-text-field>
                   <v-icon
@@ -210,7 +212,7 @@
               </v-col>
               <v-col cols="12" md="8" class="pb-0">
                 <div
-                  class="pb-2"
+                  class="pb-2 label-text-style"
                   style="display: flex; gap: 3%; align-items: center"
                 >
                   <div>Emails</div>
@@ -247,6 +249,7 @@
                     bg-color="white"
                     hide-details
                     clearable
+                    max-width="160"
                     placeholder="Select email type"
                     style="width: min-content"
                     :disabled="!item.name"
@@ -264,7 +267,7 @@
               </v-col>
               <v-col cols="12" md="12" class="pb-0">
                 <div style="display: flex; gap: 3%">
-                  <div class="pb-2 mr-4" style="display: flex; gap: 5px">
+                  <div class="pb-2 mr-4 label-text-style" style="display: flex; gap: 5px">
                     Address
                     <!-- <div style="color: red">*</div> -->
                   </div>
@@ -282,7 +285,7 @@
               <v-col cols="12" md="12" class="pb-0">
                 <v-row class="d-flex align-center flex-wrap">
                   <v-col cols="12" md="6">
-                    <div class="pb-2" style="display: flex; gap: 5px">
+                    <div class="pb-2 label-text-style" style="display: flex; gap: 5px">
                       NIC / Passport Number / Business Registration Number
                       <!-- <div style="color: red">*</div> -->
                     </div>
@@ -359,7 +362,7 @@
             </v-col> -->
 
               <v-col cols="12" md="6" class="pb-0">
-                <div class="pb-2" style="display: flex; gap: 5px">
+                <div class="pb-2 label-text-style" style="display: flex; gap: 5px">
                   Sales Division
                   <div style="color: red">*</div>
                 </div>
@@ -391,7 +394,7 @@
                 </v-radio-group>
               </v-col>
               <v-col cols="12" md="12" class="pb-0">
-                <div class="pb-2" style="display: flex; gap: 5px">
+                <div class="pb-2 label-text-style" style="display: flex; gap: 5px">
                   Property Category
                   <div style="color: red">*</div>
                 </div>
@@ -424,7 +427,7 @@
                 </v-radio-group>
               </v-col>
               <v-col cols="12" md="12" class="pb-0">
-                <div class="pb-2" style="display: flex; gap: 5px">
+                <div class="pb-2 label-text-style" style="display: flex; gap: 5px">
                   Property Sub Categories
                   <div style="color: red">*</div>
                 </div>
@@ -460,7 +463,7 @@
                 </div>
               </v-col>
               <v-col cols="12" md="6" class="pb-0">
-                <div class="pb-2" style="display: flex; gap: 5px">
+                <div class="pb-2 label-text-style" style="display: flex; gap: 5px">
                   Assign Price Range
                   <div style="color: red">*</div>
                 </div>
@@ -472,7 +475,7 @@
                     gap: 10px;
                   "
                 >
-                  <div style="display: flex; align-items: center; gap: 10px">
+                  <div class="label-text-style" style="display: flex; align-items: center; gap: 10px">
                     Min
                     <v-text-field
                       class="custom-error-field"
@@ -492,7 +495,7 @@
                       @blur="validateOnBlur"
                     ></v-text-field>
                   </div>
-                  <div style="display: flex; align-items: center; gap: 10px">
+                  <div class="label-text-style" style="display: flex; align-items: center; gap: 10px">
                     Max
                     <v-text-field
                       class="custom-error-field"
@@ -523,6 +526,7 @@
                     display: flex;
                     gap: 5px;
                   "
+                  class="label-text-style"
                 >
                   Assign Locations
                   <div style="color: red">*</div>
@@ -579,8 +583,7 @@
           style="border-radius: 10px; background-color: white"
         >
           <div
-            style="font-size: 18px; font-weight: bold"
-            class="secondary-txt-color mb-2"
+            class="secondary-txt-color mb-2 label-text-style"
           >
             NIC / Passport Number / Business Registration Number
           </div>
@@ -1984,6 +1987,10 @@ export default {
   margin: 5px;
   font-weight: bold;
 }
+
+.label-text-style{
+  font-size: 15px;
+}
 </style>
 
 <style>
@@ -1992,4 +1999,6 @@ export default {
   font-size: 15px; /* Custom font size */
   font-weight: bold; /* Optional: Make it bold */
 }
+
+
 </style>
