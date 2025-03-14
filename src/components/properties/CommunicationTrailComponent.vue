@@ -74,9 +74,7 @@
                     <v-col cols="auto" class="ml-3">
                       <span style="font-size:14px">
                         {{
-                          item.type == "Promotion"
-                            ? item.referenceId
-                            : underScoreRemove(item.ownerName)
+                          item.ownerName
                         }}
                       </span>
                     </v-col>
@@ -107,12 +105,7 @@
                       </v-row>
                     </v-col>
                   </v-row>
-                  <v-row class="d-flex align-center mb-2" no-gutters v-if="item.type == 'Promotion'">
-                    <v-col cols="auto"><v-chip>{{
-                      underScoreRemove(item.ownerName)
-                    }}</v-chip></v-col>
-                  </v-row>
-                  <v-row class="d-flex align-center mb-2" no-gutters v-if="item.action !== 'State'">
+                  <v-row class="d-flex align-center mb-2" no-gutters v-if="item.action !== 'State' && item.type != 'Promotion'" >
                     <v-col cols="auto">
                       <v-chip :color="getChipColor(item.type, item.action)" text-color="amber darken-2">{{ item.action
                         }}</v-chip>

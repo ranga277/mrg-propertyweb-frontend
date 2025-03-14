@@ -958,9 +958,104 @@
             </v-container>
 
             <v-container class="ma-0 mb-3">
-                <v-row>
-                    inventory
-                </v-row>
+                <v-col>
+                    <v-row>
+                        <v-col class="d-flex justify-center">
+                            
+                            <v-row>
+                                <v-col>
+                                    Inventory 
+                                    <v-btn class="ml-1" @click="showInventryPopup = true">
+                                        <v-icon variant="flat" start class="bg-grey rounded-lg">mdi-plus</v-icon>
+                                        Inventory
+                                    </v-btn>
+                                </v-col>
+                            </v-row>
+                           
+                        </v-col>
+    
+                    </v-row>
+
+                    <v-row>
+                        <template v-for="(item,index) in invetoryItems" :key="index" >
+                            <v-col cols="4">
+                                <v-card class="mt-3">
+                                    <v-row>
+                                        <v-card-text>
+                                            <v-row>
+                                                <v-col md="2">
+                                                    <template v-if="item.image.url && item.image.url.length > 0">
+
+                                                        <v-img class="main-v-card-border-color-class"
+                                                            style="border-radius: 15px; position: relative; overflow: hidden"
+                                                            :src="item.image.url" lazy-src="@/assets/placeholder.png"
+                                                            max-height="25" max-width="25" min-width="25" cover />
+                                                    </template>
+                                                    <v-img v-else class="my-3 mx-0 main-v-card-border-color-class"
+                                                        style="border-radius: 15px; position: relative; overflow: hidden"
+                                                        lazy-src="@/assets/placeholder.png" max-height="25"
+                                                        max-width="25" min-width="25" cover />
+                                                </v-col>
+                                                <v-col class="ml-1">
+                                                    <v-row no-gutters>
+                                                        <!-- <v-col md="3" no-gutters>
+                                                            Name
+                                                        </v-col> -->
+                                                        <v-col no-gutters>
+                                                            : {{ item.name }}
+                                                        </v-col>
+                                                    </v-row>
+                                                    <v-row no-gutters>
+                                                        <!-- <v-col md="3" no-gutters>
+                                                            Location
+                                                        </v-col> -->
+                                                        <v-col no-gutters>
+                                                            : {{ item.location }}
+                                                        </v-col>
+                                                    </v-row>
+                                                    <v-row no-gutters>
+                                                        <!-- <v-col md="3" no-gutters>
+                                                            Description
+                                                        </v-col> -->
+                                                        <v-col no-gutters>
+                                                            : {{ item.description }}
+                                                        </v-col>
+                                                    </v-row>
+                                                    <v-row no-gutters>
+                                                        <!-- <v-col md="3" no-gutters>
+                                                            Quantity
+                                                        </v-col> -->
+                                                        <v-col no-gutters>
+                                                            : {{ item.quantity }}
+                                                        </v-col>
+                                                    </v-row>
+                                                    <v-row no-gutters>
+                                                        <!-- <v-col md="3" no-gutters>
+                                                            Value
+                                                        </v-col> -->
+                                                        <v-col>
+                                                            : {{ item.value }}
+                                                        </v-col>
+                                                    </v-row>
+                                                </v-col>
+                                            </v-row>
+                                        </v-card-text>
+                                    </v-row>
+                                </v-card>
+                            </v-col>
+                        </template>
+                    </v-row>
+
+                    <v-row class="d-flex justify-center">
+                        <v-btn variant="outlined" >
+                            Delete Changes
+                        </v-btn>
+                        <v-btn variant="outlined" class=ml-1>
+                            Export PDF
+                        </v-btn>
+                    </v-row>
+
+                </v-col>
 
             </v-container>
 
@@ -975,7 +1070,13 @@
               ></BuyerAppointmentPopUp> -->
 
 
-
+        <InventoryCreatePopup 
+            v-model="showInventryPopup"
+            :items="invetoryItems"
+            @closed="() => {
+                console.log('closed : ' + invetoryItems);
+            }"
+        />
 
     </div>
 </template>
@@ -985,14 +1086,18 @@ import EventBus from "@/commons/EventBus";
 import { DateTime } from "luxon";
 import CommonFunctions from "@/commons/CommonFunctions";
 import BuyerAppointmentPopUp from "./BuyerAppointmentPopUp.vue";
+import InventoryCreatePopup from "./InventoryCreatePopup.vue";
+
 export default {
 
     components: {
         BuyerAppointmentPopUp,
-
+        InventoryCreatePopup,
     },
     data() {
         return {
+            showInventryPopup: false,
+
             openBuyerAppointmant: false,
             isDateSet: false,
             isLandlordAvaliable: false,
@@ -1007,6 +1112,41 @@ export default {
             tenantNIC: null,
             vehicleNumber: null,
             isLandlordInformed: false,
+
+            invetoryItems: [
+                {
+                    image: {},
+                    name: 'Item 1',
+                    quantity: 1,
+                    description: 'Description 1',
+                    location: 'Location 1',
+                    value: 1000
+                },
+                {
+                    image: {},
+                    name: 'Item 2',
+                    quantity: 1,
+                    description: 'Description 2',
+                    location: 'Location 2',
+                    value: 2000
+                },
+                {
+                    image: {},
+                    name: 'Item 3',
+                    quantity: 1,
+                    description: 'Description 3',
+                    location: 'Location 3',
+                    value: 3000
+                },
+                {
+                    image: {},
+                    name: 'Item 4',
+                    quantity: 1,
+                    description: 'Description 4',
+                    location: 'Location 4',
+                    value: 4000
+                }
+            ],
 
             tenantInformed: null,
             isVehicleNumberChecked: false,
@@ -1534,10 +1674,10 @@ export default {
 
             }
 
-        }
+        },
 
 
-
+        
 
 
 

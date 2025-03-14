@@ -305,6 +305,63 @@
                 </v-col> -->
               </v-row>
               <v-row
+                v-if="promotionObj.promotionType == 'Paper Advertisement'"
+                class="rowContainerWrapper py-1"
+                style="display: flex; align-items: center"
+              >
+                <v-col class="pa-0 pr-2" cols="5"> Duration in weeks </v-col>
+                <v-col class="pa-0 pl-2" cols="7">
+                  <v-text-field
+                    :readonly="
+                      this.promotionObj.status === 'Published' ||
+                      this.promotionObj.status === 'Re-publish In Progress' ||
+                      this.promotionObj.status === 'Republished'
+                    "
+                    hide-details
+                    variant="outlined"
+                    v-model.number="promotionObj.quantity"
+                    type="number"
+                    density="compact"
+                  >
+                  </v-text-field>
+                </v-col>
+              </v-row>
+              <v-row
+                v-if="promotionObj.promotionType == 'Paper Advertisement'"
+                class="rowContainerWrapper py-1"
+                style="display: flex; align-items: center"
+              >
+                <v-col class="pa-0 pr-2" cols="5"> Ad Schedule </v-col>
+                <v-col class="pa-0 pl-2" cols="7">
+                  <v-menu
+                    ref="menu"
+                    v-model="menu"
+                    variant="outlined"
+                    density="compact"
+                    :close-on-content-click="false"
+                    transition="scale-transition"
+                    offset-y
+                    min-width="auto"
+                  >
+                    <template v-slot:activator="{ on, attrs }">
+                      <v-combobox
+                        v-model="dates"
+                        multiple
+                        chips
+                        small-chips
+                        readonly
+                        variant="outlined"
+                        density="compact"
+                        hide-details
+                        v-bind="attrs"
+                        v-on="on"
+                      ></v-combobox>
+                    </template>
+                  </v-menu>
+                  <v-date-picker v-model="dates" multiple></v-date-picker>
+                </v-col>
+              </v-row>
+              <!-- <v-row
                 v-if="
                   promotionObj.promotionType == 'Paper Advertisement' ||
                   promotionObj.promotionType == 'Website Advertisement' ||
@@ -332,8 +389,8 @@
                     :hide-actions="true"
                     append-inner-icon="$calendar"
                     hide-details
-                  ></v-date-input>
-                  <!-- <v-date-input
+                  ></v-date-input> -->
+              <!-- <v-date-input
                     :readonly="this.promotionObj.status === 'Published'"
                     v-model="promotionObj.publishDate"
                     label="Select a date"
@@ -344,9 +401,9 @@
                     hide-details
                     :hide-actions="true"
                     style="border-radius: 5px"
-                  ></v-date-input> -->
+                  ></v-date-input> 
                 </v-col>
-              </v-row>
+              </v-row> -->
               <v-row
                 v-if="promotionObj.promotionType == 'E-flyer'"
                 class="rowContainerWrapper py-1"
@@ -386,7 +443,20 @@
                 class="rowContainerWrapper py-1"
                 style="display: flex; align-items: center"
               >
-                <v-col class="pa-0 pr-2" cols="5"> Ad Size </v-col>
+                <v-col
+                  class="pa-0 pr-2"
+                  cols="5"
+                  v-if="promotionObj.promotionType == 'Paper Advertisement'"
+                >
+                  Ad Format
+                </v-col>
+                <v-col
+                  class="pa-0 pr-2"
+                  cols="5"
+                  v-if="promotionObj.promotionType != 'Paper Advertisement'"
+                >
+                  Ad Size
+                </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
                   <v-row class="rowContainerWrapper py-1">
                     <v-autocomplete
@@ -864,7 +934,135 @@
                 </v-col>
               </v-row>
             </v-col>
-            <v-col cols="6">
+            <v-col
+              cols="6"
+              v-if="promotionObj.promotionType == 'Paper Advertisement'"
+            >
+              <div style="font-weight: bold" class="pa-0 my-3">
+                Promotion Checklist
+              </div>
+              <v-col cols="12" class="pb-0">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 2%;
+                    width: 100%;
+                  "
+                >
+                  <v-checkbox
+                    :color="primaryColor"
+                    hide-details
+                    density="compact"
+                    @update:modelValue="isIdNumberAvailableChanged"
+                  ></v-checkbox>
+                  <div class="label-text-style" style="display: flex; gap: 5px">
+                    Content Approved
+                  </div>
+                </div>
+              </v-col>
+              <v-col cols="12" class="pb-0">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 2%;
+                    width: 100%;
+                  "
+                >
+                  <v-checkbox
+                    :color="primaryColor"
+                    hide-details
+                    density="compact"
+                    @update:modelValue="isIdNumberAvailableChanged"
+                  ></v-checkbox>
+                  <div class="label-text-style" style="display: flex; gap: 5px">
+                    Artwork Prepared and Approved
+                  </div>
+                </div>
+              </v-col>
+              <v-col cols="12" class="pb-0">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 2%;
+                    width: 100%;
+                  "
+                >
+                  <v-checkbox
+                    :color="primaryColor"
+                    hide-details
+                    density="compact"
+                    @update:modelValue="isIdNumberAvailableChanged"
+                  ></v-checkbox>
+                  <div class="label-text-style" style="display: flex; gap: 5px">
+                    Campaign Plan Emailed to Owners
+                  </div>
+                </div>
+              </v-col>
+              <v-col cols="12" class="pb-0">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 2%;
+                    width: 100%;
+                  "
+                >
+                  <v-checkbox
+                    :color="primaryColor"
+                    hide-details
+                    density="compact"
+                    @update:modelValue="isIdNumberAvailableChanged"
+                  ></v-checkbox>
+                  <div class="label-text-style" style="display: flex; gap: 5px">
+                    Advertisement Placed
+                  </div>
+                </div>
+              </v-col>
+              <v-col cols="12" class="pb-0">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 2%;
+                    width: 100%;
+                  "
+                >
+                  <v-checkbox
+                    :color="primaryColor"
+                    hide-details
+                    density="compact"
+                    @update:modelValue="isIdNumberAvailableChanged"
+                  ></v-checkbox>
+                  <div class="label-text-style" style="display: flex; gap: 5px">
+                    Week 1 Advertised
+                  </div>
+                </div>
+              </v-col>
+              <v-col cols="12" class="pb-0">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 2%;
+                    width: 100%;
+                  "
+                >
+                  <v-checkbox
+                    :color="primaryColor"
+                    hide-details
+                    density="compact"
+                    @update:modelValue="isIdNumberAvailableChanged"
+                  ></v-checkbox>
+                  <div class="label-text-style" style="display: flex; gap: 5px">
+                    Campaign Completed
+                  </div>
+                </div>
+              </v-col>
+            </v-col>
+            <!-- <v-col cols="6">
               <v-row
                 v-if="
                   this.isUpdatedFinalAdImage &&
@@ -1050,7 +1248,7 @@
                   </v-col>
                 </v-row>
               </v-row>
-            </v-col>
+            </v-col> -->
           </v-row>
         </div>
       </v-col>
@@ -1223,6 +1421,7 @@ export default {
           key: "action",
         },
       ],
+      dates: [],
       isattachnemt: false,
       deletedAttachments: [],
       showPdfDialog: false,
@@ -1624,11 +1823,11 @@ export default {
           (error) => {
             console.log(error);
             this.Alert.error(
-            error.response
-              ? error.response.data.fault.description
-              : "Something went wrong !",
-            true
-          );
+              error.response
+                ? error.response.data.fault.description
+                : "Something went wrong !",
+              true
+            );
             this.setProcessing(false);
           }
         );
@@ -1767,11 +1966,11 @@ export default {
           (error) => {
             console.log(error);
             this.Alert.error(
-            error.response
-              ? error.response.data.fault.description
-              : "Something went wrong !",
-            true
-          );
+              error.response
+                ? error.response.data.fault.description
+                : "Something went wrong !",
+              true
+            );
             this.setProcessing(false);
           }
         );
@@ -1783,7 +1982,7 @@ export default {
           if (
             this.promotionObj.paperName != "" &&
             this.promotionObj.publishDate != null &&
-            this.promotionObj.adSize != "" 
+            this.promotionObj.adSize != ""
             // this.promotionObj.designCost != 0.0 &&
             // this.promotionObj.publisingCost != 0.0
           ) {
@@ -1799,7 +1998,7 @@ export default {
           if (
             this.promotionObj.siteName != "" &&
             this.promotionObj.publishDate != null &&
-            this.promotionObj.adSize != "" 
+            this.promotionObj.adSize != ""
             // this.promotionObj.designCost != 0.0 &&
             // this.promotionObj.publisingCost != 0.0
           ) {
@@ -1815,7 +2014,7 @@ export default {
           if (
             this.promotionObj.platformName != "" &&
             this.promotionObj.publishDate != null &&
-            this.promotionObj.adSize != "" 
+            this.promotionObj.adSize != ""
             // this.promotionObj.designCost != 0.0 &&
             // this.promotionObj.publisingCost != 0.0
           ) {
@@ -1829,7 +2028,7 @@ export default {
           break;
         case "Onsite-Sign Board":
           if (
-            this.promotionObj.adSize != "" 
+            this.promotionObj.adSize != ""
             // this.promotionObj.designCost != 0.0 &&
             // this.promotionObj.publisingCost != 0.0
           ) {
@@ -1843,7 +2042,7 @@ export default {
           break;
         case "Onsite-Banner":
           if (
-            this.promotionObj.adSize != "" 
+            this.promotionObj.adSize != ""
             // this.promotionObj.designCost != 0.0 &&
             // this.promotionObj.publisingCost != 0.0
           ) {
@@ -1857,7 +2056,7 @@ export default {
           break;
         case "Onsite-Hoarding":
           if (
-            this.promotionObj.adSize != "" 
+            this.promotionObj.adSize != ""
             // this.promotionObj.designCost != 0.0 &&
             // this.promotionObj.publisingCost != 0.0
           ) {
@@ -1872,7 +2071,7 @@ export default {
         case "Brochure":
           if (
             this.promotionObj.adSize != "" &&
-            this.promotionObj.quantity != 0 
+            this.promotionObj.quantity != 0
             // this.promotionObj.designCost != 0.0 &&
             // this.promotionObj.publisingCost != 0.0
           ) {
@@ -1887,7 +2086,7 @@ export default {
         case "E-flyer":
           if (
             this.promotionObj.publishDate != null &&
-            this.promotionObj.publishTime != "" 
+            this.promotionObj.publishTime != ""
             // this.promotionObj.designCost != 0.0 &&
             // this.promotionObj.publisingCost != 0.0
           ) {
@@ -1910,7 +2109,7 @@ export default {
           if (
             this.promotionObj.paperName != "" &&
             this.promotionObj.publishDate != null &&
-            this.promotionObj.adSize != "" 
+            this.promotionObj.adSize != ""
             // this.promotionObj.designCost != 0.0 &&
             // this.promotionObj.publisingCost != 0.0
           ) {
@@ -1923,7 +2122,7 @@ export default {
           if (
             this.promotionObj.siteName != "" &&
             this.promotionObj.publishDate != null &&
-            this.promotionObj.adSize != "" 
+            this.promotionObj.adSize != ""
             // this.promotionObj.designCost != 0.0 &&
             // this.promotionObj.publisingCost != 0.0
           ) {
@@ -1936,7 +2135,7 @@ export default {
           if (
             this.promotionObj.platformName != "" &&
             this.promotionObj.publishDate != null &&
-            this.promotionObj.adSize != "" 
+            this.promotionObj.adSize != ""
             // this.promotionObj.designCost != 0.0 &&
             // this.promotionObj.publisingCost != 0.0
           ) {
@@ -1947,7 +2146,7 @@ export default {
 
         case "Onsite-Sign Board":
           if (
-            this.promotionObj.adSize != "" 
+            this.promotionObj.adSize != ""
             // this.promotionObj.designCost != 0.0 &&
             // this.promotionObj.publisingCost != 0.0
           ) {
@@ -1958,7 +2157,7 @@ export default {
 
         case "Onsite-Banner":
           if (
-            this.promotionObj.adSize != "" 
+            this.promotionObj.adSize != ""
             // this.promotionObj.designCost != 0.0 &&
             // this.promotionObj.publisingCost != 0.0
           ) {
@@ -1969,7 +2168,7 @@ export default {
 
         case "Onsite-Hoarding":
           if (
-            this.promotionObj.adSize != "" 
+            this.promotionObj.adSize != ""
             // this.promotionObj.designCost != 0.0 &&
             // this.promotionObj.publisingCost != 0.0
           ) {
@@ -1981,7 +2180,7 @@ export default {
         case "Brochure":
           if (
             this.promotionObj.adSize != "" &&
-            this.promotionObj.quantity != 0 
+            this.promotionObj.quantity != 0
             // this.promotionObj.designCost != 0.0 &&
             // this.promotionObj.publisingCost != 0.0
           ) {
@@ -1993,7 +2192,7 @@ export default {
         case "E-flyer":
           if (
             this.promotionObj.publishDate != null &&
-            this.promotionObj.publishTime != "" 
+            this.promotionObj.publishTime != ""
             // this.promotionObj.designCost != 0.0 &&
             // this.promotionObj.publisingCost != 0.0
           ) {
@@ -2037,11 +2236,11 @@ export default {
           (error) => {
             console.log(error);
             this.Alert.error(
-            error.response
-              ? error.response.data.fault.description
-              : "Something went wrong !",
-            true
-          );
+              error.response
+                ? error.response.data.fault.description
+                : "Something went wrong !",
+              true
+            );
             this.setProcessing(false);
           }
         );
@@ -2069,11 +2268,11 @@ export default {
           (error) => {
             console.log(error);
             this.Alert.error(
-            error.response
-              ? error.response.data.fault.description
-              : "Something went wrong !",
-            true
-          );
+              error.response
+                ? error.response.data.fault.description
+                : "Something went wrong !",
+              true
+            );
             this.setProcessing(false);
           }
         );
@@ -2084,7 +2283,7 @@ export default {
       this.setProcessing(false);
       this.$emit("addButtonDisable"),
         this.$emit("updatePromotionsList", this.item.promotionId);
-        this.setProcessing(false);
+      this.setProcessing(false);
     },
 
     deletePromotion() {
@@ -2115,11 +2314,11 @@ export default {
           (error) => {
             console.log(error);
             this.Alert.error(
-            error.response
-              ? error.response.data.fault.description
-              : "Something went wrong !",
-            true
-          );
+              error.response
+                ? error.response.data.fault.description
+                : "Something went wrong !",
+              true
+            );
             this.setProcessing(false);
           }
         );
@@ -2758,7 +2957,15 @@ export default {
           }
           if (type == CommonEnums.PROMOTION_PAPER_ADSIZES) {
             this.adSizeList = [];
-            this.adSizeList = data;
+            this.adSizeList = [
+              "Classified",
+              "Full Box",
+              "Half Box",
+              "Double Box",
+            ];
+            data.forEach((element) => {
+              this.adSizeList.push(element);
+            });
 
             console.log("Paper adsize List", this.adSizeList);
           }
@@ -2769,8 +2976,16 @@ export default {
           }
           if (type == CommonEnums.PROMOTION_WEB_ADSIZES) {
             this.adSizeList = [];
-            console.log("Web ad size List", res.data);
-            this.adSizeList = data;
+            this.adSizeList = [
+              "Ikman - max 20",
+              "LPW - max 10",
+              "Bimsara - Max 50",
+            ];
+            data.forEach((element) => {
+              this.adSizeList.push(element);
+            });
+
+            console.log("Paper adsize List", this.adSizeList);
           }
           if (type == CommonEnums.PROMOTION_PLATFORM_NAMES) {
             this.platformNamesList = [];

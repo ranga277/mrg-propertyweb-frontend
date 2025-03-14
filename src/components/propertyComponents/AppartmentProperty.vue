@@ -181,7 +181,9 @@
                             class="mr-2 custom-error-field-rounded"
                             label="Rent Franchisee"
                             :model-value="
-                              rentAgent.agentId ? rentAgent.salutation + rentAgent.fullName  : ''
+                              rentAgent.agentId
+                                ? rentAgent.salutation + rentAgent.fullName
+                                : ''
                             "
                             readonly
                             hide-details
@@ -303,7 +305,7 @@
                         <div style="color: red">*</div>
                       </div>
                     </v-col>
-                    <v-col class="pa-0" cols="12" md="3">
+                    <v-col class="pa-0" cols="12" md="10">
                       <v-select
                         class="main-txt-color-class custom-error-field"
                         hide-details
@@ -396,10 +398,7 @@
                   <v-row
                     v-if="requestObj.ownership == 'Power of Attorney'"
                     class="rowContainerWrapper"
-                    style="
-                      display: flex;
-                      align-items: center;
-                    "
+                    style="display: flex; align-items: center"
                   >
                     <v-col class="pa-0" cols="12" md="2">
                       <v-row class="rowContainerWrapper">
@@ -794,7 +793,7 @@
                             @update:modelValue="
                               updateCommissionAgreementMethod(
                                 isCommissionAgreementSent,
-                                'SENT'
+                                'Sent'
                               )
                             "
                           ></v-checkbox>
@@ -811,7 +810,7 @@
                             @update:modelValue="
                               updateCommissionAgreementMethod(
                                 isCommissionAgreementInformed,
-                                'INFORMED'
+                                'Informed'
                               )
                             "
                           ></v-checkbox>
@@ -829,7 +828,7 @@
                             @update:modelValue="
                               updateCommissionAgreementMethod(
                                 isCommissionAgreementSigned,
-                                'SIGNED'
+                                'Signed'
                               )
                             "
                           ></v-checkbox>
@@ -1040,7 +1039,12 @@
                     class="rowContainerWrapper"
                     style="display: flex; align-items: center"
                   >
-                    <v-col class="pa-0" cols="12" md="2"> Floor Number </v-col>
+                    <v-col class="pa-0" cols="12" md="2">
+                      <div class="" style="display: flex; gap: 5px">
+                        Floor Number
+                        <div style="color: red">*</div>
+                      </div>
+                    </v-col>
                     <v-col class="pa-0" cols="12" md="1">
                       <v-autocomplete
                         class="custom-error-field"
@@ -1477,14 +1481,36 @@
                             style="display: flex; align-items: center"
                           >
                             <v-col class="pa-0" cols="12" md="2">
-                              <div>Minimum Term</div>
+                              <div style="display: flex; gap: 5px">
+                                Minimum Term
+                                <div style="color: red">*</div>
+                              </div>
                             </v-col>
                             <v-col class="pa-0" cols="12" md="2">
                               <v-row
                                 class="rowContainerWrapper"
                                 style="display: flex; align-items: center"
                               >
-                                <v-select
+                                <v-text-field
+                                  class="custom-error-field"
+                                  type="number"
+                                  min="12"
+                                  v-model.number="
+                                    requestObj.rentInformation.minimumTermMonths
+                                  "
+                                  density="compact"
+                                  placeholder="Enter Minimum Term"
+                                  hide-details
+                                  variant="outlined"
+                                  :rules="[
+                                    (value) =>
+                                      value >= 12 ||
+                                      'Value must be at least 12',
+                                  ]"
+                                  @update:focused="enforceMinValue"
+                                >
+                                </v-text-field>
+                                <!-- <v-select
                                   class="mr-2"
                                   hide-details
                                   variant="outlined"
@@ -1497,7 +1523,18 @@
                                   ]"
                                   placeholder="Select Minimum Term"
                                 >
-                                </v-select>
+                                </v-select> -->
+                              </v-row>
+                            </v-col>
+                            <v-col class="pa-0" cols="12" md="1">
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="
+                                  display: flex;
+                                  align-items: center;
+                                  justify-content: flex-end;
+                                "
+                              >
                                 <div>Months</div>
                               </v-row>
                             </v-col>
@@ -2731,6 +2768,12 @@ export default {
       isCommissionAgreementInformed: false,
       isCommissionAgreementSigned: false,
       commissionAgreementInformedMethodError: false,
+      prevCommissionAgreementStatus: null,
+      prevPropertyInspectionStatus: null,
+      prevCommissionAgreementInformedMethod: null,
+      prevPropertyGrade: null,
+      prevPromotionalTargetBudget: 0,
+      prevPromotionDeadline: null,
     };
   },
   mounted() {
@@ -3013,6 +3056,15 @@ export default {
         options,
         (res) => {
           this.requestObj = res.data;
+          this.prevCommissionAgreementInformedMethod =
+            res.data.commissionAgreementInformedMethod;
+          this.prevCommissionAgreementStatus =
+            res.data.commissionAgreementStatus;
+          this.prevPropertyInspectionStatus = res.data.propertyInspectionStatus;
+          this.prevPropertyGrade = res.data.propertyGrade;
+          this.prevPromotionalTargetBudget = res.data.promotionalTargetBudget;
+          this.prevPromotionDeadline = res.data.promotionDeadline;
+
           this.setCommissionAgreementMethod(
             this.requestObj.commissionAgreementStatus
           );
@@ -3138,6 +3190,68 @@ export default {
           (res) => {
             console.log(res.data);
             this.Alert.success("Apartment updated!", true);
+            if (
+              this.requestObj.commissionAgreementStatus !==
+              this.prevCommissionAgreementStatus
+            ) {
+              const type = "Commision Agreement Status Updated";
+              const comment =
+                "Commision Agreement Status changed to " +
+                this.requestObj.commissionAgreementStatus;
+              const time = Math.floor(new Date().getTime() / 1000);
+              this.createCommunicationTrail(type, comment, time);
+            }
+            if (
+              this.requestObj.commissionAgreementInformedMethod &&
+              this.requestObj.commissionAgreementInformedMethod !==
+                this.prevCommissionAgreementInformedMethod
+            ) {
+              const type = "Commision Agreement Informed Method Updated";
+              const comment =
+                "Commision Agreement Informed Method changed to " +
+                this.requestObj.commissionAgreementInformedMethod;
+              const time = Math.floor(new Date().getTime() / 1000);
+              this.createCommunicationTrail(type, comment, time);
+            }
+            if (this.requestObj.propertyGrade !== this.prevPropertyGrade) {
+              const type = "Property Grade Updated";
+              const comment =
+                "Property Grade changed to " + this.requestObj.propertyGrade;
+              const time = Math.floor(new Date().getTime() / 1000);
+              this.createCommunicationTrail(type, comment, time);
+            }
+            if (
+              this.requestObj.propertyInspectionStatus !==
+              this.prevPropertyInspectionStatus
+            ) {
+              const type = "Property Inspection Status Updated";
+              const comment =
+                "Property Inspection Status changed to " +
+                this.requestObj.propertyInspectionStatus;
+              const time = Math.floor(new Date().getTime() / 1000);
+              this.createCommunicationTrail(type, comment, time);
+            }
+            if (
+              this.requestObj.promotionalTargetBudget !==
+              this.prevPromotionalTargetBudget
+            ) {
+              const type = "Promotional Target Budget Updated";
+              const comment =
+                "Promotional Target Budget changed to Rs." +
+                this.requestObj.promotionalTargetBudgetFormatted;
+              const time = Math.floor(new Date().getTime() / 1000);
+              this.createCommunicationTrail(type, comment, time);
+            }
+            if (
+              this.requestObj.promotionDeadline !== this.prevPromotionDeadline
+            ) {
+              const type = "Promotional Deadline Updated";
+              const comment =
+                "Promotional Deadline changed to " +
+                new Date(this.requestObj.promotionDeadline * 1000);
+              const time = Math.floor(new Date().getTime() / 1000);
+              this.createCommunicationTrail(type, comment, time);
+            }
             this.goToBackPage();
             this.setProcessing(false);
           },
@@ -4206,31 +4320,31 @@ export default {
       e.preventDefault();
     },
     updateCommissionAgreementMethod(val, type) {
-      if (type == "INFORMED") {
+      if (type == "Informed") {
         this.validateCommissionAgreementInformedMethod();
       }
       if (val) {
         this.requestObj.commissionAgreementStatus = type;
       } else if (!val) {
         if (this.isCommissionAgreementInformed) {
-          this.requestObj.commissionAgreementStatus = "INFORMED";
+          this.requestObj.commissionAgreementStatus = "Informed";
         } else if (this.isCommissionAgreementSent) {
-          this.requestObj.commissionAgreementStatus = "SENT";
+          this.requestObj.commissionAgreementStatus = "Sent";
         } else {
           this.requestObj.commissionAgreementStatus = null;
         }
       }
-      if (type === "INFORMED") {
+      if (type === "Informed") {
         this.requestObj.commissionAgreementInformedMethod = null;
       }
     },
     setCommissionAgreementMethod(status) {
-      if (status == "SENT") {
+      if (status == "Sent") {
         this.isCommissionAgreementSent = true;
-      } else if (status == "INFORMED") {
+      } else if (status == "Informed") {
         this.isCommissionAgreementSent = true;
         this.isCommissionAgreementInformed = true;
-      } else if (status == "SIGNED") {
+      } else if (status == "Signed") {
         this.isCommissionAgreementSent = true;
         this.isCommissionAgreementInformed = true;
         this.isCommissionAgreementSigned = true;
@@ -4245,6 +4359,50 @@ export default {
         }
       } else {
         this.commissionAgreementInformedMethodError = false;
+      }
+    },
+    createCommunicationTrail(type, comment, time) {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          propertyId: this.requestObj.pid,
+          type: "Self",
+          // ownerId: this.propertyDetailObj.sellerId,
+
+          // ownerName: this.propertyDetailObj.sellerName,
+          ownerId: this.getUser.id,
+          ownerName: this.getUserDetails.fullName,
+          action: type,
+          comment: comment,
+          actionAt: time,
+          attachments: [],
+        },
+      };
+      console.log(options.data);
+      this.setProcessing(false);
+
+      Service.createCommunicationTrail(
+        options,
+        (response) => {
+          console.log(response);
+          this.setProcessing(false);
+        },
+        (error) => {
+          console.log(error);
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error.response.data.fault.description,
+            toastId: "00002",
+          });
+          this.setProcessing(false);
+        }
+      );
+    },
+    enforceMinValue(val) {
+      if (!val) {
+        if (this.requestObj.rentInformation.minimumTermMonths < 12) {
+          this.requestObj.rentInformation.minimumTermMonths = 12;
+        }
       }
     },
   },
