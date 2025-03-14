@@ -591,7 +591,7 @@
             </v-expansion-panels>
         </v-container>
         <v-container>
-            <v-expansion-panels>
+            <v-expansion-panels v-model="openPanelTenant " :disabled="!selectedBuyer">
                 <v-expansion-panel>
                     <v-expansion-panel-title>
                         Tenant Vetting Checklist
@@ -611,7 +611,7 @@
                                 <v-radio-group color="red-darken-3" v-model="Employeeverify.companyStatus">
                                     <v-radio label="Satisfied" value="Satisfied"></v-radio>
                                     <v-radio label="Not Satisfied" value="Not Satisfied"></v-radio>
-                                    <v-radio label="Radio Three" value="Not applicable"></v-radio>
+                                    <v-radio label="Not applicable" value="Not applicable"></v-radio>
                                 </v-radio-group>
                             </v-col>
 
@@ -623,7 +623,7 @@
                                 <v-radio-group color="red-darken-3" v-model="Employeeverify.landlordVerification">
                                     <v-radio label="Satisfied" value="Satisfied"></v-radio>
                                     <v-radio label="Not Satisfied" value="Not Satisfied"></v-radio>
-                                    <v-radio label="Radio Three" value="Not applicable"></v-radio>
+                                    <v-radio label="Not applicable" value="Not applicable"></v-radio>
                                 </v-radio-group>
                             </v-col>
 
@@ -635,7 +635,20 @@
                                 <v-radio-group color="red-darken-3" v-model="Employeeverify.referralCheck">
                                     <v-radio label="Satisfied" value="Satisfied"></v-radio>
                                     <v-radio label="Not Satisfied" value="Not Satisfied"></v-radio>
-                                    <v-radio label="Radio Three" value="Not applicable"></v-radio>
+                                    <v-radio label="Not applicable" value="Not applicable"></v-radio>
+                                </v-radio-group>
+                            </v-col>
+
+                        </v-row>
+
+                        <v-row no-gutters>
+                            <v-label>Financial Review</v-label>
+                            <v-col cols="12">
+
+                                <v-radio-group color="red-darken-3" v-model="Employeeverify.financialReview">
+                                    <v-radio label="Satisfied" value="Satisfied"></v-radio>
+                                    <v-radio label="Not Satisfied" value="Not Satisfied"></v-radio>
+                                    <v-radio label="Not applicable" value="Not applicable"></v-radio>
                                 </v-radio-group>
                             </v-col>
 
@@ -703,7 +716,7 @@
                         </v-row>
                         <v-row>
                             <v-col cols="12" class="d-flex justify-center">
-                                <v-btn class="ma-1">
+                                <v-btn class="ma-1" @click="saveTenantVettingChecklist()">
                                     Save Changes
                                 </v-btn>
                             </v-col>
@@ -943,7 +956,7 @@
 
 
             </v-container>
-            
+
             <v-container class="ma-0 mb-3">
                 <v-row>
                     inventory
@@ -1077,15 +1090,19 @@ export default {
             officerList: ["officer 1", "officer 2"],
             selectedOfficer: null,
             openPanel: null,
+            openPanelTenant:null,
             addpanal: null,
-
+            tenantVettingList: [],
             Employeeverify: {
                 isEmployeeverify: false,
                 companyStatus: null,
                 landlordVerification: null,
                 referralCheck: null,
-
-
+                financialReview: null,
+                boardResolution: null,
+                form01: null,
+                form15: null,
+                form20: null,
                 Articles: null,
 
             },
@@ -1101,15 +1118,18 @@ export default {
     },
 
     mounted() {
-
         this.getStaffList();
+
+
         this.offerCount = this.offerList.length ? this.offerList.length : 0;
+
 
     },
     watch: {
         selectedBuyer(newValue, oldValue) {
             if (newValue !== oldValue) {
                 this.grtApppintments();
+                this.getDetails();
             }
         },
 
@@ -1364,7 +1384,158 @@ export default {
 
 
             return title;
+        },
+        getDetails() {
+
+            this.getDetailLists("tenantVetting");
+        },
+        saveTenantVettingChecklist() {
+            if (this.tenantVettingList.length > 0) {
+                this.updateDetails("tenantVetting", this.tenantVettingList[0].id)
+            } else {
+                this.saveDetails("tenantVetting");
+
+            }
+
+
+        },
+
+
+
+        getDetailLists(datailType) {
+            const options = {
+                data: {
+                    pid: this.propertyDetailObj.pid,
+                    buyerId: this.selectedBuyer.buyerId,
+                    sellerId: this.propertyDetailObj.sellerId,
+                    name: datailType,
+                }
+            }
+
+            Service.getBuyerAppointments(
+                options,
+                (response) => {
+                    if (datailType === "appointment") {
+                        this.buyerAppoinments = response.data;
+                        this.appointmentCouut = this.buyerAppoinments.length ? this.buyerAppoinments.length : 0;
+                    } else if (datailType === "tenantVetting") {
+                        this.tenantVettingList = response.data;
+                        this.setTenantVetting();
+                    }
+                },
+                (error) => {
+                    console.log(error);
+                }
+            );
+        },
+
+        saveDetails(datailType) {
+            const options = {
+                data: {
+                    pid: this.propertyDetailObj.pid,
+                    buyerId: this.selectedBuyer.buyerId,
+                    sellerId: this.propertyDetailObj.sellerId,
+                    name: datailType,
+                    data: {
+                        isEmployeeverify: this.Employeeverify.isEmployeeverify,
+                        companyStatus: this.Employeeverify.companyStatus,
+                        landlordVerification: this.Employeeverify.landlordVerification,
+                        referralCheck: this.Employeeverify.referralCheck,
+                        financialReview: this.Employeeverify.financialReview,
+                        boardResolution: this.Employeeverify.boardResolution,
+                        form01: this.Employeeverify.form01,
+                        form15: this.Employeeverify.form15,
+                        form20: this.Employeeverify.form20,
+                        Articles: this.Employeeverify.Articles,
+                    }
+                }
+            }
+            console.log(options);
+
+            Service.saveBuyerAppointmentDetails(
+                options,
+                (response) => {
+                    console.log(response.data);
+                    EventBus.emit("showToast", {
+                        type: "success",
+                        message: `Saved Changes`,
+                      toastId: "00001",
+                    });
+                    this.openPanelTenant  = null;
+                    this.getDetailLists(datailType);
+               
+                },
+                (error) => {
+                    console.log(error);
+                }
+            );
+
+
+        },
+        updateDetails(datailType,id) {
+            const options = {
+                data: {
+                    id: id,
+                    pid: this.propertyDetailObj.pid,
+                    buyerId: this.selectedBuyer.buyerId,
+                    sellerId: this.propertyDetailObj.sellerId,
+                    name: datailType,
+                    data: {
+                        isEmployeeverify: this.Employeeverify.isEmployeeverify,
+                        companyStatus: this.Employeeverify.companyStatus,
+                        landlordVerification: this.Employeeverify.landlordVerification,
+                        referralCheck: this.Employeeverify.referralCheck,
+                        financialReview: this.Employeeverify.financialReview,
+                        boardResolution: this.Employeeverify.boardResolution,
+                        form01: this.Employeeverify.form01,
+                        form15: this.Employeeverify.form15,
+                        form20: this.Employeeverify.form20,
+                        Articles: this.Employeeverify.Articles,
+                    }
+                }
+            }
+
+            Service.saveBuyerAppointmentDetails(
+                options,
+                (response) => {
+                    console.log(response.data);
+                    EventBus.emit("showToast", {
+                        type: "success",
+                        message: `Updated Changes`,
+                      toastId: "00001",
+                    });
+                    this.openPanelTenant  = null;
+                    this.getDetailLists(datailType);
+                },
+                (error) => {
+                    console.log(error);
+                }
+            );
+
+
+        },
+
+        setTenantVetting() {
+            if (this.tenantVettingList.length > 0) {
+                const tenantVetting = this.tenantVettingList[0];
+                console.log(tenantVetting);
+                this.Employeeverify.isEmployeeverify=tenantVetting.data.isEmployeeverify;
+                this.Employeeverify.companyStatus= tenantVetting.data.companyStatus;
+                this.Employeeverify.landlordVerification = tenantVetting.data.landlordVerification;
+                this.Employeeverify.referralCheck = tenantVetting.data.referralCheck;
+                this.Employeeverify.financialReview = tenantVetting.data.financialReview
+                this.Employeeverify.boardResolution = tenantVetting.data.boardResolution;
+                this.Employeeverify.form01 = tenantVetting.data.form01;
+                this.Employeeverify.form15 = tenantVetting.data.form15;
+                this.Employeeverify.form20 = tenantVetting.data.form20;
+                this.Employeeverify.Articles = tenantVetting.data.Articles;
+                console.log("Employeeverify",this.Employeeverify);
+
+
+            }
+
         }
+
 
 
 
