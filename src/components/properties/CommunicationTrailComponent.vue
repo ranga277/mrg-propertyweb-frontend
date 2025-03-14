@@ -1164,14 +1164,15 @@ export default {
 
           // this.dialogVisible = false;
           this.fetchAppointments();
-          this.$refs.childRef.closePanal();
+         
 
-          this.$refs.childRef.clearAddBuyer();
 
           if (this.newEntryUserType === 'Buyer') {
 
             console.log("createDBEntrey")
             this.createDBEntrey(eventData, response.data);
+            this.$refs.childRef.closePanal();            
+          this.$refs.childRef.clearAddBuyer();
 
           }
         },

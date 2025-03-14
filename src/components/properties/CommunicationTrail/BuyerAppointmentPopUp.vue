@@ -478,9 +478,22 @@
       console.log(this.appointmentDetails.buyer);
 
       if(this.appointmentDetails.buyer.buyerEmails.length>0){
-        this.eventData.inviteesList.push(this.appointmentDetails.buyer.buyerEmails[0]);
+        // this.eventData.inviteesList.push(this.appointmentDetails.buyer.buyerEmails[0]);
+
+        this.eventData.inviteesList.push({ email: this.appointmentDetails.buyer.buyerEmails
+        .filter((email) => email.type === "Primary")
+        .map((email) => email.name) })
+        console.log("inviteesList",this.eventData.inviteesList);
+
 
         
+      }
+      if(this.appointmentDetails.officer?.staffEmails?.length > 0){
+        this.eventData.inviteesList.push({ email: this.appointmentDetails.officer.staffEmails
+        .filter((email) => email.type === "Primary")
+        .map((email) => email.name) })
+        console.log("inviteesList",this.eventData.inviteesList);
+
       }
  
       
