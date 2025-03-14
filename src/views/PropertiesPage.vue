@@ -361,6 +361,13 @@
                   {{ item.addressTown }}
                 </div>
               </template>
+              <template v-slot:[`item.addBuyer`]="{ item }">
+                <div v-if="item">
+                  <v-btn @click.stop="openBuyerDialog(item)">
+                    Add Buyer
+                  </v-btn>
+                </div>
+              </template>
             </v-data-table>
 
             <!-- <v-row> -->
@@ -461,6 +468,17 @@
       </div>
     </v-row> -->
     <ImageUploadNavigationDrawer />
+    <v-dialog v-model="showDialog" height="90%" width="90%">
+      <v-card style="flex: 1 0 auto;">
+        <v-row class="rowContainerWrapper " style="display: flex; flex: 0; justify-content: flex-end;">
+          <v-icon class="pr-2 pt-2" @click="closeBuyerDialog">
+            mdi-close
+          </v-icon>
+        </v-row>
+        <ModifyBuyerPage :isComponent="true" :pid="pid" :pClass="pClass" />
+      </v-card>
+      
+    </v-dialog>
   </div>
 </template>
 
@@ -479,6 +497,7 @@ import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawe
 import EventBus from "@/commons/EventBus";
 import { mapGetters } from "vuex";
 import { mapActions } from "vuex";
+import ModifyBuyerPage from "@/components/buyers/ModifyBuyerPage.vue";
 
 export default {
   data() {
@@ -536,6 +555,10 @@ export default {
         { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
         { title: "Status", key: "status" },
         { title: "Created At", key: "createdAtReadable", minWidth: "200px" },
+        {
+              title: "",
+              key: "addBuyer",
+            }
       ],
       searchStr: "",
       currentPage: 1,
@@ -568,11 +591,15 @@ export default {
       ],
       sellerObj: {},
       sellerVal: "",
+      showDialog: false,
+      pid: null,
+      pClass: null,
     };
   },
   components: {
     TableThumbnailImageComponent,
     ImageUploadNavigationDrawer,
+    ModifyBuyerPage
   },
   computed: {
     totalPages() {
@@ -582,6 +609,7 @@ export default {
   },
   async mounted() {
     EventBus.on("refresh-data-after-defaultImageUploaderOpen", this.reloadList);
+    EventBus.on("new-buyer-create-emitted", this.closeBuyerDialog);
     this.setProcessing(true);
     await this.processItems();
     this.setProcessing(false);
@@ -592,6 +620,7 @@ export default {
       "refresh-data-after-defaultImageUploaderOpen",
       this.reloadList
     );
+    EventBus.off("new-buyer-create-emitted", this.closeBuyerDialog);
   },
   created() {
     this.tabValue = this.checkUserPermissions([
@@ -861,6 +890,10 @@ export default {
               key: "createdAtReadable",
               minWidth: "200px",
             },
+            {
+              title: "",
+              key: "addBuyer",
+            }
           ];
           break;
         case PropertyTypeEnums.LAND:
@@ -901,6 +934,10 @@ export default {
               key: "createdAtReadable",
               minWidth: "200px",
             },
+            {
+              title: "",
+              key: "addBuyer",
+            }
           ];
           break;
         case PropertyTypeEnums.COMMERCIAL_PROPERTY:
@@ -952,6 +989,10 @@ export default {
               key: "createdAtReadable",
               minWidth: "200px",
             },
+            {
+              title: "",
+              key: "addBuyer",
+            }
           ];
           break;
 
@@ -1732,6 +1773,17 @@ export default {
     goToProjectsPage() {
       this.$router.push("/properties/projects");
     },
+    openBuyerDialog(item){
+      // console.log(item);
+      this.pid = item.pid;
+      this.pClass = item.propertyClass;
+      this.showDialog = true;
+    },
+    closeBuyerDialog(){
+      this.showDialog = false;
+      this.pid = null;
+      this.pClass = null;
+    }
   },
 };
 </script>

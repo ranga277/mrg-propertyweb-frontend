@@ -15,6 +15,7 @@
               @click="goToBuyersPage"
               size="30"
               style="border-radius: 8px"
+              v-if="!componentMode"
             >
               mdi-chevron-left
             </v-icon>
@@ -22,7 +23,12 @@
               style="font-size: 23px; font-weight: bold"
               class="main-txt-color-class"
             >
-              {{ $route.params.id != "x" ? "Update Buyer" : "Add New Buyer" }}
+              {{
+                componentMode || $route.params.id == "x"
+                  ? "Add New Buyer"
+                  : "Update Buyer"
+              }}
+              {{ componentMode ? "for" + pClass + "-" + pid : "" }}
             </div>
           </div>
         </div>
@@ -759,7 +765,11 @@
         :color="primaryColor"
         variant="outlined"
         style="font-weight: bold"
-        >{{ $route.params.id != "x" ? "Update Buyer" : "Create Buyer" }}</v-btn
+        >{{
+          componentMode || $route.params.id == "x"
+            ? "Create Buyer"
+            : "Update Buyer"
+        }}</v-btn
       >
     </v-row>
     <OtherRelatedDocumentUploadNavigationDrawer
@@ -790,8 +800,15 @@ import OtherRelatedDocumentUploadNavigationDrawer from "@/components/OtherRelate
 import PdfViewerDialog from "@/components/mediaViewers/PdfViewerDialog.vue";
 import ImageViewerDialog from "@/components/mediaViewers/ImageViewerDialog.vue";
 import moment from "moment-timezone";
-import { UserRoleEnums, DocumentStatusEnums } from "@/commons/enums";
+import {
+  UserRoleEnums,
+  DocumentStatusEnums,
+  PropertyTypeEnums,
+} from "@/commons/enums";
 import { mapGetters } from "vuex";
+import ApartmentBuyerRequirementCreateJson from "@/components/defaultJsons/apartmentBuyerRequirementCreateJson.json";
+import HouseBuyerRequirementCreateJson from "@/components/defaultJsons/houseBuyerRequirementCreateJson.json";
+import LandBuyerRequirementCreateJson from "@/components/defaultJsons/landBuyerRequirementCreateJson.json";
 
 export default {
   data() {
@@ -867,6 +884,7 @@ export default {
       showPdfDialog: false,
       phone: null,
       refreshkey: Math.random(),
+      componentMode: false,
       emailRule: (value) =>
         !value ||
         /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(value) ||
@@ -878,8 +896,16 @@ export default {
     PdfViewerDialog,
     ImageViewerDialog,
   },
+  props: {
+    isComponent: Boolean,
+    pid: String,
+    pClass: String,
+  },
   created() {
-    if (this.$route.params.id != "x") {
+    if (this.isComponent) {
+      this.componentMode = this.isComponent;
+    }
+    if (this.$route.params.id != "x" && !this.componentMode) {
       this.getBuyer(this.$route.params.id);
     }
   },
@@ -1276,20 +1302,27 @@ export default {
         Service.createBuyer(
           options,
           (response) => {
-            this.$router.push("/buyers/" + response.data.buyerId);
-            setTimeout(() => {
-              this.resetData();
-            }, 1000);
+            if (this.componentMode) {
+              console.log("BUYER_CREATED");
+              var reqObj = this.propertyClassChanged(response.data.buyerId);
+              this.createBuyerRequirement(reqObj);
+            } else {
+              this.$router.push("/buyers/" + response.data.buyerId);
+              setTimeout(() => {
+                this.resetData();
+              }, 1000);
+            }
+
             this.setProcessing(false);
           },
           (error) => {
             console.log(error);
             this.Alert.error(
-            error.response
-              ? error.response.data.fault.description
-              : "Something went wrong !",
-            true
-          );
+              error.response
+                ? error.response.data.fault.description
+                : "Something went wrong !",
+              true
+            );
             this.setProcessing(false);
           }
         );
@@ -1356,21 +1389,21 @@ export default {
           (error) => {
             console.log(error);
             this.Alert.error(
-            error.response
-              ? error.response.data.fault.description
-              : "Something went wrong !",
-            true
-          );
+              error.response
+                ? error.response.data.fault.description
+                : "Something went wrong !",
+              true
+            );
             this.setProcessing(false);
           }
         );
       }
     },
     actionButtonClicked() {
-      if (this.$route.params.id != "x") {
-        this.updateBuyer();
-      } else {
+      if (this.componentMode || this.$route.params.id == "x") {
         this.createBuyer();
+      } else {
+        this.updateBuyer();
       }
     },
     resetData() {
@@ -1560,6 +1593,79 @@ export default {
       );
       this.frontObj = {};
       this.$refs.nicFrontUpload.value = null;
+    },
+    propertyClassChanged(bid) {
+      var requestObj = {};
+      if (this.pClass == PropertyTypeEnums.APARTMENT) {
+        requestObj = JSON.parse(
+          JSON.stringify(ApartmentBuyerRequirementCreateJson)
+        );
+      } else if (this.pClass == PropertyTypeEnums.HOUSE) {
+        requestObj = JSON.parse(
+          JSON.stringify(HouseBuyerRequirementCreateJson)
+        );
+      } else if (this.pClass == PropertyTypeEnums.LAND) {
+        requestObj = JSON.parse(JSON.stringify(LandBuyerRequirementCreateJson));
+      }
+      requestObj.buyerId = bid;
+      console.log("PROPERTY_CLASS_SET",requestObj);
+      return requestObj;
+      
+    },
+    createBuyerRequirement(reqObj) {
+      console.log("CREATE_BUYER_REQUIREMENT_STARTED");
+      this.setProcessing(true);
+      reqObj.name = "RQ 1";
+      const options = {
+        data: reqObj,
+      };
+
+      Service.createBuyerRequirement(
+        options,
+        (response) => {
+          if (response.data) {
+            console.log("BUYER_CREATED");
+            this.shareProperties(response.data.buyerRequirementId);
+            this.setProcessing(false);
+          }
+        },
+        (error) => {
+          console.log("error", error);
+          this.setProcessing(false);
+        }
+      );
+    },
+    shareProperties(brId) {
+      console.log("SHARE_PROPERTY_STARTED");
+      this.setProcessing(true);
+      var properties = [];
+      properties.push({ pid: this.pid });
+      const options = {
+        id: brId,
+        data: {
+          properties: properties,
+        },
+      };
+
+      Service.shareBuyerRequirement(
+        options,
+        (response) => {
+          if (response) {
+            this.Alert.success("Buyer requirement shared successfully!", false);
+            EventBus.emit("new-buyer-create-emitted", true);
+            this.setProcessing(false);
+          }
+        },
+        (error) => {
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+          this.setProcessing(false);
+        }
+      );
     },
   },
 };

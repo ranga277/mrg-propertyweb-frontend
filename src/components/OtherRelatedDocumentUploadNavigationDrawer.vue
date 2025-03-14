@@ -4,7 +4,7 @@
     v-model="drawerNewDocument"
     location="right"
     width="500"
-    style="display: flex; flex-direction: column"
+    :style="drawerNewDocument ? {'display': 'flex', 'flex-direction': 'column'} : {'display': 'none'}"
     app
     temporary
     persistent
