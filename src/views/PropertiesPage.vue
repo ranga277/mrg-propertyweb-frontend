@@ -475,7 +475,7 @@
             mdi-close
           </v-icon>
         </v-row>
-        <ModifyBuyerPage :isComponent="true" :pid="pid" :pClass="pClass" />
+        <ModifyBuyerPage :isComponent="true" :pid="pid" :pClass="pClass" :pTransactionType="pTransactionType" />
       </v-card>
       
     </v-dialog>
@@ -594,6 +594,7 @@ export default {
       showDialog: false,
       pid: null,
       pClass: null,
+      pTransactionType: null
     };
   },
   components: {
@@ -1777,12 +1778,14 @@ export default {
       // console.log(item);
       this.pid = item.pid;
       this.pClass = item.propertyClass;
+      this.pTransactionType = item.rentOrSell;
       this.showDialog = true;
     },
     closeBuyerDialog(){
       this.showDialog = false;
       this.pid = null;
       this.pClass = null;
+      this.pTransactionType = null;
     }
   },
 };

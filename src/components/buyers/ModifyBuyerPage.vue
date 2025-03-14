@@ -28,7 +28,6 @@
                   ? "Add New Buyer"
                   : "Update Buyer"
               }}
-              {{ componentMode ? "for" + pClass + "-" + pid : "" }}
             </div>
           </div>
         </div>
@@ -900,6 +899,7 @@ export default {
     isComponent: Boolean,
     pid: String,
     pClass: String,
+    pTransactionType: String,
   },
   created() {
     if (this.isComponent) {
@@ -1608,6 +1608,7 @@ export default {
         requestObj = JSON.parse(JSON.stringify(LandBuyerRequirementCreateJson));
       }
       requestObj.buyerId = bid;
+      requestObj.transactionType = this.pTransactionType == "SELL" ? "BUY" : "RENT";
       // console.log("PROPERTY_CLASS_SET",requestObj);
       return requestObj;
       
