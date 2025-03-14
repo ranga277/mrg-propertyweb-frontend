@@ -305,7 +305,7 @@
                         <div style="color: red">*</div>
                       </div>
                     </v-col>
-                    <v-col class="pa-0" cols="12" md="3">
+                    <v-col class="pa-0" cols="12" md="10">
                       <v-select
                         class="main-txt-color-class custom-error-field"
                         hide-details
@@ -1039,7 +1039,12 @@
                     class="rowContainerWrapper"
                     style="display: flex; align-items: center"
                   >
-                    <v-col class="pa-0" cols="12" md="2"> Floor Number </v-col>
+                    <v-col class="pa-0" cols="12" md="2">
+                      <div class="" style="display: flex; gap: 5px">
+                        Floor Number
+                        <div style="color: red">*</div>
+                      </div>
+                    </v-col>
                     <v-col class="pa-0" cols="12" md="1">
                       <v-autocomplete
                         class="custom-error-field"
@@ -1476,14 +1481,36 @@
                             style="display: flex; align-items: center"
                           >
                             <v-col class="pa-0" cols="12" md="2">
-                              <div>Minimum Term</div>
+                              <div style="display: flex; gap: 5px">
+                                Minimum Term
+                                <div style="color: red">*</div>
+                              </div>
                             </v-col>
                             <v-col class="pa-0" cols="12" md="2">
                               <v-row
                                 class="rowContainerWrapper"
                                 style="display: flex; align-items: center"
                               >
-                                <v-select
+                                <v-text-field
+                                  class="custom-error-field"
+                                  type="number"
+                                  min="12"
+                                  v-model.number="
+                                    requestObj.rentInformation.minimumTermMonths
+                                  "
+                                  density="compact"
+                                  placeholder="Enter Minimum Term"
+                                  hide-details
+                                  variant="outlined"
+                                  :rules="[
+                                    (value) =>
+                                      value >= 12 ||
+                                      'Value must be at least 12',
+                                  ]"
+                                  @update:focused="enforceMinValue"
+                                >
+                                </v-text-field>
+                                <!-- <v-select
                                   class="mr-2"
                                   hide-details
                                   variant="outlined"
@@ -1496,7 +1523,18 @@
                                   ]"
                                   placeholder="Select Minimum Term"
                                 >
-                                </v-select>
+                                </v-select> -->
+                              </v-row>
+                            </v-col>
+                            <v-col class="pa-0" cols="12" md="1">
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="
+                                  display: flex;
+                                  align-items: center;
+                                  justify-content: flex-end;
+                                "
+                              >
                                 <div>Months</div>
                               </v-row>
                             </v-col>
@@ -4359,6 +4397,13 @@ export default {
           this.setProcessing(false);
         }
       );
+    },
+    enforceMinValue(val) {
+      if (!val) {
+        if (this.requestObj.rentInformation.minimumTermMonths < 12) {
+          this.requestObj.rentInformation.minimumTermMonths = 12;
+        }
+      }
     },
   },
 };

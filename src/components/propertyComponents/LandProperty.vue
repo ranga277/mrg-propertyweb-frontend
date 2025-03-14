@@ -305,7 +305,7 @@
                         <div style="color: red">*</div>
                       </div>
                     </v-col>
-                    <v-col class="pa-0" cols="12" md="3">
+                    <v-col class="pa-0" cols="12" md="10">
                       <v-select
                         class="main-txt-color-class custom-error-field"
                         hide-details
@@ -1734,7 +1734,10 @@
                                 style="display: flex; align-items: center"
                               >
                                 <v-col class="pa-0" cols="12" md="2">
-                                  <div>Minimum Term</div>
+                                  <div style="display: flex; gap: 5px">
+                                    Minimum Term
+                                    <div style="color: red">*</div>
+                                  </div>
                                 </v-col>
                                 <v-col class="pa-0" cols="12" md="2">
                                   <v-row
@@ -1742,6 +1745,7 @@
                                     style="display: flex; align-items: center"
                                   >
                                     <v-text-field
+                                      class="custom-error-field"
                                       type="number"
                                       min="12"
                                       v-model.number="
