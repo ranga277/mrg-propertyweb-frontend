@@ -1303,7 +1303,7 @@ export default {
           options,
           (response) => {
             if (this.componentMode) {
-              console.log("BUYER_CREATED");
+              // console.log("BUYER_CREATED");
               var reqObj = this.propertyClassChanged(response.data.buyerId);
               this.createBuyerRequirement(reqObj);
             } else {
@@ -1608,12 +1608,12 @@ export default {
         requestObj = JSON.parse(JSON.stringify(LandBuyerRequirementCreateJson));
       }
       requestObj.buyerId = bid;
-      console.log("PROPERTY_CLASS_SET",requestObj);
+      // console.log("PROPERTY_CLASS_SET",requestObj);
       return requestObj;
       
     },
     createBuyerRequirement(reqObj) {
-      console.log("CREATE_BUYER_REQUIREMENT_STARTED");
+      // console.log("CREATE_BUYER_REQUIREMENT_STARTED");
       this.setProcessing(true);
       reqObj.name = "RQ 1";
       const options = {
@@ -1624,7 +1624,7 @@ export default {
         options,
         (response) => {
           if (response.data) {
-            console.log("BUYER_CREATED");
+            // console.log("BUYER_REQUIREMENT_CREATED");
             this.shareProperties(response.data.buyerRequirementId);
             this.setProcessing(false);
           }
@@ -1636,7 +1636,7 @@ export default {
       );
     },
     shareProperties(brId) {
-      console.log("SHARE_PROPERTY_STARTED");
+      // console.log("SHARE_PROPERTY_STARTED");
       this.setProcessing(true);
       var properties = [];
       properties.push({ pid: this.pid });
@@ -1651,7 +1651,7 @@ export default {
         options,
         (response) => {
           if (response) {
-            this.Alert.success("Buyer requirement shared successfully!", false);
+            this.Alert.success("Buyer created and requirement shared successfully!", false);
             EventBus.emit("new-buyer-create-emitted", true);
             this.setProcessing(false);
           }
