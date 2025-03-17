@@ -976,15 +976,17 @@
                                         <v-icon variant="flat" start class="bg-grey rounded-lg">mdi-plus</v-icon>
                                         Inventory
                                     </v-btn>
+                                    <v-btn variant="flat" icon="mdi-refresh" @click="loadInventoryWorkflow()">
+
+                                    </v-btn>
                                 </v-col>
                             </v-row>
                            
                         </v-col>
     
                     </v-row>
-
                     <v-row>
-                        <template v-for="(item,index) in invetoryItems" :key="index" >
+                        <template v-for="(item,index) in inventoryItems" :key="index" >
                             <v-col cols="4">
                                 <v-card class="mt-3">
                                     <v-row>
@@ -1079,9 +1081,11 @@
 
         <InventoryCreatePopup 
             v-model="showInventryPopup"
-            :items="invetoryItems"
+            :selectedBuyer="selectedBuyer"
+            :selectedProperty="propertyDetailObj"
+            :inventoryWorkflowId="inventoryWorkflowId"
             @closed="() => {
-                console.log('closed : ' + invetoryItems);
+                console.log('closed : ' + inventoryItems);
             }"
         />
 
@@ -1094,6 +1098,7 @@ import { DateTime } from "luxon";
 import CommonFunctions from "@/commons/CommonFunctions";
 import BuyerAppointmentPopUp from "./BuyerAppointmentPopUp.vue";
 import InventoryCreatePopup from "./InventoryCreatePopup.vue";
+import {WorkFlowEnums} from "@/commons/enums";
 
 import AddOffer from "./AddOffer.vue";
 
@@ -1124,40 +1129,8 @@ export default {
             vehicleNumber: null,
             isLandlordInformed: false,
 
-            invetoryItems: [
-                {
-                    image: {},
-                    name: 'Item 1',
-                    quantity: 1,
-                    description: 'Description 1',
-                    location: 'Location 1',
-                    value: 1000
-                },
-                {
-                    image: {},
-                    name: 'Item 2',
-                    quantity: 1,
-                    description: 'Description 2',
-                    location: 'Location 2',
-                    value: 2000
-                },
-                {
-                    image: {},
-                    name: 'Item 3',
-                    quantity: 1,
-                    description: 'Description 3',
-                    location: 'Location 3',
-                    value: 3000
-                },
-                {
-                    image: {},
-                    name: 'Item 4',
-                    quantity: 1,
-                    description: 'Description 4',
-                    location: 'Location 4',
-                    value: 4000
-                }
-            ],
+            inventoryItems: [],
+            inventoryWorkflowId: null,
 
             tenantInformed: null,
             isVehicleNumberChecked: false,
@@ -1280,6 +1253,7 @@ export default {
         selectedBuyer(newValue, oldValue) {
             if (newValue !== oldValue && (oldValue !=null || newValue != null) ) {
                 this.grtApppintments();
+                this.loadInventoryWorkflow();
                 this.getDetails();
             }
         },
@@ -1688,7 +1662,54 @@ export default {
         },
 
 
-        
+        loadInventoryWorkflow(){
+
+            if(this.propertyDetailObj && this.selectedBuyer){
+                const options = {
+                    data: {
+                        pid: this.propertyDetailObj.pid,
+                        buyerId: this.selectedBuyer.buyerId,
+                        sellerId: this.propertyDetailObj.sellerId,
+                        name: WorkFlowEnums.INVENTORY,
+                    }
+                }
+    
+                Service.getBuyerAppointments(
+                        options,
+                        (response) => {
+                            console.log("Inventory Items :" + response.data);
+                            if(response.data.length > 0){
+                                this.inventoryItems = response.data[0].data.inventoryItems;
+                                this.inventoryWorkflowId = response.data[0].id;
+                                this.getDocumentItems(this.inventoryItems);
+                            } else {
+                                this.inventoryItems = [];
+                            }
+                        },
+                        (error) => {
+                            console.log(error);
+                        }
+                    );
+            }
+        },
+
+        getDocumentItems(items) {
+            var tempArr = [];
+            if (items && items.length > 0) {
+                tempArr = items;
+                tempArr.forEach((element) => {
+                    const options = {
+                        isThumb: true,
+                        id: element.image.documentId,
+                    };
+                    element.image.url = Service.getMedia(options) + "&random=" + Math.random();
+
+                });
+            }
+
+            this.inventoryItems = tempArr;
+
+        },
 
 
 

@@ -1,6 +1,6 @@
 <template>
 
-    <v-dialog v-model="show" max-width="50vw" persistent min-height="50vh">
+    <v-dialog v-model="show" max-width="60vw" persistent min-height="50vh">
 
         <v-card class="pa-3">
             <v-card-title>
@@ -24,11 +24,73 @@
                         </v-col>
                     </v-row>
                     <v-row>
+                        <v-btn variant="text" density="compact">
+                            <span style="color: blue; text-decoration: underline;">
+                                Inventory Body
+                            </span>
+                        </v-btn>
+                    </v-row>
+                    <v-row>
                         <v-col>
-                            <v-row>
-                                <h5>Section 01 Content </h5>
+                            <v-row align="center">
+                                <v-col md="5">
+                                    <span>
+                                        Check in Person
+                                    </span>
+                                </v-col>
+                                <v-col>
+                                    <v-text-field density="compact" variant="outlined" v-model="checkInPerson"
+                                        hide-details label="Check in Name" />
+                                </v-col>
+                            </v-row>
+                            <v-row align="center">
+                                <v-col md="5">
+                                    <span>
+                                        Check Out Person
+                                    </span>
+                                </v-col>
+                                <v-col>
+                                    <v-text-field density="compact" variant="outlined" v-model="checkOutPerson"
+                                        hide-details label="Check Out Person" />
+                                </v-col>
+                            </v-row>
+
+                        </v-col>
+                        <v-col>
+                            <v-row align="center">
+                                <v-col md="5">
+                                    <span>
+                                        Check in Time
+                                    </span>
+                                </v-col>
+                                <v-col class="d-flex align-center"
+                                    style="border: 1px solid; border-radius: 5px; border-color: black; padding: 2px 0px 5px 5px;">
+                                    <input type="datetime-local" name="datetime" v-model="checkInTime" class="mr-3"
+                                        style="border: 0px transparent;" />
+                                    <!-- <v-text-field density="compact" variant="outlined" v-model="checkInTime" hide-details label="Check in Time" /> -->
+                                </v-col>
+                            </v-row>
+                            <v-row align="center">
+                                <v-col md="5">
+                                    <span>
+                                        Check Out Time
+                                    </span>
+                                </v-col>
+                                <v-col class="d-flex align-center"
+                                    style="border: 1px solid; border-radius: 5px; border-color: black;padding: 5px 0px 5px 5px;">
+                                    <input type="datetime-local" name="datetime" v-model="checkOutTime" class="mr-3"
+                                        style="border: 0px transparent;" />
+                                    <!-- <v-text-field density="compact" variant="outlined" v-model="checkOutTime" hide-details label="Check Out Time" /> -->
+                                </v-col>
                             </v-row>
                         </v-col>
+                    </v-row>
+                    <v-row align="center">
+                        <v-spacer></v-spacer>
+                        <v-btn variant="outlined" color="primary" @click="saveInventory()">
+                            Save
+                        </v-btn>
+                        <v-spacer></v-spacer>
                     </v-row>
                     <v-row>
                         <v-col>
@@ -111,7 +173,7 @@
                                                         Edit
                                                     </v-btn>
                                                     <v-btn variant="outlined" color="error" class="mt-3"
-                                                        @click="inventoryItems.splice(index, 1)">
+                                                        @click="deleteInventoryItem(index)">
                                                         <v-icon>mdi-trash-can</v-icon>
                                                         Remove
                                                     </v-btn>
@@ -125,7 +187,7 @@
 
                         </v-col>
                     </v-row>
-                    <v-row class="mt-3">
+                    <!-- <v-row class="mt-3">
                         <v-spacer></v-spacer>
                         <v-col>
                             <v-btn variant="outlined" color="primary">
@@ -133,7 +195,7 @@
                             </v-btn>
                         </v-col>
                         <v-spacer></v-spacer>
-                    </v-row>
+                    </v-row> -->
                 </v-container>
 
 
@@ -182,11 +244,16 @@
                                 </template>
 
                                 <template v-else>
-
-
                                     <v-img class="main-v-card-border-color-class" @click="addImage"
                                         style="border-radius: 15px; position: relative; overflow: hidden"
                                         lazy-src="@/assets/placeholder.png" max-height="40vh" max-width="30vw" cover />
+
+                                    <v-btn class="mt-3" variant="outlined" @click="addImage">
+                                        <v-icon>
+                                            mdi-upload
+                                        </v-icon>
+                                        Upload Image
+                                    </v-btn>
                                 </template>
 
                                 <input style="display: none;" type="file" accept="image/*" @change="handleFileChange"
@@ -219,6 +286,8 @@
                                     <v-text-field density="compact" variant="outlined" :rules="rules.required"
                                         hide-details v-model="selectedInventoryObject.value" label="Value" />
                                 </v-row>
+
+                                <!-- {{ selectedInventoryObject.image }} -->
                             </v-col>
                         </v-row>
                     </v-container>
@@ -229,7 +298,7 @@
                     <v-btn color="blue darken-1" text @click="addEditInventoryItemDialog = false; setEmptyObject()">
                         Close
                     </v-btn>
-                    <v-btn color="blue darken-1" text
+                    <v-btn color="blue darken-1" text :disabled="isValidInventoryItem"
                         @click=" dialogType === inventoryDialogTypes.ADD ? addInventoryObject() : updateInventoryObject()">
                         {{ dialogType === inventoryDialogTypes.ADD ? 'Add' : 'Update' }}
                     </v-btn>
@@ -252,6 +321,8 @@ import { CommonEnums } from '@/commons/enums'
 import Service from "@/services/api.service";
 import AddItemDialog from "@/components/AddItemDialogComponent.vue";
 import { mapActions } from "vuex";
+import { WorkFlowEnums } from "@/commons/enums";
+import { DateTime } from 'luxon';
 
 export const inventoryDialogTypes = {
     ADD: 'ADD',
@@ -276,6 +347,7 @@ export default {
             addEditInventoryItemDialog: false,
             dialogType: null,
             selectedInventoryObject: {
+                id: '',
                 image: {},
                 name: '',
                 location: '',
@@ -290,6 +362,11 @@ export default {
             },
             viewAddItemDialog: false,
 
+            checkOutPerson: '',
+            checkInPerson: '',
+            checkOutTime: '',
+            checkInTime: '',
+
         }
     },
 
@@ -298,9 +375,17 @@ export default {
             type: Boolean,
             default: false
         },
-        items: {
-            type: Array,
-            default: () => []
+        selectedBuyer: {
+            type: Object,
+            default: () => { }
+        },
+        selectedProperty: {
+            type: Object,
+            default: () => { }
+        },
+        inventoryWorkflowId: {
+            type: String,
+            default: ''
         }
     },
 
@@ -308,8 +393,8 @@ export default {
 
         show: {
             handler: function (val) {
-                if(val){
-                    this.inventoryItems = JSON.parse(JSON.stringify(this.items));
+                if (val) {
+                    this.loadInventory();
                 }
             },
             deep: true,
@@ -318,9 +403,9 @@ export default {
     },
 
     mounted() {
-
-        this.inventoryItems = JSON.parse(JSON.stringify(this.items));
         this.getCommon();
+        this.loadInventory();
+        this.inventoryItems = [];
     },
 
     computed: {
@@ -332,22 +417,73 @@ export default {
                 console.log("-------- InventoryCreatePopup.vue computed -------- ", value);
                 this.$emit('update:modelValue', value)
             }
+        },
+
+        isValidInventoryItem() {
+            return this.selectedInventoryObject.image && this.selectedInventoryObject.image.url &&
+                this.selectedInventoryObject.name &&
+                this.selectedInventoryObject.location &&
+                this.selectedInventoryObject.description &&
+                this.selectedInventoryObject.quantity &&
+                this.selectedInventoryObject.value ? false : true;
         }
     },
 
     methods: {
         ...mapActions(["setProcessing"]),
         addInventoryObject() {
-            this.inventoryItems.push(this.selectedInventoryObject)
-            this.setEmptyObject();
-            this.addEditInventoryItemDialog = false
+            if (this.inventoryItems === undefined) {
+                this.inventoryItems = [];
+            }
+            var id = (this.inventoryItems.length + 1).toString();
+            // Get the first character of all location words and remove the space
+            id = id + "_" + this.selectedInventoryObject.location.split(' ').map(word => word.charAt(0).toUpperCase()).join('_');
+            this.selectedInventoryObject.id = id;
+
+            this.createDocument(
+                () => {
+                    this.inventoryItems = [...this.inventoryItems, this.selectedInventoryObject];
+                    this.setEmptyObject();
+
+                    this.saveInventory();
+                    this.loadInventory();
+                    this.addEditInventoryItemDialog = false;
+                },
+                () => {
+                    this.Alert.error("Failed to upload image", true);
+                    this.addEditInventoryItemDialog = false;
+                }
+            );
+
+            this.addEditInventoryItemDialog = false;
+
         },
 
         updateInventoryObject() {
-            const index = this.inventoryItems.findIndex(item => item.name === this.selectedInventoryObject.name)
-            this.inventoryItems[index] = this.selectedInventoryObject
-            this.setEmptyObject();
-            this.addEditInventoryItemDialog = false
+            const index = this.inventoryItems.findIndex(item => item.id === this.selectedInventoryObject.id);
+
+            if (index !== -1) {
+                this.inventoryItems[index] = this.selectedInventoryObject
+                this.setEmptyObject();
+                this.createDocument(
+                    () => {
+                        this.saveInventory();
+                        this.loadInventory();
+                        this.addEditInventoryItemDialog = false;
+                    },
+                    () => {
+                        this.Alert.error("Failed to upload image", true);
+                        this.addEditInventoryItemDialog = false;
+                    }
+                );
+            }
+
+        },
+
+        deleteInventoryItem(index) {
+            this.inventoryItems.splice(index, 1);
+            this.saveInventory();
+            this.loadInventory();
         },
 
         addImage() {
@@ -388,6 +524,7 @@ export default {
                             url: URL.createObjectURL(element),
                             file: element,
                             name: element.name,
+                            isUploaded: false,
                         };
                     };
                     reader.readAsDataURL(element);
@@ -398,6 +535,7 @@ export default {
 
         setEmptyObject() {
             this.selectedInventoryObject = {
+                id: '',
                 image: {},
                 name: '',
                 location: '',
@@ -410,7 +548,7 @@ export default {
         openAddEditInventoryItemDialog(type, item) {
             this.dialogType = type;
             if (type === inventoryDialogTypes.EDIT) {
-                this.selectedInventoryObject = item;
+                this.selectedInventoryObject = JSON.parse(JSON.stringify(item));
             }
             else {
                 this.setEmptyObject()
@@ -479,6 +617,152 @@ export default {
         closeInventoryDialog() {
             this.show = false;
             this.$emit('closed');
+        },
+
+        getMediaType(file) {
+            return CommonFunctions.getMediaType(file);
+        },
+
+        createDocument(next, errorFunction) {
+
+            if (this.selectedInventoryObject.image.isUploaded && this.selectedInventoryObject.image.isUploaded === true) {
+                next();
+                return;
+            }
+
+            let formData = new FormData();
+            formData.append('name', this.selectedInventoryObject.name);
+            formData.append('location', this.selectedInventoryObject.location);
+            formData.append('refId', this.selectedInventoryObject.id);
+            formData.append('type', 'INVENTORY');
+            formData.append('pid', this.selectedProperty.pid);
+            formData.append('workflowId', this.inventoryWorkflowId);
+            formData.append('buyerId', this.selectedBuyer.buyerId);
+            formData.append('sellerId', this.selectedProperty.sellerId);
+
+            if (this.selectedInventoryObject.image.file) {
+                formData.append('file', this.selectedInventoryObject.image.file);
+                formData.append("mediaType", this.getMediaType(this.selectedInventoryObject.image.file));
+            }
+
+            const options = {
+                data: formData,
+            };
+
+            Service.createDocument(
+                options,
+                (response) => {
+                    this.selectedInventoryObject.image = {
+                        url: "",
+                        documentId: response.data.documentId,
+                        name: response.data.name,
+                        type: response.data.type,
+                        isUploaded: true,
+                    }
+
+                    console.log("createDocument", this.selectedInventoryObject.image);
+                    if (next) {
+                        next();
+                    }
+                },
+                (error) => {
+                    console.log(error);
+                    if (error) {
+                        errorFunction();
+                    }
+                }
+            );
+        },
+
+        getDocumentItems(items) {
+            var tempArr = [];
+            if (items && items.length > 0) {
+                tempArr = items;
+                tempArr.forEach((element) => {
+
+                    if (element.image && element.image.documentId) {
+                        const options = {
+                            isThumb: true,
+                            id: element.image.documentId,
+                        };
+                        element.image.url = Service.getMedia(options) + "&random=" + Math.random();
+                    } else {
+                        element.image = {};
+                    }
+
+
+                });
+            }
+            this.inventoryItems = tempArr;
+        },
+
+        loadInventory() {
+            if (this.selectedProperty && this.selectedBuyer) {
+                const options = {
+                    id: this.inventoryWorkflowId,
+                    data: {
+                        pid: this.selectedProperty.pid,
+                        buyerId: this.selectedBuyer.buyerId,
+                        sellerId: this.selectedProperty.sellerId,
+                        name: WorkFlowEnums.INVENTORY,
+                    }
+                }
+
+                Service.getWorkflow(
+                    options,
+                    (response) => {
+                        this.inventoryItems = response.data.data.inventoryItems;
+                        this.checkInPerson = response.data.data.checkInPerson ?? '';
+                        this.checkOutPerson = response.data.data.checkOutPerson ?? '';
+
+                        this.checkInTime = DateTime.fromSeconds(response.data.data.checkInTime).setZone("Asia/Colombo").toISO({ suppressMilliseconds: true, includeOffset: false }).slice(0, 16) ?? '';
+                        this.checkOutTime = DateTime.fromSeconds(response.data.data.checkOutTime).setZone("Asia/Colombo").toISO({ suppressMilliseconds: true, includeOffset: false }).slice(0, 16) ?? '';
+                        this.getDocumentItems(this.inventoryItems);
+                    },
+                    (error) => {
+                        console.log(error);
+                    }
+                )
+
+            }
+        },
+
+        saveInventory() {
+            this.setProcessing(true);
+            if (this.selectedProperty && this.selectedBuyer) {
+                console.log("saveInventory", this.selectedInventoryObject.image);
+                const options = {
+                    data: {
+                        id: this.inventoryWorkflowId,
+                        pid: this.selectedProperty.pid,
+                        buyerId: this.selectedBuyer.buyerId,
+                        sellerId: this.selectedProperty.sellerId,
+                        name: WorkFlowEnums.INVENTORY,
+                        data: {
+                            checkInPerson: this.checkInPerson,
+                            checkOutPerson: this.checkOutPerson,
+                            checkInTime: new Date(this.checkInTime).getTime() / 1000,
+                            checkOutTime: new Date(this.checkOutTime).getTime() / 1000,
+                            inventoryItems: this.inventoryItems
+                        }
+                    }
+                };
+
+                Service.saveBuyerAppointmentDetails(
+                    options,
+                    (res) => {
+                        this.setProcessing(false);
+                        console.log("saveInventory", res.data);
+                        this.inventoryItems = res.data.data.inventoryItems;
+                    },
+                    (err) => {
+                        this.setProcessing(false);
+                        console.log(err);
+                    }
+                )
+
+            }
+
         }
 
     }
@@ -487,4 +771,8 @@ export default {
 </script>
 
 
-<style></style>
+<style scoped>
+input:focus {
+    outline-width: 0;
+}
+</style>
