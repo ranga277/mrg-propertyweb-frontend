@@ -58,7 +58,7 @@
                         </v-col>
                         <v-col>
                             <v-row align="center">
-                                <v-col md="5">
+                                <v-col md="5" cols="5">
                                     <span>
                                         Check in Time
                                     </span>
@@ -71,13 +71,13 @@
                                 </v-col>
                             </v-row>
                             <v-row align="center">
-                                <v-col md="5">
+                                <v-col md="5" cols="5">
                                     <span>
                                         Check Out Time
                                     </span>
                                 </v-col>
                                 <v-col class="d-flex align-center"
-                                    style="border: 1px solid; border-radius: 5px; border-color: black;padding: 5px 0px 5px 5px;">
+                                    style="border: 1px solid; border-radius: 5px; border-color: black;padding: 2px 0px 5px 5px;">
                                     <input type="datetime-local" name="datetime" v-model="checkOutTime" class="mr-3"
                                         style="border: 0px transparent;" />
                                     <!-- <v-text-field density="compact" variant="outlined" v-model="checkOutTime" hide-details label="Check Out Time" /> -->
@@ -85,7 +85,7 @@
                             </v-row>
                         </v-col>
                     </v-row>
-                    <v-row align="center">
+                    <v-row>
                         <v-spacer></v-spacer>
                         <v-btn variant="outlined" color="primary" @click="saveInventory()">
                             Save
@@ -162,7 +162,7 @@
                                                             Value
                                                         </v-col>
                                                         <v-col>
-                                                            : {{ item.value }}
+                                                            : {{ getWithCommas(item.value)  }}
                                                         </v-col>
                                                     </v-row>
                                                 </v-col>
@@ -284,6 +284,7 @@
                                 </v-row>
                                 <v-row class="pt-3">
                                     <v-text-field density="compact" variant="outlined" :rules="rules.required"
+                                        @input="onInput($event)"
                                         hide-details v-model="selectedInventoryObject.value" label="Value" />
                                 </v-row>
 
@@ -550,10 +551,10 @@ export default {
             this.dialogType = type;
             if (type === inventoryDialogTypes.EDIT) {
                 this.selectedInventoryObject = JSON.parse(JSON.stringify(item));
+                this.onInput({ target: { value: item.value } });
             }
             else {
                 this.setEmptyObject()
-
             }
 
             this.addEditInventoryItemDialog = true
@@ -776,6 +777,29 @@ export default {
 
             }
 
+        },
+
+        onInput(event){
+            let input = event.target.value.replace(/[^0-9.]/g, "");
+            if (input.length > 1 && input.startsWith("0")) {
+                input = input.slice(1);
+            }
+
+            let [integer, decimal] = input.split(".");
+
+            if (integer) {
+                integer = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            }
+
+            if (decimal) {
+                decimal = decimal.substring(0, 2);
+            }
+
+            this.selectedInventoryObject.value = decimal ? `${integer}.${decimal}` : integer;
+        },
+
+        getWithCommas(data,currencyType = "LKR"){
+            return CommonFunctions.numberWithCommas(data, currencyType);
         }
 
     }
