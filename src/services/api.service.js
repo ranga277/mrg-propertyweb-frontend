@@ -913,85 +913,33 @@ class Service {
     //     }
         
            
-   createGoogleForm() {
-            // const url = "https://script.google.com/macros/s/AKfycbxZ76ZPYM1ZBFDUVeGkEPl_ccNoXWUSGigzElPNqe4Wlza11sFnpaE3cFQscmvp3B-s/exec";
-            // const scriptUrl = 'https://script.google.com/macros/s/AKfycbyRs7-yy-IVPI9FV4be70g6Y2OtzvYhVmPHlz_QSU-X7VzAL36rrA3tPUIJgmjYxlen/exec';
-            // const callbackName = 'handleResponse';
-            
-            // const templateformId = '1pnoMcg4j7gmCUCFuyeJ1WNe0yF3TvT41CO7NlTvjuTg';
-            // const copyFolderId = '1HKJvSXU2z-9T0PKFEpQrFSFaRsoiMQGY';
-            // const fileName = 'test emal 1050';
-            // const newTitle = 'copy form scrip form title test email 2';
-            
-            // const script = document.createElement('script');
-            // script.src = `${scriptUrl}?callback=${callbackName}&templateformId=${templateformId}&copyFolderId=${copyFolderId}&fileName=${encodeURIComponent(fileName)}&newTitle=${encodeURIComponent(newTitle)}`;
-            // document.body.appendChild(script);
-            
-            // window[callbackName] = (response) => {
-            //   console.log('Response from Google Apps Script:', response);
-            //   document.body.removeChild(script);
-            //   delete window[callbackName];
-            // };
+//  
 
-
-
-            const scriptUrl = 'https://script.google.com/macros/s/AKfycbyRs7-yy-IVPI9FV4be70g6Y2OtzvYhVmPHlz_QSU-X7VzAL36rrA3tPUIJgmjYxlen/exec';
-// const accessToken = `Bearer ${gapi.auth.getToken().access_token}`; // Access token for the authorized account
-// const templateformId = '1pnoMcg4j7gmCUCFuyeJ1WNe0yF3TvT41CO7NlTvjuTg';
-// const copyFolderId = '1HKJvSXU2z-9T0PKFEpQrFSFaRsoiMQGY';
-// const fileName = 'test emal 1000';
-// const newTitle = 'copy form scrip form title test email 2';
-
-// // Make the request
-// axios.get(scriptUrl, {
-//   params: {
-//     accessToken: accessToken,
-//     templateformId: templateformId,
-//     copyFolderId: copyFolderId,
-//     fileName: fileName,
-//     newTitle: newTitle,
-//   },
-// })
-//   .then(response => {
-//     console.log('Response from Google Apps Script:', response.data);
-//   })
-//   .catch(error => {
-//     console.error('Error:', error);
-//   });
-    
-
-
-const callbackName = 'handleResponse';
-
-// Ensure the access token is valid
-const accessToken = gapi.auth.getToken()?.access_token;
-if (!accessToken) {
-  console.error('Access token is missing or invalid. Please authenticate.');
-  return;
-}
-
-const templateformId = '1pnoMcg4j7gmCUCFuyeJ1WNe0yF3TvT41CO7NlTvjuTg';
-const copyFolderId = '1HKJvSXU2z-9T0PKFEpQrFSFaRsoiMQGY';
-const fileName = 'test emal 1003';
-const newTitle = 'copy form scrip form title test email 2';
-
-// Create a <script> element
-const script = document.createElement('script');
-script.src = `${scriptUrl}?callback=${callbackName}&accessToken=${accessToken}&templateformId=${templateformId}&copyFolderId=${copyFolderId}&fileName=${encodeURIComponent(fileName)}&newTitle=${encodeURIComponent(newTitle)}`;
-document.body.appendChild(script);
-// window.open(script.src, '_blank');
-// Define the global callback function
-window[callbackName] = (response) => {
-
-        console.log('Response from Google Apps Script:', response);
-
-
-  
-  document.body.removeChild(script); // Clean up the <script> element
-  delete window[callbackName]; // Clean up the global callback function
-};
-
+createGoogleForm(propertyObj,callback) {
+    console.log(propertyObj);
+    const scriptUrl = 'https://script.google.com/macros/s/AKfycbyRs7-yy-IVPI9FV4be70g6Y2OtzvYhVmPHlz_QSU-X7VzAL36rrA3tPUIJgmjYxlen/exec';
+    const callbackName = 'handleResponse';
+    const accessToken = gapi.auth.getToken()?.access_token;
+    if (!accessToken) {
+        console.error('Access token is missing or invalid. Please authenticate.');
+        return;
     }
+    const templateformId = '1pnoMcg4j7gmCUCFuyeJ1WNe0yF3TvT41CO7NlTvjuTg';
+    const copyFolderId = '1HKJvSXU2z-9T0PKFEpQrFSFaRsoiMQGY';
+    const fileName = 'test emal 1003';
+    const newTitle = 'copy form scrip form title test email 2';
+    const script = document.createElement('script');
+    script.src = `${scriptUrl}?callback=${callbackName}&accessToken=${accessToken}&templateformId=${templateformId}&copyFolderId=${copyFolderId}&fileName=${encodeURIComponent(fileName)}&newTitle=${encodeURIComponent(newTitle)}`;
+    document.body.appendChild(script);
+    window[callbackName] = (response) => {
+        console.log('Response from Google Apps Script:', response);
+        if (callback && typeof callback === 'function') {
+            callback(response);
+        }
+        document.body.removeChild(script);
+        delete window[callbackName];
+    };
+}
         
 
     
