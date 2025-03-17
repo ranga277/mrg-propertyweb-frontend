@@ -968,11 +968,15 @@
                 <v-col>
                     <v-row>
                         <v-col class="d-flex justify-center">
+
+                            
                             
                             <v-row>
                                 <v-col>
                                     Inventory 
-                                    <v-btn class="ml-1" @click="showInventryPopup = true">
+                                    <v-btn 
+                                    :disabled="(selectedBuyer === null || selectedBuyer === undefined) || (propertyDetailObj === null || propertyDetailObj === undefined)"
+                                    class="ml-1" @click="showInventryPopup = true">
                                         <v-icon variant="flat" start class="bg-grey rounded-lg">mdi-plus</v-icon>
                                         Inventory
                                     </v-btn>
@@ -1085,7 +1089,7 @@
             :selectedProperty="propertyDetailObj"
             :inventoryWorkflowId="inventoryWorkflowId"
             @closed="() => {
-                console.log('closed : ' + inventoryItems);
+                loadInventoryWorkflow();
             }"
         />
 

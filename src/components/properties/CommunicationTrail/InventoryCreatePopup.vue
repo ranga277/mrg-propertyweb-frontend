@@ -403,6 +403,7 @@ export default {
     },
 
     mounted() {
+        console.log("-------- InventoryCreatePopup.vue mounted -------- ");
         this.getCommon();
         this.loadInventory();
         this.inventoryItems = [];
@@ -697,6 +698,7 @@ export default {
         },
 
         loadInventory() {
+            console.log("loadInventory", this.selectedProperty, this.selectedBuyer);
             if (this.selectedProperty && this.selectedBuyer) {
                 const options = {
                     id: this.inventoryWorkflowId,
@@ -714,9 +716,20 @@ export default {
                         this.inventoryItems = response.data.data.inventoryItems;
                         this.checkInPerson = response.data.data.checkInPerson ?? '';
                         this.checkOutPerson = response.data.data.checkOutPerson ?? '';
+                        // const now = Math.floor(new Date().getTime() / 1000);
 
-                        this.checkInTime = DateTime.fromSeconds(response.data.data.checkInTime).setZone("Asia/Colombo").toISO({ suppressMilliseconds: true, includeOffset: false }).slice(0, 16) ?? '';
-                        this.checkOutTime = DateTime.fromSeconds(response.data.data.checkOutTime).setZone("Asia/Colombo").toISO({ suppressMilliseconds: true, includeOffset: false }).slice(0, 16) ?? '';
+                        // console.log("--->>>",response.data.data.checkInTime, response.data.data.checkOutTime,now);
+
+                        if(response.data.data.checkInTime){
+                            this.checkInTime = DateTime.fromSeconds(parseInt(response.data.data.checkInTime)).setZone("Asia/Colombo").toISO({ suppressMilliseconds: true, includeOffset: false }).slice(0, 16) ?? '';
+                        }
+
+                        if(response.data.data.checkOutTime){
+                            this.checkOutTime = DateTime.fromSeconds(parseInt(response.data.data.checkOutTime)).setZone("Asia/Colombo").toISO({ suppressMilliseconds: true, includeOffset: false }).slice(0, 16) ?? '';
+                        }
+
+                        // this.checkInTime = DateTime.fromSeconds(parseInt(response.data.data.checkInTime ? response.data.data.checkInTime : now)).setZone("Asia/Colombo").toISO({ suppressMilliseconds: true, includeOffset: false }).slice(0, 16) ?? '';
+                        // this.checkOutTime = DateTime.fromSeconds(parseInt(response.data.data.checkOutTime ?response.data.data.checkOutTime : now)).setZone("Asia/Colombo").toISO({ suppressMilliseconds: true, includeOffset: false }).slice(0, 16) ?? '';
                         this.getDocumentItems(this.inventoryItems);
                     },
                     (error) => {
