@@ -1059,6 +1059,14 @@
                         </template>
                     </v-row>
 
+                    <v-row>
+                        <v-col class="d-flex justify-center">
+                            <v-btn class="ma-1" variant="outlined" @click="showInventryViewPopup = true">
+                                View Inventory
+                            </v-btn>
+                        </v-col>
+                    </v-row>
+
                     <v-row class="d-flex justify-center">
                         <v-btn variant="outlined" >
                             Delete Changes
@@ -1093,6 +1101,13 @@
             }"
         />
 
+        <InventoryViewPopup
+            v-model="showInventryViewPopup"
+            :selectedBuyer="selectedBuyer"
+            :selectedProperty="propertyDetailObj"
+            :inventoryWorkflowId="inventoryWorkflowId"
+        />
+
     </div>
 </template>
 <script>
@@ -1101,7 +1116,8 @@ import EventBus from "@/commons/EventBus";
 import { DateTime } from "luxon";
 import CommonFunctions from "@/commons/CommonFunctions";
 import BuyerAppointmentPopUp from "./BuyerAppointmentPopUp.vue";
-import InventoryCreatePopup from "./InventoryCreatePopup.vue";
+import InventoryCreatePopup from "./popups/InventoryCreatePopup.vue";
+import InventoryViewPopup from "./popups/InventoryViewPopup.vue";
 import {WorkFlowEnums} from "@/commons/enums";
 
 import AddOffer from "./AddOffer.vue";
@@ -1112,11 +1128,12 @@ export default {
         BuyerAppointmentPopUp,
         InventoryCreatePopup,
         AddOffer,
-
+        InventoryViewPopup,
     },
     data() {
         return {
             showInventryPopup: false,
+            showInventryViewPopup: false,
 
             openBuyerAppointmant: false,
             isDateSet: false,
@@ -1683,7 +1700,14 @@ export default {
                         (response) => {
                             console.log("Inventory Items :" + response.data);
                             if(response.data.length > 0){
-                                this.inventoryItems = response.data[0].data.inventoryItems;
+
+                                if(response.data[0].data.inventoryItems.length > 6){
+                                    this.inventoryItems = response.data[0].data.inventoryItems.slice(0,6);
+                                } else {
+                                    this.inventoryItems = response.data[0].data.inventoryItems;
+                                }
+
+                                // this.inventoryItems = response.data[0].data.inventoryItems;
                                 this.inventoryWorkflowId = response.data[0].id;
                                 this.getDocumentItems(this.inventoryItems);
                             } else {
