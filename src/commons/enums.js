@@ -145,3 +145,8 @@ export const ShareInterestStatusEnums = {
     NOT_INTERESTED: 'NOT_INTERESTED'
 }
 
+
+export const WorkFlowEnums  = {
+    INVENTORY: "INVENTORY",
+}
+

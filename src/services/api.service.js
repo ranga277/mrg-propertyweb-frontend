@@ -865,6 +865,12 @@ class Service {
         options.method =Methods.PUT;
         CALLERS.caller(options, callback, errorCallback);
     }
+
+    getWorkflow(options, callback, errorCallback){
+        options.url = `/properties/workflow/${options.id}`;
+        options.method =Methods.GET;
+        CALLERS.caller(options, callback, errorCallback);
+    }
     getOfferSheetTamplate(propertyClass,rentOrSell){
         console.log(propertyClass,rentOrSell)
         console.log(PropertyTypeEnums.HOUSE)
