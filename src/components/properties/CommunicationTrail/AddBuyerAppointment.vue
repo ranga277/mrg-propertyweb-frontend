@@ -731,21 +731,28 @@
             </v-expansion-panels>
 
         </v-container>
-
-
         <v-row>
-            <v-row>
+
+<v-container  class="ma-0 mb-3">
+    <v-row>
                 <v-col cols="12">Offer Sheet
-                    <v-btn class="ml-1">
+                    <!-- <v-btn class="ml-1">
                         <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon>
                         Offer Sheet
-                    </v-btn>
+                    </v-btn> -->
+                    <AddOffer 
+                    :propertyDetailObj="propertyDetailObj"
+                    ></AddOffer>
 
-                </v-col>
+                </v-col> 
 
 
             </v-row>
 
+    
+</v-container>
+   
+           
             <v-container v-for="offer, index in offerList" :key="index" class="ma-0">
                 <v-expansion-panels>
                     <v-expansion-panel>
@@ -1088,11 +1095,15 @@ import CommonFunctions from "@/commons/CommonFunctions";
 import BuyerAppointmentPopUp from "./BuyerAppointmentPopUp.vue";
 import InventoryCreatePopup from "./InventoryCreatePopup.vue";
 
+import AddOffer from "./AddOffer.vue";
+
 export default {
 
     components: {
         BuyerAppointmentPopUp,
         InventoryCreatePopup,
+        AddOffer,
+
     },
     data() {
         return {
@@ -1267,7 +1278,7 @@ export default {
     },
     watch: {
         selectedBuyer(newValue, oldValue) {
-            if (newValue !== oldValue) {
+            if (newValue !== oldValue && (oldValue !=null || newValue != null) ) {
                 this.grtApppintments();
                 this.getDetails();
             }

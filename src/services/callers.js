@@ -271,6 +271,33 @@ class CALLERS {
 
     }
 
+    createGoogleForm(options, callback, errorCallback) {
+        // const url = globals.PROPERTY_WEB_APP_SCRIPT_API;
+         const url = "https://script.google.com/macros/s/AKfycbyRs7-yy-IVPI9FV4be70g6Y2OtzvYhVmPHlz_QSU-X7VzAL36rrA3tPUIJgmjYxlen/exec";
+        console.log(url);
+       
+
+        axios(url, options)
+            .then(function (response) {
+                callback(response);
+            })
+            .catch(function (error) {
+                try {
+                    if (error.response.data.fault.code == 511 || error.response.data.fault.code == 513) {
+                        Alert.error("Something went wrong !", true);
+                    } else {
+                        errorCallback(error);
+                    }
+                } catch (err) {
+                    if (err) {
+                        console.log("Server Access Failed!");
+                        Alert.error("Something went wrong !", true);
+                    }
+                }
+            });
+
+    }
+
 
 
 
