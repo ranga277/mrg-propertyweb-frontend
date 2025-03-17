@@ -1,5 +1,5 @@
 <template>
-    <v-dialog max-width="500">
+    <v-dialog max-width="500"  v-model="dialog">
         <template v-slot:activator="{ props: activatorProps }">
             <v-btn v-bind="activatorProps" > <v-icon start
                      class="bg-grey rounded-lg">mdi-plus</v-icon> Offer Sheet</v-btn>
@@ -27,7 +27,7 @@
       </v-row>
       <v-row justify="center" no-gutters class="ma-1">
         <v-col cols="12" class="d-flex justify-center align-center">
-          <v-btn @click="createGoogleForm">Create Offer Sheet</v-btn>
+          <v-btn @click="createGoogleForm ">Create Offer Sheet</v-btn>
         </v-col>
       </v-row>
 
@@ -58,6 +58,7 @@ components: {
 },
 data() {
     return {
+      dialog: false,
     }
 },
 props: {
@@ -72,14 +73,16 @@ methods:{
     },
 
     createGoogleForm(){
-      const options={};
+   
 
       Service.createGoogleForm(
-        options,
+        
         this.propertyDetailObj,
         
-        (resoprnse) =>{
-            console.log(resoprnse)
+        (res) =>{
+            console.log("script excecuted>>>>>",res)
+           this.dialog=false;
+         
         },
         (error)=>{
             console.log(error);
