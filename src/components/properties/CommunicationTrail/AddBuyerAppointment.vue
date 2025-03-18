@@ -1005,7 +1005,7 @@
                                 <v-row>
                                     <template v-for="(item,index) in inventoryItems" :key="index" >
                                         <v-col cols="3" no-gutters class="ma-0 pa-0">
-                                            <v-card class="ma-0 pa-0" style="border-radius: 0px;">
+                                            <v-card class="ma-0 pa-0" style="border-radius: 0px; height: 100%;">
                                                 <v-row no-gutters>
                                                     <v-card-text>
                                                         <v-row no-gutters>
@@ -1054,7 +1054,143 @@
                 </v-expansion-panels> 
 
             </v-container>
-
+            
+            <!-- <v-container class="ma-0 mb-3">
+                <v-expansion-panels expand focusable>
+                    <v-expansion-panel>
+                        <v-expansion-panel-title>
+                            Transaction Cordination 
+                        </v-expansion-panel-title>
+                        <v-expansion-panel-text>
+                            <v-container>
+                                <v-col>
+                                    <v-row>
+                                        <v-col>
+                                            <v-row>
+                                                Email Template for Appointment: 
+                                            </v-row>
+                                            <v-row>
+                                                <v-col align="center">
+                                                    <v-img 
+                                                    class="my-3 mx-0" 
+                                                    style="position: relative; overflow: hidden" 
+                                                    max-height="300" max-width="150"
+                                                    lazy-src="@/assets/placeholder.png"   cover />
+                                                    <span>
+                                                        Lesser's Email
+                                                    </span>
+                                                    <div class="d-flex justify-space-between align-center">
+                                                        <v-btn>Copy Email</v-btn>
+                                                        <v-btn>View Email</v-btn>
+                                                    </div>
+                                                </v-col>
+                                                <v-col align="center" class="mt-1">
+                                                    <v-img 
+                                                    class="my-3 mx-0" 
+                                                    style="position: relative; overflow: hidden" 
+                                                    max-height="300" max-width="150"
+                                                    lazy-src="@/assets/placeholder.png" cover />
+                                                    <span>
+                                                        Lessesee's Email
+                                                    </span>
+                                                    <div class="d-flex justify-space-between align-center">
+                                                        <v-btn>Copy Email</v-btn>
+                                                        <v-btn>View Email</v-btn>
+                                                    </div>
+                                                </v-col>
+                                            </v-row>
+                                        </v-col>
+                                    </v-row>
+                                   <v-row>
+                                        <v-col>
+                                            <v-row align="center">
+                                                <v-col no-gutters>
+                                                    <div class="d-flex align-center">
+                                                        <v-checkbox hide-details density="compact"></v-checkbox>
+                                                        <div>Bimsara shared the transaction confirmation email</div>
+                                                    </div>
+                                                </v-col>
+                                            </v-row>
+                                            <v-row align="center">
+                                                <v-col no-gutters>
+                                                    <div class="d-flex">
+                                                        <v-checkbox hide-details density="compact"></v-checkbox>
+                                                        <div class="d-flex align-center">
+                                                            <span>
+                                                                Payment Collected
+                                                            </span>
+                                                            <div class="d-flex align-center">
+                                                                <span>
+                                                                    Amount
+                                                                </span> 
+                                                                <v-text-field
+                                                                    hide-details
+                                                                    class="ml-1"
+                                                                    density="compact"
+                                                                    placeholder="Amount"
+                                                                    variant="outlined"
+                                                                    min-width="100"
+                                                                ></v-text-field>
+                                                            </div>
+                                                            <div class="d-flex align-center">
+                                                                <span>
+                                                                    Set Date
+                                                                </span> 
+                                                                <v-text-field
+                                                                    class="ml-1"
+                                                                    hide-details
+                                                                    density="compact"
+                                                                    placeholder="Date"
+                                                                    variant="outlined"
+                                                                    min-width="100"
+                                                                ></v-text-field>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </v-col>
+                                            </v-row>
+                                            <v-row align="center">
+                                                <v-col no-gutters>
+                                                    <div class="d-flex align-center">
+                                                        <v-checkbox hide-details density="compact"></v-checkbox>
+                                                        <div>Invoices generated</div>
+                                                    </div>
+                                                </v-col>
+                                            </v-row>
+                                            <v-row class="d-flex align-center ">
+                                                
+                                                <v-col no-gutters>
+                                                    <div class="d-flex align-center">
+                                                        <v-checkbox hide-details density="compact"></v-checkbox>
+                                                        <div class="d-flex align-center"><span>Commission Agreement details shared by Bimsara</span> <v-btn>Invoice Details</v-btn> </div>
+                                                    </div>
+                                                </v-col>
+                                            </v-row>
+                                            <v-row align="center">
+                                                <v-col no-gutters>
+                                                    <div class="d-flex align-center">
+                                                        <v-checkbox hide-details density="compact"></v-checkbox>
+                                                        <div>Landlord commission payment done</div>
+                                                    </div>
+                                                </v-col>
+                                            </v-row>
+                                            <v-row align="center">
+                                                <v-col no-gutters>
+                                                    <div class="d-flex align-center">
+                                                        <v-checkbox hide-details density="compact"></v-checkbox>
+                                                        <div>Buyer commission payment done</div>
+                                                    </div>
+                                                </v-col>
+                                            </v-row>
+                                        
+                                        </v-col>
+                                   </v-row>
+                                </v-col>
+                            </v-container>
+                        </v-expansion-panel-text>
+                    </v-expansion-panel>
+                </v-expansion-panels>
+            </v-container> -->
         </v-row>
 
         <!-- <BuyerAppointmentPopUp  v-if="openBuyerAppointmant"

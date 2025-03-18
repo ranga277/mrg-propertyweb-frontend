@@ -653,6 +653,8 @@ export default {
 
         createDocument(next, errorFunction) {
 
+            this.setProcessing(true);
+
             if (this.selectedInventoryObject.image.isUploaded && this.selectedInventoryObject.image.isUploaded === true) {
                 next();
                 return;
@@ -689,12 +691,15 @@ export default {
                     }
 
                     console.log("createDocument", this.selectedInventoryObject.image);
+                    this.setProcessing(false);
                     if (next) {
+                        
                         next();
                     }
                 },
                 (error) => {
                     console.log(error);
+                    this.setProcessing(false);
                     if (error) {
                         errorFunction();
                     }
@@ -726,7 +731,7 @@ export default {
 
         loadInventory() {
             console.log("loadInventory", this.selectedProperty, this.selectedBuyer);
-            if (this.selectedProperty && this.selectedBuyer) {
+            if (this.selectedProperty && this.selectedBuyer && this.inventoryWorkflowId) {
                 const options = {
                     id: this.inventoryWorkflowId,
                     data: {

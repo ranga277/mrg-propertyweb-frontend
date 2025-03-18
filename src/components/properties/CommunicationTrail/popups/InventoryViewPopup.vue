@@ -4,20 +4,15 @@
 
         <v-card class="pa-3" height="80vh">
 
-            <v-card-title>
-                <div class="d-flex justify-space-between">
+            <v-card-title  style="position: sticky; top: 0; z-index: 1000; background-color: white;" >
+                <v-row class="d-flex justify-space-between mt-1">
                     <span class="headline">View Inventory</span>
 
                     <v-btn variant="flat" density="compact" icon="mdi-close" @click="closeInventoryDialog()">
                         <v-icon>mdi-close</v-icon>
                     </v-btn>
-                </div>
-            </v-card-title>
-
-            <v-card-text>
-                <v-container class="pa-0 ma-0">
-
-                    <v-row>
+                </v-row>
+                <v-row class="mt-3">
                         <v-col cols="6">
                             <v-text-field name="Search" variant="outlined" hide-details label="Search"
                                 clearable
@@ -38,11 +33,15 @@
                         </v-col>
 
                     </v-row>
+            </v-card-title>
+
+            <v-card-text>
+                <v-container class="pa-0 ma-0">
 
                     <v-row v-if="inventoryItems.length > 0">
                         <template v-for="(item, index) in inventoryItems" :key="index">
-                            <v-col cols="4">
-                                <v-card>
+                            <v-col cols="4" class="ma-0 pa-0">
+                                <v-card class="ma-0 pa-0" style="border-radius: 0px; height: 100%;"  >
                                     <v-card-text>
                                         <v-row>
                                             <v-col md="3">
