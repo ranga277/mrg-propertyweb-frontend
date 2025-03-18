@@ -59,7 +59,14 @@
                   class="px-3 pt-3"
                   :class="!showDetails ? 'pb-3' : ''"
                 >
-                  Buyer Information
+                  Buyer Information 
+                  <span v-if="!showDetails">
+                    {{
+                          buyerObj.fullName && buyerObj.salutation
+                            ? buyerObj.salutation + " " + buyerObj.fullName
+                            : "---"
+                        }}
+                  </span>
                 </div>
                 <v-icon
                   v-if="showDetails"
@@ -80,7 +87,7 @@
               </v-row>
               <div v-if="showDetails" style="flex: 0">
                 <v-row class="rowContainerWrapper">
-                  <v-col cols="3">
+                  <v-col cols="6" class="pb-0">
                     <div style="display: flex; gap: 3%; align-items: center">
                       <div class="info-header">Name :</div>
                       <div class="info-text">
@@ -92,7 +99,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="3">
+                  <v-col cols="6" class="pb-0">
                     <div
                       style="
                         display: flex;
@@ -143,7 +150,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="3">
+                  <v-col cols="6" class="pb-0">
                     <div
                       style="
                         display: flex;
@@ -160,7 +167,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="3">
+                  <v-col cols="6" class="pb-0">
                     <div
                       style="
                         display: flex;
@@ -179,7 +186,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="3">
+                  <v-col cols="6" class="pb-0">
                     <div
                       style="
                         display: flex;
@@ -195,7 +202,7 @@
                     </div>
                   </v-col>
 
-                  <v-col cols="3">
+                  <v-col cols="6" class="pb-0">
                     <div
                       style="
                         display: flex;
@@ -210,7 +217,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="3">
+                  <v-col cols="6" class="pb-0">
                     <div
                       style="
                         display: flex;
@@ -229,7 +236,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="3">
+                  <v-col cols="6" class="pb-0">
                     <div
                       style="
                         display: flex;
@@ -377,7 +384,7 @@ export default {
         updatedAt: "",
       },
       loadingData: false,
-      showDetails: true,
+      showDetails: false,
     };
   },
 
@@ -508,7 +515,7 @@ export default {
 }
 
 .info-header {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: bold;
 }
 

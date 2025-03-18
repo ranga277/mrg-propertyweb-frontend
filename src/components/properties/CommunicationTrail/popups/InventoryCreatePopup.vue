@@ -1,9 +1,9 @@
 <template>
 
-    <v-dialog v-model="show" max-width="60vw" persistent min-height="50vh">
+    <v-dialog v-model="show" max-width="60vw" persistent min-height="70vh" max-height="70vh" >
 
-        <v-card class="pa-3">
-            <v-card-title>
+        <v-card height="70vh">
+            <v-card-title style="position: sticky; top: 0; z-index: 1000; background-color: white;" >
                 <div class="d-flex justify-space-between">
                     <span class="headline">Create Inventory</span>
 
@@ -15,11 +15,11 @@
 
             <v-card-text>
 
-                <v-container class="pa-0 ma-0">
+                <v-container>
                     <v-row>
                         <v-col>
                             <v-row>
-                                <h3>Section 01 </h3>
+                                <h3>Information </h3>
                             </v-row>
                         </v-col>
                     </v-row>
@@ -33,7 +33,7 @@
                     <v-row>
                         <v-col>
                             <v-row align="center">
-                                <v-col md="5">
+                                <v-col  md="3">
                                     <span>
                                         Check in Person
                                     </span>
@@ -42,9 +42,15 @@
                                     <v-text-field density="compact" variant="outlined" v-model="checkInPerson"
                                         hide-details label="Check in Name" />
                                 </v-col>
+                                <v-col md="2" class="d-flex align-center"
+                                    style="border: 1px solid; border-radius: 5px; border-color: black; padding: 2px 0px 5px 10px;">
+                                    <input type="date" name="datetime" v-model="checkInTime"
+                                        style="border: 0px transparent;" />
+                                    <!-- <v-text-field density="compact" variant="outlined" v-model="checkInTime" hide-details label="Check in Time" /> -->
+                                </v-col>
                             </v-row>
                             <v-row align="center">
-                                <v-col md="5">
+                                <v-col md="3">
                                     <span>
                                         Check Out Person
                                     </span>
@@ -53,22 +59,23 @@
                                     <v-text-field density="compact" variant="outlined" v-model="checkOutPerson"
                                         hide-details label="Check Out Person" />
                                 </v-col>
+                                <v-col md="2" class="d-flex align-center"
+                                    style="border: 1px solid; border-radius: 5px; border-color: black;padding: 2px 0px 5px 10px;">
+                                    <input type="date" name="datetime" v-model="checkOutTime"
+                                        style="border: 0px transparent;" />
+                                    <!-- <v-text-field density="compact" variant="outlined" v-model="checkOutTime" hide-details label="Check Out Time" /> -->
+                                </v-col>
                             </v-row>
 
                         </v-col>
-                        <v-col>
+                        <!-- <v-col>
                             <v-row align="center">
                                 <v-col md="5" cols="5">
                                     <span>
                                         Check in Time
                                     </span>
                                 </v-col>
-                                <v-col class="d-flex align-center"
-                                    style="border: 1px solid; border-radius: 5px; border-color: black; padding: 2px 0px 5px 5px;">
-                                    <input type="datetime-local" name="datetime" v-model="checkInTime" class="mr-3"
-                                        style="border: 0px transparent;" />
-                                    <!-- <v-text-field density="compact" variant="outlined" v-model="checkInTime" hide-details label="Check in Time" /> -->
-                                </v-col>
+                                
                             </v-row>
                             <v-row align="center">
                                 <v-col md="5" cols="5">
@@ -76,26 +83,24 @@
                                         Check Out Time
                                     </span>
                                 </v-col>
-                                <v-col class="d-flex align-center"
-                                    style="border: 1px solid; border-radius: 5px; border-color: black;padding: 2px 0px 5px 5px;">
-                                    <input type="datetime-local" name="datetime" v-model="checkOutTime" class="mr-3"
-                                        style="border: 0px transparent;" />
-                                    <!-- <v-text-field density="compact" variant="outlined" v-model="checkOutTime" hide-details label="Check Out Time" /> -->
-                                </v-col>
+                                
                             </v-row>
-                        </v-col>
+                        </v-col> -->
                     </v-row>
                     <v-row>
                         <v-spacer></v-spacer>
-                        <v-btn variant="outlined" color="primary" @click="saveInventory()">
+                        <v-btn variant="outlined" :color="btnColor" @click="saveInventory()">
                             Save
                         </v-btn>
                         <v-spacer></v-spacer>
                     </v-row>
+                    <v-row class="pa-3">
+                        <v-divider></v-divider>
+                    </v-row>
                     <v-row>
                         <v-col>
                             <v-row>
-                                <h3>Section 02 - Add Image </h3>
+                                <h3>Inventory Items </h3>
                                 <v-btn variant="outlined" color="primary" class="ml-3"
                                     @click="openAddEditInventoryItemDialog(inventoryDialogTypes.ADD)">
                                     <v-icon>mdi-plus</v-icon> Image
@@ -261,32 +266,42 @@
 
                             </v-col>
                             <v-col>
-                                <v-row>
-                                    <v-text-field density="compact" variant="outlined" :rules="rules.required"
-                                        hide-details v-model="selectedInventoryObject.name" label="Name" />
-                                </v-row>
-                                <v-row class="pt-3" align="center">
-                                    <v-autocomplete :items="locationItems" v-model="selectedInventoryObject.location"
-                                        :rules="rules.required" hide-details label="Location" density="compact"
-                                        variant="outlined"></v-autocomplete>
+                                <v-form ref="form">
 
-                                    <v-btn @click="viewAddItemDialog = true" icon="mdi-plus" variant="flat"
-                                        density="compact"></v-btn>
-                                </v-row>
-                                <v-row class="pt-3">
-                                    <v-text-field density="compact" variant="outlined" :rules="rules.required"
-                                        hide-details v-model="selectedInventoryObject.description"
-                                        label="Description" />
-                                </v-row>
-                                <v-row class="pt-3">
-                                    <v-text-field density="compact" variant="outlined" :rules="rules.required"
-                                        hide-details v-model="selectedInventoryObject.quantity" label="Quantity" />
-                                </v-row>
-                                <v-row class="pt-3">
-                                    <v-text-field density="compact" variant="outlined" :rules="rules.required"
-                                        @input="onInput($event)"
-                                        hide-details v-model="selectedInventoryObject.value" label="Value" />
-                                </v-row>
+                                    <v-row>
+                                        <v-text-field density="compact" variant="outlined" :rules="rules.required"
+                                            hide-details v-model="selectedInventoryObject.name" label="Name" />
+                                    </v-row>
+                                    <v-row class="pt-3" align="center">
+                                        <v-autocomplete :items="locationItems" v-model="selectedInventoryObject.location"
+                                            :rules="rules.required" hide-details label="Location" density="compact"
+                                            variant="outlined"></v-autocomplete>
+    
+                                        <v-btn @click="viewAddItemDialog = true" icon="mdi-plus" variant="flat"
+                                            density="compact"></v-btn>
+                                    </v-row>
+                                    <v-row class="pt-3">
+                                        <v-text-field density="compact" variant="outlined" :rules="[...rules.required, ...rules.characterLimit]"
+                                            v-model="selectedInventoryObject.description"
+                                            :hide-details="selectedInventoryObject.description.length <= 25"
+                                            label="Description">
+                                            <template v-slot:message>
+                                                <span class="text-red">
+                                                    {{ selectedInventoryObject.description.length }} / 25
+                                                </span>
+                                            </template>
+                                        </v-text-field>
+                                    </v-row>
+                                    <v-row class="pt-3">
+                                        <v-text-field density="compact" variant="outlined" :rules="rules.required"
+                                            hide-details v-model="selectedInventoryObject.quantity" label="Quantity" />
+                                    </v-row>
+                                    <v-row class="pt-3">
+                                        <v-text-field density="compact" variant="outlined" :rules="rules.required"
+                                            @input="onInput($event)"
+                                            hide-details v-model="selectedInventoryObject.value" label="Value" />
+                                    </v-row>
+                                </v-form>
 
                                 <!-- {{ selectedInventoryObject.image }} -->
                             </v-col>
@@ -324,6 +339,8 @@ import AddItemDialog from "@/components/AddItemDialogComponent.vue";
 import { mapActions } from "vuex";
 import { WorkFlowEnums } from "@/commons/enums";
 import { DateTime } from 'luxon';
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+
 
 export const inventoryDialogTypes = {
     ADD: 'ADD',
@@ -339,7 +356,8 @@ export default {
             inventoryDialogTypes,
 
             rules: {
-                required: [value => !!value || "Required."]
+                required: [value => !!value || "Required."],
+                characterLimit: [v => v.length <= 25 || "Max 25 characters"],
             },
 
             name: '',
@@ -367,6 +385,8 @@ export default {
             checkInPerson: '',
             checkOutTime: '',
             checkInTime: '',
+
+            btnColor: ColorVariables.mainBtnColor,
 
         }
     },
@@ -425,7 +445,7 @@ export default {
             return this.selectedInventoryObject.image && this.selectedInventoryObject.image.url &&
                 this.selectedInventoryObject.name &&
                 this.selectedInventoryObject.location &&
-                this.selectedInventoryObject.description &&
+                this.selectedInventoryObject.description && this.selectedInventoryObject.description.length < 100 &&
                 this.selectedInventoryObject.quantity &&
                 this.selectedInventoryObject.value ? false : true;
         }
@@ -434,6 +454,7 @@ export default {
     methods: {
         ...mapActions(["setProcessing"]),
         addInventoryObject() {
+            
             if (this.inventoryItems === undefined) {
                 this.inventoryItems = [];
             }
@@ -461,7 +482,12 @@ export default {
 
         },
 
-        updateInventoryObject() {
+         updateInventoryObject() {
+            // const {errors} = await this.$refs.form.validate();
+            // if (errors.length > 0) {
+            //     console.log("Validation failed"+ res);
+            //     return;
+            // }
             const index = this.inventoryItems.findIndex(item => item.id === this.selectedInventoryObject.id);
 
             if (index !== -1) {
@@ -719,14 +745,18 @@ export default {
                         this.checkOutPerson = response.data.data.checkOutPerson ?? '';
                         // const now = Math.floor(new Date().getTime() / 1000);
 
-                        // console.log("--->>>",response.data.data.checkInTime, response.data.data.checkOutTime,now);
+                        console.log("--->>>",response.data.data.checkInTime, response.data.data.checkOutTime);
 
                         if(response.data.data.checkInTime){
-                            this.checkInTime = DateTime.fromSeconds(parseInt(response.data.data.checkInTime)).setZone("Asia/Colombo").toISO({ suppressMilliseconds: true, includeOffset: false }).slice(0, 16) ?? '';
+                            const dateTime = DateTime.fromSeconds(parseInt(response.data.data.checkInTime)).setZone("Asia/Colombo").toISO({ suppressMilliseconds: true, includeOffset: false }).slice(0, 16) ?? '';
+                            // Remove after T 
+                            this.checkInTime = dateTime.split("T")[0];
+                            console.log("checkInTime", this.checkInTime);
                         }
 
                         if(response.data.data.checkOutTime){
-                            this.checkOutTime = DateTime.fromSeconds(parseInt(response.data.data.checkOutTime)).setZone("Asia/Colombo").toISO({ suppressMilliseconds: true, includeOffset: false }).slice(0, 16) ?? '';
+                            const dateTime = DateTime.fromSeconds(parseInt(response.data.data.checkOutTime)).setZone("Asia/Colombo").toISO({ suppressMilliseconds: true, includeOffset: false }).slice(0, 16) ?? '';
+                            this.checkInTime = dateTime.split("T")[0];
                         }
 
                         // this.checkInTime = DateTime.fromSeconds(parseInt(response.data.data.checkInTime ? response.data.data.checkInTime : now)).setZone("Asia/Colombo").toISO({ suppressMilliseconds: true, includeOffset: false }).slice(0, 16) ?? '';
@@ -744,7 +774,12 @@ export default {
         saveInventory() {
             this.setProcessing(true);
             if (this.selectedProperty && this.selectedBuyer) {
-                console.log("saveInventory", this.selectedInventoryObject.image);
+
+                this.inventoryItems.forEach((e) => {
+                    //Remove commas and decimal points from the value
+                    e.value = e.value.replace(/,/g, "").replace(/\./g, "");
+                });
+
                 const options = {
                     data: {
                         id: this.inventoryWorkflowId,
