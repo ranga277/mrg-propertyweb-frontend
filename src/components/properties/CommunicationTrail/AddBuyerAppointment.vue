@@ -1,6 +1,6 @@
 <template>
     <div>
-
+        <!-- <v-btn color="success" @click="showRichTextEditorPopup = true" >text</v-btn> -->
 
         <v-btn class="ma-1" @click="addBuyerAppointment()" v-if="!addAppointmet" :disabled="!selectedBuyer">
             <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon>
@@ -965,118 +965,93 @@
             </v-container>
 
             <v-container class="ma-0 mb-3">
-                <v-col>
-                    <v-row>
-                        <v-col class="d-flex justify-center">
 
-                            
-                            
-                            <v-row>
-                                <v-col>
-                                    Inventory 
-                                    <v-btn 
-                                    :disabled="(selectedBuyer === null || selectedBuyer === undefined) || (propertyDetailObj === null || propertyDetailObj === undefined)"
-                                    class="ml-1" @click="showInventryPopup = true">
-                                        <v-icon variant="flat" start class="bg-grey rounded-lg">mdi-plus</v-icon>
-                                        Inventory
-                                    </v-btn>
-                                    <v-btn variant="flat" icon="mdi-refresh" @click="loadInventoryWorkflow()">
+                <v-expansion-panels expand focusable>
+                    <v-expansion-panel>
+                        <v-expansion-panel-title>
+                            Inventory 
+                        </v-expansion-panel-title>
+                        <v-expansion-panel-text>
+                            <v-col>
+                                <v-row>
+                                    <v-col>
+                                        <v-row align="center">
+                                            <v-col>
+                                                <v-btn 
+                                                :disabled="(selectedBuyer === null || selectedBuyer === undefined) || (propertyDetailObj === null || propertyDetailObj === undefined)"
+                                                class="ml-1" @click="showInventryPopup = true">
+                                                    <v-icon variant="flat" start class="bg-grey rounded-lg">mdi-plus</v-icon>
+                                                    Inventory
+                                                </v-btn>
+                                                <!-- <v-btn variant="flat" icon="mdi-refresh" @click="loadInventoryWorkflow()"  :disabled="(selectedBuyer === null || selectedBuyer === undefined) || (propertyDetailObj === null || propertyDetailObj === undefined)"></v-btn> -->
+                                            </v-col>
+                                            <v-btn variant="text" class=ml-1 density="compact" :disabled="(selectedBuyer === null || selectedBuyer === undefined) || (propertyDetailObj === null || propertyDetailObj === undefined)">
+                                                <span style="text-decoration: underline; color: blue;">
+                                                    Export PDF
+                                                </span>
+                                            </v-btn>
+                                        </v-row>
 
-                                    </v-btn>
-                                </v-col>
-                            </v-row>
-                           
-                        </v-col>
-    
-                    </v-row>
-                    <v-row>
-                        <template v-for="(item,index) in inventoryItems" :key="index" >
-                            <v-col cols="4">
-                                <v-card class="mt-3">
-                                    <v-row>
-                                        <v-card-text>
-                                            <v-row>
-                                                <v-col md="2">
-                                                    <template v-if="item.image.url && item.image.url.length > 0">
+                                        <v-row>
+                                            <!-- <v-btn variant="outlined"  :disabled="(selectedBuyer === null || selectedBuyer === undefined) || (propertyDetailObj === null || propertyDetailObj === undefined)">
+                                                Delete Changes
+                                            </v-btn> -->
+                                        </v-row>
 
-                                                        <v-img class="main-v-card-border-color-class"
-                                                            style="border-radius: 15px; position: relative; overflow: hidden"
-                                                            :src="item.image.url" lazy-src="@/assets/placeholder.png"
-                                                            max-height="25" max-width="25" min-width="25" cover />
-                                                    </template>
-                                                    <v-img v-else class="my-3 mx-0 main-v-card-border-color-class"
-                                                        style="border-radius: 15px; position: relative; overflow: hidden"
-                                                        lazy-src="@/assets/placeholder.png" max-height="25"
-                                                        max-width="25" min-width="25" cover />
-                                                </v-col>
-                                                <v-col class="ml-1">
-                                                    <v-row no-gutters>
-                                                        <!-- <v-col md="3" no-gutters>
-                                                            Name
-                                                        </v-col> -->
-                                                        <v-col no-gutters>
-                                                            : {{ item.name }}
-                                                        </v-col>
-                                                    </v-row>
-                                                    <v-row no-gutters>
-                                                        <!-- <v-col md="3" no-gutters>
-                                                            Location
-                                                        </v-col> -->
-                                                        <v-col no-gutters>
-                                                            : {{ item.location }}
-                                                        </v-col>
-                                                    </v-row>
-                                                    <v-row no-gutters>
-                                                        <!-- <v-col md="3" no-gutters>
-                                                            Description
-                                                        </v-col> -->
-                                                        <v-col no-gutters>
-                                                            : {{ item.description }}
-                                                        </v-col>
-                                                    </v-row>
-                                                    <v-row no-gutters>
-                                                        <!-- <v-col md="3" no-gutters>
-                                                            Quantity
-                                                        </v-col> -->
-                                                        <v-col no-gutters>
-                                                            : {{ item.quantity }}
-                                                        </v-col>
-                                                    </v-row>
-                                                    <v-row no-gutters>
-                                                        <!-- <v-col md="3" no-gutters>
-                                                            Value
-                                                        </v-col> -->
-                                                        <v-col>
-                                                            : {{ item.value }}
-                                                        </v-col>
-                                                    </v-row>
-                                                </v-col>
-                                            </v-row>
-                                        </v-card-text>
-                                    </v-row>
-                                </v-card>
+                                    
+                                    </v-col>
+                
+                                </v-row>
+                                <v-row>
+                                    <template v-for="(item,index) in inventoryItems" :key="index" >
+                                        <v-col cols="3" no-gutters class="ma-0 pa-0">
+                                            <v-card class="ma-0 pa-0" style="border-radius: 0px;">
+                                                <v-row no-gutters>
+                                                    <v-card-text>
+                                                        <v-row no-gutters>
+                                                            <v-col no-gutters>
+                                                                <v-row class="d-flex justify-center">
+                                                                    
+                                                                    <div style="height: 100px; width: 100px; border-radius: 15px; " class="main-v-card-border-color-class">
+                                                                        <template v-if="item.image.url && item.image.url.length > 0">
+                                                                            <v-img
+                                                                                style="position: relative; overflow: hidden; border-radius: 10px;"
+                                                                                :src="item.image.url" lazy-src="@/assets/placeholder.png"
+                                                                                    max-height="100" 
+                                                                                min-width="25" cover />
+                                                                        </template>
+                                                                        <v-img v-else class="my-3 mx-0"
+                                                                            style="position: relative; overflow: hidden"
+                                                                            max-height="100" 
+                                                                            lazy-src="@/assets/placeholder.png"  min-width="25" cover />
+                                                                    </div>
+                                                                </v-row>
+                                                                <v-row class="d-flex justify-center">
+                                                                    {{ item.name }}
+                                                                </v-row>
+                                                            </v-col>
+                                                        </v-row>
+                                                    </v-card-text>
+                                                </v-row>
+                                            </v-card>
+                                        </v-col>
+                                    </template>
+                                </v-row>
+
+                                <v-row>
+                                    <v-col class="d-flex justify-end">
+                                        <v-btn class="ma-1" variant="outlined" @click="showInventryViewPopup = true"  :disabled="(selectedBuyer === null || selectedBuyer === undefined) || (propertyDetailObj === null || propertyDetailObj === undefined)">
+                                            View More
+                                        </v-btn>
+                                    </v-col>
+                                </v-row>
+
                             </v-col>
-                        </template>
-                    </v-row>
-
-                    <v-row>
-                        <v-col class="d-flex justify-center">
-                            <v-btn class="ma-1" variant="outlined" @click="showInventryViewPopup = true">
-                                View Inventory
-                            </v-btn>
-                        </v-col>
-                    </v-row>
-
-                    <v-row class="d-flex justify-center">
-                        <v-btn variant="outlined" >
-                            Delete Changes
-                        </v-btn>
-                        <v-btn variant="outlined" class=ml-1>
-                            Export PDF
-                        </v-btn>
-                    </v-row>
-
-                </v-col>
+                        </v-expansion-panel-text>
+                        
+                    </v-expansion-panel>
+                    
+                </v-expansion-panels> 
 
             </v-container>
 
@@ -1108,6 +1083,10 @@
             :inventoryWorkflowId="inventoryWorkflowId"
         />
 
+        <RichTextEditorPopup
+            v-model="showRichTextEditorPopup"
+        />
+
     </div>
 </template>
 <script>
@@ -1121,6 +1100,7 @@ import InventoryViewPopup from "./popups/InventoryViewPopup.vue";
 import {WorkFlowEnums} from "@/commons/enums";
 
 import AddOffer from "./AddOffer.vue";
+import RichTextEditorPopup from "./popups/RichTextEditorPopup.vue";
 
 export default {
 
@@ -1129,11 +1109,13 @@ export default {
         InventoryCreatePopup,
         AddOffer,
         InventoryViewPopup,
+        RichTextEditorPopup
     },
     data() {
         return {
             showInventryPopup: false,
             showInventryViewPopup: false,
+            showRichTextEditorPopup: false,
 
             openBuyerAppointmant: false,
             isDateSet: false,
@@ -1701,8 +1683,8 @@ export default {
                             console.log("Inventory Items :" + response.data);
                             if(response.data.length > 0){
 
-                                if(response.data[0].data.inventoryItems.length > 6){
-                                    this.inventoryItems = response.data[0].data.inventoryItems.slice(0,6);
+                                if(response.data[0].data.inventoryItems.length > 8){
+                                    this.inventoryItems = response.data[0].data.inventoryItems.slice(0,8);
                                 } else {
                                     this.inventoryItems = response.data[0].data.inventoryItems;
                                 }
@@ -1719,6 +1701,10 @@ export default {
                         }
                     );
             }
+        },
+
+        getWithCommas(data,currencyType = "LKR"){
+            return CommonFunctions.numberWithCommas(data, currencyType);
         },
 
         getDocumentItems(items) {
