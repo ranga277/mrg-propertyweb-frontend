@@ -1054,6 +1054,22 @@
                 </v-expansion-panels> 
 
             </v-container>
+            <v-container class="ma-0 mb-3">
+
+<v-expansion-panels expand focusable>
+    <v-expansion-panel>
+        <v-expansion-panel-title>
+            Lease Agreement Preparation
+        </v-expansion-panel-title>
+        <v-expansion-panel-text>
+            <complianceChecklist :pid="propertyDetailObj.pid" :buyerId="selectedBuyer.buyerId" :sellerId="propertyDetailObj.sellerId" />
+        </v-expansion-panel-text>
+        
+    </v-expansion-panel>
+    
+</v-expansion-panels> 
+
+</v-container>
             
             <!-- <v-container class="ma-0 mb-3">
                 <v-expansion-panels expand focusable>
@@ -1233,6 +1249,7 @@ import CommonFunctions from "@/commons/CommonFunctions";
 import BuyerAppointmentPopUp from "./BuyerAppointmentPopUp.vue";
 import InventoryCreatePopup from "./popups/InventoryCreatePopup.vue";
 import InventoryViewPopup from "./popups/InventoryViewPopup.vue";
+import complianceChecklist from "./complianceChecklist.vue";
 import {WorkFlowEnums} from "@/commons/enums";
 
 import AddOffer from "./AddOffer.vue";
@@ -1245,7 +1262,8 @@ export default {
         InventoryCreatePopup,
         AddOffer,
         InventoryViewPopup,
-        RichTextEditorPopup
+        RichTextEditorPopup,
+        complianceChecklist
     },
     data() {
         return {
