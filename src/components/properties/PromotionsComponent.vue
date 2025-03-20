@@ -8,34 +8,11 @@
       :style="{ 'overflow-y': scrollNotNeeded ? 'none' : 'auto' }"
     >
       <v-col
-        class="pa-0"
-        style="display: flex; flex-direction: column; gap: 10px; flex: 1 0 auto"
+        cols="2"
+        style="border-radius: 5px"
+        class="pa-1 d-flex main-v-card-border-color-class"
       >
-        <v-row
-          class="rowContainerWrapper"
-          style="border-radius: 10px; border: 1px solid #d3d3d3"
-          :style="{ 'overflow-y': scrollNotNeeded ? 'none' : 'auto' }"
-        >
-          <v-col style="display: flex; flex-direction: column; gap: 10px">
-            <div
-              class="pa-3"
-              style="
-                display: flex;
-                flex-direction: column;
-                flex: 1 0 auto;
-                border-radius: 10px;
-                background-color: white;
-                height: 100px;
-              "
-            >
-              <div style="font-weight: bold" class="py-3">Promotions List</div>
-              <v-row style="flex: 0" class="pa-3">
-                <v-col
-                  cols="10"
-                  style="width: 500px; border-radius: 5px"
-                  class="pa-1 d-flex main-v-card-border-color-class list-wrapper-background-color"
-                >
-                  <v-btn
+        <!-- <v-btn
                     class="mr-1 main-bg-color-class"
                     @click="addNewPromotion"
                     :disabled="isAddButtonDisabled"
@@ -44,15 +21,51 @@
                       <v-img src="@/assets/addIcon.svg" height="20" width="20">
                       </v-img>
                     </div>
-                  </v-btn>
-                  <v-card
-                    variant="flat"
-                    style="background-color: transparent"
-                    class="ma-0 pa-0"
-                  >
+                  </v-btn> -->
+        <v-card
+          variant="flat"
+          style="background-color: transparent"
+          class="ma-0 pa-0"
+        >
+          <v-tabs
+            direction="vertical"
+            v-model="selectedTypeTab"
+            :items="promotionTypesList"
+            key="tabs-key"
+            density="compact"
+            show-arrows
+          >
+            <template v-slot:tab="{ item }">
+              <v-tab
+                height="100%"
+                :value="item.value"
+                style="
+                  border-top-left-radius: 5px;
+                  border-top-right-radius: 5px;
+                  background-color: white;
+                  font-weight: bold;
+                  font-size: 12px;
+                "
+                :style="
+                  item.value === selectedTypeTab
+                    ? 'border: 2px solid;'
+                    : 'border: 1px solid gray ;'
+                "
+                selectedClass="custom-selectedTab"
+                class="ma-0 pa-0 secondary-txt-color"
+                @click="tabTypeChanged(item.value)"
+              >
+                <v-col class="colContainerWrapper">
+                  <v-row>
+                    <div class="ma-2">{{ item.value }}</div>
+                  </v-row>
+                  <v-row>
                     <v-tabs
+                      v-if="item.value == 'Paper Advertisement'"
+                      width="100%"
+                      direction="vertical"
                       v-model="selectedTab"
-                      :items="promotionsList"
+                      :items="paperAdList"
                       key="tabs-key"
                       density="compact"
                       show-arrows
@@ -66,806 +79,316 @@
                             border-top-right-radius: 5px;
                             background-color: white;
                             font-weight: bold;
+                            font-size: 12px;
                           "
                           :style="
                             item.promotionId === selectedTab
                               ? 'border: 2px solid;'
                               : 'border: 1px solid gray ;'
                           "
-                          selectedClass="custom-selectedTab"
-                          class="mr-1 secondary-txt-color"
+                          selectedClass="custom-selected-sub-Tab"
+                          class="mr-0 secondary-txt-color"
                           @click="tabChanged(item)"
                         >
-                          {{
-                            item.promotionId == 1 ? "NEW" : getTabValue(item)
-                          }}
+                          {{ item.paperName }}
                           <!-- Promo Item {{ item.index + 1 }} -->
                         </v-tab>
                       </template>
                     </v-tabs>
-                  </v-card>
-                </v-col>
-                <v-col
-                  cols="2"
-                  style="
-                    color: #366bfd;
-                    display: flex;
-                    justify-content: end;
-                    align-items: center;
-                  "
-                  class="py-3"
-                  >Total: {{ getWithCommas(getFullTotal()) }}
-                  <!-- <v-btn
-            variant="plain"
-            density="compact"
-            icon="mdi-arrow-expand"
-            class="ml-2 mr-0"
-            @click="overlay = !overlay"
-          >
-          </v-btn> -->
-                  <v-icon color="#366bfd" class="ml-2 mr-0"
-                    >mdi-arrow-expand</v-icon
-                  >
-
-                  <v-overlay
-                    v-model="overlay"
-                    activator="parent"
-                    location-strategy="connected"
-                    scroll-strategy="close"
-                  >
-                    <v-card
-                      style="
-                        border-radius: 18px;
-                        width: 400px;
-                        max-height: 80vh;
-                        overflow: hidden;
-                      "
+                    <v-tabs
+                      v-if="item.value == 'Web Advertisement'"
+                      width="100%"
+                      direction="vertical"
+                      v-model="selectedTab"
+                      :items="webAdList"
+                      key="tabs-key"
+                      density="compact"
+                      show-arrows
                     >
-                      <v-card-title class="headline ma-3 d-flex">
-                        <v-spacer></v-spacer>
-                        <v-icon @click="overlay = false" size="small"
-                          >mdi-close</v-icon
-                        >
-                      </v-card-title>
-
-                      <v-card-text
-                        style="
-                          font-size: 15px;
-                          overflow-y: auto;
-                          max-height: 60vh;
-                          padding-right: 10px;
-                        "
-                      >
-                        <v-row>
-                          <v-col cols="6" style="font-weight: bold"
-                            >Cost Breakdown</v-col
-                          >
-                          <v-col
-                            cols="6"
-                            style="
-                              display: flex;
-                              justify-content: right;
-                              align-items: center;
-                              font-weight: bold;
-                            "
-                            >{{ getWithCommas(getFullTotal()) }}</v-col
-                          >
-                        </v-row>
-                        <v-row
-                          v-if="
-                            getSelectedTypeTotal('Paper Advertisement')?.list
-                              ?.length > 0
+                      <template v-slot:tab="{ item }">
+                        <v-tab
+                          :value="item.promotionId"
+                          elevation="4"
+                          style="
+                            border-top-left-radius: 5px;
+                            border-top-right-radius: 5px;
+                            background-color: white;
+                            font-weight: bold;
+                            font-size: 12px;
                           "
-                        >
-                          <v-col cols="6" style="font-weight: bold"
-                            >Newspaper</v-col
-                          >
-                          <v-col
-                            cols="6"
-                            style="
-                              display: flex;
-                              justify-content: right;
-                              align-items: center;
-                              font-weight: bold;
-                            "
-                            >{{
-                              getWithCommas(getSelectedTypeTotal("Paper Advertisement")
-                                .fullTotal)
-                            }}</v-col
-                          >
-                        </v-row>
-                        <v-row
-                          v-if="
-                            getSelectedTypeTotal('Paper Advertisement')?.list
-                              ?.length > 0
+                          :style="
+                            item.promotionId === selectedTab
+                              ? 'border: 2px solid;'
+                              : 'border: 1px solid gray ;'
                           "
-                          style="justify-content: center"
+                          selectedClass="custom-selected-sub-Tab"
+                          class="mr-0 secondary-txt-color"
+                          @click="tabChanged(item)"
                         >
-                          <v-icon
-                            v-if="showPaperCostDetails"
-                            color="#B12721"
-                            style="border-radius: 5px; cursor: pointer"
-                            size="30"
-                            @click="toggleDetails('News Paper')"
-                            class="pr-3"
-                            >mdi-chevron-up</v-icon
-                          >
-                          <v-icon
-                            v-if="!showPaperCostDetails"
-                            color="#B12721"
-                            style="border-radius: 5px; cursor: pointer"
-                            size="30"
-                            class="pr-3"
-                            @click="toggleDetails('News Paper')"
-                            >mdi-chevron-down</v-icon
-                          ></v-row
-                        >
-                        <div v-if="showPaperCostDetails">
-                          <v-row
-                            v-for="costItem in promotionsList"
-                            :key="costItem.promotionId"
-                          >
-                            <v-col
-                              cols="6"
-                              v-if="
-                                !(costItem.promotionId == 1) &&
-                                costItem.promotionType == 'Paper Advertisement'
-                              "
-                              >{{
-                                costItem.paperName == ""
-                                  ? costItem.promotionId
-                                  : costItem.paperName
-                              }}</v-col
-                            >
-                            <v-col
-                              v-if="
-                                !(costItem.promotionId == 1) &&
-                                costItem.promotionType == 'Paper Advertisement'
-                              "
-                              cols="6"
-                              style="
-                                display: flex;
-                                justify-content: right;
-                                align-items: center;
-                              "
-                            >
-                              {{
-                                getWithCommas(costItem.designCost +
-                                costItem.publisingCost +
-                                costItem.republishCost)
-                              }}
-                              <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
-                            </v-col>
-                          </v-row>
-                        </div>
-                        <v-row
-                          v-if="
-                            getSelectedTypeTotal('Website Advertisement')?.list
-                              ?.length > 0
+                          {{ item.siteName }}
+                          <!-- Promo Item {{ item.index + 1 }} -->
+                        </v-tab>
+                      </template>
+                    </v-tabs>
+                    <v-tabs
+                      v-if="item.value == 'Web Advertisement Promotions'"
+                      width="100%"
+                      direction="vertical"
+                      v-model="selectedTab"
+                      :items="webAdPromotionsList"
+                      key="tabs-key"
+                      density="compact"
+                      show-arrows
+                    >
+                      <template v-slot:tab="{ item }">
+                        <v-tab
+                          :value="item.promotionId"
+                          elevation="4"
+                          style="
+                            border-top-left-radius: 5px;
+                            border-top-right-radius: 5px;
+                            background-color: white;
+                            font-weight: bold;
+                            font-size: 12px;
                           "
-                        >
-                          <v-col cols="6" style="font-weight: bold"
-                            >Website Advertisement</v-col
-                          >
-                          <v-col
-                            cols="6"
-                            style="
-                              display: flex;
-                              justify-content: right;
-                              align-items: center;
-                              font-weight: bold;
-                            "
-                            >{{
-                              getWithCommas(getSelectedTypeTotal("Website Advertisement")
-                                .fullTotal)
-                            }}</v-col
-                          >
-                        </v-row>
-                        <v-row
-                          v-if="
-                            getSelectedTypeTotal('Website Advertisement')?.list
-                              ?.length > 0
+                          :style="
+                            item.promotionId === selectedTab
+                              ? 'border: 2px solid;'
+                              : 'border: 1px solid gray ;'
                           "
-                          style="justify-content: center"
+                          selectedClass="custom-selected-sub-Tab"
+                          class="mr-0 secondary-txt-color"
+                          @click="tabChanged(item)"
                         >
-                          <v-icon
-                            v-if="showWebCostDetails"
-                            color="#B12721"
-                            style="border-radius: 5px; cursor: pointer"
-                            size="30"
-                            @click="toggleDetails('Website Advertisement')"
-                            class="pr-3"
-                            >mdi-chevron-up</v-icon
-                          >
-                          <v-icon
-                            v-if="!showWebCostDetails"
-                            color="#B12721"
-                            style="border-radius: 5px; cursor: pointer"
-                            size="30"
-                            class="pr-3"
-                            @click="toggleDetails('Website Advertisement')"
-                            >mdi-chevron-down</v-icon
-                          ></v-row
-                        >
-                        <div v-if="showWebCostDetails">
-                          <v-row
-                            v-for="costItem in promotionsList"
-                            :key="costItem.promotionId"
-                          >
-                            <v-col
-                              cols="6"
-                              v-if="
-                                !(costItem.promotionId == 1) &&
-                                costItem.promotionType ==
-                                  'Website Advertisement'
-                              "
-                              >{{
-                                costItem.siteName == ""
-                                  ? costItem.promotionId
-                                  : costItem.siteName
-                              }}</v-col
-                            >
-                            <v-col
-                              v-if="
-                                !(costItem.promotionId == 1) &&
-                                costItem.promotionType ==
-                                  'Website Advertisement'
-                              "
-                              cols="6"
-                              style="
-                                display: flex;
-                                justify-content: right;
-                                align-items: center;
-                              "
-                            >
-                              {{
-                                getWithCommas(costItem.designCost +
-                                costItem.publisingCost +
-                                costItem.republishCost)
-                              }}
-                              <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
-                            </v-col>
-                          </v-row>
-                        </div>
-                        <v-row
-                          v-if="
-                            getSelectedTypeTotal('Social Media')?.list?.length >
-                            0
+                          {{ item.siteName }}
+                          <!-- Promo Item {{ item.index + 1 }} -->
+                        </v-tab>
+                      </template>
+                    </v-tabs>
+                    <v-tabs
+                      v-if="item.value == 'Social Media'"
+                      width="100%"
+                      direction="vertical"
+                      v-model="selectedTab"
+                      :items="socialMediaPromotionList"
+                      key="tabs-key"
+                      density="compact"
+                      show-arrows
+                    >
+                      <template v-slot:tab="{ item }">
+                        <v-tab
+                          :value="item.promotionId"
+                          elevation="4"
+                          style="
+                            border-top-left-radius: 5px;
+                            border-top-right-radius: 5px;
+                            background-color: white;
+                            font-weight: bold;
+                            font-size: 12px;
                           "
-                        >
-                          <v-col cols="6" style="font-weight: bold"
-                            >Social Media</v-col
-                          >
-                          <v-col
-                            cols="6"
-                            style="
-                              display: flex;
-                              justify-content: right;
-                              align-items: center;
-                              font-weight: bold;
-                            "
-                            >{{
-                              getWithCommas(getSelectedTypeTotal("Social Media").fullTotal)
-                            }}</v-col
-                          >
-                        </v-row>
-                        <v-row
-                          v-if="
-                            getSelectedTypeTotal('Social Media')?.list?.length >
-                            0
+                          :style="
+                            item.promotionId === selectedTab
+                              ? 'border: 2px solid;'
+                              : 'border: 1px solid gray ;'
                           "
-                          style="justify-content: center"
+                          selectedClass="custom-selected-sub-Tab"
+                          class="mr-0 secondary-txt-color"
+                          @click="tabChanged(item)"
                         >
-                          <v-icon
-                            v-if="showSocialMediaCostDetails"
-                            color="#B12721"
-                            style="border-radius: 5px; cursor: pointer"
-                            size="30"
-                            @click="toggleDetails('Social Media')"
-                            class="pr-3"
-                            >mdi-chevron-up</v-icon
-                          >
-                          <v-icon
-                            v-if="!showSocialMediaCostDetails"
-                            color="#B12721"
-                            style="border-radius: 5px; cursor: pointer"
-                            size="30"
-                            class="pr-3"
-                            @click="toggleDetails('Social Media')"
-                            >mdi-chevron-down</v-icon
-                          ></v-row
-                        >
-                        <div v-if="showSocialMediaCostDetails">
-                          <v-row
-                            v-for="costItem in promotionsList"
-                            :key="costItem.promotionId"
-                          >
-                            <v-col
-                              cols="6"
-                              v-if="
-                                !(costItem.promotionId == 1) &&
-                                costItem.promotionType == 'Social Media'
-                              "
-                              >{{
-                                costItem.platformName == ""
-                                  ? costItem.promotionId
-                                  : costItem.platformName
-                              }}</v-col
-                            >
-                            <v-col
-                              v-if="
-                                !(costItem.promotionId == 1) &&
-                                costItem.promotionType == 'Social Media'
-                              "
-                              cols="6"
-                              style="
-                                display: flex;
-                                justify-content: right;
-                                align-items: center;
-                              "
-                            >
-                              {{
-                                getWithCommas(costItem.designCost +
-                                costItem.publisingCost +
-                                costItem.republishCost)
-                              }}
-                              <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
-                            </v-col>
-                          </v-row>
-                        </div>
-                        <v-row
-                          v-if="
-                            getSelectedTypeTotal('Onsite-Sign Board')?.list
-                              ?.length > 0
+                          {{ item.platformName }}
+                          <!-- Promo Item {{ item.index + 1 }} -->
+                        </v-tab>
+                      </template>
+                    </v-tabs>
+                    <v-tabs
+                      v-if="item.value == 'Onsite-Sign Board'"
+                      width="100%"
+                      direction="vertical"
+                      v-model="selectedTab"
+                      :items="signBoardPromotionList"
+                      key="tabs-key"
+                      density="compact"
+                      show-arrows
+                    >
+                      <template v-slot:tab="{ item }">
+                        <v-tab
+                          :value="item.promotionId"
+                          elevation="4"
+                          style="
+                            border-top-left-radius: 5px;
+                            border-top-right-radius: 5px;
+                            background-color: white;
+                            font-weight: bold;
+                            font-size: 12px;
                           "
-                        >
-                          <v-col cols="6" style="font-weight: bold"
-                            >Onsite-Sign Board</v-col
-                          >
-                          <v-col
-                            cols="6"
-                            style="
-                              display: flex;
-                              justify-content: right;
-                              align-items: center;
-                              font-weight: bold;
-                            "
-                            >{{
-                              getWithCommas(getSelectedTypeTotal("Onsite-Sign Board")
-                                .fullTotal)
-                            }}</v-col
-                          >
-                        </v-row>
-                        <v-row
-                          v-if="
-                            getSelectedTypeTotal('Onsite-Sign Board')?.list
-                              ?.length > 0
+                          :style="
+                            item.promotionId === selectedTab
+                              ? 'border: 2px solid;'
+                              : 'border: 1px solid gray ;'
                           "
-                          style="justify-content: center"
+                          selectedClass="custom-selected-sub-Tab"
+                          class="mr-0 secondary-txt-color"
+                          @click="tabChanged(item)"
                         >
-                          <v-icon
-                            v-if="showSignBoardCostDetails"
-                            color="#B12721"
-                            style="border-radius: 5px; cursor: pointer"
-                            size="30"
-                            @click="toggleDetails('Onsite- Sign Board')"
-                            class="pr-3"
-                            >mdi-chevron-up</v-icon
-                          >
-                          <v-icon
-                            v-if="!showSignBoardCostDetails"
-                            color="#B12721"
-                            style="border-radius: 5px; cursor: pointer"
-                            size="30"
-                            class="pr-3"
-                            @click="toggleDetails('Onsite- Sign Board')"
-                            >mdi-chevron-down</v-icon
-                          ></v-row
-                        >
-                        <div v-if="showSignBoardCostDetails">
-                          <v-row
-                            v-for="costItem in promotionsList"
-                            :key="costItem.promotionId"
-                          >
-                            <v-col
-                              cols="6"
-                              v-if="
-                                !(costItem.promotionId == 1) &&
-                                costItem.promotionType == 'Onsite-Sign Board'
-                              "
-                              >{{ costItem.promotionId }}</v-col
-                            >
-                            <v-col
-                              v-if="
-                                !(costItem.promotionId == 1) &&
-                                costItem.promotionType == 'Onsite-Sign Board'
-                              "
-                              cols="6"
-                              style="
-                                display: flex;
-                                justify-content: right;
-                                align-items: center;
-                              "
-                            >
-                              {{
-                                getWithCommas(costItem.designCost +
-                                costItem.publisingCost +
-                                costItem.republishCost)
-                              }}
-                              <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
-                            </v-col>
-                          </v-row>
-                        </div>
-                        <v-row
-                          v-if="
-                            getSelectedTypeTotal('Onsite-Banner')?.list
-                              ?.length > 0
+                          {{ item.promotionId }}
+                          <!-- Promo Item {{ item.index + 1 }} -->
+                        </v-tab>
+                      </template>
+                    </v-tabs>
+                    <v-tabs
+                      v-if="item.value == 'Brochure'"
+                      width="100%"
+                      direction="vertical"
+                      v-model="selectedTab"
+                      :items="brochurePromotionList"
+                      key="tabs-key"
+                      density="compact"
+                      show-arrows
+                    >
+                      <template v-slot:tab="{ item }">
+                        <v-tab
+                          :value="item.promotionId"
+                          elevation="4"
+                          style="
+                            border-top-left-radius: 5px;
+                            border-top-right-radius: 5px;
+                            background-color: white;
+                            font-weight: bold;
+                            font-size: 12px;
                           "
-                        >
-                          <v-col cols="6" style="font-weight: bold"
-                            >Onsite-Banner</v-col
-                          >
-                          <v-col
-                            cols="6"
-                            style="
-                              display: flex;
-                              justify-content: right;
-                              align-items: center;
-                              font-weight: bold;
-                            "
-                            >{{
-                              getWithCommas(getSelectedTypeTotal("Onsite-Banner").fullTotal)
-                            }}</v-col
-                          >
-                        </v-row>
-                        <v-row
-                          v-if="
-                            getSelectedTypeTotal('Onsite-Banner')?.list
-                              ?.length > 0
+                          :style="
+                            item.promotionId === selectedTab
+                              ? 'border: 2px solid;'
+                              : 'border: 1px solid gray ;'
                           "
-                          style="justify-content: center"
+                          selectedClass="custom-selected-sub-Tab"
+                          class="mr-0 secondary-txt-color"
+                          @click="tabChanged(item)"
                         >
-                          <v-icon
-                            v-if="showBannerCostDetails"
-                            color="#B12721"
-                            style="border-radius: 5px; cursor: pointer"
-                            size="30"
-                            @click="toggleDetails('Onsite- Banner')"
-                            class="pr-3"
-                            >mdi-chevron-up</v-icon
-                          >
-                          <v-icon
-                            v-if="!showBannerCostDetails"
-                            color="#B12721"
-                            style="border-radius: 5px; cursor: pointer"
-                            size="30"
-                            class="pr-3"
-                            @click="toggleDetails('Onsite- Banner')"
-                            >mdi-chevron-down</v-icon
-                          ></v-row
-                        >
-                        <div v-if="showBannerCostDetails">
-                          <v-row
-                            v-for="costItem in promotionsList"
-                            :key="costItem.promotionId"
-                          >
-                            <v-col
-                              cols="6"
-                              v-if="
-                                !(costItem.promotionId == 1) &&
-                                costItem.promotionType == 'Onsite-Banner'
-                              "
-                              >{{ costItem.promotionId }}</v-col
-                            >
-                            <v-col
-                              v-if="
-                                !(costItem.promotionId == 1) &&
-                                costItem.promotionType == 'Onsite-Banner'
-                              "
-                              cols="6"
-                              style="
-                                display: flex;
-                                justify-content: right;
-                                align-items: center;
-                              "
-                            >
-                              {{
-                                getWithCommas(costItem.designCost +
-                                costItem.publisingCost +
-                                costItem.republishCost)
-                              }}
-                              <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
-                            </v-col>
-                          </v-row>
-                        </div>
-                        <v-row
-                          v-if="
-                            getSelectedTypeTotal('Onsite-Hoarding')?.list
-                              ?.length > 0
+                          {{ item.promotionId }}
+                          <!-- Promo Item {{ item.index + 1 }} -->
+                        </v-tab>
+                      </template>
+                    </v-tabs>
+                    <v-tabs
+                      v-if="item.value == 'E-flyer'"
+                      width="100%"
+                      direction="vertical"
+                      v-model="selectedTab"
+                      :items="eflyerPromotionList"
+                      key="tabs-key"
+                      density="compact"
+                      show-arrows
+                    >
+                      <template v-slot:tab="{ item }">
+                        <v-tab
+                          :value="item.promotionId"
+                          elevation="4"
+                          style="
+                            border-top-left-radius: 5px;
+                            border-top-right-radius: 5px;
+                            background-color: white;
+                            font-weight: bold;
+                            font-size: 12px;
                           "
-                        >
-                          <v-col cols="6" style="font-weight: bold"
-                            >Onsite-Hoarding</v-col
-                          >
-                          <v-col
-                            cols="6"
-                            style="
-                              display: flex;
-                              justify-content: right;
-                              align-items: center;
-                              font-weight: bold;
-                            "
-                            >{{
-                              getWithCommas(getSelectedTypeTotal("Onsite-Hoarding").fullTotal)
-                            }}</v-col
-                          >
-                        </v-row>
-                        <v-row
-                          v-if="
-                            getSelectedTypeTotal('Onsite-Hoarding')?.list
-                              ?.length > 0
+                          :style="
+                            item.promotionId === selectedTab
+                              ? 'border: 2px solid;'
+                              : 'border: 1px solid gray ;'
                           "
-                          style="justify-content: center"
+                          selectedClass="custom-selected-sub-Tab"
+                          class="mr-0 secondary-txt-color"
+                          @click="tabChanged(item)"
                         >
-                          <v-icon
-                            v-if="showHoardingCostDetails"
-                            color="#B12721"
-                            style="border-radius: 5px; cursor: pointer"
-                            size="30"
-                            @click="toggleDetails('Onsite- Hoarding')"
-                            class="pr-3"
-                            >mdi-chevron-up</v-icon
-                          >
-                          <v-icon
-                            v-if="!showHoardingCostDetails"
-                            color="#B12721"
-                            style="border-radius: 5px; cursor: pointer"
-                            size="30"
-                            class="pr-3"
-                            @click="toggleDetails('Onsite- Hoarding')"
-                            >mdi-chevron-down</v-icon
-                          ></v-row
-                        >
-                        <div v-if="showHoardingCostDetails">
-                          <v-row
-                            v-for="costItem in promotionsList"
-                            :key="costItem.promotionId"
-                          >
-                            <v-col
-                              cols="6"
-                              v-if="
-                                !(costItem.promotionId == 1) &&
-                                costItem.promotionType == 'Onsite-Hoarding'
-                              "
-                              >{{ costItem.promotionId }}</v-col
-                            >
-                            <v-col
-                              v-if="
-                                !(costItem.promotionId == 1) &&
-                                costItem.promotionType == 'Onsite-Hoarding'
-                              "
-                              cols="6"
-                              style="
-                                display: flex;
-                                justify-content: right;
-                                align-items: center;
-                              "
-                            >
-                              {{
-                                getWithCommas(costItem.designCost +
-                                costItem.publisingCost +
-                                costItem.republishCost)
-                              }}
-                              <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
-                            </v-col>
-                          </v-row>
-                        </div>
-                        <v-row
-                          v-if="
-                            getSelectedTypeTotal('Brochure')?.list?.length > 0
+                          {{ item.promotionId }}
+                          <!-- Promo Item {{ item.index + 1 }} -->
+                        </v-tab>
+                      </template>
+                    </v-tabs>
+                    <v-tabs
+                      v-if="item.value == 'Google Ads'"
+                      width="100%"
+                      direction="vertical"
+                      v-model="selectedTab"
+                      :items="googleAdList"
+                      key="tabs-key"
+                      density="compact"
+                      show-arrows
+                    >
+                      <template v-slot:tab="{ item }">
+                        <v-tab
+                          :value="item.promotionId"
+                          elevation="4"
+                          style="
+                            border-top-left-radius: 5px;
+                            border-top-right-radius: 5px;
+                            background-color: white;
+                            font-weight: bold;
+                            font-size: 12px;
                           "
-                        >
-                          <v-col cols="6" style="font-weight: bold"
-                            >Brochure</v-col
-                          >
-                          <v-col
-                            cols="6"
-                            style="
-                              display: flex;
-                              justify-content: right;
-                              align-items: center;
-                              font-weight: bold;
-                            "
-                            >{{
-                              getWithCommas(getSelectedTypeTotal("Brochure").fullTotal)
-                            }}</v-col
-                          >
-                        </v-row>
-                        <v-row
-                          v-if="
-                            getSelectedTypeTotal('Brochure')?.list?.length > 0
+                          :style="
+                            item.promotionId === selectedTab
+                              ? 'border: 2px solid;'
+                              : 'border: 1px solid gray ;'
                           "
-                          style="justify-content: center"
+                          selectedClass="custom-selected-sub-Tab"
+                          class="mr-0 secondary-txt-color"
+                          @click="tabChanged(item)"
                         >
-                          <v-icon
-                            v-if="showBrochureCostDetails"
-                            color="#B12721"
-                            style="border-radius: 5px; cursor: pointer"
-                            size="30"
-                            @click="toggleDetails('Brochure')"
-                            class="pr-3"
-                            >mdi-chevron-up</v-icon
-                          >
-                          <v-icon
-                            v-if="!showBrochureCostDetails"
-                            color="#B12721"
-                            style="border-radius: 5px; cursor: pointer"
-                            size="30"
-                            class="pr-3"
-                            @click="toggleDetails('Brochure')"
-                            >mdi-chevron-down</v-icon
-                          ></v-row
-                        >
-                        <div v-if="showBrochureCostDetails">
-                          <v-row
-                            v-for="costItem in promotionsList"
-                            :key="costItem.promotionId"
-                          >
-                            <v-col
-                              cols="6"
-                              v-if="
-                                !(costItem.promotionId == 1) &&
-                                costItem.promotionType == 'Brochure'
-                              "
-                              >{{ costItem.promotionId }}</v-col
-                            >
-                            <v-col
-                              v-if="
-                                !(costItem.promotionId == 1) &&
-                                costItem.promotionType == 'Brochure'
-                              "
-                              cols="6"
-                              style="
-                                display: flex;
-                                justify-content: right;
-                                align-items: center;
-                              "
-                            >
-                              {{
-                                getWithCommas(costItem.designCost +
-                                costItem.publisingCost +
-                                costItem.republishCost)
-                              }}
-                              <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
-                            </v-col>
-                          </v-row>
-                        </div>
-                        <v-row
-                          v-if="
-                            getSelectedTypeTotal('E-flyer')?.list?.length > 0
-                          "
-                        >
-                          <v-col cols="6" style="font-weight: bold"
-                            >E-flyer</v-col
-                          >
-                          <v-col
-                            cols="6"
-                            style="
-                              display: flex;
-                              justify-content: right;
-                              align-items: center;
-                              font-weight: bold;
-                            "
-                            >{{
-                              getWithCommas(getSelectedTypeTotal("E-flyer").fullTotal)
-                            }}</v-col
-                          >
-                        </v-row>
-                        <v-row
-                          v-if="
-                            getSelectedTypeTotal('E-flyer')?.list?.length > 0
-                          "
-                          style="justify-content: center"
-                        >
-                          <v-icon
-                            v-if="showEflyerCostDetails"
-                            color="#B12721"
-                            style="border-radius: 5px; cursor: pointer"
-                            size="30"
-                            @click="toggleDetails('E-Flyer')"
-                            class="pr-3"
-                            >mdi-chevron-up</v-icon
-                          >
-                          <v-icon
-                            v-if="!showEflyerCostDetails"
-                            color="#B12721"
-                            style="border-radius: 5px; cursor: pointer"
-                            size="30"
-                            class="pr-3"
-                            @click="toggleDetails('E-Flyer')"
-                            >mdi-chevron-down</v-icon
-                          ></v-row
-                        >
-                        <div v-if="showEflyerCostDetails">
-                          <v-row
-                            v-for="costItem in promotionsList"
-                            :key="costItem.promotionId"
-                          >
-                            <v-col
-                              cols="6"
-                              v-if="
-                                !(costItem.promotionId == 1) &&
-                                costItem.promotionType == 'E-flyer'
-                              "
-                              >{{ costItem.promotionId }}</v-col
-                            >
-                            <v-col
-                              v-if="
-                                !(costItem.promotionId == 1) &&
-                                costItem.promotionType == 'E-flyer'
-                              "
-                              cols="6"
-                              style="
-                                display: flex;
-                                justify-content: right;
-                                align-items: center;
-                              "
-                            >
-                              {{
-                                getWithCommas(costItem.designCost +
-                                costItem.publisingCost +
-                                costItem.republishCost)
-                              }}
-                              <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
-                            </v-col>
-                          </v-row>
-                        </div>
-                      </v-card-text>
-                    </v-card>
-                  </v-overlay>
+                          {{ item.promotionId }}
+                          <!-- Promo Item {{ item.index + 1 }} -->
+                        </v-tab>
+                      </template>
+                    </v-tabs>
+                  </v-row>
                 </v-col>
-              </v-row>
-              <v-tabs-window
-                v-model="selectedTab"
-                style="flex: 1 0 auto; display: flex; flex-direction: column"
-                class="custom-v-tab-window-class mt-1"
-              >
-                <v-tabs-window-item
-                  style="display: flex; flex-direction: column; flex: 1 0 auto"
-                  v-for="(item, n) in promotionsList"
-                  :key="n"
-                  :value="item.promotionId"
-                >
-                  <PromotionTab
-                    :item="item"
-                    :pid="propertyDetailObj.pid"
-                    @addButtonDisable="isAddButtonDisabled = false"
-                    @updatePromotionsList="getPromotionsList"
-                  />
-                </v-tabs-window-item>
-                <div
-                  v-if="promotionsList.length == 0"
-                  style="
-                    height: 100%;
-                    display: flex;
-                    justify-content: center;
-                    flex-direction: column;
-                    align-items: center;
-                    border-radius: 5px;
-                  "
-                  class="main-v-card-border-color-class"
-                >
-                  <div style="font-size: 22px; font-weight: bold">
-                    No promotions are available
-                  </div>
-                  <div style="font-size: 18px">
-                    Click '+' to add new promotion
-                  </div>
-                </div>
-              </v-tabs-window>
+                <!-- Promo Item {{ item.index + 1 }} -->
+              </v-tab>
+            </template>
+          </v-tabs>
+        </v-card>
+      </v-col>
+      <v-col
+        cols="10"
+        style="width: 500px; border-radius: 5px"
+        class="pa-1 d-flex main-v-card-border-color-class"
+      >
+        <v-tabs-window
+          v-model="selectedTab"
+          style="flex: 1 0 auto; display: flex; flex-direction: column"
+          class="custom-v-tab-window-class mt-1"
+        >
+          <v-tabs-window-item
+            style="display: flex; flex-direction: column; flex: 1 0 auto"
+            v-for="(item, n) in promotionsList"
+            :key="n"
+            :value="item.promotionId"
+          >
+            <PromotionTab
+              :item="item"
+              :pid="propertyDetailObj.pid"
+              @addButtonDisable="isAddButtonDisabled = false"
+              @updatePromotionsList="getPromotionsList"
+            />
+          </v-tabs-window-item>
+          <div
+            v-if="promotionsList.length == 0"
+            style="
+              height: 100%;
+              display: flex;
+              justify-content: center;
+              flex-direction: column;
+              align-items: center;
+              border-radius: 5px;
+            "
+            class="main-v-card-border-color-class"
+          >
+            <div style="font-size: 22px; font-weight: bold">
+              No promotions are available
             </div>
-          </v-col>
-        </v-row>
+            <div style="font-size: 18px">Click '+' to add new promotion</div>
+          </div>
+        </v-tabs-window>
       </v-col>
     </v-row>
   </div>
@@ -892,6 +415,8 @@ import Service from "@/services/api.service";
 import { mapActions } from "vuex";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import PromotionTab from "@/components/properties/Promotion/PromotionTab.vue";
+//import PromotionDetailsComponent from "@/components/properties/Promotion/PromotionDetailsComponent.vue";
+//import PromotionsSideBar from "@/components/properties/Promotion/PromotionsSideBar.vue";
 import CommonFunctions from "@/commons/CommonFunctions";
 
 export default {
@@ -940,10 +465,55 @@ export default {
       showHoardingCostDetails: false,
       showBrochureCostDetails: false,
       showEflyerCostDetails: false,
+      promotionTypesList: [ "Paper Advertisement","Web Ads","Web Ad Promotions","Social Media","Onsite-Sign Board","Brochure/HandBill","E-flyer","Google Ads"
+        // {
+        //   type: "Paper Advertisement",
+        //   sortedPromotionsList: ["A", "B"],
+        // },
+        // {
+        //   type: "Web Ads",
+        //   sortedPromotionsList: ["C", "D"],
+        // },
+        // {
+        //   type: "Web Ad Promotions",
+        //   sortedPromotionsList: [],
+        // },
+        // {
+        //   type: "Social Media",
+        //   sortedPromotionsList: [],
+        // },
+        // {
+        //   type: "Onsite-Sign Board",
+        //   sortedPromotionsList: [],
+        // },
+        // {
+        //   type: "Brochure/HandBill",
+        //   sortedPromotionsList: [],
+        // },
+        // {
+        //   type: "E-flyer",
+        //   sortedPromotionsList: [],
+        // },
+
+        // {
+        //   type: "Google Ads",
+        //   sortedPromotionsList: [],
+        // },
+      ],
+      paperAdList: [],
+      webAdList: [],
+      webAdPromotionsList: [],
+      socialMediaPromotionList: [],
+      signBoardPromotionList: [],
+      brochurePromotionList: [],
+      eflyerPromotionList: [],
+      googleAdList: [],
+      selectedTypeTab: "",
     };
   },
   components: {
     PromotionTab,
+    //PromotionDetailsComponent
   },
   props: {
     activeTab: String,
@@ -983,6 +553,11 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    tabTypeChanged(item) {
+      //this.x = item.promotionId;
+      this.selectedTypeTab = item;
+      // this.refreshKey = Math.random();
+    },
     tabChanged(item) {
       //this.x = item.promotionId;
       this.selectedTab = item.promotionId;
@@ -1006,11 +581,12 @@ export default {
       this.promotionsList.push({
         promotionId: "1",
         promotionType: "Paper Advertisement",
-        paperName: "",
+        paperName: [],
+        durationWeeks: 0,
+        adSchedule: [],
         siteName: "",
         platformName: "",
         quantity: 0,
-        publishDate: 0,
         publishTime: 0,
         adSize: "",
         designCost: 0.0,
@@ -1020,8 +596,6 @@ export default {
           attachments: [],
         },
         finalAdImage: null,
-        status: "",
-        republishCost: 0.0,
       });
       this.selectedTab =
         this.promotionsList[this.promotionsList.length - 1].promotionId;
@@ -1064,6 +638,39 @@ export default {
             this.selectedTab = emittedSelectedTab;
             console.log("After response", this.selectedTab);
             this.promotionsList = response.data;
+            this.promotionsList.forEach((element) => {
+              switch (element.promotionType) {
+                case "Paper Advertisement":
+                  this.paperAdList.push(element);
+                  console.log("Paper Ad list",this.paperAdList[0].promotionId);
+                  break;
+                case "Website Advertisement":
+                  this.webAdList.push(element);
+                  break;
+                case "Website Advertisement Promotions":
+                  this.webAdPromotionsList.push(element);
+                  break;
+                case "Social Media":
+                  this.socialMediaPromotionList.push(element);
+                  break;
+                case "Onsite-Sign Board":
+                  this.signBoardPromotionList.push(element);
+                  break;
+                case "Brochure":
+                  this.brochurePromotionList.push(element);
+                  break;
+                case "E-flyer":
+                  this.eflyerPromotionList.push(element);
+                  break;
+                case "Google Ads":
+                  this.googleAdList.push(element);
+                  break;
+
+                default:
+                  break;
+              }
+            });
+
             //     for (let i = 0; i < this.promotionsList.length; i++) {
             // const dateEpoch = new Date(this.promotionsList[i].publishDate).getTime();
             // this.promotionsList[i].publishDate = dateEpoch;
@@ -1242,6 +849,35 @@ export default {
     //     this.getPromotionsList();
     //   }
     // },
+  },
+  getsortedPromotionsList(type) {
+    if (type == "A") {
+      return this.paperAdList;
+    } else {
+      return this.promotionsList;
+    }
+
+    // switch (type) {
+    //     case "Paper Advertisement":
+    //       return this.paperAdList;
+    //     case "Website Advertisement":
+    //       return this.webAdList;
+    //     case "Website Advertisement Promotions":
+    //       return this.webAdPromotionsList;
+    //     case "Social Media":
+    //       return this.socialMediaPromotionList;
+    //     case "Onsite-Sign Board":
+    //       return this.signBoardPromotionList;
+    //     case "Brochure":
+    //       return this.brochurePromotionList;
+    //     case "E-flyer":
+    //       return this.eflyerPromotionList;
+    //       case "Google Ads":
+    //       return this.googleAdList;
+
+    //     default:
+    //       return [];
+    //   }
   },
   // mounted() {
   //   EventBus.on("refresh-promotions-list", this.refresh);

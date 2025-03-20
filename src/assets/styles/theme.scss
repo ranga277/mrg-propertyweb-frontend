@@ -244,6 +244,9 @@ canvas.custom-canvas {
 .custom-selectedTab {
   background-color: $side-bar-active-list-item-color !important;
 }
+.custom-selected-sub-Tab {
+  background-color: $side-bar-active-list-sub-item-color !important;
+}
 
 .list-wrapper-background-color {
   background-color: $list-wrapper-background-color;
