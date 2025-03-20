@@ -1274,7 +1274,7 @@ export default {
         (response) => {
           console.log("createDBEntrey")
           console.log(response);
-          this.$refs.childRef.grtApppintments();
+          this.$refs.childRef.getWorkFlows("appointment");
 
 
         },
