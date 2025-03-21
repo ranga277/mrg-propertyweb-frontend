@@ -22,7 +22,7 @@
                         </v-col>
                     </v-row> -->
 
-                    <v-row>
+                    <v-row v-if="!readOnlyEditor">
                         <v-btn @click="saveEditor()">Save</v-btn>
                     </v-row>
                     <v-row>
@@ -81,7 +81,7 @@ export default {
                         ['clean'] 
                     ],
                 },
-                placeholder: 'Compose an Agreement...',
+                placeholder: '',
                 theme: 'snow'
             }
 
@@ -168,6 +168,7 @@ export default {
                     console.log(clausesTemp);
                     this.editor = clausesTemp.join('');
                 } else if (this.documentType === RichTextEditorEnums.DOCUMENT_VIEW) {
+                    console.log(this.items);
                     this.editor = this.items.join('\n');
                 }
             }

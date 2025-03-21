@@ -664,7 +664,7 @@
     @close-dialog-view-location="closeViewLocationsDialog"
   />
 
-  <v-dialog
+  <!-- <v-dialog
     v-model="showCriteriaDialog"
     max-width="800"
     persistent
@@ -703,7 +703,9 @@
         </v-btn>
       </v-card-actions>
     </v-card>
-  </v-dialog>
+  </v-dialog> -->
+  <RichTextEditorPopup v-model="showCriteriaDialog" :items="criteriaData"
+            :documentType="RichTextEditorEnums.DOCUMENT_VIEW" :readOnlyEditor="true" />
 </template>
 
 <script>
@@ -721,11 +723,13 @@ import EventBus from "@/commons/EventBus";
 import { mapActions } from "vuex";
 import Service from "@/services/api.service";
 import { CommonEnums } from "@/commons/enums";
+import RichTextEditorPopup from "./CommunicationTrail/popups/RichTextEditorPopup.vue";
 
 import {
   PropertyStatusEnums,
   PropertyTypeEnums,
   UserRoleEnums,
+  RichTextEditorEnums
 } from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { mapGetters } from "vuex";
@@ -735,6 +739,7 @@ export default {
   data() {
     return {
       PropertyStatusEnums,
+      RichTextEditorEnums,
       propertyDetailObj: {},
       propertyProjectDetailObj: {},
       showDetails: false,
@@ -783,6 +788,7 @@ export default {
       CommonEnums,
       showCriteriaDialog: false,
       criteriaText: "",
+      criteriaData: [],
       selectedCriteriaType: "",
       fullPromotionTotal: 0,
     };
@@ -799,6 +805,7 @@ export default {
     PromotionsComponent,
     ViewAcceptableLocationDialog,
     SalesAgreemenComponent,
+    RichTextEditorPopup
   },
   props: {
     selectedProperty: Object,
@@ -1433,6 +1440,7 @@ export default {
             case CommonEnums.PROPERTY_SELECTION_CRITERIA_DOC:
               if (response.data && response.data.length > 0) {
                 this.criteriaText = response.data[0];
+                this.criteriaData = [`<p>${this.criteriaText.body}</p>`]
               }
               this.selectedCriteriaType =
                 CommonEnums.PROPERTY_SELECTION_CRITERIA_DOC;
@@ -1441,6 +1449,7 @@ export default {
             case CommonEnums.DATA_VERIFICATION_PROCESS_DOC:
               if (response.data && response.data.length > 0) {
                 this.criteriaText = response.data[0];
+                this.criteriaData = [`<p>${this.criteriaText.body}</p>`]
               }
               this.selectedCriteriaType =
                 CommonEnums.DATA_VERIFICATION_PROCESS_DOC;
@@ -1449,6 +1458,7 @@ export default {
             case CommonEnums.COMPANY_INTRODUCTION_CRITERIA_DOC:
               if (response.data && response.data.length > 0) {
                 this.criteriaText = response.data[0];
+                this.criteriaData = [`<p>${this.criteriaText.body}</p>`]
               }
               this.selectedCriteriaType =
                 CommonEnums.COMPANY_INTRODUCTION_CRITERIA_DOC;
