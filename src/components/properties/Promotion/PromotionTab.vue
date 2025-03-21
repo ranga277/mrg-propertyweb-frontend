@@ -1,7 +1,7 @@
 <template>
   <div></div>
-  <v-form
-    ref="formPromotion"
+  <v-form 
+    ref="formPromotion" 
     style="display: flex; flex-direction: column; flex: 1 0 auto"
   >
     <v-row class="mx-0 mb-0">
@@ -83,7 +83,7 @@
                 <v-col class="pa-0 pr-2" cols="4"> Promotion Type </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-select
-                    :readonly="item.promotionId != 1"
+                    :readonly="item.promotionId != 1 || !canUpdate"
                     density="compact"
                     variant="outlined"
                     hide-details
@@ -118,6 +118,7 @@
                     <v-col>
                       <v-select
                         v-model="promotionObj.paperName"
+                        :readonly="!canUpdate"
                         hide-details
                         density="compact"
                         variant="outlined"
@@ -133,6 +134,7 @@
                     <v-col cols="auto">
                       <v-icon
                         :color="primaryColor"
+                        :readonly="!canUpdate"
                         size="40"
                         @click="addNewItem('Paper Names')"
                       >
@@ -176,6 +178,7 @@
                   <v-row class="rowContainerWrapper py-1">
                     <v-select
                       v-model="promotionObj.siteName"
+                      :readonly="!canUpdate"
                       hide-details
                       density="compact"
                       variant="outlined"
@@ -189,6 +192,7 @@
                     ></v-select>
                     <v-icon
                       :color="primaryColor"
+                      :readonly="!canUpdate"
                       size="40"
                       @click="addNewItem('Site Names')"
                       >mdi-plus</v-icon
@@ -206,11 +210,7 @@
                   <v-row class="rowContainerWrapper py-1">
                     <v-autocomplete
                       v-model="promotionObj.platformName"
-                      :readonly="
-                        this.promotionObj.status === 'Published' ||
-                        this.promotionObj.status === 'Re-publish In Progress' ||
-                        this.promotionObj.status === 'Republished'
-                      "
+                      :readonly="!canUpdate"
                       hide-details
                       density="compact"
                       variant="outlined"
@@ -225,6 +225,7 @@
                     </v-autocomplete>
                     <v-icon
                       :color="primaryColor"
+                      :readonly="!canUpdate"
                       size="40"
                       @click="addNewItem('Platform Names')"
                       >mdi-plus</v-icon
@@ -240,11 +241,7 @@
                 <v-col class="pa-0 pr-2" cols="4"> Duration in weeks </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-text-field
-                    :readonly="
-                      this.promotionObj.status === 'Published' ||
-                      this.promotionObj.status === 'Re-publish In Progress' ||
-                      this.promotionObj.status === 'Republished'
-                    "
+                    :readonly="!canUpdate"
                     hide-details
                     variant="outlined"
                     v-model.number="promotionObj.durationWeeks"
@@ -264,6 +261,7 @@
                   <v-menu
                     ref="menu"
                     v-model="menu"
+                    :readonly="!canUpdate"
                     variant="outlined"
                     density="compact"
                     :close-on-content-click="false"
@@ -290,6 +288,7 @@
                     <v-date-picker
                       v-model="dates"
                       multiple
+                      :readonly="!canUpdate"
                       color="#B12721"
                       width="300px"
                     ></v-date-picker>
@@ -308,6 +307,7 @@
                     v-model="menu"
                     variant="outlined"
                     density="compact"
+                    :readonly="!canUpdate"
                     :close-on-content-click="false"
                     transition="scale-transition"
                     offset-y
@@ -332,6 +332,7 @@
                     <v-date-picker
                       v-model="dates"
                       multiple
+                      :readonly="!canUpdate"
                       color="#B12721"
                       width="300px"
                     ></v-date-picker>
@@ -392,6 +393,7 @@
                     hide-details
                     variant="outlined"
                     v-model.number="promotionObj.boardNumber"
+                    :readonly="!canUpdate"
                     type="number"
                     density="compact"
                   >
@@ -411,6 +413,7 @@
                       density="compact"
                       variant="outlined"
                       :items="['Days', 'Times']"
+                      :readonly="!canUpdate"
                     >
                     </v-autocomplete>
                     <!-- <v-icon
@@ -421,6 +424,7 @@
                     > -->
                     <v-text-field
                       hide-details
+                      :readonly="!canUpdate"
                       variant="outlined"
                       type="number"
                       density="compact"
@@ -441,6 +445,7 @@
                   <v-row class="rowContainerWrapper py-1">
                     <v-autocomplete
                       hide-details
+                      :readonly="!canUpdate"
                       density="compact"
                       variant="outlined"
                       :items="['Days', 'Weeks']"
@@ -454,6 +459,7 @@
                     > -->
                     <v-text-field
                       hide-details
+                      :readonly="!canUpdate"
                       variant="outlined"
                       type="number"
                       density="compact"
@@ -473,6 +479,7 @@
                   <v-row class="rowContainerWrapper py-1">
                     <v-autocomplete
                       hide-details
+                      :readonly="!canUpdate"
                       density="compact"
                       variant="outlined"
                       :items="['Daily', 'Targeted Intervals']"
@@ -498,6 +505,7 @@
                   <v-row class="rowContainerWrapper py-1">
                     <v-autocomplete
                       hide-details
+                      :readonly="!canUpdate"
                       density="compact"
                       variant="outlined"
                       :items="['Daily', 'Weekly']"
@@ -529,6 +537,7 @@
                         multiple
                         chips
                         v-model="selectedDemographics"
+                        :readonly="!canUpdate"
                         hide-details
                         density="compact"
                         variant="outlined"
@@ -549,6 +558,7 @@
                     <v-col cols="auto">
                       <v-icon
                         :color="primaryColor"
+                        :readonly="!canUpdate"
                         size="40"
                         @click="addNewItem('Demographics')"
                       >
@@ -572,11 +582,7 @@
                     v-model="promotionObj.publishTime"
                     class="mr-3 rounded-lg pa-2"
                     style="width: 100%; height: 40px; border: 1px solid #556b78"
-                    :readonly="
-                      this.promotionObj.status === 'Published' ||
-                      this.promotionObj.status === 'Re-publish In Progress' ||
-                      this.promotionObj.status === 'Republished'
-                    "
+                    :readonly="!canUpdate"
                   />
                   <!-- <v-date-input
                     :readonly="this.promotionObj.status === 'Published'"
@@ -607,6 +613,7 @@
                     <v-col>
                       <v-select
                         multiple
+                        :readonly="!canUpdate"
                         chips
                         v-model="selectedCarrier"
                         hide-details
@@ -629,6 +636,7 @@
                     <v-col cols="auto">
                       <v-icon
                         :color="primaryColor"
+                        :readonly="!canUpdate"
                         size="40"
                         @click="addNewItem('Carrier')"
                       >
@@ -666,11 +674,7 @@
                   <v-row class="rowContainerWrapper py-1">
                     <v-autocomplete
                       v-model="promotionObj.adSize"
-                      :readonly="
-                        this.promotionObj.status === 'Published' ||
-                        this.promotionObj.status === 'Re-publish In Progress' ||
-                        this.promotionObj.status === 'Republished'
-                      "
+                      :readonly="!canUpdate"
                       hide-details
                       density="compact"
                       variant="outlined"
@@ -680,6 +684,7 @@
                     </v-autocomplete>
                     <v-icon
                       :color="primaryColor"
+                      :readonly="!canUpdate"
                       size="40"
                       @click="addNewItem('Ad Size')"
                       >mdi-plus</v-icon
@@ -712,6 +717,7 @@
                   <v-row class="rowContainerWrapper py-1">
                     <v-autocomplete
                       hide-details
+                      :readonly="!canUpdate"
                       density="compact"
                       variant="outlined"
                       :items="['Handouts at Events', 'Local Distribution']"
@@ -743,6 +749,7 @@
                         multiple
                         chips
                         v-model="selectedTargetAudience"
+                        :readonly="!canUpdate"
                         hide-details
                         density="compact"
                         variant="outlined"
@@ -763,6 +770,7 @@
                     <v-col cols="auto">
                       <v-icon
                         :color="primaryColor"
+                        :readonly="!canUpdate"
                         size="40"
                         @click="addNewItem('Target Audience')"
                       >
@@ -780,11 +788,7 @@
                 <v-col class="pa-0 pr-2" cols="4"> Quantity </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-text-field
-                    :readonly="
-                      this.promotionObj.status === 'Published' ||
-                      this.promotionObj.status === 'Re-publish In Progress' ||
-                      this.promotionObj.status === 'Republished'
-                    "
+                    :readonly="!canUpdate"
                     hide-details
                     variant="outlined"
                     v-model.number="promotionObj.quantity"
@@ -801,11 +805,7 @@
                 <v-col class="pa-0 pr-2" cols="4"> Design Cost </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-text-field
-                    :readonly="
-                      this.promotionObj.status === 'Published' ||
-                      this.promotionObj.status === 'Re-publish In Progress' ||
-                      this.promotionObj.status === 'Republished'
-                    "
+                    :readonly="!canUpdate"
                     hide-details
                     variant="outlined"
                     v-model="formattedTempDesignCost"
@@ -822,11 +822,7 @@
                 <v-col class="pa-0 pr-2" cols="4"> Publishing Cost </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-text-field
-                    :readonly="
-                      this.promotionObj.status === 'Published' ||
-                      this.promotionObj.status === 'Re-publish In Progress' ||
-                      this.promotionObj.status === 'Republished'
-                    "
+                    :readonly="!canUpdate"
                     hide-details
                     variant="outlined"
                     v-model="formattedTempPublishingCost"
@@ -849,11 +845,7 @@
                 <v-col class="pa-0 pr-2" cols="5"> Heading </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
                   <v-text-field
-                    :readonly="
-                      this.promotionObj.status === 'Published' ||
-                      this.promotionObj.status === 'Re-publish In Progress' ||
-                      this.promotionObj.status === 'Republished'
-                    "
+                    :readonly="!canUpdate"
                     hide-details
                     variant="outlined"
                     v-model="promotionObj.adContent.heading"
@@ -870,11 +862,7 @@
                 <v-col class="pa-0 pr-2" cols="5"> Text </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
                   <v-textarea
-                    :readonly="
-                      this.promotionObj.status === 'Published' ||
-                      this.promotionObj.status === 'Re-publish In Progress' ||
-                      this.promotionObj.status === 'Republished'
-                    "
+                    :readonly="!canUpdate"
                     type="text"
                     placeholder="Ad text content"
                     density="compact"
@@ -905,11 +893,7 @@
                   >
                     <v-btn
                       @click="selectFiles"
-                      :readonly="
-                        this.promotionObj.status === 'Published' ||
-                        this.promotionObj.status === 'Re-publish In Progress' ||
-                        this.promotionObj.status === 'Republished'
-                      "
+                      :readonly="!canUpdate"
                       class="main-btn-theme-class"
                       variant="outlined"
                       style="
@@ -983,12 +967,7 @@
                           <v-icon
                             class="mr-3"
                             @click.stop="deleteAttachmentTemp(props.item)"
-                            :disabled="
-                              this.promotionObj.status === 'Published' ||
-                              this.promotionObj.status ===
-                                'Re-publish In Progress' ||
-                              this.promotionObj.status === 'Republished'
-                            "
+                            
                             >mdi-window-close</v-icon
                           >
                           <!-- <v-btn
@@ -1027,11 +1006,7 @@
                 <v-col class="pa-0 pr-2" cols="5"> Link </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
                   <v-text-field
-                    :readonly="
-                      this.promotionObj.status === 'Published' ||
-                      this.promotionObj.status === 'Re-publish In Progress' ||
-                      this.promotionObj.status === 'Republished'
-                    "
+                    :readonly="!canUpdate"
                     hide-details
                     variant="outlined"
                     v-model="promotionObj.adContent.link"
@@ -1200,12 +1175,7 @@
                             <v-icon size="60"> mdi-upload </v-icon>
                             <!-- <p>Drag and drop files here</p> -->
                             <v-btn
-                              :readonly="
-                                this.promotionObj.status === 'Published' ||
-                                this.promotionObj.status ===
-                                  'Re-publish In Progress' ||
-                                this.promotionObj.status === 'Repblished'
-                              "
+                              :readonly="!canUpdate"
                               variant="outlined"
                               :color="btnColor"
                               width="200px"
@@ -3249,6 +3219,7 @@ export default {
       addItemPromotionType: "Paper Advertisement",
       isSubmitted: false,
       tempChecklistValues: [],
+      canUpdate: true,
     };
   },
   props: {
@@ -3437,8 +3408,68 @@ export default {
     ...mapActions(["setProcessing"]),
     async actionButtonClicked() {
       if (this.item.promotionId != 1) {
-        await this.updateChecklist();
-        this.update();
+        switch (this.promotionObj.promotionType) {
+                case "Paper Advertisement":
+                  if(this.promotionObj.checklist.contentApproved === true ) {
+                    await this.updateChecklist();
+                  } else {
+                    this.update();
+                  }
+                  break;
+                case "Website Advertisement":
+                  if(this.promotionObj.checklist.headingApproved === true ) {
+                    await this.updateChecklist();
+                  } else {
+                    this.update();
+                  }
+                  break;
+                case "Website Advertisement Promotions":
+                  if(this.promotionObj.checklist.headingApproved === true ) {
+                    await this.updateChecklist();
+                  } else {
+                    this.update();
+                  }
+                  break;
+                case "Social Media":
+                  if(this.promotionObj.checklist.budgetChecked === true ) {
+                    await this.updateChecklist();
+                  } else {
+                    this.update();
+                  }
+                  break;
+                case "Onsite-Sign Board":
+                  if(this.promotionObj.checklist.siteInspected === true ) {
+                    await this.updateChecklist();
+                  } else {
+                    this.update();
+                  }
+                  break;
+                case "Brochure":
+                  if(this.promotionObj.checklist.targetedAudienceDecided === true ) {
+                    await this.updateChecklist();
+                  } else {
+                    this.update();
+                  }
+                  break;
+                case "E-flyer":
+                  if(this.promotionObj.checklist.adScheduled === true ) {
+                    await this.updateChecklist();
+                  } else {
+                    this.update();
+                  }
+                  break;
+                case "Google Ads":
+                  if(this.promotionObj.checklist.contentApproved === true ) {
+                    await this.updateChecklist();
+                  } else {
+                    this.update();
+                  }
+                  break;
+
+                default:
+                  break;
+              }
+        
       } else {
         this.isSubmitted = true;
         if (
@@ -4239,8 +4270,8 @@ export default {
           this.tempPublishingCost = this.promotionObj.publisingCost
             .toString()
             .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-          console.log("final image get", this.promotionObj.finalAdImage);
-          console.log("Status:::::::", this.promotionObj.status);
+          
+         
           if (!this.promotionObj.finalAdImage) {
             this.finalImage = [];
           } else {
@@ -4267,24 +4298,56 @@ export default {
           if (this.promotionObj.promotionType == "Paper Advertisement") {
             this.getCommon(CommonEnums.PROMOTION_PAPER_NAMES);
             this.getCommon(CommonEnums.PROMOTION_PAPER_ADSIZES);
+            if(this.promotionObj.checklist.contentApproved === true ) {
+              this.canUpdate = false;
+            }
           }
           if (this.promotionObj.promotionType == "Website Advertisement") {
             this.getCommon(CommonEnums.PROMOTION_SITE_NAMES);
             //this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
+            console.log("AAAAAAA", this.promotionObj.checklist.headingApproved);
+            if(this.promotionObj.checklist.headingApproved === true ) {
+              this.canUpdate = false;
+            }
+          }
+          if (this.promotionObj.promotionType == "Website Advertisement Promotions") {
+            if(this.promotionObj.checklist.headingApproved === true ) {
+              this.canUpdate = false;
+            }
           }
           if (this.promotionObj.promotionType == "Social Media") {
             this.getCommon(CommonEnums.PROMOTION_PLATFORM_NAMES);
             this.getCommon(CommonEnums.PROMOTION_SOCIAL_MEDIA_DEMOGRAPHICS);
+            if(this.promotionObj.checklist.budgetChecked === true ) {
+              this.canUpdate = false;
+            }
           }
           if (this.promotionObj.promotionType == "Onsite-Sign Board") {
             this.getCommon(CommonEnums.PROMOTION_ONSITE_SIGN_BOARD_ADSIZES);
+            if(this.promotionObj.checklist.siteInspected === true ) {
+              this.canUpdate = false;
+            }
           }
           if (this.promotionObj.promotionType == "Brochure") {
             this.getCommon(CommonEnums.PROMOTION_BROCHURE_ADSIZES);
             this.getCommon(CommonEnums.PROMOTION_BROCHURE_TARGET_AUDIENCE);
+            if(this.promotionObj.checklist.targetedAudienceDecided === true ) {
+              this.canUpdate = false;
+            }
           }
           if (this.promotionObj.promotionType == "E-flyer") {
             this.getCommon(CommonEnums.PROMOTION_EFLYER_CARRIER);
+            if(this.promotionObj.checklist.adScheduled === true ) {
+              this.canUpdate = false;
+            }
+          }
+          if (this.promotionObj.promotionType == "Google Ads") {
+            console.log("AAAAAAA", this.promotionObj.checklist.contentApproved);
+            
+            this.getCommon(CommonEnums.PROMOTION_EFLYER_CARRIER);
+            if(this.promotionObj.checklist.contentApproved === true ) {
+              this.canUpdate = false;
+            }
           }
         },
         (error) => {
@@ -4321,25 +4384,54 @@ export default {
       if (type == "Paper Advertisement") {
         this.getCommon(CommonEnums.PROMOTION_PAPER_NAMES);
         this.getCommon(CommonEnums.PROMOTION_PAPER_ADSIZES);
+        if(this.promotionObj.checklist.contentApproved === true ) {
+              this.canUpdate = false;
+            }
       }
       if (type == "Website Advertisement") {
         console.log("Inside Web ad");
         await this.getCommon(CommonEnums.PROMOTION_SITE_NAMES);
+        if(this.promotionObj.checklist.headingApproved === true ) {
+              this.canUpdate = false;
+            }
         //await this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
+      }
+      if (type == "Website Advertisement Promotions") {
+        console.log("Inside Web ad");
+        if(this.promotionObj.checklist.headingApproved === true ) {
+              this.canUpdate = false;
+            }
       }
       if (type == "Social Media") {
         this.getCommon(CommonEnums.PROMOTION_PLATFORM_NAMES);
         this.getCommon(CommonEnums.PROMOTION_SOCIAL_MEDIA_DEMOGRAPHICS);
+        if(this.promotionObj.checklist.budgetChecked === true ) {
+              this.canUpdate = false;
+        }
       }
       if (type == "Onsite-Sign Board") {
         this.getCommon(CommonEnums.PROMOTION_ONSITE_SIGN_BOARD_ADSIZES);
+        if(this.promotionObj.checklist.siteInspected === true ) {
+              this.canUpdate = false;
+            }
       }
       if (type == "Brochure") {
         this.getCommon(CommonEnums.PROMOTION_BROCHURE_ADSIZES);
         this.getCommon(CommonEnums.PROMOTION_BROCHURE_TARGET_AUDIENCE);
+        if(this.promotionObj.checklist.targetedAudienceDecided === true ) {
+              this.canUpdate = false;
+            }
       }
       if (type == "E-flyer") {
         this.getCommon(CommonEnums.PROMOTION_EFLYER_CARRIER);
+        if(this.promotionObj.checklist.adScheduled === true ) {
+              this.canUpdate = false;
+            }
+      }
+      if (type == "Google Ads") {
+        if(this.promotionObj.checklist.contentApproved === true ) {
+              this.canUpdate = false;
+            }
       }
     },
 
