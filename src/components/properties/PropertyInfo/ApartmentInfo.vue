@@ -909,31 +909,35 @@ export default {
     setSellerName(item) {
       console.log("Get seller", this.sellerObj.type);
 
+      const characterLength = 101;
+      const spliceLength = 100;
+
+
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
         if (this.getUserDetails.transactionType == "RENT") {
           if (item.rentAgentId == this.getUser.id) {
-            if ((item.sellerSalutation + " " + item.sellerName).length > 22) {
+            if ((item.sellerSalutation + " " + item.sellerName).length > characterLength) {
               if (this.sellerObj.type == "COOPERATE") {
                 this.sellerVal = (
                   (item.sellerName).substring(
                     0,
-                    21
+                    spliceLength
                   ) + "..."
                 );
               } else {
                 this.sellerVal = (
                   (item.sellerSalutation + " " + item.sellerName).substring(
                     0,
-                    21
+                    spliceLength
                   ) + "..."
                 );
               }
               // return (
               //   (item.sellerSalutation + " " + item.sellerName).substring(
               //     0,
-              //     21
+              //     spliceLength
               //   ) + "..."
               // );
             } else {
@@ -952,19 +956,19 @@ export default {
           }
         } else if (this.getUserDetails.transactionType == "SELL") {
           if (item.sellAgentId == this.getUser.id) {
-            if ((item.sellerSalutation + " " + item.sellerName).length > 22) {
+            if ((item.sellerSalutation + " " + item.sellerName).length > characterLength) {
               if (this.sellerObj.type == "COOPERATE") {
                 this.sellerVal = (
                   (item.sellerName).substring(
                     0,
-                    21
+                    spliceLength
                   ) + "..."
                 );
               } else {
                 this.sellerVal = (
                   (item.sellerSalutation + " " + item.sellerName).substring(
                     0,
-                    21
+                    spliceLength
                   ) + "..."
                 );
               }
@@ -984,19 +988,19 @@ export default {
           }
         }
       } else {
-        if ((item.sellerSalutation + " " + item.sellerName).length > 22) {
+        if ((item.sellerSalutation + " " + item.sellerName).length > characterLength) {
           if (this.sellerObj.type == "COOPERATE") {
             this.sellerVal = (
               (item.sellerName).substring(
                 0,
-                21
+                spliceLength
               ) + "..."
             );
           } else {
             this.sellerVal = (
               (item.sellerSalutation + " " + item.sellerName).substring(
                 0,
-                21
+                spliceLength
               ) + "..."
             );
           }

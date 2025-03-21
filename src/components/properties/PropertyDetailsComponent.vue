@@ -154,11 +154,11 @@
             <v-icon
               v-if="propertyDetailObj.keyIsAvailable"
               color="white"
-              size="40"
+              size="20"
               style="
                 background-color: red;
                 border-radius: 50%;
-                padding: 30px;
+                padding: 15px;
                 margin-right: 3%;
               "
               >mdi-key</v-icon
