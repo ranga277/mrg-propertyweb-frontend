@@ -393,7 +393,7 @@
       >
         <v-tabs-window
           v-model="selectedTab"
-          style="flex: 1 0 auto; display: flex; flex-direction: column"
+          style="width: 100%; display: flex; flex-direction: column"
           class="custom-v-tab-window-class mt-1"
         >
           <div>
