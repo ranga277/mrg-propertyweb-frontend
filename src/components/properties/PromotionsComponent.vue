@@ -12,16 +12,7 @@
         style="border-radius: 5px"
         class="pa-1 d-flex main-v-card-border-color-class"
       >
-        <!-- <v-btn
-                    class="mr-1 main-bg-color-class"
-                    @click="addNewPromotion"
-                    :disabled="isAddButtonDisabled"
-                  >
-                    <div class="d-flex flex-column align-center">
-                      <v-img src="@/assets/addIcon.svg" height="20" width="20">
-                      </v-img>
-                    </div>
-                  </v-btn> -->
+        
         <v-card
           variant="flat"
           style="background-color: transparent"
@@ -352,12 +343,28 @@
         cols="10"
         style="width: 500px; border-radius: 5px"
         class="pa-1 d-flex main-v-card-border-color-class"
-      >
+      > 
         <v-tabs-window
           v-model="selectedTab"
           style="flex: 1 0 auto; display: flex; flex-direction: column"
           class="custom-v-tab-window-class mt-1"
         >
+        <div><v-btn
+            @click="addNewPromotion"
+                    :disabled="isAddButtonDisabled"
+            class="main-txt-color-class"
+            variant="outlined"
+            style="
+              font-weight: 600;
+              display: flex;
+              background-color: white;
+              border-color: #e6e8eb;
+            "
+          >
+            <v-icon class="mr-3">mdi-plus-box</v-icon>
+            New Promotion
+          </v-btn></div>
+        
           <v-tabs-window-item
             style="display: flex; flex-direction: column; flex: 1 0 auto"
             v-for="(item, n) in promotionsList"
@@ -595,6 +602,7 @@ export default {
           text: "",
           attachments: [],
         },
+        checklist: {},
         finalAdImage: null,
       });
       this.selectedTab =
