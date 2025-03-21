@@ -943,10 +943,10 @@
                     :disabled="!selectedBuyer">
                     <v-expansion-panel>
                             <v-expansion-panel-title>
-                                <span>Leese Agreement</span>
-                                <v-btn class="ml-3" @click="showAgreementClauseSelectPopup = true" v-if="!legalAgreement" >
+                                <span>Lease Agreement</span>
+                                <v-btn class="ml-3" @click="getLeaseAgreementTemplate()" v-if="!legalAgreementWorkflow" >
                                     <v-icon variant="flat" start class="bg-grey rounded-lg">mdi-plus</v-icon>
-                                    Leese Agreement
+                                    Lease Agreement
                                 </v-btn>
                             </v-expansion-panel-title>
                             <v-expansion-panel-text>
@@ -958,7 +958,7 @@
                                             </v-icon>
                                         </v-btn>
                                     </v-row>
-                                    <v-row v-if="legalAgreement && legalAgreement.length > 0">
+                                    <v-row v-if="legalAgreementWorkflow && legalAgreement && legalAgreement.length > 0">
                                         <!--   -->
                                         <v-col cols="8">
                                             <v-row align="center" justify="center">
@@ -1294,14 +1294,14 @@
             :inventoryWorkflowId="inventoryWorkflowId"
         />
 
-        <AgreementClauseSelectPopup  
+        <!-- <AgreementClauseSelectPopup  
             v-model="showAgreementClauseSelectPopup"
             :selectedBuyer="selectedBuyer"
             :selectedProperty="propertyDetailObj"
             @closed="() => {
                 loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
             }"
-        />
+        /> -->
 
         <RichTextEditorPopup
             v-model="showRichTextEditorPopup"
@@ -1321,10 +1321,10 @@ import BuyerAppointmentPopUp from "./BuyerAppointmentPopUp.vue";
 import InventoryCreatePopup from "./popups/InventoryCreatePopup.vue";
 import InventoryViewPopup from "./popups/InventoryViewPopup.vue";
 import complianceChecklist from "./complianceChecklist.vue";
-import { WorkFlowEnums,RichTextEditorEnums,UserRoleEnums } from "@/commons/enums";
+import { WorkFlowEnums,RichTextEditorEnums,UserRoleEnums,CommonEnums,PropertyTypeEnums } from "@/commons/enums";
 import { mapActions,mapGetters } from "vuex";
 import AddOffer from "./AddOffer.vue";
-import AgreementClauseSelectPopup from './popups/AgreementClauseSelectPopup.vue';
+// import AgreementClauseSelectPopup from './popups/AgreementClauseSelectPopup.vue';
 import RichTextEditorPopup from "./popups/RichTextEditorPopup.vue";
 
 export default {
@@ -1334,7 +1334,7 @@ export default {
         InventoryCreatePopup,
         AddOffer,
         InventoryViewPopup,
-        AgreementClauseSelectPopup,
+        // AgreementClauseSelectPopup,
         RichTextEditorPopup,
         complianceChecklist,
     },
@@ -1499,6 +1499,7 @@ export default {
                 this.getDetails();
             }
         },
+
     },
 
     computed: {
@@ -1984,7 +1985,7 @@ export default {
             Service.saveBuyerAppointmentDetails(
                 options,
                 (response) => {
-                    console.log("saveInventory", response.data);
+                    
                     if(workflowType === WorkFlowEnums.INVENTORY){
                         this.inventoryItems = response.data.inventoryItems;
                         this.inventoryWorkflowId = response.data.id;
@@ -2057,33 +2058,45 @@ export default {
                 agreementText
             );
             this.setProcessing(true);
-            if (this.propertyDetailObj && this.selectedBuyer) {
-                const options = {
-                    data: {
-                        id: this.legalAgreementWorkflow.id,
-                        pid: this.propertyDetailObj.pid,
-                        buyerId: this.selectedBuyer.buyerId,
-                        sellerId: this.propertyDetailObj.sellerId,
-                        name: WorkFlowEnums.LEGAL_AGREEMENT,
-                        data: {
-                            agreementWithTags:agreementWithTags,
-                            agreementText: agreementText
-                        }
-                    }
-                };
-                Service.saveBuyerAppointmentDetails(
-                    options,
-                    (res) => {
-                        this.setProcessing(false);
-                        this.loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
-                        console.log("saveInventory", res.data);
-                    },
-                    (err) => {
-                        this.setProcessing(false);
-                        console.log(err);
-                    }
-                )
-            }
+
+            this.saveWorkflow(this.legalAgreementWorkflow ? this.legalAgreementWorkflow.id : null, WorkFlowEnums.LEGAL_AGREEMENT, {
+                agreementWithTags: agreementWithTags,
+                agreementText: agreementText,
+                sharedWithLandlord: this.legalAgreementObject.sharedWithLandlord,
+                landLordAgreed: this.legalAgreementObject.landLordAgreed,
+                sharedWithTenant: this.legalAgreementObject.sharedWithTenant,
+            });
+
+            // if (this.propertyDetailObj && this.selectedBuyer) {
+            //     const options = {
+            //         data: {
+            //             id: this.legalAgreementWorkflow.id,
+            //             pid: this.propertyDetailObj.pid,
+            //             buyerId: this.selectedBuyer.buyerId,
+            //             sellerId: this.propertyDetailObj.sellerId,
+            //             name: WorkFlowEnums.LEGAL_AGREEMENT,
+            //             data: {
+            //                 agreementWithTags:agreementWithTags,
+            //                 agreementText: agreementText,
+            //                 sharedWithLandlord: this.legalAgreementObject.sharedWithLandlord,
+            //                 landLordAgreed: this.legalAgreementObject.landLordAgreed,
+            //                 sharedWithTenant: this.legalAgreementObject.sharedWithTenant,
+            //             }
+            //         }
+            //     };
+            //     Service.saveBuyerAppointmentDetails(
+            //         options,
+            //         (res) => {
+            //             this.setProcessing(false);
+            //             this.loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
+            //             console.log("saveInventory", res.data);
+            //         },
+            //         (err) => {
+            //             this.setProcessing(false);
+            //             console.log(err);
+            //         }
+            //     )
+            // }
         },
 
         saveAgreementDetails(){
@@ -2095,9 +2108,59 @@ export default {
                 landLordAgreed: this.legalAgreementObject.landLordAgreed,
                 sharedWithTenant: this.legalAgreementObject.sharedWithTenant,
             });
-        }
+        },
 
+        getLeaseAgreementTemplate() {
 
+            this.getCommon(() => {
+                this.showRichTextEditorPopup = true;
+            });
+
+        },
+
+        getCommon(next) {
+            this.setProcessing(true);
+            const options = {
+                data: {
+                    type: CommonEnums.AGREEMENT_CLAUSE,
+                },
+            };
+            Service.getCommonWithGated(
+                options,
+                (res) => {
+                    if (res.data && res.data.length > 0) {
+                        const propertyClass = this.propertyDetailObj.propertyClass;
+                        console.log("propertyClass", propertyClass, res.data);
+                        if(propertyClass === PropertyTypeEnums.APARTMENT){
+                            const legalAgreementPicked = res.data.find((item) => item.name === PropertyTypeEnums.APARTMENT);
+                            this.legalAgreement = [legalAgreementPicked.value.content];
+                        } 
+                        else if(propertyClass === PropertyTypeEnums.COMMERCIAL_PROPERTY){
+                            const legalAgreementPicked = res.data.find((item) => item.name === PropertyTypeEnums.COMMERCIAL_PROPERTY)
+                            this.legalAgreement = [legalAgreementPicked.value.content];
+                        }
+                        else if(propertyClass === PropertyTypeEnums.LAND){
+                            const legalAgreementPicked = res.data.find((item) => item.name === PropertyTypeEnums.LAND)
+                            this.legalAgreement = [legalAgreementPicked.value.content];
+                        }
+                        else if(propertyClass === PropertyTypeEnums.HOUSE){
+                            const legalAgreementPicked = res.data.find((item) => item.name === PropertyTypeEnums.HOUSE)
+                            this.legalAgreement = [legalAgreementPicked.value.content];
+                        }
+
+                        if(next){
+                            next();
+                        }
+                    }
+
+                    this.setProcessing(false);
+                },
+                (err) => {
+                    console.log(err);
+                    this.setProcessing(false);
+                }
+            );
+        },
 
     }
 
