@@ -154,10 +154,11 @@ export default {
 
         loadData() {
             if (this.items) {
+                const propItems = JSON.parse(JSON.stringify(this.items));
                 if (this.documentType === RichTextEditorEnums.CLAUSE_AGREEMENT) {
                     var clausesTemp = [];
-                    for (let i = 0; i < this.items.length; i++) {
-                        const clause = this.items[i];
+                    for (let i = 0; i < propItems.length; i++) {
+                        const clause = propItems[i];
                         clausesTemp.push(
                             `<h3>${clause.title}</h3>`,
                         );
@@ -168,8 +169,8 @@ export default {
                     console.log(clausesTemp);
                     this.editor = clausesTemp.join('');
                 } else if (this.documentType === RichTextEditorEnums.DOCUMENT_VIEW) {
-                    console.log(this.items);
-                    this.editor = this.items.join('\n');
+                    console.log(propItems);
+                    this.editor = propItems.join('\n');
                 }
             }
 
