@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="show" max-width="60vw" persistent min-height="50vh">
+    <v-dialog v-model="show" max-width="47vw" persistent min-height="80vh" min-width="47vw">
         <v-card height="80vh" class="pa-3">
 
             <v-card-title primary-title>
@@ -8,7 +8,7 @@
                         Rich Text Editor
                     </span>
                     <v-spacer></v-spacer>
-                    <v-btn variant="flat" density="compact" icon="mdi-close" @click="show = false;">
+                    <v-btn variant="flat" density="compact" icon="mdi-close" @click="close()">
                         <v-icon>mdi-close</v-icon>
                     </v-btn>
                 </v-row>
@@ -16,25 +16,30 @@
 
             <v-card-text>
                 <v-container class="pa-0 ma-0">
-                    <v-row>
+                    <!-- <v-row>
                         <v-col>
                             <p>Content: {{ editor }}</p>
                         </v-col>
+                    </v-row> -->
+
+                    <v-row>
+                        <v-btn @click="saveEditor()">Save</v-btn>
                     </v-row>
                     <v-row>
                         <v-col>
-                            <quill-editor v-model:content="editor" ref="qeditor" content-type="html"
-                                :options="{ placeholder: 'Enter text here' }" @editorChange="onEditorChange"
-                                theme="snow"></quill-editor>
+                            <quill-editor v-model:content="editor" ref="qeditor" :content-type="editorType"
+                                :read-only="readOnlyEditor"
+                                :options="options" @editorChange="onEditorChange" theme="snow">
+                            </quill-editor>
                         </v-col>
                     </v-row>
                 </v-container>
             </v-card-text>
 
-            <v-card-actions>
+            <!-- <v-card-actions>
                 <v-spacer></v-spacer>
                 <v-btn color="primary" @click="show = false;">Close</v-btn>
-            </v-card-actions>
+            </v-card-actions> -->
 
         </v-card>
     </v-dialog>
@@ -43,7 +48,7 @@
 <script>
 import { QuillEditor } from '@vueup/vue-quill'
 import '@vueup/vue-quill/dist/vue-quill.snow.css';
-
+import { RichTextEditorEnums } from '@/commons/enums';
 
 export default {
     components: {
@@ -52,6 +57,34 @@ export default {
     data() {
         return {
             editor: null,
+            options: {
+                debug: 'info',
+                modules: {
+                    toolbar: [
+                        ['bold', 'italic', 'underline', 'strike'],        // toggled buttons
+                        ['blockquote', 'code-block'],
+                        ['link', 'image', 'video', 'formula'],
+
+                        // [{ 'header': 1 }, { 'header': 2 }],               // custom button values
+                        [{ 'list': 'ordered'}, { 'list': 'bullet' }, { 'list': 'check' }],
+                        // [{ 'script': 'sub'}, { 'script': 'super' }],      // superscript/subscript
+                        // [{ 'indent': '-1'}, { 'indent': '+1' }],          // outdent/indent
+                        // [{ 'direction': 'rtl' }],                         // text direction
+
+                        // [{ 'size': ['small', false, 'large', 'huge'] }],  // custom dropdown
+                        [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+
+                        [{ 'color': [] }, { 'background': [] }],          // dropdown with defaults from theme
+                        [{ 'font': [] }],
+                        [{ 'align': [] }],
+
+                        ['clean'] 
+                    ],
+                },
+                placeholder: 'Compose an Agreement...',
+                theme: 'snow'
+            }
+
         }
     },
 
@@ -60,6 +93,27 @@ export default {
             type: Boolean,
             default: false
         },
+
+        items: {
+            type: Array,
+            default: () => []
+        },
+
+        documentType: {
+            type: String,
+            default: RichTextEditorEnums.CLAUSE_AGREEMENT
+        },
+
+        editorType: {
+            type: String,
+            default: 'html'
+        },
+
+        readOnlyEditor:{
+            type: Boolean,
+            default: false
+        }
+
     },
 
     computed: {
@@ -73,8 +127,23 @@ export default {
         },
     },
 
-    mounted() {
+    watch: {
 
+        show: {
+            handler: function (val) {
+                if (val) {
+                    this.loadData();
+                }
+            },
+            deep: true,
+        },
+
+    },
+
+    setup() {},
+
+    mounted() {
+        this.loadData();
     },
 
     beforeUnmount() {
@@ -82,15 +151,62 @@ export default {
     },
 
     methods: {
-        onEditorChange(delta, oldContent, sources) {
-            console.log("Editor changed | oldContent : " + JSON.stringify(oldContent))
-            console.log("Editor changed | sources : " + JSON.stringify(sources))
-            console.log("Editor changed | EVENT : " + JSON.stringify(delta))
-            console.log("Editor changed | VAR : " + JSON.stringify(this.editor))
-            console.log(this.$refs.qeditor.getContents())
+
+        loadData() {
+            if (this.items) {
+                if (this.documentType === RichTextEditorEnums.CLAUSE_AGREEMENT) {
+                    var clausesTemp = [];
+                    for (let i = 0; i < this.items.length; i++) {
+                        const clause = this.items[i];
+                        clausesTemp.push(
+                            `<h3>${clause.title}</h3>`,
+                        );
+                        var contentArray = clause.clauses
+                        clausesTemp = [...clausesTemp, ...contentArray];
+
+                    }
+                    console.log(clausesTemp);
+                    this.editor = clausesTemp.join('');
+                } else if (this.documentType === RichTextEditorEnums.DOCUMENT_VIEW) {
+                    this.editor = this.items.join('\n');
+                }
+            }
+
+        },
+
+        onEditorChange({ delta, oldContent, sources }) {
+            delta, oldContent, sources;
+            console.log(this.editor);
+        },
+
+        saveEditor() {
+            console.log(this.editor);
+            console.log(this.$refs.qeditor.getText());
+            this.$emit('save', this.editor, this.$refs.qeditor.getText());
+            this.close();
+        },
+
+        close() {
+            this.editor = null
+            this.show = false;
         }
     }
 }
 
 </script>
-<style scoped></style>
+<style scoped>
+
+.ql-editor ol > li, .ql-editor ul > li{
+    padding-top: 10px;
+}
+
+.ql-editor ol li:before{
+  content: counter(item, lower-alpha) ") " !important;;
+  counter-increment: item !important;;
+}
+
+/* .ql-editor ol, .ql-editor ul{
+    list-style-type: upper-alpha !important;
+} */
+
+</style>

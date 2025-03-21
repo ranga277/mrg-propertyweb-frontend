@@ -1,9 +1,9 @@
 <template>
 
-    <v-dialog v-model="show" max-width="60vw" persistent min-height="70vh" max-height="70vh" >
+    <v-dialog v-model="show" max-width="60vw" persistent min-height="70vh" max-height="70vh">
 
         <v-card height="70vh">
-            <v-card-title style="position: sticky; top: 0; z-index: 1000; background-color: white;" >
+            <v-card-title style="position: sticky; top: 0; z-index: 1000; background-color: white;">
                 <div class="d-flex justify-space-between">
                     <span class="headline">Create Inventory</span>
 
@@ -24,16 +24,17 @@
                         </v-col>
                     </v-row>
                     <v-row>
-                        <v-btn variant="text" density="compact">
+                        <v-btn variant="text" density="compact" @click="inventoryAgreementBodyDialog = true">
                             <span style="color: blue; text-decoration: underline;">
-                                Inventory Body
+                                Add Body
                             </span>
                         </v-btn>
+
                     </v-row>
                     <v-row>
                         <v-col>
                             <v-row align="center">
-                                <v-col  md="3">
+                                <v-col md="3">
                                     <span>
                                         Check in Person
                                     </span>
@@ -167,7 +168,7 @@
                                                             Value
                                                         </v-col>
                                                         <v-col>
-                                                            : {{ getWithCommas(item.value)  }}
+                                                            : {{ getWithCommas(item.value) }}
                                                         </v-col>
                                                     </v-row>
                                                 </v-col>
@@ -273,15 +274,17 @@
                                             hide-details v-model="selectedInventoryObject.name" label="Name" />
                                     </v-row>
                                     <v-row class="pt-3" align="center">
-                                        <v-autocomplete :items="locationItems" v-model="selectedInventoryObject.location"
-                                            :rules="rules.required" hide-details label="Location" density="compact"
+                                        <v-autocomplete :items="locationItems"
+                                            v-model="selectedInventoryObject.location" :rules="rules.required"
+                                            hide-details label="Location" density="compact"
                                             variant="outlined"></v-autocomplete>
-    
+
                                         <v-btn @click="viewAddItemDialog = true" icon="mdi-plus" variant="flat"
                                             density="compact"></v-btn>
                                     </v-row>
                                     <v-row class="pt-3">
-                                        <v-text-field density="compact" variant="outlined" :rules="[...rules.required, ...rules.characterLimit]"
+                                        <v-text-field density="compact" variant="outlined"
+                                            :rules="[...rules.required, ...rules.characterLimit]"
                                             v-model="selectedInventoryObject.description"
                                             :hide-details="selectedInventoryObject.description.length <= 25"
                                             label="Description">
@@ -298,8 +301,8 @@
                                     </v-row>
                                     <v-row class="pt-3">
                                         <v-text-field density="compact" variant="outlined" :rules="rules.required"
-                                            @input="onInput($event)"
-                                            hide-details v-model="selectedInventoryObject.value" label="Value" />
+                                            @input="onInput($event)" hide-details
+                                            v-model="selectedInventoryObject.value" label="Value" />
                                     </v-row>
                                 </v-form>
 
@@ -326,6 +329,11 @@
 
         <AddItemDialog :addItemObj="addItemObj" :viewDialog="viewAddItemDialog" @cancel-clicked="closeAddItem"
             @confirm-clicked="pushAddItem" />
+
+
+        <RichTextEditorPopup v-model="inventoryAgreementBodyDialog" :items=[agreementText]
+            :documentType="RichTextEditorEnums.DOCUMENT_VIEW" @click="saveAgreementBody" />
+
     </v-dialog>
 
 
@@ -337,9 +345,10 @@ import { CommonEnums } from '@/commons/enums'
 import Service from "@/services/api.service";
 import AddItemDialog from "@/components/AddItemDialogComponent.vue";
 import { mapActions } from "vuex";
-import { WorkFlowEnums } from "@/commons/enums";
+import { WorkFlowEnums, RichTextEditorEnums } from "@/commons/enums";
 import { DateTime } from 'luxon';
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+import RichTextEditorPopup from "../popups/RichTextEditorPopup.vue";
 
 
 export const inventoryDialogTypes = {
@@ -349,11 +358,13 @@ export const inventoryDialogTypes = {
 
 export default {
     components: {
-        AddItemDialog
+        AddItemDialog,
+        RichTextEditorPopup
     },
     data() {
         return {
             inventoryDialogTypes,
+            RichTextEditorEnums,
 
             rules: {
                 required: [value => !!value || "Required."],
@@ -387,6 +398,70 @@ export default {
             checkInTime: '',
 
             btnColor: ColorVariables.mainBtnColor,
+
+            inventoryAgreementBodyDialog: false,
+            agreementText: 
+`
+<p><strong><u>Safetynet (Private) Limited - Rental Division </u></strong></p><p>
+Dear Landlord,</p><p>
+Dear Landlord, Please find enclosed the report produced by Safetynet (Private) Limited. Also carefully read the <strong><u>Important Information for the Landlord and Tenant</u></strong>, included in this report. Should you have any questions or queries or require further clarification about any items/ comments noted in the report, please do not hesitate to contact us directly on 0777410444 or email rentals@bimsara.com. </p><p><br></p><p>Yours faithfully, </p><p><strong>SAFETYNET (PRIVATE) LIMITED</strong></p><p>
+Sandumini Wanigasinghe,</p><p>Rental Division
+</p><p><br></p><h3><span style="color: rgb(0, 102, 204);">Important Information for the Landlord and Tenant  </span>      </h3><p>    </p><p><span style="color: rgba(var(--v-theme-on-surface),var(--v-high-emphasis-opacity));">The enclosed report has been compiled by Safetynet (Private) Limited. Should you have any questions or queries related to the information within this report, please do not hesitate to contact Safetynet (Private) Limited directly on 0777410444 or by emailing rentals@bimsara.com. Reports produced by Safetynet (Private) Limited includes fair and </span>accurate descriptions of the condition and contents of the property at the time of the appointment. 
+                    
+1. Any disagreement with the contents of this report should be notified, by emailing to rentals@bimsara.com, Safetynet (Private) Limited for review no later than 10 working days from completion of the inspection. After this time, it will be deemed that all parties are in agreement as to the content and accuracy of the report. The signatures provided by the tenants are in agreement with the cleaning summary, inventory, meter readings and hand over or hand back of keys. 
+                    
+2. Our staff members are submitted to an extensive internal training programme; however, they are not experts in fabrics, woods, materials, antiques, plant life, etc. nor are they qualified surveyors. The terminology used to describe the items herein should be used for identification purposes only. 
+                    
+3. Items left in the property for use by the tenants - Should a selection of un-matching items be left in the property (for instance, glasses), they will be counted and noted as such, and like for like replacements during the tenancy will not be deemed tenant cost. Should matching sets be left for the tenant's use, any damages made or items missing at the end of the tenancy will be a cost to the tenants, and a contribution made to replace the item and not the whole set. Safetynet (Private) Limited is not aware of any items have been recently purchased and as such we will only
+</p><p><br></p><p>4. Items stored in the property - (in bin bags/ boxes/ cupboards/ closets/ drawers etc) will not be inspected and no detailed comments will be made in the report with regard to their contents; however, a comment will be made to identify the bin bag/box, etc. Should the contents be required to be included in the inventory report, arrangements must be made by the managing party to position items within the rooms required for inspection by Safetynet (Private) Limited staff. 
+                    
+5. Fire safety labels – where they are seen, they will be noted; however, it should not be interpreted to mean that the item complies with current fire safety regulations. 
+                    
+6. Furniture and soft furnishings - where physically possible (within the staffs' capability) will be moved and the area behind/beneath inspected. Where items cannot be moved it will be noted in the body of the report that the item was not moved and the area behind/beneath not inspected. However, should any damage be caused due to this test, Safetynet (Private) Limited cannot be held responsible in any way, nor will Safetynet (Private) Limited reimburse any persons for any damage caused to the property. The following items, in most cases, will not be moved by Safetynet (Private) Limited in order to avoid damage being caused to the property, and in the safety interests of our staff.
+
+                     Sofas and Armchairs 
+                     Chest of Drawers 
+                     TV’s and TV units 
+                     Desks 
+                     Washing machines, Dryers, Fridges, and Freezers 
+                     Book cases 
+                     Kitchen tables, Dining table 
+                     Display cabinets 
+                     Any wall mounted item 
+                     Wardrobes 
+                     Iron or heavy wooden outside furniture 
+                     Bedside tables 
+                     Rugs or mats will be lifted or rolled out in order to check the condition of the flooring beneath them, providing that no obstructing items have been placed on top of the rug or mat. 
+
+Although the above items have been outlined, whether or not we are able to move furniture it at the discretion of our staff, it depends on the type of furniture and our staff capability to safely move the items, without causing damage to the item, the area around it, or the staff concerned. Linen should be freshly washed and thoroughly dried for both check in and check out and should be left in the relevant rooms for inspection. Please be aware that if beds are made up, the linen for the bed will be stripped and inspected but the bed will not be returned to a made-up state, therefore were commend that the linen is left folded in the relevant room where it will be refolded once inspected. Items deemed by our clerk to be of little or no value will be purposefully excluded from the inventory report, for instance; magazines, books, telephone directories, perishables, house plants, cleaning products, etc.
+
+7. Manuals - It is recommended that copies of operating manuals for appliances are left in the property for tenant use, these will be noted in the body of our reports at both the check in and check out, and photographed at both inspections. 
+                    
+8. Keys - Any keys left in the property will be noted in the body of our report, but will not form part of the signed declaration. Only keys handed to us by the landlord will form part of the signed declaration. 
+                    
+9. Outside areas - Refer to your tenancy agreement to determine whether the garden is the responsibility of the tenants or landlord during the tenancy. It is expected that general garden maintenance is carried out by the tenant during the tenancy and should be in, at least, seasonal condition throughout the duration of the tenancy. 
+                    
+10. Water Supplied Items – Safetynet (Private) Limited will test the flushes of all WC’s, and all taps will be turned on and off to test the water supply. However, should any damage be caused due to any of these tests, Safetynet (Private) Limited cannot be held responsible in any way, nor will Safetynet (Private) Limited reimburse any persons for any damage caused to the property. 
+                    
+11. Please note that Safetynet (Private) Limited staff members are not responsible for testing the following items. Should any faults be discovered, these should be reported directly to the Landlord, and not to Safetynet (Private) Limited Management. 
+                    
+                     Testing appliances. 
+                     Testing electrical items 
+                     Testing alarms and/ or alarm sensors. 
+                     Inspecting the loft, attic or cellar and its contents unless requested by the landlord/tenant. To inspect this area, it must be within the physical capability of the nventory staff.
+
+12. Reports - will be emailed to the Landlord 48 hours after the inspection is carried out. Safetynet (Private) Limited will only release to the landlord in duplicate and it is the responsibility of the landlord to share the report with the tenant. 
+                    
+13. Inventory/Check in - The inventory is compiled to offer a fair and accurate description of the property and its contents at the time of the appointment. It will include any dilapidation issues and the general cleanliness of the property. 
+                    
+14. Please be aware that any item left not clean at check out, where it was clean at check in will be a cost to the tenants, no cleaning issues at a check out will be apportioned to Fair Wear and Tear. Please note that if the property was professionally cleaned at the check in, it should be professionally cleaned at the checkout. In order for Safetynet (Private) Limited to make note of this, copies of receipts for the professional cleaning must be available at the check in/out
+                    
+15. If items of furniture have been moved during the tenancy these should be moved back to their original position. Items not found it their correct original place will be chargeable to the tenant as a cost to replace or reposition; it is not the responsibility of the landlord to reposition these items. 
+
+16. Should you wish to discuss any of these points in further detail, a member of our management team will be happy to assist. They can be contacted by telephone on 077410444, by email to rentals@bimsara.com, or in writing to:
+
+<strong>Safetynet (Private) Limited, </strong></p><p><strong>No. 199/58, </strong></p><p><strong>Rajagiriya Road, </strong></p><p><strong>Rajagiriya.</strong>
+</p>`,
 
         }
     },
@@ -424,7 +499,7 @@ export default {
     },
 
     mounted() {
-        console.log("-------- InventoryCreatePopup.vue mounted -------- ");
+        console.log("-------- InventoryCreatePopup.vue mounted -------- ", this.selectedProperty,);
         this.getCommon();
         this.loadInventory();
         this.inventoryItems = [];
@@ -454,7 +529,7 @@ export default {
     methods: {
         ...mapActions(["setProcessing"]),
         addInventoryObject() {
-            
+
             if (this.inventoryItems === undefined) {
                 this.inventoryItems = [];
             }
@@ -482,7 +557,7 @@ export default {
 
         },
 
-         updateInventoryObject() {
+        updateInventoryObject() {
             // const {errors} = await this.$refs.form.validate();
             // if (errors.length > 0) {
             //     console.log("Validation failed"+ res);
@@ -684,6 +759,7 @@ export default {
                 (response) => {
                     this.selectedInventoryObject.image = {
                         url: "",
+                        imageId: (this.inventoryItems.length + 1).toString(),
                         documentId: response.data.documentId,
                         name: response.data.name,
                         type: response.data.type,
@@ -693,7 +769,7 @@ export default {
                     console.log("createDocument", this.selectedInventoryObject.image);
                     this.setProcessing(false);
                     if (next) {
-                        
+
                         next();
                     }
                 },
@@ -750,16 +826,16 @@ export default {
                         this.checkOutPerson = response.data.data.checkOutPerson ?? '';
                         // const now = Math.floor(new Date().getTime() / 1000);
 
-                        console.log("--->>>",response.data.data.checkInTime, response.data.data.checkOutTime);
+                        console.log("--->>>", response.data.data.checkInTime, response.data.data.checkOutTime);
 
-                        if(response.data.data.checkInTime){
+                        if (response.data.data.checkInTime) {
                             const dateTime = DateTime.fromSeconds(parseInt(response.data.data.checkInTime)).setZone("Asia/Colombo").toISO({ suppressMilliseconds: true, includeOffset: false }).slice(0, 16) ?? '';
                             // Remove after T 
                             this.checkInTime = dateTime.split("T")[0];
                             console.log("checkInTime", this.checkInTime);
                         }
 
-                        if(response.data.data.checkOutTime){
+                        if (response.data.data.checkOutTime) {
                             const dateTime = DateTime.fromSeconds(parseInt(response.data.data.checkOutTime)).setZone("Asia/Colombo").toISO({ suppressMilliseconds: true, includeOffset: false }).slice(0, 16) ?? '';
                             this.checkInTime = dateTime.split("T")[0];
                         }
@@ -819,7 +895,7 @@ export default {
 
         },
 
-        onInput(event){
+        onInput(event) {
             let input = event.target.value.replace(/[^0-9.]/g, "");
             if (input.length > 1 && input.startsWith("0")) {
                 input = input.slice(1);
@@ -838,8 +914,13 @@ export default {
             this.selectedInventoryObject.value = decimal ? `${integer}.${decimal}` : integer;
         },
 
-        getWithCommas(data,currencyType = "LKR"){
+        getWithCommas(data, currencyType = "LKR") {
             return CommonFunctions.numberWithCommas(data, currencyType);
+        },
+
+
+        saveAgreementBody(agreementWithTags, agreementText) {
+            console.log("saveAgreementBody", agreementWithTags, agreementText);
         }
 
     }

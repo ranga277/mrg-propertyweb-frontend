@@ -33,8 +33,8 @@
         size="30"
         style="
           position: absolute;
-          right: 0;
-          bottom: 0;
+          right: 5px;
+          bottom: 5px;
           background-color: #ffffff;
           border-radius: 50%;
         "
@@ -43,14 +43,14 @@
       <v-icon
         v-if="item.keyIsAvailable"
         color="white"
-        size="30"
+        size="20"
         style="
           position: absolute;
-          top: 5px;
-          right: 5px;
+          top: 0px;
+          right: 0px;
           background-color: red;
           border-radius: 50%;
-          padding: 20px;
+          padding: 10px;
         "
         >mdi-key</v-icon
       >
