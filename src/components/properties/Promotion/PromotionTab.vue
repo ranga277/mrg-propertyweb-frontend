@@ -16,7 +16,7 @@
           "
         >
           <v-btn
-            :disabled="!isPromotionChanged && !(item.promotionId == 1)"
+
             @click="cancel"
             class="main-txt-color-class"
             variant="outlined"
@@ -32,7 +32,7 @@
           </v-btn>
           <v-btn
             v-if="item.promotionId != 1"
-            :disabled="item.promotionId != 1 && !isPromotionChanged"
+
             @click="deletePromotion"
             class="main-txt-color-class"
             variant="outlined"
@@ -47,7 +47,7 @@
             Delete
           </v-btn>
           <v-btn
-            :disabled="item.promotionId != 1 && !isPromotionChanged"
+            
             @click="actionButtonClicked"
             variant="outlined"
             style="
@@ -1239,14 +1239,9 @@
                 <v-col class="pa-0 pr-2" cols="5"> Ad Link </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
                   <v-text-field
-                    :readonly="
-                      this.promotionObj.status === 'Published' ||
-                      this.promotionObj.status === 'Re-publish In Progress' ||
-                      this.promotionObj.status === 'Republished'
-                    "
                     hide-details
                     variant="outlined"
-                    v-model="promotionObj.link"
+                    v-model="promotionObj.adLink"
                     type="text"
                     density="compact"
                   >
@@ -1254,6 +1249,8 @@
                 </v-col>
               </v-row>
             </v-col>
+
+            <!-- Checklists -->
             <v-col
               cols="5"
               v-if="promotionObj.promotionType == 'Paper Advertisement'"
@@ -1275,6 +1272,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.contentApproved"
+                    @update:modelValue="checkboxValueChanged('contentApproved',promotionObj.checklist.contentApproved, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Content Approved
@@ -1294,7 +1292,8 @@
                     :color="primaryColor"
                     hide-details
                     density="compact"
-                    v-model="promotionObj.checklist.artworkApproved"
+                    v-model="promotionObj.checklist.artworkPrepared"
+                    @update:modelValue="checkboxValueChanged('artworkPrepared',promotionObj.checklist.artworkPrepared, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Artwork Prepared and Approved
@@ -1315,13 +1314,14 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.emailed"
+                    @update:modelValue="checkboxValueChanged('emailed',promotionObj.checklist.emailed, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Plan Emailed to Owners
                   </div>
                 </div>
               </v-col>
-              <v-container v-if="promotionObj.chcklist">
+              <v-container v-if="promotionObj.checklist">
                 <v-col
                   v-for="(item, index) in promotionObj.checklist
                     .advertisedWeeks"
@@ -1342,6 +1342,7 @@
                       hide-details
                       density="compact"
                       v-model="item.value"
+                      @update:modelValue="checkboxValueChanged('advertisedWeeks',item.value, index)"
                     ></v-checkbox>
                     <div
                       class="label-text-style"
@@ -1366,6 +1367,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.completed"
+                    @update:modelValue="checkboxValueChanged('completed',promotionObj.checklist.completed, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Completed
@@ -1394,6 +1396,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.headingApproved"
+                    @update:modelValue="checkboxValueChanged('headingApproved',promotionObj.checklist.headingApproved, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Headings Approved
@@ -1414,6 +1417,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.contentApproved"
+                    @update:modelValue="checkboxValueChanged('contentApproved',promotionObj.checklist.contentApproved, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Content Approved
@@ -1434,6 +1438,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.photographsSelected"
+                    @update:modelValue="checkboxValueChanged('photographsSelected',promotionObj.checklist.photographsSelected, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Photographs Selected
@@ -1454,6 +1459,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.campaignStarted"
+                    @update:modelValue="checkboxValueChanged('campaignStarted',promotionObj.checklist.campaignStarted, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Advertising Campaign Started
@@ -1474,6 +1480,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.emailed"
+                    @update:modelValue="checkboxValueChanged('emailed',promotionObj.checklist.emailed, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Links Emailed to Owners
@@ -1494,6 +1501,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.adRemoved"
+                    @update:modelValue="checkboxValueChanged('adRemoved',promotionObj.checklist.adRemoved, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ads Removed (after campaign or upon successful deal)
@@ -1524,6 +1532,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.headingApproved"
+                    @update:modelValue="checkboxValueChanged('headingApproved',promotionObj.checklist.headingApproved, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Heading Approved
@@ -1544,6 +1553,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.contentApproved"
+                    @update:modelValue="checkboxValueChanged('contentApproved',promotionObj.checklist.contentApproved, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Content Approved
@@ -1564,6 +1574,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.photographsSelected"
+                    @update:modelValue="checkboxValueChanged('photographsSelected',promotionObj.checklist.photographsSelected, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Photographs Selected
@@ -1584,6 +1595,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.durationFrequencySet"
+                    @update:modelValue="checkboxValueChanged('durationFrequencySet',promotionObj.checklist.durationFrequencySet, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Duration and Frequency Set
@@ -1604,6 +1616,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.campaignStarted"
+                    @update:modelValue="checkboxValueChanged('campaignStarted',promotionObj.checklist.campaignStarted, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Advertising Campaign Started
@@ -1624,6 +1637,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.campaignBoosted"
+                    @update:modelValue="checkboxValueChanged('campaignBoosted',promotionObj.checklist.campaignBoosted, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Boosted
@@ -1644,6 +1658,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.emailed"
+                    @update:modelValue="checkboxValueChanged('emailed',promotionObj.checklist.emailed, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Emailed Final Updates to the Owner
@@ -1664,6 +1679,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.completed"
+                    @update:modelValue="checkboxValueChanged('completed',promotionObj.checklist.completed, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Completed
@@ -1689,6 +1705,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.budgetChecked"
+                    @update:modelValue="checkboxValueChanged('budgetChecked',promotionObj.checklist.budgetChecked, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Budget Checked
@@ -1709,6 +1726,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.duratinDefined"
+                    @update:modelValue="checkboxValueChanged('duratinDefined',promotionObj.checklist.duratinDefined, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Duration Defined (Total Days/Weeks)
@@ -1729,6 +1747,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.FrequencySet"
+                    @update:modelValue="checkboxValueChanged('FrequencySet',promotionObj.checklist.FrequencySet, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Frequency Set (Daily/Targeted Intervals/ Once a Week)
@@ -1749,6 +1768,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.demographicsDecided"
+                    @update:modelValue="checkboxValueChanged('demographicsDecided',promotionObj.checklist.demographicsDecided, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Demographics Decided
@@ -1769,6 +1789,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.contentApproved"
+                    @update:modelValue="checkboxValueChanged('contentApproved',promotionObj.checklist.contentApproved, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Content Approved
@@ -1789,6 +1810,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.photographsSelected"
+                    @update:modelValue="checkboxValueChanged('photographsSelected',promotionObj.checklist.photographsSelected, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Photographs Selected
@@ -1809,6 +1831,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.artworkApproved"
+                    @update:modelValue="checkboxValueChanged('artworkApproved',promotionObj.checklist.artworkApproved, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Artwork Approved
@@ -1829,6 +1852,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.campaignStarted"
+                    @update:modelValue="checkboxValueChanged('campaignStarted',promotionObj.checklist.campaignStarted, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Advertising Campaign Started
@@ -1849,6 +1873,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.emailed"
+                    @update:modelValue="checkboxValueChanged('emailed',promotionObj.checklist.emailed, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Link Emailed to Owners (If available)
@@ -1869,6 +1894,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.completed"
+                    @update:modelValue="checkboxValueChanged('completed',promotionObj.checklist.completed, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Ended
@@ -1897,6 +1923,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.siteInspected"
+                    @update:modelValue="checkboxValueChanged('siteInspected',promotionObj.checklist.siteInspected, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Site Inspected and Placement Decided
@@ -1917,6 +1944,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.measurementsTaken"
+                    @update:modelValue="checkboxValueChanged('measurementsTaken',promotionObj.checklist.measurementsTaken, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Measurements Taken
@@ -1936,6 +1964,7 @@
                     :color="primaryColor"
                     hide-details
                     density="compact"
+                    @update:modelValue="checkboxValueChanged('numberAndSizeDecided',promotionObj.checklist.numberAndSizeDecided, 0)"
                     v-model="promotionObj.checklist.numberAndSizeDecided"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -1957,6 +1986,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.wordingApproved"
+                    @update:modelValue="checkboxValueChanged('wordingApproved',promotionObj.checklist.wordingApproved, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Wording Approved
@@ -1977,6 +2007,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.artworkApproved"
+                    @update:modelValue="checkboxValueChanged('artworkApproved',promotionObj.checklist.artworkApproved, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Artwork Approved
@@ -1997,6 +2028,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.quotationApproved"
+                    @update:modelValue="checkboxValueChanged('quotationApproved',promotionObj.checklist.quotationApproved, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Quotation Approved
@@ -2017,6 +2049,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.orderGiven"
+                    @update:modelValue="checkboxValueChanged('orderGiven',promotionObj.checklist.orderGiven, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Print Order Given
@@ -2037,6 +2070,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.installed"
+                    @update:modelValue="checkboxValueChanged('installed',promotionObj.checklist.installed, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Boards Installed
@@ -2057,6 +2091,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.emailed"
+                    @update:modelValue="checkboxValueChanged('emailed',promotionObj.checklist.emailed, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Informed Owners by Email (Include photos if possible)
@@ -2077,6 +2112,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.boardsRemoved"
+                    @update:modelValue="checkboxValueChanged('boardsRemoved',promotionObj.checklist.boardsRemoved, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Boards Removed
@@ -2097,6 +2133,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.completed"
+                    @update:modelValue="checkboxValueChanged('completed',promotionObj.checklist.completed, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Completed
@@ -2122,6 +2159,7 @@
                     v-model="
                       promotionObj.checklist.weatherResistantMaterialConsidered
                     "
+                    @update:modelValue="checkboxValueChanged('weatherResistantMaterialConsidered',promotionObj.checklist.weatherResistantMaterialConsidered, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Weather Resistant Material Considered
@@ -2142,6 +2180,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.StandardsComplied"
+                    @update:modelValue="checkboxValueChanged('StandardsComplied',promotionObj.checklist.StandardsComplied, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Signage Complies with Local Regulatory Standards (e.g.
@@ -2163,6 +2202,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.linesEvaluated"
+                    @update:modelValue="checkboxValueChanged('linesEvaluated',promotionObj.checklist.linesEvaluated, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Sight Lines Evaluated for Maximum Efficiency
@@ -2188,6 +2228,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.targetedAudienceDecided"
+                    @update:modelValue="checkboxValueChanged('targetedAudienceDecided',promotionObj.checklist.targetedAudienceDecided, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Method of Distribution and Targeted Audience Decided
@@ -2208,6 +2249,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.quantityDecided"
+                    @update:modelValue="checkboxValueChanged('quantityDecided',promotionObj.checklist.quantityDecided, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Quantity Decided
@@ -2228,6 +2270,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.quotationCalled"
+                    @update:modelValue="checkboxValueChanged('quotationCalled',promotionObj.checklist.quotationCalled, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Quotation Called
@@ -2248,6 +2291,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.contentApproved"
+                    @update:modelValue="checkboxValueChanged('contentApproved',promotionObj.checklist.contentApproved, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Content Approved
@@ -2268,6 +2312,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.photographsSelected"
+                    @update:modelValue="checkboxValueChanged('photographsSelected',promotionObj.checklist.photographsSelected, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Photographs Selected
@@ -2288,6 +2333,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.artworkApproved"
+                    @update:modelValue="checkboxValueChanged('artworkApproved',promotionObj.checklist.artworkApproved, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Artwork Approved
@@ -2308,6 +2354,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.orderGiven"
+                    @update:modelValue="checkboxValueChanged('orderGiven',promotionObj.checklist.orderGiven, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Print Order Given
@@ -2328,6 +2375,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.distributionPlanFinished"
+                    @update:modelValue="checkboxValueChanged('distributionPlanFinished',promotionObj.checklist.distributionPlanFinished, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Distribution Plan Finalised (when, where and who will
@@ -2349,6 +2397,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.distributionStarted"
+                    @update:modelValue="checkboxValueChanged('distributionStarted',promotionObj.checklist.distributionStarted, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Distribution Started
@@ -2369,6 +2418,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.ownersInformed"
+                    @update:modelValue="checkboxValueChanged('ownersInformed',promotionObj.checklist.ownersInformed, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Owners Informed
@@ -2389,6 +2439,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.completed"
+                    @update:modelValue="checkboxValueChanged('completed',promotionObj.checklist.completed, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Completed
@@ -2414,6 +2465,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.adScheduled"
+                    @update:modelValue="checkboxValueChanged('adScheduled',promotionObj.checklist.adScheduled, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ads Scheduled (Dates, Times Specified)
@@ -2434,6 +2486,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.quotationCalled"
+                    @update:modelValue="checkboxValueChanged('quotationCalled',promotionObj.checklist.quotationCalled, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Quotation Called
@@ -2476,6 +2529,7 @@
                     hide-details
                     density="compact"
                     v-model="item.value"
+                    @update:modelValue="checkboxValueChanged('carrierDecided',item.value, index)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     {{
@@ -2498,6 +2552,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.wordingApproved"
+                    @update:modelValue="checkboxValueChanged('wordingApproved',promotionObj.checklist.wordingApproved, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Wording Approved
@@ -2518,6 +2573,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.photographsSelected"
+                    @update:modelValue="checkboxValueChanged('photographsSelected',promotionObj.checklist.photographsSelected, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Photographs Selected
@@ -2538,6 +2594,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.artworkApproved"
+                    @update:modelValue="checkboxValueChanged('artworkApproved',promotionObj.checklist.artworkApproved, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Artwork Approved
@@ -2558,6 +2615,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.paidAndConfirmed"
+                    @update:modelValue="checkboxValueChanged('paidAndConfirmed',promotionObj.checklist.paidAndConfirmed, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Fees Paid and Schedule Confirmed
@@ -2578,6 +2636,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.emailed"
+                    @update:modelValue="checkboxValueChanged('emailed',promotionObj.checklist.emailed, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Link/Flyer Emailed to Owners (If available)
@@ -2598,6 +2657,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.campaignEnded"
+                    @update:modelValue="checkboxValueChanged('campaignEnded',promotionObj.checklist.campaignEnded, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Ended
@@ -2623,6 +2683,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.contentApproved"
+                    @update:modelValue="checkboxValueChanged('contentApproved',promotionObj.checklist.contentApproved, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Content Approved
@@ -2643,6 +2704,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.photographsSelected"
+                    @update:modelValue="checkboxValueChanged('photographsSelected',promotionObj.checklist.photographsSelected, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Photographs Selected
@@ -2663,6 +2725,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.conversionTrackingSet"
+                    @update:modelValue="checkboxValueChanged('conversionTrackingSet',promotionObj.checklist.conversionTrackingSet, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Google Ads Conversion Tracking Set (to measure inquiries,
@@ -2684,6 +2747,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.keywordTargetingSet"
+                    @update:modelValue="checkboxValueChanged('keywordTargetingSet',promotionObj.checklist.keywordTargetingSet, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Relevant Keyword and Location Targeting Set
@@ -2704,6 +2768,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.campaignStarted"
+                    @update:modelValue="checkboxValueChanged('campaignStarted',promotionObj.checklist.campaignStarted, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Advertising Campaign Started
@@ -2724,6 +2789,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.emailed"
+                    @update:modelValue="checkboxValueChanged('emailed',promotionObj.checklist.emailed, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Link Emailed to Owners (If available)
@@ -2744,6 +2810,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.soldStatusUpdated"
+                    @update:modelValue="checkboxValueChanged('soldStatusUpdated',promotionObj.checklist.soldStatusUpdated, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Product Updated as ‘Sold’ (Price Hidden) (Upon Deal
@@ -2765,6 +2832,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.googleReviewIncluded"
+                    @update:modelValue="checkboxValueChanged('googleReviewIncluded',promotionObj.checklist.googleReviewIncluded, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Google Review Included in Product Description (if Desired
@@ -2786,6 +2854,7 @@
                     hide-details
                     density="compact"
                     v-model="promotionObj.checklist.campaignEnded"
+                    @update:modelValue="checkboxValueChanged('campaignEnded',promotionObj.checklist.campaignEnded, 0)"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Ended
@@ -2793,6 +2862,9 @@
                 </div>
               </v-col>
             </v-col>
+
+
+
             <!-- <v-col cols="6">
               <v-row
                 v-if="
@@ -3098,6 +3170,7 @@ export default {
           attachments: [],
         },
         finalAdImage: null,
+        adLink: "",
       },
       id: "",
 
@@ -3175,11 +3248,13 @@ export default {
       inputMsg: "",
       addItemPromotionType: "Paper Advertisement",
       isSubmitted: false,
+      tempChecklistValues: [],
     };
   },
   props: {
     item: Object,
     pid: String,
+    promotionPlanId: String,
   },
   computed: {
     isPromotionChanged() {
@@ -3360,8 +3435,9 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
-    actionButtonClicked() {
+    async actionButtonClicked() {
       if (this.item.promotionId != 1) {
+        await this.updateChecklist();
         this.update();
       } else {
         this.isSubmitted = true;
@@ -3392,6 +3468,7 @@ export default {
         this.isSubmitted = false;
       }
     },
+    
     save() {
       if (this.$refs.formPromotion.validate()) {
         this.setProcessing(true);
@@ -3424,9 +3501,11 @@ export default {
         this.promotionObj.publisingCost = Math.round(this.tempPublishingCost);
         this.promotionObj.demographics = this.selectedDemographics;
         this.promotionObj.carrier = this.selectedCarrier;
+        this.promotionObj.promotionPlanId = this.promotionPlanId;
         const options = {
           data: this.promotionObj,
           id: this.pid,
+
         };
 
         Service.createPromotion(
@@ -3451,7 +3530,8 @@ export default {
     },
 
     update() {
-      //console.log("final image documentId",this.documentId);
+      console.log("CHecklist:::::::::",this.promotionObj.checklist);
+      
       if (this.$refs.formPromotion.validate()) {
         this.setProcessing(true);
         if (this.promotionObj.adContent) {
@@ -3541,6 +3621,7 @@ export default {
             //this.getPromotion();
             this.getPromotion();
             this.finalImage = [];
+            this.tempChecklistValues = [];
             //this.selectedTab = this.promotionObj.promotionId
           },
           (error) => {
@@ -3557,22 +3638,40 @@ export default {
       }
     },
 
-    updateChecklistItem(key, index) {
-      //console.log("final image documentId",this.documentId);
+  // changeChecklist(key, value, index) {
+      
+  //   },
+    checkboxValueChanged(key, value, index) {
+      this.tempChecklistValues.push({
+        key: key,
+        value: value,
+        index: index,
+      });
+    },
+
+    async updateChecklist() {
+      this.tempChecklistValues.forEach((element) => {
+        console.log("Checklist Item ",element.index);
+            this.updateChecklistItem(element);
+        });
+    },
+
+    updateChecklistItem(element) {
+      console.log("Checklist Item Updating",element);
 
       if (this.$refs.formPromotion.validate()) {
         this.setProcessing(true);
         const options = {
-          promotionId: this.pid,
-          key: key,
-          index: index,
+          id: this.pid,
+          promotionId: this.promotionObj.promotionId,
+          data: element
         };
 
         Service.updateChecklistItem(
           options,
           (response) => {
             console.log(response.data);
-            this.Alert.success("Promotion updated!", true);
+             this.Alert.success("Checklist updated!", true);
             this.$emit("updatePromotionsList", this.promotionObj.promotionId);
             this.setProcessing(false);
 

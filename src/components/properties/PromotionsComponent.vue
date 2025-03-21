@@ -1,370 +1,419 @@
 <template>
   <div
     v-if="activeTab === tabType.PROMOTIONS"
-    style="display: flex; flex: 1 0 auto"
+    style="display: flex; flex-direction: column; flex: 1 0 auto"
   >
+    <!-- <div class="pa-4" style="flex: 1 0 auto; overflow-y: auto; height: 100px"> -->
+
     <v-row
-      class="rowContainerWrapper mt-2"
+      class="rowContainerWrapper"
+      style="border-radius: 10px; border: 1px solid #d3d3d3"
       :style="{ 'overflow-y': scrollNotNeeded ? 'none' : 'auto' }"
     >
       <v-col
         cols="2"
-        style="border-radius: 5px"
+        style="border-radius: 5px; display: flex; flex-direction: column"
         class="pa-1 d-flex main-v-card-border-color-class"
       >
-        
-        <v-card
-          variant="flat"
-          style="background-color: transparent"
-          class="ma-0 pa-0"
-        >
-          <v-tabs
-            direction="vertical"
-            v-model="selectedTypeTab"
-            :items="promotionTypesList"
-            key="tabs-key"
-            density="compact"
-            show-arrows
+        <div style="display: flex; flex: 1 0 auto; height: 100px">
+          <v-row
+            class="rowContainerWrapper"
+            style="border-radius: 10px; border: 1px solid #d3d3d3"
+            :style="{ 'overflow-y': scrollNotNeeded ? 'none' : 'auto' }"
           >
-            <template v-slot:tab="{ item }">
-              <v-tab
-                height="100%"
-                :value="item.value"
-                style="
-                  border-top-left-radius: 5px;
-                  border-top-right-radius: 5px;
-                  background-color: white;
-                  font-weight: bold;
-                  font-size: 12px;
-                "
-                :style="
-                  item.value === selectedTypeTab
-                    ? 'border: 2px solid;'
-                    : 'border: 1px solid gray ;'
-                "
-                selectedClass="custom-selectedTab"
-                class="ma-0 pa-0 secondary-txt-color"
-                @click="tabTypeChanged(item.value)"
+            <v-card
+              variant="flat"
+              style="background-color: transparent"
+              class="ma-0 pa-0"
+            >
+              <v-tabs
+                direction="vertical"
+                v-model="selectedTypeTab"
+                :items="promotionTypesList"
+                key="tabs-key"
+                density="compact"
+                show-arrows
               >
-                <v-col class="colContainerWrapper">
-                  <v-row>
-                    <div class="ma-2">{{ item.value }}</div>
-                  </v-row>
-                  <v-row>
-                    <v-tabs
-                      v-if="item.value == 'Paper Advertisement'"
-                      width="100%"
-                      direction="vertical"
-                      v-model="selectedTab"
-                      :items="paperAdList"
-                      key="tabs-key"
-                      density="compact"
-                      show-arrows
-                    >
-                      <template v-slot:tab="{ item }">
-                        <v-tab
-                          :value="item.promotionId"
-                          elevation="4"
-                          style="
-                            border-top-left-radius: 5px;
-                            border-top-right-radius: 5px;
-                            background-color: white;
-                            font-weight: bold;
-                            font-size: 12px;
-                          "
-                          :style="
-                            item.promotionId === selectedTab
-                              ? 'border: 2px solid;'
-                              : 'border: 1px solid gray ;'
-                          "
-                          selectedClass="custom-selected-sub-Tab"
-                          class="mr-0 secondary-txt-color"
-                          @click="tabChanged(item)"
+                <template v-slot:tab="{ item }">
+                  <v-tab
+                    height="100%"
+                    :value="item.type"
+                    style="
+                      border-top-left-radius: 5px;
+                      border-top-right-radius: 5px;
+                      background-color: white;
+                      font-weight: bold;
+                      font-size: 12px;
+                      white-space: normal;
+                      word-break: break-word;
+                      text-align: center;
+                      padding: 8px;
+                    "
+                    :style="
+                      item.type === selectedTypeTab
+                        ? 'border: 2px solid;'
+                        : 'border: 1px solid gray ;'
+                    "
+                    selectedClass="custom-selectedTab"
+                    class="ma-0 pa-0 secondary-txt-color"
+                    @click="tabTypeChanged(item.type)"
+                  >
+                    <v-col class="colContainerWrapper">
+                      <v-row>
+                        <div class="ma-2">{{ item.tabName }}</div>
+                      </v-row>
+                      <v-row>
+                        <v-tabs
+                          v-if="item.tabName == 'Paper Advertisement'"
+                          width="100%"
+                          direction="vertical"
+                          v-model="selectedTab"
+                          :items="paperAdList"
+                          key="tabs-key"
+                          density="compact"
+                          show-arrows
                         >
-                          {{ item.paperName }}
-                          <!-- Promo Item {{ item.index + 1 }} -->
-                        </v-tab>
-                      </template>
-                    </v-tabs>
-                    <v-tabs
-                      v-if="item.value == 'Web Advertisement'"
-                      width="100%"
-                      direction="vertical"
-                      v-model="selectedTab"
-                      :items="webAdList"
-                      key="tabs-key"
-                      density="compact"
-                      show-arrows
-                    >
-                      <template v-slot:tab="{ item }">
-                        <v-tab
-                          :value="item.promotionId"
-                          elevation="4"
-                          style="
-                            border-top-left-radius: 5px;
-                            border-top-right-radius: 5px;
-                            background-color: white;
-                            font-weight: bold;
-                            font-size: 12px;
-                          "
-                          :style="
-                            item.promotionId === selectedTab
-                              ? 'border: 2px solid;'
-                              : 'border: 1px solid gray ;'
-                          "
-                          selectedClass="custom-selected-sub-Tab"
-                          class="mr-0 secondary-txt-color"
-                          @click="tabChanged(item)"
+                          <template v-slot:tab="{ item }">
+                            <v-tab
+                              :value="item.promotionId"
+                              elevation="4"
+                              style="
+                                border-top-left-radius: 5px;
+                                border-top-right-radius: 5px;
+                                background-color: white;
+                                font-weight: bold;
+                                font-size: 12px;
+                                white-space: normal;
+                                word-break: break-word;
+                                text-align: center;
+                                padding: 8px;
+                              "
+                              :style="
+                                item.promotionId === selectedTab
+                                  ? 'border: 2px solid;'
+                                  : 'border: 1px solid gray ;'
+                              "
+                              selectedClass="custom-selected-sub-Tab"
+                              class="mr-0 secondary-txt-color custom-tab"
+                              @click="tabChanged(item)"
+                            >
+                              {{ item.paperName }}
+                              <!-- Promo Item {{ item.index + 1 }} -->
+                            </v-tab>
+                          </template>
+                        </v-tabs>
+                        <v-tabs
+                          v-if="item.tabName == 'Web Ads'"
+                          width="100%"
+                          direction="vertical"
+                          v-model="selectedTab"
+                          :items="webAdList"
+                          key="tabs-key"
+                          density="compact"
+                          show-arrows
                         >
-                          {{ item.siteName }}
-                          <!-- Promo Item {{ item.index + 1 }} -->
-                        </v-tab>
-                      </template>
-                    </v-tabs>
-                    <v-tabs
-                      v-if="item.value == 'Web Advertisement Promotions'"
-                      width="100%"
-                      direction="vertical"
-                      v-model="selectedTab"
-                      :items="webAdPromotionsList"
-                      key="tabs-key"
-                      density="compact"
-                      show-arrows
-                    >
-                      <template v-slot:tab="{ item }">
-                        <v-tab
-                          :value="item.promotionId"
-                          elevation="4"
-                          style="
-                            border-top-left-radius: 5px;
-                            border-top-right-radius: 5px;
-                            background-color: white;
-                            font-weight: bold;
-                            font-size: 12px;
-                          "
-                          :style="
-                            item.promotionId === selectedTab
-                              ? 'border: 2px solid;'
-                              : 'border: 1px solid gray ;'
-                          "
-                          selectedClass="custom-selected-sub-Tab"
-                          class="mr-0 secondary-txt-color"
-                          @click="tabChanged(item)"
+                          <template v-slot:tab="{ item }">
+                            <v-tab
+                              :value="item.promotionId"
+                              elevation="4"
+                              style="
+                                border-top-left-radius: 5px;
+                                border-top-right-radius: 5px;
+                                background-color: white;
+                                font-weight: bold;
+                                font-size: 12px;
+                                white-space: normal;
+                                word-break: break-word;
+                                text-align: center;
+                                padding: 8px;
+                              "
+                              :style="
+                                item.promotionId === selectedTab
+                                  ? 'border: 2px solid;'
+                                  : 'border: 1px solid gray ;'
+                              "
+                              selectedClass="custom-selected-sub-Tab"
+                              class="mr-0 secondary-txt-color custom-tab"
+                              @click="tabChanged(item)"
+                            >
+                              {{ item.siteName }}
+                              <!-- Promo Item {{ item.index + 1 }} -->
+                            </v-tab>
+                          </template>
+                        </v-tabs>
+                        <v-tabs
+                          v-if="item.tabName == 'Web Ad Promotions'"
+                          width="100%"
+                          direction="vertical"
+                          v-model="selectedTab"
+                          :items="webAdPromotionsList"
+                          key="tabs-key"
+                          density="compact"
+                          show-arrows
                         >
-                          {{ item.siteName }}
-                          <!-- Promo Item {{ item.index + 1 }} -->
-                        </v-tab>
-                      </template>
-                    </v-tabs>
-                    <v-tabs
-                      v-if="item.value == 'Social Media'"
-                      width="100%"
-                      direction="vertical"
-                      v-model="selectedTab"
-                      :items="socialMediaPromotionList"
-                      key="tabs-key"
-                      density="compact"
-                      show-arrows
-                    >
-                      <template v-slot:tab="{ item }">
-                        <v-tab
-                          :value="item.promotionId"
-                          elevation="4"
-                          style="
-                            border-top-left-radius: 5px;
-                            border-top-right-radius: 5px;
-                            background-color: white;
-                            font-weight: bold;
-                            font-size: 12px;
-                          "
-                          :style="
-                            item.promotionId === selectedTab
-                              ? 'border: 2px solid;'
-                              : 'border: 1px solid gray ;'
-                          "
-                          selectedClass="custom-selected-sub-Tab"
-                          class="mr-0 secondary-txt-color"
-                          @click="tabChanged(item)"
+                          <template v-slot:tab="{ item }">
+                            <v-tab
+                              :value="item.promotionId"
+                              elevation="4"
+                              style="
+                                border-top-left-radius: 5px;
+                                border-top-right-radius: 5px;
+                                background-color: white;
+                                font-weight: bold;
+                                font-size: 12px;
+                                white-space: normal;
+                                word-break: break-word;
+                                text-align: center;
+                                padding: 8px;
+                              "
+                              :style="
+                                item.promotionId === selectedTab
+                                  ? 'border: 2px solid;'
+                                  : 'border: 1px solid gray ;'
+                              "
+                              selectedClass="custom-selected-sub-Tab"
+                              class="mr-0 secondary-txt-colo custom-tabr"
+                              @click="tabChanged(item)"
+                            >
+                              {{ item.siteName }}
+                              <!-- Promo Item {{ item.index + 1 }} -->
+                            </v-tab>
+                          </template>
+                        </v-tabs>
+                        <v-tabs
+                          v-if="item.tabName == 'Social Media'"
+                          direction="vertical"
+                          v-model="selectedTab"
+                          :items="socialMediaPromotionList"
+                          key="tabs-key"
+                          density="compact"
+                          show-arrows
+                          style="display: flex; flex-wrap: wrap; width: 100%"
                         >
-                          {{ item.platformName }}
-                          <!-- Promo Item {{ item.index + 1 }} -->
-                        </v-tab>
-                      </template>
-                    </v-tabs>
-                    <v-tabs
-                      v-if="item.value == 'Onsite-Sign Board'"
-                      width="100%"
-                      direction="vertical"
-                      v-model="selectedTab"
-                      :items="signBoardPromotionList"
-                      key="tabs-key"
-                      density="compact"
-                      show-arrows
-                    >
-                      <template v-slot:tab="{ item }">
-                        <v-tab
-                          :value="item.promotionId"
-                          elevation="4"
-                          style="
-                            border-top-left-radius: 5px;
-                            border-top-right-radius: 5px;
-                            background-color: white;
-                            font-weight: bold;
-                            font-size: 12px;
-                          "
-                          :style="
-                            item.promotionId === selectedTab
-                              ? 'border: 2px solid;'
-                              : 'border: 1px solid gray ;'
-                          "
-                          selectedClass="custom-selected-sub-Tab"
-                          class="mr-0 secondary-txt-color"
-                          @click="tabChanged(item)"
+                          <template v-slot:tab="{ item }">
+                            <v-tab
+                              :value="item.promotionId"
+                              elevation="4"
+                              style="
+                                border-top-left-radius: 5px;
+                                border-top-right-radius: 5px;
+                                background-color: white;
+                                font-weight: bold;
+                                font-size: 12px;
+                                white-space: normal;
+                                word-break: break-word;
+                                padding: 8px;
+                              "
+                              :style="
+                                item.promotionId === selectedTab
+                                  ? 'border: 2px solid;'
+                                  : 'border: 1px solid gray ;'
+                              "
+                              selectedClass="custom-selected-sub-Tab"
+                              class="mr-0 secondary-txt-color custom-tab"
+                              @click="tabChanged(item)"
+                            >
+                              <span class="tab-text">
+                                {{ item.platformName }}
+                              </span>
+                              <!-- Promo Item {{ item.index + 1 }} -->
+                            </v-tab>
+                          </template>
+                        </v-tabs>
+                        <v-tabs
+                          v-if="item.tabName == 'Onsite-Sign Board'"
+                          width="100%"
+                          direction="vertical"
+                          v-model="selectedTab"
+                          :items="signBoardPromotionList"
+                          key="tabs-key"
+                          density="compact"
+                          show-arrows
                         >
-                          {{ item.promotionId }}
-                          <!-- Promo Item {{ item.index + 1 }} -->
-                        </v-tab>
-                      </template>
-                    </v-tabs>
-                    <v-tabs
-                      v-if="item.value == 'Brochure'"
-                      width="100%"
-                      direction="vertical"
-                      v-model="selectedTab"
-                      :items="brochurePromotionList"
-                      key="tabs-key"
-                      density="compact"
-                      show-arrows
-                    >
-                      <template v-slot:tab="{ item }">
-                        <v-tab
-                          :value="item.promotionId"
-                          elevation="4"
-                          style="
-                            border-top-left-radius: 5px;
-                            border-top-right-radius: 5px;
-                            background-color: white;
-                            font-weight: bold;
-                            font-size: 12px;
-                          "
-                          :style="
-                            item.promotionId === selectedTab
-                              ? 'border: 2px solid;'
-                              : 'border: 1px solid gray ;'
-                          "
-                          selectedClass="custom-selected-sub-Tab"
-                          class="mr-0 secondary-txt-color"
-                          @click="tabChanged(item)"
+                          <template v-slot:tab="{ item }">
+                            <v-tab
+                              :value="item.promotionId"
+                              elevation="4"
+                              style="
+                                border-top-left-radius: 5px;
+                                border-top-right-radius: 5px;
+                                background-color: white;
+                                font-weight: bold;
+                                font-size: 12px;
+                                white-space: normal;
+                                word-break: break-word;
+                                text-align: center;
+                                padding: 8px;
+                              "
+                              :style="
+                                item.promotionId === selectedTab
+                                  ? 'border: 2px solid;'
+                                  : 'border: 1px solid gray ;'
+                              "
+                              selectedClass="custom-selected-sub-Tab"
+                              class="mr-0 secondary-txt-color custom-tab"
+                              @click="tabChanged(item)"
+                            >
+                              {{ item.promotionId }}
+                              <!-- Promo Item {{ item.index + 1 }} -->
+                            </v-tab>
+                          </template>
+                        </v-tabs>
+                        <v-tabs
+                          v-if="item.tabName == 'Brochure/HandBill'"
+                          width="100%"
+                          direction="vertical"
+                          v-model="selectedTab"
+                          :items="brochurePromotionList"
+                          key="tabs-key"
+                          density="compact"
+                          show-arrows
                         >
-                          {{ item.promotionId }}
-                          <!-- Promo Item {{ item.index + 1 }} -->
-                        </v-tab>
-                      </template>
-                    </v-tabs>
-                    <v-tabs
-                      v-if="item.value == 'E-flyer'"
-                      width="100%"
-                      direction="vertical"
-                      v-model="selectedTab"
-                      :items="eflyerPromotionList"
-                      key="tabs-key"
-                      density="compact"
-                      show-arrows
-                    >
-                      <template v-slot:tab="{ item }">
-                        <v-tab
-                          :value="item.promotionId"
-                          elevation="4"
-                          style="
-                            border-top-left-radius: 5px;
-                            border-top-right-radius: 5px;
-                            background-color: white;
-                            font-weight: bold;
-                            font-size: 12px;
-                          "
-                          :style="
-                            item.promotionId === selectedTab
-                              ? 'border: 2px solid;'
-                              : 'border: 1px solid gray ;'
-                          "
-                          selectedClass="custom-selected-sub-Tab"
-                          class="mr-0 secondary-txt-color"
-                          @click="tabChanged(item)"
+                          <template v-slot:tab="{ item }">
+                            <v-tab
+                              :value="item.promotionId"
+                              elevation="4"
+                              style="
+                                border-top-left-radius: 5px;
+                                border-top-right-radius: 5px;
+                                background-color: white;
+                                font-weight: bold;
+                                font-size: 12px;
+                                white-space: normal;
+                                word-break: break-word;
+                                text-align: center;
+                                padding: 8px;
+                              "
+                              :style="
+                                item.promotionId === selectedTab
+                                  ? 'border: 2px solid;'
+                                  : 'border: 1px solid gray ;'
+                              "
+                              selectedClass="custom-selected-sub-Tab"
+                              class="mr-0 secondary-txt-color custom-tab"
+                              @click="tabChanged(item)"
+                            >
+                              {{ item.promotionId }}
+                              <!-- Promo Item {{ item.index + 1 }} -->
+                            </v-tab>
+                          </template>
+                        </v-tabs>
+                        <v-tabs
+                          v-if="item.tabName == 'E-flyer'"
+                          width="100%"
+                          direction="vertical"
+                          v-model="selectedTab"
+                          :items="eflyerPromotionList"
+                          key="tabs-key"
+                          density="compact"
+                          show-arrows
                         >
-                          {{ item.promotionId }}
-                          <!-- Promo Item {{ item.index + 1 }} -->
-                        </v-tab>
-                      </template>
-                    </v-tabs>
-                    <v-tabs
-                      v-if="item.value == 'Google Ads'"
-                      width="100%"
-                      direction="vertical"
-                      v-model="selectedTab"
-                      :items="googleAdList"
-                      key="tabs-key"
-                      density="compact"
-                      show-arrows
-                    >
-                      <template v-slot:tab="{ item }">
-                        <v-tab
-                          :value="item.promotionId"
-                          elevation="4"
-                          style="
-                            border-top-left-radius: 5px;
-                            border-top-right-radius: 5px;
-                            background-color: white;
-                            font-weight: bold;
-                            font-size: 12px;
-                          "
-                          :style="
-                            item.promotionId === selectedTab
-                              ? 'border: 2px solid;'
-                              : 'border: 1px solid gray ;'
-                          "
-                          selectedClass="custom-selected-sub-Tab"
-                          class="mr-0 secondary-txt-color"
-                          @click="tabChanged(item)"
+                          <template v-slot:tab="{ item }">
+                            <v-tab
+                              :value="item.promotionId"
+                              elevation="4"
+                              style="
+                                border-top-left-radius: 5px;
+                                border-top-right-radius: 5px;
+                                background-color: white;
+                                font-weight: bold;
+                                font-size: 12px;
+                                white-space: normal;
+                                word-break: break-word;
+                                text-align: center;
+                                padding: 8px;
+                              "
+                              :style="
+                                item.promotionId === selectedTab
+                                  ? 'border: 2px solid;'
+                                  : 'border: 1px solid gray ;'
+                              "
+                              selectedClass="custom-selected-sub-Tab"
+                              class="mr-0 secondary-txt-color custom-tab"
+                              @click="tabChanged(item)"
+                            >
+                              {{ item.promotionId }}
+                              <!-- Promo Item {{ item.index + 1 }} -->
+                            </v-tab>
+                          </template>
+                        </v-tabs>
+                        <v-tabs
+                          v-if="item.tabName == 'Google Ads'"
+                          width="100%"
+                          direction="vertical"
+                          v-model="selectedTab"
+                          :items="googleAdList"
+                          key="tabs-key"
+                          density="compact"
+                          show-arrows
                         >
-                          {{ item.promotionId }}
-                          <!-- Promo Item {{ item.index + 1 }} -->
-                        </v-tab>
-                      </template>
-                    </v-tabs>
-                  </v-row>
-                </v-col>
-                <!-- Promo Item {{ item.index + 1 }} -->
-              </v-tab>
-            </template>
-          </v-tabs>
-        </v-card>
+                          <template v-slot:tab="{ item }">
+                            <v-tab
+                              :value="item.promotionId"
+                              elevation="4"
+                              style="
+                                border-top-left-radius: 5px;
+                                border-top-right-radius: 5px;
+                                background-color: white;
+                                font-weight: bold;
+                                font-size: 12px;
+                                white-space: normal;
+                                word-break: break-word;
+                                text-align: center;
+                                padding: 8px;
+                              "
+                              :style="
+                                item.promotionId === selectedTab
+                                  ? 'border: 2px solid;'
+                                  : 'border: 1px solid gray ;'
+                              "
+                              selectedClass="custom-selected-sub-Tab"
+                              class="mr-0 secondary-txt-color custom-tab"
+                              @click="tabChanged(item)"
+                            >
+                              {{ item.promotionId }}
+                              <!-- Promo Item {{ item.index + 1 }} -->
+                            </v-tab>
+                          </template>
+                        </v-tabs>
+                      </v-row>
+                    </v-col>
+                    <!-- Promo Item {{ item.index + 1 }} -->
+                  </v-tab>
+                </template>
+              </v-tabs>
+            </v-card>
+          </v-row>
+        </div>
       </v-col>
       <v-col
         cols="10"
         style="width: 500px; border-radius: 5px"
         class="pa-1 d-flex main-v-card-border-color-class"
-      > 
+      >
         <v-tabs-window
           v-model="selectedTab"
           style="flex: 1 0 auto; display: flex; flex-direction: column"
           class="custom-v-tab-window-class mt-1"
         >
-        <div><v-btn
-            @click="addNewPromotion"
-                    :disabled="isAddButtonDisabled"
-            class="main-txt-color-class"
-            variant="outlined"
-            style="
-              font-weight: 600;
-              display: flex;
-              background-color: white;
-              border-color: #e6e8eb;
-            "
-          >
-            <v-icon class="mr-3">mdi-plus-box</v-icon>
-            New Promotion
-          </v-btn></div>
-        
+          <div>
+            <v-btn
+              @click="addNewPromotion"
+              :disabled="isAddButtonDisabled"
+              class="main-txt-color-class"
+              variant="outlined"
+              style="
+                font-weight: 600;
+                display: flex;
+                background-color: white;
+                border-color: #e6e8eb;
+              "
+            >
+              <v-icon class="mr-3">mdi-plus-box</v-icon>
+              New Promotion
+            </v-btn>
+          </div>
+
           <v-tabs-window-item
             style="display: flex; flex-direction: column; flex: 1 0 auto"
             v-for="(item, n) in promotionsList"
@@ -374,6 +423,7 @@
             <PromotionTab
               :item="item"
               :pid="propertyDetailObj.pid"
+              :promotionPlanId="tempPromotionPlanId"
               @addButtonDisable="isAddButtonDisabled = false"
               @updatePromotionsList="getPromotionsList"
             />
@@ -399,6 +449,7 @@
       </v-col>
     </v-row>
   </div>
+  <!-- </div> -->
   <!-- <v-dialog max-width="400px" v-model="totalDialogVisible" content-class="bottom-dialog-hey" scrollable persistent hide-overlay full-width transition="dialog-bottom-transition">
     <v-card style="border-radius:18px;">
           <v-card-title class="headline ma-3 d-flex">
@@ -459,7 +510,7 @@ export default {
         finalAdImage: {
           documentId: "",
         },
-        status: "",
+        adLink: "",
       },
       totalDialogVisible: false,
       overlay: false,
@@ -472,40 +523,41 @@ export default {
       showHoardingCostDetails: false,
       showBrochureCostDetails: false,
       showEflyerCostDetails: false,
-      promotionTypesList: [ "Paper Advertisement","Web Ads","Web Ad Promotions","Social Media","Onsite-Sign Board","Brochure/HandBill","E-flyer","Google Ads"
-        // {
-        //   type: "Paper Advertisement",
-        //   sortedPromotionsList: ["A", "B"],
-        // },
-        // {
-        //   type: "Web Ads",
-        //   sortedPromotionsList: ["C", "D"],
-        // },
-        // {
-        //   type: "Web Ad Promotions",
-        //   sortedPromotionsList: [],
-        // },
-        // {
-        //   type: "Social Media",
-        //   sortedPromotionsList: [],
-        // },
-        // {
-        //   type: "Onsite-Sign Board",
-        //   sortedPromotionsList: [],
-        // },
-        // {
-        //   type: "Brochure/HandBill",
-        //   sortedPromotionsList: [],
-        // },
-        // {
-        //   type: "E-flyer",
-        //   sortedPromotionsList: [],
-        // },
+      promotionTypesList: [
+        // "Paper Advertisement","Web Ads","Web Ad Promotions","Social Media","Onsite-Sign Board","Brochure/HandBill","E-flyer","Google Ads"
+        {
+          tabName: "Paper Advertisement",
+          type: "Paper Advertisement",
+        },
+        {
+          tabName: "Web Ads",
+          type: "Website Advertisement",
+        },
+        {
+          tabName: "Web Ad Promotions",
+          type: "Website Advertisement Promotions",
+        },
+        {
+          tabName: "Social Media",
+          type: "Social Media",
+        },
+        {
+          tabName: "Onsite-Sign Board",
+          type: "Onsite-Sign Board",
+        },
+        {
+          tabName: "Brochure/HandBill",
+          type: "Brochure",
+        },
+        {
+          tabName: "E-flyer",
+          type: "E-flyer",
+        },
 
-        // {
-        //   type: "Google Ads",
-        //   sortedPromotionsList: [],
-        // },
+        {
+          tabName: "Google Ads",
+          type: "Google Ads",
+        },
       ],
       paperAdList: [],
       webAdList: [],
@@ -516,6 +568,7 @@ export default {
       eflyerPromotionList: [],
       googleAdList: [],
       selectedTypeTab: "",
+      tempPromotionPlanId: "3e236e41-e9bc-4365-aaf1-e51169518da5",
     };
   },
   components: {
@@ -590,20 +643,31 @@ export default {
         promotionType: "Paper Advertisement",
         paperName: [],
         durationWeeks: 0,
+        duration: {
+          type: "",
+          times: 0,
+        },
+        frequency: "",
+        demographics: [],
         adSchedule: [],
         siteName: "",
         platformName: "",
         quantity: 0,
         publishTime: 0,
         adSize: "",
+        boardNumber: 0,
+        destributionMethod: "",
+        targetAudience: "",
         designCost: 0.0,
         publisingCost: 0.0,
+        carrier: [],
         adContent: {
           text: "",
           attachments: [],
         },
         checklist: {},
         finalAdImage: null,
+        adLink: "",
       });
       this.selectedTab =
         this.promotionsList[this.promotionsList.length - 1].promotionId;
@@ -631,8 +695,16 @@ export default {
 
       console.log("selected tab before getlist tab", this.selectedTab);
       this.promotionsList = [];
-
-      console.log("selected tab after getlist tab", this.selectedTab);
+      this.paperAdList = [];
+      (this.paperAdList = []),
+        (this.webAdList = []),
+        (this.webAdPromotionsList = []),
+        (this.socialMediaPromotionList = []),
+        (this.signBoardPromotionList = []),
+        (this.brochurePromotionList = []),
+        (this.eflyerPromotionList = []),
+        (this.googleAdList = []),
+        console.log("selected tab after getlist tab", this.selectedTab);
       this.setProcessing(true);
       const options = {
         id: this.pid,
@@ -650,7 +722,7 @@ export default {
               switch (element.promotionType) {
                 case "Paper Advertisement":
                   this.paperAdList.push(element);
-                  console.log("Paper Ad list",this.paperAdList[0].promotionId);
+                  console.log("Paper Ad list", this.paperAdList[0].promotionId);
                   break;
                 case "Website Advertisement":
                   this.webAdList.push(element);
@@ -897,13 +969,23 @@ export default {
 </script>
 
 <style scoped>
-/* .custom-dialog {
-  position: absolute;
-    right: 0;
-    margin: 0;
-    min-height: 100%;
+.custom-tab {
+  white-space: normal !important;
+  word-break: break-word !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px;
 }
-.absolute {
-  position: absolute;
-} */
+
+.tab-text {
+  white-space: normal;
+  word-break: break-word;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  display: block;
+}
 </style>
