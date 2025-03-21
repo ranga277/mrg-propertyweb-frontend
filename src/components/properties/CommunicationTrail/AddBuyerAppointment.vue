@@ -1,6 +1,5 @@
 <template>
     <div>
-        <!-- <v-btn color="success" @click="showRichTextEditorPopup = true" >text</v-btn> -->
         <v-row>
         <v-container>
             <v-expansion-panels>
@@ -942,7 +941,84 @@
             <v-container class="ma-0 mb-3">
                 <v-expansion-panels expand focusable>
                     <v-expansion-panel>
-                        <v-expansion-panel-title> Inventory </v-expansion-panel-title>
+                            <v-expansion-panel-title>
+                                <span>Legal Agreement</span>
+                                <v-btn class="ml-3" @click="showAgreementClauseSelectPopup = true">
+                                    <v-icon variant="flat" start class="bg-grey rounded-lg">mdi-plus</v-icon>
+                                    Legal Agreement
+                                </v-btn>
+                            </v-expansion-panel-title>
+                            <v-expansion-panel-text>
+                                <v-col>
+                                    <v-row>
+                                        <v-btn icon flat @click="loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT)">
+                                            <v-icon>
+                                                mdi-refresh
+                                            </v-icon>
+                                        </v-btn>
+                                    </v-row>
+                                    <v-row v-if="legalAgreement && legalAgreement.length > 0">
+                                        <!--   -->
+                                        <v-col cols="8">
+                                            <v-row align="center" justify="center">
+                                               
+                                                   <v-img 
+                                                       class="my-3 mx-0" 
+                                                       style="position: relative; 
+                                                       overflow: hidden" 
+                                                        width="100"
+                                                         height="100"
+                                                       lazy-src="@/assets/img/documentthumbnail.png"  
+                                                       src="@/assets/img/documentthumbnail.png"
+                                                    />                                                
+                                            </v-row>
+                                            <v-row align="center" justify="center">
+                                                <v-btn @click="viewAgreement()">
+                                                    Copy Agreement
+                                                </v-btn>
+                                                <v-btn class="ml-2" @click="showRichTextEditorPopup = true">
+                                                    View Agreement
+                                                </v-btn>
+                                                <v-btn icon flat small @click="deleteWorkflow(legalAgreementWorkflow.id, WorkFlowEnums.LEGAL_AGREEMENT)" >
+                                                        <v-icon>
+                                                            mdi-delete
+                                                        </v-icon>
+                                                    </v-btn>
+                                            </v-row>
+                                        </v-col>
+                                    </v-row>
+                                    <v-row>
+                                        <v-checkbox 
+                                        hide-details density="compact"
+                                        label="Shared With Landlord" v-model="legalAgreementObject.landLordAgreed" :value="true"></v-checkbox>
+                                    </v-row>
+                                    <v-row>
+                                        <v-checkbox 
+                                        hide-details density="compact"
+                                        label="Landlord Agreed" v-model="legalAgreementObject.sharedWithLandlord" :value="true"></v-checkbox>
+                                    </v-row>
+                                    <v-row>
+                                        <v-checkbox 
+                                        hide-details density="compact"
+                                        label="Shared With Tenent" v-model="legalAgreementObject.sharedWithTenant" :value="true"></v-checkbox>
+                                    </v-row>
+                                    <v-row>
+                                        <v-spacer></v-spacer>
+                                        <v-btn>Save Details</v-btn>
+                                        <v-spacer></v-spacer>
+                                    </v-row>
+                                </v-col>
+                            </v-expansion-panel-text>
+                    </v-expansion-panel>
+                </v-expansion-panels>
+            </v-container>
+
+            <v-container class="ma-0 mb-3">
+                <v-expansion-panels expand focusable>
+                    <v-expansion-panel>
+                        <v-expansion-panel-title>
+                            Inventory 
+                        </v-expansion-panel-title>
                         <v-expansion-panel-text>
                             <v-col>
                                 <v-row>
@@ -1198,17 +1274,40 @@
                 ref="childRef"
               ></BuyerAppointmentPopUp> -->
 
-        <InventoryCreatePopup v-model="showInventryPopup" :selectedBuyer="selectedBuyer"
-            :selectedProperty="propertyDetailObj" :inventoryWorkflowId="inventoryWorkflowId" @closed="
-                () => {
-                    loadInventoryWorkflow();
-                }
-            " />
 
-        <InventoryViewPopup v-model="showInventryViewPopup" :selectedBuyer="selectedBuyer"
-            :selectedProperty="propertyDetailObj" :inventoryWorkflowId="inventoryWorkflowId" />
+        <InventoryCreatePopup 
+            v-model="showInventryPopup"
+            :selectedBuyer="selectedBuyer"
+            :selectedProperty="propertyDetailObj"
+            :inventoryWorkflowId="inventoryWorkflowId"
+            @closed="() => {
+                loadWorkflow(WorkFlowEnums.INVENTORY);
+            }"
+        />
 
-        <RichTextEditorPopup v-model="showRichTextEditorPopup" />
+        <InventoryViewPopup
+            v-model="showInventryViewPopup"
+            :selectedBuyer="selectedBuyer"
+            :selectedProperty="propertyDetailObj"
+            :inventoryWorkflowId="inventoryWorkflowId"
+        />
+
+        <AgreementClauseSelectPopup  
+            v-model="showAgreementClauseSelectPopup"
+            :selectedBuyer="selectedBuyer"
+            :selectedProperty="propertyDetailObj"
+            @closed="() => {
+                loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
+            }"
+        />
+
+        <RichTextEditorPopup
+            v-model="showRichTextEditorPopup"
+            :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
+            :items="legalAgreement" @save="saveAgreement"
+        />
+
+
     </div>
 </template>
 <script>
@@ -1220,25 +1319,42 @@ import BuyerAppointmentPopUp from "./BuyerAppointmentPopUp.vue";
 import InventoryCreatePopup from "./popups/InventoryCreatePopup.vue";
 import InventoryViewPopup from "./popups/InventoryViewPopup.vue";
 import complianceChecklist from "./complianceChecklist.vue";
-import { WorkFlowEnums } from "@/commons/enums";
-
+import { WorkFlowEnums,RichTextEditorEnums } from "@/commons/enums";
+import { mapActions } from "vuex";
 import AddOffer from "./AddOffer.vue";
+import AgreementClauseSelectPopup from './popups/AgreementClauseSelectPopup.vue';
 import RichTextEditorPopup from "./popups/RichTextEditorPopup.vue";
 
+
 export default {
+
     components: {
         BuyerAppointmentPopUp,
         InventoryCreatePopup,
         AddOffer,
         InventoryViewPopup,
+        AgreementClauseSelectPopup,
         RichTextEditorPopup,
         complianceChecklist,
     },
     data() {
         return {
+            WorkFlowEnums,
+            RichTextEditorEnums,
+
             showInventryPopup: false,
             showInventryViewPopup: false,
+
+            showAgreementClauseSelectPopup: false,
+            legalAgreementWorkflow: null,
+            legalAgreement: null,
+            legalAgreementObject: {
+                sharedWithLandlord: false,
+                landLordAgreed: false,
+                sharedWithTenant: false,
+            },
             showRichTextEditorPopup: false,
+
 
             openBuyerAppointmant: false,
             isDateSet: false,
@@ -1376,13 +1492,15 @@ export default {
             if (newValue !== oldValue && (oldValue != null || newValue != null)) {
                 this.getWorkFlows("appointment");
                 this.getWorkFlows("offerSheet");
-                this.loadInventoryWorkflow();
+                this.loadWorkflow(WorkFlowEnums.INVENTORY);
+                this.loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
                 this.getDetails();
             }
         },
     },
 
     methods: {
+        ...mapActions(["setProcessing"]),
         addBuyerAppointment() {
             console.log(this.calanderList);
             this.appointmentCouut++;
@@ -1786,44 +1904,108 @@ export default {
             }
         },
 
-        loadInventoryWorkflow() {
+        loadWorkflow(workflowType = WorkFlowEnums.INVENTORY) {
             if (this.propertyDetailObj && this.selectedBuyer) {
                 const options = {
                     data: {
                         pid: this.propertyDetailObj.pid,
                         buyerId: this.selectedBuyer.buyerId,
                         sellerId: this.propertyDetailObj.sellerId,
-                        name: WorkFlowEnums.INVENTORY,
-                    },
-                };
-
+                        name: workflowType,
+                    }
+                }
                 Service.getBuyerAppointments(
+                        options,
+                        (response) => {
+                            console.log("Inventory Items :" , response.data);
+                            if(response.data.length > 0){
+                                if(workflowType === WorkFlowEnums.INVENTORY){
+                                    if(response.data[0].data.inventoryItems.length > 8){
+                                        this.inventoryItems = response.data[0].data.inventoryItems.slice(0,8);
+                                    } else {
+                                        this.inventoryItems = response.data[0].data.inventoryItems;
+                                    }
+                                    // this.inventoryItems = response.data[0].data.inventoryItems;
+                                    this.inventoryWorkflowId = response.data[0].id;
+                                    this.getDocumentItems(this.inventoryItems);
+                                } else if(workflowType === WorkFlowEnums.LEGAL_AGREEMENT){
+                                    this.legalAgreementWorkflow = response.data[0];
+                                    this.legalAgreement = [response.data[0].data.agreementWithTags];
+                                }
+
+                            } else {
+                                if(workflowType === WorkFlowEnums.INVENTORY){
+                                    this.inventoryItems = [];
+                                } else if(workflowType === WorkFlowEnums.LEGAL_AGREEMENT) {
+                                    this.legalAgreementWorkflow= null;
+                                    this.legalAgreement = [];
+                                    console.log("Legal Agreement Items :" + response.data);
+                                }
+                            }
+                        },
+                        (error) => {
+                            console.log(error);
+                        }
+                    );
+            }
+        },
+
+        saveWorkflow(id, workflowType = WorkFlowEnums.INVENTORY, data = {}){
+            const options = {
+                data: {
+                    id:id,
+                    pid: this.propertyDetailObj.pid,
+                    buyerId: this.selectedBuyer.buyerId,
+                    sellerId: this.propertyDetailObj.sellerId,
+                    name: workflowType,
+                    data: data
+                }
+            }
+
+            Service.saveBuyerAppointmentDetails(
+                options,
+                (response) => {
+                    console.log("saveInventory", response.data);
+                    if(workflowType === WorkFlowEnums.INVENTORY){
+                        this.inventoryItems = response.data.inventoryItems;
+                        this.inventoryWorkflowId = response.data.id;
+                    } else if(workflowType === WorkFlowEnums.LEGAL_AGREEMENT) {
+                        this.legalAgreementWorkflow = response.data;
+                        this.legalAgreement = [response.data.data.agreementWithTags];
+                    }
+                    
+                },
+                (error) => {
+                    console.log(error);
+                }
+            );
+        },
+
+        deleteWorkflow(id, workflowType = WorkFlowEnums.INVENTORY){
+            
+                const options = {
+                    id:id,
+                    data: {}
+                }
+                Service.deleteWorkflow(
                     options,
                     (response) => {
-                        console.log("Inventory Items :" + response.data);
-                        if (response.data.length > 0) {
-                            if (response.data[0].data.inventoryItems.length > 8) {
-                                this.inventoryItems =
-                                    response.data[0].data.inventoryItems.slice(0, 8);
-                            } else {
-                                this.inventoryItems = response.data[0].data.inventoryItems;
-                            }
-
-                            // this.inventoryItems = response.data[0].data.inventoryItems;
-                            this.inventoryWorkflowId = response.data[0].id;
-                            this.getDocumentItems(this.inventoryItems);
-                        } else {
+                        console.log("deleteWorkflow", response.data);
+                        if(workflowType === WorkFlowEnums.INVENTORY){
                             this.inventoryItems = [];
+                        } else if(workflowType === WorkFlowEnums.LEGAL_AGREEMENT) {
+                           this.loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
                         }
+                        
                     },
                     (error) => {
                         console.log(error);
                     }
                 );
-            }
+            
         },
 
-        getWithCommas(data, currencyType = "LKR") {
+        getWithCommas(data,currencyType = "LKR"){
             return CommonFunctions.numberWithCommas(data, currencyType);
         },
 
@@ -1842,30 +2024,62 @@ export default {
             }
 
             this.inventoryItems = tempArr;
+
         },
-        updateOfferSheet(offer) {
-            const options = {
-                data: offer,
-            };
-            Service.saveBuyerAppointmentDetails(
-                options,
-                (response) => {
-                    EventBus.emit("showToast", {
-                        type: "success",
-                        message: `Updated Changes`,
-                        toastId: "00001",
-                    });
-                    this.offerPanel = null;
-                    console.log(response);
-                    this.getWorkFlows("offerSheet");
-                },
-                (error) => {
-                    console.log(error);
-                }
+
+        saveAgreement(agreementWithTags,agreementText) {
+            console.log(
+                "saveAgreement",
+                agreementText
             );
+            this.setProcessing(true);
+            if (this.propertyDetailObj && this.selectedBuyer) {
+                const options = {
+                    data: {
+                        id: this.legalAgreementWorkflow.id,
+                        pid: this.propertyDetailObj.pid,
+                        buyerId: this.selectedBuyer.buyerId,
+                        sellerId: this.propertyDetailObj.sellerId,
+                        name: WorkFlowEnums.LEGAL_AGREEMENT,
+                        data: {
+                            agreementWithTags:agreementWithTags,
+                            agreementText: agreementText
+                        }
+                    }
+                };
+                Service.saveBuyerAppointmentDetails(
+                    options,
+                    (res) => {
+                        this.setProcessing(false);
+                        this.loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
+                        console.log("saveInventory", res.data);
+                    },
+                    (err) => {
+                        this.setProcessing(false);
+                        console.log(err);
+                    }
+                )
+            }
         },
-    },
-};
+
+        saveAgreementDetails(){
+
+            console.log(
+                this.legalAgreementObject
+            );
+
+            // this.saveWorkflow(this.legalAgreementWorkflow.id, WorkFlowEnums.LEGAL_AGREEMENT, {
+            //     agreementWithTags: this.legalAgreement.data.agreementWithTags,
+            //     agreementText: this.legalAgreement.data.agreementText
+            // });
+        }
+
+
+
+    }
+
+
+}
 </script>
 <style scoped>
 .custom-panel {

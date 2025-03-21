@@ -2,7 +2,7 @@
 
     <v-dialog v-model="show" max-width="100vw" persistent min-height="80vh" max-height="80vh" >
 
-        <v-card class="pa-3" height="80vh">
+        <v-card height="80vh">
 
             <v-card-title  style="position: sticky; top: 0; z-index: 1000; background-color: white;" >
                 <v-row class="d-flex justify-space-between mt-1">
@@ -36,7 +36,7 @@
             </v-card-title>
 
             <v-card-text>
-                <v-container class="pa-0 ma-0">
+                <v-container class="pa-3 ma-0">
 
                     <v-row v-if="inventoryItems.length > 0">
                         <template v-for="(item, index) in inventoryItems" :key="index">
