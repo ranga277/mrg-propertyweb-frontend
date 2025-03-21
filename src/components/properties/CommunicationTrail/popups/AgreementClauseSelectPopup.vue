@@ -35,10 +35,9 @@
                                             <v-checkbox v-model="sectionFirstSelectedClause" :value="clause"
                                                 hide-details density="compact"></v-checkbox>
                                         </v-row>
-                                        <v-row class="d-flex align-center justify-center mr-0 pr-0"
-                                            v-if="sectionFirstSelectedClause.length > 0 && sectionFirstSelectedClause.find(c => c.value.id === clause.value.id)">
-                                            <v-btn icon flat density="compact" small
-                                                @click="selectCommon(clause, 'edit')">
+                                        <v-row class="d-flex align-center justify-center mr-0 pr-0" v-if="sectionFirstSelectedClause.length > 0 && sectionFirstSelectedClause.find(c => c.value.id === clause.value.id)">
+                                            <v-btn v-if="checkUserPermissions([UserRoleEnums.SUPER_ADMIN])" 
+                                            icon flat density="compact" small @click="selectCommon(clause, 'edit')">
                                                 <v-icon>mdi-pencil</v-icon>
                                             </v-btn>
                                             <!-- <v-btn icon flat density="compact" small
@@ -70,7 +69,8 @@
                                         </v-row>
                                         <v-row class="d-flex align-center justify-center mr-0 pr-0"
                                             v-if="sectionSecondSelectedClause.length > 0 && sectionSecondSelectedClause.find(c => c.name === clause.name) !== undefined">
-                                            <v-btn icon flat density="compact" small
+                                            <v-btn v-if="checkUserPermissions([UserRoleEnums.SUPER_ADMIN])"
+                                            icon flat density="compact" small
                                                 @click="selectCommon(clause, 'edit')">
                                                 <v-icon>mdi-pencil</v-icon>
                                             </v-btn>
@@ -102,7 +102,8 @@
                                         </v-row>
                                         <v-row class="d-flex align-center justify-center mr-0 pr-0"
                                             v-if="sectionThirdSelectedClause.length > 0 && sectionThirdSelectedClause.find(c => c.name === clause.name) !== undefined">
-                                            <v-btn icon flat density="compact" small
+                                            <v-btn v-if="checkUserPermissions([UserRoleEnums.SUPER_ADMIN])"
+                                            icon flat density="compact" small
                                                 @click="selectCommon(clause, 'edit');">
                                                 <v-icon>mdi-pencil</v-icon>
                                             </v-btn>
@@ -192,8 +193,9 @@
 import RichTextEditorPopup from "../popups/RichTextEditorPopup.vue";
 import { WorkFlowEnums } from "@/commons/enums";
 import Service from "@/services/api.service";
-import { CommonEnums } from "@/commons/enums";
-import { mapActions } from "vuex";
+import { CommonEnums,UserRoleEnums } from "@/commons/enums";
+import { mapActions, mapGetters } from "vuex";
+import CommonFunctions from "@/commons/CommonFunctions";
 
 
 export default {
@@ -204,6 +206,8 @@ export default {
 
     data() {
         return {
+            UserRoleEnums,
+
             sectionFirstSelectedClause: [],
             sectionSecondSelectedClause: [],
             sectionThirdSelectedClause: [],
@@ -249,6 +253,7 @@ export default {
     },
 
     computed: {
+        ...mapGetters(["getUser", "getUserDetails"]),
         show: {
             get() {
                 return this.$attrs.modelValue
@@ -499,6 +504,10 @@ export default {
                     }
                 )
             }
+        },
+
+        checkUserPermissions(permission) {
+            return CommonFunctions.checkUserPermissions(this.getUser, permission);
         },
 
     }

@@ -939,13 +939,14 @@
             </v-container>
 
             <v-container class="ma-0 mb-3">
-                <v-expansion-panels expand focusable>
+                <v-expansion-panels expand focusable
+                    :disabled="!selectedBuyer">
                     <v-expansion-panel>
                             <v-expansion-panel-title>
-                                <span>Legal Agreement</span>
-                                <v-btn class="ml-3" @click="showAgreementClauseSelectPopup = true">
+                                <span>Leese Agreement</span>
+                                <v-btn class="ml-3" @click="showAgreementClauseSelectPopup = true" v-if="!legalAgreement" >
                                     <v-icon variant="flat" start class="bg-grey rounded-lg">mdi-plus</v-icon>
-                                    Legal Agreement
+                                    Leese Agreement
                                 </v-btn>
                             </v-expansion-panel-title>
                             <v-expansion-panel-text>
@@ -976,7 +977,8 @@
                                                 <v-btn @click="viewAgreement()">
                                                     Copy Agreement
                                                 </v-btn>
-                                                <v-btn class="ml-2" @click="showRichTextEditorPopup = true">
+                                                <v-btn class="ml-2" @click="showRichTextEditorPopup = true"
+                                                    v-if="checkUserPermissions([UserRoleEnums.BDE,UserRoleEnums.CEO,UserRoleEnums.SUPER_ADMIN,UserRoleEnums.FRANCHISEE,UserRoleEnums.MANAGER,UserRoleEnums.STAFF,UserRoleEnums.TC])">
                                                     View Agreement
                                                 </v-btn>
                                                 <v-btn icon flat small @click="deleteWorkflow(legalAgreementWorkflow.id, WorkFlowEnums.LEGAL_AGREEMENT)" >
@@ -990,12 +992,12 @@
                                     <v-row>
                                         <v-checkbox 
                                         hide-details density="compact"
-                                        label="Shared With Landlord" v-model="legalAgreementObject.landLordAgreed" :value="true"></v-checkbox>
+                                        label="Shared With Landlord" v-model="legalAgreementObject.sharedWithLandlord" :value="true"></v-checkbox>
                                     </v-row>
                                     <v-row>
                                         <v-checkbox 
                                         hide-details density="compact"
-                                        label="Landlord Agreed" v-model="legalAgreementObject.sharedWithLandlord" :value="true"></v-checkbox>
+                                        label="Landlord Agreed" v-model="legalAgreementObject.landLordAgreed" :value="true"></v-checkbox>
                                     </v-row>
                                     <v-row>
                                         <v-checkbox 
@@ -1004,7 +1006,7 @@
                                     </v-row>
                                     <v-row>
                                         <v-spacer></v-spacer>
-                                        <v-btn>Save Details</v-btn>
+                                        <v-btn @click="saveAgreementDetails()" >Save Details</v-btn>
                                         <v-spacer></v-spacer>
                                     </v-row>
                                 </v-col>
@@ -1319,12 +1321,11 @@ import BuyerAppointmentPopUp from "./BuyerAppointmentPopUp.vue";
 import InventoryCreatePopup from "./popups/InventoryCreatePopup.vue";
 import InventoryViewPopup from "./popups/InventoryViewPopup.vue";
 import complianceChecklist from "./complianceChecklist.vue";
-import { WorkFlowEnums,RichTextEditorEnums } from "@/commons/enums";
-import { mapActions } from "vuex";
+import { WorkFlowEnums,RichTextEditorEnums,UserRoleEnums } from "@/commons/enums";
+import { mapActions,mapGetters } from "vuex";
 import AddOffer from "./AddOffer.vue";
 import AgreementClauseSelectPopup from './popups/AgreementClauseSelectPopup.vue';
 import RichTextEditorPopup from "./popups/RichTextEditorPopup.vue";
-
 
 export default {
 
@@ -1341,6 +1342,7 @@ export default {
         return {
             WorkFlowEnums,
             RichTextEditorEnums,
+            UserRoleEnums,
 
             showInventryPopup: false,
             showInventryViewPopup: false,
@@ -1499,8 +1501,15 @@ export default {
         },
     },
 
+    computed: {
+        ...mapGetters(["getUser", "getUserDetails"]),
+    },
+
     methods: {
         ...mapActions(["setProcessing"]),
+        checkUserPermissions(permission) {
+            return CommonFunctions.checkUserPermissions(this.getUser, permission);
+        },
         addBuyerAppointment() {
             console.log(this.calanderList);
             this.appointmentCouut++;
@@ -1931,6 +1940,11 @@ export default {
                                 } else if(workflowType === WorkFlowEnums.LEGAL_AGREEMENT){
                                     this.legalAgreementWorkflow = response.data[0];
                                     this.legalAgreement = [response.data[0].data.agreementWithTags];
+                                    this.legalAgreementObject = {
+                                        sharedWithLandlord: response.data[0].data.sharedWithLandlord != null ? response.data[0].data.sharedWithLandlord : false,
+                                        landLordAgreed: response.data[0].data.landLordAgreed != null ? response.data[0].data.landLordAgreed :  false,
+                                        sharedWithTenant: response.data[0].data.sharedWithTenant != null? response.data[0].data.sharedWithTenant : false,
+                                    }
                                 }
 
                             } else {
@@ -1938,7 +1952,12 @@ export default {
                                     this.inventoryItems = [];
                                 } else if(workflowType === WorkFlowEnums.LEGAL_AGREEMENT) {
                                     this.legalAgreementWorkflow= null;
-                                    this.legalAgreement = [];
+                                    this.legalAgreement = null;
+                                    this.legalAgreementObject = {
+                                        sharedWithLandlord: false,
+                                        landLordAgreed: false,
+                                        sharedWithTenant: false,
+                                    }
                                     console.log("Legal Agreement Items :" + response.data);
                                 }
                             }
@@ -1972,6 +1991,11 @@ export default {
                     } else if(workflowType === WorkFlowEnums.LEGAL_AGREEMENT) {
                         this.legalAgreementWorkflow = response.data;
                         this.legalAgreement = [response.data.data.agreementWithTags];
+                        this.legalAgreementObject = {
+                            sharedWithLandlord: response.data.data.sharedWithLandlord,
+                            landLordAgreed: response.data.data.landLordAgreed,
+                            sharedWithTenant: response.data.data.sharedWithTenant,
+                        }
                     }
                     
                 },
@@ -2064,14 +2088,13 @@ export default {
 
         saveAgreementDetails(){
 
-            console.log(
-                this.legalAgreementObject
-            );
-
-            // this.saveWorkflow(this.legalAgreementWorkflow.id, WorkFlowEnums.LEGAL_AGREEMENT, {
-            //     agreementWithTags: this.legalAgreement.data.agreementWithTags,
-            //     agreementText: this.legalAgreement.data.agreementText
-            // });
+            this.saveWorkflow(this.legalAgreementWorkflow.id, WorkFlowEnums.LEGAL_AGREEMENT, {
+                agreementWithTags: this.legalAgreementWorkflow.data.agreementWithTags,
+                agreementText: this.legalAgreementWorkflow.data.agreementText,
+                sharedWithLandlord: this.legalAgreementObject.sharedWithLandlord,
+                landLordAgreed: this.legalAgreementObject.landLordAgreed,
+                sharedWithTenant: this.legalAgreementObject.sharedWithTenant,
+            });
         }
 
 

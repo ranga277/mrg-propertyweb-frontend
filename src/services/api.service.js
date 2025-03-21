@@ -817,6 +817,17 @@ class Service {
         options.method = Methods.GET;
         CALLERS.caller(options, callback, errorCallback);
     }
+
+    updateChecklistItem(options, callback, errorCallback) {
+        options.url = `/properties/${options.id}/promotion/${options.promotionId}/checklist`;
+        options.method = Methods.POST;
+        CALLERS.caller(options, callback, errorCallback);
+    }
+
+
+
+
+
     getEmailTempalte(options, callback, errorCallback) {
         options.url = "/common/list";
         options.method = Methods.POST;
