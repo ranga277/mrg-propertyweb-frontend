@@ -351,6 +351,18 @@ export default {
 
           ],
         },
+        {
+          title: "Documents",
+          value: "Documents",
+          prependIcon: "mdi-file-document-outline",
+          appendIcon: "mdi-chevron-right",
+          activeColor: "#19CAD0",
+          baseColor: "#3A3A3A",
+          redirect: "/documents",
+          permission: [
+            UserRoleEnums.CEO,
+          ],
+        },
       ],
       selectedNav: {
         name: "Dashboard",

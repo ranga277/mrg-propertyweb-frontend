@@ -615,6 +615,12 @@ class Service {
     CALLERS.caller(options, callback, errorCallback);
   }
 
+  updateCommonWithGated(options, callback, errorCallback) {
+    options.url = `/common/object/`;
+    options.method = Methods.PUT;
+    CALLERS.caller(options, callback, errorCallback);
+  }
+
   //Google calendar
   createEvent(options, callback, errorCallback) {
     options.url =

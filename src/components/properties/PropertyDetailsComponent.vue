@@ -111,7 +111,7 @@
 
             <v-btn
               @click="
-                getCommonWithGated(CommonEnums.PROPERTY_SELECTION_CRITERIA_DOC)
+                getCommonWithGated(CommonEnums.USER_GUIDE_DOC,CommonEnums.PROPERTY_SELECTION_CRITERIA_DOC)
               "
               color="primary"
               variant="text"
@@ -124,7 +124,7 @@
             </v-btn>
             <v-btn
               @click="
-                getCommonWithGated(CommonEnums.DATA_VERIFICATION_PROCESS_DOC)
+                getCommonWithGated(CommonEnums.USER_GUIDE_DOC,CommonEnums.DATA_VERIFICATION_PROCESS_DOC)
               "
               color="primary"
               variant="text"
@@ -137,9 +137,7 @@
             </v-btn>
             <v-btn
               @click="
-                getCommonWithGated(
-                  CommonEnums.COMPANY_INTRODUCTION_CRITERIA_DOC
-                )
+                getCommonWithGated(CommonEnums.USER_GUIDE_DOC,CommonEnums.COMPANY_INTRODUCTION_CRITERIA_DOC)
               "
               color="primary"
               variant="text"
@@ -1420,7 +1418,7 @@ export default {
       return CommonFunctions.numberWithCommas(data);
     },
 
-    getCommonWithGated(type) {
+    getCommonWithGated(type,name) {
       CommonEnums;
 
       this.setProcessing(true);
@@ -1434,38 +1432,18 @@ export default {
         options,
         (response) => {
           this.setProcessing(false);
-          console.log("response", response.data);
 
-          switch (type) {
-            case CommonEnums.PROPERTY_SELECTION_CRITERIA_DOC:
-              if (response.data && response.data.length > 0) {
-                this.criteriaText = response.data[0];
-                this.criteriaData = [`<p>${this.criteriaText.body}</p>`]
+          if(response.data && response.data.length > 0) {
+            if(type === CommonEnums.USER_GUIDE_DOC){
+              for (let i = 0; i < response.data.length; i++) {
+                if(name === response.data[i].name){
+                  this.criteriaText = response.data[i].value.contentText;
+                  this.criteriaData = [`${response.data[i].value.content}`]
+                  this.selectedCriteriaType = name;
+                  this.showCriteriaDialog = true;
+                }
               }
-              this.selectedCriteriaType =
-                CommonEnums.PROPERTY_SELECTION_CRITERIA_DOC;
-              this.showCriteriaDialog = true;
-              break;
-            case CommonEnums.DATA_VERIFICATION_PROCESS_DOC:
-              if (response.data && response.data.length > 0) {
-                this.criteriaText = response.data[0];
-                this.criteriaData = [`<p>${this.criteriaText.body}</p>`]
-              }
-              this.selectedCriteriaType =
-                CommonEnums.DATA_VERIFICATION_PROCESS_DOC;
-              this.showCriteriaDialog = true;
-              break;
-            case CommonEnums.COMPANY_INTRODUCTION_CRITERIA_DOC:
-              if (response.data && response.data.length > 0) {
-                this.criteriaText = response.data[0];
-                this.criteriaData = [`<p>${this.criteriaText.body}</p>`]
-              }
-              this.selectedCriteriaType =
-                CommonEnums.COMPANY_INTRODUCTION_CRITERIA_DOC;
-              this.showCriteriaDialog = true;
-              break;
-            default:
-              break;
+            }
           }
           // this.commonWithGated = response.data;
         },

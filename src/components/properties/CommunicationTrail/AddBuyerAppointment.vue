@@ -980,14 +980,14 @@
                                                     />                                                
                                             </v-row>
                                             <v-row align="center" justify="center">
-                                                <v-btn @click="viewAgreement()">
+                                                <!-- <v-btn>
                                                     Copy Agreement
-                                                </v-btn>
+                                                </v-btn> -->
                                                 <v-btn class="ml-2" @click="showRichTextEditorPopup = true"
                                                     v-if="checkUserPermissions([UserRoleEnums.BDE,UserRoleEnums.CEO,UserRoleEnums.SUPER_ADMIN,UserRoleEnums.FRANCHISEE,UserRoleEnums.MANAGER,UserRoleEnums.STAFF,UserRoleEnums.TC])">
                                                     View Agreement
                                                 </v-btn>
-                                                <v-btn icon flat small @click="deleteWorkflow(legalAgreementWorkflow.id, WorkFlowEnums.LEGAL_AGREEMENT)" >
+                                                <v-btn class="ml-3" icon flat small @click="deleteWorkflow(legalAgreementWorkflow.id, WorkFlowEnums.LEGAL_AGREEMENT)" >
                                                         <v-icon>
                                                             mdi-delete
                                                         </v-icon>
@@ -1300,15 +1300,6 @@
             :inventoryWorkflowId="inventoryWorkflowId"
         />
 
-        <!-- <AgreementClauseSelectPopup  
-            v-model="showAgreementClauseSelectPopup"
-            :selectedBuyer="selectedBuyer"
-            :selectedProperty="propertyDetailObj"
-            @closed="() => {
-                loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
-            }"
-        /> -->
-
         <RichTextEditorPopup
             v-model="showRichTextEditorPopup"
             :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
@@ -1330,7 +1321,6 @@ import complianceChecklist from "./complianceChecklist.vue";
 import { WorkFlowEnums,RichTextEditorEnums,UserRoleEnums,CommonEnums,PropertyTypeEnums } from "@/commons/enums";
 import { mapActions,mapGetters } from "vuex";
 import AddOffer from "./AddOffer.vue";
-// import AgreementClauseSelectPopup from './popups/AgreementClauseSelectPopup.vue';
 import RichTextEditorPopup from "./popups/RichTextEditorPopup.vue";
 
 export default {
@@ -1340,7 +1330,6 @@ export default {
         InventoryCreatePopup,
         AddOffer,
         InventoryViewPopup,
-        // AgreementClauseSelectPopup,
         RichTextEditorPopup,
         complianceChecklist,
     },
@@ -1353,7 +1342,6 @@ export default {
             showInventryPopup: false,
             showInventryViewPopup: false,
 
-            showAgreementClauseSelectPopup: false,
             legalAgreementWorkflow: null,
             legalAgreement: null,
             legalAgreementObject: {
@@ -1700,6 +1688,7 @@ export default {
         },
 
         getWorkFlows(workFlowType) {
+            this.setProcessing(true);
             const options = {
                 data: {
                     pid: this.propertyDetailObj.pid,
@@ -1728,9 +1717,11 @@ export default {
                         this.tenantVettingList = response.data;
                         this.setTenantVetting();
                     }
+                    this.setProcessing(false);
                 },
                 (error) => {
                     console.log(error);
+                    this.setProcessing(false);
                 }
             );
         },
@@ -1805,6 +1796,7 @@ export default {
         },
 
         getDetailLists(detailType) {
+            this.setProcessing(true);
             const options = {
                 data: {
                     pid: this.propertyDetailObj.pid,
@@ -1817,6 +1809,7 @@ export default {
             Service.getBuyerAppointments(
                 options,
                 (response) => {
+                    
                     if (detailType === "appointment") {
                         this.buyerAppoinments = response.data;
                         this.appointmentCouut = this.buyerAppoinments.length
@@ -1826,8 +1819,10 @@ export default {
                         this.tenantVettingList = response.data;
                         this.setTenantVetting();
                     }
+                    this.setProcessing(false);
                 },
                 (error) => {
+                    this.setProcessing(false);
                     console.log(error);
                 }
             );
@@ -1938,6 +1933,7 @@ export default {
 
         loadWorkflow(workflowType = WorkFlowEnums.INVENTORY) {
             if (this.propertyDetailObj && this.selectedBuyer) {
+                this.setProcessing(true);
                 const options = {
                     data: {
                         pid: this.propertyDetailObj.pid,
@@ -1949,6 +1945,7 @@ export default {
                 Service.getBuyerAppointments(
                         options,
                         (response) => {
+                            
                             console.log("Inventory Items :" , response.data);
                             if(response.data.length > 0){
                                 if(workflowType === WorkFlowEnums.INVENTORY){
@@ -1984,15 +1981,21 @@ export default {
                                     console.log("Legal Agreement Items :" + response.data);
                                 }
                             }
+
+                            this.setProcessing(false);
+
                         },
                         (error) => {
                             console.log(error);
+                            this.setProcessing(false);
                         }
                     );
             }
         },
 
         saveWorkflow(id, workflowType = WorkFlowEnums.INVENTORY, data = {}){
+            this.setProcessing(true);
+
             const options = {
                 data: {
                     id:id,
@@ -2020,10 +2023,15 @@ export default {
                             sharedWithTenant: response.data.data.sharedWithTenant,
                         }
                     }
+
+                    this.setProcessing(false);
+
                     
                 },
                 (error) => {
                     console.log(error);
+                    this.setProcessing(false);
+
                 }
             );
         },
@@ -2079,7 +2087,6 @@ export default {
                 "saveAgreement",
                 agreementText
             );
-            this.setProcessing(true);
 
             this.saveWorkflow(this.legalAgreementWorkflow ? this.legalAgreementWorkflow.id : null, WorkFlowEnums.LEGAL_AGREEMENT, {
                 agreementWithTags: agreementWithTags,

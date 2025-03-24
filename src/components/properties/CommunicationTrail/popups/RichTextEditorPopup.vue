@@ -83,7 +83,7 @@ export default {
                 },
                 placeholder: '',
                 theme: 'snow'
-            }
+            },
 
         }
     },
@@ -166,10 +166,10 @@ export default {
                         clausesTemp = [...clausesTemp, ...contentArray];
 
                     }
-                    console.log(clausesTemp);
+                    // console.log(clausesTemp);
                     this.editor = clausesTemp.join('');
                 } else if (this.documentType === RichTextEditorEnums.DOCUMENT_VIEW) {
-                    console.log(propItems);
+                    // console.log(propItems);
                     this.editor = propItems.join('\n');
                 }
             }
@@ -178,12 +178,12 @@ export default {
 
         onEditorChange({ delta, oldContent, sources }) {
             delta, oldContent, sources;
-            console.log(this.editor);
+            // console.log(this.editor);
         },
 
         saveEditor() {
-            console.log(this.editor);
-            console.log(this.$refs.qeditor.getText());
+            // console.log(this.editor);
+            // console.log(this.$refs.qeditor.getText());
             this.$emit('save', this.editor, this.$refs.qeditor.getText());
             this.close();
         },
