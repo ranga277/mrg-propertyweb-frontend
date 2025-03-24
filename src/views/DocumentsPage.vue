@@ -6,31 +6,34 @@
                 <v-card style="height: 95vh; overflow-y: scroll;" class="px-3 py-3">
                     <v-container>
                         <v-row>
-                            Documents Page
+                            <p class="main-txt-color-class" style="font-size: 23px;font-weight: bold;">
+                                Documents Page
+                            </p>
                         </v-row>
 
                         <v-row class="pt-3">
                             <v-autocomplete label="Select Type" :items="commonTypesList" v-model="selectedType"
-                                item-title="text" autocomplete variant="outlined" hide-details
+                                item-title="text" autocomplete variant="outlined" hide-details clearable
                                 density="compact"></v-autocomplete>
                         </v-row>
                         <v-row class="pt-3">
-                            <v-autocomplete label="Select Agreement Document" :items="commonNamesList" :disabled="!selectedType"
-                                v-model="selectedCommonName" item-title="text" autocomplete variant="outlined"
-                                hide-details density="compact"></v-autocomplete>
+                            <v-autocomplete label="Select Agreement Document" :items="commonNamesList"
+                                :disabled="!selectedType" v-model="selectedCommonName" item-title="text" autocomplete
+                                variant="outlined" clearable hide-details density="compact"></v-autocomplete>
                         </v-row>
 
                         <v-row class="pt-3">
-                            <v-btn :disabled="!selectedType && !selectedCommonName" variant="outlined" color="primary" @click="saveDocument()">Save</v-btn>
+                            <v-btn v-if="checkUserPermissions([UserRoleEnums.CEO, UserRoleEnums.SUPER_ADMIN])"
+                            :disabled="!selectedType && !selectedCommonName" variant="outlined" color="primary"
+                                @click="saveDocument()">Save</v-btn>
                             <v-spacer></v-spacer>
-                            <v-btn variant="outlined" color="primary" @click="createNewDocumentDialog = true">Create
-                                New</v-btn>
+                            <v-btn v-if="checkUserPermissions([UserRoleEnums.CEO, UserRoleEnums.SUPER_ADMIN])"
+                            variant="outlined" color="primary" @click="createNewDocumentDialog = true" :disabled="!selectedType" >
+                                Create New</v-btn>
                         </v-row>
-
                         <v-row class="pt-3">
                             <v-col>
-                                <quill-editor v-model:content="editor" ref="qeditor" :content-type="'html'"
-                                    theme="snow" />
+                                <quill-editor v-model:content="editor" ref="qeditor" :content-type="'html'" :read-only="!checkUserPermissions([UserRoleEnums.CEO, UserRoleEnums.SUPER_ADMIN])" theme="snow" />
                             </v-col>
                         </v-row>
 
@@ -41,8 +44,8 @@
         </v-row>
     </div>
 
-    <v-dialog v-model="createNewDocumentDialog" scrollable persistent :overlay="false">
-        <v-card>
+    <v-dialog v-model="createNewDocumentDialog" scrollable persistent :overlay="false" height="90vh" max-width="90vw">
+        <v-card height="90vh" max-width="90vw">
             <v-card-title>
                 Create New Document
             </v-card-title>
@@ -55,14 +58,14 @@
                 </v-row>
                 <v-row>
                     <v-col cols="12">
-                        <quill-editor v-model:content="newDocumentContent" ref="qeditor" :content-type="'html'"
+                        <quill-editor v-model:content="newDocumentContent" ref="qeditorCreate" :content-type="'html'"
                             theme="snow" />
                     </v-col>
                 </v-row>
             </v-card-text>
             <v-card-actions>
                 <v-btn @click="createNewDocumentDialog = false" color="primary">Cancel</v-btn>
-                <v-btn @click="createNewDocumentDialog = false" color="primary">Save</v-btn>
+                <v-btn @click="createDocument()" color="primary">Save</v-btn>
             </v-card-actions>
         </v-card>
     </v-dialog>
@@ -70,10 +73,14 @@
 </template>
 
 <script>
-import { CommonEnums } from "@/commons/enums";
+import { CommonEnums, UserRoleEnums } from "@/commons/enums";
 import { QuillEditor } from '@vueup/vue-quill'
 import '@vueup/vue-quill/dist/vue-quill.snow.css';
 import Service from "@/services/api.service";
+import { mapGetters } from "vuex";
+import CommonFunctions from "@/commons/CommonFunctions";
+
+
 
 export default {
     components: {
@@ -81,6 +88,9 @@ export default {
     },
     data() {
         return {
+            UserRoleEnums,
+
+            
             editor: null,
 
             commonTypesList: [],
@@ -91,12 +101,24 @@ export default {
 
             createNewDocumentDialog: false,
             newDocumentContent: null,
+            newDocumentName: null,
 
         }
     },
 
     mounted() {
-        const commonKeys = Object.keys(CommonEnums);
+        // const commonKeys = Object.keys(CommonEnums);
+
+        const commonKeys = [];
+
+        if(this.checkUserPermissions([UserRoleEnums.CEO, UserRoleEnums.SUPER_ADMIN,UserRoleEnums.TC])){
+            commonKeys.push(CommonEnums.AGREEMENT_CLAUSE,);
+            commonKeys.push(CommonEnums.AGREEMENT_TEMPLATE,);
+            commonKeys.push(CommonEnums.INVENTORY_INFORMATION_DOC,);
+            commonKeys.push(CommonEnums.USER_GUIDE_DOC);
+        } else if(this.checkUserPermissions([UserRoleEnums.FRANCHISEE, UserRoleEnums.DATA_ENTRY,  UserRoleEnums.BDE])){
+            commonKeys.push(CommonEnums.USER_GUIDE_DOC);
+        }
 
         const documentsObjectList = [];
 
@@ -119,9 +141,8 @@ export default {
     watch: {
 
         selectedType: function (val) {
-            console.log(val);
+            this.editor = null;
             if (val) {
-                this.editor = null;
                 this.getCommons(val);
                 this.selectedCommonName = null;
             }
@@ -131,7 +152,7 @@ export default {
             if (val) {
                 console.log(val);
                 // this.getCommons(val.name);
-                if(this.selectedType === CommonEnums.AGREEMENT_TEMPLATE){
+                if (this.selectedType === CommonEnums.AGREEMENT_TEMPLATE) {
                     this.editor = `${val.body}`;
                 } else {
                     this.editor = `${val.value.content}`;
@@ -140,9 +161,17 @@ export default {
         }
     },
 
-    methods: {
+    computed: {
+        ...mapGetters(["getUser", "getUserDetails"]),
+    },
 
-        convertList(data,type) {
+    methods: {
+        
+        checkUserPermissions(permission) {
+            return CommonFunctions.checkUserPermissions(this.getUser, permission);
+        },
+
+        convertList(data, type) {
             const commonKeys = data;
 
             const documentsObjectList = [];
@@ -152,7 +181,7 @@ export default {
                 text = text.split('_').join(' ');
                 text = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
 
-                if(type === CommonEnums.AGREEMENT_TEMPLATE){
+                if (type === CommonEnums.AGREEMENT_TEMPLATE) {
                     documentsObjectList.push({
                         text: text,
                         value: commonKeys[i],
@@ -167,7 +196,7 @@ export default {
                 }
 
             }
-            
+
             return documentsObjectList;
         },
 
@@ -213,15 +242,12 @@ export default {
             )
         },
 
-        createCommon(type, name, next) {
+        createCommon(type, name, value, next) {
             const options = {
                 data: {
                     type: type,
                     name: name,
-                    value: {
-                        content: this.editor,
-                        contentText:  this.$refs.qeditor.getText()
-                    }
+                    value: value
                 }
             }
 
@@ -239,7 +265,7 @@ export default {
             )
         },
 
-        updateCommon(type,name,data){
+        updateCommon(type, name, data) {
             const options = {
                 data: {
                     type: type,
@@ -248,7 +274,7 @@ export default {
                 }
             }
 
-            Service.updateCommon(
+            Service.updateCommonWithGated(
                 options,
                 (res) => {
                     console.log(res);
@@ -261,18 +287,29 @@ export default {
 
         saveDocument() {
 
-            // this.updateCommon(this.selectedType, this.selectedCommonName.name, {
-            //     content: this.editor,
-            //     contentText:  this.$refs.qeditor.getText()
-            // });
+            this.updateCommon(this.selectedType, this.selectedCommonName.name, {
+                content: this.editor,
+                contentText:  this.$refs.qeditor.getText()
+            });
+        },
 
-            this.deleteCommon(this.selectedType, this.selectedCommonName.name, () => {
-                this.createCommon(this.selectedType, this.selectedCommonName.name, () => {
+        createDocument(){
+            this.createNewDocumentDialog = false;
+
+            const commonName = this.newDocumentName.split(' ').join('_').toUpperCase();
+
+            this.createCommon(this.selectedType, commonName,
+                {
+                    content: this.newDocumentContent,
+                    contentText: this.$refs.qeditorCreate.getText()
+                },
+                () => {
+                    this.newDocumentName = null;
+                    this.newDocumentContent = null;
                     this.getCommons(this.selectedType);
                 });
-            })
-
-        }
+            
+        },
 
     }
 }

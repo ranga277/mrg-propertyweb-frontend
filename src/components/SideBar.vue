@@ -361,6 +361,13 @@ export default {
           redirect: "/documents",
           permission: [
             UserRoleEnums.CEO,
+            UserRoleEnums.MANAGER,
+            UserRoleEnums.BDE,
+            UserRoleEnums.FRANCHISEE,
+            UserRoleEnums.TC,
+            UserRoleEnums.DATA_ENTRY,
+            UserRoleEnums.STAFF,
+            UserRoleEnums.SUPER_ADMIN
           ],
         },
       ],
