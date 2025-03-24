@@ -134,7 +134,7 @@
                     <v-col cols="auto">
                       <v-icon
                         :color="primaryColor"
-                        :readonly="!canUpdate"
+                        :disabled="!canUpdate"
                         size="40"
                         @click="addNewItem('Paper Names')"
                       >
@@ -192,7 +192,7 @@
                     ></v-select>
                     <v-icon
                       :color="primaryColor"
-                      :readonly="!canUpdate"
+                      :disabled="!canUpdate"
                       size="40"
                       @click="addNewItem('Site Names')"
                       >mdi-plus</v-icon
@@ -225,7 +225,7 @@
                     </v-autocomplete>
                     <v-icon
                       :color="primaryColor"
-                      :readonly="!canUpdate"
+                      :disabled="!canUpdate"
                       size="40"
                       @click="addNewItem('Platform Names')"
                       >mdi-plus</v-icon
@@ -258,7 +258,7 @@
               >
                 <v-col class="pa-0 pr-2" cols="4"> Schedule Dates </v-col>
                 <v-col class="pa-0 pl-2 pt-1" cols="8">
-                  <v-menu
+                  <!-- <v-menu
                     ref="menu"
                     v-model="menu"
                     :readonly="!canUpdate"
@@ -268,8 +268,8 @@
                     transition="scale-transition"
                     offset-y
                     min-width="auto"
-                  >
-                    <template v-slot:activator="{ on, attrs }">
+                  > -->
+                    <!-- <template v-slot:activator="{ on, attrs }"> -->
                       <v-combobox
                         v-model="dates"
                         multiple
@@ -279,16 +279,16 @@
                         variant="outlined"
                         density="compact"
                         hide-details
-                        v-bind="attrs"
-                        v-on="on"
+                        
                       ></v-combobox>
-                    </template>
-                  </v-menu>
+                    <!-- </template> -->
+                  <!-- </v-menu> -->
                   <div class="width:50px;">
                     <v-date-picker
                       v-model="dates"
                       multiple
-                      :readonly="!canUpdate"
+                      :readonly="!canUpdate" 
+                      :disabled="!canUpdate"
                       color="#B12721"
                       width="300px"
                     ></v-date-picker>
@@ -315,7 +315,7 @@
                   >
                     <template v-slot:activator="{ on, attrs }">
                       <v-combobox
-                        v-model="dates"
+                        v-model="formattedDates"
                         multiple
                         chips
                         small-chips
@@ -332,7 +332,8 @@
                     <v-date-picker
                       v-model="dates"
                       multiple
-                      :readonly="!canUpdate"
+                      :readonly="!canUpdate" 
+                      :disabled="!canUpdate"
                       color="#B12721"
                       width="300px"
                     ></v-date-picker>
@@ -558,7 +559,7 @@
                     <v-col cols="auto">
                       <v-icon
                         :color="primaryColor"
-                        :readonly="!canUpdate"
+                        :disabled="!canUpdate"
                         size="40"
                         @click="addNewItem('Demographics')"
                       >
@@ -636,7 +637,7 @@
                     <v-col cols="auto">
                       <v-icon
                         :color="primaryColor"
-                        :readonly="!canUpdate"
+                        :disabled="!canUpdate"
                         size="40"
                         @click="addNewItem('Carrier')"
                       >
@@ -684,7 +685,7 @@
                     </v-autocomplete>
                     <v-icon
                       :color="primaryColor"
-                      :readonly="!canUpdate"
+                      :disabled="!canUpdate"
                       size="40"
                       @click="addNewItem('Ad Size')"
                       >mdi-plus</v-icon
@@ -770,7 +771,7 @@
                     <v-col cols="auto">
                       <v-icon
                         :color="primaryColor"
-                        :readonly="!canUpdate"
+                        :disabled="!canUpdate"
                         size="40"
                         @click="addNewItem('Target Audience')"
                       >
@@ -864,6 +865,7 @@
                   <v-textarea
                     :readonly="!canUpdate"
                     type="text"
+                    v-model="promotionObj.adContent.text"
                     placeholder="Ad text content"
                     density="compact"
                     rows="2"
@@ -967,7 +969,7 @@
                           <v-icon
                             class="mr-3"
                             @click.stop="deleteAttachmentTemp(props.item)"
-                            
+                            :disabled="!canUpdate"
                             >mdi-window-close</v-icon
                           >
                           <!-- <v-btn
@@ -1141,13 +1143,7 @@
                                   <v-icon
                                     class="mr-3"
                                     @click.stop="removeFinalImage(props.item)"
-                                    :disabled="
-                                      this.promotionObj.status ===
-                                        'Published' ||
-                                      this.promotionObj.status ===
-                                        'Re-publish In Progress' ||
-                                      this.promotionObj.status === 'Republished'
-                                    "
+                                    :disabled="!canUpdate"
                                     >mdi-window-close</v-icon
                                   >
                                   <!-- <v-btn
@@ -1175,7 +1171,7 @@
                             <v-icon size="60"> mdi-upload </v-icon>
                             <!-- <p>Drag and drop files here</p> -->
                             <v-btn
-                              :readonly="!canUpdate"
+                              :disabled="!canUpdate"
                               variant="outlined"
                               :color="btnColor"
                               width="200px"
@@ -3127,18 +3123,28 @@ export default {
         promotionType: "Paper Advertisement",
         paperName: [],
         durationWeeks: 0,
+        duration: {
+          type: "",
+          times: 0,
+        },
+        frequency: "",
+        demographics: [],
         adSchedule: [],
         siteName: "",
         platformName: "",
         quantity: 0,
         publishTime: 0,
         adSize: "",
+        boardNumber: 0,
         designCost: 0.0,
         publisingCost: 0.0,
+        carrier: [],
         adContent: {
+          heading: "",
           text: "",
           attachments: [],
         },
+        checklist: {},
         finalAdImage: null,
         adLink: "",
       },
@@ -3190,6 +3196,7 @@ export default {
         },
       ],
       dates: [],
+      menu: false,
       isattachnemt: false,
       deletedAttachments: [],
       showPdfDialog: false,
@@ -3358,6 +3365,17 @@ export default {
     "promotionObj.promotionType"(newVal) {
       this.promotionTypeChanged(newVal);
     },
+    dates: {
+    handler(newDates) {
+      this.formattedDates = newDates.map(date => {
+        if (!date) return null;
+        const d = new Date(date);
+        return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}`;
+      });
+    },
+    deep: true,
+    immediate: true // Ensures it runs on component mount
+  }
     //@change:modelValue="promotionTypeChanged(promotionObj.promotionType)"
     // pid: function (val) {
     //   if (Object.keys(val).length > 0) {
@@ -3527,7 +3545,7 @@ export default {
         //     1000;
         //   this.promotionObj.publishTime = timeEpoch;
         // }
-        this.promotionObj.adSchedule = this.dates;
+        this.promotionObj.adSchedule = this.dates.map(date => (new Date(date).getTime() / 1000));
         this.promotionObj.designCost = Math.round(this.tempDesignCost);
         this.promotionObj.publisingCost = Math.round(this.tempPublishingCost);
         this.promotionObj.demographics = this.selectedDemographics;
@@ -3589,6 +3607,7 @@ export default {
         // ) {
         //   this.promotionObj.publishDate = 0;
         // }
+        
         if (
           this.promotionObj.publishTime == null ||
           this.promotionObj.publishTime == 0
@@ -3630,6 +3649,13 @@ export default {
           typeof this.tempPublishingCost === "string"
             ? Math.round(parseFloat(this.tempPublishingCost.replace(/,/g, "")))
             : Math.round(this.tempPublishingCost);
+
+
+        this.promotionObj.adSchedule = this.dates.map(date => (new Date(date).getTime() / 1000));
+        // this.promotionObj.adSchedule = this.dates;
+        this.promotionObj.demographics = this.selectedDemographics;
+        this.promotionObj.carrier = this.selectedCarrier;
+        this.promotionObj.promotionPlanId = this.promotionPlanId;
         // this.promotionObj.designCost = this.tempDesignCost.toLocaleString('en-US');
         // this.promotionObj.publisingCost = 0;
         const options = {
@@ -4240,14 +4266,17 @@ export default {
           //   this.promotionObj.publishDate != 0
           //     ? new Date(this.promotionObj.publishDate * 1000)
           //     : null;
+          
+          
           this.selectedDemographics = this.promotionObj.demographics;
           this.selectedCarrier = this.promotionObj.carrier;
           if (this.promotionObj.adSchedule.length == 0) {
             this.dates = [];
           } else {
-            this.promotionObj.adSchedule.forEach((element) => {
-              this.dates.push(new Date(element * 1000));
-            });
+            this.dates = this.promotionObj.adSchedule.map(date => (date != 0
+               ? new Date(date * 1000)
+              : null));
+            
           }
 
           this.promotionObj.publishTime =
@@ -4398,6 +4427,7 @@ export default {
       }
       if (type == "Website Advertisement Promotions") {
         console.log("Inside Web ad");
+        await this.getCommon(CommonEnums.PROMOTION_SITE_NAMES);
         if(this.promotionObj.checklist.headingApproved === true ) {
               this.canUpdate = false;
             }
