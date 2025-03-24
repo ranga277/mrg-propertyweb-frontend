@@ -1,43 +1,122 @@
 <template>
-  <v-dialog max-width="500" v-model="dialog">
+  <v-dialog  max-width="800" v-model="dialog" style="min-width:700px;"  >
     <template v-slot:activator="{ props: activatorProps }">
       <v-btn v-bind="activatorProps" :disabled="!buyer || !userEmail"> <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon> Offer Sheet</v-btn>
     </template>
 
     <template v-slot:default="{ isActive }">
       <v-container fill-height class="d-flex justify-center align-center">
-        <v-card title="Offer Sheet" class="pa-4" width="400">
-          <v-card-text class="text-center">
-            <v-row justify="center" no-gutters>
+        <v-card  class="pa-4" width="600">
+
+          <v-card-title class="headline ma-2 d-flex">
+            Offer Sheet
+
+            <v-spacer></v-spacer>
+            <!-- Pushes the cross icon to the right -->
+
+            <v-icon @click="isActive.value = false">mdi-close</v-icon>
+          </v-card-title>
+
+          <v-card-text >
+            <!-- <v-row justify="center" no-gutters>
               <v-col cols="12" class="d-flex justify-center align-center">
                 <v-img :aspect-ratio="1" class="bg-white rounded" src="@/assets/img/googeForm.svg"
                   style="border-radius: 5px; height: 100px; width: 100px; max-width: 100px;" cover></v-img>
               </v-col>
+            </v-row> -->
+            <v-row no-gutters>
+  <v-col cols="12">
+    <v-radio-group v-if="currentGoogleFormId"
+    v-model="radioValue"
+       
+      color="red-darken-3" 
+      label="Created Offer Sheet"
+       class="bold-label"
+    >
+    <div class="d-flex justify-center align-center"
+    :key="index" just >
+      <v-radio 
+        readonly
+        :label="propertyDetailObj.propertyId+': OFFER SHEET'" 
+        value="true">
+      </v-radio>
+      <v-btn color="primary" variant="flat" style="height: 25px;" @click="openOfferSheetTamplate(currentGoogleFormId)">Link</v-btn>
+    </div>
+     
+    </v-radio-group>
+    <v-radio-group v-else
+      v-model="selectedTemplate" 
+      color="red-darken-3" 
+      label="Select a Template"
+       class="bold-label"
+    >
+    <div v-for="(template, index) in offerSheetTemplates" class="d-flex justify-center align-center"
+    :key="index" just >
+      <v-radio 
+       
+        :label="template.name" 
+        :value="template.id">
+      </v-radio>
+      <v-btn color="primary" variant="flat" style="height: 25px;" @click="openOfferSheetTamplate(template.id)">Link</v-btn>
+    </div>
+     
+    </v-radio-group>
+  </v-col>
+</v-row>
+<v-row no-gutters>
+              <v-col md="1">
+                <div class="ma-1">
+                  <span class="label-text-style"> Email</span>
+                </div>
+              </v-col>
+
+              <v-col class="d-flex" md="11">
+                <span class="text-label-style ma-1">:</span>
+
+                <div style="width: 100%; min-width: 300px" >
+                
+                  <v-combobox v-model="emailTo" multiple variant="underlined" chips closable-chips hide-selected
+                    hide-details density="compact">
+                  </v-combobox>
+                </div>
+         
+              </v-col>
             </v-row>
-            <v-row justify="center" no-gutters class="ma-1">
-              <v-col cols="12" class="d-flex justify-center align-center">
-                <v-btn @click="openOfferSheetTamplate">View Sheet Tamplate</v-btn>
+            <v-row no-gutters>
+              <v-col md="1">
+                <div class="ma-1">
+                  <span class="label-text-style"> CC</span>
+                </div>
+              </v-col>
+
+              <v-col class="d-flex" md="11">
+                <span class="text-label-style ma-1">:</span>
+
+                <div style="width: 100%; min-width: 300px" >
+                
+                  <v-combobox v-model="ccTo" multiple variant="underlined" chips closable-chips hide-selected
+                    hide-details density="compact">
+                  </v-combobox>
+                </div>
+         
               </v-col>
             </v-row>
 
 
-            <v-row v-if="currentGoogleFormId" justify="center" no-gutters class="ma-1">
+            <v-row v-if="currentGoogleFormId" justify="center" no-gutters class="ma-2">
               <v-col cols="12" class="d-flex justify-center align-center">
-                <v-btn @click="shareGoogleForm">Share the Offer Sheet</v-btn>
+                <v-btn @click="shareGoogleForm" :disabled="controllCrate">Share the Offer Sheet</v-btn>
               </v-col>
             </v-row>
-            <v-row v-else justify="center" no-gutters class="ma-1">
+            <v-row v-else justify="center" no-gutters class="ma-2">
               <v-col cols="12" class="d-flex justify-center align-center">
-                <v-btn @click="createGoogleForm" >Create & Share the Offer Sheet </v-btn>
+                <v-btn @click="createGoogleForm" :disabled="controllCrate">Create & Share the Offer Sheet </v-btn>
               </v-col>
             </v-row>
 
           </v-card-text>
 
-          <v-card-actions>
-            <v-spacer></v-spacer>
-            <v-btn text="Close" @click="isActive.value = false"></v-btn>
-          </v-card-actions>
+          
         </v-card>
       </v-container>
 
@@ -49,6 +128,9 @@
 <script>
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
+import globals from "@/globals";
+import { PropertyTypeEnums } from "@/commons/enums";
+
 
 
 
@@ -64,6 +146,15 @@ export default {
       currentGoogleFormId:null,
       userEmail:null,
       buyerPrimaryEmail:null,
+      offerSheetTemplates:[],
+      selectedTemplate:null,
+      emailTo:[],
+      ccTo:[],
+      buyerCCEmail:[],
+      seller:null,
+      radioValue: "true",
+      controllCrate:false,
+    
     }
   },
   props: {
@@ -74,18 +165,214 @@ export default {
   },
   mounted(){
     this.searchGoogleForm();
+    this.getOfferSheetTamplate();
+    this.setBuyerEmail();
+    this.getSeller()
 
-  },
+    },
+    watch: {
+      buyer: {
+    handler(newValue, oldValue) {
+      if (newValue !== oldValue) {
+        this.controllCrate=false;
+        this.setBuyerEmail();
+                   
+      }
+    },
+    deep: true // Watch for nested changes
+  }
+    },
   methods: {
-    openOfferSheetTamplate() {
 
-      Service.getOfferSheetTamplate(this.propertyDetailObj.propertyClass, this.propertyDetailObj.rentOrSell);
+    openOfferSheetTamplate(id){
+      window.open(
+        `${globals.GOOGLE_FORM_API}${id}`,
+        "_blank"
+      );
     },
 
-    createGoogleForm() {
-    this.setBuyerEmail();
+    getOfferSheetTamplate() {
+      Service.searchGoogleFormTamplates(
+        (response)=>{
+          
+             if(this,this.propertyDetailObj.rentOrSell=="RENT") {
+              this.offerSheetTemplates=response.rent;
+             }else if(this,this.propertyDetailObj.rentOrSell=="SELL"){
+              this.offerSheetTemplates=response.sell;
+             }
+ 
+            
+     console.log(response);
    
+    
+    
+        },
+        (error)=>{
+          console.log(error);
+          this.Alert.error(
+            error.response
+              ? error?.response?.data?.fault?.description
+              : "Something went wrong !",
+            true
+          );
 
+        }
+      );
+
+     
+    },
+
+    createGoogleForm() { 
+      this.controllCrate=true; 
+    
+    let copyFolderId = "";
+
+    let fileName = "";
+    let newTitle = "";
+    if (
+     this.propertyDetailObj.propertyClass === PropertyTypeEnums.HOUSE &&
+     this.propertyDetailObj.rentOrSell === "SELL"
+    ) {
+      
+      copyFolderId = globals.HOUSE_SELL_FOLDER;
+
+      newTitle=
+            "SALE OF HOUSE AT" +
+            (this.propertyDetailObj.addressAssessmentNo
+              ? this.propertyDetailObj.addressAssessmentNo + ", "
+              : "") +
+            (this.propertyDetailObj.addressStreetName
+              ? this.propertyDetailObj.addressStreetName + ", "
+              : "") +
+            (this.propertyDetailObj.addressTown
+              ? this.propertyDetailObj.addressTown + " "
+              : "") +
+            (this.propertyDetailObj.sellerSalutation &&
+              this.propertyDetailObj.sellerName
+              ? "- OWNED BY " +
+              this.setSellerName(this.propertyDetailObj)
+              : "") +
+            (this.propertyDetailObj.propertyId
+              ? "(" + this.propertyDetailObj.propertyId + ")"
+              : "");
+
+        
+    } else if (
+     this.propertyDetailObj.propertyClass === PropertyTypeEnums.HOUSE &&
+     this.propertyDetailObj.rentOrSell === "RENT"
+    ) {    
+      copyFolderId = globals.HOUSE_RENT_FOLDER;
+      newTitle="LEASE OF HOUSE AT " +
+            (this.propertyDetailObj.addressAssessmentNo
+              ? this.propertyDetailObj.addressAssessmentNo + ", "
+              : "") +
+            (this.propertyDetailObj.addressStreetName
+              ? this.propertyDetailObj.addressStreetName + ", "
+              : "") +
+            (this.propertyDetailObj.addressTown
+              ? this.propertyDetailObj.addressTown + " "
+              : "") +
+            (this.propertyDetailObj.sellerSalutation &&
+              this.propertyDetailObj.sellerName
+              ? "- OWNED BY " +
+              this.setSellerName(this.propertyDetailObj)
+              : "") +
+            (this.propertyDetailObj.propertyId
+              ? "(" + this.propertyDetailObj.propertyId + ")"
+              : "");
+
+
+
+    } else if (
+     this.propertyDetailObj.propertyClass === PropertyTypeEnums.APARTMENT &&
+     this.propertyDetailObj.rentOrSell === "RENT"  
+
+    ) {   
+      copyFolderId = globals.APARTMENT_RENT_FOLDER;
+      newTitle=  "LEASE OF APARTMENT AT " +
+            (this.project?.address ? this.project.address : "") +
+            (this.propertyDetailObj.sellerSalutation &&
+              this.propertyDetailObj.sellerName
+              ? "- OWNED BY " +
+              this.setSellerName(this.propertyDetailObj)
+              : "") +
+            (this.propertyDetailObj.propertyId
+              ? " (" + this.propertyDetailObj.propertyId + ")"
+              : "");
+    } else if (
+     this.propertyDetailObj.propertyClass === PropertyTypeEnums.APARTMENT &&
+     this.propertyDetailObj.rentOrSell === "SELL"
+   
+    ) {    
+      copyFolderId = globals.APARTMENT_SELL_FOLDER;
+      newTitle= "SALE OF APARTMENT AT " +
+      
+
+            (this.propertyDetailObj.sellerSalutation &&
+              this.propertyDetailObj.sellerName
+              ? "- OWNED BY " +
+              this.setSellerName(this.propertyDetailObj)
+              : "") +
+            (this.propertyDetailObj.propertyId
+              ? "(" + this.propertyDetailObj.propertyId + ")"
+              : "");
+    } else if (
+     this.propertyDetailObj.propertyClass === PropertyTypeEnums.LAND &&
+     this.propertyDetailObj.rentOrSell === "SELL"
+    ) {  
+      copyFolderId = globals.LAND_SELL_FOLDER;
+      newTitle=  "SALE OF LAND AT " +
+            (this.propertyDetailObj.addressAssessmentNo
+              ? this.propertyDetailObj.addressAssessmentNo + ", "
+              : "") +
+            (this.propertyDetailObj.addressStreetName
+              ? this.propertyDetailObj.addressStreetName + ", "
+              : "") +
+            (this.propertyDetailObj.addressTown
+              ? this.propertyDetailObj.addressTown + " "
+              : "") +
+            (this.propertyDetailObj.sellerSalutation &&
+              this.propertyDetailObj.sellerName
+              ? "- OWNED BY " +
+              this.setSellerName(this.propertyDetailObj)
+              : "") +
+            (this.propertyDetailObj.propertyId
+              ? "(" + this.propertyDetailObj.propertyId + ")"
+              : "");
+    } else {
+    
+      copyFolderId = globals.LAND_RENT_FOLDER;
+      newTitle="LEASE OF LAND AT " +
+            (this.propertyDetailObj.addressAssessmentNo
+              ? this.propertyDetailObj.addressAssessmentNo + ", "
+              : "") +
+            (this.propertyDetailObj.addressStreetName
+              ? this.propertyDetailObj.addressStreetName + ", "
+              : "") +
+            (this.propertyDetailObj.addressTown
+              ? this.propertyDetailObj.addressTown + " "
+              : "") +
+            (this.propertyDetailObj.sellerSalutation &&
+              this.propertyDetailObj.sellerName
+              ? "- OWNED BY " +
+              this.setSellerName(this.propertyDetailObj)
+              : "") +
+            (this.propertyDetailObj.propertyId
+              ? "(" + this.propertyDetailObj.propertyId + ")"
+              : "");
+    }
+    fileName = this.propertyDetailObj.propertyId + ": OFFER SHEET";
+   
+    
+    const oprions={
+      templateId:this.selectedTemplate,
+      copyFolderId:copyFolderId,
+      fileName:fileName,
+      newTitle:newTitle,
+      propertyObj:this.propertyDetailObj
+
+    }
+    
 
   if(this.buyerPrimaryEmail){
     EventBus.emit("showToast", {
@@ -95,7 +382,7 @@ export default {
         });
       Service.createGoogleForm(
 
-        this.propertyDetailObj,
+       oprions,
 
         (res) => {
           console.log("script excecuted>>>>>", res)
@@ -112,6 +399,39 @@ export default {
       );
     }
 },
+setSellerName(item) {
+      if (item.sellerName.length > 0) {
+        console.log(">>>>>>>>> item.sellerName", this.seller);
+        if (this.seller) {
+
+          if (this.seller.type == "COOPERATE") {
+            return item.sellerName;
+          } else {
+            return item.sellerSalutation + " " + item.sellerName;
+          }
+        }
+      } else {
+        return "---";
+      }
+    },
+    getSeller() {
+      const options = {
+        id: this.propertyDetailObj.sellerId,
+      };
+      console.log(options);
+      Service.getSeller(
+        options,
+        (response) => {
+          this.seller = response.data;
+    
+
+          
+        },
+        (error) => {
+          console.log("Error creating event:", error);
+        }
+      );
+    },
 
     // const email = [
     //       "To: " + this.primaryTo.join(", "),
@@ -129,7 +449,8 @@ export default {
     //     ];
 
     sendEmail() {
-      let toEmail = this.buyerPrimaryEmail[0];
+      let toEmail = this.emailTo;
+      let cc = this.ccTo;
       let formEmail =this.userEmail;
 
      
@@ -156,7 +477,8 @@ export default {
 
 
         const email = [
-          "To:" + toEmail,
+          "To:" + toEmail.join(", "),
+          "Cc:"+ cc.join(","),
           "From:" + formEmail,
           "Subject: Property Offer Sheet",
           "MIME-Version: 1.0",
@@ -190,6 +512,7 @@ export default {
         Service.sendEmail(
           options,
           (response) => {
+           
             EventBus.emit("showToast", {
               type: "update",
               message: "Offer sheet  " + response.data.labelIds[0] +"!",
@@ -200,7 +523,7 @@ export default {
            
           
             this.createOfferSheet()
-            this.dialog = false;
+           
 
           },
           (error) => {
@@ -240,8 +563,12 @@ export default {
         this.propertyDetailObj,
 
         (res) => {
-          console.log("script excecuted>>>>>", res)
+          // console.log("script excecuted>>>>>", res)
           this.currentGoogleFormId=res
+        
+         
+
+          
         
           
 
@@ -254,7 +581,8 @@ export default {
       );
     },
     shareGoogleForm(){
-     this.setBuyerEmail();
+    //  this.setBuyerEmail();
+    this.controllCrate=true;
 
 
     if(this.buyerPrimaryEmail){
@@ -264,9 +592,12 @@ export default {
           toastId: "00001",
         });
       this.sendEmail();
+      this.controllCrate=false;
       }
     },
+
     createOfferSheet(){
+    
       const options={
         data:{
           pid: this.propertyDetailObj.pid,
@@ -302,34 +633,68 @@ export default {
       Service.saveBuyerAppointmentDetails(
         options,
         (response)=>{
+          
+          this.dialog = false;
+          this.controllCrate=false;
           console.log(response.data);
           this.$emit("get-offers");
+          
         },
         (error)=>{
           console.log(error);
+          this.Alert.error(
+            error.response
+              ? error?.response?.data?.fault?.description
+              : "Something went wrong !",
+            true
+          );
+         
         }
 
       )
 
     },
        setBuyerEmail(){
-         if (this.buyer.buyerEmails.length > 0) {
+        this.emailTo=[];
+        this.ccTo=[];
+
+         if (this.buyer?.buyerEmails.length > 0) {
         // this.eventData.inviteesList.push(this.appointmentDetails.buyer.buyerEmails[0]);
+      
 
 
         this.buyerPrimaryEmail = this.buyer.buyerEmails
           .filter((email) => email.type === "Primary")
           .map((email) => email.name);
+ 
 
-          if(!(this.buyerPrimaryEmail.length > 0)){
-           EventBus.emit("showToast", {
+          if(this.buyerPrimaryEmail.length > 0){
+            this.emailTo.push(this.buyerPrimaryEmail[0]);
+            console.log(this.emailTo);
+      
+
+          }else{
+            EventBus.emit("showToast", {
           type: "error",
           message: "Buyer PRIMARY email is not set",
           toastId: "00003",
         });
-        return
 
+                 
+       
+
+             
+        return   
           }
+          this.buyerCCEmail = this.buyer.buyerEmails
+          .filter((email) => email.type === "CC")
+          .map((email) => email.name);
+
+        if(this.buyerCCEmail.length > 0 ){
+          this.ccTo.push(this.buyerCCEmail[0]);
+          console.log(this.ccTo);
+
+        }
 
     
 
@@ -351,3 +716,8 @@ export default {
 }
 
 </script>
+<style scoped>
+ .bold-label .v-label {
+  font-weight: bold;
+}
+</style>
