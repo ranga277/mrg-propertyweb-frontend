@@ -302,12 +302,12 @@
                   @appointment-create-clicked="handleCreate" ref="childRef">
                 </AddAppoinment>
 
-
                 <AddBuyerAppointment v-if="newEntryUserType == 'Buyer'" :calanderList="calanderList"
                   :dialogVisible="dialogVisible" :propertyDetailObj="propertyDetailObj" :selectedBuyer="selectedBuyerId"
-                  ref="childRef" @buyer-appointment-create-clicked="handleCreateBuyerAppointment">
+                  ref="childRef" @buyer-appointment-create-clicked="handleCreateBuyerAppointment" @lease-agreement-appointment-create-clicked="handleCreateLeaseAgreementAppointment">
 
                 </AddBuyerAppointment>
+                
                 <AddAction :newEntryUserType="newEntryUserType" :resetKey="resetKey" :selectedCommunicationTrailEntry="selectedCommunicationTrailEntry
                   " EntryAction="UPDATE" />
                 <div class="d-flex align-center ">
@@ -563,7 +563,7 @@ document, index
 
               <AddBuyerAppointment v-if="newEntryUserType == 'Buyer'" :calanderList="calanderList"
                 :dialogVisible="dialogVisible" :propertyDetailObj="propertyDetailObj" :selectedBuyer="selectedBuyerId"
-                @buyer-appointment-create-clicked="handleCreateBuyerAppointment" ref="childRef">
+                @buyer-appointment-create-clicked="handleCreateBuyerAppointment" @lease-agreement-appointment-create-clicked="handleCreateLeaseAgreementAppointment" ref="childRef">
 
               </AddBuyerAppointment>
 
@@ -1438,6 +1438,15 @@ export default {
 
     handleCreateBuyerAppointment(eventData) {
       console.log("handleCreateBuyerAppointment");
+      console.log(eventData);
+
+      if (this.calendarId) {
+
+        this.createEvent(eventData);
+      }
+    },
+    handleCreateLeaseAgreementAppointment(eventData) {
+      console.log("handleCreateLeaseAgreementAppointment");
       console.log(eventData);
 
       if (this.calendarId) {
