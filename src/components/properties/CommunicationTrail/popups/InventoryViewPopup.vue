@@ -36,7 +36,7 @@
             </v-card-title>
 
             <v-card-text>
-                <v-container class="pa-3 ma-0">
+                <v-container class="pa-2 ma-0">
 
                     <v-row v-if="inventoryItems.length > 0">
                         <template v-for="(item, index) in inventoryItems" :key="index">
@@ -58,6 +58,14 @@
                                             </v-col>
                                             <v-col class="ml-3">
                                                 <v-row no-gutters>
+                                                        <v-col md="3" no-gutters>
+                                                            Image Id
+                                                        </v-col>
+                                                        <v-col no-gutters>
+                                                            : {{ item.image.imageId }}
+                                                        </v-col>
+                                                </v-row>
+                                                <v-row no-gutters>
                                                     <v-col md="3" no-gutters>
                                                         Name
                                                     </v-col>
@@ -74,8 +82,8 @@
                                                     </v-col>
                                                 </v-row>
                                                 <v-row no-gutters>
-                                                    <v-col md="4" no-gutters>
-                                                        Description
+                                                    <v-col md="3" no-gutters>
+                                                        Desc
                                                     </v-col>
                                                     <v-col no-gutters>
                                                         : {{ item.description }}
