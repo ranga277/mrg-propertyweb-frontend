@@ -288,6 +288,7 @@
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
 import { mapActions, mapGetters } from "vuex";
+import { CommonEnums } from "@/commons/enums";
 export default {
   data() {
     return {
@@ -855,7 +856,7 @@ export default {
     getEmailTempalte() {
       const options = {
         data: {
-          type: "AGREEMENT_TEMPLATE",
+          type: CommonEnums.AGREEMENT_TEMPLATE
         },
       };
 
@@ -876,7 +877,7 @@ export default {
 
       const options = {
         data: {
-          type: "AGREEMENT_TEMPLATE",
+          type: CommonEnums.AGREEMENT_TEMPLATE,
           name: this.selectedEmailType,
         },
       };
