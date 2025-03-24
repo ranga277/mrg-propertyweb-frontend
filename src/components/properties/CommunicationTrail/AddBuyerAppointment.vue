@@ -2,7 +2,7 @@
     <div>
         <v-row>
         <v-container>
-            <v-expansion-panels>
+            <v-expansion-panels expand focusable>
                 <v-expansion-panel>
                     <v-expansion-panel-title> Apponinments </v-expansion-panel-title>
                     <v-expansion-panel-text>
@@ -13,7 +13,8 @@
                                 Appointment
                             </v-btn>
                         </v-container>
-                        <v-expansion-panels v-model="openPanel">
+                       
+                        <v-expansion-panels v-model="openPanel" >
                             <v-expansion-panel v-for="(appointment, index) in buyerAppoinments" :key="index"
                                 class="ma-0">
                                 <v-expansion-panel-title>
@@ -327,7 +328,7 @@
                                                             dense v-model="isDateSet" class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
 
-                                                    <v-col cols="12" md="4" class="d-flex align-center">
+                                                    <v-col cols="12" md="4" class="d-flex align-center mt-n4" >
                                                         <input type="date" v-model="eventData.startDate"
                                                             class="rounded-lg pa-2" style="
                                 width: 180px;
@@ -339,7 +340,7 @@
                               " />
                                                     </v-col>
 
-                                                    <v-col cols="12" md="3" class="d-flex align-center">
+                                                    <v-col cols="12" md="3" class="d-flex align-center mt-n4">
                                                         <input type="time" v-model="eventData.startTime"
                                                             class="rounded-lg pa-2" style="
                                 width: 130px;
@@ -353,19 +354,22 @@
                                                 </v-row>
 
                                                 <!-- Reduce space between checkboxes -->
-                                                <v-row no-gutters>
-                                                    <v-col cols="12" class="d-flex flex-column ma-0 pa-0">
-                                                        <v-checkbox label="Landlord available" color="red-darken-3"
-                                                            dense v-model="isLandlordAvaliable"
-                                                            class="ma-0 pa-0"></v-checkbox>
-                                                        <v-checkbox label="Tenant available" color="red-darken-3" dense
-                                                            v-model="isTenantAvailable" class="ma-0 pa-0"></v-checkbox>
-                                                    </v-col>
-                                                </v-row>
+                                                <v-row no-gutters class="ma-0 pa-0 mt-n10">
+  <v-col cols="12" class="d-flex flex-column ma-0 pa-0">
+    <v-checkbox label="Landlord available" color="red-darken-3"  hide-details
+      dense v-model="isLandlordAvaliable"
+      class="ma-0 pa-0"></v-checkbox>
+
+    <v-checkbox label="Tenant available" color="red-darken-3" dense   hide-details
+      v-model="isTenantAvailable" class="ma-0 pa-0 mt-n4"></v-checkbox>
+
+
+  </v-col>
+</v-row>
 
                                                 <v-row no-gutters class="ml-2 mr-2">
                                                     <v-col cols="12" md="6">
-                                                        <v-combobox v-model="selectedOfficer" :items="officerList"
+                                                        <v-combobox v-model="selectedOfficer" :items="officerList" density="compact"
                                                             variant="solo" dense item-value="staffId"
                                                             item-title="displayText"></v-combobox>
                                                         <!--                  
@@ -375,29 +379,31 @@
                                                 v-model="selectedOfficer" class="ma-0 pa-0"></v-select> -->
                                                     </v-col>
 
-                                                    <v-col cols="12" md="6">
+                                                    <v-col cols="12" md="6" class="mt-n2">
                                                         <v-checkbox label="Field Officer available" color="red-darken-3"
                                                             dense v-model="isFieldOfficerAvailable"
                                                             class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
+                                                </v-row>
+                                                    <v-row no-gutters class="ml-2 mr-2">
                                                     <v-col cols="12" md="2">
                                                         <p>Keys:</p>
                                                     </v-col>
-                                                    <v-col cols="12" md="3">
+                                                    <v-col cols="12" md="3" class="ml-n10 mt-n4">
                                                         <v-checkbox label="With Us" color="red-darken-3" dense
                                                             v-model="isKeyWithUs" class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
-                                                    <v-col cols="12" md="5">
+                                                    <v-col cols="12" md="5"  class="ml-n5 mt-n4">
                                                         <v-checkbox label="With the Landlord" color="red-darken-3" dense
                                                             v-model="isKeyWithLandlord" class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
                                                 </v-row>
-                                                <v-col cols="12" class="d-flex justify-center">
+                                                <v-col cols="12" class="d-flex justify-center mt-n7 ">
                                                     <!-- <v-btn class="ma-1" @click="openBuyerAppointmant=true">
                                     Create Appoinment
                                 </v-btn> -->
 
-                                                    <BuyerAppointmentPopUp :calanderList="calanderList"
+                                                    <BuyerAppointmentPopUp :calanderList="calanderList" 
                                                         :propertyDetailObj="propertyDetailObj"
                                                         @appointment-create-clicked="handleCreate" ref="childRef"
                                                         :dialogVisible="openBuyerAppointmant" :appointmentDetails="{
@@ -600,8 +606,8 @@
             </v-expansion-panels>
         </v-container>
 
-        <v-container>
-            <v-expansion-panels v-model="openPanelTenant" :disabled="!selectedBuyer">
+        <v-container class="mt-n6">
+            <v-expansion-panels v-model="openPanelTenant" :disabled="!selectedBuyer" expand focusable>
                 <v-expansion-panel>
                     <v-expansion-panel-title>
                         Tenant Vetting Checklist
@@ -728,8 +734,8 @@
         </v-container>
 
       
-            <v-container class="ma-0 mb-3">
-                <v-expansion-panels>
+            <v-container class="ma-0 mt-n6">
+                <v-expansion-panels expand focusable>
                     <v-expansion-panel class="ma-0">
                         <v-expansion-panel-title> Offer Sheets </v-expansion-panel-title>
                         <v-expansion-panel-text>
@@ -745,96 +751,96 @@
                                         Offer {{ index + 1 }} - {{ formatedDate(offer.createdAt) }}
                                     </v-expansion-panel-title>
                                     <v-expansion-panel-text>
-                                        <v-row no-gutters>
+                                        <v-row no-gutters class="ma-0 pa-0 mt-n2">
                                             <v-col cols="12">
-                                                <v-checkbox label="Offer  and info Sheet sent and client responded"
+                                                <v-checkbox label="Offer  and info Sheet sent and client responded" hide-details
                                                     v-model="offer.data.offerInfoSheetResponded" color="red-darken-3"
-                                                    dense class="ma-0 pa-0"></v-checkbox>
+                                                    dense class="ma-0 pa-0 mt-n3"></v-checkbox>
                                             </v-col>
                                         </v-row>
-                                        <v-row no-gutters>
+                                        <v-row no-gutters class="ma-0 pa-0 mt-n2">
                                             <v-col cols="12">
-                                                <v-checkbox label="Client declined to submit an offer"
-                                                    color="red-darken-3" dense class="ma-0 pa-0"
+                                                <v-checkbox label="Client declined to submit an offer" hide-details
+                                                    color="red-darken-3" dense class="ma-0 pa-0 mt-n5"
                                                     v-model="offer.data.clientDeclinedOffer"></v-checkbox>
                                             </v-col>
                                         </v-row>
-                                        <v-row no-gutters>
+                                        <v-row no-gutters class="ma-0 pa-0 mt-n2">
                                             <v-label>Current landlord information of this tenant</v-label>
                                             <v-col cols="12">
                                                 <v-radio-group color="red-darken-3"
                                                     v-model="offer.data.currentLandlordInfoOfTenant">
-                                                    <v-radio label="Provided" value="Provided"></v-radio>
-                                                    <v-radio label="Not applicable" value="Not applicable"></v-radio>
+                                                    <v-radio label="Provided" value="Provided" class="ma-0 pa-0 mt-n1"></v-radio>
+                                                    <v-radio label="Not applicable" value="Not applicable" class="ma-0 pa-0 mt-n3"></v-radio>
                                                 </v-radio-group>
                                             </v-col>
-                                        </v-row>
-                                        <v-expansion-panels>
+                                        </v-row >
+                                        <v-expansion-panels expand focusable>
                                             <v-expansion-panel>
                                                 <v-expansion-panel-title>
                                                     Buyer Offer Details:
                                                 </v-expansion-panel-title>
                                                 <v-expansion-panel-text>
-                                                    <v-row no-gutters>
+                                                    <v-row no-gutters class="ma-0 pa-0 mt-n2 ">
                                                         <v-col cols="12">
                                                             <v-checkbox label="Share Offer with Landlord"
-                                                                color="red-darken-3" dense class="ma-0 pa-0"
+                                                                color="red-darken-3" dense class="ma-0 pa-0 mt-n3"
                                                                 v-model="offer.data.shareOfferwithLandlord"></v-checkbox>
                                                         </v-col>
                                                     </v-row>
 
-                                                    <v-row no-gutters>
+                                                    <v-row no-gutters class="ma-0 pa-0 mt-n7">
                                                         <v-label>Received Feedback from Landlord </v-label>
                                                         <v-col cols="12">
                                                             <v-radio-group color="red-darken-3"
                                                                 v-model="offer.data.receivedFeedback">
-                                                                <v-radio label="Agreed" value="Agreed"></v-radio>
-                                                                <v-radio label="Disagreed" value="Disagreed"></v-radio>
+                                                                <v-radio label="Agreed" value="Agreed"  class="ma-0 pa-0 mt-n1"></v-radio>
+                                                                <v-radio label="Disagreed" value="Disagreed" class="ma-0 pa-0 mt-n3"></v-radio>
                                                             </v-radio-group>
                                                         </v-col>
                                                     </v-row>
-                                                    <v-expansion-panels>
+                                                    <v-expansion-panels expand focusable>
                                                         <v-expansion-panel>
                                                             <v-expansion-panel-title>
                                                                 Negotiate Terms Checklist (Based on Tenants
                                                                 Remarks):
                                                             </v-expansion-panel-title>
                                                             <v-expansion-panel-text>
-                                                                <v-row no-gutters>
+                                                                <v-row no-gutters class="ma-0 pa-0 mt-n2">
                                                                     <v-col cols="12" md="6">
                                                                         <v-checkbox label="Payment Frequency"
                                                                             color="red-darken-3" dense
                                                                             v-model="offer.data.IsPaymentFrequency"
                                                                             class="ma-0 pa-0"></v-checkbox>
                                                                     </v-col>
-                                                                    <v-col cols="12" md="6">
-                                                                        <v-textarea rows="1" variant="solo" auto-grow
+                                                                    <v-col cols="12" md="6" class="mt-1">
+                                                                        <v-textarea rows="2" variant="solo" auto-grow density="compact"
                                                                             v-model="offer.data.paymentFrequency"></v-textarea>
                                                                     </v-col>
                                                                 </v-row>
-                                                                <v-row no-gutters>
+                                                                <v-row no-gutters class="ma-0 pa-0 mt-n2">
                                                                     <v-col cols="12" md="6">
                                                                         <v-checkbox label="Periodic Rent Increment"
                                                                             color="red-darken-3" v-model="offer.data.IsperiodicRentIncrement
                                                                                 " dense class="ma-0 pa-0"></v-checkbox>
                                                                     </v-col>
                                                                     <v-col cols="12" md="6">
-                                                                        <v-textarea rows="1" variant="solo" auto-grow
+                                                                        <v-textarea rows="2" variant="solo" auto-grow density="compact"
                                                                             v-model="offer.data.periodicRentIncrement"></v-textarea>
                                                                     </v-col>
                                                                 </v-row>
-                                                                <v-row no-gutters>
+                                                                <v-row no-gutters class="ma-0 pa-0 mt-n2">
                                                                     <v-col cols="12" md="6">
                                                                         <v-checkbox label="Rental Term/ Lease Duration"
                                                                             color="red-darken-3" dense class="ma-0 pa-0"
                                                                             v-model="offer.data.IsRentalTerm"></v-checkbox>
                                                                     </v-col>
                                                                     <v-col cols="12" md="6">
-                                                                        <v-textarea rows="1" variant="solo" auto-grow
+                                                                        <v-textarea rows="2" variant="solo" auto-grow density="compact"
                                                                             v-model="offer.data.rentalTerm"></v-textarea>
                                                                     </v-col>
                                                                 </v-row>
-                                                                <v-row no-gutters>
+                                                                <v-row no-gutters class="ma-0 pa-0 mt-n2">
                                                                     <v-col cols="12" md="6">
                                                                         <v-checkbox
                                                                             label="Rent in Advance and the Method of Deduction"
@@ -842,11 +848,11 @@
                                                                             v-model="offer.data.IsRentInAdvanceMethod"></v-checkbox>
                                                                     </v-col>
                                                                     <v-col cols="12" md="6">
-                                                                        <v-textarea rows="1" variant="solo" auto-grow
+                                                                        <v-textarea rows="2" variant="solo" auto-grow density="compact"
                                                                             v-model="offer.data.rentInAdvanceMethod"></v-textarea>
                                                                     </v-col>
                                                                 </v-row>
-                                                                <v-row no-gutters>
+                                                                <v-row no-gutters class="ma-0 pa-0 mt-n2">
                                                                     <v-col cols="12" md="6">
                                                                         <v-checkbox label="Security Deposit"
                                                                             color="red-darken-3" dense
@@ -854,11 +860,11 @@
                                                                             class="ma-0 pa-0"></v-checkbox>
                                                                     </v-col>
                                                                     <v-col cols="12" md="6">
-                                                                        <v-textarea rows="1" variant="solo" auto-grow
+                                                                        <v-textarea rows="2" variant="solo" auto-grow density="compact"
                                                                             v-model="offer.data.securityDeposit"></v-textarea>
                                                                     </v-col>
                                                                 </v-row>
-                                                                <v-row no-gutters>
+                                                                <v-row no-gutters class="ma-0 pa-0 mt-n2">
                                                                     <v-col cols="12" md="6">
                                                                         <v-checkbox label="Date of Commencement"
                                                                             color="red-darken-3" dense
@@ -870,7 +876,7 @@
 <input type="date"
     v-model="offer.data.dateOfCommencement"
     class="rounded-lg pa-2"
-    style="width: 150px; height: 50px; border: none;outline: none; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);" />
+    style="width: 150px; height: 50px; border: none;outline: none; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);" density="compact" />
 </v-col>
 
                                                                 </v-row>
@@ -895,7 +901,7 @@
                     </v-expansion-panel>
                 </v-expansion-panels>
             </v-container>
-            <v-container class="ma-0">
+            <v-container  class="ma-0 mt-n6">
                 <v-expansion-panels>
                     <v-expansion-panel>
                         <v-expansion-panel-title>
@@ -1487,18 +1493,25 @@ export default {
     mounted() {
         this.getStaffList();
 
-        this.offerCount = this.offerList.length ? this.offerList.length : 0;
+        // this.offerCount = this.offerList.length ? this.offerList.length : 0;
     },
-    watch: {
-        selectedBuyer(newValue, oldValue) {
-            if (newValue !== oldValue && (oldValue != null || newValue != null)) {
+    watch: {      
+        selectedBuyer: {
+    handler(newValue, oldValue) {
+        if (newValue !== oldValue && (oldValue != null || newValue != null)) {
+                this.clearDocument()
                 this.getWorkFlows("appointment");
                 this.getWorkFlows("offerSheet");
+                this.getWorkFlows("tenantVetting");
                 this.loadWorkflow(WorkFlowEnums.INVENTORY);
                 this.loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
-                this.getDetails();
+                // this.getDetails();
+                
+
             }
-        },
+    },
+    deep: true // Watch for nested changes
+  }
 
     },
 
@@ -1507,6 +1520,14 @@ export default {
     },
 
     methods: {
+        clearDocument(){
+            this.buyerOffers =[];
+            this.selectedOfficer=null;
+            this.slectedAppinmentType=null;
+            this.buyerAppoinments= [];
+            this.addAppointmet = false;
+
+        },
         ...mapActions(["setProcessing"]),
         checkUserPermissions(permission) {
             return CommonFunctions.checkUserPermissions(this.getUser, permission);
@@ -1687,24 +1708,25 @@ export default {
                     name: workFlowType,
                 },
             };
-
+            console.log("appointment111111111");
             Service.getBuyerAppointments(
+               
                 options,
-                (response) => {
-                    this.buyerAppoinments = response.data;
-                    this.appointmentCouut = this.buyerAppoinments.length
-                        ? this.buyerAppoinments.length
-                        : 0;
-                    if (workFlowType == "appointment") {
+                (response) => {                   
+                  
+                    if (workFlowType === "appointment") {
                         this.buyerAppoinments = response.data;
                         this.appointmentCouut = this.buyerAppoinments.length
                             ? this.buyerAppoinments.length
                             : 0;
-                    } else if (workFlowType == "offerSheet") {
+                    } else if (workFlowType === "offerSheet") {
                         this.buyerOffers = response.data;
                         this.offerCount = this.buyerOffers.length
                             ? this.buyerOffers.length
                             : 0;
+                    }else if (workFlowType  === "tenantVetting") {
+                        this.tenantVettingList = response.data;
+                        this.setTenantVetting();
                     }
                 },
                 (error) => {
@@ -1782,25 +1804,25 @@ export default {
             }
         },
 
-        getDetailLists(datailType) {
+        getDetailLists(detailType) {
             const options = {
                 data: {
                     pid: this.propertyDetailObj.pid,
                     buyerId: this.selectedBuyer.buyerId,
                     sellerId: this.propertyDetailObj.sellerId,
-                    name: datailType,
+                    name: detailType,
                 },
             };
 
             Service.getBuyerAppointments(
                 options,
                 (response) => {
-                    if (datailType === "appointment") {
+                    if (detailType === "appointment") {
                         this.buyerAppoinments = response.data;
                         this.appointmentCouut = this.buyerAppoinments.length
                             ? this.buyerAppoinments.length
                             : 0;
-                    } else if (datailType === "tenantVetting") {
+                    } else if (detailType === "tenantVetting") {
                         this.tenantVettingList = response.data;
                         this.setTenantVetting();
                     }
@@ -1811,13 +1833,13 @@ export default {
             );
         },
 
-        saveDetails(datailType) {
+        saveDetails(detailType) {
             const options = {
                 data: {
                     pid: this.propertyDetailObj.pid,
                     buyerId: this.selectedBuyer.buyerId,
                     sellerId: this.propertyDetailObj.sellerId,
-                    name: datailType,
+                    name: detailType,
                     data: {
                         isEmployeeverify: this.Employeeverify.isEmployeeverify,
                         companyStatus: this.Employeeverify.companyStatus,
@@ -1844,21 +1866,21 @@ export default {
                         toastId: "00001",
                     });
                     this.openPanelTenant = null;
-                    this.getDetailLists(datailType);
+                    this.getDetailLists(detailType);
                 },
                 (error) => {
                     console.log(error);
                 }
             );
         },
-        updateDetails(datailType, id) {
+        updateDetails(detailType, id) {
             const options = {
                 data: {
                     id: id,
                     pid: this.propertyDetailObj.pid,
                     buyerId: this.selectedBuyer.buyerId,
                     sellerId: this.propertyDetailObj.sellerId,
-                    name: datailType,
+                    name: detailType,
                     data: {
                         isEmployeeverify: this.Employeeverify.isEmployeeverify,
                         companyStatus: this.Employeeverify.companyStatus,
@@ -1884,7 +1906,7 @@ export default {
                         toastId: "00001",
                     });
                     this.openPanelTenant = null;
-                    this.getDetailLists(datailType);
+                    this.getDetailLists(detailType);
                 },
                 (error) => {
                     console.log(error);

@@ -23,7 +23,7 @@
           >
             <v-card
               variant="flat"
-              style="background-color: transparent"
+              style="background-color: transparent;"
               class="ma-0 pa-0"
             >
               <v-tabs
@@ -49,18 +49,21 @@
                       text-align: center;
                       padding: 8px;
                     "
-                    :style="
-                      item.type === selectedTypeTab
-                        ? 'border: 2px solid;'
-                        : 'border: 1px solid gray ;'
-                    "
+                    
                     selectedClass="custom-selectedTab"
                     class="ma-0 pa-0 secondary-txt-color"
                     @click="tabTypeChanged(item.type)"
                   >
-                    <v-col class="colContainerWrapper">
+                    <v-col class="colContainerWrapper" >
                       <v-row>
-                        <div class="ma-2">{{ item.tabName }}</div>
+                        <div class="pa-2" 
+                        :style="
+                          item.type === selectedTypeTab
+                          ? 'border: 2px solid;'
+                          : 'border: 1px solid gray ;'
+                    "><span class="tab-text">
+                                {{ item.tabName }}
+                              </span></div>
                       </v-row>
                       <v-row>
                         <v-tabs
@@ -214,7 +217,7 @@
                               @click="tabChanged(item)"
                             >
                               <span class="tab-text">
-                                {{ item.platformName }}
+                                {{ item.platformName }}aaaaaaaaaaaa
                               </span>
                               <!-- Promo Item {{ item.index + 1 }} -->
                             </v-tab>
