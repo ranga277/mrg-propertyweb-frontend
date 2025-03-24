@@ -1,7 +1,7 @@
 <template>
-  <v-dialog  max-width="800" v-model="dialog" style="min-width:700px;"  >
+  <v-dialog  max-width="800" v-model="dialog" style="min-width:700px;" persistent >
     <template v-slot:activator="{ props: activatorProps }">
-      <v-btn v-bind="activatorProps" :disabled="!buyer || !userEmail"> <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon> Offer Sheet</v-btn>
+      <v-btn v-bind="activatorProps" :disabled="!buyer || !userEmail" @click="setDocument"> <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon> Offer Sheet</v-btn>
     </template>
 
     <template v-slot:default="{ isActive }">
@@ -164,10 +164,9 @@ export default {
 
   },
   mounted(){
-    this.searchGoogleForm();
-    this.getOfferSheetTamplate();
-    this.setBuyerEmail();
-    this.getSeller()
+    this.getOfferSheetTamplate();   
+    this.setDocument();
+  
 
     },
     watch: {
@@ -183,6 +182,13 @@ export default {
   }
     },
   methods: {
+
+    setDocument(){
+    this.searchGoogleForm();   
+    this.setBuyerEmail();
+    this.getSeller()
+
+    },
 
     openOfferSheetTamplate(id){
       window.open(

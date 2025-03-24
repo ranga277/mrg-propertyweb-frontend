@@ -991,11 +991,12 @@ class Service {
   }
   searchGoogleFormTamplates(callback, errorCallback) {
     const accessToken = gapi.auth.getToken()?.access_token;
-    const folderId = "1_ItXAPap77q6bfQtUMh-VdS8JUbvLY3h";
+    // const folderId = "1_ItXAPap77q6bfQtUMh-VdS8JUbvLY3h";
+    const folderId = globals.OFFER_SHEET_TEMPLATES;
     let templats = {};
 
     const query = `'${folderId}' in parents and mimeType = 'application/vnd.google-apps.folder'`;
-    const url = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(
+    const url = globals.GOOGLE_DRIVE_API_URL+`/files?q=${encodeURIComponent(
       query
     )}`;
 
@@ -1052,7 +1053,7 @@ class Service {
     // Construct the query to find Google Forms in the specified folder
     const query = `'${folder.id}' in parents and mimeType = 'application/vnd.google-apps.form'`;
 
-    const url = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(
+    const url = globals.GOOGLE_DRIVE_API_URL+`/files?q=${encodeURIComponent(
       query
     )}`;
 

@@ -2184,6 +2184,28 @@ export default {
             );
         },
 
+        updateOfferSheet(offer) {
+            const options = {
+                data: offer,
+            };
+            Service.saveBuyerAppointmentDetails(
+                options,
+                (response) => {
+                    EventBus.emit("showToast", {
+                        type: "success",
+                        message: `Updated Changes`,
+                        toastId: "00001",
+                    });
+                    this.offerPanel = null;
+                    console.log(response);
+                    this.getWorkFlows("offerSheet");
+                },
+                (error) => {
+                    console.log(error);
+                }
+            );
+        },
+
     }
 
 
