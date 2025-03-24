@@ -111,7 +111,7 @@
 
             <v-btn
               @click="
-                getCommonWithGated(CommonEnums.USER_GUIDE_DOC,CommonEnums.PROPERTY_SELECTION_CRITERIA_DOC)
+                getCommonWithGated(CommonEnums.USER_GUIDE_DOC,CommonEnums.PROPERTY_SELECTION_CRITERIA)
               "
               color="primary"
               variant="text"
@@ -124,7 +124,7 @@
             </v-btn>
             <v-btn
               @click="
-                getCommonWithGated(CommonEnums.USER_GUIDE_DOC,CommonEnums.DATA_VERIFICATION_PROCESS_DOC)
+                getCommonWithGated(CommonEnums.USER_GUIDE_DOC,CommonEnums.DATA_VERIFICATION_PROCESS)
               "
               color="primary"
               variant="text"
@@ -137,7 +137,7 @@
             </v-btn>
             <v-btn
               @click="
-                getCommonWithGated(CommonEnums.USER_GUIDE_DOC,CommonEnums.COMPANY_INTRODUCTION_CRITERIA_DOC)
+                getCommonWithGated(CommonEnums.USER_GUIDE_DOC,CommonEnums.COMPANY_INTRODUCTION_CRITERIA)
               "
               color="primary"
               variant="text"

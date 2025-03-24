@@ -23,7 +23,7 @@
           >
             <v-card
               variant="flat"
-              style="background-color: transparent;"
+              style="background-color: transparent; display: block; width: 100%"
               class="ma-0 pa-0"
             >
               <v-tabs
@@ -33,10 +33,13 @@
                 key="tabs-key"
                 density="compact"
                 show-arrows
+                fixed-tabs
+                grow
               >
                 <template v-slot:tab="{ item }">
                   <v-tab
                     height="100%"
+                    width="100%"
                     :value="item.type"
                     style="
                       border-top-left-radius: 5px;
@@ -48,24 +51,30 @@
                       word-break: break-word;
                       text-align: center;
                       padding: 8px;
+                      display: block;
+                      width: 100%;
                     "
                     
-                    selectedClass="custom-selectedTab"
-                    class="ma-0 pa-0 secondary-txt-color"
                     @click="tabTypeChanged(item.type)"
                   >
-                    <v-col class="colContainerWrapper" >
-                      <v-row>
-                        <div class="pa-2" 
-                        :style="
-                          item.type === selectedTypeTab
-                          ? 'border: 2px solid;'
-                          : 'border: 1px solid gray ;'
-                    "><span class="tab-text">
-                                {{ item.tabName }}
-                              </span></div>
-                      </v-row>
-                      <v-row>
+                    <div style="display: block; width: 100%;">
+                      
+                        <div
+                          class="pa-2"
+                          style="display: block; width: 100%;border-radius: 5px;"
+                          :style="
+                            item.type === selectedTypeTab
+                              ? 'border: 2px solid black ;background-color: #F3A2A0;'
+                              : 'border: 1px solid gray ;'
+                          "
+                        >
+                          <span class="tab-text">
+                            {{ item.tabName }}
+                          </span>
+                        </div>
+                      
+                      <div style="display: block;padding-left: 20px;
+  width: 100%;">
                         <v-tabs
                           v-if="item.tabName == 'Paper Advertisement'"
                           width="100%"
@@ -90,6 +99,8 @@
                                 word-break: break-word;
                                 text-align: center;
                                 padding: 8px;
+                                display: block;
+  width: 100%;
                               "
                               :style="
                                 item.promotionId === selectedTab
@@ -129,6 +140,8 @@
                                 word-break: break-word;
                                 text-align: center;
                                 padding: 8px;
+                                display: block;
+  width: 100%;
                               "
                               :style="
                                 item.promotionId === selectedTab
@@ -168,6 +181,8 @@
                                 word-break: break-word;
                                 text-align: center;
                                 padding: 8px;
+                                display: block;
+  width: 100%;
                               "
                               :style="
                                 item.promotionId === selectedTab
@@ -206,6 +221,8 @@
                                 white-space: normal;
                                 word-break: break-word;
                                 padding: 8px;
+                                display: block;
+  width: 100%;
                               "
                               :style="
                                 item.promotionId === selectedTab
@@ -217,7 +234,7 @@
                               @click="tabChanged(item)"
                             >
                               <span class="tab-text">
-                                {{ item.platformName }}aaaaaaaaaaaa
+                                {{ item.platformName }}
                               </span>
                               <!-- Promo Item {{ item.index + 1 }} -->
                             </v-tab>
@@ -247,6 +264,8 @@
                                 word-break: break-word;
                                 text-align: center;
                                 padding: 8px;
+                                display: block;
+  width: 100%;
                               "
                               :style="
                                 item.promotionId === selectedTab
@@ -286,6 +305,8 @@
                                 word-break: break-word;
                                 text-align: center;
                                 padding: 8px;
+                                display: block;
+  width: 100%;
                               "
                               :style="
                                 item.promotionId === selectedTab
@@ -325,6 +346,8 @@
                                 word-break: break-word;
                                 text-align: center;
                                 padding: 8px;
+                                display: block;
+  width: 100%;
                               "
                               :style="
                                 item.promotionId === selectedTab
@@ -364,6 +387,8 @@
                                 word-break: break-word;
                                 text-align: center;
                                 padding: 8px;
+                                display: block;
+  width: 100%;
                               "
                               :style="
                                 item.promotionId === selectedTab
@@ -379,8 +404,8 @@
                             </v-tab>
                           </template>
                         </v-tabs>
-                      </v-row>
-                    </v-col>
+                      </div>
+                    </div>
                     <!-- Promo Item {{ item.index + 1 }} -->
                   </v-tab>
                 </template>
