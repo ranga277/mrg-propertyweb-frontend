@@ -900,7 +900,7 @@
                       </v-select>
                     </v-col>
                   </v-row>
-                  <v-row
+                  <!-- <v-row
                     class="rowContainerWrapper pt-2"
                     style="display: flex; align-items: center"
                   >
@@ -954,7 +954,7 @@
                         style="border-radius: 5px"
                       ></v-date-input>
                     </v-col>
-                  </v-row>
+                  </v-row> -->
                 </div>
 
                 <v-row
@@ -2697,9 +2697,9 @@ export default {
         propertyInspectionStatus: null,
         commissionAgreementInformedMethod: null,
         propertyGrade: null,
-        promotionalTargetBudget: 0,
-        promotionalTargetBudgetFormatted: "",
-        promotionDeadline: null,
+        // promotionalTargetBudget: 0,
+        // promotionalTargetBudgetFormatted: "",
+        // promotionDeadline: null,
       },
       projectsList: [],
       sellerList: [],
@@ -2772,8 +2772,8 @@ export default {
       prevPropertyInspectionStatus: null,
       prevCommissionAgreementInformedMethod: null,
       prevPropertyGrade: null,
-      prevPromotionalTargetBudget: 0,
-      prevPromotionDeadline: null,
+      // prevPromotionalTargetBudget: 0,
+      // prevPromotionDeadline: null,
     };
   },
   mounted() {
@@ -3062,19 +3062,19 @@ export default {
             res.data.commissionAgreementStatus;
           this.prevPropertyInspectionStatus = res.data.propertyInspectionStatus;
           this.prevPropertyGrade = res.data.propertyGrade;
-          this.prevPromotionalTargetBudget = res.data.promotionalTargetBudget;
-          this.prevPromotionDeadline = res.data.promotionDeadline;
+          // this.prevPromotionalTargetBudget = res.data.promotionalTargetBudget;
+          // this.prevPromotionDeadline = res.data.promotionDeadline;
 
           this.setCommissionAgreementMethod(
             this.requestObj.commissionAgreementStatus
           );
-          this.requestObj.promotionDeadline =
-            this.requestObj.promotionDeadline != 0
-              ? new Date(this.requestObj.promotionDeadline * 1000)
-              : null;
-          this.requestObj.promotionalTargetBudgetFormatted =
-            this.formatProperties(this.requestObj.promotionalTargetBudget);
-          this.getProjectDetails(this.requestObj.projectId);
+          // this.requestObj.promotionDeadline =
+          //   this.requestObj.promotionDeadline != 0
+          //     ? new Date(this.requestObj.promotionDeadline * 1000)
+          //     : null;
+          // this.requestObj.promotionalTargetBudgetFormatted =
+          //   this.formatProperties(this.requestObj.promotionalTargetBudget);
+          // this.getProjectDetails(this.requestObj.projectId);
           //this.setRentAndSell("Get", this.requestObj.rentOrSell);
           // if (this.requestObj.sameAsOwner) {
           //   this.setContactPerson(true);
@@ -3231,27 +3231,27 @@ export default {
               const time = Math.floor(new Date().getTime() / 1000);
               this.createCommunicationTrail(type, comment, time);
             }
-            if (
-              this.requestObj.promotionalTargetBudget !==
-              this.prevPromotionalTargetBudget
-            ) {
-              const type = "Promotional Target Budget Updated";
-              const comment =
-                "Promotional Target Budget changed to Rs." +
-                this.requestObj.promotionalTargetBudgetFormatted;
-              const time = Math.floor(new Date().getTime() / 1000);
-              this.createCommunicationTrail(type, comment, time);
-            }
-            if (
-              this.requestObj.promotionDeadline !== this.prevPromotionDeadline
-            ) {
-              const type = "Promotional Deadline Updated";
-              const comment =
-                "Promotional Deadline changed to " +
-                new Date(this.requestObj.promotionDeadline * 1000);
-              const time = Math.floor(new Date().getTime() / 1000);
-              this.createCommunicationTrail(type, comment, time);
-            }
+            // if (
+            //   this.requestObj.promotionalTargetBudget !==
+            //   this.prevPromotionalTargetBudget
+            // ) {
+            //   const type = "Promotional Target Budget Updated";
+            //   const comment =
+            //     "Promotional Target Budget changed to Rs." +
+            //     this.requestObj.promotionalTargetBudgetFormatted;
+            //   const time = Math.floor(new Date().getTime() / 1000);
+            //   this.createCommunicationTrail(type, comment, time);
+            // }
+            // if (
+            //   this.requestObj.promotionDeadline !== this.prevPromotionDeadline
+            // ) {
+            //   const type = "Promotional Deadline Updated";
+            //   const comment =
+            //     "Promotional Deadline changed to " +
+            //     new Date(this.requestObj.promotionDeadline * 1000);
+            //   const time = Math.floor(new Date().getTime() / 1000);
+            //   this.createCommunicationTrail(type, comment, time);
+            // }
             this.goToBackPage();
             this.setProcessing(false);
           },
