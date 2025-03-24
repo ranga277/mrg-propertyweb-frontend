@@ -110,11 +110,23 @@
                   ></v-checkbox>
                   <v-text-field
                     class="ma-0 pa-0 pl-2"
-                    v-model.number="dataObj.leaseRentFee"
+                    v-model="leaseRentFeeFormatted"
                     density="compact"
                     placeholder="Lease rent Rs."
                     hide-details
                     variant="outlined"
+                    v-on:keypress="
+                      blockFirstZero(
+                        $event,
+                        'leaseRentFee'
+                      )
+                    "
+                    @input="
+                      onInput(
+                        $event,
+                        'leaseRentFee'
+                      )
+                    "
                   >
                   </v-text-field>
                 </v-row>
@@ -129,11 +141,23 @@
                   ></v-checkbox>
                   <v-text-field
                     class="ma-0 pa-0 pl-2"
-                    v-model.number="dataObj.rentInAdvance"
+                    v-model="rentInAdvanceFormatted"
                     density="compact"
                     placeholder="Rent in Advance Rs."
                     hide-details
                     variant="outlined"
+                    v-on:keypress="
+                      blockFirstZero(
+                        $event,
+                        'rentInAdvance'
+                      )
+                    "
+                    @input="
+                      onInput(
+                        $event,
+                        'rentInAdvance'
+                      )
+                    "
                   >
                   </v-text-field>
                 </v-row>
@@ -148,11 +172,23 @@
                   ></v-checkbox>
                   <v-text-field
                     class="ma-0 pa-0 pl-2"
-                    v-model.number="dataObj.securityDepositAmount"
+                    v-model="securityDepositAmountFormatted"
                     density="compact"
                     placeholder="Security Deposit Rs."
                     hide-details
                     variant="outlined"
+                    v-on:keypress="
+                      blockFirstZero(
+                        $event,
+                        'securityDepositAmount'
+                      )
+                    "
+                    @input="
+                      onInput(
+                        $event,
+                        'securityDepositAmount'
+                      )
+                    "
                   >
                   </v-text-field>
                 </v-row>
@@ -167,11 +203,23 @@
                   ></v-checkbox>
                   <v-text-field
                     class="ma-0 pa-0 pl-2"
-                    v-model.number="dataObj.stampDutyAmount"
+                    v-model="stampDutyAmountFormatted"
                     density="compact"
                     placeholder="Stamp Duty Rs."
                     hide-details
                     variant="outlined"
+                    v-on:keypress="
+                      blockFirstZero(
+                        $event,
+                        'stampDutyAmount'
+                      )
+                    "
+                    @input="
+                      onInput(
+                        $event,
+                        'stampDutyAmount'
+                      )
+                    "
                   >
                   </v-text-field>
                 </v-row>
@@ -186,11 +234,23 @@
                   ></v-checkbox>
                   <v-text-field
                     class="ma-0 pa-0 pl-2"
-                    v-model.number="dataObj.lesseeLegalFee"
+                    v-model="lesseeLegalFeeFormatted"
                     density="compact"
                     placeholder="50% of the Legal Fees Rs."
                     hide-details
                     variant="outlined"
+                    v-on:keypress="
+                      blockFirstZero(
+                        $event,
+                        'lesseeLegalFee'
+                      )
+                    "
+                    @input="
+                      onInput(
+                        $event,
+                        'lesseeLegalFee'
+                      )
+                    "
                   >
                   </v-text-field>
                 </v-row>
@@ -241,17 +301,29 @@
                   ></v-checkbox>
                   <v-text-field
                     class="ma-0 pa-0 pl-2"
-                    v-model.number="dataObj.lessorLegalFee"
+                    v-model="lessorLegalFeeFormatted"
                     density="compact"
                     placeholder="50% of the Legal Fees Rs."
                     hide-details
                     variant="outlined"
+                    v-on:keypress="
+                      blockFirstZero(
+                        $event,
+                        'lessorLegalFee'
+                      )
+                    "
+                    @input="
+                      onInput(
+                        $event,
+                        'lessorLegalFee'
+                      )
+                    "
                   >
                   </v-text-field>
                 </v-row>
                 <v-row no-gutters>
                   <v-checkbox
-                    label="50% of the Legal Fees Rs."
+                    label="Agency Fee Rs."
                     color="red-darken-3"
                     hide-details
                     density="compact"
@@ -260,11 +332,23 @@
                   ></v-checkbox>
                   <v-text-field
                     class="ma-0 pa-0 pl-2"
-                    v-model.number="dataObj.agencyFee"
+                    v-model="agencyFeeFormatted"
                     density="compact"
-                    placeholder="50% of the Legal Fees Rs."
+                    placeholder="Agency Fee Rs."
                     hide-details
                     variant="outlined"
+                    v-on:keypress="
+                      blockFirstZero(
+                        $event,
+                        'agencyFee'
+                      )
+                    "
+                    @input="
+                      onInput(
+                        $event,
+                        'agencyFee'
+                      )
+                    "
                   >
                   </v-text-field>
                 </v-row>
@@ -328,6 +412,13 @@ export default {
         agencyFee: 0,
       },
       listId: null,
+      leaseRentFeeFormatted: "",
+      rentInAdvanceFormatted: "",
+      securityDepositAmountFormatted: "",
+      stampDutyAmountFormatted: "",
+      lesseeLegalFeeFormatted: "",
+      lessorLegalFeeFormatted: "",
+      agencyFeeFormatted: "",
     };
   },
   props: {
@@ -362,6 +453,27 @@ export default {
           if (response.data.length > 0) {
             this.listId = response.data[0].id;
             this.dataObj = response.data[0].data;
+            this.leaseRentFeeFormatted = this.formatProperties(
+              this.dataObj.leaseRentFee
+            );
+            this.rentInAdvanceFormatted = this.formatProperties(
+              this.dataObj.rentInAdvance
+            );
+            this.securityDepositAmountFormatted = this.formatProperties(
+              this.dataObj.securityDepositAmount
+            );
+            this.stampDutyAmountFormatted = this.formatProperties(
+              this.dataObj.stampDutyAmount
+            );
+            this.lesseeLegalFeeFormatted = this.formatProperties(
+              this.dataObj.lesseeLegalFee
+            );
+            this.lessorLegalFeeFormatted = this.formatProperties(
+              this.dataObj.lessorLegalFee
+            );
+            this.agencyFeeFormatted = this.formatProperties(
+              this.dataObj.agencyFee
+            );
           }
         },
         (error) => {
@@ -425,6 +537,35 @@ export default {
           console.log(error);
         }
       );
+    },
+    onInput(event, propertyKey) {
+      let input = event.target.value.replace(/[^0-9.]/g, "");
+      if (input.length > 1 && input.startsWith("0")) {
+        input = input.slice(1);
+      }
+
+      let [integer, decimal] = input.split(".");
+
+      if (integer) {
+        integer = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      }
+
+      if (decimal) {
+        decimal = decimal.substring(0, 2);
+      }
+      this[`${propertyKey}Formatted`] = decimal
+        ? `${integer}.${decimal}`
+        : integer;
+      this.dataObj[propertyKey] = parseFloat(input) || 0;
+    },
+    blockFirstZero(event, propertyKey) {
+      if (this[`${propertyKey}Formatted`].length === 0 && event.key === "0") {
+        event.preventDefault();
+      }
+    },
+    formatProperties(value) {
+      if (value == 0) return "";
+      else return Math.round(value).toLocaleString("en-US");
     },
   },
 };

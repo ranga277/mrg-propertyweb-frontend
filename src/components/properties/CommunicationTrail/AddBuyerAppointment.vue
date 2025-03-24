@@ -943,6 +943,19 @@
                     </v-expansion-panel>
                 </v-expansion-panels>
             </v-container>
+            <v-container class="ma-0 mb-3">
+                <v-expansion-panels expand focusable :disabled="!selectedBuyer">
+                    <v-expansion-panel>
+                        <v-expansion-panel-title>
+                            Lease Agreement Preparation
+                        </v-expansion-panel-title>
+                        <v-expansion-panel-text>
+                            <complianceChecklist :pid="propertyDetailObj.pid" :buyerId="selectedBuyer.buyerId"
+                                :sellerId="propertyDetailObj.sellerId" />
+                        </v-expansion-panel-text>
+                    </v-expansion-panel>
+                </v-expansion-panels>
+            </v-container>
 
             <v-container class="ma-0 mb-3">
                 <v-expansion-panels expand focusable
@@ -1124,14 +1137,21 @@
                 </v-expansion-panels>
             </v-container>
             <v-container class="ma-0 mb-3">
-                <v-expansion-panels expand focusable>
-                    <v-expansion-panel>
+                <v-expansion-panels expand focusable :disabled="!selectedBuyer">
+                    <v-expansion-panel >
                         <v-expansion-panel-title>
-                            Lease Agreement Preparation
+                            Transaction Coordination 
+                            <!-- {{ transactionList }} -->
+                            <LeaseAgreeementAppoinmentPopup v-if="transactionList.length == 0" :calanderList="calanderList"
+                                                        :propertyDetailObj="propertyDetailObj"
+                                                        @appointment-create-clicked="handleLeaseAgreeentCreate" ref="childRef"
+                                                        :dialogVisible="openLeaseAgreementAppointmant">
+                                                    </LeaseAgreeementAppoinmentPopup>
                         </v-expansion-panel-title>
                         <v-expansion-panel-text>
-                            <complianceChecklist :pid="propertyDetailObj.pid" :buyerId="selectedBuyer.buyerId"
-                                :sellerId="propertyDetailObj.sellerId" />
+                            <!-- {{ transactionDetails }} -->
+                            <LeaseAgreeementAppoinment :pid="propertyDetailObj.pid" :buyerId="selectedBuyer.buyerId"
+                                :sellerId="propertyDetailObj.sellerId" :transactionDetailsObj="transactionDetails" />
                         </v-expansion-panel-text>
                     </v-expansion-panel>
                 </v-expansion-panels>
@@ -1323,6 +1343,8 @@ import { WorkFlowEnums,RichTextEditorEnums,UserRoleEnums,CommonEnums,PropertyTyp
 import { mapActions,mapGetters } from "vuex";
 import AddOffer from "./AddOffer.vue";
 import RichTextEditorPopup from "./popups/RichTextEditorPopup.vue";
+import LeaseAgreeementAppoinment from "./LeaseAgreeementAppoinment.vue";
+import LeaseAgreeementAppoinmentPopup from "./LeaseAgreeementAppoinmentPopup.vue";
 
 export default {
 
@@ -1333,6 +1355,8 @@ export default {
         InventoryViewPopup,
         RichTextEditorPopup,
         complianceChecklist,
+        LeaseAgreeementAppoinment,
+        LeaseAgreeementAppoinmentPopup,
     },
     data() {
         return {
@@ -1354,6 +1378,7 @@ export default {
 
 
             openBuyerAppointmant: false,
+            openLeaseAgreementAppointmant: false,
             isDateSet: false,
             isLandlordAvaliable: false,
             isTenantAvailable: false,
@@ -1470,6 +1495,12 @@ export default {
                 Articles: null,
             },
             buyerOffers: [],
+            transactionList: [],
+            transactionDetails: {
+                time: null,
+                date: null,
+                venue: null,
+            }
         };
     },
     props: {
@@ -1494,6 +1525,7 @@ export default {
                 this.getWorkFlows("tenantVetting");
                 this.loadWorkflow(WorkFlowEnums.INVENTORY);
                 this.loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
+                this.loadWorkflow("transactionCoordination");
                 // this.getDetails();
                 
 
@@ -1583,6 +1615,18 @@ export default {
             console.log(eventData);
 
             this.$emit("buyer-appointment-create-clicked", eventData);
+        },
+        handleLeaseAgreeentCreate(eventData){
+            this.transactionDetails.time = eventData.startTime;
+            this.transactionDetails.date = eventData.startDate;
+            if (eventData.requestObj.locationLatitude && eventData.requestObj.locationLongitude) {
+                this.transactionDetails.venue = `https://www.google.com/maps?q=${eventData.requestObj.locationLatitude},${eventData.requestObj.locationLongitude}`;
+            } else {
+                this.transactionDetails.venue = '';
+            }
+            console.log(this.transactionDetails);
+            // this.loadWorkflow("transactionCoordination");
+            this.$emit("lease-agreement-appointment-create-clicked", eventData);
         },
         resetForm() {
             this.$refs.childRef.resetForm();
@@ -1966,6 +2010,8 @@ export default {
                                         landLordAgreed: response.data[0].data.landLordAgreed != null ? response.data[0].data.landLordAgreed :  false,
                                         sharedWithTenant: response.data[0].data.sharedWithTenant != null? response.data[0].data.sharedWithTenant : false,
                                     }
+                                } else if(workflowType === "transactionCoordination"){
+                                    this.transactionList = response.data[0];
                                 }
 
                             } else {
@@ -2190,6 +2236,9 @@ export default {
                     this.setProcessing(false);
                 }
             );
+        },
+        addLeaseAgreementAppointment(){
+            this.openTransactionPanel = !this.openTransactionPanel;
         },
 
         updateOfferSheet(offer) {
