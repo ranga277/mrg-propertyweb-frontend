@@ -26,7 +26,7 @@
                     <v-row>
                         <v-btn variant="text" density="compact" @click="inventoryAgreementBodyDialog = true">
                             <span style="color: blue; text-decoration: underline;">
-                                Add Body
+                                View
                             </span>
                         </v-btn>
 
@@ -133,9 +133,18 @@
                                                 <v-col class="ml-1">
                                                     <v-row no-gutters>
                                                         <v-col md="3" no-gutters>
+                                                            Image Id
+                                                        </v-col>
+                                                        <v-col no-gutters>
+                                                            : {{ item.image.imageId }}
+                                                        </v-col>
+                                                    </v-row>
+                                                    <v-row no-gutters>
+                                                        <v-col md="3" no-gutters>
                                                             Name
                                                         </v-col>
                                                         <v-col no-gutters>
+                                                            
                                                             : {{ item.name }}
                                                         </v-col>
                                                     </v-row>

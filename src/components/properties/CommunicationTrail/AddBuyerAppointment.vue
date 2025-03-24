@@ -1094,7 +1094,8 @@
                                                                     </div>
                                                                 </v-row>
                                                                 <v-row class="d-flex justify-center">
-                                                                    {{ item.name }}
+                                                                    {{ item.image.imageId }}
+                                                                    <!-- {{ item.name }}  -->
                                                                 </v-row>
                                                             </v-col>
                                                         </v-row>
