@@ -1533,7 +1533,35 @@ export default {
       console.log(this.eventData);
       this.dialogVisible = true;
       // Combine start date and time into ISO format
-      let datetimeStart = `${eventData.startDate}T${eventData.startTime}:00`;
+      let datetimeStart = `${eventData.startDate}T${eventData.startTime}:00`;       
+      const currentTime= new Date().toLocaleString("en-US", { timeZone: "Asia/Colombo" });
+
+      if(new Date(datetimeStart).getTime() < new Date(currentTime).getTime()){
+        EventBus.emit("showToast", {
+            type: "error",
+            message:"Selected time is in the past or now.",
+            toastId: "00003",
+          });
+          return;
+
+      }
+      const date = new Date(datetimeStart);
+
+      date.setTime(date.getTime() + 3600000*6.5);
+   
+    
+      let datetimeEnd = eventData.endTime ? `${eventData.startDate}T${eventData.endTime}:00` :date.toISOString().slice(0, 19).replace('T', 'T');
+
+      if(new Date(datetimeStart).getTime() > new Date(datetimeEnd).getTime()){
+        EventBus.emit("showToast", {
+            type: "error",
+            message:"Invalid End Time",
+            toastId: "00003",
+          });
+          return;
+
+      }
+
 
       // Create a Date object and add 5 minutes for the end time
       // const startDateTime = new Date(datetimeStart);
@@ -1556,7 +1584,7 @@ export default {
             timeZone: "Asia/Colombo", // Adjust timezone as needed
           },
           end: {
-            dateTime: datetimeStart, // Replace with dynamic end time
+            dateTime: datetimeEnd, // Replace with dynamic end time
             timeZone: "Asia/Colombo", // Adjust timezone as needed
           },
           ...(eventData.requestObj.locationLatitude &&
