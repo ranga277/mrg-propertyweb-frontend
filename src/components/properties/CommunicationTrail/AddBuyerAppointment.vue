@@ -4,15 +4,19 @@
         <v-container>
             <v-expansion-panels expand focusable>
                 <v-expansion-panel>
-                    <v-expansion-panel-title> Apponinments </v-expansion-panel-title>
-                    <v-expansion-panel-text>
-                        <v-container>
-                            <v-btn class="ma-1" @click="addBuyerAppointment()" v-if="!addAppointmet"
+                    
+                    <v-expansion-panel-title > Apponinments 
+                    
+                        <v-btn class="ma-1 mt-n2 mb-n1" @click="addBuyerAppointment()" v-if="!addAppointmet" 
                                 :disabled="!selectedBuyer">
                                 <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon>
                                 Appointment
                             </v-btn>
-                        </v-container>
+                        
+                    </v-expansion-panel-title>
+                    <v-expansion-panel-text>
+                        
+                      
                        
                         <v-expansion-panels v-model="openPanel" >
                             <v-expansion-panel v-for="(appointment, index) in buyerAppoinments" :key="index"
@@ -21,7 +25,7 @@
                                     Apponinment {{ index + 1 }}
                                 </v-expansion-panel-title>
                                 <v-expansion-panel-text>
-                                    <v-row no-gutters>
+                                    <v-row no-gutters class="mt-n4">
                                         <v-col cols="12" class="d-flex align-center">
                                             <strong class="mr-2 mb-3">Select appointment type:
                                                 {{ appointment.data.type }}</strong>
@@ -34,14 +38,14 @@
                           background-color: #e6e8eb;
                           padding: 10px;
                         ">
-                                                <v-row no-gutters>
+                                                <v-row no-gutters class="mt-n4">
                                                     <v-col cols="12" md="5">
-                                                        <v-checkbox label="Appointment Date/time" color="red-darken-3"
+                                                        <v-checkbox label="Appointment Date/time" color="red-darken-3" hide-details
                                                             dense v-model="appointment.data.accompaniedInfo.isDateSet
                                                                 " readonly class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
 
-                                                    <v-col cols="12" md="4" class="d-flex align-center">
+                                                    <v-col cols="12" md="4" class="d-flex align-center mt-1">
                                                         <input type="date"
                                                             :value="formatedDate(appointment.data.startTime)"
                                                             class="rounded-lg pa-2" readonly style="
@@ -54,7 +58,7 @@
                               " />
                                                     </v-col>
 
-                                                    <v-col cols="12" md="3" class="d-flex align-center">
+                                                    <v-col cols="12" md="3" class="d-flex align-center mt-1">
                                                         <input type="text"
                                                             :value="formatedTime(appointment.data.startTime)"
                                                             class="rounded-lg pa-2" readonly style="
@@ -69,31 +73,43 @@
                                                 </v-row>
 
                                                 <!-- Reduce space between checkboxes -->
-                                                <v-row no-gutters>
+                                                <v-row no-gutters class="mt-n4">
                                                     <v-col cols="12" class="d-flex flex-column ma-0 pa-0">
-                                                        <v-checkbox label="Landlord available" color="red-darken-3"
+                                                        <v-checkbox label="Landlord available" color="red-darken-3" hide-details
                                                             dense v-model="appointment.data.accompaniedInfo
                                                                     .isLandlordAvaliable
                                                                 " readonly class="ma-0 pa-0"></v-checkbox>
-                                                        <v-checkbox label="Tenant available" color="red-darken-3" dense
+                                                        <v-checkbox label="Tenant available" color="red-darken-3" dense hide-details
                                                             v-model="appointment.data.accompaniedInfo
                                                                     .isTenantAvailable
-                                                                " readonly class="ma-0 pa-0"></v-checkbox>
+                                                                " readonly class="ma-0 pa-0 mt-n4"></v-checkbox>
                                                     </v-col>
                                                 </v-row>
 
-                                                <v-row no-gutters class="ml-2 mr-2">
+                                                <v-row no-gutters class="ml-2 mr-2 mt-n3">
                                                     <v-col cols="12" md="6">
                                                         <!-- <v-select :value="appointment.data.accompaniedInfo.fieldOfficer"
                                             item-value="staffId"
                                             item-title="displayText"
                                                 variant="solo" dense readonly class="ma-0 pa-0"></v-select> -->
-                                                        <v-combobox v-model="appointment.data.accompaniedInfo.fieldOfficer
-                                                            " :items="officerList" variant="solo" dense readonly item-value="staffId"
+                                                        <!-- <v-combobox v-model="appointment.data.accompaniedInfo.fieldOfficer 
+                                                            " :items="officerList" variant="solo" dense readonly item-value="staffId" hide-details
+                                                            density="compact"
+                                                            item-title="displayText"></v-combobox> -->
+                                                            <v-combobox v-model="appointment.data.accompaniedInfo.fieldOfficer " :items="officerList" density="compact"
+                                                            variant="solo" dense item-value="staffId"
+                                                            readonly
                                                             item-title="displayText"></v-combobox>
+
+
+                                                            
                                                     </v-col>
-                                                    <v-col cols="12" md="6">
-                                                        <v-checkbox label="Field Officer available" color="red-darken-3"
+
+                                              
+                                                     
+                                           
+                                                    <v-col cols="12" md="6" class="mt-n2">
+                                                        <v-checkbox label="Field Officer available" color="red-darken-3" hide-details
                                                             dense v-model="appointment.data.accompaniedInfo
                                                                     .isFieldOfficerAvailable
                                                                 " readonly class="ma-0 pa-0"></v-checkbox>
@@ -101,12 +117,12 @@
                                                     <v-col cols="12" md="2">
                                                         <p>Keys:</p>
                                                     </v-col>
-                                                    <v-col cols="12" md="3">
-                                                        <v-checkbox label="With Us" color="red-darken-3" dense v-model="appointment.data.accompaniedInfo.isKeyWithUs
-                                                            " readonly class="ma-0 pa-0"></v-checkbox>
+                                                    <v-col cols="12" md="3" class="mt-n4 ml-n7">
+                                                        <v-checkbox label="With Us" color="red-darken-3" dense v-model="appointment.data.accompaniedInfo.isKeyWithUs 
+                                                            " readonly class="ma-0 pa-0" hide-details></v-checkbox>
                                                     </v-col>
-                                                    <v-col cols="12" md="5">
-                                                        <v-checkbox label="With the Landlord" color="red-darken-3" dense
+                                                    <v-col cols="12" md="5" class="mt-n4 ml-n7">
+                                                        <v-checkbox label="With the Landlord" color="red-darken-3" dense hide-details
                                                             v-model="appointment.data.accompaniedInfo
                                                                     .isKeyWithLandlord
                                                                 " readonly class="ma-0 pa-0"></v-checkbox>
@@ -123,22 +139,25 @@
                         ">
                                                 <!-- Reduce space between checkboxes -->
                                                 <v-row no-gutters>
-                                                    <v-col cols="12" md="4">
+                                                    <v-col cols="12" md="4" class="mt-n2">
                                                         <v-checkbox label="Tenant Name" color="red-darken-3" dense
+                                                        hide-details
                                                             v-model="appointment.data.unaccompaniedInfo
                                                                     .isTenantNameChecked
                                                                 " readonly class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
-                                                    <v-col cols="12" md="8">
+                                                    <v-col cols="12" md="8" >
                                                         <!-- <v-text-field label="Label"  variant="solo" class="rounded-lg pa-2" ></v-text-field> -->
                                                         <input type="text" class="rounded-lg pa-2" variant="solo"
+                                                      
                                                             v-model="appointment.data.unaccompaniedInfo.tenantName
                                                                 " readonly />
                                                     </v-col>
                                                 </v-row>
-                                                <v-row no-gutters>
-                                                    <v-col cols="12" md="4">
+                                                <v-row no-gutters >
+                                                    <v-col cols="12" md="4" class="mt-n2">
                                                         <v-checkbox label="Tenant NIC" color="red-darken-3" dense
+                                                        hide-details
                                                             v-model="appointment.data.unaccompaniedInfo
                                                                     .isTenantNICChecked
                                                                 " readonly class="ma-0 pa-0"></v-checkbox>
@@ -150,29 +169,31 @@
                                                                 " readonly />
                                                     </v-col>
                                                 </v-row>
-                                                <v-row no-gutters>
-                                                    <v-col cols="12" md="4">
+                                                <v-row no-gutters >
+                                                    <v-col cols="12" md="4" class="mt-n2">
                                                         <v-checkbox label="Vehicle Number" color="red-darken-3" dense
+                                                        hide-details
                                                             v-model="appointment.data.unaccompaniedInfo
                                                                     .isVehicleNumberChecked
                                                                 " readonly class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
-                                                    <v-col cols="12" md="8">
+                                                    <v-col cols="12" md="8" >
                                                         <!-- <v-text-field label="Label"  variant="solo" class="rounded-lg pa-2" ></v-text-field> -->
                                                         <input type="text" class="rounded-lg pa-2" variant="solo"
                                                             v-model="appointment.data.unaccompaniedInfo.vehicleNumber
                                                                 " readonly />
                                                     </v-col>
                                                 </v-row>
-                                                <v-row no-gutters>
-                                                    <v-col cols="12" md="5">
+                                                <v-row no-gutters >
+                                                    <v-col cols="12" md="4" class="mt-n2">
                                                         <v-checkbox label="Landlord Informed" color="red-darken-3" dense
+                                                        hide-details
                                                             v-model="appointment.data.unaccompaniedInfo
-                                                                    .landlordContact
+                                                                    .isLandlordInformed
                                                                 " readonly class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
 
-                                                    <v-col cols="12" md="4" class="d-flex align-center">
+                                                    <v-col cols="12" md="4" class="d-flex align-center mt-n1" >
                                                         <input type="date"
                                                             :value="formatedDate(appointment.data.startTime)"
                                                             class="rounded-lg pa-2" readonly style="
@@ -185,7 +206,7 @@
                               " />
                                                     </v-col>
 
-                                                    <v-col cols="12" md="3" class="d-flex align-center">
+                                                    <v-col cols="12" md="3" class="d-flex align-center ml-n3 mt-n1">
                                                         <input type="text"
                                                             :value="formatedTime(appointment.data.startTime)"
                                                             class="rounded-lg pa-2" readonly style="
@@ -200,8 +221,9 @@
                                                 </v-row>
 
                                                 <v-row no-gutters>
-                                                    <v-col cols="12" md="4">
+                                                    <v-col cols="12" md="4" class="mt-n2">
                                                         <v-checkbox label="Tenant Informed" color="red-darken-3" dense
+                                                        hide-details
                                                             readonly v-model="appointment.data.unaccompaniedInfo
                                                                     .isTenantInformed
                                                                 " class="ma-0 pa-0"></v-checkbox>
@@ -213,54 +235,52 @@
                                                                     .tenantInformed
                                                                 " />
                                                     </v-col>
-                                                    <v-col cols="12" md="2">
-                                                        <a href="url">Location </a>
-                                                    </v-col>
+                                                  
                                                 </v-row>
                                             </div>
                                         </v-col>
                                         <v-col cols="12" class="pa-0 ma-0">
                                             <div style="border-radius: 5px; padding: 10px">
                                                 <p>Calendar event general note</p>
-                                                <v-row no-gutters>
+                                                <v-row no-gutters class="mt-n3">
                                                     <v-col cols="12">
-                                                        <v-checkbox label="Landlord and Tenants telephone numbers"
+                                                        <v-checkbox label="Landlord and Tenants telephone numbers"   hide-details
                                                             v-model="appointment.data
                                                                     .isLandlordTenantsContactsChecked
                                                                 " color="red-darken-3" dense class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
                                                 </v-row>
-                                                <v-row no-gutters>
+                                                <v-row no-gutters class="mt-n5">
                                                     <v-col cols="12">
-                                                        <v-checkbox label="Property ref ID" color="red-darken-3" dense
+                                                        <v-checkbox label="Property ref ID" color="red-darken-3" dense   hide-details
                                                             v-model="appointment.data.isPropertyRefIdChecked"
                                                             class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
                                                 </v-row>
-                                                <v-row no-gutters>
+                                                <v-row no-gutters class="mt-n5">
                                                     <v-col cols="12">
-                                                        <v-checkbox label="Google Pin" color="red-darken-3" dense
+                                                        <v-checkbox label="Google Pin" color="red-darken-3" dense   hide-details
                                                             v-model="appointment.data.isGooglePinChecked"
                                                             class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
                                                 </v-row>
                                                 <p>Confirm Appointment via email</p>
-                                                <v-row no-gutters>
+                                                <v-row no-gutters class="mt-n3">
                                                     <v-col cols="12">
                                                         <v-checkbox label="Landlord" color="red-darken-3" dense v-model="appointment.data.landlordConfirmedViaEmail
-                                                            " class="ma-0 pa-0"></v-checkbox>
+                                                            " class="ma-0 pa-0"   hide-details></v-checkbox>
                                                     </v-col>
                                                 </v-row>
-                                                <v-row no-gutters>
+                                                <v-row no-gutters class="mt-n5">
                                                     <v-col cols="12">
-                                                        <v-checkbox label="Tenant" color="red-darken-3" dense
+                                                        <v-checkbox label="Tenant" color="red-darken-3" dense   hide-details
                                                             v-model="appointment.data.tenantConfirmedViaEmail"
                                                             class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
                                                 </v-row>
-                                                <v-row no-gutters>
+                                                <v-row no-gutters class="mt-n5">
                                                     <v-col cols="12">
-                                                        <v-checkbox label="Field Officer" color="red-darken-3" dense
+                                                        <v-checkbox label="Field Officer" color="red-darken-3" dense   hide-details
                                                             v-model="appointment.data.fieldOfficerConfirmedViaEmail
                                                                 " class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
@@ -268,23 +288,24 @@
 
                                                 <p>Confirm Appointment via text/cal</p>
 
-                                                <v-row no-gutters>
+                                                <v-row no-gutters class="mt-n3">
                                                     <v-col cols="12">
                                                         <v-checkbox label="Landlord" color="red-darken-3" dense v-model="appointment.data.landlordConfirmedViaMobile
-                                                            " class="ma-0 pa-0"></v-checkbox>
+                                                            " class="ma-0 pa-0"
+                                                              hide-details></v-checkbox>
                                                     </v-col>
                                                 </v-row>
-                                                <v-row no-gutters>
+                                                <v-row no-gutters class="mt-n5">
                                                     <v-col cols="12">
                                                         <v-checkbox label="Tenant" color="red-darken-3" dense v-model="appointment.data.tenantConfirmedViaMobile
-                                                            " class="ma-0 pa-0"></v-checkbox>
+                                                            " class="ma-0 pa-0"   hide-details></v-checkbox>
                                                     </v-col>
                                                 </v-row>
-                                                <v-row no-gutters>
+                                                <v-row no-gutters class="mt-n5">
                                                     <v-col cols="12">
                                                         <v-checkbox label="Field Officer" color="red-darken-3" dense
                                                             v-model="appointment.data.fieldOfficerConfirmedViaMobile
-                                                                " class="ma-0 pa-0"></v-checkbox>
+                                                                " class="ma-0 pa-0"   hide-details></v-checkbox>
                                                     </v-col>
                                                 </v-row>
                                                 <v-row no-gutters>
@@ -306,7 +327,7 @@
                             <!-- <v-expansion-panels> -->
                             <v-expansion-panel v-if="addAppointmet">
                                 <v-expansion-panel-title>
-                                    Apponinment {{ this.appointmentCouut }}
+                                    Apponinment {{ this.appointmentCount+1 }}
                                 </v-expansion-panel-title>
                                 <v-expansion-panel-text class="no-padding">
                                     <v-row no-gutters>
@@ -385,7 +406,7 @@
                                                             class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
                                                 </v-row>
-                                                    <v-row no-gutters class="ml-2 mr-2">
+                                                    <v-row no-gutters class="ml-2 mr-2 mt-n4">
                                                     <v-col cols="12" md="2">
                                                         <p>Keys:</p>
                                                     </v-col>
@@ -438,7 +459,7 @@
                                                             v-model="tenantName" />
                                                     </v-col>
                                                 </v-row>
-                                                <v-row no-gutters>
+                                                <v-row no-gutters class="mt-n6">
                                                     <v-col cols="12" md="4">
                                                         <v-checkbox label="Tenant NIC" color="red-darken-3" dense
                                                             v-model="isTenantNICChecked" class="ma-0 pa-0"></v-checkbox>
@@ -449,7 +470,7 @@
                                                             v-model="tenantNIC" />
                                                     </v-col>
                                                 </v-row>
-                                                <v-row no-gutters>
+                                                <v-row no-gutters class="mt-n7">
                                                     <v-col cols="12" md="4">
                                                         <v-checkbox label="Vehicle Number" color="red-darken-3" dense
                                                             v-model="isVehicleNumberChecked"
@@ -460,14 +481,17 @@
                                                         <input type="text" class="rounded-lg pa-2" variant="solo"
                                                             v-model="vehicleNumber" />
                                                     </v-col>
+                                                  
                                                 </v-row>
-                                                <v-row no-gutters>
-                                                    <v-col cols="12" md="5">
+
+                                                
+                                                <v-row no-gutters class="mt-n6">
+                                                    <v-col cols="12" md="4" class="mt-n1">
                                                         <v-checkbox label="Landlord Informed" color="red-darken-3" dense
-                                                            v-model="landlordContact" class="ma-0 pa-0"></v-checkbox>
+                                                            v-model="isLandlordInformed" class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
 
-                                                    <v-col cols="12" md="4" class="d-flex align-center">
+                                                    <v-col cols="12" md="4" class="d-flex align-center mt-n8 ">
                                                         <input type="date" v-model="eventData.startDate"
                                                             class="rounded-lg pa-2" style="
                                 width: 180px;
@@ -479,7 +503,7 @@
                               " />
                                                     </v-col>
 
-                                                    <v-col cols="12" md="3" class="d-flex align-center">
+                                                    <v-col cols="12" md="3" class="d-flex align-center mt-n10 ml-n1">
                                                         <input type="time" v-model="eventData.startTime"
                                                             class="rounded-lg pa-2" style="
                                 width: 130px;
@@ -492,7 +516,7 @@
                                                     </v-col>
                                                 </v-row>
 
-                                                <v-row no-gutters>
+                                                <v-row no-gutters class="mt-n5">
                                                     <v-col cols="12" md="4">
                                                         <v-checkbox label="Tenant Informed" color="red-darken-3" dense
                                                             v-model="isTenantInformed" class="ma-0 pa-0"></v-checkbox>
@@ -502,12 +526,10 @@
                                                         <input type="text" class="rounded-lg pa-2" variant="solo"
                                                             v-model="tenantInformed" />
                                                     </v-col>
-                                                    <v-col cols="12" md="2">
-                                                        <a href="url">Location </a>
-                                                    </v-col>
+                                                    
                                                 </v-row>
 
-                                                <v-col cols="12" class="d-flex justify-center">
+                                                <v-col cols="12" class="d-flex justify-center mt-n10" >
                                                     <BuyerAppointmentPopUp :calanderList="calanderList"
                                                         :propertyDetailObj="propertyDetailObj"
                                                         @appointment-create-clicked="handleCreate" ref="childRef"
@@ -737,13 +759,15 @@
             <v-container class="ma-0 mt-n6">
                 <v-expansion-panels expand focusable>
                     <v-expansion-panel class="ma-0">
-                        <v-expansion-panel-title> Offer Sheets </v-expansion-panel-title>
-                        <v-expansion-panel-text>
-                            <v-container>
-                                <AddOffer :propertyDetailObj="propertyDetailObj" :buyer="selectedBuyer"
+                        <v-expansion-panel-title> Offer Sheets
+                            <div  class="ma-1 mt-n2 mb-n1" >
+                            <AddOffer   :propertyDetailObj="propertyDetailObj" :buyer="selectedBuyer"
                                     @get-offers="getWorkFlows('offerSheet')">
                                 </AddOffer>
-                            </v-container>
+                            </div>
+                            
+                        </v-expansion-panel-title>
+                        <v-expansion-panel-text>                       
 
                             <v-expansion-panels v-model="offerPanel">
                                 <v-expansion-panel v-for="(offer, index) in buyerOffers" :key="index" class="ma-0">
@@ -1333,7 +1357,7 @@
 <script>
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
-import { DateTime } from "luxon";
+
 import CommonFunctions from "@/commons/CommonFunctions";
 import BuyerAppointmentPopUp from "./BuyerAppointmentPopUp.vue";
 import InventoryCreatePopup from "./popups/InventoryCreatePopup.vue";
@@ -1462,7 +1486,7 @@ export default {
             //     }
             // }, "Apponinment 2", "Apponinment 3"],
             buyerAppoinments: [],
-            appointmentCouut: null,
+            appointmentCount: null,
             addAppointmet: false,
             appointmentTypes: ["Accompanied", "Unaccompanied"],
             slectedAppinmentType: null,
@@ -1470,10 +1494,8 @@ export default {
             templates: ["Template 1", "Template 2"],
             offerCount: null,
             eventData: {
-                startDate: DateTime.now()
-                    .setZone("Asia/Colombo")
-                    .toFormat("yyyy-MM-dd"),
-                startTime: DateTime.now().setZone("Asia/Colombo").toFormat("HH:mm"),
+                startDate: '',             
+                startTime: ''
             },
             officerList: ["officer 1", "officer 2"],
             selectedOfficer: null,
@@ -1555,7 +1577,7 @@ export default {
         },
         addBuyerAppointment() {
             console.log(this.calanderList);
-            this.appointmentCouut++;
+            // this.appointmentCount++;
             this.addAppointmet = true;
         },
         formatedDate(date) {
@@ -1589,6 +1611,7 @@ export default {
             eventData.unaccompaniedInfo.isTenantNameChecked =
                 this.isTenantNameChecked;
             eventData.unaccompaniedInfo.isTenantNICChecked = this.isTenantNICChecked;
+
             eventData.unaccompaniedInfo.tenantNIC = this.tenantNIC;
             eventData.unaccompaniedInfo.vehicleNumber = this.vehicleNumber;
             eventData.unaccompaniedInfo.isVehicleNumberChecked =
@@ -1696,8 +1719,8 @@ export default {
                         isVehicleNumberChecked:
                             appointment.data.unaccompaniedInfo?.isVehicleNumberChecked ||
                             false,
-                        landlordContact:
-                            appointment.data.unaccompaniedInfo?.landlordContact || false,
+                            isLandlordInformed:
+                            appointment.data.unaccompaniedInfo?.isLandlordInformed|| false,
                         isTenantInformed:
                             appointment.data.unaccompaniedInfo?.isTenantInformed || false,
                         tenantInformed:
@@ -1745,7 +1768,7 @@ export default {
                     name: workFlowType,
                 },
             };
-            console.log("appointment111111111");
+           
             Service.getBuyerAppointments(
                
                 options,
@@ -1753,7 +1776,7 @@ export default {
                   
                     if (workFlowType === "appointment") {
                         this.buyerAppoinments = response.data;
-                        this.appointmentCouut = this.buyerAppoinments.length
+                        this.appointmentCount = this.buyerAppoinments.length
                             ? this.buyerAppoinments.length
                             : 0;
                     } else if (workFlowType === "offerSheet") {
@@ -1860,7 +1883,7 @@ export default {
                     
                     if (detailType === "appointment") {
                         this.buyerAppoinments = response.data;
-                        this.appointmentCouut = this.buyerAppoinments.length
+                        this.appointmentCount = this.buyerAppoinments.length
                             ? this.buyerAppoinments.length
                             : 0;
                     } else if (detailType === "tenantVetting") {
