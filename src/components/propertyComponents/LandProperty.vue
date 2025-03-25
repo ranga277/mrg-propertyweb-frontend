@@ -1575,7 +1575,7 @@
                               gap: 10px;
                             "
                           >
-                            <div style="font-size: 20px">Boundries</div>
+                            <div style="font-size: 20px">Boundaries</div>
                             <div
                               @click="addNewItem('Boundary')"
                               style="display: flex"
@@ -2217,7 +2217,7 @@
                                     "
                                   >
                                     <div style="display: flex; gap: 5px">
-                                      Price in Foreign Curency
+                                      Price in Foreign Currency
                                     </div>
                                   </v-row>
                                 </v-col>
@@ -2324,7 +2324,7 @@
                             <v-row class="rowContainerWrapper">
                               <v-col class="pa-0" cols="12" md="2">
                                 <div style="display: flex; gap: 5px">
-                                  Contact Person Name
+                                  Inspection Person Name
                                 </div>
                               </v-col>
                               <v-col class="pa-0" cols="12" md="3">
@@ -2333,7 +2333,7 @@
                                   density="compact"
                                   variant="outlined"
                                   hide-details
-                                  placeholder="Enter Contact Person Name"
+                                  placeholder="Enter Inspection Person Name"
                                   :readonly="requestObj.sameAsOwner"
                                 ></v-text-field>
                               </v-col>
@@ -2341,7 +2341,7 @@
                             <v-row class="rowContainerWrapper">
                               <v-col class="pa-0" cols="12" md="2">
                                 <div style="display: flex; gap: 5px">
-                                  Contact Person Contact
+                                  Inspection Person Contact
                                 </div>
                               </v-col>
                               <v-col class="pa-0" cols="12" md="3">
@@ -2350,7 +2350,7 @@
                                   density="compact"
                                   variant="outlined"
                                   hide-details
-                                  placeholder="Enter Contact Person Contact"
+                                  placeholder="Enter Inspection Person Contact"
                                   :readonly="requestObj.sameAsOwner"
                                 ></v-text-field>
                               </v-col>
@@ -2358,7 +2358,7 @@
                             <v-row class="rowContainerWrapper">
                               <v-col class="pa-0" cols="12" md="2">
                                 <div style="display: flex; gap: 5px">
-                                  Contact Person Instruction
+                                  Inspection Person Instruction
                                 </div>
                               </v-col>
                               <v-col class="pa-0" cols="12" md="3">
@@ -2366,7 +2366,7 @@
                                   v-model="requestObj.inspectionInstruction"
                                   density="compact"
                                   variant="outlined"
-                                  placeholder="Enter Contact Person Instruction"
+                                  placeholder="Enter Inspection Person Instruction"
                                   hide-details
                                 ></v-text-field>
                               </v-col>
@@ -3555,7 +3555,7 @@ export default {
       ],
 
       soilConditionList: ["Natural Gravel", "Filled", "Marshy", "Sandy"],
-      neighbourhoodList: ["Residential", "Commercial", "Aggricultural"],
+      neighbourhoodList: ["Residential", "Commercial", "Agricultural"],
       noiseAndPopulationList: ["Insignificant", "Medium", "High"],
       levelList: ["Above", "Below"],
       permittedUseList: ["Residential", "Commercial Properties", "Mixed"],
