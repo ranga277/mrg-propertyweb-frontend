@@ -627,7 +627,7 @@ class Service {
       "/calendars/" + options.calendarId + "/events?sendUpdates=all";
     options.method = Methods.POST;
     options.headers = {
-      Authorization: `Bearer ${gapi.auth.getToken().access_token}`, // Attach OAuth 2.0 token
+      Authorization: `Bearer ${sessionStorage.getItem("accessToken")}`, // Attach OAuth 2.0 token
     };
 
     CALLERS.googleAPICaller(options, callback, errorCallback);
@@ -637,7 +637,7 @@ class Service {
     options.url = "/users/me/calendarList";
     options.method = Methods.GET;
     options.headers = {
-      Authorization: `Bearer ${gapi.auth.getToken().access_token}`, // Attach OAuth 2.0 token
+      Authorization: `Bearer ${sessionStorage.getItem("accessToken")}`, // Attach OAuth 2.0 token
     };
 
     CALLERS.googleAPICaller(options, callback, errorCallback);
@@ -648,13 +648,13 @@ class Service {
     // Fetch the config from the JSON file
     const config = gauth_config;
     // Check if the user is already logged in by sessionStorage
-    if (sessionStorage.getItem("loggedIn") === "true") {
-      // Skip the sign-in process if already logged in
-      this.initialized = true;
-      callback();
-      return;
-    }
-    if (this.initialized) return callback();
+    // if (sessionStorage.getItem("loggedIn") === "true") {
+    //   // Skip the sign-in process if already logged in
+    //   this.initialized = true;
+    //   callback();
+    //   return;
+    // }
+    // if (this.initialized) return callback();
     gapi.load("client:auth2", () => {
       gapi.client
         .init({
@@ -666,6 +666,12 @@ class Service {
         })
         .then(() => {
           this.initialized = true;
+          const authInstance = gapi.auth2.getAuthInstance();
+        if (authInstance.isSignedIn.get()) {
+          // Restore session if user is already signed in
+          const user = authInstance.currentUser.get();
+          this.restoreSession(user);
+        }
           callback();
         })
         .catch((error) => {
@@ -674,14 +680,34 @@ class Service {
     });
   }
 
+  restoreSession(user) {
+    if (!user || !user.getBasicProfile()) {
+      console.warn("No user session found.");
+      return;
+    }
+  
+    const userEmail = user.getBasicProfile().getEmail();
+    const authResponse = user.getAuthResponse(); // Get access token
+    const accessToken = authResponse.access_token;
+  
+    sessionStorage.setItem('loggedIn', 'true');
+    sessionStorage.setItem('userEmail', userEmail);
+    sessionStorage.setItem('accessToken', accessToken); // Store access token
+  
+    console.log('Session restored for:', userEmail, "Token:", accessToken);
+  }
+
   // Sign in the user
   signIn(callback, errorCallback) {
     if (!this.initialized) {
-      return errorCallback("GAPI client not initialized. Call init() first.");
-    }
-    gapi.auth2
-      .getAuthInstance()
-      .signIn({
+        return errorCallback("GAPI client not initialized. Call init() first.");
+      }
+    
+      const authInstance = gapi.auth2.getAuthInstance();
+      if (!authInstance) {
+        return errorCallback("GAPI Auth instance not available.");
+      }
+      authInstance.signIn({
         prompt: "select_account", // Prevents the consent screen if the user is already logged in
       })
       .then((user) => {
@@ -691,8 +717,9 @@ class Service {
         console.log("emailUser2:", userEmail);
 
         // Set the logged-in status in sessionStorage after successful sign-in
-        sessionStorage.setItem("loggedIn", "true");
-        sessionStorage.setItem("userEmail", userEmail);
+        this.restoreSession(user);
+        // sessionStorage.setItem("loggedIn", "true");
+        // sessionStorage.setItem("userEmail", userEmail);
         callback();
       })
       .catch((error) => errorCallback(error));
@@ -717,6 +744,7 @@ class Service {
         // Clear the sessionStorage logged-in status
         sessionStorage.removeItem("loggedIn");
         sessionStorage.removeItem("userEmail");
+        sessionStorage.removeItem('accessToken'); 
         console.log("User signed out successfully");
         if (callback) callback();
       })
@@ -731,7 +759,7 @@ class Service {
     options.url = "/users/me/messages/send";
     options.method = Methods.POST;
     options.headers = {
-      Authorization: `Bearer ${gapi.auth.getToken().access_token}`, // Attach OAuth 2.0 token
+      Authorization: `Bearer ${sessionStorage.getItem("accessToken")}`, // Attach OAuth 2.0 token
       "Content-Type": "application/json",
     };
 
@@ -742,7 +770,7 @@ class Service {
     options.url = "/users/me/settings/sendAs";
     options.method = Methods.GET;
     options.headers = {
-      Authorization: `Bearer ${gapi.auth.getToken().access_token}`, // Attach OAuth 2.0 token
+      Authorization: `Bearer ${sessionStorage.getItem("accessToken")}`, // Attach OAuth 2.0 token
       "Content-Type": "application/json",
     };
 
@@ -754,14 +782,14 @@ class Service {
     // options.method = Methods.GET;
     // CALLERS.googleAPICaller(options, callback, errorCallback);
 
-    if (!this.initialized) {
-      return errorCallback("GAPI client not initialized. Call init() first.");
-    }
+    // if (!this.initialized) {
+    //   return errorCallback("GAPI client not initialized. Call init() first.");
+    // }
 
     options.url = `/calendars/${options.data.calendarId}/events`;
     options.method = Methods.GET;
     options.headers = {
-      Authorization: `Bearer ${gapi.auth.getToken().access_token}`, // Attach OAuth 2.0 token
+      Authorization: `Bearer ${sessionStorage.getItem("accessToken")}`, // Attach OAuth 2.0 token
     };
 
     console.log(">>>>>>>>>>>>>>", options.url);
@@ -934,7 +962,7 @@ class Service {
     console.log(options); 
     const scriptUrl = globals.PROPERTY_WEB_APP_SCRIPT_API;
     const callbackName = "handleResponse";
-    const accessToken = gapi.auth.getToken()?.access_token;
+    const accessToken = sessionStorage.getItem("accessToken");
     if (!accessToken) {
       console.error("Access token is missing or invalid. Please authenticate.");
       return;
@@ -965,7 +993,7 @@ class Service {
     console.log(propertyObj);
 
     // Replace with your access token
-    const accessToken = gapi.auth.getToken()?.access_token;
+    // const accessToken = gapi.auth.getToken()?.access_token;
 
     // Search for a Google Form by name
     const formName =propertyObj.propertyId + ": OFFER SHEET";
@@ -977,7 +1005,7 @@ class Service {
     fetch(url, {
       method: "GET",
       headers: {
-        Authorization: `Bearer ${accessToken}`,
+        Authorization: `Bearer ${sessionStorage.getItem("accessToken")}`,
       },
     })
       .then((response) => response.json())
@@ -996,7 +1024,7 @@ class Service {
       });
   }
   searchGoogleFormTamplates(callback, errorCallback) {
-    const accessToken = gapi.auth.getToken()?.access_token;
+    // const accessToken = gapi.auth.getToken()?.access_token;
     // const folderId = "1_ItXAPap77q6bfQtUMh-VdS8JUbvLY3h";
     const folderId = globals.OFFER_SHEET_TEMPLATES;
     let templats = {};
@@ -1009,7 +1037,7 @@ class Service {
     fetch(url, {
       method: "GET",
       headers: {
-        Authorization: `Bearer ${accessToken}`,
+        Authorization: `Bearer ${sessionStorage.getItem("accessToken")}`,
       },
     })
       .then((response) => response.json())
@@ -1054,7 +1082,7 @@ class Service {
   }
 
   searchGoogleFormTamplatesFiles(folder, callback, errorCallback) {
-    const accessToken = gapi.auth.getToken()?.access_token;
+    // const accessToken = gapi.auth.getToken()?.access_token;
 
     // Construct the query to find Google Forms in the specified folder
     const query = `'${folder.id}' in parents and mimeType = 'application/vnd.google-apps.form'`;
@@ -1066,7 +1094,7 @@ class Service {
     fetch(url, {
       method: "GET",
       headers: {
-        Authorization: `Bearer ${accessToken}`,
+        Authorization: `Bearer ${sessionStorage.getItem("accessToken")}`,
       },
     })
       .then((response) => response.json())
