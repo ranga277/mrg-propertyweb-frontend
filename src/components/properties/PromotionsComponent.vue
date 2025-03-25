@@ -1,481 +1,130 @@
 <template>
   <div
     v-if="activeTab === tabType.PROMOTIONS"
-    style="display: flex; flex-direction: column; flex: 1 0 auto"
+    style="display: flex; flex-direction: column; height: 100%"
   >
     <!-- <div class="pa-4" style="flex: 1 0 auto; overflow-y: auto; height: 100px"> -->
-
-    <v-row
-      class="rowContainerWrapper"
-      style="border-radius: 10px; border: 1px solid #d3d3d3"
-      :style="{ 'overflow-y': scrollNotNeeded ? 'none' : 'auto' }"
-    >
-      <v-col
-        cols="2"
-        style="border-radius: 5px; display: flex; flex-direction: column"
-        class="pa-1 d-flex main-v-card-border-color-class"
-      >
-        <div style="display: flex; flex: 1 0 auto; height: 100px">
-          <v-row
-            class="rowContainerWrapper"
-            style="border-radius: 10px; border: 1px solid #d3d3d3"
-            :style="{ 'overflow-y': scrollNotNeeded ? 'none' : 'auto' }"
+    <v-row>
+      <v-container>
+        <v-tabs v-model="selectedPlanTab" class="mb-0">
+          <v-tab v-for="(plan, index) in promotionPlansList" :key="index"
+            >Promo Plan {{ index + 1 }}</v-tab
           >
-            <v-card
-              variant="flat"
-              style="background-color: transparent; display: block; width: 100%"
-              class="ma-0 pa-0"
+          <v-tab @click="addNewPromotionPlan" :disabled="isAddButtonDisabled">
+            <v-icon>mdi-plus</v-icon>
+          </v-tab>
+        </v-tabs>
+        <v-form ref="formPromotionPlan">
+          <v-tabs-window
+            v-model="selectedPlanTab"
+            style="width: 100%; display: flex; flex-direction: column"
+            class="custom-v-tab-window-class mt-0"
+          >
+            <v-tabs-window-item
+              style="display: flex; flex-direction: column; flex: 1 0 auto"
+              v-for="(item, n) in promotionPlansList"
+              :key="n"
+              :value="item.promotionPlanId"
             >
-              <v-tabs
-                direction="vertical"
-                v-model="selectedTypeTab"
-                :items="promotionTypesList"
-                key="tabs-key"
-                density="compact"
-                show-arrows
-                fixed-tabs
-                grow
-              >
-                <template v-slot:tab="{ item }">
-                  <v-tab
-                    height="100%"
-                    width="100%"
-                    :value="item.type"
-                    style="
-                      border-top-left-radius: 5px;
-                      border-top-right-radius: 5px;
-                      background-color: white;
-                      font-weight: bold;
-                      font-size: 12px;
-                      white-space: normal;
-                      word-break: break-word;
-                      text-align: center;
-                      padding: 8px;
-                      display: block;
-                      width: 100%;
-                    "
-                    
-                    @click="tabTypeChanged(item.type)"
+              <v-card>
+                <v-card-text>
+                  <h3 class="text-h6 font-weight-bold">Promotion Planning</h3>
+
+                  <v-row>
+                    <v-col cols="4">
+                      <v-date-input
+                        density="compact"
+                        variant="outlined"
+                        placeholder="Set a date"
+                        label="Promotion Deadline"
+                        bg-color="white"
+                        :color="primaryColor"
+                        v-model="item.promotionDeadline"
+                        prepend-icon=""
+                        :hide-actions="true"
+                        append-inner-icon="$calendar"
+                        hide-details
+                      ></v-date-input>
+                      <!-- <v-text-field
+                            v-model="item.promotionDeadline"
+                            label="Promotion Deadline"
+                            readonly
+                            v-bind="attrs"
+                            v-on="on"
+                          ></v-text-field>
+                        
+                        <v-date-picker
+                          v-model="item.promotionDeadline"
+                          
+                        ></v-date-picker> -->
+                    </v-col>
+                    <v-col cols="4">
+                      <v-text-field
+                        hide-details
+                        variant="outlined"
+                        v-model="item.promotionBudget"
+                        type="text"
+                        density="compact"
+                        label="Promotion Budget"
+                      >
+                      </v-text-field>
+                    </v-col>
+                    <v-col cols="4" class="d-flex align-center">
+                      <span class="mr-2">Promotion Total Cost</span>
+                      <a href="#">View Summary</a>
+                      <v-text-field
+                        hide-details
+                        variant="outlined"
+                        v-model="item.totalcost"
+                        type="text"
+                        density="compact"
+                        label="Total Cost"
+                      >
+                      </v-text-field>
+                    </v-col>
+                  </v-row>
+
+                  <v-row class="ma-0 pa-0">
+                    <v-col
+                      v-for="(value, key) in item.promotionTypes"
+                      :key="key"
+                      cols="auto"
+                      class="ma-0 pa-0"
+                    >
+                      <v-checkbox
+                        v-model="item.promotionTypes[key]"
+                        :label="key"
+                        hide-details
+                        density="compact"
+                        
+                        
+                        class="ma-0 pa-0"
+                      ></v-checkbox>
+                    </v-col>
+                  </v-row>
+
+                  <v-btn
+                    @click="actionButtonClicked(item)"
+                    color="btnColor"
+                    class="mt-0"
+                    >{{
+                      item.promotionPlanId != 1 ? "Update Plan" : "Save Plan"
+                    }}</v-btn
                   >
-                    <div style="display: block; width: 100%;">
-                      
-                        <div
-                          class="pa-2"
-                          style="display: block; width: 100%;border-radius: 5px;"
-                          :style="
-                            item.type === selectedTypeTab
-                              ? 'border: 2px solid black ;background-color: #F3A2A0;'
-                              : 'border: 1px solid gray ;'
-                          "
-                        >
-                          <span class="tab-text">
-                            {{ item.tabName }}
-                          </span>
-                        </div>
-                      
-                      <div style="display: block;padding-left: 20px;
-  width: 100%;">
-                        <v-tabs
-                          v-if="item.tabName == 'Paper Advertisement'"
-                          width="100%"
-                          direction="vertical"
-                          v-model="selectedTab"
-                          :items="paperAdList"
-                          key="tabs-key"
-                          density="compact"
-                          show-arrows
-                        >
-                          <template v-slot:tab="{ item }">
-                            <v-tab
-                              :value="item.promotionId"
-                              elevation="4"
-                              style="
-                                border-top-left-radius: 5px;
-                                border-top-right-radius: 5px;
-                                background-color: white;
-                                font-weight: bold;
-                                font-size: 12px;
-                                white-space: normal;
-                                word-break: break-word;
-                                text-align: center;
-                                padding: 8px;
-                                display: block;
-  width: 100%;
-                              "
-                              :style="
-                                item.promotionId === selectedTab
-                                  ? 'border: 2px solid;'
-                                  : 'border: 1px solid gray ;'
-                              "
-                              selectedClass="custom-selected-sub-Tab"
-                              class="mr-0 secondary-txt-color custom-tab"
-                              @click="tabChanged(item)"
-                            >
-                              {{ item.paperName }}
-                              <!-- Promo Item {{ item.index + 1 }} -->
-                            </v-tab>
-                          </template>
-                        </v-tabs>
-                        <v-tabs
-                          v-if="item.tabName == 'Web Ads'"
-                          width="100%"
-                          direction="vertical"
-                          v-model="selectedTab"
-                          :items="webAdList"
-                          key="tabs-key"
-                          density="compact"
-                          show-arrows
-                        >
-                          <template v-slot:tab="{ item }">
-                            <v-tab
-                              :value="item.promotionId"
-                              elevation="4"
-                              style="
-                                border-top-left-radius: 5px;
-                                border-top-right-radius: 5px;
-                                background-color: white;
-                                font-weight: bold;
-                                font-size: 12px;
-                                white-space: normal;
-                                word-break: break-word;
-                                text-align: center;
-                                padding: 8px;
-                                display: block;
-  width: 100%;
-                              "
-                              :style="
-                                item.promotionId === selectedTab
-                                  ? 'border: 2px solid;'
-                                  : 'border: 1px solid gray ;'
-                              "
-                              selectedClass="custom-selected-sub-Tab"
-                              class="mr-0 secondary-txt-color custom-tab"
-                              @click="tabChanged(item)"
-                            >
-                              {{ item.siteName }}
-                              <!-- Promo Item {{ item.index + 1 }} -->
-                            </v-tab>
-                          </template>
-                        </v-tabs>
-                        <v-tabs
-                          v-if="item.tabName == 'Web Ad Promotions'"
-                          width="100%"
-                          direction="vertical"
-                          v-model="selectedTab"
-                          :items="webAdPromotionsList"
-                          key="tabs-key"
-                          density="compact"
-                          show-arrows
-                        >
-                          <template v-slot:tab="{ item }">
-                            <v-tab
-                              :value="item.promotionId"
-                              elevation="4"
-                              style="
-                                border-top-left-radius: 5px;
-                                border-top-right-radius: 5px;
-                                background-color: white;
-                                font-weight: bold;
-                                font-size: 12px;
-                                white-space: normal;
-                                word-break: break-word;
-                                text-align: center;
-                                padding: 8px;
-                                display: block;
-  width: 100%;
-                              "
-                              :style="
-                                item.promotionId === selectedTab
-                                  ? 'border: 2px solid;'
-                                  : 'border: 1px solid gray ;'
-                              "
-                              selectedClass="custom-selected-sub-Tab"
-                              class="mr-0 secondary-txt-colo custom-tabr"
-                              @click="tabChanged(item)"
-                            >
-                              {{ item.siteName }}
-                              <!-- Promo Item {{ item.index + 1 }} -->
-                            </v-tab>
-                          </template>
-                        </v-tabs>
-                        <v-tabs
-                          v-if="item.tabName == 'Social Media'"
-                          direction="vertical"
-                          v-model="selectedTab"
-                          :items="socialMediaPromotionList"
-                          key="tabs-key"
-                          density="compact"
-                          show-arrows
-                          style="display: flex; flex-wrap: wrap; width: 100%"
-                        >
-                          <template v-slot:tab="{ item }">
-                            <v-tab
-                              :value="item.promotionId"
-                              elevation="4"
-                              style="
-                                border-top-left-radius: 5px;
-                                border-top-right-radius: 5px;
-                                background-color: white;
-                                font-weight: bold;
-                                font-size: 12px;
-                                white-space: normal;
-                                word-break: break-word;
-                                padding: 8px;
-                                display: block;
-  width: 100%;
-                              "
-                              :style="
-                                item.promotionId === selectedTab
-                                  ? 'border: 2px solid;'
-                                  : 'border: 1px solid gray ;'
-                              "
-                              selectedClass="custom-selected-sub-Tab"
-                              class="mr-0 secondary-txt-color custom-tab"
-                              @click="tabChanged(item)"
-                            >
-                              <span class="tab-text">
-                                {{ item.platformName }}
-                              </span>
-                              <!-- Promo Item {{ item.index + 1 }} -->
-                            </v-tab>
-                          </template>
-                        </v-tabs>
-                        <v-tabs
-                          v-if="item.tabName == 'Onsite-Sign Board'"
-                          width="100%"
-                          direction="vertical"
-                          v-model="selectedTab"
-                          :items="signBoardPromotionList"
-                          key="tabs-key"
-                          density="compact"
-                          show-arrows
-                        >
-                          <template v-slot:tab="{ item }">
-                            <v-tab
-                              :value="item.promotionId"
-                              elevation="4"
-                              style="
-                                border-top-left-radius: 5px;
-                                border-top-right-radius: 5px;
-                                background-color: white;
-                                font-weight: bold;
-                                font-size: 12px;
-                                white-space: normal;
-                                word-break: break-word;
-                                text-align: center;
-                                padding: 8px;
-                                display: block;
-  width: 100%;
-                              "
-                              :style="
-                                item.promotionId === selectedTab
-                                  ? 'border: 2px solid;'
-                                  : 'border: 1px solid gray ;'
-                              "
-                              selectedClass="custom-selected-sub-Tab"
-                              class="mr-0 secondary-txt-color custom-tab"
-                              @click="tabChanged(item)"
-                            >
-                              {{ item.promotionId }}
-                              <!-- Promo Item {{ item.index + 1 }} -->
-                            </v-tab>
-                          </template>
-                        </v-tabs>
-                        <v-tabs
-                          v-if="item.tabName == 'Brochure/HandBill'"
-                          width="100%"
-                          direction="vertical"
-                          v-model="selectedTab"
-                          :items="brochurePromotionList"
-                          key="tabs-key"
-                          density="compact"
-                          show-arrows
-                        >
-                          <template v-slot:tab="{ item }">
-                            <v-tab
-                              :value="item.promotionId"
-                              elevation="4"
-                              style="
-                                border-top-left-radius: 5px;
-                                border-top-right-radius: 5px;
-                                background-color: white;
-                                font-weight: bold;
-                                font-size: 12px;
-                                white-space: normal;
-                                word-break: break-word;
-                                text-align: center;
-                                padding: 8px;
-                                display: block;
-  width: 100%;
-                              "
-                              :style="
-                                item.promotionId === selectedTab
-                                  ? 'border: 2px solid;'
-                                  : 'border: 1px solid gray ;'
-                              "
-                              selectedClass="custom-selected-sub-Tab"
-                              class="mr-0 secondary-txt-color custom-tab"
-                              @click="tabChanged(item)"
-                            >
-                              {{ item.promotionId }}
-                              <!-- Promo Item {{ item.index + 1 }} -->
-                            </v-tab>
-                          </template>
-                        </v-tabs>
-                        <v-tabs
-                          v-if="item.tabName == 'E-flyer'"
-                          width="100%"
-                          direction="vertical"
-                          v-model="selectedTab"
-                          :items="eflyerPromotionList"
-                          key="tabs-key"
-                          density="compact"
-                          show-arrows
-                        >
-                          <template v-slot:tab="{ item }">
-                            <v-tab
-                              :value="item.promotionId"
-                              elevation="4"
-                              style="
-                                border-top-left-radius: 5px;
-                                border-top-right-radius: 5px;
-                                background-color: white;
-                                font-weight: bold;
-                                font-size: 12px;
-                                white-space: normal;
-                                word-break: break-word;
-                                text-align: center;
-                                padding: 8px;
-                                display: block;
-  width: 100%;
-                              "
-                              :style="
-                                item.promotionId === selectedTab
-                                  ? 'border: 2px solid;'
-                                  : 'border: 1px solid gray ;'
-                              "
-                              selectedClass="custom-selected-sub-Tab"
-                              class="mr-0 secondary-txt-color custom-tab"
-                              @click="tabChanged(item)"
-                            >
-                              {{ item.promotionId }}
-                              <!-- Promo Item {{ item.index + 1 }} -->
-                            </v-tab>
-                          </template>
-                        </v-tabs>
-                        <v-tabs
-                          v-if="item.tabName == 'Google Ads'"
-                          width="100%"
-                          direction="vertical"
-                          v-model="selectedTab"
-                          :items="googleAdList"
-                          key="tabs-key"
-                          density="compact"
-                          show-arrows
-                        >
-                          <template v-slot:tab="{ item }">
-                            <v-tab
-                              :value="item.promotionId"
-                              elevation="4"
-                              style="
-                                border-top-left-radius: 5px;
-                                border-top-right-radius: 5px;
-                                background-color: white;
-                                font-weight: bold;
-                                font-size: 12px;
-                                white-space: normal;
-                                word-break: break-word;
-                                text-align: center;
-                                padding: 8px;
-                                display: block;
-  width: 100%;
-                              "
-                              :style="
-                                item.promotionId === selectedTab
-                                  ? 'border: 2px solid;'
-                                  : 'border: 1px solid gray ;'
-                              "
-                              selectedClass="custom-selected-sub-Tab"
-                              class="mr-0 secondary-txt-color custom-tab"
-                              @click="tabChanged(item)"
-                            >
-                              {{ item.promotionId }}
-                              <!-- Promo Item {{ item.index + 1 }} -->
-                            </v-tab>
-                          </template>
-                        </v-tabs>
-                      </div>
-                    </div>
-                    <!-- Promo Item {{ item.index + 1 }} -->
-                  </v-tab>
-                </template>
-              </v-tabs>
-            </v-card>
-          </v-row>
-        </div>
-      </v-col>
-      <v-col
-        cols="10"
-        style="width: 500px; border-radius: 5px"
-        class="pa-1 d-flex main-v-card-border-color-class"
-      >
-        <v-tabs-window
-          v-model="selectedTab"
-          style="width: 100%; display: flex; flex-direction: column"
-          class="custom-v-tab-window-class mt-1"
-        >
-          <div>
-            <v-btn
-              @click="addNewPromotion"
-              :disabled="isAddButtonDisabled"
-              class="main-txt-color-class"
-              variant="outlined"
-              style="
-                font-weight: 600;
-                display: flex;
-                background-color: white;
-                border-color: #e6e8eb;
-              "
-            >
-              <v-icon class="mr-3">mdi-plus-box</v-icon>
-              New Promotion
-            </v-btn>
-          </div>
-
-          <v-tabs-window-item
-            style="display: flex; flex-direction: column; flex: 1 0 auto"
-            v-for="(item, n) in promotionsList"
-            :key="n"
-            :value="item.promotionId"
-          >
-            <PromotionTab
-              :item="item"
-              :pid="propertyDetailObj.pid"
-              :promotionPlanId="tempPromotionPlanId"
-              @addButtonDisable="isAddButtonDisabled = false"
-              @updatePromotionsList="getPromotionsList"
-            />
-          </v-tabs-window-item>
-          <div
-            v-if="promotionsList.length == 0"
-            style="
-              height: 100%;
-              display: flex;
-              justify-content: center;
-              flex-direction: column;
-              align-items: center;
-              border-radius: 5px;
-            "
-            class="main-v-card-border-color-class"
-          >
-            <div style="font-size: 22px; font-weight: bold">
-              No promotions are available
-            </div>
-            <div style="font-size: 18px">Click '+' to add new promotion</div>
-          </div>
-        </v-tabs-window>
-      </v-col>
+                </v-card-text>
+              </v-card>
+            </v-tabs-window-item>
+          </v-tabs-window>
+        </v-form>
+      </v-container>
     </v-row>
+    <PromotionDetailComponent
+      :propertyDetailObj="propertyDetailObj"
+      :pid="propertyDetailObj.pid"
+      :isPublic="isPublic"
+      :isBuyerRequirementMode="isBuyerRequirementMode"
+      @update-total="updateTotal"
+    />
   </div>
   <!-- </div> -->
   <!-- <v-dialog max-width="400px" v-model="totalDialogVisible" content-class="bottom-dialog-hey" scrollable persistent hide-overlay full-width transition="dialog-bottom-transition">
@@ -500,7 +149,8 @@ import Service from "@/services/api.service";
 //import { PropertyTypeEnums } from "@/commons/enums";
 import { mapActions } from "vuex";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
-import PromotionTab from "@/components/properties/Promotion/PromotionTab.vue";
+//import PromotionTab from "@/components/properties/Promotion/PromotionTab.vue";
+import PromotionDetailComponent from "@/components/properties/PromotionDetailComponent.vue";
 //import PromotionDetailsComponent from "@/components/properties/Promotion/PromotionDetailsComponent.vue";
 //import PromotionsSideBar from "@/components/properties/Promotion/PromotionsSideBar.vue";
 import CommonFunctions from "@/commons/CommonFunctions";
@@ -509,12 +159,13 @@ export default {
   data() {
     return {
       btnColor: ColorVariables.mainBtnColor,
-      selectedTab: "",
+      selectedPlanTab: "",
       tabsKey: 0,
       promotionsList: [],
       isAddButtonDisabled: false,
       dataObj: {},
       id: "",
+      promotionPlanObj: {},
       promotionObj: {
         promotionId: null,
         promotionType: "Paper Advertisement",
@@ -597,11 +248,12 @@ export default {
       googleAdList: [],
       selectedTypeTab: "",
       tempPromotionPlanId: "3e236e41-e9bc-4365-aaf1-e51169518da5",
+      promotionPlansList: [],
     };
   },
   components: {
-    PromotionTab,
-    //PromotionDetailsComponent
+    //PromotionTab,
+    PromotionDetailComponent,
   },
   props: {
     activeTab: String,
@@ -616,7 +268,9 @@ export default {
   watch: {
     propertyDetailObj: function (val) {
       if (Object.keys(val).length > 0 && !this.isPublic) {
-        this.getPromotionsList();
+        this.getPromotionPlansList();
+        // this.promotionObj.publishDate =
+        //   this.item.publishDate != 0 ? new Date(this.item.publishDate) : null;
       }
     },
   },
@@ -652,161 +306,182 @@ export default {
       this.promotionObj = item;
       // this.refreshKey = Math.random();
     },
-    getTabValue(item) {
-      if (item.promotionType == "Paper Advertisement") {
-        return item.paperName;
-      } else if (item.promotionType == "Website Advertisement") {
-        return item.siteName;
-      } else if (item.promotionType == "Social Media") {
-        return item.platformName;
-      } else {
-        return item.promotionType;
-      }
-    },
-    addNewPromotion() {
-      //this.selectedTab = this.promotionsList[length-1].promotionId;
-      this.isAddButtonDisabled = true;
-      this.promotionsList.push({
-        promotionId: "1",
-        promotionType: "Paper Advertisement",
-        paperName: [],
-        durationWeeks: 0,
-        duration: {
-          type: "",
-          times: 0,
+    // checkboxValueChanged(key, value, index) {
+    //   this.promotionPlansList[index].promotionTypes[key] = value;
+    // },
+    getPromotionPlan(promotionPlanId) {
+      // const today = new Date().toISOString().split("T")[0];
+      // const timeEpoch = new Date(
+      //   `${today}T${this.promotionObj.publishTime}`
+      // ).getTime();
+      // this.promotionObj.publishTime = timeEpoch;
+      // this.selectedDemographics = [];
+      // this.selectedCarrier = [];
+      const options = {
+        data: {},
+        promotionId: promotionPlanId,
+      };
+
+      Service.getPromotionPlan(
+        options,
+        (res) => {
+          console.log(res.data);
+
+          this.promotionPlanObj = res.data;
+          // this.promotionObj.publishDate =
+          //   this.promotionObj.publishDate != 0
+          //     ? new Date(this.promotionObj.publishDate * 1000)
+          //     : null;
+
+          // this.selectedDemographics = this.promotionObj.demographics;
+          // this.selectedCarrier = this.promotionObj.carrier;
+          // if (this.promotionObj.adSchedule.length == 0) {
+          //   this.dates = [];
+          // } else {
+          //   this.dates = this.promotionObj.adSchedule.map(date => (date != 0
+          //      ? new Date(date * 1000)
+          //     : null));
+
+          // }
+
+          // this.promotionObj.publishTime =
+          //   this.promotionObj.publishTime != 0
+          //     ? this.getReadablePublishTime(
+          //         this.promotionObj.publishTime * 1000
+          //       )
+          //     : 0;
+          //this.promotionObj.designCost = CommonFunctions.getArrayAsCommaSeperatedString(this.promotionObj.designCost);
+          // if (this.promotionObj.adContent) {
+          //   this.attachments = this.promotionObj.adContent.attachments;
+          // }
+          // if(!this.promotionObj.adContent.text) {
+          //   this.promotionObj.adContent.text = "";
+          // }
+
+          // this.tempDesignCost = this.promotionObj.designCost
+          //   .toString()
+          //   .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+          // this.tempPublishingCost = this.promotionObj.publisingCost
+          //   .toString()
+          //   .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+          // if (!this.promotionObj.finalAdImage) {
+          //   this.finalImage = [];
+          // } else {
+          //   this.isUpdatedFinalAdImage = true;
+          //   if (this.promotionObj.finalAdImage == {}) {
+          //     this.finalImage = [];
+          //   } else {
+          //     this.finalImage = [];
+          //     // this.getImage(this.promotionObj.finalAdImage.documentId);
+
+          //     this.finalImage.push(this.promotionObj.finalAdImage);
+          //   }
+          // }
+
+          console.log("PromotionPlan get", this.finalAdImage);
+          //this.finalImage = this.promotionObj.finalAdImage;
         },
-        frequency: "",
-        demographics: [],
-        adSchedule: [],
-        siteName: "",
-        platformName: "",
-        quantity: 0,
-        publishTime: 0,
-        adSize: "",
-        boardNumber: 0,
-        destributionMethod: "",
-        targetAudience: "",
-        designCost: 0.0,
-        publisingCost: 0.0,
-        carrier: [],
-        adContent: {
-          text: "",
-          attachments: [],
-        },
-        checklist: {},
-        finalAdImage: null,
-        adLink: "",
-      });
-      this.selectedTab =
-        this.promotionsList[this.promotionsList.length - 1].promotionId;
+        (error) => {
+          console.log(error);
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+          this.setProcessing(false);
+        }
+      );
     },
-    getPromotionsList(emittedSelectedTab) {
-      if (emittedSelectedTab == "DELETE OCCURED") {
-        for (let i = 0; i < this.promotionsList.length; i++) {
-          if (this.promotionsList[i].promotionId == this.selectedTab) {
-            if (i == 0) {
-              emittedSelectedTab = this.promotionsList[i + 1].promotionId;
-            } else {
-              emittedSelectedTab = this.promotionsList[i - 1].promotionId;
-            }
-          }
-        }
-        var findObj = this.promotionsList.find(
-          (x) => x.promotionId == this.selectedTab
-        );
-        console.log("Test tab", findObj);
-        if (findObj) {
-          this.promotionObj = findObj;
-          this.selectedTab = this.promotionObj.promotionId;
-        }
-      }
+    getPromotionPlansList(emittedSelectedTab) {
+      this.promotionPlansList = [];
 
       console.log("selected tab before getlist tab", this.selectedTab);
-      this.promotionsList = [];
-      this.paperAdList = [];
-      (this.paperAdList = []),
-        (this.webAdList = []),
-        (this.webAdPromotionsList = []),
-        (this.socialMediaPromotionList = []),
-        (this.signBoardPromotionList = []),
-        (this.brochurePromotionList = []),
-        (this.eflyerPromotionList = []),
-        (this.googleAdList = []),
-        console.log("selected tab after getlist tab", this.selectedTab);
+
+      console.log("selected tab after getlist tab", this.selectedTab);
       this.setProcessing(true);
       const options = {
         id: this.pid,
         data: {},
       };
       console.log("Before response", this.selectedTab);
-      Service.getPromotionsList(
+      Service.getPromotionPlansList(
         options,
         (response) => {
           if (response) {
-            this.selectedTab = emittedSelectedTab;
+            this.selectedPlanTab = emittedSelectedTab;
             console.log("After response", this.selectedTab);
-            this.promotionsList = response.data;
-            this.promotionsList.forEach((element) => {
-              switch (element.promotionType) {
-                case "Paper Advertisement":
-                  this.paperAdList.push(element);
-                  console.log("Paper Ad list", this.paperAdList[0].promotionId);
-                  break;
-                case "Website Advertisement":
-                  this.webAdList.push(element);
-                  break;
-                case "Website Advertisement Promotions":
-                  this.webAdPromotionsList.push(element);
-                  break;
-                case "Social Media":
-                  this.socialMediaPromotionList.push(element);
-                  break;
-                case "Onsite-Sign Board":
-                  this.signBoardPromotionList.push(element);
-                  break;
-                case "Brochure":
-                  this.brochurePromotionList.push(element);
-                  break;
-                case "E-flyer":
-                  this.eflyerPromotionList.push(element);
-                  break;
-                case "Google Ads":
-                  this.googleAdList.push(element);
-                  break;
+            this.promotionPlansList = response.data;
+            // this.promotionsList.forEach((element) => {
+            //   switch (element.promotionType) {
+            //     case "Paper Advertisement":
+            //       this.paperAdList.push(element);
+            //       console.log("Paper Ad list", this.paperAdList[0].promotionId);
+            //       break;
+            //     case "Website Advertisement":
+            //       this.webAdList.push(element);
+            //       break;
+            //     case "Website Advertisement Promotions":
+            //       this.webAdPromotionsList.push(element);
+            //       break;
+            //     case "Social Media":
+            //       this.socialMediaPromotionList.push(element);
+            //       break;
+            //     case "Onsite-Sign Board":
+            //       this.signBoardPromotionList.push(element);
+            //       break;
+            //     case "Brochure":
+            //       this.brochurePromotionList.push(element);
+            //       break;
+            //     case "E-flyer":
+            //       this.eflyerPromotionList.push(element);
+            //       break;
+            //     case "Google Ads":
+            //       this.googleAdList.push(element);
+            //       break;
 
-                default:
-                  break;
-              }
-            });
+            //     default:
+            //       break;
+            //   }
+            // });
 
-            //     for (let i = 0; i < this.promotionsList.length; i++) {
-            // const dateEpoch = new Date(this.promotionsList[i].publishDate).getTime();
-            // this.promotionsList[i].publishDate = dateEpoch;
+            for (let i = 0; i < this.promotionPlansList.length; i++) {
+              this.promotionPlansList[i].promotionDeadline =
+                this.promotionPlansList[i].promotionDeadline != 0
+                  ? new Date(
+                      this.promotionPlansList[i].promotionDeadline * 1000
+                    )
+                  : null;
+              // const dateEpoch = new Date(this.promotionPlansList[i].promotionDeadline).getTime();
+              // this.promotionPlansList[i].promotionDeadline = dateEpoch;
+              // console.log("After response deadline", this.promotionPlansList[i].promotionDeadline);
 
-            // const today = new Date().toISOString().split("T")[0];
-            // const timeEpoch = new Date(
-            //   `${today}T${this.promotionsList[i].publishTime}`
-            // ).getTime();
-            // this.promotionsList[i].publishTime = timeEpoch;
-            //   break;
-            // }
+              // const today = new Date().toISOString().split("T")[0];
+              // const timeEpoch = new Date(
+              //   `${today}T${this.promotionsList[i].publishTime}`
+              // ).getTime();
+              // this.promotionsList[i].publishTime = timeEpoch;
+              // break;
+            }
             console.log(
-              "Promotion list data",
-              this.promotionsList,
-              this.selectedTab
+              ":::::::::::::Promotion  Plans list data",
+              this.promotionPlansList,
+              this.selectedPlanTab
             );
-            if (this.promotionsList.length > 0) {
+            if (this.promotionPlansList.length > 0) {
               // if (this.selectedTab == 1) {    //NEW item
               //   this.selectedTab =
               //     this.promotionsList[
               //       this.promotionsList.length - 1
               //     ].promotionId;
               // }
-              console.log("selected tab", this.selectedTab);
-              if (!this.selectedTab) {
+              console.log("selected tab", this.selectedPlanTab);
+              if (!this.selectedPlanTab) {
                 //onload
-                this.promotionObj = this.promotionsList[0];
-                this.selectedTab = this.promotionsList[0].promotionId;
+                this.promotionPlanObj = this.promotionPlansList[0];
+                this.selectedPlanTab =
+                  this.promotionPlansList[0].promotionPlanId;
               } else {
                 // if (this.selectedTab == "DELETE OCCURED") {
                 //   this.promotionObj =
@@ -816,28 +491,29 @@ export default {
                 //       this.promotionsList.length - 1
                 //     ].promotionId;
                 // }
-                var findObj = this.promotionsList.find(
-                  (x) => x.promotionId == this.selectedTab
+                var findObj = this.promotionPlansList.find(
+                  (x) => x.promotionPlanId == this.selectedPlanTab
                 );
-                console.log("Test tab", findObj);
+                console.log("selectedPlanTab", this.selectedPlanTab);
                 if (findObj) {
-                  this.promotionObj = findObj;
-                  this.selectedTab = this.promotionObj.promotionId;
+                  this.promotionPlanObj = findObj;
+                  this.selectedPlanTab = this.promotionPlanObj.promotionPlanId;
                 } else {
                   //if(emittedSelectedTab == "NEW")
-                  this.promotionObj =
-                    this.promotionsList[this.promotionsList.length - 1];
-                  this.selectedTab =
-                    this.promotionsList[
-                      this.promotionsList.length - 1
-                    ].promotionId;
+                  this.promotionPlanObj =
+                    this.promotionPlansList[this.promotionPlansList.length - 1];
+                  this.selectedPlanTab =
+                    this.promotionPlansList[
+                      this.promotionPlansList.length - 1
+                    ].promotionPlanId;
                 }
               }
             } else {
-              this.promotionObj = {};
-              this.selectedTab = "";
+              this.promotionPlanObj = {};
+              this.selectedPlanTab = "";
             }
-            console.log("Promotion list data:::::", this.promotionsList);
+            console.log("Promotion list data:::::", this.promotionPlansList);
+            console.log("selectedPlanTab 2", this.selectedPlanTab);
             this.setProcessing(false);
             this.refreshTabs();
           }
@@ -853,6 +529,377 @@ export default {
         }
       );
     },
+    async actionButtonClicked(item) {
+      if (item.promotionPlanId != 1) {
+        this.update(item);
+      } else {
+        this.isSubmitted = true;
+
+        this.save(item);
+        this.isSubmitted = false;
+      }
+    },
+
+    save(item) {
+      if (this.$refs.formPromotionPlan.validate()) {
+        this.setProcessing(true);
+        // this.promotionObj.adContent.attachments = this.attachments;
+        // this.promotionObj.finalAdImage = this.finalImage[0];
+        // if (
+        //   this.promotionObj.publishDate == null ||
+        //   this.promotionObj.publishDate == 0
+        // ) {
+        //   this.promotionObj.publishDate = 0;
+        // } else {
+        //   const dateEpoch =
+        //     new Date(this.promotionObj.publishDate).getTime() / 1000;
+        //   this.promotionObj.publishDate = dateEpoch;
+        // }
+        // if (
+        //   this.promotionObj.publishTime == null ||
+        //   this.promotionObj.publishTime == 0
+        // ) {
+        //   this.promotionObj.publishTime = 0;
+        // } else {
+        //   const today = new Date().toISOString().split("T")[0];
+        //   const timeEpoch =
+        //     new Date(`${today}T${this.promotionObj.publishTime}`).getTime() /
+        //     1000;
+        //   this.promotionObj.publishTime = timeEpoch;
+        // }
+        // this.promotionObj.adSchedule = this.dates.map(date => (new Date(date).getTime() / 1000));
+        // this.promotionObj.designCost = Math.round(this.tempDesignCost);
+        // this.promotionObj.publisingCost = Math.round(this.tempPublishingCost);
+        // this.promotionObj.demographics = this.selectedDemographics;
+        // this.promotionObj.carrier = this.selectedCarrier;
+        // this.promotionObj.promotionPlanId = this.promotionPlanId;
+
+        const options = {
+          data: item,
+          id: this.pid,
+        };
+
+        Service.createPromotionPlan(
+          options,
+          (res) => {
+            console.log(res.data);
+            this.Alert.success("Promotion Plan created!", true);
+            this.isAddButtonDisabled = false;
+            this.getPromotionPlansList(item.promotionPlanId);
+            // this.deletedAttachments.forEach((element) => {
+            //   this.deleteDocument(element);
+            // });
+            //this.getPromotion();
+            this.setProcessing(false);
+          },
+          (err) => {
+            console.log(err);
+            this.setProcessing(false);
+          }
+        );
+      }
+    },
+
+    update(item) {
+      console.log("Update plan:::::::::");
+
+      if (this.$refs.formPromotionPlan.validate()) {
+        this.setProcessing(true);
+        // if (this.promotionObj.adContent) {
+        //   this.promotionObj.adContent.attachments = this.attachments;
+        // }
+
+        // this.promotionObj.finalAdImage = this.finalImage[0];
+        // this.finalImage = [];
+        if (item.promotionDeadline == null || item.promotionDeadline == 0) {
+          item.promotionDeadline = 0;
+        } else {
+          const dateEpoch = new Date(item.promotionDeadline).getTime() / 1000;
+          item.promotionDeadline = dateEpoch;
+        }
+        // if (
+        //   this.promotionObj.promotionType == "Onsite-Sign Board" ||
+        //   this.promotionObj.promotionType == "Onsite-Banner" ||
+        //   this.promotionObj.promotionType == "Onsite-Hoarding" ||
+        //   this.promotionObj.promotionType == "Brochure"
+        // ) {
+        //   this.promotionObj.publishDate = 0;
+        // }
+
+        // if (
+        //   this.promotionObj.publishTime == null ||
+        //   this.promotionObj.publishTime == 0
+        // ) {
+        //   this.promotionObj.publishTime = 0;
+        // } else {
+        //   const today = new Date().toISOString().split("T")[0];
+        //   const timeEpoch =
+        //     new Date(`${today}T${this.promotionObj.publishTime}`).getTime() /
+        //     1000;
+        //   this.promotionObj.publishTime = timeEpoch;
+        // }
+        // if (this.promotionObj.promotionType != "E-flyer") {
+        //   this.promotionObj.publishTime = 0;
+        // }
+        // if (this.promotionObj.publishDate == null || this.promotionObj.publishDate == 0 || !this.promotionObj.publishDate) {
+        //   this.promotionObj.publishDate = 0;
+        // }
+        // else {
+        //   const dateEpoch =
+        //   new Date(this.promotionObj.publishDate).getTime() / 1000;
+        // this.promotionObj.publishDate = dateEpoch;
+        // }
+        // if (this.promotionObj.publishTime == null || this.promotionObj.publishTime == 0) {
+        //   this.promotionObj.publishTime = 0;
+        // }
+        // else {
+        //   const today = new Date().toISOString().split("T")[0];
+        // const timeEpoch =
+        //   new Date(`${today}T${this.promotionObj.publishTime}`).getTime() /
+        //   1000;
+        // this.promotionObj.publishTime = timeEpoch;
+        // }
+        // this.promotionObj.designCost =
+        //   typeof this.tempDesignCost === "string"
+        //     ? Math.round(parseFloat(this.tempDesignCost.replace(/,/g, "")))
+        //     : Math.round(parseFloat(this.tempDesignCost));
+        // this.promotionObj.publisingCost =
+        //   typeof this.tempPublishingCost === "string"
+        //     ? Math.round(parseFloat(this.tempPublishingCost.replace(/,/g, "")))
+        //     : Math.round(this.tempPublishingCost);
+
+        // this.promotionObj.adSchedule = this.dates.map(date => (new Date(date).getTime() / 1000));
+        // // this.promotionObj.adSchedule = this.dates;
+        // this.promotionObj.demographics = this.selectedDemographics;
+        // this.promotionObj.carrier = this.selectedCarrier;
+        // this.promotionObj.promotionPlanId = this.promotionPlanId;
+        // this.promotionObj.designCost = this.tempDesignCost.toLocaleString('en-US');
+        // this.promotionObj.publisingCost = 0;
+        const options = {
+          data: item,
+          id: this.pid,
+        };
+
+        Service.updatePromotionPlan(
+          options,
+          (response) => {
+            console.log(response.data);
+            this.Alert.success("Promotion plan updated!", true);
+            //console.log("Updated plan:::::::::");
+            this.getPromotionPlansList(item.promotionPlanId);
+            this.setProcessing(false);
+
+            //   this.deletedAttachments.forEach((element) => {
+            //     this.deleteDocument(element);
+            //   });
+            //   this.finalImage = [];
+            //   //this.getPromotion();
+            //   this.getPromotion();
+            //   this.finalImage = [];
+            //   this.tempChecklistValues = [];
+            //   //this.selectedTab = this.promotionObj.promotionId
+          },
+          (error) => {
+            console.log(error);
+            this.Alert.error(
+              error.response
+                ? error.response.data.fault.description
+                : "Something went wrong !",
+              true
+            );
+            this.setProcessing(false);
+          }
+        );
+      }
+    },
+    getTabValue(item) {
+      if (item.promotionType == "Paper Advertisement") {
+        return item.paperName;
+      } else if (item.promotionType == "Website Advertisement") {
+        return item.siteName;
+      } else if (item.promotionType == "Social Media") {
+        return item.platformName;
+      } else {
+        return item.promotionType;
+      }
+    },
+    addNewPromotionPlan() {
+      //this.selectedTab = this.promotionsList[length-1].promotionId;
+      this.isAddButtonDisabled = true;
+      this.promotionPlansList.push({
+        promotionPlanId: "1",
+        promotionDeadline: 0,
+        promotionBudget: 0.0,
+        totalCost: 0.0,
+        promotionTypes: {
+          paperAdvertisement: false,
+          webAdvertisement: false,
+          socialMedia: false,
+          onsiteSignBoard: false,
+          brochure: false,
+          eflyer: false,
+          webAdvertisementPromotions: false,
+          googleAd: false,
+        },
+      });
+      this.selectedPlanTab =
+        this.promotionPlansList[
+          this.promotionPlansList.length - 1
+        ].promotionPlanId;
+    },
+    // getPromotionsList(emittedSelectedTab) {
+    //   if (emittedSelectedTab == "DELETE OCCURED") {
+    //     for (let i = 0; i < this.promotionsList.length; i++) {
+    //       if (this.promotionsList[i].promotionId == this.selectedTab) {
+    //         if (i == 0) {
+    //           emittedSelectedTab = this.promotionsList[i + 1].promotionId;
+    //         } else {
+    //           emittedSelectedTab = this.promotionsList[i - 1].promotionId;
+    //         }
+    //       }
+    //     }
+    //     var findObj = this.promotionsList.find(
+    //       (x) => x.promotionId == this.selectedTab
+    //     );
+    //     console.log("Test tab", findObj);
+    //     if (findObj) {
+    //       this.promotionObj = findObj;
+    //       this.selectedTab = this.promotionObj.promotionId;
+    //     }
+    //   }
+
+    //   console.log("selected tab before getlist tab", this.selectedTab);
+    //   this.promotionsList = [];
+    //   this.paperAdList = [];
+    //   (this.paperAdList = []),
+    //     (this.webAdList = []),
+    //     (this.webAdPromotionsList = []),
+    //     (this.socialMediaPromotionList = []),
+    //     (this.signBoardPromotionList = []),
+    //     (this.brochurePromotionList = []),
+    //     (this.eflyerPromotionList = []),
+    //     (this.googleAdList = []),
+    //     console.log("selected tab after getlist tab", this.selectedTab);
+    //   this.setProcessing(true);
+    //   const options = {
+    //     id: this.pid,
+    //     data: {},
+    //   };
+    //   console.log("Before response", this.selectedTab);
+    //   Service.getPromotionsList(
+    //     options,
+    //     (response) => {
+    //       if (response) {
+    //         this.selectedTab = emittedSelectedTab;
+    //         console.log("After response", this.selectedTab);
+    //         this.promotionsList = response.data;
+    //         this.promotionsList.forEach((element) => {
+    //           switch (element.promotionType) {
+    //             case "Paper Advertisement":
+    //               this.paperAdList.push(element);
+    //               console.log("Paper Ad list", this.paperAdList[0].promotionId);
+    //               break;
+    //             case "Website Advertisement":
+    //               this.webAdList.push(element);
+    //               break;
+    //             case "Website Advertisement Promotions":
+    //               this.webAdPromotionsList.push(element);
+    //               break;
+    //             case "Social Media":
+    //               this.socialMediaPromotionList.push(element);
+    //               break;
+    //             case "Onsite-Sign Board":
+    //               this.signBoardPromotionList.push(element);
+    //               break;
+    //             case "Brochure":
+    //               this.brochurePromotionList.push(element);
+    //               break;
+    //             case "E-flyer":
+    //               this.eflyerPromotionList.push(element);
+    //               break;
+    //             case "Google Ads":
+    //               this.googleAdList.push(element);
+    //               break;
+
+    //             default:
+    //               break;
+    //           }
+    //         });
+
+    //         //     for (let i = 0; i < this.promotionsList.length; i++) {
+    //         // const dateEpoch = new Date(this.promotionsList[i].publishDate).getTime();
+    //         // this.promotionsList[i].publishDate = dateEpoch;
+
+    //         // const today = new Date().toISOString().split("T")[0];
+    //         // const timeEpoch = new Date(
+    //         //   `${today}T${this.promotionsList[i].publishTime}`
+    //         // ).getTime();
+    //         // this.promotionsList[i].publishTime = timeEpoch;
+    //         //   break;
+    //         // }
+    //         console.log(
+    //           "Promotion list data",
+    //           this.promotionsList,
+    //           this.selectedTab
+    //         );
+    //         if (this.promotionsList.length > 0) {
+    //           // if (this.selectedTab == 1) {    //NEW item
+    //           //   this.selectedTab =
+    //           //     this.promotionsList[
+    //           //       this.promotionsList.length - 1
+    //           //     ].promotionId;
+    //           // }
+    //           console.log("selected tab", this.selectedTab);
+    //           if (!this.selectedTab) {
+    //             //onload
+    //             this.promotionObj = this.promotionsList[0];
+    //             this.selectedTab = this.promotionsList[0].promotionId;
+    //           } else {
+    //             // if (this.selectedTab == "DELETE OCCURED") {
+    //             //   this.promotionObj =
+    //             //     this.promotionsList[this.promotionsList.length - 1];
+    //             //   this.selectedTab =
+    //             //     this.promotionsList[
+    //             //       this.promotionsList.length - 1
+    //             //     ].promotionId;
+    //             // }
+    //             var findObj = this.promotionsList.find(
+    //               (x) => x.promotionId == this.selectedTab
+    //             );
+    //             console.log("Test tab", findObj);
+    //             if (findObj) {
+    //               this.promotionObj = findObj;
+    //               this.selectedTab = this.promotionObj.promotionId;
+    //             } else {
+    //               //if(emittedSelectedTab == "NEW")
+    //               this.promotionObj =
+    //                 this.promotionsList[this.promotionsList.length - 1];
+    //               this.selectedTab =
+    //                 this.promotionsList[
+    //                   this.promotionsList.length - 1
+    //                 ].promotionId;
+    //             }
+    //           }
+    //         } else {
+    //           this.promotionObj = {};
+    //           this.selectedTab = "";
+    //         }
+    //         console.log("Promotion list data:::::", this.promotionsList);
+    //         this.setProcessing(false);
+    //         this.refreshTabs();
+    //       }
+    //     },
+    //     (error) => {
+    //       this.Alert.error(
+    //         error.response
+    //           ? error.response.data.fault.description
+    //           : "Something went wrong !",
+    //         true
+    //       );
+    //       this.setProcessing(false);
+    //     }
+    //   );
+    // },
     getFullTotal() {
       this.setProcessing(true);
       var fullTotal = 0.0;

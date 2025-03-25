@@ -852,13 +852,35 @@ class Service {
     CALLERS.caller(options, callback, errorCallback);
   }
 
-    updateChecklistItem(options, callback, errorCallback) {
-        options.url = `/properties/${options.id}/promotion/${options.promotionId}/checklist`;
-        options.method = Methods.POST;
-        CALLERS.caller(options, callback, errorCallback);
-    }
+  updateChecklistItem(options, callback, errorCallback) {
+      options.url = `/properties/${options.id}/promotion/${options.promotionId}/checklist`;
+      options.method = Methods.POST;
+      CALLERS.caller(options, callback, errorCallback);
+  }
 
+  getPromotionPlansList(options, callback, errorCallback) {
+    options.url = `/properties/${options.id}/promotion_plan/list`;
+    options.method = Methods.POST;
+    CALLERS.caller(options, callback, errorCallback);
+  }
 
+  getPromotionPlan(options, callback, errorCallback) {
+    options.url = `/properties/${options.id}/promotion_plan/${options.promotionPlanId}`;
+    options.method = Methods.GET;
+    CALLERS.caller(options, callback, errorCallback);
+  }
+
+  createPromotionPlan(options, callback, errorCallback) {
+    options.url = `/properties/${options.id}/promotion_plan/`;
+    options.method = Methods.POST;
+    CALLERS.caller(options, callback, errorCallback);
+  }
+
+  updatePromotionPlan(options, callback, errorCallback) {
+    options.url = `/properties/${options.id}/promotion_plan/`;
+    options.method = Methods.PUT;
+    CALLERS.caller(options, callback, errorCallback);
+  }
 
 
 
