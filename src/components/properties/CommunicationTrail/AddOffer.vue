@@ -174,7 +174,7 @@ export default {
     handler(newValue, oldValue) {
       if (newValue !== oldValue) {
         this.controllCrate=false;
-        this.setBuyerEmail();
+        this.setBuyerEmail();        
                    
       }
     },
@@ -184,8 +184,8 @@ export default {
   methods: {
 
     setDocument(){
-    this.searchGoogleForm();   
-    this.setBuyerEmail();
+    this.searchGoogleForm(); 
+  
     this.getSeller()
 
     },

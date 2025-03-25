@@ -101,10 +101,13 @@
                                                     <v-col md="3" no-gutters>
                                                         Value
                                                     </v-col>
-                                                    <v-col>
-                                                        : {{ getWithCommas(item.value) }}
-                                                    </v-col>
-                                                </v-row>
+                                                    <v-col v-if="item.marketPrice">
+                                                            : {{item.value}}
+                                                        </v-col>
+                                                        <v-col v-else>
+                                                            : {{getWithCommas(item.value) }}
+                                                        </v-col>
+                                                  </v-row>
                                             </v-col>
                                         </v-row>
                                     </v-card-text>

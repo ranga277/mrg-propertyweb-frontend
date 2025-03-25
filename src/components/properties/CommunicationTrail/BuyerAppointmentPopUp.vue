@@ -50,44 +50,62 @@
               </v-row>
               <!-- Date and Time Inputs -->
               <v-row class="align-center justify-left">
-                <v-col cols="6">
-                  <label class="mr-2"><strong>Start Date</strong></label>
+              <v-col cols="3">
+                <label class="mr-2"><strong>Start Date</strong></label>
+                <input
+                  type="date"
+                  id="date"
+                  name="date"
+                  v-model="eventData.startDate"
+                  class="mr-3 rounded-lg pa-2"
+                  style="
+                    width: 180px;
+                    height: 40px;
+                    border: none;
+                    outline: none;
+                    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+                  "
+                />
+              </v-col>
+              <v-col cols="3">
+                <div class="ml-8">
+                  <label class="mr-2"><strong>Time</strong></label>
                   <input
-                    type="date"
-                    id="date"
-                    name="date"
-                    v-model="eventData.startDate"
+                    type="time"
+                    id="time"
+                    name="time"
+                    v-model="eventData.startTime"
                     class="mr-3 rounded-lg pa-2"
                     style="
-                      width: 180px;
+                      width: 130px;
                       height: 40px;
                       border: none;
                       outline: none;
                       box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
                     "
                   />
-                </v-col>
-                <v-col cols="4">
-                  <div class="ml-8">
-                    <label class="mr-2"><strong>Time</strong></label>
-                    <input
-                      type="time"
-                      id="time"
-                      name="time"
-                      v-model="eventData.startTime"
-                      class="mr-3 rounded-lg pa-2"
-                      style="
-                        width: 130px;
-                        height: 40px;
-                        border: none;
-                        outline: none;
-                        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-                      "
-                    />
-                  </div>
-                </v-col>
-              </v-row>
-  
+                </div>
+              </v-col>
+              <v-col cols="3">
+                <div class="ml-8">
+                  <label class="mr-2"><strong>End Time</strong></label>
+                  <input
+                    type="time"
+                    id="time"
+                    name="time"
+                    v-model="eventData.endTime"
+                    class="mr-3 rounded-lg pa-2"
+                    style="
+                      width: 130px;
+                      height: 40px;
+                      border: none;
+                      outline: none;
+                      box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+                    "
+                  />
+                </div>
+              </v-col>
+            </v-row>
               <!-- Invitee and Combobox
               <v-row class="d-flex">
                 <v-col cols="8" class="d-flex">
@@ -323,7 +341,7 @@
   <script>
   import Service from "@/services/api.service";
   import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
-  import { DateTime } from "luxon";
+
   
   export default {
     data() {
@@ -336,10 +354,9 @@
         // selectedCalendar:null,
         selectedLocation: "",
         eventData: {
-          startDate: DateTime.now()
-            .setZone("Asia/Colombo")
-            .toFormat("yyyy-MM-dd"),
-          startTime: DateTime.now().setZone("Asia/Colombo").toFormat("HH:mm"),
+          startDate: '',
+          startTime: '',
+          endTime:'',
           title: "",
           description: "",
           selectedCalendar: "",
@@ -426,10 +443,9 @@
         this.localDialogVisible = val; // Sync prop with local state
         if (!this.localDialogVisible) {
           this.eventData = {
-            startDate: DateTime.now()
-              .setZone("Asia/Colombo")
-              .toFormat("yyyy-MM-dd"),
-            startTime: DateTime.now().setZone("Asia/Colombo").toFormat("HH:mm"),
+            startDate: '',              
+            startTime:'',
+            endtime:'',
             title: "",
             description: "",
             selectedCalendar: "",
@@ -543,10 +559,9 @@
         (this.inviteesList = []),
           (this.inputEmail = null),
           (this.eventData = {
-            startDate: DateTime.now()
-              .setZone("Asia/Colombo")
-              .toFormat("yyyy-MM-dd"),
-            startTime: DateTime.now().setZone("Asia/Colombo").toFormat("HH:mm"),
+            startDate: '',              
+            startTime:'',
+            endTime:'',
             title: "",
             description: "",
             selectedCalendar: "",
