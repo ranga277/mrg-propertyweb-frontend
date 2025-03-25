@@ -176,9 +176,13 @@
                                                         <v-col md="3" no-gutters>
                                                             Value
                                                         </v-col>
-                                                        <v-col>
-                                                            : {{ getWithCommas(item.value) }}
+                                                        <v-col v-if="item.marketPrice">
+                                                            : {{item.value}}
                                                         </v-col>
+                                                        <v-col v-else>
+                                                            : {{getWithCommas(item.value) }}
+                                                        </v-col>
+                                                
                                                     </v-row>
                                                 </v-col>
                                                 <v-col md="3">
@@ -311,7 +315,17 @@
                                     <v-row class="pt-3">
                                         <v-text-field density="compact" variant="outlined" :rules="rules.required"
                                             @input="onInput($event)" hide-details
+                                            :disabled="selectedInventoryObject.marketPrice"
                                             v-model="selectedInventoryObject.value" label="Value" />
+                                    </v-row>
+                                    <v-row class="pt-3 mt-n5 ml-n7">
+                                        <v-col cols="12" md="6" >
+                                                        <v-checkbox label="Market Price" color="red-darken-3" hide-details density="compact"
+                                                            dense v-model="selectedInventoryObject.marketPrice"
+                                                            class="ma-0 pa-0"></v-checkbox>
+                                                       
+                                                        </v-col>                    
+                                                                
                                     </v-row>
                                 </v-form>
 
@@ -392,7 +406,8 @@ export default {
                 location: '',
                 description: '',
                 quantity: '',
-                value: ''
+                value: '',
+                marketPrice:false,
             },
             locationItems: ['Location 01', 'Location 02', 'Location 03'],
 
@@ -505,6 +520,19 @@ Although the above items have been outlined, whether or not we are able to move 
             deep: true,
         },
 
+        'selectedInventoryObject.marketPrice': {
+            handler(newValue, oldValue){
+                if(newValue!=oldValue ){
+                    if(newValue){                  
+                    
+                    this.selectedInventoryObject.value="Market Price";
+                }else{
+                    this.selectedInventoryObject.value='';
+                }
+
+                }
+            } 
+        },
     },
 
     mounted() {
@@ -653,7 +681,8 @@ Although the above items have been outlined, whether or not we are able to move 
                 location: '',
                 description: '',
                 quantity: '',
-                value: ''
+                value: '',
+                marketPrice:false,
             }
         },
 
