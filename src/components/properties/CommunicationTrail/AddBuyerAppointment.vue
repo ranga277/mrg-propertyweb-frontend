@@ -1177,7 +1177,7 @@
                         </v-expansion-panel-title>
                         <v-expansion-panel-text>
                             <!-- {{ transactionDetails }} -->
-                            <LeaseAgreeementAppoinment :pid="propertyDetailObj.pid" :buyerId="selectedBuyer.buyerId"
+                            <LeaseAgreeementAppoinment :propertyDetailObj="propertyDetailObj" :pid="propertyDetailObj.pid" :buyerId="selectedBuyer.buyerId"
                                 :sellerId="propertyDetailObj.sellerId" :transactionDetailsObj="transactionDetails" />
                         </v-expansion-panel-text>
                     </v-expansion-panel>
@@ -2268,9 +2268,6 @@ export default {
                     this.setProcessing(false);
                 }
             );
-        },
-        addLeaseAgreementAppointment(){
-            this.openTransactionPanel = !this.openTransactionPanel;
         },
 
         updateOfferSheet(offer) {
