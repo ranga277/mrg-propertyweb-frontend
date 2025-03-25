@@ -1617,6 +1617,9 @@ export default {
             this.$emit("buyer-appointment-create-clicked", eventData);
         },
         handleLeaseAgreeentCreate(eventData){
+            eventData.pid = this.propertyDetailObj.pid;
+            eventData.sellerId = this.propertyDetailObj.sellerId;
+            eventData.buyerId = this.selectedBuyer.buyerId;
             this.transactionDetails.time = eventData.startTime;
             this.transactionDetails.date = eventData.startDate;
             if (eventData.requestObj.locationLatitude && eventData.requestObj.locationLongitude) {
