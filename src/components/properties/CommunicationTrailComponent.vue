@@ -1306,6 +1306,7 @@ export default {
     newEntryUserType(newValue, oldValue) {
       if (newValue !== oldValue) {
         this.action = null;
+        this.selectedBuyerId=null;
       }
     },
   },
@@ -1623,8 +1624,8 @@ export default {
           data: {
             summary: response.summary,
             description: response.description,
-            startTime: response.startTime,
-            endTime: response.endTime,
+            startTime: Math.floor(new Date(response.start.dateTime) / 1000),
+            endTime: Math.floor(new Date(response.end.dateTime) / 1000),
             location: response.location,
             attendees: response.attendees,
             type: eventData.appointmentType,
@@ -1663,35 +1664,30 @@ export default {
           data: {
             summary: response.summary,
             description: response.description,
-            startTime: response.startTime,
-            endTime: response.endTime,
+            startTime: Math.floor(new Date(response.start.dateTime) / 1000),
+            endTime: Math.floor(new Date(response.end.dateTime) / 1000),
             location: response.location,
             attendees: response.attendees,
             type: eventData.appointmentType,
             unaccompaniedInfo: {
               tenantName: eventData.unaccompaniedInfo?.tenantName || "",
-              isTenantNameChecked:
-                eventData.unaccompaniedInfo?.isTenantNameChecked || false,
-              tenantNIC: this.tenantNIC,
-              isTenantNICChecked:
-                eventData.unaccompaniedInfo?.isTenantNICChecked || false,
+              isTenantNameChecked: eventData.unaccompaniedInfo?.isTenantNameChecked || false,
+              tenantNIC: eventData.unaccompaniedInfo?.tenantNIC||"",
+              isTenantNICChecked: eventData.unaccompaniedInfo?.isTenantNICChecked || false,
               vehicleNumber: eventData.unaccompaniedInfo?.vehicleNumber || "",
               isVehicleNumberChecked:
                 eventData.unaccompaniedInfo?.isVehicleNumberChecked || false,
 
               landlordInformed: {
-                startTime: response.startTime,
-                endTime: response.endTime,
+               
               },
 
-              landlordContact:
-                eventData.unaccompaniedInfo?.landlordContact || "",
-              isTenantInformed:
-                eventData.unaccompaniedInfo?.isTenantInformed || false,
+              isLandlordInformed: eventData.unaccompaniedInfo?.isLandlordInformed|| false,
+              isTenantInformed: eventData.unaccompaniedInfo?.isTenantInformed || false,
+              tenantInformed: eventData.unaccompaniedInfo?.tenantInformed || "",
             },
 
-            isLandlordTenantsContactsChecked:
-              eventData.isLandlordTenantsContactsChecked,
+            isLandlordTenantsContactsChecked: eventData.isLandlordTenantsContactsChecked,
             isPropertyRefIdChecked: eventData.isPropertyRefIdChecked,
             isGooglePinChecked: eventData.isGooglePinChecked,
             landlordConfirmedViaEmail: eventData.landlordConfirmedViaEmail,
@@ -1910,6 +1906,8 @@ export default {
       this.newEntryUserType = CommunicationTrailStateEnums.SELLER;
       this.updatedOn = false;
       this.newCommunicationTrailEntry = null;
+      this.selectedBuyerId=null;
+
     },
     removeAttachment(index) {
       this.attachments.splice(index, 1);
