@@ -1731,6 +1731,10 @@ export default {
             this.landlordContact = null;
             this.selectedOfficer = null;
             this.slectedAppinmentType = null;
+            this.eventData.startDate= '',
+            this.eventData.startTime=''          
+               
+            
         },
         getStaffList() {
             const options = {
