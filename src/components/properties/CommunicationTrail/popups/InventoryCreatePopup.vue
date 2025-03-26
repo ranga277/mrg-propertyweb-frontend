@@ -320,7 +320,7 @@
                                     </v-row>
                                     <v-row class="pt-3 mt-n5 ml-n7">
                                         <v-col cols="12" md="6" >
-                                                        <v-checkbox label="Market Price" color="red-darken-3" hide-details density="compact"
+                                                        <v-checkbox label="Market Value" color="red-darken-3" hide-details density="compact"
                                                             dense v-model="selectedInventoryObject.marketPrice"
                                                             class="ma-0 pa-0"></v-checkbox>
                                                        
@@ -525,7 +525,7 @@ Although the above items have been outlined, whether or not we are able to move 
                 if(newValue!=oldValue ){
                     if(newValue){                  
                     
-                    this.selectedInventoryObject.value="Market Price";
+                    this.selectedInventoryObject.value="Market Value";
                 }else{
                     this.selectedInventoryObject.value='';
                 }

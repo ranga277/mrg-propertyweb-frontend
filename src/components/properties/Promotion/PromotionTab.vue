@@ -3394,7 +3394,7 @@ export default {
       this.prePublishTime = this.item.publishTime;
     }
     //console.log("Pre item publishTime", this.item.publishTime);
-    this.promotionObj = this.item;
+    //this.promotionObj = this.item;
     // this.promotionObj.publishDate =
     //   this.item.publishDate != 0 ? new Date(this.item.publishDate) : null;
     if (this.item.promotionId != 1) {

@@ -1,7 +1,7 @@
 <template>
   <v-dialog  max-width="800" v-model="dialog" style="min-width:700px;" persistent >
     <template v-slot:activator="{ props: activatorProps }">
-      <v-btn v-bind="activatorProps" :disabled="!buyer || !userEmail" @click="setDocument"> <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon> Offer Sheet</v-btn>
+      <v-btn v-bind="activatorProps" :disabled="!userEmail" @click="setDocument"> <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon> Offer Sheet</v-btn>
     </template>
 
     <template v-slot:default="{ isActive }">

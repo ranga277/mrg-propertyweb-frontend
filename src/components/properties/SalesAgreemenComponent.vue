@@ -70,7 +70,7 @@
               <v-col class="d-flex" md="11">
                 <span class="text-label-style ma-1">:</span>
 
-                <div style="width: 100%; min-width: 300px" v-if="primaryTo.length > 0">
+                <div style="width: 100%; min-width: 300px" >
                   <!-- <v-combobox
                     v-model="inputToEmail"
                     :items="primarySetToemails"
@@ -218,7 +218,7 @@
                 <div class="ml-1" style="width:100%;">
                   <!-- {{ this.propertyDetailObj.landAreaPerch }} -->
 
-                  <v-text-field v-model="emailSubject" hide-details variant="underlined" density="compact"
+                  <v-text-field v-model="emailSubject" hide-details variant="underlined" density="compact" readonly
                     class="pa-0"></v-text-field>
                 </div>
               </v-col>
