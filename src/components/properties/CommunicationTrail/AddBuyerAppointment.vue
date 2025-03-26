@@ -2,13 +2,13 @@
     <div>
         <v-row>
         <v-container>
-            <v-expansion-panels expand focusable v-model="openAppointmetPanal">
+            <v-expansion-panels expand focusable v-model="openAppointmetPanal" :disabled="!selectedBuyer">
                 <v-expansion-panel>
                     
                     <v-expansion-panel-title > Apponinments 
                     
                         <v-btn class="ma-1 mt-n2 mb-n1 ml-3" @click="addBuyerAppointment()" v-if="!addAppointmet" 
-                                :disabled="!selectedBuyer">
+                                >
                                 <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon>
                                 Appointment
                             </v-btn>
@@ -558,7 +558,7 @@
 
       
             <v-container class="ma-0 mt-n6 ">
-                <v-expansion-panels expand focusable>
+                <v-expansion-panels expand focusable :disabled="!selectedBuyer">
                     <v-expansion-panel class="ma-0">
                         <v-expansion-panel-title> Offer Sheets
                             <div  class="ma-1 mt-n2 mb-n1 ml-3" >
@@ -988,10 +988,22 @@
             </v-container>
 
             <v-container class="ma-0 mb-3 mt-n9">
-                <v-expansion-panels expand focusable>
+                <v-expansion-panels expand focusable :disabled="!selectedBuyer">
                     <v-expansion-panel>
                         <v-expansion-panel-title>
                             Inventory 
+                            
+                                                <v-btn :disabled="selectedBuyer === null ||
+                                                    selectedBuyer === undefined ||
+                                                    propertyDetailObj === null ||
+                                                    propertyDetailObj === undefined
+                                                    " class="ml-3 ma-1 mt-n2 mb-n1" @click="showInventryPopup = true"  >
+                                                    <v-icon variant="flat" start
+                                                        class="bg-grey rounded-lg">mdi-plus</v-icon>
+                                                    Inventory
+                                                </v-btn>
+                                                <!-- <v-btn variant="flat" icon="mdi-refresh" @click="loadInventoryWorkflow()"  :disabled="(selectedBuyer === null || selectedBuyer === undefined) || (propertyDetailObj === null || propertyDetailObj === undefined)"></v-btn> -->
+                                            
                         </v-expansion-panel-title>
                         <v-expansion-panel-text>
                             <v-col>
@@ -999,15 +1011,7 @@
                                     <v-col>
                                         <v-row align="center">
                                             <v-col>
-                                                <v-btn :disabled="selectedBuyer === null ||
-                                                    selectedBuyer === undefined ||
-                                                    propertyDetailObj === null ||
-                                                    propertyDetailObj === undefined
-                                                    " class="ml-1" @click="showInventryPopup = true">
-                                                    <v-icon variant="flat" start
-                                                        class="bg-grey rounded-lg">mdi-plus</v-icon>
-                                                    Inventory
-                                                </v-btn>
+                                               
                                                 <!-- <v-btn variant="flat" icon="mdi-refresh" @click="loadInventoryWorkflow()"  :disabled="(selectedBuyer === null || selectedBuyer === undefined) || (propertyDetailObj === null || propertyDetailObj === undefined)"></v-btn> -->
                                             </v-col>
                                             <v-btn variant="text" class="ml-1" density="compact" :disabled="selectedBuyer === null ||
