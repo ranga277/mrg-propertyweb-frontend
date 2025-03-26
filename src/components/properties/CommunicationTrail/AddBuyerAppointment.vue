@@ -141,6 +141,7 @@
                                                 <v-row no-gutters>
                                                     <v-col cols="12" md="4" class="mt-n2">
                                                         <v-checkbox label="Tenant Name" color="red-darken-3" dense
+                                                        placeholder="Tenant Name"
                                                         hide-details
                                                             v-model="appointment.data.unaccompaniedInfo
                                                                     .isTenantNameChecked
@@ -450,12 +451,14 @@
                                                 <v-row no-gutters>
                                                     <v-col cols="12" md="4">
                                                         <v-checkbox label="Tenant Name" color="red-darken-3" dense
+                                                        
                                                             v-model="isTenantNameChecked"
                                                             class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
                                                     <v-col cols="12" md="8">
                                                         <!-- <v-text-field label="Label"  variant="solo" class="rounded-lg pa-2" ></v-text-field> -->
-                                                        <input type="text" class="rounded-lg pa-2" variant="solo"
+                                                        <input type="text" class="rounded-lg pa-2" variant="solo" style="min-width: 300px;"
+                                                         placeholder="Tenant Name"
                                                             v-model="tenantName" />
                                                     </v-col>
                                                 </v-row>
@@ -467,6 +470,7 @@
                                                     <v-col cols="12" md="8">
                                                         <!-- <v-text-field label="Label"  variant="solo" class="rounded-lg pa-2" ></v-text-field> -->
                                                         <input type="text" class="rounded-lg pa-2" variant="solo"
+                                                         placeholder="Tenant NIC"
                                                             v-model="tenantNIC" />
                                                     </v-col>
                                                 </v-row>
@@ -479,6 +483,7 @@
                                                     <v-col cols="12" md="8">
                                                         <!-- <v-text-field label="Label"  variant="solo" class="rounded-lg pa-2" ></v-text-field> -->
                                                         <input type="text" class="rounded-lg pa-2" variant="solo"
+                                                         placeholder="Vehicle Number"
                                                             v-model="vehicleNumber" />
                                                     </v-col>
                                                   
@@ -524,6 +529,7 @@
                                                     <v-col cols="12" md="6">
                                                         <!-- <v-text-field label="Label"  variant="solo" class="rounded-lg pa-2" ></v-text-field> -->
                                                         <input type="text" class="rounded-lg pa-2" variant="solo"
+                                                         placeholder="Landlord contact number"
                                                             v-model="tenantInformed" />
                                                     </v-col>
                                                     
@@ -896,13 +902,13 @@
                 </v-expansion-panels>
             </v-container>
             <v-container class="ma-0 mb-3 mt-n6">
-                <v-expansion-panels expand focusable :disabled="!selectedBuyer">
+                <v-expansion-panels expand focusable :disabled="!selectedBuyer" v-model="openLeaseAgreementPreparation">
                     <v-expansion-panel>
                         <v-expansion-panel-title>
-                            Lease Agreement Preparation
+                            Lease Agreement Preparation   
                         </v-expansion-panel-title>
                         <v-expansion-panel-text>
-                            <complianceChecklist :pid="propertyDetailObj.pid" :buyerId="selectedBuyer.buyerId"
+                            <complianceChecklist :pid="propertyDetailObj.pid" :buyerId="selectedBuyer.buyerId"  @appointment-create-clicked="handleLAPTab"
                                 :sellerId="propertyDetailObj.sellerId" />
                         </v-expansion-panel-text>
                     </v-expansion-panel>
@@ -1376,6 +1382,7 @@ export default {
             openPanelTenant: null,
             openAppointmetPanal:null,
             openleaseASChecklistPanal:null,
+            openLeaseAgreementPreparation:null,
             addpanal: null,
             tenantVettingList: [],
             Employeeverify: {
@@ -1907,6 +1914,7 @@ export default {
 
 
         saveLeaseAS(detailType) {
+            this.setProcessing(true);
             const options = {
                 data: {
                     pid: this.propertyDetailObj.pid,
@@ -1934,6 +1942,7 @@ export default {
                     });
                     this.openleaseASChecklistPanal = null;
                     this.getWorkFlows(detailType);
+                    this.setProcessing(false);
                 },
                 (error) => {
                     console.log(error);
@@ -1941,6 +1950,7 @@ export default {
             );
         },
         updateLeaseAS(detailType, id) {
+            this.setProcessing(true);
             const options = {
                 data: {
                     id: id,
@@ -1967,6 +1977,7 @@ console.log(options);
                     });
                     this.openleaseASChecklistPanal = null;
                     this.getWorkFlows(detailType);
+                    this.setProcessing(false);
                 },
                 (error) => {
                     console.log(error);
@@ -2093,6 +2104,7 @@ console.log(options);
                     }
 
                     this.setProcessing(false);
+                    this.openLeaseAgreementPreparation=null;
 
                     
                 },
@@ -2280,6 +2292,10 @@ console.log(options);
                 }
             );
         },
+        
+        handleLAPTab(){
+            this.openLeaseAgreementPreparation=null;
+        }
 
     }
 
