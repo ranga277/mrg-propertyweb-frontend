@@ -675,8 +675,8 @@ setSellerName(item) {
  
 
           if(this.buyerPrimaryEmail.length > 0){
-            this.emailTo.push(this.buyerPrimaryEmail[0]);
-            console.log(this.emailTo);
+            this.emailTo=this.buyerPrimaryEmail;
+           
       
 
           }else{
@@ -697,7 +697,7 @@ setSellerName(item) {
           .map((email) => email.name);
 
         if(this.buyerCCEmail.length > 0 ){
-          this.ccTo.push(this.buyerCCEmail[0]);
+          this.ccTo=this.buyerCCEmail;
           console.log(this.ccTo);
 
         }
