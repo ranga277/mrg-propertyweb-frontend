@@ -448,7 +448,10 @@ export default {
             message: `Updated Changes`,
             toastId: "00001",
           });
+          this.$emit("close-panel");
           this.getDetailLists();
+        
+          
         },
         (error) => {
           console.log(error);

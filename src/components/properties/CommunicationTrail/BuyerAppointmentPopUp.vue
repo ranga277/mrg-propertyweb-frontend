@@ -317,7 +317,7 @@
               <v-btn
                 @click="handleClick"
                 style="color: balck; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2)"
-                :disabled="eventData.startDate==='' || eventData.startTime===''"
+                :disabled="eventData.startDate==='' || eventData.startTime==='' || eventData.selectedCalendar===''"
                 >Create Appointment</v-btn
               >
             </v-card-actions>
