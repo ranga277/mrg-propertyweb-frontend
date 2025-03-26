@@ -449,9 +449,9 @@
             <PromotionTab
               :item="item"
               :pid="propertyDetailObj.pid"
-              :promotionPlanId="tempPromotionPlanId"
+              :promotionPlanId="promotionPlanObj.promotionPlanId"
               @addButtonDisable="isAddButtonDisabled = false"
-              @updatePromotionsList="getPromotionsList"
+              @updatePromotionsList="updatePromotionsList"
             />
           </v-tabs-window-item>
           <div
@@ -495,7 +495,7 @@
 </template>
 
 <script>
-import Service from "@/services/api.service";
+//import Service from "@/services/api.service";
 //import { PropertyTypeEnums } from "@/commons/enums";
 import { mapActions } from "vuex";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
@@ -597,6 +597,7 @@ export default {
       googleAdList: [],
       selectedTypeTab: "",
       tempPromotionPlanId: "3e236e41-e9bc-4365-aaf1-e51169518da5",
+      emittedSelectedTab: "",
     };
   },
   components: {
@@ -610,18 +611,28 @@ export default {
     buyerId: String,
     pid: String,
     isPublic: Boolean,
-    isBuyerRequirementMode: Boolean,
+    promotionPlanObj: Object,
     scrollNotNeeded: Boolean,
   },
   watch: {
     propertyDetailObj: function (val) {
       if (Object.keys(val).length > 0 && !this.isPublic) {
-        this.getPromotionsList();
+        this.promotionsList = [];
+    console.log("PromotionsList From parent", this.promotionPlanObj);
+    this.getPromotionsList();
       }
+    },
+    promotionPlanObj: function () {
+        this.promotionsList = [];
+    console.log("PromotionsList From parent", this.promotionPlanObj);
+    this.getPromotionsList();
+      
     },
   },
   created() {
     this.getFullTotal();
+    this.promotionsList = [];
+    console.log("PromotionsList From parent", this.promotionPlanObj);
     this.getPromotionsList();
     //this.getPromotionsList();
   },
@@ -640,6 +651,7 @@ export default {
       this.getFullTotal();
     }, 1000);
   },
+  emits: ["updatePromotionsList"],
   methods: {
     ...mapActions(["setProcessing"]),
     tabTypeChanged(item) {
@@ -701,14 +713,171 @@ export default {
       this.selectedTab =
         this.promotionsList[this.promotionsList.length - 1].promotionId;
     },
-    getPromotionsList(emittedSelectedTab) {
-      if (emittedSelectedTab == "DELETE OCCURED") {
+    // getPromotionsList(emittedSelectedTab) {
+    //   if (emittedSelectedTab == "DELETE OCCURED") {
+    //     for (let i = 0; i < this.promotionsList.length; i++) {
+    //       if (this.promotionsList[i].promotionId == this.selectedTab) {
+    //         if (i == 0) {
+    //           emittedSelectedTab = this.promotionsList[i + 1].promotionId;
+    //         } else {
+    //           emittedSelectedTab = this.promotionsList[i - 1].promotionId;
+    //         }
+    //       }
+    //     }
+    //     var findObj = this.promotionsList.find(
+    //       (x) => x.promotionId == this.selectedTab
+    //     );
+    //     console.log("Test tab", findObj);
+    //     if (findObj) {
+    //       this.promotionObj = findObj;
+    //       this.selectedTab = this.promotionObj.promotionId;
+    //     }
+    //   }
+
+    //   console.log("selected tab before getlist tab", this.selectedTab);
+    //   this.promotionsList = [];
+    //   this.paperAdList = [];
+    //   (this.paperAdList = []),
+    //     (this.webAdList = []),
+    //     (this.webAdPromotionsList = []),
+    //     (this.socialMediaPromotionList = []),
+    //     (this.signBoardPromotionList = []),
+    //     (this.brochurePromotionList = []),
+    //     (this.eflyerPromotionList = []),
+    //     (this.googleAdList = []),
+    //     console.log("selected tab after getlist tab", this.selectedTab);
+    //   this.setProcessing(true);
+    //   const options = {
+    //     id: this.pid,
+    //     data: {},
+    //   };
+    //   console.log("Before response", this.selectedTab);
+    //   Service.getPromotionsList(
+    //     options,
+    //     (response) => {
+    //       if (response) {
+    //         this.selectedTab = emittedSelectedTab;
+    //         console.log("After response", this.selectedTab);
+    //         this.promotionsList = response.data;
+    //         this.promotionsList.forEach((element) => {
+    //           switch (element.promotionType) {
+    //             case "Paper Advertisement":
+    //               this.paperAdList.push(element);
+    //               console.log("Paper Ad list", this.paperAdList[0].promotionId);
+    //               break;
+    //             case "Website Advertisement":
+    //               this.webAdList.push(element);
+    //               break;
+    //             case "Website Advertisement Promotions":
+    //               this.webAdPromotionsList.push(element);
+    //               break;
+    //             case "Social Media":
+    //               this.socialMediaPromotionList.push(element);
+    //               break;
+    //             case "Onsite-Sign Board":
+    //               this.signBoardPromotionList.push(element);
+    //               break;
+    //             case "Brochure":
+    //               this.brochurePromotionList.push(element);
+    //               break;
+    //             case "E-flyer":
+    //               this.eflyerPromotionList.push(element);
+    //               break;
+    //             case "Google Ads":
+    //               this.googleAdList.push(element);
+    //               break;
+
+    //             default:
+    //               break;
+    //           }
+    //         });
+
+    //         //     for (let i = 0; i < this.promotionsList.length; i++) {
+    //         // const dateEpoch = new Date(this.promotionsList[i].publishDate).getTime();
+    //         // this.promotionsList[i].publishDate = dateEpoch;
+
+    //         // const today = new Date().toISOString().split("T")[0];
+    //         // const timeEpoch = new Date(
+    //         //   `${today}T${this.promotionsList[i].publishTime}`
+    //         // ).getTime();
+    //         // this.promotionsList[i].publishTime = timeEpoch;
+    //         //   break;
+    //         // }
+    //         console.log(
+    //           "Promotion list data",
+    //           this.promotionsList,
+    //           this.selectedTab
+    //         );
+    //         if (this.promotionsList.length > 0) {
+    //           // if (this.selectedTab == 1) {    //NEW item
+    //           //   this.selectedTab =
+    //           //     this.promotionsList[
+    //           //       this.promotionsList.length - 1
+    //           //     ].promotionId;
+    //           // }
+    //           console.log("selected tab", this.selectedTab);
+    //           if (!this.selectedTab) {
+    //             //onload
+    //             this.promotionObj = this.promotionsList[0];
+    //             this.selectedTab = this.promotionsList[0].promotionId;
+    //           } else {
+    //             // if (this.selectedTab == "DELETE OCCURED") {
+    //             //   this.promotionObj =
+    //             //     this.promotionsList[this.promotionsList.length - 1];
+    //             //   this.selectedTab =
+    //             //     this.promotionsList[
+    //             //       this.promotionsList.length - 1
+    //             //     ].promotionId;
+    //             // }
+    //             var findObj = this.promotionsList.find(
+    //               (x) => x.promotionId == this.selectedTab
+    //             );
+    //             console.log("Test tab", findObj);
+    //             if (findObj) {
+    //               this.promotionObj = findObj;
+    //               this.selectedTab = this.promotionObj.promotionId;
+    //             } else {
+    //               //if(emittedSelectedTab == "NEW")
+    //               this.promotionObj =
+    //                 this.promotionsList[this.promotionsList.length - 1];
+    //               this.selectedTab =
+    //                 this.promotionsList[
+    //                   this.promotionsList.length - 1
+    //                 ].promotionId;
+    //             }
+    //           }
+    //         } else {
+    //           this.promotionObj = {};
+    //           this.selectedTab = "";
+    //         }
+    //         console.log("Promotion list data:::::", this.promotionsList);
+    //         this.setProcessing(false);
+    //         this.refreshTabs();
+    //       }
+    //     },
+    //     (error) => {
+    //       this.Alert.error(
+    //         error.response
+    //           ? error.response.data.fault.description
+    //           : "Something went wrong !",
+    //         true
+    //       );
+    //       this.setProcessing(false);
+    //     }
+    //   );
+    // },
+    updatePromotionsList(emittedSelectedTab) {
+      this.$emit("updatePromotionsList");
+      this.emittedSelectedTab = emittedSelectedTab;
+    },
+    getPromotionsList() {
+      if (this.emittedSelectedTab == "DELETE OCCURED") {
         for (let i = 0; i < this.promotionsList.length; i++) {
           if (this.promotionsList[i].promotionId == this.selectedTab) {
             if (i == 0) {
-              emittedSelectedTab = this.promotionsList[i + 1].promotionId;
+              this.emittedSelectedTab = this.promotionsList[i + 1].promotionId;
             } else {
-              emittedSelectedTab = this.promotionsList[i - 1].promotionId;
+              this.emittedSelectedTab = this.promotionsList[i - 1].promotionId;
             }
           }
         }
@@ -735,18 +904,12 @@ export default {
         (this.googleAdList = []),
         console.log("selected tab after getlist tab", this.selectedTab);
       this.setProcessing(true);
-      const options = {
-        id: this.pid,
-        data: {},
-      };
-      console.log("Before response", this.selectedTab);
-      Service.getPromotionsList(
-        options,
-        (response) => {
-          if (response) {
-            this.selectedTab = emittedSelectedTab;
+      
+////////////
+      this.selectedTab = this.emittedSelectedTab;
             console.log("After response", this.selectedTab);
-            this.promotionsList = response.data;
+            //this.promotionsList = response.data;
+            this.promotionsList = this.promotionPlanObj.promotions;
             this.promotionsList.forEach((element) => {
               switch (element.promotionType) {
                 case "Paper Advertisement":
@@ -817,12 +980,12 @@ export default {
                 //       this.promotionsList.length - 1
                 //     ].promotionId;
                 // }
-                var findObj = this.promotionsList.find(
+                var findObjAfter = this.promotionsList.find(
                   (x) => x.promotionId == this.selectedTab
                 );
-                console.log("Test tab", findObj);
-                if (findObj) {
-                  this.promotionObj = findObj;
+                console.log("Test tab", findObjAfter);
+                if (findObjAfter) {
+                  this.promotionObj = findObjAfter;
                   this.selectedTab = this.promotionObj.promotionId;
                 } else {
                   //if(emittedSelectedTab == "NEW")
@@ -841,18 +1004,7 @@ export default {
             console.log("Promotion list data:::::", this.promotionsList);
             this.setProcessing(false);
             this.refreshTabs();
-          }
-        },
-        (error) => {
-          this.Alert.error(
-            error.response
-              ? error.response.data.fault.description
-              : "Something went wrong !",
-            true
-          );
-          this.setProcessing(false);
-        }
-      );
+          
     },
     getFullTotal() {
       this.setProcessing(true);
