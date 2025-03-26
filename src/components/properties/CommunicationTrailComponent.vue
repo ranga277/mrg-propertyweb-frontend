@@ -1307,7 +1307,7 @@ export default {
     newEntryUserType(newValue, oldValue) {
       if (newValue !== oldValue) {
         this.action = null;
-        this.selectedBuyerId=null;
+        this.selectedBuyerId = null;
       }
     },
   },
@@ -1404,7 +1404,8 @@ export default {
     initializeGapi() {
       console.log("Calling initializeGapi>>>>>>>");
       // Check if the user is already logged in
-      if (sessionStorage.getItem('loggedIn') == 'true') {
+      if (sessionStorage.getItem("loggedIn") == "true") {
+        this.$emit("logged-in",'true');
         console.log("User is already signed in");
         return this.getCalendarsList();
       }
@@ -1412,7 +1413,10 @@ export default {
       // If GAPI is already initialized, attempt to sign in
       if (Service.initialized) {
         return Service.signIn(
-          () => this.getCalendarsList(),
+          () => {
+                this.$emit("logged-in",'true'); // Call your method AFTER successful sign-in
+                this.getCalendarsList(); // Then call getCalendarsList()
+              },
           (error) => console.error("Sign-in error:", error)
         );
       }
@@ -1425,12 +1429,16 @@ export default {
           // If no user session exists, prompt for sign-in
           if (!user) {
             return Service.signIn(
-              () => this.getCalendarsList(),
+              () => {
+                this.$emit("logged-in",'true'); // Call your method AFTER successful sign-in
+                this.getCalendarsList(); // Then call getCalendarsList()
+              },
               (error) => console.error("Sign-in error:", error)
             );
           }
 
           // User is already signed in
+          this.$emit("logged-in",'true'); 
           this.getCalendarsList();
         },
         (error) => console.error("Error initializing GAPI:", error)
@@ -1550,35 +1558,35 @@ export default {
       console.log(this.eventData);
       this.dialogVisible = true;
       // Combine start date and time into ISO format
-      let datetimeStart = `${eventData.startDate}T${eventData.startTime}:00`;       
-      const currentTime= new Date().toLocaleString("en-US", { timeZone: "Asia/Colombo" });
+      let datetimeStart = `${eventData.startDate}T${eventData.startTime}:00`;
+      const currentTime = new Date().toLocaleString("en-US", {
+        timeZone: "Asia/Colombo",
+      });
 
-      if(new Date(datetimeStart).getTime() < new Date(currentTime).getTime()){
+      if (new Date(datetimeStart).getTime() < new Date(currentTime).getTime()) {
         EventBus.emit("showToast", {
-            type: "error",
-            message:"Selected time is in the past or now.",
-            toastId: "00003",
-          });
-          return;
-
+          type: "error",
+          message: "Selected time is in the past or now.",
+          toastId: "00003",
+        });
+        return;
       }
       const date = new Date(datetimeStart);
 
-      date.setTime(date.getTime() + 3600000*6.5);
-   
-    
-      let datetimeEnd = eventData.endTime ? `${eventData.startDate}T${eventData.endTime}:00` :date.toISOString().slice(0, 19).replace('T', 'T');
+      date.setTime(date.getTime() + 3600000 * 6.5);
 
-      if(new Date(datetimeStart).getTime() > new Date(datetimeEnd).getTime()){
+      let datetimeEnd = eventData.endTime
+        ? `${eventData.startDate}T${eventData.endTime}:00`
+        : date.toISOString().slice(0, 19).replace("T", "T");
+
+      if (new Date(datetimeStart).getTime() > new Date(datetimeEnd).getTime()) {
         EventBus.emit("showToast", {
-            type: "error",
-            message:"Invalid End Time",
-            toastId: "00003",
-          });
-          return;
-
+          type: "error",
+          message: "Invalid End Time",
+          toastId: "00003",
+        });
+        return;
       }
-
 
       // Create a Date object and add 5 minutes for the end time
       // const startDateTime = new Date(datetimeStart);
@@ -1716,23 +1724,26 @@ export default {
             type: eventData.appointmentType,
             unaccompaniedInfo: {
               tenantName: eventData.unaccompaniedInfo?.tenantName || "",
-              isTenantNameChecked: eventData.unaccompaniedInfo?.isTenantNameChecked || false,
-              tenantNIC: eventData.unaccompaniedInfo?.tenantNIC||"",
-              isTenantNICChecked: eventData.unaccompaniedInfo?.isTenantNICChecked || false,
+              isTenantNameChecked:
+                eventData.unaccompaniedInfo?.isTenantNameChecked || false,
+              tenantNIC: eventData.unaccompaniedInfo?.tenantNIC || "",
+              isTenantNICChecked:
+                eventData.unaccompaniedInfo?.isTenantNICChecked || false,
               vehicleNumber: eventData.unaccompaniedInfo?.vehicleNumber || "",
               isVehicleNumberChecked:
                 eventData.unaccompaniedInfo?.isVehicleNumberChecked || false,
 
-              landlordInformed: {
-               
-              },
+              landlordInformed: {},
 
-              isLandlordInformed: eventData.unaccompaniedInfo?.isLandlordInformed|| false,
-              isTenantInformed: eventData.unaccompaniedInfo?.isTenantInformed || false,
+              isLandlordInformed:
+                eventData.unaccompaniedInfo?.isLandlordInformed || false,
+              isTenantInformed:
+                eventData.unaccompaniedInfo?.isTenantInformed || false,
               tenantInformed: eventData.unaccompaniedInfo?.tenantInformed || "",
             },
 
-            isLandlordTenantsContactsChecked: eventData.isLandlordTenantsContactsChecked,
+            isLandlordTenantsContactsChecked:
+              eventData.isLandlordTenantsContactsChecked,
             isPropertyRefIdChecked: eventData.isPropertyRefIdChecked,
             isGooglePinChecked: eventData.isGooglePinChecked,
             landlordConfirmedViaEmail: eventData.landlordConfirmedViaEmail,
@@ -1951,8 +1962,7 @@ export default {
       this.newEntryUserType = CommunicationTrailStateEnums.SELLER;
       this.updatedOn = false;
       this.newCommunicationTrailEntry = null;
-      this.selectedBuyerId=null;
-
+      this.selectedBuyerId = null;
     },
     removeAttachment(index) {
       this.attachments.splice(index, 1);
