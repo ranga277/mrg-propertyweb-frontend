@@ -1298,9 +1298,7 @@ export default {
         return;
       }
 
-      if (!Service.initialized) {
-        this.initializeGapi();
-      }
+      this.initializeGapi();
     },
 
     newEntryUserType(newValue, oldValue) {
@@ -1401,25 +1399,41 @@ export default {
     ...mapActions(["setProcessing"]),
     /*==================================================================================*/
     initializeGapi() {
-      // Check if the user is already logged in by checking sessionStorage
-      if (sessionStorage.getItem("loggedIn") === "true") {
+      console.log("Calling initializeGapi>>>>>>>");
+      // Check if the user is already logged in
+      if (sessionStorage.getItem('loggedIn') == 'true') {
         console.log("User is already signed in");
-        this.getCalendarsList();
-      } else {
-        Service.init(
-          () => {
-            console.log("GAPI initialized successfully");
-            Service.signIn(
-              () => {              
-                this.getCalendarsList();
-              },
-              (error) => console.error("Sign-in error:", error)
-            );
-          },
-          (error) => console.error("Error initializing GAPI:", error)
+        return this.getCalendarsList();
+      }
+
+      // If GAPI is already initialized, attempt to sign in
+      if (Service.initialized) {
+        return Service.signIn(
+          () => this.getCalendarsList(),
+          (error) => console.error("Sign-in error:", error)
         );
       }
+
+      // Initialize GAPI if not already done
+      Service.init(
+        (user) => {
+          console.log("GAPI initialized successfully");
+
+          // If no user session exists, prompt for sign-in
+          if (!user) {
+            return Service.signIn(
+              () => this.getCalendarsList(),
+              (error) => console.error("Sign-in error:", error)
+            );
+          }
+
+          // User is already signed in
+          this.getCalendarsList();
+        },
+        (error) => console.error("Error initializing GAPI:", error)
+      );
     },
+
     disableAdd() {
       if (this.newEntryUserType === "Buyer" && !this.selectedBuyerId) {
         console.log(this.selectedBuyerId);
@@ -2418,6 +2432,9 @@ export default {
           }
         );
       }
+    },
+    testMethod() {
+      console.log("this is a test method");
     },
 
     getChipColor(type, action) {

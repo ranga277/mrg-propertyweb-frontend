@@ -2,7 +2,7 @@
   <v-row class="rowContainerWrapper" style="display: flex; flex: 1 0 auto">
     <v-card
       class="pa-2"
-      style="display: flex; flex-direction: column; width: 100%;"
+      style="display: flex; flex-direction: column; width: 100%"
       flat
       color="transparent"
     >
@@ -111,7 +111,10 @@
 
             <v-btn
               @click="
-                getCommonWithGated(CommonEnums.USER_GUIDE_DOC,CommonEnums.PROPERTY_SELECTION_CRITERIA)
+                getCommonWithGated(
+                  CommonEnums.USER_GUIDE_DOC,
+                  CommonEnums.PROPERTY_SELECTION_CRITERIA
+                )
               "
               color="primary"
               variant="text"
@@ -124,7 +127,10 @@
             </v-btn>
             <v-btn
               @click="
-                getCommonWithGated(CommonEnums.USER_GUIDE_DOC,CommonEnums.DATA_VERIFICATION_PROCESS)
+                getCommonWithGated(
+                  CommonEnums.USER_GUIDE_DOC,
+                  CommonEnums.DATA_VERIFICATION_PROCESS
+                )
               "
               color="primary"
               variant="text"
@@ -137,7 +143,10 @@
             </v-btn>
             <v-btn
               @click="
-                getCommonWithGated(CommonEnums.USER_GUIDE_DOC,CommonEnums.COMPANY_INTRODUCTION_CRITERIA)
+                getCommonWithGated(
+                  CommonEnums.USER_GUIDE_DOC,
+                  CommonEnums.COMPANY_INTRODUCTION_CRITERIA
+                )
               "
               color="primary"
               variant="text"
@@ -515,7 +524,12 @@
             !showOnlySubTabs &&
             propertyDetailObj.status != PropertyStatusEnums.INCOMPLETED
           "
-          style="display: flex; justify-content: center; align-items: center"
+          style="
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+          "
         >
           <div>
             <v-tabs v-model="activeTab" :items="tabs" :color="primaryColor">
@@ -542,6 +556,15 @@
               </template>
             </v-tabs>
           </div>
+          <!-- Green Dot Button (Online Status) -->
+          <div
+            @click="onButtonClick"
+            class="btn-online-status"
+            :style="{
+              'background-color': backgroundColor
+            }"
+          > <!-- Tooltip that appears when hovering over the green dot -->
+      <span class="tooltip-text">{{userEmail}}</span></div>
         </div>
         <div
           style="
@@ -702,8 +725,12 @@
       </v-card-actions>
     </v-card>
   </v-dialog> -->
-  <RichTextEditorPopup v-model="showCriteriaDialog" :items="criteriaData"
-            :documentType="RichTextEditorEnums.DOCUMENT_VIEW" :readOnlyEditor="true" />
+  <RichTextEditorPopup
+    v-model="showCriteriaDialog"
+    :items="criteriaData"
+    :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
+    :readOnlyEditor="true"
+  />
 </template>
 
 <script>
@@ -727,7 +754,7 @@ import {
   PropertyStatusEnums,
   PropertyTypeEnums,
   UserRoleEnums,
-  RichTextEditorEnums
+  RichTextEditorEnums,
 } from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { mapGetters } from "vuex";
@@ -803,7 +830,7 @@ export default {
     PromotionsComponent,
     ViewAcceptableLocationDialog,
     SalesAgreemenComponent,
-    RichTextEditorPopup
+    RichTextEditorPopup,
   },
   props: {
     selectedProperty: Object,
@@ -815,6 +842,12 @@ export default {
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
+     backgroundColor() {
+      return sessionStorage.getItem('loggedIn') == 'true' ? 'green' : 'red';
+    },
+     userEmail() {
+      return sessionStorage.getItem('userEmail');
+    }
   },
   created() {
     if (this.initSelectedTab && this.isPublic) {
@@ -1418,7 +1451,7 @@ export default {
       return CommonFunctions.numberWithCommas(data);
     },
 
-    getCommonWithGated(type,name) {
+    getCommonWithGated(type, name) {
       CommonEnums;
 
       this.setProcessing(true);
@@ -1433,12 +1466,12 @@ export default {
         (response) => {
           this.setProcessing(false);
 
-          if(response.data && response.data.length > 0) {
-            if(type === CommonEnums.USER_GUIDE_DOC){
+          if (response.data && response.data.length > 0) {
+            if (type === CommonEnums.USER_GUIDE_DOC) {
               for (let i = 0; i < response.data.length; i++) {
-                if(name === response.data[i].name){
+                if (name === response.data[i].name) {
                   this.criteriaText = response.data[i].value.contentText;
-                  this.criteriaData = [`${response.data[i].value.content}`]
+                  this.criteriaData = [`${response.data[i].value.content}`];
                   this.selectedCriteriaType = name;
                   this.showCriteriaDialog = true;
                 }
@@ -1556,5 +1589,38 @@ export default {
 .advertisement-note {
   background-color: rgb(252, 200, 69);
   padding: 5px;
+}
+.btn-online-status {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 16px;
+  height: 16px;
+  background-color: red;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+}
+/* Tooltip text that appears on hover */
+.tooltip-text {
+  visibility: hidden;
+  width: auto;
+  background-color: black;
+  color: white;
+  text-align: center;
+  border-radius: 12px;
+  padding: 5px;
+  position: absolute;
+  top: -25px;  /* Position the tooltip above the dot */
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 20;
+}
+
+/* Show tooltip when hovering over the button */
+.btn-online-status:hover .tooltip-text {
+  visibility: visible;
 }
 </style>

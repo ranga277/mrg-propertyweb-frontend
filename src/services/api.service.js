@@ -667,12 +667,13 @@ class Service {
         .then(() => {
           this.initialized = true;
           const authInstance = gapi.auth2.getAuthInstance();
+          let user;
         if (authInstance.isSignedIn.get()) {
           // Restore session if user is already signed in
-          const user = authInstance.currentUser.get();
+          user = authInstance.currentUser.get();
           this.restoreSession(user);
         }
-          callback();
+          callback(user);
         })
         .catch((error) => {
           if (errorCallback) errorCallback(error);
@@ -697,47 +698,62 @@ class Service {
     console.log('Session restored for:', userEmail, "Token:", accessToken);
   }
 
-  // Sign in the user
   signIn(callback, errorCallback) {
     if (!this.initialized) {
         return errorCallback("GAPI client not initialized. Call init() first.");
-      }
-    
-      const authInstance = gapi.auth2.getAuthInstance();
-      if (!authInstance) {
-        return errorCallback("GAPI Auth instance not available.");
-      }
-      authInstance.signIn({
-        prompt: "select_account", // Prevents the consent screen if the user is already logged in
-      })
-      .then((user) => {
-        console.log("emailUser1:", user.getBasicProfile());
-        const userProfile = user.getBasicProfile();
-        const userEmail = userProfile.getEmail();
-        console.log("emailUser2:", userEmail);
+    }
 
-        // Set the logged-in status in sessionStorage after successful sign-in
-        this.restoreSession(user);
-        // sessionStorage.setItem("loggedIn", "true");
-        // sessionStorage.setItem("userEmail", userEmail);
-        callback();
-      })
-      .catch((error) => errorCallback(error));
-  }
+    const authInstance = gapi.auth2.getAuthInstance();
+    if (!authInstance) {
+        return errorCallback("GAPI Auth instance not available.");
+    }
+
+    // Open sign-in popup
+    const signInPromise = authInstance.signIn({
+        prompt: "select_account",
+    });
+
+    // Track popup state
+    let popupClosed = false;
+    
+    const checkPopupClosed = setInterval(() => {
+        if (popupClosed) {
+            clearInterval(checkPopupClosed);
+            errorCallback("Sign-in popup was closed before completing authentication.");
+        }
+    }, 500); // Check every 500ms
+
+    signInPromise
+        .then((user) => {
+            clearInterval(checkPopupClosed); // Stop checking when signed in
+            const userProfile = user.getBasicProfile();
+            const userEmail = userProfile.getEmail();
+            console.log("Signed-in user:", userEmail);
+
+            // Restore session after successful sign-in
+            this.restoreSession(user);
+
+            callback();
+        })
+        .catch((error) => {
+            if (error.error === "popup_closed_by_user") {
+                popupClosed = true; // Detect if the popup was manually closed
+            }
+            clearInterval(checkPopupClosed);
+            errorCallback(error);
+        });
+}
+
 
   signOut(callback, errorCallback) {
     // Check if the user is logged in by checking sessionStorage
-    if (sessionStorage.getItem("loggedIn") !== "true") {
+    if (sessionStorage.getItem('loggedIn') != 'true') {
       console.log("User is not signed in. Sign-out skipped.");
       if (callback) callback(); // Optionally handle this case in the callback
       return;
     }
 
-    if (!this.initialized) {
-      return errorCallback("GAPI client not initialized. Call init() first.");
-    }
-
-    const authInstance = gapi.auth2.getAuthInstance();
+   const authInstance = gapi.auth2.getAuthInstance();
     authInstance
       .signOut()
       .then(() => {
