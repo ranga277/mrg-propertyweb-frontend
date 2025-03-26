@@ -1406,7 +1406,8 @@ export default {
             buyerOffers: [],
             transactionList: [],
             transactionDetails: {
-                time: null,
+                startTime: null,
+                endTime: null,
                 date: null,
                 venue: null,
             }
@@ -1534,7 +1535,8 @@ export default {
             eventData.pid = this.propertyDetailObj.pid;
             eventData.sellerId = this.propertyDetailObj.sellerId;
             eventData.buyerId = this.selectedBuyer.buyerId;
-            this.transactionDetails.time = eventData.startTime;
+            this.transactionDetails.startTime = eventData.startTime;
+            this.transactionDetails.endTime = eventData.endTime;
             this.transactionDetails.date = eventData.startDate;
             if (eventData.requestObj.locationLatitude && eventData.requestObj.locationLongitude) {
                 this.transactionDetails.venue = `https://www.google.com/maps?q=${eventData.requestObj.locationLatitude},${eventData.requestObj.locationLongitude}`;

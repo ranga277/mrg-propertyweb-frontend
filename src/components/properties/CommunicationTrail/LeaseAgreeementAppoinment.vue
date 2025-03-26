@@ -20,9 +20,15 @@
                   </v-col>
                   <v-col cols="3">
                     <v-row no-gutters>
-                      <div>Time</div>
+                      <div>Start Time</div>
                       <v-col style="background-color: #eae0d566">
-                        : {{ dataObj.transactionDetails.time }}
+                        : {{ dataObj.transactionDetails.startTime }}
+                      </v-col>
+                    </v-row>
+                    <v-row no-gutters>
+                      <div>End Time</div>
+                      <v-col style="background-color: #eae0d566">
+                        : {{ dataObj.transactionDetails.endTime }}
                       </v-col>
                     </v-row>
                   </v-col>
@@ -280,9 +286,10 @@ export default {
     return {
       dataObj: {
         transactionDetails: {
-          time: null,
-          date: null,
-          venue: null,
+          startTime: null,
+                endTime: null,
+                date: null,
+                venue: null,
         },
         isSharedConfirmationEmail: false,
         isPaymentCollected: false,
