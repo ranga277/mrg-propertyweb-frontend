@@ -504,6 +504,8 @@ export default {
             toastId: "00001",
           });
           this.getDetailLists();
+          this.$emit("appointment-create-clicked");
+          
         },
         (error) => {
           console.log(error);
@@ -532,6 +534,7 @@ export default {
             toastId: "00001",
           });
           this.getDetailLists();
+          this.$emit("appointment-create-clicked");
         },
         (error) => {
           console.log(error);

@@ -17,7 +17,7 @@
                                 density="compact"></v-autocomplete>
                         </v-row>
                         <v-row class="pt-3">
-                            <v-autocomplete label="Select Agreement Document" :items="commonNamesList"
+                            <v-autocomplete label="Select Document" :items="commonNamesList"
                                 :disabled="!selectedType" v-model="selectedCommonName" item-title="text" autocomplete
                                 variant="outlined" clearable hide-details density="compact"></v-autocomplete>
                         </v-row>
@@ -116,7 +116,7 @@ export default {
             commonKeys.push(CommonEnums.AGREEMENT_TEMPLATE,);
             commonKeys.push(CommonEnums.INVENTORY_INFORMATION_DOC,);
             commonKeys.push(CommonEnums.USER_GUIDE_DOC);
-            commonKeys.push(CommonEnums.LEASE_AGREEMENT_APPOINTMENT_TEMPLATE);
+            commonKeys.push(CommonEnums.LEASE_AGREEMENT_APPOINTMENT_TEMPLATE);           
         } else if(this.checkUserPermissions([UserRoleEnums.FRANCHISEE, UserRoleEnums.DATA_ENTRY,  UserRoleEnums.BDE])){
             commonKeys.push(CommonEnums.USER_GUIDE_DOC);
         }

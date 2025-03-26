@@ -404,6 +404,7 @@
                         v-if="newEntryUserType === 'Buyer'"
                       >
                         Buyer
+                      
                       </v-chip>
                       <p>{{ selectedCommunicationTrailEntry.ownerName }}</p>
                     </div>
@@ -436,9 +437,10 @@
                   ref="childRef"
                 >
                 </AddAppoinment>
+               
 
-                <AddBuyerAppointment
-                  v-if="newEntryUserType == 'Buyer'"
+                <!-- <AddBuyerAppointment 
+                  v-if="newEntryUserType == 'Buyer' && propertyDetailObj.rentOrSell==='RENT'"
                   :calanderList="calanderList"
                   :dialogVisible="dialogVisible"
                   :propertyDetailObj="propertyDetailObj"
@@ -451,7 +453,7 @@
                     handleCreateLeaseAgreementAppointment
                   "
                 >
-                </AddBuyerAppointment>
+                </AddBuyerAppointment> -->
 
                 <AddAction
                   :newEntryUserType="newEntryUserType"
@@ -868,9 +870,10 @@
                 ref="childRef"
               >
               </AddAppoinment>
+              
 
               <AddBuyerAppointment
-                v-if="newEntryUserType == 'Buyer'"
+                v-if="newEntryUserType == 'Buyer' && propertyDetailObj.rentOrSell==='RENT'"
                 :calanderList="calanderList"
                 :dialogVisible="dialogVisible"
                 :propertyDetailObj="propertyDetailObj"
