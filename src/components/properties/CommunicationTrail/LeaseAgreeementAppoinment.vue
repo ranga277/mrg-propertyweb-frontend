@@ -20,7 +20,7 @@
                   </v-col>
                   <v-col cols="3">
                     <v-row no-gutters>
-                      <div>Time </div>
+                      <div>Time</div>
                       <v-col style="background-color: #eae0d566">
                         : {{ dataObj.transactionDetails.time }}
                       </v-col>
@@ -28,7 +28,7 @@
                   </v-col>
                   <v-col cols="6" class="pa-1">
                     <v-row no-gutters>
-                      <div>Venue </div>
+                      <div>Venue</div>
                       <v-col style="background-color: #eae0d566">
                         :
                         <a
@@ -46,7 +46,13 @@
             </v-expansion-panel>
           </v-expansion-panels>
         </v-container>
-        <v-row no-gutters v-if="dataObj.transactionDetails.date && dataObj.transactionDetails.time && dataObj.transactionDetails.venue"
+        <v-row
+          no-gutters
+          v-if="
+            dataObj.transactionDetails.date &&
+            dataObj.transactionDetails.time &&
+            dataObj.transactionDetails.venue
+          "
         >
           <!--   -->
           <v-col cols="4">
@@ -250,10 +256,11 @@
       </v-col>
     </v-row>
     <RichTextEditorPopup
-            v-model="showRichTextEditorPopup"
-            :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
-            :items="selectedItem" @save="saveAgreement"
-        />
+      v-model="showRichTextEditorPopup"
+      :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
+      :items="selectedItem"
+      @save="saveAgreement"
+    />
   </div>
 </template>
 
@@ -261,8 +268,12 @@
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
 import RichTextEditorPopup from "./popups/RichTextEditorPopup.vue";
-import { CommonEnums, PropertyTypeEnums, RichTextEditorEnums, UserRoleEnums } from "@/commons/enums";
-import { mapActions,mapGetters } from "vuex";
+import {
+  CommonEnums,
+  RichTextEditorEnums,
+  UserRoleEnums,
+} from "@/commons/enums";
+import { mapActions, mapGetters } from "vuex";
 import CommonFunctions from "@/commons/CommonFunctions";
 export default {
   data() {
@@ -298,7 +309,7 @@ export default {
     };
   },
   components: {
-    RichTextEditorPopup
+    RichTextEditorPopup,
   },
   props: {
     pid: String,
@@ -308,19 +319,18 @@ export default {
     propertyDetailObj: Object,
   },
   created() {
+    this.getCommon(CommonEnums.LEASE_AGREEMENT_APPOINTMENT_TEMPLATE);
     this.getDetailLists();
-    this.getCommon(CommonEnums.LEASE_AGREEMENT_LESSER_EMAIL);
-    this.getCommon(CommonEnums.LEASE_AGREEMENT_LESSEE_EMAIL);
   },
   computed: {
-        ...mapGetters(["getUser", "getUserDetails"]),
-    },
+    ...mapGetters(["getUser", "getUserDetails"]),
+  },
   methods: {
     ...mapActions(["setProcessing"]),
     checkUserPermissions(permission) {
-            return CommonFunctions.checkUserPermissions(this.getUser, permission);
-        },
-    saveAgreement(agreementWithTags,agreementText){
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
+    saveAgreement(agreementWithTags, agreementText) {
       if (this.selectedType == "LESSER") {
         this.dataObj.lesserEmailWithTags = agreementWithTags;
         this.dataObj.lesserEmailText = agreementText;
@@ -360,8 +370,12 @@ export default {
               this.dataObj.paymentCollectedDate != 0
                 ? new Date(this.dataObj.paymentCollectedDate * 1000)
                 : null;
-            this.lesserEmail = [response.data[0].data.lesserEmailWithTags];
-            this.lesseeEmail = [response.data[0].data.lesseeEmailWithTags];
+            if (response.data[0].data.lesserEmailWithTags) {
+              this.lesserEmail = [response.data[0].data.lesserEmailWithTags];
+            }
+            if (response.data[0].data.lesseeEmailWithTags) {
+              this.lesseeEmail = [response.data[0].data.lesseeEmailWithTags];
+            }
           } else {
             this.dataObj.transactionDetails = this.transactionDetailsObj;
           }
@@ -467,75 +481,50 @@ export default {
       if (value == 0) return "";
       else return Math.round(value).toLocaleString("en-US");
     },
-    getCommon(type,next) {
-            this.setProcessing(true);
-            const options = {
-                data: {
-                    type: type,
-                },
-            };
-            Service.getCommonWithGated(
-                options,
-                (res) => {
-                    if (res.data && res.data.length > 0) {
-                        const propertyClass = this.propertyDetailObj.propertyClass;
-                        console.log("propertyClass", propertyClass, res.data);
-                        if(propertyClass === PropertyTypeEnums.APARTMENT){
-                            const legalAgreementPicked = res.data.find((item) => item.name === PropertyTypeEnums.APARTMENT);
-                            if (type == CommonEnums.LEASE_AGREEMENT_LESSER_EMAIL) {
-                              this.lesserEmail = [legalAgreementPicked.value.content];
-                            } else if (type == CommonEnums.LEASE_AGREEMENT_LESSEE_EMAIL) {
-                              this.lesseeEmail = [legalAgreementPicked.value.content];
-                            }
-                            
-                        } 
-                        else if(propertyClass === PropertyTypeEnums.COMMERCIAL_PROPERTY){
-                            const legalAgreementPicked = res.data.find((item) => item.name === PropertyTypeEnums.COMMERCIAL_PROPERTY)
-                            if (type == CommonEnums.LEASE_AGREEMENT_LESSER_EMAIL) {
-                              this.lesserEmail = [legalAgreementPicked.value.content];
-                            } else if (type == CommonEnums.LEASE_AGREEMENT_LESSEE_EMAIL) {
-                              this.lesseeEmail = [legalAgreementPicked.value.content];
-                            }
-                        }
-                        else if(propertyClass === PropertyTypeEnums.LAND){
-                            const legalAgreementPicked = res.data.find((item) => item.name === PropertyTypeEnums.LAND)
-                            if (type == CommonEnums.LEASE_AGREEMENT_LESSER_EMAIL) {
-                              this.lesserEmail = [legalAgreementPicked.value.content];
-                            } else if (type == CommonEnums.LEASE_AGREEMENT_LESSEE_EMAIL) {
-                              this.lesseeEmail = [legalAgreementPicked.value.content];
-                            }
-                        }
-                        else if(propertyClass === PropertyTypeEnums.HOUSE){
-                            const legalAgreementPicked = res.data.find((item) => item.name === PropertyTypeEnums.HOUSE)
-                            if (type == CommonEnums.LEASE_AGREEMENT_LESSER_EMAIL) {
-                              this.lesserEmail = [legalAgreementPicked.value.content];
-                            } else if (type == CommonEnums.LEASE_AGREEMENT_LESSEE_EMAIL) {
-                              this.lesseeEmail = [legalAgreementPicked.value.content];
-                            }
-                        }
-
-                        if(next){
-                            next();
-                        }
-                    }
-
-                    this.setProcessing(false);
-                },
-                (err) => {
-                    console.log(err);
-                    this.setProcessing(false);
-                }
-            );
+    getCommon(type, next) {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          type: type,
         },
-        openRichTextEditor(type){
-          this.selectedType = type;
-          if (type == "LESSER") {
-            this.selectedItem = this.lesserEmail;
-          } else if ((type == "LESSEE")) {
-            this.selectedItem = this.lesseeEmail;
+      };
+      Service.getCommonWithGated(
+        options,
+        (res) => {
+          if (res.data && res.data.length > 0) {
+            const propertyClass = this.propertyDetailObj.propertyClass;
+            console.log("propertyClass", propertyClass, res.data);
+            const lesserEmailPicked = res.data.find(
+              (item) => item.name === CommonEnums.LESSER_EMAIL
+            );
+            const lesseeEmailPicked = res.data.find(
+              (item) => item.name === CommonEnums.LESSEE_EMAIL
+            );
+            this.lesserEmail = [lesserEmailPicked.value.content];
+            this.lesseeEmail = [lesseeEmailPicked.value.content];
+
+            if (next) {
+              next();
+            }
           }
-          this.showRichTextEditorPopup = true;
+
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
         }
+      );
+    },
+    openRichTextEditor(type) {
+      this.selectedType = type;
+      if (type == "LESSER") {
+        this.selectedItem = this.lesserEmail;
+      } else if (type == "LESSEE") {
+        this.selectedItem = this.lesseeEmail;
+      }
+      this.showRichTextEditorPopup = true;
+    },
   },
 };
 </script>
