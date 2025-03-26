@@ -1105,9 +1105,9 @@
                         <v-expansion-panel-title>
                             Transaction Coordination 
                             <!-- {{ transactionList }} -->
-                            <LeaseAgreeementAppoinmentPopup v-if="transactionList.length == 0" :calanderList="calanderList"  class="ma-1 mt-n3 mb-n2 ml-2"
+                            <LeaseAgreeementAppoinmentPopup v-if="transactionList.length === 0" :calanderList="calanderList"  class="ma-1 mt-n3 mb-n2 ml-2"
                                                         :propertyDetailObj="propertyDetailObj"
-                                                        @appointment-create-clicked="handleLeaseAgreeentCreate" ref="childRef"
+                                                        @appointment-create-clicked="handleLeaseAgreementCreate" ref="childRef"
                                                         :dialogVisible="openLeaseAgreementAppointmant">
                                                     </LeaseAgreeementAppoinmentPopup>
                         </v-expansion-panel-title>
@@ -1530,7 +1530,7 @@ export default {
 
             this.$emit("buyer-appointment-create-clicked", eventData);
         },
-        handleLeaseAgreeentCreate(eventData){
+        handleLeaseAgreementCreate(eventData){
             eventData.pid = this.propertyDetailObj.pid;
             eventData.sellerId = this.propertyDetailObj.sellerId;
             eventData.buyerId = this.selectedBuyer.buyerId;
@@ -1542,8 +1542,8 @@ export default {
                 this.transactionDetails.venue = '';
             }
             console.log(this.transactionDetails);
-            // this.loadWorkflow("transactionCoordination");
             this.$emit("lease-agreement-appointment-create-clicked", eventData);
+            this.loadWorkflow("transactionCoordination");
         },
         resetForm() {
             this.$refs.childRef.resetForm();

@@ -355,6 +355,12 @@
                         " -> Signed"
                       }}
                     </div>
+                    <div
+                      class="info-text"
+                      v-else
+                    >
+                      : ---
+                    </div>
                   </v-row>
                 </v-col>
               </v-row>
