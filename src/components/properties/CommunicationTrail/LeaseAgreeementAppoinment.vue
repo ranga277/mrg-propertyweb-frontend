@@ -3,24 +3,24 @@
     <v-row no-gutters>
       <v-col cols="12" class="d-flex flex-column ma-0 pa-0">
         <v-container class="ma-0 mb-3">
-          <v-expansion-panels expand focusable >
+          <v-expansion-panels expand focusable>
             <v-expansion-panel>
               <v-expansion-panel-title>
                 Lease Agreement Appointment
               </v-expansion-panel-title>
               <v-expansion-panel-text>
                 <v-row no-gutters>
-                  <v-col cols="4" class="pa-1">
+                  <v-col cols="3" class="pa-1">
                     <v-row no-gutters>
-                      <v-col>Appointment Date</v-col>
+                      <div>Date</div>
                       <v-col style="background-color: #eae0d566">
                         : {{ dataObj.transactionDetails.date }}
                       </v-col>
                     </v-row>
                   </v-col>
-                  <v-col cols="2">
+                  <v-col cols="3">
                     <v-row no-gutters>
-                      <v-col>Time </v-col>
+                      <div>Time </div>
                       <v-col style="background-color: #eae0d566">
                         : {{ dataObj.transactionDetails.time }}
                       </v-col>
@@ -28,7 +28,7 @@
                   </v-col>
                   <v-col cols="6" class="pa-1">
                     <v-row no-gutters>
-                      <v-col>Venue </v-col>
+                      <div>Venue </div>
                       <v-col style="background-color: #eae0d566">
                         :
                         <a
@@ -46,7 +46,106 @@
             </v-expansion-panel>
           </v-expansion-panels>
         </v-container>
-
+        <v-row no-gutters v-if="dataObj.transactionDetails.date && dataObj.transactionDetails.time && dataObj.transactionDetails.venue"
+        >
+          <!--   -->
+          <v-col cols="4">
+            <v-row no-gutters align="center" justify="center">
+              <v-img
+                class="my-3 mx-0"
+                style="position: relative; overflow: hidden"
+                width="100"
+                height="100"
+                lazy-src="@/assets/img/documentthumbnail.png"
+                src="@/assets/img/documentthumbnail.png"
+              />
+            </v-row>
+            <v-row no-gutters align="center" justify="center">
+              <!-- <v-btn>
+                                                    Copy Agreement
+                                                </v-btn> -->
+              <v-btn
+                class="ml-2"
+                @click="openRichTextEditor('LESSER')"
+                v-if="
+                  checkUserPermissions([
+                    UserRoleEnums.BDE,
+                    UserRoleEnums.CEO,
+                    UserRoleEnums.SUPER_ADMIN,
+                    UserRoleEnums.FRANCHISEE,
+                    UserRoleEnums.MANAGER,
+                    UserRoleEnums.STAFF,
+                    UserRoleEnums.TC,
+                  ])
+                "
+              >
+                View Lesser's Email
+              </v-btn>
+              <!-- <v-btn
+                class="ml-3"
+                icon
+                flat
+                small
+                @click="
+                  deleteWorkflow(
+                    legalAgreementWorkflow.id,
+                    WorkFlowEnums.LEGAL_AGREEMENT
+                  )
+                "
+              >
+                <v-icon> mdi-delete </v-icon>
+              </v-btn> -->
+            </v-row>
+          </v-col>
+          <v-col cols="4">
+            <v-row no-gutters align="center" justify="center">
+              <v-img
+                class="my-3 mx-0"
+                style="position: relative; overflow: hidden"
+                width="100"
+                height="100"
+                lazy-src="@/assets/img/documentthumbnail.png"
+                src="@/assets/img/documentthumbnail.png"
+              />
+            </v-row>
+            <v-row no-gutters align="center" justify="center">
+              <!-- <v-btn>
+                                                    Copy Agreement
+                                                </v-btn> -->
+              <v-btn
+                class="ml-2"
+                @click="openRichTextEditor('LESSEE')"
+                v-if="
+                  checkUserPermissions([
+                    UserRoleEnums.BDE,
+                    UserRoleEnums.CEO,
+                    UserRoleEnums.SUPER_ADMIN,
+                    UserRoleEnums.FRANCHISEE,
+                    UserRoleEnums.MANAGER,
+                    UserRoleEnums.STAFF,
+                    UserRoleEnums.TC,
+                  ])
+                "
+              >
+                View Lessee's Email
+              </v-btn>
+              <!-- <v-btn
+                class="ml-3"
+                icon
+                flat
+                small
+                @click="
+                  deleteWorkflow(
+                    legalAgreementWorkflow.id,
+                    WorkFlowEnums.LEGAL_AGREEMENT
+                  )
+                "
+              >
+                <v-icon> mdi-delete </v-icon>
+              </v-btn> -->
+            </v-row>
+          </v-col>
+        </v-row>
         <v-checkbox
           label="Bimsara shared the transaction confirmation email"
           color="red-darken-3"
@@ -150,12 +249,21 @@
         </v-row>
       </v-col>
     </v-row>
+    <RichTextEditorPopup
+            v-model="showRichTextEditorPopup"
+            :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
+            :items="selectedItem" @save="saveAgreement"
+        />
   </div>
 </template>
 
 <script>
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
+import RichTextEditorPopup from "./popups/RichTextEditorPopup.vue";
+import { CommonEnums, PropertyTypeEnums, RichTextEditorEnums, UserRoleEnums } from "@/commons/enums";
+import { mapActions,mapGetters } from "vuex";
+import CommonFunctions from "@/commons/CommonFunctions";
 export default {
   data() {
     return {
@@ -173,21 +281,55 @@ export default {
         isCommissionAgreementDetailsShared: false,
         isLandlordPaymentDone: false,
         isPostTransactionFollowupDone: false,
+        lesserEmailWithTags: null,
+        lesserEmailText: null,
+        lesseeEmailWithTags: null,
+        lesseeEmailText: null,
       },
+      RichTextEditorEnums,
+      UserRoleEnums,
       paymentCollectedAmountFormatted: "",
       listId: null,
+      showRichTextEditorPopup: false,
+      lesserEmail: null,
+      lesseeEmail: null,
+      selectedItem: null,
+      selectedType: null,
     };
+  },
+  components: {
+    RichTextEditorPopup
   },
   props: {
     pid: String,
     buyerId: String,
     sellerId: String,
     transactionDetailsObj: Object,
+    propertyDetailObj: Object,
   },
   created() {
     this.getDetailLists();
+    this.getCommon(CommonEnums.LEASE_AGREEMENT_LESSER_EMAIL);
+    this.getCommon(CommonEnums.LEASE_AGREEMENT_LESSEE_EMAIL);
   },
+  computed: {
+        ...mapGetters(["getUser", "getUserDetails"]),
+    },
   methods: {
+    ...mapActions(["setProcessing"]),
+    checkUserPermissions(permission) {
+            return CommonFunctions.checkUserPermissions(this.getUser, permission);
+        },
+    saveAgreement(agreementWithTags,agreementText){
+      if (this.selectedType == "LESSER") {
+        this.dataObj.lesserEmailWithTags = agreementWithTags;
+        this.dataObj.lesserEmailText = agreementText;
+      } else if (this.selectedType == "LESSEE") {
+        this.dataObj.lesseeEmailWithTags = agreementWithTags;
+        this.dataObj.lesseeEmailText = agreementText;
+      }
+      this.actionClicked();
+    },
     actionClicked() {
       if (this.listId) {
         this.updateDetails(this.listId);
@@ -218,6 +360,8 @@ export default {
               this.dataObj.paymentCollectedDate != 0
                 ? new Date(this.dataObj.paymentCollectedDate * 1000)
                 : null;
+            this.lesserEmail = [response.data[0].data.lesserEmailWithTags];
+            this.lesseeEmail = [response.data[0].data.lesseeEmailWithTags];
           } else {
             this.dataObj.transactionDetails = this.transactionDetailsObj;
           }
@@ -323,6 +467,75 @@ export default {
       if (value == 0) return "";
       else return Math.round(value).toLocaleString("en-US");
     },
+    getCommon(type,next) {
+            this.setProcessing(true);
+            const options = {
+                data: {
+                    type: type,
+                },
+            };
+            Service.getCommonWithGated(
+                options,
+                (res) => {
+                    if (res.data && res.data.length > 0) {
+                        const propertyClass = this.propertyDetailObj.propertyClass;
+                        console.log("propertyClass", propertyClass, res.data);
+                        if(propertyClass === PropertyTypeEnums.APARTMENT){
+                            const legalAgreementPicked = res.data.find((item) => item.name === PropertyTypeEnums.APARTMENT);
+                            if (type == CommonEnums.LEASE_AGREEMENT_LESSER_EMAIL) {
+                              this.lesserEmail = [legalAgreementPicked.value.content];
+                            } else if (type == CommonEnums.LEASE_AGREEMENT_LESSEE_EMAIL) {
+                              this.lesseeEmail = [legalAgreementPicked.value.content];
+                            }
+                            
+                        } 
+                        else if(propertyClass === PropertyTypeEnums.COMMERCIAL_PROPERTY){
+                            const legalAgreementPicked = res.data.find((item) => item.name === PropertyTypeEnums.COMMERCIAL_PROPERTY)
+                            if (type == CommonEnums.LEASE_AGREEMENT_LESSER_EMAIL) {
+                              this.lesserEmail = [legalAgreementPicked.value.content];
+                            } else if (type == CommonEnums.LEASE_AGREEMENT_LESSEE_EMAIL) {
+                              this.lesseeEmail = [legalAgreementPicked.value.content];
+                            }
+                        }
+                        else if(propertyClass === PropertyTypeEnums.LAND){
+                            const legalAgreementPicked = res.data.find((item) => item.name === PropertyTypeEnums.LAND)
+                            if (type == CommonEnums.LEASE_AGREEMENT_LESSER_EMAIL) {
+                              this.lesserEmail = [legalAgreementPicked.value.content];
+                            } else if (type == CommonEnums.LEASE_AGREEMENT_LESSEE_EMAIL) {
+                              this.lesseeEmail = [legalAgreementPicked.value.content];
+                            }
+                        }
+                        else if(propertyClass === PropertyTypeEnums.HOUSE){
+                            const legalAgreementPicked = res.data.find((item) => item.name === PropertyTypeEnums.HOUSE)
+                            if (type == CommonEnums.LEASE_AGREEMENT_LESSER_EMAIL) {
+                              this.lesserEmail = [legalAgreementPicked.value.content];
+                            } else if (type == CommonEnums.LEASE_AGREEMENT_LESSEE_EMAIL) {
+                              this.lesseeEmail = [legalAgreementPicked.value.content];
+                            }
+                        }
+
+                        if(next){
+                            next();
+                        }
+                    }
+
+                    this.setProcessing(false);
+                },
+                (err) => {
+                    console.log(err);
+                    this.setProcessing(false);
+                }
+            );
+        },
+        openRichTextEditor(type){
+          this.selectedType = type;
+          if (type == "LESSER") {
+            this.selectedItem = this.lesserEmail;
+          } else if ((type == "LESSEE")) {
+            this.selectedItem = this.lesseeEmail;
+          }
+          this.showRichTextEditorPopup = true;
+        }
   },
 };
 </script>
