@@ -85,7 +85,7 @@
                         hide-details
                         readonly
                         variant="outlined"
-                        v-model="item.totalcost"
+                        v-model="formattedTempTotalCost"
                         type="text"
                         density="compact"
                         label="Promotion Total Cost"
@@ -95,7 +95,7 @@
                       <v-overlay
                         v-model="overlay"
                         activator="parent"
-                        location-strategy="connected"
+                        location-strategy="static"
                         scroll-strategy="close"
                         class="overlay-custom"
                       >
@@ -1026,6 +1026,7 @@ export default {
       promotionPlansList: [],
       isSubmitted: false,
       tempBudget: 0.0,
+      tempTotalCost: 0.0,
     };
   },
   components: {
@@ -1047,6 +1048,7 @@ export default {
       if (Object.keys(val).length > 0 && !this.isPublic) {
         this.getPromotionPlansList();
         this.tempBudget = this.promotionPlanObj.promotionBudget;
+        this.tempTotalCost = this.promotionPlanObj.totalCost;
         // this.promotionObj.publishDate =
         //   this.item.publishDate != 0 ? new Date(this.item.publishDate) : null;
       }
@@ -1069,6 +1071,7 @@ export default {
   created() {
     this.getFullTotal();
     this.tempBudget = this.promotionPlanObj.promotionBudget;
+    this.tempTotalCost = this.promotionPlanObj.totalCost;
     //this.getPromotionsList();
   },
   computed: {
@@ -1083,6 +1086,19 @@ export default {
         const numericValue = parseFloat(value.replace(/,/g, ""));
 
         this.tempBudget = isNaN(numericValue) ? 0 : numericValue;
+      },
+    },
+    formattedTempTotalCost: {
+      get() {
+        // Format the numeric value with commas
+
+        return this.tempTotalCost.toLocaleString("en-US");
+      },
+      set(value) {
+        // Remove commas and parse the string back into a number
+        const numericValue = parseFloat(value.replace(/,/g, ""));
+
+        this.tempTotalCost = isNaN(numericValue) ? 0 : numericValue;
       },
     },
     // promotionsWithIndex() {
@@ -1139,7 +1155,9 @@ export default {
           this.tempBudget = res.data.promotionBudget
             .toString()
             .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-
+          this.tempTotalCost = res.data.totalCost
+            .toString()
+            .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
 
           // this.promotionObj.publishDate =
@@ -1378,6 +1396,7 @@ export default {
           item.promotionDeadline = dateEpoch;
         }
         item.promotionBudget = Math.round(this.tempBudget);
+        item.totalCost = Math.round(this.tempTotalCost);
         // this.promotionObj.adContent.attachments = this.attachments;
         // this.promotionObj.finalAdImage = this.finalImage[0];
         // if (
@@ -1420,7 +1439,7 @@ export default {
             console.log(res.data);
             this.Alert.success("Promotion Plan created!", true);
             this.isAddButtonDisabled = false;
-            this.getPromotionPlansList(item.promotionPlanId);
+            this.getPromotionPlansList(this.selectedPlanTab);
             // this.deletedAttachments.forEach((element) => {
             //   this.deleteDocument(element);
             // });
@@ -1456,6 +1475,10 @@ export default {
           typeof this.tempBudget === "string"
             ? Math.round(parseFloat(this.tempBudget.replace(/,/g, "")))
             : Math.round(parseFloat(this.tempBudget));
+        item.totalCost =
+          typeof this.tempTotalCost === "string"
+            ? Math.round(parseFloat(this.tempTotalCost.replace(/,/g, "")))
+            : Math.round(parseFloat(this.tempTotalCost));
         // if (
         //   this.promotionObj.promotionType == "Onsite-Sign Board" ||
         //   this.promotionObj.promotionType == "Onsite-Banner" ||
@@ -1582,6 +1605,8 @@ export default {
       //this.selectedTab = this.promotionsList[length-1].promotionId;
       if(this.isLastPromotionDeadlinePassed) {
         this.isAddButtonDisabled = true;
+        this.tempBudget = 0.0;
+        this.tempTotalCost = 0.0;
       this.promotionPlansList.push({
         promotionPlanId: "1",
         promotionDeadline: null,
@@ -1599,9 +1624,7 @@ export default {
         },
       });
       this.selectedPlanTab =
-        this.promotionPlansList[
-          this.promotionPlansList.length - 1
-        ].promotionPlanId;
+          this.promotionPlansList.length - 1;
       }
       else {
         this.Alert.error(  "Cannot create a new plan until the current plan deadline is passed !",true);
