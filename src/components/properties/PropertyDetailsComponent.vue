@@ -355,6 +355,12 @@
                         " -> Signed"
                       }}
                     </div>
+                    <div
+                      class="info-text"
+                      v-else
+                    >
+                      : ---
+                    </div>
                   </v-row>
                 </v-col>
               </v-row>
@@ -632,6 +638,7 @@
           :propertyDetailObj="propertyDetailObj"
           :isPublic="isPublic"
           :isBuyerRequirementMode="isBuyerRequirementMode"
+          @logged-in="handleGoogleLogin"
         />
         <PropertyImagesComponent
           :activeTab="activeSubTab"
@@ -816,6 +823,7 @@ export default {
       criteriaData: [],
       selectedCriteriaType: "",
       fullPromotionTotal: 0,
+      loggedIn: sessionStorage.getItem('loggedIn') === 'true'
     };
   },
 
@@ -843,7 +851,7 @@ export default {
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
      backgroundColor() {
-      return sessionStorage.getItem('loggedIn') == 'true' ? 'green' : 'red';
+      return this.loggedIn ? 'green' : 'red';
     },
      userEmail() {
       return sessionStorage.getItem('userEmail');
@@ -920,6 +928,9 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    handleGoogleLogin(loggedIn){
+      this.loggedIn = loggedIn;
+    },
     viewLocation() {
       var obj = {};
       obj.lat = this.propertyDetailObj.locationLatitude;

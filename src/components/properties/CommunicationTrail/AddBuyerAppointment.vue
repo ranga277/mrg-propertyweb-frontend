@@ -2,7 +2,7 @@
     <div>
         <v-row>
         <v-container>
-            <v-expansion-panels expand focusable v-model="openAppointmetPanal" :disabled="!selectedBuyer">
+            <v-expansion-panels expand focusable  :disabled="!selectedBuyer"  v-model="openPanel" >
                 <v-expansion-panel>
                     
                     <v-expansion-panel-title > Apponinments 
@@ -18,7 +18,7 @@
                         
                       
                        
-                        <v-expansion-panels v-model="openPanel" >
+                        <v-expansion-panels>
                             <v-expansion-panel v-for="(appointment, index) in buyerAppoinments" :key="index"
                                 class="ma-0">
                                 <v-expansion-panel-title>
@@ -563,7 +563,7 @@
        
 
       
-            <v-container class="ma-0 mt-n6 ">
+            <v-container class="ma-0 mt-n6 " v-model="offerPanel" >
                 <v-expansion-panels expand focusable :disabled="!selectedBuyer">
                     <v-expansion-panel class="ma-0">
                         <v-expansion-panel-title> Offer Sheets
@@ -576,7 +576,7 @@
                         </v-expansion-panel-title>
                         <v-expansion-panel-text>                       
 
-                            <v-expansion-panels v-model="offerPanel">
+                            <v-expansion-panels >
                                 <v-expansion-panel v-for="(offer, index) in buyerOffers" :key="index" class="ma-0">
                                     <v-expansion-panel-title>
                                         Offer {{ index + 1 }} - {{ formatedDate(offer.createdAt) }}
@@ -916,11 +916,11 @@
             </v-container>
 
             <v-container class="ma-0 mb-3 mt-n9">
-                <v-expansion-panels expand focusable
+                <v-expansion-panels expand focusable  v-model="openLeaseAgreement"
                     :disabled="!selectedBuyer">
                     <v-expansion-panel>
                         
-                            <v-expansion-panel-title >
+                            <v-expansion-panel-title>
                                 <span>Lease Agreement</span>
                                 <v-btn class="ma-1 mt-n2 mb-n1 ml-3" @click="getLeaseAgreementTemplate()" v-if="!legalAgreementWorkflow" >
                                     <v-icon variant="flat" start class="bg-grey rounded-lg">mdi-plus</v-icon>
@@ -929,13 +929,13 @@
                             </v-expansion-panel-title>
                             <v-expansion-panel-text>
                                 <v-col>
-                                    <v-row>
+                                    <!-- <v-row>
                                         <v-btn icon flat @click="loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT)">
                                             <v-icon>
                                                 mdi-refresh
                                             </v-icon>
                                         </v-btn>
-                                    </v-row>
+                                    </v-row> -->
                                     <v-row v-if="legalAgreementWorkflow && legalAgreement && legalAgreement.length > 0">
                                         <!--   -->
                                         <v-col cols="8">
@@ -970,16 +970,19 @@
                                     <v-row>
                                         <v-checkbox 
                                         hide-details density="compact"
+                                        color="red-darken-3"
                                         label="Shared With Landlord" v-model="legalAgreementObject.sharedWithLandlord" :value="true"></v-checkbox>
                                     </v-row>
                                     <v-row>
                                         <v-checkbox 
                                         hide-details density="compact"
+                                        color="red-darken-3"
                                         label="Landlord Agreed" v-model="legalAgreementObject.landLordAgreed" :value="true"></v-checkbox>
                                     </v-row>
                                     <v-row>
                                         <v-checkbox 
                                         hide-details density="compact"
+                                        color="red-darken-3"
                                         label="Shared With Tenent" v-model="legalAgreementObject.sharedWithTenant" :value="true"></v-checkbox>
                                     </v-row>
                                     <v-row>
@@ -1100,20 +1103,22 @@
                 </v-expansion-panels>
             </v-container>
             <v-container class="ma-0 mb-3 mt-n9" >
-                <v-expansion-panels expand focusable :disabled="!selectedBuyer">
+                <v-expansion-panels v-model="openTransactionCoordination" expand focusable :disabled="!selectedBuyer"  >
                     <v-expansion-panel >
-                        <v-expansion-panel-title>
+                        <v-expansion-panel-title  >
                             Transaction Coordination 
                             <!-- {{ transactionList }} -->
-                            <LeaseAgreeementAppoinmentPopup v-if="transactionList.length == 0" :calanderList="calanderList"  class="ma-1 mt-n3 mb-n2 ml-2"
+                            <LeaseAgreeementAppoinmentPopup v-if="transactionList.length === 0" :calanderList="calanderList"  class="ma-1 mt-n3 mb-n2 ml-2"
                                                         :propertyDetailObj="propertyDetailObj"
                                                         @appointment-create-clicked="handleLeaseAgreeentCreate" ref="childRef"
+                                                       
                                                         :dialogVisible="openLeaseAgreementAppointmant">
                                                     </LeaseAgreeementAppoinmentPopup>
                         </v-expansion-panel-title>
                         <v-expansion-panel-text>
                             <!-- {{ transactionDetails }} -->
                             <LeaseAgreeementAppoinment :propertyDetailObj="propertyDetailObj" :pid="propertyDetailObj.pid" :buyerId="selectedBuyer.buyerId"
+                             @close-panel="closePanal"
                                 :sellerId="propertyDetailObj.sellerId" :transactionDetailsObj="transactionDetails" />
                         </v-expansion-panel-text>
                     </v-expansion-panel>
@@ -1383,6 +1388,8 @@ export default {
             openAppointmetPanal:null,
             openleaseASChecklistPanal:null,
             openLeaseAgreementPreparation:null,
+            openTransactionCoordination:null,
+            openLeaseAgreement:null,
             addpanal: null,
             tenantVettingList: [],
             Employeeverify: {
@@ -1406,7 +1413,8 @@ export default {
             buyerOffers: [],
             transactionList: [],
             transactionDetails: {
-                time: null,
+                startTime: null,
+                endTime: null,
                 date: null,
                 venue: null,
             }
@@ -1465,7 +1473,7 @@ export default {
             return CommonFunctions.checkUserPermissions(this.getUser, permission);
         },
         addBuyerAppointment() {         
-            this.openAppointmetPanal=1;
+            this.openPanel=1;
             console.log(this.calanderList);
             // this.appointmentCount++;
             this.addAppointmet = true;
@@ -1530,11 +1538,12 @@ export default {
 
             this.$emit("buyer-appointment-create-clicked", eventData);
         },
-        handleLeaseAgreeentCreate(eventData){
+        handleLeaseAgreementCreate(eventData){
             eventData.pid = this.propertyDetailObj.pid;
             eventData.sellerId = this.propertyDetailObj.sellerId;
             eventData.buyerId = this.selectedBuyer.buyerId;
-            this.transactionDetails.time = eventData.startTime;
+            this.transactionDetails.startTime = eventData.startTime;
+            this.transactionDetails.endTime = eventData.endTime;
             this.transactionDetails.date = eventData.startDate;
             if (eventData.requestObj.locationLatitude && eventData.requestObj.locationLongitude) {
                 this.transactionDetails.venue = `https://www.google.com/maps?q=${eventData.requestObj.locationLatitude},${eventData.requestObj.locationLongitude}`;
@@ -1651,7 +1660,9 @@ export default {
         closePanal() {
             // if (this.openPanel === index) {
             this.openPanel = null; // Close only if it's the currently open one
+            this.openTransactionCoordination = null;
             //   }
+            console.log("cloase panal");
         },
 
         getWorkFlows(workFlowType) {
@@ -1720,6 +1731,10 @@ export default {
             this.landlordContact = null;
             this.selectedOfficer = null;
             this.slectedAppinmentType = null;
+            this.eventData.startDate= '',
+            this.eventData.startTime=''          
+               
+            
         },
         getStaffList() {
             const options = {
@@ -2104,7 +2119,7 @@ console.log(options);
                     }
 
                     this.setProcessing(false);
-                    this.openLeaseAgreementPreparation=null;
+                    this.openLeaseAgreement=null;
 
                     
                 },

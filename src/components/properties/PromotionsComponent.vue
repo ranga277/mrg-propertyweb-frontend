@@ -7,7 +7,7 @@
     <v-row>
       <v-container>
         <v-tabs v-model="selectedPlanTab" class="mb-0">
-          <v-tab v-for="(plan, index) in promotionPlansList" :key="index"
+          <v-tab v-for="(plan, index) in promotionPlansList" :key="index" 
             >Promo Plan {{ index + 1 }}</v-tab
           >
           <v-tab @click="addNewPromotionPlan" :disabled="isAddButtonDisabled">
@@ -44,6 +44,11 @@
                         :hide-actions="true"
                         append-inner-icon="$calendar"
                         hide-details
+                        :rules="[(v) => !!v || 'This field is required']"
+                      :error="isSubmitted"
+                      :error-messages="
+                        isSubmitted ? 'This field is required' : ''
+                      "
                       ></v-date-input>
                       <!-- <v-text-field
                             v-model="item.promotionDeadline"
@@ -62,20 +67,35 @@
                       <v-text-field
                         hide-details
                         variant="outlined"
-                        v-model="item.promotionBudget"
+                        v-model="formattedTempBudget"
                         type="text"
                         density="compact"
                         label="Promotion Budget"
+                        :rules="[(v) => !!v || 'This field is required']"
+                      :error="isSubmitted"
+                      :error-messages="
+                        isSubmitted ? 'This field is required' : ''
+                      "
                       >
                       </v-text-field>
                     </v-col>
                     <v-col cols="4" class="d-flex align-center">
-                      <span class="mr-2">Promotion Total Cost</span>
+                      <!-- <span class="mr-2">Promotion Total Cost</span> -->
+                      <v-text-field
+                        hide-details
+                        readonly
+                        variant="outlined"
+                        v-model="item.totalcost"
+                        type="text"
+                        density="compact"
+                        label="Promotion Total Cost"
+                      >
+                      </v-text-field>
                       <div><a href="#">View Summary</a>
                       <v-overlay
                         v-model="overlay"
                         activator="parent"
-                        location-strategy="static"
+                        location-strategy="connected"
                         scroll-strategy="close"
                         class="overlay-custom"
                       >
@@ -836,16 +856,7 @@
                       </div>
                       
                       
-                      <v-text-field
-                        hide-details
-                        readonly
-                        variant="outlined"
-                        v-model="item.totalcost"
-                        type="text"
-                        density="compact"
-                        label="Total Cost"
-                      >
-                      </v-text-field>
+                      
                     </v-col>
                   </v-row>
 
@@ -1013,6 +1024,8 @@ export default {
       selectedTypeTab: "",
       tempPromotionPlanId: "3e236e41-e9bc-4365-aaf1-e51169518da5",
       promotionPlansList: [],
+      isSubmitted: false,
+      tempBudget: 0.0,
     };
   },
   components: {
@@ -1033,6 +1046,7 @@ export default {
     propertyDetailObj: function (val) {
       if (Object.keys(val).length > 0 && !this.isPublic) {
         this.getPromotionPlansList();
+        this.tempBudget = this.promotionPlanObj.promotionBudget;
         // this.promotionObj.publishDate =
         //   this.item.publishDate != 0 ? new Date(this.item.publishDate) : null;
       }
@@ -1054,9 +1068,23 @@ export default {
   },
   created() {
     this.getFullTotal();
+    this.tempBudget = this.promotionPlanObj.promotionBudget;
     //this.getPromotionsList();
   },
   computed: {
+    formattedTempBudget: {
+      get() {
+        // Format the numeric value with commas
+
+        return this.tempBudget.toLocaleString("en-US");
+      },
+      set(value) {
+        // Remove commas and parse the string back into a number
+        const numericValue = parseFloat(value.replace(/,/g, ""));
+
+        this.tempBudget = isNaN(numericValue) ? 0 : numericValue;
+      },
+    },
     // promotionsWithIndex() {
     //   return this.promotionsList.map((promotion, index) => ({
     //     ...promotion,
@@ -1073,15 +1101,15 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
-    tabTypeChanged(item) {
-      //this.x = item.promotionId;
-      this.selectedTypeTab = item;
-      // this.refreshKey = Math.random();
-    },
+    // tabTypeChanged(item) {
+    //   this.x = item.promotionId;
+    //   this.selectedTypeTab = item;
+    //    this.refreshKey = Math.random();
+    // },
     tabChanged(item) {
       //this.x = item.promotionId;
-      this.selectedTab = item.promotionId;
-      this.promotionObj = item;
+      //this.selectedTab = item.promotionId;
+      this.promotionPlanObj = item;
       // this.refreshKey = Math.random();
     },
     // checkboxValueChanged(key, value, index) {
@@ -1108,6 +1136,12 @@ export default {
 
           this.promotionPlanObj = res.data;
           this.promotionsList = res.data.promotions;
+          this.tempBudget = res.data.promotionBudget
+            .toString()
+            .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+
+
           // this.promotionObj.publishDate =
           //   this.promotionObj.publishDate != 0
           //     ? new Date(this.promotionObj.publishDate * 1000)
@@ -1320,15 +1354,30 @@ export default {
         this.update(item);
       } else {
         this.isSubmitted = true;
-
-        this.save(item);
+        if (
+          
+          item.promotionDeadline == null && item.promotionBudget == 0
+        ) {
+          return; // Prevent saving if field is empty
+        }
+        else {
+          this.save(item);
         this.isSubmitted = false;
+        }
+        
       }
     },
 
     save(item) {
       if (this.$refs.formPromotionPlan.validate()) {
         this.setProcessing(true);
+        if (item.promotionDeadline == null || item.promotionDeadline == 0) {
+          item.promotionDeadline = 0;
+        } else {
+          const dateEpoch = new Date(item.promotionDeadline).getTime() / 1000;
+          item.promotionDeadline = dateEpoch;
+        }
+        item.promotionBudget = Math.round(this.tempBudget);
         // this.promotionObj.adContent.attachments = this.attachments;
         // this.promotionObj.finalAdImage = this.finalImage[0];
         // if (
@@ -1403,6 +1452,10 @@ export default {
           const dateEpoch = new Date(item.promotionDeadline).getTime() / 1000;
           item.promotionDeadline = dateEpoch;
         }
+        item.promotionBudget =
+          typeof this.tempBudget === "string"
+            ? Math.round(parseFloat(this.tempBudget.replace(/,/g, "")))
+            : Math.round(parseFloat(this.tempBudget));
         // if (
         //   this.promotionObj.promotionType == "Onsite-Sign Board" ||
         //   this.promotionObj.promotionType == "Onsite-Banner" ||
@@ -1509,12 +1562,29 @@ export default {
         return item.promotionType;
       }
     },
+    isLastPromotionDeadlinePassed() {
+    if (!this.promotionPlansList.length) return false; // Handle empty list case
+
+    // Get the last promotion plan
+    const lastPlan = this.promotionPlansList[this.promotionPlansList.length - 1];
+
+    // Convert Unix timestamp to JavaScript Date object
+    const promotionDeadlineDate = new Date(lastPlan.promotionDeadline * 1000); // Convert from seconds to milliseconds
+
+    // Get today's date (without time)
+    const today = new Date();
+    today.setHours(0, 0, 0, 0); // Normalize to midnight for accurate date-only comparison
+
+    // Compare the dates
+    return promotionDeadlineDate < today;
+  },
     addNewPromotionPlan() {
       //this.selectedTab = this.promotionsList[length-1].promotionId;
-      this.isAddButtonDisabled = true;
+      if(this.isLastPromotionDeadlinePassed) {
+        this.isAddButtonDisabled = true;
       this.promotionPlansList.push({
         promotionPlanId: "1",
-        promotionDeadline: 0,
+        promotionDeadline: null,
         promotionBudget: 0.0,
         totalCost: 0.0,
         promotionTypes: {
@@ -1532,6 +1602,11 @@ export default {
         this.promotionPlansList[
           this.promotionPlansList.length - 1
         ].promotionPlanId;
+      }
+      else {
+        this.Alert.error(  "Cannot create a new plan until the current plan deadline is passed !",true);
+      }
+      
     },
     // getPromotionsList(emittedSelectedTab) {
     //   if (emittedSelectedTab == "DELETE OCCURED") {
@@ -1686,6 +1761,7 @@ export default {
     //     }
     //   );
     // },
+    
     getFullTotal() {
       this.setProcessing(true);
       var fullTotal = 0.0;
