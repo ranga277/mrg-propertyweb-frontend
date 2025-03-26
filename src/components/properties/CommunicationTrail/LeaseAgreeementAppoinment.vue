@@ -418,6 +418,7 @@ export default {
             toastId: "00001",
           });
           this.getDetailLists();
+          this.$emit("close-panel");
         },
         (error) => {
           console.log(error);
