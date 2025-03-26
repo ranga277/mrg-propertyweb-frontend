@@ -907,10 +907,10 @@ Although the above items have been outlined, whether or not we are able to move 
                         sellerId: this.selectedProperty.sellerId,
                         name: WorkFlowEnums.INVENTORY,
                         data: {
-                            checkInPerson: this.checkInPerson,
-                            checkOutPerson: this.checkOutPerson,
-                            checkInTime: new Date(this.checkInTime).getTime() / 1000,
-                            checkOutTime: new Date(this.checkOutTime).getTime() / 1000,
+                            checkInPerson: this.checkInPerson ? this.checkInPerson : '',
+                            checkOutPerson: this.checkOutPerson? this.checkOutPerson: '',
+                            checkInTime: this.checkInTime ? new Date(this.checkInTime).getTime() / 1000 : 0,
+                            checkOutTime:this.checkOutTime ? new Date(this.checkOutTime).getTime() / 1000 :0,
                             inventoryItems: this.inventoryItems
                         }
                     }
