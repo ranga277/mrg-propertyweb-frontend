@@ -888,11 +888,28 @@
                 </v-card-text>
               </v-card>
             </v-tabs-window-item>
+            <div
+            v-if="promotionPlansList.length == 0"
+            style="
+              height: 100%;
+              display: flex;
+              justify-content: center;
+              flex-direction: column;
+              align-items: center;
+              border-radius: 5px;
+            "
+            class="main-v-card-border-color-class"
+          >
+            <div style="font-size: 22px; font-weight: bold">
+              No promotion plans are available
+            </div>
+            <div style="font-size: 18px">Click '+' to add new promotion</div>
+          </div>
           </v-tabs-window>
         </v-form>
       </v-container>
     </v-row>
-    <PromotionDetailComponent
+    <PromotionDetailComponent v-if="promotionPlansList.length != 0 && (promotionPlansList[promotionPlansList.length -1].promotionPlanId != '1')"
       :propertyDetailObj="propertyDetailObj"
       :pid="propertyDetailObj.pid"
       :promotionPlanObj="promotionPlanObj"
@@ -1027,6 +1044,7 @@ export default {
       isSubmitted: false,
       tempBudget: 0.0,
       tempTotalCost: 0.0,
+      isLastPromotionDeadlinePassed: true,
     };
   },
   components: {
@@ -1054,11 +1072,14 @@ export default {
       }
     },
     selectedPlanTab(newVal) {
-      const selectedPlan = this.promotionPlansList[newVal];
+        const selectedPlan = this.promotionPlansList[newVal];
       if (selectedPlan) {
-        this.getPromotionPlan(selectedPlan.promotionPlanId);
+        if(selectedPlan.promotionPlanId != "1") {
+          this.getPromotionPlan(selectedPlan.promotionPlanId);
+        }
         console.log("Changed plan", this.promotionPlanObj);
       }
+      
     },
     //   selectedPlanTab: {
     //     handler(val) {
@@ -1585,26 +1606,42 @@ export default {
         return item.promotionType;
       }
     },
-    isLastPromotionDeadlinePassed() {
-    if (!this.promotionPlansList.length) return false; // Handle empty list case
+  //   isLastPromotionDeadlinePassed() {
+  //   if (!this.promotionPlansList.length) return false; // Handle empty list case
 
-    // Get the last promotion plan
-    const lastPlan = this.promotionPlansList[this.promotionPlansList.length - 1];
+  //   // Get the last promotion plan
+  //   const lastPlan = this.promotionPlansList[this.promotionPlansList.length - 1];
 
-    // Convert Unix timestamp to JavaScript Date object
-    const promotionDeadlineDate = new Date(lastPlan.promotionDeadline * 1000); // Convert from seconds to milliseconds
+  //   // Convert Unix timestamp to JavaScript Date object
+  //   const promotionDeadlineDate = lastPlan.promotionDeadline.getTime() / 1000; // Convert from seconds to milliseconds
 
-    // Get today's date (without time)
-    const today = new Date();
-    today.setHours(0, 0, 0, 0); // Normalize to midnight for accurate date-only comparison
-
-    // Compare the dates
-    return promotionDeadlineDate < today;
-  },
+  //   // Get today's date (without time)
+  //   const today = new Date();
+  //   today.setHours(0, 0, 0, 0);
+  //    // Normalize to midnight for accurate date-only comparison
+  //   console.log("Today:::::::::", today.getTime() / 1000);
+  //   console.log("promotionDeadlineDate:::::::::", promotionDeadlineDate);
+  //   // Compare the dates
+  //   return (promotionDeadlineDate < today.getTime() / 1000);
+  // },
     addNewPromotionPlan() {
-      //this.selectedTab = this.promotionsList[length-1].promotionId;
+      this.isAddButtonDisabled = true;
+      this.isLastPromotionDeadlinePassed = true;
+      if(this.promotionPlansList.length != 0) {
+        const lastPlan = this.promotionPlansList[this.promotionPlansList.length - 1];
+    const promotionDeadlineDate = lastPlan.promotionDeadline.getTime() / 1000; 
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    this.isLastPromotionDeadlinePassed = promotionDeadlineDate < today.getTime() / 1000;
+
+    console.log("Today:::::::::", today.getTime() / 1000);
+    console.log("promotionDeadlineDate:::::::::", promotionDeadlineDate);
+    console.log("Compair:::::::::", promotionDeadlineDate < today.getTime() / 1000);
+    console.log("Compair:::::::::", this.isLastPromotionDeadlinePassed.value);
+      }
+    
       if(this.isLastPromotionDeadlinePassed) {
-        this.isAddButtonDisabled = true;
+        
         this.tempBudget = 0.0;
         this.tempTotalCost = 0.0;
       this.promotionPlansList.push({
@@ -1627,6 +1664,8 @@ export default {
           this.promotionPlansList.length - 1;
       }
       else {
+        this.selectedPlanTab =
+          this.promotionPlansList.length - 1;
         this.Alert.error(  "Cannot create a new plan until the current plan deadline is passed !",true);
       }
       

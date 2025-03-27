@@ -16,7 +16,7 @@
           "
         >
           <v-btn
-
+            :disabled="item.promotionId != 1 && !isPromotionChanged"
             @click="cancel"
             class="main-txt-color-class"
             variant="outlined"
@@ -47,7 +47,7 @@
             Delete
           </v-btn>
           <v-btn
-            
+            :disabled="item.promotionId != 1 && !isPromotionChanged"
             @click="actionButtonClicked"
             variant="outlined"
             style="
@@ -3248,11 +3248,12 @@ export default {
       //console.log("PromotionObj publishTime 0", this.promotionObj.publishTime);
       if (this.item.promotionId != 1) {
         return (
-          this.promotionObj.adSize != this.item.adSize ||
-          //this.promotionObj.paperName != this.item.paperName ||
+          this.promotionObj.promotionType != this.item.promotionType ||
+          this.promotionObj.paperName != this.item.paperName ||
+          this.promotionObj.durationWeeks != this.item.durationWeeks ||
           this.promotionObj.platformName != this.item.platformName ||
           this.promotionObj.siteName != this.item.siteName ||
-          this.promotionObj.promotionType != this.item.promotionType ||
+          this.promotionObj.adSize != this.item.adSize ||
           // (this.promotionObj.publishDate != null &&
           //   (this.promotionObj.promotionType == "Paper Advertisement" ||
           //     this.promotionObj.promotionType == "Website Advertisement" ||
@@ -3285,8 +3286,8 @@ export default {
                 )
               : Math.round(this.tempPublishingCost)) ||
           this.promotionObj.quantity != this.item.quantity ||
-          // (this.promotionObj.promotionType != "E-flyer" &&
-          //   this.promotionObj.adContent.text != this.item.adContent.text) ||
+            //         (this.promotionObj.adContent.text &&
+            // this.promotionObj.adContent.text != this.item.adContent.text) ||
           this.isfinalAdImageChanged() ||
           this.isattachnemt
         );
@@ -3354,7 +3355,7 @@ export default {
 
         // this.promotionObj.publishDate =
         //   this.item.publishDate != 0 ? new Date(this.item.publishDate) : null;
-        //this.getPromotion();
+        this.getPromotion();
         // this.getBuyerRequirement();
         // this.getBuyerRequirementShareList();
         this.tempDesignCost = this.item.designCost;
@@ -3755,148 +3756,148 @@ export default {
       }
     },
 
-    publishPromotion() {
-      var isRequiredFilled = false;
-      const dateEpoch = new Date(this.promotionObj.publishDate).getTime();
-      this.republishObj.republishDate = dateEpoch;
-      switch (this.promotionObj.promotionType) {
-        case "Paper Advertisement":
-          if (this.isUpdatedFinalAdImage) {
-            isRequiredFilled = true;
-          } else {
-            this.Alert.error(
-              "Final Advertisement Image should be uploaded and saved!",
-              true
-            );
-          }
-          break;
-        case "Website Advertisement":
-          if (this.isUpdatedFinalAdImage) {
-            isRequiredFilled = true;
-          } else {
-            this.Alert.error(
-              "Final Advertisement Image should be uploaded and saved!",
-              true
-            );
-          }
-          break;
-        case "Social Media":
-          if (this.isUpdatedFinalAdImage) {
-            isRequiredFilled = true;
-          } else {
-            this.Alert.error(
-              "Final Advertisement Image should be uploaded and saved!",
-              true
-            );
-          }
-          break;
-        case "Onsite-Sign Board":
-          if (this.isUpdatedFinalAdImage) {
-            isRequiredFilled = true;
-          } else {
-            this.Alert.error(
-              "Final Advertisement Image should be uploaded and saved!",
-              true
-            );
-          }
-          if (this.promotionObj.publishDate == null) {
-            this.promotionObj.publishDate = this.promotionObj.updatedAt;
-          }
-          if (this.promotionObj.publishTime == null) {
-            this.promotionObj.publishTime = 0;
-          }
-          break;
-        case "Onsite-Banner":
-          if (this.isUpdatedFinalAdImage) {
-            isRequiredFilled = true;
-          } else {
-            this.Alert.error(
-              "Final Advertisement Image should be uploaded and saved!",
-              true
-            );
-          }
-          if (this.promotionObj.publishDate == null) {
-            this.promotionObj.publishDate = this.promotionObj.updatedAt;
-          }
-          if (this.promotionObj.publishTime == null) {
-            this.promotionObj.publishTime = 0;
-          }
-          break;
-        case "Onsite-Hoarding":
-          if (this.isUpdatedFinalAdImage) {
-            isRequiredFilled = true;
-          } else {
-            this.Alert.error(
-              "Final Advertisement Image should be uploaded and saved!",
-              true
-            );
-          }
-          if (this.promotionObj.publishDate == null) {
-            this.promotionObj.publishDate = this.promotionObj.updatedAt;
-          }
-          if (this.promotionObj.publishTime == null) {
-            this.promotionObj.publishTime = 0;
-          }
-          break;
-        case "Brochure":
-          if (this.isUpdatedFinalAdImage) {
-            isRequiredFilled = true;
-          } else {
-            this.Alert.error(
-              "Final Advertisement Image should be uploaded and saved!",
-              true
-            );
-          }
-          if (this.promotionObj.publishDate == null) {
-            this.promotionObj.publishDate = this.promotionObj.updatedAt;
-          }
-          if (this.promotionObj.publishTime == null) {
-            this.promotionObj.publishTime = 0;
-          }
-          break;
-        case "E-flyer":
-          if (this.isUpdatedFinalAdImage) {
-            isRequiredFilled = true;
-          } else {
-            this.Alert.error(
-              "Final Advertisement Image should be uploaded and saved!",
-              true
-            );
-          }
-          break;
+    // publishPromotion() {
+    //   var isRequiredFilled = false;
+    //   const dateEpoch = new Date(this.promotionObj.publishDate).getTime();
+    //   this.republishObj.republishDate = dateEpoch;
+    //   switch (this.promotionObj.promotionType) {
+    //     case "Paper Advertisement":
+    //       if (this.isUpdatedFinalAdImage) {
+    //         isRequiredFilled = true;
+    //       } else {
+    //         this.Alert.error(
+    //           "Final Advertisement Image should be uploaded and saved!",
+    //           true
+    //         );
+    //       }
+    //       break;
+    //     case "Website Advertisement":
+    //       if (this.isUpdatedFinalAdImage) {
+    //         isRequiredFilled = true;
+    //       } else {
+    //         this.Alert.error(
+    //           "Final Advertisement Image should be uploaded and saved!",
+    //           true
+    //         );
+    //       }
+    //       break;
+    //     case "Social Media":
+    //       if (this.isUpdatedFinalAdImage) {
+    //         isRequiredFilled = true;
+    //       } else {
+    //         this.Alert.error(
+    //           "Final Advertisement Image should be uploaded and saved!",
+    //           true
+    //         );
+    //       }
+    //       break;
+    //     case "Onsite-Sign Board":
+    //       if (this.isUpdatedFinalAdImage) {
+    //         isRequiredFilled = true;
+    //       } else {
+    //         this.Alert.error(
+    //           "Final Advertisement Image should be uploaded and saved!",
+    //           true
+    //         );
+    //       }
+    //       if (this.promotionObj.publishDate == null) {
+    //         this.promotionObj.publishDate = this.promotionObj.updatedAt;
+    //       }
+    //       if (this.promotionObj.publishTime == null) {
+    //         this.promotionObj.publishTime = 0;
+    //       }
+    //       break;
+    //     case "Onsite-Banner":
+    //       if (this.isUpdatedFinalAdImage) {
+    //         isRequiredFilled = true;
+    //       } else {
+    //         this.Alert.error(
+    //           "Final Advertisement Image should be uploaded and saved!",
+    //           true
+    //         );
+    //       }
+    //       if (this.promotionObj.publishDate == null) {
+    //         this.promotionObj.publishDate = this.promotionObj.updatedAt;
+    //       }
+    //       if (this.promotionObj.publishTime == null) {
+    //         this.promotionObj.publishTime = 0;
+    //       }
+    //       break;
+    //     case "Onsite-Hoarding":
+    //       if (this.isUpdatedFinalAdImage) {
+    //         isRequiredFilled = true;
+    //       } else {
+    //         this.Alert.error(
+    //           "Final Advertisement Image should be uploaded and saved!",
+    //           true
+    //         );
+    //       }
+    //       if (this.promotionObj.publishDate == null) {
+    //         this.promotionObj.publishDate = this.promotionObj.updatedAt;
+    //       }
+    //       if (this.promotionObj.publishTime == null) {
+    //         this.promotionObj.publishTime = 0;
+    //       }
+    //       break;
+    //     case "Brochure":
+    //       if (this.isUpdatedFinalAdImage) {
+    //         isRequiredFilled = true;
+    //       } else {
+    //         this.Alert.error(
+    //           "Final Advertisement Image should be uploaded and saved!",
+    //           true
+    //         );
+    //       }
+    //       if (this.promotionObj.publishDate == null) {
+    //         this.promotionObj.publishDate = this.promotionObj.updatedAt;
+    //       }
+    //       if (this.promotionObj.publishTime == null) {
+    //         this.promotionObj.publishTime = 0;
+    //       }
+    //       break;
+    //     case "E-flyer":
+    //       if (this.isUpdatedFinalAdImage) {
+    //         isRequiredFilled = true;
+    //       } else {
+    //         this.Alert.error(
+    //           "Final Advertisement Image should be uploaded and saved!",
+    //           true
+    //         );
+    //       }
+    //       break;
 
-        default:
-          break;
-      }
-      if (this.$refs.formPromotion.validate() && isRequiredFilled) {
-        this.setProcessing(true);
-        const options = {
-          data: this.promotionObj,
-          id: this.pid,
-          promotionId: this.item.promotionId,
-        };
+    //     default:
+    //       break;
+    //   }
+    //   if (this.$refs.formPromotion.validate() && isRequiredFilled) {
+    //     this.setProcessing(true);
+    //     const options = {
+    //       data: this.promotionObj,
+    //       id: this.pid,
+    //       promotionId: this.item.promotionId,
+    //     };
 
-        Service.publishPromotion(
-          options,
-          (res) => {
-            console.log(res.data);
-            this.Alert.success("Promotion published!", true);
-            this.$emit("updatePromotionsList", this.item.promotionId);
-            this.getPromotion();
-          },
-          (error) => {
-            console.log(error);
-            this.Alert.error(
-              error.response
-                ? error.response.data.fault.description
-                : "Something went wrong !",
-              true
-            );
-            this.setProcessing(false);
-          }
-        );
-      }
-    },
+    //     Service.publishPromotion(
+    //       options,
+    //       (res) => {
+    //         console.log(res.data);
+    //         this.Alert.success("Promotion published!", true);
+    //         this.$emit("updatePromotionsList", this.item.promotionId);
+    //         this.getPromotion();
+    //       },
+    //       (error) => {
+    //         console.log(error);
+    //         this.Alert.error(
+    //           error.response
+    //             ? error.response.data.fault.description
+    //             : "Something went wrong !",
+    //           true
+    //         );
+    //         this.setProcessing(false);
+    //       }
+    //     );
+    //   }
+    // },
     checkPublishReady() {
       switch (this.promotionObj.promotionType) {
         case "Paper Advertisement":
@@ -4119,46 +4120,46 @@ export default {
       }
     },
 
-    rePublishPromotion() {
-      if (this.$refs.formPromotion.validate()) {
-        this.setProcessing(true);
-        if (this.republishObj.republishDate == null) {
-          this.republishObj.republishDate = 0;
-        } else {
-          const dateEpoch = new Date(this.republishObj.republishDate).getTime();
-          this.republishObj.republishDate = dateEpoch;
-        }
+    // rePublishPromotion() {
+    //   if (this.$refs.formPromotion.validate()) {
+    //     this.setProcessing(true);
+    //     if (this.republishObj.republishDate == null) {
+    //       this.republishObj.republishDate = 0;
+    //     } else {
+    //       const dateEpoch = new Date(this.republishObj.republishDate).getTime();
+    //       this.republishObj.republishDate = dateEpoch;
+    //     }
 
-        const options = {
-          data: this.republishObj,
-          id: this.pid,
-          promotionId: this.item.promotionId,
-        };
+    //     const options = {
+    //       data: this.republishObj,
+    //       id: this.pid,
+    //       promotionId: this.item.promotionId,
+    //     };
 
-        Service.rePublishPromotion(
-          options,
-          (res) => {
-            console.log(res.data);
-            this.Alert.success("Promotion republished!", true);
-            this.$emit("updatePromotionsList", this.item.promotionId);
-            this.republishObj.description = "";
-            this.republishObj.publisingCost = 0;
-            this.republishObj.republishDate = null;
-            this.getPromotion();
-          },
-          (error) => {
-            console.log(error);
-            this.Alert.error(
-              error.response
-                ? error.response.data.fault.description
-                : "Something went wrong !",
-              true
-            );
-            this.setProcessing(false);
-          }
-        );
-      }
-    },
+    //     Service.rePublishPromotion(
+    //       options,
+    //       (res) => {
+    //         console.log(res.data);
+    //         this.Alert.success("Promotion republished!", true);
+    //         this.$emit("updatePromotionsList", this.item.promotionId);
+    //         this.republishObj.description = "";
+    //         this.republishObj.publisingCost = 0;
+    //         this.republishObj.republishDate = null;
+    //         this.getPromotion();
+    //       },
+    //       (error) => {
+    //         console.log(error);
+    //         this.Alert.error(
+    //           error.response
+    //             ? error.response.data.fault.description
+    //             : "Something went wrong !",
+    //           true
+    //         );
+    //         this.setProcessing(false);
+    //       }
+    //     );
+    //   }
+    // },
     savePromotion() {
       //save republish data
       if (this.$refs.formPromotion.validate()) {
@@ -4195,6 +4196,7 @@ export default {
     cancel() {
       this.setProcessing(false);
       this.$emit("addButtonDisable"),
+      this.getPromotion();
         this.$emit("updatePromotionsList", this.item.promotionId);
       this.setProcessing(false);
     },
@@ -4289,9 +4291,9 @@ export default {
           if (this.promotionObj.adContent) {
             this.attachments = this.promotionObj.adContent.attachments;
           }
-          // if(!this.promotionObj.adContent.text) {
-          //   this.promotionObj.adContent.text = "";
-          // }
+          if(!this.promotionObj.adContent) {
+            this.promotionObj.adContent.text = "";
+          }
 
           this.tempDesignCost = this.promotionObj.designCost
             .toString()
