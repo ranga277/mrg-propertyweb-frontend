@@ -265,7 +265,7 @@
                                                             class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
                                                 </v-row>
-                                                <p>Confirm Appointment via email</p>
+                                                <!-- <p>Confirm Appointment via email</p>
                                                 <v-row no-gutters class="mt-n3">
                                                     <v-col cols="12">
                                                         <v-checkbox label="Landlord" color="red-darken-3" dense v-model="appointment.data.landlordConfirmedViaEmail
@@ -285,9 +285,9 @@
                                                             v-model="appointment.data.fieldOfficerConfirmedViaEmail
                                                                 " class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
-                                                </v-row>
+                                                </v-row> -->
 
-                                                <p>Confirm Appointment via text/cal</p>
+                                                <p>Confirm Appointment via text/whatsapp</p>
 
                                                 <v-row no-gutters class="mt-n3">
                                                     <v-col cols="12">
@@ -309,6 +309,19 @@
                                                                 " class="ma-0 pa-0"   hide-details></v-checkbox>
                                                     </v-col>
                                                 </v-row>
+                                                <v-row no-gutters class="mt-n2 ml-n3">
+                                                    <v-col cols="12" >
+                                                <v-radio-group color="red-darken-3"
+                                                    v-model="appointment.data.appointmetStatus" >
+                                                    <v-radio label="Inspection Completed" value="Inspection Completed" class="ma-0 pa-0 mt-n1"></v-radio>
+                                                    <v-radio label="Inspection Rescheduled" value="Inspection Rescheduled" class="ma-0 pa-0 mt-n3"></v-radio>
+                                                    <v-radio label="Inspection Cancel" value="Inspection Cancel" class="ma-0 pa-0 mt-n3"></v-radio>
+                                                </v-radio-group>
+                                            </v-col>
+
+                                                </v-row>
+                                                
+                                               
                                                 <v-row no-gutters>
                                                     <v-col cols="12" class="d-flex justify-center">
                                                         <v-btn class="ma-1" @click="updateAppoinment(appointment)">
@@ -740,19 +753,20 @@
                         Tenant Vetting Checklist
                     </v-expansion-panel-title>
                     <v-expansion-panel-text>
-                        <v-row no-gutters>
-                            <v-col cols="12">
+                        <!-- <v-row no-gutters>
+                            <v-col cols="12"> 
                                 <v-checkbox label="Employee verification" color="red-darken-3" dense hide-details
                                     v-model="Employeeverify.isEmployeeverify" class="ma-0 pa-0"></v-checkbox>
                             </v-col>
-                        </v-row>
+                        </v-row> -->
                         <v-row no-gutters>
-                            <v-label>Employee or Company Status</v-label>
+                            <v-label>Employee / Occupation / Business verification</v-label>
                             <v-col cols="12">
                                 <v-radio-group color="red-darken-3" v-model="Employeeverify.companyStatus" hide-details>
-                                    <v-radio  label="Satisfied" value="Satisfied"></v-radio>
-                                    <v-radio class="mt-n3" label="Not Satisfied" value="Not Satisfied"></v-radio>
-                                    <v-radio class="mt-n3" label="Not applicable" value="Not applicable"></v-radio>
+                                    <v-radio  label="Not Satisfied" value="Not Satisfied"></v-radio>
+                                   <v-radio class="mt-n3" label="Not applicable" value="Not applicable"></v-radio>                                
+                                    <v-radio class="mt-n3" label="Satisfied" value="Satisfied"></v-radio>
+                                   
                                 </v-radio-group>
                             </v-col>
                         </v-row>
@@ -760,9 +774,9 @@
                             <v-label>Current Landlord Verification</v-label>
                             <v-col cols="12" >
                                 <v-radio-group color="red-darken-3" v-model="Employeeverify.landlordVerification"  hide-details>
-                                    <v-radio  label="Satisfied" value="Satisfied"></v-radio>
-                                    <v-radio class="mt-n3" label="Not Satisfied" value="Not Satisfied"></v-radio>
-                                    <v-radio  class="mt-n3" label="Not applicable" value="Not applicable"></v-radio>
+                                    <v-radio  label="Not Satisfied" value="Not Satisfied"></v-radio>
+                                   <v-radio class="mt-n3" label="Not applicable" value="Not applicable"></v-radio>                                
+                                    <v-radio class="mt-n3" label="Satisfied" value="Satisfied"></v-radio>                                   
                                 </v-radio-group>
                             </v-col>
                         </v-row>
@@ -770,9 +784,9 @@
                             <v-label>Referral Check</v-label>
                             <v-col cols="12" >
                                 <v-radio-group color="red-darken-3" v-model="Employeeverify.referralCheck"  hide-details>
-                                    <v-radio  label="Satisfied" value="Satisfied"></v-radio>
-                                    <v-radio class="mt-n3" label="Not Satisfied" value="Not Satisfied"></v-radio>
-                                    <v-radio class="mt-n3" label="Not applicable" value="Not applicable"></v-radio>
+                                    <v-radio  label="Not Satisfied" value="Not Satisfied"></v-radio>
+                                   <v-radio class="mt-n3" label="Not applicable" value="Not applicable"></v-radio>                                
+                                    <v-radio class="mt-n3" label="Satisfied" value="Satisfied"></v-radio>                                   
                                 </v-radio-group>
                             </v-col>
                         </v-row>
@@ -781,20 +795,20 @@
                             <v-label>Financial Review</v-label>
                             <v-col cols="12">
                                 <v-radio-group color="red-darken-3" v-model="Employeeverify.financialReview"  hide-details>
-                                    <v-radio label="Satisfied" value="Satisfied"></v-radio>
-                                    <v-radio class="mt-n3" label="Not Satisfied" value="Not Satisfied"></v-radio>
-                                    <v-radio class="mt-n3" label="Not applicable" value="Not applicable"></v-radio>
+                                    <v-radio  label="Not Satisfied" value="Not Satisfied"></v-radio>
+                                   <v-radio class="mt-n3" label="Not applicable" value="Not applicable"></v-radio>                                
+                                    <v-radio class="mt-n3" label="Satisfied" value="Satisfied"></v-radio>                                   
                                 </v-radio-group>
                             </v-col>
                         </v-row>
                         <p>Corporate Tenant</p>
-                        <v-row no-gutters>
-                            <v-col cols="12" md="2">
-                                <v-label>Form 15:</v-label>
+                        <v-row no-gutters class="mt-2">
+                            <v-col cols="12" md="2" >
+                                <v-label>BRC:</v-label>
                             </v-col>
                             <v-col cols="12" md="9" class="ml-n9 mt-n2">
                                 <v-radio-group class="d-inline-flex" color="red-darken-3"  hide-details
-                                    v-model="Employeeverify.form15" inline>
+                                    v-model="Employeeverify.BRC" inline>
                                     <v-radio label="Pending" value="Pending"></v-radio>
                                     <v-radio label="Completed" value="Completed"></v-radio>
                                 </v-radio-group>
@@ -825,12 +839,12 @@
                             </v-col>
                         </v-row>
                         <v-row no-gutters>
-                            <v-col cols="12" md="3">
-                                <v-label>Board Resolution:</v-label>
+                            <v-col cols="12" md="2">
+                                <v-label>Form 15:</v-label>
                             </v-col>
-                            <v-col cols="12" md="9" class="ml-n6 mt-n2">
+                            <v-col cols="12" md="9" class="ml-n9 mt-n2">
                                 <v-radio-group class="d-inline-flex" color="red-darken-3"  hide-details
-                                    v-model="Employeeverify.boardResolution" inline>
+                                    v-model="Employeeverify.form15" inline>
                                     <v-radio label="Pending" value="Pending"></v-radio>
                                     <v-radio label="Completed" value="Completed"></v-radio>
                                 </v-radio-group>
@@ -848,6 +862,28 @@
                                 </v-radio-group>
                             </v-col>
                         </v-row>
+                        
+                                        
+                    
+                        <v-row no-gutters>
+                            <v-col cols="12" md="3">
+                                <v-label>Board Resolution:</v-label>
+                            </v-col>
+                            <v-col cols="12" md="9" class="ml-n6 mt-n2">
+                                <v-radio-group class="d-inline-flex" color="red-darken-3"  hide-details
+                                    v-model="Employeeverify.boardResolution" inline>
+                                    <v-radio label="Pending" value="Pending"></v-radio>
+                                    <v-radio label="Completed" value="Completed"></v-radio>
+                                </v-radio-group>
+                            </v-col>
+                        </v-row>
+
+                        <v-row no-gutters>
+                            <v-col cols="12" class="mt-n4 ml-n2"> 
+                                <v-checkbox label="Tenant vetting approved by Landlord" color="red-darken-3" dense hide-details
+                                    v-model="Employeeverify.IsTenantvettingapproved" class="ma-0 pa-0"></v-checkbox>
+                            </v-col>
+                        </v-row>
                         <v-row>
                             <v-col cols="12" class="d-flex justify-center" >
                                 <v-btn class="ma-1" @click="saveTenantVettingChecklist()">
@@ -860,7 +896,7 @@
             </v-expansion-panels>
         </v-container>
 
-            <v-container  class="ma-0 mt-n6" >
+            <!-- <v-container  class="ma-0 mt-n6" >
                 <v-expansion-panels v-model="openleaseASChecklistPanal" :disabled="!selectedBuyer" expand focusable>
                     <v-expansion-panel>
                         <v-expansion-panel-title>
@@ -900,7 +936,7 @@
                         </v-expansion-panel-text>
                     </v-expansion-panel>
                 </v-expansion-panels>
-            </v-container>
+            </v-container> -->
             <v-container class="ma-0 mb-3 mt-n6">
                 <v-expansion-panels expand focusable :disabled="!selectedBuyer" v-model="openLeaseAgreementPreparation">
                     <v-expansion-panel>
@@ -1393,7 +1429,7 @@ export default {
             addpanal: null,
             tenantVettingList: [],
             Employeeverify: {
-                isEmployeeverify: false,
+                IsTenantvettingapproved: false,
                 companyStatus: null,
                 landlordVerification: null,
                 referralCheck: null,
@@ -1403,6 +1439,7 @@ export default {
                 form15: null,
                 form20: null,
                 Articles: null,
+                BRC:null,
             },
              leaseAgreeementStatus:{
                 isLandlordAgreed:false,
@@ -1466,6 +1503,7 @@ export default {
             this.slectedAppinmentType=null;
             this.buyerAppoinments= [];
             this.addAppointmet = false;
+            this.clearAddBuyer();
 
         },
         ...mapActions(["setProcessing"]),
@@ -1533,6 +1571,8 @@ export default {
                 this.fieldOfficerConfirmedViaMobile;
             eventData.landlordConfirmedViaMobile = this.landlordConfirmedViaMobile;
             eventData.tenantConfirmedViaMobile = this.tenantConfirmedViaMobile;
+            eventData.appointmetStatus = this.appointmetStatus;
+        
             console.log("handleCreate");
             console.log(eventData);
 
@@ -1587,6 +1627,8 @@ export default {
                         landlordConfirmedViaMobile:
                             appointment.data.landlordConfirmedViaMobile,
                         tenantConfirmedViaMobile: appointment.data.tenantConfirmedViaMobile,
+                        appointmetStatus: appointment.data.appointmetStatus,
+                        
                     },
                 };
 
@@ -1719,9 +1761,9 @@ export default {
             this.isKeyWithUs = false;
             this.isKeyWithLandlord = false;
             this.isTenantNameChecked = false;
-            this.tenantName = null;
+            this.tenantName = this.selectedBuyer.displayText ? this.selectedBuyer.displayText.split("-")[0].trim(): null;
             this.isTenantNICChecked = false;
-            this.tenantNIC = null;
+            this.tenantNIC = this.selectedBuyer.idNumber? this.selectedBuyer.idNumber: null;
             this.vehicleNumber = null;
             this.isLandlordInformed = false;
 
@@ -1823,7 +1865,7 @@ export default {
                     sellerId: this.propertyDetailObj.sellerId,
                     name: detailType,
                     data: {
-                        isEmployeeverify: this.Employeeverify.isEmployeeverify,
+                        IsTenantvettingapproved: this.Employeeverify.IsTenantvettingapproved,
                         companyStatus: this.Employeeverify.companyStatus,
                         landlordVerification: this.Employeeverify.landlordVerification,
                         referralCheck: this.Employeeverify.referralCheck,
@@ -1833,6 +1875,7 @@ export default {
                         form15: this.Employeeverify.form15,
                         form20: this.Employeeverify.form20,
                         Articles: this.Employeeverify.Articles,
+                        BRC: this.Employeeverify.BRC,
                     },
                 },
             };
@@ -1864,7 +1907,7 @@ export default {
                     sellerId: this.propertyDetailObj.sellerId,
                     name: detailType,
                     data: {
-                        isEmployeeverify: this.Employeeverify.isEmployeeverify,
+                        IsTenantvettingapproved: this.Employeeverify.IsTenantvettingapproved,
                         companyStatus: this.Employeeverify.companyStatus,
                         landlordVerification: this.Employeeverify.landlordVerification,
                         referralCheck: this.Employeeverify.referralCheck,
@@ -1874,6 +1917,7 @@ export default {
                         form15: this.Employeeverify.form15,
                         form20: this.Employeeverify.form20,
                         Articles: this.Employeeverify.Articles,
+                        BRC: this.Employeeverify.BRC,
                     },
                 },
             };
@@ -1899,30 +1943,31 @@ export default {
         setTenantVetting() {
             if (this.tenantVettingList.length > 0) {
                 const tenantVetting = this.tenantVettingList[0];           
-                this.Employeeverify.isEmployeeverify =
-                    tenantVetting.data.isEmployeeverify? tenantVetting.data.isEmployeeverify : false;
-                this.Employeeverify.companyStatus = tenantVetting.data.companyStatus ? tenantVetting.data.companyStatus :null;
-                this.Employeeverify.landlordVerification = tenantVetting.data.landlordVerification ? tenantVetting.data.landlordVerification :null ;
-                this.Employeeverify.referralCheck = tenantVetting.data.referralCheck ? tenantVetting.data.referralCheck :null;
-                this.Employeeverify.financialReview =  tenantVetting.data.financialReview ? tenantVetting.data.financialReview: null ;
-                this.Employeeverify.boardResolution =tenantVetting.data.boardResolution ? tenantVetting.data.boardResolution:null;
-                    
-                this.Employeeverify.form01 = tenantVetting.data.form01 ? tenantVetting.data.form01 :null;
-                this.Employeeverify.form15 = tenantVetting.data.form15 ? tenantVetting.data.form15: null;
-                this.Employeeverify.form20 = tenantVetting.data.form20 ?  tenantVetting.data.form20:null;
-                this.Employeeverify.Articles = tenantVetting.data.Articles?tenantVetting.data.Articles:null;
+                this.Employeeverify.IsTenantvettingapproved =
+                    tenantVetting.data.IsTenantvettingapproved? tenantVetting.data.IsTenantvettingapproved : false;
+                this.Employeeverify.companyStatus = tenantVetting.data.companyStatus ? tenantVetting.data.companyStatus :'Not Satisfied';
+                this.Employeeverify.landlordVerification = tenantVetting.data.landlordVerification ? tenantVetting.data.landlordVerification :'Not Satisfied' ;
+                this.Employeeverify.referralCheck = tenantVetting.data.referralCheck ? tenantVetting.data.referralCheck :'Not Satisfied';
+                this.Employeeverify.financialReview =  tenantVetting.data.financialReview ? tenantVetting.data.financialReview: 'Not Satisfied' ;
+                this.Employeeverify.boardResolution =tenantVetting.data.boardResolution ? tenantVetting.data.boardResolution:'Pending';                    
+                this.Employeeverify.form01 = tenantVetting.data.form01 ? tenantVetting.data.form01 :'Pending';
+                this.Employeeverify.form15 = tenantVetting.data.form15 ? tenantVetting.data.form15: 'Pending';
+                this.Employeeverify.form20 = tenantVetting.data.form20 ?  tenantVetting.data.form20:'Pending';
+                this.Employeeverify.Articles = tenantVetting.data.Articles?tenantVetting.data.Articles:'Pending';
+                this.Employeeverify.BRC = tenantVetting.data.BRC?tenantVetting.data.BRC:'Pending';
                 console.log("Employeeverify", this.Employeeverify);
             }else{
-                this.Employeeverify.isEmployeeverify =false;
-                this.Employeeverify.companyStatus = null ;
-                this.Employeeverify.landlordVerification=null;
-                this.Employeeverify.referralCheck = null;
-                this.Employeeverify.financialReview =  null ;
-                this.Employeeverify.boardResolution =null;                    
-                this.Employeeverify.form01 = null;
-                this.Employeeverify.form20 = null;
-                this.Employeeverify.form15 = null;
-                this.Employeeverify.Articles = null;
+                this.Employeeverify.IsTenantvettingapproved =false;
+                this.Employeeverify.companyStatus = 'Not Satisfied' ;
+                this.Employeeverify.landlordVerification='Not Satisfied';
+                this.Employeeverify.referralCheck = 'Not Satisfied';
+                this.Employeeverify.financialReview = 'Not Satisfied';
+                this.Employeeverify.boardResolution ='Pending';                    
+                this.Employeeverify.form01 = 'Pending';
+                this.Employeeverify.form20 = 'Pending';
+                this.Employeeverify.form15 = 'Pending';
+                this.Employeeverify.Articles = 'Pending';
+                this.Employeeverify.BRC = 'Pending';
 
             }
         },

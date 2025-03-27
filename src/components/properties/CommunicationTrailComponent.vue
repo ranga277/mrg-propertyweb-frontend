@@ -1705,6 +1705,7 @@ export default {
               eventData.fieldOfficerConfirmedViaMobile,
             landlordConfirmedViaMobile: eventData.landlordConfirmedViaMobile,
             tenantConfirmedViaMobile: eventData.tenantConfirmedViaMobile,
+            appointmetStatus:eventData.tenantConfirmedViaMobile,
           },
         },
       };
@@ -1754,6 +1755,7 @@ export default {
               eventData.fieldOfficerConfirmedViaMobile,
             landlordConfirmedViaMobile: eventData.landlordConfirmedViaMobile,
             tenantConfirmedViaMobile: eventData.tenantConfirmedViaMobile,
+            appointmetStatus:eventData.tenantConfirmedViaMobile,
           },
         },
       };
@@ -2010,10 +2012,12 @@ export default {
         (response) => {
           console.log(response.data);
           this.buyerList = response.data.map((buyer) => ({
-            buyerId: buyer.buyerId, // Ensure this matches the correct field for the unique ID
+            buyerId: buyer.buyerId, 
             buyerEmails: buyer.emails,
-            displayText: `${buyer.fullName} - ${buyer.mobileNumber}`, // Combine full name and mobile number
-          }));
+            displayText: `${buyer.fullName} - ${buyer.mobileNumber}`,
+            idNumber:buyer.idNumber,
+            idType:buyer.idType,
+                    }));
           // this.buyerList = JSON.parse(JSON.stringify(response.data));
           // console.log("@@@@@@@@@", this.buyerList);
         },
