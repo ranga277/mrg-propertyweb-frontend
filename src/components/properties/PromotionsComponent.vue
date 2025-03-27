@@ -888,11 +888,28 @@
                 </v-card-text>
               </v-card>
             </v-tabs-window-item>
+            <div
+            v-if="promotionPlansList.length == 0"
+            style="
+              height: 100%;
+              display: flex;
+              justify-content: center;
+              flex-direction: column;
+              align-items: center;
+              border-radius: 5px;
+            "
+            class="main-v-card-border-color-class"
+          >
+            <div style="font-size: 22px; font-weight: bold">
+              No promotion plans are available
+            </div>
+            <div style="font-size: 18px">Click '+' to add new promotion</div>
+          </div>
           </v-tabs-window>
         </v-form>
       </v-container>
     </v-row>
-    <PromotionDetailComponent
+    <PromotionDetailComponent v-if="promotionPlansList.length != 0 && (promotionPlansList[promotionPlansList.length -1].promotionPlanId != '1')"
       :propertyDetailObj="propertyDetailObj"
       :pid="propertyDetailObj.pid"
       :promotionPlanObj="promotionPlanObj"
@@ -1054,11 +1071,14 @@ export default {
       }
     },
     selectedPlanTab(newVal) {
-      const selectedPlan = this.promotionPlansList[newVal];
+      if (newVal == "1") {
+        const selectedPlan = this.promotionPlansList[newVal];
       if (selectedPlan) {
         this.getPromotionPlan(selectedPlan.promotionPlanId);
         console.log("Changed plan", this.promotionPlanObj);
       }
+      }
+      
     },
     //   selectedPlanTab: {
     //     handler(val) {

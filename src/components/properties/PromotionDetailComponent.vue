@@ -910,7 +910,8 @@ export default {
             console.log("After response", this.selectedTab);
             //this.promotionsList = response.data;
             this.promotionsList = this.promotionPlanObj.promotions;
-            this.promotionsList.forEach((element) => {
+            if(this.promotionsList) {
+              this.promotionsList.forEach((element) => {
               switch (element.promotionType) {
                 case "Paper Advertisement":
                   this.paperAdList.push(element);
@@ -942,6 +943,11 @@ export default {
                   break;
               }
             });
+            }
+            else {
+              this.promotionsList = [];
+            }
+            
 
             //     for (let i = 0; i < this.promotionsList.length; i++) {
             // const dateEpoch = new Date(this.promotionsList[i].publishDate).getTime();
