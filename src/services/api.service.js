@@ -753,6 +753,12 @@ class Service {
       return;
     }
 
+    if (!gapi.auth2 || !gapi.auth2.getAuthInstance()) {
+      console.warn("gapi.auth2 is not initialized. Skipping sign-out.");
+      if (callback) callback();
+      return;
+    }
+
    const authInstance = gapi.auth2.getAuthInstance();
     authInstance
       .signOut()
