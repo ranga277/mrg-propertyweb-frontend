@@ -496,21 +496,28 @@
 
       if(this.appointmentDetails.buyer.buyerEmails.length>0){
         // this.eventData.inviteesList.push(this.appointmentDetails.buyer.buyerEmails[0]);
-
-        this.eventData.inviteesList.push({ email: this.appointmentDetails.buyer.buyerEmails
-        .filter((email) => email.type === "Primary")
-        .map((email) => email.name) })
-        console.log("inviteesList",this.eventData.inviteesList);
-
-
-        
-      }
+        this.appointmentDetails.buyer.buyerEmails
+  .filter((email) => email.type === "Primary")
+  .forEach((email) => {
+    this.eventData.inviteesList.push({ email: email.name });
+  });
+ 
+    } 
       if(this.appointmentDetails.officer?.staffEmails?.length > 0){
-        this.eventData.inviteesList.push({ email: this.appointmentDetails.officer.staffEmails
-        .filter((email) => email.type === "Primary")
-        .map((email) => email.name) })
-        console.log("inviteesList",this.eventData.inviteesList);
+        // this.eventData.inviteesList.push(this.appointmentDetails.officer.staffEmails
+        // .filter((email) => email.type === "Primary")
+        // .map((email) => email.name))
+        // console.log("inviteesList",this.eventData.inviteesList);
+        this.appointmentDetails.officer.staffEmails
+  .filter((email) => email.type === "Primary")
+  .forEach((email) => {
+    this.eventData.inviteesList.push({ email: email.name });
+  });
 
+     
+    
+
+ console.log("inviteesList",this.eventData.inviteesList);
       }
  
       
@@ -528,10 +535,15 @@
         options,
         (response) => {
           // this.seller = response.data;
-          this.eventData.inviteesList.push({ email: response.data.emails
-        .filter((email) => email.type === "Primary")
-        .map((email) => email.name) })
+        //   this.eventData.inviteesList.push({ email: response.data.emails
+        // .filter((email) => email.type === "Primary")
+        // .map((email) => email.name) })
+        response.data.emails.filter((email) => email.type === "Primary")
+        .forEach((email) => {
+         this.eventData.inviteesList.push({ email: email.name });
+          });
         console.log("inviteesList",this.eventData.inviteesList);
+       
 
          
         

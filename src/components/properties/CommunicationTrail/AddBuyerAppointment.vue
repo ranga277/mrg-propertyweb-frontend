@@ -127,6 +127,17 @@
                                                                     .isKeyWithLandlord
                                                                 " readonly class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
+                                                    <v-row no-gutters class="mt-n2 ml-n3">
+                                                    <v-col cols="12" >
+                                                <v-radio-group color="red-darken-3"
+                                                    v-model="appointment.data.appointmetStatus" >
+                                                    <v-radio label="Inspection Completed" value="Inspection Completed" class="ma-0 pa-0 mt-n1"></v-radio>
+                                                    <v-radio label="Inspection Rescheduled" value="Inspection Rescheduled" class="ma-0 pa-0 mt-n3"></v-radio>
+                                                    <v-radio label="Inspection Cancel" value="Inspection Cancel" class="ma-0 pa-0 mt-n3"></v-radio>
+                                                </v-radio-group>
+                                            </v-col>
+
+                                                </v-row>
                                                 </v-row>
                                             </div>
                                         </v-col>
@@ -236,6 +247,7 @@
                                                                     .tenantInformed
                                                                 " />
                                                     </v-col>
+                                                    
                                                   
                                                 </v-row>
                                             </div>
@@ -251,13 +263,13 @@
                                                                 " color="red-darken-3" dense class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
                                                 </v-row>
-                                                <v-row no-gutters class="mt-n5">
+                                                <!-- <v-row no-gutters class="mt-n5">
                                                     <v-col cols="12">
                                                         <v-checkbox label="Property ref ID" color="red-darken-3" dense   hide-details
                                                             v-model="appointment.data.isPropertyRefIdChecked"
                                                             class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
-                                                </v-row>
+                                                </v-row> -->
                                                 <v-row no-gutters class="mt-n5">
                                                     <v-col cols="12">
                                                         <v-checkbox label="Google Pin" color="red-darken-3" dense   hide-details
@@ -309,17 +321,7 @@
                                                                 " class="ma-0 pa-0"   hide-details></v-checkbox>
                                                     </v-col>
                                                 </v-row>
-                                                <v-row no-gutters class="mt-n2 ml-n3">
-                                                    <v-col cols="12" >
-                                                <v-radio-group color="red-darken-3"
-                                                    v-model="appointment.data.appointmetStatus" >
-                                                    <v-radio label="Inspection Completed" value="Inspection Completed" class="ma-0 pa-0 mt-n1"></v-radio>
-                                                    <v-radio label="Inspection Rescheduled" value="Inspection Rescheduled" class="ma-0 pa-0 mt-n3"></v-radio>
-                                                    <v-radio label="Inspection Cancel" value="Inspection Cancel" class="ma-0 pa-0 mt-n3"></v-radio>
-                                                </v-radio-group>
-                                            </v-col>
-
-                                                </v-row>
+                                               
                                                 
                                                
                                                 <v-row no-gutters>
