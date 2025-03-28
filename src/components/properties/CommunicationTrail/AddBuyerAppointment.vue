@@ -1493,6 +1493,21 @@
               Lease Agreement Preparation
             </v-expansion-panel-title>
             <v-expansion-panel-text>
+              Lease Agreement Preparation Component
+            </v-expansion-panel-text>
+          </v-expansion-panel>
+        </v-expansion-panels>
+      </v-container>
+      <v-container class="ma-0 mb-3 mt-n6">
+        <v-expansion-panels
+          expand
+          focusable
+          :disabled="!selectedBuyer"
+          v-model="openEmailContent"
+        >
+          <v-expansion-panel>
+            <v-expansion-panel-title> Email Content </v-expansion-panel-title>
+            <v-expansion-panel-text>
               <complianceChecklist
                 :pid="propertyDetailObj.pid"
                 :buyerId="selectedBuyer.buyerId"
@@ -1787,7 +1802,7 @@
         >
           <v-expansion-panel value="transactionCoordination">
             <v-expansion-panel-title>
-              Transaction Coordination
+              Finalizing the transaction
               <!-- {{  transactionList.length ? transactionList.length : "no list"}} -->
               <LeaseAgreeementAppoinmentPopup
                 v-if="!(transactionList.length > 0)"
@@ -2082,6 +2097,7 @@ export default {
       openAppointmetPanal: null,
       openleaseASChecklistPanal: null,
       openLeaseAgreementPreparation: null,
+      openEmailContent: null,
       openTransactionCoordination: null,
       openLeaseAgreement: null,
       addpanal: null,
@@ -3115,7 +3131,7 @@ export default {
     },
 
     handleLAPTab() {
-      this.openLeaseAgreementPreparation = null;
+      this.openEmailContent = null;
     },
   },
 };

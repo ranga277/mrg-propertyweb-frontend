@@ -344,7 +344,10 @@ export default {
     EventBus.on("get-lease-agreement-appointment-details", this.getDetailLists);
   },
   beforeUnmount() {
-    EventBus.off("get-lease-agreement-appointment-details", this.getDetailLists);
+    EventBus.off(
+      "get-lease-agreement-appointment-details",
+      this.getDetailLists
+    );
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
@@ -401,6 +404,7 @@ export default {
               this.lesseeEmail = [response.data[0].data.lesseeEmailWithTags];
             }
           } else {
+            this.resetData();
             this.dataObj.transactionDetails = this.transactionDetailsObj;
           }
         },
@@ -408,6 +412,35 @@ export default {
           console.log(error);
         }
       );
+    },
+    resetData() {
+      (this.dataObj = {
+        transactionDetails: {
+          startTime: null,
+          endTime: null,
+          date: null,
+          venue: null,
+        },
+        isSharedConfirmationEmail: false,
+        isPaymentCollected: false,
+        paymentCollectedAmount: 0,
+        paymentCollectedDate: null,
+        isInvoicesGenerated: false,
+        isCommissionAgreementDetailsShared: false,
+        isLandlordPaymentDone: false,
+        isPostTransactionFollowupDone: false,
+        lesserEmailWithTags: null,
+        lesserEmailText: null,
+        lesseeEmailWithTags: null,
+        lesseeEmailText: null,
+      }),
+        (this.paymentCollectedAmountFormatted = "");
+      this.listId = null;
+      this.showRichTextEditorPopup = false;
+      this.lesserEmail = null;
+      this.lesseeEmail = null;
+      this.selectedItem = null;
+      this.selectedType = null;
     },
     saveDetails() {
       const dateEpoch =
