@@ -44,7 +44,6 @@
                         label="Promotion Deadline"
                         bg-color="white"
                         :readonly="!(n == promotionPlansList.length-1)"
-                        :color="primaryColor"
                         v-model="item.promotionDeadline"
                         prepend-icon=""
                         :hide-actions="true"
@@ -109,7 +108,7 @@
                       <v-overlay
                         v-model="overlay"
                         activator="parent"
-                        location-strategy="connected"
+                        location-strategy="static"
                         scroll-strategy="close"
                         class="overlay-custom"
                       >
@@ -934,7 +933,6 @@
       :pid="propertyDetailObj.pid"
       :promotionPlanObj="promotionPlanObj"
       :isPublic="isPublic"
-      @update-total="updateTotal"
       @updatePromotionsList="getPromotionPlan(promotionPlanObj.promotionPlanId)"
     />
   </div>
@@ -1878,7 +1876,7 @@ export default {
             element.designCost + element.publisingCost + element.republishCost;
         }
       });
-      this.$emit("update-total", fullTotal);
+      
       this.setProcessing(false);
       return fullTotal;
     },

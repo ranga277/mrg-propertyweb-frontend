@@ -9,7 +9,7 @@
       
     >
       <v-col
-        cols="2"
+        cols="3"
         style="border-radius: 5px; display: flex; flex-direction: column"
         class="pa-1 d-flex main-v-card-border-color-class"
       >
@@ -413,7 +413,7 @@
         </div>
       </v-col>
       <v-col
-        cols="10"
+        cols="9"
         style="width: 500px; border-radius: 5px"
         class="pa-1 d-flex main-v-card-border-color-class"
       >
@@ -1033,7 +1033,7 @@ export default {
             element.designCost + element.publisingCost + element.republishCost;
         }
       });
-      this.$emit("update-total", fullTotal);
+      //this.$emit("update-total", fullTotal);
       this.setProcessing(false);
       return fullTotal;
     },
