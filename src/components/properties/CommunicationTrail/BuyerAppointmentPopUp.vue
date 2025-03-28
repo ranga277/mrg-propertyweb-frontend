@@ -1,6 +1,6 @@
 <template>
     <div>
-      <v-dialog max-width="800px" v-model="localDialogVisible">
+      <v-dialog max-width="800px" v-model="localDialogVisible"  persistent>
         <!-- Activator Button -->
         <template v-slot:activator="{ props: activatorProps }">
           <v-btn class="ma-1" v-bind="activatorProps" @click="setData">
