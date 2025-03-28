@@ -2,11 +2,12 @@
   <div
     v-if="activeTab === tabType.PROMOTIONS"
     style="display: flex; flex-direction: column; height: 100%"
+    class="ma-0 pa-0"
   >
     <!-- <div class="pa-4" style="flex: 1 0 auto; overflow-y: auto; height: 100px"> -->
-    <v-row>
-      <v-container>
-        <v-tabs v-model="selectedPlanTab" class="mb-0">
+    <v-row class="ma-0 pa-0">
+      <v-container class="ma-0 pa-0">
+        <v-tabs v-model="selectedPlanTab" class="ma-0">
           <v-tab v-for="(plan, index) in promotionPlansList" :key="index" 
             >Promo Plan {{ index + 1 }}</v-tab
           >
@@ -14,24 +15,27 @@
             <v-icon>mdi-plus</v-icon>
           </v-tab>
         </v-tabs>
-        <v-form ref="formPromotionPlan">
+        <v-form ref="formPromotionPlan" class="ma-0 pa-0">
           <v-tabs-window
             v-model="selectedPlanTab"
             style="width: 100%; display: flex; flex-direction: column"
-            class="custom-v-tab-window-class mt-0"
+            class="custom-v-tab-window-class mt-0 ma-0 pa-0"
           >
             <v-tabs-window-item
               style="display: flex; flex-direction: column; flex: 1 0 auto"
               v-for="(item, n) in promotionPlansList"
               :key="n"
               :value="item.promotionPlanId"
+              class="ma-0 pa-0"
             >
-              <v-card>
-                <v-card-text>
-                  <h3 class="text-h6 font-weight-bold">Promotion Planning</h3>
+              <v-card class="my-0 py-0">
+                <v-card-text class="my-0 py-0">
+                  <div style="font-weight: bold; font-size:16px;" class="pa-0 my-1">
+                Promotion Planning
+              </div>
 
                   <v-row>
-                    <v-col cols="4">
+                    <v-col cols="3">
                       <v-date-input
                         density="compact"
                         variant="outlined"
@@ -63,7 +67,7 @@
                           
                         ></v-date-picker> -->
                     </v-col>
-                    <v-col cols="4">
+                    <v-col cols="3">
                       <v-text-field
                         hide-details
                         variant="outlined"
@@ -79,8 +83,10 @@
                       >
                       </v-text-field>
                     </v-col>
-                    <v-col cols="4" class="d-flex align-center">
+                    <v-col cols="6" class="d-flex align-center">
                       <!-- <span class="mr-2">Promotion Total Cost</span> -->
+                      <v-row>
+                      <v-col>
                       <v-text-field
                         hide-details
                         readonly
@@ -91,7 +97,10 @@
                         label="Promotion Total Cost"
                       >
                       </v-text-field>
-                      <div><a href="#">View Summary</a>
+                      </v-col>
+                      <v-col>
+                      <div ><div class="text-decoration-underline" style="color: #366BFD;">View Summary</div>
+
                       <v-overlay
                         v-model="overlay"
                         activator="parent"
@@ -854,25 +863,27 @@
                         </v-card>
                       </v-overlay>
                       </div>
-                      
-                      
+                      </v-col>
+                      </v-row>
                       
                     </v-col>
                   </v-row>
 
                   <v-row class="ma-0 pa-0">
                     <v-col
-                      v-for="(value, key) in item.promotionTypes"
+                      v-for="(value, key) in promotionTypesList"
                       :key="key"
                       cols="auto"
                       class="ma-0 pa-0"
+                      style="font-size:12px;"
                     >
                       <v-checkbox
                         v-model="item.promotionTypes[key]"
-                        :label="key"
+                        :label="value.tabName"
                         hide-details
                         density="compact"
-                        class="ma-0 pa-0"
+                        class="ma-0 pa-0 pr-1 checkbox-label-small"
+                        
                       ></v-checkbox>
                     </v-col>
                   </v-row>
@@ -881,9 +892,7 @@
                     @click="actionButtonClicked(item)"
                     color="btnColor"
                     class="mt-0"
-                    >{{
-                      item.promotionPlanId != 1 ? "Update Plan" : "Save Plan"
-                    }}</v-btn
+                    >Save Plan</v-btn
                   >
                 </v-card-text>
               </v-card>
@@ -1990,5 +1999,8 @@ export default {
 
 .overlay-custom {
   position: absolute !important;
+}
+.checkbox-label-small ::v-deep(.v-label) {
+  font-size: 12px !important;
 }
 </style>

@@ -1,271 +1,478 @@
 <template>
-    <div>
-        <v-row>
-        <v-container>
-            <v-expansion-panels expand focusable  :disabled="!selectedBuyer"  v-model="openPanel" >
-                <v-expansion-panel>
-                    
-                    <v-expansion-panel-title > Apponinments 
-                    
-                        <v-btn class="ma-1 mt-n2 mb-n1 ml-3" @click="addBuyerAppointment()" v-if="!addAppointmet" 
-                                >
-                                <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon>
-                                Appointment
-                            </v-btn>
-                        
-                    </v-expansion-panel-title>
-                    <v-expansion-panel-text>
-                        
-                      
-                       
-                        <v-expansion-panels>
-                            <v-expansion-panel v-for="(appointment, index) in buyerAppoinments" :key="index"
-                                class="ma-0">
-                                <v-expansion-panel-title>
-                                    Apponinment {{ index + 1 }}
-                                </v-expansion-panel-title>
-                                <v-expansion-panel-text>
-                                    <v-row no-gutters class="mt-n4">
-                                        <v-col cols="12" class="d-flex align-center">
-                                            <strong class="mr-2 mb-3">Select appointment type:
-                                                {{ appointment.data.type }}</strong>
-                                        </v-col>
+  <div>
+    <v-row>
+      <v-container>
+        <v-expansion-panels
+          expand
+          focusable
+          :disabled="!selectedBuyer"
+          v-model="openPanel"
+        >
+          <v-expansion-panel>
+            <v-expansion-panel-title>
+              Apponinments
 
-                                        <v-col cols="12" class="pa-0 ma-0"
-                                            v-if="appointment.data.type == 'Accompanied'">
-                                            <div style="
-                          border-radius: 5px;
-                          background-color: #e6e8eb;
-                          padding: 10px;
-                        ">
-                                                <v-row no-gutters class="mt-n4">
-                                                    <v-col cols="12" md="5">
-                                                        <v-checkbox label="Appointment Date/time" color="red-darken-3" hide-details
-                                                            dense v-model="appointment.data.accompaniedInfo.isDateSet
-                                                                " readonly class="ma-0 pa-0"></v-checkbox>
-                                                    </v-col>
+              <v-btn
+                class="ma-1 mt-n2 mb-n1 ml-3"
+                @click="addBuyerAppointment()"
+                v-if="!addAppointmet"
+              >
+                <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon>
+                Appointment
+              </v-btn>
+            </v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <v-expansion-panels>
+                <v-expansion-panel
+                  v-for="(appointment, index) in buyerAppoinments"
+                  :key="index"
+                  class="ma-0"
+                >
+                  <v-expansion-panel-title>
+                    Apponinment {{ index + 1 }}
+                  </v-expansion-panel-title>
+                  <v-expansion-panel-text>
+                    <v-row no-gutters class="mt-n4">
+                      <v-col cols="12" class="d-flex align-center">
+                        <strong class="mr-2 mb-3"
+                          >Select appointment type:
+                          {{ appointment.data.type }}</strong
+                        >
+                      </v-col>
 
-                                                    <v-col cols="12" md="4" class="d-flex align-center mt-1">
-                                                        <input type="date"
-                                                            :value="formatedDate(appointment.data.startTime)"
-                                                            class="rounded-lg pa-2" readonly style="
-                                width: 130px;
-                                height: 40px;
-                                border: none;
-                                outline: none;
-                                box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-                                margin: 5px;
-                              " />
-                                                    </v-col>
+                      <v-col
+                        cols="12"
+                        class="pa-0 ma-0"
+                        v-if="appointment.data.type == 'Accompanied'"
+                      >
+                        <div
+                          style="
+                            border-radius: 5px;
+                            background-color: #e6e8eb;
+                            padding: 10px;
+                          "
+                        >
+                          <v-row no-gutters class="mt-n4">
+                            <v-col cols="12" md="5">
+                              <v-checkbox
+                                label="Appointment Date/time"
+                                color="red-darken-3"
+                                hide-details
+                                dense
+                                v-model="
+                                  appointment.data.accompaniedInfo.isDateSet
+                                "
+                                readonly
+                                class="ma-0 pa-0"
+                              ></v-checkbox>
+                            </v-col>
 
-                                                    <v-col cols="12" md="3" class="d-flex align-center mt-1">
-                                                        <input type="text"
-                                                            :value="formatedTime(appointment.data.startTime)"
-                                                            class="rounded-lg pa-2" readonly style="
-                                width: 80px;
-                                height: 40px;
-                                border: none;
-                                outline: none;
-                                box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-                                margin: 5px;
-                              " />
-                                                    </v-col>
-                                                </v-row>
+                            <v-col
+                              cols="12"
+                              md="4"
+                              class="d-flex align-center mt-1"
+                            >
+                              <input
+                                type="date"
+                                :value="
+                                  formatedDate(appointment.data.startTime)
+                                "
+                                class="rounded-lg pa-2"
+                                readonly
+                                style="
+                                  width: 130px;
+                                  height: 40px;
+                                  border: none;
+                                  outline: none;
+                                  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+                                  margin: 5px;
+                                "
+                              />
+                            </v-col>
 
-                                                <!-- Reduce space between checkboxes -->
-                                                <v-row no-gutters class="mt-n4">
-                                                    <v-col cols="12" class="d-flex flex-column ma-0 pa-0">
-                                                        <v-checkbox label="Landlord available" color="red-darken-3" hide-details
-                                                            dense v-model="appointment.data.accompaniedInfo
-                                                                    .isLandlordAvaliable
-                                                                " readonly class="ma-0 pa-0"></v-checkbox>
-                                                        <v-checkbox label="Tenant available" color="red-darken-3" dense hide-details
-                                                            v-model="appointment.data.accompaniedInfo
-                                                                    .isTenantAvailable
-                                                                " readonly class="ma-0 pa-0 mt-n4"></v-checkbox>
-                                                    </v-col>
-                                                </v-row>
+                            <v-col
+                              cols="12"
+                              md="3"
+                              class="d-flex align-center mt-1"
+                            >
+                              <input
+                                type="text"
+                                :value="
+                                  formatedTime(appointment.data.startTime)
+                                "
+                                class="rounded-lg pa-2"
+                                readonly
+                                style="
+                                  width: 80px;
+                                  height: 40px;
+                                  border: none;
+                                  outline: none;
+                                  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+                                  margin: 5px;
+                                "
+                              />
+                            </v-col>
+                          </v-row>
 
-                                                <v-row no-gutters class="ml-2 mr-2 mt-n3">
-                                                    <v-col cols="12" md="6">
-                                                        <!-- <v-select :value="appointment.data.accompaniedInfo.fieldOfficer"
+                          <!-- Reduce space between checkboxes -->
+                          <v-row no-gutters class="mt-n4">
+                            <v-col
+                              cols="12"
+                              class="d-flex flex-column ma-0 pa-0"
+                            >
+                              <v-checkbox
+                                label="Landlord available"
+                                color="red-darken-3"
+                                hide-details
+                                dense
+                                v-model="
+                                  appointment.data.accompaniedInfo
+                                    .isLandlordAvaliable
+                                "
+                                readonly
+                                class="ma-0 pa-0"
+                              ></v-checkbox>
+                              <v-checkbox
+                                label="Tenant available"
+                                color="red-darken-3"
+                                dense
+                                hide-details
+                                v-model="
+                                  appointment.data.accompaniedInfo
+                                    .isTenantAvailable
+                                "
+                                readonly
+                                class="ma-0 pa-0 mt-n4"
+                              ></v-checkbox>
+                            </v-col>
+                          </v-row>
+
+                          <v-row no-gutters class="ml-2 mr-2 mt-n3">
+                            <v-col cols="12" md="6">
+                              <!-- <v-select :value="appointment.data.accompaniedInfo.fieldOfficer"
                                             item-value="staffId"
                                             item-title="displayText"
                                                 variant="solo" dense readonly class="ma-0 pa-0"></v-select> -->
-                                                        <!-- <v-combobox v-model="appointment.data.accompaniedInfo.fieldOfficer 
+                              <!-- <v-combobox v-model="appointment.data.accompaniedInfo.fieldOfficer 
                                                             " :items="officerList" variant="solo" dense readonly item-value="staffId" hide-details
                                                             density="compact"
                                                             item-title="displayText"></v-combobox> -->
-                                                            <v-combobox v-model="appointment.data.accompaniedInfo.fieldOfficer " :items="officerList" density="compact"
-                                                            variant="solo" dense item-value="staffId"
-                                                            readonly
-                                                            item-title="displayText"></v-combobox>
+                              <v-combobox
+                                v-model="
+                                  appointment.data.accompaniedInfo.fieldOfficer
+                                "
+                                :items="officerList"
+                                density="compact"
+                                variant="solo"
+                                dense
+                                item-value="staffId"
+                                readonly
+                                item-title="displayText"
+                              ></v-combobox>
+                            </v-col>
 
+                            <v-col cols="12" md="6" class="mt-n2">
+                              <v-checkbox
+                                label="Field Officer available"
+                                color="red-darken-3"
+                                hide-details
+                                dense
+                                v-model="
+                                  appointment.data.accompaniedInfo
+                                    .isFieldOfficerAvailable
+                                "
+                                readonly
+                                class="ma-0 pa-0"
+                              ></v-checkbox>
+                            </v-col>
+                            <v-col cols="12" md="2">
+                              <p>Keys:</p>
+                            </v-col>
+                            <v-col cols="12" md="3" class="mt-n4 ml-n7">
+                              <v-checkbox
+                                label="With Us"
+                                color="red-darken-3"
+                                dense
+                                v-model="
+                                  appointment.data.accompaniedInfo.isKeyWithUs
+                                "
+                                readonly
+                                class="ma-0 pa-0"
+                                hide-details
+                              ></v-checkbox>
+                            </v-col>
+                            <v-col cols="12" md="5" class="mt-n4 ml-n7">
+                              <v-checkbox
+                                label="With the Landlord"
+                                color="red-darken-3"
+                                dense
+                                hide-details
+                                v-model="
+                                  appointment.data.accompaniedInfo
+                                    .isKeyWithLandlord
+                                "
+                                readonly
+                                class="ma-0 pa-0"
+                              ></v-checkbox>
+                            </v-col>
+                            <v-row no-gutters class="mt-n2 ml-n3">
+                              <v-col cols="12">
+                                <v-radio-group
+                                  color="red-darken-3"
+                                  v-model="appointment.data.appointmetStatus"
+                                >
+                                  <v-radio
+                                    label="Inspection Completed"
+                                    value="Inspection Completed"
+                                    class="ma-0 pa-0 mt-n1"
+                                  ></v-radio>
+                                  <v-radio
+                                    label="Inspection Rescheduled"
+                                    value="Inspection Rescheduled"
+                                    class="ma-0 pa-0 mt-n3"
+                                  ></v-radio>
+                                  <v-radio
+                                    label="Inspection Cancel"
+                                    value="Inspection Cancel"
+                                    class="ma-0 pa-0 mt-n3"
+                                  ></v-radio>
+                                </v-radio-group>
+                              </v-col>
+                            </v-row>
+                          </v-row>
+                        </div>
+                      </v-col>
+                      <v-col
+                        cols="12"
+                        class="pa-0 ma-0"
+                        v-if="appointment.data.type == 'Unaccompanied'"
+                      >
+                        <div
+                          style="
+                            border-radius: 5px;
+                            background-color: #e6e8eb;
+                            padding: 10px;
+                          "
+                        >
+                          <!-- Reduce space between checkboxes -->
+                          <v-row no-gutters>
+                            <v-col cols="12" md="4" class="mt-n2">
+                              <v-checkbox
+                                label="Tenant Name"
+                                color="red-darken-3"
+                                dense
+                                placeholder="Tenant Name"
+                                hide-details
+                                v-model="
+                                  appointment.data.unaccompaniedInfo
+                                    .isTenantNameChecked
+                                "
+                                readonly
+                                class="ma-0 pa-0"
+                              ></v-checkbox>
+                            </v-col>
+                            <v-col cols="12" md="8">
+                              <!-- <v-text-field label="Label"  variant="solo" class="rounded-lg pa-2" ></v-text-field> -->
+                              <input
+                                type="text"
+                                class="rounded-lg pa-2"
+                                variant="solo"
+                                v-model="
+                                  appointment.data.unaccompaniedInfo.tenantName
+                                "
+                                readonly
+                              />
+                            </v-col>
+                          </v-row>
+                          <v-row no-gutters>
+                            <v-col cols="12" md="4" class="mt-n2">
+                              <v-checkbox
+                                label="Tenant NIC"
+                                color="red-darken-3"
+                                dense
+                                hide-details
+                                v-model="
+                                  appointment.data.unaccompaniedInfo
+                                    .isTenantNICChecked
+                                "
+                                readonly
+                                class="ma-0 pa-0"
+                              ></v-checkbox>
+                            </v-col>
+                            <v-col cols="12" md="8">
+                              <!-- <v-text-field label="Label"  variant="solo" class="rounded-lg pa-2" ></v-text-field> -->
+                              <input
+                                type="text"
+                                class="rounded-lg pa-2"
+                                variant="solo"
+                                v-model="
+                                  appointment.data.unaccompaniedInfo.tenantNIC
+                                "
+                                readonly
+                              />
+                            </v-col>
+                          </v-row>
+                          <v-row no-gutters>
+                            <v-col cols="12" md="4" class="mt-n2">
+                              <v-checkbox
+                                label="Vehicle Number"
+                                color="red-darken-3"
+                                dense
+                                hide-details
+                                v-model="
+                                  appointment.data.unaccompaniedInfo
+                                    .isVehicleNumberChecked
+                                "
+                                readonly
+                                class="ma-0 pa-0"
+                              ></v-checkbox>
+                            </v-col>
+                            <v-col cols="12" md="8">
+                              <!-- <v-text-field label="Label"  variant="solo" class="rounded-lg pa-2" ></v-text-field> -->
+                              <input
+                                type="text"
+                                class="rounded-lg pa-2"
+                                variant="solo"
+                                v-model="
+                                  appointment.data.unaccompaniedInfo
+                                    .vehicleNumber
+                                "
+                                readonly
+                              />
+                            </v-col>
+                          </v-row>
+                          <v-row no-gutters>
+                            <v-col cols="12" md="4" class="mt-n2">
+                              <v-checkbox
+                                label="Landlord Informed"
+                                color="red-darken-3"
+                                dense
+                                hide-details
+                                v-model="
+                                  appointment.data.unaccompaniedInfo
+                                    .isLandlordInformed
+                                "
+                                readonly
+                                class="ma-0 pa-0"
+                              ></v-checkbox>
+                            </v-col>
 
-                                                            
-                                                    </v-col>
+                            <v-col
+                              cols="12"
+                              md="4"
+                              class="d-flex align-center mt-n1"
+                            >
+                              <input
+                                type="date"
+                                :value="
+                                  formatedDate(appointment.data.startTime)
+                                "
+                                class="rounded-lg pa-2"
+                                readonly
+                                style="
+                                  width: 130px;
+                                  height: 40px;
+                                  border: none;
+                                  outline: none;
+                                  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+                                  margin: 5px;
+                                "
+                              />
+                            </v-col>
 
-                                              
-                                                     
-                                           
-                                                    <v-col cols="12" md="6" class="mt-n2">
-                                                        <v-checkbox label="Field Officer available" color="red-darken-3" hide-details
-                                                            dense v-model="appointment.data.accompaniedInfo
-                                                                    .isFieldOfficerAvailable
-                                                                " readonly class="ma-0 pa-0"></v-checkbox>
-                                                    </v-col>
-                                                    <v-col cols="12" md="2">
-                                                        <p>Keys:</p>
-                                                    </v-col>
-                                                    <v-col cols="12" md="3" class="mt-n4 ml-n7">
-                                                        <v-checkbox label="With Us" color="red-darken-3" dense v-model="appointment.data.accompaniedInfo.isKeyWithUs 
-                                                            " readonly class="ma-0 pa-0" hide-details></v-checkbox>
-                                                    </v-col>
-                                                    <v-col cols="12" md="5" class="mt-n4 ml-n7">
-                                                        <v-checkbox label="With the Landlord" color="red-darken-3" dense hide-details
-                                                            v-model="appointment.data.accompaniedInfo
-                                                                    .isKeyWithLandlord
-                                                                " readonly class="ma-0 pa-0"></v-checkbox>
-                                                    </v-col>
-                                                </v-row>
-                                            </div>
-                                        </v-col>
-                                        <v-col cols="12" class="pa-0 ma-0"
-                                            v-if="appointment.data.type == 'Unaccompanied'">
-                                            <div style="
-                          border-radius: 5px;
-                          background-color: #e6e8eb;
-                          padding: 10px;
-                        ">
-                                                <!-- Reduce space between checkboxes -->
-                                                <v-row no-gutters>
-                                                    <v-col cols="12" md="4" class="mt-n2">
-                                                        <v-checkbox label="Tenant Name" color="red-darken-3" dense
-                                                        placeholder="Tenant Name"
-                                                        hide-details
-                                                            v-model="appointment.data.unaccompaniedInfo
-                                                                    .isTenantNameChecked
-                                                                " readonly class="ma-0 pa-0"></v-checkbox>
-                                                    </v-col>
-                                                    <v-col cols="12" md="8" >
-                                                        <!-- <v-text-field label="Label"  variant="solo" class="rounded-lg pa-2" ></v-text-field> -->
-                                                        <input type="text" class="rounded-lg pa-2" variant="solo"
-                                                      
-                                                            v-model="appointment.data.unaccompaniedInfo.tenantName
-                                                                " readonly />
-                                                    </v-col>
-                                                </v-row>
-                                                <v-row no-gutters >
-                                                    <v-col cols="12" md="4" class="mt-n2">
-                                                        <v-checkbox label="Tenant NIC" color="red-darken-3" dense
-                                                        hide-details
-                                                            v-model="appointment.data.unaccompaniedInfo
-                                                                    .isTenantNICChecked
-                                                                " readonly class="ma-0 pa-0"></v-checkbox>
-                                                    </v-col>
-                                                    <v-col cols="12" md="8">
-                                                        <!-- <v-text-field label="Label"  variant="solo" class="rounded-lg pa-2" ></v-text-field> -->
-                                                        <input type="text" class="rounded-lg pa-2" variant="solo"
-                                                            v-model="appointment.data.unaccompaniedInfo.tenantNIC
-                                                                " readonly />
-                                                    </v-col>
-                                                </v-row>
-                                                <v-row no-gutters >
-                                                    <v-col cols="12" md="4" class="mt-n2">
-                                                        <v-checkbox label="Vehicle Number" color="red-darken-3" dense
-                                                        hide-details
-                                                            v-model="appointment.data.unaccompaniedInfo
-                                                                    .isVehicleNumberChecked
-                                                                " readonly class="ma-0 pa-0"></v-checkbox>
-                                                    </v-col>
-                                                    <v-col cols="12" md="8" >
-                                                        <!-- <v-text-field label="Label"  variant="solo" class="rounded-lg pa-2" ></v-text-field> -->
-                                                        <input type="text" class="rounded-lg pa-2" variant="solo"
-                                                            v-model="appointment.data.unaccompaniedInfo.vehicleNumber
-                                                                " readonly />
-                                                    </v-col>
-                                                </v-row>
-                                                <v-row no-gutters >
-                                                    <v-col cols="12" md="4" class="mt-n2">
-                                                        <v-checkbox label="Landlord Informed" color="red-darken-3" dense
-                                                        hide-details
-                                                            v-model="appointment.data.unaccompaniedInfo
-                                                                    .isLandlordInformed
-                                                                " readonly class="ma-0 pa-0"></v-checkbox>
-                                                    </v-col>
+                            <v-col
+                              cols="12"
+                              md="3"
+                              class="d-flex align-center ml-n3 mt-n1"
+                            >
+                              <input
+                                type="text"
+                                :value="
+                                  formatedTime(appointment.data.startTime)
+                                "
+                                class="rounded-lg pa-2"
+                                readonly
+                                style="
+                                  width: 100px;
+                                  height: 40px;
+                                  border: none;
+                                  outline: none;
+                                  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+                                  margin: 5px;
+                                "
+                              />
+                            </v-col>
+                          </v-row>
 
-                                                    <v-col cols="12" md="4" class="d-flex align-center mt-n1" >
-                                                        <input type="date"
-                                                            :value="formatedDate(appointment.data.startTime)"
-                                                            class="rounded-lg pa-2" readonly style="
-                                width: 130px;
-                                height: 40px;
-                                border: none;
-                                outline: none;
-                                box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-                                margin: 5px;
-                              " />
-                                                    </v-col>
-
-                                                    <v-col cols="12" md="3" class="d-flex align-center ml-n3 mt-n1">
-                                                        <input type="text"
-                                                            :value="formatedTime(appointment.data.startTime)"
-                                                            class="rounded-lg pa-2" readonly style="
-                                width: 100px;
-                                height: 40px;
-                                border: none;
-                                outline: none;
-                                box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-                                margin: 5px;
-                              " />
-                                                    </v-col>
-                                                </v-row>
-
-                                                <v-row no-gutters>
-                                                    <v-col cols="12" md="4" class="mt-n2">
-                                                        <v-checkbox label="Tenant Informed" color="red-darken-3" dense
-                                                        hide-details
-                                                            readonly v-model="appointment.data.unaccompaniedInfo
-                                                                    .isTenantInformed
-                                                                " class="ma-0 pa-0"></v-checkbox>
-                                                    </v-col>
-                                                    <v-col cols="12" md="6">
-                                                        <!-- <v-text-field label="Label"  variant="solo" class="rounded-lg pa-2" ></v-text-field> -->
-                                                        <input type="text" class="rounded-lg pa-2" variant="solo"
-                                                            readonly v-model="appointment.data.unaccompaniedInfo
-                                                                    .tenantInformed
-                                                                " />
-                                                    </v-col>
-                                                  
-                                                </v-row>
-                                            </div>
-                                        </v-col>
-                                        <v-col cols="12" class="pa-0 ma-0">
-                                            <div style="border-radius: 5px; padding: 10px">
-                                                <p>Calendar event general note</p>
-                                                <v-row no-gutters class="mt-n3">
-                                                    <v-col cols="12">
-                                                        <v-checkbox label="Landlord and Tenants telephone numbers"   hide-details
-                                                            v-model="appointment.data
-                                                                    .isLandlordTenantsContactsChecked
-                                                                " color="red-darken-3" dense class="ma-0 pa-0"></v-checkbox>
-                                                    </v-col>
-                                                </v-row>
-                                                <v-row no-gutters class="mt-n5">
+                          <v-row no-gutters>
+                            <v-col cols="12" md="4" class="mt-n2">
+                              <v-checkbox
+                                label="Tenant Informed"
+                                color="red-darken-3"
+                                dense
+                                hide-details
+                                readonly
+                                v-model="
+                                  appointment.data.unaccompaniedInfo
+                                    .isTenantInformed
+                                "
+                                class="ma-0 pa-0"
+                              ></v-checkbox>
+                            </v-col>
+                            <v-col cols="12" md="6">
+                              <!-- <v-text-field label="Label"  variant="solo" class="rounded-lg pa-2" ></v-text-field> -->
+                              <input
+                                type="text"
+                                class="rounded-lg pa-2"
+                                variant="solo"
+                                readonly
+                                v-model="
+                                  appointment.data.unaccompaniedInfo
+                                    .tenantInformed
+                                "
+                              />
+                            </v-col>
+                          </v-row>
+                        </div>
+                      </v-col>
+                      <v-col cols="12" class="pa-0 ma-0">
+                        <div style="border-radius: 5px; padding: 10px">
+                          <p>Calendar event general note</p>
+                          <v-row no-gutters class="mt-n3">
+                            <v-col cols="12">
+                              <v-checkbox
+                                label="Landlord and Tenants telephone numbers"
+                                hide-details
+                                v-model="
+                                  appointment.data
+                                    .isLandlordTenantsContactsChecked
+                                "
+                                color="red-darken-3"
+                                dense
+                                class="ma-0 pa-0"
+                              ></v-checkbox>
+                            </v-col>
+                          </v-row>
+                          <!-- <v-row no-gutters class="mt-n5">
                                                     <v-col cols="12">
                                                         <v-checkbox label="Property ref ID" color="red-darken-3" dense   hide-details
                                                             v-model="appointment.data.isPropertyRefIdChecked"
                                                             class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
-                                                </v-row>
-                                                <v-row no-gutters class="mt-n5">
-                                                    <v-col cols="12">
-                                                        <v-checkbox label="Google Pin" color="red-darken-3" dense   hide-details
-                                                            v-model="appointment.data.isGooglePinChecked"
-                                                            class="ma-0 pa-0"></v-checkbox>
-                                                    </v-col>
-                                                </v-row>
-                                                <p>Confirm Appointment via email</p>
+                                                </v-row> -->
+                          <v-row no-gutters class="mt-n5">
+                            <v-col cols="12">
+                              <v-checkbox
+                                label="Google Pin"
+                                color="red-darken-3"
+                                dense
+                                hide-details
+                                v-model="appointment.data.isGooglePinChecked"
+                                class="ma-0 pa-0"
+                              ></v-checkbox>
+                            </v-col>
+                          </v-row>
+                          <!-- <p>Confirm Appointment via email</p>
                                                 <v-row no-gutters class="mt-n3">
                                                     <v-col cols="12">
                                                         <v-checkbox label="Landlord" color="red-darken-3" dense v-model="appointment.data.landlordConfirmedViaEmail
@@ -285,582 +492,954 @@
                                                             v-model="appointment.data.fieldOfficerConfirmedViaEmail
                                                                 " class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
-                                                </v-row>
+                                                </v-row> -->
 
-                                                <p>Confirm Appointment via text/cal</p>
+                          <p>Confirm Appointment via text/whatsapp</p>
 
-                                                <v-row no-gutters class="mt-n3">
-                                                    <v-col cols="12">
-                                                        <v-checkbox label="Landlord" color="red-darken-3" dense v-model="appointment.data.landlordConfirmedViaMobile
-                                                            " class="ma-0 pa-0"
-                                                              hide-details></v-checkbox>
-                                                    </v-col>
-                                                </v-row>
-                                                <v-row no-gutters class="mt-n5">
-                                                    <v-col cols="12">
-                                                        <v-checkbox label="Tenant" color="red-darken-3" dense v-model="appointment.data.tenantConfirmedViaMobile
-                                                            " class="ma-0 pa-0"   hide-details></v-checkbox>
-                                                    </v-col>
-                                                </v-row>
-                                                <v-row no-gutters class="mt-n5">
-                                                    <v-col cols="12">
-                                                        <v-checkbox label="Field Officer" color="red-darken-3" dense
-                                                            v-model="appointment.data.fieldOfficerConfirmedViaMobile
-                                                                " class="ma-0 pa-0"   hide-details></v-checkbox>
-                                                    </v-col>
-                                                </v-row>
-                                                <v-row no-gutters>
-                                                    <v-col cols="12" class="d-flex justify-center">
-                                                        <v-btn class="ma-1" @click="updateAppoinment(appointment)">
-                                                            Save Changes
-                                                        </v-btn>
-                                                    </v-col>
-                                                </v-row>
-                                            </div>
-                                        </v-col>
-                                    </v-row>
-                                </v-expansion-panel-text>
-                            </v-expansion-panel>
-                            <!-- </v-expansion-panels> -->
-                            <!-- </v-container>
+                          <v-row no-gutters class="mt-n3">
+                            <v-col cols="12">
+                              <v-checkbox
+                                label="Landlord"
+                                color="red-darken-3"
+                                dense
+                                v-model="
+                                  appointment.data.landlordConfirmedViaMobile
+                                "
+                                class="ma-0 pa-0"
+                                hide-details
+                              ></v-checkbox>
+                            </v-col>
+                          </v-row>
+                          <v-row no-gutters class="mt-n5">
+                            <v-col cols="12">
+                              <v-checkbox
+                                label="Tenant"
+                                color="red-darken-3"
+                                dense
+                                v-model="
+                                  appointment.data.tenantConfirmedViaMobile
+                                "
+                                class="ma-0 pa-0"
+                                hide-details
+                              ></v-checkbox>
+                            </v-col>
+                          </v-row>
+                          <v-row no-gutters class="mt-n5">
+                            <v-col cols="12">
+                              <v-checkbox
+                                label="Field Officer"
+                                color="red-darken-3"
+                                dense
+                                v-model="
+                                  appointment.data
+                                    .fieldOfficerConfirmedViaMobile
+                                "
+                                class="ma-0 pa-0"
+                                hide-details
+                              ></v-checkbox>
+                            </v-col>
+                          </v-row>
+
+                          <v-row no-gutters>
+                            <v-col cols="12" class="d-flex justify-center">
+                              <v-btn
+                                class="ma-1"
+                                @click="updateAppoinment(appointment)"
+                              >
+                                Save Changes
+                              </v-btn>
+                            </v-col>
+                          </v-row>
+                        </div>
+                      </v-col>
+                    </v-row>
+                  </v-expansion-panel-text>
+                </v-expansion-panel>
+                <!-- </v-expansion-panels> -->
+                <!-- </v-container>
         <v-container class="ma-0" v-if="addAppointmet"> -->
-                            <!-- <v-container class="ma-0"> -->
-                            <!-- <v-expansion-panels> -->
-                            <v-expansion-panel v-if="addAppointmet">
-                                <v-expansion-panel-title>
-                                    Apponinment {{ this.appointmentCount+1 }}
-                                </v-expansion-panel-title>
-                                <v-expansion-panel-text class="no-padding">
-                                    <v-row no-gutters>
-                                        <v-col cols="12" class="d-flex align-center">
-                                            <strong class="mr-2 mb-3">Select appointment type:</strong>
-                                            <v-select :items="appointmentTypes" variant="solo" dense class="ma-0 pa-0"
-                                                v-model="slectedAppinmentType"></v-select>
-                                        </v-col>
+                <!-- <v-container class="ma-0"> -->
+                <!-- <v-expansion-panels> -->
+                <v-expansion-panel v-if="addAppointmet">
+                  <v-expansion-panel-title>
+                    Apponinment {{ this.appointmentCount + 1 }}
+                  </v-expansion-panel-title>
+                  <v-expansion-panel-text class="no-padding">
+                    <v-row no-gutters>
+                      <v-col cols="12" class="d-flex align-center">
+                        <strong class="mr-2 mb-3"
+                          >Select appointment type:</strong
+                        >
+                        <v-select
+                          :items="appointmentTypes"
+                          variant="solo"
+                          dense
+                          class="ma-0 pa-0"
+                          v-model="slectedAppinmentType"
+                        ></v-select>
+                      </v-col>
 
-                                        <v-col cols="12" class="pa-0 ma-0" v-if="slectedAppinmentType == 'Accompanied'">
-                                            <div style="
-                          border-radius: 5px;
-                          background-color: #e6e8eb;
-                          padding: 10px;
-                        ">
-                                                <v-row no-gutters>
-                                                    <v-col cols="12" md="5">
-                                                        <v-checkbox label="Appointment Date/time" color="red-darken-3"
-                                                            dense v-model="isDateSet" class="ma-0 pa-0"></v-checkbox>
-                                                    </v-col>
+                      <v-col
+                        cols="12"
+                        class="pa-0 ma-0"
+                        v-if="slectedAppinmentType == 'Accompanied'"
+                      >
+                        <div
+                          style="
+                            border-radius: 5px;
+                            background-color: #e6e8eb;
+                            padding: 10px;
+                          "
+                        >
+                          <v-row no-gutters>
+                            <v-col cols="12" md="5">
+                              <v-checkbox
+                                label="Appointment Date/time"
+                                color="red-darken-3"
+                                dense
+                                v-model="isDateSet"
+                                class="ma-0 pa-0"
+                              ></v-checkbox>
+                            </v-col>
 
-                                                    <v-col cols="12" md="4" class="d-flex align-center mt-n4" >
-                                                        <input type="date" v-model="eventData.startDate"
-                                                            class="rounded-lg pa-2" style="
-                                width: 180px;
-                                height: 40px;
-                                border: none;
-                                outline: none;
-                                box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-                                margin: 5px;
-                              " />
-                                                    </v-col>
+                            <v-col
+                              cols="12"
+                              md="4"
+                              class="d-flex align-center mt-n4"
+                            >
+                              <input
+                                type="date"
+                                v-model="eventData.startDate"
+                                class="rounded-lg pa-2"
+                                style="
+                                  width: 180px;
+                                  height: 40px;
+                                  border: none;
+                                  outline: none;
+                                  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+                                  margin: 5px;
+                                "
+                              />
+                            </v-col>
 
-                                                    <v-col cols="12" md="3" class="d-flex align-center mt-n4">
-                                                        <input type="time" v-model="eventData.startTime"
-                                                            class="rounded-lg pa-2" style="
-                                width: 130px;
-                                height: 40px;
-                                border: none;
-                                outline: none;
-                                box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-                                margin: 5px;
-                              " />
-                                                    </v-col>
-                                                </v-row>
+                            <v-col
+                              cols="12"
+                              md="3"
+                              class="d-flex align-center mt-n4"
+                            >
+                              <input
+                                type="time"
+                                v-model="eventData.startTime"
+                                class="rounded-lg pa-2"
+                                style="
+                                  width: 130px;
+                                  height: 40px;
+                                  border: none;
+                                  outline: none;
+                                  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+                                  margin: 5px;
+                                "
+                              />
+                            </v-col>
+                          </v-row>
 
-                                                <!-- Reduce space between checkboxes -->
-                                                <v-row no-gutters class="ma-0 pa-0 mt-n10">
-  <v-col cols="12" class="d-flex flex-column ma-0 pa-0">
-    <v-checkbox label="Landlord available" color="red-darken-3"  hide-details
-      dense v-model="isLandlordAvaliable"
-      class="ma-0 pa-0"></v-checkbox>
+                          <!-- Reduce space between checkboxes -->
+                          <v-row no-gutters class="ma-0 pa-0 mt-n10">
+                            <v-col
+                              cols="12"
+                              class="d-flex flex-column ma-0 pa-0"
+                            >
+                              <v-checkbox
+                                label="Landlord available"
+                                color="red-darken-3"
+                                hide-details
+                                dense
+                                v-model="isLandlordAvaliable"
+                                class="ma-0 pa-0"
+                              ></v-checkbox>
 
-    <v-checkbox label="Tenant available" color="red-darken-3" dense   hide-details
-      v-model="isTenantAvailable" class="ma-0 pa-0 mt-n4"></v-checkbox>
+                              <v-checkbox
+                                label="Tenant available"
+                                color="red-darken-3"
+                                dense
+                                hide-details
+                                v-model="isTenantAvailable"
+                                class="ma-0 pa-0 mt-n4"
+                              ></v-checkbox>
+                            </v-col>
+                          </v-row>
 
-
-  </v-col>
-</v-row>
-
-                                                <v-row no-gutters class="ml-2 mr-2">
-                                                    <v-col cols="12" md="6">
-                                                        <v-combobox v-model="selectedOfficer" :items="officerList" density="compact"
-                                                            variant="solo" dense item-value="staffId"
-                                                            item-title="displayText"></v-combobox>
-                                                        <!--                  
+                          <v-row no-gutters class="ml-2 mr-2">
+                            <v-col cols="12" md="6">
+                              <v-combobox
+                                v-model="selectedOfficer"
+                                :items="officerList"
+                                density="compact"
+                                variant="solo"
+                                dense
+                                item-value="staffId"
+                                item-title="displayText"
+                              ></v-combobox>
+                              <!--                  
                                             <v-select :items="officerList" variant="solo" dense
                                             item-value="staffId"
                                             item-title="displayText"
                                                 v-model="selectedOfficer" class="ma-0 pa-0"></v-select> -->
-                                                    </v-col>
+                            </v-col>
 
-                                                    <v-col cols="12" md="6" class="mt-n2">
-                                                        <v-checkbox label="Field Officer available" color="red-darken-3"
-                                                            dense v-model="isFieldOfficerAvailable"
-                                                            class="ma-0 pa-0"></v-checkbox>
-                                                    </v-col>
-                                                </v-row>
-                                                    <v-row no-gutters class="ml-2 mr-2 mt-n4">
-                                                    <v-col cols="12" md="2">
-                                                        <p>Keys:</p>
-                                                    </v-col>
-                                                    <v-col cols="12" md="3" class="ml-n10 mt-n4">
-                                                        <v-checkbox label="With Us" color="red-darken-3" dense
-                                                            v-model="isKeyWithUs" class="ma-0 pa-0"></v-checkbox>
-                                                    </v-col>
-                                                    <v-col cols="12" md="5"  class="ml-n5 mt-n4">
-                                                        <v-checkbox label="With the Landlord" color="red-darken-3" dense
-                                                            v-model="isKeyWithLandlord" class="ma-0 pa-0"></v-checkbox>
-                                                    </v-col>
-                                                </v-row>
-                                                <v-col cols="12" class="d-flex justify-center mt-n7 ">
-                                                    <!-- <v-btn class="ma-1" @click="openBuyerAppointmant=true">
+                            <v-col cols="12" md="6" class="mt-n2">
+                              <v-checkbox
+                                label="Field Officer available"
+                                color="red-darken-3"
+                                dense
+                                v-model="isFieldOfficerAvailable"
+                                class="ma-0 pa-0"
+                              ></v-checkbox>
+                            </v-col>
+                          </v-row>
+                          <v-row no-gutters class="ml-2 mr-2 mt-n4">
+                            <v-col cols="12" md="2">
+                              <p>Keys:</p>
+                            </v-col>
+                            <v-col cols="12" md="3" class="ml-n10 mt-n4">
+                              <v-checkbox
+                                label="With Us"
+                                color="red-darken-3"
+                                dense
+                                v-model="isKeyWithUs"
+                                class="ma-0 pa-0"
+                              ></v-checkbox>
+                            </v-col>
+                            <v-col cols="12" md="5" class="ml-n5 mt-n4">
+                              <v-checkbox
+                                label="With the Landlord"
+                                color="red-darken-3"
+                                dense
+                                v-model="isKeyWithLandlord"
+                                class="ma-0 pa-0"
+                              ></v-checkbox>
+                            </v-col>
+                          </v-row>
+                          <v-col cols="12" class="d-flex justify-center mt-n7">
+                            <!-- <v-btn class="ma-1" @click="openBuyerAppointmant=true">
                                     Create Appoinment
                                 </v-btn> -->
 
-                                                    <BuyerAppointmentPopUp :calanderList="calanderList" 
-                                                        :propertyDetailObj="propertyDetailObj"
-                                                        @appointment-create-clicked="handleCreate" ref="childRef"
-                                                        :dialogVisible="openBuyerAppointmant" :appointmentDetails="{
-                                                            date: eventData.startDate,
-                                                            time: eventData.startTime,
-                                                            officer: selectedOfficer,
-                                                            buyer: selectedBuyer,
-                                                            type: slectedAppinmentType,
-                                                        }">
-                                                    </BuyerAppointmentPopUp>
-                                                </v-col>
-                                            </div>
-                                        </v-col>
+                            <BuyerAppointmentPopUp
+                              :calanderList="calanderList"
+                              :propertyDetailObj="propertyDetailObj"
+                              @appointment-create-clicked="handleCreate"
+                              ref="childRef"
+                              :dialogVisible="openBuyerAppointmant"
+                              :appointmentDetails="{
+                                date: eventData.startDate,
+                                time: eventData.startTime,
+                                officer: selectedOfficer,
+                                buyer: selectedBuyer,
+                                type: slectedAppinmentType,
+                              }"
+                            >
+                            </BuyerAppointmentPopUp>
+                          </v-col>
+                        </div>
+                      </v-col>
 
-                                        <v-col cols="12" class="pa-0 ma-0"
-                                            v-if="slectedAppinmentType == 'Unaccompanied'">
-                                            <div style="
-                          border-radius: 5px;
-                          background-color: #e6e8eb;
-                          padding: 10px;
-                        ">
-                                                <!-- Reduce space between checkboxes -->
-                                                <v-row no-gutters>
-                                                    <v-col cols="12" md="4">
-                                                        <v-checkbox label="Tenant Name" color="red-darken-3" dense
-                                                        
-                                                            v-model="isTenantNameChecked"
-                                                            class="ma-0 pa-0"></v-checkbox>
-                                                    </v-col>
-                                                    <v-col cols="12" md="8">
-                                                        <!-- <v-text-field label="Label"  variant="solo" class="rounded-lg pa-2" ></v-text-field> -->
-                                                        <input type="text" class="rounded-lg pa-2" variant="solo" style="min-width: 300px;"
-                                                         placeholder="Tenant Name"
-                                                            v-model="tenantName" />
-                                                    </v-col>
-                                                </v-row>
-                                                <v-row no-gutters class="mt-n6">
-                                                    <v-col cols="12" md="4">
-                                                        <v-checkbox label="Tenant NIC" color="red-darken-3" dense
-                                                            v-model="isTenantNICChecked" class="ma-0 pa-0"></v-checkbox>
-                                                    </v-col>
-                                                    <v-col cols="12" md="8">
-                                                        <!-- <v-text-field label="Label"  variant="solo" class="rounded-lg pa-2" ></v-text-field> -->
-                                                        <input type="text" class="rounded-lg pa-2" variant="solo"
-                                                         placeholder="Tenant NIC"
-                                                            v-model="tenantNIC" />
-                                                    </v-col>
-                                                </v-row>
-                                                <v-row no-gutters class="mt-n7">
-                                                    <v-col cols="12" md="4">
-                                                        <v-checkbox label="Vehicle Number" color="red-darken-3" dense
-                                                            v-model="isVehicleNumberChecked"
-                                                            class="ma-0 pa-0"></v-checkbox>
-                                                    </v-col>
-                                                    <v-col cols="12" md="8">
-                                                        <!-- <v-text-field label="Label"  variant="solo" class="rounded-lg pa-2" ></v-text-field> -->
-                                                        <input type="text" class="rounded-lg pa-2" variant="solo"
-                                                         placeholder="Vehicle Number"
-                                                            v-model="vehicleNumber" />
-                                                    </v-col>
-                                                  
-                                                </v-row>
+                      <v-col
+                        cols="12"
+                        class="pa-0 ma-0"
+                        v-if="slectedAppinmentType == 'Unaccompanied'"
+                      >
+                        <div
+                          style="
+                            border-radius: 5px;
+                            background-color: #e6e8eb;
+                            padding: 10px;
+                          "
+                        >
+                          <!-- Reduce space between checkboxes -->
+                          <v-row no-gutters>
+                            <v-col cols="12" md="4">
+                              <v-checkbox
+                                label="Tenant Name"
+                                color="red-darken-3"
+                                dense
+                                v-model="isTenantNameChecked"
+                                class="ma-0 pa-0"
+                              ></v-checkbox>
+                            </v-col>
+                            <v-col cols="12" md="8">
+                              <!-- <v-text-field label="Label"  variant="solo" class="rounded-lg pa-2" ></v-text-field> -->
+                              <input
+                                type="text"
+                                class="rounded-lg pa-2"
+                                variant="solo"
+                                style="min-width: 300px"
+                                placeholder="Tenant Name"
+                                v-model="tenantName"
+                              />
+                            </v-col>
+                          </v-row>
+                          <v-row no-gutters class="mt-n6">
+                            <v-col cols="12" md="4">
+                              <v-checkbox
+                                label="Tenant NIC"
+                                color="red-darken-3"
+                                dense
+                                v-model="isTenantNICChecked"
+                                class="ma-0 pa-0"
+                              ></v-checkbox>
+                            </v-col>
+                            <v-col cols="12" md="8">
+                              <!-- <v-text-field label="Label"  variant="solo" class="rounded-lg pa-2" ></v-text-field> -->
+                              <input
+                                type="text"
+                                class="rounded-lg pa-2"
+                                variant="solo"
+                                placeholder="Tenant NIC"
+                                v-model="tenantNIC"
+                              />
+                            </v-col>
+                          </v-row>
+                          <v-row no-gutters class="mt-n7">
+                            <v-col cols="12" md="4">
+                              <v-checkbox
+                                label="Vehicle Number"
+                                color="red-darken-3"
+                                dense
+                                v-model="isVehicleNumberChecked"
+                                class="ma-0 pa-0"
+                              ></v-checkbox>
+                            </v-col>
+                            <v-col cols="12" md="8">
+                              <!-- <v-text-field label="Label"  variant="solo" class="rounded-lg pa-2" ></v-text-field> -->
+                              <input
+                                type="text"
+                                class="rounded-lg pa-2"
+                                variant="solo"
+                                placeholder="Vehicle Number"
+                                v-model="vehicleNumber"
+                              />
+                            </v-col>
+                          </v-row>
 
-                                                
-                                                <v-row no-gutters class="mt-n6">
-                                                    <v-col cols="12" md="4" class="mt-n1">
-                                                        <v-checkbox label="Landlord Informed" color="red-darken-3" dense
-                                                            v-model="isLandlordInformed" class="ma-0 pa-0"></v-checkbox>
-                                                    </v-col>
+                          <v-row no-gutters class="mt-n6">
+                            <v-col cols="12" md="4" class="mt-n1">
+                              <v-checkbox
+                                label="Landlord Informed"
+                                color="red-darken-3"
+                                dense
+                                v-model="isLandlordInformed"
+                                class="ma-0 pa-0"
+                              ></v-checkbox>
+                            </v-col>
 
-                                                    <v-col cols="12" md="4" class="d-flex align-center mt-n8 ">
-                                                        <input type="date" v-model="eventData.startDate"
-                                                            class="rounded-lg pa-2" style="
-                                width: 180px;
-                                height: 40px;
-                                border: none;
-                                outline: none;
-                                box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-                                margin: 5px;
-                              " />
-                                                    </v-col>
+                            <v-col
+                              cols="12"
+                              md="4"
+                              class="d-flex align-center mt-n8"
+                            >
+                              <input
+                                type="date"
+                                v-model="eventData.startDate"
+                                class="rounded-lg pa-2"
+                                style="
+                                  width: 180px;
+                                  height: 40px;
+                                  border: none;
+                                  outline: none;
+                                  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+                                  margin: 5px;
+                                "
+                              />
+                            </v-col>
 
-                                                    <v-col cols="12" md="3" class="d-flex align-center mt-n10 ml-n1">
-                                                        <input type="time" v-model="eventData.startTime"
-                                                            class="rounded-lg pa-2" style="
-                                width: 130px;
-                                height: 40px;
-                                border: none;
-                                outline: none;
-                                box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-                                margin: 5px;
-                              " />
-                                                    </v-col>
-                                                </v-row>
+                            <v-col
+                              cols="12"
+                              md="3"
+                              class="d-flex align-center mt-n10 ml-n1"
+                            >
+                              <input
+                                type="time"
+                                v-model="eventData.startTime"
+                                class="rounded-lg pa-2"
+                                style="
+                                  width: 130px;
+                                  height: 40px;
+                                  border: none;
+                                  outline: none;
+                                  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+                                  margin: 5px;
+                                "
+                              />
+                            </v-col>
+                          </v-row>
 
-                                                <v-row no-gutters class="mt-n5">
-                                                    <v-col cols="12" md="4">
-                                                        <v-checkbox label="Tenant Informed" color="red-darken-3" dense
-                                                            v-model="isTenantInformed" class="ma-0 pa-0"></v-checkbox>
-                                                    </v-col>
-                                                    <v-col cols="12" md="6">
-                                                        <!-- <v-text-field label="Label"  variant="solo" class="rounded-lg pa-2" ></v-text-field> -->
-                                                        <input type="text" class="rounded-lg pa-2" variant="solo"
-                                                         placeholder="Landlord contact number"
-                                                            v-model="tenantInformed" />
-                                                    </v-col>
-                                                    
-                                                </v-row>
+                          <v-row no-gutters class="mt-n5">
+                            <v-col cols="12" md="4">
+                              <v-checkbox
+                                label="Tenant Informed"
+                                color="red-darken-3"
+                                dense
+                                v-model="isTenantInformed"
+                                class="ma-0 pa-0"
+                              ></v-checkbox>
+                            </v-col>
+                            <v-col cols="12" md="6">
+                              <!-- <v-text-field label="Label"  variant="solo" class="rounded-lg pa-2" ></v-text-field> -->
+                              <input
+                                type="text"
+                                class="rounded-lg pa-2"
+                                variant="solo"
+                                placeholder="Landlord contact number"
+                                v-model="tenantInformed"
+                              />
+                            </v-col>
+                          </v-row>
 
-                                                <v-col cols="12" class="d-flex justify-center mt-n10" >
-                                                    <BuyerAppointmentPopUp :calanderList="calanderList"
-                                                        :propertyDetailObj="propertyDetailObj"
-                                                        @appointment-create-clicked="handleCreate" ref="childRef"
-                                                        :dialogVisible="openBuyerAppointmant" :appointmentDetails="{
-                                                            date: eventData.startDate,
-                                                            time: eventData.startTime,
-                                                            officer: selectedOfficer,
-                                                            buyer: selectedBuyer,
-                                                            type: slectedAppinmentType,
-                                                        }">
-                                                    </BuyerAppointmentPopUp>
-                                                </v-col>
-                                            </div>
-                                        </v-col>
-       
-                                    </v-row>
-                                </v-expansion-panel-text>
-                            </v-expansion-panel>
-                        </v-expansion-panels>
-                    </v-expansion-panel-text>
+                          <v-col cols="12" class="d-flex justify-center mt-n10">
+                            <BuyerAppointmentPopUp
+                              :calanderList="calanderList"
+                              :propertyDetailObj="propertyDetailObj"
+                              @appointment-create-clicked="handleCreate"
+                              ref="childRef"
+                              :dialogVisible="openBuyerAppointmant"
+                              :appointmentDetails="{
+                                date: eventData.startDate,
+                                time: eventData.startTime,
+                                officer: selectedOfficer,
+                                buyer: selectedBuyer,
+                                type: slectedAppinmentType,
+                              }"
+                            >
+                            </BuyerAppointmentPopUp>
+                          </v-col>
+                        </div>
+                      </v-col>
+                    </v-row>
+                  </v-expansion-panel-text>
                 </v-expansion-panel>
-            </v-expansion-panels>
-        </v-container>
+              </v-expansion-panels>
+            </v-expansion-panel-text>
+          </v-expansion-panel>
+        </v-expansion-panels>
+      </v-container>
 
-       
-
-      
-            <v-container class="ma-0 mt-n6 " v-model="offerPanel" >
-                <v-expansion-panels expand focusable :disabled="!selectedBuyer">
-                    <v-expansion-panel class="ma-0">
-                        <v-expansion-panel-title> Offer Sheets
-                            <div  class="ma-1 mt-n2 mb-n1 ml-3" >
-                            <AddOffer   :propertyDetailObj="propertyDetailObj" :buyer="selectedBuyer"
-                                    @get-offers="getWorkFlows('offerSheet')">
-                                </AddOffer>
-                            </div>
-                            
+      <v-container class="ma-0 mt-n6" v-model="offerPanel">
+        <v-expansion-panels expand focusable :disabled="!selectedBuyer">
+          <v-expansion-panel class="ma-0">
+            <v-expansion-panel-title>
+              Offer Sheets
+              <div class="ma-1 mt-n2 mb-n1 ml-3">
+                <AddOffer
+                  :propertyDetailObj="propertyDetailObj"
+                  :buyer="selectedBuyer"
+                  @get-offers="getWorkFlows('offerSheet')"
+                >
+                </AddOffer>
+              </div>
+            </v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <v-expansion-panels>
+                <v-expansion-panel
+                  v-for="(offer, index) in buyerOffers"
+                  :key="index"
+                  class="ma-0"
+                >
+                  <v-expansion-panel-title>
+                    Offer {{ index + 1 }} - {{ formatedDate(offer.createdAt) }}
+                  </v-expansion-panel-title>
+                  <v-expansion-panel-text>
+                    <v-row no-gutters class="ma-0 pa-0 mt-n2">
+                      <v-col cols="12">
+                        <v-checkbox
+                          label="Offer  and info Sheet sent and client responded"
+                          hide-details
+                          v-model="offer.data.offerInfoSheetResponded"
+                          color="red-darken-3"
+                          dense
+                          class="ma-0 pa-0 mt-n3"
+                        ></v-checkbox>
+                      </v-col>
+                    </v-row>
+                    <v-row no-gutters class="ma-0 pa-0 mt-n2">
+                      <v-col cols="12">
+                        <v-checkbox
+                          label="Client declined to submit an offer"
+                          hide-details
+                          color="red-darken-3"
+                          dense
+                          class="ma-0 pa-0 mt-n5"
+                          v-model="offer.data.clientDeclinedOffer"
+                        ></v-checkbox>
+                      </v-col>
+                    </v-row>
+                    <v-row no-gutters class="ma-0 pa-0 mt-n2">
+                      <v-label
+                        >Current landlord information of this tenant</v-label
+                      >
+                      <v-col cols="12">
+                        <v-radio-group
+                          color="red-darken-3"
+                          v-model="offer.data.currentLandlordInfoOfTenant"
+                        >
+                          <v-radio
+                            label="Provided"
+                            value="Provided"
+                            class="ma-0 pa-0 mt-n1"
+                          ></v-radio>
+                          <v-radio
+                            label="Not applicable"
+                            value="Not applicable"
+                            class="ma-0 pa-0 mt-n3"
+                          ></v-radio>
+                        </v-radio-group>
+                      </v-col>
+                    </v-row>
+                    <v-expansion-panels expand focusable>
+                      <v-expansion-panel>
+                        <v-expansion-panel-title>
+                          Buyer Offer Details:
                         </v-expansion-panel-title>
-                        <v-expansion-panel-text>                       
-
-                            <v-expansion-panels >
-                                <v-expansion-panel v-for="(offer, index) in buyerOffers" :key="index" class="ma-0">
-                                    <v-expansion-panel-title>
-                                        Offer {{ index + 1 }} - {{ formatedDate(offer.createdAt) }}
-                                    </v-expansion-panel-title>
-                                    <v-expansion-panel-text>
-                                        <v-row no-gutters class="ma-0 pa-0 mt-n2">
-                                            <v-col cols="12">
-                                                <v-checkbox label="Offer  and info Sheet sent and client responded" hide-details
-                                                    v-model="offer.data.offerInfoSheetResponded" color="red-darken-3"
-                                                    dense class="ma-0 pa-0 mt-n3"></v-checkbox>
-                                            </v-col>
-                                        </v-row>
-                                        <v-row no-gutters class="ma-0 pa-0 mt-n2">
-                                            <v-col cols="12">
-                                                <v-checkbox label="Client declined to submit an offer" hide-details
-                                                    color="red-darken-3" dense class="ma-0 pa-0 mt-n5"
-                                                    v-model="offer.data.clientDeclinedOffer"></v-checkbox>
-                                            </v-col>
-                                        </v-row>
-                                        <v-row no-gutters class="ma-0 pa-0 mt-n2">
-                                            <v-label>Current landlord information of this tenant</v-label>
-                                            <v-col cols="12">
-                                                <v-radio-group color="red-darken-3"
-                                                    v-model="offer.data.currentLandlordInfoOfTenant">
-                                                    <v-radio label="Provided" value="Provided" class="ma-0 pa-0 mt-n1"></v-radio>
-                                                    <v-radio label="Not applicable" value="Not applicable" class="ma-0 pa-0 mt-n3"></v-radio>
-                                                </v-radio-group>
-                                            </v-col>
-                                        </v-row >
-                                        <v-expansion-panels expand focusable>
-                                            <v-expansion-panel>
-                                                <v-expansion-panel-title>
-                                                    Buyer Offer Details:
-                                                </v-expansion-panel-title>
-                                                <v-expansion-panel-text>
-                                                    <v-row no-gutters class="ma-0 pa-0 mt-n2 ">
-                                                        <v-col cols="12">
-                                                            <v-checkbox label="Share Offer with Landlord"
-                                                                color="red-darken-3" dense class="ma-0 pa-0 mt-n3"
-                                                                v-model="offer.data.shareOfferwithLandlord"></v-checkbox>
-                                                        </v-col>
-                                                    </v-row>
-
-                                                    <v-row no-gutters class="ma-0 pa-0 mt-n7">
-                                                        <v-label>Received Feedback from Landlord </v-label>
-                                                        <v-col cols="12">
-                                                            <v-radio-group color="red-darken-3"
-                                                                v-model="offer.data.receivedFeedback">
-                                                                <v-radio label="Agreed" value="Agreed"  class="ma-0 pa-0 mt-n1"></v-radio>
-                                                                <v-radio label="Disagreed" value="Disagreed" class="ma-0 pa-0 mt-n3"></v-radio>
-                                                            </v-radio-group>
-                                                        </v-col>
-                                                    </v-row>
-                                                    <v-expansion-panels expand focusable>
-                                                        <v-expansion-panel>
-                                                            <v-expansion-panel-title>
-                                                                Negotiate Terms Checklist (Based on Tenants
-                                                                Remarks):
-                                                            </v-expansion-panel-title>
-                                                            <v-expansion-panel-text>
-                                                                <v-row no-gutters class="ma-0 pa-0 mt-n2">
-                                                                    <v-col cols="12" md="6">
-                                                                        <v-checkbox label="Payment Frequency"
-                                                                            color="red-darken-3" dense
-                                                                            v-model="offer.data.IsPaymentFrequency"
-                                                                            class="ma-0 pa-0"></v-checkbox>
-                                                                    </v-col>
-                                                                    <v-col cols="12" md="6" class="mt-1">
-                                                                        <v-textarea rows="2" variant="solo" auto-grow density="compact"
-                                                                            v-model="offer.data.paymentFrequency"></v-textarea>
-                                                                    </v-col>
-                                                                </v-row>
-                                                                <v-row no-gutters class="ma-0 pa-0 mt-n2">
-                                                                    <v-col cols="12" md="6">
-                                                                        <v-checkbox label="Periodic Rent Increment"
-                                                                            color="red-darken-3" v-model="offer.data.IsperiodicRentIncrement
-                                                                                " dense class="ma-0 pa-0"></v-checkbox>
-                                                                    </v-col>
-                                                                    <v-col cols="12" md="6">
-                                                                        <v-textarea rows="2" variant="solo" auto-grow density="compact"
-                                                                            v-model="offer.data.periodicRentIncrement"></v-textarea>
-                                                                    </v-col>
-                                                                </v-row>
-                                                                <v-row no-gutters class="ma-0 pa-0 mt-n2">
-                                                                    <v-col cols="12" md="6">
-                                                                        <v-checkbox label="Rental Term/ Lease Duration"
-                                                                            color="red-darken-3" dense class="ma-0 pa-0"
-                                                                            v-model="offer.data.IsRentalTerm"></v-checkbox>
-                                                                    </v-col>
-                                                                    <v-col cols="12" md="6">
-                                                                        <v-textarea rows="2" variant="solo" auto-grow density="compact"
-                                                                            v-model="offer.data.rentalTerm"></v-textarea>
-                                                                    </v-col>
-                                                                </v-row>
-                                                                <v-row no-gutters class="ma-0 pa-0 mt-n2">
-                                                                    <v-col cols="12" md="6">
-                                                                        <v-checkbox
-                                                                            label="Rent in Advance and the Method of Deduction"
-                                                                            color="red-darken-3" dense class="ma-0 pa-0"
-                                                                            v-model="offer.data.IsRentInAdvanceMethod"></v-checkbox>
-                                                                    </v-col>
-                                                                    <v-col cols="12" md="6">
-                                                                        <v-textarea rows="2" variant="solo" auto-grow density="compact"
-                                                                            v-model="offer.data.rentInAdvanceMethod"></v-textarea>
-                                                                    </v-col>
-                                                                </v-row>
-                                                                <v-row no-gutters class="ma-0 pa-0 mt-n2">
-                                                                    <v-col cols="12" md="6">
-                                                                        <v-checkbox label="Security Deposit"
-                                                                            color="red-darken-3" dense
-                                                                            v-model="offer.data.IsSecurityDeposit"
-                                                                            class="ma-0 pa-0"></v-checkbox>
-                                                                    </v-col>
-                                                                    <v-col cols="12" md="6">
-                                                                        <v-textarea rows="2" variant="solo" auto-grow density="compact"
-                                                                            v-model="offer.data.securityDeposit"></v-textarea>
-                                                                    </v-col>
-                                                                </v-row>
-                                                                <v-row no-gutters class="ma-0 pa-0 mt-n2">
-                                                                    <v-col cols="12" md="6">
-                                                                        <v-checkbox label="Date of Commencement"
-                                                                            color="red-darken-3" dense
-                                                                            v-model="offer.data.IsdateOfCommencement"
-                                                                            class="ma-0 pa-0"></v-checkbox>
-                                                                    </v-col>
-                                                                    <v-col cols="12" md="4">
-
-<input type="date"
-    v-model="offer.data.dateOfCommencement"
-    class="rounded-lg pa-2"
-    style="width: 150px; height: 50px; border: none;outline: none; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);" density="compact" />
-</v-col>
-
-                                                                </v-row>
-                                                            </v-expansion-panel-text>
-                                                        </v-expansion-panel>
-                                                    </v-expansion-panels>
-                                                </v-expansion-panel-text>
-                                            </v-expansion-panel>
-                                        </v-expansion-panels>
-
-                                        <v-row no-gutters>
-                                            <v-col cols="12" class="d-flex justify-center">
-                                                <v-btn class="ma-1" @click="updateOfferSheet(offer)">
-                                                    Save Changes
-                                                </v-btn>
-                                            </v-col>
-                                        </v-row>
-                                    </v-expansion-panel-text>
-                                </v-expansion-panel>
-                            </v-expansion-panels>
-                        </v-expansion-panel-text>
-                    </v-expansion-panel>
-                </v-expansion-panels>
-            </v-container>
-
-            <v-container class="mt-n6">
-            <v-expansion-panels v-model="openPanelTenant" :disabled="!selectedBuyer" expand focusable>
-                <v-expansion-panel>
-                    <v-expansion-panel-title>
-                        Tenant Vetting Checklist
-                    </v-expansion-panel-title>
-                    <v-expansion-panel-text>
-                        <v-row no-gutters>
+                        <v-expansion-panel-text>
+                          <v-row no-gutters class="ma-0 pa-0 mt-n2">
                             <v-col cols="12">
+                              <v-checkbox
+                                label="Share Offer with Landlord"
+                                color="red-darken-3"
+                                dense
+                                class="ma-0 pa-0 mt-n3"
+                                v-model="offer.data.shareOfferwithLandlord"
+                              ></v-checkbox>
+                            </v-col>
+                          </v-row>
+
+                          <v-row no-gutters class="ma-0 pa-0 mt-n7">
+                            <v-label>Received Feedback from Landlord </v-label>
+                            <v-col cols="12">
+                              <v-radio-group
+                                color="red-darken-3"
+                                v-model="offer.data.receivedFeedback"
+                              >
+                                <v-radio
+                                  label="Agreed"
+                                  value="Agreed"
+                                  class="ma-0 pa-0 mt-n1"
+                                ></v-radio>
+                                <v-radio
+                                  label="Disagreed"
+                                  value="Disagreed"
+                                  class="ma-0 pa-0 mt-n3"
+                                ></v-radio>
+                              </v-radio-group>
+                            </v-col>
+                          </v-row>
+                          <v-expansion-panels expand focusable>
+                            <v-expansion-panel>
+                              <v-expansion-panel-title>
+                                Negotiate Terms Checklist (Based on Tenants
+                                Remarks):
+                              </v-expansion-panel-title>
+                              <v-expansion-panel-text>
+                                <v-row no-gutters class="ma-0 pa-0 mt-n2">
+                                  <v-col cols="12" md="6">
+                                    <v-checkbox
+                                      label="Payment Frequency"
+                                      color="red-darken-3"
+                                      dense
+                                      v-model="offer.data.IsPaymentFrequency"
+                                      class="ma-0 pa-0"
+                                    ></v-checkbox>
+                                  </v-col>
+                                  <v-col cols="12" md="6" class="mt-1">
+                                    <v-textarea
+                                      rows="2"
+                                      variant="solo"
+                                      auto-grow
+                                      density="compact"
+                                      v-model="offer.data.paymentFrequency"
+                                    ></v-textarea>
+                                  </v-col>
+                                </v-row>
+                                <v-row no-gutters class="ma-0 pa-0 mt-n2">
+                                  <v-col cols="12" md="6">
+                                    <v-checkbox
+                                      label="Periodic Rent Increment"
+                                      color="red-darken-3"
+                                      v-model="
+                                        offer.data.IsperiodicRentIncrement
+                                      "
+                                      dense
+                                      class="ma-0 pa-0"
+                                    ></v-checkbox>
+                                  </v-col>
+                                  <v-col cols="12" md="6">
+                                    <v-textarea
+                                      rows="2"
+                                      variant="solo"
+                                      auto-grow
+                                      density="compact"
+                                      v-model="offer.data.periodicRentIncrement"
+                                    ></v-textarea>
+                                  </v-col>
+                                </v-row>
+                                <v-row no-gutters class="ma-0 pa-0 mt-n2">
+                                  <v-col cols="12" md="6">
+                                    <v-checkbox
+                                      label="Rental Term/ Lease Duration"
+                                      color="red-darken-3"
+                                      dense
+                                      class="ma-0 pa-0"
+                                      v-model="offer.data.IsRentalTerm"
+                                    ></v-checkbox>
+                                  </v-col>
+                                  <v-col cols="12" md="6">
+                                    <v-textarea
+                                      rows="2"
+                                      variant="solo"
+                                      auto-grow
+                                      density="compact"
+                                      v-model="offer.data.rentalTerm"
+                                    ></v-textarea>
+                                  </v-col>
+                                </v-row>
+                                <v-row no-gutters class="ma-0 pa-0 mt-n2">
+                                  <v-col cols="12" md="6">
+                                    <v-checkbox
+                                      label="Rent in Advance and the Method of Deduction"
+                                      color="red-darken-3"
+                                      dense
+                                      class="ma-0 pa-0"
+                                      v-model="offer.data.IsRentInAdvanceMethod"
+                                    ></v-checkbox>
+                                  </v-col>
+                                  <v-col cols="12" md="6">
+                                    <v-textarea
+                                      rows="2"
+                                      variant="solo"
+                                      auto-grow
+                                      density="compact"
+                                      v-model="offer.data.rentInAdvanceMethod"
+                                    ></v-textarea>
+                                  </v-col>
+                                </v-row>
+                                <v-row no-gutters class="ma-0 pa-0 mt-n2">
+                                  <v-col cols="12" md="6">
+                                    <v-checkbox
+                                      label="Security Deposit"
+                                      color="red-darken-3"
+                                      dense
+                                      v-model="offer.data.IsSecurityDeposit"
+                                      class="ma-0 pa-0"
+                                    ></v-checkbox>
+                                  </v-col>
+                                  <v-col cols="12" md="6">
+                                    <v-textarea
+                                      rows="2"
+                                      variant="solo"
+                                      auto-grow
+                                      density="compact"
+                                      v-model="offer.data.securityDeposit"
+                                    ></v-textarea>
+                                  </v-col>
+                                </v-row>
+                                <v-row no-gutters class="ma-0 pa-0 mt-n2">
+                                  <v-col cols="12" md="6">
+                                    <v-checkbox
+                                      label="Date of Commencement"
+                                      color="red-darken-3"
+                                      dense
+                                      v-model="offer.data.IsdateOfCommencement"
+                                      class="ma-0 pa-0"
+                                    ></v-checkbox>
+                                  </v-col>
+                                  <v-col cols="12" md="4">
+                                    <input
+                                      type="date"
+                                      v-model="offer.data.dateOfCommencement"
+                                      class="rounded-lg pa-2"
+                                      style="
+                                        width: 150px;
+                                        height: 50px;
+                                        border: none;
+                                        outline: none;
+                                        box-shadow: 2px 2px 5px
+                                          rgba(0, 0, 0, 0.2);
+                                      "
+                                      density="compact"
+                                    />
+                                  </v-col>
+                                </v-row>
+                              </v-expansion-panel-text>
+                            </v-expansion-panel>
+                          </v-expansion-panels>
+                        </v-expansion-panel-text>
+                      </v-expansion-panel>
+                    </v-expansion-panels>
+
+                    <v-row no-gutters>
+                      <v-col cols="12" class="d-flex justify-center">
+                        <v-btn class="ma-1" @click="updateOfferSheet(offer)">
+                          Save Changes
+                        </v-btn>
+                      </v-col>
+                    </v-row>
+                  </v-expansion-panel-text>
+                </v-expansion-panel>
+              </v-expansion-panels>
+            </v-expansion-panel-text>
+          </v-expansion-panel>
+        </v-expansion-panels>
+      </v-container>
+
+      <v-container class="mt-n6">
+        <v-expansion-panels
+          v-model="openPanelTenant"
+          :disabled="!selectedBuyer"
+          expand
+          focusable
+        >
+          <v-expansion-panel>
+            <v-expansion-panel-title>
+              Tenant Vetting Checklist
+            </v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <!-- <v-row no-gutters>
+                            <v-col cols="12"> 
                                 <v-checkbox label="Employee verification" color="red-darken-3" dense hide-details
                                     v-model="Employeeverify.isEmployeeverify" class="ma-0 pa-0"></v-checkbox>
                             </v-col>
-                        </v-row>
-                        <v-row no-gutters>
-                            <v-label>Employee or Company Status</v-label>
-                            <v-col cols="12">
-                                <v-radio-group color="red-darken-3" v-model="Employeeverify.companyStatus" hide-details>
-                                    <v-radio  label="Satisfied" value="Satisfied"></v-radio>
-                                    <v-radio class="mt-n3" label="Not Satisfied" value="Not Satisfied"></v-radio>
-                                    <v-radio class="mt-n3" label="Not applicable" value="Not applicable"></v-radio>
-                                </v-radio-group>
-                            </v-col>
-                        </v-row>
-                        <v-row no-gutters>
-                            <v-label>Current Landlord Verification</v-label>
-                            <v-col cols="12" >
-                                <v-radio-group color="red-darken-3" v-model="Employeeverify.landlordVerification"  hide-details>
-                                    <v-radio  label="Satisfied" value="Satisfied"></v-radio>
-                                    <v-radio class="mt-n3" label="Not Satisfied" value="Not Satisfied"></v-radio>
-                                    <v-radio  class="mt-n3" label="Not applicable" value="Not applicable"></v-radio>
-                                </v-radio-group>
-                            </v-col>
-                        </v-row>
-                        <v-row no-gutters>
-                            <v-label>Referral Check</v-label>
-                            <v-col cols="12" >
-                                <v-radio-group color="red-darken-3" v-model="Employeeverify.referralCheck"  hide-details>
-                                    <v-radio  label="Satisfied" value="Satisfied"></v-radio>
-                                    <v-radio class="mt-n3" label="Not Satisfied" value="Not Satisfied"></v-radio>
-                                    <v-radio class="mt-n3" label="Not applicable" value="Not applicable"></v-radio>
-                                </v-radio-group>
-                            </v-col>
-                        </v-row>
+                        </v-row> -->
+              <v-row no-gutters>
+                <v-label>Employee / Occupation / Business verification</v-label>
+                <v-col cols="12">
+                  <v-radio-group
+                    color="red-darken-3"
+                    v-model="Employeeverify.companyStatus"
+                    hide-details
+                  >
+                    <v-radio
+                      label="Not Satisfied"
+                      value="Not Satisfied"
+                    ></v-radio>
+                    <v-radio
+                      class="mt-n3"
+                      label="Not applicable"
+                      value="Not applicable"
+                    ></v-radio>
+                    <v-radio
+                      class="mt-n3"
+                      label="Satisfied"
+                      value="Satisfied"
+                    ></v-radio>
+                  </v-radio-group>
+                </v-col>
+              </v-row>
+              <v-row no-gutters>
+                <v-label>Current Landlord Verification</v-label>
+                <v-col cols="12">
+                  <v-radio-group
+                    color="red-darken-3"
+                    v-model="Employeeverify.landlordVerification"
+                    hide-details
+                  >
+                    <v-radio
+                      label="Not Satisfied"
+                      value="Not Satisfied"
+                    ></v-radio>
+                    <v-radio
+                      class="mt-n3"
+                      label="Not applicable"
+                      value="Not applicable"
+                    ></v-radio>
+                    <v-radio
+                      class="mt-n3"
+                      label="Satisfied"
+                      value="Satisfied"
+                    ></v-radio>
+                  </v-radio-group>
+                </v-col>
+              </v-row>
+              <v-row no-gutters>
+                <v-label>Referral Check</v-label>
+                <v-col cols="12">
+                  <v-radio-group
+                    color="red-darken-3"
+                    v-model="Employeeverify.referralCheck"
+                    hide-details
+                  >
+                    <v-radio
+                      label="Not Satisfied"
+                      value="Not Satisfied"
+                    ></v-radio>
+                    <v-radio
+                      class="mt-n3"
+                      label="Not applicable"
+                      value="Not applicable"
+                    ></v-radio>
+                    <v-radio
+                      class="mt-n3"
+                      label="Satisfied"
+                      value="Satisfied"
+                    ></v-radio>
+                  </v-radio-group>
+                </v-col>
+              </v-row>
 
-                        <v-row no-gutters>
-                            <v-label>Financial Review</v-label>
-                            <v-col cols="12">
-                                <v-radio-group color="red-darken-3" v-model="Employeeverify.financialReview"  hide-details>
-                                    <v-radio label="Satisfied" value="Satisfied"></v-radio>
-                                    <v-radio class="mt-n3" label="Not Satisfied" value="Not Satisfied"></v-radio>
-                                    <v-radio class="mt-n3" label="Not applicable" value="Not applicable"></v-radio>
-                                </v-radio-group>
-                            </v-col>
-                        </v-row>
-                        <p>Corporate Tenant</p>
-                        <v-row no-gutters>
-                            <v-col cols="12" md="2">
-                                <v-label>Form 15:</v-label>
-                            </v-col>
-                            <v-col cols="12" md="9" class="ml-n9 mt-n2">
-                                <v-radio-group class="d-inline-flex" color="red-darken-3"  hide-details
-                                    v-model="Employeeverify.form15" inline>
-                                    <v-radio label="Pending" value="Pending"></v-radio>
-                                    <v-radio label="Completed" value="Completed"></v-radio>
-                                </v-radio-group>
-                            </v-col>
-                        </v-row>
-                        <v-row no-gutters>
-                            <v-col cols="12" md="2">
-                                <v-label>Form 01:</v-label>
-                            </v-col>
-                            <v-col cols="12" md="9" class="ml-n9 mt-n2" >
-                                <v-radio-group class="d-inline-flex" color="red-darken-3"  hide-details
-                                    v-model="Employeeverify.form01" inline>
-                                    <v-radio label="Pending" value="Pending"></v-radio>
-                                    <v-radio label="Completed" value="Completed"></v-radio>
-                                </v-radio-group>
-                            </v-col>
-                        </v-row>
-                        <v-row no-gutters>
-                            <v-col cols="12" md="2">
-                                <v-label>Form 20:</v-label>
-                            </v-col>
-                            <v-col cols="12" md="9" class="ml-n9 mt-n2">
-                                <v-radio-group class="d-inline-flex" color="red-darken-3"  hide-details
-                                    v-model="Employeeverify.form20" inline>
-                                    <v-radio label="Pending" value="Pending"></v-radio>
-                                    <v-radio label="Completed" value="Completed"></v-radio>
-                                </v-radio-group>
-                            </v-col>
-                        </v-row>
-                        <v-row no-gutters>
-                            <v-col cols="12" md="3">
-                                <v-label>Board Resolution:</v-label>
-                            </v-col>
-                            <v-col cols="12" md="9" class="ml-n6 mt-n2">
-                                <v-radio-group class="d-inline-flex" color="red-darken-3"  hide-details
-                                    v-model="Employeeverify.boardResolution" inline>
-                                    <v-radio label="Pending" value="Pending"></v-radio>
-                                    <v-radio label="Completed" value="Completed"></v-radio>
-                                </v-radio-group>
-                            </v-col>
-                        </v-row>
-                        <v-row no-gutters>
-                            <v-col cols="12" md="2">
-                                <v-label>Articles:</v-label>
-                            </v-col>
-                            <v-col cols="12" md="9" class="ml-n9 mt-n2">
-                                <v-radio-group class="d-inline-flex" color="red-darken-3"  hide-details
-                                    v-model="Employeeverify.Articles" inline>
-                                    <v-radio label="Pending" value="Pending"></v-radio>
-                                    <v-radio label="Completed" value="Completed"></v-radio>
-                                </v-radio-group>
-                            </v-col>
-                        </v-row>
-                        <v-row>
-                            <v-col cols="12" class="d-flex justify-center" >
-                                <v-btn class="ma-1" @click="saveTenantVettingChecklist()">
-                                    Save Changes
-                                </v-btn>
-                            </v-col>
-                        </v-row>
-                    </v-expansion-panel-text>
-                </v-expansion-panel>
-            </v-expansion-panels>
-        </v-container>
+              <v-row no-gutters>
+                <v-label>Financial Review</v-label>
+                <v-col cols="12">
+                  <v-radio-group
+                    color="red-darken-3"
+                    v-model="Employeeverify.financialReview"
+                    hide-details
+                  >
+                    <v-radio
+                      label="Not Satisfied"
+                      value="Not Satisfied"
+                    ></v-radio>
+                    <v-radio
+                      class="mt-n3"
+                      label="Not applicable"
+                      value="Not applicable"
+                    ></v-radio>
+                    <v-radio
+                      class="mt-n3"
+                      label="Satisfied"
+                      value="Satisfied"
+                    ></v-radio>
+                  </v-radio-group>
+                </v-col>
+              </v-row>
+              <p>Corporate Tenant</p>
+              <v-row no-gutters class="mt-2">
+                <v-col cols="12" md="2">
+                  <v-label>BRC:</v-label>
+                </v-col>
+                <v-col cols="12" md="9" class="ml-n9 mt-n2">
+                  <v-radio-group
+                    class="d-inline-flex"
+                    color="red-darken-3"
+                    hide-details
+                    v-model="Employeeverify.BRC"
+                    inline
+                  >
+                    <v-radio label="Pending" value="Pending"></v-radio>
+                    <v-radio label="Completed" value="Completed"></v-radio>
+                  </v-radio-group>
+                </v-col>
+              </v-row>
+              <v-row no-gutters>
+                <v-col cols="12" md="2">
+                  <v-label>Form 01:</v-label>
+                </v-col>
+                <v-col cols="12" md="9" class="ml-n9 mt-n2">
+                  <v-radio-group
+                    class="d-inline-flex"
+                    color="red-darken-3"
+                    hide-details
+                    v-model="Employeeverify.form01"
+                    inline
+                  >
+                    <v-radio label="Pending" value="Pending"></v-radio>
+                    <v-radio label="Completed" value="Completed"></v-radio>
+                  </v-radio-group>
+                </v-col>
+              </v-row>
+              <v-row no-gutters>
+                <v-col cols="12" md="2">
+                  <v-label>Form 20:</v-label>
+                </v-col>
+                <v-col cols="12" md="9" class="ml-n9 mt-n2">
+                  <v-radio-group
+                    class="d-inline-flex"
+                    color="red-darken-3"
+                    hide-details
+                    v-model="Employeeverify.form20"
+                    inline
+                  >
+                    <v-radio label="Pending" value="Pending"></v-radio>
+                    <v-radio label="Completed" value="Completed"></v-radio>
+                  </v-radio-group>
+                </v-col>
+              </v-row>
+              <v-row no-gutters>
+                <v-col cols="12" md="2">
+                  <v-label>Form 15:</v-label>
+                </v-col>
+                <v-col cols="12" md="9" class="ml-n9 mt-n2">
+                  <v-radio-group
+                    class="d-inline-flex"
+                    color="red-darken-3"
+                    hide-details
+                    v-model="Employeeverify.form15"
+                    inline
+                  >
+                    <v-radio label="Pending" value="Pending"></v-radio>
+                    <v-radio label="Completed" value="Completed"></v-radio>
+                  </v-radio-group>
+                </v-col>
+              </v-row>
+              <v-row no-gutters>
+                <v-col cols="12" md="2">
+                  <v-label>Articles:</v-label>
+                </v-col>
+                <v-col cols="12" md="9" class="ml-n9 mt-n2">
+                  <v-radio-group
+                    class="d-inline-flex"
+                    color="red-darken-3"
+                    hide-details
+                    v-model="Employeeverify.Articles"
+                    inline
+                  >
+                    <v-radio label="Pending" value="Pending"></v-radio>
+                    <v-radio label="Completed" value="Completed"></v-radio>
+                  </v-radio-group>
+                </v-col>
+              </v-row>
 
-            <v-container  class="ma-0 mt-n6" >
+              <v-row no-gutters>
+                <v-col cols="12" md="3">
+                  <v-label>Board Resolution:</v-label>
+                </v-col>
+                <v-col cols="12" md="9" class="ml-n6 mt-n2">
+                  <v-radio-group
+                    class="d-inline-flex"
+                    color="red-darken-3"
+                    hide-details
+                    v-model="Employeeverify.boardResolution"
+                    inline
+                  >
+                    <v-radio label="Pending" value="Pending"></v-radio>
+                    <v-radio label="Completed" value="Completed"></v-radio>
+                  </v-radio-group>
+                </v-col>
+              </v-row>
+
+              <v-row no-gutters>
+                <v-col cols="12" class="mt-n4 ml-n2">
+                  <v-checkbox
+                    label="Tenant vetting approved by Landlord"
+                    color="red-darken-3"
+                    dense
+                    hide-details
+                    v-model="Employeeverify.IsTenantvettingapproved"
+                    class="ma-0 pa-0"
+                  ></v-checkbox>
+                </v-col>
+              </v-row>
+              <v-row>
+                <v-col cols="12" class="d-flex justify-center">
+                  <v-btn class="ma-1" @click="saveTenantVettingChecklist()">
+                    Save Changes
+                  </v-btn>
+                </v-col>
+              </v-row>
+            </v-expansion-panel-text>
+          </v-expansion-panel>
+        </v-expansion-panels>
+      </v-container>
+
+      <!-- <v-container  class="ma-0 mt-n6" >
                 <v-expansion-panels v-model="openleaseASChecklistPanal" :disabled="!selectedBuyer" expand focusable>
                     <v-expansion-panel>
                         <v-expansion-panel-title>
@@ -900,232 +1479,342 @@
                         </v-expansion-panel-text>
                     </v-expansion-panel>
                 </v-expansion-panels>
-            </v-container>
-            <v-container class="ma-0 mb-3 mt-n6">
-                <v-expansion-panels expand focusable :disabled="!selectedBuyer" v-model="openLeaseAgreementPreparation">
-                    <v-expansion-panel>
-                        <v-expansion-panel-title>
-                            Lease Agreement Preparation   
-                        </v-expansion-panel-title>
-                        <v-expansion-panel-text>
-                            <complianceChecklist :pid="propertyDetailObj.pid" :buyerId="selectedBuyer.buyerId"  @appointment-create-clicked="handleLAPTab"
-                                :sellerId="propertyDetailObj.sellerId" />
-                        </v-expansion-panel-text>
-                    </v-expansion-panel>
-                </v-expansion-panels>
-            </v-container>
+            </v-container> -->
+      <v-container class="ma-0 mb-3 mt-n6">
+        <v-expansion-panels
+          expand
+          focusable
+          :disabled="!selectedBuyer"
+          v-model="openLeaseAgreementPreparation"
+        >
+          <v-expansion-panel>
+            <v-expansion-panel-title>
+              Lease Agreement Preparation
+            </v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <complianceChecklist
+                :pid="propertyDetailObj.pid"
+                :buyerId="selectedBuyer.buyerId"
+                @appointment-create-clicked="handleLAPTab"
+                :sellerId="propertyDetailObj.sellerId"
+              />
+            </v-expansion-panel-text>
+          </v-expansion-panel>
+        </v-expansion-panels>
+      </v-container>
 
-            <v-container class="ma-0 mb-3 mt-n9">
-                <v-expansion-panels expand focusable  v-model="openLeaseAgreement"
-                    :disabled="!selectedBuyer">
-                    <v-expansion-panel>
-                        
-                            <v-expansion-panel-title>
-                                <span>Lease Agreement</span>
-                                <v-btn class="ma-1 mt-n2 mb-n1 ml-3" @click="getLeaseAgreementTemplate()" v-if="!legalAgreementWorkflow" >
-                                    <v-icon variant="flat" start class="bg-grey rounded-lg">mdi-plus</v-icon>
-                                    Lease Agreement
-                                </v-btn>
-                            </v-expansion-panel-title>
-                            <v-expansion-panel-text>
-                                <v-col>
-                                    <!-- <v-row>
+      <v-container class="ma-0 mb-3 mt-n9">
+        <v-expansion-panels
+          expand
+          focusable
+          v-model="openLeaseAgreement"
+          :disabled="!selectedBuyer"
+        >
+          <v-expansion-panel>
+            <v-expansion-panel-title>
+              <span>Lease Agreement</span>
+              <v-btn
+                class="ma-1 mt-n2 mb-n1 ml-3"
+                @click="getLeaseAgreementTemplate()"
+                v-if="!legalAgreementWorkflow"
+              >
+                <v-icon variant="flat" start class="bg-grey rounded-lg"
+                  >mdi-plus</v-icon
+                >
+                Lease Agreement
+              </v-btn>
+            </v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <v-col>
+                <!-- <v-row>
                                         <v-btn icon flat @click="loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT)">
                                             <v-icon>
                                                 mdi-refresh
                                             </v-icon>
                                         </v-btn>
                                     </v-row> -->
-                                    <v-row v-if="legalAgreementWorkflow && legalAgreement && legalAgreement.length > 0">
-                                        <!--   -->
-                                        <v-col cols="8">
-                                            <v-row align="center" justify="center">
-                                               
-                                                   <v-img 
-                                                       class="my-3 mx-0" 
-                                                       style="position: relative; 
-                                                       overflow: hidden" 
-                                                        width="100"
-                                                         height="100"
-                                                       lazy-src="@/assets/img/documentthumbnail.png"  
-                                                       src="@/assets/img/documentthumbnail.png"
-                                                    />                                                
-                                            </v-row>
-                                            <v-row align="center" justify="center">
-                                                <!-- <v-btn>
+                <v-row
+                  v-if="
+                    legalAgreementWorkflow &&
+                    legalAgreement &&
+                    legalAgreement.length > 0
+                  "
+                >
+                  <!--   -->
+                  <v-col cols="8">
+                    <v-row align="center" justify="center">
+                      <v-img
+                        class="my-3 mx-0"
+                        style="position: relative; overflow: hidden"
+                        width="100"
+                        height="100"
+                        lazy-src="@/assets/img/documentthumbnail.png"
+                        src="@/assets/img/documentthumbnail.png"
+                      />
+                    </v-row>
+                    <v-row align="center" justify="center">
+                      <!-- <v-btn>
                                                     Copy Agreement
                                                 </v-btn> -->
-                                                <v-btn class="ml-2" @click="showRichTextEditorPopup = true"
-                                                    v-if="checkUserPermissions([UserRoleEnums.BDE,UserRoleEnums.CEO,UserRoleEnums.SUPER_ADMIN,UserRoleEnums.FRANCHISEE,UserRoleEnums.MANAGER,UserRoleEnums.STAFF,UserRoleEnums.TC])">
-                                                    View Agreement
-                                                </v-btn>
-                                                <v-btn class="ml-3" icon flat small @click="deleteWorkflow(legalAgreementWorkflow.id, WorkFlowEnums.LEGAL_AGREEMENT)" >
-                                                        <v-icon>
-                                                            mdi-delete
-                                                        </v-icon>
-                                                    </v-btn>
-                                            </v-row>
-                                        </v-col>
-                                    </v-row>
-                                    <v-row>
-                                        <v-checkbox 
-                                        hide-details density="compact"
-                                        color="red-darken-3"
-                                        label="Shared With Landlord" v-model="legalAgreementObject.sharedWithLandlord" :value="true"></v-checkbox>
-                                    </v-row>
-                                    <v-row>
-                                        <v-checkbox 
-                                        hide-details density="compact"
-                                        color="red-darken-3"
-                                        label="Landlord Agreed" v-model="legalAgreementObject.landLordAgreed" :value="true"></v-checkbox>
-                                    </v-row>
-                                    <v-row>
-                                        <v-checkbox 
-                                        hide-details density="compact"
-                                        color="red-darken-3"
-                                        label="Shared With Tenent" v-model="legalAgreementObject.sharedWithTenant" :value="true"></v-checkbox>
-                                    </v-row>
-                                    <v-row>
-                                        <v-spacer></v-spacer>
-                                        <v-btn @click="saveAgreementDetails()" >Save Details</v-btn>
-                                        <v-spacer></v-spacer>
-                                    </v-row>
-                                </v-col>
-                            </v-expansion-panel-text>
-                    </v-expansion-panel>
-                </v-expansion-panels>
-            </v-container>
+                      <v-btn
+                        class="ml-2"
+                        @click="showRichTextEditorPopup = true"
+                        v-if="
+                          checkUserPermissions([
+                            UserRoleEnums.BDE,
+                            UserRoleEnums.CEO,
+                            UserRoleEnums.SUPER_ADMIN,
+                            UserRoleEnums.FRANCHISEE,
+                            UserRoleEnums.MANAGER,
+                            UserRoleEnums.STAFF,
+                            UserRoleEnums.TC,
+                          ])
+                        "
+                      >
+                        View Agreement
+                      </v-btn>
+                      <v-btn
+                        class="ml-3"
+                        icon
+                        flat
+                        small
+                        @click="
+                          deleteWorkflow(
+                            legalAgreementWorkflow.id,
+                            WorkFlowEnums.LEGAL_AGREEMENT
+                          )
+                        "
+                      >
+                        <v-icon> mdi-delete </v-icon>
+                      </v-btn>
+                    </v-row>
+                  </v-col>
+                </v-row>
+                <v-row>
+                  <v-checkbox
+                    hide-details
+                    density="compact"
+                    color="red-darken-3"
+                    label="Shared With Landlord"
+                    v-model="legalAgreementObject.sharedWithLandlord"
+                    :value="true"
+                  ></v-checkbox>
+                </v-row>
+                <v-row>
+                  <v-checkbox
+                    hide-details
+                    density="compact"
+                    color="red-darken-3"
+                    label="Landlord Agreed"
+                    v-model="legalAgreementObject.landLordAgreed"
+                    :value="true"
+                  ></v-checkbox>
+                </v-row>
+                <v-row>
+                  <v-checkbox
+                    hide-details
+                    density="compact"
+                    color="red-darken-3"
+                    label="Shared With Tenent"
+                    v-model="legalAgreementObject.sharedWithTenant"
+                    :value="true"
+                  ></v-checkbox>
+                </v-row>
+                <v-row>
+                  <v-spacer></v-spacer>
+                  <v-btn @click="saveAgreementDetails()">Save Details</v-btn>
+                  <v-spacer></v-spacer>
+                </v-row>
+              </v-col>
+            </v-expansion-panel-text>
+          </v-expansion-panel>
+        </v-expansion-panels>
+      </v-container>
 
-            <v-container class="ma-0 mb-3 mt-n9">
-                <v-expansion-panels expand focusable :disabled="!selectedBuyer">
-                    <v-expansion-panel>
-                        <v-expansion-panel-title>
-                            Inventory 
-                            
-                                                <v-btn :disabled="selectedBuyer === null ||
-                                                    selectedBuyer === undefined ||
-                                                    propertyDetailObj === null ||
-                                                    propertyDetailObj === undefined
-                                                    " class="ml-3 ma-1 mt-n2 mb-n1" @click="showInventryPopup = true"  >
-                                                    <v-icon variant="flat" start
-                                                        class="bg-grey rounded-lg">mdi-plus</v-icon>
-                                                    Inventory
-                                                </v-btn>
-                                                <!-- <v-btn variant="flat" icon="mdi-refresh" @click="loadInventoryWorkflow()"  :disabled="(selectedBuyer === null || selectedBuyer === undefined) || (propertyDetailObj === null || propertyDetailObj === undefined)"></v-btn> -->
-                                            
-                        </v-expansion-panel-title>
-                        <v-expansion-panel-text>
-                            <v-col>
-                                <v-row>
-                                    <v-col>
-                                        <v-row align="center">
-                                            <v-col>
-                                               
-                                                <!-- <v-btn variant="flat" icon="mdi-refresh" @click="loadInventoryWorkflow()"  :disabled="(selectedBuyer === null || selectedBuyer === undefined) || (propertyDetailObj === null || propertyDetailObj === undefined)"></v-btn> -->
-                                            </v-col>
-                                            <v-btn variant="text" class="ml-1" density="compact" :disabled="selectedBuyer === null ||
-                                                selectedBuyer === undefined ||
-                                                propertyDetailObj === null ||
-                                                propertyDetailObj === undefined
-                                                ">
-                                                <span style="text-decoration: underline; color: blue">
-                                                    Export PDF
-                                                </span>
-                                            </v-btn>
-                                        </v-row>
+      <v-container class="ma-0 mb-3 mt-n9">
+        <v-expansion-panels expand focusable :disabled="!selectedBuyer">
+          <v-expansion-panel>
+            <v-expansion-panel-title>
+              Inventory
 
-                                        <v-row>
-                                            <!-- <v-btn variant="outlined"  :disabled="(selectedBuyer === null || selectedBuyer === undefined) || (propertyDetailObj === null || propertyDetailObj === undefined)">
+              <v-btn
+                :disabled="
+                  selectedBuyer === null ||
+                  selectedBuyer === undefined ||
+                  propertyDetailObj === null ||
+                  propertyDetailObj === undefined
+                "
+                class="ml-3 ma-1 mt-n2 mb-n1"
+                @click="showInventryPopup = true"
+              >
+                <v-icon variant="flat" start class="bg-grey rounded-lg"
+                  >mdi-plus</v-icon
+                >
+                Inventory
+              </v-btn>
+              <!-- <v-btn variant="flat" icon="mdi-refresh" @click="loadInventoryWorkflow()"  :disabled="(selectedBuyer === null || selectedBuyer === undefined) || (propertyDetailObj === null || propertyDetailObj === undefined)"></v-btn> -->
+            </v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <v-col>
+                <v-row>
+                  <v-col>
+                    <v-row align="center">
+                      <v-col>
+                        <!-- <v-btn variant="flat" icon="mdi-refresh" @click="loadInventoryWorkflow()"  :disabled="(selectedBuyer === null || selectedBuyer === undefined) || (propertyDetailObj === null || propertyDetailObj === undefined)"></v-btn> -->
+                      </v-col>
+                      <v-btn
+                        variant="text"
+                        class="ml-1"
+                        density="compact"
+                        :disabled="
+                          selectedBuyer === null ||
+                          selectedBuyer === undefined ||
+                          propertyDetailObj === null ||
+                          propertyDetailObj === undefined
+                        "
+                      >
+                        <span style="text-decoration: underline; color: blue">
+                          Export PDF
+                        </span>
+                      </v-btn>
+                    </v-row>
+
+                    <v-row>
+                      <!-- <v-btn variant="outlined"  :disabled="(selectedBuyer === null || selectedBuyer === undefined) || (propertyDetailObj === null || propertyDetailObj === undefined)">
                                                 Delete Changes
                                             </v-btn> -->
-                                        </v-row>
-                                    </v-col>
-                                </v-row>
-                                <v-row>
-                                    <template v-for="(item, index) in inventoryItems" :key="index">
-                                        <v-col cols="3" no-gutters class="ma-0 pa-0">
-                                            <v-card class="ma-0 pa-0" style="border-radius: 0px; height: 100%">
-                                                <v-row no-gutters>
-                                                    <v-card-text>
-                                                        <v-row no-gutters>
-                                                            <v-col no-gutters>
-                                                                <v-row class="d-flex justify-center">
-                                                                    <div style="
+                    </v-row>
+                  </v-col>
+                </v-row>
+                <v-row>
+                  <template
+                    v-for="(item, index) in inventoryItems"
+                    :key="index"
+                  >
+                    <v-col cols="3" no-gutters class="ma-0 pa-0">
+                      <v-card
+                        class="ma-0 pa-0"
+                        style="border-radius: 0px; height: 100%"
+                      >
+                        <v-row no-gutters>
+                          <v-card-text>
+                            <v-row no-gutters>
+                              <v-col no-gutters>
+                                <v-row class="d-flex justify-center">
+                                  <div
+                                    style="
                                       height: 100px;
                                       width: 100px;
                                       border-radius: 15px;
-                                    " class="main-v-card-border-color-class">
-                                                                        <template v-if="
-                                                                            item.image.url &&
-                                                                            item.image.url.length > 0
-                                                                        ">
-                                                                            <v-img style="
+                                    "
+                                    class="main-v-card-border-color-class"
+                                  >
+                                    <template
+                                      v-if="
+                                        item.image.url &&
+                                        item.image.url.length > 0
+                                      "
+                                    >
+                                      <v-img
+                                        style="
                                           position: relative;
                                           overflow: hidden;
                                           border-radius: 10px;
-                                        " :src="item.image.url" lazy-src="@/assets/placeholder.png" max-height="100"
-                                                                                min-width="25" cover />
-                                                                        </template>
-                                                                        <v-img v-else class="my-3 mx-0" style="
+                                        "
+                                        :src="item.image.url"
+                                        lazy-src="@/assets/placeholder.png"
+                                        max-height="100"
+                                        min-width="25"
+                                        cover
+                                      />
+                                    </template>
+                                    <v-img
+                                      v-else
+                                      class="my-3 mx-0"
+                                      style="
                                         position: relative;
                                         overflow: hidden;
-                                      " max-height="100" lazy-src="@/assets/placeholder.png" min-width="25" cover />
-                                                                    </div>
-                                                                </v-row>
-                                                                <v-row class="d-flex justify-center">
-                                                                    {{ item.image.imageId }}
-                                                                    <!-- {{ item.name }}  -->
-                                                                </v-row>
-                                                            </v-col>
-                                                        </v-row>
-                                                    </v-card-text>
-                                                </v-row>
-                                            </v-card>
-                                        </v-col>
-                                    </template>
+                                      "
+                                      max-height="100"
+                                      lazy-src="@/assets/placeholder.png"
+                                      min-width="25"
+                                      cover
+                                    />
+                                  </div>
                                 </v-row>
-
-                                <v-row>
-                                    <v-col class="d-flex justify-end">
-                                        <v-btn class="ma-1" variant="outlined" @click="showInventryViewPopup = true"
-                                            :disabled="selectedBuyer === null ||
-                                                selectedBuyer === undefined ||
-                                                propertyDetailObj === null ||
-                                                propertyDetailObj === undefined
-                                                ">
-                                            View More
-                                        </v-btn>
-                                    </v-col>
+                                <v-row class="d-flex justify-center">
+                                  {{ item.image.imageId }}
+                                  <!-- {{ item.name }}  -->
                                 </v-row>
-                            </v-col>
-                        </v-expansion-panel-text>
-                    </v-expansion-panel>
-                </v-expansion-panels>
-            </v-container>
-            <v-container class="ma-0 mb-3 mt-n9" >
-                <v-expansion-panels v-model="openTransactionCoordination" expand focusable :disabled="!selectedBuyer"  >
-                    <v-expansion-panel >
-                        <v-expansion-panel-title  >
-                            Transaction Coordination 
-                            <!-- {{ transactionList }} -->
-                            <LeaseAgreeementAppoinmentPopup v-if="transactionList.length === 0" :calanderList="calanderList"  class="ma-1 mt-n3 mb-n2 ml-2"
-                                                        :propertyDetailObj="propertyDetailObj"
-                                                        @appointment-create-clicked="handleLeaseAgreeentCreate" ref="childRef"
-                                                       
-                                                        :dialogVisible="openLeaseAgreementAppointmant">
-                                                    </LeaseAgreeementAppoinmentPopup>
-                        </v-expansion-panel-title>
-                        <v-expansion-panel-text>
-                            <!-- {{ transactionDetails }} -->
-                            <LeaseAgreeementAppoinment :propertyDetailObj="propertyDetailObj" :pid="propertyDetailObj.pid" :buyerId="selectedBuyer.buyerId"
-                             @close-panel="closePanal"
-                                :sellerId="propertyDetailObj.sellerId" :transactionDetailsObj="transactionDetails" />
-                        </v-expansion-panel-text>
-                    </v-expansion-panel>
-                </v-expansion-panels>
-            </v-container>
+                              </v-col>
+                            </v-row>
+                          </v-card-text>
+                        </v-row>
+                      </v-card>
+                    </v-col>
+                  </template>
+                </v-row>
 
-            <!-- <v-container class="ma-0 mb-3">
+                <v-row>
+                  <v-col class="d-flex justify-end">
+                    <v-btn
+                      class="ma-1"
+                      variant="outlined"
+                      @click="showInventryViewPopup = true"
+                      :disabled="
+                        selectedBuyer === null ||
+                        selectedBuyer === undefined ||
+                        propertyDetailObj === null ||
+                        propertyDetailObj === undefined
+                      "
+                    >
+                      View More
+                    </v-btn>
+                  </v-col>
+                </v-row>
+              </v-col>
+            </v-expansion-panel-text>
+          </v-expansion-panel>
+        </v-expansion-panels>
+      </v-container>
+      <v-container class="ma-0 mb-3 mt-n9">
+        <v-expansion-panels
+          v-model="openTransactionCoordination"
+          expand
+          focusable
+          :disabled="!selectedBuyer"
+        >
+          <v-expansion-panel value="transactionCoordination">
+            <v-expansion-panel-title>
+              Transaction Coordination
+              <!-- {{  transactionList.length ? transactionList.length : "no list"}} -->
+              <LeaseAgreeementAppoinmentPopup
+                v-if="!(transactionList.length > 0)"
+                :calanderList="calanderList"
+                class="ma-1 mt-n3 mb-n2 ml-2"
+                :propertyDetailObj="propertyDetailObj"
+                @appointment-create-clicked="handleLeaseAgreementCreate"
+                ref="childRef"
+                :dialogVisible="openLeaseAgreementAppointmant"
+              >
+              </LeaseAgreeementAppoinmentPopup>
+            </v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <!-- {{ transactionDetails }} -->
+              <LeaseAgreeementAppoinment
+                :propertyDetailObj="propertyDetailObj"
+                :pid="propertyDetailObj.pid"
+                :buyerId="selectedBuyer.buyerId"
+                @close-panel="closePanal"
+                :sellerId="propertyDetailObj.sellerId"
+                :transactionDetailsObj="transactionDetails"
+              />
+            </v-expansion-panel-text>
+          </v-expansion-panel>
+        </v-expansion-panels>
+      </v-container>
+
+      <!-- <v-container class="ma-0 mb-3">
                 <v-expansion-panels expand focusable>
                     <v-expansion-panel>
                         <v-expansion-panel-title>
@@ -1261,9 +1950,9 @@
                     </v-expansion-panel>
                 </v-expansion-panels>
             </v-container> -->
-        </v-row>
+    </v-row>
 
-        <!-- <BuyerAppointmentPopUp  v-if="openBuyerAppointmant"
+    <!-- <BuyerAppointmentPopUp  v-if="openBuyerAppointmant"
                 :calanderList="calanderList"
                 :dialogVisible="openBuyerAppointmant"
                 :propertyDetailObj="propertyDetailObj"
@@ -1271,32 +1960,32 @@
                 ref="childRef"
               ></BuyerAppointmentPopUp> -->
 
+    <InventoryCreatePopup
+      v-model="showInventryPopup"
+      :selectedBuyer="selectedBuyer"
+      :selectedProperty="propertyDetailObj"
+      :inventoryWorkflowId="inventoryWorkflowId"
+      @closed="
+        () => {
+          loadWorkflow(WorkFlowEnums.INVENTORY);
+        }
+      "
+    />
 
-        <InventoryCreatePopup 
-            v-model="showInventryPopup"
-            :selectedBuyer="selectedBuyer"
-            :selectedProperty="propertyDetailObj"
-            :inventoryWorkflowId="inventoryWorkflowId"
-            @closed="() => {
-                loadWorkflow(WorkFlowEnums.INVENTORY);
-            }"
-        />
+    <InventoryViewPopup
+      v-model="showInventryViewPopup"
+      :selectedBuyer="selectedBuyer"
+      :selectedProperty="propertyDetailObj"
+      :inventoryWorkflowId="inventoryWorkflowId"
+    />
 
-        <InventoryViewPopup
-            v-model="showInventryViewPopup"
-            :selectedBuyer="selectedBuyer"
-            :selectedProperty="propertyDetailObj"
-            :inventoryWorkflowId="inventoryWorkflowId"
-        />
-
-        <RichTextEditorPopup
-            v-model="showRichTextEditorPopup"
-            :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
-            :items="legalAgreement" @save="saveAgreement"
-        />
-
-
-    </div>
+    <RichTextEditorPopup
+      v-model="showRichTextEditorPopup"
+      :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
+      :items="legalAgreement"
+      @save="saveAgreement"
+    />
+  </div>
 </template>
 <script>
 import Service from "@/services/api.service";
@@ -1307,1030 +1996,1131 @@ import BuyerAppointmentPopUp from "./BuyerAppointmentPopUp.vue";
 import InventoryCreatePopup from "./popups/InventoryCreatePopup.vue";
 import InventoryViewPopup from "./popups/InventoryViewPopup.vue";
 import complianceChecklist from "./complianceChecklist.vue";
-import { WorkFlowEnums,RichTextEditorEnums,UserRoleEnums,CommonEnums,PropertyTypeEnums } from "@/commons/enums";
-import { mapActions,mapGetters } from "vuex";
+import {
+  WorkFlowEnums,
+  RichTextEditorEnums,
+  UserRoleEnums,
+  CommonEnums,
+  PropertyTypeEnums,
+} from "@/commons/enums";
+import { mapActions, mapGetters } from "vuex";
 import AddOffer from "./AddOffer.vue";
 import RichTextEditorPopup from "./popups/RichTextEditorPopup.vue";
 import LeaseAgreeementAppoinment from "./LeaseAgreeementAppoinment.vue";
 import LeaseAgreeementAppoinmentPopup from "./LeaseAgreeementAppoinmentPopup.vue";
 
 export default {
+  components: {
+    BuyerAppointmentPopUp,
+    InventoryCreatePopup,
+    AddOffer,
+    InventoryViewPopup,
+    RichTextEditorPopup,
+    complianceChecklist,
+    LeaseAgreeementAppoinment,
+    LeaseAgreeementAppoinmentPopup,
+  },
+  data() {
+    return {
+      WorkFlowEnums,
+      RichTextEditorEnums,
+      UserRoleEnums,
 
-    components: {
-        BuyerAppointmentPopUp,
-        InventoryCreatePopup,
-        AddOffer,
-        InventoryViewPopup,
-        RichTextEditorPopup,
-        complianceChecklist,
-        LeaseAgreeementAppoinment,
-        LeaseAgreeementAppoinmentPopup,
-    },
-    data() {
-        return {
-            WorkFlowEnums,
-            RichTextEditorEnums,
-            UserRoleEnums,
+      showInventryPopup: false,
+      showInventryViewPopup: false,
 
-            showInventryPopup: false,
-            showInventryViewPopup: false,
+      legalAgreementWorkflow: null,
+      legalAgreement: null,
+      legalAgreementObject: {
+        sharedWithLandlord: false,
+        landLordAgreed: false,
+        sharedWithTenant: false,
+      },
+      showRichTextEditorPopup: false,
 
-            legalAgreementWorkflow: null,
-            legalAgreement: null,
-            legalAgreementObject: {
-                sharedWithLandlord: false,
-                landLordAgreed: false,
-                sharedWithTenant: false,
-            },
-            showRichTextEditorPopup: false,
+      openBuyerAppointmant: false,
+      openLeaseAgreementAppointmant: false,
+      isDateSet: false,
+      isLandlordAvaliable: false,
+      isTenantAvailable: false,
+      isFieldOfficerAvailable: false,
+      fieldOfficer: null,
+      isKeyWithUs: false,
+      isKeyWithLandlord: false,
+      isTenantNameChecked: false,
+      tenantName: null,
+      isTenantNICChecked: false,
+      tenantNIC: null,
+      vehicleNumber: null,
+      isLandlordInformed: false,
 
+      inventoryItems: [],
+      inventoryWorkflowId: null,
 
-            openBuyerAppointmant: false,
-            openLeaseAgreementAppointmant: false,
-            isDateSet: false,
-            isLandlordAvaliable: false,
-            isTenantAvailable: false,
-            isFieldOfficerAvailable: false,
-            fieldOfficer: null,
-            isKeyWithUs: false,
-            isKeyWithLandlord: false,
-            isTenantNameChecked: false,
-            tenantName: null,
-            isTenantNICChecked: false,
-            tenantNIC: null,
-            vehicleNumber: null,
-            isLandlordInformed: false,
+      tenantInformed: null,
+      isVehicleNumberChecked: false,
+      isTenantInformed: false,
+      landlordContact: null,
+      buyerAppoinments: [],
+      appointmentCount: null,
+      addAppointmet: false,
+      appointmentTypes: ["Accompanied", "Unaccompanied"],
+      slectedAppinmentType: null,
+      offerList: ["offer1", "offer2"],
+      templates: ["Template 1", "Template 2"],
+      offerCount: null,
+      eventData: {
+        startDate: "",
+        startTime: "",
+      },
+      officerList: ["officer 1", "officer 2"],
+      selectedOfficer: null,
+      openPanel: null,
+      offerPanel: null,
+      openPanelTenant: null,
+      openAppointmetPanal: null,
+      openleaseASChecklistPanal: null,
+      openLeaseAgreementPreparation: null,
+      openTransactionCoordination: null,
+      openLeaseAgreement: null,
+      addpanal: null,
+      tenantVettingList: [],
+      Employeeverify: {
+        IsTenantvettingapproved: false,
+        companyStatus: null,
+        landlordVerification: null,
+        referralCheck: null,
+        financialReview: null,
+        boardResolution: null,
+        form01: null,
+        form15: null,
+        form20: null,
+        Articles: null,
+        BRC: null,
+      },
+      leaseAgreeementStatus: {
+        isLandlordAgreed: false,
+        isTenantAgreed: false,
+        isRequestAdvancePaymentfromTenant: false,
+      },
+      leaseAgreemetStatusList: [],
+      buyerOffers: [],
+      transactionList: [],
+      transactionDetails: {
+        startTime: null,
+        endTime: null,
+        date: null,
+        venue: null,
+      },
+    };
+  },
+  props: {
+    dialogVisible: Boolean,
+    propertyDetailObj: Object,
+    calanderList: Array,
+    selectedBuyer: Object,
+  },
 
-            inventoryItems: [],
-            inventoryWorkflowId: null,
-
-            tenantInformed: null,
-            isVehicleNumberChecked: false,
-            isTenantInformed: false,
-            landlordContact: null,           
-            buyerAppoinments: [],
-            appointmentCount: null,
-            addAppointmet: false,
-            appointmentTypes: ["Accompanied", "Unaccompanied"],
-            slectedAppinmentType: null,
-            offerList: ["offer1", "offer2"],
-            templates: ["Template 1", "Template 2"],
-            offerCount: null,
-            eventData: {
-                startDate: '',             
-                startTime: ''
-            },
-            officerList: ["officer 1", "officer 2"],
-            selectedOfficer: null,
-            openPanel: null,
-            offerPanel: null,
-            openPanelTenant: null,
-            openAppointmetPanal:null,
-            openleaseASChecklistPanal:null,
-            openLeaseAgreementPreparation:null,
-            openTransactionCoordination:null,
-            openLeaseAgreement:null,
-            addpanal: null,
-            tenantVettingList: [],
-            Employeeverify: {
-                isEmployeeverify: false,
-                companyStatus: null,
-                landlordVerification: null,
-                referralCheck: null,
-                financialReview: null,
-                boardResolution: null,
-                form01: null,
-                form15: null,
-                form20: null,
-                Articles: null,
-            },
-             leaseAgreeementStatus:{
-                isLandlordAgreed:false,
-                isTenantAgreed:false,
-                isRequestAdvancePaymentfromTenant:false,
-             }, 
-             leaseAgreemetStatusList:[],
-            buyerOffers: [],
-            transactionList: [],
-            transactionDetails: {
-                startTime: null,
-                endTime: null,
-                date: null,
-                venue: null,
-            }
-        };
-    },
-    props: {
-        dialogVisible: Boolean,
-        propertyDetailObj: Object,
-        calanderList: Array,
-        selectedBuyer: Object,
-    },
-
-    mounted() {
-        this.getStaffList();
-
-        // this.offerCount = this.offerList.length ? this.offerList.length : 0;
-    },
-    watch: {      
-        selectedBuyer: {
-    handler(newValue, oldValue) {
+  mounted() {
+    this.getStaffList();
+    // this.offerCount = this.offerList.length ? this.offerList.length : 0;
+  },
+  watch: {
+    selectedBuyer: {
+      handler(newValue, oldValue) {
         if (newValue !== oldValue && (oldValue != null || newValue != null)) {
-                this.clearDocument()
-                this.getWorkFlows("appointment");
-                this.getWorkFlows("offerSheet");
-                this.getWorkFlows("tenantVetting");
-                this.loadWorkflow(WorkFlowEnums.INVENTORY);
-                this.loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
-                this.loadWorkflow("transactionCoordination");
-                this.getWorkFlows("leaseAgreemetStatus");
+          this.clearDocument();
+          this.getWorkFlows("appointment");
+          this.getWorkFlows("offerSheet");
+          this.getWorkFlows("tenantVetting");
+          this.loadWorkflow(WorkFlowEnums.INVENTORY);
+          this.loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
+          this.loadWorkflow("transactionCoordination");
+          this.getWorkFlows("leaseAgreemetStatus");
 
-                // this.getDetails();
-                
-
-            }
+          // this.getDetails();
+        }
+      },
+      deep: true,
     },
-    deep: true
-  }
+  },
 
+  computed: {
+    ...mapGetters(["getUser", "getUserDetails"]),
+  },
+
+  methods: {
+    clearDocument() {
+      this.buyerOffers = [];
+      this.selectedOfficer = null;
+      this.slectedAppinmentType = null;
+      this.buyerAppoinments = [];
+      this.addAppointmet = false;
+      this.clearAddBuyer();
+    },
+    ...mapActions(["setProcessing"]),
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
+    addBuyerAppointment() {
+      this.openPanel = 1;
+      console.log(this.calanderList);
+      // this.appointmentCount++;
+      this.addAppointmet = true;
+    },
+    formatedDate(date) {
+      return CommonFunctions.getReadableDate(date);
+    },
+    formatedTime(time) {
+      return CommonFunctions.getReadableTime(time);
     },
 
-    computed: {
-        ...mapGetters(["getUser", "getUserDetails"]),
+    handleCreate(eventData) {
+      eventData.accompaniedInfo = {};
+      eventData.unaccompaniedInfo = {};
+      eventData.unaccompaniedInfo.landlordInformed = {};
+
+      eventData.pid = this.propertyDetailObj.pid;
+      eventData.sellerId = this.propertyDetailObj.sellerId;
+      eventData.buyerId = this.selectedBuyer.buyerId;
+      eventData.title = this.formattedAppointmentTitle();
+
+      eventData.appointmentType = this.slectedAppinmentType;
+      eventData.accompaniedInfo.isDateSet = this.isDateSet;
+      eventData.accompaniedInfo.isLandlordAvaliable = this.isLandlordAvaliable;
+      eventData.accompaniedInfo.isTenantAvailable = this.isTenantAvailable;
+      eventData.accompaniedInfo.isFieldOfficerAvailable =
+        this.isFieldOfficerAvailable;
+      eventData.accompaniedInfo.fieldOfficer = this.selectedOfficer;
+      eventData.accompaniedInfo.isKeyWithUs = this.isKeyWithUs;
+      eventData.accompaniedInfo.isKeyWithLandlord = this.isKeyWithLandlord;
+
+      eventData.unaccompaniedInfo.tenantName = this.tenantName;
+      eventData.unaccompaniedInfo.isTenantNameChecked =
+        this.isTenantNameChecked;
+      eventData.unaccompaniedInfo.isTenantNICChecked = this.isTenantNICChecked;
+
+      eventData.unaccompaniedInfo.tenantNIC = this.tenantNIC;
+      eventData.unaccompaniedInfo.vehicleNumber = this.vehicleNumber;
+      eventData.unaccompaniedInfo.isVehicleNumberChecked =
+        this.isVehicleNumberChecked;
+      // eventData.unaccompaniedInfo.landlordInformed.startTime= `${eventData.startDate}T${eventData.startTime}:00`;
+      eventData.unaccompaniedInfo.landlordContact = this.landlordContact;
+      eventData.unaccompaniedInfo.isTenantInformed = this.isTenantInformed;
+      eventData.unaccompaniedInfo.tenantInformed = this.tenantInformed;
+      eventData.unaccompaniedInfo.isLandlordInformed = this.isLandlordInformed;
+
+      eventData.isLandlordTenantsContactsChecked =
+        this.isLandlordTenantsContactsChecked;
+      eventData.isPropertyRefIdChecked = this.isPropertyRefIdChecked;
+      eventData.isGooglePinChecked = this.isGooglePinChecked;
+      eventData.landlordConfirmedViaEmail = this.landlordConfirmedViaEmail;
+      eventData.tenantConfirmedViaEmail = this.tenantConfirmedViaEmail;
+      eventData.fieldOfficerConfirmedViaEmai =
+        this.fieldOfficerConfirmedViaEmai;
+      eventData.fieldOfficerConfirmedViaMobile =
+        this.fieldOfficerConfirmedViaMobile;
+      eventData.landlordConfirmedViaMobile = this.landlordConfirmedViaMobile;
+      eventData.tenantConfirmedViaMobile = this.tenantConfirmedViaMobile;
+      eventData.appointmetStatus = this.appointmetStatus;
+
+      console.log("handleCreate");
+      console.log(eventData);
+
+      this.$emit("buyer-appointment-create-clicked", eventData);
+    },
+    handleLeaseAgreementCreate(eventData) {
+      eventData.pid = this.propertyDetailObj.pid;
+      eventData.sellerId = this.propertyDetailObj.sellerId;
+      eventData.buyerId = this.selectedBuyer.buyerId;
+      this.transactionDetails.startTime = eventData.startTime;
+      this.transactionDetails.endTime = eventData.endTime;
+      this.transactionDetails.date = eventData.startDate;
+      if (
+        eventData.requestObj.locationLatitude &&
+        eventData.requestObj.locationLongitude
+      ) {
+        this.transactionDetails.venue = `https://www.google.com/maps?q=${eventData.requestObj.locationLatitude},${eventData.requestObj.locationLongitude}`;
+      } else {
+        this.transactionDetails.venue = "";
+      }
+      console.log(this.transactionDetails);
+      this.$emit("lease-agreement-appointment-create-clicked", eventData);
+      this.saveLeaseAgreementAppointmentDetails();
+    },
+    saveLeaseAgreementAppointmentDetails() {
+      var dataObj = {
+        transactionDetails: {
+          startTime: null,
+          endTime: null,
+          date: null,
+          venue: null,
+        },
+        isSharedConfirmationEmail: false,
+        isPaymentCollected: false,
+        paymentCollectedAmount: 0,
+        paymentCollectedDate: null,
+        isInvoicesGenerated: false,
+        isCommissionAgreementDetailsShared: false,
+        isLandlordPaymentDone: false,
+        isPostTransactionFollowupDone: false,
+        lesserEmailWithTags: null,
+        lesserEmailText: null,
+        lesseeEmailWithTags: null,
+        lesseeEmailText: null,
+      };
+      const dateEpoch = new Date(dataObj.paymentCollectedDate).getTime() / 1000;
+      dataObj.paymentCollectedDate = dateEpoch;
+      dataObj.transactionDetails = this.transactionDetails;
+      const options = {
+        data: {
+          pid: this.propertyDetailObj.pid,
+          buyerId: this.selectedBuyer.buyerId,
+          sellerId: this.propertyDetailObj.sellerId,
+          name: "transactionCoordination",
+          data: dataObj,
+        },
+      };
+      console.log(options);
+
+      Service.saveBuyerAppointmentDetails(
+        options,
+        (response) => {
+          console.log(response.data);
+          EventBus.emit("showToast", {
+            type: "success",
+            message: `Saved Changes`,
+            toastId: "00001",
+          });
+          this.openTransactionCoordination = "transactionCoordination";
+          this.loadWorkflow("transactionCoordination");
+          EventBus.emit("get-lease-agreement-appointment-details");
+        },
+        (error) => {
+          console.log(error);
+        }
+      );
+    },
+    resetForm() {
+      this.$refs.childRef.resetForm();
+    },
+    updateAppoinment(appointment) {
+      const getOptions = (appointment) => {
+        const baseData = {
+          pid: this.propertyDetailObj.pid,
+          buyerId: this.selectedBuyer.buyerId,
+          sellerId: this.propertyDetailObj.sellerId,
+          id: appointment.id,
+          name: "appointment",
+          data: {
+            summary: appointment.data.summary,
+            description: appointment.data.description,
+            startTime: appointment.data.startTime,
+            endTime: appointment.data.endTime,
+            location: appointment.data.endTime,
+            attendees: appointment.data.attendees,
+            type: appointment.data.type,
+            isLandlordTenantsContactsChecked:
+              appointment.data.isLandlordTenantsContactsChecked,
+            isPropertyRefIdChecked: appointment.data.isPropertyRefIdChecked,
+            isGooglePinChecked: appointment.data.isGooglePinChecked,
+            landlordConfirmedViaEmail:
+              appointment.data.landlordConfirmedViaEmail,
+            tenantConfirmedViaEmail: appointment.data.tenantConfirmedViaEmail,
+            fieldOfficerConfirmedViaEmail:
+              appointment.data.fieldOfficerConfirmedViaEmail,
+            fieldOfficerConfirmedViaMobile:
+              appointment.data.fieldOfficerConfirmedViaMobile,
+            landlordConfirmedViaMobile:
+              appointment.data.landlordConfirmedViaMobile,
+            tenantConfirmedViaMobile: appointment.data.tenantConfirmedViaMobile,
+          },
+        };
+
+        if (appointment.data.type === "Accompanied") {
+          baseData.data.accompaniedInfo = {
+            isDateSet: appointment.data.accompaniedInfo?.isDateSet || false,
+            isLandlordAvaliable:
+              appointment.data.accompaniedInfo?.isLandlordAvaliable || false,
+            isTenantAvailable:
+              appointment.data.accompaniedInfo?.isTenantAvailable || false,
+            isFieldOfficerAvailable:
+              appointment.data.accompaniedInfo?.isFieldOfficerAvailable ||
+              false,
+            fieldOfficer:
+              appointment.data.accompaniedInfo?.fieldOfficer || null,
+            isKeyWithUs: appointment.data.accompaniedInfo?.isKeyWithUs || false,
+            isKeyWithLandlord:
+              appointment.data.accompaniedInfo?.isKeyWithLandlord || false,
+          };
+        } else {
+          baseData.data.unaccompaniedInfo = {
+            tenantName: appointment.data.unaccompaniedInfo?.tenantName || "",
+            isTenantNameChecked:
+              appointment.data.unaccompaniedInfo?.isTenantNameChecked || false,
+            tenantNIC: appointment.data.unaccompaniedInfo?.tenantNIC || "",
+            isTenantNICChecked:
+              appointment.data.unaccompaniedInfo?.isTenantNICChecked || false,
+            vehicleNumber:
+              appointment.data.unaccompaniedInfo?.vehicleNumber || "",
+            isVehicleNumberChecked:
+              appointment.data.unaccompaniedInfo?.isVehicleNumberChecked ||
+              false,
+            isLandlordInformed:
+              appointment.data.unaccompaniedInfo?.isLandlordInformed || false,
+            isTenantInformed:
+              appointment.data.unaccompaniedInfo?.isTenantInformed || false,
+            tenantInformed:
+              appointment.data.unaccompaniedInfo?.tenantInformed || false,
+          };
+        }
+
+        return { data: baseData };
+      };
+
+      const options = getOptions(appointment);
+
+      Service.AddAppointmentEvent(
+        options,
+        (response) => {
+          console.log("createDBEntrey");
+          console.log(response);
+
+          EventBus.emit("showToast", {
+            type: "success",
+            message: `Saved Changes`,
+            toastId: "00001",
+          });
+          this.getWorkFlows("appointment");
+          this.closePanal();
+        },
+        (error) => {
+          console.log("createDBEntreyError");
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00001",
+          });
+        }
+      );
+    },
+    closePanal() {
+      // if (this.openPanel === index) {
+      this.openPanel = null; // Close only if it's the currently open one
+      this.openTransactionCoordination = null;
+      //   }
+      console.log("cloase panal");
     },
 
-    methods: {
-        clearDocument(){
-            this.buyerOffers =[];
-            this.selectedOfficer=null;
-            this.slectedAppinmentType=null;
-            this.buyerAppoinments= [];
-            this.addAppointmet = false;
-
+    getWorkFlows(workFlowType) {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          pid: this.propertyDetailObj.pid,
+          buyerId: this.selectedBuyer.buyerId,
+          sellerId: this.propertyDetailObj.sellerId,
+          name: workFlowType,
         },
-        ...mapActions(["setProcessing"]),
-        checkUserPermissions(permission) {
-            return CommonFunctions.checkUserPermissions(this.getUser, permission);
+      };
+
+      Service.getBuyerAppointments(
+        options,
+        (response) => {
+          if (workFlowType === "appointment") {
+            this.buyerAppoinments = response.data;
+            this.appointmentCount = this.buyerAppoinments.length
+              ? this.buyerAppoinments.length
+              : 0;
+          } else if (workFlowType === "offerSheet") {
+            this.buyerOffers = response.data;
+            this.offerCount = this.buyerOffers.length
+              ? this.buyerOffers.length
+              : 0;
+          } else if (workFlowType === "tenantVetting") {
+            this.tenantVettingList = response.data;
+            console.log("tenantVetting", this.tenantVettingList);
+            this.setTenantVetting();
+          } else if (workFlowType === "leaseAgreemetStatus") {
+            this.leaseAgreemetStatusList = response.data;
+            console.log("leaseAgreemetStatus", this.leaseAgreemetStatusList);
+            this.setLeaseAgreemetStatus();
+          }
+          this.setProcessing(false);
         },
-        addBuyerAppointment() {         
-            this.openPanel=1;
-            console.log(this.calanderList);
-            // this.appointmentCount++;
-            this.addAppointmet = true;
-            
+        (error) => {
+          console.log(error);
+          this.setProcessing(false);
+        }
+      );
+    },
+    clearAddBuyer() {
+      this.addAppointmet = false;
+
+      this.isDateSet = false;
+      this.isLandlordAvaliable = false;
+      this.isTenantAvailable = false;
+      this.isFieldOfficerAvailable = false;
+      this.fieldOfficer = null;
+      this.isKeyWithUs = false;
+      this.isKeyWithLandlord = false;
+      this.isTenantNameChecked = false;
+      this.tenantName = this.selectedBuyer.displayText
+        ? this.selectedBuyer.displayText.split("-")[0].trim()
+        : null;
+      this.isTenantNICChecked = false;
+      this.tenantNIC = this.selectedBuyer.idNumber
+        ? this.selectedBuyer.idNumber
+        : null;
+      this.vehicleNumber = null;
+      this.isLandlordInformed = false;
+
+      this.tenantInformed = null;
+      this.isVehicleNumberChecked = false;
+      this.isTenantInformed = false;
+      this.landlordContact = null;
+      this.selectedOfficer = null;
+      this.slectedAppinmentType = null;
+      (this.eventData.startDate = ""), (this.eventData.startTime = "");
+    },
+    getStaffList() {
+      const options = {
+        data: {},
+      };
+      Service.getStaffList(
+        options,
+
+        (response) => {
+          this.officerList = response.data.map((staff) => ({
+            satffId: staff.staffId, // Ensure this matches the correct field for the unique ID
+            staffEmails: staff.emails,
+            displayText: `${staff.fullName} - ${staff.mobileNumber}`, // Combine full name and mobile number
+          }));
         },
-        formatedDate(date) {
-            return CommonFunctions.getReadableDate(date);
-        },
-        formatedTime(time) {
-            return CommonFunctions.getReadableTime(time);
-        },
+        (error) => {
+          console.log(error);
+        }
+      );
+    },
+    formattedAppointmentTitle() {
+      const type = this.slectedAppinmentType;
+      const formattedType = type
+        ? type.charAt(0).toUpperCase() + type.slice(1).toLowerCase()
+        : "";
+      const officer = this.selectedOfficer
+        ? "/ " + this.selectedOfficer.displayText
+        : "";
 
-        handleCreate(eventData) {
-            eventData.accompaniedInfo = {};
-            eventData.unaccompaniedInfo = {};
-            eventData.unaccompaniedInfo.landlordInformed = {};
-
-            eventData.pid = this.propertyDetailObj.pid;
-            eventData.sellerId = this.propertyDetailObj.sellerId;
-            eventData.buyerId = this.selectedBuyer.buyerId;
-            eventData.title = this.formattedAppointmentTitle();
-
-            eventData.appointmentType = this.slectedAppinmentType;
-            eventData.accompaniedInfo.isDateSet = this.isDateSet;
-            eventData.accompaniedInfo.isLandlordAvaliable = this.isLandlordAvaliable;
-            eventData.accompaniedInfo.isTenantAvailable = this.isTenantAvailable;
-            eventData.accompaniedInfo.isFieldOfficerAvailable =
-                this.isFieldOfficerAvailable;
-            eventData.accompaniedInfo.fieldOfficer = this.selectedOfficer;
-            eventData.accompaniedInfo.isKeyWithUs = this.isKeyWithUs;
-            eventData.accompaniedInfo.isKeyWithLandlord = this.isKeyWithLandlord;
-
-            eventData.unaccompaniedInfo.tenantName = this.tenantName;
-            eventData.unaccompaniedInfo.isTenantNameChecked =
-                this.isTenantNameChecked;
-            eventData.unaccompaniedInfo.isTenantNICChecked = this.isTenantNICChecked;
-
-            eventData.unaccompaniedInfo.tenantNIC = this.tenantNIC;
-            eventData.unaccompaniedInfo.vehicleNumber = this.vehicleNumber;
-            eventData.unaccompaniedInfo.isVehicleNumberChecked =
-                this.isVehicleNumberChecked;
-            // eventData.unaccompaniedInfo.landlordInformed.startTime= `${eventData.startDate}T${eventData.startTime}:00`;
-            eventData.unaccompaniedInfo.landlordContact = this.landlordContact;
-            eventData.unaccompaniedInfo.isTenantInformed = this.isTenantInformed;
-            eventData.unaccompaniedInfo.tenantInformed = this.tenantInformed;
-            eventData.unaccompaniedInfo.isLandlordInformed = this.isLandlordInformed;
-
-            eventData.isLandlordTenantsContactsChecked =
-                this.isLandlordTenantsContactsChecked;
-            eventData.isPropertyRefIdChecked = this.isPropertyRefIdChecked;
-            eventData.isGooglePinChecked = this.isGooglePinChecked;
-            eventData.landlordConfirmedViaEmail = this.landlordConfirmedViaEmail;
-            eventData.tenantConfirmedViaEmail = this.tenantConfirmedViaEmail;
-            eventData.fieldOfficerConfirmedViaEmai =
-                this.fieldOfficerConfirmedViaEmai;
-            eventData.fieldOfficerConfirmedViaMobile =
-                this.fieldOfficerConfirmedViaMobile;
-            eventData.landlordConfirmedViaMobile = this.landlordConfirmedViaMobile;
-            eventData.tenantConfirmedViaMobile = this.tenantConfirmedViaMobile;
-            console.log("handleCreate");
-            console.log(eventData);
-
-            this.$emit("buyer-appointment-create-clicked", eventData);
-        },
-        handleLeaseAgreementCreate(eventData){
-            eventData.pid = this.propertyDetailObj.pid;
-            eventData.sellerId = this.propertyDetailObj.sellerId;
-            eventData.buyerId = this.selectedBuyer.buyerId;
-            this.transactionDetails.startTime = eventData.startTime;
-            this.transactionDetails.endTime = eventData.endTime;
-            this.transactionDetails.date = eventData.startDate;
-            if (eventData.requestObj.locationLatitude && eventData.requestObj.locationLongitude) {
-                this.transactionDetails.venue = `https://www.google.com/maps?q=${eventData.requestObj.locationLatitude},${eventData.requestObj.locationLongitude}`;
-            } else {
-                this.transactionDetails.venue = '';
-            }
-            console.log(this.transactionDetails);
-            // this.loadWorkflow("transactionCoordination");
-            this.$emit("lease-agreement-appointment-create-clicked", eventData);
-        },
-        resetForm() {
-            this.$refs.childRef.resetForm();
-        },
-        updateAppoinment(appointment) {
-            const getOptions = (appointment) => {
-                const baseData = {
-                    pid: this.propertyDetailObj.pid,
-                    buyerId: this.selectedBuyer.buyerId,
-                    sellerId: this.propertyDetailObj.sellerId,
-                    id: appointment.id,
-                    name: "appointment",
-                    data: {
-                        summary: appointment.data.summary,
-                        description: appointment.data.description,
-                        startTime: appointment.data.startTime,
-                        endTime: appointment.data.endTime,
-                        location: appointment.data.endTime,
-                        attendees: appointment.data.attendees,
-                        type: appointment.data.type,
-                        isLandlordTenantsContactsChecked:
-                            appointment.data.isLandlordTenantsContactsChecked,
-                        isPropertyRefIdChecked: appointment.data.isPropertyRefIdChecked,
-                        isGooglePinChecked: appointment.data.isGooglePinChecked,
-                        landlordConfirmedViaEmail:
-                            appointment.data.landlordConfirmedViaEmail,
-                        tenantConfirmedViaEmail: appointment.data.tenantConfirmedViaEmail,
-                        fieldOfficerConfirmedViaEmail:
-                            appointment.data.fieldOfficerConfirmedViaEmail,
-                        fieldOfficerConfirmedViaMobile:
-                            appointment.data.fieldOfficerConfirmedViaMobile,
-                        landlordConfirmedViaMobile:
-                            appointment.data.landlordConfirmedViaMobile,
-                        tenantConfirmedViaMobile: appointment.data.tenantConfirmedViaMobile,
-                    },
-                };
-
-                if (appointment.data.type === "Accompanied") {
-                    baseData.data.accompaniedInfo = {
-                        isDateSet: appointment.data.accompaniedInfo?.isDateSet || false,
-                        isLandlordAvaliable:
-                            appointment.data.accompaniedInfo?.isLandlordAvaliable || false,
-                        isTenantAvailable:
-                            appointment.data.accompaniedInfo?.isTenantAvailable || false,
-                        isFieldOfficerAvailable:
-                            appointment.data.accompaniedInfo?.isFieldOfficerAvailable ||
-                            false,
-                        fieldOfficer:
-                            appointment.data.accompaniedInfo?.fieldOfficer || null,
-                        isKeyWithUs: appointment.data.accompaniedInfo?.isKeyWithUs || false,
-                        isKeyWithLandlord:
-                            appointment.data.accompaniedInfo?.isKeyWithLandlord || false,
-                    };
-                } else {
-                    baseData.data.unaccompaniedInfo = {
-                        tenantName: appointment.data.unaccompaniedInfo?.tenantName || "",
-                        isTenantNameChecked:
-                            appointment.data.unaccompaniedInfo?.isTenantNameChecked || false,
-                        tenantNIC: appointment.data.unaccompaniedInfo?.tenantNIC || "",
-                        isTenantNICChecked:
-                            appointment.data.unaccompaniedInfo?.isTenantNICChecked || false,
-                        vehicleNumber:
-                            appointment.data.unaccompaniedInfo?.vehicleNumber || "",
-                        isVehicleNumberChecked:
-                            appointment.data.unaccompaniedInfo?.isVehicleNumberChecked ||
-                            false,
-                            isLandlordInformed:
-                            appointment.data.unaccompaniedInfo?.isLandlordInformed|| false,
-                        isTenantInformed:
-                            appointment.data.unaccompaniedInfo?.isTenantInformed || false,
-                        tenantInformed:
-                            appointment.data.unaccompaniedInfo?.tenantInformed || false,
-                    };
-                }
-
-                return { data: baseData };
-            };
-
-            const options = getOptions(appointment);
-
-            Service.AddAppointmentEvent(
-                options,
-                (response) => {
-                    console.log("createDBEntrey");
-                    console.log(response);
-                   
-                    EventBus.emit("showToast", {
-                        type: "success",
-                        message: `Saved Changes`,
-                        toastId: "00001",
-                    });
-                    this.getWorkFlows("appointment");
-                    this.closePanal();
-                },
-                (error) => {
-                    console.log("createDBEntreyError");
-                    EventBus.emit("showToast", {
-                        type: "error",
-                        message: error,
-                        toastId: "00001",
-                    });
-                }
-            );
-        },
-        closePanal() {
-            // if (this.openPanel === index) {
-            this.openPanel = null; // Close only if it's the currently open one
-            this.openTransactionCoordination = null;
-            //   }
-            console.log("cloase panal");
-        },
-
-        getWorkFlows(workFlowType) {
-            this.setProcessing(true);
-            const options = {
-                data: {
-                    pid: this.propertyDetailObj.pid,
-                    buyerId: this.selectedBuyer.buyerId,
-                    sellerId: this.propertyDetailObj.sellerId,
-                    name: workFlowType,
-                },
-            };
-           
-            Service.getBuyerAppointments(
-               
-                options,
-                (response) => {                   
-                  
-                    if (workFlowType === "appointment") {
-                        this.buyerAppoinments = response.data;
-                        this.appointmentCount = this.buyerAppoinments.length
-                            ? this.buyerAppoinments.length
-                            : 0;
-                    } else if (workFlowType === "offerSheet") {
-                        this.buyerOffers = response.data;
-                        this.offerCount = this.buyerOffers.length
-                            ? this.buyerOffers.length
-                            : 0;
-                    }else if (workFlowType  === "tenantVetting") {
-                        this.tenantVettingList = response.data;   
-                        console.log("tenantVetting",this.tenantVettingList);                     
-                        this.setTenantVetting();
-                    }else if (workFlowType ==="leaseAgreemetStatus"){
-                        this.leaseAgreemetStatusList=response.data;
-                        console.log("leaseAgreemetStatus",this.leaseAgreemetStatusList)
-                        this.setLeaseAgreemetStatus();
-                    }
-                    this.setProcessing(false);
-                },
-                (error) => {
-                    console.log(error);
-                    this.setProcessing(false);
-                }
-            );
-        },
-        clearAddBuyer() {
-            this.addAppointmet = false;
-
-            this.isDateSet = false;
-            this.isLandlordAvaliable = false;
-            this.isTenantAvailable = false;
-            this.isFieldOfficerAvailable = false;
-            this.fieldOfficer = null;
-            this.isKeyWithUs = false;
-            this.isKeyWithLandlord = false;
-            this.isTenantNameChecked = false;
-            this.tenantName = null;
-            this.isTenantNICChecked = false;
-            this.tenantNIC = null;
-            this.vehicleNumber = null;
-            this.isLandlordInformed = false;
-
-            this.tenantInformed = null;
-            this.isVehicleNumberChecked = false;
-            this.isTenantInformed = false;
-            this.landlordContact = null;
-            this.selectedOfficer = null;
-            this.slectedAppinmentType = null;
-            this.eventData.startDate= '',
-            this.eventData.startTime=''          
-               
-            
-        },
-        getStaffList() {
-            const options = {
-                data: {},
-            };
-            Service.getStaffList(
-                options,
-
-                (response) => {
-                    this.officerList = response.data.map((staff) => ({
-                        satffId: staff.staffId, // Ensure this matches the correct field for the unique ID
-                        staffEmails: staff.emails,
-                        displayText: `${staff.fullName} - ${staff.mobileNumber}`, // Combine full name and mobile number
-                    }));
-                },
-                (error) => {
-                    console.log(error);
-                }
-            );
-        },
-        formattedAppointmentTitle() {
-            const type = this.slectedAppinmentType;
-            const formattedType = type
-                ? type.charAt(0).toUpperCase() + type.slice(1).toLowerCase()
-                : "";
-            const officer = this.selectedOfficer
-                ? "/ " + this.selectedOfficer.displayText
-                : "";
-
-            const title = `${formattedType}-${this.propertyDetailObj.propertyId} / 
+      const title = `${formattedType}-${this.propertyDetailObj.propertyId} / 
             ${this.propertyDetailObj.sellerName} / 
             ${this.selectedBuyer.displayText} 
             ${officer}`;
 
-            return title;
+      return title;
+    },
+    getDetails() {
+      this.getDetailLists("tenantVetting");
+    },
+    saveTenantVettingChecklist() {
+      if (this.tenantVettingList.length > 0) {
+        this.updateTenantVetting("tenantVetting", this.tenantVettingList[0].id);
+      } else {
+        this.saveTenantVetting("tenantVetting");
+      }
+    },
+
+    getDetailLists(detailType) {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          pid: this.propertyDetailObj.pid,
+          buyerId: this.selectedBuyer.buyerId,
+          sellerId: this.propertyDetailObj.sellerId,
+          name: detailType,
         },
-        getDetails() {
-            this.getDetailLists("tenantVetting");
+      };
+
+      Service.getBuyerAppointments(
+        options,
+        (response) => {
+          if (detailType === "appointment") {
+            this.buyerAppoinments = response.data;
+            this.appointmentCount = this.buyerAppoinments.length
+              ? this.buyerAppoinments.length
+              : 0;
+          } else if (detailType === "tenantVetting") {
+            this.tenantVettingList = response.data;
+            this.setTenantVetting();
+          }
+          this.setProcessing(false);
         },
-        saveTenantVettingChecklist() {
-            if (this.tenantVettingList.length > 0) {
-                this.updateTenantVetting("tenantVetting", this.tenantVettingList[0].id);
-            } else {
-                this.saveTenantVetting("tenantVetting");
-            }
-        },
-
-        getDetailLists(detailType) {
-            this.setProcessing(true);
-            const options = {
-                data: {
-                    pid: this.propertyDetailObj.pid,
-                    buyerId: this.selectedBuyer.buyerId,
-                    sellerId: this.propertyDetailObj.sellerId,
-                    name: detailType,
-                },
-            };
-
-            Service.getBuyerAppointments(
-                options,
-                (response) => {
-                    
-                    if (detailType === "appointment") {
-                        this.buyerAppoinments = response.data;
-                        this.appointmentCount = this.buyerAppoinments.length
-                            ? this.buyerAppoinments.length
-                            : 0;
-                    } else if (detailType === "tenantVetting") {
-                        this.tenantVettingList = response.data;
-                        this.setTenantVetting();
-                    }
-                    this.setProcessing(false);
-                },
-                (error) => {
-                    this.setProcessing(false);
-                    console.log(error);
-                }
-            );
-        },
-
-        saveTenantVetting(detailType) {
-            const options = {
-                data: {
-                    pid: this.propertyDetailObj.pid,
-                    buyerId: this.selectedBuyer.buyerId,
-                    sellerId: this.propertyDetailObj.sellerId,
-                    name: detailType,
-                    data: {
-                        isEmployeeverify: this.Employeeverify.isEmployeeverify,
-                        companyStatus: this.Employeeverify.companyStatus,
-                        landlordVerification: this.Employeeverify.landlordVerification,
-                        referralCheck: this.Employeeverify.referralCheck,
-                        financialReview: this.Employeeverify.financialReview,
-                        boardResolution: this.Employeeverify.boardResolution,
-                        form01: this.Employeeverify.form01,
-                        form15: this.Employeeverify.form15,
-                        form20: this.Employeeverify.form20,
-                        Articles: this.Employeeverify.Articles,
-                    },
-                },
-            };
-            console.log(options);
-
-            Service.saveBuyerAppointmentDetails(
-                options,
-                (response) => {
-                    console.log(response.data);
-                    EventBus.emit("showToast", {
-                        type: "success",
-                        message: `Saved Changes`,
-                        toastId: "00001",
-                    });
-                    this.openPanelTenant = null;
-                    this.getWorkFlows(detailType);
-                },
-                (error) => {
-                    console.log(error);
-                }
-            );
-        },
-        updateTenantVetting(detailType, id) {
-            const options = {
-                data: {
-                    id: id,
-                    pid: this.propertyDetailObj.pid,
-                    buyerId: this.selectedBuyer.buyerId,
-                    sellerId: this.propertyDetailObj.sellerId,
-                    name: detailType,
-                    data: {
-                        isEmployeeverify: this.Employeeverify.isEmployeeverify,
-                        companyStatus: this.Employeeverify.companyStatus,
-                        landlordVerification: this.Employeeverify.landlordVerification,
-                        referralCheck: this.Employeeverify.referralCheck,
-                        financialReview: this.Employeeverify.financialReview,
-                        boardResolution: this.Employeeverify.boardResolution,
-                        form01: this.Employeeverify.form01,
-                        form15: this.Employeeverify.form15,
-                        form20: this.Employeeverify.form20,
-                        Articles: this.Employeeverify.Articles,
-                    },
-                },
-            };
-
-            Service.saveBuyerAppointmentDetails(
-                options,
-                (response) => {
-                    console.log(response.data);
-                    EventBus.emit("showToast", {
-                        type: "success",
-                        message: `Updated Changes`,
-                        toastId: "00001",
-                    });
-                    this.openPanelTenant = null;
-                    this.getWorkFlows(detailType);
-                },
-                (error) => {
-                    console.log(error);
-                }
-            );
-        },
-
-        setTenantVetting() {
-            if (this.tenantVettingList.length > 0) {
-                const tenantVetting = this.tenantVettingList[0];           
-                this.Employeeverify.isEmployeeverify =
-                    tenantVetting.data.isEmployeeverify? tenantVetting.data.isEmployeeverify : false;
-                this.Employeeverify.companyStatus = tenantVetting.data.companyStatus ? tenantVetting.data.companyStatus :null;
-                this.Employeeverify.landlordVerification = tenantVetting.data.landlordVerification ? tenantVetting.data.landlordVerification :null ;
-                this.Employeeverify.referralCheck = tenantVetting.data.referralCheck ? tenantVetting.data.referralCheck :null;
-                this.Employeeverify.financialReview =  tenantVetting.data.financialReview ? tenantVetting.data.financialReview: null ;
-                this.Employeeverify.boardResolution =tenantVetting.data.boardResolution ? tenantVetting.data.boardResolution:null;
-                    
-                this.Employeeverify.form01 = tenantVetting.data.form01 ? tenantVetting.data.form01 :null;
-                this.Employeeverify.form15 = tenantVetting.data.form15 ? tenantVetting.data.form15: null;
-                this.Employeeverify.form20 = tenantVetting.data.form20 ?  tenantVetting.data.form20:null;
-                this.Employeeverify.Articles = tenantVetting.data.Articles?tenantVetting.data.Articles:null;
-                console.log("Employeeverify", this.Employeeverify);
-            }else{
-                this.Employeeverify.isEmployeeverify =false;
-                this.Employeeverify.companyStatus = null ;
-                this.Employeeverify.landlordVerification=null;
-                this.Employeeverify.referralCheck = null;
-                this.Employeeverify.financialReview =  null ;
-                this.Employeeverify.boardResolution =null;                    
-                this.Employeeverify.form01 = null;
-                this.Employeeverify.form20 = null;
-                this.Employeeverify.form15 = null;
-                this.Employeeverify.Articles = null;
-
-            }
-        },
-
-
-        saveLeaseAS(detailType) {
-            this.setProcessing(true);
-            const options = {
-                data: {
-                    pid: this.propertyDetailObj.pid,
-                    buyerId: this.selectedBuyer.buyerId,
-                    sellerId: this.propertyDetailObj.sellerId,
-                    name: detailType,
-                    data: {
-                        isLandlordAgreed: this.leaseAgreeementStatus.isLandlordAgreed ,
-                        isTenantAgreed: this.leaseAgreeementStatus.isTenantAgreed ,
-                        isRequestAdvancePaymentfromTenant: this.leaseAgreeementStatus.isRequestAdvancePaymentfromTenant ,
-                    } 
-                 
-                },
-            };
-            console.log(options);
-
-            Service.saveBuyerAppointmentDetails(
-                options,
-                (response) => {
-                    console.log(response.data);
-                    EventBus.emit("showToast", {
-                        type: "success",
-                        message: `Saved Changes`,
-                        toastId: "00001",
-                    });
-                    this.openleaseASChecklistPanal = null;
-                    this.getWorkFlows(detailType);
-                    this.setProcessing(false);
-                },
-                (error) => {
-                    console.log(error);
-                }
-            );
-        },
-        updateLeaseAS(detailType, id) {
-            this.setProcessing(true);
-            const options = {
-                data: {
-                    id: id,
-                    pid: this.propertyDetailObj.pid,
-                    buyerId: this.selectedBuyer.buyerId,
-                    sellerId: this.propertyDetailObj.sellerId,
-                    name: detailType,
-                    data: {
-                        isLandlordAgreed: this.leaseAgreeementStatus. isLandlordAgreed ,
-                        isTenantAgreed: this.leaseAgreeementStatus.isTenantAgreed ,
-                        isRequestAdvancePaymentfromTenant: this.leaseAgreeementStatus.isRequestAdvancePaymentfromTenant ,
-                    } 
-                },
-            }; 
-console.log(options);
-            Service.saveBuyerAppointmentDetails(
-                options,
-                (response) => {
-                    console.log(response.data);
-                    EventBus.emit("showToast", {
-                        type: "success",
-                        message: `Updated Changes`,
-                        toastId: "00001",
-                    });
-                    this.openleaseASChecklistPanal = null;
-                    this.getWorkFlows(detailType);
-                    this.setProcessing(false);
-                },
-                (error) => {
-                    console.log(error);
-                }
-            );
-        },
-        setLeaseAgreemetStatus(){
-            if(this.leaseAgreemetStatusList.length>0){
-                let leaseASChecklist= this.leaseAgreemetStatusList[0];
-                 this.leaseAgreeementStatus.isLandlordAgreed=leaseASChecklist.data.isLandlordAgreed ? leaseASChecklist.data.isLandlordAgreed :false;
-                 this.leaseAgreeementStatus.isTenantAgreed=leaseASChecklist.data.isTenantAgreed ? leaseASChecklist.data.isTenantAgreed :false;
-                 this.leaseAgreeementStatus.isRequestAdvancePaymentfromTenant=leaseASChecklist.data.isRequestAdvancePaymentfromTenant ? leaseASChecklist.data.isRequestAdvancePaymentfromTenant :false;
-            }else{
-                this.leaseAgreeementStatus.isLandlordAgreed= false;
-                this.leaseAgreeementStatus.isTenantAgreed=false;
-                this.leaseAgreeementStatus.isRequestAdvancePaymentfromTenant=false;
-
-            }
-
-        },
-      
-        saveLeaseASChecklist(){
-            if (this.leaseAgreemetStatusList.length > 0) {
-                this.updateLeaseAS("leaseAgreemetStatus", this.leaseAgreemetStatusList[0].id);
-            } else {
-                this.saveLeaseAS("leaseAgreemetStatus");
-            }
-
-        },
-
-        loadWorkflow(workflowType = WorkFlowEnums.INVENTORY) {
-            if (this.propertyDetailObj && this.selectedBuyer) {
-                this.setProcessing(true);
-                const options = {
-                    data: {
-                        pid: this.propertyDetailObj.pid,
-                        buyerId: this.selectedBuyer.buyerId,
-                        sellerId: this.propertyDetailObj.sellerId,
-                        name: workflowType,
-                    }
-                }
-                Service.getBuyerAppointments(
-                        options,
-                        (response) => {
-                            
-                            console.log("Inventory Items :" , response.data);
-                            if(response.data.length > 0){
-                                if(workflowType === WorkFlowEnums.INVENTORY){
-                                    if(response.data[0].data.inventoryItems.length > 8){
-                                        this.inventoryItems = response.data[0].data.inventoryItems.slice(0,8);
-                                    } else {
-                                        this.inventoryItems = response.data[0].data.inventoryItems;
-                                    }
-                                    // this.inventoryItems = response.data[0].data.inventoryItems;
-                                    this.inventoryWorkflowId = response.data[0].id;
-                                    this.getDocumentItems(this.inventoryItems);
-                                } else if(workflowType === WorkFlowEnums.LEGAL_AGREEMENT){
-                                    this.legalAgreementWorkflow = response.data[0];
-                                    this.legalAgreement = [response.data[0].data.agreementWithTags];
-                                    this.legalAgreementObject = {
-                                        sharedWithLandlord: response.data[0].data.sharedWithLandlord != null ? response.data[0].data.sharedWithLandlord : false,
-                                        landLordAgreed: response.data[0].data.landLordAgreed != null ? response.data[0].data.landLordAgreed :  false,
-                                        sharedWithTenant: response.data[0].data.sharedWithTenant != null? response.data[0].data.sharedWithTenant : false,
-                                    }
-                                } else if(workflowType === "transactionCoordination"){
-                                    this.transactionList = response.data[0];
-                                }
-
-                            } else {
-                                if(workflowType === WorkFlowEnums.INVENTORY){
-                                    this.inventoryItems = [];
-                                } else if(workflowType === WorkFlowEnums.LEGAL_AGREEMENT) {
-                                    this.legalAgreementWorkflow= null;
-                                    this.legalAgreement = null;
-                                    this.legalAgreementObject = {
-                                        sharedWithLandlord: false,
-                                        landLordAgreed: false,
-                                        sharedWithTenant: false,
-                                    }
-                                    console.log("Legal Agreement Items :" + response.data);
-                                }
-                            }
-
-                            this.setProcessing(false);
-
-                        },
-                        (error) => {
-                            console.log(error);
-                            this.setProcessing(false);
-                        }
-                    );
-            }
-        },
-
-        saveWorkflow(id, workflowType = WorkFlowEnums.INVENTORY, data = {}){
-            this.setProcessing(true);
-
-            const options = {
-                data: {
-                    id:id,
-                    pid: this.propertyDetailObj.pid,
-                    buyerId: this.selectedBuyer.buyerId,
-                    sellerId: this.propertyDetailObj.sellerId,
-                    name: workflowType,
-                    data: data
-                }
-            }
-
-            Service.saveBuyerAppointmentDetails(
-                options,
-                (response) => {
-                    
-                    if(workflowType === WorkFlowEnums.INVENTORY){
-                        this.inventoryItems = response.data.inventoryItems;
-                        this.inventoryWorkflowId = response.data.id;
-                    } else if(workflowType === WorkFlowEnums.LEGAL_AGREEMENT) {
-                        this.legalAgreementWorkflow = response.data;
-                        this.legalAgreement = [response.data.data.agreementWithTags];
-                        this.legalAgreementObject = {
-                            sharedWithLandlord: response.data.data.sharedWithLandlord,
-                            landLordAgreed: response.data.data.landLordAgreed,
-                            sharedWithTenant: response.data.data.sharedWithTenant,
-                        }
-                    }
-
-                    this.setProcessing(false);
-                    this.openLeaseAgreement=null;
-
-                    
-                },
-                (error) => {
-                    console.log(error);
-                    this.setProcessing(false);
-
-                }
-            );
-        },
-
-        deleteWorkflow(id, workflowType = WorkFlowEnums.INVENTORY){
-            
-                const options = {
-                    id:id,
-                    data: {}
-                }
-                Service.deleteWorkflow(
-                    options,
-                    (response) => {
-                        console.log("deleteWorkflow", response.data);
-                        if(workflowType === WorkFlowEnums.INVENTORY){
-                            this.inventoryItems = [];
-                        } else if(workflowType === WorkFlowEnums.LEGAL_AGREEMENT) {
-                           this.loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
-                        }
-                        
-                    },
-                    (error) => {
-                        console.log(error);
-                    }
-                );
-            
-        },
-
-        getWithCommas(data,currencyType = "LKR"){
-            return CommonFunctions.numberWithCommas(data, currencyType);
-        },
-
-        getDocumentItems(items) {
-            var tempArr = [];
-            if (items && items.length > 0) {
-                tempArr = items;
-                tempArr.forEach((element) => {
-                    const options = {
-                        isThumb: true,
-                        id: element.image.documentId,
-                    };
-                    element.image.url =
-                        Service.getMedia(options) + "&random=" + Math.random();
-                });
-            }
-
-            this.inventoryItems = tempArr;
-
-        },
-
-        saveAgreement(agreementWithTags,agreementText) {
-            console.log(
-                "saveAgreement",
-                agreementText
-            );
-
-            this.saveWorkflow(this.legalAgreementWorkflow ? this.legalAgreementWorkflow.id : null, WorkFlowEnums.LEGAL_AGREEMENT, {
-                agreementWithTags: agreementWithTags,
-                agreementText: agreementText,
-                sharedWithLandlord: this.legalAgreementObject.sharedWithLandlord,
-                landLordAgreed: this.legalAgreementObject.landLordAgreed,
-                sharedWithTenant: this.legalAgreementObject.sharedWithTenant,
-            });
-
-            // if (this.propertyDetailObj && this.selectedBuyer) {
-            //     const options = {
-            //         data: {
-            //             id: this.legalAgreementWorkflow.id,
-            //             pid: this.propertyDetailObj.pid,
-            //             buyerId: this.selectedBuyer.buyerId,
-            //             sellerId: this.propertyDetailObj.sellerId,
-            //             name: WorkFlowEnums.LEGAL_AGREEMENT,
-            //             data: {
-            //                 agreementWithTags:agreementWithTags,
-            //                 agreementText: agreementText,
-            //                 sharedWithLandlord: this.legalAgreementObject.sharedWithLandlord,
-            //                 landLordAgreed: this.legalAgreementObject.landLordAgreed,
-            //                 sharedWithTenant: this.legalAgreementObject.sharedWithTenant,
-            //             }
-            //         }
-            //     };
-            //     Service.saveBuyerAppointmentDetails(
-            //         options,
-            //         (res) => {
-            //             this.setProcessing(false);
-            //             this.loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
-            //             console.log("saveInventory", res.data);
-            //         },
-            //         (err) => {
-            //             this.setProcessing(false);
-            //             console.log(err);
-            //         }
-            //     )
-            // }
-        },
-
-        saveAgreementDetails(){
-
-            this.saveWorkflow(this.legalAgreementWorkflow.id, WorkFlowEnums.LEGAL_AGREEMENT, {
-                agreementWithTags: this.legalAgreementWorkflow.data.agreementWithTags,
-                agreementText: this.legalAgreementWorkflow.data.agreementText,
-                sharedWithLandlord: this.legalAgreementObject.sharedWithLandlord,
-                landLordAgreed: this.legalAgreementObject.landLordAgreed,
-                sharedWithTenant: this.legalAgreementObject.sharedWithTenant,
-            });
-        },
-
-        getLeaseAgreementTemplate() {
-
-            this.getCommon(() => {
-                this.showRichTextEditorPopup = true;
-            });
-
-        },
-
-        getCommon(next) {
-            this.setProcessing(true);
-            const options = {
-                data: {
-                    type: CommonEnums.AGREEMENT_CLAUSE,
-                },
-            };
-            Service.getCommonWithGated(
-                options,
-                (res) => {
-                    if (res.data && res.data.length > 0) {
-                        const propertyClass = this.propertyDetailObj.propertyClass;
-                        console.log("propertyClass", propertyClass, res.data);
-                        if(propertyClass === PropertyTypeEnums.APARTMENT){
-                            const legalAgreementPicked = res.data.find((item) => item.name === PropertyTypeEnums.APARTMENT);
-                            this.legalAgreement = [legalAgreementPicked.value.content];
-                        } 
-                        else if(propertyClass === PropertyTypeEnums.COMMERCIAL_PROPERTY){
-                            const legalAgreementPicked = res.data.find((item) => item.name === PropertyTypeEnums.COMMERCIAL_PROPERTY)
-                            this.legalAgreement = [legalAgreementPicked.value.content];
-                        }
-                        else if(propertyClass === PropertyTypeEnums.LAND){
-                            const legalAgreementPicked = res.data.find((item) => item.name === PropertyTypeEnums.LAND)
-                            this.legalAgreement = [legalAgreementPicked.value.content];
-                        }
-                        else if(propertyClass === PropertyTypeEnums.HOUSE){
-                            const legalAgreementPicked = res.data.find((item) => item.name === PropertyTypeEnums.HOUSE)
-                            this.legalAgreement = [legalAgreementPicked.value.content];
-                        }
-
-                        if(next){
-                            next();
-                        }
-                    }
-
-                    this.setProcessing(false);
-                },
-                (err) => {
-                    console.log(err);
-                    this.setProcessing(false);
-                }
-            );
-        },
-
-        updateOfferSheet(offer) {
-            const options = {
-                data: offer,
-            };
-            Service.saveBuyerAppointmentDetails(
-                options,
-                (response) => {
-                    EventBus.emit("showToast", {
-                        type: "success",
-                        message: `Updated Changes`,
-                        toastId: "00001",
-                    });
-                    this.offerPanel = null;
-                    console.log(response);
-                    this.getWorkFlows("offerSheet");
-                },
-                (error) => {
-                    console.log(error);
-                }
-            );
-        },
-        
-        handleLAPTab(){
-            this.openLeaseAgreementPreparation=null;
+        (error) => {
+          this.setProcessing(false);
+          console.log(error);
         }
+      );
+    },
 
-    }
+    saveTenantVetting(detailType) {
+      const options = {
+        data: {
+          pid: this.propertyDetailObj.pid,
+          buyerId: this.selectedBuyer.buyerId,
+          sellerId: this.propertyDetailObj.sellerId,
+          name: detailType,
+          data: {
+            IsTenantvettingapproved:
+              this.Employeeverify.IsTenantvettingapproved,
+            companyStatus: this.Employeeverify.companyStatus,
+            landlordVerification: this.Employeeverify.landlordVerification,
+            referralCheck: this.Employeeverify.referralCheck,
+            financialReview: this.Employeeverify.financialReview,
+            boardResolution: this.Employeeverify.boardResolution,
+            form01: this.Employeeverify.form01,
+            form15: this.Employeeverify.form15,
+            form20: this.Employeeverify.form20,
+            Articles: this.Employeeverify.Articles,
+            BRC: this.Employeeverify.BRC,
+          },
+        },
+      };
+      console.log(options);
 
+      Service.saveBuyerAppointmentDetails(
+        options,
+        (response) => {
+          console.log(response.data);
+          EventBus.emit("showToast", {
+            type: "success",
+            message: `Saved Changes`,
+            toastId: "00001",
+          });
+          this.openPanelTenant = null;
+          this.getWorkFlows(detailType);
+        },
+        (error) => {
+          console.log(error);
+        }
+      );
+    },
+    updateTenantVetting(detailType, id) {
+      const options = {
+        data: {
+          id: id,
+          pid: this.propertyDetailObj.pid,
+          buyerId: this.selectedBuyer.buyerId,
+          sellerId: this.propertyDetailObj.sellerId,
+          name: detailType,
+          data: {
+            IsTenantvettingapproved:
+              this.Employeeverify.IsTenantvettingapproved,
+            companyStatus: this.Employeeverify.companyStatus,
+            landlordVerification: this.Employeeverify.landlordVerification,
+            referralCheck: this.Employeeverify.referralCheck,
+            financialReview: this.Employeeverify.financialReview,
+            boardResolution: this.Employeeverify.boardResolution,
+            form01: this.Employeeverify.form01,
+            form15: this.Employeeverify.form15,
+            form20: this.Employeeverify.form20,
+            Articles: this.Employeeverify.Articles,
+            BRC: this.Employeeverify.BRC,
+          },
+        },
+      };
 
-}
+      Service.saveBuyerAppointmentDetails(
+        options,
+        (response) => {
+          console.log(response.data);
+          EventBus.emit("showToast", {
+            type: "success",
+            message: `Updated Changes`,
+            toastId: "00001",
+          });
+          this.openPanelTenant = null;
+          this.getWorkFlows(detailType);
+        },
+        (error) => {
+          console.log(error);
+        }
+      );
+    },
+
+    setTenantVetting() {
+      if (this.tenantVettingList.length > 0) {
+        const tenantVetting = this.tenantVettingList[0];
+        this.Employeeverify.IsTenantvettingapproved = tenantVetting.data
+          .IsTenantvettingapproved
+          ? tenantVetting.data.IsTenantvettingapproved
+          : false;
+        this.Employeeverify.companyStatus = tenantVetting.data.companyStatus
+          ? tenantVetting.data.companyStatus
+          : "Not Satisfied";
+        this.Employeeverify.landlordVerification = tenantVetting.data
+          .landlordVerification
+          ? tenantVetting.data.landlordVerification
+          : "Not Satisfied";
+        this.Employeeverify.referralCheck = tenantVetting.data.referralCheck
+          ? tenantVetting.data.referralCheck
+          : "Not Satisfied";
+        this.Employeeverify.financialReview = tenantVetting.data.financialReview
+          ? tenantVetting.data.financialReview
+          : "Not Satisfied";
+        this.Employeeverify.boardResolution = tenantVetting.data.boardResolution
+          ? tenantVetting.data.boardResolution
+          : "Pending";
+        this.Employeeverify.form01 = tenantVetting.data.form01
+          ? tenantVetting.data.form01
+          : "Pending";
+        this.Employeeverify.form15 = tenantVetting.data.form15
+          ? tenantVetting.data.form15
+          : "Pending";
+        this.Employeeverify.form20 = tenantVetting.data.form20
+          ? tenantVetting.data.form20
+          : "Pending";
+        this.Employeeverify.Articles = tenantVetting.data.Articles
+          ? tenantVetting.data.Articles
+          : "Pending";
+        this.Employeeverify.BRC = tenantVetting.data.BRC
+          ? tenantVetting.data.BRC
+          : "Pending";
+        console.log("Employeeverify", this.Employeeverify);
+      } else {
+        this.Employeeverify.IsTenantvettingapproved = false;
+        this.Employeeverify.companyStatus = "Not Satisfied";
+        this.Employeeverify.landlordVerification = "Not Satisfied";
+        this.Employeeverify.referralCheck = "Not Satisfied";
+        this.Employeeverify.financialReview = "Not Satisfied";
+        this.Employeeverify.boardResolution = "Pending";
+        this.Employeeverify.form01 = "Pending";
+        this.Employeeverify.form20 = "Pending";
+        this.Employeeverify.form15 = "Pending";
+        this.Employeeverify.Articles = "Pending";
+        this.Employeeverify.BRC = "Pending";
+      }
+    },
+
+    saveLeaseAS(detailType) {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          pid: this.propertyDetailObj.pid,
+          buyerId: this.selectedBuyer.buyerId,
+          sellerId: this.propertyDetailObj.sellerId,
+          name: detailType,
+          data: {
+            isLandlordAgreed: this.leaseAgreeementStatus.isLandlordAgreed,
+            isTenantAgreed: this.leaseAgreeementStatus.isTenantAgreed,
+            isRequestAdvancePaymentfromTenant:
+              this.leaseAgreeementStatus.isRequestAdvancePaymentfromTenant,
+          },
+        },
+      };
+      console.log(options);
+
+      Service.saveBuyerAppointmentDetails(
+        options,
+        (response) => {
+          console.log(response.data);
+          EventBus.emit("showToast", {
+            type: "success",
+            message: `Saved Changes`,
+            toastId: "00001",
+          });
+          this.openleaseASChecklistPanal = null;
+          this.getWorkFlows(detailType);
+          this.setProcessing(false);
+        },
+        (error) => {
+          console.log(error);
+        }
+      );
+    },
+    updateLeaseAS(detailType, id) {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          id: id,
+          pid: this.propertyDetailObj.pid,
+          buyerId: this.selectedBuyer.buyerId,
+          sellerId: this.propertyDetailObj.sellerId,
+          name: detailType,
+          data: {
+            isLandlordAgreed: this.leaseAgreeementStatus.isLandlordAgreed,
+            isTenantAgreed: this.leaseAgreeementStatus.isTenantAgreed,
+            isRequestAdvancePaymentfromTenant:
+              this.leaseAgreeementStatus.isRequestAdvancePaymentfromTenant,
+          },
+        },
+      };
+      console.log(options);
+      Service.saveBuyerAppointmentDetails(
+        options,
+        (response) => {
+          console.log(response.data);
+          EventBus.emit("showToast", {
+            type: "success",
+            message: `Updated Changes`,
+            toastId: "00001",
+          });
+          this.openleaseASChecklistPanal = null;
+          this.getWorkFlows(detailType);
+          this.setProcessing(false);
+        },
+        (error) => {
+          console.log(error);
+        }
+      );
+    },
+    setLeaseAgreemetStatus() {
+      if (this.leaseAgreemetStatusList.length > 0) {
+        let leaseASChecklist = this.leaseAgreemetStatusList[0];
+        this.leaseAgreeementStatus.isLandlordAgreed = leaseASChecklist.data
+          .isLandlordAgreed
+          ? leaseASChecklist.data.isLandlordAgreed
+          : false;
+        this.leaseAgreeementStatus.isTenantAgreed = leaseASChecklist.data
+          .isTenantAgreed
+          ? leaseASChecklist.data.isTenantAgreed
+          : false;
+        this.leaseAgreeementStatus.isRequestAdvancePaymentfromTenant =
+          leaseASChecklist.data.isRequestAdvancePaymentfromTenant
+            ? leaseASChecklist.data.isRequestAdvancePaymentfromTenant
+            : false;
+      } else {
+        this.leaseAgreeementStatus.isLandlordAgreed = false;
+        this.leaseAgreeementStatus.isTenantAgreed = false;
+        this.leaseAgreeementStatus.isRequestAdvancePaymentfromTenant = false;
+      }
+    },
+
+    saveLeaseASChecklist() {
+      if (this.leaseAgreemetStatusList.length > 0) {
+        this.updateLeaseAS(
+          "leaseAgreemetStatus",
+          this.leaseAgreemetStatusList[0].id
+        );
+      } else {
+        this.saveLeaseAS("leaseAgreemetStatus");
+      }
+    },
+
+    loadWorkflow(workflowType = WorkFlowEnums.INVENTORY) {
+      if (this.propertyDetailObj && this.selectedBuyer) {
+        this.setProcessing(true);
+        const options = {
+          data: {
+            pid: this.propertyDetailObj.pid,
+            buyerId: this.selectedBuyer.buyerId,
+            sellerId: this.propertyDetailObj.sellerId,
+            name: workflowType,
+          },
+        };
+        Service.getBuyerAppointments(
+          options,
+          (response) => {
+            console.log("Inventory Items :", response.data);
+            if (response.data.length > 0) {
+              if (workflowType === WorkFlowEnums.INVENTORY) {
+                if (response.data[0].data.inventoryItems.length > 8) {
+                  this.inventoryItems =
+                    response.data[0].data.inventoryItems.slice(0, 8);
+                } else {
+                  this.inventoryItems = response.data[0].data.inventoryItems;
+                }
+                // this.inventoryItems = response.data[0].data.inventoryItems;
+                this.inventoryWorkflowId = response.data[0].id;
+                this.getDocumentItems(this.inventoryItems);
+              } else if (workflowType === WorkFlowEnums.LEGAL_AGREEMENT) {
+                this.legalAgreementWorkflow = response.data[0];
+                this.legalAgreement = [response.data[0].data.agreementWithTags];
+                this.legalAgreementObject = {
+                  sharedWithLandlord:
+                    response.data[0].data.sharedWithLandlord != null
+                      ? response.data[0].data.sharedWithLandlord
+                      : false,
+                  landLordAgreed:
+                    response.data[0].data.landLordAgreed != null
+                      ? response.data[0].data.landLordAgreed
+                      : false,
+                  sharedWithTenant:
+                    response.data[0].data.sharedWithTenant != null
+                      ? response.data[0].data.sharedWithTenant
+                      : false,
+                };
+              } else if (workflowType === "transactionCoordination") {
+                // console.log("TRANSACTION----", response.data[0]);
+                this.transactionList = response.data;
+              }
+            } else {
+              if (workflowType === WorkFlowEnums.INVENTORY) {
+                this.inventoryItems = [];
+              } else if (workflowType === WorkFlowEnums.LEGAL_AGREEMENT) {
+                this.legalAgreementWorkflow = null;
+                this.legalAgreement = null;
+                this.legalAgreementObject = {
+                  sharedWithLandlord: false,
+                  landLordAgreed: false,
+                  sharedWithTenant: false,
+                };
+                console.log("Legal Agreement Items :" + response.data);
+              } else if (workflowType === "transactionCoordination") {
+                // console.log("TRANSACTION----NULL");
+                this.transactionList = [];
+              }
+            }
+
+            this.setProcessing(false);
+          },
+          (error) => {
+            console.log(error);
+            this.setProcessing(false);
+          }
+        );
+      }
+    },
+
+    saveWorkflow(id, workflowType = WorkFlowEnums.INVENTORY, data = {}) {
+      this.setProcessing(true);
+
+      const options = {
+        data: {
+          id: id,
+          pid: this.propertyDetailObj.pid,
+          buyerId: this.selectedBuyer.buyerId,
+          sellerId: this.propertyDetailObj.sellerId,
+          name: workflowType,
+          data: data,
+        },
+      };
+
+      Service.saveBuyerAppointmentDetails(
+        options,
+        (response) => {
+          if (workflowType === WorkFlowEnums.INVENTORY) {
+            this.inventoryItems = response.data.inventoryItems;
+            this.inventoryWorkflowId = response.data.id;
+          } else if (workflowType === WorkFlowEnums.LEGAL_AGREEMENT) {
+            this.legalAgreementWorkflow = response.data;
+            this.legalAgreement = [response.data.data.agreementWithTags];
+            this.legalAgreementObject = {
+              sharedWithLandlord: response.data.data.sharedWithLandlord,
+              landLordAgreed: response.data.data.landLordAgreed,
+              sharedWithTenant: response.data.data.sharedWithTenant,
+            };
+          }
+
+          this.setProcessing(false);
+          this.openLeaseAgreement = null;
+        },
+        (error) => {
+          console.log(error);
+          this.setProcessing(false);
+        }
+      );
+    },
+
+    deleteWorkflow(id, workflowType = WorkFlowEnums.INVENTORY) {
+      const options = {
+        id: id,
+        data: {},
+      };
+      Service.deleteWorkflow(
+        options,
+        (response) => {
+          console.log("deleteWorkflow", response.data);
+          if (workflowType === WorkFlowEnums.INVENTORY) {
+            this.inventoryItems = [];
+          } else if (workflowType === WorkFlowEnums.LEGAL_AGREEMENT) {
+            this.loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
+          }
+        },
+        (error) => {
+          console.log(error);
+        }
+      );
+    },
+
+    getWithCommas(data, currencyType = "LKR") {
+      return CommonFunctions.numberWithCommas(data, currencyType);
+    },
+
+    getDocumentItems(items) {
+      var tempArr = [];
+      if (items && items.length > 0) {
+        tempArr = items;
+        tempArr.forEach((element) => {
+          const options = {
+            isThumb: true,
+            id: element.image.documentId,
+          };
+          element.image.url =
+            Service.getMedia(options) + "&random=" + Math.random();
+        });
+      }
+
+      this.inventoryItems = tempArr;
+    },
+
+    saveAgreement(agreementWithTags, agreementText) {
+      console.log("saveAgreement", agreementText);
+
+      this.saveWorkflow(
+        this.legalAgreementWorkflow ? this.legalAgreementWorkflow.id : null,
+        WorkFlowEnums.LEGAL_AGREEMENT,
+        {
+          agreementWithTags: agreementWithTags,
+          agreementText: agreementText,
+          sharedWithLandlord: this.legalAgreementObject.sharedWithLandlord,
+          landLordAgreed: this.legalAgreementObject.landLordAgreed,
+          sharedWithTenant: this.legalAgreementObject.sharedWithTenant,
+        }
+      );
+
+      // if (this.propertyDetailObj && this.selectedBuyer) {
+      //     const options = {
+      //         data: {
+      //             id: this.legalAgreementWorkflow.id,
+      //             pid: this.propertyDetailObj.pid,
+      //             buyerId: this.selectedBuyer.buyerId,
+      //             sellerId: this.propertyDetailObj.sellerId,
+      //             name: WorkFlowEnums.LEGAL_AGREEMENT,
+      //             data: {
+      //                 agreementWithTags:agreementWithTags,
+      //                 agreementText: agreementText,
+      //                 sharedWithLandlord: this.legalAgreementObject.sharedWithLandlord,
+      //                 landLordAgreed: this.legalAgreementObject.landLordAgreed,
+      //                 sharedWithTenant: this.legalAgreementObject.sharedWithTenant,
+      //             }
+      //         }
+      //     };
+      //     Service.saveBuyerAppointmentDetails(
+      //         options,
+      //         (res) => {
+      //             this.setProcessing(false);
+      //             this.loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
+      //             console.log("saveInventory", res.data);
+      //         },
+      //         (err) => {
+      //             this.setProcessing(false);
+      //             console.log(err);
+      //         }
+      //     )
+      // }
+    },
+
+    saveAgreementDetails() {
+      this.saveWorkflow(
+        this.legalAgreementWorkflow.id,
+        WorkFlowEnums.LEGAL_AGREEMENT,
+        {
+          agreementWithTags: this.legalAgreementWorkflow.data.agreementWithTags,
+          agreementText: this.legalAgreementWorkflow.data.agreementText,
+          sharedWithLandlord: this.legalAgreementObject.sharedWithLandlord,
+          landLordAgreed: this.legalAgreementObject.landLordAgreed,
+          sharedWithTenant: this.legalAgreementObject.sharedWithTenant,
+        }
+      );
+    },
+
+    getLeaseAgreementTemplate() {
+      this.getCommon(() => {
+        this.showRichTextEditorPopup = true;
+      });
+    },
+
+    getCommon(next) {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          type: CommonEnums.AGREEMENT_CLAUSE,
+        },
+      };
+      Service.getCommonWithGated(
+        options,
+        (res) => {
+          if (res.data && res.data.length > 0) {
+            const propertyClass = this.propertyDetailObj.propertyClass;
+            console.log("propertyClass", propertyClass, res.data);
+            if (propertyClass === PropertyTypeEnums.APARTMENT) {
+              const legalAgreementPicked = res.data.find(
+                (item) => item.name === PropertyTypeEnums.APARTMENT
+              );
+              this.legalAgreement = [legalAgreementPicked.value.content];
+            } else if (
+              propertyClass === PropertyTypeEnums.COMMERCIAL_PROPERTY
+            ) {
+              const legalAgreementPicked = res.data.find(
+                (item) => item.name === PropertyTypeEnums.COMMERCIAL_PROPERTY
+              );
+              this.legalAgreement = [legalAgreementPicked.value.content];
+            } else if (propertyClass === PropertyTypeEnums.LAND) {
+              const legalAgreementPicked = res.data.find(
+                (item) => item.name === PropertyTypeEnums.LAND
+              );
+              this.legalAgreement = [legalAgreementPicked.value.content];
+            } else if (propertyClass === PropertyTypeEnums.HOUSE) {
+              const legalAgreementPicked = res.data.find(
+                (item) => item.name === PropertyTypeEnums.HOUSE
+              );
+              this.legalAgreement = [legalAgreementPicked.value.content];
+            }
+
+            if (next) {
+              next();
+            }
+          }
+
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+        }
+      );
+    },
+
+    updateOfferSheet(offer) {
+      const options = {
+        data: offer,
+      };
+      Service.saveBuyerAppointmentDetails(
+        options,
+        (response) => {
+          EventBus.emit("showToast", {
+            type: "success",
+            message: `Updated Changes`,
+            toastId: "00001",
+          });
+          this.offerPanel = null;
+          console.log(response);
+          this.getWorkFlows("offerSheet");
+        },
+        (error) => {
+          console.log(error);
+        }
+      );
+    },
+
+    handleLAPTab() {
+      this.openLeaseAgreementPreparation = null;
+    },
+  },
+};
 </script>
 <style scoped>
 .custom-panel {
-    padding: 0 !important;
-    /* Removes default padding */
-    margin: 0 !important;
-    /* Removes default margin */
+  padding: 0 !important;
+  /* Removes default padding */
+  margin: 0 !important;
+  /* Removes default margin */
 }
 
 .v-expansion-panel-text {
-    min-height: auto !important;
-    max-height: auto !important;
+  min-height: auto !important;
+  max-height: auto !important;
 }
 
 input {
-    background-color: white;
+  background-color: white;
 }
 </style>
