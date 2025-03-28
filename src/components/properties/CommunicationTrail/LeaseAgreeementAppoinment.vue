@@ -287,9 +287,9 @@ export default {
       dataObj: {
         transactionDetails: {
           startTime: null,
-                endTime: null,
-                date: null,
-                venue: null,
+          endTime: null,
+          date: null,
+          venue: null,
         },
         isSharedConfirmationEmail: false,
         isPaymentCollected: false,
@@ -325,9 +325,26 @@ export default {
     transactionDetailsObj: Object,
     propertyDetailObj: Object,
   },
+  watch: {
+    buyerId: {
+      handler(newValue, oldValue) {
+        if (newValue !== oldValue && (oldValue != null || newValue != null)) {
+          this.getCommon(CommonEnums.LEASE_AGREEMENT_APPOINTMENT_TEMPLATE);
+          this.getDetailLists();
+        }
+      },
+      deep: true,
+    },
+  },
   created() {
     this.getCommon(CommonEnums.LEASE_AGREEMENT_APPOINTMENT_TEMPLATE);
     this.getDetailLists();
+  },
+  mounted() {
+    EventBus.on("get-lease-agreement-appointment-details", this.getDetailLists);
+  },
+  beforeUnmount() {
+    EventBus.off("get-lease-agreement-appointment-details", this.getDetailLists);
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
@@ -392,7 +409,6 @@ export default {
         }
       );
     },
-
     saveDetails() {
       const dateEpoch =
         new Date(this.dataObj.paymentCollectedDate).getTime() / 1000;
@@ -451,8 +467,6 @@ export default {
           });
           this.$emit("close-panel");
           this.getDetailLists();
-        
-          
         },
         (error) => {
           console.log(error);
