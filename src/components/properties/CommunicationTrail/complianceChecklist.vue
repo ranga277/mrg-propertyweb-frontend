@@ -6,9 +6,6 @@
           Follow the compliance checklist below to create the email content that
           to be shared with the respective parties.
         </v-row>
-        <v-row no-gutters style="font-weight: bold">
-          Compliance Checklist - Email Content
-        </v-row>
         <v-checkbox
           label="Time date and venue for agreement execution agreed with the Landlord, Tenant and the lawyer"
           color="red-darken-3"
@@ -115,18 +112,8 @@
                     placeholder="Lease rent Rs."
                     hide-details
                     variant="outlined"
-                    v-on:keypress="
-                      blockFirstZero(
-                        $event,
-                        'leaseRentFee'
-                      )
-                    "
-                    @input="
-                      onInput(
-                        $event,
-                        'leaseRentFee'
-                      )
-                    "
+                    v-on:keypress="blockFirstZero($event, 'leaseRentFee')"
+                    @input="onInput($event, 'leaseRentFee')"
                   >
                   </v-text-field>
                 </v-row>
@@ -146,18 +133,8 @@
                     placeholder="Rent in Advance Rs."
                     hide-details
                     variant="outlined"
-                    v-on:keypress="
-                      blockFirstZero(
-                        $event,
-                        'rentInAdvance'
-                      )
-                    "
-                    @input="
-                      onInput(
-                        $event,
-                        'rentInAdvance'
-                      )
-                    "
+                    v-on:keypress="blockFirstZero($event, 'rentInAdvance')"
+                    @input="onInput($event, 'rentInAdvance')"
                   >
                   </v-text-field>
                 </v-row>
@@ -178,17 +155,9 @@
                     hide-details
                     variant="outlined"
                     v-on:keypress="
-                      blockFirstZero(
-                        $event,
-                        'securityDepositAmount'
-                      )
+                      blockFirstZero($event, 'securityDepositAmount')
                     "
-                    @input="
-                      onInput(
-                        $event,
-                        'securityDepositAmount'
-                      )
-                    "
+                    @input="onInput($event, 'securityDepositAmount')"
                   >
                   </v-text-field>
                 </v-row>
@@ -208,18 +177,8 @@
                     placeholder="Stamp Duty Rs."
                     hide-details
                     variant="outlined"
-                    v-on:keypress="
-                      blockFirstZero(
-                        $event,
-                        'stampDutyAmount'
-                      )
-                    "
-                    @input="
-                      onInput(
-                        $event,
-                        'stampDutyAmount'
-                      )
-                    "
+                    v-on:keypress="blockFirstZero($event, 'stampDutyAmount')"
+                    @input="onInput($event, 'stampDutyAmount')"
                   >
                   </v-text-field>
                 </v-row>
@@ -239,18 +198,8 @@
                     placeholder="50% of the Legal Fees Rs."
                     hide-details
                     variant="outlined"
-                    v-on:keypress="
-                      blockFirstZero(
-                        $event,
-                        'lesseeLegalFee'
-                      )
-                    "
-                    @input="
-                      onInput(
-                        $event,
-                        'lesseeLegalFee'
-                      )
-                    "
+                    v-on:keypress="blockFirstZero($event, 'lesseeLegalFee')"
+                    @input="onInput($event, 'lesseeLegalFee')"
                   >
                   </v-text-field>
                 </v-row>
@@ -306,18 +255,8 @@
                     placeholder="50% of the Legal Fees Rs."
                     hide-details
                     variant="outlined"
-                    v-on:keypress="
-                      blockFirstZero(
-                        $event,
-                        'lessorLegalFee'
-                      )
-                    "
-                    @input="
-                      onInput(
-                        $event,
-                        'lessorLegalFee'
-                      )
-                    "
+                    v-on:keypress="blockFirstZero($event, 'lessorLegalFee')"
+                    @input="onInput($event, 'lessorLegalFee')"
                   >
                   </v-text-field>
                 </v-row>
@@ -337,18 +276,8 @@
                     placeholder="Agency Fee Rs."
                     hide-details
                     variant="outlined"
-                    v-on:keypress="
-                      blockFirstZero(
-                        $event,
-                        'agencyFee'
-                      )
-                    "
-                    @input="
-                      onInput(
-                        $event,
-                        'agencyFee'
-                      )
-                    "
+                    v-on:keypress="blockFirstZero($event, 'agencyFee')"
+                    @input="onInput($event, 'agencyFee')"
                   >
                   </v-text-field>
                 </v-row>
@@ -356,6 +285,36 @@
             </v-row>
           </v-col>
         </div>
+        <v-row no-gutters> Email prepared and forwarded to </v-row>
+        <v-col class="pa-0 pl-2">
+          <v-checkbox
+            label="Landlord"
+            color="red-darken-3"
+            hide-details
+            density="compact"
+            v-model="dataObj.emailForwardedList"
+            :value="'Landlord'"
+            class="ma-0 pa-0"
+          ></v-checkbox>
+          <v-checkbox
+            label="Tenant"
+            color="red-darken-3"
+            hide-details
+            density="compact"
+            v-model="dataObj.emailForwardedList"
+            :value="'Tenant'"
+            class="ma-0 pa-0"
+          ></v-checkbox>
+          <v-checkbox
+            label="Notary"
+            color="red-darken-3"
+            hide-details
+            density="compact"
+            v-model="dataObj.emailForwardedList"
+            :value="'Notary'"
+            class="ma-0 pa-0"
+          ></v-checkbox>
+        </v-col>
         <v-row
           class="rowContainerWrapper pa-3"
           style="
@@ -410,6 +369,7 @@ export default {
         lessorLegalFee: 0,
         checkAgencyFee: false,
         agencyFee: 0,
+        emailForwardedList: [],
       },
       listId: null,
       leaseRentFeeFormatted: "",
@@ -428,6 +388,16 @@ export default {
   },
   created() {
     this.getDetailLists();
+  },
+  watch: {
+    buyerId: {
+      handler(newValue, oldValue) {
+        if (newValue !== oldValue && (oldValue != null || newValue != null)) {
+          this.getDetailLists();
+        }
+      },
+      deep: true,
+    },
   },
   methods: {
     actionClicked() {
@@ -474,12 +444,56 @@ export default {
             this.agencyFeeFormatted = this.formatProperties(
               this.dataObj.agencyFee
             );
+          } else {
+            this.resetData();
           }
         },
         (error) => {
           console.log(error);
         }
       );
+    },
+    resetData() {
+      this.dataObj = {
+        isTimeDateVenueAgreed: false,
+        isNicCopyBrought: false,
+        isWitnessArranged: false,
+
+        checkRegistrationCertiface: false,
+        checkResolutionPass: false,
+        checkLatestForm: false,
+        checkCurrentlyApplicableForm: false,
+        checkArticlesOfAssociation: false,
+
+        checkPaymentRealTime: false,
+        checkLeaseRent: false,
+        leaseRentFee: 0,
+        checkRentInAdvance: false,
+        rentInAdvance: 0,
+        checkSecurityDeposit: false,
+        securityDepositAmount: 0,
+        checkStampDuty: false,
+        stampDutyAmount: 0,
+        checkLesseeLegalFee: false,
+        lesseeLegalFee: 0,
+
+        checkHouseKeys: false,
+        checkInspection: false,
+        inspectionReport: "",
+        checkLessorLegalFee: false,
+        lessorLegalFee: 0,
+        checkAgencyFee: false,
+        agencyFee: 0,
+        emailForwardedList: [],
+      };
+      this.listId = null;
+      this.leaseRentFeeFormatted = "";
+      this.rentInAdvanceFormatted = "";
+      this.securityDepositAmountFormatted = "";
+      this.stampDutyAmountFormatted = "";
+      this.lesseeLegalFeeFormatted = "";
+      this.lessorLegalFeeFormatted = "";
+      this.agencyFeeFormatted = "";
     },
 
     saveDetails() {
@@ -505,7 +519,6 @@ export default {
           });
           this.getDetailLists();
           this.$emit("appointment-create-clicked");
-          
         },
         (error) => {
           console.log(error);

@@ -88,7 +88,6 @@
                 <div class="ml-8">
                   <label class="mr-2"><strong>End Time</strong></label>
                   <input
-                  
                     type="time"
                     id="time"
                     name="time"
@@ -137,27 +136,21 @@
               </v-col>
             </v-row> -->
 
-            <!-- <v-row class="d-flex">
-              <v-col cols="8" class="d-flex">
-                <label class="mr-3"><strong>Invitee</strong></label>
-                
-           <input type="text" placeholder="" v-model="eventData.Invitee"  class="rounded-lg pa-2" 
-                  style="
-                    width: 280px;
-                    height: 40px;
-                    border: none;
-                    outline: none;
-                    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-                   
-                  " />
+            <v-row class="d-flex">
+              <v-col cols="8" class="d-flex align-center">
+                <label class="mr-3"><strong>Notary's Email</strong></label>
 
                 <v-text-field
                   v-model="inputEmail"
+                  hide-details
+                  density="compact"
                   label="Enter a Email"
                   clearable
                   :rules="emailRules"
                 ></v-text-field>
                 <v-btn
+                  hide-details
+                  density="compact"
                   color="primary"
                   @click="addInvitee"
                   class="ma-2"
@@ -165,9 +158,9 @@
                   >Add</v-btn
                 >
               </v-col>
-            </v-row> -->
+            </v-row>
 
-            <!-- <v-row class="d-flex mt-1" no-gutters>
+            <v-row class="d-flex mt-1" no-gutters>
               <v-col cols="12" class="d-flex align-center">
                 <v-chip-group>
                   <v-chip
@@ -180,7 +173,7 @@
                   </v-chip>
                 </v-chip-group>
               </v-col>
-            </v-row> -->
+            </v-row>
 
             <!-- Location Selection -->
             <v-row class="d-flex ma-1">
@@ -189,8 +182,7 @@
                   ><strong
                     ><span class="mr-1">Location</span>
                     <!-- <span style="color: red">*</span> -->
-                    </strong
-                  ></label
+                  </strong></label
                 >
               </div>
 
@@ -345,9 +337,9 @@ export default {
       // selectedCalendar:null,
       selectedLocation: "",
       eventData: {
-        startDate: '',          
-        startTime: '',
-        endTime:'',
+        startDate: "",
+        startTime: "",
+        endTime: "",
         title: "Lease Agreement Appointment",
         description: "",
         selectedCalendar: "",
@@ -404,7 +396,7 @@ export default {
   },
   props: {
     dialogVisible: Boolean,
-    propertyDetailObj:Object,
+    propertyDetailObj: Object,
     calanderList: Array,
   },
   watch: {
@@ -413,9 +405,9 @@ export default {
       this.localDialogVisible = val; // Sync prop with local state
       if (!this.localDialogVisible) {
         this.eventData = {
-          startDate: '',            
-          startTime: '',
-          endTime: '',
+          startDate: "",
+          startTime: "",
+          endTime: "",
           title: "Lease Agreement Appointment",
           description: "",
           selectedCalendar: "",
@@ -428,22 +420,17 @@ export default {
     computedLocation(newVal) {
       this.locationPinValue = newVal; // Update the value reactively
     },
-    selectedLocation(newVal){
-      
-      if(newVal==='propertyLocation'){
-
-        this.eventData. requestObj.locationLatitude=this.propertyDetailObj.locationLatitude;
-        this.eventData. requestObj.locationLongitude=this.propertyDetailObj.locationLongitude;
-       
-
-
-      }else if(newVal==='bimsaraHO'){
-        this.eventData. requestObj.locationLatitude=6.918645239515895;
-        this.eventData. requestObj.locationLongitude=79.89480650658733;
-
+    selectedLocation(newVal) {
+      if (newVal === "propertyLocation") {
+        this.eventData.requestObj.locationLatitude =
+          this.propertyDetailObj.locationLatitude;
+        this.eventData.requestObj.locationLongitude =
+          this.propertyDetailObj.locationLongitude;
+      } else if (newVal === "bimsaraHO") {
+        this.eventData.requestObj.locationLatitude = 6.918645239515895;
+        this.eventData.requestObj.locationLongitude = 79.89480650658733;
       }
-    }
-
+    },
   },
   components: {
     SetAcceptableLocation,

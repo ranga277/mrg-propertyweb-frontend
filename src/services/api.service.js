@@ -1040,8 +1040,9 @@ class Service {
     // const accessToken = gapi.auth.getToken()?.access_token;
 
     // Search for a Google Form by name
-    const formName =propertyObj.propertyId + ": OFFER SHEET";
-    const query = `name = '${formName}' and mimeType = 'application/vnd.google-apps.form'`;
+    // const formName =propertyObj.propertyId + ": OFFER SHEET";
+    // const query = `name = '${formName}' and mimeType = 'application/vnd.google-apps.form'`;
+    const query = `name contains '${propertyObj.propertyId}' and mimeType = 'application/vnd.google-apps.form'`;
     const url = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(
       query
     )}`;
@@ -1056,8 +1057,8 @@ class Service {
       .then((data) => {
         const files = data.files || [];
         if (files.length > 0) {
-          console.log("Found Google Form:", files[0].id);
-          callback(files[0].id);
+          console.log("Found Google Form:", files);
+          callback(files);
         } else {
           console.log("No matching Google Form found.");
         }

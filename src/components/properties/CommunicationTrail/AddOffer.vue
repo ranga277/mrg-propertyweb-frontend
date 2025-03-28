@@ -1,11 +1,13 @@
 <template>
-  <v-dialog  max-width="800" v-model="dialog" style="min-width:700px;" persistent >
+ <v-dialog v-model="dialog" persistent max-width="800" >
+  
     <template v-slot:activator="{ props: activatorProps }">
       <v-btn v-bind="activatorProps" :disabled="!userEmail" @click="setDocument"> <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon> Offer Sheet</v-btn>
     </template>
-
-    <template v-slot:default="{ isActive }">
-      <v-container fill-height class="d-flex justify-center align-center">
+  
+    <template v-slot:default="{ isActive }" >
+    
+      <v-container fill-height class="d-flex justify-center align-center" >
         <v-card  class="pa-4" width="600">
 
           <v-card-title class="headline ma-2 d-flex">
@@ -14,10 +16,12 @@
             <v-spacer></v-spacer>
             <!-- Pushes the cross icon to the right -->
 
-            <v-icon @click="isActive.value = false">mdi-close</v-icon>
+            <v-icon @click="isActive.value = false; clearDoc()">mdi-close</v-icon>
+            
+        
           </v-card-title>
 
-          <v-card-text >
+          <v-card-text  style="max-height: 60vh; overflow-y: auto;">
             <!-- <v-row justify="center" no-gutters>
               <v-col cols="12" class="d-flex justify-center align-center">
                 <v-img :aspect-ratio="1" class="bg-white rounded" src="@/assets/img/googeForm.svg"
@@ -26,28 +30,27 @@
             </v-row> -->
             <v-row no-gutters>
   <v-col cols="12">
-    <v-radio-group v-if="currentGoogleFormId"
-    v-model="radioValue"
+    <v-radio-group  
+    v-model="selectedTemplate"
        
       color="red-darken-3" 
-      label="Created Offer Sheet"
+      label="Created Offer Sheets"
        class="bold-label"
     >
-    <div class="d-flex justify-center align-center"
-    :key="index" just >
+    <div class="d-flex justify-center align-center" v-for="(form, index) in currentGoogleForms"  :key="index" >
       <v-radio 
-        readonly
-        :label="propertyDetailObj.propertyId+': OFFER SHEET'" 
-        value="true">
+   
+        :label="form.name" 
+        :value="form.id">
       </v-radio>
-      <v-btn color="primary" variant="flat" style="height: 25px;" @click="openOfferSheetTamplate(currentGoogleFormId)">Link</v-btn>
+      <v-btn color="primary" variant="flat" style="height: 25px;" @click="openOfferSheetTamplate(form.id)">View</v-btn>
     </div>
      
     </v-radio-group>
-    <v-radio-group v-else
+    <v-radio-group 
       v-model="selectedTemplate" 
       color="red-darken-3" 
-      label="Select a Template"
+      label="Select From New Template"
        class="bold-label"
     >
     <div v-for="(template, index) in offerSheetTemplates" class="d-flex justify-center align-center"
@@ -57,7 +60,7 @@
         :label="template.name" 
         :value="template.id">
       </v-radio>
-      <v-btn color="primary" variant="flat" style="height: 25px;" @click="openOfferSheetTamplate(template.id)">Link</v-btn>
+      <v-btn color="primary" variant="flat" style="height: 25px;" @click="openOfferSheetTamplate(template.id)">View</v-btn>
     </div>
      
     </v-radio-group>
@@ -103,16 +106,16 @@
             </v-row>
 
 
-            <v-row v-if="currentGoogleFormId" justify="center" no-gutters class="ma-2">
+            <v-row  justify="center" no-gutters class="ma-2">
               <v-col cols="12" class="d-flex justify-center align-center">
-                <v-btn @click="shareGoogleForm" :disabled="controllCrate">Share the Offer Sheet</v-btn>
+                <v-btn @click="manageGoogleForm" :disabled="controllCrate || !selectedTemplate">Share the Offer Sheet</v-btn>
               </v-col>
             </v-row>
-            <v-row v-else justify="center" no-gutters class="ma-2">
+            <!-- <v-row v-else justify="center" no-gutters class="ma-2">
               <v-col cols="12" class="d-flex justify-center align-center">
                 <v-btn @click="createGoogleForm" :disabled="controllCrate">Create & Share the Offer Sheet </v-btn>
               </v-col>
-            </v-row>
+            </v-row> -->
 
           </v-card-text>
 
@@ -120,8 +123,9 @@
         </v-card>
       </v-container>
 
-
+    
     </template>
+ 
   </v-dialog>
 
 </template>
@@ -154,6 +158,7 @@ export default {
       seller:null,
       radioValue: "true",
       controllCrate:false,
+      currentGoogleForms:null,
     
     }
   },
@@ -182,6 +187,13 @@ export default {
   }
     },
   methods: {
+
+    clearDoc(){
+      this.dialog= false;
+      this.selectedTemplate=null;
+      // this.currentGoogleFormId=null;
+      // this.currentGoogleForms=null;
+    },
 
     setDocument(){
     this.searchGoogleForm(); 
@@ -226,6 +238,15 @@ export default {
       );
 
      
+    },
+
+    getSelectedTemplate(){
+      const selected = this.offerSheetTemplates.find(
+      (template) => template.id === this.selectedTemplate
+    );
+    return selected ;
+  
+
     },
 
     createGoogleForm() { 
@@ -367,7 +388,7 @@ export default {
               ? "(" + this.propertyDetailObj.propertyId + ")"
               : "");
     }
-    fileName = this.propertyDetailObj.propertyId + ": OFFER SHEET";
+    fileName = this.propertyDetailObj.propertyId + " : "+ this.getSelectedTemplate()?.name;
    
     
     const oprions={
@@ -570,7 +591,7 @@ setSellerName(item) {
 
         (res) => {
           // console.log("script excecuted>>>>>", res)
-          this.currentGoogleFormId=res
+          this.currentGoogleForms=res
         
          
 
@@ -586,6 +607,20 @@ setSellerName(item) {
 
       );
     },
+    manageGoogleForm(){
+   
+        const exists = this.offerSheetTemplates.some(template => template.id === this.selectedTemplate);
+        if(exists){
+          this.createGoogleForm();
+
+        }else{
+          this.currentGoogleFormId=this.selectedTemplate;
+          this.shareGoogleForm();
+        }     
+
+
+    },
+
     shareGoogleForm(){
     //  this.setBuyerEmail();
     this.controllCrate=true;
@@ -642,8 +677,11 @@ setSellerName(item) {
           
           this.dialog = false;
           this.controllCrate=false;
+         
           console.log(response.data);
           this.$emit("get-offers");
+          this.clearDoc();
+          
           
         },
         (error)=>{
