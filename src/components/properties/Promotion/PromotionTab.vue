@@ -63,7 +63,7 @@
           </v-btn>
         </v-row>
         <div style="display: flex; flex: 1 0 auto; height: 100px">
-          <v-row class="rowContainerWrapper" style="overflow-y: auto">
+          <v-row class="rowContainerWrapper" style="overflow-y: auto;height: 100%">
             <v-col
               cols="7"
               style="
@@ -334,7 +334,6 @@
                       multiple
                       :readonly="!canUpdate" 
                       :disabled="!canUpdate"
-                      color="#B12721"
                       width="300px"
                     ></v-date-picker>
                   </div>
@@ -4930,7 +4929,7 @@ export default {
           var data = res.data;
           if (type == CommonEnums.PROMOTION_PAPER_NAMES) {
             this.paperNamesList = [];
-            this.paperNamesList = ["Lankadeepa", "Mawbima"];
+            //this.paperNamesList = ["Lankadeepa", "Mawbima"];
             data.forEach((element) => {
               this.paperNamesList.push(element);
             });
@@ -4938,12 +4937,12 @@ export default {
           }
           if (type == CommonEnums.PROMOTION_PAPER_ADSIZES) {
             this.adSizeList = [];
-            this.adSizeList = [
-              "Classified",
-              "Full Box",
-              "Half Box",
-              "Double Box",
-            ];
+            // this.adSizeList = [
+            //   "Classified",
+            //   "Full Box",
+            //   "Half Box",
+            //   "Double Box",
+            // ];
             data.forEach((element) => {
               this.adSizeList.push(element);
             });
@@ -4952,11 +4951,11 @@ export default {
           }
           if (type == CommonEnums.PROMOTION_SITE_NAMES) {
             this.siteNamesList = [];
-            this.siteNamesList = [
-              "Ikman.lk",
-              "Lanka Property Web",
-              "Bimsara.lk",
-            ];
+            // this.siteNamesList = [
+            //   "Ikman.lk",
+            //   "Lanka Property Web",
+            //   "Bimsara.lk",
+            // ];
             data.forEach((element) => {
               this.siteNamesList.push(element);
             });
@@ -4970,7 +4969,7 @@ export default {
 
           if (type == CommonEnums.PROMOTION_SOCIAL_MEDIA_DEMOGRAPHICS) {
             this.demographicsList = [];
-            this.demographicsList = ["Location", "Age", "Gender"];
+            //this.demographicsList = ["Location", "Age", "Gender"];
             data.forEach((element) => {
               this.demographicsList.push(element);
             });
@@ -4992,7 +4991,7 @@ export default {
           }
           if (type == CommonEnums.PROMOTION_EFLYER_CARRIER) {
             this.CarrierList = [];
-            this.CarrierList = ["Email Distribution Services", "Whatsapp"];
+            //this.CarrierList = ["Email Distribution Services", "Whatsapp"];
             data.forEach((element) => {
               this.CarrierList.push(element);
             });
