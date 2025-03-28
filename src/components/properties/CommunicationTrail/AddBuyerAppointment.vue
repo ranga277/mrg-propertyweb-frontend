@@ -215,30 +215,7 @@
                                 class="ma-0 pa-0"
                               ></v-checkbox>
                             </v-col>
-                            <v-row no-gutters class="mt-n2 ml-n3">
-                              <v-col cols="12">
-                                <v-radio-group
-                                  color="red-darken-3"
-                                  v-model="appointment.data.appointmetStatus"
-                                >
-                                  <v-radio
-                                    label="Inspection Completed"
-                                    value="Inspection Completed"
-                                    class="ma-0 pa-0 mt-n1"
-                                  ></v-radio>
-                                  <v-radio
-                                    label="Inspection Rescheduled"
-                                    value="Inspection Rescheduled"
-                                    class="ma-0 pa-0 mt-n3"
-                                  ></v-radio>
-                                  <v-radio
-                                    label="Inspection Cancel"
-                                    value="Inspection Cancel"
-                                    class="ma-0 pa-0 mt-n3"
-                                  ></v-radio>
-                                </v-radio-group>
-                              </v-col>
-                            </v-row>
+                           
                           </v-row>
                         </div>
                       </v-col>
@@ -435,7 +412,31 @@
                           </v-row>
                         </div>
                       </v-col>
-                      <v-col cols="12" class="pa-0 ma-0">
+                      <!-- <v-row v-if="appointment.data.type == 'Accompanied'" no-gutters  style="background-color: white; padding:0px; margin: 0px;" > -->
+                              <v-col cols="12" v-if="appointment.data.type == 'Accompanied'" class="mt-3 ml-2 mb-n7">
+                                <v-radio-group
+                                  color="red-darken-3"
+                                  v-model="appointment.data.accompaniedInfo.appointmetStatus"
+                                >
+                                  <v-radio
+                                    label="Inspection Completed"
+                                    value="Inspection Completed"
+                                    class="ma-0 pa-0 mt-n1"
+                                  ></v-radio>
+                                  <v-radio
+                                    label="Inspection Rescheduled"
+                                    value="Inspection Rescheduled"
+                                    class="ma-0 pa-0 mt-n3"
+                                  ></v-radio>
+                                  <v-radio
+                                    label="Inspection Cancel"
+                                    value="Inspection Cancel"
+                                    class="ma-0 pa-0 mt-n3"
+                                  ></v-radio>
+                                </v-radio-group>
+                              </v-col>
+                            <!-- </v-row> -->
+                      <v-col cols="12" class="pa-0 ma-0 ">
                         <div style="border-radius: 5px; padding: 10px">
                           <p>Calendar event general note</p>
                           <v-row no-gutters class="mt-n3">
@@ -2056,7 +2057,7 @@ export default {
 
       inventoryItems: [],
       inventoryWorkflowId: null,
-
+      appointmetStatus:null,
       tenantInformed: null,
       isVehicleNumberChecked: false,
       isTenantInformed: false,
@@ -2151,6 +2152,16 @@ export default {
 
   methods: {
     clearDocument() {
+    //    this.openLeaseAgreementAppointmant=null;
+        // this.openBuyerAppointmant=null;
+        // this.openPanel= null;
+    //   this.offerPanel=null;
+    //   this.openPanelTenant= null;
+    //   this.openAppointmetPanal=null;
+    //   this.openleaseASChecklistPanal= null;
+    //   this.openLeaseAgreementPreparation= null;
+    //   this.openTransactionCoordination= null;
+    //   this.openLeaseAgreement= null;
       this.buyerOffers = [];
       this.selectedOfficer = null;
       this.slectedAppinmentType = null;
@@ -2194,6 +2205,7 @@ export default {
       eventData.accompaniedInfo.fieldOfficer = this.selectedOfficer;
       eventData.accompaniedInfo.isKeyWithUs = this.isKeyWithUs;
       eventData.accompaniedInfo.isKeyWithLandlord = this.isKeyWithLandlord;
+      eventData.accompaniedInfo.appointmetStatus = this.appointmetStatus;
 
       eventData.unaccompaniedInfo.tenantName = this.tenantName;
       eventData.unaccompaniedInfo.isTenantNameChecked =
@@ -2222,7 +2234,7 @@ export default {
         this.fieldOfficerConfirmedViaMobile;
       eventData.landlordConfirmedViaMobile = this.landlordConfirmedViaMobile;
       eventData.tenantConfirmedViaMobile = this.tenantConfirmedViaMobile;
-      eventData.appointmetStatus = this.appointmetStatus;
+      
 
       console.log("handleCreate");
       console.log(eventData);
@@ -2352,6 +2364,7 @@ export default {
             isKeyWithUs: appointment.data.accompaniedInfo?.isKeyWithUs || false,
             isKeyWithLandlord:
               appointment.data.accompaniedInfo?.isKeyWithLandlord || false,
+              appointmetStatus : appointment.data.accompaniedInfo?.appointmetStatus || null,
           };
         } else {
           baseData.data.unaccompaniedInfo = {
