@@ -1316,7 +1316,7 @@ export default {
     ...mapGetters(["getUser"]),
 
     sortedAppointments() {
-      const prefix = this.propertyDetailObj.pid + ":"; // Replace with your desired prefix
+      const prefix = this.propertyDetailObj.propertyId + ":"; // Replace with your desired prefix
 
       // Step 1: Filter appointments
       const filteredAppointments = this.appointments.filter((appointment) => {
@@ -1531,7 +1531,7 @@ export default {
       );
     },
     fetchAppointments() {
-      console.log("hlkkkkkkk");
+
 
       const options = {
         data: {
@@ -1603,7 +1603,7 @@ export default {
           : this.calendarId,
         data: {
           summary: eventData.title, // Event title
-          description: `${this.propertyDetailObj.pid}:${eventData.description}`, // Event description
+          description: `${this.propertyDetailObj.propertyId}:${eventData.description}`, // Event description
           start: {
             dateTime: datetimeStart, // Replace with dynamic start time
             timeZone: "Asia/Colombo", // Adjust timezone as needed
