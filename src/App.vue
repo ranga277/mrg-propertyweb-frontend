@@ -74,18 +74,6 @@ export default {
     targetGroupDialogClose() {
       this.showSetTargetGroup = false;
     },
-    //  initializeGapi() {
-    //   Service.init(
-    //     () => {
-    //       console.log("GAPI initialized successfully");
-    //       Service.signIn(
-    //         () => console.log("Signed in to google success"),
-    //         (error) => console.error("Sign-in error:", error)
-    //       );
-    //     },
-    //     (error) => console.error("Error initializing GAPI:", error)
-    //   );
-    // },
   },
 
   mounted() {
