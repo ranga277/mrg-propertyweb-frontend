@@ -256,7 +256,7 @@
                 class="rowContainerWrapper py-1"
                 style="display: flex; align-items: center"
               >
-                <v-col class="pa-0 pr-2" cols="4"> Schedule Dates </v-col>
+                <v-col class="pa-0 pr-2 text-wrap" cols="4"> Schedule Dates </v-col>
                 <v-col class="pa-0 pl-2 pt-1" cols="8">
                   <!-- <v-menu
                     ref="menu"
@@ -283,13 +283,55 @@
                       ></v-combobox>
                     <!-- </template> -->
                   <!-- </v-menu> -->
-                  <div class="width:50px;">
+                  <div class="width:40px;">
                     <v-date-picker
                       v-model="dates"
                       multiple
                       :readonly="!canUpdate" 
                       :disabled="!canUpdate"
-                      color="#B12721"
+                      width="300px"
+                    ></v-date-picker>
+                  </div>
+                </v-col>
+              </v-row>
+              <v-row
+                v-if="promotionObj.promotionType == 'E-flyer'"
+                class="rowContainerWrapper py-1"
+                style="display: flex; align-items: center"
+              >
+                <v-col class="pa-0 pr-2 text-wrap" cols="2">  </v-col>
+                <v-col class="pa-0 pl-2 pt-1" cols="10">
+                  <!-- <v-menu
+                    ref="menu"
+                    v-model="menu"
+                    :readonly="!canUpdate"
+                    variant="outlined"
+                    density="compact"
+                    :close-on-content-click="false"
+                    transition="scale-transition"
+                    offset-y
+                    min-width="auto"
+                  > -->
+                    <!-- <template v-slot:activator="{ on, attrs }"> -->
+                      <v-combobox
+                        v-model="dates"
+                        multiple
+                        chips
+                        small-chips
+                        readonly
+                        variant="outlined"
+                        density="compact"
+                        hide-details
+                        
+                      ></v-combobox>
+                    <!-- </template> -->
+                  <!-- </v-menu> -->
+                  <div class="width:40px;">
+                    <v-date-picker
+                      v-model="dates"
+                      multiple
+                      :readonly="!canUpdate" 
+                      :disabled="!canUpdate"
                       width="300px"
                     ></v-date-picker>
                   </div>
