@@ -125,6 +125,8 @@ import EventBus from "@/commons/EventBus";
 import globals from "@/globals";
 import { PropertyTypeEnums } from "@/commons/enums";
 import {mapGetters } from "vuex";
+import { CommonEnums } from "@/commons/enums";
+
 
 
 
@@ -152,6 +154,8 @@ export default {
       currentGoogleForms: null,
       ceoEmails:[],
       currentUserEmails:[],
+      signature :null,
+      emailBody:null,
 
     }
   },
@@ -168,7 +172,7 @@ export default {
     this.getOfferSheetTamplate();
     this.setDocument();
     this.getStaffList();
-
+    
 
   },
   watch: {
@@ -411,7 +415,7 @@ export default {
           (res) => {
             console.log("script excecuted>>>>>", res)
             this.currentGoogleFormId = res.data;
-            this.sendEmail();
+            this.getEmailTempalteDetail();
             
             // this.dialog = false;
 
@@ -477,7 +481,7 @@ export default {
 
 
       let toEmail = this.emailTo;
-      let cc = this.ccTo;
+      let cc = [...this.ccTo, ...this.currentUserEmails , ...this.ceoEmails]
       let formEmail = this.userEmail;
 
 
@@ -505,21 +509,22 @@ export default {
 
         const email = [
           "To:" + toEmail.join(", "),
-          "Cc:" + cc.join(","),
+          "Cc:" +  cc.join(","),
           "From:" + formEmail,
           "Subject: Property Offer Sheet",
           "MIME-Version: 1.0",
           "Content-Type: text/html; charset=UTF-8",
           "",
-          "<html>",
-          "<body>",
-          "<p>Hello,</p>",
-          "<p>Please fill out the form using the link below:</p>",
-          `<p><a href="https://docs.google.com/forms/d/${this.currentGoogleFormId}/viewform" target="_blank">Google Form</a></p>`,
-          "<p>Best regards,</p>",
-          "<p>Your Team</p>",
-          "</body>",
-          "</html>",
+          this.emailBody,
+          // "<html>",
+          // "<body>",
+          // "<p>Hello,</p>",
+          // "<p>Please fill out the form using the link below:</p>",
+          // `<p><a href="https://docs.google.com/forms/d/${this.currentGoogleFormId}/viewform" target="_blank">Google Form</a></p>`,
+          // "<p>Best regards,</p>",
+          // "<p>Your Team</p>",
+          // "</body>",
+          // "</html>",
         ].join("\n");
 
         console.log(email);
@@ -550,7 +555,7 @@ export default {
 
            
             this.createOfferSheet();
-            this.sendNotification();
+            // this.sendNotification();
 
 
           },
@@ -608,14 +613,15 @@ export default {
           "MIME-Version: 1.0",
           "Content-Type: text/html; charset=UTF-8",
           "",
-          "<html>",
-          "<body>",
-          "<p>Hello,</p>",
-          "<p>This is a notification of propery rent:</p>",
-          `<p><a href="https://docs.google.com/forms/d/${this.currentGoogleFormId}/viewform" target="_blank">Google Form</a></p>`,       
+          this.emailBody,
+          // "<html>",
+          // "<body>",
+          // "<p>Hello,</p>",
+          // "<p>This is a notification of propery rent:</p>",
+          // `<p><a href="https://docs.google.com/forms/d/${this.currentGoogleFormId}/viewform" target="_blank">Google Form</a></p>`,       
        
-          "</body>",
-          "</html>",
+          // "</body>",
+          // "</html>",
         ].join("\n");
 
         console.log(email);
@@ -690,11 +696,7 @@ export default {
         (res) => {
           // console.log("script excecuted>>>>>", res)
           this.currentGoogleForms = res
-
-
-
-
-
+          this.fetchSignature();
 
 
 
@@ -730,7 +732,8 @@ export default {
           message: "Offer sheet is being shared...",
           toastId: "00001",
         });
-        this.sendEmail();
+        this.getEmailTempalteDetail();
+       
         this.controllCrate = false;
       }
     },
@@ -897,6 +900,61 @@ export default {
           console.log(error);
         }
       );
+    },
+    getEmailTempalteDetail() {
+      console.log("getEmailTempalte");
+
+      const options = {
+        data: {
+          type: CommonEnums.OFFER_SHEET_EMAIL_BODY,
+          name: "Offer sheet email body",
+        },
+      };
+
+      Service.getEmailTempalteDetail(
+        options,
+        (response) => {
+          console.log("getEmailTempalte");   
+          this.emailBody = response.data.body;        
+          const buyerName = this.buyer.salutation+ this.buyer.displayText.split("-")[0]
+    
+          if (this.emailBody) {
+            this.emailBody = this.emailBody
+              .replace("BuyerName", buyerName)
+              .replace("SenderName", this.signature)
+              .replace("FormLink", `https://docs.google.com/forms/d/${this.currentGoogleFormId}/viewform`);
+              console.log("email Body",this.emailBody)
+              this.sendEmail();
+          } else {
+            console.error("emailBodydata is undefined or null");
+          }
+        
+        },
+        (error) => {
+          console.log("Error creating event:", error);
+        }
+      );
+    },
+    fetchSignature() {
+  
+      Service.fetchSignature(
+        {},
+        (resopnse) => {
+          //   console.log(">>>>>>>>Signature", signature);
+          this.signature = resopnse.data.sendAs[0].signature;
+         
+
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: "Error fetching signature: " + error,
+            toastId: "00003",
+          });
+          console.log("Error fetching signature:", error);
+        }
+      );
+
     },
 
   }
