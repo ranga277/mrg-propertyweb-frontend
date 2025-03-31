@@ -1222,7 +1222,7 @@ export default {
     this.getFullTotal();
     this.tempBudget = this.promotionPlanObj.promotionBudget;
     this.tempTotalCost = this.promotionPlanObj.totalCost;
-    this.getPromotionPlansList();
+    //this.getPromotionPlansList();
   },
   computed: {
     formattedTempBudget: {
