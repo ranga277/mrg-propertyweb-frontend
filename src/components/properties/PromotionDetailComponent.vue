@@ -1,15 +1,15 @@
 <template>
   
-    <!-- <div class="pa-4" style="flex: 1 0 auto; overflow-y: auto; height: 100px"> -->
+    <div class="pa-4" style="flex: 1 0 auto; overflow-y: auto; height: 100%">
     
     
     <v-row 
       class="rowContainerWrapper"
       style="border-radius: 10px; border: 1px solid #d3d3d3;height: 100%"
-      :style="{ 'overflow-y': scrollNotNeeded ? 'none' : 'auto' }"
+      
     >
       <v-col
-        cols="2"
+        cols="3"
         style="border-radius: 5px; display: flex; flex-direction: column"
         class="pa-1 d-flex main-v-card-border-color-class"
       >
@@ -413,7 +413,7 @@
         </div>
       </v-col>
       <v-col
-        cols="10"
+        cols="9"
         style="width: 500px; border-radius: 5px"
         class="pa-1 d-flex main-v-card-border-color-class"
       >
@@ -476,7 +476,7 @@
     </v-row>
     
   
-  <!-- </div> -->
+  </div>
   <!-- <v-dialog max-width="400px" v-model="totalDialogVisible" content-class="bottom-dialog-hey" scrollable persistent hide-overlay full-width transition="dialog-bottom-transition">
     <v-card style="border-radius:18px;">
           <v-card-title class="headline ma-3 d-flex">
@@ -1033,7 +1033,7 @@ export default {
             element.designCost + element.publisingCost + element.republishCost;
         }
       });
-      this.$emit("update-total", fullTotal);
+      //this.$emit("update-total", fullTotal);
       this.setProcessing(false);
       return fullTotal;
     },

@@ -673,7 +673,6 @@
           :pid="propertyDetailObj.pid"
           :isPublic="isPublic"
           :isBuyerRequirementMode="isBuyerRequirementMode"
-          @update-total="updateTotal"
         />
         <SalesAgreemenComponent
           :activeTab="activeTab"

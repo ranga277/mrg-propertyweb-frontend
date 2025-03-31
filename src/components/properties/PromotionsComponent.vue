@@ -3,12 +3,13 @@
     v-if="activeTab === tabType.PROMOTIONS"
     style="display: flex; flex-direction: column; height: 100%"
     class="ma-0 pa-0"
+    :style="{ 'overflow-y': scrollNotNeeded ? 'none' : 'auto' }"
   >
     <!-- <div class="pa-4" style="flex: 1 0 auto; overflow-y: auto; height: 100px"> -->
     <v-row class="ma-0 pa-0">
       <v-container class="ma-0 pa-0">
         <v-tabs v-model="selectedPlanTab" class="ma-0">
-          <v-tab v-for="(plan, index) in promotionPlansList" :key="index" 
+          <v-tab v-for="(plan, index) in promotionPlansList" :key="index" @click="tabChanged(plan)"
             >Promo Plan {{ index + 1 }}</v-tab
           >
           <v-tab @click="addNewPromotionPlan" :disabled="isAddButtonDisabled">
@@ -31,7 +32,7 @@
               <v-card class="my-0 py-0">
                 <v-card-text class="my-0 py-0">
                   <div style="font-weight: bold; font-size:16px;" class="pa-0 my-1">
-                Promotion Planning
+                Promotion Planning 
               </div>
 
                   <v-row>
@@ -42,12 +43,13 @@
                         placeholder="Set a date"
                         label="Promotion Deadline"
                         bg-color="white"
-                        :color="primaryColor"
+                        :readonly="!(n == promotionPlansList.length-1)"
                         v-model="item.promotionDeadline"
                         prepend-icon=""
                         :hide-actions="true"
                         append-inner-icon="$calendar"
                         hide-details
+                        required
                         :rules="[(v) => !!v || 'This field is required']"
                       :error="isSubmitted"
                       :error-messages="
@@ -72,9 +74,11 @@
                         hide-details
                         variant="outlined"
                         v-model="formattedTempBudget"
+                        :readonly="!(n == promotionPlansList.length-1)"
                         type="text"
                         density="compact"
                         label="Promotion Budget"
+                        required
                         :rules="[(v) => !!v || 'This field is required']"
                       :error="isSubmitted"
                       :error-messages="
@@ -112,7 +116,7 @@
                           style="
                             border-radius: 18px;
                             width: 400px;
-                            max-height: 80vh;
+                            min-height: 200px;
                             overflow: hidden;
                           "
                         >
@@ -127,7 +131,7 @@
                             style="
                               font-size: 15px;
                               overflow-y: auto;
-                              max-height: 60vh;
+                              min-height: 200px;
                               padding-right: 10px;
                             "
                           >
@@ -880,7 +884,13 @@
                       <v-checkbox
                         v-model="item.promotionTypes[key]"
                         :label="value.tabName"
+                        :readonly="!(n == promotionPlansList.length-1)"
                         hide-details
+                       required
+                      :error="isSubmitted"
+                      :error-messages="
+                        isSubmitted ? 'This field is required' : ''
+                      "
                         density="compact"
                         class="ma-0 pa-0 pr-1 checkbox-label-small"
                         
@@ -918,12 +928,11 @@
         </v-form>
       </v-container>
     </v-row>
-    <PromotionDetailComponent v-if="promotionPlansList.length != 0 && (promotionPlansList[promotionPlansList.length -1].promotionPlanId != '1')"
+    <PromotionDetailComponent v-if="promotionPlansList.length != 0 && (promotionPlanObj.promotionPlanId != '1')"
       :propertyDetailObj="propertyDetailObj"
       :pid="propertyDetailObj.pid"
       :promotionPlanObj="promotionPlanObj"
       :isPublic="isPublic"
-      @update-total="updateTotal"
       @updatePromotionsList="getPromotionPlan(promotionPlanObj.promotionPlanId)"
     />
   </div>
@@ -1006,7 +1015,7 @@ export default {
       promotionTypesList: [
         // "Paper Advertisement","Web Ads","Web Ad Promotions","Social Media","Onsite-Sign Board","Brochure/HandBill","E-flyer","Google Ads"
         {
-          tabName: "Paper Advertisement",
+          tabName: "Paper Ads",
           type: "Paper Advertisement",
         },
         {
@@ -1054,6 +1063,7 @@ export default {
       tempBudget: 0.0,
       tempTotalCost: 0.0,
       isLastPromotionDeadlinePassed: true,
+      isOneSelected: false,
     };
   },
   components: {
@@ -1332,11 +1342,16 @@ export default {
               this.selectedPlanTab
             );
             if (this.promotionPlansList.length > 0) {
-              // if (this.selectedTab == 1) {    //NEW item
+              // if (this.selectedTab == "NEW") {    //NEW item
               //   this.selectedTab =
               //     this.promotionsList[
               //       this.promotionsList.length - 1
               //     ].promotionId;
+              //     this.getPromotionPlan(
+              //     this.promotionsList[
+              //       this.promotionsList.length - 1
+              //     ].promotionId
+              //   );
               // }
               console.log("selected tab", this.selectedPlanTab);
               if (!this.selectedPlanTab) {
@@ -1367,8 +1382,9 @@ export default {
                   //if(emittedSelectedTab == "NEW")
                   // this.promotionPlanObj =
                   //   this.promotionPlansList[this.promotionPlansList.length - 1];
+                  console.log("selectedPlanTab", this.selectedPlanTab);  
                   this.getPromotionPlan(
-                    this.promotionPlansList[this.promotionPlansList.length - 1]
+                    this.promotionPlansList[this.promotionPlansList.length - 1].promotionPlanId
                   );
                   this.selectedPlanTab =
                     this.promotionPlansList[
@@ -1402,13 +1418,18 @@ export default {
         this.update(item);
       } else {
         this.isSubmitted = true;
-        if (
-          
-          item.promotionDeadline == null && item.promotionBudget == 0
-        ) {
+    //     this.promotionPlanObj.promotionTypes.forEach((element) => { 
+    //   if(element == true) {
+    //     this.isOneSelected = true;
+    //   }
+    // });
+    this.isOneSelected = Object.values(this.promotionPlanObj.promotionTypes).some(value => value === true);
+    console.log("isOneSelected",this.isOneSelected)
+        if ( (item.promotionDeadline == null) && (item.promotionBudget == 0.0) && !(this.isOneSelected)) {
           return; // Prevent saving if field is empty
         }
         else {
+          
           this.save(item);
         this.isSubmitted = false;
         }
@@ -1469,7 +1490,7 @@ export default {
             console.log(res.data);
             this.Alert.success("Promotion Plan created!", true);
             this.isAddButtonDisabled = false;
-            this.getPromotionPlansList(this.selectedPlanTab);
+            this.getPromotionPlansList("NEW");
             // this.deletedAttachments.forEach((element) => {
             //   this.deleteDocument(element);
             // });
@@ -1671,6 +1692,7 @@ export default {
       });
       this.selectedPlanTab =
           this.promotionPlansList.length - 1;
+          this.promotionPlanObj = this.promotionPlansList[this.promotionPlansList.length-1];
       }
       else {
         this.selectedPlanTab =
@@ -1854,7 +1876,7 @@ export default {
             element.designCost + element.publisingCost + element.republishCost;
         }
       });
-      this.$emit("update-total", fullTotal);
+      
       this.setProcessing(false);
       return fullTotal;
     },
@@ -1967,6 +1989,15 @@ export default {
     //       return [];
     //   }
   },
+  // requiredCategoriesRule() {
+  //   var isOneSelected = false;
+  //   this.promotionPlanObj.promotionTypes.forEach((element) => { 
+  //     if(element == true) {
+  //       isOneSelected = true;
+  //     }
+  //   });
+  //     return isOneSelected;
+  //   },
   // mounted() {
   //   EventBus.on("refresh-promotions-list", this.refresh);
   // },
@@ -1997,9 +2028,9 @@ export default {
   display: block;
 }
 
-.overlay-custom {
+/* .overlay-custom {
   position: absolute !important;
-}
+} */
 .checkbox-label-small ::v-deep(.v-label) {
   font-size: 12px !important;
 }

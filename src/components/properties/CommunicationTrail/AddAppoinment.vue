@@ -1,13 +1,14 @@
 <template>
   <div>
-    <v-dialog max-width="800px" v-model="localDialogVisible">
+    <v-dialog max-width="800px" v-model="localDialogVisible" persistent>
       <!-- Activator Button -->
       <template v-slot:activator="{ props: activatorProps }">
         <v-btn class="ma-1" v-bind="activatorProps">
-          <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon>
+          <v-icon start class="bg-grey rounded-lg " >mdi-plus</v-icon>
           Appointment
         </v-btn>
       </template>
+   
 
       <!-- Dialog Content -->
       <template v-slot:default="{ isActive }">
@@ -18,7 +19,7 @@
             <v-spacer></v-spacer>
             <!-- Pushes the cross icon to the right -->
 
-            <v-icon @click="isActive.value = false">mdi-close</v-icon>
+            <v-icon @click="isActive.value = false; resetForm()">mdi-close</v-icon>
           </v-card-title>
 
           <v-card-text class="ma-2">
@@ -302,7 +303,7 @@
           <v-card-actions class="ma-3">
             <v-spacer></v-spacer>
             <v-btn
-              @click="isActive.value = false"
+              @click="isActive.value = false ; resetForm()"
               style="color: red; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2)"
               >Cancel</v-btn
             >

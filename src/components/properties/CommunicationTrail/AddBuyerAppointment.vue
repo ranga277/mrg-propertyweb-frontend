@@ -925,8 +925,8 @@
         </v-expansion-panels>
       </v-container>
 
-      <v-container class="ma-0 mt-n6" v-model="offerPanel">
-        <v-expansion-panels expand focusable :disabled="!selectedBuyer">
+      <v-container class="ma-0 mt-n6" >
+        <v-expansion-panels expand focusable :disabled="!selectedBuyer" v-model="offerPanel">
           <v-expansion-panel class="ma-0">
             <v-expansion-panel-title>
               Offer Sheets
@@ -1648,7 +1648,7 @@
       </v-container>
 
       <v-container class="ma-0 mb-3 mt-n9">
-        <v-expansion-panels expand focusable :disabled="!selectedBuyer">
+        <v-expansion-panels expand focusable :disabled="!selectedBuyer" v-model="inventoryPanal">
           <v-expansion-panel>
             <v-expansion-panel-title>
               Inventory
@@ -2100,6 +2100,7 @@ export default {
       openEmailContent: null,
       openTransactionCoordination: null,
       openLeaseAgreement: null,
+      inventoryPanal:null,
       addpanal: null,
       tenantVettingList: [],
       Employeeverify: {
@@ -2170,14 +2171,15 @@ export default {
     clearDocument() {
     //    this.openLeaseAgreementAppointmant=null;
         // this.openBuyerAppointmant=null;
-        // this.openPanel= null;
-    //   this.offerPanel=null;
-    //   this.openPanelTenant= null;
+        this.openPanel= null;
+        this.offerPanel = null;
+      this.openPanelTenant= null;
     //   this.openAppointmetPanal=null;
-    //   this.openleaseASChecklistPanal= null;
-    //   this.openLeaseAgreementPreparation= null;
-    //   this.openTransactionCoordination= null;
-    //   this.openLeaseAgreement= null;
+   
+      this.openLeaseAgreementPreparation= null;
+      this.openTransactionCoordination= null;
+      this.openLeaseAgreement= null;
+      this.inventoryPanal = null;
       this.buyerOffers = [];
       this.selectedOfficer = null;
       this.slectedAppinmentType = null;
