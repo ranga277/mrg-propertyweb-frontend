@@ -16,7 +16,7 @@
           "
         >
           <v-btn
-            :disabled="item.promotionId != 1 && !isPromotionChanged"
+            
             @click="cancel"
             class="main-txt-color-class"
             variant="outlined"
@@ -47,7 +47,7 @@
             Delete
           </v-btn>
           <v-btn
-            :disabled="item.promotionId != 1 && !isPromotionChanged"
+            
             @click="actionButtonClicked"
             variant="outlined"
             style="
@@ -934,6 +934,20 @@
                     class="rowContainerWrapper mb-2"
                     style="display: flex; justify-content: flex-end; flex: 0"
                   >
+                    <v-btn
+                      @click="ViewPropertyImages"
+                      :readonly="!canUpdate"
+                      class="main-btn-theme-class mb-1"
+                      variant="outlined"
+                      style="
+                        font-weight: 600;
+                        display: flex;
+                        background-color: white;
+                      "
+                    >
+                      <v-icon class="mr-3">mdi-upload</v-icon>
+                      Property Images
+                    </v-btn>
                     <v-btn
                       @click="selectFiles"
                       :readonly="!canUpdate"
@@ -3064,6 +3078,135 @@
       </v-col>
     </v-row>
   </v-form>
+  <v-dialog
+    :retain-focus="false"
+    v-model="viewPropertyImagesDialog"
+    persistent
+    max-width="500"
+  >
+  <v-card>
+    <v-toolbar color="primaryColor" density="compact" :flat="true">
+        <v-toolbar-title
+          >Select Images</v-toolbar-title
+        >
+        <v-spacer></v-spacer>
+        <v-btn icon="mdi-close" @click="closePropertyImagesDialog"></v-btn>
+        <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
+      </v-toolbar>
+      <v-card-text class="mt-4 pb-0">
+      <div
+                    style="
+                      display: flex;
+                      flex-direction: column;
+                      flex: 1 0 auto;
+                      border-radius: 10px;
+                    "
+                    class="main-v-card-border-color-class mt-2"
+                  >
+                    <v-data-table
+                      show-select
+                      v-model="selectedPropertyImages"
+                      style="flex: 1 0 auto; overflow-y: auto; height: 200px"
+                      :headers="attachmentsTableHeaders"
+                      :loading="loading"
+                      :items="propertyImages"
+                      :fixed-header="true"
+                      class="custom-table"
+                      hide-default-footer
+                      hide-default-header
+                      @update:select="handleSelection"
+                    >
+                    <template v-slot:[`item.data-table-select`]="{ item }">
+    <v-checkbox
+      v-model="selectedItems"
+      :value="item"
+      @change="handleSelection(item, $event)"
+    ></v-checkbox>
+  </template>
+                      <template v-slot:[`item.name`]="props">
+                        <v-img
+                          width="50"
+                          v-if="
+                          props.item.status == 'NEW' &&
+                            props.item.received == false
+                          "
+                          src="@/assets/img/emptyDocIcon.svg"
+                        ></v-img>
+                        <v-img
+                          width="50"
+                          v-else-if="props.item.mediaType == 'pdf'"
+                          src="@/assets/img/pdfIcon.svg"
+                        ></v-img>
+                        <v-img
+                          width="50"
+                          v-else-if="props.item.mediaType == 'image'"
+                          src="@/assets/img/docIcon.svg"
+                        ></v-img>
+                      </template>
+                      <template v-slot:[`item.action`]="props">
+                        <div
+                          v-if="props"
+                          style="
+                            display: flex;
+                            align-items: center;
+                            gap: 5%;
+                            flex-wrap: wrap;
+                          "
+                        >
+                          <v-btn
+                            rounded
+                            variant="outlined"
+                            :color="btnColor"
+                            width="100px"
+                            @click.stop="viewDocument(props.item)"
+                            >View</v-btn
+                          >
+                          <!-- <v-icon
+                            class="mr-3"
+                            @click.stop="deleteAttachmentTemp(props.item)"
+                            :disabled="!canUpdate"
+                            >mdi-window-close</v-icon
+                          > -->
+                          <!-- <v-btn
+                                rounded
+                                variant="outlined"
+                                :color="primaryColor"
+                                width="100px"
+                                
+                                @click.stop="addPropertyImageToAttchemnts(props.item)"
+                                >Select</v-btn
+                              > -->
+                        
+                        </div>
+                      </template>
+                    </v-data-table>
+                  </div>
+      </v-card-text>
+      <v-card-actions class="px-9 pb-4 mt-5">
+        <v-btn
+          color="#B12721"
+          width="200px"
+          class="px-4"
+          variant="outlined"
+          rounded
+          @click="closePropertyImagesDialog"
+        >
+          Cancel
+        </v-btn>
+        <v-spacer></v-spacer>
+        <v-btn
+          color="#B12721"
+          class="px-4"
+          width="200px"
+          variant="flat"
+          rounded
+          @click="addPropertyImageToAttchments"
+        >
+          Confirm
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
   <ImageViewerDialog
     :title="'View Image'"
     :viewItem="viewItem"
@@ -3135,6 +3278,8 @@
       </v-card-actions>
     </v-card>
   </v-dialog>
+  
+  
 </template>
 
 <script>
@@ -3204,6 +3349,7 @@ export default {
       finalImageUrl: "",
       detailObj: {},
       attachments: [],
+      propertyImages: [],
       prevAttachments: null,
       attachmentsTableHeaders: [
         {
@@ -3268,12 +3414,15 @@ export default {
       isSubmitted: false,
       tempChecklistValues: [],
       canUpdate: true,
+      viewPropertyImagesDialog: false,
+      selectedPropertyImages: [],
     };
   },
   props: {
     item: Object,
     pid: String,
     promotionPlanId: String,
+    propertyDetailObj: Object,
   },
   computed: {
     isPromotionChanged() {
@@ -3417,6 +3566,9 @@ export default {
     },
     deep: true,
     immediate: true // Ensures it runs on component mount
+  },
+  selectedPropertyImages(newSelection) {
+    console.log("Selected Items:", newSelection);
   }
     //@change:modelValue="promotionTypeChanged(promotionObj.promotionType)"
     // pid: function (val) {
@@ -3431,6 +3583,7 @@ export default {
   },
   emits: ["addButtonDisable", "updatePromotionsList"],
   created() {
+    console.log("PropertyDetailObj:", this.propertyDetailObj);
     //console.log("Created item publishTime", this.item.publishTime);
     if (this.item.publishTime) {
       this.prePublishTime = this.item.publishTime;
@@ -4332,6 +4485,12 @@ export default {
           if (this.promotionObj.adContent) {
             this.attachments = this.promotionObj.adContent.attachments;
           }
+          if (this.propertyDetailObj.attachedPhotos) {
+            this.propertyImages = this.propertyDetailObj.attachedPhotos;
+          }
+          // this.propertyDetailObj.attachedPhotos.forEach((element) => {
+          // this.attachments.push(element);
+          // });
           if(!this.promotionObj.adContent) {
             this.promotionObj.adContent.text = "";
           }
@@ -4867,6 +5026,28 @@ export default {
       this.addItemObj.title = value;
       this.viewAddListItemDialog = true;
     },
+    ViewPropertyImages() {
+      this.viewPropertyImagesDialog = true;
+    },
+    closePropertyImagesDialog() {
+      this.viewPropertyImagesDialog = false;
+    },
+    addPropertyImageToAttchments() {
+      this.selectedPropertyImages.forEach((item) => {
+        console.log("Selected:",this.selectedPropertyImages);
+        console.log("Selected item:",item);
+        this.viewPropertyImagesDialog = false;
+          this.attachments.push(item);
+          });      
+    },
+    handleSelection(item, isSelected) {
+    if (isSelected) {
+      this.selectedPropertyImages.push(item);
+    } else {
+      this.selectedPropertyImages = this.selectedPropertyImages.filter(i => i.id !== item.id);
+    }
+    console.log("Selected Items:", this.selectedPropertyImages);
+  },
     pushAddItem() {
       this.addItemObj.value = this.inputMsg;
       switch (this.promotionObj.promotionType) {
@@ -5113,6 +5294,7 @@ export default {
         this.$forceUpdate(); // Force component re-render on resize
       });
     },
+    
   },
 };
 </script>

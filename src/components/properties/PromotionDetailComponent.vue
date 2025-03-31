@@ -449,6 +449,7 @@
             <PromotionTab
               :item="item"
               :pid="propertyDetailObj.pid"
+              :propertyDetailObj="propertyDetailObj"
               :promotionPlanId="promotionPlanObj.promotionPlanId"
               @addButtonDisable="isAddButtonDisabled = false"
               @updatePromotionsList="updatePromotionsList"
