@@ -355,12 +355,7 @@
                         " -> Signed"
                       }}
                     </div>
-                    <div
-                      class="info-text"
-                      v-else
-                    >
-                      : ---
-                    </div>
+                    <div class="info-text" v-else>: ---</div>
                   </v-row>
                 </v-col>
               </v-row>
@@ -562,16 +557,16 @@
               </template>
             </v-tabs>
           </div>
-          <!-- Green Dot Button (Online Status) -->
-          <div
-            @click="onButtonClick"
+          <!-- Online Status-->
+
+          <v-badge
             class="btn-online-status"
-            :style="{
-              'background-color': backgroundColor
-            }"
-          > <!-- Tooltip that appears when hovering over the green dot -->
-      <span class="tooltip-text">{{userEmail}}</span></div>
+            :color="backgroundColor"
+            :content="userEmail"
+            inline
+          ></v-badge>
         </div>
+
         <div
           style="
             display: flex;
@@ -822,7 +817,8 @@ export default {
       criteriaData: [],
       selectedCriteriaType: "",
       fullPromotionTotal: 0,
-      loggedIn: sessionStorage.getItem('loggedIn') === 'true'
+      loggedIn: sessionStorage.getItem("loggedIn") === "true",
+      userEmail: "",
     };
   },
 
@@ -849,12 +845,9 @@ export default {
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
-     backgroundColor() {
-      return this.loggedIn ? 'green' : 'red';
+    backgroundColor() {
+      return this.loggedIn ? "green" : "red";
     },
-     userEmail() {
-      return sessionStorage.getItem('userEmail');
-    }
   },
   created() {
     if (this.initSelectedTab && this.isPublic) {
@@ -927,8 +920,9 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
-    handleGoogleLogin(loggedIn){
+    handleGoogleLogin(loggedIn) {
       this.loggedIn = loggedIn;
+      this.userEmail = sessionStorage.getItem("userEmail");
     },
     viewLocation() {
       var obj = {};
@@ -1604,11 +1598,6 @@ export default {
   position: absolute;
   top: 10px;
   right: 10px;
-  width: 16px;
-  height: 16px;
-  background-color: red;
-  border-radius: 50%;
-  cursor: pointer;
   z-index: 10;
 }
 /* Tooltip text that appears on hover */
@@ -1621,7 +1610,7 @@ export default {
   border-radius: 12px;
   padding: 5px;
   position: absolute;
-  top: -25px;  /* Position the tooltip above the dot */
+  top: -25px; /* Position the tooltip above the dot */
   left: 50%;
   transform: translateX(-50%);
   font-size: 12px;

@@ -135,6 +135,30 @@
                 />
               </v-col>
             </v-row> -->
+            <v-row class="d-flex">
+                <v-col cols="3" class="d-flex">
+                  <v-chip 
+                  color="#32C818"
+                  text-color="amber darken-2"
+                  >Seller/Landlord</v-chip>        
+  
+                </v-col>
+                <v-col cols="4">
+                  <p>{{ propertyDetailObj.sellerName}}</p>
+                </v-col>
+              </v-row>
+              <v-row class="d-flex">
+                <v-col cols="3" class="d-flex">
+                  <v-chip 
+                  color="#1C6BF7"
+                  text-color="amber darken-2"
+                  >Buyer/Tenant</v-chip>          
+  
+                </v-col>
+                <v-col cols="4">
+                  <p>{{buyer.displayText}}</p>
+                </v-col>
+              </v-row>
 
             <v-row class="d-flex">
               <v-col cols="8" class="d-flex align-center">
@@ -325,6 +349,7 @@
 <script>
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
 import { DateTime } from "luxon";
+import Service from "@/services/api.service";
 
 export default {
   data() {
@@ -365,9 +390,13 @@ export default {
 
       locationPinValue: "",
       inputEmail: "",
+      seller: {},
 
       // emailList1: ["madu@gamil", "pasi@gail.com", "tharidu@gamail.com"]
     };
+  },
+  created() {
+    this.getSeller();
   },
   computed: {
     computedLocation() {
@@ -398,6 +427,7 @@ export default {
     dialogVisible: Boolean,
     propertyDetailObj: Object,
     calanderList: Array,
+    buyer: Object,
   },
   watch: {
     dialogVisible(val) {
@@ -437,6 +467,21 @@ export default {
   },
 
   methods: {
+    getSeller() {
+      const options = {
+        id: this.propertyDetailObj.sellerId,
+      };
+      console.log(options);
+      Service.getSeller(
+        options,
+        (response) => {
+          this.seller = response.data;
+        },
+        (error) => {
+          console.log("Error getting seller", error);
+        }
+      );
+    },
     addInvitee() {
       this.eventData.inviteesList = this.eventData.inviteesList || [];
       if (this.inputEmail.trim() !== "") {
@@ -482,6 +527,45 @@ export default {
     },
     handleClick() {
       // console.log(this.selectedCalendar);
+      if (this.buyer.buyerEmails.length > 0) {
+        if (
+          this.buyer.buyerEmails.filter((email) => email.type === "Primary")
+            .length > 0
+        ) {
+          this.buyer.buyerEmails
+            .filter((email) => email.type === "Primary")
+            .forEach((email) => {
+              // console.log("buyer email push", email.name);
+              this.eventData.inviteesList.push({ email: email.name });
+            });
+        } else {
+          this.Alert.error("Seller primary email is empty", true);
+          return;
+        }
+      } else {
+        this.Alert.error("Buyer has no emails added", true);
+        return;
+      }
+      if (this.seller.emails.length > 0) {
+        if (
+          this.seller.emails.filter((email) => email.type === "Primary")
+            .length > 0
+        ) {
+          this.seller.emails
+            .filter((email) => email.type === "Primary")
+            .forEach((email) => {
+              // console.log("seller email push", email.name);
+              this.eventData.inviteesList.push({ email: email.name });
+            });
+        } else {
+          this.Alert.error("Seller primary email is empty", true);
+          return;
+        }
+      } else {
+        this.Alert.error("Seller has no emails added", true);
+        return;
+      }
+      // console.log("eventdata", this.eventData);
       this.$emit("appointment-create-clicked", this.eventData);
       this.resetForm();
       // this.$emit("selected-calandar", this.selectedCalendar);

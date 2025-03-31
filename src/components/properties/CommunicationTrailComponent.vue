@@ -1421,28 +1421,28 @@ export default {
         );
       }
 
-      // Initialize GAPI if not already done
-      Service.init(
-        (user) => {
-          console.log("GAPI initialized successfully");
+      // // Initialize GAPI if not already done
+      // Service.init(
+      //   (user) => {
+      //     console.log("GAPI initialized successfully");
 
-          // If no user session exists, prompt for sign-in
-          if (!user) {
-            return Service.signIn(
-              () => {
-                this.$emit("logged-in",'true'); // Call your method AFTER successful sign-in
-                this.getCalendarsList(); // Then call getCalendarsList()
-              },
-              (error) => console.error("Sign-in error:", error)
-            );
-          }
+      //     // If no user session exists, prompt for sign-in
+      //     if (!user) {
+      //       return Service.signIn(
+      //         () => {
+      //           this.$emit("logged-in",'true'); // Call your method AFTER successful sign-in
+      //           this.getCalendarsList(); // Then call getCalendarsList()
+      //         },
+      //         (error) => console.error("Sign-in error:", error)
+      //       );
+      //     }
 
-          // User is already signed in
-          this.$emit("logged-in",'true'); 
-          this.getCalendarsList();
-        },
-        (error) => console.error("Error initializing GAPI:", error)
-      );
+      //     // User is already signed in
+      //     this.$emit("logged-in",'true'); 
+      //     this.getCalendarsList();
+      //   },
+      //   (error) => console.error("Error initializing GAPI:", error)
+      // );
     },
 
     disableAdd() {
