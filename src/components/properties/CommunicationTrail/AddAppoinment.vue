@@ -268,18 +268,23 @@
               <label class="mb-1 mt-3"><strong> General Note</strong> </label>
               <br />
 
-              <input
-                type="text"
-                v-model="eventData.description"
-                style="
-                  width: 750px;
-                  outline: none;
-                  border: 1px solid gainsboro;
-                  min-height: 100px;
-                  font-size: 12px;
-                "
-                class="rounded-lg pa-2"
-              />
+              <textarea
+  v-model="eventData.description"
+  style="
+    width: 750px;
+    outline: none;
+    border: 1px solid gainsboro;
+    min-height: 100px;
+    font-size: 12px;
+    text-align: center; /* Centers text horizontally */
+    display: flex;
+    align-items: center; /* Centers text vertically */
+    justify-content: center;
+    padding: 10px;
+  "
+  class="rounded-lg pa-2"
+></textarea>
+
             </v-row>
             <v-row class="ma-2">
               <v-expansion-panels>
