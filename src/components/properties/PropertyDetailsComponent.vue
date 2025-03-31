@@ -853,10 +853,6 @@ export default {
      backgroundColor() {
       return this.loggedIn ? 'green' : 'red';
     }
-    // ,
-    //  userEmail() {
-    //   return sessionStorage.getItem('userEmail');
-    // }
   },
   created() {
     if (this.initSelectedTab && this.isPublic) {
