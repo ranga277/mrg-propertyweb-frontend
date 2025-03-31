@@ -822,7 +822,8 @@ export default {
       criteriaData: [],
       selectedCriteriaType: "",
       fullPromotionTotal: 0,
-      loggedIn: sessionStorage.getItem('loggedIn') === 'true'
+      loggedIn: sessionStorage.getItem('loggedIn') === 'true',
+      userEmail:""
     };
   },
 
@@ -851,10 +852,11 @@ export default {
     ...mapGetters(["getUser", "getUserDetails"]),
      backgroundColor() {
       return this.loggedIn ? 'green' : 'red';
-    },
-     userEmail() {
-      return sessionStorage.getItem('userEmail');
     }
+    // ,
+    //  userEmail() {
+    //   return sessionStorage.getItem('userEmail');
+    // }
   },
   created() {
     if (this.initSelectedTab && this.isPublic) {
@@ -929,6 +931,7 @@ export default {
     ...mapActions(["setProcessing"]),
     handleGoogleLogin(loggedIn){
       this.loggedIn = loggedIn;
+      this.userEmail = sessionStorage.getItem('userEmail');
     },
     viewLocation() {
       var obj = {};
