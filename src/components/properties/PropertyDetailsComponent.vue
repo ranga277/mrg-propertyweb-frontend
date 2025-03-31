@@ -558,13 +558,13 @@
             </v-tabs>
           </div>
           <!-- Online Status-->
-
-          <v-badge
-            class="btn-online-status"
-            :color="backgroundColor"
-            :content="userEmail"
-            inline
-          ></v-badge>
+          <v-tooltip :text="userEmail" location="bottom">
+            <template #activator="{ props }">
+              <div class="btn-online-status" v-bind="props">
+                <v-icon :color="backgroundColor">mdi-account</v-icon>
+              </div>
+            </template>
+          </v-tooltip>
         </div>
 
         <div
@@ -846,7 +846,7 @@ export default {
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
     backgroundColor() {
-      return this.loggedIn ? "green" : "red";
+      return this.loggedIn ? "green" : "grey";
     },
   },
   created() {
@@ -1598,28 +1598,7 @@ export default {
   position: absolute;
   top: 10px;
   right: 10px;
-  z-index: 10;
-}
-/* Tooltip text that appears on hover */
-.tooltip-text {
-  visibility: hidden;
-  width: auto;
-  background-color: black;
-  color: white;
-  text-align: center;
-  border-radius: 12px;
-  padding: 5px;
-  position: absolute;
-  top: -25px; /* Position the tooltip above the dot */
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 12px;
-  white-space: nowrap;
-  z-index: 20;
-}
-
-/* Show tooltip when hovering over the button */
-.btn-online-status:hover .tooltip-text {
-  visibility: visible;
+  z-index: 1000;
+  cursor: pointer;
 }
 </style>

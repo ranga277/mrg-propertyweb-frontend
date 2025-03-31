@@ -681,7 +681,7 @@ class Service {
         if (authInstance.isSignedIn.get()) {
           // Restore session if user is already signed in
           user = authInstance.currentUser.get();
-          this.restoreSession(user);
+          // this.restoreSession(user);
         }
           callback(user);
         })
@@ -784,6 +784,9 @@ class Service {
         console.error("Error signing out:", error);
         if (errorCallback) errorCallback(error);
       });
+      // authInstance.disconnect().then(() => {
+      //   console.log("User access revoked");
+      // });
   }
 
   //Gmail

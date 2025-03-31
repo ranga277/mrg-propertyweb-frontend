@@ -2017,6 +2017,9 @@ export default {
             displayText: `${buyer.fullName} - ${buyer.mobileNumber}`,
             idNumber:buyer.idNumber,
             idType:buyer.idType,
+            salutation:buyer.salutation,
+
+        
                     }));
           // this.buyerList = JSON.parse(JSON.stringify(response.data));
           // console.log("@@@@@@@@@", this.buyerList);
