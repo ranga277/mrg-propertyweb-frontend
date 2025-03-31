@@ -1808,6 +1808,7 @@
                 v-if="!(transactionList.length > 0)"
                 :calanderList="calanderList"
                 class="ma-1 mt-n3 mb-n2 ml-2"
+                :buyer="selectedBuyer"
                 :propertyDetailObj="propertyDetailObj"
                 @appointment-create-clicked="handleLeaseAgreementCreate"
                 ref="childRef"
