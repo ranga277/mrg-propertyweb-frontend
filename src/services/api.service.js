@@ -16,7 +16,17 @@ class Service {
     // this.CLIENT_ID = "657511132973-s82jpsvmrbb7jmc7ivkvt8b9bvsaa2rm.apps.googleusercontent.com"; // Replace with your OAuth 2.0 Client ID
     // this.API_KEY = "AIzaSyD-jiXQIeSp4ynTxrujukPDQDVau_lAy_o"; // Replace with your API Key
     // this.SCOPES = "https://www.googleapis.com/auth/calendar";
-    this.initialized = false;
+    // this.initialized = false;
+    console.log("Constructor calling....");
+    this.init(
+      (user) => {
+        console.log("GAPI initialized successfully",user);
+      },
+      (error) =>{
+        this.initialized = false;
+        console.error("Error initializing GAPI:", error)
+      } 
+    );
   }
 
   login(options, callback, errorCallback) {
@@ -654,7 +664,7 @@ class Service {
     //   callback();
     //   return;
     // }
-    // if (this.initialized) return callback();
+    if (this.initialized) return callback();
     gapi.load("client:auth2", () => {
       gapi.client
         .init({
