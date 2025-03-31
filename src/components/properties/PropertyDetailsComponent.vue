@@ -558,7 +558,7 @@
             </v-tabs>
           </div>
           <!-- Online Status-->
-          <v-tooltip :text="userEmail" location="bottom">
+          <v-tooltip :text="userEmail?userEmail:'Please sign into your google account'" location="bottom">
             <template #activator="{ props }">
               <div class="btn-online-status" v-bind="props">
                 <v-icon :color="backgroundColor">mdi-account</v-icon>
