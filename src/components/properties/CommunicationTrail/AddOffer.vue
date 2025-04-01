@@ -772,7 +772,7 @@ export default {
 
         }
       }
-      Service.saveBuyerAppointmentDetails(
+      Service.AddAppointmentEvent(
         options,
         (response) => {
 

@@ -9,45 +9,55 @@
                 Lease Agreement Appointment
               </v-expansion-panel-title>
               <v-expansion-panel-text>
-                <v-row no-gutters>
-                  <v-col cols="3" class="pa-1">
-                    <v-row no-gutters>
-                      <div>Date</div>
-                      <v-col style="background-color: #eae0d566">
-                        : {{ dataObj.transactionDetails.date }}
-                      </v-col>
-                    </v-row>
-                  </v-col>
-                  <v-col cols="3">
-                    <v-row no-gutters>
-                      <div>Start Time</div>
-                      <v-col style="background-color: #eae0d566">
-                        : {{ dataObj.transactionDetails.startTime }}
-                      </v-col>
-                    </v-row>
-                    <v-row no-gutters>
-                      <div>End Time</div>
-                      <v-col style="background-color: #eae0d566">
-                        : {{ dataObj.transactionDetails.endTime }}
-                      </v-col>
-                    </v-row>
-                  </v-col>
-                  <v-col cols="6" class="pa-1">
-                    <v-row no-gutters>
-                      <div>Venue</div>
-                      <v-col style="background-color: #eae0d566">
-                        :
-                        <a
-                          :href="dataObj.transactionDetails.venue"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {{ dataObj.transactionDetails.venue }}
-                        </a>
-                      </v-col>
-                    </v-row>
-                  </v-col>
-                </v-row>
+                <v-col class="pa-1">
+                  <v-row no-gutters>
+                    <v-col cols="12" md="2"> Date </v-col>
+                    <v-col
+                      cols="12"
+                      md="10"
+                      style="background-color: #eae0d566"
+                    >
+                      : {{ dataObj.transactionDetails.date ? dataObj.transactionDetails.date : '---'}}
+                    </v-col>
+                  </v-row>
+                  <v-row no-gutters>
+                    <v-col cols="12" md="2"> Start Time </v-col>
+                    <v-col
+                      cols="12"
+                      md="10"
+                      style="background-color: #eae0d566"
+                    >
+                      : {{ dataObj.transactionDetails.startTime ? dataObj.transactionDetails.startTime : '---' }}
+                    </v-col>
+                  </v-row>
+                  <v-row no-gutters>
+                    <v-col cols="12" md="2"> End Time </v-col>
+                    <v-col
+                      cols="12"
+                      md="10"
+                      style="background-color: #eae0d566"
+                    >
+                      : {{ dataObj.transactionDetails.endTime ? dataObj.transactionDetails.endTime : '---' }}
+                    </v-col>
+                  </v-row>
+                  <v-row no-gutters>
+                    <v-col cols="12" md="2"> Venue </v-col>
+                    <v-col
+                      cols="12"
+                      md="10"
+                      style="background-color: #eae0d566"
+                    >
+                      :
+                      <a
+                        :href="dataObj.transactionDetails.venue"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                      {{ dataObj.transactionDetails.venue ? 'see location' : '---' }}
+                      </a>
+                    </v-col>
+                  </v-row>
+                </v-col>
               </v-expansion-panel-text>
             </v-expansion-panel>
           </v-expansion-panels>
@@ -290,6 +300,10 @@ export default {
           endTime: null,
           date: null,
           venue: null,
+          title: null,
+          description: null,
+          inviteesList: null,
+          appointmentType: null,
         },
         isSharedConfirmationEmail: false,
         isPaymentCollected: false,
@@ -341,12 +355,12 @@ export default {
     this.getDetailLists();
   },
   mounted() {
-    EventBus.on("get-lease-agreement-appointment-details", this.getDetailLists);
+    EventBus.on("get-lease-agreement-appointment-details", this.getDetailLists());
   },
   beforeUnmount() {
     EventBus.off(
       "get-lease-agreement-appointment-details",
-      this.getDetailLists
+      this.getDetailLists()
     );
   },
   computed: {
@@ -420,6 +434,10 @@ export default {
           endTime: null,
           date: null,
           venue: null,
+          title: null,
+          description: null,
+          inviteesList: null,
+          appointmentType: null,
         },
         isSharedConfirmationEmail: false,
         isPaymentCollected: false,
@@ -457,7 +475,7 @@ export default {
       };
       console.log(options);
 
-      Service.saveBuyerAppointmentDetails(
+      Service.AddAppointmentEvent(
         options,
         (response) => {
           console.log(response.data);
@@ -489,17 +507,18 @@ export default {
         },
       };
 
-      Service.saveBuyerAppointmentDetails(
+      Service.AddAppointmentEvent(
         options,
         (response) => {
-          console.log(response.data);
+          console.log( response.data);
+          // response;
           EventBus.emit("showToast", {
             type: "success",
             message: `Updated Changes`,
             toastId: "00001",
           });
-          this.$emit("close-panel");
           this.getDetailLists();
+          this.$emit("close-panel");
         },
         (error) => {
           console.log(error);

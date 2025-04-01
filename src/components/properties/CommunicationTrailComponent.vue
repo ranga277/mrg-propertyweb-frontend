@@ -404,7 +404,6 @@
                         v-if="newEntryUserType === 'Buyer'"
                       >
                         Buyer
-                      
                       </v-chip>
                       <p>{{ selectedCommunicationTrailEntry.ownerName }}</p>
                     </div>
@@ -437,7 +436,6 @@
                   ref="childRef"
                 >
                 </AddAppoinment>
-               
 
                 <!-- <AddBuyerAppointment 
                   v-if="newEntryUserType == 'Buyer' && propertyDetailObj.rentOrSell==='RENT'"
@@ -870,10 +868,12 @@
                 ref="childRef"
               >
               </AddAppoinment>
-              
 
               <AddBuyerAppointment
-                v-if="newEntryUserType == 'Buyer' && propertyDetailObj.rentOrSell==='RENT'"
+                v-if="
+                  newEntryUserType == 'Buyer' &&
+                  propertyDetailObj.rentOrSell === 'RENT'
+                "
                 :calanderList="calanderList"
                 :dialogVisible="dialogVisible"
                 :propertyDetailObj="propertyDetailObj"
@@ -1405,7 +1405,7 @@ export default {
       console.log("Calling initializeGapi>>>>>>>");
       // Check if the user is already logged in
       if (sessionStorage.getItem("loggedIn") == "true") {
-        this.$emit("logged-in",'true');
+        this.$emit("logged-in", "true");
         console.log("User is already signed in");
         return this.getCalendarsList();
       }
@@ -1414,9 +1414,9 @@ export default {
       if (Service.initialized) {
         return Service.signIn(
           () => {
-                this.$emit("logged-in",'true'); // Call your method AFTER successful sign-in
-                this.getCalendarsList(); // Then call getCalendarsList()
-              },
+            this.$emit("logged-in", "true"); // Call your method AFTER successful sign-in
+            this.getCalendarsList(); // Then call getCalendarsList()
+          },
           (error) => console.error("Sign-in error:", error)
         );
       }
@@ -1438,7 +1438,7 @@ export default {
       //     }
 
       //     // User is already signed in
-      //     this.$emit("logged-in",'true'); 
+      //     this.$emit("logged-in",'true');
       //     this.getCalendarsList();
       //   },
       //   (error) => console.error("Error initializing GAPI:", error)
@@ -1531,8 +1531,6 @@ export default {
       );
     },
     fetchAppointments() {
-
-
       const options = {
         data: {
           calendarId: this.calendarId,
@@ -1647,10 +1645,12 @@ export default {
           this.fetchAppointments();
 
           if (this.newEntryUserType === "Buyer") {
-            console.log("createDBEntrey");
+            // console.log("BeforecreateDBEntrey");
             this.createDBEntrey(eventData, response.data);
-            this.$refs.childRef.closePanal();
-            this.$refs.childRef.clearAddBuyer();
+            if (eventData.appointmentType != "leaseAgreementAppointment") {
+              this.$refs.childRef.closePanal();
+              this.$refs.childRef.clearAddBuyer();
+            }
           }
         },
         (error) => {
@@ -1666,118 +1666,178 @@ export default {
       // this.$refs.childRef.resetForm();
     },
     createDBEntrey(eventData, response) {
-      console.log("createDBEntrey");
+      console.log("createDBEntreyStart", eventData, response);
+      console.log("apoinmentType", eventData.appointmentType);
 
-      const options1 = {
-        data: {
-          pid: eventData.pid,
-          buyerId: eventData.buyerId,
-          sellerId: eventData.sellerId,
-          name: "appointment",
-          data: {
-            summary: response.summary,
-            description: response.description,
-            startTime: Math.floor(new Date(response.start.dateTime) / 1000),
-            endTime: Math.floor(new Date(response.end.dateTime) / 1000),
-            location: response.location,
-            attendees: response.attendees,
-            type: eventData.appointmentType,
-            accompaniedInfo: {
-              isDateSet: eventData.accompaniedInfo.isDateSet,
-              isLandlordAvaliable:
-                eventData.accompaniedInfo.isLandlordAvaliable,
-              isTenantAvailable: eventData.accompaniedInfo.isTenantAvailable,
-              isFieldOfficerAvailable:
-                eventData.accompaniedInfo.isFieldOfficerAvailable,
-              fieldOfficer: eventData.accompaniedInfo.fieldOfficer,
-              isKeyWithUs: eventData.accompaniedInfo.isKeyWithUs,
-              isKeyWithLandlord: eventData.accompaniedInfo.isKeyWithLandlord,
+      try {
+        console.log("TRY_CATCH");
+        var tempOptions = null;
+        if (eventData.appointmentType === "Accompanied") {
+          tempOptions = {
+            data: {
+              pid: eventData.pid,
+              buyerId: eventData.buyerId,
+              sellerId: eventData.sellerId,
+              name: "appointment",
+              data: {
+                summary: response.summary,
+                description: response.description,
+                startTime: Math.floor(new Date(response.start.dateTime) / 1000),
+                endTime: Math.floor(new Date(response.end.dateTime) / 1000),
+                location: response.location,
+                attendees: response.attendees,
+                type: eventData.appointmentType,
+                accompaniedInfo: {
+                  isDateSet: eventData.accompaniedInfo.isDateSet,
+                  isLandlordAvaliable:
+                    eventData.accompaniedInfo.isLandlordAvaliable,
+                  isTenantAvailable:
+                    eventData.accompaniedInfo.isTenantAvailable,
+                  isFieldOfficerAvailable:
+                    eventData.accompaniedInfo.isFieldOfficerAvailable,
+                  fieldOfficer: eventData.accompaniedInfo.fieldOfficer,
+                  isKeyWithUs: eventData.accompaniedInfo.isKeyWithUs,
+                  isKeyWithLandlord:
+                    eventData.accompaniedInfo.isKeyWithLandlord,
+                },
+                isLandlordTenantsContactsChecked:
+                  eventData.isLandlordTenantsContactsChecked,
+                isPropertyRefIdChecked: eventData.isPropertyRefIdChecked,
+                isGooglePinChecked: eventData.isGooglePinChecked,
+                landlordConfirmedViaEmail: eventData.landlordConfirmedViaEmail,
+                tenantConfirmedViaEmail: eventData.tenantConfirmedViaEmail,
+                fieldOfficerConfirmedViaEmail:
+                  eventData.fieldOfficerConfirmedViaEmai,
+                fieldOfficerConfirmedViaMobile:
+                  eventData.fieldOfficerConfirmedViaMobile,
+                landlordConfirmedViaMobile:
+                  eventData.landlordConfirmedViaMobile,
+                tenantConfirmedViaMobile: eventData.tenantConfirmedViaMobile,
+                appointmetStatus: eventData.tenantConfirmedViaMobile,
+              },
             },
-            isLandlordTenantsContactsChecked:
-              eventData.isLandlordTenantsContactsChecked,
-            isPropertyRefIdChecked: eventData.isPropertyRefIdChecked,
-            isGooglePinChecked: eventData.isGooglePinChecked,
-            landlordConfirmedViaEmail: eventData.landlordConfirmedViaEmail,
-            tenantConfirmedViaEmail: eventData.tenantConfirmedViaEmail,
-            fieldOfficerConfirmedViaEmail:
-              eventData.fieldOfficerConfirmedViaEmai,
-            fieldOfficerConfirmedViaMobile:
-              eventData.fieldOfficerConfirmedViaMobile,
-            landlordConfirmedViaMobile: eventData.landlordConfirmedViaMobile,
-            tenantConfirmedViaMobile: eventData.tenantConfirmedViaMobile,
-            appointmetStatus:eventData.tenantConfirmedViaMobile,
-          },
-        },
-      };
-      const options2 = {
-        data: {
-          pid: eventData.pid,
-          buyerId: eventData.buyerId,
-          sellerId: eventData.sellerId,
-          name: "appointment",
-          data: {
-            summary: response.summary,
-            description: response.description,
-            startTime: Math.floor(new Date(response.start.dateTime) / 1000),
-            endTime: Math.floor(new Date(response.end.dateTime) / 1000),
-            location: response.location,
-            attendees: response.attendees,
-            type: eventData.appointmentType,
-            unaccompaniedInfo: {
-              tenantName: eventData.unaccompaniedInfo?.tenantName || "",
-              isTenantNameChecked:
-                eventData.unaccompaniedInfo?.isTenantNameChecked || false,
-              tenantNIC: eventData.unaccompaniedInfo?.tenantNIC || "",
-              isTenantNICChecked:
-                eventData.unaccompaniedInfo?.isTenantNICChecked || false,
-              vehicleNumber: eventData.unaccompaniedInfo?.vehicleNumber || "",
-              isVehicleNumberChecked:
-                eventData.unaccompaniedInfo?.isVehicleNumberChecked || false,
+          };
+        } else if (eventData.appointmentType === "Unaccompanied") {
+          tempOptions = {
+            pid: eventData.pid,
+            buyerId: eventData.buyerId,
+            sellerId: eventData.sellerId,
+            name: "appointment",
+            data: {
+              summary: response.summary,
+              description: response.description,
+              startTime: Math.floor(new Date(response.start.dateTime) / 1000),
+              endTime: Math.floor(new Date(response.end.dateTime) / 1000),
+              location: response.location,
+              attendees: response.attendees,
+              type: eventData.appointmentType,
+              unaccompaniedInfo: {
+                tenantName: eventData.unaccompaniedInfo?.tenantName || "",
+                isTenantNameChecked:
+                  eventData.unaccompaniedInfo?.isTenantNameChecked || false,
+                tenantNIC: eventData.unaccompaniedInfo?.tenantNIC || "",
+                isTenantNICChecked:
+                  eventData.unaccompaniedInfo?.isTenantNICChecked || false,
+                vehicleNumber: eventData.unaccompaniedInfo?.vehicleNumber || "",
+                isVehicleNumberChecked:
+                  eventData.unaccompaniedInfo?.isVehicleNumberChecked || false,
 
-              landlordInformed: {},
+                landlordInformed: {},
 
-              isLandlordInformed:
-                eventData.unaccompaniedInfo?.isLandlordInformed || false,
-              isTenantInformed:
-                eventData.unaccompaniedInfo?.isTenantInformed || false,
-              tenantInformed: eventData.unaccompaniedInfo?.tenantInformed || "",
+                isLandlordInformed:
+                  eventData.unaccompaniedInfo?.isLandlordInformed || false,
+                isTenantInformed:
+                  eventData.unaccompaniedInfo?.isTenantInformed || false,
+                tenantInformed:
+                  eventData.unaccompaniedInfo?.tenantInformed || "",
+              },
+
+              isLandlordTenantsContactsChecked:
+                eventData.isLandlordTenantsContactsChecked,
+              isPropertyRefIdChecked: eventData.isPropertyRefIdChecked,
+              isGooglePinChecked: eventData.isGooglePinChecked,
+              landlordConfirmedViaEmail: eventData.landlordConfirmedViaEmail,
+              tenantConfirmedViaEmail: eventData.tenantConfirmedViaEmail,
+              fieldOfficerConfirmedViaEmail:
+                eventData.fieldOfficerConfirmedViaEmai,
+              fieldOfficerConfirmedViaMobile:
+                eventData.fieldOfficerConfirmedViaMobile,
+              landlordConfirmedViaMobile: eventData.landlordConfirmedViaMobile,
+              tenantConfirmedViaMobile: eventData.tenantConfirmedViaMobile,
+              appointmetStatus: eventData.tenantConfirmedViaMobile,
             },
-
-            isLandlordTenantsContactsChecked:
-              eventData.isLandlordTenantsContactsChecked,
-            isPropertyRefIdChecked: eventData.isPropertyRefIdChecked,
-            isGooglePinChecked: eventData.isGooglePinChecked,
-            landlordConfirmedViaEmail: eventData.landlordConfirmedViaEmail,
-            tenantConfirmedViaEmail: eventData.tenantConfirmedViaEmail,
-            fieldOfficerConfirmedViaEmail:
-              eventData.fieldOfficerConfirmedViaEmai,
-            fieldOfficerConfirmedViaMobile:
-              eventData.fieldOfficerConfirmedViaMobile,
-            landlordConfirmedViaMobile: eventData.landlordConfirmedViaMobile,
-            tenantConfirmedViaMobile: eventData.tenantConfirmedViaMobile,
-            appointmetStatus:eventData.tenantConfirmedViaMobile,
-          },
-        },
-      };
-      const options =
-        eventData.appointmentType === "Accompanied" ? options1 : options2;
-
-      Service.AddAppointmentEvent(
-        options,
-        (response) => {
-          console.log("createDBEntrey");
-          console.log(response);
-          this.$refs.childRef.getWorkFlows("appointment");
-        },
-        (error) => {
-          console.log("createDBEntreyError");
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
-          });
+          };
+        } else {
+          tempOptions = {
+            data: {
+              pid: eventData.pid,
+              buyerId: eventData.buyerId,
+              sellerId: eventData.sellerId,
+              name: "transactionCoordination",
+              data: {
+                transactionDetails: {
+                  startTime: new Date(
+                    response.start.dateTime
+                  ).toLocaleTimeString("en-US", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: true,
+                  }),
+                  endTime: new Date(response.end.dateTime).toLocaleTimeString("en-US", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: true,
+                  }),
+                  date: eventData.startDate,
+                  venue: response.location,
+                  title: response.summary,
+                  description: response.description,
+                  inviteesList: response.attendees,
+                  appointmentType: eventData.appointmentType,
+                },
+                isSharedConfirmationEmail: false,
+                isPaymentCollected: false,
+                paymentCollectedAmount: 0,
+                paymentCollectedDate: null,
+                isInvoicesGenerated: false,
+                isCommissionAgreementDetailsShared: false,
+                isLandlordPaymentDone: false,
+                isPostTransactionFollowupDone: false,
+                lesserEmailWithTags: null,
+                lesserEmailText: null,
+                lesseeEmailWithTags: null,
+                lesseeEmailText: null,
+              },
+            },
+          };
         }
-      );
+        const options = tempOptions;
+        console.log("OPTIONS", options);
+          Service.AddAppointmentEvent(
+          options,
+          (response) => {
+            console.log("createDBEntrey");
+            console.log(response);
+            if (eventData.appointmentType === "leaseAgreementAppointment") {
+              this.$refs.childRef.openTransactionCoordination = "transactionCoordination";
+              this.$refs.childRef.loadWorkflow("transactionCoordination");
+              EventBus.emit("get-lease-agreement-appointment-details");
+            } else {
+              this.$refs.childRef.getWorkFlows("appointment");
+            }
+          },
+          (error) => {
+            console.log("createDBEntreyError");
+            EventBus.emit("showToast", {
+              type: "error",
+              message: error,
+              toastId: "00001",
+            });
+          }
+        );
+      } catch (error) {
+        console.log("ERROR", error);
+      }
     },
 
     getCalendarIdBySummary(calendars, summary) {
@@ -2012,15 +2072,13 @@ export default {
         (response) => {
           console.log(response.data);
           this.buyerList = response.data.map((buyer) => ({
-            buyerId: buyer.buyerId, 
+            buyerId: buyer.buyerId,
             buyerEmails: buyer.emails,
             displayText: `${buyer.fullName} - ${buyer.mobileNumber}`,
-            idNumber:buyer.idNumber,
-            idType:buyer.idType,
-            salutation:buyer.salutation,
-
-        
-                    }));
+            idNumber: buyer.idNumber,
+            idType: buyer.idType,
+            salutation: buyer.salutation,
+          }));
           // this.buyerList = JSON.parse(JSON.stringify(response.data));
           // console.log("@@@@@@@@@", this.buyerList);
         },
