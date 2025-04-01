@@ -1723,7 +1723,7 @@ export default {
             pid: eventData.pid,
             buyerId: eventData.buyerId,
             sellerId: eventData.sellerId,
-            name: "Unaccompanied",
+            name: "appointment",
             data: {
               summary: response.summary,
               description: response.description,
