@@ -49,7 +49,7 @@
           >
             <v-tabs-window-item
               style="display: flex; flex-direction: column; flex: 1 0 auto"
-              v-for="(item ,n) in promotionPlansList"
+              v-for="(item, n) in promotionPlansList"
               :key="item.promotionPlanId"
               :value="item.promotionPlanId"
               class="ma-0 pa-0"
@@ -1190,6 +1190,7 @@ export default {
     isBuyerRequirementMode: Boolean,
     scrollNotNeeded: Boolean,
   },
+  emits: ["update-total"],
   watch: {
     propertyDetailObj: function (val) {
       if (Object.keys(val).length > 0 && !this.isPublic) {
@@ -1203,12 +1204,18 @@ export default {
     selectedPlanTab(newVal) {
       // const selectedPlan = this.promotionPlansList[newVal];
       // if (selectedPlan) {
-        if (newVal != "1") {
-          this.getPromotionPlan(newVal);
-      //  }
+      if (newVal != "1") {
+        this.getPromotionPlan(newVal);
+        //  }
         console.log("Changed plan", this.promotionPlanObj);
       }
-      
+    },
+    promotionPlanObj(newVal) {
+      // const selectedPlan = this.promotionPlansList[newVal];
+      // if (selectedPlan) {
+      this.promotionsList = newVal.promotions;
+
+      console.log("Changed plan Obj", this.promotionPlanObj);
     },
     //   selectedPlanTab: {
     //     handler(val) {
@@ -1277,16 +1284,17 @@ export default {
       this.selectedPlanTab = item.promotionPlanId;
       this.promotionPlanObj = item;
       if (item.promotionPlanId != "1") {
-      this.getPromotionPlan(item.promotionPlanId);
+        this.getPromotionPlan(item.promotionPlanId);
       }
       this.tempBudget = this.promotionPlanObj.promotionBudget;
-    this.tempTotalCost = this.promotionPlanObj.totalCost;
+      this.tempTotalCost = this.promotionPlanObj.totalCost;
       // this.refreshKey = Math.random();
     },
     // checkboxValueChanged(key, value, index) {
     //   this.promotionPlansList[index].promotionTypes[key] = value;
     // },
     getPromotionPlan(promotionPlanId) {
+      this.promotionsList = [];
       console.log("Promotion Plan ID", promotionPlanId);
       // const today = new Date().toISOString().split("T")[0];
       // const timeEpoch = new Date(
@@ -1512,7 +1520,11 @@ export default {
               this.selectedPlanTab = "";
             }
             console.log("Promotion list data:::::", this.promotionPlansList);
-            console.log("selectedPlanTab 2", this.selectedPlanTab);
+            console.log("selectedPlanTab 2", response.data);
+            this.$emit(
+              "update-total",
+              response.data[this.promotionPlansList.length - 1]
+            );
             this.setProcessing(false);
             this.refreshTabs();
           }
@@ -1817,15 +1829,18 @@ export default {
         this.selectedPlanTab = "1";
         this.promotionPlanObj =
           this.promotionPlansList[this.promotionPlansList.length - 1];
-          // this.tempBudget = this.promotionPlanObj.promotionBudget
-          //   .toString()
-          //   .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-          // this.tempTotalCost = this.promotionPlanObj.totalCost
-          //   .toString()
-          //   .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-         // console.log("NEW:::::::::", this.promotionPlanObj);
+        // this.tempBudget = this.promotionPlanObj.promotionBudget
+        //   .toString()
+        //   .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        // this.tempTotalCost = this.promotionPlanObj.totalCost
+        //   .toString()
+        //   .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        // console.log("NEW:::::::::", this.promotionPlanObj);
       } else {
-        this.selectedPlanTab = this.promotionPlansList[this.promotionPlansList.length - 1].promotionPlanId;
+        this.selectedPlanTab =
+          this.promotionPlansList[
+            this.promotionPlansList.length - 1
+          ].promotionPlanId;
         this.Alert.error(
           "Cannot create a new plan until the current plan deadline is passed !",
           true
@@ -1989,24 +2004,27 @@ export default {
     getFullTotal() {
       this.setProcessing(true);
       var fullTotal = 0.0;
-
-      this.promotionsList.forEach((element) => {
-        if (this.promotionsList.promotionId == 1) {
-          return fullTotal;
-        } else {
-          if (isNaN(element.designCost)) {
-            element.designCost = 0;
+      if (this.promotionsList) {
+        this.promotionsList.forEach((element) => {
+          if (this.promotionsList.promotionId == 1) {
+            return fullTotal;
+          } else {
+            if (isNaN(element.designCost)) {
+              element.designCost = 0;
+            }
+            if (isNaN(element.publisingCost)) {
+              element.publisingCost = 0;
+            }
+            if (isNaN(element.republishCost)) {
+              element.republishCost = 0;
+            }
+            fullTotal +=
+              element.designCost +
+              element.publisingCost +
+              element.republishCost;
           }
-          if (isNaN(element.publisingCost)) {
-            element.publisingCost = 0;
-          }
-          if (isNaN(element.republishCost)) {
-            element.republishCost = 0;
-          }
-          fullTotal +=
-            element.designCost + element.publisingCost + element.republishCost;
-        }
-      });
+        });
+      }
 
       this.setProcessing(false);
       return fullTotal;
@@ -2017,29 +2035,31 @@ export default {
         list: [],
       };
 
-      this.promotionsList.forEach((element) => {
-        if (this.promotionsList.promotionId == 1) {
-          return;
-        } else {
-          if (element.promotionType === type) {
-            subTypeObj.list.push(element);
-            if (isNaN(element.designCost)) {
-              element.designCost = 0;
+      if (this.promotionsList) {
+        this.promotionsList.forEach((element) => {
+          if (this.promotionsList.promotionId == 1) {
+            return;
+          } else {
+            if (element.promotionType === type) {
+              subTypeObj.list.push(element);
+              if (isNaN(element.designCost)) {
+                element.designCost = 0;
+              }
+              if (isNaN(element.publisingCost)) {
+                element.publisingCost = 0;
+              }
+              if (isNaN(element.republishCost)) {
+                element.republishCost = 0;
+              }
+              subTypeObj.fullTotal +=
+                element.designCost +
+                element.publisingCost +
+                element.republishCost;
+              subTypeObj.list.push(element);
             }
-            if (isNaN(element.publisingCost)) {
-              element.publisingCost = 0;
-            }
-            if (isNaN(element.republishCost)) {
-              element.republishCost = 0;
-            }
-            subTypeObj.fullTotal +=
-              element.designCost +
-              element.publisingCost +
-              element.republishCost;
-            subTypeObj.list.push(element);
           }
-        }
-      });
+        });
+      }
       return subTypeObj;
     },
     toggleDetails(type) {
