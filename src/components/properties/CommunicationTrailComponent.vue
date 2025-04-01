@@ -1719,10 +1719,11 @@ export default {
           };
         } else if (eventData.appointmentType === "Unaccompanied") {
           tempOptions = {
+            data: {
             pid: eventData.pid,
             buyerId: eventData.buyerId,
             sellerId: eventData.sellerId,
-            name: "appointment",
+            name: "Unaccompanied",
             data: {
               summary: response.summary,
               description: response.description,
@@ -1766,6 +1767,8 @@ export default {
               tenantConfirmedViaMobile: eventData.tenantConfirmedViaMobile,
               appointmetStatus: eventData.tenantConfirmedViaMobile,
             },
+          },
+          
           };
         } else {
           tempOptions = {
@@ -1812,7 +1815,7 @@ export default {
           };
         }
         const options = tempOptions;
-        console.log("OPTIONS", options);
+        console.log("OPTIONS1111", options);
           Service.AddAppointmentEvent(
           options,
           (response) => {
