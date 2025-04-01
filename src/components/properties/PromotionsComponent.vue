@@ -1999,8 +1999,8 @@ export default {
     getFullTotal() {
       this.setProcessing(true);
       var fullTotal = 0.0;
-
-      this.promotionsList.forEach((element) => {
+      if(this.promotionsList) {
+        this.promotionsList.forEach((element) => {
         if (this.promotionsList.promotionId == 1) {
           return fullTotal;
         } else {
@@ -2018,6 +2018,8 @@ export default {
         }
       });
 
+      }
+      
       this.setProcessing(false);
       return fullTotal;
     },
