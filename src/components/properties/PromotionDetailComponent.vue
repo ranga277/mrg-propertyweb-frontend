@@ -43,7 +43,7 @@
                       font-size: 12px;
                       white-space: normal;
                       word-break: break-word;
-                      text-align: center;
+                      text-align: left;
                       padding: 8px;
                       display: block;
                       width: 100%;
@@ -56,20 +56,32 @@
                         style="display: block; width: 100%; border-radius: 5px"
                         :style="
                           item.type === selectedTypeTab
-                            ? 'border: 2px solid black ;background-color: #F3A2A0;'
-                            : 'border: 1px solid gray ;'
+                            ? 'background-color: #F3A2A0;border: 1px solid #D3D3D3;'
+                            : 'border: 1px solid #D3D3D3 ;'
                         "
                       >
-                        <span class="tab-text">
-                          {{ item.tabName }}
-                        </span>
+                        <div
+                          style="
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                          "
+                        >
+                          <span class="tab-text">
+                            {{ item.tabName }}
+                          </span>
+                          <v-icon class="ml-2 mr-0">mdi-chevron-right</v-icon>
+                        </div>
                       </div>
 
                       <div
                         style="display: block; padding-left: 20px; width: 100%"
                       >
                         <v-tabs
-                          v-if="item.tabName == 'Paper Advertisement'"
+                          v-if="
+                            item.tabName == 'Paper Advertisement' &&
+                            expandedTab == item.type
+                          "
                           width="100%"
                           direction="vertical"
                           v-model="selectedTab"
@@ -80,6 +92,8 @@
                         >
                           <template v-slot:tab="{ item }">
                             <v-tab
+                              height="100%"
+                              width="100%"
                               :value="item.promotionId"
                               elevation="4"
                               style="
@@ -90,27 +104,41 @@
                                 font-size: 12px;
                                 white-space: normal;
                                 word-break: break-word;
-                                text-align: center;
+                                text-align: left;
                                 padding: 8px;
                                 display: block;
                                 width: 100%;
-                              "
-                              :style="
-                                item.promotionId === selectedTab
-                                  ? 'border: 2px solid;'
-                                  : 'border: 1px solid gray ;'
+                                border: 1px solid #d3d3d3;
                               "
                               selectedClass="custom-selected-sub-Tab"
                               class="mr-0 secondary-txt-color custom-tab"
                               @click="tabChanged(item)"
                             >
-                              {{ item.paperName }}
+                              <div style="display: block; width: 100%">
+                                <div
+                                  style="
+                                    display: flex;
+                                    justify-content: space-between;
+                                    align-items: left;
+                                  "
+                                >
+                                  <span class="tab-text">
+                                    {{ item.paperName }}
+                                  </span>
+                                  <v-icon class="ml-2 mr-0"
+                                    >mdi-chevron-right</v-icon
+                                  >
+                                </div>
+                              </div>
                               <!-- Promo Item {{ item.index + 1 }} -->
                             </v-tab>
                           </template>
                         </v-tabs>
                         <v-tabs
-                          v-if="item.tabName == 'Web Ads'"
+                          v-if="
+                            item.tabName == 'Web Ads' &&
+                            expandedTab == item.type
+                          "
                           width="100%"
                           direction="vertical"
                           v-model="selectedTab"
@@ -121,6 +149,8 @@
                         >
                           <template v-slot:tab="{ item }">
                             <v-tab
+                              height="100%"
+                              width="100%"
                               :value="item.promotionId"
                               elevation="4"
                               style="
@@ -135,23 +165,37 @@
                                 padding: 8px;
                                 display: block;
                                 width: 100%;
-                              "
-                              :style="
-                                item.promotionId === selectedTab
-                                  ? 'border: 2px solid;'
-                                  : 'border: 1px solid gray ;'
+                                border: 1px solid #d3d3d3;
                               "
                               selectedClass="custom-selected-sub-Tab"
                               class="mr-0 secondary-txt-color custom-tab"
                               @click="tabChanged(item)"
                             >
-                              {{ item.siteName }}
+                              <div style="display: block; width: 100%">
+                                <div
+                                  style="
+                                    display: flex;
+                                    justify-content: space-between;
+                                    align-items: left;
+                                  "
+                                >
+                                  <span class="tab-text">
+                                    {{ item.siteName }}
+                                  </span>
+                                  <v-icon class="ml-2 mr-0"
+                                    >mdi-chevron-right</v-icon
+                                  >
+                                </div>
+                              </div>
                               <!-- Promo Item {{ item.index + 1 }} -->
                             </v-tab>
                           </template>
                         </v-tabs>
                         <v-tabs
-                          v-if="item.tabName == 'Web Ad Promotions'"
+                          v-if="
+                            item.tabName == 'Web Ad Promotions' &&
+                            expandedTab == item.type
+                          "
                           width="100%"
                           direction="vertical"
                           v-model="selectedTab"
@@ -162,6 +206,8 @@
                         >
                           <template v-slot:tab="{ item }">
                             <v-tab
+                              height="100%"
+                              width="100%"
                               :value="item.promotionId"
                               elevation="4"
                               style="
@@ -176,23 +222,37 @@
                                 padding: 8px;
                                 display: block;
                                 width: 100%;
-                              "
-                              :style="
-                                item.promotionId === selectedTab
-                                  ? 'border: 2px solid;'
-                                  : 'border: 1px solid gray ;'
+                                border: 1px solid #d3d3d3;
                               "
                               selectedClass="custom-selected-sub-Tab"
                               class="mr-0 secondary-txt-colo custom-tabr"
                               @click="tabChanged(item)"
                             >
-                              {{ item.siteName }}
+                              <div style="display: block; width: 100%">
+                                <div
+                                  style="
+                                    display: flex;
+                                    justify-content: space-between;
+                                    align-items: left;
+                                  "
+                                >
+                                  <span class="tab-text">
+                                    {{ item.siteName }}
+                                  </span>
+                                  <v-icon class="ml-2 mr-0"
+                                    >mdi-chevron-right</v-icon
+                                  >
+                                </div>
+                              </div>
                               <!-- Promo Item {{ item.index + 1 }} -->
                             </v-tab>
                           </template>
                         </v-tabs>
                         <v-tabs
-                          v-if="item.tabName == 'Social Media'"
+                          v-if="
+                            item.tabName == 'Social Media' &&
+                            expandedTab == item.type
+                          "
                           direction="vertical"
                           v-model="selectedTab"
                           :items="socialMediaPromotionList"
@@ -203,6 +263,8 @@
                         >
                           <template v-slot:tab="{ item }">
                             <v-tab
+                              height="100%"
+                              width="100%"
                               :value="item.promotionId"
                               elevation="4"
                               style="
@@ -216,25 +278,37 @@
                                 padding: 8px;
                                 display: block;
                                 width: 100%;
-                              "
-                              :style="
-                                item.promotionId === selectedTab
-                                  ? 'border: 2px solid;'
-                                  : 'border: 1px solid gray ;'
+                                border: 1px solid #d3d3d3;
                               "
                               selectedClass="custom-selected-sub-Tab"
                               class="mr-0 secondary-txt-color custom-tab"
                               @click="tabChanged(item)"
                             >
-                              <span class="tab-text">
-                                {{ item.platformName }}
-                              </span>
+                              <div style="display: block; width: 100%">
+                                <div
+                                  style="
+                                    display: flex;
+                                    justify-content: space-between;
+                                    align-items: left;
+                                  "
+                                >
+                                  <span class="tab-text">
+                                    {{ item.platformName }}
+                                  </span>
+                                  <v-icon class="ml-2 mr-0"
+                                    >mdi-chevron-right</v-icon
+                                  >
+                                </div>
+                              </div>
                               <!-- Promo Item {{ item.index + 1 }} -->
                             </v-tab>
                           </template>
                         </v-tabs>
                         <v-tabs
-                          v-if="item.tabName == 'Onsite-Sign Board'"
+                          v-if="
+                            item.tabName == 'Onsite-Sign Board' &&
+                            expandedTab == item.type
+                          "
                           width="100%"
                           direction="vertical"
                           v-model="selectedTab"
@@ -245,6 +319,8 @@
                         >
                           <template v-slot:tab="{ item }">
                             <v-tab
+                              height="100%"
+                              width="100%"
                               :value="item.promotionId"
                               elevation="4"
                               style="
@@ -259,23 +335,37 @@
                                 padding: 8px;
                                 display: block;
                                 width: 100%;
-                              "
-                              :style="
-                                item.promotionId === selectedTab
-                                  ? 'border: 2px solid;'
-                                  : 'border: 1px solid gray ;'
+                                border: 1px solid #d3d3d3;
                               "
                               selectedClass="custom-selected-sub-Tab"
                               class="mr-0 secondary-txt-color custom-tab"
                               @click="tabChanged(item)"
                             >
-                              {{ item.promotionId }}
+                              <div style="display: block; width: 100%">
+                                <div
+                                  style="
+                                    display: flex;
+                                    justify-content: space-between;
+                                    align-items: left;
+                                  "
+                                >
+                                  <span class="tab-text">
+                                    {{ item.promotionId }}
+                                  </span>
+                                  <v-icon class="ml-2 mr-0"
+                                    >mdi-chevron-right</v-icon
+                                  >
+                                </div>
+                              </div>
                               <!-- Promo Item {{ item.index + 1 }} -->
                             </v-tab>
                           </template>
                         </v-tabs>
                         <v-tabs
-                          v-if="item.tabName == 'Brochure/HandBill'"
+                          v-if="
+                            item.tabName == 'Brochure/HandBill' &&
+                            expandedTab == item.type
+                          "
                           width="100%"
                           direction="vertical"
                           v-model="selectedTab"
@@ -286,6 +376,8 @@
                         >
                           <template v-slot:tab="{ item }">
                             <v-tab
+                              height="100%"
+                              width="100%"
                               :value="item.promotionId"
                               elevation="4"
                               style="
@@ -300,23 +392,37 @@
                                 padding: 8px;
                                 display: block;
                                 width: 100%;
-                              "
-                              :style="
-                                item.promotionId === selectedTab
-                                  ? 'border: 2px solid;'
-                                  : 'border: 1px solid gray ;'
+                                border: 1px solid #d3d3d3;
                               "
                               selectedClass="custom-selected-sub-Tab"
                               class="mr-0 secondary-txt-color custom-tab"
                               @click="tabChanged(item)"
                             >
-                              {{ item.promotionId }}
+                              <div style="display: block; width: 100%">
+                                <div
+                                  style="
+                                    display: flex;
+                                    justify-content: space-between;
+                                    align-items: left;
+                                  "
+                                >
+                                  <span class="tab-text">
+                                    {{ item.promotionId }}
+                                  </span>
+                                  <v-icon class="ml-2 mr-0"
+                                    >mdi-chevron-right</v-icon
+                                  >
+                                </div>
+                              </div>
                               <!-- Promo Item {{ item.index + 1 }} -->
                             </v-tab>
                           </template>
                         </v-tabs>
                         <v-tabs
-                          v-if="item.tabName == 'E-flyer'"
+                          v-if="
+                            item.tabName == 'E-flyer' &&
+                            expandedTab == item.type
+                          "
                           width="100%"
                           direction="vertical"
                           v-model="selectedTab"
@@ -327,6 +433,8 @@
                         >
                           <template v-slot:tab="{ item }">
                             <v-tab
+                              height="100%"
+                              width="100%"
                               :value="item.promotionId"
                               elevation="4"
                               style="
@@ -341,23 +449,37 @@
                                 padding: 8px;
                                 display: block;
                                 width: 100%;
-                              "
-                              :style="
-                                item.promotionId === selectedTab
-                                  ? 'border: 2px solid;'
-                                  : 'border: 1px solid gray ;'
+                                border: 1px solid #d3d3d3;
                               "
                               selectedClass="custom-selected-sub-Tab"
                               class="mr-0 secondary-txt-color custom-tab"
                               @click="tabChanged(item)"
                             >
-                              {{ item.promotionId }}
+                              <div style="display: block; width: 100%">
+                                <div
+                                  style="
+                                    display: flex;
+                                    justify-content: space-between;
+                                    align-items: left;
+                                  "
+                                >
+                                  <span class="tab-text">
+                                    {{ item.promotionId }}
+                                  </span>
+                                  <v-icon class="ml-2 mr-0"
+                                    >mdi-chevron-right</v-icon
+                                  >
+                                </div>
+                              </div>
                               <!-- Promo Item {{ item.index + 1 }} -->
                             </v-tab>
                           </template>
                         </v-tabs>
                         <v-tabs
-                          v-if="item.tabName == 'Google Ads'"
+                          v-if="
+                            item.tabName == 'Google Ads' &&
+                            expandedTab == item.type
+                          "
                           width="100%"
                           direction="vertical"
                           v-model="selectedTab"
@@ -368,6 +490,8 @@
                         >
                           <template v-slot:tab="{ item }">
                             <v-tab
+                              height="100%"
+                              width="100%"
                               :value="item.promotionId"
                               elevation="4"
                               style="
@@ -382,17 +506,29 @@
                                 padding: 8px;
                                 display: block;
                                 width: 100%;
-                              "
-                              :style="
-                                item.promotionId === selectedTab
-                                  ? 'border: 2px solid;'
-                                  : 'border: 1px solid gray ;'
+                                border: 1px solid #d3d3d3;
                               "
                               selectedClass="custom-selected-sub-Tab"
                               class="mr-0 secondary-txt-color custom-tab"
                               @click="tabChanged(item)"
+                              :append-icon="mdi - arrow - expand"
                             >
-                              {{ item.promotionId }}
+                              <div style="display: block; width: 100%">
+                                <div
+                                  style="
+                                    display: flex;
+                                    justify-content: space-between;
+                                    align-items: left;
+                                  "
+                                >
+                                  <span class="tab-text">
+                                    {{ item.promotionId }}
+                                  </span>
+                                  <v-icon class="ml-2 mr-0"
+                                    >mdi-chevron-right</v-icon
+                                  >
+                                </div>
+                              </div>
                               <!-- Promo Item {{ item.index + 1 }} -->
                             </v-tab>
                           </template>
@@ -593,6 +729,8 @@ export default {
       selectedTypeTab: "",
       tempPromotionPlanId: "3e236e41-e9bc-4365-aaf1-e51169518da5",
       emittedSelectedTab: "",
+      expandTabs: false,
+      expandedTab: "",
     };
   },
   components: {
@@ -651,6 +789,8 @@ export default {
     tabTypeChanged(item) {
       //this.x = item.promotionId;
       this.selectedTypeTab = item;
+      this.expandedTab = item;
+      //this.expandTabs = !this.expandTabs;
       // this.refreshKey = Math.random();
     },
     tabChanged(item) {
