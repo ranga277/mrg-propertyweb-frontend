@@ -2060,7 +2060,7 @@ export default {
     },
 
     getPopertiBuyerList() {
-      // console.log("hiii");
+ 
 
       const options = {
         id: this.propertyDetailObj.pid,
