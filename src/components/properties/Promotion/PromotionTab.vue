@@ -337,7 +337,7 @@
                   </div>
                 </v-col>
               </v-row>
-              <v-row
+              <!-- <v-row
                 v-if="promotionObj.promotionType == 'Paper Advertisement'"
                 class="rowContainerWrapper py-1"
                 style="display: flex; align-items: center"
@@ -380,7 +380,7 @@
                     ></v-date-picker>
                   </div>
                 </v-col>
-              </v-row>
+              </v-row> -->
               <!-- <v-row
                 v-if="
                   promotionObj.promotionType == 'Paper Advertisement' ||
@@ -3423,8 +3423,10 @@ export default {
     pid: String,
     promotionPlanId: String,
     propertyDetailObj: Object,
+    selectedTab: String,
   },
   computed: {
+    
     isPromotionChanged() {
       // console.log(
       //   "PromotionObj publishTime",
@@ -3533,11 +3535,17 @@ export default {
     },
   },
   watch: {
-    // selectedTab: function (val) {
-    //   if (val && val == this.item.promotionId) {
-    //     // this.getBuyerRequirement();
-    //     // this.getBuyerRequirementShareList();
-    //   }
+    selectedTab: function (val) {
+      if (val && val == this.item.promotionId) {
+          if (this.item.promotionId != 1) {
+      this.getPromotion();
+    }
+      }
+    },
+    // item() {
+    //   if (this.item.promotionId != 1) {
+    //   this.getPromotion();
+    // }
     // },
     promotionObj: function (val) {
       if (val && val == this.item.promotionId) {
@@ -3545,6 +3553,7 @@ export default {
 
         // this.promotionObj.publishDate =
         //   this.item.publishDate != 0 ? new Date(this.item.publishDate) : null;
+        console.log("promotionObj:", this.promotionObj);
         this.getPromotion();
         // this.getBuyerRequirement();
         // this.getBuyerRequirementShareList();
@@ -3588,11 +3597,15 @@ export default {
     if (this.item.publishTime) {
       this.prePublishTime = this.item.publishTime;
     }
+    if (this.propertyDetailObj.attachedPhotos) {
+            this.propertyImages = this.propertyDetailObj.attachedPhotos;
+          }
     //console.log("Pre item publishTime", this.item.publishTime);
     //this.promotionObj = this.item;
     // this.promotionObj.publishDate =
     //   this.item.publishDate != 0 ? new Date(this.item.publishDate) : null;
     if (this.item.promotionId != 1) {
+      console.log("CREATED:", this.item);
       this.getPromotion();
     }
     if (this.promotionObj.promotionType == "Paper Advertisement") {
@@ -3774,7 +3787,7 @@ export default {
     },
 
     update() {
-      console.log("CHecklist:::::::::",this.promotionObj.checklist);
+      console.log("CHecklist:::::::::",this.promotionObj);
       
       if (this.$refs.formPromotion.validate()) {
         this.setProcessing(true);
@@ -4438,7 +4451,7 @@ export default {
       //this.setProcessing(true);
       // const dateEpoch = new Date(this.promotionObj.publishDate).getTime();
       // this.promotionObj.publishDate = dateEpoch;
-
+      console.log("Get Promotion:", this.item);
       const today = new Date().toISOString().split("T")[0];
       const timeEpoch = new Date(
         `${today}T${this.promotionObj.publishTime}`

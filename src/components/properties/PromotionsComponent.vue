@@ -1210,6 +1210,15 @@ export default {
       }
       
     },
+    promotionPlanObj(newVal) {
+      // const selectedPlan = this.promotionPlansList[newVal];
+      // if (selectedPlan) {
+      this.promotionsList = newVal.promotions;
+        
+        console.log("Changed plan Obj", this.promotionPlanObj);
+      
+      
+    },
     //   selectedPlanTab: {
     //     handler(val) {
     //     this.getPromotionPlan(val);
@@ -1287,6 +1296,7 @@ export default {
     //   this.promotionPlansList[index].promotionTypes[key] = value;
     // },
     getPromotionPlan(promotionPlanId) {
+      this.promotionsList = [];
       console.log("Promotion Plan ID", promotionPlanId);
       // const today = new Date().toISOString().split("T")[0];
       // const timeEpoch = new Date(

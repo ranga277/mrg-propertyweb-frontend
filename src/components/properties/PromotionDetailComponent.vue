@@ -443,6 +443,7 @@
           >
             <PromotionTab
               :item="item"
+              :selectedTab="selectedTab"
               :pid="propertyDetailObj.pid"
               :propertyDetailObj="propertyDetailObj"
               :promotionPlanId="promotionPlanObj.promotionPlanId"
@@ -860,8 +861,12 @@ export default {
     //   );
     // },
     updatePromotionsList(emittedSelectedTab) {
-      this.$emit("updatePromotionsList");
+      console.log("Emitted", emittedSelectedTab);
       this.emittedSelectedTab = emittedSelectedTab;
+      this.$emit("updatePromotionsList");
+      
+      //this.getPromotionsList();
+      //this.getPromotionsList(emittedSelectedTab);
     },
     getPromotionsList() {
       if (this.emittedSelectedTab == "DELETE OCCURED") {
@@ -899,10 +904,17 @@ export default {
       this.setProcessing(true);
 
       ////////////
-      this.selectedTab = this.emittedSelectedTab;
+      
       console.log("After response", this.selectedTab);
       //this.promotionsList = response.data;
       this.promotionsList = this.promotionPlanObj.promotions;
+      if (this.emittedSelectedTab == "NEW") {
+        this.selectedTab = this.promotionsList[this.promotionsList.length - 1].promotionId;
+        this.promotionObj = this.promotionsList[this.promotionsList.length - 1];
+      }
+      else{
+        this.selectedTab = this.emittedSelectedTab;
+      }
       if (this.promotionsList) {
         this.promotionsList.forEach((element) => {
           switch (element.promotionType) {
