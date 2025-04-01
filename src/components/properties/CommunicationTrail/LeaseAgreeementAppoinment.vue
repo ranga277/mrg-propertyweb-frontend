@@ -237,7 +237,6 @@
             v-model="dataObj.isCommissionAgreementDetailsShared"
             class="ma-0 pa-0"
           ></v-checkbox>
-          <v-btn> Show Future Invoices Details </v-btn>
         </v-row>
         <v-checkbox
           label="Landlord commission payment done"
