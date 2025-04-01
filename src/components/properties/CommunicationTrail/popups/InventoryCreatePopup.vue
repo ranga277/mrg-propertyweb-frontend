@@ -916,7 +916,7 @@ Although the above items have been outlined, whether or not we are able to move 
                     }
                 };
 
-                Service.saveBuyerAppointmentDetails(
+                Service.AddAppointmentEvent(
                     options,
                     (res) => {
                         this.setProcessing(false);

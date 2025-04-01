@@ -508,7 +508,7 @@ export default {
       };
       console.log(options);
 
-      Service.saveBuyerAppointmentDetails(
+      Service.AddAppointmentEvent(
         options,
         (response) => {
           console.log(response.data);
@@ -537,7 +537,7 @@ export default {
         },
       };
 
-      Service.saveBuyerAppointmentDetails(
+      Service.AddAppointmentEvent(
         options,
         (response) => {
           console.log(response.data);

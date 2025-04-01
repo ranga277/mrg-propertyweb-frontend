@@ -1822,7 +1822,7 @@
                 :propertyDetailObj="propertyDetailObj"
                 :pid="propertyDetailObj.pid"
                 :buyerId="selectedBuyer.buyerId"
-                @close-panel="closePanal"
+                @close-panel="closeTransactionPanal"
                 :sellerId="propertyDetailObj.sellerId"
                 :transactionDetailsObj="transactionDetails"
               />
@@ -2130,6 +2130,10 @@ export default {
         endTime: null,
         date: null,
         venue: null,
+        title: null,
+        description: null,
+        inviteesList: null,
+        appointmentType: null
       },
     };
   },
@@ -2264,9 +2268,30 @@ export default {
       eventData.pid = this.propertyDetailObj.pid;
       eventData.sellerId = this.propertyDetailObj.sellerId;
       eventData.buyerId = this.selectedBuyer.buyerId;
+      eventData.appointmentType = "leaseAgreementAppointment";
       this.transactionDetails.startTime = eventData.startTime;
       this.transactionDetails.endTime = eventData.endTime;
       this.transactionDetails.date = eventData.startDate;
+      this.transactionDetails.title = eventData.title;
+      this.transactionDetails.description = eventData.description;
+      this.transactionDetails.inviteesList = eventData.inviteesList;
+      this.transactionDetails.appointmentType = "leaseAgreementAppointment";
+      // let dataObj = {
+      //   transactionDetails: this.transactionDetails,
+      //   isSharedConfirmationEmail: false,
+      //   isPaymentCollected: false,
+      //   paymentCollectedAmount: 0,
+      //   paymentCollectedDate: null,
+      //   isInvoicesGenerated: false,
+      //   isCommissionAgreementDetailsShared: false,
+      //   isLandlordPaymentDone: false,
+      //   isPostTransactionFollowupDone: false,
+      //   lesserEmailWithTags: null,
+      //   lesserEmailText: null,
+      //   lesseeEmailWithTags: null,
+      //   lesseeEmailText: null,
+      // };
+      // eventData.dataObj = dataObj;
       if (
         eventData.requestObj.locationLatitude &&
         eventData.requestObj.locationLongitude
@@ -2275,62 +2300,8 @@ export default {
       } else {
         this.transactionDetails.venue = "";
       }
-      console.log(this.transactionDetails);
+      // console.log(this.transactionDetails);
       this.$emit("lease-agreement-appointment-create-clicked", eventData);
-      this.saveLeaseAgreementAppointmentDetails();
-    },
-    saveLeaseAgreementAppointmentDetails() {
-      var dataObj = {
-        transactionDetails: {
-          startTime: null,
-          endTime: null,
-          date: null,
-          venue: null,
-        },
-        isSharedConfirmationEmail: false,
-        isPaymentCollected: false,
-        paymentCollectedAmount: 0,
-        paymentCollectedDate: null,
-        isInvoicesGenerated: false,
-        isCommissionAgreementDetailsShared: false,
-        isLandlordPaymentDone: false,
-        isPostTransactionFollowupDone: false,
-        lesserEmailWithTags: null,
-        lesserEmailText: null,
-        lesseeEmailWithTags: null,
-        lesseeEmailText: null,
-      };
-      const dateEpoch = new Date(dataObj.paymentCollectedDate).getTime() / 1000;
-      dataObj.paymentCollectedDate = dateEpoch;
-      dataObj.transactionDetails = this.transactionDetails;
-      const options = {
-        data: {
-          pid: this.propertyDetailObj.pid,
-          buyerId: this.selectedBuyer.buyerId,
-          sellerId: this.propertyDetailObj.sellerId,
-          name: "transactionCoordination",
-          data: dataObj,
-        },
-      };
-      console.log(options);
-
-      Service.saveBuyerAppointmentDetails(
-        options,
-        (response) => {
-          console.log(response.data);
-          EventBus.emit("showToast", {
-            type: "success",
-            message: `Saved Changes`,
-            toastId: "00001",
-          });
-          this.openTransactionCoordination = "transactionCoordination";
-          this.loadWorkflow("transactionCoordination");
-          EventBus.emit("get-lease-agreement-appointment-details");
-        },
-        (error) => {
-          console.log(error);
-        }
-      );
     },
     resetForm() {
       this.$refs.childRef.resetForm();
@@ -2439,9 +2410,11 @@ export default {
     closePanal() {
       // if (this.openPanel === index) {
       this.openPanel = null; // Close only if it's the currently open one
-      this.openTransactionCoordination = null;
       //   }
       console.log("cloase panal");
+    },
+    closeTransactionPanal(){
+      this.openTransactionCoordination = null;
     },
 
     getWorkFlows(workFlowType) {
@@ -2513,6 +2486,9 @@ export default {
       this.selectedOfficer = null;
       this.slectedAppinmentType = null;
       (this.eventData.startDate = ""), (this.eventData.startTime = "");
+    },
+    clearTransactionPopup(){
+      this.openLeaseAgreementAppointmant = false;
     },
     getStaffList() {
       const options = {
@@ -2617,7 +2593,7 @@ export default {
       };
       console.log(options);
 
-      Service.saveBuyerAppointmentDetails(
+      Service.AddAppointmentEvent(
         options,
         (response) => {
           console.log(response.data);
@@ -2659,7 +2635,7 @@ export default {
         },
       };
 
-      Service.saveBuyerAppointmentDetails(
+      Service.AddAppointmentEvent(
         options,
         (response) => {
           console.log(response.data);
@@ -2749,7 +2725,7 @@ export default {
       };
       console.log(options);
 
-      Service.saveBuyerAppointmentDetails(
+      Service.AddAppointmentEvent(
         options,
         (response) => {
           console.log(response.data);
@@ -2785,7 +2761,7 @@ export default {
         },
       };
       console.log(options);
-      Service.saveBuyerAppointmentDetails(
+      Service.AddAppointmentEvent(
         options,
         (response) => {
           console.log(response.data);
@@ -2925,7 +2901,7 @@ export default {
         },
       };
 
-      Service.saveBuyerAppointmentDetails(
+      Service.AddAppointmentEvent(
         options,
         (response) => {
           if (workflowType === WorkFlowEnums.INVENTORY) {
@@ -3025,7 +3001,7 @@ export default {
       //             }
       //         }
       //     };
-      //     Service.saveBuyerAppointmentDetails(
+      //     Service.AddAppointmentEvent(
       //         options,
       //         (res) => {
       //             this.setProcessing(false);
@@ -3115,7 +3091,7 @@ export default {
       const options = {
         data: offer,
       };
-      Service.saveBuyerAppointmentDetails(
+      Service.AddAppointmentEvent(
         options,
         (response) => {
           EventBus.emit("showToast", {

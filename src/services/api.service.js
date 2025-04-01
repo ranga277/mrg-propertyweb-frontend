@@ -956,11 +956,6 @@ class Service {
     options.method = Methods.POST;
     CALLERS.caller(options, callback, errorCallback);
   }
-  saveBuyerAppointmentDetails(options, callback, errorCallback) {
-    options.url = `/properties/workflow/`;
-    options.method = Methods.PUT;
-    CALLERS.caller(options, callback, errorCallback);
-  }
 
   getWorkflow(options, callback, errorCallback) {
     options.url = `/properties/workflow/${options.id}`;

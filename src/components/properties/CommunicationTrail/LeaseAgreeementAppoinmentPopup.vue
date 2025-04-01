@@ -136,29 +136,25 @@
               </v-col>
             </v-row> -->
             <v-row class="d-flex">
-                <v-col cols="3" class="d-flex">
-                  <v-chip 
-                  color="#32C818"
-                  text-color="amber darken-2"
-                  >Seller/Landlord</v-chip>        
-  
-                </v-col>
-                <v-col cols="4">
-                  <p>{{ propertyDetailObj.sellerName}}</p>
-                </v-col>
-              </v-row>
-              <v-row class="d-flex">
-                <v-col cols="3" class="d-flex">
-                  <v-chip 
-                  color="#1C6BF7"
-                  text-color="amber darken-2"
-                  >Buyer/Tenant</v-chip>          
-  
-                </v-col>
-                <v-col cols="4">
-                  <p>{{buyer.displayText}}</p>
-                </v-col>
-              </v-row>
+              <v-col cols="3" class="d-flex">
+                <v-chip color="#32C818" text-color="amber darken-2"
+                  >Seller/Landlord</v-chip
+                >
+              </v-col>
+              <v-col cols="4">
+                <p>{{ propertyDetailObj.sellerName }}</p>
+              </v-col>
+            </v-row>
+            <v-row class="d-flex">
+              <v-col cols="3" class="d-flex">
+                <v-chip color="#1C6BF7" text-color="amber darken-2"
+                  >Buyer/Tenant</v-chip
+                >
+              </v-col>
+              <v-col cols="4">
+                <p>{{ buyer.displayText }}</p>
+              </v-col>
+            </v-row>
 
             <v-row class="d-flex">
               <v-col cols="8" class="d-flex align-center">
@@ -325,6 +321,11 @@
 
             <v-btn
               @click="handleClick"
+              :disabled="
+                eventData.startDate === '' ||
+                eventData.startTime === '' ||
+                eventData.selectedCalendar === ''
+              "
               style="color: balck; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2)"
               >Create Appointment</v-btn
             >
@@ -348,8 +349,9 @@
 
 <script>
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
-import { DateTime } from "luxon";
+// import { DateTime } from "luxon";
 import Service from "@/services/api.service";
+// import EventBus from "@/commons/EventBus";
 
 export default {
   data() {
@@ -442,6 +444,7 @@ export default {
           description: "",
           selectedCalendar: "",
         };
+        this.resetForm();
       }
     },
     localDialogVisible(val) {
@@ -500,10 +503,9 @@ export default {
       (this.inviteesList = []),
         (this.inputEmail = null),
         (this.eventData = {
-          startDate: DateTime.now()
-            .setZone("Asia/Colombo")
-            .toFormat("yyyy-MM-dd"),
-          startTime: DateTime.now().setZone("Asia/Colombo").toFormat("HH:mm"),
+          startDate: "",
+          startTime: "",
+          endTime: "",
           title: "Lease Agreement Appointment",
           description: "",
           selectedCalendar: "",
@@ -565,9 +567,20 @@ export default {
         this.Alert.error("Seller has no emails added", true);
         return;
       }
-      // console.log("eventdata", this.eventData);
       this.$emit("appointment-create-clicked", this.eventData);
-      this.resetForm();
+      this.eventData.inviteesList = this.eventData.inviteesList.filter(
+        (invitee) =>
+          !this.buyer.buyerEmails.some(
+            (email) => email.type === "Primary" && email.name === invitee.email
+          )
+      );
+      this.eventData.inviteesList = this.eventData.inviteesList.filter(
+        (invitee) =>
+          !this.seller.emails.some(
+            (email) => email.type === "Primary" && email.name === invitee.email
+          )
+      );
+      // this.resetForm();
       // this.$emit("selected-calandar", this.selectedCalendar);
     },
     openAddLocationsDialog(mode, item) {
