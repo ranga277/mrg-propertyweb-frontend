@@ -864,7 +864,7 @@ export default {
       console.log("Emitted", emittedSelectedTab);
       this.emittedSelectedTab = emittedSelectedTab;
       this.$emit("updatePromotionsList");
-      
+
       //this.getPromotionsList();
       //this.getPromotionsList(emittedSelectedTab);
     },
@@ -904,15 +904,15 @@ export default {
       this.setProcessing(true);
 
       ////////////
-      
+
       console.log("After response", this.selectedTab);
       //this.promotionsList = response.data;
       this.promotionsList = this.promotionPlanObj.promotions;
       if (this.emittedSelectedTab == "NEW") {
-        this.selectedTab = this.promotionsList[this.promotionsList.length - 1].promotionId;
+        this.selectedTab =
+          this.promotionsList[this.promotionsList.length - 1].promotionId;
         this.promotionObj = this.promotionsList[this.promotionsList.length - 1];
-      }
-      else{
+      } else {
         this.selectedTab = this.emittedSelectedTab;
       }
       if (this.promotionsList) {
