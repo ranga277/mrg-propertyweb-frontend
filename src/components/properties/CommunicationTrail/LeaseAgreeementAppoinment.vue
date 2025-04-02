@@ -593,7 +593,7 @@ export default {
             const propertyClass = this.propertyDetailObj.propertyClass;
             console.log("propertyClass", propertyClass, res.data);
             const lesserEmailPicked = res.data.find(
-              (item) => item.name === CommonEnums.LESSER_EMAIL
+              (item) => item.name === CommonEnums.LESSOR_EMAIL
             );
             const lesseeEmailPicked = res.data.find(
               (item) => item.name === CommonEnums.LESSEE_EMAIL
