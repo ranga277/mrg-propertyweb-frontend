@@ -85,9 +85,7 @@
           no-gutters
           v-if="
             dataObj.transactionDetails.date &&
-            dataObj.transactionDetails.startTime &&
-            dataObj.transactionDetails.endTime &&
-            dataObj.transactionDetails.venue
+            dataObj.transactionDetails.startTime
           "
         >
           <!--   -->
