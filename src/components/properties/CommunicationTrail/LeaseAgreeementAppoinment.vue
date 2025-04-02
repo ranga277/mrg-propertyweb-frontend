@@ -81,111 +81,39 @@
             </v-expansion-panel>
           </v-expansion-panels>
         </v-container>
-        <v-row
-          no-gutters
-          v-if="
-            dataObj.transactionDetails.date &&
-            dataObj.transactionDetails.startTime
-          "
-        >
-          <!--   -->
-          <v-col cols="4">
-            <v-row no-gutters align="center" justify="center">
-              <v-img
-                class="my-3 mx-0"
-                style="position: relative; overflow: hidden"
-                width="100"
-                height="100"
-                lazy-src="@/assets/img/documentthumbnail.png"
-                src="@/assets/img/documentthumbnail.png"
-              />
-            </v-row>
-            <v-row no-gutters align="center" justify="center">
-              <!-- <v-btn>
-                                                    Copy Agreement
-                                                </v-btn> -->
-              <v-btn
-                class="ml-2"
-                @click="openRichTextEditor('LESSER')"
-                v-if="
-                  checkUserPermissions([
-                    UserRoleEnums.BDE,
-                    UserRoleEnums.CEO,
-                    UserRoleEnums.SUPER_ADMIN,
-                    UserRoleEnums.FRANCHISEE,
-                    UserRoleEnums.MANAGER,
-                    UserRoleEnums.STAFF,
-                    UserRoleEnums.TC,
-                  ])
-                "
-              >
-                View Lesser's Email
-              </v-btn>
-              <!-- <v-btn
-                class="ml-3"
-                icon
-                flat
-                small
-                @click="
-                  deleteWorkflow(
-                    legalAgreementWorkflow.id,
-                    WorkFlowEnums.LEGAL_AGREEMENT
-                  )
-                "
-              >
-                <v-icon> mdi-delete </v-icon>
-              </v-btn> -->
-            </v-row>
-          </v-col>
-          <v-col cols="4">
-            <v-row no-gutters align="center" justify="center">
-              <v-img
-                class="my-3 mx-0"
-                style="position: relative; overflow: hidden"
-                width="100"
-                height="100"
-                lazy-src="@/assets/img/documentthumbnail.png"
-                src="@/assets/img/documentthumbnail.png"
-              />
-            </v-row>
-            <v-row no-gutters align="center" justify="center">
-              <!-- <v-btn>
-                                                    Copy Agreement
-                                                </v-btn> -->
-              <v-btn
-                class="ml-2"
-                @click="openRichTextEditor('LESSEE')"
-                v-if="
-                  checkUserPermissions([
-                    UserRoleEnums.BDE,
-                    UserRoleEnums.CEO,
-                    UserRoleEnums.SUPER_ADMIN,
-                    UserRoleEnums.FRANCHISEE,
-                    UserRoleEnums.MANAGER,
-                    UserRoleEnums.STAFF,
-                    UserRoleEnums.TC,
-                  ])
-                "
-              >
-                View Lessee's Email
-              </v-btn>
-              <!-- <v-btn
-                class="ml-3"
-                icon
-                flat
-                small
-                @click="
-                  deleteWorkflow(
-                    legalAgreementWorkflow.id,
-                    WorkFlowEnums.LEGAL_AGREEMENT
-                  )
-                "
-              >
-                <v-icon> mdi-delete </v-icon>
-              </v-btn> -->
-            </v-row>
-          </v-col>
-        </v-row>
+        <v-checkbox
+          label="Notify Lessor by email"
+          color="red-darken-3"
+          hide-details
+          density="compact"
+          v-model="dataObj.notifiedLessor"
+          class="ma-0 pa-0"
+        ></v-checkbox>
+        <v-checkbox
+          label="Notify Lesser by email"
+          color="red-darken-3"
+          hide-details
+          density="compact"
+          v-model="dataObj.notifiedLessee"
+          class="ma-0 pa-0"
+        ></v-checkbox>
+        <v-checkbox
+          label="Notify Notary"
+          color="red-darken-3"
+          hide-details
+          density="compact"
+          v-model="dataObj.notifiedNotary"
+          class="ma-0 pa-0"
+        ></v-checkbox>
+        <v-checkbox
+          label="Power of attorney notified by email /whatsapp"
+          color="red-darken-3"
+          hide-details
+          density="compact"
+          v-model="dataObj.notifiedPowerOfAttorny"
+          class="ma-0 pa-0"
+        ></v-checkbox>
+        
         <v-checkbox
           label="Bimsara shared the transaction confirmation email"
           color="red-darken-3"
@@ -288,22 +216,22 @@
         </v-row>
       </v-col>
     </v-row>
-    <RichTextEditorPopup
+    <!-- <RichTextEditorPopup
       v-model="showRichTextEditorPopup"
       :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
       :readOnlyEditor="true"
       :items="selectedItem"
-    />
+    /> -->
   </div>
 </template>
 
 <script>
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
-import RichTextEditorPopup from "./popups/RichTextEditorPopup.vue";
+// import RichTextEditorPopup from "./popups/RichTextEditorPopup.vue";
 import {
-  CommonEnums,
-  RichTextEditorEnums,
+  // CommonEnums,
+  // RichTextEditorEnums,
   UserRoleEnums,
 } from "@/commons/enums";
 import { mapActions, mapGetters } from "vuex";
@@ -330,25 +258,25 @@ export default {
         isCommissionAgreementDetailsShared: false,
         isLandlordPaymentDone: false,
         isPostTransactionFollowupDone: false,
-        lesserEmailWithTags: null,
-        lesserEmailText: null,
-        lesseeEmailWithTags: null,
-        lesseeEmailText: null,
+        notifiedLessor: false,
+        notifiedLessee: false,
+        notifiedNotary: false,
+        notifiedPowerOfAttorny: false,
       },
       leaseAgreementAppointment: "leaseAgreementAppointment",
-      RichTextEditorEnums,
+      // RichTextEditorEnums,
       UserRoleEnums,
       paymentCollectedAmountFormatted: "",
       listId: null,
-      showRichTextEditorPopup: false,
-      lesserEmail: null,
-      lesseeEmail: null,
-      selectedItem: null,
-      selectedType: null,
+      // showRichTextEditorPopup: false,
+      // lesserEmail: null,
+      // lesseeEmail: null,
+      // selectedItem: null,
+      // selectedType: null,
     };
   },
   components: {
-    RichTextEditorPopup,
+    // RichTextEditorPopup,
   },
   props: {
     pid: String,
@@ -361,7 +289,7 @@ export default {
     buyerId: {
       handler(newValue, oldValue) {
         if (newValue !== oldValue && (oldValue != null || newValue != null)) {
-          this.getCommon(CommonEnums.LEASE_AGREEMENT_APPOINTMENT_TEMPLATE);
+          // this.getCommon(CommonEnums.LEASE_AGREEMENT_APPOINTMENT_TEMPLATE);
           this.getDetailLists();
         }
       },
@@ -369,7 +297,7 @@ export default {
     },
   },
   created() {
-    this.getCommon(CommonEnums.LEASE_AGREEMENT_APPOINTMENT_TEMPLATE);
+    // this.getCommon(CommonEnums.LEASE_AGREEMENT_APPOINTMENT_TEMPLATE);
     this.getDetailLists();
   },
   mounted() {
@@ -468,18 +396,18 @@ export default {
         isCommissionAgreementDetailsShared: false,
         isLandlordPaymentDone: false,
         isPostTransactionFollowupDone: false,
-        lesserEmailWithTags: null,
-        lesserEmailText: null,
-        lesseeEmailWithTags: null,
-        lesseeEmailText: null,
+        notifiedLessor: false,
+        notifiedLessee: false,
+        notifiedNotary: false,
+        notifiedPowerOfAttorny: false,
       }),
         (this.paymentCollectedAmountFormatted = "");
       this.listId = null;
-      this.showRichTextEditorPopup = false;
-      this.lesserEmail = null;
-      this.lesseeEmail = null;
-      this.selectedItem = null;
-      this.selectedType = null;
+      // this.showRichTextEditorPopup = false;
+      // this.lesserEmail = null;
+      // this.lesseeEmail = null;
+      // this.selectedItem = null;
+      // this.selectedType = null;
     },
     saveDetails() {
       const dateEpoch =
@@ -579,50 +507,50 @@ export default {
       if (value == 0) return "";
       else return Math.round(value).toLocaleString("en-US");
     },
-    getCommon(type, next) {
-      this.setProcessing(true);
-      const options = {
-        data: {
-          type: type,
-        },
-      };
-      Service.getCommonWithGated(
-        options,
-        (res) => {
-          if (res.data && res.data.length > 0) {
-            const propertyClass = this.propertyDetailObj.propertyClass;
-            console.log("propertyClass", propertyClass, res.data);
-            const lesserEmailPicked = res.data.find(
-              (item) => item.name === CommonEnums.LESSER_EMAIL
-            );
-            const lesseeEmailPicked = res.data.find(
-              (item) => item.name === CommonEnums.LESSEE_EMAIL
-            );
-            this.lesserEmail = [lesserEmailPicked.value.content];
-            this.lesseeEmail = [lesseeEmailPicked.value.content];
+    // getCommon(type, next) {
+    //   this.setProcessing(true);
+    //   const options = {
+    //     data: {
+    //       type: type,
+    //     },
+    //   };
+    //   Service.getCommonWithGated(
+    //     options,
+    //     (res) => {
+    //       if (res.data && res.data.length > 0) {
+    //         const propertyClass = this.propertyDetailObj.propertyClass;
+    //         console.log("propertyClass", propertyClass, res.data);
+    //         const lesserEmailPicked = res.data.find(
+    //           (item) => item.name === CommonEnums.LESSOR_EMAIL
+    //         );
+    //         const lesseeEmailPicked = res.data.find(
+    //           (item) => item.name === CommonEnums.LESSEE_EMAIL
+    //         );
+    //         this.lesserEmail = [lesserEmailPicked.value.content];
+    //         this.lesseeEmail = [lesseeEmailPicked.value.content];
 
-            if (next) {
-              next();
-            }
-          }
+    //         if (next) {
+    //           next();
+    //         }
+    //       }
 
-          this.setProcessing(false);
-        },
-        (err) => {
-          console.log(err);
-          this.setProcessing(false);
-        }
-      );
-    },
-    openRichTextEditor(type) {
-      this.selectedType = type;
-      if (type == "LESSER") {
-        this.selectedItem = this.lesserEmail;
-      } else if (type == "LESSEE") {
-        this.selectedItem = this.lesseeEmail;
-      }
-      this.showRichTextEditorPopup = true;
-    },
+    //       this.setProcessing(false);
+    //     },
+    //     (err) => {
+    //       console.log(err);
+    //       this.setProcessing(false);
+    //     }
+    //   );
+    // },
+    // openRichTextEditor(type) {
+    //   this.selectedType = type;
+    //   if (type == "LESSER") {
+    //     this.selectedItem = this.lesserEmail;
+    //   } else if (type == "LESSEE") {
+    //     this.selectedItem = this.lesseeEmail;
+    //   }
+    //   this.showRichTextEditorPopup = true;
+    // },
   },
 };
 </script>
