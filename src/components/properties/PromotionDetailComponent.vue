@@ -1116,6 +1116,8 @@ export default {
           //onload
           this.promotionObj = this.promotionsList[0];
           this.selectedTab = this.promotionsList[0].promotionId;
+          this.selectedTypeTab = this.promotionsList[0].promotionType;
+          this.expandedTab = this.promotionsList[0].promotionType;
         } else {
           // if (this.selectedTab == "DELETE OCCURED") {
           //   this.promotionObj =

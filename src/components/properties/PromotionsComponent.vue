@@ -1001,15 +1001,18 @@
                         class="ma-0 pa-0 pr-1 checkbox-label-small"
                       ></v-checkbox>
                     </v-col>
-                  </v-row>
-
-                  <v-btn
+                    <v-btn
                     @click="actionButtonClicked(item)"
                     :disabled="!(n == promotionPlansList.length - 1)"
-                    color="btnColor"
+                    :color="primaryColor"
+                    variant="outlined"
+        style="font-weight: bold"
                     class="mt-0"
                     >Save Plan</v-btn
                   >
+                  </v-row>
+
+                  
                 </v-card-text>
               </v-card>
             </v-tabs-window-item>
@@ -1079,6 +1082,7 @@ export default {
   data() {
     return {
       btnColor: ColorVariables.mainBtnColor,
+      primaryColor: ColorVariables.mainTxtColor,
       selectedPlanTab: "",
       tabsKey: 0,
       promotionsList: [],
