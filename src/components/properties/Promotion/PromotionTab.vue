@@ -453,7 +453,7 @@
                       hide-details
                       density="compact"
                       variant="outlined"
-                      :items="['Days', 'Times']"
+                      :items="['Days', 'Weeks']"
                       :readonly="!canUpdate"
                     >
                     </v-autocomplete>
@@ -763,6 +763,7 @@
                     <v-autocomplete
                       hide-details
                       :readonly="!canUpdate"
+                      v-model="promotionObj.destributionMethod"
                       density="compact"
                       variant="outlined"
                       :items="['Handouts at Events', 'Local Distribution']"
@@ -3542,15 +3543,18 @@
             class="custom-table"
             hide-default-footer
             hide-default-header
-            @update:select="handleSelection"
+            select-strategy="all"
           >
+            <!-- Multi-Selection Checkbox Fix -->
             <template v-slot:[`item.data-table-select`]="{ item }">
               <v-checkbox
-                v-model="selectedItems"
+                v-model="selectedPropertyImages"
                 :value="item"
-                @change="handleSelection(item, $event)"
+                multiple
               ></v-checkbox>
             </template>
+
+            <!-- Icons Based on Media Type -->
             <template v-slot:[`item.name`]="props">
               <v-img
                 width="50"
@@ -3570,6 +3574,8 @@
                 src="@/assets/img/docIcon.svg"
               ></v-img>
             </template>
+
+            <!-- Actions Section -->
             <template v-slot:[`item.action`]="props">
               <div
                 v-if="props"
@@ -3588,21 +3594,6 @@
                   @click.stop="viewDocument(props.item)"
                   >View</v-btn
                 >
-                <!-- <v-icon
-                            class="mr-3"
-                            @click.stop="deleteAttachmentTemp(props.item)"
-                            :disabled="!canUpdate"
-                            >mdi-window-close</v-icon
-                          > -->
-                <!-- <v-btn
-                                rounded
-                                variant="outlined"
-                                :color="primaryColor"
-                                width="100px"
-                                
-                                @click.stop="addPropertyImageToAttchemnts(props.item)"
-                                >Select</v-btn
-                              > -->
               </div>
             </template>
           </v-data-table>
@@ -3748,6 +3739,8 @@ export default {
         boardNumber: 0,
         designCost: 0.0,
         publisingCost: 0.0,
+        destributionMethod: "",
+        targetAudience: "",
         carrier: [],
         adContent: {
           heading: "",
@@ -4342,17 +4335,21 @@ export default {
     },
 
     async updateChecklist() {
-      this.tempChecklistValues.forEach((element) => {
-        console.log("Checklist Item ", element.index);
-        this.updateChecklistItem(element);
+      this.setProcessing(true);
+      this.tempChecklistValues.forEach(async (element) => {
+        console.log("Checklist Item ", element);
+        await this.updateChecklistItem(element);
       });
+      this.setProcessing(false);
+      //this.getPromotion();
+      //this.$emit("updatePromotionsList", this.promotionObj.promotionId);
     },
 
-    updateChecklistItem(element) {
+    async updateChecklistItem(element) {
       console.log("Checklist Item Updating", element);
 
       if (this.$refs.formPromotion.validate()) {
-        this.setProcessing(true);
+        //this.setProcessing(true);
         const options = {
           id: this.pid,
           promotionId: this.promotionObj.promotionId,
@@ -4362,18 +4359,17 @@ export default {
         Service.updateChecklistItem(
           options,
           (response) => {
-            console.log(response.data);
+            console.log("Checklist Item updated", response.data);
             this.Alert.success("Checklist updated!", true);
-            this.$emit("updatePromotionsList", this.promotionObj.promotionId);
             this.setProcessing(false);
 
-            this.deletedAttachments.forEach((element) => {
-              this.deleteDocument(element);
-            });
-            this.finalImage = [];
+            // this.deletedAttachments.forEach((element) => {
+            //   this.deleteDocument(element);
+            // });
+            //this.finalImage = [];
             //this.getPromotion();
-            this.getPromotion();
-            this.finalImage = [];
+            //this.getPromotion();
+            //this.finalImage = [];
             //this.selectedTab = this.promotionObj.promotionId
           },
           (error) => {
@@ -4384,7 +4380,7 @@ export default {
                 : "Something went wrong !",
               true
             );
-            this.setProcessing(false);
+            //this.setProcessing(false);
           }
         );
       }
@@ -5477,12 +5473,22 @@ export default {
     },
     addPropertyImageToAttchments() {
       this.selectedPropertyImages.forEach((item) => {
-        console.log("Selected:", this.selectedPropertyImages);
-        console.log("Selected item:", item);
-        this.viewPropertyImagesDialog = false;
-        this.attachments.push(item);
+        // Check if the item already exists in attachments
+        const exists = this.attachments.some(
+          (attachment) => attachment.documentId === item.documentId // Adjust property name based on your object structure
+        );
+
+        if (!exists) {
+          console.log("Adding new item:", item);
+          this.attachments.push(item);
+        } else {
+          console.log("Item already exists, skipping:", item);
+        }
       });
+
+      this.viewPropertyImagesDialog = false;
     },
+
     handleSelection(item, isSelected) {
       if (isSelected) {
         this.selectedPropertyImages.push(item);
