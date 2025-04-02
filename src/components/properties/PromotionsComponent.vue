@@ -1380,7 +1380,7 @@ export default {
 
           // If the plans is currnet plan, emit current plan values to property info page
           var findObj = false;
-          if(promotionPlanId == this.promotionPlansList[this.promotionPlansList.length - 1].promotionPlanId) {
+          if(this.promotionPlansList.length != 0 && promotionPlanId == this.promotionPlansList[this.promotionPlansList.length - 1].promotionPlanId) {
             findObj = true;
           }
               console.log("Check if current", findObj);
@@ -1641,7 +1641,10 @@ export default {
             }
             console.log("Promotion list data:::::", this.promotionPlansList);
             console.log("selectedPlanTab 2", response.data);
-            this.getPromotionCurrentPlan(response.data[this.promotionPlansList.length - 1].promotionPlanId);
+            if(this.promotionPlansList.length != 0) {
+              this.getPromotionCurrentPlan(response.data[this.promotionPlansList.length - 1].promotionPlanId);
+            }
+            
             this.setProcessing(false);
             this.refreshTabs();
           }
