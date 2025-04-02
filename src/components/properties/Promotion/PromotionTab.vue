@@ -211,28 +211,36 @@
                 <v-col class="pa-0 pr-2" cols="4"> Platform Name </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-row class="rowContainerWrapper py-1">
-                    <v-autocomplete
-                      v-model="promotionObj.platformName"
-                      :readonly="!canUpdate"
-                      hide-details
-                      density="compact"
-                      variant="outlined"
-                      :items="platformNamesList"
-                      placeholder="Select platform"
-                      :rules="[(v) => !!v || 'This field is required']"
-                      :error="isSubmitted"
-                      :error-messages="
-                        isSubmitted ? 'This field is required' : ''
+                    <div
+                      style="
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
                       "
                     >
-                    </v-autocomplete>
-                    <v-icon
-                      :color="primaryColor"
-                      :disabled="!canUpdate"
-                      size="40"
-                      @click="addNewItem('Platform Names')"
-                      >mdi-plus</v-icon
-                    >
+                      <v-autocomplete
+                        v-model="promotionObj.platformName"
+                        :readonly="!canUpdate"
+                        hide-details
+                        density="compact"
+                        variant="outlined"
+                        :items="platformNamesList"
+                        placeholder="Select platform"
+                        :rules="[(v) => !!v || 'This field is required']"
+                        :error="isSubmitted"
+                        :error-messages="
+                          isSubmitted ? 'This field is required' : ''
+                        "
+                      >
+                      </v-autocomplete>
+                      <v-icon
+                        :color="primaryColor"
+                        :disabled="!canUpdate"
+                        size="40"
+                        @click="addNewItem('Platform Names')"
+                        >mdi-plus</v-icon
+                      >
+                    </div>
                   </v-row>
                 </v-col>
               </v-row>
@@ -449,29 +457,35 @@
                 <v-col class="pa-0 pr-2" cols="4"> Duration </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-row class="rowContainerWrapper py-1">
-                    <v-autocomplete
-                      hide-details
-                      density="compact"
-                      variant="outlined"
-                      :items="['Days', 'Weeks']"
-                      :readonly="!canUpdate"
-                    >
-                    </v-autocomplete>
-                    <!-- <v-icon
+                    <v-col class="pa-0 ma-0">
+                      <v-autocomplete
+                        hide-details
+                        v-model="promotionObj.duration.type"
+                        density="compact"
+                        variant="outlined"
+                        :items="['Days', 'Weeks']"
+                        :readonly="!canUpdate"
+                      >
+                      </v-autocomplete>
+                    </v-col>
+                    <v-col v-col class="pa-0 ma-0">
+                      <!-- <v-icon
                       :color="primaryColor"
                       size="40"
                       @click="addNewItem('Platform Names')"
                       >mdi-plus</v-icon
                     > -->
-                    <v-text-field
-                      hide-details
-                      :readonly="!canUpdate"
-                      variant="outlined"
-                      type="number"
-                      density="compact"
-                      class="pl-2"
-                    >
-                    </v-text-field>
+                      <v-text-field
+                        hide-details
+                        v-model.number="promotionObj.duration.times"
+                        :readonly="!canUpdate"
+                        variant="outlined"
+                        type="number"
+                        density="compact"
+                        class="pl-2"
+                      >
+                      </v-text-field>
+                      </v-col>
                   </v-row>
                 </v-col>
               </v-row>
@@ -486,29 +500,39 @@
                 <v-col class="pa-0 pr-2" cols="4"> Duration </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-row class="rowContainerWrapper py-1">
-                    <v-autocomplete
-                      hide-details
-                      :readonly="!canUpdate"
-                      density="compact"
-                      variant="outlined"
-                      :items="['Days', 'Weeks']"
+                    <div
+                      style="
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                      "
                     >
-                    </v-autocomplete>
-                    <!-- <v-icon
+                      <v-autocomplete
+                        hide-details
+                        v-model="promotionObj.duration.type"
+                        :readonly="!canUpdate"
+                        density="compact"
+                        variant="outlined"
+                        :items="['Days', 'Weeks']"
+                      >
+                      </v-autocomplete>
+                      <!-- <v-icon
                       :color="primaryColor"
                       size="40"
                       @click="addNewItem('Platform Names')"
                       >mdi-plus</v-icon
                     > -->
-                    <v-text-field
-                      hide-details
-                      :readonly="!canUpdate"
-                      variant="outlined"
-                      type="number"
-                      density="compact"
-                      class="pl-2"
-                    >
-                    </v-text-field>
+                      <v-text-field
+                        hide-details
+                        v-model.number="promotionObj.duration.times"
+                        :readonly="!canUpdate"
+                        variant="outlined"
+                        type="number"
+                        density="compact"
+                        class="pl-2"
+                      >
+                      </v-text-field>
+                    </div>
                   </v-row>
                 </v-col>
               </v-row>
@@ -523,6 +547,7 @@
                     <v-autocomplete
                       hide-details
                       :readonly="!canUpdate"
+                      v-model="promotionObj.frequency"
                       density="compact"
                       variant="outlined"
                       :items="['Daily', 'Targeted Intervals']"
@@ -3973,7 +3998,7 @@ export default {
         this.getPromotion();
         // this.getBuyerRequirement();
         // this.getBuyerRequirementShareList();
-        this.tempDesignCost = this.item.designCost;
+        //this.tempDesignCost = this.item.designCost;
         // console.log(this.item);
         // console.log(this.promotionObj);
       }
@@ -4341,7 +4366,7 @@ export default {
         await this.updateChecklistItem(element);
       });
       this.setProcessing(false);
-      //this.getPromotion();
+      this.getPromotion();
       //this.$emit("updatePromotionsList", this.promotionObj.promotionId);
     },
 
@@ -4877,7 +4902,7 @@ export default {
       //this.setProcessing(true);
       // const dateEpoch = new Date(this.promotionObj.publishDate).getTime();
       // this.promotionObj.publishDate = dateEpoch;
-      console.log("Get Promotion:", this.item);
+      //console.log("Get Promotion:", this.item);
       const today = new Date().toISOString().split("T")[0];
       const timeEpoch = new Date(
         `${today}T${this.promotionObj.publishTime}`
@@ -4895,22 +4920,17 @@ export default {
         options,
         (res) => {
           console.log(res.data);
-
+          console.log("Get Promotion:", res.data);
           this.promotionObj = res.data;
           // this.promotionObj.publishDate =
           //   this.promotionObj.publishDate != 0
           //     ? new Date(this.promotionObj.publishDate * 1000)
           //     : null;
-
+          console.log("Get Promotion: this.promotionObj", this.promotionObj);
           this.selectedDemographics = this.promotionObj.demographics;
           this.selectedCarrier = this.promotionObj.carrier;
-          if (this.promotionObj.adSchedule.length == 0) {
-            this.dates = [];
-          } else {
-            this.dates = this.promotionObj.adSchedule.map((date) =>
-              date != 0 ? new Date(date * 1000) : null
-            );
-          }
+          
+          
 
           this.promotionObj.publishTime =
             this.promotionObj.publishTime != 0
@@ -4931,14 +4951,14 @@ export default {
           if (!this.promotionObj.adContent) {
             this.promotionObj.adContent.text = "";
           }
-
+          console.log("Get Promotion: this.tempDesignCost", this.tempDesignCost);
           this.tempDesignCost = this.promotionObj.designCost
             .toString()
             .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
           this.tempPublishingCost = this.promotionObj.publisingCost
             .toString()
             .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-
+          console.log("Get Promotion: this.tempDesignCost", this.tempDesignCost);
           if (!this.promotionObj.finalAdImage) {
             this.finalImage = [];
           } else {
@@ -4952,7 +4972,7 @@ export default {
               this.finalImage.push(this.promotionObj.finalAdImage);
             }
           }
-
+          console.log("???????????????????tempDesignCost", this.tempDesignCost);
           console.log("final image get", this.finalAdImage);
           //this.finalImage = this.promotionObj.finalAdImage;
 
@@ -5012,13 +5032,21 @@ export default {
             }
           }
           if (this.promotionObj.promotionType == "Google Ads") {
-            console.log("AAAAAAA", this.promotionObj.checklist.contentApproved);
+            
 
             this.getCommon(CommonEnums.PROMOTION_EFLYER_CARRIER);
             if (this.promotionObj.checklist.contentApproved === true) {
               this.canUpdate = false;
             }
           }
+          if (this.promotionObj.adSchedule.length == 0) {
+            this.dates = [];
+          } else {
+            this.dates = this.promotionObj.adSchedule.map((date) =>
+              date != 0 ? new Date(date * 1000) : null
+            );
+          }
+          console.log("AAAAAAA", this.dates);
         },
         (error) => {
           console.log(error);
