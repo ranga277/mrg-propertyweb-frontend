@@ -766,6 +766,7 @@ export default {
             securityDepositLR: "",
             IsdateOfCommencementLR: false,
             dateOfCommencementLR: "",
+            rentInAdvanceCommentLR:"",
 
             paymentFrequencyTR: "",
             IsPaymentFrequencyTR: false,           
@@ -779,7 +780,8 @@ export default {
             IsSecurityDepositTR: false,
             securityDepositTR: "",
             IsdateOfCommencementTR: false,
-            dateOfCommencementTR: ""
+            dateOfCommencementTR: "",
+             rentInAdvanceCommentTR:"", 
              
 
 
