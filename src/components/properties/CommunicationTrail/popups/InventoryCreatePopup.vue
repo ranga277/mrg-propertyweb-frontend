@@ -795,8 +795,13 @@ Although the above items have been outlined, whether or not we are able to move 
             Service.createDocument(
                 options,
                 (response) => {
+                    const options2 = {
+                            isThumb: true,
+                            id: response.data.documentId,
+                        };
+
                     this.selectedInventoryObject.image = {
-                        url: "",
+                        url: Service.getMedia(options2) + "&random=" + Math.random(),
                         imageId: (this.inventoryItems.length + 1).toString(),
                         documentId: response.data.documentId,
                         name: response.data.name,
@@ -891,6 +896,7 @@ Although the above items have been outlined, whether or not we are able to move 
         },
 
         saveInventory() {
+            console.log("saveInventory")
             this.setProcessing(true);
             if (this.selectedProperty && this.selectedBuyer) {
 
@@ -922,6 +928,7 @@ Although the above items have been outlined, whether or not we are able to move 
                         this.setProcessing(false);
                         console.log("saveInventory", res.data);
                         this.inventoryItems = res.data.data.inventoryItems;
+                        // this.getDocumentItems(this.inventoryItems);
                     },
                     (err) => {
                         this.setProcessing(false);
