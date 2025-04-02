@@ -4359,10 +4359,10 @@ export default {
       });
     },
 
-    async updateChecklist() {
+    async updateChecklistItems() {
       this.setProcessing(true);
       this.tempChecklistValues.forEach(async (element) => {
-        console.log("Checklist Item ", element);
+        console.log("Checklist Items ", this.tempChecklistValues);
         await this.updateChecklistItem(element);
       });
       this.setProcessing(false);
@@ -4370,18 +4370,18 @@ export default {
       //this.$emit("updatePromotionsList", this.promotionObj.promotionId);
     },
 
-    async updateChecklistItem(element) {
-      console.log("Checklist Item Updating", element);
-
+    async updateChecklist() {
+      console.log("Checklist Items Updating", this.tempChecklistValues);
+      this.setProcessing(true);
       if (this.$refs.formPromotion.validate()) {
         //this.setProcessing(true);
         const options = {
           id: this.pid,
           promotionId: this.promotionObj.promotionId,
-          data: element,
+          data: this.tempChecklistValues,
         };
 
-        Service.updateChecklistItem(
+        Service.updateChecklist(
           options,
           (response) => {
             console.log("Checklist Item updated", response.data);
@@ -4392,8 +4392,7 @@ export default {
             //   this.deleteDocument(element);
             // });
             //this.finalImage = [];
-            //this.getPromotion();
-            //this.getPromotion();
+            this.getPromotion();
             //this.finalImage = [];
             //this.selectedTab = this.promotionObj.promotionId
           },
@@ -4405,6 +4404,7 @@ export default {
                 : "Something went wrong !",
               true
             );
+            this.setProcessing(false);
             //this.setProcessing(false);
           }
         );
