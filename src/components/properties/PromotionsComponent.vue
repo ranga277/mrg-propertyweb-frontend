@@ -1174,6 +1174,7 @@ export default {
       tempTotalCost: 0.0,
       isLastPromotionDeadlinePassed: true,
       isOneSelected: false,
+      currentPromotionPlanObj: {},
     };
   },
   components: {
@@ -1373,7 +1374,21 @@ export default {
           //   }
           // }
 
-          console.log("PromotionPlan get");
+          // If the plans is currnet plan, emit current plan values to property info page
+          var findObj = false;
+          if(promotionPlanId == this.promotionPlansList[this.promotionPlansList.length - 1].promotionPlanId) {
+            findObj = true;
+          }
+              console.log("Check if current", findObj);
+        if (findObj) {
+          this.$emit(
+              "update-total",
+              res.data
+            );
+        }
+      
+
+          console.log("PromotionPlan get",this.promotionPlanObj);
           //this.finalImage = this.promotionObj.finalAdImage;
         },
         (error) => {
@@ -1381,6 +1396,107 @@ export default {
           this.Alert.error(
             error.response
               ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+          this.setProcessing(false);
+        }
+      );
+    },
+    getPromotionCurrentPlan(promotionPlanId) {
+      this.promotionsList = [];
+      console.log("Promotion Plan ID", promotionPlanId);
+      // const today = new Date().toISOString().split("T")[0];
+      // const timeEpoch = new Date(
+      //   `${today}T${this.promotionObj.publishTime}`
+      // ).getTime();
+      // this.promotionObj.publishTime = timeEpoch;
+      // this.selectedDemographics = [];
+      // this.selectedCarrier = [];
+      const options = {
+        data: {},
+        promotionPlanId: promotionPlanId,
+      };
+
+      Service.getPromotionPlan(
+        options,
+        (res) => {
+          console.log(res.data);
+
+          this.currentPromotionPlanObj = res.data;
+          //this.promotionsList = res.data.promotions;
+          // this.tempBudget = res.data.promotionBudget
+          //   .toString()
+          //   .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+          // this.tempTotalCost = res.data.totalCost
+          //   .toString()
+          //   .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+          // this.promotionObj.publishDate =
+          //   this.promotionObj.publishDate != 0
+          //     ? new Date(this.promotionObj.publishDate * 1000)
+          //     : null;
+
+          // this.selectedDemographics = this.promotionObj.demographics;
+          // this.selectedCarrier = this.promotionObj.carrier;
+          // if (this.promotionObj.adSchedule.length == 0) {
+          //   this.dates = [];
+          // } else {
+          //   this.dates = this.promotionObj.adSchedule.map(date => (date != 0
+          //      ? new Date(date * 1000)
+          //     : null));
+
+          // }
+
+          // this.promotionObj.publishTime =
+          //   this.promotionObj.publishTime != 0
+          //     ? this.getReadablePublishTime(
+          //         this.promotionObj.publishTime * 1000
+          //       )
+          //     : 0;
+          //this.promotionObj.designCost = CommonFunctions.getArrayAsCommaSeperatedString(this.promotionObj.designCost);
+          // if (this.promotionObj.adContent) {
+          //   this.attachments = this.promotionObj.adContent.attachments;
+          // }
+          // if(!this.promotionObj.adContent.text) {
+          //   this.promotionObj.adContent.text = "";
+          // }
+
+          // this.tempDesignCost = this.promotionObj.designCost
+          //   .toString()
+          //   .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+          // this.tempPublishingCost = this.promotionObj.publisingCost
+          //   .toString()
+          //   .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+          // if (!this.promotionObj.finalAdImage) {
+          //   this.finalImage = [];
+          // } else {
+          //   this.isUpdatedFinalAdImage = true;
+          //   if (this.promotionObj.finalAdImage == {}) {
+          //     this.finalImage = [];
+          //   } else {
+          //     this.finalImage = [];
+          //     // this.getImage(this.promotionObj.finalAdImage.documentId);
+
+          //     this.finalImage.push(this.promotionObj.finalAdImage);
+          //   }
+          // }
+
+          //console.log("Current PromotionPlan get",this.currentromotionPlanObj);
+          console.log("!!!!!!getPromotionPlan", res.data);
+            console.log("!!!!!!promotionPlanObj", this.currentromotionPlanObj);
+            this.$emit(
+              "update-total",
+              res.data
+            );
+          //this.finalImage = this.promotionObj.finalAdImage;
+        },
+        (error) => {
+          console.log(error);
+          this.Alert.error(
+            error.res
+              ? error.res.data.fault.description
               : "Something went wrong !",
             true
           );
@@ -1402,7 +1518,7 @@ export default {
       console.log("Before response", this.selectedTab);
       Service.getPromotionPlansList(
         options,
-        (response) => {
+        async (response) => {
           if (response) {
             this.selectedPlanTab = emittedSelectedTab;
             console.log("After response", this.selectedTab);
@@ -1521,10 +1637,7 @@ export default {
             }
             console.log("Promotion list data:::::", this.promotionPlansList);
             console.log("selectedPlanTab 2", response.data);
-            this.$emit(
-              "update-total",
-              response.data[this.promotionPlansList.length - 1]
-            );
+            this.getPromotionCurrentPlan(response.data[this.promotionPlansList.length - 1].promotionPlanId);
             this.setProcessing(false);
             this.refreshTabs();
           }

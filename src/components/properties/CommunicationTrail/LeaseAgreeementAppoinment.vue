@@ -3,8 +3,8 @@
     <v-row no-gutters>
       <v-col cols="12" class="d-flex flex-column ma-0 pa-0">
         <v-container class="ma-0 mb-3">
-          <v-expansion-panels expand focusable>
-            <v-expansion-panel>
+          <v-expansion-panels v-model="leaseAgreementAppointment" expand focusable>
+            <v-expansion-panel value="leaseAgreementAppointment">
               <v-expansion-panel-title>
                 Lease Agreement Appointment
               </v-expansion-panel-title>
@@ -17,7 +17,12 @@
                       md="10"
                       style="background-color: #eae0d566"
                     >
-                      : {{ dataObj.transactionDetails.date ? dataObj.transactionDetails.date : '---'}}
+                      :
+                      {{
+                        dataObj.transactionDetails.date
+                          ? dataObj.transactionDetails.date
+                          : "---"
+                      }}
                     </v-col>
                   </v-row>
                   <v-row no-gutters>
@@ -27,7 +32,12 @@
                       md="10"
                       style="background-color: #eae0d566"
                     >
-                      : {{ dataObj.transactionDetails.startTime ? dataObj.transactionDetails.startTime : '---' }}
+                      :
+                      {{
+                        dataObj.transactionDetails.startTime
+                          ? dataObj.transactionDetails.startTime
+                          : "---"
+                      }}
                     </v-col>
                   </v-row>
                   <v-row no-gutters>
@@ -37,7 +47,12 @@
                       md="10"
                       style="background-color: #eae0d566"
                     >
-                      : {{ dataObj.transactionDetails.endTime ? dataObj.transactionDetails.endTime : '---' }}
+                      :
+                      {{
+                        dataObj.transactionDetails.endTime
+                          ? dataObj.transactionDetails.endTime
+                          : "---"
+                      }}
                     </v-col>
                   </v-row>
                   <v-row no-gutters>
@@ -53,7 +68,11 @@
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                      {{ dataObj.transactionDetails.venue ? 'see location' : '---' }}
+                        {{
+                          dataObj.transactionDetails.venue
+                            ? "see location"
+                            : "---"
+                        }}
                       </a>
                     </v-col>
                   </v-row>
@@ -66,8 +85,7 @@
           no-gutters
           v-if="
             dataObj.transactionDetails.date &&
-            dataObj.transactionDetails.time &&
-            dataObj.transactionDetails.venue
+            dataObj.transactionDetails.startTime
           "
         >
           <!--   -->
@@ -273,8 +291,8 @@
     <RichTextEditorPopup
       v-model="showRichTextEditorPopup"
       :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
+      :readOnlyEditor="true"
       :items="selectedItem"
-      @save="saveAgreement"
     />
   </div>
 </template>
@@ -317,6 +335,7 @@ export default {
         lesseeEmailWithTags: null,
         lesseeEmailText: null,
       },
+      leaseAgreementAppointment: "leaseAgreementAppointment",
       RichTextEditorEnums,
       UserRoleEnums,
       paymentCollectedAmountFormatted: "",
@@ -354,7 +373,10 @@ export default {
     this.getDetailLists();
   },
   mounted() {
-    EventBus.on("get-lease-agreement-appointment-details", this.getDetailLists());
+    EventBus.on(
+      "get-lease-agreement-appointment-details",
+      this.getDetailLists()
+    );
   },
   beforeUnmount() {
     EventBus.off(
@@ -370,16 +392,16 @@ export default {
     checkUserPermissions(permission) {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },
-    saveAgreement(agreementWithTags, agreementText) {
-      if (this.selectedType == "LESSER") {
-        this.dataObj.lesserEmailWithTags = agreementWithTags;
-        this.dataObj.lesserEmailText = agreementText;
-      } else if (this.selectedType == "LESSEE") {
-        this.dataObj.lesseeEmailWithTags = agreementWithTags;
-        this.dataObj.lesseeEmailText = agreementText;
-      }
-      this.actionClicked();
-    },
+    // saveAgreement(agreementWithTags, agreementText) {
+    //   if (this.selectedType == "LESSER") {
+    //     this.dataObj.lesserEmailWithTags = agreementWithTags;
+    //     this.dataObj.lesserEmailText = agreementText;
+    //   } else if (this.selectedType == "LESSEE") {
+    //     this.dataObj.lesseeEmailWithTags = agreementWithTags;
+    //     this.dataObj.lesseeEmailText = agreementText;
+    //   }
+    //   this.actionClicked();
+    // },
     actionClicked() {
       if (this.listId) {
         this.updateDetails(this.listId);
@@ -509,7 +531,7 @@ export default {
       Service.AddAppointmentEvent(
         options,
         (response) => {
-          console.log( response.data);
+          console.log(response.data);
           // response;
           EventBus.emit("showToast", {
             type: "success",

@@ -1257,7 +1257,7 @@
         </v-expansion-panels>
       </v-container>
       <v-container class="ma-0 mb-3 mt-n9">
-        <v-expansion-panels v-model="openTransactionCoordination" expand focusable :disabled="!selectedBuyer">
+        <v-expansion-panels v-model="openTransactionCoordination" expand focusable :disabled="!selectedBuyer" :readonly="!(transactionList.length > 0)">
           <v-expansion-panel value="transactionCoordination">
             <v-expansion-panel-title>
               Finalizing the transaction
@@ -1277,6 +1277,26 @@
           </v-expansion-panel>
         </v-expansion-panels>
       </v-container>
+      <!-- <v-container class="ma-0 mb-3 mt-n6">
+        <v-expansion-panels
+          expand
+          focusable
+          :disabled="!selectedBuyer"
+          v-model="openEmailContent"
+        >
+          <v-expansion-panel>
+            <v-expansion-panel-title> Observation during transaction </v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <complianceChecklist
+                :pid="propertyDetailObj.pid"
+                :buyerId="selectedBuyer.buyerId"
+                @appointment-create-clicked="handleLAPTab"
+                :sellerId="propertyDetailObj.sellerId"
+              />
+            </v-expansion-panel-text>
+          </v-expansion-panel>
+        </v-expansion-panels>
+      </v-container> -->
 
       <!-- <v-container class="ma-0 mb-3">
                 <v-expansion-panels expand focusable>

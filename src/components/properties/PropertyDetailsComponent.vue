@@ -432,13 +432,13 @@
                         >:
                         {{
                           formatPromotionDate(
-                            propertyDetailObj.promotionDeadline
+                            promotionDeadline
                           )
                         }}</span
                       >
                       <span style="color: #93211c">
                         ({{
-                          getDaysLeft(propertyDetailObj.promotionDeadline)
+                          getDaysLeft(promotionDeadline)
                         }})</span
                       >
                     </div>
@@ -462,9 +462,9 @@
                     <div class="info-text">
                       :
                       {{
-                        propertyDetailObj.promotionalTargetBudget > 0
+                        promotionBudget > 0
                           ? getWithCommas(
-                              propertyDetailObj.promotionalTargetBudget
+                              promotionBudget
                             )
                           : "---"
                       }}
@@ -668,6 +668,7 @@
           :pid="propertyDetailObj.pid"
           :isPublic="isPublic"
           :isBuyerRequirementMode="isBuyerRequirementMode"
+          @update-total="updateTotal"
         />
         <SalesAgreemenComponent
           :activeTab="activeTab"
@@ -817,6 +818,8 @@ export default {
       criteriaData: [],
       selectedCriteriaType: "",
       fullPromotionTotal: 0,
+      promotionDeadline: 0,
+      promotionBudget: 0,
       loggedIn: sessionStorage.getItem("loggedIn") === "true",
       userEmail: "",
     };
@@ -1557,7 +1560,10 @@ export default {
     },
 
     updateTotal(value) {
-      this.fullPromotionTotal = value;
+      console.log("Total cost", value);
+      this.fullPromotionTotal = value.totalCost;
+      this.promotionBudget = value.promotionBudget;
+      this.promotionDeadline = value.promotionDeadline;
     },
   },
 };
