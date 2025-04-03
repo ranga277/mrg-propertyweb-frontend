@@ -1475,7 +1475,7 @@ variant="outlined"
               ></BuyerAppointmentPopUp> -->
 
     <InventoryCreatePopup v-model="showInventryPopup" :selectedBuyer="selectedBuyer"
-      :selectedProperty="propertyDetailObj" :inventoryWorkflowId="inventoryWorkflowId" @closed="
+      :selectedProperty="propertyDetailObj" :inventoryWorkflowId="inventoryWorkflowId" @update-inventoryWorkflowId="updateInventoryWorkflowId" @closed="
         () => {
           loadWorkflow(WorkFlowEnums.INVENTORY);
         }
@@ -1686,6 +1686,12 @@ export default {
     ...mapActions(["setProcessing"]),
     checkUserPermissions(permission) {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
+
+    updateInventoryWorkflowId(inventoryWorkflowId){
+      
+      this.inventoryWorkflowId=inventoryWorkflowId;
+
     },
     addBuyerAppointment() {
       this.openPanel = 1;
