@@ -540,6 +540,7 @@ Although the above items have been outlined, whether or not we are able to move 
         this.getCommon();
         this.loadInventory();
         this.inventoryItems = [];
+       
     },
 
     computed: {
@@ -928,6 +929,8 @@ Although the above items have been outlined, whether or not we are able to move 
                         this.setProcessing(false);
                         console.log("saveInventory", res.data);
                         this.inventoryItems = res.data.data.inventoryItems;
+                        this.$emit('update-inventoryWorkflowId',res.data.id );
+
                         // this.getDocumentItems(this.inventoryItems);
                     },
                     (err) => {
