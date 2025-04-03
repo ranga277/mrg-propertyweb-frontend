@@ -485,7 +485,7 @@
                         class="pl-2"
                       >
                       </v-text-field>
-                      </v-col>
+                    </v-col>
                   </v-row>
                 </v-col>
               </v-row>
@@ -717,7 +717,8 @@
                 v-if="
                   promotionObj.promotionType != 'E-flyer' &&
                   promotionObj.promotionType != 'Website Advertisement' &&
-                  promotionObj.promotionType != 'Website Advertisement Promotions' &&
+                  promotionObj.promotionType !=
+                    'Website Advertisement Promotions' &&
                   promotionObj.promotionType != 'Social Media' &&
                   promotionObj.promotionType != 'Google Ads'
                 "
@@ -1388,7 +1389,8 @@
               </v-col>
               <v-container v-if="promotionObj.checklist">
                 <v-col
-                  v-for="(item, index) in promotionObj.checklist.advertisedWeeks"
+                  v-for="(item, index) in promotionObj.checklist
+                    .advertisedWeeks"
                   :key="index"
                   cols="12"
                   class="pb-0"
@@ -4697,10 +4699,12 @@ export default {
       switch (this.promotionObj.promotionType) {
         case "Paper Advertisement":
           if (
-            this.promotionObj.paperName != [] &&
-            this.promotionObj.adSize != ""
-            // this.promotionObj.designCost != 0.0 &&
-            // this.promotionObj.publisingCost != 0.0
+            this.promotionObj.paperName != "" &&
+            this.promotionObj.adSize != "" &&
+            this.promotionObj.durationWeeks != 0 &&
+            this.promotionObj.dates != [] &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0
           ) {
             return true;
           } else {
@@ -4710,9 +4714,8 @@ export default {
         case "Website Advertisement":
           if (
             this.promotionObj.siteName != "" &&
-            this.promotionObj.adSize != ""
-            // this.promotionObj.designCost != 0.0 &&
-            // this.promotionObj.publisingCost != 0.0
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0
           ) {
             return true;
           } else {
@@ -4722,9 +4725,12 @@ export default {
         case "Website Advertisement Promotions":
           if (
             this.promotionObj.siteName != "" &&
-            this.promotionObj.adSize != ""
-            // this.promotionObj.designCost != 0.0 &&
-            // this.promotionObj.publisingCost != 0.0
+            this.promotionObj.adSize != "" &&
+            this.promotionObj.duration.type != "" &&
+            this.promotionObj.duration.times != 0 &&
+            this.promotionObj.frequency != "" &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0
           ) {
             return true;
           } else {
@@ -4734,9 +4740,12 @@ export default {
         case "Social Media":
           if (
             this.promotionObj.platformName != "" &&
-            this.promotionObj.adSize != ""
-            // this.promotionObj.designCost != 0.0 &&
-            // this.promotionObj.publisingCost != 0.0
+            this.promotionObj.duration.type != "" &&
+            this.promotionObj.duration.times != 0 &&
+            this.promotionObj.frequency != "" &&
+            this.promotionObj.selectedDemographics != [] &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0
           ) {
             return true;
           } else {
@@ -4745,31 +4754,10 @@ export default {
 
         case "Onsite-Sign Board":
           if (
-            this.promotionObj.adSize != ""
-            // this.promotionObj.designCost != 0.0 &&
-            // this.promotionObj.publisingCost != 0.0
-          ) {
-            return true;
-          } else {
-            return false;
-          }
-
-        case "Onsite-Banner":
-          if (
-            this.promotionObj.adSize != ""
-            // this.promotionObj.designCost != 0.0 &&
-            // this.promotionObj.publisingCost != 0.0
-          ) {
-            return true;
-          } else {
-            return false;
-          }
-
-        case "Onsite-Hoarding":
-          if (
-            this.promotionObj.adSize != ""
-            // this.promotionObj.designCost != 0.0 &&
-            // this.promotionObj.publisingCost != 0.0
+            this.promotionObj.adSize != "" &&
+            this.promotionObj.boardNumber != 0 &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0
           ) {
             return true;
           } else {
@@ -4779,9 +4767,11 @@ export default {
         case "Brochure":
           if (
             this.promotionObj.adSize != "" &&
-            this.promotionObj.quantity != 0
-            // this.promotionObj.designCost != 0.0 &&
-            // this.promotionObj.publisingCost != 0.0
+            this.promotionObj.quantity != 0 &&
+            this.promotionObj.destributionMethod != "" &&
+            this.promotionObj.selectedTargetAudience != "" &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0
           ) {
             return true;
           } else {
@@ -4790,9 +4780,21 @@ export default {
 
         case "E-flyer":
           if (
-            this.promotionObj.publishTime != ""
-            // this.promotionObj.designCost != 0.0 &&
-            // this.promotionObj.publisingCost != 0.0
+            this.promotionObj.publishTime != "" &&
+            this.promotionObj.dates != [] &&
+            this.promotionObj.selectedCarrier != [] &&
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0
+          ) {
+            return true;
+          } else {
+            return false;
+          }
+
+        case "Google Ads":
+          if (
+            this.promotionObj.designCost != 0.0 &&
+            this.promotionObj.publisingCost != 0.0
           ) {
             return true;
           } else {
@@ -4960,8 +4962,6 @@ export default {
           this.selectedDemographics = this.promotionObj.demographics;
           this.selectedCarrier = this.promotionObj.carrier;
           this.selectedTargetAudience = this.promotionObj.targetAudience;
-          
-          
 
           this.promotionObj.publishTime =
             this.promotionObj.publishTime != 0
@@ -4982,14 +4982,20 @@ export default {
           if (!this.promotionObj.adContent) {
             this.promotionObj.adContent.text = "";
           }
-          console.log("Get Promotion: this.tempDesignCost", this.tempDesignCost);
+          console.log(
+            "Get Promotion: this.tempDesignCost",
+            this.tempDesignCost
+          );
           this.tempDesignCost = this.promotionObj.designCost
             .toString()
             .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
           this.tempPublishingCost = this.promotionObj.publisingCost
             .toString()
             .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-          console.log("Get Promotion: this.tempDesignCost", this.tempDesignCost);
+          console.log(
+            "Get Promotion: this.tempDesignCost",
+            this.tempDesignCost
+          );
           if (!this.promotionObj.finalAdImage) {
             this.finalImage = [];
           } else {
@@ -5064,7 +5070,6 @@ export default {
             }
           }
           if (this.promotionObj.promotionType == "Google Ads") {
-            
             if (this.promotionObj.checklist.contentApproved === true) {
               this.canUpdate = false;
             }
