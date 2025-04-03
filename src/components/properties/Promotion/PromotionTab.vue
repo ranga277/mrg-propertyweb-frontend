@@ -4055,10 +4055,20 @@ export default {
       this.getCommon(CommonEnums.PROMOTION_PAPER_NAMES);
       this.getCommon(CommonEnums.PROMOTION_PAPER_ADSIZES);
     }
+    // this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
+    // this.getCommon(CommonEnums.PROMOTION_SITE_NAMES);
+    // this.getCommon(CommonEnums.PROMOTION_PLATFORM_NAMES);
+    // this.getCommon(CommonEnums.PROMOTION_SOCIAL_MEDIA_DEMOGRAPHICS);
+    // this.getCommon(CommonEnums.PROMOTION_ONSITE_SIGN_BOARD_ADSIZES);
+    // this.getCommon(CommonEnums.PROMOTION_BROCHURE_ADSIZES);
+    // this.getCommon(CommonEnums.PROMOTION_BROCHURE_TARGET_AUDIENCE);
+    // this.getCommon(CommonEnums.PROMOTION_EFLYER_CARRIER);      
+      
     //console.log("Created item publishTime", this.prePublishTime);
   },
   mounted() {
     window.addEventListener("resize", this.handleResize);
+    
     // EventBus.on(
     //   "close-property-detail-navigation-drawer",
     //   this.closeNavigationDrawer
@@ -5115,10 +5125,11 @@ export default {
       });
     },
     async promotionTypeChanged(type) {
-      console.log("promotion type changed");
+      console.log("promotion type changed",this.promotionObj);
       // this.promotionObj.duration.times =  0;
       // this.promotionObj.duration.type =  "";
-      this.promotionObj.frequency = "";
+      if(this.item.promotionId == "1") {
+        this.promotionObj.frequency = "";
       this.promotionObj.demographics = [];
       this.promotionObj.adSchedule = [];
       this.promotionObj.siteName = "";
@@ -5138,6 +5149,8 @@ export default {
       this.promotionObj.checklist = {};
       this.finalAdImage = [];
       this.promotionObj.adLink = "";
+      }
+      
       if (type == "Paper Advertisement") {
         this.getCommon(CommonEnums.PROMOTION_PAPER_NAMES);
         this.getCommon(CommonEnums.PROMOTION_PAPER_ADSIZES);
@@ -5156,7 +5169,7 @@ export default {
       if (type == "Website Advertisement Promotions") {
         console.log("Inside Web ad");
         await this.getCommon(CommonEnums.PROMOTION_SITE_NAMES);
-        await this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
+        //await this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
         if (this.promotionObj.checklist.headingApproved === true) {
           this.canUpdate = false;
         }
