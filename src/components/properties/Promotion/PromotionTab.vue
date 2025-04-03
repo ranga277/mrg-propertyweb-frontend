@@ -5116,6 +5116,28 @@ export default {
     },
     async promotionTypeChanged(type) {
       console.log("promotion type changed");
+      // this.promotionObj.duration.times =  0;
+      // this.promotionObj.duration.type =  "";
+      this.promotionObj.frequency = "";
+      this.promotionObj.demographics = [];
+      this.promotionObj.adSchedule = [];
+      this.promotionObj.siteName = "";
+      this.promotionObj.platformName = "";
+      this.promotionObj.quantity = 0;
+      this.promotionObj.publishTime = 0;
+      this.promotionObj.adSize = "";
+      this.promotionObj.boardNumber = 0;
+      this.tempDesignCost = 0.0,
+      this.tempPublishingCost = 0.0;
+      this.promotionObj.destributionMethod = "";
+      this.selectedTargetAudience = [];
+      this.selectedCarrier = [];
+      this.promotionObj.adContent.heading = "";
+      this.promotionObj.adContent.text = "";
+      this.attachments = [];
+      this.promotionObj.checklist = {};
+      this.finalAdImage = [];
+      this.promotionObj.adLink = "";
       if (type == "Paper Advertisement") {
         this.getCommon(CommonEnums.PROMOTION_PAPER_NAMES);
         this.getCommon(CommonEnums.PROMOTION_PAPER_ADSIZES);
@@ -5125,11 +5147,11 @@ export default {
       }
       if (type == "Website Advertisement") {
         console.log("Inside Web ad");
-        //await this.getCommon(CommonEnums.PROMOTION_SITE_NAMES);
-        // if (this.promotionObj.checklist.headingApproved === true) {
-        //   this.canUpdate = false;
-        // }
-        //await this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
+        await this.getCommon(CommonEnums.PROMOTION_SITE_NAMES);
+        if (this.promotionObj.checklist.headingApproved === true) {
+          this.canUpdate = false;
+        }
+        await this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
       }
       if (type == "Website Advertisement Promotions") {
         console.log("Inside Web ad");
