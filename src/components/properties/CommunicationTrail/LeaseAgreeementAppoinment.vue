@@ -360,12 +360,12 @@ export default {
               this.dataObj.paymentCollectedDate != 0
                 ? new Date(this.dataObj.paymentCollectedDate * 1000)
                 : null;
-            if (response.data[0].data.lesserEmailWithTags) {
-              this.lesserEmail = [response.data[0].data.lesserEmailWithTags];
-            }
-            if (response.data[0].data.lesseeEmailWithTags) {
-              this.lesseeEmail = [response.data[0].data.lesseeEmailWithTags];
-            }
+            // if (response.data[0].data.lesserEmailWithTags) {
+            //   this.lesserEmail = [response.data[0].data.lesserEmailWithTags];
+            // }
+            // if (response.data[0].data.lesseeEmailWithTags) {
+            //   this.lesseeEmail = [response.data[0].data.lesseeEmailWithTags];
+            // }
           } else {
             this.resetData();
             this.dataObj.transactionDetails = this.transactionDetailsObj;

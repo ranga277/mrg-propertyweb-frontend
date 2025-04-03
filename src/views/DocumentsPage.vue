@@ -116,7 +116,8 @@ export default {
             commonKeys.push(CommonEnums.AGREEMENT_TEMPLATE,);
             commonKeys.push(CommonEnums.INVENTORY_INFORMATION_DOC,);
             commonKeys.push(CommonEnums.USER_GUIDE_DOC);
-            commonKeys.push(CommonEnums.LEASE_AGREEMENT_APPOINTMENT_TEMPLATE);           
+            commonKeys.push(CommonEnums.LEASE_AGREEMENT_APPOINTMENT_TEMPLATE);
+            commonKeys.push(CommonEnums.POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE);             
         } else if(this.checkUserPermissions([UserRoleEnums.FRANCHISEE, UserRoleEnums.DATA_ENTRY,  UserRoleEnums.BDE])){
             commonKeys.push(CommonEnums.USER_GUIDE_DOC);
         }

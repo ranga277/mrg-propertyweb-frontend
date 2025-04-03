@@ -1320,7 +1320,25 @@ variant="outlined"
               <TransactionObservationChecklist
                 :pid="propertyDetailObj.pid"
                 :buyerId="selectedBuyer.buyerId"
-                @appointment-create-clicked="handleLAPTab"
+                :sellerId="propertyDetailObj.sellerId"
+              />
+            </v-expansion-panel-text>
+          </v-expansion-panel>
+        </v-expansion-panels>
+      </v-container>
+      <v-container class="ma-0 mb-3 mt-n6">
+        <v-expansion-panels
+          expand
+          focusable
+          :disabled="!selectedBuyer"
+          v-model="openPostTransactionFollowup"
+        >
+          <v-expansion-panel>
+            <v-expansion-panel-title> Post Transaction Followup </v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <PostTransactionFollowup
+                :pid="propertyDetailObj.pid"
+                :buyerId="selectedBuyer.buyerId"
                 :sellerId="propertyDetailObj.sellerId"
               />
             </v-expansion-panel-text>
@@ -1498,6 +1516,7 @@ import InventoryCreatePopup from "./popups/InventoryCreatePopup.vue";
 import InventoryViewPopup from "./popups/InventoryViewPopup.vue";
 import complianceChecklist from "./complianceChecklist.vue";
 import TransactionObservationChecklist from "./TransactionObservationChecklist.vue";
+import PostTransactionFollowup from "./postTransactionFollowup.vue";
 import {
   WorkFlowEnums,
   RichTextEditorEnums,
@@ -1522,6 +1541,7 @@ export default {
     LeaseAgreeementAppoinment,
     LeaseAgreeementAppoinmentPopup,
     TransactionObservationChecklist,
+    PostTransactionFollowup,
   },
   data() {
     return {
@@ -1589,6 +1609,7 @@ export default {
       openEmailContent: null,
       openTransactionCoordination: null,
       openTransactionObservations:null,
+      openPostTransactionFollowup: null,
       openLeaseAgreement: null,
       inventoryPanal: null,
       addpanal: null,
