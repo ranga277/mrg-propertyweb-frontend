@@ -4055,10 +4055,20 @@ export default {
       this.getCommon(CommonEnums.PROMOTION_PAPER_NAMES);
       this.getCommon(CommonEnums.PROMOTION_PAPER_ADSIZES);
     }
+    // this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
+    // this.getCommon(CommonEnums.PROMOTION_SITE_NAMES);
+    // this.getCommon(CommonEnums.PROMOTION_PLATFORM_NAMES);
+    // this.getCommon(CommonEnums.PROMOTION_SOCIAL_MEDIA_DEMOGRAPHICS);
+    // this.getCommon(CommonEnums.PROMOTION_ONSITE_SIGN_BOARD_ADSIZES);
+    // this.getCommon(CommonEnums.PROMOTION_BROCHURE_ADSIZES);
+    // this.getCommon(CommonEnums.PROMOTION_BROCHURE_TARGET_AUDIENCE);
+    // this.getCommon(CommonEnums.PROMOTION_EFLYER_CARRIER);
+
     //console.log("Created item publishTime", this.prePublishTime);
   },
   mounted() {
     window.addEventListener("resize", this.handleResize);
+
     // EventBus.on(
     //   "close-property-detail-navigation-drawer",
     //   this.closeNavigationDrawer
@@ -5115,29 +5125,31 @@ export default {
       });
     },
     async promotionTypeChanged(type) {
-      console.log("promotion type changed");
+      console.log("promotion type changed", this.promotionObj);
       // this.promotionObj.duration.times =  0;
       // this.promotionObj.duration.type =  "";
-      this.promotionObj.frequency = "";
-      this.promotionObj.demographics = [];
-      this.promotionObj.adSchedule = [];
-      this.promotionObj.siteName = "";
-      this.promotionObj.platformName = "";
-      this.promotionObj.quantity = 0;
-      this.promotionObj.publishTime = 0;
-      this.promotionObj.adSize = "";
-      this.promotionObj.boardNumber = 0;
-      this.tempDesignCost = 0.0,
-      this.tempPublishingCost = 0.0;
-      this.promotionObj.destributionMethod = "";
-      this.selectedTargetAudience = [];
-      this.selectedCarrier = [];
-      this.promotionObj.adContent.heading = "";
-      this.promotionObj.adContent.text = "";
-      this.attachments = [];
-      this.promotionObj.checklist = {};
-      this.finalAdImage = [];
-      this.promotionObj.adLink = "";
+      if (this.item.promotionId == "1") {
+        this.promotionObj.frequency = "";
+        this.promotionObj.demographics = [];
+        this.promotionObj.adSchedule = [];
+        this.promotionObj.siteName = "";
+        this.promotionObj.platformName = "";
+        this.promotionObj.quantity = 0;
+        this.promotionObj.publishTime = 0;
+        this.promotionObj.adSize = "";
+        this.promotionObj.boardNumber = 0;
+        (this.tempDesignCost = 0.0), (this.tempPublishingCost = 0.0);
+        this.promotionObj.destributionMethod = "";
+        this.selectedTargetAudience = [];
+        this.selectedCarrier = [];
+        this.promotionObj.adContent.heading = "";
+        this.promotionObj.adContent.text = "";
+        this.attachments = [];
+        this.promotionObj.checklist = {};
+        this.finalAdImage = [];
+        this.promotionObj.adLink = "";
+      }
+
       if (type == "Paper Advertisement") {
         this.getCommon(CommonEnums.PROMOTION_PAPER_NAMES);
         this.getCommon(CommonEnums.PROMOTION_PAPER_ADSIZES);
@@ -5156,7 +5168,7 @@ export default {
       if (type == "Website Advertisement Promotions") {
         console.log("Inside Web ad");
         await this.getCommon(CommonEnums.PROMOTION_SITE_NAMES);
-        await this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
+        //await this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
         if (this.promotionObj.checklist.headingApproved === true) {
           this.canUpdate = false;
         }
@@ -5588,90 +5600,211 @@ export default {
       console.log("Selected Items:", this.selectedPropertyImages);
     },
     pushAddItem() {
+      //var existsInlist = false;
+
       this.addItemObj.value = this.inputMsg;
       switch (this.promotionObj.promotionType) {
         case "Paper Advertisement":
           if (this.addItemObj.title == "Paper Names") {
-            this.createCommon(
-              this.addItemObj.value,
-              CommonEnums.PROMOTION_PAPER_NAMES
-            );
+            if (
+              this.paperNamesList.some(
+                (feature) =>
+                  feature.toLowerCase().replace(/\s+/g, "") ===
+                  this.inputMsg.trim().toLowerCase().replace(/\s+/g, "")
+              )
+            ) {
+              this.Alert.error("Aleardy exists!", this.inputMsg, true);
+            } else {
+              this.createCommon(
+                this.addItemObj.value,
+                CommonEnums.PROMOTION_PAPER_NAMES
+              );
+            }
           }
           if (this.addItemObj.title == "Ad Size") {
-            this.createCommon(
+            
+            if (
+              this.adSizeList.some(
+                (feature) =>
+                  feature.toLowerCase().replace(/\s+/g, "") ===
+                  this.inputMsg.trim().toLowerCase().replace(/\s+/g, "")
+              )
+            ) {
+              this.Alert.error("Aleardy exists!", this.inputMsg, true);
+            } else {
+              this.createCommon(
               this.addItemObj.value,
               CommonEnums.PROMOTION_PAPER_ADSIZES
             );
+            }
           }
 
           break;
 
         case "Website Advertisement":
           if (this.addItemObj.title == "Site Names") {
-            this.createCommon(
+            if (
+              this.siteNamesList.some(
+                (feature) =>
+                  feature.toLowerCase().replace(/\s+/g, "") ===
+                  this.inputMsg.trim().toLowerCase().replace(/\s+/g, "")
+              )
+            ) {
+              this.Alert.error("Aleardy exists!", this.inputMsg, true);
+            } else {
+              this.createCommon(
               this.addItemObj.value,
               CommonEnums.PROMOTION_SITE_NAMES
             );
+            }
           }
           break;
         case "Website Advertisement Promotions":
           if (this.addItemObj.title == "Site Names") {
-            this.createCommon(
+            if (
+              this.siteNamesList.some(
+                (feature) =>
+                  feature.toLowerCase().replace(/\s+/g, "") ===
+                  this.inputMsg.trim().toLowerCase().replace(/\s+/g, "")
+              )
+            ) {
+              this.Alert.error("Aleardy exists!", this.inputMsg, true);
+            } else {
+              this.createCommon(
               this.addItemObj.value,
               CommonEnums.PROMOTION_SITE_NAMES
             );
+            }
           }
           if (this.addItemObj.title == "Ad Size") {
-            this.createCommon(
+            
+            if (
+              this.adSizeList.some(
+                (feature) =>
+                  feature.toLowerCase().replace(/\s+/g, "") ===
+                  this.inputMsg.trim().toLowerCase().replace(/\s+/g, "")
+              )
+            ) {
+              this.Alert.error("Aleardy exists!", this.inputMsg, true);
+            } else {
+              this.createCommon(
               this.addItemObj.value,
               CommonEnums.PROMOTION_WEB_ADSIZES
             );
+            }
           }
           break;
         case "Social Media":
           if (this.addItemObj.title == "Platform Names") {
-            this.createCommon(
+            
+            if (
+              this.platformNamesList.some(
+                (feature) =>
+                  feature.toLowerCase().replace(/\s+/g, "") ===
+                  this.inputMsg.trim().toLowerCase().replace(/\s+/g, "")
+              )
+            ) {
+              this.Alert.error("Aleardy exists!", this.inputMsg, true);
+            } else {
+              this.createCommon(
               this.addItemObj.value,
               CommonEnums.PROMOTION_PLATFORM_NAMES
             );
+            }
           }
           if (this.addItemObj.title == "Demographics") {
-            this.createCommon(
+            
+            if (
+              this.demographicsList.some(
+                (feature) =>
+                  feature.toLowerCase().replace(/\s+/g, "") ===
+                  this.inputMsg.trim().toLowerCase().replace(/\s+/g, "")
+              )
+            ) {
+              this.Alert.error("Aleardy exists!", this.inputMsg, true);
+            } else {
+              this.createCommon(
               this.addItemObj.value,
               CommonEnums.PROMOTION_SOCIAL_MEDIA_DEMOGRAPHICS
             );
+            }
           }
           break;
 
         case "Onsite-Sign Board":
           if (this.addItemObj.title == "Ad Size") {
-            this.createCommon(
+            
+          
+          if (
+              this.adSizeList.some(
+                (feature) =>
+                  feature.toLowerCase().replace(/\s+/g, "") ===
+                  this.inputMsg.trim().toLowerCase().replace(/\s+/g, "")
+              )
+            ) {
+              this.Alert.error("Aleardy exists!", this.inputMsg, true);
+            } else {
+              this.createCommon(
               this.addItemObj.value,
               CommonEnums.PROMOTION_ONSITE_SIGN_BOARD_ADSIZES
             );
-          }
+            }
+            }
           break;
 
         case "Brochure":
           if (this.addItemObj.title == "Ad Size") {
-            this.createCommon(
+            
+            if (
+              this.adSizeList.some(
+                (feature) =>
+                  feature.toLowerCase().replace(/\s+/g, "") ===
+                  this.inputMsg.trim().toLowerCase().replace(/\s+/g, "")
+              )
+            ) {
+              this.Alert.error("Aleardy exists!", this.inputMsg, true);
+            } else {
+              this.createCommon(
               this.addItemObj.value,
               CommonEnums.PROMOTION_BROCHURE_ADSIZES
             );
+            }
           }
           if (this.addItemObj.title == "Target Audience") {
-            this.createCommon(
+            
+            if (
+              this.targetAudienceList.some(
+                (feature) =>
+                  feature.toLowerCase().replace(/\s+/g, "") ===
+                  this.inputMsg.trim().toLowerCase().replace(/\s+/g, "")
+              )
+            ) {
+              this.Alert.error("Aleardy exists!", this.inputMsg, true);
+            } else {
+              this.createCommon(
               this.addItemObj.value,
               CommonEnums.PROMOTION_BROCHURE_TARGET_AUDIENCE
             );
+            }
           }
           break;
         case "E-flyer":
           if (this.addItemObj.title == "Carrier") {
-            this.createCommon(
+            
+            if (
+              this.CarrierList.some(
+                (feature) =>
+                  feature.toLowerCase().replace(/\s+/g, "") ===
+                  this.inputMsg.trim().toLowerCase().replace(/\s+/g, "")
+              )
+            ) {
+              this.Alert.error("Aleardy exists! ", this.inputMsg, true);
+            } else {
+              this.createCommon(
               this.addItemObj.value,
               CommonEnums.PROMOTION_EFLYER_CARRIER
             );
+            }
           }
           break;
 
