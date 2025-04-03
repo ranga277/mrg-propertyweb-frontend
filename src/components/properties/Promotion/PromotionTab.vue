@@ -1412,7 +1412,7 @@
                         checkboxValueChanged(
                           'advertisedWeeks',
                           promotionObj.checklist.advertisedWeeks[index],
-                          index
+                          index + 1
                         )
                       "
                     ></v-checkbox>
@@ -5040,10 +5040,12 @@ export default {
           ) {
             this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
             if (this.promotionObj.checklist.headingApproved === true) {
+              console.log("PROMOTION_WEB_ADSIZES");
               this.canUpdate = false;
             }
           }
           if (this.promotionObj.promotionType == "Social Media") {
+            console.log("Social Media");
             this.getCommon(CommonEnums.PROMOTION_PLATFORM_NAMES);
             this.getCommon(CommonEnums.PROMOTION_SOCIAL_MEDIA_DEMOGRAPHICS);
             if (this.promotionObj.checklist.budgetChecked === true) {
@@ -5123,10 +5125,10 @@ export default {
       }
       if (type == "Website Advertisement") {
         console.log("Inside Web ad");
-        await this.getCommon(CommonEnums.PROMOTION_SITE_NAMES);
-        if (this.promotionObj.checklist.headingApproved === true) {
-          this.canUpdate = false;
-        }
+        //await this.getCommon(CommonEnums.PROMOTION_SITE_NAMES);
+        // if (this.promotionObj.checklist.headingApproved === true) {
+        //   this.canUpdate = false;
+        // }
         //await this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
       }
       if (type == "Website Advertisement Promotions") {
