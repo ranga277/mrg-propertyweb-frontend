@@ -20,12 +20,12 @@ class Service {
     console.log("Constructor calling....");
     this.init(
       (user) => {
-        console.log("GAPI initialized successfully",user);
+        console.log("GAPI initialized successfully", user);
       },
-      (error) =>{
+      (error) => {
         this.initialized = false;
         console.error("Error initializing GAPI:", error)
-      } 
+      }
     );
   }
 
@@ -678,11 +678,11 @@ class Service {
           this.initialized = true;
           const authInstance = gapi.auth2.getAuthInstance();
           let user;
-        if (authInstance.isSignedIn.get()) {
-          // Restore session if user is already signed in
-          user = authInstance.currentUser.get();
-          // this.restoreSession(user);
-        }
+          if (authInstance.isSignedIn.get()) {
+            // Restore session if user is already signed in
+            user = authInstance.currentUser.get();
+            // this.restoreSession(user);
+          }
           callback(user);
         })
         .catch((error) => {
@@ -696,63 +696,63 @@ class Service {
       console.warn("No user session found.");
       return;
     }
-  
+
     const userEmail = user.getBasicProfile().getEmail();
     const authResponse = user.getAuthResponse(); // Get access token
     const accessToken = authResponse.access_token;
-  
+
     sessionStorage.setItem('loggedIn', 'true');
     sessionStorage.setItem('userEmail', userEmail);
     sessionStorage.setItem('accessToken', accessToken); // Store access token
-  
+
     console.log('Session restored for:', userEmail, "Token:", accessToken);
   }
 
   signIn(callback, errorCallback) {
     if (!this.initialized) {
-        return errorCallback("GAPI client not initialized. Call init() first.");
+      return errorCallback("GAPI client not initialized. Call init() first.");
     }
 
     const authInstance = gapi.auth2.getAuthInstance();
     if (!authInstance) {
-        return errorCallback("GAPI Auth instance not available.");
+      return errorCallback("GAPI Auth instance not available.");
     }
 
     // Open sign-in popup
     const signInPromise = authInstance.signIn({
-        prompt: "select_account",
+      prompt: "select_account",
     });
 
     // Track popup state
     let popupClosed = false;
-    
+
     const checkPopupClosed = setInterval(() => {
-        if (popupClosed) {
-            clearInterval(checkPopupClosed);
-            errorCallback("Sign-in popup was closed before completing authentication.");
-        }
+      if (popupClosed) {
+        clearInterval(checkPopupClosed);
+        errorCallback("Sign-in popup was closed before completing authentication.");
+      }
     }, 500); // Check every 500ms
 
     signInPromise
-        .then((user) => {
-            clearInterval(checkPopupClosed); // Stop checking when signed in
-            const userProfile = user.getBasicProfile();
-            const userEmail = userProfile.getEmail();
-            console.log("Signed-in user:", userEmail);
+      .then((user) => {
+        clearInterval(checkPopupClosed); // Stop checking when signed in
+        const userProfile = user.getBasicProfile();
+        const userEmail = userProfile.getEmail();
+        console.log("Signed-in user:", userEmail);
 
-            // Restore session after successful sign-in
-            this.restoreSession(user);
+        // Restore session after successful sign-in
+        this.restoreSession(user);
 
-            callback();
-        })
-        .catch((error) => {
-            if (error.error === "popup_closed_by_user") {
-                popupClosed = true; // Detect if the popup was manually closed
-            }
-            clearInterval(checkPopupClosed);
-            errorCallback(error);
-        });
-}
+        callback();
+      })
+      .catch((error) => {
+        if (error.error === "popup_closed_by_user") {
+          popupClosed = true; // Detect if the popup was manually closed
+        }
+        clearInterval(checkPopupClosed);
+        errorCallback(error);
+      });
+  }
 
 
   signOut(callback, errorCallback) {
@@ -769,14 +769,14 @@ class Service {
       return;
     }
 
-   const authInstance = gapi.auth2.getAuthInstance();
+    const authInstance = gapi.auth2.getAuthInstance();
     authInstance
       .signOut()
       .then(() => {
         // Clear the sessionStorage logged-in status
         sessionStorage.removeItem("loggedIn");
         sessionStorage.removeItem("userEmail");
-        sessionStorage.removeItem('accessToken'); 
+        sessionStorage.removeItem('accessToken');
         console.log("User signed out successfully");
         if (callback) callback();
       })
@@ -784,9 +784,9 @@ class Service {
         console.error("Error signing out:", error);
         if (errorCallback) errorCallback(error);
       });
-      // authInstance.disconnect().then(() => {
-      //   console.log("User access revoked");
-      // });
+    // authInstance.disconnect().then(() => {
+    //   console.log("User access revoked");
+    // });
   }
 
   //Gmail
@@ -888,9 +888,9 @@ class Service {
   }
 
   updateChecklist(options, callback, errorCallback) {
-      options.url = `/properties/${options.id}/promotion/${options.promotionId}/checklist`;
-      options.method = Methods.POST;
-      CALLERS.caller(options, callback, errorCallback);
+    options.url = `/properties/${options.id}/promotion/${options.promotionId}/checklist`;
+    options.method = Methods.POST;
+    CALLERS.caller(options, callback, errorCallback);
   }
 
   getPromotionPlansList(options, callback, errorCallback) {
@@ -963,11 +963,17 @@ class Service {
     CALLERS.caller(options, callback, errorCallback);
   }
 
-    deleteWorkflow(options, callback, errorCallback){
-        options.url = `/properties/workflow/${options.id}`;
-        options.method =Methods.DELETE;
-        CALLERS.caller(options, callback, errorCallback);
-    }
+  deleteWorkflow(options, callback, errorCallback) {
+    options.url = `/properties/workflow/${options.id}`;
+    options.method = Methods.DELETE;
+    CALLERS.caller(options, callback, errorCallback);
+  }
+
+  exportReport(options, callback, errorCallback) {
+    options.url = `/properties/report/`;
+    options.method = Methods.POST;
+    CALLERS.caller(options, callback, errorCallback);
+  }
 
   getOfferSheetTamplate(propertyClass, rentOrSell) {
     console.log(propertyClass, rentOrSell);
@@ -1011,7 +1017,7 @@ class Service {
   //
 
   createGoogleForm(options, callback) {
-    console.log(options); 
+    console.log(options);
     const scriptUrl = globals.PROPERTY_WEB_APP_SCRIPT_API;
     const callbackName = "handleResponse";
     const accessToken = sessionStorage.getItem("accessToken");
@@ -1024,7 +1030,7 @@ class Service {
 
     let fileName = options.fileName;
     let newTitle = options.newTitle;
-   
+
 
     const script = document.createElement("script");
     script.src = `${scriptUrl}?callback=${callbackName}&accessToken=${accessToken}&templateformId=${templateformId}&copyFolderId=${copyFolderId}&fileName=${encodeURIComponent(
@@ -1083,7 +1089,7 @@ class Service {
     let templats = {};
 
     const query = `'${folderId}' in parents and mimeType = 'application/vnd.google-apps.folder'`;
-    const url = globals.GOOGLE_DRIVE_API_URL+`/files?q=${encodeURIComponent(
+    const url = globals.GOOGLE_DRIVE_API_URL + `/files?q=${encodeURIComponent(
       query
     )}`;
 
@@ -1103,27 +1109,27 @@ class Service {
               this.searchGoogleFormTamplatesFiles(
                 folder,
                 (response) => {
-                 
+
                   if (folder.name === "OFFER RENT") {
                     templats.rent = response;
                   } else {
                     templats.sell = response;
                   }
                   callback(templats);
-                   
+
                 },
                 (error) => {
-                    console.log(error);
-                    errorCallback(error);
-                    
-                 
+                  console.log(error);
+                  errorCallback(error);
+
+
                 }
               );
             }
 
           });
           callback(templats);
-      
+
         } else {
           console.log("No folders found in the folder.");
         }
@@ -1140,7 +1146,7 @@ class Service {
     // Construct the query to find Google Forms in the specified folder
     const query = `'${folder.id}' in parents and mimeType = 'application/vnd.google-apps.form'`;
 
-    const url = globals.GOOGLE_DRIVE_API_URL+`/files?q=${encodeURIComponent(
+    const url = globals.GOOGLE_DRIVE_API_URL + `/files?q=${encodeURIComponent(
       query
     )}`;
 
@@ -1154,14 +1160,14 @@ class Service {
       .then((data) => {
         const files = data.files || [];
 
-       
+
 
         if (files.length > 0) {
-            callback(files);
-          
+          callback(files);
+
 
         } else {
-            console.log("No Google Forms found in the folder "+folder.name);
+          console.log("No Google Forms found in the folder " + folder.name);
         }
       })
       .catch((error) => {

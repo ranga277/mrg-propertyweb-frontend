@@ -500,13 +500,7 @@
                 <v-col class="pa-0 pr-2" cols="4"> Duration </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-row class="rowContainerWrapper py-1">
-                    <div
-                      style="
-                        display: flex;
-                        justify-content: space-between;
-                        align-items: center;
-                      "
-                    >
+                    <v-col class="pa-0 ma-0">
                       <v-autocomplete
                         hide-details
                         v-model="promotionObj.duration.type"
@@ -522,6 +516,8 @@
                       @click="addNewItem('Platform Names')"
                       >mdi-plus</v-icon
                     > -->
+                    </v-col>
+                    <v-col class="pa-0 ma-0">
                       <v-text-field
                         hide-details
                         v-model.number="promotionObj.duration.times"
@@ -532,7 +528,7 @@
                         class="pl-2"
                       >
                       </v-text-field>
-                    </div>
+                    </v-col>
                   </v-row>
                 </v-col>
               </v-row>
@@ -576,6 +572,7 @@
                     <v-autocomplete
                       hide-details
                       :readonly="!canUpdate"
+                      v-model="promotionObj.frequency"
                       density="compact"
                       variant="outlined"
                       :items="['Daily', 'Weekly']"
@@ -720,6 +717,7 @@
                 v-if="
                   promotionObj.promotionType != 'E-flyer' &&
                   promotionObj.promotionType != 'Website Advertisement' &&
+                  promotionObj.promotionType != 'Website Advertisement Promotions' &&
                   promotionObj.promotionType != 'Social Media' &&
                   promotionObj.promotionType != 'Google Ads'
                 "
@@ -817,7 +815,6 @@
                   >
                     <v-col>
                       <v-select
-                        multiple
                         chips
                         v-model="selectedTargetAudience"
                         :readonly="!canUpdate"
@@ -1391,8 +1388,7 @@
               </v-col>
               <v-container v-if="promotionObj.checklist">
                 <v-col
-                  v-for="(item, index) in promotionObj.checklist
-                    .advertisedWeeks"
+                  v-for="(item, index) in promotionObj.checklist.advertisedWeeks"
                   :key="index"
                   cols="12"
                   class="pb-0"
@@ -1409,11 +1405,11 @@
                       :color="primaryColor"
                       hide-details
                       density="compact"
-                      v-model="item.value"
+                      v-model="promotionObj.checklist.advertisedWeeks[index]"
                       @update:modelValue="
                         checkboxValueChanged(
                           'advertisedWeeks',
-                          item.value,
+                          promotionObj.checklist.advertisedWeeks[index],
                           index
                         )
                       "
@@ -2111,11 +2107,11 @@
                     :color="primaryColor"
                     hide-details
                     density="compact"
-                    v-model="promotionObj.checklist.completed"
+                    v-model="promotionObj.checklist.adRemoved"
                     @update:modelValue="
                       checkboxValueChanged(
-                        'completed',
-                        promotionObj.checklist.completed,
+                        'adRemoved',
+                        promotionObj.checklist.adRemoved,
                         0
                       )
                     "
@@ -3765,7 +3761,7 @@ export default {
         designCost: 0.0,
         publisingCost: 0.0,
         destributionMethod: "",
-        targetAudience: "",
+        targetAudience: [],
         carrier: [],
         adContent: {
           heading: "",
@@ -3844,6 +3840,7 @@ export default {
       selectedPaperNames: [],
       selectedDemographics: [],
       selectedCarrier: [],
+      selectedTargetAudience: [],
       siteNamesList: [],
       platformNamesList: [],
       adSizeList: [],
@@ -4203,6 +4200,7 @@ export default {
         this.promotionObj.publisingCost = Math.round(this.tempPublishingCost);
         this.promotionObj.demographics = this.selectedDemographics;
         this.promotionObj.carrier = this.selectedCarrier;
+        this.promotionObj.targetAudience = this.selectedTargetAudience;
         this.promotionObj.promotionPlanId = this.promotionPlanId;
         const options = {
           data: this.promotionObj,
@@ -4231,7 +4229,7 @@ export default {
     },
 
     update() {
-      console.log("CHecklist:::::::::", this.promotionObj);
+      //console.log("CHecklist:::::::::", this.promotionObj);
 
       if (this.$refs.formPromotion.validate()) {
         this.setProcessing(true);
@@ -4308,6 +4306,7 @@ export default {
         // this.promotionObj.adSchedule = this.dates;
         this.promotionObj.demographics = this.selectedDemographics;
         this.promotionObj.carrier = this.selectedCarrier;
+        this.promotionObj.targetAudience = this.selectedTargetAudience;
         this.promotionObj.promotionPlanId = this.promotionPlanId;
         // this.promotionObj.designCost = this.tempDesignCost.toLocaleString('en-US');
         // this.promotionObj.publisingCost = 0;
@@ -4352,23 +4351,25 @@ export default {
 
     //   },
     checkboxValueChanged(key, value, index) {
+      console.log("checkboxValueChanged", key, value, index);
       this.tempChecklistValues.push({
         key: key,
         value: value,
         index: index,
       });
+      console.log("tempChecklistValues", this.tempChecklistValues);
     },
 
-    async updateChecklistItems() {
-      this.setProcessing(true);
-      this.tempChecklistValues.forEach(async (element) => {
-        console.log("Checklist Items ", this.tempChecklistValues);
-        await this.updateChecklistItem(element);
-      });
-      this.setProcessing(false);
-      this.getPromotion();
-      //this.$emit("updatePromotionsList", this.promotionObj.promotionId);
-    },
+    // async updateChecklistItems() {
+    //   this.setProcessing(true);
+    //   this.tempChecklistValues.forEach(async (element) => {
+    //     console.log("Checklist Items ", this.tempChecklistValues);
+    //     await this.updateChecklistItem(element);
+    //   });
+    //   this.setProcessing(false);
+    //   this.getPromotion();
+    //   //this.$emit("updatePromotionsList", this.promotionObj.promotionId);
+    // },
 
     async updateChecklist() {
       console.log("Checklist Items Updating", this.tempChecklistValues);
@@ -4384,6 +4385,7 @@ export default {
         Service.updateChecklist(
           options,
           (response) => {
+            this.tempChecklistValues = [];
             console.log("Checklist Item updated", response.data);
             this.Alert.success("Checklist updated!", true);
             this.setProcessing(false);
@@ -4585,6 +4587,21 @@ export default {
             );
           }
           break;
+        case "Website Advertisement Promotions":
+          if (
+            this.promotionObj.siteName != "" &&
+            this.promotionObj.adSize != ""
+            // this.promotionObj.designCost != 0.0 &&
+            // this.promotionObj.publisingCost != 0.0
+          ) {
+            this.isRequiredFilled = true;
+          } else {
+            this.Alert.error(
+              "Please fill and save all required fields for the selected promotion type.!",
+              true
+            );
+          }
+          break;
         case "Social Media":
           if (
             this.promotionObj.platformName != "" &&
@@ -4691,6 +4708,18 @@ export default {
           }
 
         case "Website Advertisement":
+          if (
+            this.promotionObj.siteName != "" &&
+            this.promotionObj.adSize != ""
+            // this.promotionObj.designCost != 0.0 &&
+            // this.promotionObj.publisingCost != 0.0
+          ) {
+            return true;
+          } else {
+            return false;
+          }
+
+        case "Website Advertisement Promotions":
           if (
             this.promotionObj.siteName != "" &&
             this.promotionObj.adSize != ""
@@ -4910,6 +4939,7 @@ export default {
       this.promotionObj.publishTime = timeEpoch;
       this.selectedDemographics = [];
       this.selectedCarrier = [];
+      this.selectedTargetAudience = [];
       const options = {
         data: this.item,
         id: this.pid,
@@ -4929,6 +4959,7 @@ export default {
           console.log("Get Promotion: this.promotionObj", this.promotionObj);
           this.selectedDemographics = this.promotionObj.demographics;
           this.selectedCarrier = this.promotionObj.carrier;
+          this.selectedTargetAudience = this.promotionObj.targetAudience;
           
           
 
@@ -5001,6 +5032,7 @@ export default {
             this.promotionObj.promotionType ==
             "Website Advertisement Promotions"
           ) {
+            this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
             if (this.promotionObj.checklist.headingApproved === true) {
               this.canUpdate = false;
             }
@@ -5033,8 +5065,6 @@ export default {
           }
           if (this.promotionObj.promotionType == "Google Ads") {
             
-
-            this.getCommon(CommonEnums.PROMOTION_EFLYER_CARRIER);
             if (this.promotionObj.checklist.contentApproved === true) {
               this.canUpdate = false;
             }
@@ -5097,6 +5127,7 @@ export default {
       if (type == "Website Advertisement Promotions") {
         console.log("Inside Web ad");
         await this.getCommon(CommonEnums.PROMOTION_SITE_NAMES);
+        await this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
         if (this.promotionObj.checklist.headingApproved === true) {
           this.canUpdate = false;
         }
@@ -5554,7 +5585,20 @@ export default {
             );
           }
           break;
-
+        case "Website Advertisement Promotions":
+          if (this.addItemObj.title == "Site Names") {
+            this.createCommon(
+              this.addItemObj.value,
+              CommonEnums.PROMOTION_SITE_NAMES
+            );
+          }
+          if (this.addItemObj.title == "Ad Size") {
+            this.createCommon(
+              this.addItemObj.value,
+              CommonEnums.PROMOTION_WEB_ADSIZES
+            );
+          }
+          break;
         case "Social Media":
           if (this.addItemObj.title == "Platform Names") {
             this.createCommon(
@@ -5663,6 +5707,11 @@ export default {
             });
             console.log("Site name List", res.data);
           }
+          if (type == CommonEnums.PROMOTION_WEB_ADSIZES) {
+            this.adSizeList = [];
+            console.log("WEB_ADSIZES List", res.data);
+            this.adSizeList = data;
+          }
           if (type == CommonEnums.PROMOTION_PLATFORM_NAMES) {
             this.platformNamesList = [];
             console.log("Platform name List", res.data);
@@ -5687,7 +5736,7 @@ export default {
             this.adSizeList = data;
           }
           if (type == CommonEnums.PROMOTION_BROCHURE_TARGET_AUDIENCE) {
-            this.adSizeList = [];
+            this.targetAudienceList = [];
             console.log("BROCHURE_TARGET_AUDIENCE List", res.data);
             this.targetAudienceList = data;
           }

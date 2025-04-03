@@ -1212,9 +1212,9 @@ variant="outlined"
                         selectedBuyer === undefined ||
                         propertyDetailObj === null ||
                         propertyDetailObj === undefined
-                        ">
+                        " @click="exportPDF">
                         <span style="text-decoration: underline; color: blue">
-                          Export PDF
+                          Export PDF 
                         </span>
                       </v-btn>
                     </v-row>
@@ -1689,7 +1689,7 @@ export default {
     },
 
     updateInventoryWorkflowId(inventoryWorkflowId){
-      
+
       this.inventoryWorkflowId=inventoryWorkflowId;
 
     },
@@ -2664,6 +2664,31 @@ export default {
     const parts = num.toString().split('.');
     parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
     return parts.join('.');
+  },
+  exportPDF(){
+    const options={
+      data: {
+        pid: this.propertyDetailObj.pid,
+        buyerId: this.selectedBuyer.buyerId,
+        },
+      }
+      Service.exportReport(
+        options,
+        (response) => {
+          console.log(response.data);
+          // EventBus.emit("showToast", {
+          //   type: "success",
+          //   message: `Saved Changes`,
+          //   toastId: "00001",
+          // });
+          // this.openPanelTenant = null;
+          // this.getWorkFlows(detailType);
+        },
+        (error) => {
+          console.log(error);
+        }
+      );
+
   }
 
   
