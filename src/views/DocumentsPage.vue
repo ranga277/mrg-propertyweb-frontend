@@ -154,7 +154,7 @@ export default {
             if (val) {
                 console.log(val);
                 // this.getCommons(val.name);
-                if (this.selectedType === CommonEnums.AGREEMENT_TEMPLATE || this.selectedType === CommonEnums.POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE) {
+                if (this.selectedType === CommonEnums.AGREEMENT_TEMPLATE) {
                     this.editor = `${val.body}`;
                 } else {
                     this.editor = `${val.value.content}`;
@@ -183,7 +183,7 @@ export default {
                 text = text.split('_').join(' ');
                 text = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
 
-                if (type === CommonEnums.AGREEMENT_TEMPLATE || type === CommonEnums.POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE) {
+                if (type === CommonEnums.AGREEMENT_TEMPLATE) {
                     documentsObjectList.push({
                         text: text,
                         value: commonKeys[i],

@@ -364,15 +364,15 @@ export default {
         options,
         (res) => {
           if (res.data && res.data.length > 0) {
-            console.log(res.data);
+            // console.log(res.data);
             const landlordEmailPicked = res.data.find(
               (item) => item.name === CommonEnums.LANDLORD_EMAIL
             );
             const tenantEmailPicked = res.data.find(
               (item) => item.name === CommonEnums.TENANT_EMAIL
             );
-            this.landlordEmail = [landlordEmailPicked.body];
-            this.tenantEmail = [tenantEmailPicked.body];
+            this.landlordEmail = [landlordEmailPicked.value.content];
+            this.tenantEmail = [tenantEmailPicked.value.content];
 
             if (next) {
               next();
