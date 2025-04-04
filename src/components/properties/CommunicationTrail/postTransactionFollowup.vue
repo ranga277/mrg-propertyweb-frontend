@@ -188,6 +188,7 @@ export default {
       tenantEmail: null,
       selectedItem: null,
       selectedType: null,
+      showRichTextEditorPopup: false,
     };
   },
   components: {
@@ -262,6 +263,7 @@ export default {
       this.tenantEmail = null;
       this.selectedItem = null;
       this.selectedType = null;
+      this.showRichTextEditorPopup = false;
     },
 
     saveDetails() {
@@ -362,16 +364,15 @@ export default {
         options,
         (res) => {
           if (res.data && res.data.length > 0) {
-            const propertyClass = this.propertyDetailObj.propertyClass;
-            console.log("propertyClass", propertyClass, res.data);
+            console.log(res.data);
             const landlordEmailPicked = res.data.find(
               (item) => item.name === CommonEnums.LANDLORD_EMAIL
             );
             const tenantEmailPicked = res.data.find(
               (item) => item.name === CommonEnums.TENANT_EMAIL
             );
-            this.landlordEmail = [landlordEmailPicked.value.content];
-            this.tenantEmail = [tenantEmailPicked.value.content];
+            this.landlordEmail = [landlordEmailPicked.body];
+            this.tenantEmail = [tenantEmailPicked.body];
 
             if (next) {
               next();
