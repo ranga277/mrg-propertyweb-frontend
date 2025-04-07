@@ -27,7 +27,15 @@
               Property Details
             </div>
           </div>
-          <div>
+          <div style="display: flex; gap: 10px; align-items: center">
+            <v-btn
+              @click="cloneProperty"
+              class="main-btn-theme-class"
+              variant="outlined"
+              style="font-weight: 600; display: flex; background-color: white"
+            >
+              Clone Property
+            </v-btn>
             <v-btn
               @click="editProperty"
               class="main-btn-theme-class"
@@ -87,6 +95,7 @@ import PropertyDetailsComponent from "@/components/properties/PropertyDetailsCom
 import { UserRoleEnums } from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { mapGetters } from "vuex";
+import Service from "@/services/api.service";
 
 export default {
   data() {
@@ -209,6 +218,26 @@ export default {
         default:
           break;
       }
+    },
+    cloneProperty(){
+      console.log("clone",this.selectedProperty);
+      const options = {
+          id: this.selectedProperty.pid,
+        };
+
+        Service.cloneProperty(
+          options,
+          (res) => {
+            res;
+            this.Alert.success("Property cloned!", true);
+            //this.showConfirmationDialog(res.data);
+            this.setProcessing(false);
+          },
+          (err) => {
+            this.Alert.error(err.response.data.fault.description, true);
+            this.setProcessing(false);
+          }
+        );
     },
     openSelectedRowDialog(item) {
       console.log(item);

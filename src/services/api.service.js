@@ -991,6 +991,12 @@ class Service {
       );
     }
   }
+  cloneProperty(options, callback, errorCallback) {
+    options.url = `/properties/${options.id}/clone`;
+    options.method = Methods.POST;
+    CALLERS.caller(options, callback, errorCallback);
+  }
+
   //    async createGoogleForm(options, propertyDetailObj, callback, errorCallback) {
 
   //         options.method = Methods.GET;
