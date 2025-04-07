@@ -2074,27 +2074,7 @@
                     </v-expansion-panel>
                 </v-expansion-panels>
             </v-container> -->
-      <v-container class="ma-0 pa-0 mb-3">
-        <v-expansion-panels
-          expand
-          focusable
-          :disabled="!selectedBuyer"
-          v-model="leaseAgreementStatusChecklist"
-        >
-          <v-expansion-panel>
-            <v-expansion-panel-title>
-              Lease Agreement Status Checklist
-            </v-expansion-panel-title>
-            <v-expansion-panel-text>
-              <LeaseAgreementStatusChecklist
-                :pid="propertyDetailObj.pid"
-                :buyerId="selectedBuyer.buyerId"
-                :sellerId="propertyDetailObj.sellerId"
-              />
-            </v-expansion-panel-text>
-          </v-expansion-panel>
-        </v-expansion-panels>
-      </v-container>
+      
       <v-container class="ma-0 pa-0 mb-3">
         <v-expansion-panels
           expand
@@ -2104,10 +2084,14 @@
         >
           <v-expansion-panel>
             <v-expansion-panel-title>
-              Lease Agreement Preparation
+              Lease Agreement Preparation By
             </v-expansion-panel-title>
             <v-expansion-panel-text>
-              Lease Agreement Preparation Component
+              <LeaseAgreementPreparedBy
+                :pid="propertyDetailObj.pid"
+                :buyerId="selectedBuyer.buyerId"
+                :sellerId="propertyDetailObj.sellerId"
+              />
             </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
@@ -2254,6 +2238,27 @@
                 :pid="propertyDetailObj.pid"
                 :buyerId="selectedBuyer.buyerId"
                 @appointment-create-clicked="handleLAPTab"
+                :sellerId="propertyDetailObj.sellerId"
+              />
+            </v-expansion-panel-text>
+          </v-expansion-panel>
+        </v-expansion-panels>
+      </v-container>
+      <v-container class="ma-0 pa-0 mb-3">
+        <v-expansion-panels
+          expand
+          focusable
+          :disabled="!selectedBuyer"
+          v-model="leaseAgreementStatusChecklist"
+        >
+          <v-expansion-panel>
+            <v-expansion-panel-title>
+              Lease Agreement Status Checklist
+            </v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <LeaseAgreementStatusChecklist
+                :pid="propertyDetailObj.pid"
+                :buyerId="selectedBuyer.buyerId"
                 :sellerId="propertyDetailObj.sellerId"
               />
             </v-expansion-panel-text>
@@ -2526,6 +2531,7 @@ import InventoryViewPopup from "./popups/InventoryViewPopup.vue";
 import complianceChecklist from "./complianceChecklist.vue";
 import TransactionObservationChecklist from "./TransactionObservationChecklist.vue";
 import LeaseAgreementStatusChecklist from "./LeaseAgreementStatusChecklist.vue";
+import LeaseAgreementPreparedBy from "./LeaseAgreementPreparedBy.vue";
 import PostTransactionFollowup from "./postTransactionFollowup.vue";
 import {
   WorkFlowEnums,
@@ -2549,6 +2555,7 @@ export default {
     RichTextEditorPopup,
     complianceChecklist,
     LeaseAgreementStatusChecklist,
+    LeaseAgreementPreparedBy,
     LeaseAgreeementAppoinment,
     LeaseAgreeementAppoinmentPopup,
     TransactionObservationChecklist,
