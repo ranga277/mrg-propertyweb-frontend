@@ -229,7 +229,8 @@ export default {
           options,
           (res) => {
             res;
-            this.Alert.success("Property cloned!", true);
+            var errMsg = "Property cloned! cloned property id: " + res.data.propertyId;
+            this.Alert.success(errMsg, true);
             //this.showConfirmationDialog(res.data);
             this.setProcessing(false);
           },
