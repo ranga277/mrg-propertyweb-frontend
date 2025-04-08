@@ -880,6 +880,9 @@
                     v-model="formattedTempDesignCost"
                     type="text"
                     density="compact"
+                    @keypress="onKeyPress"
+                    @input="onInput"
+                    :rules="[numbersAndCommasRule]"
                   >
                   </v-text-field>
                 </v-col>
@@ -897,6 +900,9 @@
                     v-model="formattedTempPublishingCost"
                     type="text"
                     density="compact"
+                    @keypress="onKeyPress"
+                    @input="onInput"
+                    :rules="[numbersAndCommasRule]"
                   >
                   </v-text-field>
                 </v-col>
@@ -941,6 +947,14 @@
                     bg-color="white"
                     hide-details
                   ></v-textarea>
+                  <v-row no-gutters align="center" justify="center">
+                    <v-btn
+                      class="ml-2"
+                      @click="openRichTextEditor(CommonEnums.LANDLORD_EMAIL)"
+                    >
+                      View & Edit
+                    </v-btn>
+                  </v-row>
                 </v-col>
               </v-row>
               <v-row
@@ -3718,6 +3732,12 @@
       </v-card-actions>
     </v-card>
   </v-dialog>
+  <RichTextEditorPopup
+    v-model="showRichTextEditorPopup"
+    :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
+    :readOnlyEditor="true"
+    :items="selectedItem"
+  />
 </template>
 
 <script>
@@ -3732,12 +3752,14 @@ import { PropertyStatusEnums, ShareInterestStatusEnums } from "@/commons/enums";
 import { DateTime } from "luxon";
 import ImageViewerDialog from "@/components/mediaViewers/ImageViewerDialog.vue";
 import PdfViewerDialog from "@/components/mediaViewers/PdfViewerDialog.vue";
-import { CommonEnums } from "@/commons/enums";
+import { CommonEnums, RichTextEditorEnums } from "@/commons/enums";
+import RichTextEditorPopup from "./RichTextEditorPopup.vue";
 
 export default {
   data() {
     return {
       PropertyStatusEnums,
+      RichTextEditorEnums,
       ShareInterestStatusEnums,
       primaryBtnColor: ColorVariables.mainTxtColor,
       primaryColor: ColorVariables.mainTxtColor,
@@ -3857,6 +3879,7 @@ export default {
       canUpdate: true,
       viewPropertyImagesDialog: false,
       selectedPropertyImages: [],
+      showRichTextEditorPopup: false,
     };
   },
   props: {
@@ -3960,6 +3983,9 @@ export default {
         this.tempPublishingCost = isNaN(numericValue) ? 0 : numericValue;
       },
     },
+    numbersAndCommasRule() {
+      return (v) => /^[0-9,]*$/.test(v) || "Only numbers and commas allowed";
+    },
     formattedTempRepublishingCost: {
       get() {
         // Format the numeric value with commas
@@ -4007,6 +4033,7 @@ export default {
     },
     dates: {
       handler(newDates) {
+        console.log("New dates", newDates);
         this.formattedDates = newDates.map((date) => {
           if (!date) return null;
           const d = new Date(date);
@@ -4032,9 +4059,10 @@ export default {
   components: {
     PdfViewerDialog,
     ImageViewerDialog,
+    RichTextEditorPopup,
   },
   emits: ["addButtonDisable", "updatePromotionsList"],
-  created() {
+  async created() {
     console.log("PropertyDetailObj:", this.propertyDetailObj);
     //console.log("Created item publishTime", this.item.publishTime);
     if (this.item.publishTime) {
@@ -4052,8 +4080,8 @@ export default {
       this.getPromotion();
     }
     if (this.promotionObj.promotionType == "Paper Advertisement") {
-      this.getCommon(CommonEnums.PROMOTION_PAPER_NAMES);
-      this.getCommon(CommonEnums.PROMOTION_PAPER_ADSIZES);
+      await this.getCommon(CommonEnums.PROMOTION_PAPER_NAMES);
+      await this.getCommon(CommonEnums.PROMOTION_PAPER_ADSIZES);
     }
     // this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
     // this.getCommon(CommonEnums.PROMOTION_SITE_NAMES);
@@ -4960,7 +4988,7 @@ export default {
 
       Service.getPromotion(
         options,
-        (res) => {
+        async (res) => {
           console.log(res.data);
           console.log("Get Promotion:", res.data);
           this.promotionObj = res.data;
@@ -5030,8 +5058,8 @@ export default {
             this.prePromotionObj = this.promotionObj;
           }
           if (this.promotionObj.promotionType == "Paper Advertisement") {
-            this.getCommon(CommonEnums.PROMOTION_PAPER_NAMES);
-            this.getCommon(CommonEnums.PROMOTION_PAPER_ADSIZES);
+            await this.getCommon(CommonEnums.PROMOTION_PAPER_NAMES);
+            await this.getCommon(CommonEnums.PROMOTION_PAPER_ADSIZES);
             if (this.promotionObj.checklist.contentApproved === true) {
               this.canUpdate = false;
             }
@@ -5048,7 +5076,7 @@ export default {
             this.promotionObj.promotionType ==
             "Website Advertisement Promotions"
           ) {
-            this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
+            await this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
             if (this.promotionObj.checklist.headingApproved === true) {
               console.log("PROMOTION_WEB_ADSIZES");
               this.canUpdate = false;
@@ -5056,27 +5084,33 @@ export default {
           }
           if (this.promotionObj.promotionType == "Social Media") {
             console.log("Social Media");
-            this.getCommon(CommonEnums.PROMOTION_PLATFORM_NAMES);
-            this.getCommon(CommonEnums.PROMOTION_SOCIAL_MEDIA_DEMOGRAPHICS);
+            await this.getCommon(CommonEnums.PROMOTION_PLATFORM_NAMES);
+            await this.getCommon(
+              CommonEnums.PROMOTION_SOCIAL_MEDIA_DEMOGRAPHICS
+            );
             if (this.promotionObj.checklist.budgetChecked === true) {
               this.canUpdate = false;
             }
           }
           if (this.promotionObj.promotionType == "Onsite-Sign Board") {
-            this.getCommon(CommonEnums.PROMOTION_ONSITE_SIGN_BOARD_ADSIZES);
+            await this.getCommon(
+              CommonEnums.PROMOTION_ONSITE_SIGN_BOARD_ADSIZES
+            );
             if (this.promotionObj.checklist.siteInspected === true) {
               this.canUpdate = false;
             }
           }
           if (this.promotionObj.promotionType == "Brochure") {
-            this.getCommon(CommonEnums.PROMOTION_BROCHURE_ADSIZES);
-            this.getCommon(CommonEnums.PROMOTION_BROCHURE_TARGET_AUDIENCE);
+            await this.getCommon(CommonEnums.PROMOTION_BROCHURE_ADSIZES);
+            await this.getCommon(
+              CommonEnums.PROMOTION_BROCHURE_TARGET_AUDIENCE
+            );
             if (this.promotionObj.checklist.targetedAudienceDecided === true) {
               this.canUpdate = false;
             }
           }
           if (this.promotionObj.promotionType == "E-flyer") {
-            this.getCommon(CommonEnums.PROMOTION_EFLYER_CARRIER);
+            await this.getCommon(CommonEnums.PROMOTION_EFLYER_CARRIER);
             if (this.promotionObj.checklist.adScheduled === true) {
               this.canUpdate = false;
             }
@@ -5086,12 +5120,15 @@ export default {
               this.canUpdate = false;
             }
           }
-          if (this.promotionObj.adSchedule.length == 0) {
-            this.dates = [];
-          } else {
+          if (
+            this.promotionObj.adSchedule &&
+            this.promotionObj.adSchedule.length > 0
+          ) {
             this.dates = this.promotionObj.adSchedule.map((date) =>
               date != 0 ? new Date(date * 1000) : null
             );
+          } else {
+            this.dates = [];
           }
           console.log("AAAAAAA", this.dates);
         },
@@ -5151,8 +5188,8 @@ export default {
       }
 
       if (type == "Paper Advertisement") {
-        this.getCommon(CommonEnums.PROMOTION_PAPER_NAMES);
-        this.getCommon(CommonEnums.PROMOTION_PAPER_ADSIZES);
+        await this.getCommon(CommonEnums.PROMOTION_PAPER_NAMES);
+        await this.getCommon(CommonEnums.PROMOTION_PAPER_ADSIZES);
         if (this.promotionObj.checklist.contentApproved === true) {
           this.canUpdate = false;
         }
@@ -5174,27 +5211,27 @@ export default {
         }
       }
       if (type == "Social Media") {
-        this.getCommon(CommonEnums.PROMOTION_PLATFORM_NAMES);
-        this.getCommon(CommonEnums.PROMOTION_SOCIAL_MEDIA_DEMOGRAPHICS);
+        await this.getCommon(CommonEnums.PROMOTION_PLATFORM_NAMES);
+        await this.getCommon(CommonEnums.PROMOTION_SOCIAL_MEDIA_DEMOGRAPHICS);
         if (this.promotionObj.checklist.budgetChecked === true) {
           this.canUpdate = false;
         }
       }
       if (type == "Onsite-Sign Board") {
-        this.getCommon(CommonEnums.PROMOTION_ONSITE_SIGN_BOARD_ADSIZES);
+        await this.getCommon(CommonEnums.PROMOTION_ONSITE_SIGN_BOARD_ADSIZES);
         if (this.promotionObj.checklist.siteInspected === true) {
           this.canUpdate = false;
         }
       }
       if (type == "Brochure") {
-        this.getCommon(CommonEnums.PROMOTION_BROCHURE_ADSIZES);
-        this.getCommon(CommonEnums.PROMOTION_BROCHURE_TARGET_AUDIENCE);
+        await this.getCommon(CommonEnums.PROMOTION_BROCHURE_ADSIZES);
+        await this.getCommon(CommonEnums.PROMOTION_BROCHURE_TARGET_AUDIENCE);
         if (this.promotionObj.checklist.targetedAudienceDecided === true) {
           this.canUpdate = false;
         }
       }
       if (type == "E-flyer") {
-        this.getCommon(CommonEnums.PROMOTION_EFLYER_CARRIER);
+        await this.getCommon(CommonEnums.PROMOTION_EFLYER_CARRIER);
         if (this.promotionObj.checklist.adScheduled === true) {
           this.canUpdate = false;
         }
@@ -5622,7 +5659,6 @@ export default {
             }
           }
           if (this.addItemObj.title == "Ad Size") {
-            
             if (
               this.adSizeList.some(
                 (feature) =>
@@ -5633,9 +5669,9 @@ export default {
               this.Alert.error("Aleardy exists!", this.inputMsg, true);
             } else {
               this.createCommon(
-              this.addItemObj.value,
-              CommonEnums.PROMOTION_PAPER_ADSIZES
-            );
+                this.addItemObj.value,
+                CommonEnums.PROMOTION_PAPER_ADSIZES
+              );
             }
           }
 
@@ -5653,9 +5689,9 @@ export default {
               this.Alert.error("Aleardy exists!", this.inputMsg, true);
             } else {
               this.createCommon(
-              this.addItemObj.value,
-              CommonEnums.PROMOTION_SITE_NAMES
-            );
+                this.addItemObj.value,
+                CommonEnums.PROMOTION_SITE_NAMES
+              );
             }
           }
           break;
@@ -5671,13 +5707,12 @@ export default {
               this.Alert.error("Aleardy exists!", this.inputMsg, true);
             } else {
               this.createCommon(
-              this.addItemObj.value,
-              CommonEnums.PROMOTION_SITE_NAMES
-            );
+                this.addItemObj.value,
+                CommonEnums.PROMOTION_SITE_NAMES
+              );
             }
           }
           if (this.addItemObj.title == "Ad Size") {
-            
             if (
               this.adSizeList.some(
                 (feature) =>
@@ -5688,15 +5723,14 @@ export default {
               this.Alert.error("Aleardy exists!", this.inputMsg, true);
             } else {
               this.createCommon(
-              this.addItemObj.value,
-              CommonEnums.PROMOTION_WEB_ADSIZES
-            );
+                this.addItemObj.value,
+                CommonEnums.PROMOTION_WEB_ADSIZES
+              );
             }
           }
           break;
         case "Social Media":
           if (this.addItemObj.title == "Platform Names") {
-            
             if (
               this.platformNamesList.some(
                 (feature) =>
@@ -5707,13 +5741,12 @@ export default {
               this.Alert.error("Aleardy exists!", this.inputMsg, true);
             } else {
               this.createCommon(
-              this.addItemObj.value,
-              CommonEnums.PROMOTION_PLATFORM_NAMES
-            );
+                this.addItemObj.value,
+                CommonEnums.PROMOTION_PLATFORM_NAMES
+              );
             }
           }
           if (this.addItemObj.title == "Demographics") {
-            
             if (
               this.demographicsList.some(
                 (feature) =>
@@ -5724,37 +5757,15 @@ export default {
               this.Alert.error("Aleardy exists!", this.inputMsg, true);
             } else {
               this.createCommon(
-              this.addItemObj.value,
-              CommonEnums.PROMOTION_SOCIAL_MEDIA_DEMOGRAPHICS
-            );
+                this.addItemObj.value,
+                CommonEnums.PROMOTION_SOCIAL_MEDIA_DEMOGRAPHICS
+              );
             }
           }
           break;
 
         case "Onsite-Sign Board":
           if (this.addItemObj.title == "Ad Size") {
-            
-          
-          if (
-              this.adSizeList.some(
-                (feature) =>
-                  feature.toLowerCase().replace(/\s+/g, "") ===
-                  this.inputMsg.trim().toLowerCase().replace(/\s+/g, "")
-              )
-            ) {
-              this.Alert.error("Aleardy exists!", this.inputMsg, true);
-            } else {
-              this.createCommon(
-              this.addItemObj.value,
-              CommonEnums.PROMOTION_ONSITE_SIGN_BOARD_ADSIZES
-            );
-            }
-            }
-          break;
-
-        case "Brochure":
-          if (this.addItemObj.title == "Ad Size") {
-            
             if (
               this.adSizeList.some(
                 (feature) =>
@@ -5765,13 +5776,31 @@ export default {
               this.Alert.error("Aleardy exists!", this.inputMsg, true);
             } else {
               this.createCommon(
-              this.addItemObj.value,
-              CommonEnums.PROMOTION_BROCHURE_ADSIZES
-            );
+                this.addItemObj.value,
+                CommonEnums.PROMOTION_ONSITE_SIGN_BOARD_ADSIZES
+              );
+            }
+          }
+          break;
+
+        case "Brochure":
+          if (this.addItemObj.title == "Ad Size") {
+            if (
+              this.adSizeList.some(
+                (feature) =>
+                  feature.toLowerCase().replace(/\s+/g, "") ===
+                  this.inputMsg.trim().toLowerCase().replace(/\s+/g, "")
+              )
+            ) {
+              this.Alert.error("Aleardy exists!", this.inputMsg, true);
+            } else {
+              this.createCommon(
+                this.addItemObj.value,
+                CommonEnums.PROMOTION_BROCHURE_ADSIZES
+              );
             }
           }
           if (this.addItemObj.title == "Target Audience") {
-            
             if (
               this.targetAudienceList.some(
                 (feature) =>
@@ -5782,15 +5811,14 @@ export default {
               this.Alert.error("Aleardy exists!", this.inputMsg, true);
             } else {
               this.createCommon(
-              this.addItemObj.value,
-              CommonEnums.PROMOTION_BROCHURE_TARGET_AUDIENCE
-            );
+                this.addItemObj.value,
+                CommonEnums.PROMOTION_BROCHURE_TARGET_AUDIENCE
+              );
             }
           }
           break;
         case "E-flyer":
           if (this.addItemObj.title == "Carrier") {
-            
             if (
               this.CarrierList.some(
                 (feature) =>
@@ -5801,9 +5829,9 @@ export default {
               this.Alert.error("Aleardy exists! ", this.inputMsg, true);
             } else {
               this.createCommon(
-              this.addItemObj.value,
-              CommonEnums.PROMOTION_EFLYER_CARRIER
-            );
+                this.addItemObj.value,
+                CommonEnums.PROMOTION_EFLYER_CARRIER
+              );
             }
           }
           break;
@@ -5833,82 +5861,81 @@ export default {
       Service.getCommon(
         options,
         (res) => {
-          // console.log(res.data);
+          console.log("Getcommon called", res.data);
           var data = res.data;
-          if (type == CommonEnums.PROMOTION_PAPER_NAMES) {
-            this.paperNamesList = [];
-            //this.paperNamesList = ["Lankadeepa", "Mawbima"];
-            data.forEach((element) => {
-              this.paperNamesList.push(element);
-            });
-            console.log("Paper names List", data);
-          }
-          if (type == CommonEnums.PROMOTION_PAPER_ADSIZES) {
-            this.adSizeList = [];
-            // this.adSizeList = [
-            //   "Classified",
-            //   "Full Box",
-            //   "Half Box",
-            //   "Double Box",
-            // ];
-            data.forEach((element) => {
-              this.adSizeList.push(element);
-            });
+          switch (type) {
+            case CommonEnums.PROMOTION_PAPER_NAMES:
+              this.paperNamesList = [];
+              data.forEach((element) => {
+                this.paperNamesList.push(element);
+              });
+              console.log("Paper names List", data);
+              break;
 
-            console.log("Paper adsize List", this.adSizeList);
-          }
-          if (type == CommonEnums.PROMOTION_SITE_NAMES) {
-            this.siteNamesList = [];
-            // this.siteNamesList = [
-            //   "Ikman.lk",
-            //   "Lanka Property Web",
-            //   "Bimsara.lk",
-            // ];
-            data.forEach((element) => {
-              this.siteNamesList.push(element);
-            });
-            console.log("Site name List", res.data);
-          }
-          if (type == CommonEnums.PROMOTION_WEB_ADSIZES) {
-            this.adSizeList = [];
-            console.log("WEB_ADSIZES List", res.data);
-            this.adSizeList = data;
-          }
-          if (type == CommonEnums.PROMOTION_PLATFORM_NAMES) {
-            this.platformNamesList = [];
-            console.log("Platform name List", res.data);
-            this.platformNamesList = data;
-          }
+            case CommonEnums.PROMOTION_PAPER_ADSIZES:
+              this.adSizeList = [];
+              data.forEach((element) => {
+                this.adSizeList.push(element);
+              });
+              console.log("Paper adsize List", this.adSizeList);
+              break;
 
-          if (type == CommonEnums.PROMOTION_SOCIAL_MEDIA_DEMOGRAPHICS) {
-            this.demographicsList = [];
-            //this.demographicsList = ["Location", "Age", "Gender"];
-            data.forEach((element) => {
-              this.demographicsList.push(element);
-            });
+            case CommonEnums.PROMOTION_SITE_NAMES:
+              this.siteNamesList = [];
+              data.forEach((element) => {
+                this.siteNamesList.push(element);
+              });
+              console.log("Site name List", res.data);
+              break;
+
+            case CommonEnums.PROMOTION_WEB_ADSIZES:
+              this.adSizeList = [];
+              console.log("WEB_ADSIZES List", res.data);
+              this.adSizeList = data;
+              break;
+
+            case CommonEnums.PROMOTION_PLATFORM_NAMES:
+              this.platformNamesList = [];
+              console.log("Platform name List", res.data);
+              this.platformNamesList = data;
+              break;
+
+            case CommonEnums.PROMOTION_SOCIAL_MEDIA_DEMOGRAPHICS:
+              this.demographicsList = [];
+              data.forEach((element) => {
+                this.demographicsList.push(element);
+              });
+              break;
+
+            case CommonEnums.PROMOTION_ONSITE_SIGN_BOARD_ADSIZES:
+              this.adSizeList = [];
+              console.log("SIGN_BOARD_ADSIZES List", res.data);
+              this.adSizeList = data;
+              break;
+
+            case CommonEnums.PROMOTION_BROCHURE_ADSIZES:
+              this.adSizeList = [];
+              console.log("BROCHURE_ADSIZES List", res.data);
+              this.adSizeList = data;
+              break;
+
+            case CommonEnums.PROMOTION_BROCHURE_TARGET_AUDIENCE:
+              this.targetAudienceList = [];
+              console.log("BROCHURE_TARGET_AUDIENCE List", res.data);
+              this.targetAudienceList = data;
+              break;
+
+            case CommonEnums.PROMOTION_EFLYER_CARRIER:
+              this.CarrierList = [];
+              data.forEach((element) => {
+                this.CarrierList.push(element);
+              });
+              break;
+
+            default:
+              console.warn("Unknown type:", type);
           }
-          if (type == CommonEnums.PROMOTION_ONSITE_SIGN_BOARD_ADSIZES) {
-            this.adSizeList = [];
-            console.log("SIGN_BOARD_ADSIZES List", res.data);
-            this.adSizeList = data;
-          }
-          if (type == CommonEnums.PROMOTION_BROCHURE_ADSIZES) {
-            this.adSizeList = [];
-            console.log("BROCHURE_ADSIZES List", res.data);
-            this.adSizeList = data;
-          }
-          if (type == CommonEnums.PROMOTION_BROCHURE_TARGET_AUDIENCE) {
-            this.targetAudienceList = [];
-            console.log("BROCHURE_TARGET_AUDIENCE List", res.data);
-            this.targetAudienceList = data;
-          }
-          if (type == CommonEnums.PROMOTION_EFLYER_CARRIER) {
-            this.CarrierList = [];
-            //this.CarrierList = ["Email Distribution Services", "Whatsapp"];
-            data.forEach((element) => {
-              this.CarrierList.push(element);
-            });
-          }
+          console.log("Getcommon end", res.data);
           this.setProcessing(false);
         },
         (err) => {
@@ -5948,6 +5975,16 @@ export default {
       );
     },
 
+    openRichTextEditor(type) {
+      this.selectedType = type;
+      if (type == CommonEnums.LANDLORD_EMAIL) {
+        this.selectedItem = this.landlordEmail;
+      } else if (type == CommonEnums.TENANT_EMAIL) {
+        this.selectedItem = this.tenantEmail;
+      }
+      this.showRichTextEditorPopup = true;
+    },
+
     isAtachementChanged() {
       // const prevAttachments = this.promotionObj.adContent.attachments || [];
       const newAttachments = this.attachments || [];
@@ -5983,6 +6020,22 @@ export default {
       this.$nextTick(() => {
         this.$forceUpdate(); // Force component re-render on resize
       });
+    },
+    onKeyPress(event) {
+      const char = String.fromCharCode(event.which);
+      const isValid = /^[0-9]$/.test(char);
+      if (!isValid) {
+        event.preventDefault();
+      }
+      console.log("Char", char);
+      // if(this.formattedTempPublishingCost.endsWith(",")) {
+
+      // }
+    },
+    onInput() {
+      // Clean any pasted or autofilled values
+      this.formattedTempPublishingCost =
+        this.formattedTempPublishingCost.replace(/[^0-9,]/g, "");
     },
   },
 };
