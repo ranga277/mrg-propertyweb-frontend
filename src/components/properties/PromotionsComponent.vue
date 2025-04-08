@@ -107,11 +107,13 @@
                         density="compact"
                         label="Promotion Budget"
                         required
-                        :rules="[(v) => !!v || 'This field is required']"
+                        :rules="[numbersAndCommasRule]"
                         :error="isSubmitted"
                         :error-messages="
                           isSubmitted ? 'This field is required' : ''
                         "
+                        @keypress="onKeyPress"
+                        @input="onInput"
                       >
                       </v-text-field>
                     </v-col>
@@ -132,20 +134,22 @@
                         </v-col>
                         <v-col>
                           <div>
-                            <div
-                              class="text-decoration-underline"
-                              style="color: #366bfd"
-                            >
-                              View Summary
-                            </div>
-
                             <v-overlay
+                              persistent
                               v-model="overlay"
-                              activator="parent"
                               location-strategy="static"
+                              location="bottom"
                               scroll-strategy="close"
-                              class="overlay-custom"
                             >
+                              <template #activator="{ props }">
+                                <div
+                                  v-bind="props"
+                                  class="text-decoration-underline"
+                                  style="color: #366bfd"
+                                >
+                                  View Summary
+                                </div>
+                              </template>
                               <v-card
                                 style="
                                   border-radius: 18px;
@@ -1002,17 +1006,15 @@
                       ></v-checkbox>
                     </v-col>
                     <v-btn
-                    @click="actionButtonClicked(item)"
-                    :disabled="!(n == promotionPlansList.length - 1)"
-                    :color="primaryColor"
-                    variant="outlined"
-        style="font-weight: bold"
-                    class="mt-0"
-                    >Save Plan</v-btn
-                  >
+                      @click="actionButtonClicked(item)"
+                      :disabled="!(n == promotionPlansList.length - 1)"
+                      :color="primaryColor"
+                      variant="outlined"
+                      style="font-weight: bold"
+                      class="mt-0"
+                      >Save Plan</v-btn
+                    >
                   </v-row>
-
-                  
                 </v-card-text>
               </v-card>
             </v-tabs-window-item>
@@ -1179,6 +1181,7 @@ export default {
       isLastPromotionDeadlinePassed: true,
       isOneSelected: false,
       currentPromotionPlanObj: {},
+      activatorRef: null,
     };
   },
   components: {
@@ -1263,6 +1266,9 @@ export default {
         this.tempTotalCost = isNaN(numericValue) ? 0 : numericValue;
       },
     },
+    numbersAndCommasRule() {
+      return (v) => /^[0-9,]*$/.test(v) || "Only numbers and commas allowed";
+    },
     promotionPlansListWithIndex() {
       return this.promotionPlansList.map((promotion, index) => ({
         ...promotion,
@@ -1276,6 +1282,7 @@ export default {
     setInterval(() => {
       this.getFullTotal();
     }, 1000);
+    this.activatorRef = this.$refs.activatorRef;
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -1380,19 +1387,20 @@ export default {
 
           // If the plans is currnet plan, emit current plan values to property info page
           var findObj = false;
-          if(this.promotionPlansList.length != 0 && promotionPlanId == this.promotionPlansList[this.promotionPlansList.length - 1].promotionPlanId) {
+          if (
+            this.promotionPlansList.length != 0 &&
+            promotionPlanId ==
+              this.promotionPlansList[this.promotionPlansList.length - 1]
+                .promotionPlanId
+          ) {
             findObj = true;
           }
-              console.log("Check if current", findObj);
-        if (findObj) {
-          this.$emit(
-              "update-total",
-              res.data
-            );
-        }
-      
+          console.log("Check if current", findObj);
+          if (findObj) {
+            this.$emit("update-total", res.data);
+          }
 
-          console.log("PromotionPlan get",this.promotionPlanObj);
+          console.log("PromotionPlan get", this.promotionPlanObj);
           //this.finalImage = this.promotionObj.finalAdImage;
         },
         (error) => {
@@ -1489,11 +1497,8 @@ export default {
 
           //console.log("Current PromotionPlan get",this.currentromotionPlanObj);
           console.log("!!!!!!getPromotionPlan", res.data);
-            console.log("!!!!!!promotionPlanObj", this.currentromotionPlanObj);
-            this.$emit(
-              "update-total",
-              res.data
-            );
+          console.log("!!!!!!promotionPlanObj", this.currentromotionPlanObj);
+          this.$emit("update-total", res.data);
           //this.finalImage = this.promotionObj.finalAdImage;
         },
         (error) => {
@@ -1641,10 +1646,13 @@ export default {
             }
             console.log("Promotion list data:::::", this.promotionPlansList);
             console.log("selectedPlanTab 2", response.data);
-            if(this.promotionPlansList.length != 0) {
-              this.getPromotionCurrentPlan(response.data[this.promotionPlansList.length - 1].promotionPlanId);
+            if (this.promotionPlansList.length != 0) {
+              this.getPromotionCurrentPlan(
+                response.data[this.promotionPlansList.length - 1]
+                  .promotionPlanId
+              );
             }
-            
+
             this.setProcessing(false);
             this.refreshTabs();
           }
@@ -1673,16 +1681,22 @@ export default {
         this.isOneSelected = Object.values(
           this.promotionPlanObj.promotionTypes
         ).some((value) => value === true);
-        console.log("isOneSelected", this.isOneSelected);
+        console.log(
+          "isOneSelected",
+          this.isOneSelected,
+          item.promotionDeadline,
+          this.tempBudget
+        );
         if (
-          item.promotionDeadline == null &&
-          item.promotionBudget == 0.0 &&
-          !this.isOneSelected
+          item.promotionDeadline &&
+          this.tempBudget > 0.0 &&
+          this.isOneSelected
         ) {
-          return; // Prevent saving if field is empty
-        } else {
           this.save(item);
           this.isSubmitted = false;
+          // Prevent saving if field is empty
+        } else {
+          return;
         }
       }
     },
@@ -2218,18 +2232,20 @@ export default {
     getWithCommas(data) {
       return CommonFunctions.numberWithCommas(data);
     },
-    // refresh(obj) {
-    //   if (obj) {
-    //     this.getPromotionsList();
-    //     this.selectedTab = obj.id;
-    //   }
-    // },
-    // refresh(id) {
-    //   console.log(id);
-    //   if (id == this.selectedTab && this.item.promotionId == this.selectedTab) {
-    //     this.getPromotionsList();
-    //   }
-    // },
+    onKeyPress(event) {
+    const char = String.fromCharCode(event.which);
+    const isValid = /^[0-9]$/.test(char);
+    if (!isValid) {
+      event.preventDefault();
+    }
+    console.log("Char", char);
+    // if(this.formattedTempPublishingCost.endsWith(",")) {
+
+    // }
+  },
+  onInput() {
+    // Clean any pasted or autofilled values
+    this.formattedTempBudget = this.formattedTempBudget.replace(/[^0-9,]/g, "");
   },
   getsortedPromotionsList(type) {
     if (type == "A") {
@@ -2260,6 +2276,22 @@ export default {
     //       return [];
     //   }
   },
+    // refresh(obj) {
+    //   if (obj) {
+    //     this.getPromotionsList();
+    //     this.selectedTab = obj.id;
+    //   }
+    // },
+    // refresh(id) {
+    //   console.log(id);
+    //   if (id == this.selectedTab && this.item.promotionId == this.selectedTab) {
+    //     this.getPromotionsList();
+    //   }
+    // },
+  },
+  
+
+  
   // requiredCategoriesRule() {
   //   var isOneSelected = false;
   //   this.promotionPlanObj.promotionTypes.forEach((element) => {

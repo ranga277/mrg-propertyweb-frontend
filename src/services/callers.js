@@ -65,8 +65,12 @@ class CALLERS {
                     if (error.response && error.response.data && error.response.data.fault && (error.response.data.fault.code == 511 || error.response.data.fault.code == 513)) {
                         // Alert.error("Something went wrong !", true);
                         Alert.warning("Something went wrong!", false);
-                    } else {
+                    } 
+                    //else {
+                    if(error.config){
+                        console.log("Error",error);
                         const originalRequest = error.config;
+                        console.log("Error Response",error.response);
                         if (error.response.status == 401 && !originalRequest._retry) {
                             originalRequest._retry = true;
                             await refreshToken((response) => {
