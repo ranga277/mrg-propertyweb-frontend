@@ -5918,11 +5918,11 @@ export default {
     },
     splitId(val) {
       const input = val;
-      const match = input.match(/^([A-Za-z]+)(\d+)$/);
+      const match = input.match(/^([A-Za-z]+)(\d+(?:-\d+)?)$/);
 
       if (match) {
-        const part1 = match[1];
-        const part2 = match[2];
+        const part1 = match[1]; // Letters (e.g., "LA")
+        const part2 = match[2]; // Numbers + optional "-number" (e.g., "00123" or "00123-1")
         this.idCode = part1;
         this.idValue = part2;
       } else {
@@ -5943,20 +5943,45 @@ export default {
     },
     validateIdValue(value) {
       if (this.id !== "x") {
-        if (!/^\d{5}$/.test(value)) {
-          return "ID value must be a 5-digit number.";
+        if (!/^\d{5}(-\d+)?$/.test(value)) {
+          return "ID value must be a 5-digit number, optionally followed by -number.";
         }
         return true;
       } else {
-        if (value && !/^\d{5}$/.test(value)) {
-          return "ID value must be a 5-digit number.";
+        if (value && !/^\d{5}(-\d+)?$/.test(value)) {
+          return "ID value must be a 5-digit number, optionally followed by -number.";
         }
         return true;
       }
     },
     restrictInput(event) {
-      const input = event.target.value.replace(/\D/g, "");
-      this.idValue = input.slice(0, 5);
+      let input = event.target.value;
+
+      // Remove invalid characters (allow digits and hyphen only)
+      input = input.replace(/[^0-9-]/g, "");
+
+      // Prevent multiple hyphens
+      const hyphenCount = (input.match(/-/g) || []).length;
+      if (hyphenCount > 1) {
+        input = input.replace(/-/g, (match, offset) =>
+          offset === input.indexOf("-") ? "-" : ""
+        );
+      }
+
+      // Separate digits and optional hyphen
+      const parts = input.split("-");
+      const digits = parts[0].slice(0, 5); // Limit first part to 5 digits
+
+      if (parts.length === 1) {
+        // No hyphen — allow only up to 5 digits
+        input = digits;
+      } else {
+        const suffix = parts[1].replace(/[^0-9]/g, "").slice(0, 2); // Limit to 2 digits after hyphen
+        // Only allow entering digits after hyphen if 5-digit prefix exists
+        input = digits.length === 5 ? `${digits}-${suffix}` : digits;
+      }
+
+      this.idValue = input;
     },
     getCommon(mode, type) {
       this.setProcessing(true);
