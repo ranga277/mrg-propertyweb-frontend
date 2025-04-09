@@ -79,10 +79,7 @@
                         hide-details
                         required
                         :rules="[(v) => !!v || 'This field is required']"
-                        :error="isSubmitted"
-                        :error-messages="
-                          isSubmitted ? 'This field is required' : ''
-                        "
+                        :error="!item.promotionDeadline"
                       ></v-date-input>
                       <!-- <v-text-field
                             v-model="item.promotionDeadline"
@@ -108,12 +105,9 @@
                         label="Promotion Budget"
                         required
                         :rules="[numbersAndCommasRule]"
-                        :error="isSubmitted"
-                        :error-messages="
-                          isSubmitted ? 'This field is required' : ''
-                        "
+                        :error="tempBudget == 0"
                         @keypress="onKeyPress"
-                        @input="onInput"
+                        @input="onInput(item)"
                       >
                       </v-text-field>
                     </v-col>
@@ -155,8 +149,14 @@
                                   border-radius: 18px;
                                   width: 400px;
                                   min-height: 200px;
+                                  max-height: 700px;
                                   overflow: hidden;
                                 "
+                                :style="{
+                                  'overflow-y': scrollNotNeeded
+                                    ? 'none'
+                                    : 'auto',
+                                }"
                               >
                                 <v-card-title class="headline ma-3 d-flex">
                                   <v-spacer></v-spacer>
@@ -379,6 +379,116 @@
                                           !(costItem.promotionId == 1) &&
                                           costItem.promotionType ==
                                             'Website Advertisement'
+                                        "
+                                        cols="6"
+                                        style="
+                                          display: flex;
+                                          justify-content: right;
+                                          align-items: center;
+                                        "
+                                      >
+                                        {{
+                                          getWithCommas(
+                                            costItem.designCost +
+                                              costItem.publisingCost +
+                                              costItem.republishCost
+                                          )
+                                        }}
+                                        <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
+                                      </v-col>
+                                    </v-row>
+                                  </div>
+                                  <v-row
+                                    v-if="
+                                      getSelectedTypeTotal(
+                                        'Website Advertisement Promotions'
+                                      )?.list?.length > 0
+                                    "
+                                  >
+                                    <v-col cols="6" style="font-weight: bold"
+                                      >Website Advertisement Promotions</v-col
+                                    >
+                                    <v-col
+                                      cols="6"
+                                      style="
+                                        display: flex;
+                                        justify-content: right;
+                                        align-items: center;
+                                        font-weight: bold;
+                                      "
+                                      >{{
+                                        getWithCommas(
+                                          getSelectedTypeTotal(
+                                            "Website Advertisement Promotions"
+                                          ).fullTotal
+                                        )
+                                      }}</v-col
+                                    >
+                                  </v-row>
+                                  <v-row
+                                    v-if="
+                                      getSelectedTypeTotal(
+                                        'Website Advertisement Promotions'
+                                      )?.list?.length > 0
+                                    "
+                                    style="justify-content: center"
+                                  >
+                                    <v-icon
+                                      v-if="showWebPromotionsCostDetails"
+                                      color="#B12721"
+                                      style="
+                                        border-radius: 5px;
+                                        cursor: pointer;
+                                      "
+                                      size="30"
+                                      @click="
+                                        toggleDetails(
+                                          'Website Advertisement Promotions'
+                                        )
+                                      "
+                                      class="pr-3"
+                                      >mdi-chevron-up</v-icon
+                                    >
+                                    <v-icon
+                                      v-if="!showWebPromotionsCostDetails"
+                                      color="#B12721"
+                                      style="
+                                        border-radius: 5px;
+                                        cursor: pointer;
+                                      "
+                                      size="30"
+                                      class="pr-3"
+                                      @click="
+                                        toggleDetails(
+                                          'Website Advertisement Promotions'
+                                        )
+                                      "
+                                      >mdi-chevron-down</v-icon
+                                    ></v-row
+                                  >
+                                  <div v-if="showWebPromotionsCostDetails">
+                                    <v-row
+                                      v-for="costItem in promotionsList"
+                                      :key="costItem.promotionId"
+                                    >
+                                      <v-col
+                                        cols="6"
+                                        v-if="
+                                          !(costItem.promotionId == 1) &&
+                                          costItem.promotionType ==
+                                            'Website Advertisement Promotions'
+                                        "
+                                        >{{
+                                          costItem.siteName == ""
+                                            ? costItem.promotionId
+                                            : costItem.siteName
+                                        }}</v-col
+                                      >
+                                      <v-col
+                                        v-if="
+                                          !(costItem.promotionId == 1) &&
+                                          costItem.promotionType ==
+                                            'Website Advertisement Promotions'
                                         "
                                         cols="6"
                                         style="
@@ -974,6 +1084,99 @@
                                       </v-col>
                                     </v-row>
                                   </div>
+                                  <v-row
+                                    v-if="
+                                      getSelectedTypeTotal('Google Ads')?.list
+                                        ?.length > 0
+                                    "
+                                  >
+                                    <v-col cols="6" style="font-weight: bold"
+                                      >Google Ads</v-col
+                                    >
+                                    <v-col
+                                      cols="6"
+                                      style="
+                                        display: flex;
+                                        justify-content: right;
+                                        align-items: center;
+                                        font-weight: bold;
+                                      "
+                                      >{{
+                                        getWithCommas(
+                                          getSelectedTypeTotal("Google Ads")
+                                            .fullTotal
+                                        )
+                                      }}</v-col
+                                    >
+                                  </v-row>
+                                  <v-row
+                                    v-if="
+                                      getSelectedTypeTotal('Google Ads')?.list
+                                        ?.length > 0
+                                    "
+                                    style="justify-content: center"
+                                  >
+                                    <v-icon
+                                      v-if="showGoogleAdsCostDetails"
+                                      color="#B12721"
+                                      style="
+                                        border-radius: 5px;
+                                        cursor: pointer;
+                                      "
+                                      size="30"
+                                      @click="toggleDetails('Google Ads')"
+                                      class="pr-3"
+                                      >mdi-chevron-up</v-icon
+                                    >
+                                    <v-icon
+                                      v-if="!showGoogleAdsCostDetails"
+                                      color="#B12721"
+                                      style="
+                                        border-radius: 5px;
+                                        cursor: pointer;
+                                      "
+                                      size="30"
+                                      class="pr-3"
+                                      @click="toggleDetails('Google Ads')"
+                                      >mdi-chevron-down</v-icon
+                                    ></v-row
+                                  >
+                                  <div v-if="showGoogleAdsCostDetails">
+                                    <v-row
+                                      v-for="costItem in promotionsList"
+                                      :key="costItem.promotionId"
+                                    >
+                                      <v-col
+                                        cols="6"
+                                        v-if="
+                                          !(costItem.promotionId == 1) &&
+                                          costItem.promotionType == 'Google Ads'
+                                        "
+                                        >{{ costItem.promotionId }}</v-col
+                                      >
+                                      <v-col
+                                        v-if="
+                                          !(costItem.promotionId == 1) &&
+                                          costItem.promotionType == 'Google Ads'
+                                        "
+                                        cols="6"
+                                        style="
+                                          display: flex;
+                                          justify-content: right;
+                                          align-items: center;
+                                        "
+                                      >
+                                        {{
+                                          getWithCommas(
+                                            costItem.designCost +
+                                              costItem.publisingCost +
+                                              costItem.republishCost
+                                          )
+                                        }}
+                                        <!-- {{ costItem.designCost == 0.0 || costItem.publisingCost == 0.0 || costItem.republishCost == 0.0 ? 0 : costItem.designCost+costItem.publisingCost+costItem.republishCost }} -->
+                                      </v-col>
+                                    </v-row>
+                                  </div>
                                 </v-card-text>
                               </v-card>
                             </v-overlay>
@@ -986,7 +1189,7 @@
                   <v-row class="ma-0 pa-0">
                     <v-col
                       v-for="(value, key) in promotionTypesList"
-                      :key="key"
+                      :key="value.type"
                       cols="auto"
                       class="ma-0 pa-0"
                       style="font-size: 12px"
@@ -994,15 +1197,14 @@
                       <v-checkbox
                         v-model="item.promotionTypes[key]"
                         :label="value.tabName"
+                        :key="key"
                         :readonly="!(n == promotionPlansList.length - 1)"
                         hide-details
                         required
-                        :error="isSubmitted"
-                        :error-messages="
-                          isSubmitted ? 'This field is required' : ''
-                        "
+                        :error="!isOneSelected"
                         density="compact"
                         class="ma-0 pa-0 pr-1 checkbox-label-small"
+                        @change="checkIsSubmitted(item)"
                       ></v-checkbox>
                     </v-col>
                     <v-btn
@@ -1122,12 +1324,14 @@ export default {
       x: "",
       showPaperCostDetails: false,
       showWebCostDetails: false,
+      showWebPromotionsCostDetails: false,
       showSocialMediaCostDetails: false,
       showSignBoardCostDetails: false,
       showBannerCostDetails: false,
       showHoardingCostDetails: false,
       showBrochureCostDetails: false,
       showEflyerCostDetails: false,
+      showGoogleAdsCostDetails: false,
       promotionTypesList: [
         // "Paper Advertisement","Web Ads","Web Ad Promotions","Social Media","Onsite-Sign Board","Brochure/HandBill","E-flyer","Google Ads"
         {
@@ -1179,7 +1383,7 @@ export default {
       tempBudget: 0.0,
       tempTotalCost: 0.0,
       isLastPromotionDeadlinePassed: true,
-      isOneSelected: false,
+      isOneSelected: true,
       currentPromotionPlanObj: {},
       activatorRef: null,
     };
@@ -1300,6 +1504,7 @@ export default {
       }
       this.tempBudget = this.promotionPlanObj.promotionBudget;
       this.tempTotalCost = this.promotionPlanObj.totalCost;
+      this.checkIsSubmitted(item);
       // this.refreshKey = Math.random();
     },
     // checkboxValueChanged(key, value, index) {
@@ -1669,8 +1874,38 @@ export default {
       );
     },
     async actionButtonClicked(item) {
+      console.log("Action Update", item);
       if (item.promotionPlanId != 1) {
-        this.update(item);
+        console.log("Action Update", item);
+        this.isSubmitted = true;
+        //     this.promotionPlanObj.promotionTypes.forEach((element) => {
+        //   if(element == true) {
+        //     this.isOneSelected = true;
+        //   }
+        // });
+        this.isOneSelected = Object.values(item.promotionTypes).some(
+          (value) => value === true
+        );
+        console.log(
+          "isOneSelected",
+          this.promotionPlanObj,
+          this.isOneSelected,
+          item.promotionDeadline,
+          this.tempBudget
+        );
+        if (
+          item.promotionDeadline &&
+          this.tempBudget > 0.0 &&
+          this.isOneSelected
+        ) {
+          this.isSubmitted = false;
+          this.update(item);
+
+          //this.isOneSelected = false;
+          // Prevent saving if field is empty
+        } else {
+          return;
+        }
       } else {
         this.isSubmitted = true;
         //     this.promotionPlanObj.promotionTypes.forEach((element) => {
@@ -1683,6 +1918,7 @@ export default {
         ).some((value) => value === true);
         console.log(
           "isOneSelected",
+          this.promotionPlanObj,
           this.isOneSelected,
           item.promotionDeadline,
           this.tempBudget
@@ -1693,11 +1929,37 @@ export default {
           this.isOneSelected
         ) {
           this.save(item);
+
           this.isSubmitted = false;
+          //this.isOneSelected = false;
           // Prevent saving if field is empty
         } else {
           return;
         }
+      }
+    },
+    checkIsSubmitted(item) {
+      if (Object.values(item.promotionTypes).some((value) => value === true)) {
+        this.isOneSelected = true;
+      } else {
+        this.isOneSelected = false;
+      }
+      console.log(
+        "checkIsSubmitted",
+        Object.values(item.promotionTypes).some((value) => value === true),
+        this.isOneSelected,
+        item.promotionDeadline,
+        this.tempBudget
+      );
+      if (
+        item.promotionDeadline &&
+        this.tempBudget > 0.0 &&
+        this.isOneSelected
+      ) {
+        this.isSubmitted = false;
+        //this.isOneSelected = false;
+      } else {
+        this.isSubmitted = true;
       }
     },
 
@@ -1950,14 +2212,14 @@ export default {
           promotionBudget: 0.0,
           totalCost: 0.0,
           promotionTypes: {
-            paperAdvertisement: false,
-            webAdvertisement: false,
-            socialMedia: false,
-            onsiteSignBoard: false,
-            brochure: false,
-            eflyer: false,
-            webAdvertisementPromotions: false,
-            googleAd: false,
+            // paperAdvertisement: false,
+            // webAdvertisement: false,
+            // socialMedia: false,
+            // onsiteSignBoard: false,
+            // brochure: false,
+            // eflyer: false,
+            // webAdvertisementPromotions: false,
+            // googleAd: false,
           },
         });
         this.selectedPlanTab = "1";
@@ -1979,6 +2241,7 @@ export default {
           "Cannot create a new plan until the current plan deadline is passed !",
           true
         );
+        this.isAddButtonDisabled = false;
       }
     },
     // getPromotionsList(emittedSelectedTab) {
@@ -2204,6 +2467,10 @@ export default {
         case "Website Advertisement":
           this.showWebCostDetails = !this.showWebCostDetails;
           break;
+        case "Website Advertisement Promotions":
+          this.showWebPromotionsCostDetails =
+            !this.showWebPromotionsCostDetails;
+          break;
         case "Social Media":
           this.showSocialMediaCostDetails = !this.showSocialMediaCostDetails;
           break;
@@ -2222,6 +2489,9 @@ export default {
         case "E-Flyer":
           this.showEflyerCostDetails = !this.showEflyerCostDetails;
           break;
+        case "Google Ads":
+          this.showGoogleAdsCostDetails = !this.showGoogleAdsCostDetails;
+          break;
         default:
           break;
       }
@@ -2233,49 +2503,53 @@ export default {
       return CommonFunctions.numberWithCommas(data);
     },
     onKeyPress(event) {
-    const char = String.fromCharCode(event.which);
-    const isValid = /^[0-9]$/.test(char);
-    if (!isValid) {
-      event.preventDefault();
-    }
-    console.log("Char", char);
-    // if(this.formattedTempPublishingCost.endsWith(",")) {
+      const char = String.fromCharCode(event.which);
+      const isValid = /^[0-9]$/.test(char);
+      if (!isValid) {
+        event.preventDefault();
+      }
+      console.log("Char", char);
+      // if(this.formattedTempPublishingCost.endsWith(",")) {
 
-    // }
-  },
-  onInput() {
-    // Clean any pasted or autofilled values
-    this.formattedTempBudget = this.formattedTempBudget.replace(/[^0-9,]/g, "");
-  },
-  getsortedPromotionsList(type) {
-    if (type == "A") {
-      return this.paperAdList;
-    } else {
-      return this.promotionsList;
-    }
+      // }
+    },
+    onInput(item) {
+      // Clean any pasted or autofilled values
+      this.formattedTempBudget = this.formattedTempBudget.replace(
+        /[^0-9,]/g,
+        ""
+      );
+      this.checkIsSubmitted(item);
+    },
+    getsortedPromotionsList(type) {
+      if (type == "A") {
+        return this.paperAdList;
+      } else {
+        return this.promotionsList;
+      }
 
-    // switch (type) {
-    //     case "Paper Advertisement":
-    //       return this.paperAdList;
-    //     case "Website Advertisement":
-    //       return this.webAdList;
-    //     case "Website Advertisement Promotions":
-    //       return this.webAdPromotionsList;
-    //     case "Social Media":
-    //       return this.socialMediaPromotionList;
-    //     case "Onsite-Sign Board":
-    //       return this.signBoardPromotionList;
-    //     case "Brochure":
-    //       return this.brochurePromotionList;
-    //     case "E-flyer":
-    //       return this.eflyerPromotionList;
-    //       case "Google Ads":
-    //       return this.googleAdList;
+      // switch (type) {
+      //     case "Paper Advertisement":
+      //       return this.paperAdList;
+      //     case "Website Advertisement":
+      //       return this.webAdList;
+      //     case "Website Advertisement Promotions":
+      //       return this.webAdPromotionsList;
+      //     case "Social Media":
+      //       return this.socialMediaPromotionList;
+      //     case "Onsite-Sign Board":
+      //       return this.signBoardPromotionList;
+      //     case "Brochure":
+      //       return this.brochurePromotionList;
+      //     case "E-flyer":
+      //       return this.eflyerPromotionList;
+      //       case "Google Ads":
+      //       return this.googleAdList;
 
-    //     default:
-    //       return [];
-    //   }
-  },
+      //     default:
+      //       return [];
+      //   }
+    },
     // refresh(obj) {
     //   if (obj) {
     //     this.getPromotionsList();
@@ -2289,9 +2563,7 @@ export default {
     //   }
     // },
   },
-  
 
-  
   // requiredCategoriesRule() {
   //   var isOneSelected = false;
   //   this.promotionPlanObj.promotionTypes.forEach((element) => {
