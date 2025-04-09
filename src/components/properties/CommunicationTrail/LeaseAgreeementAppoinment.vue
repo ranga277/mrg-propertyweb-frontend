@@ -90,7 +90,7 @@
           class="ma-0 pa-0"
         ></v-checkbox>
         <v-checkbox
-          label="Notify Lesser by email"
+          label="Notify Lessee by email"
           color="red-darken-3"
           hide-details
           density="compact"

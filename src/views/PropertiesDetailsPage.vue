@@ -29,7 +29,8 @@
           </div>
           <div style="display: flex; gap: 10px; align-items: center">
             <v-btn
-              @click="cloneProperty"
+              v-if="propertyDetailObj.rentOrSell === 'RENT'"
+              @click="openClonePropertyPopup"
               class="main-btn-theme-class"
               variant="outlined"
               style="font-weight: 600; display: flex; background-color: white"
@@ -79,6 +80,39 @@
   <VideoUploadNavigationDrawer />
   <ImageChangeOrderNavigationDrawer />
   <VideoChangeOrderNavigationDrawer />
+  <v-dialog v-model="showClonePopup" max-width="500px">
+    <v-card class="pa-2" style="border-radius: 5px">
+      <v-col
+        class="colContainerWrapper d-flex align-center justify-center pt-2"
+        style="flex: 0"
+      >
+        <div style="font-size: 16px; display: flex; text-align: center">
+          This will create a clone of this property with the same details. The
+          new property's ID will be based on the original ID, followed by a dash
+          and a number. Would you like to continue?
+        </div>
+        <v-row
+          class="mt-3 rowContainerWrapper d-flex align-center justify-center"
+          style="flex: 0"
+        >
+          <v-btn
+            color="white"
+            class="warning-button pl-8 pr-8 mx-2"
+            @click="closeClonePropertyPopup"
+          >
+            Cancel
+          </v-btn>
+          <v-btn
+            color="white"
+            class="active-button pl-8 pr-8 mx-2"
+            @click="confirmClonePropertyPopup"
+          >
+            Confirm
+          </v-btn>
+        </v-row>
+      </v-col>
+    </v-card>
+  </v-dialog>
   <!-- <StateChangeDrawer :showStateChangeDrawer="showStateChangeDrawer" /> -->
 </template>
   
@@ -107,6 +141,7 @@ export default {
       selectedProperty: {},
       propertyProjectDetailObj: {},
       propertyDetailObj: {},
+      showClonePopup: false,
     };
   },
 
@@ -133,9 +168,7 @@ export default {
         propertyClass: this.$route.params.class,
       };
     } else {
-      this.Alert.error("Property ID not found !",
-            true
-          );
+      this.Alert.error("Property ID not found !", true);
     }
   },
   mounted() {
@@ -219,25 +252,38 @@ export default {
           break;
       }
     },
-    cloneProperty(){
-      console.log("clone",this.selectedProperty);
+    openClonePropertyPopup() {
+      this.showClonePopup = true;
+    },
+    closeClonePropertyPopup() {
+      this.showClonePopup = false;
+    },
+    confirmClonePropertyPopup() {
+      this.cloneProperty();
+      this.showClonePopup = false;
+    },
+    cloneProperty() {
+      console.log("clone", this.selectedProperty);
       const options = {
-          id: this.selectedProperty.pid,
-        };
+        id: this.selectedProperty.pid,
+      };
 
-        Service.cloneProperty(
-          options,
-          (res) => {
-            res;
-            this.Alert.success("Property cloned!", true);
-            //this.showConfirmationDialog(res.data);
-            this.setProcessing(false);
-          },
-          (err) => {
-            this.Alert.error(err.response.data.fault.description, true);
-            this.setProcessing(false);
-          }
-        );
+      Service.cloneProperty(
+        options,
+        (res) => {
+          res;
+          var msg =
+            "Property cloned successfully! new cloned property id: " +
+            res.data.propertyId;
+          this.Alert.success(msg, true);
+          //this.showConfirmationDialog(res.data);
+          this.setProcessing(false);
+        },
+        (err) => {
+          this.Alert.error(err.response.data.fault.description, true);
+          this.setProcessing(false);
+        }
+      );
     },
     openSelectedRowDialog(item) {
       console.log(item);
@@ -280,7 +326,7 @@ export default {
 };
 </script>
   
-  <style scoped>
+<style scoped>
 .Header {
   font-size: 24px;
   font-weight: bold;
@@ -304,6 +350,22 @@ export default {
   display: flex !important;
   flex-direction: column !important;
   flex: 1 !important;
+}
+
+.active-button {
+  background-color: white !important;
+  color: #0b2f74 !important;
+  border-radius: 10px;
+  margin: 5px;
+  font-weight: bold;
+}
+
+.warning-button {
+  background-color: white !important;
+  color: #aa0011 !important;
+  border-radius: 10px;
+  margin: 5px;
+  font-weight: bold;
 }
 </style>
   
