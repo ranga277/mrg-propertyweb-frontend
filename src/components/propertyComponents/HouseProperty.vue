@@ -4682,7 +4682,7 @@ export default {
       this.$refs.formHouseProperty.validate();
       this.scrollIntoErrorField();
       if (
-        (!this.idValue || /^\d{5}$/.test(this.idValue)) &&
+        (!this.idValue || /^\d+(?:-\d+)?$/.test(this.idValue)) &&
         this.requestObj.sellerId &&
         this.requestObj.locationCity &&
         this.requestObj.rentOrSell &&
@@ -4852,7 +4852,7 @@ export default {
       this.$refs.formHouseProperty.validate();
       this.scrollIntoErrorField();
       if (
-        /^\d{5}$/.test(this.idValue) &&
+        /^\d+(?:-\d+)?$/.test(this.idValue) &&
         this.requestObj.sellerId &&
         this.requestObj.locationCity &&
         this.requestObj.rentOrSell &&

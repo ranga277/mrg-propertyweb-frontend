@@ -3003,7 +3003,7 @@ export default {
       this.$refs.formApartmentProperty.validate();
       this.scrollIntoErrorField();
       if (
-        (!this.idValue || /^\d{5}$/.test(this.idValue)) &&
+        (!this.idValue || /^\d+(?:-\d+)?$/.test(this.idValue)) &&
         this.requestObj.projectId &&
         this.requestObj.sellerId &&
         this.requestObj.locationCity &&
@@ -3163,7 +3163,7 @@ export default {
       this.$refs.formApartmentProperty.validate();
       this.scrollIntoErrorField();
       if (
-        /^\d{5}$/.test(this.idValue) &&
+        /^\d+(?:-\d+)?$/.test(this.idValue) &&
         this.requestObj.projectId &&
         this.requestObj.sellerId &&
         this.requestObj.locationCity &&
