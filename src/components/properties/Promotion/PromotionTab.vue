@@ -4254,9 +4254,9 @@ export default {
             this.Alert.success("Promotion created!", true);
             this.$emit("addButtonDisable");
             this.$emit("updatePromotionsList", "NEW");
-            this.deletedAttachments.forEach((element) => {
-              this.deleteDocument(element);
-            });
+            // this.deletedAttachments.forEach((element) => {
+            //   this.deleteDocument(element);
+            // });
             //this.getPromotion();
             this.setProcessing(false);
           },
@@ -4363,9 +4363,9 @@ export default {
             this.$emit("updatePromotionsList", this.promotionObj.promotionId);
             this.setProcessing(false);
 
-            this.deletedAttachments.forEach((element) => {
-              this.deleteDocument(element);
-            });
+            // this.deletedAttachments.forEach((element) => {
+            //   this.deleteDocument(element);
+            // });
             this.finalImage = [];
             //this.getPromotion();
             this.getPromotion();
