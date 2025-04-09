@@ -2700,6 +2700,7 @@ export default {
         // promotionalTargetBudget: 0,
         // promotionalTargetBudgetFormatted: "",
         // promotionDeadline: null,
+        data: {},
       },
       projectsList: [],
       sellerList: [],
@@ -3056,6 +3057,9 @@ export default {
         options,
         (res) => {
           this.requestObj = res.data;
+          if (!("data" in this.requestObj)) {
+            this.requestObj.data = {};
+          }
           this.prevCommissionAgreementInformedMethod =
             res.data.commissionAgreementInformedMethod;
           this.prevCommissionAgreementStatus =
