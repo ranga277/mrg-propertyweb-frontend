@@ -668,6 +668,7 @@
           :pid="propertyDetailObj.pid"
           :isPublic="isPublic"
           :isBuyerRequirementMode="isBuyerRequirementMode"
+          :propertyProjectDetailObj="propertyProjectDetailObj"
           @update-total="updateTotal"
         />
         <SalesAgreemenComponent

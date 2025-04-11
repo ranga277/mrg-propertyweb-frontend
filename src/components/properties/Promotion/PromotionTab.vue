@@ -936,7 +936,7 @@
               >
                 <v-col class="pa-0 pr-2" cols="5"> Text </v-col>
                 <v-col class="pa-0 pl-2" cols="7">
-                  <v-textarea
+                  <!-- <v-textarea
                     :readonly="!canUpdate"
                     type="text"
                     v-model="promotionObj.adContent.text"
@@ -946,15 +946,22 @@
                     variant="outlined"
                     bg-color="white"
                     hide-details
-                  ></v-textarea>
-                  <v-row no-gutters align="center" justify="center">
+                  ></v-textarea> -->
+                  <div
+                    @click="adTemplateDialog = true"
+                    class="text-decoration-underline"
+                    style="color: #366bfd"
+                  >
+                    Advertisement Template
+                  </div>
+                  <!-- <v-row no-gutters align="center" justify="center">
                     <v-btn
                       class="ml-2"
                       @click="openRichTextEditor(CommonEnums.LANDLORD_EMAIL)"
                     >
                       View & Edit
                     </v-btn>
-                  </v-row>
+                  </v-row> -->
                 </v-col>
               </v-row>
               <v-row
@@ -3732,6 +3739,97 @@
       </v-card-actions>
     </v-card>
   </v-dialog>
+  <v-dialog
+    :retain-focus="false"
+    v-model="adTemplateDialog"
+    persistent
+    height="100%"
+  >
+    <v-card>
+      <v-toolbar color="primaryColor" density="compact" :flat="true">
+        <v-toolbar-title>Ad Content</v-toolbar-title>
+        <v-spacer></v-spacer>
+        <v-btn icon="mdi-close" @click="adTemplateDialog = false"></v-btn>
+        <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
+      </v-toolbar>
+      <v-card-text class="mt-0 pb-0">
+        <v-form ref="adTemplateRef">
+          <div style="display: flex; flex-direction: row">
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+                width: 50%;
+                border-right: 2px solid #e6e8eb;
+              "
+              class="ma-1"
+            >
+              <div style="font-weight: bold" class="mb-1">Property Info</div>
+              <v-card class="ma-1">
+                <PropertyInfoComponent
+                  :activeTab="tabType.INFO"
+                  :tabType="tabType"
+                  :isPublic="false"
+                  :scrollNotNeeded="true"
+                  :isBuyerRequirementMode="true"
+                  :propertyDetailObj="propertyDetailObj"
+                  :propertyProjectDetailObj="propertyProjectDetailObj"
+                />
+              </v-card>
+            </div>
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+                width: 50%;
+              "
+              class="ma-1"
+            >
+              <div style="font-weight: bold" class="mb-1">Ad Content</div>
+              <div>Type/Paste ad text here</div>
+              <v-textarea
+                :readonly="!canUpdate"
+                type="text"
+                v-model="promotionObj.adContent.text"
+                placeholder="Ad text content"
+                density="compact"
+                rows="2"
+                variant="outlined"
+                bg-color="white"
+                hide-details
+              ></v-textarea>
+            </div>
+          </div>
+        </v-form>
+      </v-card-text>
+
+      <v-card-actions class="px-9 pb-4 mt-5 justify-center">
+        <!-- <v-btn
+          color="#B12721"
+          width="200px"
+          class="px-4"
+          variant="outlined"
+          rounded
+          @click="cancelAdTemplateDialog"
+        >
+          Cancel
+        </v-btn>
+        <v-spacer></v-spacer> -->
+        <v-btn
+          color="#B12721"
+          class="px-4"
+          width="200px"
+          variant="flat"
+          rounded
+          @click="saveAdTemplateDialog"
+        >
+          Save
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
   <RichTextEditorPopup
     v-model="showRichTextEditorPopup"
     :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
@@ -3754,6 +3852,7 @@ import ImageViewerDialog from "@/components/mediaViewers/ImageViewerDialog.vue";
 import PdfViewerDialog from "@/components/mediaViewers/PdfViewerDialog.vue";
 import { CommonEnums, RichTextEditorEnums } from "@/commons/enums";
 import RichTextEditorPopup from "./RichTextEditorPopup.vue";
+import PropertyInfoComponent from "@/components/properties/PropertyInfoComponent.vue";
 
 export default {
   data() {
@@ -3880,6 +3979,9 @@ export default {
       viewPropertyImagesDialog: false,
       selectedPropertyImages: [],
       showRichTextEditorPopup: false,
+      adTemplateDialog: false,
+      tabType: { INFO: "INFO" },
+      selectedItem: "",
     };
   },
   props: {
@@ -3888,6 +3990,8 @@ export default {
     promotionPlanId: String,
     propertyDetailObj: Object,
     selectedTab: String,
+    isBuyerRequirementMode: Boolean,
+    propertyProjectDetailObj: Object,
   },
   computed: {
     isPromotionChanged() {
@@ -4060,6 +4164,7 @@ export default {
     PdfViewerDialog,
     ImageViewerDialog,
     RichTextEditorPopup,
+    PropertyInfoComponent,
   },
   emits: ["addButtonDisable", "updatePromotionsList"],
   async created() {
@@ -5518,7 +5623,10 @@ export default {
     removeFinalImage(item) {
       //filter using document id
       //remove from temp array
-      this.finalImage = [];
+      this.finalImage = this.finalImage.filter(
+        (attachment) => attachment.documentId !== item.documentId
+      );
+      //this.finalImage = [];
       // this.promotionObj.finalAdImage = {};
       this.deletedAttachments.push(item);
     },
@@ -5607,6 +5715,7 @@ export default {
     },
     closePropertyImagesDialog() {
       this.viewPropertyImagesDialog = false;
+      this.selectedPropertyImages = [];
     },
     addPropertyImageToAttchments() {
       this.selectedPropertyImages.forEach((item) => {
@@ -5622,7 +5731,7 @@ export default {
           console.log("Item already exists, skipping:", item);
         }
       });
-
+      this.selectedPropertyImages = [];
       this.viewPropertyImagesDialog = false;
     },
 
@@ -6036,6 +6145,12 @@ export default {
       // Clean any pasted or autofilled values
       this.formattedTempPublishingCost =
         this.formattedTempPublishingCost.replace(/[^0-9,]/g, "");
+    },
+    cancelAdTemplateDialog() {
+      this.adTemplateDialog = false;
+    },
+    saveAdTemplateDialog() {
+      this.adTemplateDialog = false;
     },
   },
 };
