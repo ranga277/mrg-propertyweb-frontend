@@ -429,17 +429,10 @@
                   >
                     <div class="info-text">
                       <span
-                        >:
-                        {{
-                          formatPromotionDate(
-                            promotionDeadline
-                          )
-                        }}</span
+                        >: {{ formatPromotionDate(promotionDeadline) }}</span
                       >
                       <span style="color: #93211c">
-                        ({{
-                          getDaysLeft(promotionDeadline)
-                        }})</span
+                        ({{ getDaysLeft(promotionDeadline) }})</span
                       >
                     </div>
                   </v-row>
@@ -463,9 +456,7 @@
                       :
                       {{
                         promotionBudget > 0
-                          ? getWithCommas(
-                              promotionBudget
-                            )
+                          ? getWithCommas(promotionBudget)
                           : "---"
                       }}
                     </div>
@@ -558,7 +549,12 @@
             </v-tabs>
           </div>
           <!-- Online Status-->
-          <v-tooltip :text="userEmail?userEmail:'Please sign into your google account'" location="bottom">
+          <v-tooltip
+            :text="
+              userEmail ? userEmail : 'Please sign into your google account'
+            "
+            location="bottom"
+          >
             <template #activator="{ props }">
               <div class="btn-online-status" v-bind="props">
                 <v-icon :color="backgroundColor">mdi-account</v-icon>
@@ -626,6 +622,7 @@
           :isBuyerRequirementMode="isBuyerRequirementMode"
           :propertyDetailObj="propertyDetailObj"
           :propertyProjectDetailObj="propertyProjectDetailObj"
+          :hideContactInfo="true"
         />
         <CommunicationTrailComponent
           :activeTab="activeTab"

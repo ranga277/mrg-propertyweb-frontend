@@ -3739,34 +3739,31 @@
       </v-card-actions>
     </v-card>
   </v-dialog>
-  <v-dialog
-    :retain-focus="false"
-    v-model="adTemplateDialog"
-    persistent
-    height="100%"
-  >
-    <v-card>
-      <v-toolbar color="primaryColor" density="compact" :flat="true">
+  <v-dialog v-model="adTemplateDialog" persistent max-width="1200px" scrollable>
+    <v-card class="d-flex flex-column" style="max-height: 90vh">
+      <!-- Toolbar -->
+      <v-toolbar color="primaryColor" density="compact" flat>
         <v-toolbar-title>Ad Content</v-toolbar-title>
         <v-spacer></v-spacer>
-        <v-btn icon="mdi-close" @click="adTemplateDialog = false"></v-btn>
-        <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
+        <v-btn icon="mdi-close" @click="cancelAdTemplateDialog"></v-btn>
       </v-toolbar>
-      <v-card-text class="mt-0 pb-0">
-        <v-form ref="adTemplateRef">
-          <div style="display: flex; flex-direction: row">
+
+      <!-- Main content area (flex-grow container) -->
+      <v-card-text class="flex-grow-1 pa-0" style="overflow: hidden">
+        <v-form ref="adTemplateRef" class="h-100">
+          <div class="d-flex flex-row" style="height: 100%">
+            <!-- Left Scrollable Column -->
             <div
+              class="pa-2"
               style="
-                display: flex;
-                flex-direction: column;
-                gap: 3px;
-                width: 50%;
+                width: 40%;
+                overflow-y: auto;
                 border-right: 2px solid #e6e8eb;
+                max-height: calc(90vh - 130px);
               "
-              class="ma-1"
             >
-              <div style="font-weight: bold" class="mb-1">Property Info</div>
-              <v-card class="ma-1">
+              <div style="font-weight: bold" class="mb-2">Property Info</div>
+              <v-card>
                 <PropertyInfoComponent
                   :activeTab="tabType.INFO"
                   :tabType="tabType"
@@ -3775,48 +3772,37 @@
                   :isBuyerRequirementMode="true"
                   :propertyDetailObj="propertyDetailObj"
                   :propertyProjectDetailObj="propertyProjectDetailObj"
+                  :hideContactInfo="false"
                 />
               </v-card>
             </div>
+
+            <!-- Right Scrollable Column -->
             <div
+              class="pa-2"
               style="
-                display: flex;
-                flex-direction: column;
-                gap: 3px;
-                width: 50%;
+                width: 60%;
+                overflow-y: auto;
+                max-height: calc(90vh - 130px);
               "
-              class="ma-1"
             >
-              <div style="font-weight: bold" class="mb-1">Ad Content</div>
-              <div>Type/Paste ad text here</div>
-              <v-textarea
-                :readonly="!canUpdate"
-                type="text"
-                v-model="promotionObj.adContent.text"
-                placeholder="Ad text content"
-                density="compact"
-                rows="2"
-                variant="outlined"
-                bg-color="white"
-                hide-details
-              ></v-textarea>
+              <div style="font-weight: bold" class="mb-2">Ad Content</div>
+              <div class="mb-2">Type/Paste ad text here</div>
+
+              <quill-editor
+                v-model:content="editor"
+                ref="qeditor"
+                :content-type="'html'"
+                theme="snow"
+                style="min-height: 200px"
+              />
             </div>
           </div>
         </v-form>
       </v-card-text>
 
-      <v-card-actions class="px-9 pb-4 mt-5 justify-center">
-        <!-- <v-btn
-          color="#B12721"
-          width="200px"
-          class="px-4"
-          variant="outlined"
-          rounded
-          @click="cancelAdTemplateDialog"
-        >
-          Cancel
-        </v-btn>
-        <v-spacer></v-spacer> -->
+      <!-- Footer -->
+      <v-card-actions class="px-9 pb-4 mt-2 justify-center">
         <v-btn
           color="#B12721"
           class="px-4"
@@ -3830,12 +3816,13 @@
       </v-card-actions>
     </v-card>
   </v-dialog>
-  <RichTextEditorPopup
+
+  <!-- <RichTextEditorPopup
     v-model="showRichTextEditorPopup"
     :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
     :readOnlyEditor="true"
     :items="selectedItem"
-  />
+  /> -->
 </template>
 
 <script>
@@ -3851,8 +3838,9 @@ import { DateTime } from "luxon";
 import ImageViewerDialog from "@/components/mediaViewers/ImageViewerDialog.vue";
 import PdfViewerDialog from "@/components/mediaViewers/PdfViewerDialog.vue";
 import { CommonEnums, RichTextEditorEnums } from "@/commons/enums";
-import RichTextEditorPopup from "./RichTextEditorPopup.vue";
+//import RichTextEditorPopup from "./RichTextEditorPopup.vue";
 import PropertyInfoComponent from "@/components/properties/PropertyInfoComponent.vue";
+import { QuillEditor } from "@vueup/vue-quill";
 
 export default {
   data() {
@@ -3982,6 +3970,8 @@ export default {
       adTemplateDialog: false,
       tabType: { INFO: "INFO" },
       selectedItem: "",
+      editor: null,
+      hideContactInfo: false,
     };
   },
   props: {
@@ -3990,6 +3980,7 @@ export default {
     promotionPlanId: String,
     propertyDetailObj: Object,
     selectedTab: String,
+    isPublic: Boolean,
     isBuyerRequirementMode: Boolean,
     propertyProjectDetailObj: Object,
   },
@@ -4125,6 +4116,7 @@ export default {
         //   this.item.publishDate != 0 ? new Date(this.item.publishDate) : null;
         console.log("promotionObj:", this.promotionObj);
         this.getPromotion();
+        console.log("propertyProjectDetailObj:", this.propertyProjectDetailObj);
         // this.getBuyerRequirement();
         // this.getBuyerRequirementShareList();
         //this.tempDesignCost = this.item.designCost;
@@ -4163,8 +4155,9 @@ export default {
   components: {
     PdfViewerDialog,
     ImageViewerDialog,
-    RichTextEditorPopup,
+    //RichTextEditorPopup,
     PropertyInfoComponent,
+    QuillEditor,
   },
   emits: ["addButtonDisable", "updatePromotionsList"],
   async created() {
@@ -5235,6 +5228,7 @@ export default {
           } else {
             this.dates = [];
           }
+          this.editor = this.promotionObj.adContent.text;
           console.log("AAAAAAA", this.dates);
         },
         (error) => {
@@ -6147,9 +6141,11 @@ export default {
         this.formattedTempPublishingCost.replace(/[^0-9,]/g, "");
     },
     cancelAdTemplateDialog() {
+      this.editor = this.promotionObj.adContent.text;
       this.adTemplateDialog = false;
     },
     saveAdTemplateDialog() {
+      this.promotionObj.adContent.text = this.editor;
       this.adTemplateDialog = false;
     },
   },
