@@ -814,7 +814,7 @@
         </v-row>
       </div>
     </div>
-    <v-row class="rowContainerWrapper my-2 text-label-style"
+    <v-row v-if="hideContactInfo" class="rowContainerWrapper my-2 text-label-style"
       style="font-weight: bold; font-size: 20px; border-bottom: 1px solid black">
       Contact person details for inspection
     </v-row>
@@ -1035,6 +1035,7 @@ export default {
     unitRequestObj: Object,
     isPublic: Boolean,
     isBuyerRequirementMode: Boolean,
+    hideContactInfo: Boolean,
   },
   watch: {
     unitRequestObj: {

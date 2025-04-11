@@ -62,25 +62,32 @@
           </v-icon>
         </v-row> -->
         <v-row
-          v-if="
-            Object.keys(unitRequestObj).length > 0
-          "
+          v-if="Object.keys(unitRequestObj).length > 0"
           class="rowContainerWrapper"
           style="border-radius: 10px; border: 1px solid #d3d3d3"
           :style="{ 'overflow-y': scrollNotNeeded ? 'none' : 'auto' }"
         >
-          <ApartmentInfo :isPublic="isPublic" :isBuyerRequirementMode="isBuyerRequirementMode"
+          <ApartmentInfo
+            :isPublic="isPublic"
+            :isBuyerRequirementMode="isBuyerRequirementMode"
             :unitRequestObj="unitRequestObj"
             :projectRequestObj="projectRequestObj"
             v-if="unitRequestObj.propertyClass == PropertyTypeEnums.APARTMENT"
+            :hideContactInfo="hideContactInfo"
           />
-          <HouseInfo :isPublic="isPublic" :isBuyerRequirementMode="isBuyerRequirementMode"
+          <HouseInfo
+            :isPublic="isPublic"
+            :isBuyerRequirementMode="isBuyerRequirementMode"
             :unitRequestObj="unitRequestObj"
             v-if="unitRequestObj.propertyClass == PropertyTypeEnums.HOUSE"
+            :hideContactInfo="hideContactInfo"
           />
-          <LandInfo :isPublic="isPublic" :isBuyerRequirementMode="isBuyerRequirementMode"
+          <LandInfo
+            :isPublic="isPublic"
+            :isBuyerRequirementMode="isBuyerRequirementMode"
             :unitRequestObj="unitRequestObj"
             v-if="unitRequestObj.propertyClass == PropertyTypeEnums.LAND"
+            :hideContactInfo="hideContactInfo"
           />
         </v-row>
       </v-col>
@@ -122,7 +129,16 @@ export default {
     propertyProjectDetailObj: Object,
     isPublic: Boolean,
     scrollNotNeeded: Boolean,
-    isBuyerRequirementMode: Boolean
+    isBuyerRequirementMode: Boolean,
+    hideContactInfo: Boolean,
+  },
+  created() {
+    if (Object.keys(this.propertyDetailObj).length > 0) {
+      console.log("propertyDetailObj info: ", this.propertyDetailObj);
+      this.unitRequestObj = this.propertyDetailObj;
+    } else {
+      this.unitRequestObj = {};
+    }
   },
   watch: {
     propertyDetailObj: function (val) {
@@ -180,5 +196,4 @@ export default {
 };
 </script>
 
-<style>
-</style>
+<style></style>

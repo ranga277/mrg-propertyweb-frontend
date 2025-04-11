@@ -1720,6 +1720,7 @@
         </v-col>
       </v-row>
       <v-row
+      v-if="hideContactInfo"
         class="rowContainerWrapper"
         style="display: flex; align-items: center"
       >
@@ -1927,6 +1928,7 @@ export default {
     unitRequestObj: Object,
     isPublic: Boolean,
     isBuyerRequirementMode: Boolean,
+    hideContactInfo: Boolean,
   },
   watch: {
     unitRequestObj: {
