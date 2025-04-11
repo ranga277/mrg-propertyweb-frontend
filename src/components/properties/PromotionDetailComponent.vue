@@ -582,6 +582,8 @@
               :selectedTab="selectedTab"
               :pid="propertyDetailObj.pid"
               :propertyDetailObj="propertyDetailObj"
+              :isBuyerRequirementMode="isBuyerRequirementMode"
+              :isPublic="isPublic"
               :promotionPlanId="promotionPlanObj.promotionPlanId"
               @addButtonDisable="isAddButtonDisabled = false"
               @updatePromotionsList="updatePromotionsList"
@@ -746,6 +748,8 @@ export default {
     isPublic: Boolean,
     promotionPlanObj: Object,
     scrollNotNeeded: Boolean,
+    isBuyerRequirementMode: Boolean,
+    propertyProjectDetailObj: Object,
   },
   watch: {
     propertyDetailObj: function (val) {

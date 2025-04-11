@@ -160,7 +160,7 @@
                               >
                                 <v-card-title class="headline ma-3 d-flex">
                                   <v-spacer></v-spacer>
-                                  <v-icon @click="overlay = false" size="small"
+                                  <v-icon @click="closeViewSummary" size="small"
                                     >mdi-close</v-icon
                                   >
                                 </v-card-title>
@@ -1250,6 +1250,7 @@
       :pid="propertyDetailObj.pid"
       :promotionPlanObj="promotionPlanObj"
       :isPublic="isPublic"
+      :isBuyerRequirementMode="isBuyerRequirementMode"
       @updatePromotionsList="getPromotionPlan(promotionPlanObj.promotionPlanId)"
     />
   </div>
@@ -1400,6 +1401,7 @@ export default {
     pid: String,
     isPublic: Boolean,
     isBuyerRequirementMode: Boolean,
+    propertyProjectDetailObj: Object,
     scrollNotNeeded: Boolean,
   },
   emits: ["update-total"],
@@ -2458,6 +2460,19 @@ export default {
         });
       }
       return subTypeObj;
+    },
+    closeViewSummary() {
+      this.overlay = false;
+      this.showPaperCostDetails = false;
+      this.showWebCostDetails = false;
+      this.showWebPromotionsCostDetails = false;
+      this.showSocialMediaCostDetails = false;
+      this.showSignBoardCostDetails = false;
+      this.showBannerCostDetails = false;
+      this.showHoardingCostDetails = false;
+      this.showBrochureCostDetails = false;
+      this.showEflyerCostDetails = false;
+      this.showGoogleAdsCostDetails = false;
     },
     toggleDetails(type) {
       switch (type) {
