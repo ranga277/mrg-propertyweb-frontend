@@ -3764,7 +3764,8 @@
             >
               <div style="font-weight: bold" class="mb-2">Property Info</div>
               <v-card>
-                <PropertyInfoComponent
+                <AdContentPopup :propertyDetailObj="propertyDetailObj" />
+                <!-- <PropertyInfoComponent
                   :activeTab="tabType.INFO"
                   :tabType="tabType"
                   :isPublic="false"
@@ -3773,7 +3774,7 @@
                   :propertyDetailObj="propertyDetailObj"
                   :propertyProjectDetailObj="propertyProjectDetailObj"
                   :hideContactInfo="false"
-                />
+                /> -->
               </v-card>
             </div>
 
@@ -3838,8 +3839,8 @@ import { DateTime } from "luxon";
 import ImageViewerDialog from "@/components/mediaViewers/ImageViewerDialog.vue";
 import PdfViewerDialog from "@/components/mediaViewers/PdfViewerDialog.vue";
 import { CommonEnums, RichTextEditorEnums } from "@/commons/enums";
-//import RichTextEditorPopup from "./RichTextEditorPopup.vue";
-import PropertyInfoComponent from "@/components/properties/PropertyInfoComponent.vue";
+import AdContentPopup from "./AdContentPopup.vue";
+//import PropertyInfoComponent from "@/components/properties/PropertyInfoComponent.vue";
 import { QuillEditor } from "@vueup/vue-quill";
 
 export default {
@@ -4156,8 +4157,9 @@ export default {
     PdfViewerDialog,
     ImageViewerDialog,
     //RichTextEditorPopup,
-    PropertyInfoComponent,
+    //PropertyInfoComponent,
     QuillEditor,
+    AdContentPopup,
   },
   emits: ["addButtonDisable", "updatePromotionsList"],
   async created() {
