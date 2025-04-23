@@ -84,7 +84,7 @@
           <v-btn color="primary" @click="handleViewDocument"
             >View Document</v-btn
           >
-          <v-btn color="success" @click="handleSaveAgreement"
+          <v-btn color="success" @click="handleViewDocument('EDIT')"
             >Save Agreement</v-btn
           >
         </v-card-actions>
@@ -97,6 +97,12 @@
       :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
       :readOnlyEditor="true"
       :items="selectedItem"
+    />
+    <RichTextEditorPopup
+      v-model="showRichTextEditorPopupEdit"
+      :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
+      :items="selectedItem"
+      @save="handleSaveAgreement"
     />
   </div>
 </template>
@@ -135,6 +141,7 @@ export default {
       editedClauses: {},
       selectedItem: "",
       showRichTextEditorPopup: false,
+      showRichTextEditorPopupEdit: false,
       sectionKeys: ["First", "Second", "Third"],
     };
   },
@@ -237,7 +244,7 @@ export default {
           return [];
       }
     },
-    handleViewDocument() {
+    handleViewDocument(mode = "VIEW") {
       const getSelectedClauses = (section) => {
         const selected = this.sectionSelections[section] || [];
         const all = this.clauseList(section);
@@ -270,8 +277,11 @@ export default {
             getSelectedClauses("Third")
           ),
       ];
-
-      this.showRichTextEditorPopup = true;
+      if (mode === "EDIT") {
+        this.showRichTextEditorPopupEdit = true;
+      } else {
+        this.showRichTextEditorPopup = true;
+      }
     },
 
     buildSection(title, clauses) {
@@ -286,8 +296,6 @@ export default {
       return lines.map((line) => `<li>${line.trim()}</li>`).join("");
     },
     handleSaveAgreement() {
-      // logic to persist the edited clauses
-      this.handleViewDocument();
       console.log("Saving Agreement", this.selectedItem);
       const plainText = new DOMParser().parseFromString(
         this.selectedItem[0],
@@ -311,7 +319,7 @@ export default {
           options,
           (res) => {
             this.setProcessing(false);
-            this.close();
+            this.closeDialog();
             console.log("saveInventory", res.data);
           },
           (err) => {
