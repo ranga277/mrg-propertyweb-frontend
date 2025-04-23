@@ -2074,8 +2074,8 @@
                     </v-expansion-panel>
                 </v-expansion-panels>
             </v-container> -->
-      
-      <v-container class="ma-0 pa-0 mb-3">
+
+      <!-- <v-container class="ma-0 pa-0 mb-3">
         <v-expansion-panels
           expand
           focusable
@@ -2095,7 +2095,7 @@
             </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
-      </v-container>
+      </v-container> -->
 
       <v-container class="ma-0 pa-0 mb-3">
         <v-expansion-panels
@@ -2109,7 +2109,7 @@
               <span>Lease Agreement</span>
               <v-btn
                 class="ma-1 mt-n2 mb-n1 ml-3"
-                @click="getLeaseAgreementTemplate()"
+                @click="openLeaseAgreementClausePopup"
                 v-if="!legalAgreementWorkflow"
               >
                 <v-icon variant="flat" start class="bg-grey rounded-lg"
@@ -2127,7 +2127,38 @@
                                             </v-icon>
                                         </v-btn>
                                     </v-row> -->
+                <v-row no-gutters> Lease agreement prepared by: </v-row>
+                <v-radio-group
+                  v-model="legalAgreementObject.preparedBy"
+                  inline
+                  hide-details
+                  density="compact"
+                  style="display: flex; justify-content: flex-start"
+                  :color="primaryColor"
+                >
+                  <div style="display: flex; gap: 10px">
+                    <v-radio
+                      label="Landlord Notary"
+                      value="Landlord Notary"
+                    ></v-radio>
+                    <v-radio
+                      label="Panel Notary"
+                      value="Panel Notary"
+                    ></v-radio>
+                  </div>
+                </v-radio-group>
+                <v-text-field
+                  v-if="legalAgreementObject.preparedBy === 'Panel Notary'"
+                  class="ma-0 pa-0 pt-2"
+                  v-model="legalAgreementObject.panelNotaryName"
+                  density="compact"
+                  placeholder="Panel notary name"
+                  hide-details
+                  variant="outlined"
+                >
+                </v-text-field>
                 <v-row
+                  no-gutters
                   v-if="
                     legalAgreementWorkflow &&
                     legalAgreement &&
@@ -2136,7 +2167,7 @@
                 >
                   <!--   -->
                   <v-col cols="8">
-                    <v-row align="center" justify="center">
+                    <v-row no-gutters align="center" >
                       <v-img
                         class="my-3 mx-0"
                         style="position: relative; overflow: hidden"
@@ -2146,7 +2177,7 @@
                         src="@/assets/img/documentthumbnail.png"
                       />
                     </v-row>
-                    <v-row align="center" justify="center">
+                    <v-row no-gutters align="center">
                       <!-- <v-btn>
                                                     Copy Agreement
                                                 </v-btn> -->
@@ -2167,7 +2198,7 @@
                       >
                         View Agreement
                       </v-btn>
-                      <v-btn
+                      <!-- <v-btn
                         class="ml-3"
                         icon
                         flat
@@ -2180,11 +2211,11 @@
                         "
                       >
                         <v-icon> mdi-delete </v-icon>
-                      </v-btn>
+                      </v-btn> -->
                     </v-row>
                   </v-col>
                 </v-row>
-                <v-row>
+                <v-row no-gutters>
                   <v-checkbox
                     hide-details
                     density="compact"
@@ -2194,7 +2225,7 @@
                     :value="true"
                   ></v-checkbox>
                 </v-row>
-                <v-row>
+                <v-row no-gutters>
                   <v-checkbox
                     hide-details
                     density="compact"
@@ -2204,13 +2235,23 @@
                     :value="true"
                   ></v-checkbox>
                 </v-row>
-                <v-row>
+                <v-row no-gutters>
                   <v-checkbox
                     hide-details
                     density="compact"
                     color="red-darken-3"
                     label="Shared With Tenent"
                     v-model="legalAgreementObject.sharedWithTenant"
+                    :value="true"
+                  ></v-checkbox>
+                </v-row>
+                <v-row no-gutters>
+                  <v-checkbox
+                    hide-details
+                    density="compact"
+                    color="red-darken-3"
+                    label="Tenant Agreed"
+                    v-model="legalAgreementObject.tenantAgreed"
                     :value="true"
                   ></v-checkbox>
                 </v-row>
@@ -2244,7 +2285,7 @@
           </v-expansion-panel>
         </v-expansion-panels>
       </v-container>
-      <v-container class="ma-0 pa-0 mb-3">
+      <!-- <v-container class="ma-0 pa-0 mb-3">
         <v-expansion-panels
           expand
           focusable
@@ -2264,7 +2305,7 @@
             </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
-      </v-container>
+      </v-container> -->
       <v-container class="ma-0 pa-0 mb-3">
         <v-expansion-panels
           v-model="openTransactionCoordination"
@@ -2511,18 +2552,29 @@
       :selectedProperty="propertyDetailObj"
       :inventoryWorkflowId="inventoryWorkflowId"
     />
+    
+        <ClauseSelectPopupNew  
+            v-model="showAgreementClauseSelectPopupNew"
+            :selectedBuyer="selectedBuyer"
+            :selectedProperty="propertyDetailObj"
+            @closed="() => {
+                loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
+            }"
+        />
+    
 
     <RichTextEditorPopup
       v-model="showRichTextEditorPopup"
       :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
       :items="legalAgreement"
-      @save="saveAgreement"
+      :readOnlyEditor="true"
     />
   </div>
 </template>
 <script>
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 
 import CommonFunctions from "@/commons/CommonFunctions";
 import BuyerAppointmentPopUp from "./BuyerAppointmentPopUp.vue";
@@ -2530,8 +2582,9 @@ import InventoryCreatePopup from "./popups/InventoryCreatePopup.vue";
 import InventoryViewPopup from "./popups/InventoryViewPopup.vue";
 import complianceChecklist from "./complianceChecklist.vue";
 import TransactionObservationChecklist from "./TransactionObservationChecklist.vue";
-import LeaseAgreementStatusChecklist from "./LeaseAgreementStatusChecklist.vue";
-import LeaseAgreementPreparedBy from "./LeaseAgreementPreparedBy.vue";
+import ClauseSelectPopupNew from "./popups/ClauseSelectPopupNew.vue";
+// import LeaseAgreementStatusChecklist from "./LeaseAgreementStatusChecklist.vue";
+// import LeaseAgreementPreparedBy from "./LeaseAgreementPreparedBy.vue";
 import PostTransactionFollowup from "./postTransactionFollowup.vue";
 import {
   WorkFlowEnums,
@@ -2554,18 +2607,20 @@ export default {
     InventoryViewPopup,
     RichTextEditorPopup,
     complianceChecklist,
-    LeaseAgreementStatusChecklist,
-    LeaseAgreementPreparedBy,
+    // LeaseAgreementStatusChecklist,
+    // LeaseAgreementPreparedBy,
     LeaseAgreeementAppoinment,
     LeaseAgreeementAppoinmentPopup,
     TransactionObservationChecklist,
     PostTransactionFollowup,
+    ClauseSelectPopupNew,
   },
   data() {
     return {
       WorkFlowEnums,
       RichTextEditorEnums,
       UserRoleEnums,
+      primaryColor: ColorVariables.mainTxtColor,
 
       showInventryPopup: false,
       showInventryViewPopup: false,
@@ -2574,10 +2629,14 @@ export default {
 
       legalAgreementWorkflow: null,
       legalAgreement: null,
+      showAgreementClauseSelectPopupNew:false,
       legalAgreementObject: {
+        preparedBy: null,
+        panelNotaryName: null,
         sharedWithLandlord: false,
         landLordAgreed: false,
         sharedWithTenant: false,
+        tenantAgreed: false,
       },
       showRichTextEditorPopup: false,
 
@@ -3377,6 +3436,14 @@ export default {
                 this.legalAgreementWorkflow = response.data[0];
                 this.legalAgreement = [response.data[0].data.agreementWithTags];
                 this.legalAgreementObject = {
+                  preparedBy:
+                    response.data[0].data.preparedBy != null
+                      ? response.data[0].data.preparedBy
+                      : false,
+                  panelNotaryName:
+                    response.data[0].data.panelNotaryName != null
+                      ? response.data[0].data.panelNotaryName
+                      : false,
                   sharedWithLandlord:
                     response.data[0].data.sharedWithLandlord != null
                       ? response.data[0].data.sharedWithLandlord
@@ -3388,6 +3455,10 @@ export default {
                   sharedWithTenant:
                     response.data[0].data.sharedWithTenant != null
                       ? response.data[0].data.sharedWithTenant
+                      : false,
+                  tenantAgreed:
+                    response.data[0].data.tenantAgreed != null
+                      ? response.data[0].data.tenantAgreed
                       : false,
                 };
               } else if (workflowType === "transactionCoordination") {
@@ -3401,9 +3472,12 @@ export default {
                 this.legalAgreementWorkflow = null;
                 this.legalAgreement = null;
                 this.legalAgreementObject = {
+                  preparedBy: null,
+                  panelNotaryName: null,
                   sharedWithLandlord: false,
                   landLordAgreed: false,
                   sharedWithTenant: false,
+                  tenantAgreed: false,
                 };
                 console.log("Legal Agreement Items :" + response.data);
               } else if (workflowType === "transactionCoordination") {
@@ -3446,9 +3520,12 @@ export default {
             this.legalAgreementWorkflow = response.data;
             this.legalAgreement = [response.data.data.agreementWithTags];
             this.legalAgreementObject = {
+              preparedBy: response.data.data.preparedBy,
+              panelNotaryName: response.data.data.panelNotaryName,
               sharedWithLandlord: response.data.data.sharedWithLandlord,
               landLordAgreed: response.data.data.landLordAgreed,
               sharedWithTenant: response.data.data.sharedWithTenant,
+              tenantAgreed: response.data.data.tenantAgreed,
             };
           }
 
@@ -3513,9 +3590,12 @@ export default {
         {
           agreementWithTags: agreementWithTags,
           agreementText: agreementText,
+          preparedBy: this.legalAgreementObject.preparedBy,
+          panelNotaryName: this.legalAgreementObject.panelNotaryName,
           sharedWithLandlord: this.legalAgreementObject.sharedWithLandlord,
           landLordAgreed: this.legalAgreementObject.landLordAgreed,
           sharedWithTenant: this.legalAgreementObject.sharedWithTenant,
+          tenantAgreed: this.legalAgreementObject.tenantAgreed,
         }
       );
 
@@ -3558,9 +3638,12 @@ export default {
         {
           agreementWithTags: this.legalAgreementWorkflow.data.agreementWithTags,
           agreementText: this.legalAgreementWorkflow.data.agreementText,
+          preparedBy: this.legalAgreementObject.preparedBy,
+          panelNotaryName: this.legalAgreementObject.panelNotaryName,
           sharedWithLandlord: this.legalAgreementObject.sharedWithLandlord,
           landLordAgreed: this.legalAgreementObject.landLordAgreed,
           sharedWithTenant: this.legalAgreementObject.sharedWithTenant,
+          tenantAgreed: this.legalAgreementObject.tenantAgreed,
         }
       );
     },
@@ -3729,6 +3812,12 @@ export default {
           console.log(error);
         }
       );
+    },
+    openLeaseAgreementClausePopup() {
+      this.showAgreementClauseSelectPopupNew = true;
+    },
+    closeLeaseAgreementClausePopup() {
+      this.showAgreementClauseSelectPopupNew = false;
     },
   },
 };
