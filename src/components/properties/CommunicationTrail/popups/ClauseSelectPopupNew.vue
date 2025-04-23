@@ -79,12 +79,8 @@
 
         <!-- Actions (Sticky Footer) -->
         <v-divider />
-        <v-card-actions>
-          <v-spacer />
-          <v-btn color="primary" @click="handleViewDocument"
-            >View Document</v-btn
-          >
-          <v-btn color="success" @click="handleViewDocument('EDIT')"
+        <v-card-actions style="display: flex; align-items: center; justify-content: center;">
+          <v-btn variant="outlined" @click="handleViewDocument"
             >Save Agreement</v-btn
           >
         </v-card-actions>
@@ -92,12 +88,6 @@
     </v-dialog>
 
     <!-- Rich Text Preview -->
-    <RichTextEditorPopup
-      v-model="showRichTextEditorPopup"
-      :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
-      :readOnlyEditor="true"
-      :items="selectedItem"
-    />
     <RichTextEditorPopup
       v-model="showRichTextEditorPopupEdit"
       :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
@@ -140,7 +130,6 @@ export default {
       },
       editedClauses: {},
       selectedItem: "",
-      showRichTextEditorPopup: false,
       showRichTextEditorPopupEdit: false,
       sectionKeys: ["First", "Second", "Third"],
     };
@@ -244,7 +233,7 @@ export default {
           return [];
       }
     },
-    handleViewDocument(mode = "VIEW") {
+    handleViewDocument() {
       const getSelectedClauses = (section) => {
         const selected = this.sectionSelections[section] || [];
         const all = this.clauseList(section);
@@ -277,11 +266,8 @@ export default {
             getSelectedClauses("Third")
           ),
       ];
-      if (mode === "EDIT") {
         this.showRichTextEditorPopupEdit = true;
-      } else {
-        this.showRichTextEditorPopup = true;
-      }
+      
     },
 
     buildSection(title, clauses) {
@@ -295,12 +281,8 @@ export default {
       const lines = text.split("\n").filter(Boolean);
       return lines.map((line) => `<li>${line.trim()}</li>`).join("");
     },
-    handleSaveAgreement() {
-      console.log("Saving Agreement", this.selectedItem);
-      const plainText = new DOMParser().parseFromString(
-        this.selectedItem[0],
-        "text/html"
-      ).body.textContent;
+    handleSaveAgreement(agreementWithTags, agreementText) {
+      console.log("saveAgreementBody", agreementWithTags, agreementText);
       this.setProcessing(true);
       if (this.selectedProperty && this.selectedBuyer) {
         const options = {
@@ -310,17 +292,17 @@ export default {
             sellerId: this.selectedProperty.sellerId,
             name: WorkFlowEnums.LEGAL_AGREEMENT,
             data: {
-              agreementWithTags: this.selectedItem,
-              agreementText: plainText,
+              agreementWithTags: agreementWithTags,
+              agreementText: agreementText,
             },
           },
         };
         Service.AddAppointmentEvent(
           options,
           (res) => {
+            res;
             this.setProcessing(false);
             this.closeDialog();
-            console.log("saveInventory", res.data);
           },
           (err) => {
             this.setProcessing(false);

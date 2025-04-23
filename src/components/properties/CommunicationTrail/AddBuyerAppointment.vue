@@ -2167,7 +2167,7 @@
                 >
                   <!--   -->
                   <v-col cols="8">
-                    <v-row no-gutters align="center" >
+                    <v-row align="center" justify="center" no-gutters>
                       <v-img
                         class="my-3 mx-0"
                         style="position: relative; overflow: hidden"
@@ -2177,7 +2177,7 @@
                         src="@/assets/img/documentthumbnail.png"
                       />
                     </v-row>
-                    <v-row no-gutters align="center">
+                    <v-row align="center" justify="center" no-gutters>
                       <!-- <v-btn>
                                                     Copy Agreement
                                                 </v-btn> -->
@@ -2198,20 +2198,23 @@
                       >
                         View Agreement
                       </v-btn>
-                      <!-- <v-btn
-                        class="ml-3"
-                        icon
-                        flat
-                        small
-                        @click="
-                          deleteWorkflow(
-                            legalAgreementWorkflow.id,
-                            WorkFlowEnums.LEGAL_AGREEMENT
-                          )
+                      <v-btn
+                        class="ml-2"
+                        @click="showRichTextEditorPopupEdit = true"
+                        v-if="
+                          checkUserPermissions([
+                            UserRoleEnums.BDE,
+                            UserRoleEnums.CEO,
+                            UserRoleEnums.SUPER_ADMIN,
+                            UserRoleEnums.FRANCHISEE,
+                            UserRoleEnums.MANAGER,
+                            UserRoleEnums.STAFF,
+                            UserRoleEnums.TC,
+                          ])
                         "
                       >
-                        <v-icon> mdi-delete </v-icon>
-                      </v-btn> -->
+                        Edit Agreement
+                      </v-btn>
                     </v-row>
                   </v-col>
                 </v-row>
@@ -2552,22 +2555,29 @@
       :selectedProperty="propertyDetailObj"
       :inventoryWorkflowId="inventoryWorkflowId"
     />
-    
-        <ClauseSelectPopupNew  
-            v-model="showAgreementClauseSelectPopupNew"
-            :selectedBuyer="selectedBuyer"
-            :selectedProperty="propertyDetailObj"
-            @closed="() => {
-                loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
-            }"
-        />
-    
+
+    <ClauseSelectPopupNew
+      v-model="showAgreementClauseSelectPopupNew"
+      :selectedBuyer="selectedBuyer"
+      :selectedProperty="propertyDetailObj"
+      @closed="
+        () => {
+          loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
+        }
+      "
+    />
 
     <RichTextEditorPopup
       v-model="showRichTextEditorPopup"
       :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
       :items="legalAgreement"
       :readOnlyEditor="true"
+    />
+    <RichTextEditorPopup
+      v-model="showRichTextEditorPopupEdit"
+      :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
+      :items="legalAgreement"
+      @save="handleSaveAgreement"
     />
   </div>
 </template>
@@ -2629,7 +2639,7 @@ export default {
 
       legalAgreementWorkflow: null,
       legalAgreement: null,
-      showAgreementClauseSelectPopupNew:false,
+      showAgreementClauseSelectPopupNew: false,
       legalAgreementObject: {
         preparedBy: null,
         panelNotaryName: null,
@@ -2639,7 +2649,7 @@ export default {
         tenantAgreed: false,
       },
       showRichTextEditorPopup: false,
-
+      showRichTextEditorPopupEdit: false,
       openBuyerAppointmant: false,
       openLeaseAgreementAppointmant: false,
       isDateSet: false,
@@ -3434,6 +3444,7 @@ export default {
                 this.getDocumentItems(this.inventoryItems);
               } else if (workflowType === WorkFlowEnums.LEGAL_AGREEMENT) {
                 this.legalAgreementWorkflow = response.data[0];
+                console.log("legal agreement", response.data[0]);
                 this.legalAgreement = [response.data[0].data.agreementWithTags];
                 this.legalAgreementObject = {
                   preparedBy:
@@ -3648,12 +3659,6 @@ export default {
       );
     },
 
-    getLeaseAgreementTemplate() {
-      this.getCommon(() => {
-        this.showRichTextEditorPopup = true;
-      });
-    },
-
     getCommon(next) {
       this.setProcessing(true);
       const options = {
@@ -3818,6 +3823,41 @@ export default {
     },
     closeLeaseAgreementClausePopup() {
       this.showAgreementClauseSelectPopupNew = false;
+    },
+    handleSaveAgreement(agreementWithTags, agreementText) {
+      console.log("saveAgreementBody", agreementWithTags, agreementText);
+      this.setProcessing(true);
+      if (
+        this.legalAgreementWorkflow &&
+        this.propertyDetailObj &&
+        this.selectedBuyer
+      ) {
+        const options = {
+          data: {
+            id: this.legalAgreementWorkflow.id,
+            pid: this.propertyDetailObj.pid,
+            buyerId: this.selectedBuyer.buyerId,
+            sellerId: this.propertyDetailObj.sellerId,
+            name: WorkFlowEnums.LEGAL_AGREEMENT,
+            data: {
+              agreementWithTags: agreementWithTags,
+              agreementText: agreementText,
+            },
+          },
+        };
+        Service.AddAppointmentEvent(
+          options,
+          (res) => {
+            res;
+            this.setProcessing(false);
+            this.loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
+          },
+          (err) => {
+            this.setProcessing(false);
+            console.log(err);
+          }
+        );
+      }
     },
   },
 };
