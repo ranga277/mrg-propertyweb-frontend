@@ -20,9 +20,9 @@
           <span v-if="!(key == 'data')">{{ formatKey(key) }}</span>
           <div v-if="Array.isArray(value)">
             <span v-if="value.length == 0">: ---</span>
-            <div v-for="(item, index) in value" :key="index" class="mb-2 pl-2">
+            <div v-for="(item, index) in value" :key="index" class="pl-2">
               <!-- <strong>•</strong> -->
-              <v-row v-if="typeof item === 'object'">
+              <v-row v-if="typeof item === 'object'" class="my-1">
                 <v-col cols="12" v-if="item.selected && item.selected === true">
                   <pre>• {{ formatValue(item.name) }}</pre>
                 </v-col>
@@ -33,7 +33,24 @@
                   <pre>{{ formatValue(item.distance) }}km</pre>
                 </v-col>
               </v-row>
-              <span v-else>{{ item }}</span>
+              <span v-else>• {{ item }}</span>
+            </div>
+
+            <div v-if="key == 'floors'">
+              <div v-for="(item, index) in value" :key="index" class="pl-0 pb-2">
+                <pre style="text-decoration: underline;">• {{ formatValue(item.name) }}</pre>
+                <!-- <strong>•</strong> -->
+                <div v-for="(val, key) in item" :key="key">
+              <v-row v-if="!isEmptyValue(val) && !isHiddenKey(key)" class="pl-1 pb-2">
+                <v-col cols="5">
+                  <span>{{ formatKey(formatValue(key)) }} </span>
+                </v-col>
+                <v-col cols="7">
+                  <pre>: {{ formatValue(val) }}</pre>
+                </v-col>
+              </v-row>
+            </div>
+              </div>
             </div>
           </div>
           <div
@@ -105,7 +122,7 @@ export default {
       if (Array.isArray(obj)) {
         obj.forEach((item, index) => {
           if (typeof item === "object" && item !== null) {
-            output += `${indent}${index + 1}.\n${this.convertToReadableText(
+            output += `${indent}${index + 1}.${this.convertToReadableText(
               item,
               indent + "  "
             )}`;
@@ -135,13 +152,21 @@ export default {
               continue;
             }
 
+            if ( key === "floors" ) {
+              output += `${indent}${this.formatKey(
+                key
+              )}:\n${this.convertToReadableText(value, indent + "  ")}`;
+              continue;
+            }
+
             // Array of objects — selected only
             const names = value
               .filter((item) => item.selected)
               .map((item) => item.name || JSON.stringify(item))
               .join(", ");
             output += `${indent}${this.formatKey(key)}: ${names}\n`;
-          } else {
+          } 
+          else {
             // Regular array
             if (value.length > 0) {
               output += `${indent}${this.formatKey(key)}: ${value.join(
@@ -150,6 +175,7 @@ export default {
             }
           }
         } else if (
+          //Data and sell/rent information
           typeof value === "object" &&
           (value !== null || value) &&
           !this.isEmptyValue(value)
@@ -158,7 +184,8 @@ export default {
             key
           )}:\n${this.convertToReadableText(value, indent + "  ")}`;
         } else {
-          if (value && !this.isHiddenKey(key) && !this.isEmptyValue(value)) {
+          // "key": "value" pairs
+          if (value && !this.isEmptyValue(value) && key != "paymentStatus") {
             output += `${indent}${this.formatKey(key)}: ${value}\n`;
           }
         }
@@ -188,6 +215,12 @@ export default {
 
         case "metroStations":
           return "Nearest metro stations";
+
+        case "noOfACs":
+          return "No. of A/Cs";
+
+        case "ground":
+          return "Ground Type";
 
         default:
           return result.charAt(0).toUpperCase() + result.slice(1);
@@ -232,6 +265,12 @@ export default {
         "documents",
         "paymentStatus",
         "name",
+        "status",
+        "commissionAgreementStatus",
+        "propertyInspectionStatus",
+        "commissionAgreementInformedMethod",
+        "promotionalTargetBudget",
+        "promotionDeadline",
       ]);
 
       return hiddenKeys.has(key);
