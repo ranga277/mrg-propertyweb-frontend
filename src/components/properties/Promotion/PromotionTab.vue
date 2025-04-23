@@ -934,8 +934,8 @@
                 class="rowContainerWrapper py-1"
                 style="display: flex; align-items: center"
               >
-                <v-col class="pa-0 pr-2" cols="5"> Text </v-col>
-                <v-col class="pa-0 pl-2" cols="7">
+                <v-col class="pa-0 pr-2" cols="4"> Text </v-col>
+                <v-col class="pa-0 pl-2" cols="8">
                   <!-- <v-textarea
                     :readonly="!canUpdate"
                     type="text"
@@ -947,13 +947,18 @@
                     bg-color="white"
                     hide-details
                   ></v-textarea> -->
-                  <div
+                  <v-btn
                     @click="adTemplateDialog = true"
-                    class="text-decoration-underline"
-                    style="color: #366bfd"
+                    class="main-btn-theme-class mb-1"
+                      variant="outlined"
+                      style="
+                        font-weight: 600;
+                        display: flex;
+                        background-color: white;
+                      "
                   >
-                    Advertisement Template
-                  </div>
+                    View
+                  </v-btn>
                   <!-- <v-row no-gutters align="center" justify="center">
                     <v-btn
                       class="ml-2"
@@ -3764,7 +3769,8 @@
             >
               <div style="font-weight: bold" class="mb-2">Property Info</div>
               <v-card>
-                <PropertyInfoComponent
+                <AdContentPopup :propertyDetailObj="propertyDetailObj" />
+                <!-- <PropertyInfoComponent
                   :activeTab="tabType.INFO"
                   :tabType="tabType"
                   :isPublic="false"
@@ -3773,7 +3779,7 @@
                   :propertyDetailObj="propertyDetailObj"
                   :propertyProjectDetailObj="propertyProjectDetailObj"
                   :hideContactInfo="false"
-                />
+                /> -->
               </v-card>
             </div>
 
@@ -3838,8 +3844,8 @@ import { DateTime } from "luxon";
 import ImageViewerDialog from "@/components/mediaViewers/ImageViewerDialog.vue";
 import PdfViewerDialog from "@/components/mediaViewers/PdfViewerDialog.vue";
 import { CommonEnums, RichTextEditorEnums } from "@/commons/enums";
-//import RichTextEditorPopup from "./RichTextEditorPopup.vue";
-import PropertyInfoComponent from "@/components/properties/PropertyInfoComponent.vue";
+import AdContentPopup from "./AdContentPopup.vue";
+//import PropertyInfoComponent from "@/components/properties/PropertyInfoComponent.vue";
 import { QuillEditor } from "@vueup/vue-quill";
 
 export default {
@@ -4156,8 +4162,9 @@ export default {
     PdfViewerDialog,
     ImageViewerDialog,
     //RichTextEditorPopup,
-    PropertyInfoComponent,
+    //PropertyInfoComponent,
     QuillEditor,
+    AdContentPopup,
   },
   emits: ["addButtonDisable", "updatePromotionsList"],
   async created() {

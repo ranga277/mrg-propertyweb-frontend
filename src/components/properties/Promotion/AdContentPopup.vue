@@ -1,0 +1,260 @@
+<template>
+  <div>
+    <v-btn color="#B12721" @click="copyText">Copy Property Details</v-btn>
+    <v-card
+      v-for="(value, key) in propertyDetailObj"
+      :key="key"
+      class="my-0 py-0"
+      flat
+    >
+      <v-card-text
+        v-if="
+          !isEmptyValue(value) &&
+          !isHiddenKey(key) &&
+          (Array.isArray(value) || typeof value === 'object')
+        "
+        style="display: flex; flex-direction: row; flex: 1 0 auto"
+        class="my-0 py-0"
+      >
+        <v-col cols="12" v-if="hasAnySelected(key, value)">
+          <span v-if="!(key == 'data')">{{ formatKey(key) }}</span>
+          <div v-if="Array.isArray(value)">
+            <span v-if="value.length == 0">: ---</span>
+            <div v-for="(item, index) in value" :key="index" class="mb-2 pl-2">
+              <!-- <strong>•</strong> -->
+              <v-row v-if="typeof item === 'object'">
+                <v-col cols="12" v-if="item.selected && item.selected === true">
+                  <pre>• {{ formatValue(item.name) }}</pre>
+                </v-col>
+                <v-col cols="5" v-if="item.distance">
+                  <pre>• {{ formatValue(item.name) }}    </pre>
+                </v-col>
+                <v-col cols="7" v-if="item.distance">
+                  <pre>{{ formatValue(item.distance) }}km</pre>
+                </v-col>
+              </v-row>
+              <span v-else>{{ item }}</span>
+            </div>
+          </div>
+          <div
+            v-else-if="
+              typeof value === 'object' && !(Object.keys(value).length === 0)
+            "
+          >
+            <span v-if="Object.keys(value).length === 0">: ---</span>
+            <div v-for="(val, key) in value" :key="key">
+              <v-row v-if="!isEmptyValue(val) && !isHiddenKey(key)">
+                <v-col cols="5">
+                  <pre>{{ formatKey(formatValue(key)) }} </pre>
+                </v-col>
+                <v-col cols="7">
+                  <pre>: {{ formatValue(val) }}</pre>
+                </v-col>
+              </v-row>
+            </div>
+          </div>
+        </v-col>
+      </v-card-text>
+      <v-card-text
+        v-if="
+          !isEmptyValue(value) &&
+          !isHiddenKey(key) &&
+          !(Array.isArray(value) || typeof value === 'object')
+        "
+        style="display: flex; flex-direction: row; flex: 1 0 auto"
+        class="my-0 py-0"
+      >
+        <v-col cols="5"
+          ><span>{{ formatKey(key) }}</span></v-col
+        >
+        <v-col cols="7">
+          <div>: {{ value ? value : "---" }}</div>
+        </v-col>
+      </v-card-text>
+    </v-card>
+  </div>
+</template>
+<script>
+export default {
+  data() {
+    return {
+      //localPropertyData: {},
+    };
+  },
+  props: {
+    propertyDetailObj: Object,
+  },
+  created() {
+    // this.localPropertyData = { ...this.propertyDetailObj };
+    // // Add new 'data' object
+    // this.localPropertyData.data = {
+    //   // your data fields go here
+    //   someKey: "some value",
+    // };
+  },
+  methods: {
+    formatValue(val) {
+      if (typeof val === "object") {
+        return JSON.stringify(val, null, 2);
+      }
+      return val;
+    },
+    convertToReadableText(obj, indent = "") {
+      let output = "";
+
+      if (Array.isArray(obj)) {
+        obj.forEach((item, index) => {
+          if (typeof item === "object" && item !== null) {
+            output += `${indent}${index + 1}.\n${this.convertToReadableText(
+              item,
+              indent + "  "
+            )}`;
+          } else {
+            output += `${indent}${index + 1}. ${item}\n`;
+          }
+        });
+
+        return output;
+      }
+
+      for (const key in obj) {
+        const value = obj[key];
+        console.log("Value", value);
+        if (Array.isArray(value)) {
+          if (value.length > 0 && typeof value[0] === "object") {
+            if (
+              key === "landmarks" ||
+              key === "towns" ||
+              key === "busStops" ||
+              key === "railwayStations" ||
+              key === "metroStations"
+            ) {
+              output += `${indent}${this.formatKey(
+                key
+              )}:\n${this.convertToReadableText(value, indent + "  ")}`;
+              continue;
+            }
+
+            // Array of objects — selected only
+            const names = value
+              .filter((item) => item.selected)
+              .map((item) => item.name || JSON.stringify(item))
+              .join(", ");
+            output += `${indent}${this.formatKey(key)}: ${names}\n`;
+          } else {
+            // Regular array
+            if (value.length > 0) {
+              output += `${indent}${this.formatKey(key)}: ${value.join(
+                ", "
+              )}\n`;
+            }
+          }
+        } else if (
+          typeof value === "object" &&
+          (value !== null || value) &&
+          !this.isEmptyValue(value)
+        ) {
+          output += `${indent}${this.formatKey(
+            key
+          )}:\n${this.convertToReadableText(value, indent + "  ")}`;
+        } else {
+          if (value && !this.isHiddenKey(key) && !this.isEmptyValue(value)) {
+            output += `${indent}${this.formatKey(key)}: ${value}\n`;
+          }
+        }
+      }
+
+      return output;
+    },
+
+    copyText() {
+      const text = this.convertToReadableText(this.propertyDetailObj);
+      navigator.clipboard.writeText(text).then(() => {
+        //alert("Copied!");
+        this.Alert.success("Copied!", true);
+      });
+    },
+    formatKey(key) {
+      const result = key.replace(/([A-Z])/g, " $1").toLowerCase();
+      switch (key) {
+        case "towns":
+          return "Nearest towns";
+
+        case "busStops":
+          return "Nearest bus stops";
+
+        case "railwayStations":
+          return "Nearest railway stations";
+
+        case "metroStations":
+          return "Nearest metro stations";
+
+        default:
+          return result.charAt(0).toUpperCase() + result.slice(1);
+      }
+    },
+    isEmptyValue(val) {
+      return (
+        val === undefined ||
+        val === null ||
+        val === "" ||
+        !val ||
+        val == 0 ||
+        (Array.isArray(val) && val.length === 0) ||
+        (typeof val === "object" &&
+          !Array.isArray(val) &&
+          Object.keys(val).length === 0)
+      );
+    },
+    isHiddenKey(key) {
+      const hiddenKeys = new Set([
+        "projectId",
+        "attachedPhotos",
+        "attachedVideos",
+        "inspectionPersonName",
+        "inspectionPersonContact",
+        "pid",
+        "sellerId",
+        "sellerName",
+        "sellerMobile",
+        "sellerSalutation",
+        "rentAgentId",
+        "rentAgentName",
+        "rentAgentSalutation",
+        "rentAgetMobile",
+        "sellAgentId",
+        "previewImageUrl",
+        "locationLatitude",
+        "locationLongitude",
+        "createdAt",
+        "createdBy",
+        "updatedAt",
+        "documents",
+        "paymentStatus",
+        "name",
+      ]);
+
+      return hiddenKeys.has(key);
+    },
+    hasAnySelected(key, array) {
+      if (
+        key == "livingAndCommonAreas" ||
+        key == "bedroomsAndBathrooms" ||
+        key == "kitchenAndDining" ||
+        key == "laundryAndStorage" ||
+        key == "staffAndServiceQuarters" ||
+        key == "securityAndSafety" ||
+        key == "utilityAndTechnology" ||
+        key == "additionalFeatures" ||
+        key == "outdoorAndInfrastructure"
+      ) {
+        return (
+          Array.isArray(array) && array.some((item) => item.selected === true)
+        );
+      } else {
+        return true;
+      }
+    },
+  },
+};
+</script>
