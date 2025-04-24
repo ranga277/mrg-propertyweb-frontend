@@ -37,19 +37,28 @@
             </div>
 
             <div v-if="key == 'floors'">
-              <div v-for="(item, index) in value" :key="index" class="pl-0 pb-2">
-                <pre style="text-decoration: underline;">• {{ formatValue(item.name) }}</pre>
+              <div
+                v-for="(item, index) in value"
+                :key="index"
+                class="pl-0 pb-2"
+              >
+                <pre style="text-decoration: underline">
+• {{ formatValue(item.name) }}</pre
+                >
                 <!-- <strong>•</strong> -->
                 <div v-for="(val, key) in item" :key="key">
-              <v-row v-if="!isEmptyValue(val) && !isHiddenKey(key)" class="pl-1 pb-2">
-                <v-col cols="5">
-                  <span>{{ formatKey(formatValue(key)) }} </span>
-                </v-col>
-                <v-col cols="7">
-                  <pre>: {{ formatValue(val) }}</pre>
-                </v-col>
-              </v-row>
-            </div>
+                  <v-row
+                    v-if="!isEmptyValue(val) && !isHiddenKey(key)"
+                    class="pl-1 pb-2"
+                  >
+                    <v-col cols="5">
+                      <span>{{ formatKey(formatValue(key)) }} </span>
+                    </v-col>
+                    <v-col cols="7">
+                      <pre>: {{ formatValue(val) }}</pre>
+                    </v-col>
+                  </v-row>
+                </div>
               </div>
             </div>
           </div>
@@ -95,6 +104,7 @@
 export default {
   data() {
     return {
+      hideName: true,
       //localPropertyData: {},
     };
   },
@@ -118,6 +128,7 @@ export default {
     },
     convertToReadableText(obj, indent = "") {
       let output = "";
+      this.hideName = true;
 
       if (Array.isArray(obj)) {
         obj.forEach((item, index) => {
@@ -138,6 +149,7 @@ export default {
         const value = obj[key];
         console.log("Value", value);
         if (Array.isArray(value)) {
+          this.hideName = false;
           if (value.length > 0 && typeof value[0] === "object") {
             if (
               key === "landmarks" ||
@@ -152,7 +164,7 @@ export default {
               continue;
             }
 
-            if ( key === "floors" ) {
+            if (key === "floors") {
               output += `${indent}${this.formatKey(
                 key
               )}:\n${this.convertToReadableText(value, indent + "  ")}`;
@@ -165,8 +177,7 @@ export default {
               .map((item) => item.name || JSON.stringify(item))
               .join(", ");
             output += `${indent}${this.formatKey(key)}: ${names}\n`;
-          } 
-          else {
+          } else {
             // Regular array
             if (value.length > 0) {
               output += `${indent}${this.formatKey(key)}: ${value.join(
@@ -185,7 +196,14 @@ export default {
           )}:\n${this.convertToReadableText(value, indent + "  ")}`;
         } else {
           // "key": "value" pairs
-          if (value && !this.isEmptyValue(value) && key != "paymentStatus") {
+          if (
+            value &&
+            !this.isEmptyValue(value) &&
+            key != "paymentStatus" &&
+            !this.isHiddenKey(key) &&
+            !(!this.hideName &&
+            key == "name")
+          ) {
             output += `${indent}${this.formatKey(key)}: ${value}\n`;
           }
         }
@@ -264,7 +282,6 @@ export default {
         "updatedAt",
         "documents",
         "paymentStatus",
-        "name",
         "status",
         "commissionAgreementStatus",
         "propertyInspectionStatus",
