@@ -4849,6 +4849,12 @@ export default {
           }
           break;
 
+        case "Google Ads":
+          
+            this.isRequiredFilled = true;
+          
+          break;
+
         default:
           break;
       }
@@ -4950,14 +4956,9 @@ export default {
           }
 
         case "Google Ads":
-          if (
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0
-          ) {
+          
             return true;
-          } else {
-            return false;
-          }
+          
 
         default:
           return false;
