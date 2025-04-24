@@ -1504,14 +1504,14 @@
                       <v-row class="rowContainerWrapper pt-2">
                         <v-col class="pa-0" cols="12" md="2">
                           <div style="display: flex; gap: 5px">
-                            Level
+                            Road Level
                             <!-- <div style="color: red">*</div> -->
                           </div>
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-select
                             hide-details
-                            placeholder="Select Level"
+                            placeholder="Select Road Level"
                             variant="outlined"
                             density="compact"
                             clearable
@@ -2871,6 +2871,118 @@
                             </v-col>
                           </v-row>
                         </v-col>
+                        <v-col class="px-0 pt-0" cols="12">
+                          <v-row
+                            class="rowContainerWrapper"
+                            style="
+                              font-size: 20px;
+                              font-weight: bold;
+                              border-bottom: 1px solid black;
+                            "
+                          >
+                            Promotional Details
+                          </v-row>
+                          <v-row class="rowContainerWrapper pt-2">
+                            <v-col
+                              class="pa-0"
+                              cols="12"
+                              md="12"
+                              style="
+                                display: flex;
+                                flex-direction: column;
+                                gap: 10px;
+                              "
+                            >
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="display: flex; gap: 10px"
+                              >
+                                <div style="display: flex">Promotions</div>
+                                <div
+                                  class="rowContainerWrapper"
+                                  @click="addNewItem('Promotion', false, true)"
+                                  style="
+                                    display: flex;
+                                    align-items: center;
+                                    cursor: pointer;
+                                  "
+                                >
+                                  <v-icon :color="primaryColor" class="pr-2"
+                                    >mdi-plus</v-icon
+                                  >
+                                  <div :style="{ color: primaryColor }">
+                                    Add New
+                                  </div>
+                                </div>
+                              </v-row>
+                              <v-row class="rowContainerWrapper">
+                                <v-col class="pa-0" cols="12" md="12">
+                                  <v-card
+                                    v-if="
+                                      requestObj.data.promotionItems &&
+                                      requestObj.data.promotionItems.length > 0
+                                    "
+                                    class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
+                                    variant="outlined"
+                                  >
+                                    <v-data-table
+                                      density="compact"
+                                      :headers="promotionHeaders"
+                                      :items="requestObj.data.promotionItems"
+                                      :fixed-header="true"
+                                      class="custom-table"
+                                      hide-default-footer
+                                    >
+                                      <template v-slot:[`item.name`]="{ item }">
+                                        <v-text-field
+                                          v-model="item.name"
+                                          label="Edit Name"
+                                          variant="underlined"
+                                          density="compact"
+                                          hide-details
+                                          single-line
+                                          dense
+                                        ></v-text-field>
+                                      </template>
+                                      <template
+                                        v-slot:[`item.description`]="{ item }"
+                                      >
+                                        <v-text-field
+                                          v-model="item.description"
+                                          label="Edit Description"
+                                          variant="underlined"
+                                          density="compact"
+                                          hide-details
+                                          single-line
+                                          dense
+                                        ></v-text-field>
+                                      </template>
+                                      <template
+                                        v-slot:[`item.actions`]="{ item }"
+                                      >
+                                        <v-btn
+                                          icon
+                                          color="red"
+                                          size="30"
+                                          @click="
+                                            deletePromotionItem(
+                                              item,
+                                              'promotionItems'
+                                            )
+                                          "
+                                        >
+                                          <v-icon size="20">mdi-delete</v-icon>
+                                        </v-btn>
+                                      </template>
+                                    </v-data-table>
+                                  </v-card>
+
+                                  <!-- <div v-else>No Landmarks Added</div> -->
+                                </v-col>
+                              </v-row>
+                            </v-col>
+                          </v-row>
+                        </v-col>
                         <v-col class="px-0" cols="12">
                           <v-row class="rowContainerWrapper pt-2">
                             <v-col class="pa-0" cols="12" md="2">
@@ -3434,6 +3546,11 @@ export default {
       metroStationsHeaders: [
         { title: "Metro Stations", key: "name" },
         { title: "Distance", key: "distance" },
+        { title: "", key: "actions", sortable: false },
+      ],
+      promotionHeaders: [
+        { title: "Name", key: "name" },
+        { title: "Description", key: "description" },
         { title: "", key: "actions", sortable: false },
       ],
       directionList: [
@@ -4767,12 +4884,17 @@ export default {
       this.changeAgentType = type;
       this.drawer = true;
     },
-    addNewItem(type, isDistanceAvailable = false) {
+    addNewItem(
+      type,
+      isDistanceAvailable = false,
+      isDescriptionAvailable = false
+    ) {
       this.addItemObj.title = type;
       this.addItemObj.showDistance = isDistanceAvailable;
+      this.addItemObj.showDescription = isDescriptionAvailable;
       this.viewDialog = true;
     },
-    pushAddItem(val, obj, dst) {
+    pushAddItem(val, obj, dst, desc) {
       switch (obj.title) {
         case "Landmark":
           this.requestObj.landmarks.push({
@@ -4808,6 +4930,17 @@ export default {
             distance: dst,
           });
           break;
+
+        case "Promotion":
+          if (!Array.isArray(this.requestObj.data.promotionItems)) {
+            this.requestObj.data.promotionItems = [];
+          }
+          this.requestObj.data.promotionItems.push({
+            name: val,
+            description: desc,
+          });
+          break;
+
         case "Boundary":
           this.createCommonValidate(val, CommonEnums.LAND_BOUNDARIES);
 
@@ -5328,6 +5461,14 @@ export default {
       const index = this.requestObj[arrayName].findIndex((obj) => obj === item);
       if (index !== -1) {
         this.requestObj[arrayName].splice(index, 1);
+      }
+    },
+    deletePromotionItem(item, arrayName) {
+      const index = this.requestObj.data[arrayName].findIndex(
+        (obj) => obj === item
+      );
+      if (index !== -1) {
+        this.requestObj.data[arrayName].splice(index, 1);
       }
     },
     isFloatNumberDistance(e) {

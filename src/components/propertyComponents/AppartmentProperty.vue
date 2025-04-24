@@ -2272,6 +2272,110 @@
                       </div>
                     </v-col>
                   </v-row>
+                  <v-col class="px-0 pt-0" cols="12">
+                    <v-row
+                      class="rowContainerWrapper"
+                      style="
+                        font-size: 20px;
+                        font-weight: bold;
+                        border-bottom: 1px solid black;
+                      "
+                    >
+                      Promotional Details
+                    </v-row>
+                    <v-row class="rowContainerWrapper pt-2">
+                      <v-col
+                        class="pa-0"
+                        cols="12"
+                        md="12"
+                        style="display: flex; flex-direction: column; gap: 10px"
+                      >
+                        <v-row
+                          class="rowContainerWrapper"
+                          style="display: flex; gap: 10px"
+                        >
+                          <div style="display: flex">Promotions</div>
+                          <div
+                            class="rowContainerWrapper"
+                            @click="addNewItem('Promotion', true)"
+                            style="
+                              display: flex;
+                              align-items: center;
+                              cursor: pointer;
+                            "
+                          >
+                            <v-icon :color="primaryColor" class="pr-2"
+                              >mdi-plus</v-icon
+                            >
+                            <div :style="{ color: primaryColor }">Add New</div>
+                          </div>
+                        </v-row>
+                        <v-row class="rowContainerWrapper">
+                          <v-col class="pa-0" cols="12" md="12">
+                            <v-card
+                              v-if="
+                                requestObj.data.promotionItems &&
+                                requestObj.data.promotionItems.length > 0
+                              "
+                              class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
+                              variant="outlined"
+                            >
+                              <v-data-table
+                                density="compact"
+                                :headers="promotionHeaders"
+                                :items="requestObj.data.promotionItems"
+                                :fixed-header="true"
+                                class="custom-table"
+                                hide-default-footer
+                              >
+                                <template v-slot:[`item.name`]="{ item }">
+                                  <v-text-field
+                                    v-model="item.name"
+                                    label="Edit Name"
+                                    variant="underlined"
+                                    density="compact"
+                                    hide-details
+                                    single-line
+                                    dense
+                                  ></v-text-field>
+                                </template>
+                                <template
+                                  v-slot:[`item.description`]="{ item }"
+                                >
+                                  <v-text-field
+                                    v-model="item.description"
+                                    label="Edit Description"
+                                    variant="underlined"
+                                    density="compact"
+                                    hide-details
+                                    single-line
+                                    dense
+                                  ></v-text-field>
+                                </template>
+                                <template v-slot:[`item.actions`]="{ item }">
+                                  <v-btn
+                                    icon
+                                    color="red"
+                                    size="30"
+                                    @click="
+                                      deletePromotionItem(
+                                        item,
+                                        'promotionItems'
+                                      )
+                                    "
+                                  >
+                                    <v-icon size="20">mdi-delete</v-icon>
+                                  </v-btn>
+                                </template>
+                              </v-data-table>
+                            </v-card>
+
+                            <!-- <div v-else>No Landmarks Added</div> -->
+                          </v-col>
+                        </v-row>
+                      </v-col>
+                    </v-row>
+                  </v-col>
                 </div>
               </v-form>
             </v-col>
@@ -2580,6 +2684,12 @@
         </v-col>
       </v-card>
     </v-dialog>
+    <AddItemDialog
+      :addItemObj="addItemObj"
+      :viewDialog="viewDialog"
+      @cancel-clicked="closeAddItem"
+      @confirm-clicked="pushAddItem"
+    />
     <!-- <v-dialog v-model="showProjectDetails" height="700px" width="1200px">
       <v-card
         class="pa-2"
@@ -2637,6 +2747,7 @@ import { mapGetters } from "vuex";
 import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json";
 import ApartmentProjectInfo from "@/components/properties/ProjectInfo/ApartmentProjectInfo.vue";
 import currencyCodes from "currency-codes";
+import AddItemDialog from "@/components/AddItemDialogComponent.vue";
 
 export default {
   data() {
@@ -2773,6 +2884,13 @@ export default {
       prevPropertyInspectionStatus: null,
       prevCommissionAgreementInformedMethod: null,
       prevPropertyGrade: null,
+      promotionHeaders: [
+        { title: "Name", key: "name" },
+        { title: "Description", key: "description" },
+        { title: "", key: "actions", sortable: false },
+      ],
+      viewDialog: false,
+      addItemObj: {},
       // prevPromotionalTargetBudget: 0,
       // prevPromotionDeadline: null,
     };
@@ -2848,6 +2966,7 @@ export default {
   components: {
     SetAcceptableLocation,
     ApartmentProjectInfo,
+    AddItemDialog,
   },
   created() {
     this.setType();
@@ -4435,6 +4554,76 @@ export default {
           this.requestObj.rentInformation.minimumTermMonths = 12;
         }
       }
+    },
+    addNewItem(type, isDescriptionAvailable = false) {
+      this.addItemObj.title = type;
+      this.addItemObj.showDescription = isDescriptionAvailable;
+      this.viewDialog = true;
+    },
+    pushAddItem(val, obj, dst, desc) {
+      dst;
+      switch (obj.title) {
+        // case "Landmark":
+        //   this.requestObj.landmarks.push({
+        //     name: val,
+        //     distance: dst,
+        //   });
+        //   break;
+
+        // case "Town":
+        //   this.requestObj.towns.push({
+        //     name: val,
+        //     distance: dst,
+        //   });
+        //   break;
+
+        // case "Bus Stop":
+        //   this.requestObj.busStops.push({
+        //     name: val,
+        //     distance: dst,
+        //   });
+        //   break;
+
+        // case "Railway Station":
+        //   this.requestObj.railwayStations.push({
+        //     name: val,
+        //     distance: dst,
+        //   });
+        //   break;
+
+        // case "Metro Station":
+        //   this.requestObj.metroStations.push({
+        //     name: val,
+        //     distance: dst,
+        //   });
+        //   break;
+
+        case "Promotion":
+          if (!Array.isArray(this.requestObj.data.promotionItems)) {
+            this.requestObj.data.promotionItems = [];
+          }
+          this.requestObj.data.promotionItems.push({
+            name: val,
+            description: desc,
+          });
+          break;
+
+        default:
+          break;
+      }
+      this.closeAddItem();
+    },
+    deletePromotionItem(item, arrayName) {
+      const index = this.requestObj.data[arrayName].findIndex(
+        (obj) => obj === item
+      );
+      if (index !== -1) {
+        this.requestObj.data[arrayName].splice(index, 1);
+      }
+    },
+    closeAddItem() {
+      this.viewDialog = false;
+      this.addItemObj = {};
     },
   },
 };
