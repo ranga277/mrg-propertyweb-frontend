@@ -20,9 +20,22 @@
           <p class="text-sm text-muted mb-4">
             Property: <strong>{{ selectedProperty?.propertyId }}</strong> |
             Buyer: <strong>{{ selectedBuyer?.displayText }}</strong>
+            {{ this.id ? "ID: " + this.id : "" }}
           </p>
+          <v-select
+            class="custom-error-field"
+            :items="['Commercial', 'Residential']"
+            v-model="type"
+            placeholder="Select Agreement Type"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
+            hide-details
+            :rules="[(value) => !!value || 'Required']"
+            required
+          ></v-select>
 
-          <v-expansion-panels multiple>
+          <v-expansion-panels multiple v-if="type">
             <v-expansion-panel
               v-for="(section, index) in sectionKeys"
               :key="section"
@@ -79,10 +92,12 @@
 
         <!-- Actions (Sticky Footer) -->
         <v-divider />
-        <v-card-actions style="display: flex; align-items: center; justify-content: center;">
-          <v-btn variant="outlined" @click="handleViewDocument"
-            >Save Agreement</v-btn
-          >
+        <v-card-actions
+          style="display: flex; align-items: center; justify-content: center"
+        >
+          <v-btn variant="outlined" @click="handleViewDocument">{{
+            this.id ? "Update" : "Save"
+          }}</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -115,6 +130,7 @@ export default {
     modelValue: Boolean,
     selectedBuyer: Object,
     selectedProperty: Object,
+    id: String,
   },
   data() {
     return {
@@ -132,6 +148,7 @@ export default {
       selectedItem: "",
       showRichTextEditorPopupEdit: false,
       sectionKeys: ["First", "Second", "Third"],
+      type: null,
     };
   },
   computed: {
@@ -147,10 +164,12 @@ export default {
   watch: {
     modelValue(val) {
       this.internalDialog = val;
-      if (val) this.getAllSections();
     },
     internalDialog(val) {
       this.$emit("update:modelValue", val);
+    },
+    type(val) {
+      if (val) this.getAllSections(val);
     },
     sectionSelections: {
       deep: true,
@@ -177,6 +196,7 @@ export default {
       this.$emit("closed");
     },
     fetchClauses(section, type) {
+      this.setProcessing(true);
       console.log(`Fetching clauses for section: ${section}, type: ${type}`);
       const options = { data: { type } };
       Service.getCommonWithGated(
@@ -198,27 +218,50 @@ export default {
                   clause.value.contentText;
               }
             });
+            this.setProcessing(false);
           }
         },
-        (err) => console.error(err)
+        (err) => {
+          this.setProcessing(false);
+          console.error(err);
+        }
       );
     },
-    getAllSections() {
+    getAllSections(type) {
       this.sectionSelections = { First: [], Second: [], Third: [] };
+      this.sectionFirstClauses = [];
+      this.sectionSecondClauses = [];
+      this.sectionThirdClauses = [];
+      this.selectedItem = "";
+      this.showRichTextEditorPopupEdit = false;
       this.editedClauses = {};
-
-      this.fetchClauses(
-        "First",
-        CommonEnums.RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE
-      );
-      this.fetchClauses(
-        "Second",
-        CommonEnums.RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO
-      );
-      this.fetchClauses(
-        "Third",
-        CommonEnums.RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE
-      );
+      if (type == "Commercial") {
+        this.fetchClauses(
+          "First",
+          CommonEnums.COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE
+        );
+        this.fetchClauses(
+          "Second",
+          CommonEnums.COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO
+        );
+        this.fetchClauses(
+          "Third",
+          CommonEnums.COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE
+        );
+      } else if (type == "Residential") {
+        this.fetchClauses(
+          "First",
+          CommonEnums.RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE
+        );
+        this.fetchClauses(
+          "Second",
+          CommonEnums.RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO
+        );
+        this.fetchClauses(
+          "Third",
+          CommonEnums.RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE
+        );
+      }
     },
 
     clauseList(section) {
@@ -266,8 +309,7 @@ export default {
             getSelectedClauses("Third")
           ),
       ];
-        this.showRichTextEditorPopupEdit = true;
-      
+      this.showRichTextEditorPopupEdit = true;
     },
 
     buildSection(title, clauses) {
@@ -285,18 +327,36 @@ export default {
       console.log("saveAgreementBody", agreementWithTags, agreementText);
       this.setProcessing(true);
       if (this.selectedProperty && this.selectedBuyer) {
-        const options = {
-          data: {
-            pid: this.selectedProperty.pid,
-            buyerId: this.selectedBuyer.buyerId,
-            sellerId: this.selectedProperty.sellerId,
-            name: WorkFlowEnums.LEGAL_AGREEMENT,
+        var options = {};
+        if (this.id) {
+          options = {
             data: {
-              agreementWithTags: agreementWithTags,
-              agreementText: agreementText,
+              id: this.id,
+              pid: this.selectedProperty.pid,
+              buyerId: this.selectedBuyer.buyerId,
+              sellerId: this.selectedProperty.sellerId,
+              name: WorkFlowEnums.LEGAL_AGREEMENT,
+              data: {
+                agreementWithTags: agreementWithTags,
+                agreementText: agreementText,
+              },
             },
-          },
-        };
+          };
+        } else {
+          options = {
+            data: {
+              pid: this.selectedProperty.pid,
+              buyerId: this.selectedBuyer.buyerId,
+              sellerId: this.selectedProperty.sellerId,
+              name: WorkFlowEnums.LEGAL_AGREEMENT,
+              data: {
+                agreementWithTags: agreementWithTags,
+                agreementText: agreementText,
+              },
+            },
+          };
+        }
+
         Service.AddAppointmentEvent(
           options,
           (res) => {
