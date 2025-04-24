@@ -2110,7 +2110,6 @@
               <v-btn
                 class="ma-1 mt-n2 mb-n1 ml-3"
                 @click="openLeaseAgreementClausePopup"
-                v-if="!legalAgreementWorkflow"
               >
                 <v-icon variant="flat" start class="bg-grey rounded-lg"
                   >mdi-plus</v-icon
@@ -2560,6 +2559,7 @@
       v-model="showAgreementClauseSelectPopupNew"
       :selectedBuyer="selectedBuyer"
       :selectedProperty="propertyDetailObj"
+      :id="legalAgreementId"
       @closed="
         () => {
           loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
@@ -2637,6 +2637,7 @@ export default {
       securityDepositLR: null,
       securityDepositTR: null,
 
+      legalAgreementId: null,
       legalAgreementWorkflow: null,
       legalAgreement: null,
       showAgreementClauseSelectPopupNew: false,
@@ -3444,6 +3445,7 @@ export default {
                 this.getDocumentItems(this.inventoryItems);
               } else if (workflowType === WorkFlowEnums.LEGAL_AGREEMENT) {
                 this.legalAgreementWorkflow = response.data[0];
+                this.legalAgreementId = this.legalAgreementWorkflow.id;
                 console.log("legal agreement", response.data[0]);
                 this.legalAgreement = [response.data[0].data.agreementWithTags];
                 this.legalAgreementObject = {
