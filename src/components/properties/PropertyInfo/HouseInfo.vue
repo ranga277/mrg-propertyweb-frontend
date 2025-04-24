@@ -16,7 +16,9 @@
             class="rowContainerWrapper"
             style="display: flex; align-items: center; gap: 10px"
           >
-            <div style="display: flex; gap: 5px" class="text-label-style" >Sales Division</div>
+            <div style="display: flex; gap: 5px" class="text-label-style">
+              Sales Division
+            </div>
           </v-row>
         </v-col>
         <v-col class="pa-0" cols="12" md="2">
@@ -70,7 +72,7 @@
               style="justify-content: flex-end; gap: 10px"
             >
               <div class="mr-2 text-label-style">Rent Franchisee :</div>
-              <div  class="text-value-style">
+              <div class="text-value-style">
                 {{
                   dataObj.rentAgentSalutation && dataObj.rentAgentName
                     ? dataObj.rentAgentSalutation + " " + dataObj.rentAgentName
@@ -86,8 +88,8 @@
               class="rowContainerWrapper d-flex align-center"
               style="justify-content: flex-end; gap: 10px"
             >
-              <div class="mr-2 text-label-style ">Sell Franchisee :</div>
-              <div  class="text-value-style">
+              <div class="mr-2 text-label-style">Sell Franchisee :</div>
+              <div class="text-value-style">
                 {{
                   dataObj.sellAgentSalutation && dataObj.sellAgentName
                     ? dataObj.sellAgentSalutation + " " + dataObj.sellAgentName
@@ -100,10 +102,12 @@
       </v-row>
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
-          <div  class="text-label-style">ID</div>
+          <div class="text-label-style">ID</div>
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
-          <div  class="text-value-style">: {{ dataObj.propertyId ? dataObj.propertyId : "---" }}</div>
+          <div class="text-value-style">
+            : {{ dataObj.propertyId ? dataObj.propertyId : "---" }}
+          </div>
         </v-col>
       </v-row>
       <v-row class="rowContainerWrapper">
@@ -112,12 +116,10 @@
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
           <div
-           class="text-value-style"
+            class="text-value-style"
             :style="{
-              color:
-                setSeller(dataObj) == 'Private Seller' ? '#B12721' : '',
-              fontWeight:
-                setSeller(dataObj) == 'Private Seller' ? 'bold' : '',
+              color: setSeller(dataObj) == 'Private Seller' ? '#B12721' : '',
+              fontWeight: setSeller(dataObj) == 'Private Seller' ? 'bold' : '',
             }"
           >
             : {{ setSeller(dataObj) }}
@@ -126,10 +128,12 @@
       </v-row>
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
-          <div  class="text-label-style">Seller Status</div>
+          <div class="text-label-style">Seller Status</div>
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
-          <div  class="text-value-style">: {{ dataObj.ownership ? dataObj.ownership : "---" }}</div>
+          <div class="text-value-style">
+            : {{ dataObj.ownership ? dataObj.ownership : "---" }}
+          </div>
         </v-col>
       </v-row>
       <v-row
@@ -137,10 +141,12 @@
         class="rowContainerWrapper"
       >
         <v-col class="pa-0" cols="12" md="2">
-          <div  class="text-label-style">Owners</div>
+          <div class="text-label-style">Owners</div>
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
-          <div  class="text-value-style">: {{ dataObj.owners ? dataObj.owners : "---" }}</div>
+          <div class="text-value-style">
+            : {{ dataObj.owners ? dataObj.owners : "---" }}
+          </div>
         </v-col>
       </v-row>
       <v-row
@@ -148,23 +154,27 @@
         class="rowContainerWrapper"
       >
         <v-col class="pa-0" cols="12" md="2">
-          <div  class="text-label-style">notes</div>
+          <div class="text-label-style">notes</div>
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
-          <div  class="text-value-style">: {{ dataObj.note ? dataObj.note : "---" }}</div>
+          <div class="text-value-style">
+            : {{ dataObj.note ? dataObj.note : "---" }}
+          </div>
         </v-col>
       </v-row>
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
-          <div  class="text-label-style">Exclusive Property</div>
+          <div class="text-label-style">Exclusive Property</div>
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
-          <div  class="text-value-style">: {{ dataObj.exclusive ? "Yes" : "No" }}</div>
+          <div class="text-value-style">
+            : {{ dataObj.exclusive ? "Yes" : "No" }}
+          </div>
         </v-col>
       </v-row>
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2" style="align-self: center">
-          <div  class="text-label-style">Property Sub Categories</div>
+          <div class="text-label-style">Property Sub Categories</div>
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
           <div style="display: flex; align-items: center">
@@ -219,7 +229,9 @@
       </v-row> -->
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
-          <v-row class="rowContainerWrapper  text-label-style"> House Assessment Number </v-row>
+          <v-row class="rowContainerWrapper text-label-style">
+            House Assessment Number
+          </v-row>
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
           <v-row class="rowContainerWrapper text-value-style">
@@ -232,7 +244,9 @@
       </v-row>
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
-          <v-row class="rowContainerWrapper text-label-style" > Street Name </v-row>
+          <v-row class="rowContainerWrapper text-label-style">
+            Street Name
+          </v-row>
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
           <v-row class="rowContainerWrapper text-value-style">
@@ -261,7 +275,7 @@
           md="10"
           style="display: flex; gap: 10px; align-items: center"
         >
-          <div  class="text-value-style">
+          <div class="text-value-style">
             :
             {{
               dataObj.province &&
@@ -295,17 +309,21 @@
       </v-row>
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
-          <v-row class="rowContainerWrapper text-label-style"> Description </v-row>
+          <v-row class="rowContainerWrapper text-label-style">
+            Description
+          </v-row>
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
-          <v-row class="rowContainerWrapper  text-value-style">
+          <v-row class="rowContainerWrapper text-value-style">
             : {{ dataObj.description ? dataObj.description : "---" }}
           </v-row>
         </v-col>
       </v-row>
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
-          <v-row class="rowContainerWrapper text-label-style" > Local Authority Area </v-row>
+          <v-row class="rowContainerWrapper text-label-style">
+            Local Authority Area
+          </v-row>
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
           <v-row class="rowContainerWrapper text-value-style">
@@ -316,10 +334,9 @@
           </v-row>
         </v-col>
       </v-row>
-      
     </div>
     <v-row
-      class="rowContainerWrapper "
+      class="rowContainerWrapper"
       style="font-size: 20px; border-bottom: 1px solid black; font-weight: bold"
     >
       House Details
@@ -420,7 +437,7 @@
           : {{ dataObj.noOfBedrooms ? dataObj.noOfBedrooms : "---" }}
         </v-row>
       </v-col>
-      <v-col class="pa-0 pl-4  text-label-style" cols="12" md="2">
+      <v-col class="pa-0 pl-4 text-label-style" cols="12" md="2">
         <div>Total A/Cs</div>
       </v-col>
       <v-col class="pa-0" cols="12" md="1">
@@ -455,7 +472,9 @@
     </v-row>
     <v-row class="rowContainerWrapper">
       <v-col class="pa-0" cols="12" md="2">
-        <v-row class="rowContainerWrapper text-label-style"> Other Rooms </v-row>
+        <v-row class="rowContainerWrapper text-label-style">
+          Other Rooms
+        </v-row>
       </v-col>
       <v-col class="pa-0" cols="12" md="10">
         <v-row class="rowContainerWrapper text-value-style">
@@ -465,7 +484,9 @@
     </v-row>
     <v-row class="rowContainerWrapper">
       <v-col class="pa-0" cols="12" md="2">
-        <v-row class="rowContainerWrapper text-label-style"> No.of Floors </v-row>
+        <v-row class="rowContainerWrapper text-label-style">
+          No.of Floors
+        </v-row>
       </v-col>
       <v-col class="pa-0" cols="12" md="10">
         <v-row class="rowContainerWrapper text-value-style">
@@ -479,359 +500,381 @@
     >
     </v-row>
 
-    <div style="
-        display: flex;
-        flex-direction: row;
-      " class="pt-2">
+    <div style="display: flex; flex-direction: row" class="pt-2">
+      <div style="display: flex; flex-direction: column; width: 50%">
+        <v-row class="rowContainerWrapper">
+          <v-col class="pa-0" cols="12" md="5">
+            <v-row class="rowContainerWrapper text-label-style">
+              Land Extent (perches)
+            </v-row>
+          </v-col>
+          <v-col class="pa-0" cols="12" md="7">
+            <v-row class="rowContainerWrapper text-value-style">
+              : {{ dataObj.landAreaPerch ? dataObj.landAreaPerch : "---" }}
+            </v-row>
+          </v-col>
+        </v-row>
+        <v-row class="rowContainerWrapper">
+          <v-col class="pa-0" cols="12" md="5">
+            <v-row class="rowContainerWrapper text-label-style">
+              Area Sqft
+            </v-row>
+          </v-col>
+          <v-col class="pa-0" cols="12" md="7">
+            <v-row class="rowContainerWrapper text-value-style">
+              : {{ dataObj.houseAreaSqft ? dataObj.houseAreaSqft : "---" }}
+            </v-row>
+          </v-col>
+        </v-row>
+        <v-row class="rowContainerWrapper">
+          <v-col class="pa-0" cols="12" md="5">
+            <v-row class="rowContainerWrapper text-label-style">
+              Condition
+            </v-row>
+          </v-col>
+          <v-col class="pa-0" cols="12" md="7">
+            <v-row class="rowContainerWrapper text-value-style">
+              : {{ dataObj.condition ? dataObj.condition : "---" }}
+            </v-row>
+          </v-col>
+        </v-row>
+        <v-row class="rowContainerWrapper">
+          <v-col class="pa-0" cols="12" md="5">
+            <v-row class="rowContainerWrapper text-label-style">
+              House Direction
+            </v-row>
+          </v-col>
+          <v-col class="pa-0" cols="12" md="7">
+            <v-row class="rowContainerWrapper text-value-style">
+              : {{ dataObj.houseDirection ? dataObj.houseDirection : "---" }}
+            </v-row>
+          </v-col>
+        </v-row>
+        <v-row class="rowContainerWrapper">
+          <v-col class="pa-0" cols="12" md="5">
+            <v-row class="rowContainerWrapper text-label-style">
+              Furnished
+            </v-row>
+          </v-col>
+          <v-col class="pa-0" cols="12" md="7">
+            <v-row class="rowContainerWrapper text-value-style">
+              : {{ dataObj.furniture ? dataObj.furniture : "---" }}
+            </v-row>
+          </v-col>
+        </v-row>
 
-      <div style="
-          display: flex;
-          flex-direction: column;
-          width: 50%;
-      ">
-      
-    
-    <v-row class="rowContainerWrapper">
-      <v-col class="pa-0" cols="12" md="5">
-        <v-row class="rowContainerWrapper text-label-style"> Land Extent (perches) </v-row>
-      </v-col>
-      <v-col class="pa-0" cols="12" md="7">
-        <v-row class="rowContainerWrapper text-value-style">
-          : {{ dataObj.landAreaPerch ? dataObj.landAreaPerch : "---" }}
-        </v-row>
-      </v-col>
-    </v-row>
-    <v-row class="rowContainerWrapper">
-      <v-col class="pa-0" cols="12" md="5">
-        <v-row class="rowContainerWrapper text-label-style"> Area Sqft </v-row>
-      </v-col>
-      <v-col class="pa-0" cols="12" md="7">
-        <v-row class="rowContainerWrapper text-value-style">
-          : {{ dataObj.houseAreaSqft ? dataObj.houseAreaSqft : "---" }}
-        </v-row>
-      </v-col>
-    </v-row>
-    <v-row class="rowContainerWrapper">
-      <v-col class="pa-0" cols="12" md="5">
-        <v-row class="rowContainerWrapper text-label-style"> Condition </v-row>
-      </v-col>
-      <v-col class="pa-0" cols="12" md="7">
-        <v-row class="rowContainerWrapper text-value-style">
-          : {{ dataObj.condition ? dataObj.condition : "---" }}
-        </v-row>
-      </v-col>
-    </v-row>
-    <v-row class="rowContainerWrapper">
-      <v-col class="pa-0" cols="12" md="5">
-        <v-row class="rowContainerWrapper text-label-style"> House Direction </v-row>
-      </v-col>
-      <v-col class="pa-0" cols="12" md="7">
-        <v-row class="rowContainerWrapper text-value-style">
-          : {{ dataObj.houseDirection ? dataObj.houseDirection : "---" }}
-        </v-row>
-      </v-col>
-    </v-row>
-    <v-row class="rowContainerWrapper">
-      <v-col class="pa-0" cols="12" md="5">
-        <v-row class="rowContainerWrapper text-label-style"> Furnished </v-row>
-      </v-col>
-      <v-col class="pa-0" cols="12" md="7">
-        <v-row class="rowContainerWrapper text-value-style">
-          : {{ dataObj.furniture ? dataObj.furniture : "---" }}
-        </v-row>
-      </v-col>
-    </v-row>
-
-    <v-row class="rowContainerWrapper">
-      <v-col class="pa-0" cols="12" md="5">
-        <v-row class="rowContainerWrapper text-label-style"> Application </v-row>
-      </v-col>
-      <v-col class="pa-0" cols="12" md="7">
-        <div style="display: flex; align-items: center">
-            :
-            <div
-              style="display: flex; flex-wrap: wrap; font-size: 15px"
-            >
-              <div
-                v-for="(item, idx) in applicationList"
-                :key="idx"
-                style="
-                  display: flex;
-                  gap: 5px;
-                  align-items: center;
-                  width: fit-content;
-                "
-              >
-                <v-checkbox
-                  :color="primaryColor"
-                  v-model="dataObj.application"
-                  :value="item.value"
-                  :label="item.name"
-                  hide-details
-                  density="compact"
-                  readonly
-                ></v-checkbox>
-                <!-- <div style="width: 100%">
+        <v-row class="rowContainerWrapper">
+          <v-col class="pa-0" cols="12" md="5">
+            <v-row class="rowContainerWrapper text-label-style">
+              Application
+            </v-row>
+          </v-col>
+          <v-col class="pa-0" cols="12" md="7">
+            <div style="display: flex; align-items: center">
+              :
+              <div style="display: flex; flex-wrap: wrap; font-size: 15px">
+                <div
+                  v-for="(item, idx) in applicationList"
+                  :key="idx"
+                  style="
+                    display: flex;
+                    gap: 5px;
+                    align-items: center;
+                    width: fit-content;
+                  "
+                >
+                  <v-checkbox
+                    :color="primaryColor"
+                    v-model="dataObj.application"
+                    :value="item.value"
+                    :label="item.name"
+                    hide-details
+                    density="compact"
+                    readonly
+                  ></v-checkbox>
+                  <!-- <div style="width: 100%">
                           {{ item.name }}
                         </div> -->
+                </div>
               </div>
             </div>
-          </div>
-      </v-col>
-    </v-row>
+          </v-col>
+        </v-row>
 
-    <v-row
-      class="rowContainerWrapper"
-      style="display: flex; align-items: center"
-      v-if="dataObj.rentOrSell == 'SELL'"
-    >
-      <v-col class="pa-0" cols="12" md="5">
-        <v-row class="rowContainerWrapper text-label-style"> House @ Land value </v-row>
-      </v-col>
-      <v-col class="pa-0" cols="12" md="7">
+        <v-row
+          class="rowContainerWrapper"
+          style="display: flex; align-items: center"
+          v-if="dataObj.rentOrSell == 'SELL'"
+        >
+          <v-col class="pa-0" cols="12" md="5">
+            <v-row class="rowContainerWrapper text-label-style">
+              House @ Land value
+            </v-row>
+          </v-col>
+          <v-col class="pa-0" cols="12" md="7">
+            <v-row
+              class="rowContainerWrapper"
+              style="display: flex; align-items: center"
+            >
+              :
+              <v-checkbox
+                v-model="dataObj.houseAtLandValue"
+                dense
+                hide-details
+                density="compact"
+                :color="primaryColor"
+                readonly
+              >
+              </v-checkbox>
+            </v-row>
+          </v-col>
+        </v-row>
+        <v-row
+          class="rowContainerWrapper"
+          v-if="dataObj.houseAtLandValue && dataObj.referencePropertyId"
+        >
+          <v-col class="pa-0" cols="12" md="5">
+            <v-row class="rowContainerWrapper text-label-style"
+              >Related Land Property ID
+            </v-row>
+          </v-col>
+          <v-col class="pa-0" cols="12" md="7">
+            <v-row class="rowContainerWrapper text-value-style">
+              :
+              {{
+                dataObj.referencePropertyId
+                  ? dataObj.referencePropertyId
+                  : "---"
+              }}
+            </v-row>
+          </v-col>
+        </v-row>
+      </div>
+
+      <div style="display: flex; flex-direction: column; width: 50%">
+        <v-row class="rowContainerWrapper">
+          <v-col class="pa-0" cols="12" md="5">
+            <v-row class="rowContainerWrapper text-label-style">
+              Parking Covered
+            </v-row>
+          </v-col>
+          <v-col class="pa-0" cols="12" md="7">
+            <v-row class="rowContainerWrapper text-value-style">
+              :
+              {{
+                dataObj.noOfCoveredParkings
+                  ? dataObj.noOfCoveredParkings
+                  : "---"
+              }}
+            </v-row>
+          </v-col>
+        </v-row>
+        <v-row class="rowContainerWrapper">
+          <v-col class="pa-0" cols="12" md="5">
+            <v-row class="rowContainerWrapper text-label-style">
+              Parking Uncovered
+            </v-row>
+          </v-col>
+          <v-col class="pa-0" cols="12" md="7">
+            <v-row class="rowContainerWrapper text-value-style">
+              :
+              {{
+                dataObj.noOfUnCoveredParkings
+                  ? dataObj.noOfUnCoveredParkings
+                  : "---"
+              }}
+            </v-row>
+          </v-col>
+        </v-row>
+        <v-row class="rowContainerWrapper">
+          <v-col class="pa-0" cols="12" md="5">
+            <v-row class="rowContainerWrapper text-label-style">
+              Road Condiion
+            </v-row>
+          </v-col>
+          <v-col class="pa-0" cols="12" md="7">
+            <v-row class="rowContainerWrapper text-value-style">
+              : {{ dataObj.accessRoad ? dataObj.accessRoad : "---" }}
+            </v-row>
+          </v-col>
+        </v-row>
+        <v-row class="rowContainerWrapper">
+          <v-col class="pa-0" cols="12" md="5">
+            <v-row class="rowContainerWrapper text-label-style">
+              Road Width (ft)
+            </v-row>
+          </v-col>
+          <v-col class="pa-0" cols="12" md="7">
+            <v-row class="rowContainerWrapper text-value-style">
+              : {{ dataObj.roadWidth ? dataObj.roadWidth : "---" }}
+            </v-row>
+          </v-col>
+        </v-row>
+        <v-row
+          class="rowContainerWrapper"
+          v-if="dataObj.rentOrSell == 'RENT'"
+          style="display: flex; align-items: center"
+        >
+          <v-col class="pa-0" cols="12" md="5">
+            <v-row class="rowContainerWrapper text-label-style">
+              Pets Allowed
+            </v-row>
+          </v-col>
+          <v-col class="pa-0" cols="12" md="7">
+            <v-row
+              class="rowContainerWrapper"
+              style="display: flex; align-items: center"
+            >
+              :
+              <v-checkbox
+                v-model="dataObj.petsAllowed"
+                hide-details
+                density="compact"
+                :color="primaryColor"
+                readonly
+              >
+              </v-checkbox>
+            </v-row>
+          </v-col>
+        </v-row>
+        <v-row
+          class="rowContainerWrapper pt-2"
+          v-if="dataObj.rentOrSell == 'RENT' && dataObj.petsAllowed"
+        >
+          <v-col class="pa-0" cols="12" md="5">
+            <div class="pb-2 text-label-style">
+              Conditions
+              <!-- {{ requestObj.petsAllowed }} -->
+            </div>
+          </v-col>
+          <v-col class="pa-0" cols="12" md="7">
+            <v-row class="rowContainerWrapper text-value-style">
+              :
+              {{
+                dataObj.petsAllowedCondition
+                  ? dataObj.petsAllowedCondition
+                  : "---"
+              }}
+            </v-row>
+          </v-col>
+        </v-row>
+        <v-row class="rowContainerWrapper">
+          <v-col class="pa-0" cols="12" md="5">
+            <v-row class="rowContainerWrapper text-label-style">
+              Hot Water
+            </v-row>
+          </v-col>
+          <v-col class="pa-0" cols="12" md="7">
+            <v-row class="rowContainerWrapper text-value-style">
+              : {{ dataObj.hotWater ? dataObj.hotWater.join(", ") : "---" }}
+            </v-row>
+          </v-col>
+        </v-row>
         <v-row
           class="rowContainerWrapper"
           style="display: flex; align-items: center"
         >
-          :
-          <v-checkbox
-            v-model="dataObj.houseAtLandValue"
-            dense
-            hide-details
-            density="compact"
-            :color="primaryColor"
-            readonly
-          >
-          </v-checkbox>
+          <v-col class="pa-0" cols="12" md="5">
+            <v-row class="rowContainerWrapper text-label-style">
+              3-Phase Electricity
+            </v-row>
+          </v-col>
+          <v-col class="pa-0" cols="12" md="7">
+            <v-row
+              class="rowContainerWrapper"
+              style="display: flex; align-items: center"
+            >
+              :
+              <v-checkbox
+                v-model="dataObj.electricity"
+                value="3-Phase"
+                hide-details
+                density="compact"
+                :color="primaryColor"
+                readonly
+              >
+              </v-checkbox>
+            </v-row>
+          </v-col>
         </v-row>
-      </v-col>
-    </v-row>
-    <v-row
-      class="rowContainerWrapper"
-      v-if="
-        dataObj.houseAtLandValue &&
-        dataObj.referencePropertyId
-      "
-    >
-      <v-col class="pa-0" cols="12" md="5">
-        <v-row class="rowContainerWrapper text-label-style">Related Land Property ID </v-row>
-      </v-col>
-      <v-col class="pa-0" cols="12" md="7">
-        <v-row class="rowContainerWrapper text-value-style">
-          :
-          {{
-            dataObj.referencePropertyId ? dataObj.referencePropertyId : "---"
-          }}
+        <v-row
+          class="rowContainerWrapper"
+          style="display: flex; align-items: center"
+        >
+          <v-col class="pa-0" cols="12" md="5">
+            <v-row class="rowContainerWrapper text-label-style">
+              Solar Electricity</v-row
+            >
+          </v-col>
+          <v-col class="pa-0" cols="12" md="7">
+            <v-row
+              class="rowContainerWrapper"
+              style="display: flex; align-items: center"
+            >
+              :
+              <v-checkbox
+                v-model="dataObj.solar"
+                hide-details
+                density="compact"
+                :color="primaryColor"
+                readonly
+              >
+              </v-checkbox>
+            </v-row>
+          </v-col>
         </v-row>
-      </v-col>
-    </v-row>
-    
+        <v-row class="rowContainerWrapper" v-if="dataObj.solar">
+          <v-col class="pa-0" cols="12" md="5">
+            <v-row class="rowContainerWrapper text-label-style"> Type </v-row>
+          </v-col>
+          <v-col class="pa-0 pr-4" cols="12" md="3">
+            <v-row class="rowContainerWrapper text-value-style">
+              : {{ dataObj.solarType ? dataObj.solarType : "---" }}
+            </v-row>
+          </v-col>
+        </v-row>
+        <v-row class="rowContainerWrapper" v-if="dataObj.solar">
+          <v-col class="pa-0" cols="12" md="5">
+            <v-row class="rowContainerWrapper text-label-style">
+              Power(kWh)
+            </v-row>
+          </v-col>
+          <v-col class="pa-0" cols="12" md="3">
+            <v-row class="rowContainerWrapper text-value-style">
+              : {{ dataObj.solarPowerValue ? dataObj.solarPowerValue : "---" }}
+            </v-row>
+          </v-col>
+        </v-row>
+
+        <v-row class="rowContainerWrapper">
+          <v-col class="pa-0" cols="12" md="5">
+            <v-row class="rowContainerWrapper text-label-style"> Views </v-row>
+          </v-col>
+          <v-col class="pa-0" cols="12" md="7">
+            <v-row class="rowContainerWrapper text-value-style">
+              :
+              {{ dataObj.views.length > 0 ? dataObj.views.join(", ") : "---" }}
+            </v-row>
+          </v-col>
+        </v-row>
+        <v-row class="rowContainerWrapper">
+          <v-col class="pa-0" cols="12" md="5">
+            <v-row class="rowContainerWrapper text-label-style"> Age </v-row>
+          </v-col>
+          <v-col class="pa-0" cols="12" md="7">
+            <v-row class="rowContainerWrapper text-value-style">
+              :
+              {{
+                dataObj.yearOfConstruction
+                  ? claculateAge(dataObj.yearOfConstruction)
+                  : "---"
+              }}
+            </v-row>
+          </v-col>
+        </v-row>
+      </div>
     </div>
 
-    <div style="
-          display: flex;
-          flex-direction: column;
-          width: 50%;
-      ">
-      <v-row class="rowContainerWrapper">
-      <v-col class="pa-0" cols="12" md="5">
-        <v-row class="rowContainerWrapper text-label-style"> Parking Covered </v-row>
-      </v-col>
-      <v-col class="pa-0" cols="12" md="7">
-        <v-row class="rowContainerWrapper  text-value-style">
-          :
-          {{
-            dataObj.noOfCoveredParkings ? dataObj.noOfCoveredParkings : "---"
-          }}
-        </v-row>
-      </v-col>
-    </v-row>
-    <v-row class="rowContainerWrapper">
-      <v-col class="pa-0" cols="12" md="5">
-        <v-row class="rowContainerWrapper  text-label-style"> Parking Uncovered </v-row>
-      </v-col>
-      <v-col class="pa-0" cols="12" md="7">
-        <v-row class="rowContainerWrapper text-value-style">
-          :
-          {{
-            dataObj.noOfUnCoveredParkings
-              ? dataObj.noOfUnCoveredParkings
-              : "---"
-          }}
-        </v-row>
-      </v-col>
-    </v-row>
-    <v-row class="rowContainerWrapper">
-      <v-col class="pa-0" cols="12" md="5">
-        <v-row class="rowContainerWrapper text-label-style"> Road Condiion </v-row>
-      </v-col>
-      <v-col class="pa-0" cols="12" md="7">
-        <v-row class="rowContainerWrapper text-value-style">
-          : {{ dataObj.accessRoad ? dataObj.accessRoad : "---" }}
-        </v-row>
-      </v-col>
-    </v-row>
-    <v-row class="rowContainerWrapper">
-      <v-col class="pa-0" cols="12" md="5">
-        <v-row class="rowContainerWrapper text-label-style"> Road Width (ft) </v-row>
-      </v-col>
-      <v-col class="pa-0" cols="12" md="7">
-        <v-row class="rowContainerWrapper text-value-style">
-          : {{ dataObj.roadWidth ? dataObj.roadWidth : "---" }}
-        </v-row>
-      </v-col>
-    </v-row>
-    <v-row
-      class="rowContainerWrapper"
-      v-if="dataObj.rentOrSell == 'RENT'"
-      style="display: flex; align-items: center"
-    >
-      <v-col class="pa-0" cols="12" md="5">
-        <v-row class="rowContainerWrapper text-label-style"> Pets Allowed </v-row>
-      </v-col>
-      <v-col class="pa-0" cols="12" md="7">
-        <v-row
-          class="rowContainerWrapper"
-          style="display: flex; align-items: center"
-        >
-          :
-          <v-checkbox
-            v-model="dataObj.petsAllowed"
-            hide-details
-            density="compact"
-            :color="primaryColor"
-            readonly
-          >
-          </v-checkbox>
-        </v-row>
-      </v-col>
-    </v-row>
-    <v-row
-      class="rowContainerWrapper pt-2"
-      v-if="dataObj.rentOrSell == 'RENT' && dataObj.petsAllowed"
-    >
-      <v-col class="pa-0" cols="12" md="5">
-        <div class="pb-2 text-label-style">
-          Conditions
-          <!-- {{ requestObj.petsAllowed }} -->
-        </div>
-      </v-col>
-      <v-col class="pa-0" cols="12" md="7">
-        <v-row class="rowContainerWrapper text-value-style">
-          :
-          {{
-            dataObj.petsAllowedCondition ? dataObj.petsAllowedCondition : "---"
-          }}
-        </v-row>
-      </v-col>
-    </v-row>
-    <v-row class="rowContainerWrapper">
-      <v-col class="pa-0" cols="12" md="5">
-        <v-row class="rowContainerWrapper text-label-style"> Hot Water </v-row>
-      </v-col>
-      <v-col class="pa-0" cols="12" md="7">
-        <v-row class="rowContainerWrapper text-value-style">
-          : {{ dataObj.hotWater ? dataObj.hotWater.join(", ") : "---" }}
-        </v-row>
-      </v-col>
-    </v-row>
-    <v-row
-      class="rowContainerWrapper"
-      style="display: flex; align-items: center"
-    >
-      <v-col class="pa-0" cols="12" md="5">
-        <v-row class="rowContainerWrapper text-label-style"> 3-Phase Electricity </v-row>
-      </v-col>
-      <v-col class="pa-0" cols="12" md="7">
-        <v-row
-          class="rowContainerWrapper"
-          style="display: flex; align-items: center"
-        >
-          :
-          <v-checkbox
-            v-model="dataObj.electricity"
-            value="3-Phase"
-            hide-details
-            density="compact"
-            :color="primaryColor"
-            readonly
-          >
-          </v-checkbox>
-        </v-row>
-      </v-col>
-    </v-row>
-    <v-row
-      class="rowContainerWrapper"
-      style="display: flex; align-items: center"
-    >
-      <v-col class="pa-0" cols="12" md="5">
-        <v-row class="rowContainerWrapper text-label-style"> Solar Electricity</v-row>
-      </v-col>
-      <v-col class="pa-0" cols="12" md="7">
-        <v-row
-          class="rowContainerWrapper"
-          style="display: flex; align-items: center"
-        >
-          :
-          <v-checkbox
-            v-model="dataObj.solar"
-            hide-details
-            density="compact"
-            :color="primaryColor"
-            readonly
-          >
-          </v-checkbox>
-        </v-row>
-      </v-col>
-    </v-row>
-    <v-row class="rowContainerWrapper" v-if="dataObj.solar">
-      <v-col class="pa-0" cols="12" md="5">
-        <v-row class="rowContainerWrapper text-label-style"> Type </v-row>
-      </v-col>
-      <v-col class="pa-0 pr-4" cols="12" md="3">
-        <v-row class="rowContainerWrapper text-value-style">
-          : {{ dataObj.solarType ? dataObj.solarType : "---" }}
-        </v-row>
-      </v-col>
-    </v-row>
-    <v-row class="rowContainerWrapper" v-if="dataObj.solar">
-      <v-col class="pa-0" cols="12" md="5">
-        <v-row class="rowContainerWrapper text-label-style"> Power(kWh) </v-row>
-      </v-col>
-      <v-col class="pa-0" cols="12" md="3">
-        <v-row class="rowContainerWrapper text-value-style">
-          : {{ dataObj.solarPowerValue ? dataObj.solarPowerValue : "---" }}
-        </v-row>
-      </v-col>
-    </v-row>
-
-    <v-row class="rowContainerWrapper">
-      <v-col class="pa-0" cols="12" md="5">
-        <v-row class="rowContainerWrapper text-label-style"> Views </v-row>
-      </v-col>
-      <v-col class="pa-0" cols="12" md="7">
-        <v-row class="rowContainerWrapper text-value-style">
-          : {{ dataObj.views.length > 0 ? dataObj.views.join(", ") : "---" }}
-        </v-row>
-      </v-col>
-    </v-row>
-    <v-row class="rowContainerWrapper">
-      <v-col class="pa-0" cols="12" md="5">
-        <v-row class="rowContainerWrapper text-label-style"> Age </v-row>
-      </v-col>
-      <v-col class="pa-0" cols="12" md="7">
-        <v-row class="rowContainerWrapper text-value-style">
-          : {{ dataObj.yearOfConstruction ? claculateAge(dataObj.yearOfConstruction) : "---" }}
-        </v-row>
-      </v-col>
-    </v-row>
-    
-    </div>
-  
-  </div>
-
-    
-    
     <!-- <v-row class="rowContainerWrapper">
       <v-col class="pa-0">
         <v-row class="rowContainerWrapper"> No.of Other Bathrooms : </v-row>
@@ -1645,14 +1688,14 @@
               class="rowContainerWrapper"
               style="display: flex; align-items: center; gap: 20px"
             >
-            <span class="text-value-style">
-              :
-              {{
-                dataObj.sellInformation.price
-                  ? getWithCommas(dataObj.sellInformation.price)
-                  : "---"
-              }}
-            </span>
+              <span class="text-value-style">
+                :
+                {{
+                  dataObj.sellInformation.price
+                    ? getWithCommas(dataObj.sellInformation.price)
+                    : "---"
+                }}
+              </span>
               <v-checkbox
                 v-model="dataObj.sellInformation.negotiable"
                 density="compact"
@@ -1697,7 +1740,9 @@
         class="rowContainerWrapper"
         style="display: flex; align-items: center"
       >
-        <v-col class="pa-0 text-label-style" cols="12" md="3"> Inspection person name </v-col>
+        <v-col class="pa-0 text-label-style" cols="12" md="3">
+          Inspection person name
+        </v-col>
         <v-col class="pa-0 text-value-style" cols="12" md="9">
           :
           {{
@@ -1709,7 +1754,9 @@
         class="rowContainerWrapper"
         style="display: flex; align-items: center"
       >
-        <v-col class="pa-0 text-label-style" cols="12" md="3"> Inspection person contact </v-col>
+        <v-col class="pa-0 text-label-style" cols="12" md="3">
+          Inspection person contact
+        </v-col>
         <v-col class="pa-0 text-value-style" cols="12" md="9">
           :
           {{
@@ -1720,7 +1767,7 @@
         </v-col>
       </v-row>
       <v-row
-      v-if="hideContactInfo"
+        v-if="hideContactInfo"
         class="rowContainerWrapper"
         style="display: flex; align-items: center"
       >
@@ -1738,126 +1785,157 @@
       </v-row>
     </div>
 
-    <v-row class="rowContainerWrapper my-2 text-label-style"
-      style="font-weight: bold; font-size: 20px; border-bottom: 1px solid black">
+    <v-row
+      class="rowContainerWrapper my-2 text-label-style"
+      style="font-weight: bold; font-size: 20px; border-bottom: 1px solid black"
+    >
       Landmarks and Other Details
     </v-row>
 
     <v-row class="rowContainerWrapper" v-if="dataObj.landmarks.length > 0">
-        <v-col class="pa-0" cols="12" md="5">
-          <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
-            <v-data-table
-              density="compact"
-              :headers="landmarksHeaders"
-              :items="dataObj.landmarks"
-              :fixed-header="true"
-              class="custom-table"
-              hide-default-footer
-            >
-              <template v-slot:[`item.name`]="{ item }">
-                {{ item.name }}
-              </template>
-              <template v-slot:[`item.distance`]="{ item }">
-                {{ item.distance + " Km" }}
-              </template>
-            </v-data-table>
-          </v-card>
-        </v-col>
-      </v-row>
+      <v-col class="pa-0" cols="12" md="5">
+        <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
+          <v-data-table
+            density="compact"
+            :headers="landmarksHeaders"
+            :items="dataObj.landmarks"
+            :fixed-header="true"
+            class="custom-table"
+            hide-default-footer
+          >
+            <template v-slot:[`item.name`]="{ item }">
+              {{ item.name }}
+            </template>
+            <template v-slot:[`item.distance`]="{ item }">
+              {{ item.distance + " Km" }}
+            </template>
+          </v-data-table>
+        </v-card>
+      </v-col>
+    </v-row>
 
-      <v-row class="rowContainerWrapper" v-if="dataObj.towns.length > 0">
-        <v-col class="pa-0" cols="12" md="5">
-          <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
-            <v-data-table
-              density="compact"
-              :headers="townsHeaders"
-              :items="dataObj.towns"
-              :fixed-header="true"
-              class="custom-table"
-              hide-default-footer
-            >
-              <template v-slot:[`item.name`]="{ item }">
-                {{ item.name }}
-              </template>
-              <template v-slot:[`item.distance`]="{ item }">
-                {{ item.distance + " Km" }}
-              </template>
-            </v-data-table>
-          </v-card>
-        </v-col>
-      </v-row>
+    <v-row class="rowContainerWrapper" v-if="dataObj.towns.length > 0">
+      <v-col class="pa-0" cols="12" md="5">
+        <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
+          <v-data-table
+            density="compact"
+            :headers="townsHeaders"
+            :items="dataObj.towns"
+            :fixed-header="true"
+            class="custom-table"
+            hide-default-footer
+          >
+            <template v-slot:[`item.name`]="{ item }">
+              {{ item.name }}
+            </template>
+            <template v-slot:[`item.distance`]="{ item }">
+              {{ item.distance + " Km" }}
+            </template>
+          </v-data-table>
+        </v-card>
+      </v-col>
+    </v-row>
 
-      <v-row class="rowContainerWrapper" v-if="dataObj.busStops.length > 0">
-        <v-col class="pa-0" cols="12" md="5">
-          <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
-            <v-data-table
-              density="compact"
-              :headers="busStopsHeaders"
-              :items="dataObj.busStops"
-              :fixed-header="true"
-              class="custom-table"
-              hide-default-footer
-            >
-              <template v-slot:[`item.name`]="{ item }">
-                {{ item.name }}
-              </template>
-              <template v-slot:[`item.distance`]="{ item }">
-                {{ item.distance + " Km" }}
-              </template>
-            </v-data-table>
-          </v-card>
-        </v-col>
-      </v-row>
+    <v-row class="rowContainerWrapper" v-if="dataObj.busStops.length > 0">
+      <v-col class="pa-0" cols="12" md="5">
+        <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
+          <v-data-table
+            density="compact"
+            :headers="busStopsHeaders"
+            :items="dataObj.busStops"
+            :fixed-header="true"
+            class="custom-table"
+            hide-default-footer
+          >
+            <template v-slot:[`item.name`]="{ item }">
+              {{ item.name }}
+            </template>
+            <template v-slot:[`item.distance`]="{ item }">
+              {{ item.distance + " Km" }}
+            </template>
+          </v-data-table>
+        </v-card>
+      </v-col>
+    </v-row>
 
-      <v-row
-        class="rowContainerWrapper"
-        v-if="dataObj.railwayStations.length > 0"
-      >
-        <v-col class="pa-0" cols="12" md="5">
-          <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
-            <v-data-table
-              density="compact"
-              :headers="railwayStationsHeaders"
-              :items="dataObj.railwayStations"
-              :fixed-header="true"
-              class="custom-table"
-              hide-default-footer
-            >
-              <template v-slot:[`item.name`]="{ item }">
-                {{ item.name }}
-              </template>
-              <template v-slot:[`item.distance`]="{ item }">
-                {{ item.distance + " Km" }}
-              </template>
-            </v-data-table>
-          </v-card>
-        </v-col>
-      </v-row>
-      <v-row
-        class="rowContainerWrapper"
-        v-if="dataObj.metroStations.length > 0"
-      >
-        <v-col class="pa-0" cols="12" md="5">
-          <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
-            <v-data-table
-              density="compact"
-              :headers="metroStationsHeaders"
-              :items="dataObj.metroStations"
-              :fixed-header="true"
-              class="custom-table"
-              hide-default-footer
-            >
-              <template v-slot:[`item.name`]="{ item }">
-                {{ item.name }}
-              </template>
-              <template v-slot:[`item.distance`]="{ item }">
-                {{ item.distance + " Km" }}
-              </template>
-            </v-data-table>
-          </v-card>
-        </v-col>
-      </v-row>
+    <v-row
+      class="rowContainerWrapper"
+      v-if="dataObj.railwayStations.length > 0"
+    >
+      <v-col class="pa-0" cols="12" md="5">
+        <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
+          <v-data-table
+            density="compact"
+            :headers="railwayStationsHeaders"
+            :items="dataObj.railwayStations"
+            :fixed-header="true"
+            class="custom-table"
+            hide-default-footer
+          >
+            <template v-slot:[`item.name`]="{ item }">
+              {{ item.name }}
+            </template>
+            <template v-slot:[`item.distance`]="{ item }">
+              {{ item.distance + " Km" }}
+            </template>
+          </v-data-table>
+        </v-card>
+      </v-col>
+    </v-row>
+    <v-row class="rowContainerWrapper" v-if="dataObj.metroStations.length > 0">
+      <v-col class="pa-0" cols="12" md="5">
+        <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
+          <v-data-table
+            density="compact"
+            :headers="metroStationsHeaders"
+            :items="dataObj.metroStations"
+            :fixed-header="true"
+            class="custom-table"
+            hide-default-footer
+          >
+            <template v-slot:[`item.name`]="{ item }">
+              {{ item.name }}
+            </template>
+            <template v-slot:[`item.distance`]="{ item }">
+              {{ item.distance + " Km" }}
+            </template>
+          </v-data-table>
+        </v-card>
+      </v-col>
+    </v-row>
 
+    <v-row
+      class="rowContainerWrapper my-2 text-label-style"
+      style="font-weight: bold; font-size: 20px; border-bottom: 1px solid black"
+    >
+      Promotional Details
+    </v-row>
+    <v-row
+      class="rowContainerWrapper"
+      v-if="
+        dataObj.data.promotionItems && dataObj.data.promotionItems.length > 0
+      "
+    >
+      <v-col class="pa-0" cols="12" md="12">
+        <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
+          <v-data-table
+            density="compact"
+            :headers="promotionHeaders"
+            :items="dataObj.data.promotionItems"
+            :fixed-header="true"
+            class="custom-table"
+            hide-default-footer
+          >
+            <template v-slot:[`item.name`]="{ item }">
+              {{ item.name }}
+            </template>
+            <template v-slot:[`item.description`]="{ item }">
+              {{ item.description }}
+            </template>
+          </v-data-table>
+        </v-card>
+      </v-col>
+    </v-row>
   </v-col>
 </template>
 
@@ -1898,6 +1976,10 @@ export default {
       metroStationsHeaders: [
         { title: "Metro Stations", key: "name" },
         { title: "Distance", key: "distance" },
+      ],
+      promotionHeaders: [
+        { title: "Name", key: "name" },
+        { title: "Description", key: "description" },
       ],
       rent: false,
       sell: false,
@@ -1942,7 +2024,6 @@ export default {
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
-    
   },
   created() {
     this.dataObj = this.unitRequestObj;
@@ -2038,7 +2119,6 @@ export default {
       );
     },
     setSellerName(item) {
-
       const characterLength = 101;
       const spliceLength = 100;
 
@@ -2047,21 +2127,19 @@ export default {
       ) {
         if (this.getUserDetails.transactionType == "RENT") {
           if (item.rentAgentId == this.getUser.id) {
-            if ((item.sellerSalutation + " " + item.sellerName).length > characterLength) {
-              if(this.sellerObj.type == "COOPERATE") {
-                this.sellerVal =  (
-                (item.sellerName).substring(
-                  0,
-                  spliceLength
-                ) + "..."
-              );
+            if (
+              (item.sellerSalutation + " " + item.sellerName).length >
+              characterLength
+            ) {
+              if (this.sellerObj.type == "COOPERATE") {
+                this.sellerVal =
+                  item.sellerName.substring(0, spliceLength) + "...";
               } else {
-                this.sellerVal =  (
-                (item.sellerSalutation + " " + item.sellerName).substring(
-                  0,
-                  spliceLength
-                ) + "..."
-              );
+                this.sellerVal =
+                  (item.sellerSalutation + " " + item.sellerName).substring(
+                    0,
+                    spliceLength
+                  ) + "...";
               }
             } else {
               if (item.sellerName.length > 0) {
@@ -2080,9 +2158,13 @@ export default {
           }
         } else if (this.getUserDetails.transactionType == "SELL") {
           if (item.sellAgentId == this.getUser.id) {
-            if ((item.sellerSalutation + " " + item.sellerName).length > characterLength) {
+            if (
+              (item.sellerSalutation + " " + item.sellerName).length >
+              characterLength
+            ) {
               if (this.sellerObj.type == "COOPERATE") {
-                this.sellerVal = item.sellerName.substring(0, spliceLength) + "...";
+                this.sellerVal =
+                  item.sellerName.substring(0, spliceLength) + "...";
               } else {
                 this.sellerVal =
                   (item.sellerSalutation + " " + item.sellerName).substring(
@@ -2107,13 +2189,18 @@ export default {
           }
         }
       } else {
-        if ((item.sellerSalutation + " " + item.sellerName).length > characterLength) {
+        if (
+          (item.sellerSalutation + " " + item.sellerName).length >
+          characterLength
+        ) {
           if (this.sellerObj.type == "COOPERATE") {
             this.sellerVal = item.sellerName.substring(0, spliceLength) + "...";
           } else {
             this.sellerVal =
-              (item.sellerSalutation + " " + item.sellerName).substring(0, spliceLength) +
-              "...";
+              (item.sellerSalutation + " " + item.sellerName).substring(
+                0,
+                spliceLength
+              ) + "...";
           }
         } else {
           if (item.sellerName.length > 0) {
@@ -2145,10 +2232,10 @@ export default {
       if (!year) return null;
       const currentDate = new Date();
       var diffYears = currentDate.getFullYear() - year;
-      if(diffYears == 0){
-        diffYears = "< 1"
+      if (diffYears == 0) {
+        diffYears = "< 1";
       }
-      return (diffYears + " Years");
+      return diffYears + " Years";
     },
   },
 };

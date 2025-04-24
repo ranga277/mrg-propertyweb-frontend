@@ -4338,6 +4338,21 @@ export default {
         //     1000;
         //   this.promotionObj.publishTime = timeEpoch;
         // }
+        if (
+          this.promotionObj.publishTime == null ||
+          this.promotionObj.publishTime == 0
+        ) {
+          this.promotionObj.publishTime = 0;
+        } else {
+          const today = new Date().toISOString().split("T")[0];
+          const timeEpoch =
+            new Date(`${today}T${this.promotionObj.publishTime}`).getTime() /
+            1000;
+          this.promotionObj.publishTime = timeEpoch;
+        }
+        if (this.promotionObj.promotionType != "E-flyer") {
+          this.promotionObj.publishTime = 0;
+        }
         this.promotionObj.adSchedule = this.dates.map(
           (date) => new Date(date).getTime() / 1000
         );
@@ -4834,6 +4849,12 @@ export default {
           }
           break;
 
+        case "Google Ads":
+          
+            this.isRequiredFilled = true;
+          
+          break;
+
         default:
           break;
       }
@@ -4935,14 +4956,9 @@ export default {
           }
 
         case "Google Ads":
-          if (
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0
-          ) {
+          
             return true;
-          } else {
-            return false;
-          }
+          
 
         default:
           return false;

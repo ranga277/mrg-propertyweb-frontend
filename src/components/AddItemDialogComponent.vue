@@ -42,6 +42,17 @@
               >
               </v-text-field>
             </div>
+            <div v-if="addItemObj.showDescription">
+              <div class="pt-2">Description</div>
+              <v-text-field
+                hide-details
+                variant="outlined"
+                density="compact"
+                v-model="description"
+                placeholder="Enter description"
+              >
+              </v-text-field>
+            </div>
             <div v-if="addItemObj.showGated">
               <div class="pt-2">Gated Community Feature</div>
               <v-checkbox
@@ -94,6 +105,7 @@ export default {
       key: Math.random(),
       inputMsg: "",
       distance: 0,
+      description: "",
       gated: false,
     };
   },
@@ -115,6 +127,7 @@ export default {
       this.$emit("cancel-clicked");
       this.inputMsg = "";
       this.distance = 0;
+      this.description = "";
       this.gated = false;
     },
     confirm() {
@@ -126,10 +139,12 @@ export default {
           this.inputMsg,
           this.addItemObj,
           this.distance,
+          this.description,
           this.gated
         );
         this.inputMsg = "";
         this.distance = 0;
+        this.description = "";
         this.gated = false;
       }
     },
