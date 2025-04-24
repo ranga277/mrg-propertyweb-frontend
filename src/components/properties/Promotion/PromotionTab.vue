@@ -4038,6 +4038,7 @@ export default {
       hideContactInfo: false,
       NotifyAgentDialog: false,
       agentEmail: "",
+      primaryTo: [],
       emailSubject:"Ready to Publish",
       emailTempalteDetailBody: "The promotion item is ready to publish."
     };
@@ -6239,9 +6240,15 @@ export default {
       this.promotionObj.adContent.text = this.editor;
       this.adTemplateDialog = false;
     },
+    handleEmailInput(newEmails) {
+      this.primaryTo = newEmails.filter((email) => this.isValidEmail(email)); // Allow only valid emails
+    },
+    isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    },
     async sendEmail() {
 
-
+      this.primaryTo.push(this.agentEmail);
       console.log("login user Email1 to promotion", sessionStorage.getItem("userEmail"));
 
 
@@ -6270,7 +6277,7 @@ export default {
 
         const boundary = "boundary_string";
         const email = [
-          "To: " + this.agentEmail.join(", "),
+          "To: " + this.primaryTo.join(", "),
           "From:" + this.userEmail,
           //"Cc:" + this.ccTo.join(",") + "," + this.IccTo.join(","),
           "Subject:" + this.emailSubject,
