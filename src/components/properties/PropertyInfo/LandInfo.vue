@@ -1327,7 +1327,7 @@
           dataObj.data.promotionItems && dataObj.data.promotionItems.length > 0
         "
       >
-        <v-col class="pa-0" cols="12" md="5">
+        <v-col class="pa-0" cols="12" md="12">
           <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
             <v-data-table
               density="compact"
