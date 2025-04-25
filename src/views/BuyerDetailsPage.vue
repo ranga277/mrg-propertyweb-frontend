@@ -24,7 +24,7 @@
               style="font-size: 23px; font-weight: bold"
               class="main-txt-color-class"
             >
-              Buyer Details
+            {{ getTitle("Buyer") }} Details
             </div>
           </div>
           <div>
@@ -35,7 +35,7 @@
               style="font-weight: 600; display: flex; background-color: white"
             >
               <v-icon class="mr-3">mdi-pencil</v-icon>
-              Edit Buyer
+              Edit {{ getTitle("Buyer") }}
             </v-btn>
           </div>
         </v-row>
@@ -59,7 +59,7 @@
                   class="px-3 pt-3"
                   :class="!showDetails ? 'pb-3' : ''"
                 >
-                  Buyer Information 
+                {{ getTitle("Buyer") }} Information 
                   <span v-if="!showDetails">
                     {{
                           buyerObj.fullName && buyerObj.salutation
@@ -360,6 +360,8 @@ import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawe
 import VideoUploadNavigationDrawer from "@/components/VideoUploadNavigationDrawer.vue";
 import ImageChangeOrderNavigationDrawer from "@/components/ImageChangeOrderNavigationDrawer.vue";
 import VideoChangeOrderNavigationDrawer from "@/components/VideoChangeOrderNavigationDrawer.vue";
+import { StaffTypesEnums } from "@/commons/enums";
+import { mapGetters } from "vuex";
 // import PropertyDetailsComponent from "@/components/properties/PropertyDetailsComponent.vue";
 
 export default {
@@ -398,7 +400,9 @@ export default {
     ImageChangeOrderNavigationDrawer,
     VideoChangeOrderNavigationDrawer,
   },
-  computed: {},
+  computed: {
+    ...mapGetters(["getUser", "getUserDetails"]),
+  },
 
   created() {
     this.setData();
@@ -463,7 +467,8 @@ export default {
         this.buyerId = buyerId;
         this.getBuyer();
       } else {
-        this.Alert.error("Seller ID not found !",
+        var errmsg = this.getTitle('Buyer') + " ID not found !";
+        this.Alert.error(errmsg,
             true
           );
       }
@@ -504,6 +509,21 @@ export default {
         }
       );
     },
+    getTitle(title){
+      if(this.getUser && (this.getUser.type == "AGENT" || (this.getUser.type == "STAFF" && this.getUser.roles.some(
+          (role) => role === StaffTypesEnums.BDE
+        )))){
+        if (this.getUserDetails.transactionType == "RENT") {
+          return "Tenant";
+        } else if (this.getUserDetails.transactionType == "SELL") {
+          return "Buyer";
+        } else {
+          return title;
+        }
+      }else{
+        return title;
+      }
+    }
   },
 };
 </script>

@@ -29,7 +29,7 @@
           :active="item.value == selectedNav.name ? true : false"
           :prepend-icon="item.prependIcon"
           active-class="main-item-active-class"
-          :title="item.title == 'Sellers' ? getTitle(item.title) : item.title"
+          :title="item.title == 'Sellers' ? getTitle(item.title) : item.title == 'Buyers' ? getBuyerTitle(item.title): item.title"
           :value="item.value"
           :append-icon="item.appendIcon"
         >
@@ -470,6 +470,21 @@ export default {
           return "Landlords";
         } else if (this.getUserDetails.transactionType == "SELL") {
           return "Sellers";
+        } else {
+          return title;
+        }
+      }else{
+        return title;
+      }
+    },
+    getBuyerTitle(title){
+      if(this.getUser && (this.getUser.type == "AGENT" || (this.getUser.type == "STAFF" && this.getUser.roles.some(
+          (role) => role === StaffTypesEnums.BDE
+        )))){
+        if (this.getUserDetails.transactionType == "RENT") {
+          return "Tenants";
+        } else if (this.getUserDetails.transactionType == "SELL") {
+          return "Buyers";
         } else {
           return title;
         }

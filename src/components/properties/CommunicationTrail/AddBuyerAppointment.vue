@@ -3456,7 +3456,7 @@ export default {
                   panelNotaryName:
                     response.data[0].data.panelNotaryName != null
                       ? response.data[0].data.panelNotaryName
-                      : false,
+                      : null,
                   sharedWithLandlord:
                     response.data[0].data.sharedWithLandlord != null
                       ? response.data[0].data.sharedWithLandlord

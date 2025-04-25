@@ -1326,15 +1326,11 @@ export default {
 </script>
 
 <style scoped>
-.v-data-table {
-  table {
-    tr {
-      th, td {
-        padding: 0 8px !important;
-      }
-    }
-  }
+.v-data-table table tr th,
+.v-data-table table tr td {
+  padding: 0 8px !important;
 }
+
 .Header {
   font-size: 24px;
   font-weight: bold;

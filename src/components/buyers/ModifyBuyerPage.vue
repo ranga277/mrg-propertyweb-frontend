@@ -25,8 +25,8 @@
             >
               {{
                 componentMode || $route.params.id == "x"
-                  ? "Add New Buyer"
-                  : "Update Buyer"
+                  ? "Add New " + getTitle('Buyer')
+                  : "Update " + getTitle('Buyer')
               }}
             </div>
           </div>
@@ -268,7 +268,7 @@
               </v-col>
               <v-col cols="5" class="pb-0">
                 <div style="display: flex; gap: 10px; align-items: center">
-                  <div class="pb-2 label-text-style">Buyer's Overseas Number</div>
+                  <div class="pb-2 label-text-style">{{ getTitle('Buyer') + "'s Overseas Number"}}</div>
                   <vue-tel-input
                     style="width: min-content"
                     v-model="overseasNumber.countryCode"
@@ -766,8 +766,8 @@
         style="font-weight: bold"
         >{{
           componentMode || $route.params.id == "x"
-            ? "Create Buyer"
-            : "Update Buyer"
+            ? "Create " + getTitle('Buyer')
+            : "Update " + getTitle('Buyer')
         }}</v-btn
       >
     </v-row>
@@ -803,6 +803,7 @@ import {
   UserRoleEnums,
   DocumentStatusEnums,
   PropertyTypeEnums,
+  StaffTypesEnums,
 } from "@/commons/enums";
 import { mapGetters } from "vuex";
 import ApartmentBuyerRequirementCreateJson from "@/components/defaultJsons/apartmentBuyerRequirementCreateJson.json";
@@ -919,7 +920,7 @@ export default {
     );
   },
   computed: {
-    ...mapGetters(["getUser"]),
+    ...mapGetters(["getUser","getUserDetails"]),
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -1652,7 +1653,7 @@ export default {
         options,
         (response) => {
           if (response) {
-            this.Alert.success("Buyer created and requirement shared successfully!", false);
+            this.Alert.success(this.getTitle('Buyer') + "created and requirement shared successfully!", false);
             EventBus.emit("new-buyer-create-emitted", true);
             this.setProcessing(false);
           }
@@ -1668,7 +1669,23 @@ export default {
         }
       );
     },
+    getTitle(title){
+      if(this.getUser && (this.getUser.type == "AGENT" || (this.getUser.type == "STAFF" && this.getUser.roles.some(
+          (role) => role === StaffTypesEnums.BDE
+        )))){
+        if (this.getUserDetails.transactionType == "RENT") {
+          return "Tenant";
+        } else if (this.getUserDetails.transactionType == "SELL") {
+          return "Buyer";
+        } else {
+          return title;
+        }
+      }else{
+        return title;
+      }
+    }
   },
+  
 };
 </script>
 
