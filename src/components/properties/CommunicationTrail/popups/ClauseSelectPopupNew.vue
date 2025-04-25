@@ -4,8 +4,8 @@
       v-model="internalDialog"
       max-width="55vw"
       persistent
-      min-height="80vh"
-      min-width="55vw"
+      min-height="90vh"
+      min-width="90vw"
       @update:model-value="emitDialog"
     >
       <v-card>
@@ -17,11 +17,11 @@
 
         <!-- Scrollable Content -->
         <v-card-text style="max-height: 500px; overflow-y: auto">
-          <p class="text-sm text-muted mb-4">
+          <!-- <p class="text-sm text-muted mb-4">
             Property: <strong>{{ selectedProperty?.propertyId }}</strong> |
             Buyer: <strong>{{ selectedBuyer?.displayText }}</strong>
             {{ this.id ? "ID: " + this.id : "" }}
-          </p>
+          </p> -->
           <v-select
             class="custom-error-field"
             :items="['Commercial', 'Residential']"
@@ -35,22 +35,24 @@
             required
           ></v-select>
 
-          <v-expansion-panels multiple v-if="type">
+          <v-expansion-panels class="pa-0" multiple v-if="type">
             <v-expansion-panel
+              class="pa-0"
               v-for="(section, index) in sectionKeys"
               :key="section"
             >
               <v-expansion-panel-title>
                 Section {{ index + 1 }}
               </v-expansion-panel-title>
-              <v-expansion-panel-text>
-                <v-container>
+              <v-expansion-panel-text class="pa-0">
+                <v-container class="pa-0">
                   <v-row
+                    no-gutters
                     dense
                     v-for="clause in sectionClauses[section]"
                     :key="`${section}:${clause.name}`"
                   >
-                    <v-col cols="12">
+                    <v-col class="pa-0" cols="12">
                       <v-checkbox
                         v-model="sectionSelections[section]"
                         :label="getReadableCommonName(clause.name)"
@@ -66,9 +68,9 @@
                         "
                         v-model="editedClauses[`${section}:${clause.name}`]"
                         auto-grow
-                        rows="3"
                         outlined
                         dense
+                        hide-details
                       />
                       <v-textarea
                         v-else
@@ -77,9 +79,9 @@
                           clause.value.contentText
                         "
                         auto-grow
-                        rows="3"
                         outlined
                         dense
+                        hide-details
                         readonly
                       />
                     </v-col>
@@ -203,21 +205,29 @@ export default {
         options,
         (res) => {
           if (res.data?.length) {
-            console.log(`Received clauses for ${section}:`, res.data);
+            // Sort clauses by clause number extracted from the name
+            const sortedData = res.data.sort((a, b) => {
+              const getNumber = (name) => parseInt(name.replace(/\D/g, ""), 10);
+              return getNumber(a.name) - getNumber(b.name);
+            });
+
+            console.log(`Received clauses for ${section}:`, sortedData);
             this[`section${section}Clauses`] = JSON.parse(
-              JSON.stringify(res.data)
+              JSON.stringify(sortedData)
             );
+
             // Pre-fill editedClauses
             console.log(
               "CLAUSES--------------",
               this[`section${section}Clauses`]
             );
-            res.data.forEach((clause) => {
-              if (!this.editedClauses[`${section}:${clause.name}`]) {
-                this.editedClauses[`${section}:${clause.name}`] =
-                  clause.value.contentText;
+            sortedData.forEach((clause) => {
+              const key = `${section}:${clause.name}`;
+              if (!this.editedClauses[key]) {
+                this.editedClauses[key] = clause.value.contentText;
               }
             });
+
             this.setProcessing(false);
           }
         },
@@ -227,6 +237,7 @@ export default {
         }
       );
     },
+
     getAllSections(type) {
       this.sectionSelections = { First: [], Second: [], Third: [] };
       this.sectionFirstClauses = [];
