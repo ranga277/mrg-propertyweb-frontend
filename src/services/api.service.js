@@ -704,7 +704,7 @@ class Service {
 
     sessionStorage.setItem('loggedIn', 'true');
     sessionStorage.setItem('userEmail', userEmail);
-    sessionStorage.setItem('accessToken', accessToken); // Store access token
+    // sessionStorage.setItem('accessToken', accessToken); // Store access token
 
     console.log('Session restored for:', userEmail, "Token:", accessToken);
   }
@@ -740,6 +740,8 @@ class Service {
         const userProfile = user.getBasicProfile();
         const userEmail = userProfile.getEmail();
         console.log("Signed-in user:", userEmail);
+
+        sessionStorage.setItem('accessToken',user.getAuthResponse().access_token);
 
         // Restore session after successful sign-in
         this.restoreSession(user);
@@ -822,7 +824,6 @@ class Service {
       const user = authInstance.currentUser.get();
       const authResponse = user.getAuthResponse();
       const expiresAt = authResponse.expires_at;
-  
       const refreshInMs = expiresAt - Date.now() - 5 * 60 * 1000; // 5 minutes before expiry
   
       if (refreshInMs > 0) {
@@ -835,7 +836,7 @@ class Service {
           }
         }, refreshInMs);
   
-        console.log(`Scheduled token refresh in ${refreshInMs / 1000} seconds`);
+        console.log(`Scheduled token refresh in ${refreshInMs / 1000} seconds ${this.tokenRefreshTimer}`);
       }
     } catch (error) {
       console.error("Error scheduling token refresh:", error);
