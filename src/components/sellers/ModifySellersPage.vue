@@ -1814,7 +1814,7 @@ export default {
           options,
           (res) => {
             console.log(res.data);
-            this.Alert.success("Seller updated!", true);
+            this.Alert.success(this.getTitle('Seller') + " updated!", true);
             this.setProcessing(false);
             this.$router.push("/sellers/" + this.$route.params.id);
             setTimeout(() => {
