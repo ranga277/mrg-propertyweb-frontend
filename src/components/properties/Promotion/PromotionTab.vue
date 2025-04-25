@@ -950,12 +950,12 @@
                   <v-btn
                     @click="adTemplateDialog = true"
                     class="main-btn-theme-class mb-1"
-                      variant="outlined"
-                      style="
-                        font-weight: 600;
-                        display: flex;
-                        background-color: white;
-                      "
+                    variant="outlined"
+                    style="
+                      font-weight: 600;
+                      display: flex;
+                      background-color: white;
+                    "
                   >
                     View
                   </v-btn>
@@ -3822,7 +3822,65 @@
       </v-card-actions>
     </v-card>
   </v-dialog>
+  <v-dialog
+    :retain-focus="false"
+    v-model="NotifyAgentDialog"
+    persistent
+    max-width="500"
+  >
+    <v-card>
+      <v-toolbar color="primaryColor" density="compact" :flat="true">
+        <v-toolbar-title
+          >Notify Agent</v-toolbar-title
+        >
+        <v-spacer></v-spacer>
+        <v-btn icon="mdi-close" @click="closeNotifyAgentDialog"></v-btn>
+        <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
+      </v-toolbar>
+      <v-card-text class="mt-4 pb-0">
+        <v-form ref="addItemRef">
+          <v-container>
+            <div>Agent’s Email</div>
+            <v-text-field
+              class="custom-error-field"
+              hide-details
+              variant="outlined"
+              density="compact"
+              v-model="agentEmail"
+              placeholder="Enter name"
+              required
+              :rules="[(v) => !!v || '*Required']"
+            >
+            </v-text-field>
+          </v-container>
+        </v-form>
+      </v-card-text>
 
+      <v-card-actions class="px-9 pb-4 mt-5">
+        <v-btn
+          color="#B12721"
+          width="200px"
+          class="px-4"
+          variant="outlined"
+          rounded
+          @click="cancelNotifyAgentDialog"
+        >
+          Cancel
+        </v-btn>
+        <v-spacer></v-spacer>
+        <v-btn
+          color="#B12721"
+          class="px-4"
+          width="200px"
+          variant="flat"
+          rounded
+          @click="sendEmail"
+        >
+          Add
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
   <!-- <RichTextEditorPopup
     v-model="showRichTextEditorPopup"
     :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
@@ -3978,6 +4036,11 @@ export default {
       selectedItem: "",
       editor: null,
       hideContactInfo: false,
+      NotifyAgentDialog: false,
+      agentEmail: "",
+      primaryTo: [],
+      emailSubject:"Ready to Publish",
+      emailTempalteDetailBody: "The promotion item is ready to publish."
     };
   },
   props: {
@@ -4545,6 +4608,14 @@ export default {
         Service.updateChecklist(
           options,
           (response) => {
+            this.tempChecklistValues.forEach((item) => {
+              if (item.key == "contentApproved") {
+                console.log("NotifyAgentDialog:", item.key);
+                this.NotifyAgentDialog = true;
+              } else {
+                return;
+              }
+            });
             this.tempChecklistValues = [];
             console.log("Checklist Item updated", response.data);
             this.Alert.success("Checklist updated!", true);
@@ -4554,6 +4625,7 @@ export default {
             //   this.deleteDocument(element);
             // });
             //this.finalImage = [];
+
             this.getPromotion();
             //this.finalImage = [];
             //this.selectedTab = this.promotionObj.promotionId
@@ -4850,9 +4922,8 @@ export default {
           break;
 
         case "Google Ads":
-          
-            this.isRequiredFilled = true;
-          
+          this.isRequiredFilled = true;
+
           break;
 
         default:
@@ -4956,9 +5027,7 @@ export default {
           }
 
         case "Google Ads":
-          
-            return true;
-          
+          return true;
 
         default:
           return false;
@@ -6170,6 +6239,185 @@ export default {
     saveAdTemplateDialog() {
       this.promotionObj.adContent.text = this.editor;
       this.adTemplateDialog = false;
+    },
+    handleEmailInput(newEmails) {
+      this.primaryTo = newEmails.filter((email) => this.isValidEmail(email)); // Allow only valid emails
+    },
+    isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    },
+    async sendEmail() {
+
+      this.primaryTo.push(this.agentEmail);
+      console.log("login user Email1 to promotion", sessionStorage.getItem("userEmail"));
+
+
+      this.userEmail = sessionStorage.getItem("userEmail")
+        ? sessionStorage.getItem("userEmail")
+        : null;
+      console.log("login user Email2  to promotion", this.userEmail);
+      //             const encodedBody = btoa(
+      //   new TextEncoder().encode(this.emailTempalteDetailBody).reduce((data, byte) => data + String.fromCharCode(byte), "")
+      // );
+
+      if (this.userEmail) {
+        // console.log("hiii")
+        //         const email = [
+        //           "To: mrana@ou.ac.lk",
+        //           "From: me",
+        //           "Subject: Test Email",
+        //           "MIME-Version: 1.0",
+        //           "Content-Type: text/plain; charset=UTF-8",
+        //           "",
+        //           "Hello, this is a test email.",
+        //         ].join("\n");
+        //       const Icc = this.selectedEmailType && this.commissionAgreemetICC[this.selectedEmailType]
+        // ? ","+ this.commissionAgreemetICC[this.selectedEmailType].join(",")
+        // : "";
+
+        const boundary = "boundary_string";
+        const email = [
+          "To: " + this.primaryTo.join(", "),
+          "From:" + this.userEmail,
+          //"Cc:" + this.ccTo.join(",") + "," + this.IccTo.join(","),
+          "Subject:" + this.emailSubject,
+          "MIME-Version: 1.0",
+          // "Content-Type: text/html; charset=UTF-8",
+          "Content-Type: multipart/mixed; boundary=" + boundary,
+          "",
+          "--" + boundary,
+          "Content-Type: text/html; charset=UTF-8",
+          "",
+          this.emailTempalteDetailBody,
+        ];
+        // ].join("\n");
+        // console.log(email);
+
+        // if (this.files.length > 0) {
+        //   for (const attachment of this.files) {
+        //     try {
+        //       const base64Content = await this.fileToBase64(attachment); // Convert file to Base64
+        //       email.push(
+        //         "--" + boundary,
+        //         `Content-Type: ${attachment.type}; name="${attachment.name}"`,
+        //         "Content-Transfer-Encoding: base64",
+        //         `Content-Disposition: attachment; filename="${attachment.name}"`,
+        //         "",
+        //         base64Content
+        //       );
+        //     } catch (error) {
+        //       console.error("Error converting file to Base64:", error);
+        //       EventBus.emit("showToast", {
+        //         type: "error",
+        //         message: "Failed to process attachments.",
+        //         toastId: "00004",
+        //       });
+        //       return;
+        //     }
+        //     // Close the email boundary
+        //     // email.push("--boundary_string--");
+        //   }
+        // }
+        // email.push("--" + boundary + "--");
+        // const boundary = "boundary_string";
+        // const email = [
+        //   "To: madu92rana@gmail.com",
+        //   "From: mrana@ou.ac.lk",
+        //   "Subject: Property Agreement and Attachments",
+        //   "MIME-Version: 1.0",
+        //   "Content-Type: multipart/mixed; boundary=" + boundary,
+        //   "",
+        //   "--" + boundary,
+        //   "Content-Type: text/plain; charset=UTF-8",
+        //   "",
+        //   "If the property remains unsold 12 months from the commencement of this agreement, you may simply notify us via email to cancel the agreed arrangements at no risk to you.",
+        //   "",
+        //   "We have also attached our company profile and testimonials along with the ISO 9001:2015 accreditation for your reference. Please feel free to contact us if you require further clarifications on the matter and we are glad to explain.",
+        //   "",
+        //   "Upon receiving your consent and full property information, we will be in touch with you on further action.",
+        //   "",
+        //   "Google Reviews by our valued clients: https://cutt.ly/ZH5iMgS",
+        //   "Client Testimonials: https://cutt.ly/qH5F2zi",
+        //   "",
+        //   "Kind regards,",
+        //   "",
+        //   "--" + boundary,
+        //   "Content-Type: image/png; name=image6.png",
+        //   "Content-Transfer-Encoding: base64",
+        //   "Content-Disposition: attachment; filename=image6.png",
+        //   "",
+        //   "iVBORw0KGgoAAAANSUhEUgAAA3IAAAJOCAYAAADyGDWDAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAP+lSURBVHhe7P0LtyTJku4H3eq6P1MPLmpRoogXQWAwAMGnCILUokRioL87XaX97W3mbu4Zeep03x5M38HsTA97m5t7eHhknDx16sv/6R/+8+9/eMQXH7+LhBv4UjYfY0/jFdw01gEFk+bQXfjmHt6UJ3xRgu/fvy/6Gaz+hvt3Xop/zFBjBfYYcqC+Lx31mPq1sfXh2/7lp5+WLvj2hy9djFQzz0/LRzpsS5bNzpE5dtxP5NL4vn75yfGdA/+fRL9Ij+pr+X8tHzd0riUFOR+HUZ/Hr/c3iZyGb5K/ifmm18/ScR6/lV0jc+h3JYU6xk0x1pM8QL/mwZCgBTlcrLIo5VQzLz6vJOhzO87xOhdF6b9t1MC6D49NGH7NN+iiNVDPmfmmk9cLZsRUDy+IVse8X+B4JXPerknEo7TYGSoaojkozyU3OqSvqba1/zlnjKPGUh7T3jZXN3zSaadm9W0LATMO3nMZhdadJC0+dKxNrhtTmsOhe3ym6sfxyOm6DIWKhXqva1+9WAdcGysAm96ksWbEooF0F8DzzluD7f3F67Fslr+pXiaDBi8dshZEu9ZY2UxF+gqyXYeqBMOa3R5B6yHNu3QkxlIteju1l4+ALvvaAAdf1El5Vy4E5jHXdrUyEYOf82DX+e06vC+y2ZhPjuZdh5KseojF1rmRzUeOPvwflNe+5DOrfizLhmcY09RnafWL4vQPzduCeeDzXDzo3MAceSydtgPDx+NlrRQmb8ixvZ1vyAcvUNtaV/A6Zk2Vrlw7Jiv2AajLd2J6+",
+        //   "--" + boundary + "--"
+        // ];
+
+        // Join the email parts into a single string
+        email.push("--" + boundary + "--");
+        const emailString = email.join("\n");
+        console.log(emailString);
+
+        // Encode email in Base64 URL-safe format
+        const base64EncodedEmail = btoa(unescape(encodeURIComponent(emailString)))
+          .replace(/\+/g, "-")
+          .replace(/\//g, "_")
+          .replace(/=+$/, "");
+
+        const options = {
+          data: JSON.stringify({
+            raw: base64EncodedEmail,
+          }),
+        };
+        EventBus.emit("showToast", {
+          type: "loading",
+          message: "Sending email...",
+          toastId: "00001",
+        });
+
+
+        Service.sendEmail(
+          options,
+          (response) => {
+            EventBus.emit("showToast", {
+              type: "update",
+              message: "Email sent! " + response.data.labelIds[0],
+              toastId: "00001",
+              updateTo: "success",
+              autoClose: 5000,
+            });
+            this.emailTempalteDetailBody = "";
+            this.selectedEmailType = null;
+            this.files = [];
+            this.primaryTo = this.primaryToEmails;
+            this.ccTo = this.ccToEmails;
+            this.IccTo = null;
+            this.NotifyAgentDialog = false;
+          },
+          (error) => {
+            EventBus.emit("showToast", {
+              type: "update",
+              message: error,
+              toastId: "00001",
+              updateTo: "error",
+              autoClose: 5000,
+            });
+            console.log("Error creating event:", error);
+          }
+        );
+      } else {
+        EventBus.emit("showToast", {
+          type: "error",
+          message: "You are not logged into your Gmail account.",
+          toastId: "00003",
+        });
+      }
+    },
+    closeNotifyAgentDialog() {
+      this.NotifyAgentDialog = false;
+      //this.addItemObj = {};
+      this.agentEmail = "";
+    },
+    cancelNotifyAgentDialog() {
+      this.NotifyAgentDialog = false;
+      this.agentEmail = "";
     },
   },
 };

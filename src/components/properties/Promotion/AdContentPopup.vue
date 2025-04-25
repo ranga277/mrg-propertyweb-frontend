@@ -176,7 +176,9 @@ export default {
               .filter((item) => item.selected)
               .map((item) => item.name || JSON.stringify(item))
               .join(", ");
-            output += `${indent}${this.formatKey(key)}: ${names}\n`;
+            if (!this.isHiddenKey(key) && this.hasAnySelected(key, value)) {
+              output += `${indent}${this.formatKey(key)}: ${names}\n`;
+            }
           } else {
             // Regular array
             if (value.length > 0) {
@@ -201,8 +203,7 @@ export default {
             !this.isEmptyValue(value) &&
             key != "paymentStatus" &&
             !this.isHiddenKey(key) &&
-            !(!this.hideName &&
-            key == "name")
+            !(!this.hideName && key == "name")
           ) {
             output += `${indent}${this.formatKey(key)}: ${value}\n`;
           }
@@ -240,6 +241,9 @@ export default {
         case "ground":
           return "Ground Type";
 
+        case "data":
+          return "Promotional Data";
+
         default:
           return result.charAt(0).toUpperCase() + result.slice(1);
       }
@@ -274,6 +278,10 @@ export default {
         "rentAgentSalutation",
         "rentAgetMobile",
         "sellAgentId",
+        "sellAgentId",
+        "sellAgentName",
+        "sellAgentSalutation",
+        "sellAgentMobile",
         "previewImageUrl",
         "locationLatitude",
         "locationLongitude",
@@ -288,6 +296,7 @@ export default {
         "commissionAgreementInformedMethod",
         "promotionalTargetBudget",
         "promotionDeadline",
+        
       ]);
 
       return hiddenKeys.has(key);

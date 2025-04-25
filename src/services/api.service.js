@@ -18,6 +18,7 @@ class Service {
     // this.SCOPES = "https://www.googleapis.com/auth/calendar";
     // this.initialized = false;
     console.log("Constructor calling....");
+    this.tokenRefreshTimer = null;
     this.init(
       (user) => {
         console.log("GAPI initialized successfully", user);
@@ -742,6 +743,7 @@ class Service {
 
         // Restore session after successful sign-in
         this.restoreSession(user);
+        this.scheduleTokenRefresh();
 
         callback();
       })
@@ -777,6 +779,7 @@ class Service {
         sessionStorage.removeItem("loggedIn");
         sessionStorage.removeItem("userEmail");
         sessionStorage.removeItem('accessToken');
+        clearTimeout(this.tokenRefreshTimer);
         console.log("User signed out successfully");
         if (callback) callback();
       })
@@ -788,6 +791,57 @@ class Service {
     //   console.log("User access revoked");
     // });
   }
+
+  async getFreshAccessToken() {
+    try {
+      const authInstance = gapi.auth2.getAuthInstance();
+      if (!authInstance || !authInstance.isSignedIn.get()) {
+        throw new Error("User is not signed in.");
+      }
+  
+      const user = authInstance.currentUser.get();
+  
+      // Refresh token silently
+      const authResponse = await user.reloadAuthResponse();
+      const newToken = authResponse.access_token;
+  
+      sessionStorage.setItem("accessToken", newToken);
+      console.log("Access token refreshed:", newToken);
+  
+      return newToken;
+    } catch (error) {
+      console.error("Failed to refresh token:", error);
+      throw error;
+    }
+  }
+  
+
+  scheduleTokenRefresh() {
+    try {
+      const authInstance = gapi.auth2.getAuthInstance();
+      const user = authInstance.currentUser.get();
+      const authResponse = user.getAuthResponse();
+      const expiresAt = authResponse.expires_at;
+  
+      const refreshInMs = expiresAt - Date.now() - 5 * 60 * 1000; // 5 minutes before expiry
+  
+      if (refreshInMs > 0) {
+        this.tokenRefreshTimer = setTimeout(async () => {
+          try {
+            await this.getFreshAccessToken();
+            this.scheduleTokenRefresh(); // reschedule
+          } catch (error) {
+            console.error("Token refresh failed:", error);
+          }
+        }, refreshInMs);
+  
+        console.log(`Scheduled token refresh in ${refreshInMs / 1000} seconds`);
+      }
+    } catch (error) {
+      console.error("Error scheduling token refresh:", error);
+    }
+  }
+  
 
   //Gmail
   sendEmail(options, callback, errorCallback) {
