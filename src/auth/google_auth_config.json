@@ -4,6 +4,6 @@
   "discoveryDocs": [
     "https://www.googleapis.com/discovery/v1/apis/calendar/v3/rest", "https://www.googleapis.com/discovery/v1/apis/gmail/v1/rest"
   ],
-  "scopes": "https://www.googleapis.com/auth/calendar https://www.googleapis.com/auth/gmail.send https://www.googleapis.com/auth/gmail.settings.basic https://www.googleapis.com/auth/drive https://www.googleapis.com/auth/forms.body "  ,
-  "redirectUri": "https://propertyweb-s.microrsg.com/"
+  "scopes": "https://www.googleapis.com/auth/calendar https://www.googleapis.com/auth/gmail.send https://www.googleapis.com/auth/gmail.settings.basic https://www.googleapis.com/auth/drive https://www.googleapis.com/auth/forms.body"  ,
+  "redirectUri": "https://propertyweb.microrsg.com/"
 }
