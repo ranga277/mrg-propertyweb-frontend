@@ -168,11 +168,7 @@
                 </v-col> -->
               </v-row>
               <v-row
-                v-if="
-                  promotionObj.promotionType == 'Website Advertisement' ||
-                  promotionObj.promotionType ==
-                    'Website Advertisement Promotions'
-                "
+                v-if="promotionObj.promotionType == 'Website Advertisement'"
                 class="rowContainerWrapper py-1"
                 style="display: flex; align-items: center"
               >
@@ -186,6 +182,41 @@
                       density="compact"
                       variant="outlined"
                       :items="siteNamesList"
+                      placeholder="Select site name"
+                      :rules="[([v]) => !!v || 'This field is required']"
+                      :error="isSubmitted"
+                      :error-messages="
+                        isSubmitted ? 'This field is required' : ''
+                      "
+                    ></v-select>
+                    <v-icon
+                      :color="primaryColor"
+                      :disabled="!canUpdate"
+                      size="40"
+                      @click="addNewItem('Site Names')"
+                      >mdi-plus</v-icon
+                    >
+                  </v-row>
+                </v-col>
+              </v-row>
+              <v-row
+                v-if="
+                  promotionObj.promotionType ==
+                  'Website Advertisement Promotions'
+                "
+                class="rowContainerWrapper py-1"
+                style="display: flex; align-items: center"
+              >
+                <v-col class="pa-0 pr-2" cols="4"> Site Name </v-col>
+                <v-col class="pa-0 pl-2" cols="8">
+                  <v-row class="rowContainerWrapper py-1">
+                    <v-select
+                      v-model="promotionObj.siteName"
+                      :readonly="!canUpdate"
+                      hide-details
+                      density="compact"
+                      variant="outlined"
+                      :items="webPromotionsSiteNamesList"
                       placeholder="Select site name"
                       :rules="[([v]) => !!v || 'This field is required']"
                       :error="isSubmitted"
@@ -1137,27 +1168,36 @@
                   cols="12"
                   style="font-weight: bold"
                 >
-                  Final Advertisement Image
-                  <!-- <v-icon
+                  <div class="d-flex align-center justify-space-between">
+                    <span>Final Advertisement Image</span>
+
+                    <!-- <v-icon
                     class="mr-3"
                     style="color: #556b78"
                     @click="selectFinalImage"
                     >mdi-upload</v-icon
                   > -->
-                  <!-- <v-btn v-if="finalImage.length === 0"
-                    variant="outlined"
-                    :color="btnColor"
-                    width="200px"
-                    style="background-color: white"
-                    @click="selectFinalImage"
-                    >Browse</v-btn
-                  >
-                  <input
-                    ref="fileInputAddFinalImage"
-                    type="file"
-                    style="display: none"
-                    @change="onFinalImageChange"
-                  /> -->
+                    <v-btn
+                      :disabled="!canUpdate"
+                      variant="outlined"
+                      :color="btnColor"
+                      width="200px"
+                      class="main-btn-theme-class"
+                      style="
+                        font-weight: 600;
+                        display: flex;
+                        background-color: white;"
+                      @click="selectFinalImage"
+                      >Browse</v-btn
+                    >
+
+                    <input
+                      ref="fileInputAddFinalImage"
+                      type="file"
+                      style="display: none"
+                      @change="onFinalImageChange"
+                    />
+                  </div>
                 </v-col>
                 <v-col class="pa-0 pl-0" cols="12">
                   <v-row class="rowContainerWrapper">
@@ -1278,7 +1318,7 @@
                           >
                             <v-icon size="60"> mdi-upload </v-icon>
                             <!-- <p>Drag and drop files here</p> -->
-                            <v-btn
+                            <!-- <v-btn
                               :disabled="!canUpdate"
                               variant="outlined"
                               :color="btnColor"
@@ -1286,13 +1326,13 @@
                               style="background-color: white"
                               @click="selectFinalImage"
                               >Browse</v-btn
-                            >
-                            <input
+                            > -->
+                            <!-- <input
                               ref="fileInputAddFinalImage"
                               type="file"
                               style="display: none"
                               @change="onFinalImageChange"
-                            />
+                            /> -->
                           </div>
                         </div>
                       </div>
@@ -1330,7 +1370,25 @@
               v-if="promotionObj.promotionType == 'Paper Advertisement'"
             >
               <div style="font-weight: bold" class="pa-0 my-3">
-                Promotion Checklist
+                <div class="d-flex align-center justify-space-between">
+                  <span>Promotion Checklist</span>
+                  <v-btn
+                    @click="
+                      showAddToCommunicationTrailDrawer =
+                        !showAddToCommunicationTrailDrawer
+                    "
+                    variant="outlined"
+                    style="
+                      font-weight: 600;
+                      display: flex;
+                      background-color: white;
+                      border-color: #e6e8eb;
+                      color: #556b78;
+                    "
+                  >
+                    Communication Trial
+                  </v-btn>
+                </div>
               </div>
               <v-col cols="12" class="pb-0">
                 <div
@@ -1383,6 +1441,33 @@
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Artwork Prepared and Approved
+                  </div>
+                </div>
+              </v-col>
+              <v-col cols="12" class="pb-0">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 2%;
+                    width: 100%;
+                  "
+                >
+                  <v-checkbox
+                    :color="primaryColor"
+                    hide-details
+                    density="compact"
+                    v-model="promotionObj.checklist.readyToPublish"
+                    @update:modelValue="
+                      checkboxValueChanged(
+                        'readyToPublish',
+                        promotionObj.checklist.readyToPublish,
+                        0
+                      )
+                    "
+                  ></v-checkbox>
+                  <div class="label-text-style" style="display: flex; gap: 5px">
+                    Campaign Ready to Publish
                   </div>
                 </div>
               </v-col>
@@ -1484,7 +1569,23 @@
               v-if="promotionObj.promotionType == 'Website Advertisement'"
             >
               <div style="font-weight: bold" class="pa-0 my-3">
-                Promotion Checklist
+                <span>Promotion Checklist</span>
+                  <v-btn
+                    @click="
+                      showAddToCommunicationTrailDrawer =
+                        !showAddToCommunicationTrailDrawer
+                    "
+                    variant="outlined"
+                    style="
+                      font-weight: 600;
+                      display: flex;
+                      background-color: white;
+                      border-color: #e6e8eb;
+                      color: #556b78;
+                    "
+                  >
+                    Communication Trial
+                  </v-btn>
               </div>
               <v-col cols="12" class="pb-0">
                 <div
@@ -1580,17 +1681,44 @@
                     :color="primaryColor"
                     hide-details
                     density="compact"
-                    v-model="promotionObj.checklist.campaignStarted"
+                    v-model="promotionObj.checklist.readyToPublish"
                     @update:modelValue="
                       checkboxValueChanged(
-                        'campaignStarted',
-                        promotionObj.checklist.campaignStarted,
+                        'readyToPublish',
+                        promotionObj.checklist.readyToPublish,
                         0
                       )
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Advertising Campaign Started
+                    Campaign Ready to Publish
+                  </div>
+                </div>
+              </v-col>
+              <v-col cols="12" class="pb-0">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 2%;
+                    width: 100%;
+                  "
+                >
+                  <v-checkbox
+                    :color="primaryColor"
+                    hide-details
+                    density="compact"
+                    v-model="promotionObj.checklist.published"
+                    @update:modelValue="
+                      checkboxValueChanged(
+                        'published',
+                        promotionObj.checklist.published,
+                        0
+                      )
+                    "
+                  ></v-checkbox>
+                  <div class="label-text-style" style="display: flex; gap: 5px">
+                    Published
                   </div>
                 </div>
               </v-col>
@@ -1634,6 +1762,33 @@
                     :color="primaryColor"
                     hide-details
                     density="compact"
+                    v-model="promotionObj.checklist.removeRequired"
+                    @update:modelValue="
+                      checkboxValueChanged(
+                        'removeRequired',
+                        promotionObj.checklist.removeRequired,
+                        0
+                      )
+                    "
+                  ></v-checkbox>
+                  <div class="label-text-style" style="display: flex; gap: 5px">
+                    Remove Advertisement
+                  </div>
+                </div>
+              </v-col>
+              <v-col cols="12" class="pb-0">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 2%;
+                    width: 100%;
+                  "
+                >
+                  <v-checkbox
+                    :color="primaryColor"
+                    hide-details
+                    density="compact"
                     v-model="promotionObj.checklist.adRemoved"
                     @update:modelValue="
                       checkboxValueChanged(
@@ -1656,7 +1811,23 @@
               "
             >
               <div style="font-weight: bold" class="pa-0 my-3">
-                Promotion Checklist
+                <span>Promotion Checklist</span>
+                  <v-btn
+                    @click="
+                      showAddToCommunicationTrailDrawer =
+                        !showAddToCommunicationTrailDrawer
+                    "
+                    variant="outlined"
+                    style="
+                      font-weight: 600;
+                      display: flex;
+                      background-color: white;
+                      border-color: #e6e8eb;
+                      color: #556b78;
+                    "
+                  >
+                    Communication Trial
+                  </v-btn>
               </div>
               <v-col cols="12" class="pb-0">
                 <div
@@ -1877,7 +2048,23 @@
             </v-col>
             <v-col cols="5" v-if="promotionObj.promotionType == 'Social Media'">
               <div style="font-weight: bold" class="pa-0 my-3">
-                Promotion Checklist
+                <span>Promotion Checklist</span>
+                  <v-btn
+                    @click="
+                      showAddToCommunicationTrailDrawer =
+                        !showAddToCommunicationTrailDrawer
+                    "
+                    variant="outlined"
+                    style="
+                      font-weight: 600;
+                      display: flex;
+                      background-color: white;
+                      border-color: #e6e8eb;
+                      color: #556b78;
+                    "
+                  >
+                    Communication Trial
+                  </v-btn>
               </div>
               <v-col cols="12" class="pb-0">
                 <div
@@ -2081,6 +2268,60 @@
                     :color="primaryColor"
                     hide-details
                     density="compact"
+                    v-model="promotionObj.checklist.readyToPost"
+                    @update:modelValue="
+                      checkboxValueChanged(
+                        'readyToPost',
+                        promotionObj.checklist.readyToPost,
+                        0
+                      )
+                    "
+                  ></v-checkbox>
+                  <div class="label-text-style" style="display: flex; gap: 5px">
+                    Advertising Ready to Post
+                  </div>
+                </div>
+              </v-col>
+              <v-col cols="12" class="pb-0">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 2%;
+                    width: 100%;
+                  "
+                >
+                  <v-checkbox
+                    :color="primaryColor"
+                    hide-details
+                    density="compact"
+                    v-model="promotionObj.checklist.Posted"
+                    @update:modelValue="
+                      checkboxValueChanged(
+                        'Posted',
+                        promotionObj.checklist.Posted,
+                        0
+                      )
+                    "
+                  ></v-checkbox>
+                  <div class="label-text-style" style="display: flex; gap: 5px">
+                    Posted
+                  </div>
+                </div>
+              </v-col>
+              <v-col cols="12" class="pb-0">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 2%;
+                    width: 100%;
+                  "
+                >
+                  <v-checkbox
+                    :color="primaryColor"
+                    hide-details
+                    density="compact"
                     v-model="promotionObj.checklist.campaignStarted"
                     @update:modelValue="
                       checkboxValueChanged(
@@ -2091,7 +2332,7 @@
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Advertising Campaign Started
+                    Paid Campaign Started
                   </div>
                 </div>
               </v-col>
@@ -3830,9 +4071,7 @@
   >
     <v-card>
       <v-toolbar color="primaryColor" density="compact" :flat="true">
-        <v-toolbar-title
-          >Notify Agent</v-toolbar-title
-        >
+        <v-toolbar-title>Notify Agent</v-toolbar-title>
         <v-spacer></v-spacer>
         <v-btn icon="mdi-close" @click="closeNotifyAgentDialog"></v-btn>
         <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
@@ -3881,6 +4120,10 @@
       </v-card-actions>
     </v-card>
   </v-dialog>
+  <AddToCommunicationTrailDrawer
+    :showAddToCommunicationTrailDrawer="showAddToCommunicationTrailDrawer"
+    @close-navigation-drawer-emitted="closeNavigation"
+  />
   <!-- <RichTextEditorPopup
     v-model="showRichTextEditorPopup"
     :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
@@ -3905,6 +4148,7 @@ import { CommonEnums, RichTextEditorEnums } from "@/commons/enums";
 import AdContentPopup from "./AdContentPopup.vue";
 //import PropertyInfoComponent from "@/components/properties/PropertyInfoComponent.vue";
 import { QuillEditor } from "@vueup/vue-quill";
+import AddToCommunicationTrailDrawer from "./AddToCommunicationTrailDrawer.vue";
 
 export default {
   data() {
@@ -3944,7 +4188,7 @@ export default {
           attachments: [],
         },
         checklist: {},
-        finalAdImage: null,
+        finalAdImages: [],
         adLink: "",
       },
       id: "",
@@ -3964,6 +4208,7 @@ export default {
       attachments: [],
       propertyImages: [],
       prevAttachments: null,
+      prevFinalImages: null,
       attachmentsTableHeaders: [
         {
           title: "Name",
@@ -4017,6 +4262,7 @@ export default {
       selectedCarrier: [],
       selectedTargetAudience: [],
       siteNamesList: [],
+      webPromotionsSiteNamesList: [],
       platformNamesList: [],
       adSizeList: [],
       demographicsList: ["Location", "Age", "Gender"],
@@ -4039,8 +4285,9 @@ export default {
       NotifyAgentDialog: false,
       agentEmail: "",
       primaryTo: [],
-      emailSubject:"Ready to Publish",
-      emailTempalteDetailBody: "The promotion item is ready to publish."
+      emailSubject: "Ready to Publish",
+      emailTempalteDetailBody: "The promotion item is ready to publish.",
+      showAddToCommunicationTrailDrawer: false,
     };
   },
   props: {
@@ -4228,6 +4475,7 @@ export default {
     //PropertyInfoComponent,
     QuillEditor,
     AdContentPopup,
+    AddToCommunicationTrailDrawer,
   },
   emits: ["addButtonDisable", "updatePromotionsList"],
   async created() {
@@ -4378,7 +4626,7 @@ export default {
       if (this.$refs.formPromotion.validate()) {
         this.setProcessing(true);
         this.promotionObj.adContent.attachments = this.attachments;
-        this.promotionObj.finalAdImage = this.finalImage[0];
+        this.promotionObj.finalAdImages = this.finalImage;
         // if (
         //   this.promotionObj.publishDate == null ||
         //   this.promotionObj.publishDate == 0
@@ -4460,7 +4708,7 @@ export default {
           this.promotionObj.adContent.attachments = this.attachments;
         }
 
-        this.promotionObj.finalAdImage = this.finalImage[0];
+        this.promotionObj.finalAdImages = this.finalImage;
         this.finalImage = [];
         // if (
         //   this.promotionObj.publishDate == null ||
@@ -4609,7 +4857,7 @@ export default {
           options,
           (response) => {
             this.tempChecklistValues.forEach((item) => {
-              if (item.key == "contentApproved") {
+              if (item.key == "readyToPublish" || item.key == "readyToPost") {
                 console.log("NotifyAgentDialog:", item.key);
                 this.NotifyAgentDialog = true;
               } else {
@@ -4787,7 +5035,7 @@ export default {
     //     );
     //   }
     // },
-    checkPublishReady() {
+    async checkPublishReady() {
       switch (this.promotionObj.promotionType) {
         case "Paper Advertisement":
           if (
@@ -5224,21 +5472,21 @@ export default {
             "Get Promotion: this.tempDesignCost",
             this.tempDesignCost
           );
-          if (!this.promotionObj.finalAdImage) {
+          if (!this.promotionObj.finalAdImages) {
             this.finalImage = [];
           } else {
             this.isUpdatedFinalAdImage = true;
-            if (this.promotionObj.finalAdImage == {}) {
+            if (this.promotionObj.finalAdImages.length == 0) {
               this.finalImage = [];
             } else {
               this.finalImage = [];
               // this.getImage(this.promotionObj.finalAdImage.documentId);
-
-              this.finalImage.push(this.promotionObj.finalAdImage);
+              this.finalImage = this.promotionObj.finalAdImages;
+              //this.finalImage.push(this.promotionObj.finalAdImages);
             }
           }
           console.log("???????????????????tempDesignCost", this.tempDesignCost);
-          console.log("final image get", this.finalAdImage);
+          console.log("final image get", this.finalImage);
           //this.finalImage = this.promotionObj.finalAdImage;
 
           if (
@@ -5255,7 +5503,7 @@ export default {
             }
           }
           if (this.promotionObj.promotionType == "Website Advertisement") {
-            this.getCommon(CommonEnums.PROMOTION_SITE_NAMES);
+            await this.getCommon(CommonEnums.PROMOTION_SITE_NAMES);
             //this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
             console.log("AAAAAAA", this.promotionObj.checklist.headingApproved);
             if (this.promotionObj.checklist.headingApproved === true) {
@@ -5266,9 +5514,12 @@ export default {
             this.promotionObj.promotionType ==
             "Website Advertisement Promotions"
           ) {
-            await this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
+            await this.getCommon(
+              CommonEnums.PROMOTION_WEB_PROMOTION_SITE_NAMES
+            );
+            //await this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
             if (this.promotionObj.checklist.headingApproved === true) {
-              console.log("PROMOTION_WEB_ADSIZES");
+              console.log("PROMOTION_WEB_PROMOTION_SITE_NAMES");
               this.canUpdate = false;
             }
           }
@@ -5394,8 +5645,8 @@ export default {
         await this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
       }
       if (type == "Website Advertisement Promotions") {
-        console.log("Inside Web ad");
-        await this.getCommon(CommonEnums.PROMOTION_SITE_NAMES);
+        console.log("Inside Web ad Promotions");
+        await this.getCommon(CommonEnums.PROMOTION_WEB_PROMOTION_SITE_NAMES);
         //await this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
         if (this.promotionObj.checklist.headingApproved === true) {
           this.canUpdate = false;
@@ -5506,8 +5757,8 @@ export default {
       // console.log("Select file");
       this.$refs.fileInputAddDocument.click();
     },
-    selectFinalImage() {
-      this.checkPublishReady();
+    async selectFinalImage() {
+      await this.checkPublishReady();
       if (this.isRequiredFilled) {
         this.$refs.fileInputAddFinalImage.click();
       } else {
@@ -5893,7 +6144,7 @@ export default {
         case "Website Advertisement Promotions":
           if (this.addItemObj.title == "Site Names") {
             if (
-              this.siteNamesList.some(
+              this.webPromotionsSiteNamesList.some(
                 (feature) =>
                   feature.toLowerCase().replace(/\s+/g, "") ===
                   this.inputMsg.trim().toLowerCase().replace(/\s+/g, "")
@@ -5903,7 +6154,7 @@ export default {
             } else {
               this.createCommon(
                 this.addItemObj.value,
-                CommonEnums.PROMOTION_SITE_NAMES
+                CommonEnums.PROMOTION_WEB_PROMOTION_SITE_NAMES
               );
             }
           }
@@ -6083,6 +6334,14 @@ export default {
               console.log("Site name List", res.data);
               break;
 
+            case CommonEnums.PROMOTION_WEB_PROMOTION_SITE_NAMES:
+              this.webPromotionsSiteNamesList = [];
+              data.forEach((element) => {
+                this.webPromotionsSiteNamesList.push(element);
+              });
+              console.log("Site name List", res.data);
+              break;
+
             case CommonEnums.PROMOTION_WEB_ADSIZES:
               this.adSizeList = [];
               console.log("WEB_ADSIZES List", res.data);
@@ -6200,16 +6459,25 @@ export default {
       this.isattachnemt = hasChanged;
     },
     isfinalAdImageChanged() {
-      const newImage = this.finalImage[0]?.documentId || null;
-      const prevImage = this.promotionObj.finalAdImage?.documentId || null;
+       const newImages = this.finalImage || [];
+       const prevImages = this.promotionObj.finalAdImages || null;
+       const hasChanged = prevImages.some(
+        (prev) =>
+          !newImages.some(
+            (newAtt) => newAtt.documentId === prev.documentId
+          )
+      );
+      return hasChanged;
+      // const newImage = this.finalImage[0]?.documentId || null;
+      // const prevImage = this.promotionObj.finalAdImages?.documentId || null;
 
-      if (prevImage && newImage) {
-        return newImage != prevImage;
-      } else if ((prevImage && !newImage) || (!prevImage && newImage)) {
-        return true;
-      } else {
-        return false;
-      }
+      // if (prevImage && newImage) {
+      //   return newImage != prevImage;
+      // } else if ((prevImage && !newImage) || (!prevImage && newImage)) {
+      //   return true;
+      // } else {
+      //   return false;
+      // }
     },
     handleResize() {
       this.$nextTick(() => {
@@ -6247,10 +6515,11 @@ export default {
       return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     },
     async sendEmail() {
-
       this.primaryTo.push(this.agentEmail);
-      console.log("login user Email1 to promotion", sessionStorage.getItem("userEmail"));
-
+      console.log(
+        "login user Email1 to promotion",
+        sessionStorage.getItem("userEmail")
+      );
 
       this.userEmail = sessionStorage.getItem("userEmail")
         ? sessionStorage.getItem("userEmail")
@@ -6356,7 +6625,9 @@ export default {
         console.log(emailString);
 
         // Encode email in Base64 URL-safe format
-        const base64EncodedEmail = btoa(unescape(encodeURIComponent(emailString)))
+        const base64EncodedEmail = btoa(
+          unescape(encodeURIComponent(emailString))
+        )
           .replace(/\+/g, "-")
           .replace(/\//g, "_")
           .replace(/=+$/, "");
@@ -6371,7 +6642,6 @@ export default {
           message: "Sending email...",
           toastId: "00001",
         });
-
 
         Service.sendEmail(
           options,
@@ -6418,6 +6688,10 @@ export default {
     cancelNotifyAgentDialog() {
       this.NotifyAgentDialog = false;
       this.agentEmail = "";
+    },
+    closeNavigation() {
+      this.showAddToCommunicationTrailDrawer = false;
+      //   this.statusObj = {};
     },
   },
 };
