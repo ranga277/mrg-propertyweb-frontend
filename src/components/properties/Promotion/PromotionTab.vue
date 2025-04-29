@@ -317,6 +317,7 @@
                   <v-date-input
                     v-model="dates"
                     label="Select Dates"
+                    :readonly="!canUpdate"
                     multiple
                     variant="outlined"
                     density="compact"
@@ -366,6 +367,7 @@
                     variant="outlined"
                     density="compact"
                     hide-details
+                    :readonly="!canUpdate"
                     class="multi-line-dates mb-1"
                     prepend-icon=""
                     append-inner-icon="mdi-calendar"
@@ -619,8 +621,8 @@
                           class="justify-center align-center"
                         >
                           <td
-                            style="white-space: nowrap"
-                            class="ma-0 pa-1 text-center align-center justify-center"
+                            style="white-space: nowrap; align-content: start"
+                            class="ma-0 py-0 px-1 text-center align-center justify-center"
                           >
                             <v-date-input
                               density="compact"
@@ -666,7 +668,7 @@
 
                           <td>
                             <v-btn
-                              @click="deleteRow('frequencyList',index)"
+                              @click="deleteRow('frequencyList', index)"
                               class="main-txt-color-class"
                               flat
                               style="
@@ -788,8 +790,8 @@
                           :key="index"
                         >
                           <td
-                            style="white-space: nowrap"
-                            class="ma-0 pa-1 text-center align-center justify-center"
+                            style="white-space: nowrap; align-content: start"
+                            class="ma-0 py-0 px-1 text-center align-center justify-center"
                           >
                             <v-select
                               v-model="row.demographic"
@@ -821,7 +823,7 @@
 
                           <td>
                             <v-btn
-                              @click="deleteRow('DemographicsEntryList',index)"
+                              @click="deleteRow('DemographicsEntryList', index)"
                               class="main-txt-color-class"
                               flat
                               style="
@@ -4359,6 +4361,7 @@
           width="200px"
           variant="flat"
           rounded
+          :disabled="!canUpdate"
           @click="saveAdTemplateDialog"
         >
           Save
@@ -4596,6 +4599,7 @@
     </v-card>
   </v-dialog>
   <AddToCommunicationTrailDrawer
+    :promotionObj="promotionObj"
     :showAddToCommunicationTrailDrawer="showAddToCommunicationTrailDrawer"
     @close-navigation-drawer-emitted="closeNavigation"
   />
@@ -4624,6 +4628,7 @@ import AdContentPopup from "./AdContentPopup.vue";
 //import PropertyInfoComponent from "@/components/properties/PropertyInfoComponent.vue";
 import { QuillEditor } from "@vueup/vue-quill";
 import AddToCommunicationTrailDrawer from "./AddToCommunicationTrailDrawer.vue";
+import { mapGetters } from "vuex";
 
 export default {
   data() {
@@ -4786,6 +4791,7 @@ export default {
     propertyProjectDetailObj: Object,
   },
   computed: {
+    ...mapGetters(["getUser"]),
     isPromotionChanged() {
       // console.log(
       //   "PromotionObj publishTime",
@@ -5157,14 +5163,19 @@ export default {
         this.promotionObj.demographics = this.selectedDemographics;
         this.promotionObj.carrier = this.selectedCarrier;
         this.promotionObj.targetAudience = this.selectedTargetAudience;
-        this.frequencyList.forEach((item) => {
-          if (item.startDate == null || item.startDate == 0) {
-            item.startDate = 0;
-          } else {
-            const dateEpoch = new Date(item.startDate).getTime() / 1000;
-            item.startDate = dateEpoch;
-          }
-        });
+        if (
+          this.promotionObj.promotionType == "Social Media" &&
+          this.frequencyList
+        ) {
+          this.frequencyList.forEach((item) => {
+            if (item.startDate == null || item.startDate == 0) {
+              item.startDate = 0;
+            } else {
+              const dateEpoch = new Date(item.startDate).getTime() / 1000;
+              item.startDate = dateEpoch;
+            }
+          });
+        }
         this.promotionObj.socialMediaFrequency = this.frequencyList;
         this.promotionObj.demographics = this.DemographicsEntryList;
         this.promotionObj.promotionPlanId = this.promotionPlanId;
@@ -5273,14 +5284,19 @@ export default {
         this.promotionObj.demographics = this.selectedDemographics;
         this.promotionObj.carrier = this.selectedCarrier;
         this.promotionObj.targetAudience = this.selectedTargetAudience;
-        this.frequencyList.forEach((item) => {
-          if (item.startDate == null || item.startDate == 0) {
-            item.startDate = 0;
-          } else {
-            const dateEpoch = new Date(item.startDate).getTime() / 1000;
-            item.startDate = dateEpoch;
-          }
-        });
+        if (
+          this.promotionObj.promotionType == "Social Media" &&
+          this.frequencyList
+        ) {
+          this.frequencyList.forEach((item) => {
+            if (item.startDate == null || item.startDate == 0) {
+              item.startDate = 0;
+            } else {
+              const dateEpoch = new Date(item.startDate).getTime() / 1000;
+              item.startDate = dateEpoch;
+            }
+          });
+        }
 
         this.promotionObj.socialMediaFrequency = this.frequencyList;
         this.promotionObj.demographics = this.DemographicsEntryList;
@@ -7037,24 +7053,55 @@ export default {
         ? sessionStorage.getItem("userEmail")
         : null;
       console.log("login user Email2  to promotion", this.userEmail);
-      //             const encodedBody = btoa(
-      //   new TextEncoder().encode(this.emailTempalteDetailBody).reduce((data, byte) => data + String.fromCharCode(byte), "")
-      // );
 
       if (this.userEmail) {
-        // console.log("hiii")
-        //         const email = [
-        //           "To: mrana@ou.ac.lk",
-        //           "From: me",
-        //           "Subject: Test Email",
-        //           "MIME-Version: 1.0",
-        //           "Content-Type: text/plain; charset=UTF-8",
-        //           "",
-        //           "Hello, this is a test email.",
-        //         ].join("\n");
-        //       const Icc = this.selectedEmailType && this.commissionAgreemetICC[this.selectedEmailType]
-        // ? ","+ this.commissionAgreemetICC[this.selectedEmailType].join(",")
-        // : "";
+        switch (this.promotionObj.promotionType) {
+          case "Paper Advertisement":
+            this.emailTempalteDetailBody = `
+              <p>Dear Agent,</p>
+              <p>The following promotion is now ready to be published:</p>
+              <ul>
+                <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
+                <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
+                <li><strong>Paper Name:</strong> ${this.promotionObj.paperName}</li>
+              </ul>
+              <p>Please proceed with the publication process.</p>
+              <p>Regards,<br/>${this.getUser.username}</p>
+              `;
+            break;
+
+          case "Website Advertisement":
+          case "Website Advertisement Promotions":
+            this.emailTempalteDetailBody = `
+              <p>Dear Agent,</p>
+              <p>The following promotion is now ready to be published:</p>
+              <ul>
+                <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
+                <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
+                <li><strong>Site Name:</strong> ${this.promotionObj.siteName}</li>
+              </ul>
+              <p>Please proceed with the publication process.</p>
+              <p>Regards,<br/>${this.getUser.username}</p>
+            `;
+            break;
+
+          case "Social Media":
+            this.emailTempalteDetailBody = `
+              <p>Dear Agent,</p>
+              <p>The following advertisement is now ready to be post:</p>
+              <ul>
+                <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
+                <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
+                <li><strong>Platform Name:</strong> ${this.promotionObj.platformName}</li>
+              </ul>
+              <p>Please proceed with the posting process.</p>
+              <p>Regards,<br/>${this.getUser.username}</p>
+            `;
+            break;
+
+          default:
+            break;
+        }
 
         const boundary = "boundary_string";
         const email = [
@@ -7071,65 +7118,6 @@ export default {
           "",
           this.emailTempalteDetailBody,
         ];
-        // ].join("\n");
-        // console.log(email);
-
-        // if (this.files.length > 0) {
-        //   for (const attachment of this.files) {
-        //     try {
-        //       const base64Content = await this.fileToBase64(attachment); // Convert file to Base64
-        //       email.push(
-        //         "--" + boundary,
-        //         `Content-Type: ${attachment.type}; name="${attachment.name}"`,
-        //         "Content-Transfer-Encoding: base64",
-        //         `Content-Disposition: attachment; filename="${attachment.name}"`,
-        //         "",
-        //         base64Content
-        //       );
-        //     } catch (error) {
-        //       console.error("Error converting file to Base64:", error);
-        //       EventBus.emit("showToast", {
-        //         type: "error",
-        //         message: "Failed to process attachments.",
-        //         toastId: "00004",
-        //       });
-        //       return;
-        //     }
-        //     // Close the email boundary
-        //     // email.push("--boundary_string--");
-        //   }
-        // }
-        // email.push("--" + boundary + "--");
-        // const boundary = "boundary_string";
-        // const email = [
-        //   "To: madu92rana@gmail.com",
-        //   "From: mrana@ou.ac.lk",
-        //   "Subject: Property Agreement and Attachments",
-        //   "MIME-Version: 1.0",
-        //   "Content-Type: multipart/mixed; boundary=" + boundary,
-        //   "",
-        //   "--" + boundary,
-        //   "Content-Type: text/plain; charset=UTF-8",
-        //   "",
-        //   "If the property remains unsold 12 months from the commencement of this agreement, you may simply notify us via email to cancel the agreed arrangements at no risk to you.",
-        //   "",
-        //   "We have also attached our company profile and testimonials along with the ISO 9001:2015 accreditation for your reference. Please feel free to contact us if you require further clarifications on the matter and we are glad to explain.",
-        //   "",
-        //   "Upon receiving your consent and full property information, we will be in touch with you on further action.",
-        //   "",
-        //   "Google Reviews by our valued clients: https://cutt.ly/ZH5iMgS",
-        //   "Client Testimonials: https://cutt.ly/qH5F2zi",
-        //   "",
-        //   "Kind regards,",
-        //   "",
-        //   "--" + boundary,
-        //   "Content-Type: image/png; name=image6.png",
-        //   "Content-Transfer-Encoding: base64",
-        //   "Content-Disposition: attachment; filename=image6.png",
-        //   "",
-        //   "iVBORw0KGgoAAAANSUhEUgAAA3IAAAJOCAYAAADyGDWDAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAP+lSURBVHhe7P0LtyTJku4H3eq6P1MPLmpRoogXQWAwAMGnCILUokRioL87XaX97W3mbu4Zeep03x5M38HsTA97m5t7eHhknDx16sv/6R/+8+9/eMQXH7+LhBv4UjYfY0/jFdw01gEFk+bQXfjmHt6UJ3xRgu/fvy/6Gaz+hvt3Xop/zFBjBfYYcqC+Lx31mPq1sfXh2/7lp5+WLvj2hy9djFQzz0/LRzpsS5bNzpE5dtxP5NL4vn75yfGdA/+fRL9Ij+pr+X8tHzd0riUFOR+HUZ/Hr/c3iZyGb5K/ifmm18/ScR6/lV0jc+h3JYU6xk0x1pM8QL/mwZCgBTlcrLIo5VQzLz6vJOhzO87xOhdF6b9t1MC6D49NGH7NN+iiNVDPmfmmk9cLZsRUDy+IVse8X+B4JXPerknEo7TYGSoaojkozyU3OqSvqba1/zlnjKPGUh7T3jZXN3zSaadm9W0LATMO3nMZhdadJC0+dKxNrhtTmsOhe3ym6sfxyOm6DIWKhXqva1+9WAdcGysAm96ksWbEooF0F8DzzluD7f3F67Fslr+pXiaDBi8dshZEu9ZY2UxF+gqyXYeqBMOa3R5B6yHNu3QkxlIteju1l4+ALvvaAAdf1El5Vy4E5jHXdrUyEYOf82DX+e06vC+y2ZhPjuZdh5KseojF1rmRzUeOPvwflNe+5DOrfizLhmcY09RnafWL4vQPzduCeeDzXDzo3MAceSydtgPDx+NlrRQmb8ixvZ1vyAcvUNtaV/A6Zk2Vrlw7Jiv2AajLd2J6+",
-        //   "--" + boundary + "--"
-        // ];
 
         // Join the email parts into a single string
         email.push("--" + boundary + "--");
@@ -7216,11 +7204,15 @@ export default {
     },
     deleteRow(array, index) {
       if (array === "frequencyList" && index >= 0 && index < array.length) {
-      this.frequencyList.splice(index, 1);
-    }
-    if (array === "DemographicsEntryList" && index >= 0 && index < array.length) {
-      this.DemographicsEntryList.splice(index, 1);
-    }
+        this.frequencyList.splice(index, 1);
+      }
+      if (
+        array === "DemographicsEntryList" &&
+        index >= 0 &&
+        index < array.length
+      ) {
+        this.DemographicsEntryList.splice(index, 1);
+      }
     },
     closeAddFrequencyDialog() {
       this.viewAddFrequencyDialog = false;

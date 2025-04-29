@@ -27,28 +27,26 @@
     <v-divider style="flex: 0"></v-divider>
     <div class="pa-4" style="flex: 1 0 auto; overflow-y: auto; height: 100px">
       <div class="mb-2" style="font-weight: bold">Receiver</div>
-            <v-text-field
-              class="custom-error-field mb-3"
-              hide-details
-              variant="outlined"
-              density="compact"
-              v-model="receiverEmail"
-              placeholder="Add the email"
-              required
-              
-            >
-            </v-text-field>
+      <v-text-field
+        class="custom-error-field mb-3"
+        hide-details
+        variant="outlined"
+        density="compact"
+        v-model="receiverEmail"
+        placeholder="Add the email"
+        required
+      >
+      </v-text-field>
       <div class="mb-2" style="font-weight: bold">Comment</div>
       <v-textarea
-                    type="text"
-                    placeholder="Type your comment here..."
-                    v-model="comment"
-                    density="compact"
-                    rows="2"
-                    variant="outlined"
-                    hide-details
-                  ></v-textarea>
-      
+        type="text"
+        placeholder="Type your comment here..."
+        v-model="comment"
+        density="compact"
+        rows="2"
+        variant="outlined"
+        hide-details
+      ></v-textarea>
     </div>
     <div
       class="pa-3 list-wrapper-background-color"
@@ -76,7 +74,6 @@
     </div>
     <!-- {{ selectedStatus }} -->
   </v-navigation-drawer>
-  
 </template>
 
 <script>
@@ -94,11 +91,14 @@ export default {
       selectedStatus: {},
       showDialog: false,
       receiverEmail: "",
-      comment: ""
+      comment: "",
+      primaryTo: [],
+      emailSubject: "Notification Regarding Promotional Item",
     };
   },
   props: {
     showAddToCommunicationTrailDrawer: Boolean,
+    promotionObj: Object,
   },
   watch: {
     showAddToCommunicationTrailDrawer: function (val) {
@@ -108,7 +108,7 @@ export default {
       }
     },
   },
-  emits: ["close-navigation-drawer-emitted", "refresh-statuses-emitted"],
+  emits: ["close-navigation-drawer-emitted", "send-mail-emitted"],
   computed: {
     ...mapGetters(["getUser"]),
   },
@@ -123,175 +123,144 @@ export default {
       }
       return filteredData;
     },
-    saveChanges() {
-      switch (this.stateChangeType) {
-        case "SELLERS":
-          this.setSellerStatus();
-          break;
+    async saveChanges() {
+      console.log("Inside save changes");
+      await this.sendEmail();
+    },
+    async sendEmail() {
+      this.primaryTo.push(this.receiverEmail);
+      console.log(
+        "login user Email1 to promotion",
+        sessionStorage.getItem("userEmail")
+      );
 
-        case "BUYERS":
-          this.setBuyerStatus();
-          break;
-        case "AGENTS":
-          this.setAgentStatus();
-          break;
-        case "STAFF":
-          this.setStaffStatus();
-          break;
-        // case "PROPERTY":
-        //   this.setPropertyStatus();
-        //   break;
+      this.userEmail = sessionStorage.getItem("userEmail")
+        ? sessionStorage.getItem("userEmail")
+        : null; 
+      console.log("login user Email2  to promotion", this.userEmail);
 
-        default:
-          break;
+      if (this.userEmail) {
+        switch (this.promotionObj.promotionType) {
+          case "Paper Advertisement":
+            this.emailTempalteDetailBody = `
+              <ul>
+                <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
+                <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
+                <li><strong>Paper Name:</strong> ${this.promotionObj.paperName}</li>
+              </ul>
+              <p>${this.comment}</p>
+              <p>Regards,<br/>${this.getUser.username}</p>
+              `;
+            break;
+
+          case "Website Advertisement":
+          case "Website Advertisement Promotions":
+            this.emailTempalteDetailBody = `
+              <ul>
+                <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
+                <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
+                <li><strong>Site Name:</strong> ${this.promotionObj.siteName}</li>
+              </ul>
+              <p>${this.comment}</p>
+              <p>Regards,<br/>${this.getUser.username}</p>
+            `;
+            break;
+
+          case "Social Media":
+            this.emailTempalteDetailBody = `
+              <ul>
+                <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
+                <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
+                <li><strong>Platform Name:</strong> ${this.promotionObj.platformName}</li>
+              </ul>
+              <p>${this.comment}</p>
+              <p>Regards,<br/>${this.getUser.username}</p>
+            `;
+            break;
+
+          default:
+            break;
+        }
+
+        const boundary = "boundary_string";
+        const email = [
+          "To: " + this.primaryTo.join(", "),
+          "From:" + this.userEmail,
+          //"Cc:" + this.ccTo.join(",") + "," + this.IccTo.join(","),
+          "Subject:" + this.emailSubject,
+          "MIME-Version: 1.0",
+          // "Content-Type: text/html; charset=UTF-8",
+          "Content-Type: multipart/mixed; boundary=" + boundary,
+          "",
+          "--" + boundary,
+          "Content-Type: text/html; charset=UTF-8",
+          "",
+          this.emailTempalteDetailBody,
+        ];
+
+        // Join the email parts into a single string
+        email.push("--" + boundary + "--");
+        const emailString = email.join("\n");
+        console.log(emailString);
+
+        // Encode email in Base64 URL-safe format
+        const base64EncodedEmail = btoa(
+          unescape(encodeURIComponent(emailString))
+        )
+          .replace(/\+/g, "-")
+          .replace(/\//g, "_")
+          .replace(/=+$/, "");
+
+        const options = {
+          data: JSON.stringify({
+            raw: base64EncodedEmail,
+          }),
+        };
+        EventBus.emit("showToast", {
+          type: "loading",
+          message: "Sending email...",
+          toastId: "00001",
+        });
+
+        Service.sendEmail(
+          options,
+          (response) => {
+            EventBus.emit("showToast", {
+              type: "update",
+              message: "Email sent! " + response.data.labelIds[0],
+              toastId: "00001",
+              updateTo: "success",
+              autoClose: 5000,
+            });
+            this.comment = "";
+            this.receiverEmail = "";
+            this.selectedEmailType = null;
+            this.files = [];
+            this.primaryTo = this.primaryToEmails;
+            this.ccTo = this.ccToEmails;
+            this.IccTo = null;
+            this.NotifyAgentDialog = false;
+          },
+          (error) => {
+            EventBus.emit("showToast", {
+              type: "update",
+              message: error,
+              toastId: "00001",
+              updateTo: "error",
+              autoClose: 5000,
+            });
+            console.log("Error creating event:", error);
+          }
+        );
+      } else {
+        EventBus.emit("showToast", {
+          type: "error",
+          message: "You are not logged into your Gmail account.",
+          toastId: "00003",
+        });
       }
     },
-    setPropertyStatus() {
-      const options = {
-        id: this.itemId,
-        data: {
-          status: this.selectedStatus.value,
-        },
-      };
 
-      Service.setPropertyStatus(
-        options,
-        (response) => {
-          if (response) {
-            this.$emit("refresh-statuses-emitted");
-            this.Alert.success("Status changed successfully!", false);
-            EventBus.emit(
-              "property-status-change-emitted",
-              this.selectedStatus.value
-            );
-            this.closeNavigation();
-          }
-        },
-        (error) => {
-          this.Alert.error(
-            error.response
-              ? error.response.data.fault.description
-              : "Something went wrong !",
-            true
-          );
-        }
-      );
-    },
-    setSellerStatus() {
-      const options = {
-        id: this.itemId,
-        data: {
-          status: this.selectedStatus.value,
-        },
-      };
-
-      Service.setSellerStatus(
-        options,
-        (response) => {
-          if (response) {
-            this.$emit("refresh-statuses-emitted");
-            this.Alert.success("Status changed successfully!", false);
-            this.closeNavigation();
-          }
-        },
-        (error) => {
-          if (error.response.data.fault.code == 515) {
-            this.showDialog = true;
-          } else {
-            this.Alert.error(
-            error.response
-              ? error.response.data.fault.description
-              : "Something went wrong !",
-            true
-          );
-          }
-        }
-      );
-    },
-    setBuyerStatus() {
-      const options = {
-        id: this.itemId,
-        data: {
-          status: this.selectedStatus.value,
-        },
-      };
-
-      Service.setBuyerStatus(
-        options,
-        (response) => {
-          if (response) {
-            this.$emit("refresh-statuses-emitted");
-            this.Alert.success("Status changed successfully!", false);
-            this.closeNavigation();
-          }
-        },
-        (error) => {
-          this.Alert.error(
-            error.response
-              ? error.response.data.fault.description
-              : "Something went wrong !",
-            true
-          );
-        }
-      );
-    },
-    setAgentStatus() {
-      const options = {
-        id: this.itemId,
-        data: {
-          status: this.selectedStatus.value,
-        },
-      };
-
-      Service.setAgentStatus(
-        options,
-        (response) => {
-          if (response) {
-            this.$emit("refresh-statuses-emitted");
-            this.Alert.success("Status changed successfully!", false);
-            this.closeNavigation();
-          }
-        },
-        (error) => {
-          this.Alert.error(
-            error.response
-              ? error.response.data.fault.description
-              : "Something went wrong !",
-            true
-          );
-        }
-      );
-    },
-    setStaffStatus() {
-      const options = {
-        id: this.itemId,
-        data: {
-          status: this.selectedStatus.value,
-        },
-      };
-
-      Service.setStaffStatus(
-        options,
-        (response) => {
-          if (response) {
-            this.$emit("refresh-statuses-emitted");
-            this.Alert.success("Status changed successfully!", false);
-            this.closeNavigation();
-          }
-        },
-        (error) => {
-          this.Alert.error(
-            error.response
-              ? error.response.data.fault.description
-              : "Something went wrong !",
-            true
-          );
-        }
-      );
-    },
-    statusSelectedFunc(item) {
-      this.selectedStatus = item;
-    },
     closeNavigation() {
       this.drawer = false;
       this.selectedStatus = {};
