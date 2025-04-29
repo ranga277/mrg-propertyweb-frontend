@@ -168,11 +168,7 @@
                 </v-col> -->
               </v-row>
               <v-row
-                v-if="
-                  promotionObj.promotionType == 'Website Advertisement' ||
-                  promotionObj.promotionType ==
-                    'Website Advertisement Promotions'
-                "
+                v-if="promotionObj.promotionType == 'Website Advertisement'"
                 class="rowContainerWrapper py-1"
                 style="display: flex; align-items: center"
               >
@@ -186,6 +182,41 @@
                       density="compact"
                       variant="outlined"
                       :items="siteNamesList"
+                      placeholder="Select site name"
+                      :rules="[([v]) => !!v || 'This field is required']"
+                      :error="isSubmitted"
+                      :error-messages="
+                        isSubmitted ? 'This field is required' : ''
+                      "
+                    ></v-select>
+                    <v-icon
+                      :color="primaryColor"
+                      :disabled="!canUpdate"
+                      size="40"
+                      @click="addNewItem('Site Names')"
+                      >mdi-plus</v-icon
+                    >
+                  </v-row>
+                </v-col>
+              </v-row>
+              <v-row
+                v-if="
+                  promotionObj.promotionType ==
+                  'Website Advertisement Promotions'
+                "
+                class="rowContainerWrapper py-1"
+                style="display: flex; align-items: center"
+              >
+                <v-col class="pa-0 pr-2" cols="4"> Site Name </v-col>
+                <v-col class="pa-0 pl-2" cols="8">
+                  <v-row class="rowContainerWrapper py-1">
+                    <v-select
+                      v-model="promotionObj.siteName"
+                      :readonly="!canUpdate"
+                      hide-details
+                      density="compact"
+                      variant="outlined"
+                      :items="webPromotionsSiteNamesList"
                       placeholder="Select site name"
                       :rules="[([v]) => !!v || 'This field is required']"
                       :error="isSubmitted"
@@ -537,10 +568,121 @@
                 class="rowContainerWrapper py-1"
                 style="display: flex; align-items: center"
               >
-                <v-col class="pa-0 pr-2" cols="4"> Frequency </v-col>
-                <v-col class="pa-0 pl-2" cols="8">
+                <v-col class="pa-0 pr-2" cols="12"> Frequency </v-col>
+                <v-col class="pa-0 pl-2" cols="12">
                   <v-row class="rowContainerWrapper py-1">
-                    <v-autocomplete
+                    <v-table
+                      density="compact"
+                      style="
+                        width: 100%;
+                        table-layout: auto;
+                        border-radius: 10px;
+                        flex: 1 0 auto;
+                        overflow-y: auto;
+                        border: 1px solid #dcdcdc;
+                      "
+                    >
+                      <thead>
+                        <tr>
+                          <th
+                            class="text-left text-center"
+                            style="width: 100%; table-layout: auto"
+                          >
+                            Start Date
+                          </th>
+                          <th class="text-left">Number of Days</th>
+                          <th class="text-left">Amount (USD)</th>
+                          <th class="text-left text-center">
+                            <v-icon
+                              :color="primaryColor"
+                              :disabled="!canUpdate"
+                              size="40"
+                              @click="viewAddFrequencyDialog = true"
+                            >
+                              mdi-plus
+                            </v-icon>
+                          </th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr
+                          v-if="frequencyList.length == 0"
+                          class="justify-center align-center"
+                        >
+                          <td></td>
+                          <td>No data available</td>
+                        </tr>
+                        <tr
+                          v-for="(row, index) in frequencyList"
+                          :key="index"
+                          class="justify-center align-center"
+                        >
+                          <td
+                            style="white-space: nowrap"
+                            class="ma-0 pa-1 text-center align-center justify-center"
+                          >
+                            <v-date-input
+                              density="compact"
+                              placeholder="Set a date"
+                              bg-color="white"
+                              :color="primaryColor"
+                              v-model="row.startDate"
+                              prepend-icon=""
+                              :hide-actions="true"
+                              hide-details
+                              required
+                              variant="plain"
+                              style="width: 100%"
+                              :rules="[(v) => !!v || '*Required']"
+                            ></v-date-input>
+                          </td>
+
+                          <td
+                            style="white-space: nowrap"
+                            class="ma-0 pa-0 text-center"
+                          >
+                            <v-text-field
+                              v-model="row.days"
+                              type="number"
+                              density="compact"
+                              variant="plain"
+                              placeholder="Number"
+                            ></v-text-field>
+                          </td>
+
+                          <td
+                            style="white-space: nowrap"
+                            class="ma-0 pa-0 text-center"
+                          >
+                            <v-text-field
+                              v-model="row.amount"
+                              type="number"
+                              density="compact"
+                              variant="plain"
+                              placeholder="Amount (USD)"
+                            ></v-text-field>
+                          </td>
+
+                          <td>
+                            <v-btn
+                              @click="deleteRow('frequencyList',index)"
+                              class="main-txt-color-class"
+                              flat
+                              style="
+                                font-weight: 600;
+                                display: flex;
+                                background-color: white;
+                                border-color: #e6e8eb;
+                              "
+                            >
+                              <v-icon>mdi-delete</v-icon>
+                            </v-btn>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </v-table>
+                    <!-- <v-autocomplete
                       hide-details
                       :readonly="!canUpdate"
                       v-model="promotionObj.frequency"
@@ -548,7 +690,7 @@
                       variant="outlined"
                       :items="['Daily', 'Targeted Intervals']"
                     >
-                    </v-autocomplete>
+                    </v-autocomplete> -->
                     <!-- <v-icon
                       :color="primaryColor"
                       size="40"
@@ -592,8 +734,127 @@
                 class="rowContainerWrapper py-1"
                 style="display: flex; align-items: center"
               >
-                <v-col class="pa-0 pr-2" cols="4"> Demographics </v-col>
-                <v-col class="pa-0 pl-2" cols="8">
+                <v-col class="pa-0 pr-2" cols="12"> Demographics </v-col>
+                <v-col class="pa-0 pl-2" cols="12">
+                  <v-row class="rowContainerWrapper py-1">
+                    <v-table
+                      density="compact"
+                      style="
+                        width: 100%;
+                        table-layout: auto;
+                        border-radius: 10px;
+                        flex: 1 0 auto;
+                        overflow-y: auto;
+                        border: 1px solid #dcdcdc;
+                      "
+                    >
+                      <thead>
+                        <tr>
+                          <th
+                            class="text-left text-center"
+                            style="table-layout: auto"
+                          >
+                            Demographic
+                          </th>
+                          <th
+                            class="text-left"
+                            style="width: 100%; table-layout: auto"
+                          >
+                            Description
+                          </th>
+                          <th class="text-left text-center">
+                            <v-icon
+                              :color="primaryColor"
+                              :disabled="!canUpdate"
+                              size="40"
+                              @click="viewAddDemographicDialog = true"
+                            >
+                              mdi-plus
+                            </v-icon>
+                          </th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr
+                          v-if="DemographicsEntryList.length == 0"
+                          class="justify-center align-center"
+                        >
+                          <td></td>
+                          <td>No data available</td>
+                        </tr>
+                        <tr
+                          v-for="(row, index) in DemographicsEntryList"
+                          :key="index"
+                        >
+                          <td
+                            style="white-space: nowrap"
+                            class="ma-0 pa-1 text-center align-center justify-center"
+                          >
+                            <v-select
+                              v-model="row.demographic"
+                              :readonly="!canUpdate"
+                              hide-details
+                              density="compact"
+                              variant="plain"
+                              :items="demographicsList"
+                            >
+                            </v-select>
+                          </td>
+
+                          <td
+                            style="white-space: nowrap"
+                            class="ma-0 pa-0 text-center justify-center"
+                          >
+                            <v-textarea
+                              :readonly="!canUpdate"
+                              type="text"
+                              v-model="row.description"
+                              placeholder="Description"
+                              density="compact"
+                              rows="2"
+                              variant="plain"
+                              bg-color="white"
+                              hide-details
+                            ></v-textarea>
+                          </td>
+
+                          <td>
+                            <v-btn
+                              @click="deleteRow('DemographicsEntryList',index)"
+                              class="main-txt-color-class"
+                              flat
+                              style="
+                                font-weight: 600;
+                                display: flex;
+                                background-color: white;
+                                border-color: #e6e8eb;
+                              "
+                            >
+                              <v-icon>mdi-delete</v-icon>
+                            </v-btn>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </v-table>
+                    <!-- <v-autocomplete
+                      hide-details
+                      :readonly="!canUpdate"
+                      v-model="promotionObj.frequency"
+                      density="compact"
+                      variant="outlined"
+                      :items="['Daily', 'Targeted Intervals']"
+                    >
+                    </v-autocomplete> -->
+                    <!-- <v-icon
+                      :color="primaryColor"
+                      size="40"
+                      @click="addNewItem('Platform Names')"
+                      >mdi-plus</v-icon
+                    > -->
+                  </v-row>
+                </v-col>
+                <!-- <v-col class="pa-0 pl-2" cols="8">
                   <v-row
                     class="rowContainerWrapper py-1"
                     align="center"
@@ -633,7 +894,7 @@
                       </v-icon>
                     </v-col>
                   </v-row>
-                </v-col>
+                </v-col> -->
               </v-row>
               <v-row
                 v-if="promotionObj.promotionType == 'E-flyer'"
@@ -1137,27 +1398,37 @@
                   cols="12"
                   style="font-weight: bold"
                 >
-                  Final Advertisement Image
-                  <!-- <v-icon
+                  <div class="d-flex align-center justify-space-between">
+                    <span>Final Advertisement Image</span>
+
+                    <!-- <v-icon
                     class="mr-3"
                     style="color: #556b78"
                     @click="selectFinalImage"
                     >mdi-upload</v-icon
                   > -->
-                  <!-- <v-btn v-if="finalImage.length === 0"
-                    variant="outlined"
-                    :color="btnColor"
-                    width="200px"
-                    style="background-color: white"
-                    @click="selectFinalImage"
-                    >Browse</v-btn
-                  >
-                  <input
-                    ref="fileInputAddFinalImage"
-                    type="file"
-                    style="display: none"
-                    @change="onFinalImageChange"
-                  /> -->
+                    <v-btn
+                      :disabled="!canUpdate"
+                      variant="outlined"
+                      :color="btnColor"
+                      width="200px"
+                      class="main-btn-theme-class"
+                      style="
+                        font-weight: 600;
+                        display: flex;
+                        background-color: white;
+                      "
+                      @click="selectFinalImage"
+                      >Browse</v-btn
+                    >
+
+                    <input
+                      ref="fileInputAddFinalImage"
+                      type="file"
+                      style="display: none"
+                      @change="onFinalImageChange"
+                    />
+                  </div>
                 </v-col>
                 <v-col class="pa-0 pl-0" cols="12">
                   <v-row class="rowContainerWrapper">
@@ -1278,7 +1549,7 @@
                           >
                             <v-icon size="60"> mdi-upload </v-icon>
                             <!-- <p>Drag and drop files here</p> -->
-                            <v-btn
+                            <!-- <v-btn
                               :disabled="!canUpdate"
                               variant="outlined"
                               :color="btnColor"
@@ -1286,13 +1557,13 @@
                               style="background-color: white"
                               @click="selectFinalImage"
                               >Browse</v-btn
-                            >
-                            <input
+                            > -->
+                            <!-- <input
                               ref="fileInputAddFinalImage"
                               type="file"
                               style="display: none"
                               @change="onFinalImageChange"
-                            />
+                            /> -->
                           </div>
                         </div>
                       </div>
@@ -1330,7 +1601,25 @@
               v-if="promotionObj.promotionType == 'Paper Advertisement'"
             >
               <div style="font-weight: bold" class="pa-0 my-3">
-                Promotion Checklist
+                <div class="d-flex align-center justify-space-between">
+                  <span>Promotion Checklist</span>
+                  <v-btn
+                    @click="
+                      showAddToCommunicationTrailDrawer =
+                        !showAddToCommunicationTrailDrawer
+                    "
+                    variant="outlined"
+                    style="
+                      font-weight: 600;
+                      display: flex;
+                      background-color: white;
+                      border-color: #e6e8eb;
+                      color: #556b78;
+                    "
+                  >
+                    Communication Trail
+                  </v-btn>
+                </div>
               </div>
               <v-col cols="12" class="pb-0">
                 <div
@@ -1383,6 +1672,33 @@
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Artwork Prepared and Approved
+                  </div>
+                </div>
+              </v-col>
+              <v-col cols="12" class="pb-0">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 2%;
+                    width: 100%;
+                  "
+                >
+                  <v-checkbox
+                    :color="primaryColor"
+                    hide-details
+                    density="compact"
+                    v-model="promotionObj.checklist.readyToPublish"
+                    @update:modelValue="
+                      checkboxValueChanged(
+                        'readyToPublish',
+                        promotionObj.checklist.readyToPublish,
+                        0
+                      )
+                    "
+                  ></v-checkbox>
+                  <div class="label-text-style" style="display: flex; gap: 5px">
+                    Campaign Ready to Publish
                   </div>
                 </div>
               </v-col>
@@ -1484,7 +1800,23 @@
               v-if="promotionObj.promotionType == 'Website Advertisement'"
             >
               <div style="font-weight: bold" class="pa-0 my-3">
-                Promotion Checklist
+                <span>Promotion Checklist</span>
+                <v-btn
+                  @click="
+                    showAddToCommunicationTrailDrawer =
+                      !showAddToCommunicationTrailDrawer
+                  "
+                  variant="outlined"
+                  style="
+                    font-weight: 600;
+                    display: flex;
+                    background-color: white;
+                    border-color: #e6e8eb;
+                    color: #556b78;
+                  "
+                >
+                  Communication Trail
+                </v-btn>
               </div>
               <v-col cols="12" class="pb-0">
                 <div
@@ -1580,17 +1912,44 @@
                     :color="primaryColor"
                     hide-details
                     density="compact"
-                    v-model="promotionObj.checklist.campaignStarted"
+                    v-model="promotionObj.checklist.readyToPublish"
                     @update:modelValue="
                       checkboxValueChanged(
-                        'campaignStarted',
-                        promotionObj.checklist.campaignStarted,
+                        'readyToPublish',
+                        promotionObj.checklist.readyToPublish,
                         0
                       )
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Advertising Campaign Started
+                    Campaign Ready to Publish
+                  </div>
+                </div>
+              </v-col>
+              <v-col cols="12" class="pb-0">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 2%;
+                    width: 100%;
+                  "
+                >
+                  <v-checkbox
+                    :color="primaryColor"
+                    hide-details
+                    density="compact"
+                    v-model="promotionObj.checklist.published"
+                    @update:modelValue="
+                      checkboxValueChanged(
+                        'published',
+                        promotionObj.checklist.published,
+                        0
+                      )
+                    "
+                  ></v-checkbox>
+                  <div class="label-text-style" style="display: flex; gap: 5px">
+                    Published
                   </div>
                 </div>
               </v-col>
@@ -1634,6 +1993,33 @@
                     :color="primaryColor"
                     hide-details
                     density="compact"
+                    v-model="promotionObj.checklist.removeRequired"
+                    @update:modelValue="
+                      checkboxValueChanged(
+                        'removeRequired',
+                        promotionObj.checklist.removeRequired,
+                        0
+                      )
+                    "
+                  ></v-checkbox>
+                  <div class="label-text-style" style="display: flex; gap: 5px">
+                    Remove Advertisement
+                  </div>
+                </div>
+              </v-col>
+              <v-col cols="12" class="pb-0">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 2%;
+                    width: 100%;
+                  "
+                >
+                  <v-checkbox
+                    :color="primaryColor"
+                    hide-details
+                    density="compact"
                     v-model="promotionObj.checklist.adRemoved"
                     @update:modelValue="
                       checkboxValueChanged(
@@ -1656,7 +2042,23 @@
               "
             >
               <div style="font-weight: bold" class="pa-0 my-3">
-                Promotion Checklist
+                <span>Promotion Checklist</span>
+                <v-btn
+                  @click="
+                    showAddToCommunicationTrailDrawer =
+                      !showAddToCommunicationTrailDrawer
+                  "
+                  variant="outlined"
+                  style="
+                    font-weight: 600;
+                    display: flex;
+                    background-color: white;
+                    border-color: #e6e8eb;
+                    color: #556b78;
+                  "
+                >
+                  Communication Trail
+                </v-btn>
               </div>
               <v-col cols="12" class="pb-0">
                 <div
@@ -1877,7 +2279,23 @@
             </v-col>
             <v-col cols="5" v-if="promotionObj.promotionType == 'Social Media'">
               <div style="font-weight: bold" class="pa-0 my-3">
-                Promotion Checklist
+                <span>Promotion Checklist</span>
+                <v-btn
+                  @click="
+                    showAddToCommunicationTrailDrawer =
+                      !showAddToCommunicationTrailDrawer
+                  "
+                  variant="outlined"
+                  style="
+                    font-weight: 600;
+                    display: flex;
+                    background-color: white;
+                    border-color: #e6e8eb;
+                    color: #556b78;
+                  "
+                >
+                  Communication Trail
+                </v-btn>
               </div>
               <v-col cols="12" class="pb-0">
                 <div
@@ -2081,6 +2499,60 @@
                     :color="primaryColor"
                     hide-details
                     density="compact"
+                    v-model="promotionObj.checklist.readyToPost"
+                    @update:modelValue="
+                      checkboxValueChanged(
+                        'readyToPost',
+                        promotionObj.checklist.readyToPost,
+                        0
+                      )
+                    "
+                  ></v-checkbox>
+                  <div class="label-text-style" style="display: flex; gap: 5px">
+                    Advertising Ready to Post
+                  </div>
+                </div>
+              </v-col>
+              <v-col cols="12" class="pb-0">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 2%;
+                    width: 100%;
+                  "
+                >
+                  <v-checkbox
+                    :color="primaryColor"
+                    hide-details
+                    density="compact"
+                    v-model="promotionObj.checklist.Posted"
+                    @update:modelValue="
+                      checkboxValueChanged(
+                        'Posted',
+                        promotionObj.checklist.Posted,
+                        0
+                      )
+                    "
+                  ></v-checkbox>
+                  <div class="label-text-style" style="display: flex; gap: 5px">
+                    Posted
+                  </div>
+                </div>
+              </v-col>
+              <v-col cols="12" class="pb-0">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 2%;
+                    width: 100%;
+                  "
+                >
+                  <v-checkbox
+                    :color="primaryColor"
+                    hide-details
+                    density="compact"
                     v-model="promotionObj.checklist.campaignStarted"
                     @update:modelValue="
                       checkboxValueChanged(
@@ -2091,7 +2563,7 @@
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Advertising Campaign Started
+                    Paid Campaign Started
                   </div>
                 </div>
               </v-col>
@@ -2155,7 +2627,25 @@
               v-if="promotionObj.promotionType == 'Onsite-Sign Board'"
             >
               <div style="font-weight: bold" class="pa-0 my-3">
-                Promotion Checklist
+                <div class="d-flex align-center justify-space-between">
+                  <span>Promotion Checklist</span>
+                  <v-btn
+                    @click="
+                      showAddToCommunicationTrailDrawer =
+                        !showAddToCommunicationTrailDrawer
+                    "
+                    variant="outlined"
+                    style="
+                      font-weight: 600;
+                      display: flex;
+                      background-color: white;
+                      border-color: #e6e8eb;
+                      color: #556b78;
+                    "
+                  >
+                    Communication Trail
+                  </v-btn>
+                </div>
               </div>
               <v-col cols="12" class="pb-0">
                 <div
@@ -2545,7 +3035,25 @@
             </v-col>
             <v-col cols="5" v-if="promotionObj.promotionType == 'Brochure'">
               <div style="font-weight: bold" class="pa-0 my-3">
-                Promotion Checklist
+                <div class="d-flex align-center justify-space-between">
+                  <span>Promotion Checklist</span>
+                  <v-btn
+                    @click="
+                      showAddToCommunicationTrailDrawer =
+                        !showAddToCommunicationTrailDrawer
+                    "
+                    variant="outlined"
+                    style="
+                      font-weight: 600;
+                      display: flex;
+                      background-color: white;
+                      border-color: #e6e8eb;
+                      color: #556b78;
+                    "
+                  >
+                    Communication Trail
+                  </v-btn>
+                </div>
               </div>
               <v-col cols="12" class="pb-0">
                 <div
@@ -2848,7 +3356,25 @@
             </v-col>
             <v-col cols="5" v-if="promotionObj.promotionType == 'E-flyer'">
               <div style="font-weight: bold" class="pa-0 my-3">
-                Promotion Checklist
+                <div class="d-flex align-center justify-space-between">
+                  <span>Promotion Checklist</span>
+                  <v-btn
+                    @click="
+                      showAddToCommunicationTrailDrawer =
+                        !showAddToCommunicationTrailDrawer
+                    "
+                    variant="outlined"
+                    style="
+                      font-weight: 600;
+                      display: flex;
+                      background-color: white;
+                      border-color: #e6e8eb;
+                      color: #556b78;
+                    "
+                  >
+                    Communication Trail
+                  </v-btn>
+                </div>
               </div>
               <v-col cols="12" class="pb-0">
                 <div
@@ -3116,7 +3642,25 @@
             </v-col>
             <v-col cols="5" v-if="promotionObj.promotionType == 'Google Ads'">
               <div style="font-weight: bold" class="pa-0 my-3">
-                Promotion Checklist
+                <div class="d-flex align-center justify-space-between">
+                  <span>Promotion Checklist</span>
+                  <v-btn
+                    @click="
+                      showAddToCommunicationTrailDrawer =
+                        !showAddToCommunicationTrailDrawer
+                    "
+                    variant="outlined"
+                    style="
+                      font-weight: 600;
+                      display: flex;
+                      background-color: white;
+                      border-color: #e6e8eb;
+                      color: #556b78;
+                    "
+                  >
+                    Communication Trail
+                  </v-btn>
+                </div>
               </div>
               <v-col cols="12" class="pb-0">
                 <div
@@ -3830,9 +4374,7 @@
   >
     <v-card>
       <v-toolbar color="primaryColor" density="compact" :flat="true">
-        <v-toolbar-title
-          >Notify Agent</v-toolbar-title
-        >
+        <v-toolbar-title>Notify Agent</v-toolbar-title>
         <v-spacer></v-spacer>
         <v-btn icon="mdi-close" @click="closeNotifyAgentDialog"></v-btn>
         <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
@@ -3881,6 +4423,182 @@
       </v-card-actions>
     </v-card>
   </v-dialog>
+  <v-dialog
+    :retain-focus="false"
+    v-model="viewAddFrequencyDialog"
+    persistent
+    max-width="500"
+  >
+    <v-card>
+      <v-toolbar color="primaryColor" density="compact" :flat="true">
+        <v-toolbar-title>Add New Entry</v-toolbar-title>
+        <v-spacer></v-spacer>
+        <v-btn icon="mdi-close" @click="closeAddFrequencyDialog"></v-btn>
+        <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
+      </v-toolbar>
+      <v-card-text class="mt-4 pb-0">
+        <v-form ref="addItemRef">
+          <v-container>
+            <div>Start Date</div>
+            <v-date-input
+              density="compact"
+              variant="outlined"
+              placeholder="Set a date"
+              bg-color="white"
+              :color="primaryColor"
+              v-model="newFrequency.startDate"
+              prepend-icon=""
+              :hide-actions="true"
+              append-inner-icon="$calendar"
+              hide-details
+              required
+              :rules="[(v) => !!v || '*Required']"
+            ></v-date-input>
+          </v-container>
+          <v-container>
+            <div>Number of Days</div>
+            <v-text-field
+              class="custom-error-field"
+              hide-details
+              variant="outlined"
+              density="compact"
+              type="number"
+              v-model.number="newFrequency.days"
+              placeholder="Enter the number"
+              required
+              :rules="[(v) => !!v || '*Required']"
+            >
+            </v-text-field>
+          </v-container>
+          <v-container>
+            <div>Amount (USD)</div>
+            <v-text-field
+              class="custom-error-field"
+              hide-details
+              variant="outlined"
+              type="text"
+              density="compact"
+              @keypress="onKeyPress"
+              @input="onInput"
+              :rules="[numbersAndCommasRule] && [(v) => !!v || '*Required']"
+              v-model="newFrequency.amount"
+              placeholder="Enter amount"
+              required
+            >
+            </v-text-field>
+          </v-container>
+        </v-form>
+      </v-card-text>
+
+      <v-card-actions class="px-9 pb-4 mt-5">
+        <v-btn
+          color="#B12721"
+          width="200px"
+          class="px-4"
+          variant="outlined"
+          rounded
+          @click="cancelAddFrequencyDialog"
+        >
+          Cancel
+        </v-btn>
+        <v-spacer></v-spacer>
+        <v-btn
+          color="#B12721"
+          class="px-4"
+          width="200px"
+          variant="flat"
+          rounded
+          @click="addFrequency"
+        >
+          Add
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+  <v-dialog
+    :retain-focus="false"
+    v-model="viewAddDemographicDialog"
+    persistent
+    max-width="500"
+  >
+    <v-card>
+      <v-toolbar color="primaryColor" density="compact" :flat="true">
+        <v-toolbar-title>Add New Entry</v-toolbar-title>
+        <v-spacer></v-spacer>
+        <v-btn icon="mdi-close" @click="closeAddDemographicDialog"></v-btn>
+        <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
+      </v-toolbar>
+      <v-card-text class="mt-4 pb-0">
+        <v-form ref="addItemRef">
+          <v-container>
+            <div>Demographic</div>
+            <v-row>
+              <v-select
+                v-model="newDemographic.demographic"
+                :readonly="!canUpdate"
+                hide-details
+                density="compact"
+                variant="outlined"
+                :items="demographicsList"
+                class="ma-2"
+              >
+              </v-select>
+              <v-icon
+                :color="primaryColor"
+                :disabled="!canUpdate"
+                size="40"
+                @click="addNewItem('Demographics')"
+              >
+                mdi-plus
+              </v-icon>
+            </v-row>
+          </v-container>
+          <v-container>
+            <div>Description</div>
+            <v-textarea
+              :readonly="!canUpdate"
+              type="text"
+              v-model="newDemographic.description"
+              placeholder="Description"
+              density="compact"
+              rows="2"
+              variant="outlined"
+              bg-color="white"
+              hide-details
+            ></v-textarea>
+          </v-container>
+        </v-form>
+      </v-card-text>
+
+      <v-card-actions class="px-9 pb-4 mt-5">
+        <v-btn
+          color="#B12721"
+          width="200px"
+          class="px-4"
+          variant="outlined"
+          rounded
+          @click="cancelAddDemographicDialog"
+        >
+          Cancel
+        </v-btn>
+        <v-spacer></v-spacer>
+        <v-btn
+          color="#B12721"
+          class="px-4"
+          width="200px"
+          variant="flat"
+          rounded
+          @click="addDemographic"
+        >
+          Add
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+  <AddToCommunicationTrailDrawer
+    :showAddToCommunicationTrailDrawer="showAddToCommunicationTrailDrawer"
+    @close-navigation-drawer-emitted="closeNavigation"
+  />
   <!-- <RichTextEditorPopup
     v-model="showRichTextEditorPopup"
     :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
@@ -3905,6 +4623,7 @@ import { CommonEnums, RichTextEditorEnums } from "@/commons/enums";
 import AdContentPopup from "./AdContentPopup.vue";
 //import PropertyInfoComponent from "@/components/properties/PropertyInfoComponent.vue";
 import { QuillEditor } from "@vueup/vue-quill";
+import AddToCommunicationTrailDrawer from "./AddToCommunicationTrailDrawer.vue";
 
 export default {
   data() {
@@ -3925,6 +4644,7 @@ export default {
           times: 0,
         },
         frequency: "",
+        socialMediaFrequency: [],
         demographics: [],
         adSchedule: [],
         siteName: "",
@@ -3944,7 +4664,7 @@ export default {
           attachments: [],
         },
         checklist: {},
-        finalAdImage: null,
+        finalAdImages: [],
         adLink: "",
       },
       id: "",
@@ -3964,6 +4684,7 @@ export default {
       attachments: [],
       propertyImages: [],
       prevAttachments: null,
+      prevFinalImages: null,
       attachmentsTableHeaders: [
         {
           title: "Name",
@@ -4017,6 +4738,7 @@ export default {
       selectedCarrier: [],
       selectedTargetAudience: [],
       siteNamesList: [],
+      webPromotionsSiteNamesList: [],
       platformNamesList: [],
       adSizeList: [],
       demographicsList: ["Location", "Age", "Gender"],
@@ -4039,8 +4761,18 @@ export default {
       NotifyAgentDialog: false,
       agentEmail: "",
       primaryTo: [],
-      emailSubject:"Ready to Publish",
-      emailTempalteDetailBody: "The promotion item is ready to publish."
+      emailSubject: "Ready to Publish",
+      emailTempalteDetailBody: "The promotion item is ready to publish.",
+      showAddToCommunicationTrailDrawer: false,
+      viewAddFrequencyDialog: false,
+      newFrequency: {},
+      frequencyList: [],
+      viewAddDemographicDialog: false,
+      newDemographic: {
+        // demographic: "",
+        // description: "",
+      },
+      DemographicsEntryList: [],
     };
   },
   props: {
@@ -4228,6 +4960,7 @@ export default {
     //PropertyInfoComponent,
     QuillEditor,
     AdContentPopup,
+    AddToCommunicationTrailDrawer,
   },
   emits: ["addButtonDisable", "updatePromotionsList"],
   async created() {
@@ -4378,7 +5111,7 @@ export default {
       if (this.$refs.formPromotion.validate()) {
         this.setProcessing(true);
         this.promotionObj.adContent.attachments = this.attachments;
-        this.promotionObj.finalAdImage = this.finalImage[0];
+        this.promotionObj.finalAdImages = this.finalImage;
         // if (
         //   this.promotionObj.publishDate == null ||
         //   this.promotionObj.publishDate == 0
@@ -4424,6 +5157,16 @@ export default {
         this.promotionObj.demographics = this.selectedDemographics;
         this.promotionObj.carrier = this.selectedCarrier;
         this.promotionObj.targetAudience = this.selectedTargetAudience;
+        this.frequencyList.forEach((item) => {
+          if (item.startDate == null || item.startDate == 0) {
+            item.startDate = 0;
+          } else {
+            const dateEpoch = new Date(item.startDate).getTime() / 1000;
+            item.startDate = dateEpoch;
+          }
+        });
+        this.promotionObj.socialMediaFrequency = this.frequencyList;
+        this.promotionObj.demographics = this.DemographicsEntryList;
         this.promotionObj.promotionPlanId = this.promotionPlanId;
         const options = {
           data: this.promotionObj,
@@ -4460,7 +5203,7 @@ export default {
           this.promotionObj.adContent.attachments = this.attachments;
         }
 
-        this.promotionObj.finalAdImage = this.finalImage[0];
+        this.promotionObj.finalAdImages = this.finalImage;
         this.finalImage = [];
         // if (
         //   this.promotionObj.publishDate == null ||
@@ -4530,6 +5273,17 @@ export default {
         this.promotionObj.demographics = this.selectedDemographics;
         this.promotionObj.carrier = this.selectedCarrier;
         this.promotionObj.targetAudience = this.selectedTargetAudience;
+        this.frequencyList.forEach((item) => {
+          if (item.startDate == null || item.startDate == 0) {
+            item.startDate = 0;
+          } else {
+            const dateEpoch = new Date(item.startDate).getTime() / 1000;
+            item.startDate = dateEpoch;
+          }
+        });
+
+        this.promotionObj.socialMediaFrequency = this.frequencyList;
+        this.promotionObj.demographics = this.DemographicsEntryList;
         this.promotionObj.promotionPlanId = this.promotionPlanId;
         // this.promotionObj.designCost = this.tempDesignCost.toLocaleString('en-US');
         // this.promotionObj.publisingCost = 0;
@@ -4550,10 +5304,13 @@ export default {
             //   this.deleteDocument(element);
             // });
             this.finalImage = [];
+            this.DemographicsEntryListt = [];
+            this.frequencyList = [];
             //this.getPromotion();
             this.getPromotion();
             this.finalImage = [];
             this.tempChecklistValues = [];
+
             //this.selectedTab = this.promotionObj.promotionId
           },
           (error) => {
@@ -4609,7 +5366,7 @@ export default {
           options,
           (response) => {
             this.tempChecklistValues.forEach((item) => {
-              if (item.key == "contentApproved") {
+              if (item.key == "readyToPublish" || item.key == "readyToPost") {
                 console.log("NotifyAgentDialog:", item.key);
                 this.NotifyAgentDialog = true;
               } else {
@@ -4787,7 +5544,7 @@ export default {
     //     );
     //   }
     // },
-    checkPublishReady() {
+    async checkPublishReady() {
       switch (this.promotionObj.promotionType) {
         case "Paper Advertisement":
           if (
@@ -4977,7 +5734,7 @@ export default {
             this.promotionObj.platformName != "" &&
             this.promotionObj.duration.type != "" &&
             this.promotionObj.duration.times != 0 &&
-            this.promotionObj.frequency != "" &&
+            this.promotionObj.socialMediaFrequency.length != 0 &&
             this.promotionObj.selectedDemographics != [] &&
             this.promotionObj.designCost != 0.0 &&
             this.promotionObj.publisingCost != 0.0
@@ -5170,6 +5927,8 @@ export default {
       this.selectedDemographics = [];
       this.selectedCarrier = [];
       this.selectedTargetAudience = [];
+      this.frequencyList = [];
+      this.DemographicsEntryList = [];
       const options = {
         data: this.item,
         id: this.pid,
@@ -5190,6 +5949,8 @@ export default {
           this.selectedDemographics = this.promotionObj.demographics;
           this.selectedCarrier = this.promotionObj.carrier;
           this.selectedTargetAudience = this.promotionObj.targetAudience;
+          this.frequencyList = this.promotionObj.socialMediaFrequency;
+          this.DemographicsEntryList = this.promotionObj.demographics;
 
           this.promotionObj.publishTime =
             this.promotionObj.publishTime != 0
@@ -5224,21 +5985,21 @@ export default {
             "Get Promotion: this.tempDesignCost",
             this.tempDesignCost
           );
-          if (!this.promotionObj.finalAdImage) {
+          if (!this.promotionObj.finalAdImages) {
             this.finalImage = [];
           } else {
             this.isUpdatedFinalAdImage = true;
-            if (this.promotionObj.finalAdImage == {}) {
+            if (this.promotionObj.finalAdImages.length == 0) {
               this.finalImage = [];
             } else {
               this.finalImage = [];
               // this.getImage(this.promotionObj.finalAdImage.documentId);
-
-              this.finalImage.push(this.promotionObj.finalAdImage);
+              this.finalImage = this.promotionObj.finalAdImages;
+              //this.finalImage.push(this.promotionObj.finalAdImages);
             }
           }
           console.log("???????????????????tempDesignCost", this.tempDesignCost);
-          console.log("final image get", this.finalAdImage);
+          console.log("final image get", this.finalImage);
           //this.finalImage = this.promotionObj.finalAdImage;
 
           if (
@@ -5255,7 +6016,7 @@ export default {
             }
           }
           if (this.promotionObj.promotionType == "Website Advertisement") {
-            this.getCommon(CommonEnums.PROMOTION_SITE_NAMES);
+            await this.getCommon(CommonEnums.PROMOTION_SITE_NAMES);
             //this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
             console.log("AAAAAAA", this.promotionObj.checklist.headingApproved);
             if (this.promotionObj.checklist.headingApproved === true) {
@@ -5266,9 +6027,12 @@ export default {
             this.promotionObj.promotionType ==
             "Website Advertisement Promotions"
           ) {
-            await this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
+            await this.getCommon(
+              CommonEnums.PROMOTION_WEB_PROMOTION_SITE_NAMES
+            );
+            //await this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
             if (this.promotionObj.checklist.headingApproved === true) {
-              console.log("PROMOTION_WEB_ADSIZES");
+              console.log("PROMOTION_WEB_PROMOTION_SITE_NAMES");
               this.canUpdate = false;
             }
           }
@@ -5358,6 +6122,7 @@ export default {
       // this.promotionObj.duration.type =  "";
       if (this.item.promotionId == "1") {
         this.promotionObj.frequency = "";
+        this.promotionObj.socialMediaFrequency = [];
         this.promotionObj.demographics = [];
         this.promotionObj.adSchedule = [];
         this.promotionObj.siteName = "";
@@ -5394,8 +6159,8 @@ export default {
         await this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
       }
       if (type == "Website Advertisement Promotions") {
-        console.log("Inside Web ad");
-        await this.getCommon(CommonEnums.PROMOTION_SITE_NAMES);
+        console.log("Inside Web ad Promotions");
+        await this.getCommon(CommonEnums.PROMOTION_WEB_PROMOTION_SITE_NAMES);
         //await this.getCommon(CommonEnums.PROMOTION_WEB_ADSIZES);
         if (this.promotionObj.checklist.headingApproved === true) {
           this.canUpdate = false;
@@ -5506,8 +6271,8 @@ export default {
       // console.log("Select file");
       this.$refs.fileInputAddDocument.click();
     },
-    selectFinalImage() {
-      this.checkPublishReady();
+    async selectFinalImage() {
+      await this.checkPublishReady();
       if (this.isRequiredFilled) {
         this.$refs.fileInputAddFinalImage.click();
       } else {
@@ -5893,7 +6658,7 @@ export default {
         case "Website Advertisement Promotions":
           if (this.addItemObj.title == "Site Names") {
             if (
-              this.siteNamesList.some(
+              this.webPromotionsSiteNamesList.some(
                 (feature) =>
                   feature.toLowerCase().replace(/\s+/g, "") ===
                   this.inputMsg.trim().toLowerCase().replace(/\s+/g, "")
@@ -5903,7 +6668,7 @@ export default {
             } else {
               this.createCommon(
                 this.addItemObj.value,
-                CommonEnums.PROMOTION_SITE_NAMES
+                CommonEnums.PROMOTION_WEB_PROMOTION_SITE_NAMES
               );
             }
           }
@@ -6083,6 +6848,14 @@ export default {
               console.log("Site name List", res.data);
               break;
 
+            case CommonEnums.PROMOTION_WEB_PROMOTION_SITE_NAMES:
+              this.webPromotionsSiteNamesList = [];
+              data.forEach((element) => {
+                this.webPromotionsSiteNamesList.push(element);
+              });
+              console.log("Web promo Site name List", res.data);
+              break;
+
             case CommonEnums.PROMOTION_WEB_ADSIZES:
               this.adSizeList = [];
               console.log("WEB_ADSIZES List", res.data);
@@ -6200,16 +6973,23 @@ export default {
       this.isattachnemt = hasChanged;
     },
     isfinalAdImageChanged() {
-      const newImage = this.finalImage[0]?.documentId || null;
-      const prevImage = this.promotionObj.finalAdImage?.documentId || null;
+      const newImages = this.finalImage || [];
+      const prevImages = this.promotionObj.finalAdImages || null;
+      const hasChanged = prevImages.some(
+        (prev) =>
+          !newImages.some((newAtt) => newAtt.documentId === prev.documentId)
+      );
+      return hasChanged;
+      // const newImage = this.finalImage[0]?.documentId || null;
+      // const prevImage = this.promotionObj.finalAdImages?.documentId || null;
 
-      if (prevImage && newImage) {
-        return newImage != prevImage;
-      } else if ((prevImage && !newImage) || (!prevImage && newImage)) {
-        return true;
-      } else {
-        return false;
-      }
+      // if (prevImage && newImage) {
+      //   return newImage != prevImage;
+      // } else if ((prevImage && !newImage) || (!prevImage && newImage)) {
+      //   return true;
+      // } else {
+      //   return false;
+      // }
     },
     handleResize() {
       this.$nextTick(() => {
@@ -6247,10 +7027,11 @@ export default {
       return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     },
     async sendEmail() {
-
       this.primaryTo.push(this.agentEmail);
-      console.log("login user Email1 to promotion", sessionStorage.getItem("userEmail"));
-
+      console.log(
+        "login user Email1 to promotion",
+        sessionStorage.getItem("userEmail")
+      );
 
       this.userEmail = sessionStorage.getItem("userEmail")
         ? sessionStorage.getItem("userEmail")
@@ -6356,7 +7137,9 @@ export default {
         console.log(emailString);
 
         // Encode email in Base64 URL-safe format
-        const base64EncodedEmail = btoa(unescape(encodeURIComponent(emailString)))
+        const base64EncodedEmail = btoa(
+          unescape(encodeURIComponent(emailString))
+        )
           .replace(/\+/g, "-")
           .replace(/\//g, "_")
           .replace(/=+$/, "");
@@ -6371,7 +7154,6 @@ export default {
           message: "Sending email...",
           toastId: "00001",
         });
-
 
         Service.sendEmail(
           options,
@@ -6419,6 +7201,51 @@ export default {
       this.NotifyAgentDialog = false;
       this.agentEmail = "";
     },
+    closeNavigation() {
+      this.showAddToCommunicationTrailDrawer = false;
+      //   this.statusObj = {};
+    },
+    addFrequency() {
+      this.frequencyList.push({
+        startDate: this.newFrequency.startDate,
+        days: this.newFrequency.days,
+        amount: this.newFrequency.amount,
+      });
+      this.viewAddFrequencyDialog = false;
+      this.newFrequency = {};
+    },
+    deleteRow(array, index) {
+      if (array === "frequencyList" && index >= 0 && index < array.length) {
+      this.frequencyList.splice(index, 1);
+    }
+    if (array === "DemographicsEntryList" && index >= 0 && index < array.length) {
+      this.DemographicsEntryList.splice(index, 1);
+    }
+    },
+    closeAddFrequencyDialog() {
+      this.viewAddFrequencyDialog = false;
+      this.newFrequency = {};
+    },
+    cancelAddFrequencyDialog() {
+      this.viewAddFrequencyDialog = false;
+      this.newFrequency = {};
+    },
+    addDemographic() {
+      this.DemographicsEntryList.push({
+        demographic: this.newDemographic.demographic,
+        description: this.newDemographic.description,
+      });
+      this.viewAddDemographicDialog = false;
+      this.newDemographic = {};
+    },
+    closeAddDemographicDialog() {
+      this.viewAddDemographicDialog = false;
+      this.newDemographic = {};
+    },
+    cancelAddDemographicDialog() {
+      this.viewAddDemographicDialog = false;
+      this.newDemographic = {};
+    },
   },
 };
 </script>
@@ -6447,5 +7274,8 @@ export default {
   overflow: visible !important;
   display: block !important;
   word-break: break-word !important;
+}
+th {
+  background-color: #ede0d4; /* light beige background */
 }
 </style>
