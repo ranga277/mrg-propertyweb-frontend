@@ -27,7 +27,6 @@
                 key="tabs-key"
                 density="compact"
                 show-arrows
-                
                 grow
                 width="100%"
               >
@@ -71,7 +70,18 @@
                           <span class="tab-text">
                             {{ item.tabName }}
                           </span>
-                          <v-icon class="ml-2 mr-0">mdi-chevron-right</v-icon>
+                          <div>
+                            <v-chip
+                              v-chip
+                              :color="primaryBtnColor"
+                              text-color="white"
+                              size="x-small"
+                              class="mr-0"
+                            >
+                              {{ getSelectedTypeCount(item.type) }}
+                            </v-chip>
+                            <v-icon class="ml-2 mr-0">mdi-chevron-right</v-icon>
+                          </div>
                         </div>
                       </div>
 
@@ -1180,36 +1190,30 @@ export default {
       this.setProcessing(false);
       return fullTotal;
     },
-    getSelectedTypeTotal(type) {
-      var subTypeObj = {
-        fullTotal: 0.0,
-        list: [],
-      };
+    getSelectedTypeCount(type) {
+      var count = 0;
+      // var subTypeObj = {
+      //   count: 0,
+      //   list: [],
+      // };
 
       this.promotionsList.forEach((element) => {
         if (this.promotionsList.promotionId == 1) {
           return;
         } else {
           if (element.promotionType === type) {
-            subTypeObj.list.push(element);
-            if (isNaN(element.designCost)) {
-              element.designCost = 0;
-            }
-            if (isNaN(element.publisingCost)) {
-              element.publisingCost = 0;
-            }
-            if (isNaN(element.republishCost)) {
-              element.republishCost = 0;
-            }
-            subTypeObj.fullTotal +=
-              element.designCost +
-              element.publisingCost +
-              element.republishCost;
-            subTypeObj.list.push(element);
+            count += 1;
+            // subTypeObj.list.push(element);
+
+            // subTypeObj.count +=
+            //   element.designCost +
+            //   element.publisingCost +
+            //   element.republishCost;
+            // subTypeObj.list.push(element);
           }
         }
       });
-      return subTypeObj;
+      return count;
     },
     toggleDetails(type) {
       switch (type) {

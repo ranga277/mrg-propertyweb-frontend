@@ -30,7 +30,13 @@
             Cancel
           </v-btn>
           <v-btn
-            v-if="item.promotionId != 1"
+            v-if="
+              item.promotionId != 1 &&
+              !(
+                promotionObj.checklist.readyToPublish ||
+                promotionObj.checklist.readyToPost
+              )
+            "
             @click="deletePromotion"
             class="main-txt-color-class"
             variant="outlined"
@@ -4365,8 +4371,27 @@
                 max-height: calc(90vh - 130px);
               "
             >
-              <div style="font-weight: bold" class="mb-2">Ad Content</div>
-              <div class="mb-2">Type/Paste ad text here</div>
+              <div
+                style="
+                  display: flex;
+                  flex-direction: row;
+                  justify-content: space-between;
+                "
+              >
+                <div>
+                  <div style="font-weight: bold" class="mb-2">Ad Content</div>
+                  <div class="mb-2">Type/Paste ad text here</div>
+                </div>
+                <v-btn
+                  icon
+                  color="#B12721"
+                  @click="copyAdContentToClipboard"
+                  title="Copy HTML"
+                >
+                  <v-icon>mdi-content-copy</v-icon>
+                </v-btn>
+                <!-- <v-btn color="#B12721" @click="copyAdContentToClipboard">Copy Ad Content</v-btn> -->
+              </div>
 
               <quill-editor
                 v-model:content="editor"
@@ -4374,6 +4399,7 @@
                 :content-type="'html'"
                 theme="snow"
                 style="min-height: 200px"
+                :read-only="!canUpdate"
               />
             </div>
           </div>
@@ -4628,6 +4654,7 @@
   </v-dialog>
   <AddToCommunicationTrailDrawer
     :promotionObj="promotionObj"
+    :propertyId="propertyDetailObj.propertyId"
     :showAddToCommunicationTrailDrawer="showAddToCommunicationTrailDrawer"
     @close-navigation-drawer-emitted="closeNavigation"
   />
@@ -7090,6 +7117,7 @@ export default {
               <p>Dear Agent,</p>
               <p>The following promotion is now ready to be published:</p>
               <ul>
+                <li><strong>Property ID:</strong> ${this.propertyDetailObj.propertyId}</li>
                 <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
                 <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
                 <li><strong>Paper Name:</strong> ${this.promotionObj.paperName}</li>
@@ -7105,6 +7133,7 @@ export default {
               <p>Dear Agent,</p>
               <p>The following promotion is now ready to be published:</p>
               <ul>
+                <li><strong>Property ID:</strong> ${this.propertyDetailObj.propertyId}</li>
                 <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
                 <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
                 <li><strong>Site Name:</strong> ${this.promotionObj.siteName}</li>
@@ -7119,6 +7148,7 @@ export default {
               <p>Dear Agent,</p>
               <p>The following advertisement is now ready to be post:</p>
               <ul>
+                <li><strong>Property ID:</strong> ${this.propertyDetailObj.propertyId}</li>
                 <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
                 <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
                 <li><strong>Platform Name:</strong> ${this.promotionObj.platformName}</li>
@@ -7129,6 +7159,17 @@ export default {
             break;
 
           default:
+            this.emailTempalteDetailBody = `
+              <p>Dear Agent,</p>
+              <p>The following promotion is now ready to be published:</p>
+              <ul>
+                <li><strong>Property ID:</strong> ${this.propertyDetailObj.propertyId}</li>
+                <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
+                <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
+              </ul>
+              <p>Please proceed with the publication process.</p>
+              <p>Regards,<br/>${this.getUser.username}</p>
+              `;
             break;
         }
 
@@ -7379,6 +7420,51 @@ export default {
     isValidEmail(value) {
       const regex = /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/;
       return regex.test(value);
+    },
+    // copyAdContentToClipboard() {
+    //   const html = this.editor; // Make sure `editor` is bound correctly
+
+    //   if (!html) {
+    //     console.warn("No content to copy.", this.editor);
+    //     return;
+    //   }
+
+    //   // Log to check content
+    //   console.log("Content to copy:", html);
+
+    //   navigator.clipboard
+    //     .writeText(html)
+    //     .then(() => {
+    //       console.log("Copied!");
+    //       alert("Copied to clipboard!");
+    //     })
+    //     .catch((err) => {
+    //       console.error("Clipboard error:", err);
+    //       alert("Failed to copy.");
+    //     });
+    // },
+    async copyAdContentToClipboard() {
+      try {
+        // Get HTML content from quill
+        const html = this.editor;
+
+        if (!html) {
+          alert("Editor is empty!");
+          return;
+        }
+
+        // Use Clipboard API with HTML type
+        await navigator.clipboard.write([
+          new ClipboardItem({
+            "text/html": new Blob([html], { type: "text/html" }),
+          }),
+        ]);
+
+        alert("Formatted content copied to clipboard!");
+      } catch (error) {
+        console.error("Clipboard copy failed:", error);
+        alert("Copy failed. Your browser might not support copying HTML.");
+      }
     },
 
     // isValidEmail(email) {

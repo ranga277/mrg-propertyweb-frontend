@@ -245,7 +245,6 @@ export default {
     return {
       drawer: false,
       btnColor: ColorVariables.mainBtnColor,
-      selectedStatus: {},
       showDialog: false,
       receiverEmail: "",
       comment: "",
@@ -263,11 +262,11 @@ export default {
   props: {
     showAddToCommunicationTrailDrawer: Boolean,
     promotionObj: Object,
+    propertyId: String,
   },
   watch: {
     showAddToCommunicationTrailDrawer: function (val) {
       if (val) {
-        this.selectedStatus = {};
         this.drawer = true;
       }
     },
@@ -316,6 +315,7 @@ export default {
           case "Paper Advertisement":
             this.emailTempalteDetailBody = `
               <ul>
+                <li><strong>Property ID:</strong> ${this.propertyId}</li>
                 <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
                 <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
                 <li><strong>Paper Name:</strong> ${this.promotionObj.paperName}</li>
@@ -329,6 +329,7 @@ export default {
           case "Website Advertisement Promotions":
             this.emailTempalteDetailBody = `
               <ul>
+                <li><strong>Property ID:</strong> ${this.propertyId}</li>
                 <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
                 <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
                 <li><strong>Site Name:</strong> ${this.promotionObj.siteName}</li>
@@ -341,6 +342,7 @@ export default {
           case "Social Media":
             this.emailTempalteDetailBody = `
               <ul>
+               <li><strong>Property ID:</strong> ${this.propertyId}</li>
                 <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
                 <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
                 <li><strong>Platform Name:</strong> ${this.promotionObj.platformName}</li>
@@ -351,6 +353,15 @@ export default {
             break;
 
           default:
+            this.emailTempalteDetailBody = `
+              <ul>
+               <li><strong>Property ID:</strong> ${this.propertyId}</li>
+                <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
+                <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
+              </ul>
+              <p>${this.comment}</p>
+              <p>Regards,<br/>${this.getUser.username}</p>
+            `;
             break;
         }
 
@@ -406,6 +417,7 @@ export default {
             });
             this.comment = "";
             this.receiverEmail = "";
+            this.attachments = [];
             this.selectedEmailType = null;
             this.files = [];
             this.primaryTo = this.primaryToEmails;
@@ -435,7 +447,14 @@ export default {
 
     closeNavigation() {
       this.drawer = false;
-      this.selectedStatus = {};
+      this.comment = "";
+      this.receiverEmail = "";
+      this.attachments = [];
+      this.selectedEmailType = null;
+      this.files = [];
+      this.primaryTo = this.primaryToEmails;
+      this.ccTo = this.ccToEmails;
+      this.IccTo = null;
       this.$emit("close-navigation-drawer-emitted", this.drawer);
     },
 
