@@ -1278,6 +1278,19 @@
                       <v-icon class="mr-3">mdi-upload</v-icon>
                       Upload New document
                     </v-btn>
+                    <v-btn
+                      @click="downloadDocuments('adContent')"
+                      class="main-btn-theme-class my-1"
+                      variant="outlined"
+                      style="
+                        font-weight: 600;
+                        display: flex;
+                        background-color: white;
+                      "
+                    >
+                      <v-icon class="mr-3">mdi-download</v-icon>
+                      Download Images
+                    </v-btn>
                   </v-row>
                   <div
                     style="
@@ -1409,21 +1422,35 @@
                     @click="selectFinalImage"
                     >mdi-upload</v-icon
                   > -->
-                    <v-btn
-                      :disabled="!canUpdate"
-                      variant="outlined"
-                      :color="btnColor"
-                      width="200px"
-                      class="main-btn-theme-class"
-                      style="
-                        font-weight: 600;
-                        display: flex;
-                        background-color: white;
-                      "
-                      @click="selectFinalImage"
-                      >Browse</v-btn
-                    >
-
+                    <v-col>
+                      <v-btn
+                        :disabled="!canUpdate"
+                        variant="outlined"
+                        :color="btnColor"
+                        width="200px"
+                        class="main-btn-theme-class"
+                        style="
+                          font-weight: 600;
+                          display: flex;
+                          background-color: white;
+                        "
+                        @click="selectFinalImage"
+                        >Browse</v-btn
+                      >
+                      <v-btn
+                        @click="downloadDocuments('finalImages')"
+                        class="main-btn-theme-class my-1"
+                        variant="outlined"
+                        style="
+                          font-weight: 600;
+                          display: flex;
+                          background-color: white;
+                        "
+                      >
+                        <v-icon class="mr-3">mdi-download</v-icon>
+                        Download Images
+                      </v-btn>
+                    </v-col>
                     <input
                       ref="fileInputAddFinalImage"
                       type="file"
@@ -1690,17 +1717,17 @@
                     :color="primaryColor"
                     hide-details
                     density="compact"
-                    v-model="promotionObj.checklist.readyToPublish"
+                    v-model="promotionObj.checklist.emailed"
                     @update:modelValue="
                       checkboxValueChanged(
-                        'readyToPublish',
-                        promotionObj.checklist.readyToPublish,
+                        'emailed',
+                        promotionObj.checklist.emailed,
                         0
                       )
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Campaign Ready to Publish
+                    Campaign Plan Emailed to Owners
                   </div>
                 </div>
               </v-col>
@@ -1717,17 +1744,17 @@
                     :color="primaryColor"
                     hide-details
                     density="compact"
-                    v-model="promotionObj.checklist.emailed"
+                    v-model="promotionObj.checklist.readyToPublish"
                     @update:modelValue="
                       checkboxValueChanged(
-                        'emailed',
-                        promotionObj.checklist.emailed,
+                        'readyToPublish',
+                        promotionObj.checklist.readyToPublish,
                         0
                       )
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Campaign Plan Emailed to Owners
+                    Campaign Ready to Publish
                   </div>
                 </div>
               </v-col>
@@ -4394,7 +4421,7 @@
               v-model="agentEmail"
               placeholder="Enter name"
               required
-              :rules="[(v) => !!v || '*Required']"
+              :rules="[(v) => !!v || '*Required', emailRule]"
             >
             </v-text-field>
           </v-container>
@@ -4419,7 +4446,8 @@
           width="200px"
           variant="flat"
           rounded
-          @click="sendEmail"
+          @click="saveChanges"
+          :disabled="!isValidEmail(agentEmail)"
         >
           Add
         </v-btn>
@@ -4778,6 +4806,10 @@ export default {
         // description: "",
       },
       DemographicsEntryList: [],
+      emailRule: (value) =>
+        !value ||
+        /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(value) ||
+        "Please enter a valid email",
     };
   },
   props: {
@@ -5382,7 +5414,10 @@ export default {
           options,
           (response) => {
             this.tempChecklistValues.forEach((item) => {
-              if (item.key == "readyToPublish" || item.key == "readyToPost") {
+              if (
+                (item.key == "readyToPublish" || item.key == "readyToPost") &&
+                item.value
+              ) {
                 console.log("NotifyAgentDialog:", item.key);
                 this.NotifyAgentDialog = true;
               } else {
@@ -7036,12 +7071,6 @@ export default {
       this.promotionObj.adContent.text = this.editor;
       this.adTemplateDialog = false;
     },
-    handleEmailInput(newEmails) {
-      this.primaryTo = newEmails.filter((email) => this.isValidEmail(email)); // Allow only valid emails
-    },
-    isValidEmail(email) {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    },
     async sendEmail() {
       this.primaryTo.push(this.agentEmail);
       console.log(
@@ -7238,6 +7267,123 @@ export default {
       this.viewAddDemographicDialog = false;
       this.newDemographic = {};
     },
+    downloadDocuments(type) {
+      console.log("Inside download image method:");
+      var documentsArrray;
+      if (type == "adContent") {
+        if (
+          !this.promotionObj.adContent ||
+          !this.promotionObj.adContent.attachments ||
+          this.promotionObj.adContent.attachments.length === 0
+        ) {
+          this.Alert.error("No ad content or attachments found.", true);
+          return;
+        } else {
+          documentsArrray = this.promotionObj.adContent.attachments;
+          console.log("AdContent documentsArrray", documentsArrray);
+        }
+      } else if (type == "finalImages") {
+        if (
+          !this.promotionObj.finalAdImages ||
+          this.promotionObj.finalAdImages.length === 0
+        ) {
+          this.Alert.error("No Final images found.", true);
+          return;
+        } else {
+          documentsArrray = this.promotionObj.finalAdImages;
+          console.log("Final image documentsArrray", documentsArrray);
+        }
+      }
+
+      documentsArrray.forEach(async (attachment) => {
+        try {
+          const response = await fetch(attachment.documentUrlOriginal, {
+            mode: "cors", // ensure CORS is handled correctly by the server
+          });
+
+          if (!response.ok) {
+            throw new Error(`Failed to fetch ${attachment.name}`);
+          }
+
+          const blob = await response.blob();
+          const url = window.URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = attachment.name || "downloaded-file";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          window.URL.revokeObjectURL(url);
+        } catch (error) {
+          console.error(`Error downloading ${attachment.name}:`, error);
+        }
+        // const link = document.createElement("a");
+        // link.href = attachment.documentUrlOriginal;
+        // link.download = attachment.name || "document";
+        // link.target = "_blank";
+        // document.body.appendChild(link);
+        // link.click();
+        // document.body.removeChild(link);
+      });
+    },
+    async saveChanges() {
+      console.log("Inside save changes");
+
+      const time = Math.floor(new Date().getTime() / 1000);
+      await this.createCommunicationTrail(this.agentEmail, time);
+      await this.sendEmail();
+    },
+    async createCommunicationTrail(type, time) {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          propertyId: this.promotionObj.pid,
+          type: "Promotion",
+          // ownerId: this.propertyDetailObj.sellerId,
+
+          // ownerName: this.propertyDetailObj.sellerName,
+          ownerId: this.getUser.id,
+          ownerName: "Request Ready to Publish",
+          action: type,
+          comment: `${this.promotionObj.promotionType}: ${
+            this.promotionObj.paperName ? this.promotionObj.paperName : ""
+          } ${this.promotionObj.siteName ? this.promotionObj.siteName : ""} ${
+            this.promotionObj.platformName ? this.promotionObj.platformName : ""
+          }`,
+          actionAt: time,
+          attachments: [],
+        },
+      };
+      console.log("Promotion communication trial entry data", options.data);
+      this.setProcessing(false);
+
+      Service.createCommunicationTrail(
+        options,
+        (response) => {
+          console.log("Promotion communication trial entry added!", response);
+          this.Alert.success("Entry added to Communication Trial!", true);
+          this.showDialog = false;
+          this.setProcessing(false);
+        },
+        (error) => {
+          console.log(error);
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error.response.data.fault.description,
+            toastId: "00002",
+          });
+          this.setProcessing(false);
+        }
+      );
+    },
+    isValidEmail(value) {
+      const regex = /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/;
+      return regex.test(value);
+    },
+
+    // isValidEmail(email) {
+    //   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    // },
   },
 };
 </script>

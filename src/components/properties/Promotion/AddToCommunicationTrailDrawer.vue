@@ -35,6 +35,7 @@
         v-model="receiverEmail"
         placeholder="Add the email"
         required
+        :rules="[emailRule]"
       >
       </v-text-field>
       <div class="mb-2" style="font-weight: bold">Comment</div>
@@ -47,6 +48,131 @@
         variant="outlined"
         hide-details
       ></v-textarea>
+      <!-- Attachments -->
+      <div class="d-flex align-center">
+        <h4 class="mt-3 mr-0">Attachments</h4>
+
+        <div class="mr-2" style="margin-top: 10px">
+          <v-btn
+            @click="triggerFileInput('audioUploader')"
+            style="height: 28px"
+          >
+            <v-img
+              src="@/assets/img/communicationTrailAddAttachmentAudio.svg"
+              width="25"
+              height="25"
+              contain
+            />
+          </v-btn>
+          <input
+            ref="audioUploader"
+            type="file"
+            accept="audio/*"
+            multiple
+            style="display: none"
+            @change="handleFileUpload($event, 'audio')"
+          />
+        </div>
+        <div class="mr-2" style="margin-top: 10px">
+          <v-btn
+            @click="triggerFileInput('imageUploader')"
+            multiple
+            style="height: 28px"
+          >
+            <v-img
+              src="@/assets/img/communicationTrailAddAttachmentImage.svg"
+              width="25"
+              height="25"
+              contain
+            />
+          </v-btn>
+          <input
+            ref="imageUploader"
+            type="file"
+            accept="image/*"
+            multiple
+            style="display: none"
+            @change="handleFileUpload($event, 'image'), (attachment = 'image')"
+          />
+        </div>
+
+        <div class="mr-2" style="margin-top: 10px">
+          <v-btn
+            @click="triggerFileInput('linkUploader')"
+            multiple
+            style="height: 28px"
+            density="compact"
+          >
+            <v-img
+              src="@/assets/img/communicationTrailAddAttachmentLink.svg"
+              width="25"
+              height="25"
+              contain
+            />
+          </v-btn>
+          <input
+            ref="linkUploader"
+            type="file"
+            accept=".url,.webloc"
+            style="display: none"
+            @change="handleFileUpload($event, 'link')"
+          />
+        </div>
+      </div>
+
+      <div class="d-flex align-center" style="margin-top: 10px">
+        <div
+          class="pa-2 rounded-lg mt-2 ml-0"
+          style="
+            border: gainsboro solid 1px;
+            min-height: 150px;
+            width: 600px;
+            font-size: 12px;
+          "
+        >
+          <div>
+            <v-row>
+              <v-col
+                v-for="(document, index) in attachments"
+                :key="index"
+                cols="2"
+                class="position-relative"
+              >
+                <v-btn
+                  icon
+                  size="small"
+                  class="position-absolute top-1 right-0"
+                  @click="removeAttachment(index)"
+                  style="z-index: 1; width: 25px; height: 25px"
+                >
+                  <v-icon>mdi-close</v-icon>
+                </v-btn>
+                <div
+                  v-if="document.mediaType === 'audio'"
+                  class="audio-thumbnail"
+                  @click="handleMediaPreview(document.documentId, 'audio')"
+                >
+                  <div class="audio-thumbnail-inner" style="cursor: pointer">
+                    <v-icon size="40" class="audio-icon"
+                      >mdi-play-circle</v-icon
+                    >
+                    <p>{{ document.name }}</p>
+                  </div>
+                </div>
+                <div v-if="document.mediaType === 'image'">
+                  <v-img
+                    :src="getMedia(document.documentId, true)"
+                    aspect-ratio="1.5"
+                    class="rounded-lg"
+                  >
+                  </v-img>
+                  <p>{{ document.name }}</p>
+                </div>
+              </v-col>
+            </v-row>
+          </div>
+        </div>
+      </div>
     </div>
     <div
       class="pa-3 list-wrapper-background-color"
@@ -66,7 +192,9 @@
           :color="btnColor"
           width="200px"
           style="background-color: white; font-weight: bold"
-          :disabled="receiverEmail == '' || comment == ''"
+          :disabled="
+            receiverEmail == '' || comment == '' || !isValidEmail(receiverEmail)
+          "
           @click="saveChanges"
           >Send</v-btn
         >
@@ -74,6 +202,35 @@
     </div>
     <!-- {{ selectedStatus }} -->
   </v-navigation-drawer>
+  <v-dialog v-model="mediaPreviewDialog" max-width="1024">
+    <v-card>
+      <!-- Dialog Close Button -->
+      <v-card-actions>
+        <v-spacer></v-spacer>
+        <v-btn icon @click="mediaPreviewDialog = false">
+          <v-icon>mdi-close</v-icon>
+        </v-btn>
+      </v-card-actions>
+      <v-card-text class="d-flex justify-center">
+        <!-- Image Viewer -->
+        <img
+          v-if="selectedMedia.type === 'image'"
+          :src="selectedMedia.src"
+          alt="Full View"
+          style="max-width: 100%; height: auto"
+        />
+        <!-- Audio Player -->
+        <audio
+          v-else-if="selectedMedia.type === 'audio'"
+          ref="dialogAudioPlayer"
+          controls
+        >
+          <source :src="selectedMedia.src" type="audio/mp3" />
+          Your browser does not support the audio element.
+        </audio>
+      </v-card-text>
+    </v-card>
+  </v-dialog>
 </template>
 
 <script>
@@ -81,7 +238,7 @@ import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
 import CommonFunctions from "@/commons/CommonFunctions";
-import { mapGetters } from "vuex";
+import { mapActions, mapGetters } from "vuex";
 
 export default {
   data() {
@@ -94,6 +251,13 @@ export default {
       comment: "",
       primaryTo: [],
       emailSubject: "Notification Regarding Promotional Item",
+      attachments: [],
+      selectedMedia: { src: "", type: "image" },
+      mediaPreviewDialog: false,
+      emailRule: (value) =>
+        !value ||
+        /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(value) ||
+        "Please enter a valid email",
     };
   },
   props: {
@@ -110,9 +274,10 @@ export default {
   },
   emits: ["close-navigation-drawer-emitted", "send-mail-emitted"],
   computed: {
-    ...mapGetters(["getUser"]),
+    ...mapGetters(["getUser", "getUserDetails"]),
   },
   methods: {
+    ...mapActions(["setProcessing"]),
     checkUserPermissions(permission) {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },
@@ -125,6 +290,13 @@ export default {
     },
     async saveChanges() {
       console.log("Inside save changes");
+
+      const time = Math.floor(new Date().getTime() / 1000);
+      await this.createCommunicationTrail(
+        this.receiverEmail,
+        this.comment,
+        time
+      );
       await this.sendEmail();
     },
     async sendEmail() {
@@ -136,7 +308,7 @@ export default {
 
       this.userEmail = sessionStorage.getItem("userEmail")
         ? sessionStorage.getItem("userEmail")
-        : null; 
+        : null;
       console.log("login user Email2  to promotion", this.userEmail);
 
       if (this.userEmail) {
@@ -239,7 +411,7 @@ export default {
             this.primaryTo = this.primaryToEmails;
             this.ccTo = this.ccToEmails;
             this.IccTo = null;
-            this.NotifyAgentDialog = false;
+            this.closeNavigation();
           },
           (error) => {
             EventBus.emit("showToast", {
@@ -266,9 +438,186 @@ export default {
       this.selectedStatus = {};
       this.$emit("close-navigation-drawer-emitted", this.drawer);
     },
-    closeDialog() {
-      this.showDialog = false;
-      this.closeNavigation();
+
+    async createCommunicationTrail(type, comment, time) {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          propertyId: this.promotionObj.pid,
+          type: "Promotion",
+          // ownerId: this.propertyDetailObj.sellerId,
+
+          // ownerName: this.propertyDetailObj.sellerName,
+          ownerId: this.getUser.id,
+          ownerName: "Update Request",
+          action: type,
+          comment: comment,
+          actionAt: time,
+          attachments: this.attachments,
+        },
+      };
+      console.log("Promotion communication trial entry data", options.data);
+      this.setProcessing(false);
+
+      Service.createCommunicationTrail(
+        options,
+        (response) => {
+          console.log("Promotion communication trial entry added!", response);
+          this.Alert.success("Entry added to Communication Trial!", true);
+          this.showDialog = false;
+          this.setProcessing(false);
+        },
+        (error) => {
+          console.log(error);
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error.response.data.fault.description,
+            toastId: "00002",
+          });
+          this.setProcessing(false);
+        }
+      );
+    },
+    triggerFileInput(refName) {
+      this.$refs[refName].click();
+    },
+    handleFileUpload(e, mediaType, type = "UPLOAD") {
+      const files = Array.from(e.target.files || e.dataTransfer.files); // Convert FileList to Array
+
+      if (!files.length) return;
+
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          // Add media type checks here if needed
+          if (type === "UPLOAD") {
+            this.uploadImage(file, mediaType);
+          } else if (type === "REPLACE") {
+            this.replaceImage(file, mediaType);
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+      //document.getElementById("attachmentAddButton").scrollIntoView();
+      // Reset the input so that re-selecting the same files triggers the change event again
+      e.target.value = "";
+    },
+    removeAttachment(index) {
+      this.attachments.splice(index, 1);
+    },
+    handleMediaPreview(docId, type) {
+      this.selectedMedia.type = type;
+      this.selectedMedia.src = this.getMedia(docId, false);
+      if (type === "audio") {
+        // Play the audio immediately when clicked
+        this.$nextTick(() => {
+          const audioElement = this.$refs.dialogAudioPlayer;
+          if (audioElement) {
+            audioElement.play();
+          }
+        });
+      }
+      this.mediaPreviewDialog = true;
+    },
+    getMedia(docId, isThumb) {
+      const options = {
+        isThumb: isThumb,
+        id: docId,
+      };
+
+      return Service.getMedia(options) + "&random=" + Math.random();
+    },
+    replaceImage(image) {
+      this.setProcessing(true);
+      let formData = new FormData();
+      formData.append("name", "sample");
+      formData.append("description", "sample description");
+      if (image) {
+        formData.append("file", image);
+        formData.append("mediaType", this.getMediaType(image));
+      }
+      formData.append("type", "COM_TRAIL_DOC");
+      const options = {
+        data: formData,
+      };
+      Service.uploadForExistDocument(
+        options,
+        (response) => {
+          if (response.status === 200) {
+            var obj = response.data;
+            const options = {
+              isThumb: true,
+              id: response.data.documentId,
+            };
+            obj.documentUrl =
+              Service.getMedia(options) + "&random=" + Math.random();
+
+            var index = this.documents.findIndex(
+              (x) => x.documentId == options.id
+            );
+            if (index != -1) {
+              this.documents[index].documentUrl = obj.documentUrl;
+            }
+            this.setProcessing(false);
+            obj = {};
+          }
+        },
+        (error) => {
+          this.setProcessing(false);
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    uploadImage(image, mediaType) {
+      this.setProcessing(true);
+      let formData = new FormData();
+      formData.append("name", image.name.slice(0, 17) + "...");
+      formData.append("description", "sample description");
+      if (image) {
+        formData.append("file", image);
+        formData.append("mediaType", mediaType);
+      }
+      formData.append("type", "COM_TRAIL_DOC");
+      const options = {
+        data: formData,
+      };
+      Service.createDocument(
+        options,
+        (response) => {
+          if (response.status === 200) {
+            var obj = response.data;
+            const options = {
+              isThumb: true,
+              id: response.data.documentId,
+            };
+            obj.documentUrl =
+              Service.getMedia(options) + "&random=" + Math.random();
+
+            this.attachments.push(obj);
+            console.log(this.attachments);
+            this.setProcessing(false);
+            obj = {};
+          }
+        },
+        (error) => {
+          this.setProcessing(false);
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    isValidEmail(value) {
+      const regex = /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/;
+      return regex.test(value);
     },
   },
 };
