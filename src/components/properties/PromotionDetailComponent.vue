@@ -27,8 +27,9 @@
                 key="tabs-key"
                 density="compact"
                 show-arrows
-                fixed-tabs
+                
                 grow
+                width="100%"
               >
                 <template v-slot:tab="{ item }">
                   <v-tab
@@ -43,7 +44,7 @@
                       font-size: 12px;
                       white-space: normal;
                       word-break: break-word;
-                      text-align: left;
+                      text-align: center;
                       padding: 8px;
                       display: block;
                       width: 100%;
@@ -104,7 +105,7 @@
                                 font-size: 12px;
                                 white-space: normal;
                                 word-break: break-word;
-                                text-align: left;
+                                text-align: center;
                                 padding: 8px;
                                 display: block;
                                 width: 100%;
