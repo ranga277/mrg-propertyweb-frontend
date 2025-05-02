@@ -173,10 +173,12 @@ export const ShareInterestStatusEnums = {
   NOT_INTERESTED: "NOT_INTERESTED",
 };
 
-export const WorkFlowEnums = {
-  INVENTORY: "INVENTORY",
-  LEGAL_AGREEMENT: "LEGAL_AGREEMENT",
-};
+
+export const WorkFlowEnums  = {
+    INVENTORY: "INVENTORY",
+    LEGAL_AGREEMENT: "LEGAL_AGREEMENT",
+    INVOICE_DOCUMENT: "INVOICE_DOCUMENT"
+}
 
 export const RichTextEditorEnums = {
   CLAUSE_AGREEMENT: "CLAUSE_AGREEMENT",
