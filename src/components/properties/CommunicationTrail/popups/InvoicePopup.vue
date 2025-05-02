@@ -22,7 +22,6 @@
             Buyer: <strong>{{ selectedBuyer?.displayText }}</strong>
             {{ this.id ? "ID: " + this.id : "" }}
           </p> -->
-
           <v-row no-gutters>
             This agreement consist of three sections. Each section contains a
             set of clauses. They can be customized to generate the final
@@ -203,12 +202,13 @@
                   </v-row>
                 </v-col>
                 <v-col class="pa-0" cols="12" v-if="item.text">
-                  <v-row
+                  <div v-html="item.text" style="white-space: normal"></div>
+                  <!-- <v-row
                     class="rowContainerWrapper"
                     style="display: flex; align-items: center"
                   >
                     {{ item.text }}
-                  </v-row>
+                  </v-row> -->
                 </v-col>
               </v-row>
               <v-row no-gutters>
@@ -333,6 +333,7 @@
   <script>
 import RichTextEditorPopup from "./RichTextEditorPopup.vue";
 import {
+  PropertyTypeEnums,
   // CommonEnums,
   RichTextEditorEnums,
   WorkFlowEnums,
@@ -356,8 +357,8 @@ export default {
       selectedItem: "",
       showRichTextEditorPopupEdit: false,
       invoiceObject: {
-        additionalClauses: [{ name: "Item" }],
-        additionalExpenses: [{ name: "Item", value: 2000 }],
+        additionalClauses: [],
+        additionalExpenses: [],
         total: {
           totalText: null,
           rent: this.selectedProperty?.rentInformation?.rentFee || 0,
@@ -385,10 +386,18 @@ export default {
     };
   },
   computed: {},
+  // created() {
+  //   if (this.id) {
+  //     this.loadWorkflow(this.id);
+  //   }
+  // },
 
   watch: {
     modelValue(val) {
       this.internalDialog = val;
+      if (this.id) {
+        this.loadWorkflow(this.id);
+      }
     },
     internalDialog(val) {
       this.$emit("update:modelValue", val);
@@ -440,118 +449,170 @@ export default {
       }
     },
 
-    fetchClauses(section, type) {
-      this.setProcessing(true);
-      console.log(`Fetching clauses for section: ${section}, type: ${type}`);
-      const options = { data: { type } };
-      Service.getCommonWithGated(
-        options,
-        (res) => {
-          if (res.data?.length) {
-            // Sort clauses by clause number extracted from the name
-            const sortedData = res.data.sort((a, b) => {
-              const getNumber = (name) => parseInt(name.replace(/\D/g, ""), 10);
-              return getNumber(a.name) - getNumber(b.name);
-            });
-
-            console.log(`Received clauses for ${section}:`, sortedData);
-            this[`section${section}Clauses`] = JSON.parse(
-              JSON.stringify(sortedData)
-            );
-
-            // Pre-fill editedClauses
-            console.log(
-              "CLAUSES--------------",
-              this[`section${section}Clauses`]
-            );
-            sortedData.forEach((clause) => {
-              const key = `${section}:${clause.name}`;
-              if (!this.editedClauses[key]) {
-                this.editedClauses[key] = clause.value.contentText;
-              }
-            });
+    loadWorkflow(id) {
+      if (this.selectedProperty && this.selectedBuyer) {
+        this.setProcessing(true);
+        const options = {
+          data: {
+            id: id,
+            pid: this.selectedProperty.pid,
+            buyerId: this.selectedBuyer.buyerId,
+            sellerId: this.selectedProperty.sellerId,
+            name: WorkFlowEnums.INVOICE_DOCUMENT,
+          },
+        };
+        Service.getBuyerAppointments(
+          options,
+          (response) => {
+            console.log("Inventory Items :", response.data);
+            if (response.data.length > 0) {
+              this.invoiceObject = response.data[0].data.invoiceObject;
+            } else {
+              this.invoiceObject = {
+                additionalClauses: [],
+                additionalExpenses: [],
+                total: {
+                  totalText: null,
+                  rent: this.selectedProperty?.rentInformation?.rentFee || 0,
+                  startDate: null,
+                  yearRange: [
+                    {
+                      id: 1,
+                      totalVal: 0,
+                      noOfMonths: 24,
+                      ratio: 0,
+                      text: null,
+                    },
+                  ],
+                },
+              };
+            }
 
             this.setProcessing(false);
+          },
+          (error) => {
+            console.log(error);
+            this.setProcessing(false);
           }
-        },
-        (err) => {
-          this.setProcessing(false);
-          console.error(err);
-        }
-      );
+        );
+      }
     },
     handleViewDocument() {
-      const address = this.selectedProperty?.address || "[Property Address]";
-      const buyerName = this.selectedBuyer?.displayText.split("-")[0].trim() || "[Buyer]";
+      let address = "[Property Address]";
 
-      // Process Additional Clauses (Ensure proper grammar: "X, Y, and Z")
-      const clauseNames = this.invoiceObject.additionalClauses
-        .map((c) => c.name.trim())
-        .filter(Boolean);
+      const buildDocument = (finalAddress) => {
+        const buyerName =
+          this.selectedBuyer?.displayText.split("-")[0].trim() || "[Buyer]";
 
-      let clauseTexts = "";
-      if (clauseNames.length === 1) {
-        clauseTexts = clauseNames[0];
-      } else if (clauseNames.length === 2) {
-        clauseTexts = `${clauseNames[0]} and ${clauseNames[1]}`;
-      } else if (clauseNames.length > 2) {
-        clauseTexts =
-          clauseNames.slice(0, -1).join(", ") +
-          ", and " +
-          clauseNames[clauseNames.length - 1];
+        const clauseNames = this.invoiceObject.additionalClauses
+          .map((c) => c.name.trim())
+          .filter(Boolean);
+
+        let clauseTexts = "";
+        if (clauseNames.length === 1) {
+          clauseTexts = clauseNames[0];
+        } else if (clauseNames.length === 2) {
+          clauseTexts = `${clauseNames[0]} and ${clauseNames[1]}`;
+        } else if (clauseNames.length > 2) {
+          clauseTexts =
+            clauseNames.slice(0, -1).join(", ") +
+            ", and " +
+            clauseNames[clauseNames.length - 1];
+        }
+
+        const expenses = this.invoiceObject.additionalExpenses || [];
+        const formattedExpenses = expenses
+          .map((exp) => {
+            const name = exp.name || "";
+            const value = parseFloat(exp.value) || 0;
+            return `<p style="margin-left: 2em;">${name} - Rs. ${value.toFixed(
+              2
+            )}</p>`;
+          })
+          .join("");
+
+        const expensesHTML = `
+      <p>Reimbursement of other expenses incurred on behalf of the seller</p>
+      ${formattedExpenses}
+    `;
+
+        const breakdownLines = this.invoiceObject.total.yearRange
+          .map((i) => i.text)
+          .filter(Boolean)
+          .map((line) => `<p>${line}</p>`)
+          .join("");
+
+        const feeBreakdownHTML = `
+      <p>Agreed method of Agency Fees: Payment of 5% of the lease contract value</p>
+      <p>Breakdown:</p>
+      ${breakdownLines}
+      <p>${this.invoiceObject.total.totalText}</p>
+    `;
+
+        const documentHTML = `
+      <h2 style="text-decoration: underline; text-align: center;">LEASE OF PROPERTY</h2>
+      <p>Agency fees for providing real estate agency services in connection with the lease of the property at <strong>${finalAddress}</strong>.</p>
+      <p style="text-decoration: underline;">Services Offered:</p>
+      <p>Conducting advertising and publicity campaigns across multiple media platforms to generate awareness, arranging property inspections for prospective tenants${
+        clauseTexts
+          ? clauseNames.length === 1
+            ? ` and <strong>${clauseTexts}</strong>`
+            : `, <strong>${clauseTexts}</strong>`
+          : ""
+      } up to the signing of the 'Agreement to Lease,' thereby successfully facilitating the completion of the lease of the property to <strong>${buyerName}</strong>.
+      </p>
+      ${feeBreakdownHTML}
+      ${expensesHTML}
+    `;
+
+        // Store & Display
+        this.selectedItem = [documentHTML];
+        this.showRichTextEditorPopupEdit = true;
+      };
+
+      if (this.selectedProperty) {
+        const prop = this.selectedProperty;
+
+        if (prop.propertyClass === PropertyTypeEnums.APARTMENT) {
+          const options = { id: prop.projectId, data: {} };
+
+          Service.getApartmentProject(
+            options,
+            (response) => {
+              const aptProjectAddress = response.data?.address || "";
+              const addressParts = [prop.unitNo, aptProjectAddress].filter(
+                Boolean
+              );
+              address = addressParts.length ? addressParts.join(", ") : address;
+              buildDocument(address);
+            },
+            (error) => {
+              this.Alert.error(
+                error.response?.data?.fault?.description ||
+                  "Something went wrong!",
+                true
+              );
+              buildDocument(address); // fallback
+            }
+          );
+        } else if (
+          prop.propertyClass === PropertyTypeEnums.HOUSE ||
+          prop.propertyClass === PropertyTypeEnums.LAND
+        ) {
+          const addressParts = [
+            prop.addressAssessmentNo,
+            prop.addressStreetName,
+            prop.addressTown,
+          ].filter((part) => part && part.trim() !== "");
+
+          address = addressParts.length ? addressParts.join(", ") : address;
+          buildDocument(address);
+        } else {
+          buildDocument(address);
+        }
+      } else {
+        buildDocument(address);
       }
-
-      // Process Additional Expenses
-      const expenses = this.invoiceObject.additionalExpenses || [];
-      const formattedExpenses = expenses
-        .map((exp) => {
-          const name = exp.name || "";
-          const value = parseFloat(exp.value) || 0;
-          return `<p style="margin-left: 2em;">${name} - Rs. ${value.toFixed(
-            2
-          )}</p>`;
-        })
-        .join("");
-
-      const expensesHTML = `
-  <p>Reimbursement of other expenses incurred on behalf of the seller</p>
-  ${formattedExpenses}
-`;
-
-      // Generate Agency Fee Breakdown
-      const breakdownLines = this.invoiceObject.total.yearRange
-        .map((i) => i.text)
-        .filter(Boolean)
-        .map((line) => `<p>${line}</p>`)
-        .join("");
-
-      const feeBreakdownHTML = `
-  <p>Agreed method of Agency Fees: Payment of 5% of the lease contract value</p>
-  <p>Breakdown:</p>
-  ${breakdownLines}
-  <p>${this.invoiceObject.total.totalText}</p>
-`;
-
-      // Generate Document Content
-      const documentHTML = `
-    <h2 style="text-decoration: underline; text-align: center;">LEASE OF PROPERTY</h2>
-    <p>Agency fees for providing real estate agency services in connection with the lease of the property at <strong>${address}</strong>.</p>
-    <p style="text-decoration: underline;">Services Offered:</p>
-    <p>Conducting advertising and publicity campaigns across multiple media platforms to generate awareness, arranging property inspections for prospective tenants${
-      clauseTexts
-        ? clauseNames.length === 1
-          ? ` and <strong>${clauseTexts}</strong>`
-          : `, <strong>${clauseTexts}</strong>`
-        : ""
-    } up to the signing of the 'Agreement to Lease,' thereby successfully facilitating the completion of the lease of the property to <strong>${buyerName}</strong>.
-    </p>
-    ${feeBreakdownHTML}
-    ${expensesHTML}
-  `;
-
-      // Store & Display
-      this.selectedItem = [documentHTML];
-      this.showRichTextEditorPopupEdit = true;
     },
     handleSaveAgreement(agreementWithTags, agreementText) {
       console.log("saveAgreementBody", agreementWithTags, agreementText);
@@ -623,66 +684,75 @@ export default {
       const ratio = isNaN(rawRatio) || rawRatio === 0 ? null : rawRatio / 100;
       const months = Number(item.noOfMonths) || 0;
 
-      // Calculate item total
       const amount = ratio === null ? rent : rent * months * ratio;
       item.totalVal = amount;
 
-      // Format amount
-      const formattedAmount = new Intl.NumberFormat("en-LK", {
+      const formatter = new Intl.NumberFormat("en-LK", {
         style: "currency",
         currency: "LKR",
         minimumFractionDigits: 2,
-      }).format(amount);
+      });
 
-      // Calculate months offset
       const yearRange = this.invoiceObject.total.yearRange;
       const index = yearRange.indexOf(item);
-      const totalMonths = yearRange
-        .slice(0, index + 1)
+      const totalMonthsBefore = yearRange
+        .slice(0, index)
         .reduce((sum, i) => sum + (Number(i.noOfMonths) || 0), 0);
 
-      // Compute invoice date
       const baseDate = new Date(this.invoiceObject.total.startDate);
       if (isNaN(baseDate)) {
         item.text = "Invalid start date";
         return;
       }
 
-      const finalMonth = baseDate.getMonth() + totalMonths;
-      const finalYear = baseDate.getFullYear() + Math.floor(finalMonth / 12);
-      const monthIndex = finalMonth % 12;
-      const invoiceDate = new Date(finalYear, monthIndex, baseDate.getDate());
-
-      let bracketText;
       if (index === 0) {
-        bracketText = "at the execution of the lease agreement";
+        const formattedAmount = formatter.format(amount);
+        item.text = `${formattedAmount} (at the execution of the lease agreement)`;
       } else {
-        bracketText = `to be invoiced on ${invoiceDate.toLocaleDateString(
-          "en-GB",
-          {
+        let lines = [];
+        let remainingMonths = months;
+        let monthCounter = totalMonthsBefore;
+
+        while (remainingMonths > 0) {
+          const currentChunkMonths = Math.min(12, remainingMonths);
+          const chunkAmount = rent * currentChunkMonths * ratio;
+
+          const invoiceMonth = baseDate.getMonth() + monthCounter;
+          const invoiceYear =
+            baseDate.getFullYear() + Math.floor(invoiceMonth / 12);
+          const displayMonth = invoiceMonth % 12;
+
+          const invoiceDate = new Date(
+            invoiceYear,
+            displayMonth,
+            baseDate.getDate()
+          );
+
+          const formattedDate = invoiceDate.toLocaleDateString("en-GB", {
             day: "2-digit",
             month: "long",
             year: "numeric",
-          }
-        )}`;
+          });
+
+          const formattedChunk = formatter.format(chunkAmount);
+          lines.push(`${formattedChunk} (to be invoiced on ${formattedDate})`);
+
+          monthCounter += currentChunkMonths;
+          remainingMonths -= currentChunkMonths;
+        }
+
+        item.text = lines.map((line) => `<p>${line}</p>`).join("");
       }
 
-      item.text = `${formattedAmount} (${bracketText})`;
-
-      // Update totalVal across all items
+      // Update total across all items
       const totalAmount = yearRange.reduce(
         (sum, i) => sum + (i.totalVal || 0),
         0
       );
       this.invoiceObject.total.totalVal = totalAmount;
-
-      const formattedTotal = new Intl.NumberFormat("en-LK", {
-        style: "currency",
-        currency: "LKR",
-        minimumFractionDigits: 2,
-      }).format(totalAmount);
-
-      this.invoiceObject.total.totalText = `TOTAL = ${formattedTotal}`;
+      this.invoiceObject.total.totalText = `TOTAL = ${formatter.format(
+        totalAmount
+      )}`;
     },
     checkDisabled() {
       const invoice = this.invoiceObject;
