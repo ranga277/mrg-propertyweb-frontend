@@ -119,12 +119,14 @@ export default {
             commonKeys.push(CommonEnums.LEASE_AGREEMENT_APPOINTMENT_TEMPLATE);
             commonKeys.push(CommonEnums.POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE);
             commonKeys.push(CommonEnums.OFFER_SHEET_EMAIL_BODY); 
+            commonKeys.push(CommonEnums.COMMISSION_AGREEMENT_PROTOCOL);
             commonKeys.push(CommonEnums.RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE);  
             commonKeys.push(CommonEnums.RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO);
             commonKeys.push(CommonEnums.RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE);
             commonKeys.push(CommonEnums.COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE);  
             commonKeys.push(CommonEnums.COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO);
-            commonKeys.push(CommonEnums.COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE);       
+            commonKeys.push(CommonEnums.COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE);    
+               
         } else if(this.checkUserPermissions([UserRoleEnums.FRANCHISEE, UserRoleEnums.DATA_ENTRY,  UserRoleEnums.BDE])){
             commonKeys.push(CommonEnums.USER_GUIDE_DOC);
         }
