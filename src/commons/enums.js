@@ -69,6 +69,7 @@ export const CommonEnums = {
     "RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE",
   LANDLORD_EMAIL: "LANDLORD_EMAIL",
   TENANT_EMAIL: "TENANT_EMAIL",
+  COMMISSION_AGREEMENT_PROTOCOL: "COMMISSION_AGREEMENT_PROTOCOL",
 };
 
 export const CommunicationTrailStateEnums = {
@@ -173,10 +174,12 @@ export const ShareInterestStatusEnums = {
   NOT_INTERESTED: "NOT_INTERESTED",
 };
 
-export const WorkFlowEnums = {
-  INVENTORY: "INVENTORY",
-  LEGAL_AGREEMENT: "LEGAL_AGREEMENT",
-};
+
+export const WorkFlowEnums  = {
+    INVENTORY: "INVENTORY",
+    LEGAL_AGREEMENT: "LEGAL_AGREEMENT",
+    INVOICE_DOCUMENT: "INVOICE_DOCUMENT"
+}
 
 export const RichTextEditorEnums = {
   CLAUSE_AGREEMENT: "CLAUSE_AGREEMENT",

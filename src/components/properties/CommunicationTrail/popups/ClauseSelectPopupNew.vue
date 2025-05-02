@@ -312,7 +312,7 @@ export default {
           getSelectedClauses("First")
         ) +
           this.buildSection(
-            "AND THE LESSORS DOTH HEREBY COVENANT AND AGREE WITH THE LESSEE AS FOLLOWS;",
+            "AND THE LESSORS DOTH HEREBY COVENANT AND AGREE WITH THE LESSEE AS FOLLOWS:",
             getSelectedClauses("Second")
           ) +
           this.buildSection(

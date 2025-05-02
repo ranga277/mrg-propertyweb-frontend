@@ -2350,6 +2350,102 @@
         <v-expansion-panels
           expand
           focusable
+          v-model="openInvoice"
+          :disabled="!selectedBuyer"
+        >
+          <v-expansion-panel>
+            <v-expansion-panel-title>
+              <span>Invoice Preparation</span>
+              <v-btn
+                class="ma-1 mt-n2 mb-n1 ml-3"
+                @click="openInvoicePopup"
+              >
+                <v-icon variant="flat" start class="bg-grey rounded-lg"
+                  >mdi-plus</v-icon
+                >
+                Invoice
+              </v-btn>
+            </v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <v-col>
+                <!-- <v-row>
+                                        <v-btn icon flat @click="loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT)">
+                                            <v-icon>
+                                                mdi-refresh
+                                            </v-icon>
+                                        </v-btn>
+                                    </v-row> -->
+                
+                <v-row
+                  no-gutters
+                  v-if="
+                    invoiceWorkflow &&
+                    invoiceDocument &&
+                    invoiceDocument.length > 0
+                  "
+                >
+                  <!--   -->
+                  <v-col cols="8">
+                    <v-row align="center" justify="center" no-gutters>
+                      <v-img
+                        class="my-3 mx-0"
+                        style="position: relative; overflow: hidden"
+                        width="100"
+                        height="100"
+                        lazy-src="@/assets/img/documentthumbnail.png"
+                        src="@/assets/img/documentthumbnail.png"
+                      />
+                    </v-row>
+                    <v-row align="center" justify="center" no-gutters>
+                      <!-- <v-btn>
+                                                    Copy Agreement
+                                                </v-btn> -->
+                      <v-btn
+                        class="ml-2"
+                        @click="showRichTextEditorInvoicePopup = true"
+                        v-if="
+                          checkUserPermissions([
+                            UserRoleEnums.BDE,
+                            UserRoleEnums.CEO,
+                            UserRoleEnums.SUPER_ADMIN,
+                            UserRoleEnums.FRANCHISEE,
+                            UserRoleEnums.MANAGER,
+                            UserRoleEnums.STAFF,
+                            UserRoleEnums.TC,
+                          ])
+                        "
+                      >
+                        View Invoice
+                      </v-btn>
+                      <v-btn
+                        class="ml-2"
+                        @click="showRichTextEditorInvoicePopupEdit = true"
+                        v-if="
+                          checkUserPermissions([
+                            UserRoleEnums.BDE,
+                            UserRoleEnums.CEO,
+                            UserRoleEnums.SUPER_ADMIN,
+                            UserRoleEnums.FRANCHISEE,
+                            UserRoleEnums.MANAGER,
+                            UserRoleEnums.STAFF,
+                            UserRoleEnums.TC,
+                          ])
+                        "
+                      >
+                        Edit Invoice
+                      </v-btn>
+                    </v-row>
+                  </v-col>
+                </v-row>
+              </v-col>
+            </v-expansion-panel-text>
+          </v-expansion-panel>
+        </v-expansion-panels>
+      </v-container>
+      <v-container class="ma-0 pa-0 mb-3">
+        <v-expansion-panels
+          expand
+          focusable
           :disabled="!selectedBuyer"
           v-model="openTransactionObservations"
         >
@@ -2567,6 +2663,18 @@
       "
     />
 
+    <InvoicePopup
+      v-model="showInvoicePopup"
+      :selectedBuyer="selectedBuyer"
+      :selectedProperty="propertyDetailObj"
+      :id="invoiceId"
+      @closed="
+        () => {
+          loadWorkflow(WorkFlowEnums.INVOICE_DOCUMENT);
+        }
+      "
+    />
+
     <RichTextEditorPopup
       v-model="showRichTextEditorPopup"
       :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
@@ -2579,6 +2687,19 @@
       :items="legalAgreement"
       @save="handleSaveAgreement"
     />
+    <RichTextEditorPopup
+      v-model="showRichTextEditorInvoicePopup"
+      :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
+      :items="invoiceDocument"
+      :readOnlyEditor="true"
+    />
+    <RichTextEditorPopup
+      v-model="showRichTextEditorInvoicePopupEdit"
+      :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
+      :items="invoiceDocument"
+      @save="handleSaveInvoice"
+    />
+    
   </div>
 </template>
 <script>
@@ -2608,6 +2729,7 @@ import AddOffer from "./AddOffer.vue";
 import RichTextEditorPopup from "./popups/RichTextEditorPopup.vue";
 import LeaseAgreeementAppoinment from "./LeaseAgreeementAppoinment.vue";
 import LeaseAgreeementAppoinmentPopup from "./LeaseAgreeementAppoinmentPopup.vue";
+import InvoicePopup from "./popups/InvoicePopup.vue";
 
 export default {
   components: {
@@ -2624,6 +2746,7 @@ export default {
     TransactionObservationChecklist,
     PostTransactionFollowup,
     ClauseSelectPopupNew,
+    InvoicePopup
   },
   data() {
     return {
@@ -2641,6 +2764,7 @@ export default {
       legalAgreementWorkflow: null,
       legalAgreement: null,
       showAgreementClauseSelectPopupNew: false,
+      showInvoicePopup: false,
       legalAgreementObject: {
         preparedBy: null,
         panelNotaryName: null,
@@ -2649,8 +2773,13 @@ export default {
         sharedWithTenant: false,
         tenantAgreed: false,
       },
+      invoiceWorkflow: null,
+      invoiceId: null,
+      invoiceDocument: null,
       showRichTextEditorPopup: false,
       showRichTextEditorPopupEdit: false,
+      showRichTextEditorInvoicePopup: false,
+      showRichTextEditorInvoicePopupEdit:false,
       openBuyerAppointmant: false,
       openLeaseAgreementAppointmant: false,
       isDateSet: false,
@@ -2699,7 +2828,7 @@ export default {
       openTransactionObservations: null,
       leaseAgreementStatusChecklist: null,
       openPostTransactionFollowup: null,
-      openLeaseAgreement: null,
+      openInvoice: null,
       inventoryPanal: null,
       addpanal: null,
       tenantVettingList: [],
@@ -2759,6 +2888,7 @@ export default {
           this.getWorkFlows("tenantVetting");
           this.loadWorkflow(WorkFlowEnums.INVENTORY);
           this.loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
+          this.loadWorkflow(WorkFlowEnums.INVOICE_DOCUMENT);
           this.loadWorkflow("transactionCoordination");
           this.getWorkFlows("leaseAgreemetStatus");
 
@@ -3477,12 +3607,18 @@ export default {
               } else if (workflowType === "transactionCoordination") {
                 // console.log("TRANSACTION----", response.data[0]);
                 this.transactionList = response.data;
+              } else if (workflowType === WorkFlowEnums.INVOICE_DOCUMENT) {
+                this.invoiceWorkflow = response.data[0];
+                this.invoiceId = this.invoiceWorkflow.id;
+                console.log("invoice", response.data[0]);
+                this.invoiceDocument = [response.data[0].data.agreementWithTags];
               }
             } else {
               if (workflowType === WorkFlowEnums.INVENTORY) {
                 this.inventoryItems = [];
               } else if (workflowType === WorkFlowEnums.LEGAL_AGREEMENT) {
                 this.legalAgreementWorkflow = null;
+                this.legalAgreementId = null;
                 this.legalAgreement = null;
                 this.legalAgreementObject = {
                   preparedBy: null,
@@ -3496,6 +3632,10 @@ export default {
               } else if (workflowType === "transactionCoordination") {
                 // console.log("TRANSACTION----NULL");
                 this.transactionList = [];
+              } else if (workflowType === WorkFlowEnums.INVOICE_DOCUMENT) {
+                this.invoiceWorkflow = null;
+                this.invoiceId = null;
+                this.invoiceDocument = null;
               }
             }
 
@@ -3826,6 +3966,12 @@ export default {
     closeLeaseAgreementClausePopup() {
       this.showAgreementClauseSelectPopupNew = false;
     },
+    openInvoicePopup() {
+      this.showInvoicePopup = true;
+    },
+    closeInvoicePopup() {
+      this.showInvoicePopup = false;
+    },
     handleSaveAgreement(agreementWithTags, agreementText) {
       console.log("saveAgreementBody", agreementWithTags, agreementText);
       this.setProcessing(true);
@@ -3853,6 +3999,41 @@ export default {
             res;
             this.setProcessing(false);
             this.loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
+          },
+          (err) => {
+            this.setProcessing(false);
+            console.log(err);
+          }
+        );
+      }
+    },
+    handleSaveInvoice(agreementWithTags, agreementText) {
+      console.log("saveInvoiceBody", agreementWithTags, agreementText);
+      this.setProcessing(true);
+      if (
+        this.invoiceWorkflow &&
+        this.propertyDetailObj &&
+        this.selectedBuyer
+      ) {
+        const options = {
+          data: {
+            id: this.invoiceWorkflow.id,
+            pid: this.propertyDetailObj.pid,
+            buyerId: this.selectedBuyer.buyerId,
+            sellerId: this.propertyDetailObj.sellerId,
+            name: WorkFlowEnums.INVOICE_DOCUMENT,
+            data: {
+              agreementWithTags: agreementWithTags,
+              agreementText: agreementText,
+            },
+          },
+        };
+        Service.AddAppointmentEvent(
+          options,
+          (res) => {
+            res;
+            this.setProcessing(false);
+            this.loadWorkflow(WorkFlowEnums.INVOICE_DOCUMENT);
           },
           (err) => {
             this.setProcessing(false);
