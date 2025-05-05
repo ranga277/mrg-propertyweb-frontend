@@ -1,330 +1,429 @@
 <template>
-    <div class="content-wrap">
-        <v-row class="rowContainerWrapper" style="flex: 0">
-            <v-col cols="12" class="colContainerWrapper pb-0">
+  <div class="content-wrap">
+    <v-row class="rowContainerWrapper" style="flex: 0">
+      <v-col cols="12" class="colContainerWrapper pb-0">
+        <v-card style="height: 95vh; overflow-y: scroll" class="px-3 py-3">
+          <v-container>
+            <v-row>
+              <p
+                class="main-txt-color-class"
+                style="font-size: 23px; font-weight: bold"
+              >
+                Documents Page
+              </p>
+            </v-row>
 
-                <v-card style="height: 95vh; overflow-y: scroll;" class="px-3 py-3">
-                    <v-container>
-                        <v-row>
-                            <p class="main-txt-color-class" style="font-size: 23px;font-weight: bold;">
-                                Documents Page
-                            </p>
-                        </v-row>
+            <v-row class="pt-3">
+              <v-autocomplete
+                label="Select Type"
+                :items="commonTypesList"
+                v-model="selectedType"
+                item-title="text"
+                autocomplete
+                variant="outlined"
+                hide-details
+                clearable
+                density="compact"
+              ></v-autocomplete>
+            </v-row>
+            <v-row class="pt-3">
+              <v-autocomplete
+                label="Select Document"
+                :items="commonNamesList"
+                :disabled="!selectedType"
+                v-model="selectedCommonName"
+                item-title="text"
+                autocomplete
+                variant="outlined"
+                clearable
+                hide-details
+                density="compact"
+              ></v-autocomplete>
+            </v-row>
 
-                        <v-row class="pt-3">
-                            <v-autocomplete label="Select Type" :items="commonTypesList" v-model="selectedType"
-                                item-title="text" autocomplete variant="outlined" hide-details clearable
-                                density="compact"></v-autocomplete>
-                        </v-row>
-                        <v-row class="pt-3">
-                            <v-autocomplete label="Select Document" :items="commonNamesList"
-                                :disabled="!selectedType" v-model="selectedCommonName" item-title="text" autocomplete
-                                variant="outlined" clearable hide-details density="compact"></v-autocomplete>
-                        </v-row>
-
-                        <v-row class="pt-3">
-                            <v-btn v-if="checkUserPermissions([UserRoleEnums.CEO, UserRoleEnums.SUPER_ADMIN])"
-                            :disabled="!selectedType && !selectedCommonName" variant="outlined" color="primary"
-                                @click="saveDocument()">Save</v-btn>
-                            <v-spacer></v-spacer>
-                            <v-btn v-if="checkUserPermissions([UserRoleEnums.CEO, UserRoleEnums.SUPER_ADMIN])"
-                            variant="outlined" color="primary" @click="createNewDocumentDialog = true" :disabled="!selectedType" >
-                                Create New</v-btn>
-                        </v-row>
-                        <v-row class="pt-3">
-                            <v-col>
-                                <quill-editor v-model:content="editor" ref="qeditor" :content-type="'html'" :read-only="!checkUserPermissions([UserRoleEnums.CEO, UserRoleEnums.SUPER_ADMIN])" theme="snow" />
-                            </v-col>
-                        </v-row>
-
-
-                    </v-container>
-                </v-card>
-            </v-col>
-        </v-row>
-    </div>
-
-    <v-dialog v-model="createNewDocumentDialog" scrollable persistent :overlay="false" height="90vh" max-width="90vw">
-        <v-card height="90vh" max-width="90vw">
-            <v-card-title>
-                Create New Document
-            </v-card-title>
-            <v-card-text>
-                <v-row>
-                    <v-col cols="12">
-                        <v-text-field label="Document Name" v-model="newDocumentName" variant="outlined" hide-details
-                            density="compact"></v-text-field>
-                    </v-col>
-                </v-row>
-                <v-row>
-                    <v-col cols="12">
-                        <quill-editor v-model:content="newDocumentContent" ref="qeditorCreate" :content-type="'html'"
-                            theme="snow" />
-                    </v-col>
-                </v-row>
-            </v-card-text>
-            <v-card-actions>
-                <v-btn @click="createNewDocumentDialog = false" color="primary">Cancel</v-btn>
-                <v-btn @click="createDocument()" color="primary">Save</v-btn>
-            </v-card-actions>
+            <v-row class="pt-3">
+              <v-btn
+                v-if="
+                  checkUserPermissions([
+                    UserRoleEnums.CEO,
+                    UserRoleEnums.SUPER_ADMIN,
+                  ])
+                "
+                :disabled="!selectedType && !selectedCommonName"
+                variant="outlined"
+                color="primary"
+                @click="saveDocument()"
+                >Save</v-btn
+              >
+              <v-spacer></v-spacer>
+              <v-btn
+                v-if="
+                  checkUserPermissions([
+                    UserRoleEnums.CEO,
+                    UserRoleEnums.SUPER_ADMIN,
+                  ])
+                "
+                variant="outlined"
+                color="primary"
+                @click="createNewDocumentDialog = true"
+                :disabled="!selectedType"
+              >
+                Create New</v-btn
+              >
+            </v-row>
+            <v-row class="pt-3">
+              <v-col>
+                <quill-editor
+                  v-model:content="editor"
+                  ref="qeditor"
+                  :content-type="'html'"
+                  :read-only="
+                    !checkUserPermissions([
+                      UserRoleEnums.CEO,
+                      UserRoleEnums.SUPER_ADMIN,
+                    ])
+                  "
+                  theme="snow"
+                />
+              </v-col>
+            </v-row>
+          </v-container>
         </v-card>
-    </v-dialog>
+      </v-col>
+    </v-row>
+  </div>
 
+  <v-dialog
+    v-model="createNewDocumentDialog"
+    scrollable
+    persistent
+    :overlay="false"
+    height="90vh"
+    max-width="90vw"
+  >
+    <v-card height="90vh" max-width="90vw">
+      <v-card-title> Create New Document </v-card-title>
+      <v-card-text>
+        <v-row>
+          <v-col cols="12">
+            <v-text-field
+              label="Document Name"
+              v-model="newDocumentName"
+              variant="outlined"
+              hide-details
+              density="compact"
+            ></v-text-field>
+          </v-col>
+        </v-row>
+        <v-row>
+          <v-col cols="12">
+            <quill-editor
+              v-model:content="newDocumentContent"
+              ref="qeditorCreate"
+              :content-type="'html'"
+              theme="snow"
+            />
+          </v-col>
+        </v-row>
+      </v-card-text>
+      <v-card-actions>
+        <v-btn @click="createNewDocumentDialog = false" color="primary"
+          >Cancel</v-btn
+        >
+        <v-btn @click="createDocument()" color="primary">Save</v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
 </template>
 
 <script>
 import { CommonEnums, UserRoleEnums } from "@/commons/enums";
-import { QuillEditor } from '@vueup/vue-quill'
-import '@vueup/vue-quill/dist/vue-quill.snow.css';
+import { QuillEditor } from "@vueup/vue-quill";
+import "@vueup/vue-quill/dist/vue-quill.snow.css";
 import Service from "@/services/api.service";
 import { mapGetters } from "vuex";
 import CommonFunctions from "@/commons/CommonFunctions";
 
-
-
 export default {
-    components: {
-        QuillEditor
-    },
-    data() {
-        return {
-            UserRoleEnums,
+  components: {
+    QuillEditor,
+  },
+  data() {
+    return {
+      UserRoleEnums,
 
-            
-            editor: null,
+      editor: null,
 
-            commonTypesList: [],
-            selectedType: null,
+      commonTypesList: [],
+      selectedType: null,
 
-            commonNamesList: [],
-            selectedCommonName: null,
+      commonNamesList: [],
+      selectedCommonName: null,
 
-            createNewDocumentDialog: false,
-            newDocumentContent: null,
-            newDocumentName: null,
+      createNewDocumentDialog: false,
+      newDocumentContent: null,
+      newDocumentName: null,
+    };
+  },
 
-        }
-    },
+  mounted() {
+    // const commonKeys = Object.keys(CommonEnums);
 
-    mounted() {
-        // const commonKeys = Object.keys(CommonEnums);
+    const commonKeys = [];
 
-        const commonKeys = [];
-
-        if(this.checkUserPermissions([UserRoleEnums.CEO, UserRoleEnums.SUPER_ADMIN,UserRoleEnums.TC])){
-            commonKeys.push(CommonEnums.AGREEMENT_CLAUSE,);
-            commonKeys.push(CommonEnums.AGREEMENT_TEMPLATE,);
-            commonKeys.push(CommonEnums.INVENTORY_INFORMATION_DOC,);
-            commonKeys.push(CommonEnums.USER_GUIDE_DOC);
-            commonKeys.push(CommonEnums.LEASE_AGREEMENT_APPOINTMENT_TEMPLATE);
-            commonKeys.push(CommonEnums.POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE);
-            commonKeys.push(CommonEnums.OFFER_SHEET_EMAIL_BODY); 
-            commonKeys.push(CommonEnums.COMMISSION_AGREEMENT_PROTOCOL);
-            commonKeys.push(CommonEnums.RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE);  
-            commonKeys.push(CommonEnums.RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO);
-            commonKeys.push(CommonEnums.RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE);
-            commonKeys.push(CommonEnums.COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE);  
-            commonKeys.push(CommonEnums.COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO);
-            commonKeys.push(CommonEnums.COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE);    
-               
-        } else if(this.checkUserPermissions([UserRoleEnums.FRANCHISEE, UserRoleEnums.DATA_ENTRY,  UserRoleEnums.BDE])){
-            commonKeys.push(CommonEnums.USER_GUIDE_DOC);
-        }
-
-        const documentsObjectList = [];
-
-        for (let i = 0; i < commonKeys.length; i++) {
-            let text = commonKeys[i];
-            text = text.split('_').join(' ');
-            text = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
-
-            documentsObjectList.push({
-                text: text,
-                value: CommonEnums[commonKeys[i]]
-            });
-        }
-
-        this.commonTypesList = documentsObjectList;
-
-        // this.getCommons(CommonEnums.AGREEMENT_CLAUSE)
-    },
-
-    watch: {
-
-        selectedType: function (val) {
-            this.editor = null;
-            if (val) {
-                this.getCommons(val);
-                this.selectedCommonName = null;
-            }
-        },
-
-        selectedCommonName: function (val) {
-            if (val) {
-                console.log(val);
-                // this.getCommons(val.name);
-                if (this.selectedType === CommonEnums.AGREEMENT_TEMPLATE) {
-                    this.editor = `${val.body}`;
-                } else {
-                    this.editor = `${val.value.content}`;
-                }
-            }
-        }
-    },
-
-    computed: {
-        ...mapGetters(["getUser", "getUserDetails"]),
-    },
-
-    methods: {
-        
-        checkUserPermissions(permission) {
-            return CommonFunctions.checkUserPermissions(this.getUser, permission);
-        },
-
-        convertList(data, type) {
-            const commonKeys = data;
-
-            const documentsObjectList = [];
-
-            for (let i = 0; i < commonKeys.length; i++) {
-                let text = commonKeys[i].name;
-                text = text.split('_').join(' ');
-                text = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
-
-                if (type === CommonEnums.AGREEMENT_TEMPLATE) {
-                    documentsObjectList.push({
-                        text: text,
-                        value: commonKeys[i],
-                        data: commonKeys[i].body
-                    });
-                } else {
-                    documentsObjectList.push({
-                        text: text,
-                        value: commonKeys[i],
-                        data: commonKeys[i].value
-                    });
-                }
-
-            }
-
-            return documentsObjectList;
-        },
-
-        getCommons(type) {
-            const options = {
-                data: {
-                    type: type,
-                }
-            }
-            Service.getCommonWithGated(
-                options,
-                (res) => {
-                    if (res.data.length > 0) {
-
-                        this.commonNamesList = this.convertList(res.data, type);
-                    }
-
-                },
-                (error) => {
-                    console.log(error);
-                }
-            )
-        },
-
-        deleteCommon(type, name, next) {
-            const options = {
-                data: {
-                    type: type,
-                    name: name
-                }
-            }
-            Service.deleteCommon(
-                options,
-                (res) => {
-                    console.log(res);
-                    if (next) {
-                        next();
-                    }
-                },
-                (error) => {
-                    console.log(error);
-                }
-            )
-        },
-
-        createCommon(type, name, value, next) {
-            const options = {
-                data: {
-                    type: type,
-                    name: name,
-                    value: value
-                }
-            }
-
-            Service.createCommonWithGated(
-                options,
-                (res) => {
-                    console.log(res);
-                    if (next) {
-                        next();
-                    }
-                },
-                (error) => {
-                    console.log(error);
-                }
-            )
-        },
-
-        updateCommon(type, name, data) {
-            const options = {
-                data: {
-                    type: type,
-                    name: name,
-                    value: data
-                }
-            }
-
-            Service.updateCommonWithGated(
-                options,
-                (res) => {
-                    console.log(res);
-                },
-                (error) => {
-                    console.log(error);
-                }
-            )
-        },
-
-        saveDocument() {
-
-            this.updateCommon(this.selectedType, this.selectedCommonName.name, {
-                content: this.editor,
-                contentText:  this.$refs.qeditor.getText()
-            });
-        },
-
-        createDocument(){
-            this.createNewDocumentDialog = false;
-
-            const commonName = this.newDocumentName.split(' ').join('_').toUpperCase();
-
-            this.createCommon(this.selectedType, commonName,
-                {
-                    content: this.newDocumentContent,
-                    contentText: this.$refs.qeditorCreate.getText()
-                },
-                () => {
-                    this.newDocumentName = null;
-                    this.newDocumentContent = null;
-                    this.getCommons(this.selectedType);
-                });
-            
-        },
-
+    if (
+      this.checkUserPermissions([
+        UserRoleEnums.CEO,
+        UserRoleEnums.SUPER_ADMIN,
+        UserRoleEnums.TC,
+      ])
+    ) {
+      commonKeys.push(CommonEnums.AGREEMENT_CLAUSE);
+      commonKeys.push(CommonEnums.AGREEMENT_TEMPLATE);
+      commonKeys.push(CommonEnums.INVENTORY_INFORMATION_DOC);
+      commonKeys.push(CommonEnums.USER_GUIDE_DOC);
+      commonKeys.push(CommonEnums.LEASE_AGREEMENT_APPOINTMENT_TEMPLATE);
+      commonKeys.push(CommonEnums.POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE);
+      commonKeys.push(CommonEnums.OFFER_SHEET_EMAIL_BODY);
+      commonKeys.push(CommonEnums.COMMISSION_AGREEMENT_PROTOCOL);
+      commonKeys.push(
+        CommonEnums.RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE
+      );
+      commonKeys.push(
+        CommonEnums.RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO
+      );
+      commonKeys.push(
+        CommonEnums.RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE
+      );
+      commonKeys.push(
+        CommonEnums.COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE
+      );
+      commonKeys.push(
+        CommonEnums.COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO
+      );
+      commonKeys.push(
+        CommonEnums.COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE
+      );
+    } else if (
+      this.checkUserPermissions([
+        UserRoleEnums.FRANCHISEE,
+        UserRoleEnums.DATA_ENTRY,
+        UserRoleEnums.BDE,
+      ])
+    ) {
+      commonKeys.push(CommonEnums.USER_GUIDE_DOC);
     }
-}
 
+    const documentsObjectList = [];
+
+    for (let i = 0; i < commonKeys.length; i++) {
+      let text = commonKeys[i];
+      text = text.split("_").join(" ");
+      text = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+
+      documentsObjectList.push({
+        text: text,
+        value: CommonEnums[commonKeys[i]],
+      });
+    }
+
+    this.commonTypesList = documentsObjectList;
+
+    // this.getCommons(CommonEnums.AGREEMENT_CLAUSE)
+  },
+
+  watch: {
+    selectedType: function (val) {
+      this.editor = null;
+      if (val) {
+        this.getCommons(val);
+        this.selectedCommonName = null;
+      }
+    },
+
+    selectedCommonName: function (val) {
+      if (val) {
+        console.log(val);
+        // this.getCommons(val.name);
+        if (this.selectedType === CommonEnums.AGREEMENT_TEMPLATE) {
+          this.editor = `${val.body}`;
+        } else {
+          this.editor = `${val.value.content}`;
+        }
+      }
+    },
+  },
+
+  computed: {
+    ...mapGetters(["getUser", "getUserDetails"]),
+  },
+
+  methods: {
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
+
+    convertList(data, type) {
+      const commonKeys = data;
+
+      const documentsObjectList = [];
+
+      for (let i = 0; i < commonKeys.length; i++) {
+        let text = commonKeys[i].name;
+        text = text.split("_").join(" ");
+        text = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+
+        if (type === CommonEnums.AGREEMENT_TEMPLATE) {
+          documentsObjectList.push({
+            text: text,
+            value: commonKeys[i],
+            data: commonKeys[i].body,
+          });
+        } else {
+          documentsObjectList.push({
+            text: text,
+            value: commonKeys[i],
+            data: commonKeys[i].value,
+          });
+        }
+      }
+
+      return documentsObjectList;
+    },
+
+    getCommons(type) {
+      const options = {
+        data: {
+          type: type,
+        },
+      };
+      Service.getCommonWithGated(
+        options,
+        (res) => {
+          if (res.data.length > 0) {
+            this.commonNamesList = this.convertList(res.data, type);
+          }
+        },
+        (error) => {
+          console.log(error);
+        }
+      );
+    },
+
+    deleteCommon(type, name, next) {
+      const options = {
+        data: {
+          type: type,
+          name: name,
+        },
+      };
+      Service.deleteCommon(
+        options,
+        (res) => {
+          console.log(res);
+          if (next) {
+            next();
+          }
+        },
+        (error) => {
+          console.log(error);
+        }
+      );
+    },
+
+    createCommon(type, name, value, next) {
+      const options = {
+        data: {
+          type: type,
+          name: name,
+          ...(this.selectedType === CommonEnums.AGREEMENT_TEMPLATE
+            ? { body: value }
+            : { value: value }),
+        },
+      };
+
+      Service.createCommonWithGated(
+        options,
+        (res) => {
+          console.log(res);
+          if (next) {
+            next();
+          }
+        },
+        (error) => {
+          console.log(error);
+        }
+      );
+    },
+
+    updateCommon(type, name, data) {
+      const options = {
+        data: {
+          type: type,
+          name: name,
+          ...(this.selectedType === CommonEnums.AGREEMENT_TEMPLATE
+            ? { body: data }
+            : { value: data }),
+        },
+      };
+
+      Service.updateCommonWithGated(
+        options,
+        (res) => {
+          console.log(res);
+        },
+        (error) => {
+          console.log(error);
+        }
+      );
+    },
+
+    saveDocument() {
+      if (this.selectedType == CommonEnums.AGREEMENT_TEMPLATE) {
+        this.updateCommon(
+          this.selectedType,
+          this.selectedCommonName.name,
+          this.newDocumentContent
+        );
+      } else {
+        this.updateCommon(this.selectedType, this.selectedCommonName.name, {
+          content: this.editor,
+          contentText: this.$refs.qeditor.getText(),
+        });
+      }
+    },
+
+    createDocument() {
+      this.createNewDocumentDialog = false;
+
+      const commonName = this.newDocumentName
+        .split(" ")
+        .join("_")
+        .toUpperCase();
+      if (this.selectedType == CommonEnums.AGREEMENT_TEMPLATE) {
+        this.createCommon(
+          this.selectedType,
+          commonName,
+          this.newDocumentContent
+        );
+      } else {
+        this.createCommon(
+          this.selectedType,
+          commonName,
+          {
+            content: this.newDocumentContent,
+            contentText: this.$refs.qeditorCreate.getText(),
+          },
+          () => {
+            this.newDocumentName = null;
+            this.newDocumentContent = null;
+            this.getCommons(this.selectedType);
+          }
+        );
+      }
+    },
+  },
+};
 </script>
 
 <style></style>
