@@ -1677,6 +1677,7 @@
                         0
                       )
                     "
+                    :readonly="promotionObj.checklist.artworkPrepared"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Content Approved
@@ -1703,6 +1704,13 @@
                         promotionObj.checklist.artworkPrepared,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.contentApproved ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.readyToPublish ||
+                      promotionObj.checklist.advertisedWeeks.some(Boolean) ||
+                      promotionObj.checklist.completed
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -1731,6 +1739,13 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.artworkPrepared ||
+                      promotionObj.checklist.readyToPublish ||
+                      promotionObj.checklist.advertisedWeeks.some(Boolean) ||
+                      promotionObj.checklist.completed
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Plan Emailed to Owners
@@ -1757,6 +1772,13 @@
                         promotionObj.checklist.readyToPublish,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.artworkPrepared ||
+                      !promotionObj.checklist.emailed ||
+                      promotionObj.checklist.advertisedWeeks.some(Boolean) ||
+                      promotionObj.checklist.completed
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -1792,6 +1814,17 @@
                           index + 1
                         )
                       "
+                      :readonly="
+                        !promotionObj.checklist.contentApproved ||
+                        !promotionObj.checklist.artworkPrepared ||
+                        !promotionObj.checklist.emailed ||
+                        !promotionObj.checklist.readyToPublish ||
+                        !(
+                          index === 0 ||
+                          promotionObj.checklist.advertisedWeeks[index - 1]
+                        ) ||
+                        promotionObj.checklist.completed
+                      "
                     ></v-checkbox>
                     <div
                       class="label-text-style"
@@ -1822,6 +1855,13 @@
                         promotionObj.checklist.completed,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.artworkPrepared ||
+                      !promotionObj.checklist.emailed ||
+                      !promotionObj.checklist.readyToPublish ||
+                      !promotionObj.checklist.advertisedWeeks.every(Boolean)
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -1874,6 +1914,7 @@
                         0
                       )
                     "
+                    :readonly="promotionObj.checklist.contentApproved"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Headings Approved
@@ -1900,6 +1941,15 @@
                         promotionObj.checklist.contentApproved,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.headingApproved ||
+                      promotionObj.checklist.photographsSelected ||
+                      promotionObj.checklist.readyToPublish ||
+                      promotionObj.checklist.published ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.removeRequired ||
+                      promotionObj.checklist.adRemoved
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -1928,6 +1978,15 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.headingApproved ||
+                      !promotionObj.checklist.contentApproved ||
+                      promotionObj.checklist.readyToPublish ||
+                      promotionObj.checklist.published ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.removeRequired ||
+                      promotionObj.checklist.adRemoved
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Photographs Selected
@@ -1954,6 +2013,15 @@
                         promotionObj.checklist.readyToPublish,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.headingApproved ||
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      promotionObj.checklist.published ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.removeRequired ||
+                      promotionObj.checklist.adRemoved
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -1982,6 +2050,15 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.headingApproved ||
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.readyToPublish ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.removeRequired ||
+                      promotionObj.checklist.adRemoved
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Published
@@ -2008,6 +2085,15 @@
                         promotionObj.checklist.emailed,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.headingApproved ||
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.readyToPublish ||
+                      !promotionObj.checklist.published ||
+                      promotionObj.checklist.removeRequired ||
+                      promotionObj.checklist.adRemoved
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2036,6 +2122,15 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.headingApproved ||
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.readyToPublish ||
+                      !promotionObj.checklist.published ||
+                      !promotionObj.checklist.emailed ||
+                      promotionObj.checklist.adRemoved
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Remove Advertisement
@@ -2062,6 +2157,15 @@
                         promotionObj.checklist.adRemoved,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.headingApproved ||
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.readyToPublish ||
+                      !promotionObj.checklist.published ||
+                      !promotionObj.checklist.emailed ||
+                      !promotionObj.checklist.removeRequired
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2116,6 +2220,15 @@
                         0
                       )
                     "
+                    :readonly="
+                      promotionObj.checklist.contentApproved ||
+                      promotionObj.checklist.photographsSelected ||
+                      promotionObj.checklist.durationFrequencySet ||
+                      promotionObj.checklist.campaignStarted ||
+                      promotionObj.checklist.campaignBoosted ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.completed
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Heading Approved
@@ -2142,6 +2255,15 @@
                         promotionObj.checklist.contentApproved,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.headingApproved ||
+                      promotionObj.checklist.photographsSelected ||
+                      promotionObj.checklist.durationFrequencySet ||
+                      promotionObj.checklist.campaignStarted ||
+                      promotionObj.checklist.campaignBoosted ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.completed
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2170,6 +2292,15 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.headingApproved ||
+                      !promotionObj.checklist.contentApproved ||
+                      promotionObj.checklist.durationFrequencySet ||
+                      promotionObj.checklist.campaignStarted ||
+                      promotionObj.checklist.campaignBoosted ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.completed
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Photographs Selected
@@ -2196,6 +2327,15 @@
                         promotionObj.checklist.durationFrequencySet,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.headingApproved ||
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      promotionObj.checklist.campaignStarted ||
+                      promotionObj.checklist.campaignBoosted ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.completed
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2224,6 +2364,15 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.headingApproved ||
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.durationFrequencySet ||
+                      promotionObj.checklist.campaignBoosted ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.completed
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Advertising Campaign Started
@@ -2250,6 +2399,15 @@
                         promotionObj.checklist.campaignBoosted,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.headingApproved ||
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.durationFrequencySet ||
+                      !promotionObj.checklist.campaignStarted ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.completed
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2278,6 +2436,15 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.headingApproved ||
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.durationFrequencySet ||
+                      !promotionObj.checklist.campaignStarted ||
+                      !promotionObj.checklist.campaignBoosted ||
+                      promotionObj.checklist.completed
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Emailed Final Updates to the Owner
@@ -2304,6 +2471,15 @@
                         promotionObj.checklist.completed,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.headingApproved ||
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.durationFrequencySet ||
+                      !promotionObj.checklist.campaignStarted ||
+                      !promotionObj.checklist.campaignBoosted ||
+                      !promotionObj.checklist.emailed
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2353,6 +2529,19 @@
                         0
                       )
                     "
+                    :readonly="
+                      promotionObj.checklist.duratinDefined ||
+                      promotionObj.checklist.FrequencySet ||
+                      promotionObj.checklist.demographicsDecided ||
+                      promotionObj.checklist.contentApproved ||
+                      promotionObj.checklist.photographsSelected ||
+                      promotionObj.checklist.artworkApproved ||
+                      promotionObj.checklist.readyToPost ||
+                      promotionObj.checklist.Posted ||
+                      promotionObj.checklist.campaignStarted ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.adRemoved
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Budget Checked
@@ -2379,6 +2568,19 @@
                         promotionObj.checklist.duratinDefined,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.budgetChecked ||
+                      promotionObj.checklist.FrequencySet ||
+                      promotionObj.checklist.demographicsDecided ||
+                      promotionObj.checklist.contentApproved ||
+                      promotionObj.checklist.photographsSelected ||
+                      promotionObj.checklist.artworkApproved ||
+                      promotionObj.checklist.readyToPost ||
+                      promotionObj.checklist.Posted ||
+                      promotionObj.checklist.campaignStarted ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.adRemoved
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2407,6 +2609,19 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.budgetChecked ||
+                      !promotionObj.checklist.duratinDefined ||
+                      promotionObj.checklist.demographicsDecided ||
+                      promotionObj.checklist.contentApproved ||
+                      promotionObj.checklist.photographsSelected ||
+                      promotionObj.checklist.artworkApproved ||
+                      promotionObj.checklist.readyToPost ||
+                      promotionObj.checklist.Posted ||
+                      promotionObj.checklist.campaignStarted ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.adRemoved
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Frequency Set (Daily/Targeted Intervals/ Once a Week)
@@ -2433,6 +2648,19 @@
                         promotionObj.checklist.demographicsDecided,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.budgetChecked ||
+                      !promotionObj.checklist.duratinDefined ||
+                      !promotionObj.checklist.FrequencySet ||
+                      promotionObj.checklist.contentApproved ||
+                      promotionObj.checklist.photographsSelected ||
+                      promotionObj.checklist.artworkApproved ||
+                      promotionObj.checklist.readyToPost ||
+                      promotionObj.checklist.Posted ||
+                      promotionObj.checklist.campaignStarted ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.adRemoved
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2461,6 +2689,19 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.budgetChecked ||
+                      !promotionObj.checklist.duratinDefined ||
+                      !promotionObj.checklist.FrequencySet ||
+                      !promotionObj.checklist.demographicsDecided ||
+                      promotionObj.checklist.photographsSelected ||
+                      promotionObj.checklist.artworkApproved ||
+                      promotionObj.checklist.readyToPost ||
+                      promotionObj.checklist.Posted ||
+                      promotionObj.checklist.campaignStarted ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.adRemoved
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Content Approved
@@ -2487,6 +2728,19 @@
                         promotionObj.checklist.photographsSelected,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.budgetChecked ||
+                      !promotionObj.checklist.duratinDefined ||
+                      !promotionObj.checklist.FrequencySet ||
+                      !promotionObj.checklist.demographicsDecided ||
+                      !promotionObj.checklist.contentApproved ||
+                      promotionObj.checklist.artworkApproved ||
+                      promotionObj.checklist.readyToPost ||
+                      promotionObj.checklist.Posted ||
+                      promotionObj.checklist.campaignStarted ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.adRemoved
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2515,6 +2769,19 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.budgetChecked ||
+                      !promotionObj.checklist.duratinDefined ||
+                      !promotionObj.checklist.FrequencySet ||
+                      !promotionObj.checklist.demographicsDecided ||
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      promotionObj.checklist.readyToPost ||
+                      promotionObj.checklist.Posted ||
+                      promotionObj.checklist.campaignStarted ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.adRemoved
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Artwork Approved
@@ -2541,6 +2808,19 @@
                         promotionObj.checklist.readyToPost,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.budgetChecked ||
+                      !promotionObj.checklist.duratinDefined ||
+                      !promotionObj.checklist.FrequencySet ||
+                      !promotionObj.checklist.demographicsDecided ||
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.artworkApproved ||
+                      promotionObj.checklist.Posted ||
+                      promotionObj.checklist.campaignStarted ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.adRemoved
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2569,6 +2849,19 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.budgetChecked ||
+                      !promotionObj.checklist.duratinDefined ||
+                      !promotionObj.checklist.FrequencySet ||
+                      !promotionObj.checklist.demographicsDecided ||
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.artworkApproved ||
+                      !promotionObj.checklist.readyToPost ||
+                      promotionObj.checklist.campaignStarted ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.adRemoved
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Posted
@@ -2595,6 +2888,19 @@
                         promotionObj.checklist.campaignStarted,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.budgetChecked ||
+                      !promotionObj.checklist.duratinDefined ||
+                      !promotionObj.checklist.FrequencySet ||
+                      !promotionObj.checklist.demographicsDecided ||
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.artworkApproved ||
+                      !promotionObj.checklist.readyToPost ||
+                      !promotionObj.checklist.Posted ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.adRemoved
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2623,6 +2929,19 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.budgetChecked ||
+                      !promotionObj.checklist.duratinDefined ||
+                      !promotionObj.checklist.FrequencySet ||
+                      !promotionObj.checklist.demographicsDecided ||
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.artworkApproved ||
+                      !promotionObj.checklist.readyToPost ||
+                      !promotionObj.checklist.Posted ||
+                      !promotionObj.checklist.campaignStarted ||
+                      promotionObj.checklist.adRemoved
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Link Emailed to Owners (If available)
@@ -2649,6 +2968,19 @@
                         promotionObj.checklist.adRemoved,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.budgetChecked ||
+                      !promotionObj.checklist.duratinDefined ||
+                      !promotionObj.checklist.FrequencySet ||
+                      !promotionObj.checklist.demographicsDecided ||
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.artworkApproved ||
+                      !promotionObj.checklist.readyToPost ||
+                      !promotionObj.checklist.Posted ||
+                      !promotionObj.checklist.campaignStarted ||
+                      !promotionObj.checklist.emailed
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2703,6 +3035,18 @@
                         0
                       )
                     "
+                    :readonly="
+                      promotionObj.checklist.measurementsTaken ||
+                      promotionObj.checklist.numberAndSizeDecided ||
+                      promotionObj.checklist.wordingApproved ||
+                      promotionObj.checklist.artworkApproved ||
+                      promotionObj.checklist.quotationApproved ||
+                      promotionObj.checklist.orderGiven ||
+                      promotionObj.checklist.installed ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.boardsRemoved ||
+                      promotionObj.checklist.completed
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Site Inspected and Placement Decided
@@ -2730,6 +3074,18 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.siteInspected ||
+                      promotionObj.checklist.numberAndSizeDecided ||
+                      promotionObj.checklist.wordingApproved ||
+                      promotionObj.checklist.artworkApproved ||
+                      promotionObj.checklist.quotationApproved ||
+                      promotionObj.checklist.orderGiven ||
+                      promotionObj.checklist.installed ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.boardsRemoved ||
+                      promotionObj.checklist.completed
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Measurements Taken
@@ -2755,6 +3111,18 @@
                         promotionObj.checklist.numberAndSizeDecided,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.siteInspected ||
+                      !promotionObj.checklist.measurementsTaken ||
+                      promotionObj.checklist.wordingApproved ||
+                      promotionObj.checklist.artworkApproved ||
+                      promotionObj.checklist.quotationApproved ||
+                      promotionObj.checklist.orderGiven ||
+                      promotionObj.checklist.installed ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.boardsRemoved ||
+                      promotionObj.checklist.completed
                     "
                     v-model="promotionObj.checklist.numberAndSizeDecided"
                   ></v-checkbox>
@@ -2784,6 +3152,18 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.siteInspected ||
+                      !promotionObj.checklist.measurementsTaken ||
+                      !promotionObj.checklist.numberAndSizeDecided ||
+                      promotionObj.checklist.artworkApproved ||
+                      promotionObj.checklist.quotationApproved ||
+                      promotionObj.checklist.orderGiven ||
+                      promotionObj.checklist.installed ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.boardsRemoved ||
+                      promotionObj.checklist.completed
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Wording Approved
@@ -2810,6 +3190,18 @@
                         promotionObj.checklist.artworkApproved,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.siteInspected ||
+                      !promotionObj.checklist.measurementsTaken ||
+                      !promotionObj.checklist.numberAndSizeDecided ||
+                      !promotionObj.checklist.wordingApproved ||
+                      promotionObj.checklist.quotationApproved ||
+                      promotionObj.checklist.orderGiven ||
+                      promotionObj.checklist.installed ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.boardsRemoved ||
+                      promotionObj.checklist.completed
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2838,6 +3230,18 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.siteInspected ||
+                      !promotionObj.checklist.measurementsTaken ||
+                      !promotionObj.checklist.numberAndSizeDecided ||
+                      !promotionObj.checklist.wordingApproved ||
+                      !promotionObj.checklist.artworkApproved ||
+                      promotionObj.checklist.orderGiven ||
+                      promotionObj.checklist.installed ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.boardsRemoved ||
+                      promotionObj.checklist.completed
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Quotation Approved
@@ -2864,6 +3268,18 @@
                         promotionObj.checklist.orderGiven,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.siteInspected ||
+                      !promotionObj.checklist.measurementsTaken ||
+                      !promotionObj.checklist.numberAndSizeDecided ||
+                      !promotionObj.checklist.wordingApproved ||
+                      !promotionObj.checklist.artworkApproved ||
+                      !promotionObj.checklist.quotationApproved ||
+                      promotionObj.checklist.installed ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.boardsRemoved ||
+                      promotionObj.checklist.completed
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2892,6 +3308,18 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.siteInspected ||
+                      !promotionObj.checklist.measurementsTaken ||
+                      !promotionObj.checklist.numberAndSizeDecided ||
+                      !promotionObj.checklist.wordingApproved ||
+                      !promotionObj.checklist.artworkApproved ||
+                      !promotionObj.checklist.quotationApproved ||
+                      !promotionObj.checklist.orderGiven ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.boardsRemoved ||
+                      promotionObj.checklist.completed
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Boards Installed
@@ -2918,6 +3346,18 @@
                         promotionObj.checklist.emailed,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.siteInspected ||
+                      !promotionObj.checklist.measurementsTaken ||
+                      !promotionObj.checklist.numberAndSizeDecided ||
+                      !promotionObj.checklist.wordingApproved ||
+                      !promotionObj.checklist.artworkApproved ||
+                      !promotionObj.checklist.quotationApproved ||
+                      !promotionObj.checklist.orderGiven ||
+                      !promotionObj.checklist.installed ||
+                      promotionObj.checklist.boardsRemoved ||
+                      promotionObj.checklist.completed
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2946,6 +3386,18 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.siteInspected ||
+                      !promotionObj.checklist.measurementsTaken ||
+                      !promotionObj.checklist.numberAndSizeDecided ||
+                      !promotionObj.checklist.wordingApproved ||
+                      !promotionObj.checklist.artworkApproved ||
+                      !promotionObj.checklist.quotationApproved ||
+                      !promotionObj.checklist.orderGiven ||
+                      !promotionObj.checklist.installed ||
+                      !promotionObj.checklist.emailed ||
+                      promotionObj.checklist.completed
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Boards Removed
@@ -2972,6 +3424,18 @@
                         promotionObj.checklist.completed,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.siteInspected ||
+                      !promotionObj.checklist.measurementsTaken ||
+                      !promotionObj.checklist.numberAndSizeDecided ||
+                      !promotionObj.checklist.wordingApproved ||
+                      !promotionObj.checklist.artworkApproved ||
+                      !promotionObj.checklist.quotationApproved ||
+                      !promotionObj.checklist.orderGiven ||
+                      !promotionObj.checklist.installed ||
+                      !promotionObj.checklist.emailed ||
+                      !promotionObj.checklist.boardsRemoved
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3111,6 +3575,18 @@
                         0
                       )
                     "
+                    :readonly="
+                      promotionObj.checklist.quantityDecided ||
+                      promotionObj.checklist.quotationCalled ||
+                      promotionObj.checklist.contentApproved ||
+                      promotionObj.checklist.photographsSelected ||
+                      promotionObj.checklist.artworkApproved ||
+                      promotionObj.checklist.orderGiven ||
+                      promotionObj.checklist.distributionPlanFinished ||
+                      promotionObj.checklist.distributionStarted ||
+                      promotionObj.checklist.ownersInformed ||
+                      promotionObj.checklist.completed
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Method of Distribution and Targeted Audience Decided
@@ -3137,6 +3613,18 @@
                         promotionObj.checklist.quantityDecided,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.targetedAudienceDecided ||
+                      promotionObj.checklist.quotationCalled ||
+                      promotionObj.checklist.contentApproved ||
+                      promotionObj.checklist.photographsSelected ||
+                      promotionObj.checklist.artworkApproved ||
+                      promotionObj.checklist.orderGiven ||
+                      promotionObj.checklist.distributionPlanFinished ||
+                      promotionObj.checklist.distributionStarted ||
+                      promotionObj.checklist.ownersInformed ||
+                      promotionObj.checklist.completed
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3165,6 +3653,18 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.targetedAudienceDecided ||
+                      !promotionObj.checklist.quantityDecided ||
+                      promotionObj.checklist.contentApproved ||
+                      promotionObj.checklist.photographsSelected ||
+                      promotionObj.checklist.artworkApproved ||
+                      promotionObj.checklist.orderGiven ||
+                      promotionObj.checklist.distributionPlanFinished ||
+                      promotionObj.checklist.distributionStarted ||
+                      promotionObj.checklist.ownersInformed ||
+                      promotionObj.checklist.completed
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Quotation Called
@@ -3191,6 +3691,18 @@
                         promotionObj.checklist.contentApproved,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.targetedAudienceDecided ||
+                      !promotionObj.checklist.quantityDecided ||
+                      !promotionObj.checklist.quotationCalled ||
+                      promotionObj.checklist.photographsSelected ||
+                      promotionObj.checklist.artworkApproved ||
+                      promotionObj.checklist.orderGiven ||
+                      promotionObj.checklist.distributionPlanFinished ||
+                      promotionObj.checklist.distributionStarted ||
+                      promotionObj.checklist.ownersInformed ||
+                      promotionObj.checklist.completed
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3219,6 +3731,18 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.targetedAudienceDecided ||
+                      !promotionObj.checklist.quantityDecided ||
+                      !promotionObj.checklist.quotationCalled ||
+                      !promotionObj.checklist.contentApproved ||
+                      promotionObj.checklist.artworkApproved ||
+                      promotionObj.checklist.orderGiven ||
+                      promotionObj.checklist.distributionPlanFinished ||
+                      promotionObj.checklist.distributionStarted ||
+                      promotionObj.checklist.ownersInformed ||
+                      promotionObj.checklist.completed
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Photographs Selected
@@ -3245,6 +3769,18 @@
                         promotionObj.checklist.artworkApproved,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.targetedAudienceDecided ||
+                      !promotionObj.checklist.quantityDecided ||
+                      !promotionObj.checklist.quotationCalled ||
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      promotionObj.checklist.orderGiven ||
+                      promotionObj.checklist.distributionPlanFinished ||
+                      promotionObj.checklist.distributionStarted ||
+                      promotionObj.checklist.ownersInformed ||
+                      promotionObj.checklist.completed
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3273,6 +3809,18 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.targetedAudienceDecided ||
+                      !promotionObj.checklist.quantityDecided ||
+                      !promotionObj.checklist.quotationCalled ||
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.artworkApproved ||
+                      promotionObj.checklist.distributionPlanFinished ||
+                      promotionObj.checklist.distributionStarted ||
+                      promotionObj.checklist.ownersInformed ||
+                      promotionObj.checklist.completed
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Print Order Given
@@ -3299,6 +3847,18 @@
                         promotionObj.checklist.distributionPlanFinished,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.targetedAudienceDecided ||
+                      !promotionObj.checklist.quantityDecided ||
+                      !promotionObj.checklist.quotationCalled ||
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.artworkApproved ||
+                      !promotionObj.checklist.orderGiven ||
+                      promotionObj.checklist.distributionStarted ||
+                      promotionObj.checklist.ownersInformed ||
+                      promotionObj.checklist.completed
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3328,6 +3888,18 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.targetedAudienceDecided ||
+                      !promotionObj.checklist.quantityDecided ||
+                      !promotionObj.checklist.quotationCalled ||
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.artworkApproved ||
+                      !promotionObj.checklist.orderGiven ||
+                      !promotionObj.checklist.distributionPlanFinished ||
+                      promotionObj.checklist.ownersInformed ||
+                      promotionObj.checklist.completed
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Distribution Started
@@ -3355,6 +3927,18 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.targetedAudienceDecided ||
+                      !promotionObj.checklist.quantityDecided ||
+                      !promotionObj.checklist.quotationCalled ||
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.artworkApproved ||
+                      !promotionObj.checklist.orderGiven ||
+                      !promotionObj.checklist.distributionPlanFinished ||
+                      !promotionObj.checklist.distributionStarted ||
+                      promotionObj.checklist.completed
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Owners Informed
@@ -3381,6 +3965,18 @@
                         promotionObj.checklist.completed,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.targetedAudienceDecided ||
+                      !promotionObj.checklist.quantityDecided ||
+                      !promotionObj.checklist.quotationCalled ||
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.artworkApproved ||
+                      !promotionObj.checklist.orderGiven ||
+                      !promotionObj.checklist.distributionPlanFinished ||
+                      !promotionObj.checklist.distributionStarted ||
+                      !promotionObj.checklist.ownersInformed
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3432,6 +4028,16 @@
                         0
                       )
                     "
+                    :readonly="
+                      promotionObj.checklist.quotationCalled ||
+                      promotionObj.checklist.carrierDecided.some(Boolean) ||
+                      promotionObj.checklist.wordingApproved ||
+                      promotionObj.checklist.photographsSelected ||
+                      promotionObj.checklist.artworkApproved ||
+                      promotionObj.checklist.paidAndConfirmed ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.campaignEnded
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ads Scheduled (Dates, Times Specified)
@@ -3459,6 +4065,16 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.adScheduled ||
+                      promotionObj.checklist.carrierDecided.some(Boolean) ||
+                      promotionObj.checklist.wordingApproved ||
+                      promotionObj.checklist.photographsSelected ||
+                      promotionObj.checklist.artworkApproved ||
+                      promotionObj.checklist.paidAndConfirmed ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.campaignEnded
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Quotation Called
@@ -3482,36 +4098,55 @@
                   </div>
                 </div>
               </v-col>
-              <v-col
-                v-for="(item, index) in promotionObj.checklist.carrierDecided"
-                :key="index"
-                cols="12"
-                class="pb-0"
-              >
-                <div
-                  style="
-                    display: flex;
-                    align-items: center;
-                    gap: 2%;
-                    width: 100%;
-                  "
+              <v-container>
+                <v-col
+                  v-for="(item, index) in promotionObj.checklist.carrierDecided"
+                  :key="index"
+                  cols="12"
+                  class="pb-0"
                 >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="item.value"
-                    @update:modelValue="
-                      checkboxValueChanged('carrierDecided', item.value, index)
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 2%;
+                      width: 100%;
                     "
-                  ></v-checkbox>
-                  <div class="label-text-style" style="display: flex; gap: 5px">
-                    {{
-                      index == 0 ? "Email Distribution Services" : "Whatsapp"
-                    }}
+                  >
+                    <v-checkbox
+                      :color="primaryColor"
+                      hide-details
+                      density="compact"
+                      v-model="promotionObj.checklist.carrierDecided[index]"
+                      @update:modelValue="
+                        checkboxValueChanged(
+                          'carrierDecided',
+                          item.value,
+                          index
+                        )
+                      "
+                      :readonly="
+                        !promotionObj.checklist.adScheduled ||
+                        !promotionObj.checklist.quotationCalled ||
+                        promotionObj.checklist.wordingApproved ||
+                        promotionObj.checklist.photographsSelected ||
+                        promotionObj.checklist.artworkApproved ||
+                        promotionObj.checklist.paidAndConfirmed ||
+                        promotionObj.checklist.emailed ||
+                        promotionObj.checklist.campaignEnded
+                      "
+                    ></v-checkbox>
+                    <div
+                      class="label-text-style"
+                      style="display: flex; gap: 5px"
+                    >
+                      {{
+                        index == 0 ? "Email Distribution Services" : "Whatsapp"
+                      }}
+                    </div>
                   </div>
-                </div>
-              </v-col>
+                </v-col>
+              </v-container>
               <v-col cols="12" class="pb-0">
                 <div
                   style="
@@ -3532,6 +4167,16 @@
                         promotionObj.checklist.wordingApproved,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.adScheduled ||
+                      !promotionObj.checklist.quotationCalled ||
+                      !promotionObj.checklist.carrierDecided.every(Boolean) ||
+                      promotionObj.checklist.photographsSelected ||
+                      promotionObj.checklist.artworkApproved ||
+                      promotionObj.checklist.paidAndConfirmed ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.campaignEnded
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3560,6 +4205,16 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.adScheduled ||
+                      !promotionObj.checklist.quotationCalled ||
+                      !promotionObj.checklist.carrierDecided.some(Boolean) ||
+                      !promotionObj.checklist.wordingApproved ||
+                      promotionObj.checklist.artworkApproved ||
+                      promotionObj.checklist.paidAndConfirmed ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.campaignEnded
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Photographs Selected
@@ -3586,6 +4241,16 @@
                         promotionObj.checklist.artworkApproved,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.adScheduled ||
+                      !promotionObj.checklist.quotationCalled ||
+                      !promotionObj.checklist.carrierDecided.some(Boolean) ||
+                      !promotionObj.checklist.wordingApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      promotionObj.checklist.paidAndConfirmed ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.campaignEnded
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3614,6 +4279,16 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.adScheduled ||
+                      !promotionObj.checklist.quotationCalled ||
+                      !promotionObj.checklist.carrierDecided.some(Boolean) ||
+                      !promotionObj.checklist.wordingApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.artworkApproved ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.campaignEnded
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Fees Paid and Schedule Confirmed
@@ -3641,6 +4316,16 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.adScheduled ||
+                      !promotionObj.checklist.quotationCalled ||
+                      !promotionObj.checklist.carrierDecided.some(Boolean) ||
+                      !promotionObj.checklist.wordingApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.artworkApproved ||
+                      !promotionObj.checklist.paidAndConfirmed ||
+                      promotionObj.checklist.campaignEnded
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Link/Flyer Emailed to Owners (If available)
@@ -3667,6 +4352,16 @@
                         promotionObj.checklist.campaignEnded,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.adScheduled ||
+                      !promotionObj.checklist.quotationCalled ||
+                      !promotionObj.checklist.carrierDecided.some(Boolean) ||
+                      !promotionObj.checklist.wordingApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.artworkApproved ||
+                      !promotionObj.checklist.paidAndConfirmed ||
+                      !promotionObj.checklist.emailed
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3718,6 +4413,16 @@
                         0
                       )
                     "
+                    :readonly="
+                      promotionObj.checklist.photographsSelected ||
+                      promotionObj.checklist.conversionTrackingSet ||
+                      promotionObj.checklist.keywordTargetingSet ||
+                      promotionObj.checklist.campaignStarted ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.soldStatusUpdated ||
+                      promotionObj.checklist.googleReviewIncluded ||
+                      promotionObj.checklist.campaignEnded
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Content Approved
@@ -3745,6 +4450,16 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.contentApproved ||
+                      promotionObj.checklist.conversionTrackingSet ||
+                      promotionObj.checklist.keywordTargetingSet ||
+                      promotionObj.checklist.campaignStarted ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.soldStatusUpdated ||
+                      promotionObj.checklist.googleReviewIncluded ||
+                      promotionObj.checklist.campaignEnded
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Photographs Selected
@@ -3771,6 +4486,16 @@
                         promotionObj.checklist.conversionTrackingSet,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      promotionObj.checklist.keywordTargetingSet ||
+                      promotionObj.checklist.campaignStarted ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.soldStatusUpdated ||
+                      promotionObj.checklist.googleReviewIncluded ||
+                      promotionObj.checklist.campaignEnded
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3800,6 +4525,16 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.conversionTrackingSet ||
+                      promotionObj.checklist.campaignStarted ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.soldStatusUpdated ||
+                      promotionObj.checklist.googleReviewIncluded ||
+                      promotionObj.checklist.campaignEnded
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Relevant Keyword and Location Targeting Set
@@ -3826,6 +4561,16 @@
                         promotionObj.checklist.campaignStarted,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.conversionTrackingSet ||
+                      !promotionObj.checklist.keywordTargetingSet ||
+                      promotionObj.checklist.emailed ||
+                      promotionObj.checklist.soldStatusUpdated ||
+                      promotionObj.checklist.googleReviewIncluded ||
+                      promotionObj.checklist.campaignEnded
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3854,6 +4599,16 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.conversionTrackingSet ||
+                      !promotionObj.checklist.keywordTargetingSet ||
+                      !promotionObj.checklist.campaignStarted ||
+                      promotionObj.checklist.soldStatusUpdated ||
+                      promotionObj.checklist.googleReviewIncluded ||
+                      promotionObj.checklist.campaignEnded
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Link Emailed to Owners (If available)
@@ -3880,6 +4635,16 @@
                         promotionObj.checklist.soldStatusUpdated,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.conversionTrackingSet ||
+                      !promotionObj.checklist.keywordTargetingSet ||
+                      !promotionObj.checklist.campaignStarted ||
+                      !promotionObj.checklist.emailed ||
+                      promotionObj.checklist.googleReviewIncluded ||
+                      promotionObj.checklist.campaignEnded
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3909,6 +4674,16 @@
                         0
                       )
                     "
+                    :readonly="
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.conversionTrackingSet ||
+                      !promotionObj.checklist.keywordTargetingSet ||
+                      !promotionObj.checklist.campaignStarted ||
+                      !promotionObj.checklist.emailed ||
+                      !promotionObj.checklist.soldStatusUpdated ||
+                      promotionObj.checklist.campaignEnded
+                    "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Google Review Included in Product Description (if Desired
@@ -3936,6 +4711,16 @@
                         promotionObj.checklist.campaignEnded,
                         0
                       )
+                    "
+                    :readonly="
+                      !promotionObj.checklist.contentApproved ||
+                      !promotionObj.checklist.photographsSelected ||
+                      !promotionObj.checklist.conversionTrackingSet ||
+                      !promotionObj.checklist.keywordTargetingSet ||
+                      !promotionObj.checklist.campaignStarted ||
+                      !promotionObj.checklist.emailed ||
+                      !promotionObj.checklist.soldStatusUpdated ||
+                      !promotionObj.checklist.googleReviewIncluded
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -4684,6 +5469,7 @@ import AdContentPopup from "./AdContentPopup.vue";
 import { QuillEditor } from "@vueup/vue-quill";
 import AddToCommunicationTrailDrawer from "./AddToCommunicationTrailDrawer.vue";
 import { mapGetters } from "vuex";
+//import { ref } from 'vue';
 
 export default {
   data() {
@@ -4839,6 +5625,7 @@ export default {
         "Please enter a valid email",
     };
   },
+
   props: {
     item: Object,
     pid: String,
@@ -5772,9 +6559,9 @@ export default {
             this.promotionObj.paperName != "" &&
             this.promotionObj.adSize != "" &&
             this.promotionObj.durationWeeks != 0 &&
-            this.promotionObj.dates != [] &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0
+            this.promotionObj.dates != []
+            // this.promotionObj.designCost != 0.0 &&
+            // this.promotionObj.publisingCost != 0.0
           ) {
             return true;
           } else {
@@ -5783,9 +6570,9 @@ export default {
 
         case "Website Advertisement":
           if (
-            this.promotionObj.siteName != "" &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0
+            this.promotionObj.siteName != ""
+            // this.promotionObj.designCost != 0.0 &&
+            // this.promotionObj.publisingCost != 0.0
           ) {
             return true;
           } else {
@@ -5798,9 +6585,9 @@ export default {
             this.promotionObj.adSize != "" &&
             this.promotionObj.duration.type != "" &&
             this.promotionObj.duration.times != 0 &&
-            this.promotionObj.frequency != "" &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0
+            this.promotionObj.frequency != ""
+            // this.promotionObj.designCost != 0.0 &&
+            // this.promotionObj.publisingCost != 0.0
           ) {
             return true;
           } else {
@@ -5813,9 +6600,9 @@ export default {
             this.promotionObj.duration.type != "" &&
             this.promotionObj.duration.times != 0 &&
             this.promotionObj.socialMediaFrequency.length != 0 &&
-            this.promotionObj.selectedDemographics != [] &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0
+            this.promotionObj.selectedDemographics != []
+            // this.promotionObj.designCost != 0.0 &&
+            // this.promotionObj.publisingCost != 0.0
           ) {
             return true;
           } else {
@@ -5825,9 +6612,9 @@ export default {
         case "Onsite-Sign Board":
           if (
             this.promotionObj.adSize != "" &&
-            this.promotionObj.boardNumber != 0 &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0
+            this.promotionObj.boardNumber != 0
+            // this.promotionObj.designCost != 0.0 &&
+            // this.promotionObj.publisingCost != 0.0
           ) {
             return true;
           } else {
@@ -5839,9 +6626,9 @@ export default {
             this.promotionObj.adSize != "" &&
             this.promotionObj.quantity != 0 &&
             this.promotionObj.destributionMethod != "" &&
-            this.promotionObj.selectedTargetAudience != "" &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0
+            this.promotionObj.selectedTargetAudience != ""
+            // this.promotionObj.designCost != 0.0 &&
+            // this.promotionObj.publisingCost != 0.0
           ) {
             return true;
           } else {
@@ -5852,9 +6639,9 @@ export default {
           if (
             this.promotionObj.publishTime != "" &&
             this.promotionObj.dates != [] &&
-            this.promotionObj.selectedCarrier != [] &&
-            this.promotionObj.designCost != 0.0 &&
-            this.promotionObj.publisingCost != 0.0
+            this.promotionObj.selectedCarrier != []
+            // this.promotionObj.designCost != 0.0 &&
+            // this.promotionObj.publisingCost != 0.0
           ) {
             return true;
           } else {
@@ -7226,8 +8013,8 @@ export default {
             this.emailTempalteDetailBody = "";
             this.selectedEmailType = null;
             this.files = [];
-            this.primaryTo = this.primaryToEmails;
-            this.ccTo = this.ccToEmails;
+            this.primaryTo = [];
+            this.ccTo = [];
             this.IccTo = null;
             this.NotifyAgentDialog = false;
           },
@@ -7443,27 +8230,44 @@ export default {
     //       alert("Failed to copy.");
     //     });
     // },
-    async copyAdContentToClipboard() {
+    copyAdContentToClipboard() {
       try {
-        // Get HTML content from quill
         const html = this.editor;
-
         if (!html) {
           alert("Editor is empty!");
           return;
         }
 
-        // Use Clipboard API with HTML type
-        await navigator.clipboard.write([
-          new ClipboardItem({
-            "text/html": new Blob([html], { type: "text/html" }),
-          }),
-        ]);
+        // Create a hidden contenteditable div
+        const tempDiv = document.createElement("div");
+        tempDiv.innerHTML = html;
+        tempDiv.contentEditable = "true";
+        tempDiv.style.position = "absolute";
+        tempDiv.style.left = "-9999px";
+        tempDiv.style.whiteSpace = "pre-wrap";
+        document.body.appendChild(tempDiv);
 
-        alert("Formatted content copied to clipboard!");
-      } catch (error) {
-        console.error("Clipboard copy failed:", error);
-        alert("Copy failed. Your browser might not support copying HTML.");
+        // Select the content
+        const range = document.createRange();
+        range.selectNodeContents(tempDiv);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+
+        // Execute copy command
+        const success = document.execCommand("copy");
+
+        // Cleanup
+        document.body.removeChild(tempDiv);
+
+        if (success) {
+          alert("Formatted content copied to clipboard!");
+        } else {
+          alert("Copy failed. Please try manually.");
+        }
+      } catch (err) {
+        console.error("Clipboard copy failed:", err);
+        alert("Copy failed due to an error.");
       }
     },
 

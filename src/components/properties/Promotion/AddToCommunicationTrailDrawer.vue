@@ -251,6 +251,7 @@ export default {
       primaryTo: [],
       emailSubject: "Notification Regarding Promotional Item",
       attachments: [],
+      emailFiles: [],
       selectedMedia: { src: "", type: "image" },
       mediaPreviewDialog: false,
       emailRule: (value) =>
@@ -381,6 +382,32 @@ export default {
           this.emailTempalteDetailBody,
         ];
 
+        if (this.emailFiles.length > 0) {
+          for (const attachment of this.emailFiles) {
+            try {
+              const base64Content = await this.fileToBase64(attachment); // Convert file to Base64
+              email.push(
+                "--" + boundary,
+                `Content-Type: ${attachment.type}; name="${attachment.name}"`,
+                "Content-Transfer-Encoding: base64",
+                `Content-Disposition: attachment; filename="${attachment.name}"`,
+                "",
+                base64Content
+              );
+            } catch (error) {
+              console.error("Error converting file to Base64:", error);
+              EventBus.emit("showToast", {
+                type: "error",
+                message: "Failed to process attachments.",
+                toastId: "00004",
+              });
+              return;
+            }
+            // Close the email boundary
+            // email.push("--boundary_string--");
+          }
+        }
+
         // Join the email parts into a single string
         email.push("--" + boundary + "--");
         const emailString = email.join("\n");
@@ -418,10 +445,11 @@ export default {
             this.comment = "";
             this.receiverEmail = "";
             this.attachments = [];
+            this.emailFiles = [];
             this.selectedEmailType = null;
             this.files = [];
-            this.primaryTo = this.primaryToEmails;
-            this.ccTo = this.ccToEmails;
+            this.primaryTo = [];
+            this.ccTo = [];
             this.IccTo = null;
             this.closeNavigation();
           },
@@ -445,6 +473,15 @@ export default {
       }
     },
 
+    fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => resolve(reader.result.split(",")[1]); // Remove the data URL prefix
+        reader.onerror = (error) => reject(error);
+      });
+    },
+
     closeNavigation() {
       this.drawer = false;
       this.comment = "";
@@ -452,8 +489,8 @@ export default {
       this.attachments = [];
       this.selectedEmailType = null;
       this.files = [];
-      this.primaryTo = this.primaryToEmails;
-      this.ccTo = this.ccToEmails;
+      this.primaryTo = [];
+      this.ccTo = [];
       this.IccTo = null;
       this.$emit("close-navigation-drawer-emitted", this.drawer);
     },
@@ -501,6 +538,9 @@ export default {
       this.$refs[refName].click();
     },
     handleFileUpload(e, mediaType, type = "UPLOAD") {
+      Array.from(e.target.files).forEach((file) => {
+        this.emailFiles.push(file);
+      });
       const files = Array.from(e.target.files || e.dataTransfer.files); // Convert FileList to Array
 
       if (!files.length) return;
