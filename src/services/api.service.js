@@ -683,6 +683,7 @@ class Service {
             // Restore session if user is already signed in
             user = authInstance.currentUser.get();
             // this.restoreSession(user);
+            this.scheduleTokenRefresh();
           }
           callback(user);
         })
