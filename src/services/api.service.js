@@ -1029,7 +1029,7 @@ class Service {
   exportReport(options, callback, errorCallback) {
     options.url = `/properties/report/`;
     options.method = Methods.POST;
-    CALLERS.caller(options, callback, errorCallback);
+    CALLERS.callerDocument(options, callback, errorCallback);
   }
 
   getOfferSheetTamplate(propertyClass, rentOrSell) {

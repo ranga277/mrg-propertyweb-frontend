@@ -116,6 +116,77 @@ class CALLERS {
 
     }
 
+    callerDocument(options, callback, errorCallback) {
+        const url = globals.API_URL + options.url;
+    
+        // Ensure Authorization header is set
+        options.headers = {
+            "Authorization": 'Bearer ' + store.getters.getAccessToken,
+            ...options.headers,  // Allow custom headers to be merged with Authorization
+        };
+    
+        // Set responseType to 'blob' to handle binary files like PDFs
+        options.responseType = 'blob';  // This is key for downloading binary content (PDFs)
+    
+        // Optional: Set content-type to application/json or omit it if backend decides it
+        if (!options.headers['content-type']) {
+            options.headers['content-type'] = 'application/json';  // Optional, default for most cases
+        }
+    
+        axios(url, options)
+            .then(function (response) {
+                callback(response);  // Handle the response (e.g., PDF blob)
+            })
+            .catch(async function (error) {
+                try {
+                    if (error.response && error.response.data && error.response.data.fault && (error.response.data.fault.code == 511 || error.response.data.fault.code == 513)) {
+                        Alert.warning("Something went wrong!", false);
+                    }
+    
+                    if (error.config) {
+                        console.log("Error", error);
+                        const originalRequest = error.config;
+                        console.log("Error Response", error.response);
+    
+                        if (error.response.status == 401 && !originalRequest._retry) {
+                            originalRequest._retry = true;
+    
+                            // Retry the request after refreshing the token
+                            await refreshToken((response) => {
+                                store.dispatch('setAccessToken', response.data.accessToken);
+                                axios.defaults.headers.common['Authorization'] = "Bearer " + response.data.accessToken;
+                                originalRequest.headers['Authorization'] = "Bearer " + response.data.accessToken;
+    
+                                axios(originalRequest)
+                                    .then(function (response) {
+                                        callback(response);
+                                    })
+                                    .catch(function (error) {
+                                        errorCallback(error);
+                                    });
+                            }, (error) => {
+                                if (error.response.status == 400) {
+                                    Alert.warning("Session expired!", false);
+                                    store.dispatch('setUser', null);
+                                    store.dispatch('setAccessToken', "");
+                                    store.dispatch('setRefreshToken', "");
+                                    store.dispatch('setUserDetails', null);
+                                    router.push("/login");
+                                    window.sessionStorage.setItem("selectedTab", JSON.stringify("Dashboard"));
+                                }
+                            });
+                        } else {
+                            errorCallback(error);
+                        }
+                    }
+                } catch (err) {
+                    console.log("Server Access Failed!", err);
+                    Alert.error("Something went wrong!", true);
+                }
+            });
+    }    
+    
+
     callerWithFormData(options, callback, errorCallback) {
         const url = globals.API_URL + options.url;
         options.headers = { "Authorization": 'Bearer ' + store.getters.getAccessToken, "content-type": "multipart/form-data" }
