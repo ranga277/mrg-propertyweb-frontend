@@ -2820,6 +2820,7 @@ export default {
       openleaseASChecklistPanal: null,
       openLeaseAgreementPreparation: null,
       openEmailContent: null,
+      openLeaseAgreement: null,
       openTransactionCoordination: null,
       openTransactionObservations: null,
       leaseAgreementStatusChecklist: null,
