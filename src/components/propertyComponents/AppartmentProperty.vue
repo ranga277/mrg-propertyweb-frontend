@@ -2281,7 +2281,7 @@
                         border-bottom: 1px solid black;
                       "
                     >
-                      Promotional Details
+                      Other Data
                     </v-row>
                     <v-row class="rowContainerWrapper pt-2">
                       <v-col
@@ -2294,7 +2294,7 @@
                           class="rowContainerWrapper"
                           style="display: flex; gap: 10px"
                         >
-                          <div style="display: flex">Promotions</div>
+                          <!-- <div style="display: flex">Promotions</div> -->
                           <div
                             class="rowContainerWrapper"
                             @click="addNewItem('Promotion', true)"
