@@ -161,7 +161,6 @@
                   return-object
                   :items-per-page="itemsPerPage"
                   class="custom-table py-1"
-                  hide-default-footer
                   hide-default-header
                   show-expand
                   show-select
@@ -525,7 +524,7 @@ export default {
       ],
       loading: false,
       items: [],
-      itemsPerPage: -1,
+      itemsPerPage: 10,
       propertyClasses: [
         { name: "Land", value: PropertyTypeEnums.LAND },
         {
