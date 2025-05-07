@@ -1319,7 +1319,7 @@
           border-bottom: 1px solid black;
         "
       >
-        Promotional Details
+        Other Data
       </v-row>
       <v-row
         class="rowContainerWrapper"
