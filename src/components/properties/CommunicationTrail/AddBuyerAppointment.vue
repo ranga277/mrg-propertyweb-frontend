@@ -2356,10 +2356,7 @@
           <v-expansion-panel>
             <v-expansion-panel-title>
               <span>Invoice Preparation</span>
-              <v-btn
-                class="ma-1 mt-n2 mb-n1 ml-3"
-                @click="openInvoicePopup"
-              >
+              <v-btn class="ma-1 mt-n2 mb-n1 ml-3" @click="openInvoicePopup">
                 <v-icon variant="flat" start class="bg-grey rounded-lg"
                   >mdi-plus</v-icon
                 >
@@ -2375,7 +2372,7 @@
                                             </v-icon>
                                         </v-btn>
                                     </v-row> -->
-                
+
                 <v-row
                   no-gutters
                   v-if="
@@ -2699,7 +2696,6 @@
       :items="invoiceDocument"
       @save="handleSaveInvoice"
     />
-    
   </div>
 </template>
 <script>
@@ -2746,7 +2742,7 @@ export default {
     TransactionObservationChecklist,
     PostTransactionFollowup,
     ClauseSelectPopupNew,
-    InvoicePopup
+    InvoicePopup,
   },
   data() {
     return {
@@ -2779,7 +2775,7 @@ export default {
       showRichTextEditorPopup: false,
       showRichTextEditorPopupEdit: false,
       showRichTextEditorInvoicePopup: false,
-      showRichTextEditorInvoicePopupEdit:false,
+      showRichTextEditorInvoicePopupEdit: false,
       openBuyerAppointmant: false,
       openLeaseAgreementAppointmant: false,
       isDateSet: false,
@@ -3611,7 +3607,9 @@ export default {
                 this.invoiceWorkflow = response.data[0];
                 this.invoiceId = this.invoiceWorkflow.id;
                 console.log("invoice", response.data[0]);
-                this.invoiceDocument = [response.data[0].data.agreementWithTags];
+                this.invoiceDocument = [
+                  response.data[0].data.agreementWithTags,
+                ];
               }
             } else {
               if (workflowType === WorkFlowEnums.INVENTORY) {
@@ -3946,14 +3944,18 @@ export default {
       Service.exportReport(
         options,
         (response) => {
-          console.log(response.data);
-          // EventBus.emit("showToast", {
-          //   type: "success",
-          //   message: `Saved Changes`,
-          //   toastId: "00001",
-          // });
-          // this.openPanelTenant = null;
-          // this.getWorkFlows(detailType);
+          console.log(this.propertyDetailObj);
+          // response.data is now a proper Blob
+          const blob = new Blob([response.data], { type: "application/pdf" });
+
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = this.propertyDetailObj.propertyId+"_Inventory.pdf";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url); // Clean up
         },
         (error) => {
           console.log(error);

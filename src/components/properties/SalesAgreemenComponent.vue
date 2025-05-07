@@ -1,7 +1,10 @@
 <template>
-  <div v-if="activeTab === tabType.SALES_AGREEMENT" style="display: flex; flex-direction: column; flex: 1 0 auto"
-    class="scrollable-div">
-    <v-row class="rowContainerWrapper  ma-0 pa-0">
+  <div
+    v-if="activeTab === tabType.SALES_AGREEMENT"
+    style="display: flex; flex-direction: column; flex: 1 0 auto"
+    class="scrollable-div"
+  >
+    <v-row class="rowContainerWrapper ma-0 pa-0">
       <v-col>
         <v-row>
           <v-col cols="7" md="7">
@@ -14,15 +17,17 @@
               <v-col class="d-flex align-center" md="9">
                 <span class="text-label-style ma-1">:</span>
 
-                <div class=" d-flex align-center">
-                  <p style="color: black; font-size: 13px;">{{ this.seller ? this.seller.salutation :  '' }}</p>
-                  <p style="color: black;font-size: 13px;">
+                <div class="d-flex align-center">
+                  <p style="color: black; font-size: 13px">
+                    {{ this.seller ? this.seller.salutation : "" }}
+                  </p>
+                  <p style="color: black; font-size: 13px">
                     {{ setSellerName(propertyDetailObj) }}
                   </p>
                 </div>
               </v-col>
             </v-row>
-            
+
             <v-row no-gutters>
               <v-col md="3">
                 <div class="ma-1">
@@ -33,34 +38,39 @@
                 <span class="text-label-style ma-1">:</span>
                 <!-- {{ this.propertyDetailObj }} -->
 
-                <div class="" style="color: black; font-size: 13px;">
+                <div class="" style="color: black; font-size: 13px">
                   <p>{{ getUserDetails.salutation }}</p>
                 </div>
-                <div class="" style="color: black;font-size: 13px;">
+                <div class="" style="color: black; font-size: 13px">
                   <p>{{ getUserDetails.fullName }}</p>
                 </div>
               </v-col>
             </v-row>
           </v-col>
-          <v-col cols="1" md="1">
-
-          </v-col>
+          <v-col cols="1" md="1"> </v-col>
           <v-col cols="4" md="4">
             <div class="mt-1">
-              <v-select v-model="selectedEmailType" :items="emailTemplates" item-title="name" item-value="id"
-                variant="outlined" density="compact" hide-details label="Select Commission Agreement"
-                @update:modelValue="updateText"></v-select>
+              <v-select
+                v-model="selectedEmailType"
+                :items="emailTemplates"
+                item-title="name"
+                item-value="type"
+                variant="outlined"
+                density="compact"
+                hide-details
+                label="Select Commission Agreement"
+                @update:modelValue="updateText"
+              ></v-select>
             </div>
           </v-col>
         </v-row>
 
         <v-row>
-              <v-divider class="mb-5"></v-divider>
+          <v-divider class="mb-5"></v-divider>
         </v-row>
 
         <v-row no-gutters class="ma-0 pa-0 mt-1">
           <v-col cols="12" md="12">
-
             <v-row no-gutters>
               <v-col md="1">
                 <div class="ma-1">
@@ -70,7 +80,7 @@
               <v-col class="d-flex" md="11">
                 <span class="text-label-style ma-1">:</span>
 
-                <div style="width: 100%; min-width: 300px" >
+                <div style="width: 100%; min-width: 300px">
                   <!-- <v-combobox
                     v-model="inputToEmail"
                     :items="primarySetToemails"
@@ -82,8 +92,16 @@
                     :rules="emailRules"
                     @update:modelValue="handlePrimaryToEmailInput"
                   ></v-combobox> -->
-                  <v-combobox v-model="primaryTo" multiple variant="underlined" chips closable-chips hide-selected
-                    hide-details density="compact">
+                  <v-combobox
+                    v-model="primaryTo"
+                    multiple
+                    variant="underlined"
+                    chips
+                    closable-chips
+                    hide-selected
+                    hide-details
+                    density="compact"
+                  >
                   </v-combobox>
                 </div>
                 <!-- <div class="ma-1">
@@ -131,8 +149,15 @@
                     :rules="emailRules"
                     @update:modelValue="handleCCToEmailInput"
                   ></v-combobox> -->
-                  <v-combobox v-model="ccTo" multiple variant="underlined" chips closable-chips density="compact"
-                    hide-details>
+                  <v-combobox
+                    v-model="ccTo"
+                    multiple
+                    variant="underlined"
+                    chips
+                    closable-chips
+                    density="compact"
+                    hide-details
+                  >
                   </v-combobox>
                 </div>
                 <!-- <div class="ma-1">
@@ -194,8 +219,15 @@
                   :rules="emailRules"
                   @update:modelValue="handleCCToEmailInput"
                 ></v-combobox> -->
-                  <v-combobox v-model="IccTo" multiple variant="underlined" chips closable-chips density="compact"
-                    hide-details>
+                  <v-combobox
+                    v-model="IccTo"
+                    multiple
+                    variant="underlined"
+                    chips
+                    closable-chips
+                    density="compact"
+                    hide-details
+                  >
                   </v-combobox>
                 </div>
                 <!-- <div class="ma-1">
@@ -206,8 +238,7 @@
               </v-col>
             </v-row>
 
-
-            <v-row  no-gutters class="ma-0 pa-0 mt-1 ml-1">
+            <v-row no-gutters class="ma-0 pa-0 mt-1 ml-1">
               <v-col cols="1" md="1">
                 <div>
                   <span class="label-text-style"> Subject</span>
@@ -215,11 +246,17 @@
               </v-col>
               <v-col class="d-flex align-center" cols="11" md="11">
                 <span class="label-text-style">:</span>
-                <div class="ml-1" style="width:100%;">
+                <div class="ml-1" style="width: 100%">
                   <!-- {{ this.propertyDetailObj.landAreaPerch }} -->
 
-                  <v-text-field v-model="emailSubject" hide-details variant="underlined" density="compact" readonly
-                    class="pa-0"></v-text-field>
+                  <v-text-field
+                    v-model="emailSubject"
+                    hide-details
+                    variant="underlined"
+                    density="compact"
+                    readonly
+                    class="pa-0"
+                  ></v-text-field>
                 </div>
               </v-col>
             </v-row>
@@ -230,31 +267,58 @@
           <v-col cols="12" md="12">
             <v-row>
               <v-col cols="1" md="1">
-                <v-icon left small class="ml-3" @click="triggerFileInput('fileUploader')">mdi-paperclip</v-icon>
-                <input ref="fileUploader" type="file" multiple style="display: none"
-                  @change="handleFileUpload($event, 'image')" />
+                <v-icon
+                  left
+                  small
+                  class="ml-3"
+                  @click="triggerFileInput('fileUploader')"
+                  >mdi-paperclip</v-icon
+                >
+                <input
+                  ref="fileUploader"
+                  type="file"
+                  multiple
+                  style="display: none"
+                  @change="handleFileUpload($event, 'image')"
+                />
               </v-col>
-              <v-col class="d-flex align-center" cols='11' md='11'>
+              <v-col class="d-flex align-center" cols="11" md="11">
                 <span class="label-text-style">:</span>
-                <div style=" min-height: 40px; padding: 4px; width:100%;"
-                  class="ml-1">
+                <div
+                  style="min-height: 40px; padding: 4px; width: 100%"
+                  class="ml-1"
+                >
                   <!-- Display selected files as chips -->
-                  <v-chip v-for="(file, index) in files" :key="index" class="pa-1" color="primary">
+                  <v-chip
+                    v-for="(file, index) in files"
+                    :key="index"
+                    class="pa-1"
+                    color="primary"
+                  >
                     {{ file.name }}
-                    <v-icon @click="removeFile(index)" class="ml-2" color="blue">mdi-close</v-icon>
+                    <v-icon @click="removeFile(index)" class="ml-2" color="blue"
+                      >mdi-close</v-icon
+                    >
                   </v-chip>
                 </div>
               </v-col>
             </v-row>
           </v-col>
-
         </v-row>
-
 
         <v-row style="display: flex; flex: 1 0 auto; margin-top: 0">
           <v-col cols="12" md="12">
             <span class="label-text-style">Email Preview</span>
-            <div style="background-color: rgba(245, 245, 245, 0.5); border: 1px solid ; border-color: gainsboro; border-radius: 5px; min-height: 180px; padding: 10px">
+            <div
+              style="
+                background-color: rgba(245, 245, 245, 0.5);
+                border: 1px solid;
+                border-color: gainsboro;
+                border-radius: 5px;
+                min-height: 180px;
+                padding: 10px;
+              "
+            >
               <!-- <div class="ma-1 d-flex">
                         <p class="ma-1">Dear</p>
                         <p class="ma-1">{{ propertyDetailObj.sellerSalutation }}</p>
@@ -263,7 +327,10 @@
                     </div> -->
 
               <!-- Use v-html to render the HTML string -->
-              <div v-html="emailTempalteDetailBody"></div>
+              <div
+                v-html="emailTempalteDetailBody"
+                style="white-space: normal"
+              ></div>
 
               <!-- 
                     <v-textarea v-model="emailTempalteDetailBody" density="compact" variant="plain" bg-color="white"
@@ -273,12 +340,17 @@
               <!-- <v-img v-if="imageUrl" :src="imageUrl" max-width="200"></v-img>  -->
             </div>
             <div class="d-flex justify-center align-center ma-1">
-              <v-btn :disabled="!primaryTo.length || !emailSubject || !emailTempalteDetailBody" @click="sendEmail"> Send
-                Email </v-btn>
+              <v-btn
+                :disabled="
+                  !primaryTo.length || !emailSubject || !emailTempalteDetailBody
+                "
+                @click="sendEmail"
+              >
+                Send Email
+              </v-btn>
             </div>
           </v-col>
         </v-row>
-
       </v-col>
     </v-row>
     <!-- </div> -->
@@ -331,7 +403,6 @@ export default {
       ],
       emailTemplates: [],
 
-
       seller: null,
       emailContent: {
         form: null,
@@ -352,16 +423,18 @@ export default {
           !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || "Enter a valid email", // Email format validation
       ],
 
-
       commissionAgreemetICC: {
-        "Commission Agreement - Land Sales": ["bimsara@bimsara.com", "apartmanets@bimsara.com", "houses@bimsara.com", "lands@bimsara.com"],
-        "Commission Agreement - Land Sales2": ["mrana@ou.ac.lk", "pasi@gmail.com"]
-
+        "Commission Agreement - Land Sales": [
+          "bimsara@bimsara.com",
+          "apartmanets@bimsara.com",
+          "houses@bimsara.com",
+          "lands@bimsara.com",
+        ],
+        "Commission Agreement - Land Sales2": [
+          "mrana@ou.ac.lk",
+          "pasi@gmail.com",
+        ],
       },
-
-
-
-
     };
   },
   props: {
@@ -373,7 +446,6 @@ export default {
   },
   mounted() {
     this.getEmailTempalte();
-
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
@@ -386,7 +458,6 @@ export default {
   },
   watch: {
     propertyDetailObj: {
-
       handler(newVal) {
         console.log(newVal);
         if (newVal) {
@@ -420,9 +491,7 @@ export default {
     // },
 
     //
-
   },
-
 
   methods: {
     ...mapActions(["setProcessing"]),
@@ -441,14 +510,7 @@ export default {
         this.files.push(file);
       });
 
-
-
-
       console.log(this.files);
-
-
-
-
     },
     updateText() {
       // this.selectedItem = this.emailTypes.find(
@@ -458,10 +520,13 @@ export default {
       //   ? this.selectedItem.description
       //   : "";
 
-      this.IccTo = this.selectedEmailType && this.commissionAgreemetICC[this.selectedEmailType] ? this.commissionAgreemetICC[this.selectedEmailType] : [];
+      this.IccTo =
+        this.selectedEmailType &&
+        this.commissionAgreemetICC[this.selectedEmailType]
+          ? this.commissionAgreemetICC[this.selectedEmailType]
+          : [];
       if (sessionStorage.getItem("userEmail")) {
         this.fetchSignature();
-
       } else {
         this.selectedEmailType = null;
         this.emailTempalteDetailBody = "";
@@ -471,10 +536,7 @@ export default {
           message: "You are not logged into your Gmail account.",
           toastId: "00003",
         });
-
       }
-
-
     },
     // fetchSignature() {
     //   Service.fetchSignature(
@@ -509,7 +571,6 @@ export default {
           //   console.log(">>>>>>>>Signature", signature);
           this.signature = resopnse.data.sendAs[0].signature;
           this.getEmailTempalteDetail();
-
         },
         (error) => {
           EventBus.emit("showToast", {
@@ -520,7 +581,6 @@ export default {
           console.log("Error fetching signature:", error);
         }
       );
-
     },
 
     handleEmailInput(newEmails) {
@@ -539,12 +599,8 @@ export default {
       });
     },
 
-
     async sendEmail() {
-
-
       console.log("login user Email1", sessionStorage.getItem("userEmail"));
-
 
       this.userEmail = sessionStorage.getItem("userEmail")
         ? sessionStorage.getItem("userEmail")
@@ -650,7 +706,9 @@ export default {
         console.log(emailString);
 
         // Encode email in Base64 URL-safe format
-        const base64EncodedEmail = btoa(unescape(encodeURIComponent(emailString)))
+        const base64EncodedEmail = btoa(
+          unescape(encodeURIComponent(emailString))
+        )
           .replace(/\+/g, "-")
           .replace(/\//g, "_")
           .replace(/=+$/, "");
@@ -665,7 +723,6 @@ export default {
           message: "Sending email...",
           toastId: "00001",
         });
-
 
         Service.sendEmail(
           options,
@@ -806,7 +863,6 @@ export default {
       if (item.sellerName.length > 0) {
         console.log(">>>>>>>>> item.sellerName", this.seller);
         if (this.seller) {
-
           if (this.seller.type == "COOPERATE") {
             return item.sellerName;
           } else {
@@ -847,16 +903,16 @@ export default {
       //   this.primarySetToemails=this.primaryToEmails;
       this.primaryTo = this.primaryToEmails;
 
-      (this.ccToEmails = this.seller.emails
+      this.ccToEmails = this.seller.emails
         .filter((email) => email.type === "CC")
-        .map((email) => email.name));
+        .map((email) => email.name);
       //   this.ccSetToemails=this.ccToEmails;
       this.ccTo = this.ccToEmails;
     },
     getEmailTempalte() {
       const options = {
         data: {
-          type: CommonEnums.AGREEMENT_TEMPLATE
+          type: CommonEnums.AGREEMENT_TEMPLATE,
         },
       };
 
@@ -865,7 +921,16 @@ export default {
         (response) => {
           console.log("getEmailTempalte");
           console.log(response.data);
-          this.emailTemplates = response.data;
+          for (let i = 0; i < response.data.length; i++) {
+            let text = response.data[i];
+            text = text.split("_").join(" ");
+            text = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+            this.emailTemplates.push({
+              name: text,
+              type: response.data[i],
+            });
+          }
+          // this.emailTemplates = response.data;
         },
         (error) => {
           console.log("Error creating event:", error);
@@ -888,7 +953,52 @@ export default {
           console.log("getEmailTempalte");
           // console.log(response.data);
           this.emailTempalteDetail = response.data;
-          this.emailTempalteDetailBody = this.emailTempalteDetail.body;
+          // this.emailTempalteDetailBody = this.emailTempalteDetail.body;
+          const htmlTemplate = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real Estate Agent Responsibilities</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+    }
+    p {
+      margin: 10px 0;
+    }
+    ul, ol {
+      margin: 10px 0 10px 20px;
+    }
+    a {
+      color: rgb(11,83,148);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+      color: rgb(11,83,148);
+    }
+  </style>
+</head>
+<body>
+  %%BODY_CONTENT%%
+</body>
+</html>
+`;
+
+          if (
+            this.emailTempalteDetail.body.trim().startsWith("<!DOCTYPE html>")
+          ) {
+            this.emailTempalteDetailBody = this.emailTempalteDetail.body;
+          } else {
+            this.emailTempalteDetailBody = htmlTemplate.replace(
+              "%%BODY_CONTENT%%",
+              this.emailTempalteDetail.body
+            );
+          }
           // this.emailTempalteDetailBody = this.emailTempalteDetail.body.datareplace("{{name}}",this.getUserDetails.fullName);
           const sellerName = this.setSellerName(this.propertyDetailObj);
           //   const senderName =
@@ -927,14 +1037,12 @@ export default {
               ? this.propertyDetailObj.addressTown + " "
               : "") +
             (this.propertyDetailObj.sellerSalutation &&
-              this.propertyDetailObj.sellerName
-              ? "- OWNED BY " +
-              this.setSellerName(this.propertyDetailObj)
+            this.propertyDetailObj.sellerName
+              ? "- OWNED BY " + this.setSellerName(this.propertyDetailObj)
               : "") +
             (this.propertyDetailObj.propertyId
               ? "(" + this.propertyDetailObj.propertyId + ")"
               : ""),
-
         },
         {
           propertyCategory: "HOUSE",
@@ -951,9 +1059,8 @@ export default {
               ? this.propertyDetailObj.addressTown + " "
               : "") +
             (this.propertyDetailObj.sellerSalutation &&
-              this.propertyDetailObj.sellerName
-              ? "- OWNED BY " +
-              this.setSellerName(this.propertyDetailObj)
+            this.propertyDetailObj.sellerName
+              ? "- OWNED BY " + this.setSellerName(this.propertyDetailObj)
               : "") +
             (this.propertyDetailObj.propertyId
               ? "(" + this.propertyDetailObj.propertyId + ")"
@@ -967,9 +1074,8 @@ export default {
             // (this.project?.address? this.project.address  : "") +
 
             (this.propertyDetailObj.sellerSalutation &&
-              this.propertyDetailObj.sellerName
-              ? "- OWNED BY " +
-              this.setSellerName(this.propertyDetailObj)
+            this.propertyDetailObj.sellerName
+              ? "- OWNED BY " + this.setSellerName(this.propertyDetailObj)
               : "") +
             (this.propertyDetailObj.propertyId
               ? "(" + this.propertyDetailObj.propertyId + ")"
@@ -982,9 +1088,8 @@ export default {
             "LEASE OF APARTMENT AT " +
             (this.project?.address ? this.project.address : "") +
             (this.propertyDetailObj.sellerSalutation &&
-              this.propertyDetailObj.sellerName
-              ? "- OWNED BY " +
-              this.setSellerName(this.propertyDetailObj)
+            this.propertyDetailObj.sellerName
+              ? "- OWNED BY " + this.setSellerName(this.propertyDetailObj)
               : "") +
             (this.propertyDetailObj.propertyId
               ? " (" + this.propertyDetailObj.propertyId + ")"
@@ -1005,9 +1110,8 @@ export default {
               ? this.propertyDetailObj.addressTown + " "
               : "") +
             (this.propertyDetailObj.sellerSalutation &&
-              this.propertyDetailObj.sellerName
-              ? "- OWNED BY " +
-              this.setSellerName(this.propertyDetailObj)
+            this.propertyDetailObj.sellerName
+              ? "- OWNED BY " + this.setSellerName(this.propertyDetailObj)
               : "") +
             (this.propertyDetailObj.propertyId
               ? "(" + this.propertyDetailObj.propertyId + ")"
@@ -1028,9 +1132,8 @@ export default {
               ? this.propertyDetailObj.addressTown + " "
               : "") +
             (this.propertyDetailObj.sellerSalutation &&
-              this.propertyDetailObj.sellerName
-              ? "- OWNED BY " +
-              this.setSellerName(this.propertyDetailObj)
+            this.propertyDetailObj.sellerName
+              ? "- OWNED BY " + this.setSellerName(this.propertyDetailObj)
               : "") +
             (this.propertyDetailObj.propertyId
               ? "(" + this.propertyDetailObj.propertyId + ")"
@@ -1076,7 +1179,6 @@ p {
 }
 
 .custom-textarea {
-
   max-height: 600px;
   overflow-y: auto;
 }
@@ -1087,7 +1189,6 @@ p {
 }
 
 .scrollable-div {
-
   display: flex;
   flex: 1 0 auto;
   margin-bottom: 0px;

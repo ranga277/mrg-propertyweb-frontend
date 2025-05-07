@@ -1,7 +1,7 @@
 import CALLERS from "./callers.js";
 import globals from "@/globals";
 import { gapi } from "gapi-script";
-import gauth_config from "@/auth/google_auth_config.json";
+// import gauth_config from "@/auth/google_auth_config.json";
 import { PropertyTypeEnums } from "@/commons/enums";
 // import axios from 'axios';
 const Methods = Object.freeze({
@@ -17,6 +17,7 @@ class Service {
     // this.API_KEY = "AIzaSyD-jiXQIeSp4ynTxrujukPDQDVau_lAy_o"; // Replace with your API Key
     // this.SCOPES = "https://www.googleapis.com/auth/calendar";
     // this.initialized = false;
+    this.gauthConfig = require('../../google_auth_config.json');
     console.log("Constructor calling....");
     this.tokenRefreshTimer = null;
     this.init(
@@ -657,7 +658,7 @@ class Service {
   // Initialize GAPI client
   async init(callback, errorCallback) {
     // Fetch the config from the JSON file
-    const config = gauth_config;
+    const config = this.gauthConfig;
     // Check if the user is already logged in by sessionStorage
     // if (sessionStorage.getItem("loggedIn") === "true") {
     //   // Skip the sign-in process if already logged in
@@ -683,6 +684,7 @@ class Service {
             // Restore session if user is already signed in
             user = authInstance.currentUser.get();
             // this.restoreSession(user);
+            this.scheduleTokenRefresh();
           }
           callback(user);
         })
@@ -1027,7 +1029,7 @@ class Service {
   exportReport(options, callback, errorCallback) {
     options.url = `/properties/report/`;
     options.method = Methods.POST;
-    CALLERS.caller(options, callback, errorCallback);
+    CALLERS.callerDocument(options, callback, errorCallback);
   }
 
   getOfferSheetTamplate(propertyClass, rentOrSell) {
