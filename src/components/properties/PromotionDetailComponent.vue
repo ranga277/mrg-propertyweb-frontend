@@ -617,6 +617,23 @@
             </div>
             <div style="font-size: 18px">Click '+' to add new promotion</div>
           </div>
+          <div
+            v-if="selectedTab == '' && promotionsList.length != 0"
+            style="
+              height: 100%;
+              display: flex;
+              justify-content: center;
+              flex-direction: column;
+              align-items: center;
+              border-radius: 5px;
+            "
+            class="main-v-card-border-color-class"
+          >
+            <div style="font-size: 22px; font-weight: bold">
+              Select a promotion to view details
+            </div>
+            <!-- <div style="font-size: 18px">Click '+' to add new promotion</div> -->
+          </div>
         </v-tabs-window>
       </v-col>
     </v-row>
@@ -1067,6 +1084,10 @@ export default {
         this.selectedTab =
           this.promotionsList[this.promotionsList.length - 1].promotionId;
         this.promotionObj = this.promotionsList[this.promotionsList.length - 1];
+        this.selectedTypeTab =
+          this.promotionsList[this.promotionsList.length - 1].promotionType;
+        this.expandedTab =
+          this.promotionsList[this.promotionsList.length - 1].promotionType;
       } else {
         this.selectedTab = this.emittedSelectedTab;
       }
@@ -1129,10 +1150,10 @@ export default {
         console.log("selected tab", this.selectedTab);
         if (!this.selectedTab) {
           //onload
-          this.promotionObj = this.promotionsList[0];
-          this.selectedTab = this.promotionsList[0].promotionId;
-          this.selectedTypeTab = this.promotionsList[0].promotionType;
-          this.expandedTab = this.promotionsList[0].promotionType;
+          //this.promotionObj = this.promotionsList[0];
+          // this.selectedTab = this.promotionsList[0].promotionId;
+          // this.selectedTypeTab = this.promotionsList[0].promotionType;
+          // this.expandedTab = this.promotionsList[0].promotionType;
         } else {
           // if (this.selectedTab == "DELETE OCCURED") {
           //   this.promotionObj =
