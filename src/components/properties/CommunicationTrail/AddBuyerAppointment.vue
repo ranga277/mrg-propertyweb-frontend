@@ -1171,7 +1171,7 @@
                                   <v-col cols="12" md="12" class="d-flex">
                                     <div>
                                       <v-checkbox
-                                        label="Rental Term/ Lease Duration (Month(s))"
+                                        label="Rental Term/ Lease Duration"
                                         color="red-darken-3"
                                         dense
                                         hide-details
@@ -1181,11 +1181,15 @@
                                       <!-- </v-col>
                                   <v-col cols="12" md="4" class="mt-1 ml-n4"> -->
                                     </div>
-                                    <div>
+                                    <div
+                                      style="display: flex; align-items: center"
+                                    >
                                       <v-text-field
+                                        class="mr-1"
                                         variant="solo"
                                         auto-grow
                                         density="compact"
+                                        hide-details
                                         style="width: 80px"
                                         v-model="offer.data.rentalTermLR"
                                         type="number"
@@ -1197,11 +1201,12 @@
                                         "
                                       >
                                       </v-text-field>
+                                      <span>Month(s)</span>
                                     </div>
                                   </v-col>
                                 </v-row>
-                                <v-row no-gutters class="ma-0 pa-0 mt-n3">
-                                  <v-col cols="12" md="11" class="d-flex">
+                                <v-row no-gutters class="ma-0 pa-0">
+                                  <v-col cols="12" md="12" class="d-flex">
                                     <div>
                                       <v-checkbox
                                         label="Rent in Advance "
@@ -1217,13 +1222,16 @@
                                       <!-- </v-col>
                                   <v-col cols="12" md="6" class="mt-1 "> -->
                                     </div>
-                                    <div>
+                                    <div
+                                      style="display: flex; align-items: center"
+                                    >
                                       <v-text-field
                                         variant="solo"
                                         auto-grow
+                                        hide-details
                                         density="compact"
                                         style="width: 80px"
-                                        class="ml-2"
+                                        class="ml-2 mr-1"
                                         v-model="
                                           offer.data.rentInAdvanceMethodLR
                                         "
@@ -1236,24 +1244,24 @@
                                         "
                                       >
                                       </v-text-field>
+                                      <span>Month(s)</span>
                                     </div>
-                                    <div>
-                                      <v-text-field
-                                        variant="solo"
-                                        auto-grow
-                                        density="compact"
-                                        style="width: 150px"
-                                        class="ml-2"
-                                        v-model="
-                                          offer.data.rentInAdvanceCommentLR
-                                        "
-                                        type="text"
-                                      >
-                                      </v-text-field>
-                                    </div>
+                                    <v-text-field
+                                      variant="solo"
+                                      auto-grow
+                                      density="compact"
+                                      hide-details
+                                      placeholder="Comment"
+                                      class="ml-2"
+                                      v-model="
+                                        offer.data.rentInAdvanceCommentLR
+                                      "
+                                      type="text"
+                                    >
+                                    </v-text-field>
                                   </v-col>
                                 </v-row>
-                                <v-row no-gutters class="ma-0 pa-0 mt-n3">
+                                <v-row no-gutters class="ma-0 pa-0">
                                   <v-col cols="12" md="10" class="d-flex">
                                     <div>
                                       <v-checkbox
@@ -1271,20 +1279,23 @@
                                       <v-text-field
                                         style="width: 180px"
                                         class="ma-0 pa-0 pl-2"
-                                        v-model="offer.data.securityDepositLR"
+                                        v-model="
+                                          offer.data.securityDepositLRFormatted
+                                        "
                                         density="compact"
                                         hide-details
                                         variant="solo"
                                         v-on:keypress="
                                           blockFirstZero(
                                             $event,
-                                            'offer.data.securityDepositLR'
+                                            'securityDepositLR',
+                                            offer
                                           )
                                         "
                                         @input="
                                           onInput(
                                             $event,
-                                            'offer.data.securityDepositLR',
+                                            'securityDepositLR',
                                             offer
                                           )
                                         "
@@ -1453,21 +1464,26 @@
                                   <v-col cols="12" md="12" class="d-flex">
                                     <div>
                                       <v-checkbox
-                                        label="Rental Term/ Lease Duration (Month(s))"
+                                        label="Rental Term/ Lease Duration"
                                         color="red-darken-3"
                                         dense
                                         hide-details
                                         class="ma-0 pa-0 mr-2"
                                         v-model="offer.data.IsRentalTermTR"
                                       ></v-checkbox>
+
                                       <!-- </v-col>
                                   <v-col cols="12" md="4" class="mt-1 ml-n4"> -->
                                     </div>
-                                    <div>
+                                    <div
+                                      style="display: flex; align-items: center"
+                                    >
                                       <v-text-field
+                                        class="mr-1"
                                         variant="solo"
                                         auto-grow
                                         density="compact"
+                                        hide-details
                                         style="width: 80px"
                                         v-model="offer.data.rentalTermTR"
                                         type="number"
@@ -1479,11 +1495,12 @@
                                         "
                                       >
                                       </v-text-field>
+                                      <span>Month(s)</span>
                                     </div>
                                   </v-col>
                                 </v-row>
-                                <v-row no-gutters class="ma-0 pa-0 mt-n3">
-                                  <v-col cols="12" md="11" class="d-flex">
+                                <v-row no-gutters class="ma-0 pa-0">
+                                  <v-col cols="12" md="12" class="d-flex">
                                     <div>
                                       <v-checkbox
                                         label="Rent in Advance "
@@ -1499,13 +1516,16 @@
                                       <!-- </v-col>
                                   <v-col cols="12" md="6" class="mt-1 "> -->
                                     </div>
-                                    <div>
+                                    <div
+                                      style="display: flex; align-items: center"
+                                    >
                                       <v-text-field
                                         variant="solo"
                                         auto-grow
                                         density="compact"
+                                        hide-details
                                         style="width: 80px"
-                                        class="ml-2"
+                                        class="ml-2 mr-1"
                                         v-model="
                                           offer.data.rentInAdvanceMethodTR
                                         "
@@ -1518,24 +1538,24 @@
                                         "
                                       >
                                       </v-text-field>
+                                      <span>Month(s)</span>
                                     </div>
-                                    <div>
-                                      <v-text-field
-                                        variant="solo"
-                                        auto-grow
-                                        density="compact"
-                                        style="width: 150px"
-                                        class="ml-2"
-                                        v-model="
-                                          offer.data.rentInAdvanceCommentTR
-                                        "
-                                        type="text"
-                                      >
-                                      </v-text-field>
-                                    </div>
+                                    <v-text-field
+                                      variant="solo"
+                                      auto-grow
+                                      density="compact"
+                                      placeholder="Comment"
+                                      hide-details
+                                      class="ml-2"
+                                      v-model="
+                                        offer.data.rentInAdvanceCommentTR
+                                      "
+                                      type="text"
+                                    >
+                                    </v-text-field>
                                   </v-col>
                                 </v-row>
-                                <v-row no-gutters class="ma-0 pa-0 mt-n3">
+                                <v-row no-gutters class="ma-0 pa-0">
                                   <v-col cols="12" md="10" class="d-flex">
                                     <div>
                                       <v-checkbox
@@ -1553,20 +1573,23 @@
                                       <v-text-field
                                         style="width: 180px"
                                         class="ma-0 pa-0 pl-2"
-                                        v-model="offer.data.securityDepositTR"
+                                        v-model="
+                                          offer.data.securityDepositTRFormatted
+                                        "
                                         density="compact"
                                         hide-details
                                         variant="solo"
                                         v-on:keypress="
                                           blockFirstZero(
                                             $event,
-                                            'offer.data.securityDepositTR'
+                                            'securityDepositTR',
+                                            offer
                                           )
                                         "
                                         @input="
                                           onInput(
                                             $event,
-                                            'offer.data.securityDeposittR',
+                                            'securityDepositTR',
                                             offer
                                           )
                                         "
@@ -2753,8 +2776,10 @@ export default {
 
       showInventryPopup: false,
       showInventryViewPopup: false,
-      securityDepositLR: null,
-      securityDepositTR: null,
+      // securityDepositLR: null,
+      // securityDepositLRFormatted: null,
+      // securityDepositTR: null,
+      // securityDepositTRFormatted: null,
 
       legalAgreementId: null,
       legalAgreementWorkflow: null,
@@ -3170,6 +3195,14 @@ export default {
               : 0;
           } else if (workFlowType === "offerSheet") {
             this.buyerOffers = response.data;
+            this.buyerOffers.forEach((element) => {
+              element.data.securityDepositLRFormatted = this.formatProperties(
+                element.data.securityDepositLR
+              );
+              element.data.securityDepositTRFormatted = this.formatProperties(
+                element.data.securityDepositTR
+              );
+            });
             this.offerCount = this.buyerOffers.length
               ? this.buyerOffers.length
               : 0;
@@ -3881,11 +3914,14 @@ export default {
       let input = event.target.value.replace(/[^0-9.]/g, "");
 
       // Remove leading zero (unless decimal)
-      if (
-        input.length > 1 &&
-        input.startsWith("0") &&
-        !input.startsWith("0.")
-      ) {
+      // if (
+      //   input.length > 1 &&
+      //   input.startsWith("0") &&
+      //   !input.startsWith("0.")
+      // ) {
+      //   input = input.slice(1);
+      // }
+      if (input.length > 1 && input.startsWith("0")) {
         input = input.slice(1);
       }
 
@@ -3897,44 +3933,56 @@ export default {
         integer = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
       }
 
+      console.log("INTEGER____", integer, offer);
       // Limit decimal to 2 places
       if (decimal) {
         decimal = decimal.substring(0, 2);
       }
 
       // Update displayed value (with commas)
-      this[propertyKey] = decimal ? `${integer}.${decimal}` : integer;
 
       // Store raw number in data model (without commas)
-      let rawValue = parseFloat(input.replace(/,/g, ""));
-      if (!isNaN(rawValue)) {
-        if (propertyKey === "offer.data.securityDepositLR") {
-          offer.data.securityDepositLR = rawValue || 0;
-        } else if (propertyKey === "offer.data.securityDepositTR") {
-          offer.data.securityDepositTR = rawValue || 0;
-        }
-      }
+      this.buyerOffers.find(item => item.id === offer.id).data[propertyKey + "Formatted"] = decimal
+        ? `${integer}.${decimal}`
+        : integer;
+        this.buyerOffers.find(item => item.id === offer.id).data[propertyKey] = parseFloat(input) || 0;
+      // let rawValue = parseFloat(input.replace(/,/g, ""));
+      // if (!isNaN(rawValue)) {
+
+      //   if (propertyKey === "offer.data.securityDepositLR") {
+      //     offer.data.securityDepositLR = rawValue || 0;
+      //   } else if (propertyKey === "offer.data.securityDepositTR") {
+      //     offer.data.securityDepositTR = rawValue || 0;
+      //   }
+      // }
     },
 
-    blockFirstZero(event, propertyKey) {
-      if ((this[propertyKey] || "").length === 0 && event.key === "0") {
+    blockFirstZero(event, propertyKey,offer) {
+      if (
+        this.buyerOffers.find(item => item.id === offer.id).data[propertyKey + "Formatted"] && this.buyerOffers.find(item => item.id === offer.id).data[propertyKey + "Formatted"].length === 0 &&
+        event.key === "0"
+      ) {
         event.preventDefault();
       }
     },
-
-    forceFormatUpdate(index) {
-      // Ensures commas reappear after blur
-      const rawValue = this.buyerOffers[index].data.securityDepositLR;
-      this.securityDepositLR = this.formatWithCommas(rawValue);
+    formatProperties(value) {
+      if (value == 0) return "";
+      else return Math.round(value).toLocaleString("en-US");
     },
 
-    formatWithCommas(value) {
-      // Reuse your formatting logic for blur
-      const num = parseFloat(value) || 0;
-      const parts = num.toString().split(".");
-      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-      return parts.join(".");
-    },
+    // forceFormatUpdate(index) {
+    //   // Ensures commas reappear after blur
+    //   const rawValue = this.buyerOffers[index].data.securityDepositLR;
+    //   this.securityDepositLR = this.formatWithCommas(rawValue);
+    // },
+
+    // formatWithCommas(value) {
+    //   // Reuse your formatting logic for blur
+    //   const num = parseFloat(value) || 0;
+    //   const parts = num.toString().split(".");
+    //   parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    //   return parts.join(".");
+    // },
     exportPDF() {
       const options = {
         data: {
@@ -3952,7 +4000,7 @@ export default {
           const url = URL.createObjectURL(blob);
           const link = document.createElement("a");
           link.href = url;
-          link.download = this.propertyDetailObj.propertyId+"_Inventory.pdf";
+          link.download = this.propertyDetailObj.propertyId + "_Inventory.pdf";
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
