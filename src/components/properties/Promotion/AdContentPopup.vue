@@ -71,9 +71,19 @@
             <div v-for="(val, key) in value" :key="key">
               <v-row v-if="!isEmptyValue(val) && !isHiddenKey(key)">
                 <v-col cols="5">
-                  <pre>{{ formatKey(formatValue(key)) }} </pre>
+                  <pre>{{ formatKey(formatValue(key)) }} 11</pre>
                 </v-col>
-                <v-col cols="7">
+                <v-col cols="12" v-if="typeof val === 'object'">
+                  <v-row v-for="(item, index) in val" :key="index" class="pl-2">
+                    <v-col cols="5">
+                      <pre>{{ formatValue(item.name) }}  </pre>
+                    </v-col>
+                    <v-col cols="7">
+                      <pre>: {{ formatValue(item.description) }}</pre>
+                    </v-col>
+                  </v-row>
+                </v-col>
+                <v-col cols="7" v-else>
                   <pre>: {{ formatValue(val) }}</pre>
                 </v-col>
               </v-row>
@@ -193,9 +203,28 @@ export default {
           (value !== null || value) &&
           !this.isEmptyValue(value)
         ) {
+          for (const key in value) {
+            const val = value[key];
+            if (Array.isArray(val)) {
+              output += `${indent}${this.formatKey(key)}:\n`;
+              val.forEach((item, index) => {
+                if (typeof item === "object" && item !== null) {
+                  output += `${indent}${item.name}: ${item.description}\n`;
+                } else {
+                  output += `${indent}${index + 1}. ${item}\n`;
+                }
+              });
+
+              return output;
+            }
+          }
           output += `${indent}${this.formatKey(
             key
           )}:\n${this.convertToReadableText(value, indent + "  ")}`;
+
+          // output += `${indent}${this.formatKey(
+          //   key
+          // )}:\n${this.convertToReadableText(value, indent + "  ")}`;
         } else {
           // "key": "value" pairs
           if (
@@ -241,8 +270,8 @@ export default {
         case "ground":
           return "Ground Type";
 
-        case "data":
-          return "Promotional Data";
+        case "promotionItems":
+          return "Other Data";
 
         default:
           return result.charAt(0).toUpperCase() + result.slice(1);
@@ -296,7 +325,6 @@ export default {
         "commissionAgreementInformedMethod",
         "promotionalTargetBudget",
         "promotionDeadline",
-        
       ]);
 
       return hiddenKeys.has(key);

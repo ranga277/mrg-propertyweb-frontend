@@ -1322,6 +1322,13 @@
                         display: flex;
                         background-color: white;
                       "
+                      :readonly="
+                        getUser.type == 'STAFF' &&
+                        !(
+                          promotionObj.checklist.readyToPublish ||
+                          promotionObj.checklist.readyToPost
+                        )
+                      "
                     >
                       <v-icon class="mr-3">mdi-download</v-icon>
                       Download Images
@@ -1693,7 +1700,8 @@
                       )
                     "
                     :readonly="
-                      promotionObj.checklist.artworkPrepared || !canUpdate
+                      promotionObj.checklist.artworkPrepared ||
+                      getUser.type == 'STAFF'
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -1844,7 +1852,7 @@
                           promotionObj.checklist.advertisedWeeks[index - 1]
                         ) ||
                         promotionObj.checklist.completed ||
-                        !canUpdate
+                        getUser.type == 'STAFF'
                       "
                     ></v-checkbox>
                     <div
@@ -1921,7 +1929,8 @@
                       )
                     "
                     :readonly="
-                      promotionObj.checklist.contentApproved || !canUpdate
+                      promotionObj.checklist.contentApproved ||
+                      getUser.type == 'STAFF'
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3468,7 +3477,7 @@
                         0
                       )
                     "
-                    readonly="!canUpdate"
+                    :readonly="getUser.type == 'STAFF'"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Weather Resistant Material Considered
@@ -3496,7 +3505,7 @@
                         0
                       )
                     "
-                    readonly="!canUpdate"
+                    :readonly="getUser.type == 'STAFF'"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Signage Complies with Local Regulatory Standards (e.g.
@@ -3525,7 +3534,7 @@
                         0
                       )
                     "
-                    readonly="!canUpdate"
+                    :readonly="getUser.type == 'STAFF'"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Sight Lines Evaluated for Maximum Efficiency
@@ -4116,7 +4125,7 @@
                         promotionObj.checklist.paidAndConfirmed ||
                         promotionObj.checklist.emailed ||
                         promotionObj.checklist.campaignEnded ||
-                        !canUpdate
+                        getUser.type == 'STAFF'
                       "
                     ></v-checkbox>
                     <div
@@ -5168,7 +5177,10 @@
                 :content-type="'html'"
                 theme="snow"
                 style="min-height: 200px"
-                :read-only="(promotionObj.checklist.readyToPublish || promotionObj.checklist.readyToPost)"
+                :read-only="
+                  promotionObj.checklist.readyToPublish ||
+                  promotionObj.checklist.readyToPost
+                "
               />
             </div>
           </div>
