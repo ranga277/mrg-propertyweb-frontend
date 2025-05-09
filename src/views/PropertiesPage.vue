@@ -238,7 +238,7 @@
                   :placeholder="
                     tabValue == PropertyTypeEnums.APARTMENT
                       ? 'ID | Seller Name | Project Name | Area/City'
-                      : 'ID | Seller Name | Area/City'
+                      : 'ID | Seller Name | Area/City | Town'
                   "
                   append-inner-icon="mdi-magnify"
                 >
@@ -1353,6 +1353,13 @@ export default {
             groupingOperator: "OR",
             group: "search",
           },
+          {
+            property: "addressTown",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
         ];
       } else {
         options.data.filterData = [
@@ -1393,6 +1400,13 @@ export default {
           },
           {
             property: "locationCity",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "addressTown",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             groupingOperator: "OR",
@@ -1580,6 +1594,13 @@ export default {
             groupingOperator: "OR",
             group: "search",
           },
+          {
+            property: "addressTown",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
         ];
       } else {
         options.data.filterData = [
@@ -1620,6 +1641,13 @@ export default {
           },
           {
             property: "locationCity",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "addressTown",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             groupingOperator: "OR",
