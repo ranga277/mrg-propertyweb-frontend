@@ -1485,6 +1485,13 @@ export default {
             groupingOperator: "OR",
             group: "search",
           },
+          {
+            property: "addressTown",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
         ];
       } else {
         options.data.filterData = [
@@ -1525,6 +1532,13 @@ export default {
           },
           {
             property: "locationCity",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "addressTown",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             groupingOperator: "OR",
@@ -1726,6 +1740,13 @@ export default {
             groupingOperator: "OR",
             group: "search",
           },
+          {
+            property: "addressTown",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
         ];
       } else {
         options.data.filterData = [
@@ -1766,6 +1787,13 @@ export default {
           },
           {
             property: "locationCity",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "addressTown",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             groupingOperator: "OR",
