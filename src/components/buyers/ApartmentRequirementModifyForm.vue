@@ -242,7 +242,6 @@
             persistent-counter
             placeholder="Number"
             bg-color="white"
-            :disabled="!inputObj.sqftAreaFilter"
             v-on:keypress="isNumberPositive($event)"
             :error="minSqftError"
             :error-messages="minSqftErrorMsg"
@@ -268,7 +267,6 @@
             persistent-counter
             placeholder="Number"
             bg-color="white"
-            :disabled="!inputObj.sqftAreaFilter"
             v-on:keypress="isNumberPositive($event)"
             :error="maxSqftError"
             :error-messages="maxSqftErrorMsg"
@@ -328,7 +326,6 @@
             density="compact"
             bg-color="white"
             hide-details
-            :disabled="!inputObj.budgetFilter"
             @input="onInput($event, 'expectedBudget')"
             v-on:keypress="blockFirstZero($event, 'expectedBudget')"
             @update:focused="setexpectedBudgetUnfocused"
@@ -352,7 +349,6 @@
             variant="outlined"
             density="compact"
             bg-color="white"
-            :disabled="!inputObj.budgetFilter"
             @input="onInput($event, 'budgetMin')"
             v-on:keypress="blockFirstZero($event, 'budgetMin')"
             :error="minPriceError"
@@ -376,7 +372,6 @@
             variant="outlined"
             density="compact"
             bg-color="white"
-            :disabled="!inputObj.budgetFilter"
             @input="onInput($event, 'budgetMax')"
             v-on:keypress="blockFirstZero($event, 'budgetMax')"
             :error="maxPriceError"
@@ -597,7 +592,6 @@
           placeholder="Number"
           bg-color="white"
           hide-details
-          :disabled="!inputObj.noOfRoomsFilter"
           v-on:keypress="isNumberPositive($event)"
         ></v-text-field>
       </div>
@@ -642,7 +636,6 @@
           placeholder="Number"
           bg-color="white"
           hide-details
-          :disabled="!inputObj.noOfAttachedBathroomsFilter"
           v-on:keypress="isNumberPositive($event)"
         ></v-text-field>
       </div>
@@ -686,7 +679,6 @@
           placeholder="Number"
           bg-color="white"
           hide-details
-          :disabled="!inputObj.noOfParkingsFilter"
           v-on:keypress="isNumberPositive($event)"
         ></v-text-field>
       </div>
