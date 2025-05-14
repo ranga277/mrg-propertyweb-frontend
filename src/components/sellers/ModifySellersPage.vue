@@ -721,7 +721,7 @@
                       hide-details
                     ></v-date-input>
                   </v-col> -->
-                  <!-- <v-col cols="7" v-if="!directContact" class="pb-3">
+                  <v-col cols="12" md="12" class="pb-3">
                     <div class="pb-2" style="display: flex; gap: 5px">
                       Note
                     </div>
@@ -734,7 +734,7 @@
                       hide-details
                       rows="2"
                     ></v-textarea>
-                  </v-col> -->
+                  </v-col>
                 </v-row>
               </v-form>
             </v-col>

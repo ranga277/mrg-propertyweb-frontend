@@ -392,10 +392,10 @@
                       </div>
                     </div>
                   </v-col>
-                  <!-- <v-col
+                  <v-col
                     cols="6"
                     class="pb-0"
-                    v-if="showDetails && sellerObj && !sellerObj.directContact"
+                    v-if="showDetails && sellerObj"
                   >
                     <div
                       style="
@@ -410,7 +410,7 @@
                         {{ sellerObj.note ? sellerObj.note : "---" }}
                       </div>
                     </div>
-                  </v-col> -->
+                  </v-col>
                   <!-- <v-col
                     cols="6"
                     class="pb-0"

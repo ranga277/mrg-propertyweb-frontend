@@ -160,7 +160,6 @@
             persistent-counter
             placeholder="Number"
             bg-color="white"
-            :disabled="!inputObj.landAreaPerchFilter"
             v-on:keypress="isNumberPositive($event)"
             :error="minAreaPerchError"
             :error-messages="minAreaPerchErrorMsg"
@@ -186,7 +185,6 @@
             persistent-counter
             placeholder="Number"
             bg-color="white"
-            :disabled="!inputObj.landAreaPerchFilter"
             v-on:keypress="isNumberPositive($event)"
             :error="maxAreaPerchError"
             :error-messages="maxAreaPerchErrorMsg"
@@ -246,7 +244,6 @@
             density="compact"
             bg-color="white"
             hide-details
-            :disabled="!inputObj.budgetFilter"
             @input="onInput($event, 'expectedBudget')"
             v-on:keypress="blockFirstZero($event, 'expectedBudget')"
             @update:focused="setexpectedBudgetUnfocused"
@@ -270,7 +267,6 @@
             variant="outlined"
             density="compact"
             bg-color="white"
-            :disabled="!inputObj.budgetFilter"
             @input="onInput($event, 'budgetMin')"
             v-on:keypress="blockFirstZero($event, 'budgetMin')"
             :error="minPriceError"
@@ -294,7 +290,6 @@
             variant="outlined"
             density="compact"
             bg-color="white"
-            :disabled="!inputObj.budgetFilter"
             @input="onInput($event, 'budgetMax')"
             v-on:keypress="blockFirstZero($event, 'budgetMax')"
             :error="maxPriceError"
