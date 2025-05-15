@@ -913,23 +913,6 @@
 
                     <v-row class="rowContainerWrapper pt-2">
                       <v-col class="pa-0" cols="12" md="2">
-                        <div class="pb-2">Description</div>
-                      </v-col>
-                      <v-col class="pa-0" cols="12" md="3">
-                        <v-textarea
-                          v-model="requestObj.description"
-                          placeholder="Description"
-                          density="compact"
-                          variant="outlined"
-                          bg-color="white"
-                          hide-details
-                          rows="2"
-                        ></v-textarea>
-                      </v-col>
-                    </v-row>
-
-                    <v-row class="rowContainerWrapper pt-2">
-                      <v-col class="pa-0" cols="12" md="2">
                         <div class="pb-2">Local Authority Area</div>
                       </v-col>
                       <v-col class="pa-0" cols="12" md="3">
@@ -3801,6 +3784,24 @@
                                   <!-- <div v-else>No Landmarks Added</div> -->
                                 </v-col>
                               </v-row>
+                            </v-col>
+                          </v-row>
+                        </v-col>
+                        <v-col class="px-0" cols="12">
+                          <v-row class="rowContainerWrapper pt-2">
+                            <v-col class="pa-0" cols="12" md="2">
+                              <div class="pb-2">Comments</div>
+                            </v-col>
+                            <v-col class="pa-0" cols="12" md="10">
+                              <v-textarea
+                                v-model="requestObj.description"
+                                placeholder="Comments"
+                                density="compact"
+                                variant="outlined"
+                                bg-color="white"
+                                hide-details
+                                rows="2"
+                              ></v-textarea>
                             </v-col>
                           </v-row>
                         </v-col>
