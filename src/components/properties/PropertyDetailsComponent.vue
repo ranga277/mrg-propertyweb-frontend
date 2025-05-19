@@ -314,7 +314,7 @@
                       class="info-text"
                       v-if="
                         propertyDetailObj.commissionAgreementStatus &&
-                        propertyDetailObj.commissionAgreementStatus == 'SENT'
+                        propertyDetailObj.commissionAgreementStatus == 'Sent'
                       "
                     >
                       : Sent
@@ -324,7 +324,7 @@
                       v-else-if="
                         propertyDetailObj.commissionAgreementStatus &&
                         propertyDetailObj.commissionAgreementStatus ==
-                          'INFORMED'
+                          'Informed'
                       "
                     >
                       :
@@ -341,7 +341,7 @@
                       class="info-text"
                       v-else-if="
                         propertyDetailObj.commissionAgreementStatus &&
-                        propertyDetailObj.commissionAgreementStatus == 'SIGNED'
+                        propertyDetailObj.commissionAgreementStatus == 'Signed'
                       "
                     >
                       :

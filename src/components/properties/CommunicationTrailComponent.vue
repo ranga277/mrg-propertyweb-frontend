@@ -2305,6 +2305,7 @@ export default {
       if (!files.length) return;
 
       files.forEach((file) => {
+        // console.log(file.name, file.type);
         const reader = new FileReader();
         reader.onload = () => {
           // Add media type checks here if needed
@@ -2367,14 +2368,14 @@ export default {
       );
     },
 
-    replaceImage(image) {
+    replaceImage(image, mediaType) {
       this.setProcessing(true);
       let formData = new FormData();
       formData.append("name", "sample");
       formData.append("description", "sample description");
       if (image) {
         formData.append("file", image);
-        formData.append("mediaType", this.getMediaType(image));
+        formData.append("mediaType", mediaType);
       }
       formData.append("type", "COM_TRAIL_DOC");
       const options = {
