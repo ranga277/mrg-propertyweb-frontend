@@ -366,6 +366,20 @@
                   <v-btn @click.stop="openBuyerDialog(item)"> Add Buyer </v-btn>
                 </div>
               </template>
+              <template v-slot:[`item.commissionAgreementStatus`]="{ item }">
+                {{
+                  item.commissionAgreementStatus
+                    ? item.commissionAgreementStatus
+                    : "---"
+                }}
+              </template>
+              <template v-slot:[`item.propertyGrade`]="{ item }">
+                {{
+                  item.propertyGrade
+                    ? item.propertyGrade
+                    : "---"
+                }}
+              </template>
             </v-data-table>
 
             <!-- <v-row> -->
@@ -520,6 +534,13 @@ export default {
         { title: "Project Name", key: "projectName", minWidth: "200px" },
         { title: "Area/City", key: "locationCity" },
         { title: "Seller Status", key: "ownership", minWidth: "200px" },
+        {
+          title: "Commission Agreement Status",
+          key: "commissionAgreementStatus",
+          minWidth: "200px",
+        },
+        { title: "Property Grade", key: "propertyGrade", minWidth: "200px" },
+
         { title: "Owners", key: "owners" },
         { title: "Note", key: "note" },
         { title: "Unit No", key: "unitNo", minWidth: "200px" },
@@ -639,8 +660,7 @@ export default {
       : PropertyTypeEnums.APARTMENT;
     if (
       this.$route.query.type &&
-      (this.$route.query.searchStr ||
-      this.$route.query.page)
+      (this.$route.query.searchStr || this.$route.query.page)
     ) {
       this.searchStr = this.$route.query.searchStr;
       this.searchEnterClicked(this.$route.query.page);
@@ -849,6 +869,16 @@ export default {
             { title: "Project Name", key: "projectName", minWidth: "200px" },
             { title: "Area/City", key: "locationCity" },
             { title: "Seller Status", key: "ownership", minWidth: "200px" },
+            {
+              title: "Commission Agreement Status",
+              key: "commissionAgreementStatus",
+              minWidth: "200px",
+            },
+            {
+              title: "Property Grade",
+              key: "propertyGrade",
+              minWidth: "200px",
+            },
             { title: "Owners", key: "owners" },
             { title: "Note", key: "note" },
             { title: "Unit No", key: "unitNo", minWidth: "200px" },
@@ -920,6 +950,16 @@ export default {
             { title: "Address", key: "address", minWidth: "200px" },
             { title: "Area/City", key: "locationCity" },
             { title: "Seller Status", key: "ownership", minWidth: "200px" },
+            {
+              title: "Commission Agreement Status",
+              key: "commissionAgreementStatus",
+              minWidth: "200px",
+            },
+            {
+              title: "Property Grade",
+              key: "propertyGrade",
+              minWidth: "200px",
+            },
             { title: "Owners", key: "owners" },
             { title: "Note", key: "note" },
             { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
@@ -966,6 +1006,16 @@ export default {
             { title: "Address", key: "address", minWidth: "200px" },
             { title: "Area/City", key: "locationCity" },
             { title: "Seller Status", key: "ownership", minWidth: "200px" },
+            {
+              title: "Commission Agreement Status",
+              key: "commissionAgreementStatus",
+              minWidth: "200px",
+            },
+            {
+              title: "Property Grade",
+              key: "propertyGrade",
+              minWidth: "200px",
+            },
             { title: "Owners", key: "owners" },
             { title: "Note", key: "note" },
             { title: "Condition", key: "condition", minWidth: "200px" },

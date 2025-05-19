@@ -232,6 +232,8 @@ export default {
             query: {
               type: this.$route.params.class,
               last: this.$route.query.last,
+              searchStr: this.$route.query.searchStr,
+              page: this.$route.query.page,
             },
           });
           break;
