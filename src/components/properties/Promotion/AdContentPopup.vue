@@ -71,7 +71,7 @@
             <div v-for="(val, key) in value" :key="key">
               <v-row v-if="!isEmptyValue(val) && !isHiddenKey(key)">
                 <v-col cols="5">
-                  <pre>{{ formatKey(formatValue(key)) }} 11</pre>
+                  <pre>{{ formatKey(formatValue(key)) }} </pre>
                 </v-col>
                 <v-col cols="12" v-if="typeof val === 'object'">
                   <v-row v-for="(item, index) in val" :key="index" class="pl-2">
