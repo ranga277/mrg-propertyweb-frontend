@@ -363,9 +363,7 @@
               </template>
               <template v-slot:[`item.addBuyer`]="{ item }">
                 <div v-if="item && item.status == 'READY_TO_SELL'">
-                  <v-btn @click.stop="openBuyerDialog(item)">
-                    Add Buyer
-                  </v-btn>
+                  <v-btn @click.stop="openBuyerDialog(item)"> Add Buyer </v-btn>
                 </div>
               </template>
             </v-data-table>
@@ -469,15 +467,22 @@
     </v-row> -->
     <ImageUploadNavigationDrawer />
     <v-dialog v-model="showDialog" height="90%" width="90%">
-      <v-card style="flex: 1 0 auto;">
-        <v-row class="rowContainerWrapper " style="display: flex; flex: 0; justify-content: flex-end;">
+      <v-card style="flex: 1 0 auto">
+        <v-row
+          class="rowContainerWrapper"
+          style="display: flex; flex: 0; justify-content: flex-end"
+        >
           <v-icon class="pr-2 pt-2" @click="closeBuyerDialog">
             mdi-close
           </v-icon>
         </v-row>
-        <ModifyBuyerPage :isComponent="true" :pid="pid" :pClass="pClass" :pTransactionType="pTransactionType" />
+        <ModifyBuyerPage
+          :isComponent="true"
+          :pid="pid"
+          :pClass="pClass"
+          :pTransactionType="pTransactionType"
+        />
       </v-card>
-      
     </v-dialog>
   </div>
 </template>
@@ -556,9 +561,9 @@ export default {
         { title: "Status", key: "status" },
         { title: "Created At", key: "createdAtReadable", minWidth: "200px" },
         {
-              title: "",
-              key: "addBuyer",
-            }
+          title: "",
+          key: "addBuyer",
+        },
       ],
       searchStr: "",
       currentPage: 1,
@@ -594,13 +599,13 @@ export default {
       showDialog: false,
       pid: null,
       pClass: null,
-      pTransactionType: null
+      pTransactionType: null,
     };
   },
   components: {
     TableThumbnailImageComponent,
     ImageUploadNavigationDrawer,
-    ModifyBuyerPage
+    ModifyBuyerPage,
   },
   computed: {
     totalPages() {
@@ -632,8 +637,17 @@ export default {
       : this.$route.query.type
       ? this.$route.query.type
       : PropertyTypeEnums.APARTMENT;
+    if (
+      this.$route.query.type &&
+      (this.$route.query.searchStr ||
+      this.$route.query.page)
+    ) {
+      this.searchStr = this.$route.query.searchStr;
+      this.searchEnterClicked(this.$route.query.page);
+    }
     this.$router.replace({
       query: {
+        // ...this.$route.query, // keep existing searchStr, page, etc.
         type: this.tabValue,
       },
     });
@@ -894,7 +908,7 @@ export default {
             {
               title: "",
               key: "addBuyer",
-            }
+            },
           ];
           break;
         case PropertyTypeEnums.LAND:
@@ -938,7 +952,7 @@ export default {
             {
               title: "",
               key: "addBuyer",
-            }
+            },
           ];
           break;
         case PropertyTypeEnums.COMMERCIAL_PROPERTY:
@@ -993,7 +1007,7 @@ export default {
             {
               title: "",
               key: "addBuyer",
-            }
+            },
           ];
           break;
 
@@ -1005,11 +1019,19 @@ export default {
       event;
       this.$router.push({
         path: "/properties/" + row.item.pid + "/" + row.item.propertyClass,
-        query: { last: "p_d" },
+        query: {
+          last: "p_d",
+          searchStr: this.searchStr,
+          page: this.currentPage,
+        },
       });
     },
-    searchEnterClicked() {
-      this.currentPage = 1;
+    searchEnterClicked(page = 1) {
+      if (typeof page === "object") {
+        // Event object detected, reset to default
+        page = 1;
+      }
+      this.currentPage = page;
       this.getListData(this.tabValue);
     },
     resetFilter() {
@@ -1830,19 +1852,19 @@ export default {
     goToProjectsPage() {
       this.$router.push("/properties/projects");
     },
-    openBuyerDialog(item){
+    openBuyerDialog(item) {
       // console.log(item);
       this.pid = item.pid;
       this.pClass = item.propertyClass;
       this.pTransactionType = item.rentOrSell;
       this.showDialog = true;
     },
-    closeBuyerDialog(){
+    closeBuyerDialog() {
       this.showDialog = false;
       this.pid = null;
       this.pClass = null;
       this.pTransactionType = null;
-    }
+    },
   },
 };
 </script>

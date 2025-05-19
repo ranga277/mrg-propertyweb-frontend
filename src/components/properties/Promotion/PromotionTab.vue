@@ -1489,6 +1489,13 @@
                           display: flex;
                           background-color: white;
                         "
+                        :readonly="
+                        isSTAFF &&
+                        !(
+                          promotionObj.checklist.readyToPublish ||
+                          promotionObj.checklist.readyToPost
+                        )
+                      "
                       >
                         <v-icon class="mr-3">mdi-download</v-icon>
                         Download Images
