@@ -5184,10 +5184,7 @@
                 :content-type="'html'"
                 theme="snow"
                 style="min-height: 200px"
-                :read-only="
-                  promotionObj.checklist.readyToPublish ||
-                  promotionObj.checklist.readyToPost
-                "
+                :read-only="!canUpdate"
               />
             </div>
           </div>
@@ -8134,7 +8131,7 @@ export default {
         }
       }
 
-      documentsArrray.forEach(async (attachment) => {
+      documentsArrray.forEach(async (attachment, index) => {
         try {
           const response = await fetch(attachment.documentUrlOriginal, {
             mode: "cors", // ensure CORS is handled correctly by the server
@@ -8148,7 +8145,7 @@ export default {
           const url = window.URL.createObjectURL(blob);
           const link = document.createElement("a");
           link.href = url;
-          link.download = attachment.name || "downloaded-file";
+          link.download = `Image ${index + 1}` || "downloaded-file";
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
