@@ -4566,9 +4566,7 @@ export default {
     if (this.id != "x") {
       this.getHouseDetails(this.id);
     } else {
-      if (this.$route.query.id) {
-        this.requestObj.sellerId = this.$route.query.id;
-      }
+      
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
@@ -5228,6 +5226,9 @@ export default {
         options,
         (response) => {
           this.sellerList = response.data;
+          if (this.$route.query.id) {
+        this.requestObj.sellerId = this.$route.query.id;
+      }
         },
         (error) => {
           this.Alert.error(
