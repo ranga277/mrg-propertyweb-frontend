@@ -684,6 +684,7 @@
                       density="compact"
                       variant="outlined"
                       hide-details
+                      clearable
                       v-model="requestObj.propertyInspectionStatus"
                       :items="['Done', 'Dispense With', 'Required']"
                       placeholder="Select Property Inspection Status"
@@ -3824,6 +3825,10 @@ export default {
     if (this.id != "x") {
       this.getLandDetails(this.id);
     } else {
+      if (this.$route.query.id) {
+        this.requestObj.sellerId = this.$route.query.id;
+        this.getSeller(this.requestObj.sellerId);
+      }
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
@@ -4038,6 +4043,7 @@ export default {
       }, 100);
     },
     save() {
+      console.log("REQ_OBJ", this.requestObj);
       this.$refs.formLandProperty.validate();
       this.scrollIntoErrorField();
       if (
@@ -5229,11 +5235,13 @@ export default {
           // );
           //  console.log("seller", seller);
           if (this.sellerObj.type == "COOPERATE") {
-            this.requestObj.inspectionPersonName = this.sellerObj.authorizedPerson;
+            this.requestObj.inspectionPersonName =
+              this.sellerObj.authorizedPerson;
           } else {
             this.requestObj.inspectionPersonName = this.sellerObj.fullName;
           }
-          this.requestObj.inspectionPersonContact = this.sellerObj.primaryContactNumber;
+          this.requestObj.inspectionPersonContact =
+            this.sellerObj.primaryContactNumber;
         }
       } else {
         this.requestObj.inspectionPersonName = "";

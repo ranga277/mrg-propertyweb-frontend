@@ -887,8 +887,9 @@
                       density="compact"
                       variant="outlined"
                       hide-details
+                      clearable
                       v-model="requestObj.propertyInspectionStatus"
-                      :items="['Done', 'Dispense With', 'Required']"
+                      :items="[ 'Done', 'Dispense With', 'Required']"
                       placeholder="Select Property Inspection Status"
                     >
                     </v-select>
@@ -2997,6 +2998,10 @@ export default {
     if (this.id != "x") {
       this.getApartmentDetails(this.id);
     } else {
+      if (this.$route.query.id) {
+        this.requestObj.sellerId = this.$route.query.id;
+        this.getApartmentDetails(this.requestObj.sellerId);
+      }
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
