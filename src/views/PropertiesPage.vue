@@ -211,18 +211,18 @@
                   >Filter by
                 </div>
               </div>
-              <!-- <div class="px-2" style="border-right: 1px solid #cbcbcb">
+              <div class="px-2" style="border-right: 1px solid #cbcbcb">
                 <v-select
                   :items="statuses"
                   min-width="130"
                   variant="plain"
                   density="compact"
                   hide-details
-                  label="State"
+                  label="Status"
                   v-model="filteredStatus"
                   @update:modelValue="filterStatusValueChanged"
                 ></v-select>
-              </div> -->
+              </div>
 
               <div
                 class="px-2"
@@ -1924,11 +1924,11 @@ export default {
     getStatusColor(status) {
       switch (status) {
         case "Sent":
-          return "#2196F3"; // Blue
-        case "Informed":
-          return "#4CAF50"; // Green
-        case "Signed":
           return "#FFEB3B"; // Yellow
+        case "Informed":
+          return "#2196F3"; // Blue
+        case "Signed":
+          return "#4CAF50"; // Green
         default:
           return "#BDBDBD"; // Grey for unknown
       }
