@@ -684,6 +684,7 @@
                       density="compact"
                       variant="outlined"
                       hide-details
+                      clearable
                       v-model="requestObj.propertyInspectionStatus"
                       :items="['Done', 'Dispense With', 'Required']"
                       placeholder="Select Property Inspection Status"
@@ -4587,6 +4588,10 @@ export default {
     if (this.id != "x") {
       this.getHouseDetails(this.id);
     } else {
+      if (this.$route.query.id) {
+        this.requestObj.sellerId = this.$route.query.id;
+        this.getHouseDetails(this.requestObj.sellerId);
+      }
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
