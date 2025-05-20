@@ -888,7 +888,7 @@
                       variant="outlined"
                       hide-details
                       v-model="requestObj.propertyInspectionStatus"
-                      :items="['Done', 'Dispense With']"
+                      :items="['Done', 'Dispense With', 'Required']"
                       placeholder="Select Property Inspection Status"
                     >
                     </v-select>
