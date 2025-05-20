@@ -211,18 +211,18 @@
                   >Filter by
                 </div>
               </div>
-              <!-- <div class="px-2" style="border-right: 1px solid #cbcbcb">
+              <div class="px-2" style="border-right: 1px solid #cbcbcb">
                 <v-select
                   :items="statuses"
                   min-width="130"
                   variant="plain"
                   density="compact"
                   hide-details
-                  label="State"
+                  label="Status"
                   v-model="filteredStatus"
                   @update:modelValue="filterStatusValueChanged"
                 ></v-select>
-              </div> -->
+              </div>
 
               <div
                 class="px-2"
@@ -366,19 +366,25 @@
                   <v-btn @click.stop="openBuyerDialog(item)"> Add Buyer </v-btn>
                 </div>
               </template>
-              <template v-slot:[`item.commissionAgreementStatus`]="{ item }">
-                {{
-                  item.commissionAgreementStatus
-                    ? item.commissionAgreementStatus
-                    : "---"
-                }}
-              </template>
               <template v-slot:[`item.propertyGrade`]="{ item }">
-                {{
-                  item.propertyGrade
-                    ? item.propertyGrade
-                    : "---"
-                }}
+                {{ item.propertyGrade ? item.propertyGrade : "---" }}
+              </template>
+
+              <template v-slot:[`item.commissionAgreementStatus`]="{ item }">
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <div
+                    v-if="item.commissionAgreementStatus"
+                    :style="{
+                      width: '16px',
+                      height: '16px',
+                      borderRadius: '4px',
+                      backgroundColor: getStatusColor(
+                        item.commissionAgreementStatus
+                      ),
+                    }"
+                  ></div>
+                  <span v-else>{{ "---" }}</span>
+                </div>
               </template>
             </v-data-table>
 
@@ -533,57 +539,57 @@ export default {
         { title: "Seller Name", key: "sellerName", minWidth: "200px" },
         { title: "Project Name", key: "projectName", minWidth: "200px" },
         { title: "Area/City", key: "locationCity" },
-        { title: "Seller Status", key: "ownership", minWidth: "200px" },
+        // { title: "Seller Status", key: "ownership", minWidth: "200px" },
+        { title: "Property Grade", key: "propertyGrade", minWidth: "200px" },
+
+        // { title: "Owners", key: "owners" },
+        // { title: "Note", key: "note" },
+        // { title: "Unit No", key: "unitNo", minWidth: "200px" },
+        // {
+        //   title: "No of Units on Floor",
+        //   key: "noOfUnitsOnFloor",
+        //   minWidth: "300px",
+        // },
+        // { title: "Tower No / Name", key: "towerNoOrName", minWidth: "200px" },
+        // { title: "Floor No", key: "floorNo", minWidth: "200px" },
+        // { title: "No of Rooms", key: "noOfRooms", minWidth: "200px" },
+        // { title: "No of ACs", key: "noOfACs", minWidth: "200px" },
+        // {
+        //   title: "No of Attached Bathrooms",
+        //   key: "noOfAttachedBathrooms",
+        //   minWidth: "300px",
+        // },
+        // {
+        //   title: "No of Common Bathrooms",
+        //   key: "noOfCommonBathrooms",
+        //   minWidth: "300px",
+        // },
+        // { title: "Unit Area Sqft", key: "unitAreaSqft", minWidth: "200px" },
+        // { title: "No of Balconies", key: "noOfBalconies", minWidth: "200px" },
+        { title: "Furniture", key: "furniture" },
+        // { title: "No of Parkings", key: "noOfParkings", minWidth: "200px" },
+        // {
+        //   title: "Inspection Person Name",
+        //   key: "inspectionPersonName",
+        //   minWidth: "300px",
+        // },
+        // {
+        //   title: "Inspection Person Contact",
+        //   key: "inspectionPersonContact",
+        //   minWidth: "300px",
+        // },
+        // { title: "Management Fee", key: "managementFee", minWidth: "200px" },
+        // { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
+        { title: "Status", key: "status" },
+        // { title: "Created At", key: "createdAtReadable", minWidth: "200px" },
+        {
+          title: "",
+          key: "addBuyer",
+        },
         {
           title: "Commission Agreement Status",
           key: "commissionAgreementStatus",
           minWidth: "200px",
-        },
-        { title: "Property Grade", key: "propertyGrade", minWidth: "200px" },
-
-        { title: "Owners", key: "owners" },
-        { title: "Note", key: "note" },
-        { title: "Unit No", key: "unitNo", minWidth: "200px" },
-        {
-          title: "No of Units on Floor",
-          key: "noOfUnitsOnFloor",
-          minWidth: "300px",
-        },
-        { title: "Tower No / Name", key: "towerNoOrName", minWidth: "200px" },
-        { title: "Floor No", key: "floorNo", minWidth: "200px" },
-        { title: "No of Rooms", key: "noOfRooms", minWidth: "200px" },
-        { title: "No of ACs", key: "noOfACs", minWidth: "200px" },
-        {
-          title: "No of Attached Bathrooms",
-          key: "noOfAttachedBathrooms",
-          minWidth: "300px",
-        },
-        {
-          title: "No of Common Bathrooms",
-          key: "noOfCommonBathrooms",
-          minWidth: "300px",
-        },
-        { title: "Unit Area Sqft", key: "unitAreaSqft", minWidth: "200px" },
-        { title: "No of Balconies", key: "noOfBalconies", minWidth: "200px" },
-        { title: "Furniture", key: "furniture" },
-        { title: "No of Parkings", key: "noOfParkings", minWidth: "200px" },
-        {
-          title: "Inspection Person Name",
-          key: "inspectionPersonName",
-          minWidth: "300px",
-        },
-        {
-          title: "Inspection Person Contact",
-          key: "inspectionPersonContact",
-          minWidth: "300px",
-        },
-        { title: "Management Fee", key: "managementFee", minWidth: "200px" },
-        { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
-        { title: "Status", key: "status" },
-        { title: "Created At", key: "createdAtReadable", minWidth: "200px" },
-        {
-          title: "",
-          key: "addBuyer",
         },
       ],
       searchStr: "",
@@ -868,76 +874,76 @@ export default {
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
             { title: "Project Name", key: "projectName", minWidth: "200px" },
             { title: "Area/City", key: "locationCity" },
-            { title: "Seller Status", key: "ownership", minWidth: "200px" },
-            {
-              title: "Commission Agreement Status",
-              key: "commissionAgreementStatus",
-              minWidth: "200px",
-            },
+            // { title: "Seller Status", key: "ownership", minWidth: "200px" },
             {
               title: "Property Grade",
               key: "propertyGrade",
               minWidth: "200px",
             },
-            { title: "Owners", key: "owners" },
-            { title: "Note", key: "note" },
-            { title: "Unit No", key: "unitNo", minWidth: "200px" },
-            {
-              title: "No of Units on Floor",
-              key: "noOfUnitsOnFloor",
-              minWidth: "300px",
-            },
-            {
-              title: "Tower No / Name",
-              key: "towerNoOrName",
-              minWidth: "200px",
-            },
-            { title: "Floor No", key: "floorNo", minWidth: "200px" },
-            { title: "No of Rooms", key: "noOfRooms", minWidth: "200px" },
-            { title: "No of ACs", key: "noOfACs", minWidth: "200px" },
-            {
-              title: "No of Attached Bathrooms",
-              key: "noOfAttachedBathrooms",
-              minWidth: "300px",
-            },
-            {
-              title: "No of Common Bathrooms",
-              key: "noOfCommonBathrooms",
-              minWidth: "300px",
-            },
+            // { title: "Owners", key: "owners" },
+            // { title: "Note", key: "note" },
+            // { title: "Unit No", key: "unitNo", minWidth: "200px" },
+            // {
+            //   title: "No of Units on Floor",
+            //   key: "noOfUnitsOnFloor",
+            //   minWidth: "300px",
+            // },
+            // {
+            //   title: "Tower No / Name",
+            //   key: "towerNoOrName",
+            //   minWidth: "200px",
+            // },
+            // { title: "Floor No", key: "floorNo", minWidth: "200px" },
+            // { title: "No of Rooms", key: "noOfRooms", minWidth: "200px" },
+            // { title: "No of ACs", key: "noOfACs", minWidth: "200px" },
+            // {
+            //   title: "No of Attached Bathrooms",
+            //   key: "noOfAttachedBathrooms",
+            //   minWidth: "300px",
+            // },
+            // {
+            //   title: "No of Common Bathrooms",
+            //   key: "noOfCommonBathrooms",
+            //   minWidth: "300px",
+            // },
             { title: "Unit Area Sqft", key: "unitAreaSqft", minWidth: "200px" },
-            {
-              title: "No of Balconies",
-              key: "noOfBalconies",
-              minWidth: "200px",
-            },
+            // {
+            //   title: "No of Balconies",
+            //   key: "noOfBalconies",
+            //   minWidth: "200px",
+            // },
             { title: "Furniture", key: "furniture" },
-            { title: "No of Parkings", key: "noOfParkings", minWidth: "200px" },
-            {
-              title: "Inspection Person Name",
-              key: "inspectionPersonName",
-              minWidth: "300px",
-            },
-            {
-              title: "Inspection Person Contact",
-              key: "inspectionPersonContact",
-              minWidth: "300px",
-            },
-            {
-              title: "Management Fee",
-              key: "managementFee",
-              minWidth: "200px",
-            },
+            // { title: "No of Parkings", key: "noOfParkings", minWidth: "200px" },
+            // {
+            //   title: "Inspection Person Name",
+            //   key: "inspectionPersonName",
+            //   minWidth: "300px",
+            // },
+            // {
+            //   title: "Inspection Person Contact",
+            //   key: "inspectionPersonContact",
+            //   minWidth: "300px",
+            // },
+            // {
+            //   title: "Management Fee",
+            //   key: "managementFee",
+            //   minWidth: "200px",
+            // },
             { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
             { title: "Status", key: "status" },
-            {
-              title: "Created At",
-              key: "createdAtReadable",
-              minWidth: "200px",
-            },
+            // {
+            //   title: "Created At",
+            //   key: "createdAtReadable",
+            //   minWidth: "200px",
+            // },
             {
               title: "",
               key: "addBuyer",
+            },
+            {
+              title: "",
+              key: "commissionAgreementStatus",
+              minWidth: "200px",
             },
           ];
           break;
@@ -949,49 +955,49 @@ export default {
             // { title: "Project Name", key: "projectName", minWidth: "200px" },
             { title: "Address", key: "address", minWidth: "200px" },
             { title: "Area/City", key: "locationCity" },
-            { title: "Seller Status", key: "ownership", minWidth: "200px" },
-            {
-              title: "Commission Agreement Status",
-              key: "commissionAgreementStatus",
-              minWidth: "200px",
-            },
+            // { title: "Seller Status", key: "ownership", minWidth: "200px" },
             {
               title: "Property Grade",
               key: "propertyGrade",
               minWidth: "200px",
             },
-            { title: "Owners", key: "owners" },
-            { title: "Note", key: "note" },
-            { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
+            // { title: "Owners", key: "owners" },
+            // { title: "Note", key: "note" },
+            // { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
             { title: "Status", key: "status" },
             {
               title: "Land Perch",
               key: "landAreaPerch",
             },
-            {
-              title: "Inspection Person Name",
-              key: "inspectionPersonName",
-              minWidth: "300px",
-            },
-            {
-              title: "Inspection Person Contact",
-              key: "inspectionPersonContact",
-              minWidth: "300px",
-            },
-            {
-              title: "Management Fee",
-              key: "managementFee",
-              minWidth: "200px",
-            },
+            // {
+            //   title: "Inspection Person Name",
+            //   key: "inspectionPersonName",
+            //   minWidth: "300px",
+            // },
+            // {
+            //   title: "Inspection Person Contact",
+            //   key: "inspectionPersonContact",
+            //   minWidth: "300px",
+            // },
+            // {
+            //   title: "Management Fee",
+            //   key: "managementFee",
+            //   minWidth: "200px",
+            // },
 
-            {
-              title: "Created At",
-              key: "createdAtReadable",
-              minWidth: "200px",
-            },
+            // {
+            //   title: "Created At",
+            //   key: "createdAtReadable",
+            //   minWidth: "200px",
+            // },
             {
               title: "",
               key: "addBuyer",
+            },
+            {
+              title: "",
+              key: "commissionAgreementStatus",
+              minWidth: "200px",
             },
           ];
           break;
@@ -1005,58 +1011,58 @@ export default {
             // { title: "Project Name", key: "projectName", minWidth: "200px" },
             { title: "Address", key: "address", minWidth: "200px" },
             { title: "Area/City", key: "locationCity" },
-            { title: "Seller Status", key: "ownership", minWidth: "200px" },
-            {
-              title: "Commission Agreement Status",
-              key: "commissionAgreementStatus",
-              minWidth: "200px",
-            },
+            // { title: "Seller Status", key: "ownership", minWidth: "200px" },
             {
               title: "Property Grade",
               key: "propertyGrade",
               minWidth: "200px",
             },
-            { title: "Owners", key: "owners" },
-            { title: "Note", key: "note" },
-            { title: "Condition", key: "condition", minWidth: "200px" },
-            { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
+            // { title: "Owners", key: "owners" },
+            // { title: "Note", key: "note" },
+            // { title: "Condition", key: "condition", minWidth: "200px" },
+            // { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
             { title: "Status", key: "status" },
-            { title: "Sqft Area", key: "houseAreaSqft" },
-            {
-              title: "Land Perch",
-              key: "landAreaPerch",
-            },
+            // { title: "Sqft Area", key: "houseAreaSqft" },
+            // {
+            //   title: "Land Perch",
+            //   key: "landAreaPerch",
+            // },
             { title: "Furniture", key: "furniture" },
 
-            {
-              title: "No of Covered Parkings",
-              key: "noOfCoveredParkings",
-              minWidth: "200px",
-            },
-            {
-              title: "Inspection Person Name",
-              key: "inspectionPersonName",
-              minWidth: "300px",
-            },
-            {
-              title: "Inspection Person Contact",
-              key: "inspectionPersonContact",
-              minWidth: "300px",
-            },
-            {
-              title: "Management Fee",
-              key: "managementFee",
-              minWidth: "200px",
-            },
+            // {
+            //   title: "No of Covered Parkings",
+            //   key: "noOfCoveredParkings",
+            //   minWidth: "200px",
+            // },
+            // {
+            //   title: "Inspection Person Name",
+            //   key: "inspectionPersonName",
+            //   minWidth: "300px",
+            // },
+            // {
+            //   title: "Inspection Person Contact",
+            //   key: "inspectionPersonContact",
+            //   minWidth: "300px",
+            // },
+            // {
+            //   title: "Management Fee",
+            //   key: "managementFee",
+            //   minWidth: "200px",
+            // },
 
-            {
-              title: "Created At",
-              key: "createdAtReadable",
-              minWidth: "200px",
-            },
+            // {
+            //   title: "Created At",
+            //   key: "createdAtReadable",
+            //   minWidth: "200px",
+            // },
             {
               title: "",
               key: "addBuyer",
+            },
+            {
+              title: "",
+              key: "commissionAgreementStatus",
+              minWidth: "200px",
             },
           ];
           break;
@@ -1914,6 +1920,18 @@ export default {
       this.pid = null;
       this.pClass = null;
       this.pTransactionType = null;
+    },
+    getStatusColor(status) {
+      switch (status) {
+        case "Sent":
+          return "#FFEB3B"; // Yellow
+        case "Informed":
+          return "#2196F3"; // Blue
+        case "Signed":
+          return "#4CAF50"; // Green
+        default:
+          return "#BDBDBD"; // Grey for unknown
+      }
     },
   },
 };
