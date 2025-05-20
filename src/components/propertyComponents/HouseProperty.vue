@@ -306,7 +306,19 @@
                       </div>
                     </v-col>
                     <v-col class="pa-0" cols="12" md="10">
-                      <v-select
+                      <v-text-field
+                        class="main-txt-color-class custom-error-field"
+                        hide-details
+                        variant="solo"
+                        density="compact"
+                        bg-color="#E5322C1A"
+                        v-model="sellerName"
+                        :rules="requiredRule"
+                        required
+                        readonly
+                      >
+                      </v-text-field>
+                      <!-- <v-select
                         class="main-txt-color-class custom-error-field"
                         hide-details
                         placeholder="Select Seller"
@@ -321,7 +333,7 @@
                         required
                         @update:modelValue="sellerChanged"
                       >
-                      </v-select>
+                      </v-select> -->
                     </v-col>
                   </v-row>
                   <v-row class="rowContainerWrapper">
@@ -659,25 +671,32 @@
                       </v-select>
                     </v-col>
                   </v-row>
-                  <v-row
-                    class="rowContainerWrapper pt-2"
-                    style="display: flex; align-items: center"
-                  >
-                    <v-col class="pa-0" cols="12" md="2">
-                      Property Inspection Status
-                    </v-col>
-                    <v-col class="pa-0" cols="12" md="3">
-                      <v-select
-                        density="compact"
-                        variant="outlined"
-                        hide-details
-                        v-model="requestObj.propertyInspectionStatus"
-                        :items="['Done', 'Dispense With']"
-                        placeholder="Select Property Inspection Status"
-                      >
-                      </v-select>
-                    </v-col>
-                  </v-row>
+                </div>
+                <v-row
+                  class="rowContainerWrapper pt-2"
+                  style="display: flex; align-items: center"
+                >
+                  <v-col class="pa-0" cols="12" md="2">
+                    Property Inspection Status
+                  </v-col>
+                  <v-col class="pa-0" cols="12" md="3">
+                    <v-select
+                      density="compact"
+                      variant="outlined"
+                      hide-details
+                      v-model="requestObj.propertyInspectionStatus"
+                      :items="['Done', 'Dispense With']"
+                      placeholder="Select Property Inspection Status"
+                    >
+                    </v-select>
+                  </v-col>
+                </v-row>
+                <div
+                  v-if="
+                    requestObj.status != PropertyStatusEnums.REGISTERED &&
+                    this.id != 'x'
+                  "
+                >
                   <v-row
                     class="rowContainerWrapper pt-2"
                     style="display: flex; align-items: center"
@@ -4454,6 +4473,8 @@ export default {
       prevPropertyInspectionStatus: null,
       prevCommissionAgreementInformedMethod: null,
       prevPropertyGrade: null,
+      sellerName: "",
+      sellerObj: {},
       // prevPromotionalTargetBudget: 0,
       // prevPromotionDeadline: null,
     };
@@ -4560,13 +4581,12 @@ export default {
   },
   created() {
     this.setType();
-    this.getSellersCount();
+    // this.getSellersCount();
     this.getAgentsCount();
     this.getCommon("BOTH", CommonEnums.HOUSE_ADDRESS_TOWNS);
     if (this.id != "x") {
       this.getHouseDetails(this.id);
     } else {
-      
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
@@ -4615,6 +4635,40 @@ export default {
     //     this.requestObj.parkings.length = val;
     //   }
     // },
+    getSeller(item) {
+      //this.setProcessing(true);
+      this.loadingData = true;
+      const options = {
+        id: item,
+        data: {},
+      };
+
+      Service.getSeller(
+        options,
+        (response) => {
+          this.loadingData = false;
+          this.sellerObj = response.data;
+          this.sellerName = this.sellerObj.fullName;
+          // if (this.sellerObj.type == "COOPERATE") {
+          //   this.sellerName = this.sellerObj.fullName;
+          // } else {
+          //   this.sellerName = this.sellerObj.salutation +" "+ this.sellerObj.fullName;
+          // }
+          //this.setProcessing(false);
+          console.log("SELLER", this.sellerObj);
+        },
+        (error) => {
+          this.loadingData = false;
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+          //this.setProcessing(false);
+        }
+      );
+    },
     filterCategoryList(list) {
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
@@ -4858,6 +4912,9 @@ export default {
         options,
         (res) => {
           this.requestObj = res.data;
+          if (this.id != "x") {
+            this.getSeller(this.requestObj.sellerId);
+          }
           if (!("data" in this.requestObj)) {
             this.requestObj.data = {};
           }
@@ -5226,9 +5283,9 @@ export default {
         options,
         (response) => {
           this.sellerList = response.data;
-          if (this.$route.query.id) {
-        this.requestObj.sellerId = this.$route.query.id;
-      }
+          // if (this.$route.query.id) {
+          //   this.requestObj.sellerId = this.$route.query.id;
+          // }
         },
         (error) => {
           this.Alert.error(
@@ -6038,16 +6095,16 @@ export default {
     setContactPerson(val) {
       if (val) {
         if (this.requestObj.sellerId) {
-          var seller = this.sellerList.find(
-            (e) => e.sellerId == this.requestObj.sellerId
-          );
+          // var seller = this.sellerList.find(
+          //   (e) => e.sellerId == this.requestObj.sellerId
+          // );
           //  console.log("seller", seller);
-          if (seller.type == "COOPERATE") {
-            this.requestObj.inspectionPersonName = seller.authorizedPerson;
+          if (this.sellerObj.type == "COOPERATE") {
+            this.requestObj.inspectionPersonName = this.sellerObj.authorizedPerson;
           } else {
-            this.requestObj.inspectionPersonName = seller.fullName;
+            this.requestObj.inspectionPersonName = this.sellerObj.fullName;
           }
-          this.requestObj.inspectionPersonContact = seller.primaryContactNumber;
+          this.requestObj.inspectionPersonContact = this.sellerObj.primaryContactNumber;
         }
       } else {
         this.requestObj.inspectionPersonName = "";
