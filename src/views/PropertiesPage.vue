@@ -52,7 +52,7 @@
             ])
           "
         >
-          <v-btn
+          <!-- <v-btn
             class="pa-3 main-btn-theme-class"
             variant="outlined"
             style="
@@ -66,7 +66,7 @@
           >
             <v-icon class="mr-3">mdi-plus-box</v-icon>
             New Property
-          </v-btn>
+          </v-btn> -->
           <!-- <div
             style="
               display: grid;
