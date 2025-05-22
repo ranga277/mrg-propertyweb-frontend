@@ -926,6 +926,14 @@
                               density="compact"
                               label="Can share Location"
                             ></v-checkbox>
+                            <v-checkbox
+                              class="ml-4"
+                              hide-details
+                              :color="primaryColor"
+                              v-model="requestObj.locationVerified"
+                              density="compact"
+                              label="Location Verified"
+                            ></v-checkbox>
                           </v-col>
                         </v-row>
                       </v-col>
@@ -3141,6 +3149,16 @@
                                 :color="primaryColor"
                               >
                               </v-checkbox>
+                              <v-checkbox
+                                v-model="
+                                  requestObj.unaccompaniedViewingPermitted
+                                "
+                                hide-details
+                                density="compact"
+                                label="Unaccompanied Viewing Permitted"
+                                :color="primaryColor"
+                              >
+                              </v-checkbox>
                             </v-row>
 
                             <v-row class="rowContainerWrapper">
@@ -3690,6 +3708,98 @@
                                   <!-- <div v-else>No Metro Stations Added</div> -->
                                 </v-col>
                               </v-row>
+                            </v-col>
+                          </v-row>
+                        </v-col>
+                        <v-col class="px-0 pt-0" cols="12">
+                          <v-row
+                            class="rowContainerWrapper"
+                            style="
+                              font-size: 20px;
+                              font-weight: bold;
+                              border-bottom: 1px solid black;
+                            "
+                          >
+                            Promotional and Advertising Data
+                          </v-row>
+                          <v-row
+                            class="rowContainerWrapper pt-2"
+                            style="display: flex; align-items: center"
+                          >
+                            <v-col class="pa-0" cols="12" md="2">
+                              Unique Selling Proposition
+                            </v-col>
+                            <v-col class="pa-0" cols="12" md="10">
+                              <v-textarea
+                                rows="2"
+                                density="compact"
+                                variant="outlined"
+                                hide-details
+                                clearable
+                                v-model="requestObj.uniqueSellingProposition"
+                                placeholder="Unique Selling Proposition"
+                              >
+                              </v-textarea>
+                            </v-col>
+                          </v-row>
+                          <v-row
+                            class="rowContainerWrapper pt-2"
+                            style="display: flex; align-items: center"
+                          >
+                            <v-col class="pa-0" cols="12" md="2">
+                              Technical Branded Features
+                            </v-col>
+                            <v-col class="pa-0" cols="12" md="10">
+                              <v-textarea
+                                rows="2"
+                                density="compact"
+                                variant="outlined"
+                                hide-details
+                                clearable
+                                v-model="requestObj.technicalBrandedFeatures"
+                                placeholder="Technical Branded Features"
+                              >
+                              </v-textarea>
+                            </v-col>
+                          </v-row>
+                          <v-row
+                            class="rowContainerWrapper pt-2"
+                            style="display: flex; align-items: center"
+                          >
+                            <v-col class="pa-0" cols="12" md="2">
+                              Aesthetic Design Features
+                            </v-col>
+                            <v-col class="pa-0" cols="12" md="10">
+                              <v-textarea
+                                rows="2"
+                                density="compact"
+                                variant="outlined"
+                                hide-details
+                                clearable
+                                v-model="requestObj.aestheticDesignFeatures"
+                                placeholder="Aesthetic Design Features"
+                              >
+                              </v-textarea>
+                            </v-col>
+                          </v-row>
+                          <v-row
+                            class="rowContainerWrapper pt-2"
+                            style="display: flex; align-items: center"
+                          >
+                            <v-col class="pa-0" cols="12" md="2">
+                              Inspection Arrangements
+                            </v-col>
+                            <v-col class="pa-0" cols="12" md="10">
+                              <v-textarea
+                                rows="2"
+                                density="compact"
+                                variant="outlined"
+                                hide-details
+                                clearable
+                                v-model="requestObj.inspectionArrangements"
+                                placeholder="Inspection Arrangements"
+                              >
+                              </v-textarea>
                             </v-col>
                           </v-row>
                         </v-col>
@@ -4332,6 +4442,13 @@ export default {
         propertyInspectionStatus: null,
         commissionAgreementInformedMethod: null,
         propertyGrade: null,
+        locationVerified: false,
+        uniqueSellingProposition: "",
+        technicalBrandedFeatures: "",
+        aestheticDesignFeatures: "",
+        inspectionArrangements: "",
+        recommended: false,
+        unaccompaniedViewingPermitted: false,
         // promotionalTargetBudget: 0,
         // promotionalTargetBudgetFormatted: "",
         // promotionDeadline: null,
@@ -6105,11 +6222,13 @@ export default {
           // );
           //  console.log("seller", seller);
           if (this.sellerObj.type == "COOPERATE") {
-            this.requestObj.inspectionPersonName = this.sellerObj.authorizedPerson;
+            this.requestObj.inspectionPersonName =
+              this.sellerObj.authorizedPerson;
           } else {
             this.requestObj.inspectionPersonName = this.sellerObj.fullName;
           }
-          this.requestObj.inspectionPersonContact = this.sellerObj.primaryContactNumber;
+          this.requestObj.inspectionPersonContact =
+            this.sellerObj.primaryContactNumber;
         }
       } else {
         this.requestObj.inspectionPersonName = "";
