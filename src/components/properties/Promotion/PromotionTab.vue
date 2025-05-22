@@ -1343,7 +1343,70 @@
                     "
                     class="main-v-card-border-color-class mt-2"
                   >
-                    <v-data-table
+                    <div class="d-flex align-center" style="margin-top: 10px">
+                      <div
+                        class="pa-2 rounded-lg mt-2 ml-0"
+                        style="min-height: 150px; width: 600px; font-size: 12px"
+                      >
+                        <div>
+                          <v-row>
+                            <v-col
+                              v-for="(document, index) in attachments"
+                              :key="index"
+                              cols="12"
+                              class="position-relative"
+                            >
+                              <v-btn
+                                icon
+                                size="small"
+                                class="position-absolute top-1 right-0"
+                                @click="deleteAttachmentTemp(document)"
+                                style="z-index: 1; width: 25px; height: 25px"
+                              >
+                                <v-icon>mdi-close</v-icon>
+                              </v-btn>
+                              <!-- <div
+                  v-if="document.mediaType === 'audio'"
+                  class="audio-thumbnail"
+                  @click="handleMediaPreview(document.documentId, 'audio')"
+                >
+                  <div class="audio-thumbnail-inner" style="cursor: pointer">
+                    <v-icon size="40" class="audio-icon"
+                      >mdi-play-circle</v-icon
+                    >
+                    <p>{{ document.name }}</p>
+                  </div>
+                </div> -->
+                              <div v-if="document.mediaType === 'image'">
+                                <v-img
+                                  :src="getMedia(document.documentId, true)"
+                                  aspect-ratio="1.5"
+                                  class="rounded-lg"
+                                  width="100%"
+                                >
+                                </v-img>
+                                <p>Image {{ index + 1 }}</p>
+                              </div>
+                              <div v-else-if="document.mediaType === 'pdf'">
+                                <v-img
+                                  src="@/assets/img/pdfIcon.svg"
+                                  width="100%"
+                                ></v-img>
+                                <p>Image {{ index + 1 }}</p>
+                              </div>
+                              <div v-else>
+                                <v-img
+                                  width="100%"
+                                  src="@/assets/img/emptyDocIcon.svg"
+                                ></v-img>
+                                <p>Image {{ index + 1 }}</p>
+                              </div>
+                            </v-col>
+                          </v-row>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- <v-data-table
                       style="flex: 1 0 auto; overflow-y: auto; height: 200px"
                       :headers="attachmentsTableHeaders"
                       :loading="loading"
@@ -1398,19 +1461,10 @@
                             @click.stop="deleteAttachmentTemp(props.item)"
                             :disabled="!canUpdate"
                             >mdi-window-close</v-icon
-                          >
-                          <!-- <v-btn
-                                rounded
-                                variant="outlined"
-                                :color="primaryColor"
-                                width="100px"
-                                
-                                @click.stop="deleteAttachmentTemp(props.item)"
-                                >Delete</v-btn
-                              > -->
+                          >  
                         </div>
                       </template>
-                    </v-data-table>
+                    </v-data-table> -->
                   </div>
                   <!-- <input
                     type="file"
@@ -1490,12 +1544,12 @@
                           background-color: white;
                         "
                         :readonly="
-                        isSTAFF &&
-                        !(
-                          promotionObj.checklist.readyToPublish ||
-                          promotionObj.checklist.readyToPost
-                        )
-                      "
+                          isSTAFF &&
+                          !(
+                            promotionObj.checklist.readyToPublish ||
+                            promotionObj.checklist.readyToPost
+                          )
+                        "
                       >
                         <v-icon class="mr-3">mdi-download</v-icon>
                         Download Images
@@ -1513,137 +1567,86 @@
                   <v-row class="rowContainerWrapper">
                     <v-col>
                       <div
-                        class="main-v-card-border-color-class mt-2"
                         style="
-                          height: 300px;
+                          display: flex;
+                          flex-direction: column;
+                          flex: 1 0 auto;
                           border-radius: 10px;
-                          background-color: white;
                         "
+                        class="main-v-card-border-color-class mt-2"
                       >
                         <div
-                          class="file-drop-area"
-                          style="
-                            display: flex;
-                            justify-content: center;
-                            align-items: center;
-                            height: 100%;
-                          "
+                          class="d-flex align-center"
+                          style="margin-top: 10px"
                         >
-                          <v-progress-circular
-                            v-if="loading"
-                            size="60"
-                            color="#0b7a89"
-                            indeterminate
-                          ></v-progress-circular>
-
                           <div
-                            v-else-if="!loading && !(finalImage.length === 0)"
+                            class="pa-2 rounded-lg mt-2 ml-0"
                             style="
-                              display: flex;
-                              flex-direction: column;
-                              align-items: center;
-                              flex: 1 0 auto;
+                              min-height: 150px;
+                              width: 600px;
+                              font-size: 12px;
                             "
                           >
-                            <v-data-table
-                              style="
-                                flex: 1 0 auto;
-                                overflow-y: auto;
-                                height: 200px;
-                              "
-                              :headers="finalImageTableHeaders"
-                              :loading="loading"
-                              :items="finalImage"
-                              :fixed-header="true"
-                              item-value="adGroupID"
-                              class="custom-table"
-                              hide-default-footer
-                              hide-default-header
-                              :items-per-page="-1"
-                            >
-                              <template v-slot:[`item.name`]="props">
-                                <v-img
-                                  width="50"
-                                  v-if="
-                                    props.item.status == 'NEW' &&
-                                    props.item.received == false
-                                  "
-                                  src="@/assets/img/emptyDocIcon.svg"
-                                ></v-img>
-                                <v-img
-                                  width="50"
-                                  v-else-if="props.item.mediaType == 'pdf'"
-                                  src="@/assets/img/pdfIcon.svg"
-                                ></v-img>
-                                <v-img
-                                  width="50"
-                                  v-else-if="props.item.mediaType == 'image'"
-                                  src="@/assets/img/docIcon.svg"
-                                ></v-img>
-                              </template>
-                              <template v-slot:[`item.action`]="props">
-                                <div
-                                  v-if="props"
-                                  style="
-                                    display: flex;
-                                    align-items: center;
-                                    gap: 5%;
-                                    flex-wrap: wrap;
-                                  "
+                            <div>
+                              <v-row>
+                                <v-col
+                                  v-for="(document, index) in finalImage"
+                                  :key="index"
+                                  cols="12"
+                                  class="position-relative"
                                 >
                                   <v-btn
-                                    rounded
-                                    variant="outlined"
-                                    :color="btnColor"
-                                    width="100px"
-                                    @click.stop="viewDocument(props.item)"
-                                    >View</v-btn
+                                    icon
+                                    size="small"
+                                    class="position-absolute top-1 right-0"
+                                    @click="deleteAttachmentTemp(document)"
+                                    style="
+                                      z-index: 1;
+                                      width: 25px;
+                                      height: 25px;
+                                    "
                                   >
-                                  <v-icon
-                                    class="mr-3"
-                                    @click.stop="removeFinalImage(props.item)"
-                                    :disabled="!canUpdate"
-                                    >mdi-window-close</v-icon
-                                  >
-                                  <!-- <v-btn
-                                rounded
-                                variant="outlined"
-                                :color="primaryColor"
-                                width="100px"
-                                
-                                @click.stop="deleteAttachmentTemp(props.item)"
-                                >Delete</v-btn
-                              > -->
-                                </div>
-                              </template>
-                            </v-data-table>
-                          </div>
-                          <div
-                            v-if="finalImage.length === 0"
-                            class="drop-message"
-                            style="
-                              display: flex;
-                              flex-direction: column;
-                              align-items: center;
-                            "
-                          >
-                            <v-icon size="60"> mdi-upload </v-icon>
-                            <!-- <p>Drag and drop files here</p> -->
-                            <!-- <v-btn
-                              :disabled="!canUpdate"
-                              variant="outlined"
-                              :color="btnColor"
-                              width="200px"
-                              style="background-color: white"
-                              @click="selectFinalImage"
-                              >Browse</v-btn
-                            > -->
-                            <!-- <input
-                              ref="fileInputAddFinalImage"
-                              type="file"
-                              style="display: none"
-                              @change="onFinalImageChange"
-                            /> -->
+                                    <v-icon>mdi-close</v-icon>
+                                  </v-btn>
+                                  <!-- <div
+                  v-if="document.mediaType === 'audio'"
+                  class="audio-thumbnail"
+                  @click="handleMediaPreview(document.documentId, 'audio')"
+                >
+                  <div class="audio-thumbnail-inner" style="cursor: pointer">
+                    <v-icon size="40" class="audio-icon"
+                      >mdi-play-circle</v-icon
+                    >
+                    <p>{{ document.name }}</p>
+                  </div>
+                </div> -->
+                                  <div v-if="document.mediaType === 'image'">
+                                    <v-img
+                                      :src="getMedia(document.documentId, true)"
+                                      aspect-ratio="1.5"
+                                      class="rounded-lg"
+                                      width="100%"
+                                    >
+                                    </v-img>
+                                    <p>Final Image {{ index + 1 }}</p>
+                                  </div>
+                                  <div v-else-if="document.mediaType === 'pdf'">
+                                    <v-img
+                                      src="@/assets/img/pdfIcon.svg"
+                                      width="100%"
+                                    ></v-img>
+                                    <p>Image {{ index + 1 }}</p>
+                                  </div>
+                                  <div v-else>
+                                    <v-img
+                                      width="100%"
+                                      src="@/assets/img/emptyDocIcon.svg"
+                                    ></v-img>
+                                    <p>Image {{ index + 1 }}</p>
+                                  </div>
+                                </v-col>
+                              </v-row>
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -1707,8 +1710,7 @@
                       )
                     "
                     :readonly="
-                      promotionObj.checklist.artworkPrepared ||
-                      isSTAFF
+                      promotionObj.checklist.artworkPrepared || isSTAFF
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -1936,8 +1938,7 @@
                       )
                     "
                     :readonly="
-                      promotionObj.checklist.contentApproved ||
-                      isSTAFF
+                      promotionObj.checklist.contentApproved || isSTAFF
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -4948,7 +4949,7 @@
             show-select
             v-model="selectedPropertyImages"
             style="flex: 1 0 auto; overflow-y: auto; height: 200px"
-            :headers="attachmentsTableHeaders"
+            :headers="propertyImagesTableHeaders"
             :loading="loading"
             :items="propertyImages"
             :fixed-header="true"
@@ -4969,7 +4970,7 @@
 
             <!-- Icons Based on Media Type -->
             <template v-slot:[`item.name`]="props">
-              <v-img
+              <!-- <v-img
                 width="50"
                 v-if="
                   props.item.status == 'NEW' && props.item.received == false
@@ -4985,7 +4986,25 @@
                 width="50"
                 v-else-if="props.item.mediaType == 'image'"
                 src="@/assets/img/docIcon.svg"
-              ></v-img>
+              ></v-img> -->
+
+              <div v-if="props.item.mediaType === 'image'">
+                <v-img
+                  :src="getMedia(props.item.documentId, true)"
+                  aspect-ratio="1.5"
+                  class="rounded-lg"
+                  width="100%"
+                >
+                </v-img>
+              </div>
+              <div v-else-if="props.item.mediaType === 'pdf'">
+                <v-img src="@/assets/img/pdfIcon.svg" width="100%"></v-img>
+                <p>pdf</p>
+              </div>
+              <div v-else>
+                <v-img width="100%" src="@/assets/img/emptyDocIcon.svg"></v-img>
+                <p>Doc</p>
+              </div>
             </template>
 
             <!-- Actions Section -->
@@ -5547,6 +5566,17 @@ export default {
           key: "action",
         },
       ],
+      propertyImagesTableHeaders: [
+        {
+          title: "Name",
+          key: "name",
+          width: "300px",
+        },
+        {
+          title: "",
+          key: "action",
+        },
+      ],
       finalImage: [],
       finalImageTableHeaders: [
         {
@@ -5624,9 +5654,8 @@ export default {
         !value ||
         /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(value) ||
         "Please enter a valid email",
-        isSTAFF: false,
+      isSTAFF: false,
     };
-    
   },
 
   props: {
@@ -5820,8 +5849,9 @@ export default {
   emits: ["addButtonDisable", "updatePromotionsList"],
   async created() {
     console.log("PropertyDetailObj:", this.propertyDetailObj);
-    this.isSTAFF = this.getUser.roles.includes(UserRoleEnums.STAFF) || 
-               this.getUser.roles.includes(UserRoleEnums.DATA_ENTRY);
+    this.isSTAFF =
+      this.getUser.roles.includes(UserRoleEnums.STAFF) ||
+      this.getUser.roles.includes(UserRoleEnums.DATA_ENTRY);
     //console.log("Created item publishTime", this.item.publishTime);
     if (this.item.publishTime) {
       this.prePublishTime = this.item.publishTime;
@@ -8106,6 +8136,7 @@ export default {
     downloadDocuments(type) {
       console.log("Inside download image method:");
       var documentsArrray;
+      var prefix;
       if (type == "adContent") {
         if (
           !this.promotionObj.adContent ||
@@ -8116,6 +8147,7 @@ export default {
           return;
         } else {
           documentsArrray = this.promotionObj.adContent.attachments;
+          prefix = "Image";
           console.log("AdContent documentsArrray", documentsArrray);
         }
       } else if (type == "finalImages") {
@@ -8127,6 +8159,7 @@ export default {
           return;
         } else {
           documentsArrray = this.promotionObj.finalAdImages;
+          prefix = "Final Image";
           console.log("Final image documentsArrray", documentsArrray);
         }
       }
@@ -8145,7 +8178,7 @@ export default {
           const url = window.URL.createObjectURL(blob);
           const link = document.createElement("a");
           link.href = url;
-          link.download = `Image ${index + 1}` || "downloaded-file";
+          link.download = `${prefix} ${index + 1}` || "downloaded-file";
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
@@ -8215,6 +8248,14 @@ export default {
     isValidEmail(value) {
       const regex = /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/;
       return regex.test(value);
+    },
+    getMedia(docId, isThumb) {
+      const options = {
+        isThumb: isThumb,
+        id: docId,
+      };
+
+      return Service.getMedia(options) + "&random=" + Math.random();
     },
     // copyAdContentToClipboard() {
     //   const html = this.editor; // Make sure `editor` is bound correctly
