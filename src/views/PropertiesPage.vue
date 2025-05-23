@@ -446,7 +446,7 @@
               </template>
 
               <template v-slot:[`item.commissionAgreementStatus`]="{ item }">
-                <div style="display: flex; align-items: center; gap: 8px">
+                <div style="display: flex; align-items: center;  flex-direction: row; gap: 8px">
                   <div
                     v-if="item.commissionAgreementStatus"
                     :style="{
@@ -458,9 +458,19 @@
                       ),
                     }"
                   ></div>
-                  <span v-else>{{ "---" }}</span>
-                </div>
+                  <div
+                    v-if="item.recommended"
+                    :style="{
+                      width: '16px',
+                      height: '16px',
+                      borderRadius: '4px',
+                      backgroundColor: '#2196F3',
+                    }"
+                  ></div>
+                  <!-- <span v-else>{{ "---" }}</span> -->
+                </div> 
               </template>
+
             </v-data-table>
 
             <!-- <v-row> -->
@@ -2250,7 +2260,7 @@ export default {
         case "Sent":
           return "#FFEB3B"; // Yellow
         case "Informed":
-          return "#2196F3"; // Blue
+          return "#8B4000"; // Blue
         case "Signed":
           return "#4CAF50"; // Green
         default:
