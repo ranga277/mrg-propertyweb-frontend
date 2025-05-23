@@ -306,7 +306,19 @@
                       </div>
                     </v-col>
                     <v-col class="pa-0" cols="12" md="10">
-                      <v-select
+                      <v-text-field
+                        class="main-txt-color-class custom-error-field"
+                        hide-details
+                        variant="solo"
+                        density="compact"
+                        bg-color="#E5322C1A"
+                        v-model="sellerName"
+                        :rules="requiredRule"
+                        required
+                        readonly
+                      >
+                      </v-text-field>
+                      <!-- <v-select
                         class="main-txt-color-class custom-error-field"
                         hide-details
                         placeholder="Select Seller"
@@ -321,7 +333,7 @@
                         required
                         @update:modelValue="sellerChanged"
                       >
-                      </v-select>
+                      </v-select> -->
                     </v-col>
                   </v-row>
                   <v-row class="rowContainerWrapper">
@@ -659,25 +671,33 @@
                       </v-select>
                     </v-col>
                   </v-row>
-                  <v-row
-                    class="rowContainerWrapper pt-2"
-                    style="display: flex; align-items: center"
-                  >
-                    <v-col class="pa-0" cols="12" md="2">
-                      Property Inspection Status
-                    </v-col>
-                    <v-col class="pa-0" cols="12" md="3">
-                      <v-select
-                        density="compact"
-                        variant="outlined"
-                        hide-details
-                        v-model="requestObj.propertyInspectionStatus"
-                        :items="['Done', 'Dispense With']"
-                        placeholder="Select Property Inspection Status"
-                      >
-                      </v-select>
-                    </v-col>
-                  </v-row>
+                </div>
+                <v-row
+                  class="rowContainerWrapper pt-2"
+                  style="display: flex; align-items: center"
+                >
+                  <v-col class="pa-0" cols="12" md="2">
+                    Property Inspection Status
+                  </v-col>
+                  <v-col class="pa-0" cols="12" md="3">
+                    <v-select
+                      density="compact"
+                      variant="outlined"
+                      hide-details
+                      clearable
+                      v-model="requestObj.propertyInspectionStatus"
+                      :items="['Done', 'Dispense With', 'Required']"
+                      placeholder="Select Property Inspection Status"
+                    >
+                    </v-select>
+                  </v-col>
+                </v-row>
+                <div
+                  v-if="
+                    requestObj.status != PropertyStatusEnums.REGISTERED &&
+                    this.id != 'x'
+                  "
+                >
                   <v-row
                     class="rowContainerWrapper pt-2"
                     style="display: flex; align-items: center"
@@ -906,10 +926,25 @@
                               density="compact"
                               label="Can share Location"
                             ></v-checkbox>
+                            <v-checkbox
+                              class="ml-4"
+                              hide-details
+                              :color="primaryColor"
+                              v-model="requestObj.locationVerified"
+                              density="compact"
+                              label="Location Verified"
+                            ></v-checkbox>
                           </v-col>
                         </v-row>
                       </v-col>
                     </v-row>
+                    <v-checkbox
+                          hide-details
+                          :color="primaryColor"
+                          v-model="requestObj.recommended"
+                          density="compact"
+                          label="Recommended"
+                        ></v-checkbox>
 
                     <v-row class="rowContainerWrapper pt-2">
                       <v-col class="pa-0" cols="12" md="2">
@@ -3121,6 +3156,16 @@
                                 :color="primaryColor"
                               >
                               </v-checkbox>
+                              <v-checkbox
+                                v-model="
+                                  requestObj.unaccompaniedViewingPermitted
+                                "
+                                hide-details
+                                density="compact"
+                                label="Unaccompanied Viewing Permitted"
+                                :color="primaryColor"
+                              >
+                              </v-checkbox>
                             </v-row>
 
                             <v-row class="rowContainerWrapper">
@@ -3670,6 +3715,98 @@
                                   <!-- <div v-else>No Metro Stations Added</div> -->
                                 </v-col>
                               </v-row>
+                            </v-col>
+                          </v-row>
+                        </v-col>
+                        <v-col class="px-0 pt-0" cols="12">
+                          <v-row
+                            class="rowContainerWrapper"
+                            style="
+                              font-size: 20px;
+                              font-weight: bold;
+                              border-bottom: 1px solid black;
+                            "
+                          >
+                            Promotional and Advertising Data
+                          </v-row>
+                          <v-row
+                            class="rowContainerWrapper pt-2"
+                            style="display: flex; align-items: center"
+                          >
+                            <v-col class="pa-0" cols="12" md="2">
+                              Unique Selling Proposition
+                            </v-col>
+                            <v-col class="pa-0" cols="12" md="10">
+                              <v-textarea
+                                rows="2"
+                                density="compact"
+                                variant="outlined"
+                                hide-details
+                                clearable
+                                v-model="requestObj.uniqueSellingProposition"
+                                placeholder="Unique Selling Proposition"
+                              >
+                              </v-textarea>
+                            </v-col>
+                          </v-row>
+                          <v-row
+                            class="rowContainerWrapper pt-2"
+                            style="display: flex; align-items: center"
+                          >
+                            <v-col class="pa-0" cols="12" md="2">
+                              Technical Branded Features
+                            </v-col>
+                            <v-col class="pa-0" cols="12" md="10">
+                              <v-textarea
+                                rows="2"
+                                density="compact"
+                                variant="outlined"
+                                hide-details
+                                clearable
+                                v-model="requestObj.technicalBrandedFeatures"
+                                placeholder="Technical Branded Features"
+                              >
+                              </v-textarea>
+                            </v-col>
+                          </v-row>
+                          <v-row
+                            class="rowContainerWrapper pt-2"
+                            style="display: flex; align-items: center"
+                          >
+                            <v-col class="pa-0" cols="12" md="2">
+                              Aesthetic Design Features
+                            </v-col>
+                            <v-col class="pa-0" cols="12" md="10">
+                              <v-textarea
+                                rows="2"
+                                density="compact"
+                                variant="outlined"
+                                hide-details
+                                clearable
+                                v-model="requestObj.aestheticDesignFeatures"
+                                placeholder="Aesthetic Design Features"
+                              >
+                              </v-textarea>
+                            </v-col>
+                          </v-row>
+                          <v-row
+                            class="rowContainerWrapper pt-2"
+                            style="display: flex; align-items: center"
+                          >
+                            <v-col class="pa-0" cols="12" md="2">
+                              Inspection Arrangements
+                            </v-col>
+                            <v-col class="pa-0" cols="12" md="10">
+                              <v-textarea
+                                rows="2"
+                                density="compact"
+                                variant="outlined"
+                                hide-details
+                                clearable
+                                v-model="requestObj.inspectionArrangements"
+                                placeholder="Inspection Arrangements"
+                              >
+                              </v-textarea>
                             </v-col>
                           </v-row>
                         </v-col>
@@ -4312,6 +4449,13 @@ export default {
         propertyInspectionStatus: null,
         commissionAgreementInformedMethod: null,
         propertyGrade: null,
+        locationVerified: false,
+        uniqueSellingProposition: "",
+        technicalBrandedFeatures: "",
+        aestheticDesignFeatures: "",
+        inspectionArrangements: "",
+        recommended: false,
+        unaccompaniedViewingPermitted: false,
         // promotionalTargetBudget: 0,
         // promotionalTargetBudgetFormatted: "",
         // promotionDeadline: null,
@@ -4454,6 +4598,8 @@ export default {
       prevPropertyInspectionStatus: null,
       prevCommissionAgreementInformedMethod: null,
       prevPropertyGrade: null,
+      sellerName: "",
+      sellerObj: {},
       // prevPromotionalTargetBudget: 0,
       // prevPromotionDeadline: null,
     };
@@ -4560,13 +4706,16 @@ export default {
   },
   created() {
     this.setType();
-    this.getSellersCount();
+    // this.getSellersCount();
     this.getAgentsCount();
     this.getCommon("BOTH", CommonEnums.HOUSE_ADDRESS_TOWNS);
     if (this.id != "x") {
       this.getHouseDetails(this.id);
     } else {
-      
+      if (this.$route.query.id) {
+        this.requestObj.sellerId = this.$route.query.id;
+        this.getHouseDetails(this.requestObj.sellerId);
+      }
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
@@ -4615,6 +4764,40 @@ export default {
     //     this.requestObj.parkings.length = val;
     //   }
     // },
+    getSeller(item) {
+      //this.setProcessing(true);
+      this.loadingData = true;
+      const options = {
+        id: item,
+        data: {},
+      };
+
+      Service.getSeller(
+        options,
+        (response) => {
+          this.loadingData = false;
+          this.sellerObj = response.data;
+          this.sellerName = this.sellerObj.fullName;
+          // if (this.sellerObj.type == "COOPERATE") {
+          //   this.sellerName = this.sellerObj.fullName;
+          // } else {
+          //   this.sellerName = this.sellerObj.salutation +" "+ this.sellerObj.fullName;
+          // }
+          //this.setProcessing(false);
+          console.log("SELLER", this.sellerObj);
+        },
+        (error) => {
+          this.loadingData = false;
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+          //this.setProcessing(false);
+        }
+      );
+    },
     filterCategoryList(list) {
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
@@ -4858,6 +5041,9 @@ export default {
         options,
         (res) => {
           this.requestObj = res.data;
+          if (this.id != "x") {
+            this.getSeller(this.requestObj.sellerId);
+          }
           if (!("data" in this.requestObj)) {
             this.requestObj.data = {};
           }
@@ -5226,9 +5412,9 @@ export default {
         options,
         (response) => {
           this.sellerList = response.data;
-          if (this.$route.query.id) {
-        this.requestObj.sellerId = this.$route.query.id;
-      }
+          // if (this.$route.query.id) {
+          //   this.requestObj.sellerId = this.$route.query.id;
+          // }
         },
         (error) => {
           this.Alert.error(
@@ -6038,16 +6224,18 @@ export default {
     setContactPerson(val) {
       if (val) {
         if (this.requestObj.sellerId) {
-          var seller = this.sellerList.find(
-            (e) => e.sellerId == this.requestObj.sellerId
-          );
+          // var seller = this.sellerList.find(
+          //   (e) => e.sellerId == this.requestObj.sellerId
+          // );
           //  console.log("seller", seller);
-          if (seller.type == "COOPERATE") {
-            this.requestObj.inspectionPersonName = seller.authorizedPerson;
+          if (this.sellerObj.type == "COOPERATE") {
+            this.requestObj.inspectionPersonName =
+              this.sellerObj.authorizedPerson;
           } else {
-            this.requestObj.inspectionPersonName = seller.fullName;
+            this.requestObj.inspectionPersonName = this.sellerObj.fullName;
           }
-          this.requestObj.inspectionPersonContact = seller.primaryContactNumber;
+          this.requestObj.inspectionPersonContact =
+            this.sellerObj.primaryContactNumber;
         }
       } else {
         this.requestObj.inspectionPersonName = "";

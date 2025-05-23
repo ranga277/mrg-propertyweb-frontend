@@ -52,7 +52,7 @@
             ])
           "
         >
-          <v-btn
+          <!-- <v-btn
             class="pa-3 main-btn-theme-class"
             variant="outlined"
             style="
@@ -66,7 +66,7 @@
           >
             <v-icon class="mr-3">mdi-plus-box</v-icon>
             New Property
-          </v-btn>
+          </v-btn> -->
           <!-- <div
             style="
               display: grid;
@@ -177,11 +177,11 @@
           </div>
         </div> -->
         <div
-          class="py-4 px-3"
-          style="display: flex; justify-content: center; align-items: center"
+          class="pt-4 px-0 pl-4"
+          style="display: flex; justify-content: start; align-items: center"
         >
           <div
-            style="border: 2px solid #cbcbcb; border-radius: 10px; width: 60%"
+            style="border: 2px solid #cbcbcb; border-radius: 10px; width: 80%"
           >
             <div
               style="
@@ -211,18 +211,18 @@
                   >Filter by
                 </div>
               </div>
-              <!-- <div class="px-2" style="border-right: 1px solid #cbcbcb">
+              <div class="px-2" style="border-right: 1px solid #cbcbcb">
                 <v-select
                   :items="statuses"
                   min-width="130"
                   variant="plain"
                   density="compact"
                   hide-details
-                  label="State"
+                  label="Status"
                   v-model="filteredStatus"
                   @update:modelValue="filterStatusValueChanged"
                 ></v-select>
-              </div> -->
+              </div>
 
               <div
                 class="px-2"
@@ -255,13 +255,88 @@
                   @click="resetFilter"
                   ><v-icon style="color: #ea0234" class="pr-2"
                     >mdi-replay</v-icon
-                  >Reset Filter</v-btn
+                  >Reset</v-btn
                 >
               </div>
             </div>
           </div>
         </div>
-        <!-- <div> -->
+
+        <div
+          style="display: flex; align-items: start; flex-direction: row"
+          class="mt-0 ml-5"
+        >
+          <div
+            v-if="filteredStatus !== 'REGISTERED'"
+            class="ma-0 pa-0"
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              flex-direction: row;
+            "
+          >
+            <div class="mb-5" style="font-size: 14px; font-weight: bold">
+              CA Status
+            </div>
+            <v-radio-group
+              color="red-darken-3"
+              inline
+              class="small-radio-labels ma-0 pa-0"
+              style="font-size: 14px"
+              v-model="cAStatus"
+              @update:modelValue="filterStatusValueChanged"
+            >
+              <v-radio label="Sent" value="Sent" class="ma-0 pa-0"></v-radio>
+              <v-radio
+                label="Informed"
+                value="Informed"
+                class="ma-0 pa-0"
+              ></v-radio>
+              <v-radio
+                label="Signed"
+                value="Signed"
+                class="ma-0 pa-0"
+              ></v-radio>
+              <v-radio label="All" value="" class="ma-0 pa-0"></v-radio>
+            </v-radio-group>
+          </div>
+          <div
+            div
+            class="ma-0 pa-0 ml-8"
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              flex-direction: row;
+            "
+          >
+            <div class="mb-5" style="font-size: 14px; font-weight: bold">
+              Inspection
+            </div>
+            <v-radio-group
+              color="red-darken-3"
+              inline
+              class="small-radio-labels"
+              style="font-size: 14px"
+              v-model="inspectionStatus"
+              @update:modelValue="filterStatusValueChanged"
+            >
+              <v-radio label="Done" value="Done" class="ma-0 pa-0"></v-radio>
+              <v-radio
+                label="Dispense With"
+                value="Dispense With"
+                class="ma-0 pa-0"
+              ></v-radio>
+              <v-radio
+                label="Required"
+                value="Required"
+                class="ma-0 pa-0"
+              ></v-radio>
+            </v-radio-group>
+          </div>
+        </div>
+        <!-- <div>Property Inspection Status</div> -->
 
         <!-- </div> -->
         <!-- <v-row class="rowContainerWrapper pr-4 pb-4"> -->
@@ -366,20 +441,36 @@
                   <v-btn @click.stop="openBuyerDialog(item)"> Add Buyer </v-btn>
                 </div>
               </template>
-              <template v-slot:[`item.commissionAgreementStatus`]="{ item }">
-                {{
-                  item.commissionAgreementStatus
-                    ? item.commissionAgreementStatus
-                    : "---"
-                }}
-              </template>
               <template v-slot:[`item.propertyGrade`]="{ item }">
-                {{
-                  item.propertyGrade
-                    ? item.propertyGrade
-                    : "---"
-                }}
+                {{ item.propertyGrade ? item.propertyGrade : "---" }}
               </template>
+
+              <template v-slot:[`item.commissionAgreementStatus`]="{ item }">
+                <div style="display: flex; align-items: center;  flex-direction: row; gap: 8px">
+                  <div
+                    v-if="item.commissionAgreementStatus"
+                    :style="{
+                      width: '16px',
+                      height: '16px',
+                      borderRadius: '4px',
+                      backgroundColor: getStatusColor(
+                        item.commissionAgreementStatus
+                      ),
+                    }"
+                  ></div>
+                  <div
+                    v-if="item.recommended"
+                    :style="{
+                      width: '16px',
+                      height: '16px',
+                      borderRadius: '4px',
+                      backgroundColor: '#2196F3',
+                    }"
+                  ></div>
+                  <!-- <span v-else>{{ "---" }}</span> -->
+                </div> 
+              </template>
+
             </v-data-table>
 
             <!-- <v-row> -->
@@ -533,57 +624,57 @@ export default {
         { title: "Seller Name", key: "sellerName", minWidth: "200px" },
         { title: "Project Name", key: "projectName", minWidth: "200px" },
         { title: "Area/City", key: "locationCity" },
-        { title: "Seller Status", key: "ownership", minWidth: "200px" },
+        // { title: "Seller Status", key: "ownership", minWidth: "200px" },
+        { title: "Property Grade", key: "propertyGrade", minWidth: "200px" },
+
+        // { title: "Owners", key: "owners" },
+        // { title: "Note", key: "note" },
+        // { title: "Unit No", key: "unitNo", minWidth: "200px" },
+        // {
+        //   title: "No of Units on Floor",
+        //   key: "noOfUnitsOnFloor",
+        //   minWidth: "300px",
+        // },
+        // { title: "Tower No / Name", key: "towerNoOrName", minWidth: "200px" },
+        // { title: "Floor No", key: "floorNo", minWidth: "200px" },
+        // { title: "No of Rooms", key: "noOfRooms", minWidth: "200px" },
+        // { title: "No of ACs", key: "noOfACs", minWidth: "200px" },
+        // {
+        //   title: "No of Attached Bathrooms",
+        //   key: "noOfAttachedBathrooms",
+        //   minWidth: "300px",
+        // },
+        // {
+        //   title: "No of Common Bathrooms",
+        //   key: "noOfCommonBathrooms",
+        //   minWidth: "300px",
+        // },
+        // { title: "Unit Area Sqft", key: "unitAreaSqft", minWidth: "200px" },
+        // { title: "No of Balconies", key: "noOfBalconies", minWidth: "200px" },
+        { title: "Furniture", key: "furniture" },
+        // { title: "No of Parkings", key: "noOfParkings", minWidth: "200px" },
+        // {
+        //   title: "Inspection Person Name",
+        //   key: "inspectionPersonName",
+        //   minWidth: "300px",
+        // },
+        // {
+        //   title: "Inspection Person Contact",
+        //   key: "inspectionPersonContact",
+        //   minWidth: "300px",
+        // },
+        // { title: "Management Fee", key: "managementFee", minWidth: "200px" },
+        // { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
+        { title: "Status", key: "status" },
+        // { title: "Created At", key: "createdAtReadable", minWidth: "200px" },
+        {
+          title: "",
+          key: "addBuyer",
+        },
         {
           title: "Commission Agreement Status",
           key: "commissionAgreementStatus",
           minWidth: "200px",
-        },
-        { title: "Property Grade", key: "propertyGrade", minWidth: "200px" },
-
-        { title: "Owners", key: "owners" },
-        { title: "Note", key: "note" },
-        { title: "Unit No", key: "unitNo", minWidth: "200px" },
-        {
-          title: "No of Units on Floor",
-          key: "noOfUnitsOnFloor",
-          minWidth: "300px",
-        },
-        { title: "Tower No / Name", key: "towerNoOrName", minWidth: "200px" },
-        { title: "Floor No", key: "floorNo", minWidth: "200px" },
-        { title: "No of Rooms", key: "noOfRooms", minWidth: "200px" },
-        { title: "No of ACs", key: "noOfACs", minWidth: "200px" },
-        {
-          title: "No of Attached Bathrooms",
-          key: "noOfAttachedBathrooms",
-          minWidth: "300px",
-        },
-        {
-          title: "No of Common Bathrooms",
-          key: "noOfCommonBathrooms",
-          minWidth: "300px",
-        },
-        { title: "Unit Area Sqft", key: "unitAreaSqft", minWidth: "200px" },
-        { title: "No of Balconies", key: "noOfBalconies", minWidth: "200px" },
-        { title: "Furniture", key: "furniture" },
-        { title: "No of Parkings", key: "noOfParkings", minWidth: "200px" },
-        {
-          title: "Inspection Person Name",
-          key: "inspectionPersonName",
-          minWidth: "300px",
-        },
-        {
-          title: "Inspection Person Contact",
-          key: "inspectionPersonContact",
-          minWidth: "300px",
-        },
-        { title: "Management Fee", key: "managementFee", minWidth: "200px" },
-        { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
-        { title: "Status", key: "status" },
-        { title: "Created At", key: "createdAtReadable", minWidth: "200px" },
-        {
-          title: "",
-          key: "addBuyer",
         },
       ],
       searchStr: "",
@@ -621,6 +712,19 @@ export default {
       pid: null,
       pClass: null,
       pTransactionType: null,
+      statuses: [
+        "READY_TO_SELL",
+        "REGISTERED",
+        "PENDING",
+        "INACTIVE",
+        "TRANSACTION_PENDING",
+        "TRANSACTION_COMPLETED",
+        "SALE_CONFIRMED",
+        "BUYER_DECLINED",
+        "SOLD",
+      ],
+      cAStatus: "",
+      inspectionStatus: "",
     };
   },
   components: {
@@ -660,10 +764,17 @@ export default {
       : PropertyTypeEnums.APARTMENT;
     if (
       this.$route.query.type &&
-      (this.$route.query.searchStr || this.$route.query.page)
+      (this.$route.query.searchStr ||
+        this.$route.query.page ||
+        this.$route.query.filteredStatus ||
+        this.$route.query.cAStatus ||
+        this.$route.query.inspectionStatus)
     ) {
       this.searchStr = this.$route.query.searchStr;
-      this.searchEnterClicked(this.$route.query.page);
+      this.filteredStatus = this.$route.query.filteredStatus;
+        this.cAStatus = this.$route.query.cAStatus;
+        this.inspectionStatus = this.$route.query.inspectionStatus;
+        this.searchEnterClicked(this.$route.query.page);
     }
     this.$router.replace({
       query: {
@@ -835,7 +946,13 @@ export default {
       });
       this.searchStr = "";
       this.currentPage = 1;
-      this.setListDataHeaders(this.tabValue);
+      this.filteredStatus = null;
+      this.cAStatus = "";
+        this.inspectionStatus = "";
+        this.setListDataHeaders(this.tabValue);
+      this.getListData(this.tabValue);
+    },
+    filterStatusValueChanged() {
       this.getListData(this.tabValue);
     },
     getListData(tabValue) {
@@ -868,76 +985,76 @@ export default {
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
             { title: "Project Name", key: "projectName", minWidth: "200px" },
             { title: "Area/City", key: "locationCity" },
-            { title: "Seller Status", key: "ownership", minWidth: "200px" },
-            {
-              title: "Commission Agreement Status",
-              key: "commissionAgreementStatus",
-              minWidth: "200px",
-            },
+            // { title: "Seller Status", key: "ownership", minWidth: "200px" },
             {
               title: "Property Grade",
               key: "propertyGrade",
               minWidth: "200px",
             },
-            { title: "Owners", key: "owners" },
-            { title: "Note", key: "note" },
-            { title: "Unit No", key: "unitNo", minWidth: "200px" },
-            {
-              title: "No of Units on Floor",
-              key: "noOfUnitsOnFloor",
-              minWidth: "300px",
-            },
-            {
-              title: "Tower No / Name",
-              key: "towerNoOrName",
-              minWidth: "200px",
-            },
-            { title: "Floor No", key: "floorNo", minWidth: "200px" },
-            { title: "No of Rooms", key: "noOfRooms", minWidth: "200px" },
-            { title: "No of ACs", key: "noOfACs", minWidth: "200px" },
-            {
-              title: "No of Attached Bathrooms",
-              key: "noOfAttachedBathrooms",
-              minWidth: "300px",
-            },
-            {
-              title: "No of Common Bathrooms",
-              key: "noOfCommonBathrooms",
-              minWidth: "300px",
-            },
-            { title: "Unit Area Sqft", key: "unitAreaSqft", minWidth: "200px" },
-            {
-              title: "No of Balconies",
-              key: "noOfBalconies",
-              minWidth: "200px",
-            },
+            // { title: "Owners", key: "owners" },
+            // { title: "Note", key: "note" },
+            // { title: "Unit No", key: "unitNo", minWidth: "200px" },
+            // {
+            //   title: "No of Units on Floor",
+            //   key: "noOfUnitsOnFloor",
+            //   minWidth: "300px",
+            // },
+            // {
+            //   title: "Tower No / Name",
+            //   key: "towerNoOrName",
+            //   minWidth: "200px",
+            // },
+            // { title: "Floor No", key: "floorNo", minWidth: "200px" },
+            // { title: "No of Rooms", key: "noOfRooms", minWidth: "200px" },
+            // { title: "No of ACs", key: "noOfACs", minWidth: "200px" },
+            // {
+            //   title: "No of Attached Bathrooms",
+            //   key: "noOfAttachedBathrooms",
+            //   minWidth: "300px",
+            // },
+            // {
+            //   title: "No of Common Bathrooms",
+            //   key: "noOfCommonBathrooms",
+            //   minWidth: "300px",
+            // },
+            // { title: "Unit Area Sqft", key: "unitAreaSqft", minWidth: "200px" },
+            // {
+            //   title: "No of Balconies",
+            //   key: "noOfBalconies",
+            //   minWidth: "200px",
+            // },
             { title: "Furniture", key: "furniture" },
-            { title: "No of Parkings", key: "noOfParkings", minWidth: "200px" },
-            {
-              title: "Inspection Person Name",
-              key: "inspectionPersonName",
-              minWidth: "300px",
-            },
-            {
-              title: "Inspection Person Contact",
-              key: "inspectionPersonContact",
-              minWidth: "300px",
-            },
-            {
-              title: "Management Fee",
-              key: "managementFee",
-              minWidth: "200px",
-            },
+            // { title: "No of Parkings", key: "noOfParkings", minWidth: "200px" },
+            // {
+            //   title: "Inspection Person Name",
+            //   key: "inspectionPersonName",
+            //   minWidth: "300px",
+            // },
+            // {
+            //   title: "Inspection Person Contact",
+            //   key: "inspectionPersonContact",
+            //   minWidth: "300px",
+            // },
+            // {
+            //   title: "Management Fee",
+            //   key: "managementFee",
+            //   minWidth: "200px",
+            // },
             { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
             { title: "Status", key: "status" },
-            {
-              title: "Created At",
-              key: "createdAtReadable",
-              minWidth: "200px",
-            },
+            // {
+            //   title: "Created At",
+            //   key: "createdAtReadable",
+            //   minWidth: "200px",
+            // },
             {
               title: "",
               key: "addBuyer",
+            },
+            {
+              title: "",
+              key: "commissionAgreementStatus",
+              minWidth: "200px",
             },
           ];
           break;
@@ -949,49 +1066,49 @@ export default {
             // { title: "Project Name", key: "projectName", minWidth: "200px" },
             { title: "Address", key: "address", minWidth: "200px" },
             { title: "Area/City", key: "locationCity" },
-            { title: "Seller Status", key: "ownership", minWidth: "200px" },
-            {
-              title: "Commission Agreement Status",
-              key: "commissionAgreementStatus",
-              minWidth: "200px",
-            },
+            // { title: "Seller Status", key: "ownership", minWidth: "200px" },
             {
               title: "Property Grade",
               key: "propertyGrade",
               minWidth: "200px",
             },
-            { title: "Owners", key: "owners" },
-            { title: "Note", key: "note" },
+            // { title: "Owners", key: "owners" },
+            // { title: "Note", key: "note" },
             { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
             { title: "Status", key: "status" },
             {
               title: "Land Perch",
               key: "landAreaPerch",
             },
-            {
-              title: "Inspection Person Name",
-              key: "inspectionPersonName",
-              minWidth: "300px",
-            },
-            {
-              title: "Inspection Person Contact",
-              key: "inspectionPersonContact",
-              minWidth: "300px",
-            },
-            {
-              title: "Management Fee",
-              key: "managementFee",
-              minWidth: "200px",
-            },
+            // {
+            //   title: "Inspection Person Name",
+            //   key: "inspectionPersonName",
+            //   minWidth: "300px",
+            // },
+            // {
+            //   title: "Inspection Person Contact",
+            //   key: "inspectionPersonContact",
+            //   minWidth: "300px",
+            // },
+            // {
+            //   title: "Management Fee",
+            //   key: "managementFee",
+            //   minWidth: "200px",
+            // },
 
-            {
-              title: "Created At",
-              key: "createdAtReadable",
-              minWidth: "200px",
-            },
+            // {
+            //   title: "Created At",
+            //   key: "createdAtReadable",
+            //   minWidth: "200px",
+            // },
             {
               title: "",
               key: "addBuyer",
+            },
+            {
+              title: "",
+              key: "commissionAgreementStatus",
+              minWidth: "200px",
             },
           ];
           break;
@@ -1005,58 +1122,58 @@ export default {
             // { title: "Project Name", key: "projectName", minWidth: "200px" },
             { title: "Address", key: "address", minWidth: "200px" },
             { title: "Area/City", key: "locationCity" },
-            { title: "Seller Status", key: "ownership", minWidth: "200px" },
-            {
-              title: "Commission Agreement Status",
-              key: "commissionAgreementStatus",
-              minWidth: "200px",
-            },
+            // { title: "Seller Status", key: "ownership", minWidth: "200px" },
             {
               title: "Property Grade",
               key: "propertyGrade",
               minWidth: "200px",
             },
-            { title: "Owners", key: "owners" },
-            { title: "Note", key: "note" },
-            { title: "Condition", key: "condition", minWidth: "200px" },
+            // { title: "Owners", key: "owners" },
+            // { title: "Note", key: "note" },
+            // { title: "Condition", key: "condition", minWidth: "200px" },
             { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
             { title: "Status", key: "status" },
-            { title: "Sqft Area", key: "houseAreaSqft" },
-            {
-              title: "Land Perch",
-              key: "landAreaPerch",
-            },
+            // { title: "Sqft Area", key: "houseAreaSqft" },
+            // {
+            //   title: "Land Perch",
+            //   key: "landAreaPerch",
+            // },
             { title: "Furniture", key: "furniture" },
 
-            {
-              title: "No of Covered Parkings",
-              key: "noOfCoveredParkings",
-              minWidth: "200px",
-            },
-            {
-              title: "Inspection Person Name",
-              key: "inspectionPersonName",
-              minWidth: "300px",
-            },
-            {
-              title: "Inspection Person Contact",
-              key: "inspectionPersonContact",
-              minWidth: "300px",
-            },
-            {
-              title: "Management Fee",
-              key: "managementFee",
-              minWidth: "200px",
-            },
+            // {
+            //   title: "No of Covered Parkings",
+            //   key: "noOfCoveredParkings",
+            //   minWidth: "200px",
+            // },
+            // {
+            //   title: "Inspection Person Name",
+            //   key: "inspectionPersonName",
+            //   minWidth: "300px",
+            // },
+            // {
+            //   title: "Inspection Person Contact",
+            //   key: "inspectionPersonContact",
+            //   minWidth: "300px",
+            // },
+            // {
+            //   title: "Management Fee",
+            //   key: "managementFee",
+            //   minWidth: "200px",
+            // },
 
-            {
-              title: "Created At",
-              key: "createdAtReadable",
-              minWidth: "200px",
-            },
+            // {
+            //   title: "Created At",
+            //   key: "createdAtReadable",
+            //   minWidth: "200px",
+            // },
             {
               title: "",
               key: "addBuyer",
+            },
+            {
+              title: "",
+              key: "commissionAgreementStatus",
+              minWidth: "200px",
             },
           ];
           break;
@@ -1072,6 +1189,9 @@ export default {
         query: {
           last: "p_d",
           searchStr: this.searchStr,
+          filteredStatus: this.filteredStatus,
+          cAStatus: this.cAStatus,
+          inspectionStatus: this.inspectionStatus,
           page: this.currentPage,
         },
       });
@@ -1087,7 +1207,10 @@ export default {
     resetFilter() {
       this.currentPage = 1;
       this.searchStr = "";
-      this.getListData(this.tabValue);
+      this.filteredStatus = null;
+      this.cAStatus = "";
+      this.inspectionStatus = "";
+        this.getListData(this.tabValue);
     },
     reloadList() {
       this.getListData(this.tabValue);
@@ -1137,10 +1260,28 @@ export default {
       ) {
         options.data.filterData = [
           {
+            property: "status",
+            value: this.filteredStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "commissionAgreementStatus",
+            value: this.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "propertyInspectionStatus",
+            value: this.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
             property: "rentOrSell",
             value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
             group: "rentOrSell",
+            groupingOperator: "AND",
           },
           {
             property: "rentOrSell",
@@ -1191,19 +1332,37 @@ export default {
             : []),
           ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
             ? [
-                {
-                  property: "status",
-                  value: PropertyStatusEnums.REGISTERED,
-                  operator: this.FilteringOperators.STRING_EQUAL,
-                  groupingOperator: "AND",
-                },
+                // {
+                //   property: "status",
+                //   value: PropertyStatusEnums.REGISTERED,
+                //   operator: this.FilteringOperators.STRING_EQUAL,
+                //   groupingOperator: "AND",
+                // },
               ]
             : []),
+          {
+            property: "status",
+            value: this.filteredStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "commissionAgreementStatus",
+            value: this.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "propertyInspectionStatus",
+            value: this.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
           {
             property: "propertyId",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
+            groupingOperator: "AND",
             ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]) && {
               groupingOperator: "AND",
             }),
@@ -1269,10 +1428,28 @@ export default {
       ) {
         options.data.filterData = [
           {
+            property: "status",
+            value: this.filteredStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "commissionAgreementStatus",
+            value: this.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "propertyInspectionStatus",
+            value: this.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
             property: "rentOrSell",
             value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
             group: "rentOrSell",
+            groupingOperator: "AND",
           },
           {
             property: "rentOrSell",
@@ -1323,19 +1500,38 @@ export default {
             : []),
           ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
             ? [
-                {
-                  property: "status",
-                  value: PropertyStatusEnums.REGISTERED,
-                  operator: this.FilteringOperators.STRING_EQUAL,
-                  groupingOperator: "AND",
-                },
+                // {
+                //   property: "status",
+                //   value: PropertyStatusEnums.REGISTERED,
+                //   operator: this.FilteringOperators.STRING_EQUAL,
+                //   groupingOperator: "AND",
+                // },
               ]
             : []),
+
+          {
+            property: "status",
+            value: this.filteredStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "commissionAgreementStatus",
+            value: this.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "propertyInspectionStatus",
+            value: this.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
           {
             property: "propertyId",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
+            groupingOperator: "AND",
             ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]) && {
               groupingOperator: "AND",
             }),
@@ -1392,10 +1588,28 @@ export default {
       ) {
         options.data.filterData = [
           {
+            property: "status",
+            value: this.filteredStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "commissionAgreementStatus",
+            value: this.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "propertyInspectionStatus",
+            value: this.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
             property: "rentOrSell",
             value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
             group: "rentOrSell",
+            groupingOperator: "AND",
           },
           {
             property: "rentOrSell",
@@ -1455,10 +1669,28 @@ export default {
               ]
             : []),
           {
+            property: "status",
+            value: this.filteredStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "commissionAgreementStatus",
+            value: this.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "propertyInspectionStatus",
+            value: this.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
             property: "propertyId",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
+            groupingOperator: "AND",
             ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]) && {
               groupingOperator: "AND",
             }),
@@ -1524,10 +1756,28 @@ export default {
       ) {
         options.data.filterData = [
           {
+            property: "status",
+            value: this.filteredStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "commissionAgreementStatus",
+            value: this.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "propertyInspectionStatus",
+            value: this.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
             property: "rentOrSell",
             value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
             group: "rentOrSell",
+            groupingOperator: "AND",
           },
           {
             property: "rentOrSell",
@@ -1587,10 +1837,28 @@ export default {
               ]
             : []),
           {
+            property: "status",
+            value: this.filteredStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "commissionAgreementStatus",
+            value: this.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "propertyInspectionStatus",
+            value: this.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
             property: "propertyId",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
+            groupingOperator: "AND",
             ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]) && {
               groupingOperator: "AND",
             }),
@@ -1647,10 +1915,28 @@ export default {
       ) {
         options.data.filterData = [
           {
+            property: "status",
+            value: this.filteredStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "commissionAgreementStatus",
+            value: this.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "propertyInspectionStatus",
+            value: this.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
             property: "rentOrSell",
             value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
             group: "rentOrSell",
+            groupingOperator: "AND",
           },
           {
             property: "rentOrSell",
@@ -1710,10 +1996,28 @@ export default {
               ]
             : []),
           {
+            property: "status",
+            value: this.filteredStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "commissionAgreementStatus",
+            value: this.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "propertyInspectionStatus",
+            value: this.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
             property: "propertyId",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
+            groupingOperator: "AND",
             ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]) && {
               groupingOperator: "AND",
             }),
@@ -1779,10 +2083,28 @@ export default {
       ) {
         options.data.filterData = [
           {
+            property: "status",
+            value: this.filteredStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "commissionAgreementStatus",
+            value: this.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "propertyInspectionStatus",
+            value: this.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
             property: "rentOrSell",
             value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
             group: "rentOrSell",
+            groupingOperator: "AND",
           },
           {
             property: "rentOrSell",
@@ -1842,10 +2164,28 @@ export default {
               ]
             : []),
           {
+            property: "status",
+            value: this.filteredStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "commissionAgreementStatus",
+            value: this.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "propertyInspectionStatus",
+            value: this.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
             property: "propertyId",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
+            groupingOperator: "AND",
             ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]) && {
               groupingOperator: "AND",
             }),
@@ -1915,6 +2255,18 @@ export default {
       this.pClass = null;
       this.pTransactionType = null;
     },
+    getStatusColor(status) {
+      switch (status) {
+        case "Sent":
+          return "#FFEB3B"; // Yellow
+        case "Informed":
+          return "#8B4000"; // Blue
+        case "Signed":
+          return "#4CAF50"; // Green
+        default:
+          return "#BDBDBD"; // Grey for unknown
+      }
+    },
   },
 };
 </script>
@@ -1927,5 +2279,8 @@ export default {
   /* border: 1px solid #0b2f74 !important; */
   border-radius: 10px !important;
   color: white;
+}
+.small-radio-labels ::v-deep(.v-label) {
+  font-size: 14px;
 }
 </style>

@@ -250,8 +250,14 @@ export default {
                 this.$route.params.id +
                 "/" +
                 this.$route.query.type,
-              query: { last: this.$route.query.last, searchStr: this.$route.query.searchStr,
-                page: this.$route.query.page, },
+              query: {
+                last: this.$route.query.last,
+                searchStr: this.$route.query.searchStr,
+                filteredStatus: this.$route.query.filteredStatus,
+                cAStatus: this.$route.query.cAStatus,
+                inspectionStatus: this.$route.query.inspectionStatus,
+                page: this.$route.query.page,
+              },
             });
             break;
           case "s_d":
