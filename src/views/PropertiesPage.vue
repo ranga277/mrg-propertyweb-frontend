@@ -177,7 +177,7 @@
           </div>
         </div> -->
         <div
-          class="py-4 px-3"
+          class="pt-4 px-0"
           style="display: flex; justify-content: center; align-items: center"
         >
           <div
@@ -255,13 +255,97 @@
                   @click="resetFilter"
                   ><v-icon style="color: #ea0234" class="pr-2"
                     >mdi-replay</v-icon
-                  >Reset Filter</v-btn
+                  >Reset</v-btn
                 >
               </div>
             </div>
           </div>
         </div>
-        <!-- <div> -->
+
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            flex-direction: row;
+          "
+          class="mt-0"
+        >
+          <div
+             v-if="filteredStatus !=='REGISTERED'"
+            class="ma-0 pa-0"
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              flex-direction: row;
+            "
+          >
+            <div class="mb-5" style="font-size: 14px; font-weight: bold">
+              CA Status
+            </div>
+            <v-radio-group
+              color="red-darken-3"
+              inline
+              class="small-radio-labels ma-0 pa-0"
+              style="font-size: 14px"
+              v-model="cAStatus"
+              @update:modelValue="filterStatusValueChanged"
+            >
+              <v-radio label="Sent" value="Sent" class="ma-0 pa-0"></v-radio>
+              <v-radio
+                label="Informed"
+                value="Informed"
+                class="ma-0 pa-0"
+              ></v-radio>
+              <v-radio
+                label="Signed"
+                value="Signed"
+                class="ma-0 pa-0"
+              ></v-radio>
+              <v-radio
+                label="All"
+                value=""
+                class="ma-0 pa-0"
+              ></v-radio>
+            </v-radio-group>
+          </div>
+          <div
+            div
+            class="ma-0 pa-0"
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              flex-direction: row;
+            "
+          >
+            <div class="mb-5" style="font-size: 14px; font-weight: bold">
+              Inspection
+            </div>
+            <v-radio-group
+              color="red-darken-3"
+              inline
+              class="small-radio-labels"
+              style="font-size: 14px"
+              v-model="inspectionStatus"
+              @update:modelValue="filterStatusValueChanged"
+            >
+              <v-radio label="Done" value="Done" class="ma-0 pa-0"></v-radio>
+              <v-radio
+                label="Dispense With"
+                value="Dispense With"
+                class="ma-0 pa-0"
+              ></v-radio>
+              <v-radio
+                label="Required"
+                value="Required"
+                class="ma-0 pa-0"
+              ></v-radio>
+            </v-radio-group>
+          </div>
+        </div>
+        <!-- <div>Property Inspection Status</div> -->
 
         <!-- </div> -->
         <!-- <v-row class="rowContainerWrapper pr-4 pb-4"> -->
@@ -627,6 +711,19 @@ export default {
       pid: null,
       pClass: null,
       pTransactionType: null,
+      statuses: [
+        "READY_TO_SELL",
+        "REGISTERED",
+        "PENDING",
+        "INACTIVE",
+        "TRANSACTION_PENDING",
+        "TRANSACTION_COMPLETED",
+        "SALE_CONFIRMED",
+        "BUYER_DECLINED",
+        "SOLD",
+      ],
+      cAStatus: "",
+      inspectionStatus: "",
     };
   },
   components: {
@@ -841,7 +938,13 @@ export default {
       });
       this.searchStr = "";
       this.currentPage = 1;
+      this.filteredStatus = null;
+      this.cAStatus = "",
+      this.inspectionStatus = "",
       this.setListDataHeaders(this.tabValue);
+      this.getListData(this.tabValue);
+    },
+    filterStatusValueChanged() {
       this.getListData(this.tabValue);
     },
     getListData(tabValue) {
@@ -906,7 +1009,7 @@ export default {
             //   key: "noOfCommonBathrooms",
             //   minWidth: "300px",
             // },
-            { title: "Unit Area Sqft", key: "unitAreaSqft", minWidth: "200px" },
+            // { title: "Unit Area Sqft", key: "unitAreaSqft", minWidth: "200px" },
             // {
             //   title: "No of Balconies",
             //   key: "noOfBalconies",
@@ -963,7 +1066,7 @@ export default {
             },
             // { title: "Owners", key: "owners" },
             // { title: "Note", key: "note" },
-            // { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
+            { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
             { title: "Status", key: "status" },
             {
               title: "Land Perch",
@@ -1020,7 +1123,7 @@ export default {
             // { title: "Owners", key: "owners" },
             // { title: "Note", key: "note" },
             // { title: "Condition", key: "condition", minWidth: "200px" },
-            // { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
+            { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
             { title: "Status", key: "status" },
             // { title: "Sqft Area", key: "houseAreaSqft" },
             // {
@@ -1093,6 +1196,9 @@ export default {
     resetFilter() {
       this.currentPage = 1;
       this.searchStr = "";
+      this.filteredStatus = null;
+      this.cAStatus = "",
+      this.inspectionStatus = "",
       this.getListData(this.tabValue);
     },
     reloadList() {
@@ -1143,10 +1249,28 @@ export default {
       ) {
         options.data.filterData = [
           {
+            property: "status",
+            value: this.filteredStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "commissionAgreementStatus",
+            value: this.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "propertyInspectionStatus",
+            value: this.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
             property: "rentOrSell",
             value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
             group: "rentOrSell",
+            groupingOperator: "AND",
           },
           {
             property: "rentOrSell",
@@ -1197,19 +1321,37 @@ export default {
             : []),
           ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
             ? [
-                {
-                  property: "status",
-                  value: PropertyStatusEnums.REGISTERED,
-                  operator: this.FilteringOperators.STRING_EQUAL,
-                  groupingOperator: "AND",
-                },
+                // {
+                //   property: "status",
+                //   value: PropertyStatusEnums.REGISTERED,
+                //   operator: this.FilteringOperators.STRING_EQUAL,
+                //   groupingOperator: "AND",
+                // },
               ]
             : []),
+          {
+            property: "status",
+            value: this.filteredStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "commissionAgreementStatus",
+            value: this.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "propertyInspectionStatus",
+            value: this.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
           {
             property: "propertyId",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
+            groupingOperator: "AND",
             ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]) && {
               groupingOperator: "AND",
             }),
@@ -1274,11 +1416,30 @@ export default {
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
         options.data.filterData = [
+          
+          {
+            property: "status",
+            value: this.filteredStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "commissionAgreementStatus",
+            value: this.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "propertyInspectionStatus",
+            value: this.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
           {
             property: "rentOrSell",
             value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
             group: "rentOrSell",
+            groupingOperator: "AND",
           },
           {
             property: "rentOrSell",
@@ -1329,19 +1490,38 @@ export default {
             : []),
           ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
             ? [
-                {
-                  property: "status",
-                  value: PropertyStatusEnums.REGISTERED,
-                  operator: this.FilteringOperators.STRING_EQUAL,
-                  groupingOperator: "AND",
-                },
+                // {
+                //   property: "status",
+                //   value: PropertyStatusEnums.REGISTERED,
+                //   operator: this.FilteringOperators.STRING_EQUAL,
+                //   groupingOperator: "AND",
+                // },
               ]
             : []),
+
+          {
+            property: "status",
+            value: this.filteredStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "commissionAgreementStatus",
+            value: this.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "propertyInspectionStatus",
+            value: this.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
           {
             property: "propertyId",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
+            groupingOperator: "AND",
             ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]) && {
               groupingOperator: "AND",
             }),
@@ -1398,10 +1578,28 @@ export default {
       ) {
         options.data.filterData = [
           {
+            property: "status",
+            value: this.filteredStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "commissionAgreementStatus",
+            value: this.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "propertyInspectionStatus",
+            value: this.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
             property: "rentOrSell",
             value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
             group: "rentOrSell",
+            groupingOperator: "AND",
           },
           {
             property: "rentOrSell",
@@ -1438,6 +1636,7 @@ export default {
             groupingOperator: "OR",
             group: "search",
           },
+          
         ];
       } else {
         options.data.filterData = [
@@ -1461,10 +1660,28 @@ export default {
               ]
             : []),
           {
+            property: "status",
+            value: this.filteredStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "commissionAgreementStatus",
+            value: this.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "propertyInspectionStatus",
+            value: this.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
             property: "propertyId",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
+            groupingOperator: "AND",
             ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]) && {
               groupingOperator: "AND",
             }),
@@ -1489,7 +1706,7 @@ export default {
             operator: this.FilteringOperators.CONTAINS,
             groupingOperator: "OR",
             group: "search",
-          },
+          }
         ];
       }
 
@@ -1530,10 +1747,28 @@ export default {
       ) {
         options.data.filterData = [
           {
+            property: "status",
+            value: this.filteredStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "commissionAgreementStatus",
+            value: this.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "propertyInspectionStatus",
+            value: this.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
             property: "rentOrSell",
             value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
             group: "rentOrSell",
+            groupingOperator: "AND",
           },
           {
             property: "rentOrSell",
@@ -1569,7 +1804,7 @@ export default {
             operator: this.FilteringOperators.CONTAINS,
             groupingOperator: "OR",
             group: "search",
-          },
+          }
         ];
       } else {
         options.data.filterData = [
@@ -1593,10 +1828,28 @@ export default {
               ]
             : []),
           {
+            property: "status",
+            value: this.filteredStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "commissionAgreementStatus",
+            value: this.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "propertyInspectionStatus",
+            value: this.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },  
+          {
             property: "propertyId",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
+            groupingOperator: "AND",
             ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]) && {
               groupingOperator: "AND",
             }),
@@ -1621,7 +1874,7 @@ export default {
             operator: this.FilteringOperators.CONTAINS,
             groupingOperator: "OR",
             group: "search",
-          },
+          }
         ];
       }
 
@@ -1653,10 +1906,28 @@ export default {
       ) {
         options.data.filterData = [
           {
+            property: "status",
+            value: this.filteredStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "commissionAgreementStatus",
+            value: this.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "propertyInspectionStatus",
+            value: this.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
             property: "rentOrSell",
             value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
             group: "rentOrSell",
+            groupingOperator: "AND",
           },
           {
             property: "rentOrSell",
@@ -1692,7 +1963,7 @@ export default {
             operator: this.FilteringOperators.CONTAINS,
             groupingOperator: "OR",
             group: "search",
-          },
+          }
         ];
       } else {
         options.data.filterData = [
@@ -1716,10 +1987,28 @@ export default {
               ]
             : []),
           {
+            property: "status",
+            value: this.filteredStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "commissionAgreementStatus",
+            value: this.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "propertyInspectionStatus",
+            value: this.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
             property: "propertyId",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
+            groupingOperator: "AND",
             ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]) && {
               groupingOperator: "AND",
             }),
@@ -1744,7 +2033,7 @@ export default {
             operator: this.FilteringOperators.CONTAINS,
             groupingOperator: "OR",
             group: "search",
-          },
+          }
         ];
       }
 
@@ -1785,10 +2074,28 @@ export default {
       ) {
         options.data.filterData = [
           {
+            property: "status",
+            value: this.filteredStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "commissionAgreementStatus",
+            value: this.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "propertyInspectionStatus",
+            value: this.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
             property: "rentOrSell",
             value: this.getUserDetails.transactionType,
             operator: this.FilteringOperators.STRING_EQUAL,
             group: "rentOrSell",
+            groupingOperator: "AND",
           },
           {
             property: "rentOrSell",
@@ -1824,7 +2131,7 @@ export default {
             operator: this.FilteringOperators.CONTAINS,
             groupingOperator: "OR",
             group: "search",
-          },
+          }
         ];
       } else {
         options.data.filterData = [
@@ -1848,10 +2155,28 @@ export default {
               ]
             : []),
           {
+            property: "status",
+            value: this.filteredStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+          },
+          {
+            property: "commissionAgreementStatus",
+            value: this.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "propertyInspectionStatus",
+            value: this.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
             property: "propertyId",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             group: "search",
+            groupingOperator: "AND",
             ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]) && {
               groupingOperator: "AND",
             }),
@@ -1876,7 +2201,7 @@ export default {
             operator: this.FilteringOperators.CONTAINS,
             groupingOperator: "OR",
             group: "search",
-          },
+          }
         ];
       }
 
@@ -1945,5 +2270,8 @@ export default {
   /* border: 1px solid #0b2f74 !important; */
   border-radius: 10px !important;
   color: white;
+}
+.small-radio-labels ::v-deep(.v-label) {
+  font-size: 14px;
 }
 </style>

@@ -273,6 +273,18 @@ export default {
         case "promotionItems":
           return "Other Data";
 
+        case "uniqueSellingProposition":
+          return "Unique Selling Proposition (USP)";
+
+        case "technicalBrandedFeatures":
+          return "Technical & Branded Features";
+
+        case "aestheticDesignFeatures":
+          return "Aesthetic & Design Features";
+
+        case "inspectionArrangements":
+          return "Inspection Arrangements";
+
         default:
           return result.charAt(0).toUpperCase() + result.slice(1);
       }
