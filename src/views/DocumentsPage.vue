@@ -275,8 +275,19 @@ export default {
         text = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
 
         if (type === CommonEnums.RENTAL_CA_OUTSTATION || type === CommonEnums.RENTAL_CA_WITHIN_THE_AREA) {
+          let name = commonKeys[i].name;
+          name = name.split("_").join(" ");
+          if (commonKeys[i].name == "COMBINED_EX_VS_NE") {
+            name = "Combined EX Vs NE"
+          } else if (commonKeys[i].name == "EXCLUSIVE") {
+            name = "Exclusive"
+          } else if (commonKeys[i].name == "NON_EXCLUSIVE") {
+            name = "Non Exclusive"
+          } else if (commonKeys[i].name == "PRIVATE_NE") {
+            name = "Private NE"
+          }
           documentsObjectList.push({
-            text: text,
+            text: name,
             value: commonKeys[i],
             data: commonKeys[i].body,
           });

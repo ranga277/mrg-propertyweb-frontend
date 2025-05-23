@@ -938,6 +938,13 @@
                         </v-row>
                       </v-col>
                     </v-row>
+                    <v-checkbox
+                          hide-details
+                          :color="primaryColor"
+                          v-model="requestObj.recommended"
+                          density="compact"
+                          label="Recommended"
+                        ></v-checkbox>
 
                     <v-row class="rowContainerWrapper pt-2">
                       <v-col class="pa-0" cols="12" md="2">
