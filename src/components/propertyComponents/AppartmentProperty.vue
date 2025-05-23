@@ -556,6 +556,26 @@
                   </v-row>
                   <v-row
                     class="rowContainerWrapper"
+                    style="display: flex; align-items: center"
+                  >
+                    
+                    <v-col class="pa-0" cols="12" md="3">
+                      <v-row
+                        class="rowContainerWrapper"
+                        style="display: flex;"
+                      >
+                        <v-checkbox
+                          hide-details
+                          :color="primaryColor"
+                          v-model="requestObj.recommended"
+                          density="compact"
+                          label="Recommended"
+                        ></v-checkbox>
+                      </v-row>
+                    </v-col>
+                  </v-row>
+                  <v-row
+                    class="rowContainerWrapper"
                     style="display: flex; align-items: center; flex: 0"
                   >
                     <v-col class="pa-0" cols="12" md="2">
@@ -665,13 +685,7 @@
                           density="compact"
                           label="Location Verified"
                         ></v-checkbox>
-                        <v-checkbox
-                          hide-details
-                          :color="primaryColor"
-                          v-model="requestObj.recommended"
-                          density="compact"
-                          label="Recommended"
-                        ></v-checkbox>
+                        
                       </div>
                     </v-col>
                   </v-row>
