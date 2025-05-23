@@ -212,6 +212,26 @@
       </v-row>
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
+          <div class="text-label-style">Location Verified</div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="10">
+          <div class="text-value-style">
+            : {{ dataObj.locationVerified ? "Yes" : "No" }}
+          </div>
+        </v-col>
+      </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0" cols="12" md="2">
+          <div class="text-label-style">Recommended</div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="10">
+          <div class="text-value-style">
+            : {{ dataObj.recommended ? "Yes" : "No" }}
+          </div>
+        </v-col>
+      </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Project</div>
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
@@ -970,6 +990,16 @@
     </v-row>
     <div style="display: flex; flex-direction: column; gap: 4px">
       <v-row class="rowContainerWrapper">
+        <v-col class="pa-0" cols="12" md="3">
+          <div class="text-label-style">Unaccompanied Viewing Permitted</div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="9">
+          <div class="text-value-style">
+            : {{ dataObj.unaccompaniedViewingPermitted ? "Yes" : "No" }}
+          </div>
+        </v-col>
+      </v-row>
+      <v-row class="rowContainerWrapper">
         <v-col class="pa-0 text-label-style" cols="12" md="3">
           Inspection Person Name
         </v-col>
@@ -1007,6 +1037,64 @@
         </v-col>
       </v-row>
     </div>
+    <v-row
+      class="rowContainerWrapper my-2 text-label-style"
+      style="font-weight: bold; font-size: 20px; border-bottom: 1px solid black"
+    >
+      Promotional and Advertising Data
+    </v-row>
+    <v-row class="rowContainerWrapper">
+      <v-col class="pa-0 text-label-style" cols="12" md="3">
+        Unique Selling Proposition
+      </v-col>
+      <v-col class="pa-0 text-value-style" cols="12" md="9">
+        :
+        {{
+          dataObj.uniqueSellingProposition
+            ? dataObj.uniqueSellingProposition
+            : "---"
+        }}
+      </v-col>
+    </v-row>
+    <v-row class="rowContainerWrapper">
+      <v-col class="pa-0 text-label-style" cols="12" md="3">
+        Technical Branded Features
+      </v-col>
+      <v-col class="pa-0 text-value-style" cols="12" md="9">
+        :
+        {{
+          dataObj.technicalBrandedFeatures
+            ? dataObj.technicalBrandedFeatures
+            : "---"
+        }}
+      </v-col>
+    </v-row>
+    <v-row class="rowContainerWrapper">
+      <v-col class="pa-0 text-label-style" cols="12" md="3">
+        Aesthetic Design Features
+      </v-col>
+      <v-col class="pa-0 text-value-style" cols="12" md="9">
+        :
+        {{
+          dataObj.aestheticDesignFeatures
+            ? dataObj.aestheticDesignFeatures
+            : "---"
+        }}
+      </v-col>
+    </v-row>
+    <v-row class="rowContainerWrapper">
+      <v-col class="pa-0 text-label-style" cols="12" md="3">
+        Inspection Arrangements
+      </v-col>
+      <v-col class="pa-0 text-value-style" cols="12" md="9">
+        :
+        {{
+          dataObj.inspectionArrangements
+            ? dataObj.inspectionArrangements
+            : "---"
+        }}
+      </v-col>
+    </v-row>
     <v-row
       class="rowContainerWrapper my-2 text-label-style"
       style="font-weight: bold; font-size: 20px; border-bottom: 1px solid black"
