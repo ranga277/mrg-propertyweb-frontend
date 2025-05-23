@@ -263,15 +263,11 @@
         </div>
 
         <div
-          style="
-            display: flex;
-            align-items: start;
-            flex-direction: row;
-          "
+          style="display: flex; align-items: start; flex-direction: row"
           class="mt-0 ml-5"
         >
           <div
-             v-if="filteredStatus !=='REGISTERED'"
+            v-if="filteredStatus !== 'REGISTERED'"
             class="ma-0 pa-0"
             style="
               display: flex;
@@ -302,11 +298,7 @@
                 value="Signed"
                 class="ma-0 pa-0"
               ></v-radio>
-              <v-radio
-                label="All"
-                value=""
-                class="ma-0 pa-0"
-              ></v-radio>
+              <v-radio label="All" value="" class="ma-0 pa-0"></v-radio>
             </v-radio-group>
           </div>
           <div
@@ -762,10 +754,17 @@ export default {
       : PropertyTypeEnums.APARTMENT;
     if (
       this.$route.query.type &&
-      (this.$route.query.searchStr || this.$route.query.page)
+      (this.$route.query.searchStr ||
+        this.$route.query.page ||
+        this.$route.query.filteredStatus ||
+        this.$route.query.cAStatus ||
+        this.$route.query.inspectionStatus)
     ) {
       this.searchStr = this.$route.query.searchStr;
-      this.searchEnterClicked(this.$route.query.page);
+      this.filteredStatus = this.$route.query.filteredStatus;
+        this.cAStatus = this.$route.query.cAStatus;
+        this.inspectionStatus = this.$route.query.inspectionStatus;
+        this.searchEnterClicked(this.$route.query.page);
     }
     this.$router.replace({
       query: {
@@ -938,9 +937,9 @@ export default {
       this.searchStr = "";
       this.currentPage = 1;
       this.filteredStatus = null;
-      this.cAStatus = "",
-      this.inspectionStatus = "",
-      this.setListDataHeaders(this.tabValue);
+      this.cAStatus = "";
+        this.inspectionStatus = "";
+        this.setListDataHeaders(this.tabValue);
       this.getListData(this.tabValue);
     },
     filterStatusValueChanged() {
@@ -1180,6 +1179,9 @@ export default {
         query: {
           last: "p_d",
           searchStr: this.searchStr,
+          filteredStatus: this.filteredStatus,
+          cAStatus: this.cAStatus,
+          inspectionStatus: this.inspectionStatus,
           page: this.currentPage,
         },
       });
@@ -1196,9 +1198,9 @@ export default {
       this.currentPage = 1;
       this.searchStr = "";
       this.filteredStatus = null;
-      this.cAStatus = "",
-      this.inspectionStatus = "",
-      this.getListData(this.tabValue);
+      this.cAStatus = "";
+      this.inspectionStatus = "";
+        this.getListData(this.tabValue);
     },
     reloadList() {
       this.getListData(this.tabValue);
@@ -1415,7 +1417,6 @@ export default {
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
         options.data.filterData = [
-          
           {
             property: "status",
             value: this.filteredStatus,
@@ -1635,7 +1636,6 @@ export default {
             groupingOperator: "OR",
             group: "search",
           },
-          
         ];
       } else {
         options.data.filterData = [
@@ -1705,7 +1705,7 @@ export default {
             operator: this.FilteringOperators.CONTAINS,
             groupingOperator: "OR",
             group: "search",
-          }
+          },
         ];
       }
 
@@ -1803,7 +1803,7 @@ export default {
             operator: this.FilteringOperators.CONTAINS,
             groupingOperator: "OR",
             group: "search",
-          }
+          },
         ];
       } else {
         options.data.filterData = [
@@ -1842,7 +1842,7 @@ export default {
             value: this.inspectionStatus,
             operator: this.FilteringOperators.STRING_EQUAL,
             groupingOperator: "AND",
-          },  
+          },
           {
             property: "propertyId",
             value: this.searchStr,
@@ -1873,7 +1873,7 @@ export default {
             operator: this.FilteringOperators.CONTAINS,
             groupingOperator: "OR",
             group: "search",
-          }
+          },
         ];
       }
 
@@ -1962,7 +1962,7 @@ export default {
             operator: this.FilteringOperators.CONTAINS,
             groupingOperator: "OR",
             group: "search",
-          }
+          },
         ];
       } else {
         options.data.filterData = [
@@ -2032,7 +2032,7 @@ export default {
             operator: this.FilteringOperators.CONTAINS,
             groupingOperator: "OR",
             group: "search",
-          }
+          },
         ];
       }
 
@@ -2130,7 +2130,7 @@ export default {
             operator: this.FilteringOperators.CONTAINS,
             groupingOperator: "OR",
             group: "search",
-          }
+          },
         ];
       } else {
         options.data.filterData = [
@@ -2200,7 +2200,7 @@ export default {
             operator: this.FilteringOperators.CONTAINS,
             groupingOperator: "OR",
             group: "search",
-          }
+          },
         ];
       }
 

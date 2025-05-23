@@ -115,8 +115,8 @@
   </v-dialog>
   <!-- <StateChangeDrawer :showStateChangeDrawer="showStateChangeDrawer" /> -->
 </template>
-  
-  <script>
+
+<script>
 import EventBus from "../commons/EventBus";
 import { mapActions } from "vuex";
 // import StateChangeDrawer from "@/components/StateChangeDrawer.vue";
@@ -233,6 +233,9 @@ export default {
               type: this.$route.params.class,
               last: this.$route.query.last,
               searchStr: this.$route.query.searchStr,
+              filteredStatus: this.$route.query.filteredStatus,
+              cAStatus: this.$route.query.cAStatus,
+              inspectionStatus: this.$route.query.inspectionStatus,
               page: this.$route.query.page,
             },
           });
@@ -293,15 +296,15 @@ export default {
     goToProperyiesPage() {
       switch (this.$route.query.last) {
         case "p_d":
-          console.log(
-            this.$route.params.class,
-            this.$route.query
-          ),
+          console.log(this.$route.params.class, this.$route.query),
             this.$router.push({
               path: "/properties",
               query: {
                 type: this.$route.params.class,
                 searchStr: this.$route.query.searchStr,
+                filteredStatus: this.$route.query.filteredStatus,
+                cAStatus: this.$route.query.cAStatus,
+                inspectionStatus: this.$route.query.inspectionStatus,
                 page: this.$route.query.page,
               },
             });
@@ -335,7 +338,7 @@ export default {
   },
 };
 </script>
-  
+
 <style scoped>
 .Header {
   font-size: 24px;
@@ -378,4 +381,3 @@ export default {
   font-weight: bold;
 }
 </style>
-  
