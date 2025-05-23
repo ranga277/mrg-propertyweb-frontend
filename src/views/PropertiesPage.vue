@@ -459,7 +459,7 @@
                     }"
                   ></div>
                   <div
-                    v-if="!item.recommended"
+                    v-if="item.recommended"
                     :style="{
                       width: '16px',
                       height: '16px',
