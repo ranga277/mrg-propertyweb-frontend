@@ -1165,7 +1165,7 @@ export default {
           propertyCategory: "LAND",
           type: "SELL",
           subject:
-            "SALE OF LAND AT " +
+            "SALE OF LAND PROPERTY AT " +
             (this.propertyDetailObj.addressAssessmentNo
               ? this.propertyDetailObj.addressAssessmentNo + ", "
               : "") +
@@ -1187,7 +1187,7 @@ export default {
           propertyCategory: "LAND",
           type: "RENT",
           subject:
-            "LEASE OF LAND AT " +
+            "LEASE OF LAND PROPERTY AT " +
             (this.propertyDetailObj.addressAssessmentNo
               ? this.propertyDetailObj.addressAssessmentNo + ", "
               : "") +
