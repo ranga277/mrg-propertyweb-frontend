@@ -179,7 +179,8 @@ export default {
       ])
     ) {
       commonKeys.push(CommonEnums.AGREEMENT_CLAUSE);
-      commonKeys.push(CommonEnums.AGREEMENT_TEMPLATE);
+      commonKeys.push(CommonEnums.RENTAL_CA_OUTSTATION);
+      commonKeys.push(CommonEnums.RENTAL_CA_WITHIN_THE_AREA);
       commonKeys.push(CommonEnums.INVENTORY_INFORMATION_DOC);
       commonKeys.push(CommonEnums.USER_GUIDE_DOC);
       commonKeys.push(CommonEnums.LEASE_AGREEMENT_APPOINTMENT_TEMPLATE);
@@ -245,7 +246,7 @@ export default {
       if (val) {
         console.log(val);
         // this.getCommons(val.name);
-        if (this.selectedType === CommonEnums.AGREEMENT_TEMPLATE) {
+        if (this.selectedType === CommonEnums.RENTAL_CA_OUTSTATION || this.selectedType === CommonEnums.RENTAL_CA_WITHIN_THE_AREA) {
           this.editor = `${val.body}`;
         } else {
           this.editor = `${val.value.content}`;
@@ -273,7 +274,7 @@ export default {
         text = text.split("_").join(" ");
         text = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
 
-        if (type === CommonEnums.AGREEMENT_TEMPLATE) {
+        if (type === CommonEnums.RENTAL_CA_OUTSTATION || type === CommonEnums.RENTAL_CA_WITHIN_THE_AREA) {
           documentsObjectList.push({
             text: text,
             value: commonKeys[i],
@@ -336,7 +337,7 @@ export default {
         data: {
           type: type,
           name: name,
-          ...(this.selectedType === CommonEnums.AGREEMENT_TEMPLATE
+          ...(this.selectedType === CommonEnums.RENTAL_CA_OUTSTATION || type === CommonEnums.RENTAL_CA_WITHIN_THE_AREA
             ? { body: value }
             : { value: value }),
         },
@@ -361,7 +362,7 @@ export default {
         data: {
           type: type,
           name: name,
-          ...(this.selectedType === CommonEnums.AGREEMENT_TEMPLATE
+          ...(this.selectedType === CommonEnums.RENTAL_CA_OUTSTATION || type === CommonEnums.RENTAL_CA_WITHIN_THE_AREA
             ? { body: data }
             : { value: data }),
         },
@@ -379,7 +380,7 @@ export default {
     },
 
     saveDocument() {
-      if (this.selectedType == CommonEnums.AGREEMENT_TEMPLATE) {
+      if (this.selectedType == CommonEnums.RENTAL_CA_OUTSTATION || this.selectedType == CommonEnums.RENTAL_CA_WITHIN_THE_AREA) {
         this.updateCommon(
           this.selectedType,
           this.selectedCommonName.name,
@@ -397,10 +398,11 @@ export default {
       this.createNewDocumentDialog = false;
 
       const commonName = this.newDocumentName
-        .split(" ")
-        .join("_")
-        .toUpperCase();
-      if (this.selectedType == CommonEnums.AGREEMENT_TEMPLATE) {
+  .trim() // Remove leading/trailing spaces
+  .split(/\s+/) // Split by any number of spaces
+  .join("_")
+  .toUpperCase();
+      if (this.selectedType == CommonEnums.RENTAL_CA_OUTSTATION || this.selectedType == CommonEnums.RENTAL_CA_WITHIN_THE_AREA) {
         this.createCommon(
           this.selectedType,
           commonName,

@@ -177,11 +177,11 @@
           </div>
         </div> -->
         <div
-          class="pt-4 px-0"
-          style="display: flex; justify-content: center; align-items: center"
+          class="pt-4 px-0 pl-4"
+          style="display: flex; justify-content: start; align-items: center"
         >
           <div
-            style="border: 2px solid #cbcbcb; border-radius: 10px; width: 60%"
+            style="border: 2px solid #cbcbcb; border-radius: 10px; width: 80%"
           >
             <div
               style="
@@ -265,11 +265,10 @@
         <div
           style="
             display: flex;
-            align-items: center;
-            justify-content: space-around;
+            align-items: start;
             flex-direction: row;
           "
-          class="mt-0"
+          class="mt-0 ml-5"
         >
           <div
              v-if="filteredStatus !=='REGISTERED'"
@@ -312,7 +311,7 @@
           </div>
           <div
             div
-            class="ma-0 pa-0"
+            class="ma-0 pa-0 ml-8"
             style="
               display: flex;
               align-items: center;
