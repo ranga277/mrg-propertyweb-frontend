@@ -18,9 +18,9 @@
                 <span class="text-label-style ma-1">:</span>
 
                 <div class="d-flex align-center">
-                  <p style="color: black; font-size: 13px">
+                  <!-- <p style="color: black; font-size: 13px">
                     {{ this.seller ? this.seller.salutation : "" }}
-                  </p>
+                  </p> -->
                   <p style="color: black; font-size: 13px">
                     {{ setSellerName(propertyDetailObj) }}
                   </p>
@@ -51,6 +51,29 @@
           <v-col cols="4" md="4">
             <div class="mt-1">
               <v-select
+                v-model="selectedTemplateType"
+                :items="[
+                  {
+                    name: 'Outstation',
+                    type: CommonEnums.RENTAL_CA_OUTSTATION,
+                  },
+                  {
+                    name: 'Within The Area',
+                    type: CommonEnums.RENTAL_CA_WITHIN_THE_AREA,
+                  },
+                ]"
+                item-title="name"
+                item-value="type"
+                variant="outlined"
+                density="compact"
+                hide-details
+                label="Select Commission Agreement Type"
+                @update:modelValue="getEmailTempalte()"
+              ></v-select>
+            </div>
+            <div class="mt-1">
+              <v-select
+                :disabled="!selectedTemplateType"
                 v-model="selectedEmailType"
                 :items="emailTemplates"
                 item-title="name"
@@ -60,7 +83,18 @@
                 hide-details
                 label="Select Commission Agreement"
                 @update:modelValue="updateText"
-              ></v-select>
+              >
+                <template #item="{ props, item }">
+                  <v-list-item
+                    v-bind="props"
+                    :style="{
+                      backgroundColor: item.raw.color ? item.raw.color : '',
+                    }"
+                  >
+                    <!-- <v-list-item-title>{{ item.raw.name }}</v-list-item-title> -->
+                  </v-list-item>
+                </template>
+              </v-select>
             </div>
           </v-col>
         </v-row>
@@ -97,10 +131,11 @@
                     multiple
                     variant="underlined"
                     chips
-                    closable-chips
+                  
                     hide-selected
                     hide-details
                     density="compact"
+                    readonly
                   >
                   </v-combobox>
                 </div>
@@ -154,9 +189,9 @@
                     multiple
                     variant="underlined"
                     chips
-                    closable-chips
                     density="compact"
                     hide-details
+                    readonly
                   >
                   </v-combobox>
                 </div>
@@ -224,9 +259,9 @@
                     multiple
                     variant="underlined"
                     chips
-                    closable-chips
                     density="compact"
                     hide-details
+                    readonly
                   >
                   </v-combobox>
                 </div>
@@ -254,7 +289,6 @@
                     hide-details
                     variant="underlined"
                     density="compact"
-                    readonly
                     class="pa-0"
                   ></v-text-field>
                 </div>
@@ -365,8 +399,10 @@ export default {
   data() {
     return {
       // emailTypeDescription:"",
+      CommonEnums,
       files: [],
       signature: null,
+      selectedTemplateType: null,
       selectedEmailType: null,
       selectedItem: "",
       primarySetToemails: [],
@@ -390,7 +426,9 @@ export default {
       ccToEmails: [],
       primaryTo: [],
       ccTo: [],
-      IccTo: [],
+      // IccTo: ["thamara.perera@microrsg.com"],
+      IccTo: ["bimsara@bimsara.com", "compliance@bimsara.com"],
+      
 
       emailTypes: [
         { id: 1, name: "Work", description: "This is the description of work" },
@@ -401,7 +439,11 @@ export default {
         },
         { id: 3, name: "Other", description: "This is the Other category" },
       ],
-      emailTemplates: [],
+      emailTemplates: [
+        // {name: "red", color: '#e53935'},
+        // {name: "blue", color: '#1e88e5'},
+        // {name: "None"},
+      ],
 
       seller: null,
       emailContent: {
@@ -445,7 +487,7 @@ export default {
     // isBuyerRequirementMode: Boolean
   },
   mounted() {
-    this.getEmailTempalte();
+    // this.getEmailTempalte();
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
@@ -520,17 +562,18 @@ export default {
       //   ? this.selectedItem.description
       //   : "";
 
-      this.IccTo =
-        this.selectedEmailType &&
-        this.commissionAgreemetICC[this.selectedEmailType]
-          ? this.commissionAgreemetICC[this.selectedEmailType]
-          : [];
+      // this.IccTo =
+      //   this.selectedEmailType &&
+      //   this.commissionAgreemetICC[this.selectedEmailType]
+      //     ? this.commissionAgreemetICC[this.selectedEmailType]
+      //     : [];
       if (sessionStorage.getItem("userEmail")) {
         this.fetchSignature();
       } else {
+        this.selectedTemplateType = null;
         this.selectedEmailType = null;
         this.emailTempalteDetailBody = "";
-        this.IccTo = null;
+        // this.IccTo = null;
         EventBus.emit("showToast", {
           type: "error",
           message: "You are not logged into your Gmail account.",
@@ -739,7 +782,7 @@ export default {
             this.files = [];
             this.primaryTo = this.primaryToEmails;
             this.ccTo = this.ccToEmails;
-            this.IccTo = null;
+            // this.IccTo = null;
           },
           (error) => {
             EventBus.emit("showToast", {
@@ -910,9 +953,11 @@ export default {
       this.ccTo = this.ccToEmails;
     },
     getEmailTempalte() {
+      this.emailTemplates = [];
+      this.selectedEmailType = null;
       const options = {
         data: {
-          type: CommonEnums.AGREEMENT_TEMPLATE,
+          type: this.selectedTemplateType,
         },
       };
 
@@ -929,6 +974,19 @@ export default {
               name: text,
               type: response.data[i],
             });
+            //[ "COMBINED_EX_VS_NE", "EXCLUSIVE_", "NON_EXCLUSIVE", "PRIVATE_NE" ]
+            const colorMap = {
+              COMBINED_EX_VS_NE: "#ADD8E6", // light blue
+              EXCLUSIVE_: "#F08080", // light coral 
+              NON_EXCLUSIVE: "#90EE90", // light green
+              PRIVATE_NE: "#FAFAD2", // light yellow
+            };
+
+            this.emailTemplates.forEach((template) => {
+              if (colorMap[template.type]) {
+                template.color = colorMap[template.type];
+              }
+            });
           }
           // this.emailTemplates = response.data;
         },
@@ -942,7 +1000,7 @@ export default {
 
       const options = {
         data: {
-          type: CommonEnums.AGREEMENT_TEMPLATE,
+          type: this.selectedTemplateType,
           name: this.selectedEmailType,
         },
       };
@@ -1026,7 +1084,7 @@ export default {
           propertyCategory: "HOUSE",
           type: "SELL",
           subject:
-            "SALE OF HOUSE AT" +
+            "SALE OF HOUSE PROPERTY AT " +
             (this.propertyDetailObj.addressAssessmentNo
               ? this.propertyDetailObj.addressAssessmentNo + ", "
               : "") +
@@ -1038,17 +1096,17 @@ export default {
               : "") +
             (this.propertyDetailObj.sellerSalutation &&
             this.propertyDetailObj.sellerName
-              ? "- OWNED BY " + this.setSellerName(this.propertyDetailObj)
+              ? " OWNED BY " + this.setSellerName(this.propertyDetailObj)
               : "") +
             (this.propertyDetailObj.propertyId
-              ? "(" + this.propertyDetailObj.propertyId + ")"
+              ? " (OUR REF: " + this.propertyDetailObj.propertyId + ")"
               : ""),
         },
         {
           propertyCategory: "HOUSE",
           type: "RENT",
           subject:
-            "LEASE OF HOUSE AT " +
+            "LEASE OF HOUSE PROPERTY AT " +
             (this.propertyDetailObj.addressAssessmentNo
               ? this.propertyDetailObj.addressAssessmentNo + ", "
               : "") +
@@ -1060,39 +1118,38 @@ export default {
               : "") +
             (this.propertyDetailObj.sellerSalutation &&
             this.propertyDetailObj.sellerName
-              ? "- OWNED BY " + this.setSellerName(this.propertyDetailObj)
+              ? " OWNED BY " + this.setSellerName(this.propertyDetailObj)
               : "") +
             (this.propertyDetailObj.propertyId
-              ? "(" + this.propertyDetailObj.propertyId + ")"
+              ? " (OUR REF: " + this.propertyDetailObj.propertyId + ")"
               : ""),
         },
         {
           propertyCategory: "APARTMENT",
           type: "SELL",
           subject:
-            "SALE OF APARTMENT AT " +
-            // (this.project?.address? this.project.address  : "") +
-
+            "SALE OF APARTMENT PROPERTY AT " +
+            (this.project?.address ? this.project.address : "") +
             (this.propertyDetailObj.sellerSalutation &&
             this.propertyDetailObj.sellerName
-              ? "- OWNED BY " + this.setSellerName(this.propertyDetailObj)
+              ? " OWNED BY " + this.setSellerName(this.propertyDetailObj)
               : "") +
             (this.propertyDetailObj.propertyId
-              ? "(" + this.propertyDetailObj.propertyId + ")"
+              ? " (OUR REF: " + this.propertyDetailObj.propertyId + ")"
               : ""),
         },
         {
           propertyCategory: "APARTMENT",
           type: "RENT",
           subject:
-            "LEASE OF APARTMENT AT " +
+            "LEASE OF APARTMENT PROPERTY AT " +
             (this.project?.address ? this.project.address : "") +
             (this.propertyDetailObj.sellerSalutation &&
             this.propertyDetailObj.sellerName
-              ? "- OWNED BY " + this.setSellerName(this.propertyDetailObj)
+              ? " OWNED BY " + this.setSellerName(this.propertyDetailObj)
               : "") +
             (this.propertyDetailObj.propertyId
-              ? " (" + this.propertyDetailObj.propertyId + ")"
+              ? " (OUR REF: " + this.propertyDetailObj.propertyId + ")"
               : ""),
         },
         {
