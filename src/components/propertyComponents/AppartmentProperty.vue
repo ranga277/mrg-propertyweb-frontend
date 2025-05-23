@@ -665,6 +665,13 @@
                           density="compact"
                           label="Location Verified"
                         ></v-checkbox>
+                        <v-checkbox
+                          hide-details
+                          :color="primaryColor"
+                          v-model="requestObj.recommended"
+                          density="compact"
+                          label="Recommended"
+                        ></v-checkbox>
                       </div>
                     </v-col>
                   </v-row>

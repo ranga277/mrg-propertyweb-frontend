@@ -426,7 +426,7 @@ export default {
       ccToEmails: [],
       primaryTo: [],
       ccTo: [],
-      // IccTo: ["thamara.perera@microrsg.com"],
+      // IccTo: [],
       IccTo: ["bimsara@bimsara.com", "compliance@bimsara.com"],
       
 
@@ -970,6 +970,15 @@ export default {
             let text = response.data[i];
             text = text.split("_").join(" ");
             text = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+            if (response.data[i] == "COMBINED_EX_VS_NE") {
+            text = "Combined EX Vs NE"
+          } else if (response.data[i] == "EXCLUSIVE") {
+            text = "Exclusive"
+          } else if (response.data[i] == "NON_EXCLUSIVE") {
+            text = "Non Exclusive"
+          } else if (response.data[i] == "PRIVATE_NE") {
+            text = "Private NE"
+          }
             this.emailTemplates.push({
               name: text,
               type: response.data[i],
@@ -977,7 +986,7 @@ export default {
             //[ "COMBINED_EX_VS_NE", "EXCLUSIVE_", "NON_EXCLUSIVE", "PRIVATE_NE" ]
             const colorMap = {
               COMBINED_EX_VS_NE: "#ADD8E6", // light blue
-              EXCLUSIVE_: "#F08080", // light coral 
+              EXCLUSIVE: "#F08080", // light coral 
               NON_EXCLUSIVE: "#90EE90", // light green
               PRIVATE_NE: "#FAFAD2", // light yellow
             };
@@ -1096,10 +1105,10 @@ export default {
               : "") +
             (this.propertyDetailObj.sellerSalutation &&
             this.propertyDetailObj.sellerName
-              ? " OWNED BY " + this.setSellerName(this.propertyDetailObj)
+              ? " - OWNED BY " + this.setSellerName(this.propertyDetailObj)
               : "") +
             (this.propertyDetailObj.propertyId
-              ? " (OUR REF: " + this.propertyDetailObj.propertyId + ")"
+              ? " - (PROPERTY ID: " + this.propertyDetailObj.propertyId + ")"
               : ""),
         },
         {
@@ -1118,10 +1127,10 @@ export default {
               : "") +
             (this.propertyDetailObj.sellerSalutation &&
             this.propertyDetailObj.sellerName
-              ? " OWNED BY " + this.setSellerName(this.propertyDetailObj)
+              ? " - OWNED BY " + this.setSellerName(this.propertyDetailObj)
               : "") +
             (this.propertyDetailObj.propertyId
-              ? " (OUR REF: " + this.propertyDetailObj.propertyId + ")"
+              ? " - (PROPERTY ID: " + this.propertyDetailObj.propertyId + ")"
               : ""),
         },
         {
@@ -1132,10 +1141,10 @@ export default {
             (this.project?.address ? this.project.address : "") +
             (this.propertyDetailObj.sellerSalutation &&
             this.propertyDetailObj.sellerName
-              ? " OWNED BY " + this.setSellerName(this.propertyDetailObj)
+              ? " - OWNED BY " + this.setSellerName(this.propertyDetailObj)
               : "") +
             (this.propertyDetailObj.propertyId
-              ? " (OUR REF: " + this.propertyDetailObj.propertyId + ")"
+              ? " - (PROPERTY ID: " + this.propertyDetailObj.propertyId + ")"
               : ""),
         },
         {
@@ -1146,10 +1155,10 @@ export default {
             (this.project?.address ? this.project.address : "") +
             (this.propertyDetailObj.sellerSalutation &&
             this.propertyDetailObj.sellerName
-              ? " OWNED BY " + this.setSellerName(this.propertyDetailObj)
+              ? " - OWNED BY " + this.setSellerName(this.propertyDetailObj)
               : "") +
             (this.propertyDetailObj.propertyId
-              ? " (OUR REF: " + this.propertyDetailObj.propertyId + ")"
+              ? " - (PROPERTY ID: " + this.propertyDetailObj.propertyId + ")"
               : ""),
         },
         {
@@ -1168,10 +1177,10 @@ export default {
               : "") +
             (this.propertyDetailObj.sellerSalutation &&
             this.propertyDetailObj.sellerName
-              ? "- OWNED BY " + this.setSellerName(this.propertyDetailObj)
+              ? " - OWNED BY " + this.setSellerName(this.propertyDetailObj)
               : "") +
             (this.propertyDetailObj.propertyId
-              ? "(" + this.propertyDetailObj.propertyId + ")"
+              ? " - (PROPERTY ID: " + this.propertyDetailObj.propertyId + ")"
               : ""),
         },
         {
@@ -1190,10 +1199,10 @@ export default {
               : "") +
             (this.propertyDetailObj.sellerSalutation &&
             this.propertyDetailObj.sellerName
-              ? "- OWNED BY " + this.setSellerName(this.propertyDetailObj)
+              ? " - OWNED BY " + this.setSellerName(this.propertyDetailObj)
               : "") +
             (this.propertyDetailObj.propertyId
-              ? "(" + this.propertyDetailObj.propertyId + ")"
+              ? " - (PROPERTY ID: " + this.propertyDetailObj.propertyId + ")"
               : ""),
         },
       ];
