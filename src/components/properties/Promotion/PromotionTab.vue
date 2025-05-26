@@ -4746,94 +4746,57 @@
       </v-toolbar>
       <v-card-text class="mt-4 pb-0">
         <div
-          style="
-            display: flex;
-            flex-direction: column;
-            flex: 1 0 auto;
-            border-radius: 10px;
-          "
-          class="main-v-card-border-color-class mt-2"
-        >
-          <v-data-table
-            show-select
+  style="display: flex; flex-direction: column; flex: 1 0 auto; border-radius: 10px"
+  class="main-v-card-border-color-class mt-2"
+>
+  <v-container fluid style="overflow-y: auto; height: 500px">
+    <v-row dense>
+      <v-col
+        v-for="item in propertyImages"
+        :key="item.documentId"
+        cols="6"
+        class="d-flex flex-column align-center"
+      >
+        <div style="position: relative; width: 100%">
+          <!-- Checkbox in top-left -->
+          <v-checkbox
             v-model="selectedPropertyImages"
-            style="flex: 1 0 auto; overflow-y: auto; height: 500px"
-            :headers="propertyImagesTableHeaders"
-            :loading="loading"
-            :items="propertyImages"
-            :fixed-header="true"
-            class="custom-table"
-            hide-default-footer
-            hide-default-header
-            select-strategy="all"
-            :items-per-page="-1"
+            :value="item"
+            class="pa-0 ma-0"
+            style="position: absolute; top: 8px; left: 8px; z-index: 2; background-color: white; border-radius: 4px"
+            hide-details
+            multiple
+          ></v-checkbox>
+
+          <!-- Media rendering -->
+          <div
+            v-if="item.mediaType === 'image'"
+            @click.stop="viewDocument(item)"
+            style="cursor: pointer"
           >
-            <!-- Multi-Selection Checkbox Fix -->
-            <template v-slot:[`item.data-table-select`]="{ item }">
-              <v-checkbox
-                v-model="selectedPropertyImages"
-                :value="item"
-                multiple
-              ></v-checkbox>
-            </template>
+            <v-img
+              :src="getMedia(item.documentId, true)"
+              aspect-ratio="1.5"
+              class="rounded-lg"
+              width="100%"
+            ></v-img>
+          </div>
 
-            <!-- Icons Based on Media Type -->
-            <template v-slot:[`item.name`]="props">
-              <!-- <v-img
-                width="50"
-                v-if="
-                  props.item.status == 'NEW' && props.item.received == false
-                "
-                src="@/assets/img/emptyDocIcon.svg"
-              ></v-img>
-              <v-img
-                width="50"
-                v-else-if="props.item.mediaType == 'pdf'"
-                src="@/assets/img/pdfIcon.svg"
-              ></v-img>
-              <v-img
-                width="50"
-                v-else-if="props.item.mediaType == 'image'"
-                src="@/assets/img/docIcon.svg"
-              ></v-img> -->
+          <div v-else-if="item.mediaType === 'pdf'">
+            <v-img src="@/assets/img/pdfIcon.svg" width="100%"></v-img>
+            <p class="text-center">PDF</p>
+          </div>
 
-              <div
-                v-if="props.item.mediaType === 'image'"
-                @click.stop="viewDocument(props.item)"
-              >
-                <v-img
-                  :src="getMedia(props.item.documentId, true)"
-                  aspect-ratio="1.5"
-                  class="rounded-lg"
-                  width="100%"
-                >
-                </v-img>
-              </div>
-
-              <div v-else-if="props.item.mediaType === 'pdf'">
-                <v-img src="@/assets/img/pdfIcon.svg" width="100%"></v-img>
-                <p>pdf</p>
-              </div>
-              <div v-else>
-                <v-img width="100%" src="@/assets/img/emptyDocIcon.svg"></v-img>
-                <p>Doc</p>
-              </div>
-            </template>
-
-            <!-- Actions Section -->
-            <template v-slot:[`item.action`]="props">
-              <div
-                v-if="props"
-                style="
-                  display: flex;
-                  align-items: center;
-                  gap: 5%;
-                  flex-wrap: wrap;
-                "
-              ></div>
-            </template>
-          </v-data-table>
+          <div v-else>
+            <v-img src="@/assets/img/emptyDocIcon.svg" width="100%"></v-img>
+            <p class="text-center">Doc</p>
+          </div>
         </div>
+      </v-col>
+    </v-row>
+  </v-container>
+</div>
+
       </v-card-text>
       <v-card-actions class="px-9 pb-4 mt-5">
         <v-btn
@@ -5561,7 +5524,7 @@ import AdContentPopup from "./AdContentPopup.vue";
 import { QuillEditor } from "@vueup/vue-quill";
 import AddToCommunicationTrailDrawer from "./AddToCommunicationTrailDrawer.vue";
 import { mapGetters } from "vuex";
-import { UserRoleEnums } from "@/commons/enums";
+// import { UserRoleEnums } from "@/commons/enums";
 //import { ref } from 'vue';
 
 export default {
@@ -5925,9 +5888,9 @@ export default {
   emits: ["addButtonDisable", "updatePromotionsList"],
   async created() {
     console.log("PropertyDetailObj:", this.propertyDetailObj);
-    this.isSTAFF =
-      this.getUser.roles.includes(UserRoleEnums.STAFF) ||
-      this.getUser.roles.includes(UserRoleEnums.DATA_ENTRY);
+    // this.isSTAFF =
+    //   this.getUser.roles.includes(UserRoleEnums.STAFF) ||
+    //   this.getUser.roles.includes(UserRoleEnums.DATA_ENTRY);
     //console.log("Created item publishTime", this.item.publishTime);
     if (this.item.publishTime) {
       this.prePublishTime = this.item.publishTime;
