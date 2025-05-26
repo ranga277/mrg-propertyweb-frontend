@@ -337,6 +337,8 @@ export default {
         "commissionAgreementInformedMethod",
         "promotionalTargetBudget",
         "promotionDeadline",
+        "locationVerified",
+        "recommended"
       ]);
 
       return hiddenKeys.has(key);

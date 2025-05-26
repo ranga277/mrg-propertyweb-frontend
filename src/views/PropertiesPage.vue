@@ -617,15 +617,17 @@ export default {
       primaryColor: ColorVariables.mainTxtColor,
       items: [],
       loading: false,
-      itemsPerPage: 7,
+      itemsPerPage: 20,
       headers: [
-        { title: "Image", key: "imageUrl", width: "120px" },
-        { title: "ID", key: "propertyId" },
+        //{ title: "Image", key: "imageUrl", width: "120px" },
+        { title: "ID", key: "propertyId", minWidth: "120px"},
         { title: "Seller Name", key: "sellerName", minWidth: "200px" },
+        { title: "Seller No.", key: "sellerMobile", minWidth: "100px" },
+        
         { title: "Project Name", key: "projectName", minWidth: "200px" },
         { title: "Area/City", key: "locationCity" },
         // { title: "Seller Status", key: "ownership", minWidth: "200px" },
-        { title: "Property Grade", key: "propertyGrade", minWidth: "200px" },
+        { title: "Property Grade", key: "propertyGrade", minWidth: "75px" },
 
         // { title: "Owners", key: "owners" },
         // { title: "Note", key: "note" },
@@ -980,16 +982,17 @@ export default {
       switch (tabValue) {
         case PropertyTypeEnums.APARTMENT:
           this.headers = [
-            { title: "Image", key: "imageUrl", width: "120px" },
-            { title: "ID", key: "propertyId" },
+            // { title: "Image", key: "imageUrl", width: "120px" },
+            { title: "ID", key: "propertyId",minWidth: "120px" },
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
+            { title: "Seller No.", key: "sellerMobile", minWidth: "100px" },
             { title: "Project Name", key: "projectName", minWidth: "200px" },
             { title: "Area/City", key: "locationCity" },
             // { title: "Seller Status", key: "ownership", minWidth: "200px" },
             {
               title: "Property Grade",
               key: "propertyGrade",
-              minWidth: "200px",
+              minWidth: "75px",
             },
             // { title: "Owners", key: "owners" },
             // { title: "Note", key: "note" },
@@ -1040,7 +1043,7 @@ export default {
             //   key: "managementFee",
             //   minWidth: "200px",
             // },
-            { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
+            { title: "Sales Division", key: "rentOrSell", minWidth: "75px" },
             { title: "Status", key: "status" },
             // {
             //   title: "Created At",
@@ -1060,21 +1063,22 @@ export default {
           break;
         case PropertyTypeEnums.LAND:
           this.headers = [
-            { title: "Image", key: "imageUrl", width: "120px" },
-            { title: "ID", key: "propertyId" },
+            // { title: "Image", key: "imageUrl", width: "120px" },
+            { title: "ID", key: "propertyId",minWidth: "120px" },
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
+            { title: "Seller No.", key: "sellerMobile", minWidth: "100px" },
             // { title: "Project Name", key: "projectName", minWidth: "200px" },
-            { title: "Address", key: "address", minWidth: "200px" },
+            // { title: "Address", key: "address", minWidth: "100px" },
             { title: "Area/City", key: "locationCity" },
             // { title: "Seller Status", key: "ownership", minWidth: "200px" },
             {
               title: "Property Grade",
               key: "propertyGrade",
-              minWidth: "200px",
+              minWidth: "75x",
             },
             // { title: "Owners", key: "owners" },
             // { title: "Note", key: "note" },
-            { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
+            { title: "Sales Division", key: "rentOrSell", minWidth: "75px" },
             { title: "Status", key: "status" },
             {
               title: "Land Perch",
@@ -1116,22 +1120,23 @@ export default {
           break;
         case PropertyTypeEnums.HOUSE:
           this.headers = [
-            { title: "Image", key: "imageUrl", width: "120px" },
-            { title: "ID", key: "propertyId" },
+            // { title: "Image", key: "imageUrl", width: "120px" },
+            { title: "ID", key: "propertyId",minWidth: "120px" },
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
+            { title: "Seller No.", key: "sellerMobile", minWidth: "100px" },
             // { title: "Project Name", key: "projectName", minWidth: "200px" },
-            { title: "Address", key: "address", minWidth: "200px" },
+            // { title: "Address", key: "address", minWidth: "200px" },
             { title: "Area/City", key: "locationCity" },
             // { title: "Seller Status", key: "ownership", minWidth: "200px" },
             {
               title: "Property Grade",
               key: "propertyGrade",
-              minWidth: "200px",
+              minWidth: "75px",
             },
             // { title: "Owners", key: "owners" },
             // { title: "Note", key: "note" },
             // { title: "Condition", key: "condition", minWidth: "200px" },
-            { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
+            { title: "Sales Division", key: "rentOrSell", minWidth: "75px" },
             { title: "Status", key: "status" },
             // { title: "Sqft Area", key: "houseAreaSqft" },
             // {
