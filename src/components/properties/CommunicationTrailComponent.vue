@@ -30,6 +30,7 @@
                   UserRoleEnums.MANAGER,
                   UserRoleEnums.BDE,
                   UserRoleEnums.FRANCHISEE,
+                  UserRoleEnums.STAFF,
                   UserRoleEnums.TC,
                 ])
               "
@@ -343,6 +344,7 @@
                         UserRoleEnums.MANAGER,
                         UserRoleEnums.BDE,
                         UserRoleEnums.FRANCHISEE,
+                        UserRoleEnums.STAFF,
                       ])
                     "
                     class="ml-auto"
@@ -1045,6 +1047,7 @@
                 UserRoleEnums.MANAGER,
                 UserRoleEnums.BDE,
                 UserRoleEnums.FRANCHISEE,
+                UserRoleEnums.STAFF,
                 UserRoleEnums.TC,
               ])
             "

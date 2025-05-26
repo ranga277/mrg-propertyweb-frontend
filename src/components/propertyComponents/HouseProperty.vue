@@ -58,6 +58,7 @@
                                   UserRoleEnums.CEO,
                                   UserRoleEnums.MANAGER,
                                   UserRoleEnums.DATA_ENTRY,
+                                  UserRoleEnums.STAFF,
                                 ]) ||
                                 (checkUserPermissions([
                                   UserRoleEnums.BDE,
@@ -85,6 +86,7 @@
                                   UserRoleEnums.CEO,
                                   UserRoleEnums.MANAGER,
                                   UserRoleEnums.DATA_ENTRY,
+                                  UserRoleEnums.STAFF,
                                 ]) ||
                                 (checkUserPermissions([
                                   UserRoleEnums.BDE,
