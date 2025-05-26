@@ -9,6 +9,7 @@
           UserRoleEnums.MANAGER,
           UserRoleEnums.TC,
           UserRoleEnums.BDE,
+          UserRoleEnums.STAFF,
           UserRoleEnums.FRANCHISEE,
           UserRoleEnums.DATA_ENTRY,
         ])

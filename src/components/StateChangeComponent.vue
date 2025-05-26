@@ -43,6 +43,7 @@
             UserRoleEnums.CEO,
             UserRoleEnums.MANAGER,
             UserRoleEnums.FRANCHISEE,
+            UserRoleEnums.STAFF,
             UserRoleEnums.BDE,
           ])
         "
@@ -138,6 +139,7 @@ export default {
                   UserRoleEnums.MANAGER,
                   UserRoleEnums.BDE,
                   UserRoleEnums.FRANCHISEE,
+                  UserRoleEnums.STAFF,
                 ];
               } else if (element.value == SellerStatusEnums.INACTIVE) {
                 element.rolesPermission = [
@@ -150,6 +152,7 @@ export default {
                   UserRoleEnums.MANAGER,
                   UserRoleEnums.BDE,
                   UserRoleEnums.FRANCHISEE,
+                  UserRoleEnums.STAFF,
                 ];
               }
             });
@@ -183,6 +186,7 @@ export default {
                   UserRoleEnums.MANAGER,
                   UserRoleEnums.BDE,
                   UserRoleEnums.FRANCHISEE,
+                  UserRoleEnums.STAFF,
                 ];
               } else if (element.value == BuyerStatusEnums.BUYER_ENGAGED) {
                 element.rolesPermission = [
@@ -190,6 +194,7 @@ export default {
                   UserRoleEnums.MANAGER,
                   UserRoleEnums.BDE,
                   UserRoleEnums.FRANCHISEE,
+                  UserRoleEnums.STAFF,
                 ];
               } else if (element.value == BuyerStatusEnums.INACTIVE) {
                 element.rolesPermission = [
@@ -202,6 +207,7 @@ export default {
                   UserRoleEnums.MANAGER,
                   UserRoleEnums.BDE,
                   UserRoleEnums.FRANCHISEE,
+                  UserRoleEnums.STAFF,
                   UserRoleEnums.DATA_ENTRY,
                 ];
               }
