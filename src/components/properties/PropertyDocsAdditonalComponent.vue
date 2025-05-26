@@ -11,6 +11,7 @@
           UserRoleEnums.CEO,
           UserRoleEnums.MANAGER,
           UserRoleEnums.BDE,
+          UserRoleEnums.STAFF,
           UserRoleEnums.FRANCHISEE,
           UserRoleEnums.TC,
         ]) && hasEditPropertyAccess(propertyDetailObj)

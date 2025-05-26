@@ -13,7 +13,7 @@
     @update:modelValue="tabChanged"
   >
     <v-tab>By Coordinates</v-tab>
-    <v-tab disabled>By Link</v-tab>
+    <v-tab >By Link</v-tab>
     <v-tab>By Current Location</v-tab>
     <v-tab>By Manually</v-tab>
   </v-tabs>
@@ -43,8 +43,9 @@
       v-model="sharedLocationLink"
       placeholder="Paste shared location link here"
     ></v-text-field>
+    <v-btn @click="addPinFromLink">Add Pin</v-btn>
   </div>
-  <!-- <v-btn @click="addPinFromLink">Add Pin</v-btn> -->
+  
 
   <div class="mt-2" v-if="selectedTab == 3">
     Enter the city where you will select the pin location on the map
@@ -295,6 +296,15 @@ export default {
             lat: match[1],
             lng: match[2],
           };
+          this.coordinateInput = "";
+          const [, latStr, lngStr] = match;
+  const lat = parseFloat(latStr);
+  const lng = parseFloat(lngStr);
+
+  this.addNewLocation(lat, lng);
+  this.mapCenter = { lat, lng };
+  this.mapZoom = 16;
+  // console.log({ lat, lng });
           console.log(obj);
         } else {
           console.error("Coordinates not found in the URL");

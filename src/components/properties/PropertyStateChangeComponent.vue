@@ -343,6 +343,7 @@ export default {
                   UserRoleEnums.MANAGER,
                   UserRoleEnums.BDE,
                   UserRoleEnums.FRANCHISEE,
+                  UserRoleEnums.STAFF
                 ];
               } else if (
                 element.value == PropertyStatusEnums.TRANSACTION_PENDING
@@ -369,6 +370,7 @@ export default {
                   UserRoleEnums.MANAGER,
                   UserRoleEnums.BDE,
                   UserRoleEnums.FRANCHISEE,
+                  UserRoleEnums.STAFF,
                   UserRoleEnums.DATA_ENTRY,
                 ];
               } else if (
@@ -385,6 +387,7 @@ export default {
                   UserRoleEnums.MANAGER,
                   UserRoleEnums.BDE,
                   UserRoleEnums.FRANCHISEE,
+                  UserRoleEnums.STAFF,
                 ];
               } else if (element.value == PropertyStatusEnums.SALE_CONFIRMED) {
                 element.rolesPermission = [
@@ -398,6 +401,7 @@ export default {
                   UserRoleEnums.MANAGER,
                   UserRoleEnums.BDE,
                   UserRoleEnums.FRANCHISEE,
+                  UserRoleEnums.STAFF,
                 ];
               }
             });

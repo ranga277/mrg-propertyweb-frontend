@@ -275,11 +275,8 @@
     outline: none;
     border: 1px solid gainsboro;
     min-height: 100px;
-    font-size: 12px;
-    text-align: center; /* Centers text horizontally */
+    font-size: 14px;
     display: flex;
-    align-items: center; /* Centers text vertically */
-    justify-content: center;
     padding: 10px;
   "
   class="rounded-lg pa-2"
