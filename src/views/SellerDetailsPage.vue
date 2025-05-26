@@ -31,6 +31,7 @@
             <v-btn
               v-if="
                 checkUserPermissions([
+                  UserRoleEnums.STAFF,
                   UserRoleEnums.CEO,
                   UserRoleEnums.MANAGER,
                   UserRoleEnums.FRANCHISEE,
@@ -584,6 +585,7 @@
                         UserRoleEnums.CEO,
                         UserRoleEnums.MANAGER,
                         UserRoleEnums.BDE,
+                        UserRoleEnums.STAFF,
                         UserRoleEnums.FRANCHISEE,
                         UserRoleEnums.DATA_ENTRY,
                       ])

@@ -177,6 +177,7 @@ export default {
           baseColor: "#3A3A3A",
           redirect: "/sellers",
           permission: [
+            UserRoleEnums.STAFF,
             UserRoleEnums.BDE,
             UserRoleEnums.TC,
             UserRoleEnums.CEO,
