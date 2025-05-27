@@ -237,8 +237,8 @@
                   @click:append-inner="searchEnterClicked"
                   :placeholder="
                     tabValue == PropertyTypeEnums.APARTMENT
-                      ? 'ID | Seller Name | Project Name | Area/City'
-                      : 'ID | Seller Name | Area/City | Town'
+                      ? 'ID | Seller Name | Seller Mobile | Project Name | Area/City '
+                      : 'ID | Seller Name | Seller Mobile | Area/City | Town '
                   "
                   append-inner-icon="mdi-magnify"
                 >
@@ -1310,6 +1310,13 @@ export default {
             group: "search",
           },
           {
+            property: "primaryContactNumber",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
             property: "projectName",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
@@ -1374,6 +1381,13 @@ export default {
           },
           {
             property: "sellerName",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "primaryContactNumber",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             groupingOperator: "OR",
@@ -1478,6 +1492,13 @@ export default {
             group: "search",
           },
           {
+            property: "primaryContactNumber",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
             property: "projectName",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
@@ -1491,6 +1512,7 @@ export default {
             groupingOperator: "OR",
             group: "search",
           },
+          
         ];
       } else {
         options.data.filterData = [
@@ -1543,6 +1565,13 @@ export default {
           },
           {
             property: "sellerName",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "primaryContactNumber",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             groupingOperator: "OR",
@@ -1638,6 +1667,13 @@ export default {
             group: "search",
           },
           {
+            property: "primaryContactNumber",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
             property: "locationCity",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
@@ -1702,6 +1738,13 @@ export default {
           },
           {
             property: "sellerName",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "primaryContactNumber",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             groupingOperator: "OR",
@@ -1806,6 +1849,13 @@ export default {
             group: "search",
           },
           {
+            property: "primaryContactNumber",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
             property: "locationCity",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
@@ -1870,6 +1920,13 @@ export default {
           },
           {
             property: "sellerName",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "primaryContactNumber",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             groupingOperator: "OR",
@@ -1965,6 +2022,13 @@ export default {
             group: "search",
           },
           {
+            property: "primaryContactNumber",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
             property: "locationCity",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
@@ -2029,6 +2093,13 @@ export default {
           },
           {
             property: "sellerName",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "primaryContactNumber",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             groupingOperator: "OR",
@@ -2133,6 +2204,13 @@ export default {
             group: "search",
           },
           {
+            property: "primaryContactNumber",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
             property: "locationCity",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
@@ -2197,6 +2275,13 @@ export default {
           },
           {
             property: "sellerName",
+            value: this.searchStr,
+            operator: this.FilteringOperators.CONTAINS,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "primaryContactNumber",
             value: this.searchStr,
             operator: this.FilteringOperators.CONTAINS,
             groupingOperator: "OR",
