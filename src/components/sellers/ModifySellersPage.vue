@@ -134,7 +134,13 @@
                             hide-details
                             max-width="125px"
                             v-on:keypress="isNumberPhoneNumber($event)"
-                            @paste="(e) => onPastePhoneNumber(e, 'sourceData.contactNumber')"
+                            @paste="
+                              (e) =>
+                                onPastePhoneNumber(
+                                  e,
+                                  'sourceData.contactNumber'
+                                )
+                            "
                           ></v-text-field>
                         </div>
                       </v-col>
@@ -187,6 +193,24 @@
                             </div>
                           </div>
                         </v-radio-group>
+                      </div>
+                    </div>
+                  </v-col>
+                  <v-col cols="12" md="12" class="pb-0">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 3%">
+                      <div
+                        class="label-text-style"
+                        style="display: flex; gap: 5px"
+                      >
+                        Broker
+                      </div>
+                      <div>
+                        <v-checkbox
+                          :color="primaryColor"
+                          v-model="broker"
+                          hide-details
+                          density="compact"
+                        ></v-checkbox>
                       </div>
                     </div>
                   </v-col>
@@ -290,7 +314,9 @@
                               required
                               @update:modelValue="primaryContactChanged"
                               v-on:keypress="isNumberPhoneNumber($event)"
-                              @paste="(e) => onPastePhoneNumber(e, 'primaryContact')"
+                              @paste="
+                                (e) => onPastePhoneNumber(e, 'primaryContact')
+                              "
                             ></v-text-field>
                           </div>
                         </div>
@@ -334,7 +360,9 @@
                               hide-details
                               :readonly="sameAsMobile"
                               v-on:keypress="isNumberPhoneNumber($event)"
-                              @paste="(e) => onPastePhoneNumber(e, 'whatsAppNumber')"
+                              @paste="
+                                (e) => onPastePhoneNumber(e, 'whatsAppNumber')
+                              "
                             ></v-text-field>
                             <div
                               style="
@@ -408,7 +436,13 @@
                         hide-details
                         style="max-width: 140px"
                         v-on:keypress="isNumberPhoneNumber($event)"
-                        @paste="(e) => onPastePhoneNumber(e, `contactNumbers[${index}].contactNumber`)"
+                        @paste="
+                          (e) =>
+                            onPastePhoneNumber(
+                              e,
+                              `contactNumbers[${index}].contactNumber`
+                            )
+                        "
                       ></v-text-field>
                       <v-icon
                         class="mb-2"
@@ -461,7 +495,6 @@
                         clearable
                         placeholder="Select email type"
                         style="max-width: 170px; width: min-content"
-                        
                       ></v-select>
                       <!-- :rules="requiredRule"
                         required -->
@@ -1243,6 +1276,7 @@ export default {
       idTypes: ["NIC", "Passport Number", "BR"],
       requiredRule: [(v) => !!v || "*Required"],
       type: "PERSONAL",
+      broker: false,
       salutation: "Mr.",
       authorizedPerson: "",
       salutationList: CommonFunctions.getSalutationsList(),
@@ -1330,8 +1364,8 @@ export default {
       e.preventDefault();
     },
     sanitizePhoneNumberInput(value) {
-  return value.replace(/[^\d+]/g, '');
-},
+      return value.replace(/[^\d+]/g, "");
+    },
     onPastePhoneNumber(e, type) {
       e.preventDefault();
       const pastedText = (e.clipboardData || window.clipboardData).getData(
@@ -1345,7 +1379,7 @@ export default {
         el.value.substring(0, start) + sanitizedText + el.value.substring(end);
 
       // Parse dot path like 'requestObj.sourceData.contactNumber'
-      const keys = type.replace(/\[(\d+)\]/g, '.$1').split('.');
+      const keys = type.replace(/\[(\d+)\]/g, ".$1").split(".");
       const lastKey = keys.pop();
       let target = this;
       for (const key of keys) {
@@ -1707,6 +1741,7 @@ export default {
           this.type = res.data.type;
           this.salutation = res.data.salutation;
           this.authorizedPerson = res.data.authorizedPerson;
+          this.broker = res.data.broker;
           this.fullName = res.data.fullName;
           this.primaryContact = res.data.primaryContactNumber;
           this.whatsAppNumber = res.data.whatsAppNumber;
@@ -1818,8 +1853,7 @@ export default {
         // (this.type == "PERSONAL" ||
         //   (this.type == "COOPERATE" && this.authorizedPerson)) &&
         (!this.overseasNumber.contactNumber ||
-          (this.overseasNumber.contactNumber &&
-            this.overseasNumber.timeZone)) 
+          (this.overseasNumber.contactNumber && this.overseasNumber.timeZone))
         //&&
         // (this.emails.length > 0
         //   ? this.emails.filter(
@@ -1846,6 +1880,7 @@ export default {
             sellerId: this.$route.params.id,
             salutation: this.salutation,
             authorizedPerson: this.authorizedPerson,
+            broker: this.broker,
             fullName: this.fullName,
             primaryContactNumber: this.primaryContact,
             whatsAppNumber: this.whatsAppNumber,
@@ -1942,6 +1977,7 @@ export default {
             salutation: this.salutation,
             fullName: this.fullName,
             authorizedPerson: this.authorizedPerson,
+            broker: this.broker,
             primaryContactNumber: this.primaryContact,
             whatsAppNumber: this.whatsAppNumber,
             otherContactNumbers: contactNumbers ?? [],
