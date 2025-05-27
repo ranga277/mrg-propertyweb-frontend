@@ -288,6 +288,95 @@
                     </v-col>
                   </v-row>
 
+                  <v-row class="rowContainerWrapper d-flex align-center pb-0">
+                    <v-col cols="12" md="2" class="pa-0">
+                      <div
+                        class="pb-2 label-text-style"
+                        style="display: flex; gap: 5px"
+                      >
+                        Source
+                        <div style="color: red">*</div>
+                      </div>
+                    </v-col>
+                    <v-col
+                      cols="12"
+                      md="10"
+                      class="pa-0"
+                      style="display: flex; align-items: center; gap: 10px"
+                    >
+                      <v-select
+                        class="custom-error-field text-body-2"
+                        v-model="requestObj.sourceType"
+                        :items="sourceList"
+                        placeholder="Select the source"
+                        density="compact"
+                        variant="outlined"
+                        bg-color="white"
+                        hide-details
+                        max-width="140px"
+                        @update:modelValue="sourceChanged"
+                        :rules="requiredRule"
+                        required
+                      ></v-select>
+                      <v-icon
+                        :color="primaryColor"
+                        size="30"
+                        @click="addNewItem('Source', true)"
+                        >mdi-plus</v-icon
+                      >
+                    </v-col>
+                  </v-row>
+                  <v-row class="rowContainerWrapper d-flex align-center">
+                    <v-col
+                      cols="12"
+                      class="pa-0"
+                      v-if="requestObj.sourceType == 'Referral'"
+                    >
+                      <v-row class="rowContainerWrapper d-flex align-center">
+                        <v-col cols="12" md="2" class="pa-0 label-text-style">
+                          Referral Name & Mobile
+                        </v-col>
+                        <v-col cols="12" md="1" class="pa-0 label-text-style">
+                          <v-select
+                            class="custom-error-field"
+                            :items="salutationList"
+                            v-model="requestObj.sourceData.salutation"
+                            density="compact"
+                            variant="outlined"
+                            bg-color="white"
+                            hide-details
+                            style="max-width: max-content"
+                            :rules="[(value) => !!value || 'Required']"
+                            required
+                          ></v-select>
+                        </v-col>
+                        <v-col cols="12" md="6" class="pa-0 label-text-style">
+                          <v-text-field
+                            placeholder="Name"
+                            density="compact"
+                            variant="outlined"
+                            bg-color="white"
+                            v-model="requestObj.sourceData.name"
+                            hide-details
+                          ></v-text-field>
+                        </v-col>
+                        <v-col cols="12" md="3" class="pa-0 label-text-style">
+                          <v-text-field
+                            placeholder="Phone Number"
+                            density="compact"
+                            variant="outlined"
+                            bg-color="white"
+                            v-model="requestObj.sourceData.contactNumber"
+                            hide-details
+                            max-width="125px"
+                            v-on:keypress="isNumberPhoneNumber($event)"
+                            @paste="(e) => onPastePhoneNumber(e, 'requestObj.sourceData.contactNumber')"
+                          ></v-text-field>
+                        </v-col>
+                      </v-row>
+                    </v-col>
+                  </v-row>
+
                   <v-row
                     class="rowContainerWrapper"
                     v-if="
@@ -307,7 +396,12 @@
                         <div style="color: red">*</div>
                       </div>
                     </v-col>
-                    <v-col class="pa-0" cols="12" md="10">
+                    <v-col
+                      class="pa-0"
+                      style="display: flex; gap: 10px; align-items: center"
+                      cols="12"
+                      md="10"
+                    >
                       <v-text-field
                         class="main-txt-color-class custom-error-field"
                         hide-details
@@ -320,6 +414,20 @@
                         readonly
                       >
                       </v-text-field>
+                      <v-btn
+                        v-if="!sellerName"
+                        class="pa-3 main-txt-color-class"
+                        variant="outlined"
+                        style="
+                          font-weight: 600;
+                          display: flex;
+                          background-color: white;
+                        "
+                        hide-details
+                        @click="goToSellerPage"
+                      >
+                        Edit Seller
+                      </v-btn>
                       <!-- <v-select
                         class="main-txt-color-class custom-error-field"
                         hide-details
@@ -336,6 +444,45 @@
                         @update:modelValue="sellerChanged"
                       >
                       </v-select> -->
+                    </v-col>
+                  </v-row>
+                  <v-row
+                    class="rowContainerWrapper"
+                    v-if="
+                      !this.$route.query.id &&
+                      !checkUserPermissions([UserRoleEnums.FRANCHISEE]) &&
+                      requestObj.sellerMobile
+                    "
+                    style="display: flex; align-items: center"
+                  >
+                    <v-col
+                      class="pa-0"
+                      style="align-self: center"
+                      cols="12"
+                      md="2"
+                    >
+                      <div class="" style="display: flex; gap: 5px">
+                        Seller Mobile
+                      </div>
+                    </v-col>
+                    <v-col
+                      class="pa-0"
+                      style="display: flex; gap: 10px; align-items: center"
+                      cols="12"
+                      md="3"
+                    >
+                      <v-text-field
+                        class="main-txt-color-class custom-error-field"
+                        hide-details
+                        variant="solo"
+                        density="compact"
+                        bg-color="#E5322C1A"
+                        v-model="requestObj.sellerMobile"
+                        :rules="requiredRule"
+                        required
+                        readonly
+                      >
+                      </v-text-field>
                     </v-col>
                   </v-row>
                   <v-row class="rowContainerWrapper">
@@ -560,12 +707,8 @@
                     class="rowContainerWrapper"
                     style="display: flex; align-items: center"
                   >
-                    
                     <v-col class="pa-0" cols="12" md="3">
-                      <v-row
-                        class="rowContainerWrapper"
-                        style="display: flex;"
-                      >
+                      <v-row class="rowContainerWrapper" style="display: flex">
                         <v-checkbox
                           hide-details
                           :color="primaryColor"
@@ -687,7 +830,6 @@
                           density="compact"
                           label="Location Verified"
                         ></v-checkbox>
-                        
                       </div>
                     </v-col>
                   </v-row>
@@ -2355,7 +2497,7 @@
                       </v-col>
                       <v-col class="pa-0" cols="12" md="10">
                         <v-textarea
-                          rows=2
+                          rows="2"
                           density="compact"
                           variant="outlined"
                           hide-details
@@ -2375,7 +2517,7 @@
                       </v-col>
                       <v-col class="pa-0" cols="12" md="10">
                         <v-textarea
-                          rows=2
+                          rows="2"
                           density="compact"
                           variant="outlined"
                           hide-details
@@ -2395,7 +2537,7 @@
                       </v-col>
                       <v-col class="pa-0" cols="12" md="10">
                         <v-textarea
-                          rows=2
+                          rows="2"
                           density="compact"
                           variant="outlined"
                           hide-details
@@ -2415,7 +2557,7 @@
                       </v-col>
                       <v-col class="pa-0" cols="12" md="10">
                         <v-textarea
-                          rows=2
+                          rows="2"
                           density="compact"
                           variant="outlined"
                           hide-details
@@ -2895,6 +3037,7 @@ import {
   SellerStatusEnums,
   UserRoleEnums,
   PropertyStatusEnums,
+  CommonEnums,
 } from "@/commons/enums";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import { mapActions } from "vuex";
@@ -2971,11 +3114,20 @@ export default {
         inspectionArrangements: "",
         recommended: false,
         unaccompaniedViewingPermitted: false,
+        sourceType: "Referral",
+        sourceData: {
+          salutation: "Mr.",
+          name: "radfs",
+          contactNumber: "254",
+        },
+
         // promotionalTargetBudget: 0,
         // promotionalTargetBudgetFormatted: "",
         // promotionDeadline: null,
         data: {},
       },
+      sourceList: [],
+      salutationList: CommonFunctions.getSalutationsList(),
       projectsList: [],
       sellerList: [],
       sellerStatusList: [
@@ -3136,6 +3288,7 @@ export default {
   created() {
     this.setType();
     this.getApartmentProjectCount();
+    this.getCommon();
     // this.getSellersCount();
     this.getAgentsCount();
     if (this.id != "x") {
@@ -3202,6 +3355,114 @@ export default {
           //this.setProcessing(false);
         }
       );
+    },
+    createCommon(name) {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          type: CommonEnums.SELLER_CONTACT_SOURCE,
+          name: name,
+        },
+      };
+
+      Service.createCommon(
+        options,
+        (res) => {
+          if (res) {
+            this.Alert.success("Source added successfully!", false);
+            this.getCommon();
+            this.setProcessing(false);
+          }
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    getCommon() {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          type: CommonEnums.SELLER_CONTACT_SOURCE,
+        },
+      };
+
+      Service.getCommon(
+        options,
+        (res) => {
+          this.sourceList = [];
+          if (res.data.length > 0) {
+            var directContact = res.data.find((x) => x == "Direct");
+            if (directContact && !this.sourceList.includes(directContact)) {
+              this.sourceList.push(directContact);
+            }
+            var referral = res.data.find((x) => x == "Referral");
+            if (referral && !this.sourceList.includes(referral)) {
+              this.sourceList.push(referral);
+            }
+            var filteredData = res.data.filter(
+              (x) => x != "Direct" && x != "Referral"
+            );
+            if (filteredData && filteredData.length > 0) {
+              filteredData.forEach((element) => {
+                if (!this.sourceList.includes(element))
+                  this.sourceList.push(element);
+              });
+            }
+          } else this.sourceList = [];
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    isNumberPhoneNumber(e) {
+      const char = String.fromCharCode(e.keyCode);
+      if (/^[0-9+]$/.test(char)) return true;
+      e.preventDefault();
+    },
+    onPastePhoneNumber(e, type) {
+      e.preventDefault();
+      const pastedText = (e.clipboardData || window.clipboardData).getData(
+        "text"
+      );
+      const sanitizedText = pastedText.replace(/[^\d+]/g, "");
+      const el = e.target;
+      const start = el.selectionStart;
+      const end = el.selectionEnd;
+      const newValue =
+        el.value.substring(0, start) + sanitizedText + el.value.substring(end);
+
+      // Parse dot path like 'requestObj.sourceData.contactNumber'
+      const keys = type.replace(/\[(\d+)\]/g, '.$1').split('.');
+      const lastKey = keys.pop();
+      let target = this;
+      for (const key of keys) {
+        target = target[key];
+      }
+      target[lastKey] = newValue;
+
+      this.$nextTick(() => {
+        el.setSelectionRange(
+          start + sanitizedText.length,
+          start + sanitizedText.length
+        );
+      });
     },
     filterCategoryList(list) {
       if (
@@ -3631,6 +3892,15 @@ export default {
           default:
             break;
         }
+      }
+    },
+    goToSellerPage() {
+      // console.log("QUERY",this.$route.query);
+      if (this.requestObj.sellerId) {
+        this.$router.push({
+          path: "/sellers/modify/" + this.requestObj.sellerId,
+          query: { last: "m_p", query: this.$route.query },
+        });
       }
     },
 
@@ -4811,6 +5081,9 @@ export default {
             name: val,
             description: desc,
           });
+          break;
+        case "Source":
+          this.createCommon(val);
           break;
 
         default:
