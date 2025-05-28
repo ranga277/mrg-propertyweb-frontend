@@ -384,6 +384,27 @@
                   </v-row>
                 </v-col>
               </v-row>
+              <v-row
+                class="rowContainerWrapper"
+                style="display: flex; align-items: center"
+              >
+                <v-col class="pa-0" cols="12" md="5">
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Created At</div>
+                  </v-row>
+                </v-col>
+                <v-col class="pa-0" cols="12" md="7">
+                  <v-row
+                    class="rowContainerWrapper"
+                    style="display: flex; align-items: center"
+                  >
+                    <div class="info-text">
+                      :
+                      {{ getReadableDateTime(propertyDetailObj.createdAt) }}
+                    </div>
+                  </v-row>
+                </v-col>
+              </v-row>
             </div>
 
             <div style="display: flex; flex-direction: column; width: 50%">
@@ -484,6 +505,28 @@
                             ? getWithCommas(propertyDetailObj.promotionalTargetBudget)
                             : "---"
                         }} -->
+                    </div>
+                  </v-row>
+                </v-col>
+              </v-row>
+
+              <v-row
+                class="rowContainerWrapper"
+                style="display: flex; align-items: center"
+              >
+                <v-col class="pa-0" cols="12" md="5">
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Updated At</div>
+                  </v-row>
+                </v-col>
+                <v-col class="pa-0" cols="12" md="7">
+                  <v-row
+                    class="rowContainerWrapper"
+                    style="display: flex; align-items: center"
+                  >
+                    <div class="info-text">
+                      :
+                      {{ getReadableDateTime(propertyDetailObj.updatedAt) }}
                     </div>
                   </v-row>
                 </v-col>
@@ -672,6 +715,7 @@
           :activeTab="activeTab"
           :tabType="tabType"
           :propertyDetailObj="propertyDetailObj"
+          @logged-in="handleGoogleLogin"
         />
       </div>
     </v-card>
@@ -1018,7 +1062,7 @@ export default {
               ];
               this.activeTab = this.initSelectedTab
                 ? this.initSelectedTab
-                : "COMMUNICATION_TRAIL";
+                : "PROPERTY_INFO";
               if (this.activeTab) {
                 this.changeTab(this.activeTab);
               }
@@ -1082,7 +1126,7 @@ export default {
               ];
               this.activeTab = this.initSelectedTab
                 ? this.initSelectedTab
-                : "COMMUNICATION_TRAIL";
+                : "PROPERTY_INFO";
               if (this.activeTab) {
                 this.changeTab(this.activeTab);
               }
@@ -1166,7 +1210,7 @@ export default {
               ? this.initSelectedTab
               : this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
               ? "PROPERTY_DOCS"
-              : "COMMUNICATION_TRAIL";
+              : "PROPERTY_INFO";
             if (this.activeTab) {
               this.changeTab(this.activeTab);
             }
@@ -1182,7 +1226,7 @@ export default {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },
     closeNavigationDrawer() {
-      this.activeTab = "COMMUNICATION_TRAIL";
+      this.activeTab = "PROPERTY_INFO";
       this.activeSubTab = "";
       this.subTabs = [];
       this.propertyDetailObj = {};
@@ -1562,6 +1606,11 @@ export default {
       this.fullPromotionTotal = value.totalCost;
       this.promotionBudget = value.promotionBudget;
       this.promotionDeadline = value.promotionDeadline;
+    },
+
+    getReadableDateTime(timestamp) {
+      // const commonFunctions = new CommonFunctions();
+      return CommonFunctions.getReadableDateTime(timestamp);
     },
   },
 };

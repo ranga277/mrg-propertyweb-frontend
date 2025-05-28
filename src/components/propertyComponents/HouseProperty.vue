@@ -287,6 +287,31 @@
                       </v-row>
                     </v-col>
                   </v-row>
+                  <v-row
+                    class="rowContainerWrapper d-flex align-center pb-0"
+                    v-if="requestObj.createdAt"
+                  >
+                    <v-col class="pa-0" cols="12" md="2">
+                      <div style="display: flex; gap: 5px">Created At</div>
+                    </v-col>
+                    <v-col cols="12" md="3" class="pa-0">
+                      <v-row class="rowContainerWrapper">
+                        <v-col class="pa-0" cols="12">
+                          {{ getReadableDateTime(requestObj.createdAt) }}
+                        </v-col>
+                      </v-row>
+                    </v-col>
+                    <v-col class="pa-0 pl-2" cols="12" md="2">
+                      <div style="display: flex; gap: 5px">Updated At</div>
+                    </v-col>
+                    <v-col cols="12" md="3" class="pa-0">
+                      <v-row class="rowContainerWrapper">
+                        <v-col class="pa-0" cols="12">
+                          {{ getReadableDateTime(requestObj.updatedAt) }}
+                        </v-col>
+                      </v-row>
+                    </v-col>
+                  </v-row>
                   <v-row class="rowContainerWrapper d-flex align-center pb-0">
                     <v-col cols="12" md="2" class="pa-0">
                       <div
@@ -369,7 +394,13 @@
                             hide-details
                             max-width="125px"
                             v-on:keypress="isNumberPhoneNumber($event)"
-                            @paste="(e) => onPastePhoneNumber(e, 'requestObj.sourceData.contactNumber')"
+                            @paste="
+                              (e) =>
+                                onPastePhoneNumber(
+                                  e,
+                                  'requestObj.sourceData.contactNumber'
+                                )
+                            "
                           ></v-text-field>
                         </v-col>
                       </v-row>
@@ -394,7 +425,12 @@
                         <div style="color: red">*</div>
                       </div>
                     </v-col>
-                    <v-col class="pa-0" style="display: flex; gap: 10px; align-items: center" cols="12" md="10">
+                    <v-col
+                      class="pa-0"
+                      style="display: flex; gap: 10px; align-items: center"
+                      cols="12"
+                      md="10"
+                    >
                       <v-text-field
                         class="main-txt-color-class custom-error-field"
                         hide-details
@@ -407,19 +443,19 @@
                         readonly
                       >
                       </v-text-field>
-                      <v-btn v-if="!sellerName"
-                          class="pa-3 main-txt-color-class"
-                          variant="outlined"
-                          style="
-                            font-weight: 600;
-                            display: flex;
-                            background-color: white;
-                          "
-                          hide-details
-                          @click="goToSellerPage"
-                        >
-                          Edit Seller
-                        </v-btn>
+                      <v-btn
+                        class="pa-3 main-txt-color-class"
+                        variant="outlined"
+                        style="
+                          font-weight: 600;
+                          display: flex;
+                          background-color: white;
+                        "
+                        hide-details
+                        @click="goToSellerPage"
+                      >
+                        Edit Seller
+                      </v-btn>
                       <!-- <v-select
                         class="main-txt-color-class custom-error-field"
                         hide-details
@@ -703,12 +739,8 @@
                     class="rowContainerWrapper"
                     style="display: flex; align-items: center"
                   >
-                    
                     <v-col class="pa-0" cols="12" md="3">
-                      <v-row
-                        class="rowContainerWrapper"
-                        style="display: flex;"
-                      >
+                      <v-row class="rowContainerWrapper" style="display: flex">
                         <v-checkbox
                           hide-details
                           :color="primaryColor"
@@ -4615,9 +4647,9 @@ export default {
         // promotionDeadline: null,
         sourceType: "Referral",
         sourceData: {
-          salutation: "Mr.",
-          name: "radfs",
-          contactNumber: "254",
+          salutation: "",
+          name: "",
+          contactNumber: "",
         },
         data: {},
       },
@@ -5469,14 +5501,14 @@ export default {
         }
       }
     },
-    goToSellerPage(){
+    goToSellerPage() {
       // console.log("QUERY",this.$route.query);
       if (this.requestObj.sellerId) {
-          this.$router.push({
-            path: "/sellers/modify/" + this.requestObj.sellerId,
-            query: { last: "m_p", query: this.$route.query },
-          });
-        }
+        this.$router.push({
+          path: "/sellers/modify/" + this.requestObj.sellerId,
+          query: { last: "m_p", query: this.$route.query },
+        });
+      }
     },
     isfilterByOwn(permission) {
       if (CommonFunctions.checkUserPermissions(this.getUser, permission))
@@ -6577,7 +6609,7 @@ export default {
         el.value.substring(0, start) + sanitizedText + el.value.substring(end);
 
       // Parse dot path like 'requestObj.sourceData.contactNumber'
-      const keys = type.replace(/\[(\d+)\]/g, '.$1').split('.');
+      const keys = type.replace(/\[(\d+)\]/g, ".$1").split(".");
       const lastKey = keys.pop();
       let target = this;
       for (const key of keys) {
@@ -7266,6 +7298,10 @@ export default {
           this.setProcessing(false);
         }
       );
+    },
+    getReadableDateTime(timestamp) {
+      // const commonFunctions = new CommonFunctions();
+      return CommonFunctions.getReadableDateTime(timestamp);
     },
   },
 };

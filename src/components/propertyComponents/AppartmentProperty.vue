@@ -287,6 +287,31 @@
                       </v-row>
                     </v-col>
                   </v-row>
+                  <v-row
+                    v-if="requestObj.createdAt"
+                    class="rowContainerWrapper d-flex align-center pb-0"
+                  >
+                    <v-col class="pa-0" cols="12" md="2">
+                      <div style="display: flex; gap: 5px">Created At</div>
+                    </v-col>
+                    <v-col cols="12" md="3" class="pa-0">
+                      <v-row class="rowContainerWrapper">
+                        <v-col class="pa-0" cols="12">
+                          {{ getReadableDateTime(requestObj.createdAt) }}
+                        </v-col>
+                      </v-row>
+                    </v-col>
+                    <v-col class="pa-0 pl-2" cols="12" md="2">
+                      <div style="display: flex; gap: 5px">Updated At</div>
+                    </v-col>
+                    <v-col cols="12" md="3" class="pa-0">
+                      <v-row class="rowContainerWrapper">
+                        <v-col class="pa-0" cols="12">
+                          {{ getReadableDateTime(requestObj.updatedAt) }}
+                        </v-col>
+                      </v-row>
+                    </v-col>
+                  </v-row>
 
                   <v-row class="rowContainerWrapper d-flex align-center pb-0">
                     <v-col cols="12" md="2" class="pa-0">
@@ -370,7 +395,13 @@
                             hide-details
                             max-width="125px"
                             v-on:keypress="isNumberPhoneNumber($event)"
-                            @paste="(e) => onPastePhoneNumber(e, 'requestObj.sourceData.contactNumber')"
+                            @paste="
+                              (e) =>
+                                onPastePhoneNumber(
+                                  e,
+                                  'requestObj.sourceData.contactNumber'
+                                )
+                            "
                           ></v-text-field>
                         </v-col>
                       </v-row>
@@ -415,7 +446,6 @@
                       >
                       </v-text-field>
                       <v-btn
-                        v-if="!sellerName"
                         class="pa-3 main-txt-color-class"
                         variant="outlined"
                         style="
@@ -3116,9 +3146,9 @@ export default {
         unaccompaniedViewingPermitted: false,
         sourceType: "Referral",
         sourceData: {
-          salutation: "Mr.",
-          name: "radfs",
-          contactNumber: "254",
+          salutation: "",
+          name: "",
+          contactNumber: "",
         },
 
         // promotionalTargetBudget: 0,
@@ -3449,7 +3479,7 @@ export default {
         el.value.substring(0, start) + sanitizedText + el.value.substring(end);
 
       // Parse dot path like 'requestObj.sourceData.contactNumber'
-      const keys = type.replace(/\[(\d+)\]/g, '.$1').split('.');
+      const keys = type.replace(/\[(\d+)\]/g, ".$1").split(".");
       const lastKey = keys.pop();
       let target = this;
       for (const key of keys) {
@@ -5102,6 +5132,10 @@ export default {
     closeAddItem() {
       this.viewDialog = false;
       this.addItemObj = {};
+    },
+    getReadableDateTime(timestamp) {
+      // const commonFunctions = new CommonFunctions();
+      return CommonFunctions.getReadableDateTime(timestamp);
     },
   },
 };
