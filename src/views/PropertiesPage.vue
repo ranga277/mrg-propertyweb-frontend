@@ -267,7 +267,6 @@
           class="mt-0 ml-5"
         >
           <div
-            v-if="filteredStatus !== 'REGISTERED'"
             class="ma-0 pa-0"
             style="
               display: flex;
@@ -285,6 +284,7 @@
               class="small-radio-labels ma-0 pa-0"
               style="font-size: 14px"
               v-model="cAStatus"
+              :disabled="filteredStatus === 'REGISTERED'"
               @update:modelValue="filterStatusValueChanged"
             >
               <v-radio label="Sent" value="Sent" class="ma-0 pa-0"></v-radio>
@@ -447,7 +447,14 @@
               </template>
 
               <template v-slot:[`item.commissionAgreementStatus`]="{ item }">
-                <div style="display: flex; align-items: center;  flex-direction: row; gap: 8px">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    flex-direction: row;
+                    gap: 8px;
+                  "
+                >
                   <div
                     v-if="item.commissionAgreementStatus"
                     :style="{
@@ -469,9 +476,8 @@
                     }"
                   ></div>
                   <!-- <span v-else>{{ "---" }}</span> -->
-                </div> 
+                </div>
               </template>
-
             </v-data-table>
 
             <!-- <v-row> -->
@@ -641,10 +647,10 @@ export default {
       itemsPerPage: 20,
       headers: [
         //{ title: "Image", key: "imageUrl", width: "120px" },
-        { title: "ID", key: "propertyId", minWidth: "120px"},
+        { title: "ID", key: "propertyId", minWidth: "120px" },
         { title: "Seller Name", key: "sellerName", minWidth: "200px" },
         { title: "Seller No.", key: "sellerMobile", minWidth: "100px" },
-        
+
         { title: "Project Name", key: "projectName", minWidth: "200px" },
         { title: "Area/City", key: "locationCity" },
         // { title: "Seller Status", key: "ownership", minWidth: "200px" },
@@ -795,9 +801,9 @@ export default {
     ) {
       this.searchStr = this.$route.query.searchStr;
       this.filteredStatus = this.$route.query.filteredStatus;
-        this.cAStatus = this.$route.query.cAStatus;
-        this.inspectionStatus = this.$route.query.inspectionStatus;
-        this.searchEnterClicked(this.$route.query.page);
+      this.cAStatus = this.$route.query.cAStatus;
+      this.inspectionStatus = this.$route.query.inspectionStatus;
+      this.searchEnterClicked(this.$route.query.page);
     }
     this.$router.replace({
       query: {
@@ -971,8 +977,8 @@ export default {
       this.currentPage = 1;
       this.filteredStatus = null;
       this.cAStatus = "";
-        this.inspectionStatus = "";
-        this.setListDataHeaders(this.tabValue);
+      this.inspectionStatus = "";
+      this.setListDataHeaders(this.tabValue);
       this.getListData(this.tabValue);
     },
     filterStatusValueChanged() {
@@ -1004,7 +1010,7 @@ export default {
         case PropertyTypeEnums.APARTMENT:
           this.headers = [
             // { title: "Image", key: "imageUrl", width: "120px" },
-            { title: "ID", key: "propertyId",minWidth: "120px" },
+            { title: "ID", key: "propertyId", minWidth: "120px" },
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
             { title: "Seller No.", key: "sellerMobile", minWidth: "100px" },
             { title: "Project Name", key: "projectName", minWidth: "200px" },
@@ -1085,7 +1091,7 @@ export default {
         case PropertyTypeEnums.LAND:
           this.headers = [
             // { title: "Image", key: "imageUrl", width: "120px" },
-            { title: "ID", key: "propertyId",minWidth: "120px" },
+            { title: "ID", key: "propertyId", minWidth: "120px" },
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
             { title: "Seller No.", key: "sellerMobile", minWidth: "100px" },
             // { title: "Project Name", key: "projectName", minWidth: "200px" },
@@ -1142,7 +1148,7 @@ export default {
         case PropertyTypeEnums.HOUSE:
           this.headers = [
             // { title: "Image", key: "imageUrl", width: "120px" },
-            { title: "ID", key: "propertyId",minWidth: "120px" },
+            { title: "ID", key: "propertyId", minWidth: "120px" },
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
             { title: "Seller No.", key: "sellerMobile", minWidth: "100px" },
             // { title: "Project Name", key: "projectName", minWidth: "200px" },
@@ -1236,7 +1242,7 @@ export default {
       this.filteredStatus = null;
       this.cAStatus = "";
       this.inspectionStatus = "";
-        this.getListData(this.tabValue);
+      this.getListData(this.tabValue);
     },
     reloadList() {
       this.getListData(this.tabValue);

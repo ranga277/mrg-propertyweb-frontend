@@ -112,6 +112,54 @@
       </v-row>
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
+          <div class="text-label-style">Created At</div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="4">
+          <div class="text-value-style">
+            : {{ getReadableDateTime(dataObj.createdAt) }}
+          </div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="2">
+          <div class="text-label-style">Updated At</div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="4">
+          <div class="text-value-style">
+            : {{ getReadableDateTime(dataObj.updatedAt) }}
+          </div>
+        </v-col>
+      </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0" cols="12" md="2">
+          <div class="text-label-style">Source</div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="10">
+          <div class="text-value-style">
+            : {{ dataObj.sourceType ? dataObj.sourceType : "---" }} 
+          </div>
+        </v-col>
+      </v-row>
+      <v-row class="rowContainerWrapper" v-if="dataObj.sourceType == 'Referral'">
+        <v-col class="pa-0" cols="12" md="2">
+          <div class="text-label-style">Referral Name</div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="10">
+          <div class="text-value-style">
+            : {{ dataObj.sourceData.salutation }} {{  dataObj.sourceData.name ? dataObj.sourceData.name : "---" }} 
+          </div>
+        </v-col>
+      </v-row>
+      <v-row class="rowContainerWrapper" v-if="dataObj.sourceType == 'Referral'">
+        <v-col class="pa-0" cols="12" md="2">
+          <div class="text-label-style">Referral Mobile</div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="10">
+          <div class="text-value-style">
+            : {{ dataObj.sourceData.contactNumber ? dataObj.sourceData.contactNumber : "---"}}
+          </div>
+        </v-col>
+      </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0" cols="12" md="2">
           <div class="mr-2 text-label-style">Seller Name</div>
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
@@ -123,6 +171,16 @@
             }"
           >
             : {{ setSeller(dataObj) }}
+          </div>
+        </v-col>
+      </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0" cols="12" md="2">
+          <div class="text-label-style">Seller Mobile</div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="10">
+          <div class="text-value-style">
+            : {{ dataObj.sellerMobile ? dataObj.sellerMobile : "---" }}
           </div>
         </v-col>
       </v-row>
@@ -1752,6 +1810,10 @@ export default {
         this.rent = true;
         this.sell = true;
       }
+    },
+    getReadableDateTime(timestamp) {
+      // const commonFunctions = new CommonFunctions();
+      return CommonFunctions.getReadableDateTime(timestamp);
     },
   },
 };

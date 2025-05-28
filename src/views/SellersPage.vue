@@ -295,6 +295,15 @@
                   }}
                 </div>
               </template>
+              <template v-slot:[`item.broker`]="{ item }">
+                <div v-if="item">
+                  {{
+                    item.broker
+                      ? "Yes"
+                      : "---"
+                  }}
+                </div>
+              </template>
               <template v-slot:[`item.country`]="{ item }">
                 <div v-if="item">
                   {{
@@ -453,6 +462,7 @@ export default {
         { title: "Emails", key: "emails" },
         { title: "Prop. Count", key: "noOfProperties" },
         { title: "Status", key: "status" },
+        { title: "Broker", key: "broker" },
         // { title: "NIC / Passport Number / BR", key: "idNumber" },
         { title: "Country", key: "country" },
         { title: "Overseas Current Time", key: "timeZone" },

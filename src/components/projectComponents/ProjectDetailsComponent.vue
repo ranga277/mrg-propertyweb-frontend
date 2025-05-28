@@ -211,7 +211,7 @@ export default {
   created() {
     this.activeTab = this.initSelectedTab
       ? this.initSelectedTab
-      : "COMMUNICATION_TRAIL";
+      : "PROPERTY_INFO";
     if (this.activeTab) {
       this.changeTab(this.activeTab);
     }

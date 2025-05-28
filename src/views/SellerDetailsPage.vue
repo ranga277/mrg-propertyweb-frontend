@@ -494,6 +494,25 @@
                       </div>
                     </div>
                   </v-col>
+                  <v-col
+                    cols="6"
+                    class="pb-0"
+                    v-if="showDetails && sellerObj"
+                  >
+                    <div
+                      style="
+                        display: flex;
+                        gap: 3%;
+                        align-items: center;
+                        flex-wrap: wrap;
+                      "
+                    >
+                      <div class="info-header">Broker :</div>
+                      <div class="info-text">
+                        {{ sellerObj.broker ? "Yes" : "No" }}
+                      </div>
+                    </div>
+                  </v-col>
                 </v-row>
               </div>
             </div>
