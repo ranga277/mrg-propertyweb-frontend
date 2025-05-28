@@ -336,6 +336,63 @@
             </v-radio-group>
           </div>
         </div>
+        <div
+          style="display: flex; align-items: start; flex-direction: row"
+          class="mt-0 ml-5"
+        >
+          <div
+            class="ma-0 pa-0 mb-2"
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              flex-direction: row;
+            "
+          >
+            <div  style="font-size: 14px; font-weight: bold">
+              CA Status
+            </div>
+            <div
+              :style="{
+                width: '16px',
+                height: '16px',
+                borderRadius: '4px',
+                backgroundColor: '#FFEB3B',
+              }"
+              class="mx-2"
+            ></div><div style="font-size: 14px" class="mr-4">Sent</div>
+            <div
+              :style="{
+                width: '16px',
+                height: '16px',
+                borderRadius: '4px',
+                backgroundColor: '#8B4000',
+              }"
+              class="mx-2"
+            ></div><div style="font-size: 14px" class="mr-4">Informed</div>
+            <div
+              :style="{
+                width: '16px',
+                height: '16px',
+                borderRadius: '4px',
+                backgroundColor: '#4CAF50',
+              }"
+              class="mx-2"
+            ></div><div style="font-size: 14px" class="mr-4">Signed</div>
+            <div  style="font-size: 14px; font-weight: bold" class="ml-4 mr-2">
+              Recommended
+            </div>
+            <div
+              :style="{
+                width: '16px',
+                height: '16px',
+                borderRadius: '4px',
+                backgroundColor: '#2196F3',
+              }"
+              class="mx-2"
+            ></div>
+          </div>
+        </div>
         <!-- <div>Property Inspection Status</div> -->
 
         <!-- </div> -->
@@ -509,24 +566,23 @@
           </div>
 
           <div class="d-flex align-center">
-                Items per page:
-                <v-select
-                  v-model="itemsPerPage"
-                  :items="[
-                    { text: '20', value: 20 },
-                    { text: '50', value: 50 },
-                    { text: '100', value: 100 },
-                  ]"
-                  item-title="text"
-                  item-value="value"
-                  variant="outlined"
-                  density="compact"
-                  hide-details
-                  style=" margin-left: 10px"
-                  @update:model-value="reloadList"
-                ></v-select>
-              </div>
-
+            Items per page:
+            <v-select
+              v-model="itemsPerPage"
+              :items="[
+                { text: '20', value: 20 },
+                { text: '50', value: 50 },
+                { text: '100', value: 100 },
+              ]"
+              item-title="text"
+              item-value="value"
+              variant="outlined"
+              density="compact"
+              hide-details
+              style="margin-left: 10px"
+              @update:model-value="reloadList"
+            ></v-select>
+          </div>
 
           <div>
             <div class="pagination">
@@ -1539,7 +1595,6 @@ export default {
             groupingOperator: "OR",
             group: "search",
           },
-          
         ];
       } else {
         options.data.filterData = [
@@ -2380,8 +2435,8 @@ export default {
           return "#8B4000"; // Blue
         case "Signed":
           return "#4CAF50"; // Green
-        default:
-          return "#BDBDBD"; // Grey for unknown
+        // default:
+        //   return "#BDBDBD"; // Grey for unknown
       }
     },
   },
