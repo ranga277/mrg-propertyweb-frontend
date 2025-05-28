@@ -366,6 +366,7 @@
               @click:row="openSelectedRowDialog"
               class="custom-table"
               hide-default-footer
+              density="compact"
             >
               <template v-slot:[`item.imageUrl`]="{ item }">
                 <TableThumbnailImageComponent :item="item" />
