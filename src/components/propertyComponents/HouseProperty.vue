@@ -342,7 +342,11 @@
                         required
                       ></v-select>
                     </v-col>
-                    <v-icon
+                    <v-icon v-if="
+                              checkUserPermissions([
+                                UserRoleEnums.SUPER_ADMIN
+                              ])
+                            "
                       :color="primaryColor"
                       size="30"
                       @click="addNewItem('Source', true)"
