@@ -1286,7 +1286,7 @@
                     style="display: flex; justify-content: flex-end; flex: 0"
                   >
                     <v-btn
-                      @click="viewAttachmentsDialog = true"
+                      @click="OpenViewAttachmentsDialog"
                       class="main-btn-theme-class mb-1"
                       variant="outlined"
                       style="
@@ -4746,57 +4746,71 @@
       </v-toolbar>
       <v-card-text class="mt-4 pb-0">
         <div
-  style="display: flex; flex-direction: column; flex: 1 0 auto; border-radius: 10px"
-  class="main-v-card-border-color-class mt-2"
->
-  <v-container fluid style="overflow-y: auto; height: 500px">
-    <v-row dense>
-      <v-col
-        v-for="item in propertyImages"
-        :key="item.documentId"
-        cols="6"
-        class="d-flex flex-column align-center"
-      >
-        <div style="position: relative; width: 100%">
-          <!-- Checkbox in top-left -->
-          <v-checkbox
-            v-model="selectedPropertyImages"
-            :value="item"
-            class="pa-0 ma-0"
-            style="position: absolute; top: 8px; left: 8px; z-index: 2; background-color: white; border-radius: 4px"
-            hide-details
-            multiple
-          ></v-checkbox>
+          style="
+            display: flex;
+            flex-direction: column;
+            flex: 1 0 auto;
+            border-radius: 10px;
+          "
+          class="main-v-card-border-color-class mt-2"
+        >
+          <v-container fluid style="overflow-y: auto; height: 500px">
+            <v-row dense>
+              <v-col
+                v-for="item in propertyImages"
+                :key="item.documentId"
+                cols="6"
+                class="d-flex flex-column align-center"
+              >
+                <div style="position: relative; width: 100%">
+                  <!-- Checkbox in top-left -->
+                  <v-checkbox
+                    v-model="selectedPropertyImages"
+                    :value="item"
+                    class="pa-0 ma-0"
+                    style="
+                      position: absolute;
+                      top: 8px;
+                      left: 8px;
+                      z-index: 2;
+                      background-color: white;
+                      border-radius: 4px;
+                    "
+                    hide-details
+                    multiple
+                  ></v-checkbox>
 
-          <!-- Media rendering -->
-          <div
-            v-if="item.mediaType === 'image'"
-            @click.stop="viewDocument(item)"
-            style="cursor: pointer"
-          >
-            <v-img
-              :src="getMedia(item.documentId, true)"
-              aspect-ratio="1.5"
-              class="rounded-lg"
-              width="100%"
-            ></v-img>
-          </div>
+                  <!-- Media rendering -->
+                  <div
+                    v-if="item.mediaType === 'image'"
+                    @click.stop="viewDocument(item)"
+                    style="cursor: pointer"
+                  >
+                    <v-img
+                      :src="getMedia(item.documentId, true)"
+                      aspect-ratio="1.5"
+                      class="rounded-lg"
+                      width="100%"
+                    ></v-img>
+                  </div>
 
-          <div v-else-if="item.mediaType === 'pdf'">
-            <v-img src="@/assets/img/pdfIcon.svg" width="100%"></v-img>
-            <p class="text-center">PDF</p>
-          </div>
+                  <div v-else-if="item.mediaType === 'pdf'">
+                    <v-img src="@/assets/img/pdfIcon.svg" width="100%"></v-img>
+                    <p class="text-center">PDF</p>
+                  </div>
 
-          <div v-else>
-            <v-img src="@/assets/img/emptyDocIcon.svg" width="100%"></v-img>
-            <p class="text-center">Doc</p>
-          </div>
+                  <div v-else>
+                    <v-img
+                      src="@/assets/img/emptyDocIcon.svg"
+                      width="100%"
+                    ></v-img>
+                    <p class="text-center">Doc</p>
+                  </div>
+                </div>
+              </v-col>
+            </v-row>
+          </v-container>
         </div>
-      </v-col>
-    </v-row>
-  </v-container>
-</div>
-
       </v-card-text>
       <v-card-actions class="px-9 pb-4 mt-5">
         <v-btn
@@ -4845,9 +4859,90 @@
             flex: 1 0 auto;
             border-radius: 10px;
           "
-          class="main-v-card-border-color-class mt-2"
+          class="main-v-card-border-color-class my-2"
         >
+          <v-row
+            class="rowContainerWrapper"
+            style="display: flex; flex-direction: column; flex: 1 0 auto"
+          >
+            <v-col
+              style="display: flex; flex-direction: column; flex: 1 0 auto"
+            >
+              <div class="image-uploader">
+                <VueDraggable
+                  v-if="OrderedAttachments.length > 0"
+                  chosenClass="dragClass"
+                  :bubbleScroll="true"
+                  :scrollSensitivity="3000"
+                  :animation="150"
+                  v-model="OrderedAttachments"
+                  item-key="id"
+                  class="draggable-list"
+                  @start="onStart"
+                  @end="onEnd"
+                  style="display: flex; flex-wrap: wrap; gap: 16px"
+                  :disabled="!canUpdate"
+                >
+                  <div
+                    class="image-container"
+                    v-for="item in OrderedAttachments"
+                    :key="item.sortIndex"
+                    style="
+                      flex: 0 1 calc(33.333% - 16px);
+                      box-sizing: border-box;
+                    "
+                  >
+                    <div class="position-relative">
+                      <v-btn
+                      v-if="canUpdate"
+                        icon
+                        size="small"
+                        class="position-absolute top-1 right-0"
+                        @click="deleteAttachmentTemp(item)"
+                        
+                        style="z-index: 1; width: 25px; height: 25px"
+                      >
+                        <v-icon>mdi-close</v-icon>
+                      </v-btn>
+                      <v-img
+                        :src="item.documentUrl"
+                        alt="Uploaded image"
+                        class="image-preview rounded-lg mr-1 mt-1"
+                        lazy-src="@/assets/placeholder.png"
+                      />
+                    </div>
+                  </div>
+                </VueDraggable>
+
+                <!-- {{ images }} -->
+              </div>
+            </v-col>
+          </v-row>
           <div
+            class="pa-3 list-wrapper-background-color"
+            style="border-top: 1px solid #cbcbcb"
+          >
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 100%;
+                gap: 5%;
+              "
+            >
+              <v-btn
+                variant="outlined"
+                :color="btnColor"
+                width="200px"
+                style="background-color: white; font-weight: bold"
+                @click="saveImageOrder"
+                :disabled="!canUpdate"
+                >Save Image Order</v-btn
+              >
+            </div>
+          </div>
+          <!-- <div
             class="d-flex align-center"
             style="margin-top: 10px; margin-bottom: 10px"
           >
@@ -4872,18 +4967,7 @@
                     >
                       <v-icon>mdi-close</v-icon>
                     </v-btn>
-                    <!-- <div
-                                v-if="document.mediaType === 'audio'"
-                                class="audio-thumbnail"
-                                @click="handleMediaPreview(document.documentId, 'audio')"
-                              >
-                                <div class="audio-thumbnail-inner" style="cursor: pointer">
-                                  <v-icon size="40" class="audio-icon"
-                                    >mdi-play-circle</v-icon
-                                  >
-                                  <p>{{ document.name }}</p>
-                                </div>
-                              </div> -->
+                    
                     <div v-if="document.mediaType === 'image'">
                       <v-img
                         :src="getMedia(document.documentId, true)"
@@ -4912,7 +4996,8 @@
                 </v-row>
               </div>
             </div>
-          </div>
+          </div> -->
+
           <!-- <v-data-table
                       style="flex: 1 0 auto; overflow-y: auto; height: 200px"
                       :headers="attachmentsTableHeaders"
@@ -5039,6 +5124,7 @@
                     class="position-relative"
                   >
                     <v-btn
+                      v-if="canUpdate"
                       icon
                       size="small"
                       class="position-absolute top-1 right-0"
@@ -5492,6 +5578,7 @@
       </v-card-actions>
     </v-card>
   </v-dialog>
+
   <AddToCommunicationTrailDrawer
     :promotionObj="promotionObj"
     :propertyId="propertyDetailObj.propertyId"
@@ -5524,6 +5611,8 @@ import AdContentPopup from "./AdContentPopup.vue";
 import { QuillEditor } from "@vueup/vue-quill";
 import AddToCommunicationTrailDrawer from "./AddToCommunicationTrailDrawer.vue";
 import { mapGetters } from "vuex";
+import { VueDraggable } from "vue-draggable-plus";
+//import ImageSortComponent from "@/components/ImageSortComponent.vue";
 // import { UserRoleEnums } from "@/commons/enums";
 //import { ref } from 'vue';
 
@@ -5694,9 +5783,9 @@ export default {
       emailFiles: [],
       viewAttachmentsDialog: false,
       viewFinalImagesDialog: false,
+      OrderedAttachments: [],
     };
   },
-
   props: {
     item: Object,
     pid: String,
@@ -5884,6 +5973,8 @@ export default {
     QuillEditor,
     AdContentPopup,
     AddToCommunicationTrailDrawer,
+    VueDraggable,
+    //ImageSortComponent,
   },
   emits: ["addButtonDisable", "updatePromotionsList"],
   async created() {
@@ -5923,7 +6014,6 @@ export default {
   },
   mounted() {
     window.addEventListener("resize", this.handleResize);
-
     // EventBus.on(
     //   "close-property-detail-navigation-drawer",
     //   this.closeNavigationDrawer
@@ -7288,7 +7378,7 @@ export default {
       this.isattachnemt = true;
       //filter using document id
       //remove from temp array
-      this.attachments = this.attachments.filter(
+      this.OrderedAttachments = this.OrderedAttachments.filter(
         (attachment) => attachment.documentId !== item.documentId
       );
       this.deletedAttachments.push(item);
@@ -8072,21 +8162,30 @@ export default {
         this.attachments.forEach((file) => {
           this.emailFiles.push(file);
         });
-        console.log("Email Files ", this.emailFiles);
-        if (this.emailFiles.length > 0) {
-          for (const attachment of this.emailFiles) {
+        //ad content attachments attach
+        if (this.attachments.length > 0) {
+          for (let i = 0; i < this.attachments.length; i++) {
+            const attachment = this.attachments[i];
             try {
-              const base64Content = await this.fileToBase64(attachment); // Convert file to Base64
+              const response = await fetch(attachment.documentUrlOriginal);
+              const blob = await response.blob();
+
+              // Get extension from MIME type, fallback to 'jpg'
+              const ext = blob.type.split("/")[1] || "jpg";
+              const filename = `Image ${i + 1}.${ext}`;
+
+              const base64Content = await this.blobToBase64(blob);
+
               email.push(
                 "--" + boundary,
-                `Content-Type: ${attachment.type}; name="${attachment.name}"`,
+                `Content-Type: ${blob.type}; name="${filename}"`,
                 "Content-Transfer-Encoding: base64",
-                `Content-Disposition: attachment; filename="${attachment.name}"`,
+                `Content-Disposition: attachment; filename="${filename}"`,
                 "",
                 base64Content
               );
             } catch (error) {
-              console.error("Error converting file to Base64:", error);
+              console.error("Error fetching or converting file:", error);
               EventBus.emit("showToast", {
                 type: "error",
                 message: "Failed to process attachments.",
@@ -8094,8 +8193,40 @@ export default {
               });
               return;
             }
-            // Close the email boundary
-            // email.push("--boundary_string--");
+          }
+        }
+
+        //Final image attach
+        if (this.finalImage.length > 0) {
+          for (let i = 0; i < this.finalImage.length; i++) {
+            const attachment = this.finalImage[i];
+            try {
+              const response = await fetch(attachment.documentUrlOriginal);
+              const blob = await response.blob();
+
+              // Get extension from MIME type, fallback to 'jpg'
+              const ext = blob.type.split("/")[1] || "jpg";
+              const filename = `Final Image ${i + 1}.${ext}`;
+
+              const base64Content = await this.blobToBase64(blob);
+
+              email.push(
+                "--" + boundary,
+                `Content-Type: ${blob.type}; name="${filename}"`,
+                "Content-Transfer-Encoding: base64",
+                `Content-Disposition: attachment; filename="${filename}"`,
+                "",
+                base64Content
+              );
+            } catch (error) {
+              console.error("Error fetching or converting file:", error);
+              EventBus.emit("showToast", {
+                type: "error",
+                message: "Failed to process attachments.",
+                toastId: "00004",
+              });
+              return;
+            }
           }
         }
 
@@ -8160,6 +8291,26 @@ export default {
         });
       }
     },
+    fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => resolve(reader.result.split(",")[1]); // Remove the data URL prefix
+        reader.onerror = (error) => reject(error);
+      });
+    },
+    blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const base64String = reader.result.split(",")[1]; // remove `data:*/*;base64,`
+          resolve(base64String);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    },
+
     closeNotifyAgentDialog() {
       this.NotifyAgentDialog = false;
       //this.addItemObj = {};
@@ -8402,6 +8553,30 @@ export default {
       } catch (err) {
         console.error("Clipboard copy failed:", err);
         alert("Copy failed due to an error.");
+      }
+    },
+    OpenViewAttachmentsDialog() {
+      this.viewAttachmentsDialog = true;
+      this.OrderedAttachments = this.attachments;
+    },
+    onStart(event) {
+      event;
+    },
+
+    onEnd(event) {
+      if (event && this.OrderedAttachments.length > 0) {
+        this.OrderedAttachments.forEach((element, index) => {
+          element.sortIndex = index;
+        });
+      }
+    },
+    async saveImageOrder() {
+      if (this.OrderedAttachments.length > 0) {
+        this.setProcessing(true);
+        this.attachments = this.OrderedAttachments;
+        this.viewAttachmentsDialog = false;
+      } else {
+        this.Alert.error("No images found!", true);
       }
     },
 
