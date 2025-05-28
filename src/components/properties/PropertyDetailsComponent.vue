@@ -384,6 +384,27 @@
                   </v-row>
                 </v-col>
               </v-row>
+              <v-row
+                class="rowContainerWrapper"
+                style="display: flex; align-items: center"
+              >
+                <v-col class="pa-0" cols="12" md="5">
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Created At</div>
+                  </v-row>
+                </v-col>
+                <v-col class="pa-0" cols="12" md="7">
+                  <v-row
+                    class="rowContainerWrapper"
+                    style="display: flex; align-items: center"
+                  >
+                    <div class="info-text">
+                      :
+                      {{ getReadableDateTime(propertyDetailObj.createdAt) }}
+                    </div>
+                  </v-row>
+                </v-col>
+              </v-row>
             </div>
 
             <div style="display: flex; flex-direction: column; width: 50%">
@@ -484,6 +505,28 @@
                             ? getWithCommas(propertyDetailObj.promotionalTargetBudget)
                             : "---"
                         }} -->
+                    </div>
+                  </v-row>
+                </v-col>
+              </v-row>
+
+              <v-row
+                class="rowContainerWrapper"
+                style="display: flex; align-items: center"
+              >
+                <v-col class="pa-0" cols="12" md="5">
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Updated At</div>
+                  </v-row>
+                </v-col>
+                <v-col class="pa-0" cols="12" md="7">
+                  <v-row
+                    class="rowContainerWrapper"
+                    style="display: flex; align-items: center"
+                  >
+                    <div class="info-text">
+                      :
+                      {{ getReadableDateTime(propertyDetailObj.updatedAt) }}
                     </div>
                   </v-row>
                 </v-col>
@@ -1562,6 +1605,11 @@ export default {
       this.fullPromotionTotal = value.totalCost;
       this.promotionBudget = value.promotionBudget;
       this.promotionDeadline = value.promotionDeadline;
+    },
+
+    getReadableDateTime(timestamp) {
+      // const commonFunctions = new CommonFunctions();
+      return CommonFunctions.getReadableDateTime(timestamp);
     },
   },
 };
