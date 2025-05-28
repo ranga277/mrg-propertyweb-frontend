@@ -287,7 +287,10 @@
                       </v-row>
                     </v-col>
                   </v-row>
-                  <v-row class="rowContainerWrapper d-flex align-center pb-0">
+                  <v-row
+                    class="rowContainerWrapper d-flex align-center pb-0"
+                    v-if="requestObj.createdAt"
+                  >
                     <v-col class="pa-0" cols="12" md="2">
                       <div style="display: flex; gap: 5px">Created At</div>
                     </v-col>
@@ -4644,9 +4647,9 @@ export default {
         // promotionDeadline: null,
         sourceType: "Referral",
         sourceData: {
-          salutation: "Mr.",
-          name: "radfs",
-          contactNumber: "254",
+          salutation: "",
+          name: "",
+          contactNumber: "",
         },
         data: {},
       },
