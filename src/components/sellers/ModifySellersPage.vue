@@ -33,7 +33,9 @@
                   class="main-txt-color-class"
                 >
                   {{
-                    $route.params.id != "x" ? "Update " + getTitle('Seller') : "Add New " + getTitle('Seller')
+                    $route.params.id != "x"
+                      ? "Update " + getTitle("Seller")
+                      : "Add New " + getTitle("Seller")
                   }}
                 </div>
               </div>
@@ -56,12 +58,15 @@
                 >
                   <v-col cols="12" md="5" class="pb-0">
                     <div style="display: flex; align-items: center; gap: 3%">
-                      <div class="pb-2 label-text-style" style="display: flex; gap: 5px;" >
+                      <div
+                        class="pb-2 label-text-style"
+                        style="display: flex; gap: 5px"
+                      >
                         Source
                         <div style="color: red">*</div>
                       </div>
                       <v-select
-                        class="custom-error-field text-body-2	"
+                        class="custom-error-field text-body-2"
                         v-model="sourceType"
                         :items="sourceList"
                         placeholder="Select the source"
@@ -95,7 +100,7 @@
                         >
                           <div
                             class="pb-2 mr-4 label-text-style"
-                            style="display: flex; gap: 5px;"
+                            style="display: flex; gap: 5px"
                           >
                             Referral Name & Mobile
                           </div>
@@ -129,6 +134,13 @@
                             hide-details
                             max-width="125px"
                             v-on:keypress="isNumberPhoneNumber($event)"
+                            @paste="
+                              (e) =>
+                                onPastePhoneNumber(
+                                  e,
+                                  'sourceData.contactNumber'
+                                )
+                            "
                           ></v-text-field>
                         </div>
                       </v-col>
@@ -136,7 +148,10 @@
                   </v-col>
                   <v-col cols="12" md="12" class="pb-0">
                     <div style="display: flex; flex-wrap: wrap; gap: 3%">
-                      <div class="pb-2 label-text-style" style="display: flex; gap: 5px;">
+                      <div
+                        class="pb-2 label-text-style"
+                        style="display: flex; gap: 5px"
+                      >
                         Type
                         <div style="color: red">*</div>
                       </div>
@@ -182,8 +197,29 @@
                     </div>
                   </v-col>
                   <v-col cols="12" md="12" class="pb-0">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 3%">
+                      <div
+                        class="label-text-style"
+                        style="display: flex; gap: 5px"
+                      >
+                        Broker
+                      </div>
+                      <div>
+                        <v-checkbox
+                          :color="primaryColor"
+                          v-model="broker"
+                          hide-details
+                          density="compact"
+                        ></v-checkbox>
+                      </div>
+                    </div>
+                  </v-col>
+                  <v-col cols="12" md="12" class="pb-0">
                     <div style="display: flex; align-items: center; gap: 3%">
-                      <div class="pb-2 label-text-style" style="display: flex; gap: 5px;">
+                      <div
+                        class="pb-2 label-text-style"
+                        style="display: flex; gap: 5px"
+                      >
                         Name
                         <!-- <div style="color: red">*</div> -->
                       </div>
@@ -222,7 +258,10 @@
                     class="pb-0"
                   >
                     <div style="display: flex; align-items: center; gap: 10px">
-                      <div class="pb-2 mr-4 label-text-style" style="display: flex; gap: 5px;">
+                      <div
+                        class="pb-2 mr-4 label-text-style"
+                        style="display: flex; gap: 5px"
+                      >
                         Authorized Person
                         <!-- <div style="color: red">*</div> -->
                       </div>
@@ -262,7 +301,7 @@
                             Primary Contact Number
                             <div style="color: red">*</div>
                           </div>
-                          <div style="width: 140px;">
+                          <div style="width: 140px">
                             <v-text-field
                               class="custom-error-field"
                               placeholder="Primary Contact"
@@ -275,6 +314,9 @@
                               required
                               @update:modelValue="primaryContactChanged"
                               v-on:keypress="isNumberPhoneNumber($event)"
+                              @paste="
+                                (e) => onPastePhoneNumber(e, 'primaryContact')
+                              "
                             ></v-text-field>
                           </div>
                         </div>
@@ -299,19 +341,28 @@
                             Whatsapp Number
                             <!-- <div style="color: red">*</div> -->
                           </div>
-                          <div style="
-                          margin-left: 8%;
-                          width: 320px; display: flex; align-items: center; justify-content: start;">
+                          <div
+                            style="
+                              margin-left: 8%;
+                              width: 320px;
+                              display: flex;
+                              align-items: center;
+                              justify-content: start;
+                            "
+                          >
                             <v-text-field
-                            class="custom-error-field"
-                            v-model="whatsAppNumber"
-                            placeholder="Whatsapp"
-                            density="compact"
-                            variant="outlined"
-                            bg-color="white"
-                            hide-details
-                            :readonly="sameAsMobile"
-                            v-on:keypress="isNumberPhoneNumber($event)"
+                              class="custom-error-field"
+                              v-model="whatsAppNumber"
+                              placeholder="Whatsapp"
+                              density="compact"
+                              variant="outlined"
+                              bg-color="white"
+                              hide-details
+                              :readonly="sameAsMobile"
+                              v-on:keypress="isNumberPhoneNumber($event)"
+                              @paste="
+                                (e) => onPastePhoneNumber(e, 'whatsAppNumber')
+                              "
                             ></v-text-field>
                             <div
                               style="
@@ -333,7 +384,6 @@
                               <div class="label-text-style">Same as Mobile</div>
                             </div>
                           </div>
-                         
                         </div>
                       </v-col>
                     </v-row>
@@ -386,6 +436,13 @@
                         hide-details
                         style="max-width: 140px"
                         v-on:keypress="isNumberPhoneNumber($event)"
+                        @paste="
+                          (e) =>
+                            onPastePhoneNumber(
+                              e,
+                              `contactNumbers[${index}].contactNumber`
+                            )
+                        "
                       ></v-text-field>
                       <v-icon
                         class="mb-2"
@@ -402,7 +459,7 @@
                       class="pb-2 label-text-style"
                       style="display: flex; gap: 3%; align-items: center"
                     >
-                      <div >Emails</div>
+                      <div>Emails</div>
                       <v-icon
                         :color="primaryColor"
                         style="cursor: pointer"
@@ -437,8 +494,7 @@
                         hide-details
                         clearable
                         placeholder="Select email type"
-                         style="max-width: 170px;width: min-content"
-                        :disabled="!item.name"
+                        style="max-width: 170px; width: min-content"
                       ></v-select>
                       <!-- :rules="requiredRule"
                         required -->
@@ -453,9 +509,6 @@
                   </v-col>
                   <v-col cols="2" class="pb-0"></v-col>
                   <v-col cols="5" class="pb-0">
-
-                    
-
                     <div style="display: flex; gap: 10px; align-items: center">
                       <div class="pb-2 label-text-style">Overseas Number</div>
                       <vue-tel-input
@@ -484,7 +537,9 @@
                   </v-col>
                   <v-col class="pb-0">
                     <div style="display: flex; gap: 10px; align-items: center">
-                      <div class="pb-2 label-text-style">Overseas Time Zone</div>
+                      <div class="pb-2 label-text-style">
+                        Overseas Time Zone
+                      </div>
                       <v-autocomplete
                         :items="overseasNumber.timeZonesList"
                         v-model="overseasNumber.timeZone"
@@ -530,7 +585,10 @@
                   </v-col> -->
                   <v-col cols="12" mb="12" class="pb-0">
                     <div style="display: flex; gap: 3%">
-                      <div class="pb-2 mr-4 label-text-style" style="display: flex; gap: 5px">
+                      <div
+                        class="pb-2 mr-4 label-text-style"
+                        style="display: flex; gap: 5px"
+                      >
                         Address
                         <!-- <div style="color: red">*</div> -->
                       </div>
@@ -587,7 +645,10 @@
                         density="compact"
                         @update:modelValue="isIdNumberAvailableChanged"
                       ></v-checkbox>
-                      <div style="display: flex; gap: 5px" class=" label-text-style">
+                      <div
+                        style="display: flex; gap: 5px"
+                        class="label-text-style"
+                      >
                         NIC / Passport Number / Business Registration Number
                         <!-- <div style="color: red">*</div> -->
                       </div>
@@ -722,9 +783,7 @@
                     ></v-date-input>
                   </v-col> -->
                   <v-col cols="12" md="12" class="pb-3">
-                    <div class="pb-2" style="display: flex; gap: 5px">
-                      Note
-                    </div>
+                    <div class="pb-2" style="display: flex; gap: 5px">Note</div>
                     <v-textarea
                       placeholder="Note"
                       density="compact"
@@ -751,7 +810,7 @@
             >
               <div
                 style="font-size: 18px; font-weight: bold"
-                class="secondary-txt-color mb-2  label-text-style"
+                class="secondary-txt-color mb-2 label-text-style"
               >
                 NIC / Passport Number / Business Registration Number
               </div>
@@ -944,7 +1003,7 @@
                 "
                 class="secondary-txt-color mb-2"
               >
-                <div class=" label-text-style">Related Documents</div>
+                <div class="label-text-style">Related Documents</div>
                 <div>
                   <v-btn
                     @click="openDrawerNavigation"
@@ -1116,7 +1175,9 @@
             variant="outlined"
             style="font-weight: bold"
             >{{
-              $route.params.id != "x" ? "Update "+ getTitle('Seller') : "Create "+ getTitle('Seller')
+              $route.params.id != "x"
+                ? "Update " + getTitle("Seller")
+                : "Create " + getTitle("Seller")
             }}</v-btn
           >
         </v-row>
@@ -1215,6 +1276,7 @@ export default {
       idTypes: ["NIC", "Passport Number", "BR"],
       requiredRule: [(v) => !!v || "*Required"],
       type: "PERSONAL",
+      broker: false,
       salutation: "Mr.",
       authorizedPerson: "",
       salutationList: CommonFunctions.getSalutationsList(),
@@ -1284,7 +1346,7 @@ export default {
     AddItemDialog,
   },
   computed: {
-    ...mapGetters(["getUser","getUserDetails"]),
+    ...mapGetters(["getUser", "getUserDetails"]),
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -1300,6 +1362,37 @@ export default {
       const char = String.fromCharCode(e.keyCode);
       if (/^[0-9+]$/.test(char)) return true;
       e.preventDefault();
+    },
+    sanitizePhoneNumberInput(value) {
+      return value.replace(/[^\d+]/g, "");
+    },
+    onPastePhoneNumber(e, type) {
+      e.preventDefault();
+      const pastedText = (e.clipboardData || window.clipboardData).getData(
+        "text"
+      );
+      const sanitizedText = pastedText.replace(/[^\d+]/g, "");
+      const el = e.target;
+      const start = el.selectionStart;
+      const end = el.selectionEnd;
+      const newValue =
+        el.value.substring(0, start) + sanitizedText + el.value.substring(end);
+
+      // Parse dot path like 'requestObj.sourceData.contactNumber'
+      const keys = type.replace(/\[(\d+)\]/g, ".$1").split(".");
+      const lastKey = keys.pop();
+      let target = this;
+      for (const key of keys) {
+        target = target[key];
+      }
+      target[lastKey] = newValue;
+
+      this.$nextTick(() => {
+        el.setSelectionRange(
+          start + sanitizedText.length,
+          start + sanitizedText.length
+        );
+      });
     },
     overseasContactNumberFocused() {
       console.log(this.overseasNumber);
@@ -1648,6 +1741,7 @@ export default {
           this.type = res.data.type;
           this.salutation = res.data.salutation;
           this.authorizedPerson = res.data.authorizedPerson;
+          this.broker = res.data.broker;
           this.fullName = res.data.fullName;
           this.primaryContact = res.data.primaryContactNumber;
           this.whatsAppNumber = res.data.whatsAppNumber;
@@ -1759,19 +1853,19 @@ export default {
         // (this.type == "PERSONAL" ||
         //   (this.type == "COOPERATE" && this.authorizedPerson)) &&
         (!this.overseasNumber.contactNumber ||
-          (this.overseasNumber.contactNumber &&
-            this.overseasNumber.timeZone)) &&
-        (this.emails.length > 0
-          ? this.emails.filter(
-              (x) => x.name == "" && (x.type == "" || x.type == null)
-            ).length > 0
-            ? true
-            : this.emails.filter(
-                (x) => x.name != "" && this.isValidEmail(x.name)
-              ).length > 0
-            ? true
-            : false
-          : true)
+          (this.overseasNumber.contactNumber && this.overseasNumber.timeZone))
+        //&&
+        // (this.emails.length > 0
+        //   ? this.emails.filter(
+        //       (x) => x.name == "" && (x.type == "" || x.type == null)
+        //     ).length > 0
+        //     ? true
+        //     : this.emails.filter(
+        //         (x) => x.name != "" && this.isValidEmail(x.name)
+        //       ).length > 0
+        //     ? true
+        //     : false
+        //   : true)
       ) {
         this.setProcessing(true);
         const dateEpoch = new Date(this.dateOfAdvertisement).getTime();
@@ -1786,6 +1880,7 @@ export default {
             sellerId: this.$route.params.id,
             salutation: this.salutation,
             authorizedPerson: this.authorizedPerson,
+            broker: this.broker,
             fullName: this.fullName,
             primaryContactNumber: this.primaryContact,
             whatsAppNumber: this.whatsAppNumber,
@@ -1814,12 +1909,18 @@ export default {
           options,
           (res) => {
             console.log(res.data);
-            this.Alert.success(this.getTitle('Seller') + " updated!", true);
+            this.Alert.success(this.getTitle("Seller") + " updated!", true);
             this.setProcessing(false);
-            this.$router.push("/sellers/" + this.$route.params.id);
-            setTimeout(() => {
-              this.resetData();
-            }, 1000);
+            this.goToSellersPage();
+            // if (this.$route.query.last == "m_p") {
+            //   this.$router.back();
+            // } else {
+            //   this.$router.push("/sellers/" + this.$route.params.id);
+            // }
+
+            // setTimeout(() => {
+            //   this.resetData();
+            // }, 1000);
           },
           (err) => {
             console.log(err);
@@ -1876,6 +1977,7 @@ export default {
             salutation: this.salutation,
             fullName: this.fullName,
             authorizedPerson: this.authorizedPerson,
+            broker: this.broker,
             primaryContactNumber: this.primaryContact,
             whatsAppNumber: this.whatsAppNumber,
             otherContactNumbers: contactNumbers ?? [],
@@ -1911,11 +2013,11 @@ export default {
           (error) => {
             console.log("error", error);
             this.Alert.error(
-            error.response
-              ? error.response.data.fault.description
-              : "Something went wrong !",
-            true
-          );
+              error.response
+                ? error.response.data.fault.description
+                : "Something went wrong !",
+              true
+            );
             this.setProcessing(false);
           }
         );
@@ -1980,7 +2082,9 @@ export default {
       };
     },
     goToSellersPage() {
-      if (this.$route.params.id != "x") {
+      if (this.$route.query.last == "m_p") {
+        this.$router.back();
+      } else if (this.$route.params.id != "x") {
         this.$router.push("/sellers/" + this.$route.params.id);
       } else {
         this.$router.push("/sellers");
@@ -2136,10 +2240,13 @@ export default {
       this.frontObj = {};
       this.$refs.nicFrontUpload.value = null;
     },
-    getTitle(title){
-      if(this.getUser && (this.getUser.type == "AGENT" || (this.getUser.type == "STAFF" && this.getUser.roles.some(
-          (role) => role === StaffTypesEnums.BDE
-        )))){
+    getTitle(title) {
+      if (
+        this.getUser &&
+        (this.getUser.type == "AGENT" ||
+          (this.getUser.type == "STAFF" &&
+            this.getUser.roles.some((role) => role === StaffTypesEnums.BDE)))
+      ) {
         if (this.getUserDetails.transactionType == "RENT") {
           return "Landlord";
         } else if (this.getUserDetails.transactionType == "SELL") {
@@ -2147,10 +2254,10 @@ export default {
         } else {
           return title;
         }
-      }else{
+      } else {
         return title;
       }
-    }
+    },
   },
 };
 </script>
@@ -2170,7 +2277,7 @@ export default {
   font-size: 14px;
 }
 
-.label-text-style{
+.label-text-style {
   font-size: 15px;
 }
 </style>
