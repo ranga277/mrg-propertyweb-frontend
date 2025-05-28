@@ -1121,7 +1121,7 @@ export default {
           propertyCategory: "HOUSE",
           type: "SELL",
           subject:
-            "SALE OF HOUSE PROPERTY AT " +
+            "SALE OF HOUSE AT " +
             (this.propertyDetailObj.addressAssessmentNo
               ? this.propertyDetailObj.addressAssessmentNo + ", "
               : "") +
@@ -1143,7 +1143,7 @@ export default {
           propertyCategory: "HOUSE",
           type: "RENT",
           subject:
-            "LEASE OF HOUSE PROPERTY AT " +
+            "LEASE OF HOUSE AT " +
             (this.propertyDetailObj.addressAssessmentNo
               ? this.propertyDetailObj.addressAssessmentNo + ", "
               : "") +
@@ -1165,7 +1165,7 @@ export default {
           propertyCategory: "APARTMENT",
           type: "SELL",
           subject:
-            "SALE OF APARTMENT PROPERTY AT " +
+            "SALE OF APARTMENT AT " +
             (this.project?.address ? this.project.address : "") +
             (this.propertyDetailObj.sellerSalutation &&
             this.propertyDetailObj.sellerName
@@ -1179,7 +1179,7 @@ export default {
           propertyCategory: "APARTMENT",
           type: "RENT",
           subject:
-            "LEASE OF APARTMENT PROPERTY AT " +
+            "LEASE OF APARTMENT AT " +
             (this.project?.address ? this.project.address : "") +
             (this.propertyDetailObj.sellerSalutation &&
             this.propertyDetailObj.sellerName
@@ -1193,7 +1193,7 @@ export default {
           propertyCategory: "LAND",
           type: "SELL",
           subject:
-            "SALE OF LAND PROPERTY AT " +
+            "SALE OF LAND AT " +
             (this.propertyDetailObj.addressAssessmentNo
               ? this.propertyDetailObj.addressAssessmentNo + ", "
               : "") +
@@ -1215,7 +1215,7 @@ export default {
           propertyCategory: "LAND",
           type: "RENT",
           subject:
-            "LEASE OF LAND PROPERTY AT " +
+            "LEASE OF LAND AT " +
             (this.propertyDetailObj.addressAssessmentNo
               ? this.propertyDetailObj.addressAssessmentNo + ", "
               : "") +
