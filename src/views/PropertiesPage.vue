@@ -366,6 +366,7 @@
               @click:row="openSelectedRowDialog"
               class="custom-table"
               hide-default-footer
+              density="compact"
             >
               <template v-slot:[`item.imageUrl`]="{ item }">
                 <TableThumbnailImageComponent :item="item" />
@@ -500,6 +501,26 @@
               <v-icon style="min-width: 0; padding: 0">mdi-refresh</v-icon>
             </v-btn>
           </div>
+
+          <div class="d-flex align-center">
+                Items per page:
+                <v-select
+                  v-model="itemsPerPage"
+                  :items="[
+                    { text: '20', value: 20 },
+                    { text: '50', value: 50 },
+                    { text: '100', value: 100 },
+                  ]"
+                  item-title="text"
+                  item-value="value"
+                  variant="outlined"
+                  density="compact"
+                  hide-details
+                  style=" margin-left: 10px"
+                  @update:model-value="reloadList"
+                ></v-select>
+              </div>
+
 
           <div>
             <div class="pagination">
