@@ -326,7 +326,7 @@
                     </v-col>
                     <v-col
                       cols="12"
-                      md="10"
+                      md="3"
                       class="pa-0"
                       style="display: flex; align-items: center; gap: 10px"
                     >
@@ -339,18 +339,17 @@
                         variant="outlined"
                         bg-color="white"
                         hide-details
-                        max-width="140px"
                         @update:modelValue="sourceChanged"
                         :rules="requiredRule"
                         required
-                      ></v-select>
-                      <v-icon
+                      ></v-select>  
+                    </v-col>
+                    <v-icon
                         :color="primaryColor"
                         size="30"
                         @click="addNewItem('Source', true)"
                         >mdi-plus</v-icon
                       >
-                    </v-col>
                   </v-row>
                   <v-row class="rowContainerWrapper d-flex align-center">
                     <v-col
@@ -3829,7 +3828,7 @@ export default {
         inspectionArrangements: "",
         recommended: false,
         unaccompaniedViewingPermitted: false,
-        sourceType: "Referral",
+        sourceType: "",
         sourceData: {
           salutation: "",
           name: "",
