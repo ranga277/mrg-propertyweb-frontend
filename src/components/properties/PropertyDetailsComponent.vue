@@ -1018,7 +1018,7 @@ export default {
               ];
               this.activeTab = this.initSelectedTab
                 ? this.initSelectedTab
-                : "COMMUNICATION_TRAIL";
+                : "PROPERTY_INFO";
               if (this.activeTab) {
                 this.changeTab(this.activeTab);
               }
@@ -1082,7 +1082,7 @@ export default {
               ];
               this.activeTab = this.initSelectedTab
                 ? this.initSelectedTab
-                : "COMMUNICATION_TRAIL";
+                : "PROPERTY_INFO";
               if (this.activeTab) {
                 this.changeTab(this.activeTab);
               }
@@ -1166,7 +1166,7 @@ export default {
               ? this.initSelectedTab
               : this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
               ? "PROPERTY_DOCS"
-              : "COMMUNICATION_TRAIL";
+              : "PROPERTY_INFO";
             if (this.activeTab) {
               this.changeTab(this.activeTab);
             }
@@ -1182,7 +1182,7 @@ export default {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },
     closeNavigationDrawer() {
-      this.activeTab = "COMMUNICATION_TRAIL";
+      this.activeTab = "PROPERTY_INFO";
       this.activeSubTab = "";
       this.subTabs = [];
       this.propertyDetailObj = {};
