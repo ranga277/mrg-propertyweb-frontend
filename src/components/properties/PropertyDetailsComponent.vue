@@ -715,6 +715,7 @@
           :activeTab="activeTab"
           :tabType="tabType"
           :propertyDetailObj="propertyDetailObj"
+          @logged-in="handleGoogleLogin"
         />
       </div>
     </v-card>
