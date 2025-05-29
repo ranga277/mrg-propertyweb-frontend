@@ -80,6 +80,11 @@
                         required
                       ></v-select>
                       <v-icon
+                      v-if="
+                              checkUserPermissions([
+                                UserRoleEnums.SUPER_ADMIN
+                              ])
+                            "
                         :color="primaryColor"
                         size="30"
                         @click="addNewItem"
