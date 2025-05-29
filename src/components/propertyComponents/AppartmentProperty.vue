@@ -342,18 +342,14 @@
                         :rules="requiredRule"
                         required
                       ></v-select>
-                      
                     </v-col>
-                    <v-icon v-if="
-                              checkUserPermissions([
-                                UserRoleEnums.CEO
-                              ])
-                            "
-                        :color="primaryColor"
-                        size="30"
-                        @click="addNewItem('Source', true)"
-                        >mdi-plus</v-icon
-                      >
+                    <v-icon
+                      v-if="checkUserPermissions([UserRoleEnums.CEO])"
+                      :color="primaryColor"
+                      size="30"
+                      @click="addNewItem('Source', true)"
+                      >mdi-plus</v-icon
+                    >
                   </v-row>
                   <v-row class="rowContainerWrapper d-flex align-center">
                     <v-col
@@ -3330,7 +3326,7 @@ export default {
     } else {
       if (this.$route.query.id) {
         this.requestObj.sellerId = this.$route.query.id;
-        this.getApartmentDetails(this.requestObj.sellerId);
+        this.getSeller(this.requestObj.sellerId);
       }
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
@@ -3370,8 +3366,10 @@ export default {
           this.loadingData = false;
           this.sellerObj = response.data;
           this.sellerName = this.sellerObj.fullName;
-          this.requestObj.sourceType = this.sellerObj.sourceType;
-          this.requestObj.sourceData = this.sellerObj.sourceData;
+          if (this.requestObj.sourceType == "" && this.sellerObj.sourceType) {
+            this.requestObj.sourceType = this.sellerObj.sourceType;
+            this.requestObj.sourceData = this.sellerObj.sourceData;
+          }
           // if (this.sellerObj.type == "COOPERATE") {
           //   this.sellerName = this.sellerObj.fullName;
           // } else {

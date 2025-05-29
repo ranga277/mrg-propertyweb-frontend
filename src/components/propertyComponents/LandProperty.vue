@@ -4216,8 +4216,10 @@ export default {
           this.loadingData = false;
           this.sellerObj = response.data;
           this.sellerName = this.sellerObj.fullName;
-          this.requestObj.sourceType = this.sellerObj.sourceType;
-          this.requestObj.sourceData = this.sellerObj.sourceData;
+          if (this.requestObj.sourceType == "" && this.sellerObj.sourceType) {
+            this.requestObj.sourceType = this.sellerObj.sourceType;
+            this.requestObj.sourceData = this.sellerObj.sourceData;
+          }
           // if (this.sellerObj.type == "COOPERATE") {
           //   this.sellerName = this.sellerObj.fullName;
           // } else {

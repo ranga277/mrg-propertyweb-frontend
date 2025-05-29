@@ -4957,7 +4957,7 @@ export default {
     } else {
       if (this.$route.query.id) {
         this.requestObj.sellerId = this.$route.query.id;
-        this.getHouseDetails(this.requestObj.sellerId);
+        this.getSeller(this.requestObj.sellerId);
       }
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
@@ -5021,8 +5021,10 @@ export default {
           this.loadingData = false;
           this.sellerObj = response.data;
           this.sellerName = this.sellerObj.fullName;
-          this.requestObj.sourceType = this.sellerObj.sourceType;
-          this.requestObj.sourceData = this.sellerObj.sourceData;
+          if (this.requestObj.sourceType == "" && this.sellerObj.sourceType) {
+            this.requestObj.sourceType = this.sellerObj.sourceType;
+            this.requestObj.sourceData = this.sellerObj.sourceData;
+          }
           // if (this.sellerObj.type == "COOPERATE") {
           //   this.sellerName = this.sellerObj.fullName;
           // } else {
