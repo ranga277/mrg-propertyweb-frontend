@@ -496,13 +496,20 @@ export default {
 
     //   },
     senderName() {
-      const str = this.propertyDetailObj.propertyClass || "";
-      if (!str) return "";
+      var str = "";
+      if (this.propertyDetailObj.rentOrSell == "SELL") {
+        if (this.propertyDetailObj.propertyClass == "APARTMENT") {
+          str = "Bimsara APARTMENTS - Bimasara Real Estate";
+        } else if (this.propertyDetailObj.propertyClass == "HOUSE") {
+          str = "Bimsara HOUSES - Bimasara Real Estate";
+        } else if (this.propertyDetailObj.propertyClass == "LAND") {
+          str = "Bimsara LANDS - Bimasara Real Estate";
+        }
+      } else if (this.propertyDetailObj.rentOrSell == "RENT") {
+        str = "Bimsara RENTALS - Bimasara Real Estate";
+      }
 
-      const formatted =
-        str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
-
-      return formatted + "s";
+      return str;
     },
   },
   watch: {
@@ -708,7 +715,7 @@ export default {
         const boundary = "boundary_string";
         const email = [
           "To: " + this.primaryTo.join(", "),
-          `From: Bimsara ${this.senderName} <${this.userEmail}>`,
+          `From: ${this.senderName} <${this.userEmail}>`,
           "Cc:" + this.ccTo.join(",") + "," + this.IccTo.join(","),
           "Subject:" + this.emailSubject,
           "MIME-Version: 1.0",
