@@ -425,8 +425,8 @@ export default {
       ccToEmails: [],
       primaryTo: [],
       ccTo: [],
-      // IccTo: [],
-      IccTo: ["bimsara@bimsara.com", "compliance@bimsara.com"],
+      IccTo: [],
+      //IccTo: ["bimsara@bimsara.com", "compliance@bimsara.com"],
 
       emailTypes: [
         { id: 1, name: "Work", description: "This is the description of work" },
@@ -495,6 +495,22 @@ export default {
     //   return /.+@.+\..+/.test(this.inputEmail);
 
     //   },
+    senderName() {
+      var str = "";
+      if (this.propertyDetailObj.rentOrSell == "SELL") {
+        if (this.propertyDetailObj.propertyClass == "APARTMENT") {
+          str = "Bimsara APARTMENTS - Bimasara Real Estate";
+        } else if (this.propertyDetailObj.propertyClass == "HOUSE") {
+          str = "Bimsara HOUSES - Bimasara Real Estate";
+        } else if (this.propertyDetailObj.propertyClass == "LAND") {
+          str = "Bimsara LANDS - Bimasara Real Estate";
+        }
+      } else if (this.propertyDetailObj.rentOrSell == "RENT") {
+        str = "Bimsara RENTALS - Bimasara Real Estate";
+      }
+
+      return str;
+    },
   },
   watch: {
     propertyDetailObj: {
@@ -699,7 +715,7 @@ export default {
         const boundary = "boundary_string";
         const email = [
           "To: " + this.primaryTo.join(", "),
-          "From:" + this.userEmail,
+          `From: ${this.senderName} <${this.userEmail}>`,
           "Cc:" + this.ccTo.join(",") + "," + this.IccTo.join(","),
           "Subject:" + this.emailSubject,
           "MIME-Version: 1.0",
