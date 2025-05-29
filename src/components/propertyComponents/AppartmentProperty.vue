@@ -346,7 +346,7 @@
                     </v-col>
                     <v-icon v-if="
                               checkUserPermissions([
-                                UserRoleEnums.SUPER_ADMIN
+                                UserRoleEnums.CEO
                               ])
                             "
                         :color="primaryColor"

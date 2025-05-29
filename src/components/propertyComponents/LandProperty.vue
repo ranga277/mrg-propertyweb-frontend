@@ -346,7 +346,7 @@
                     </v-col>
                     <v-icon v-if="
                               checkUserPermissions([
-                                UserRoleEnums.SUPER_ADMIN
+                                UserRoleEnums.CEO
                               ])
                             "
                         :color="primaryColor"
@@ -1806,7 +1806,7 @@
                             <div
                             v-if="
                               checkUserPermissions([
-                                UserRoleEnums.SUPER_ADMIN
+                                UserRoleEnums.CEO
                               ])
                             "
                               @click="addNewItem('Boundary')"
@@ -1883,7 +1883,7 @@
                             <div
                             v-if="
                               checkUserPermissions([
-                                UserRoleEnums.SUPER_ADMIN
+                                UserRoleEnums.CEO
                               ])
                             "
                               @click="addNewItem('Utility / Infrastructure')"
