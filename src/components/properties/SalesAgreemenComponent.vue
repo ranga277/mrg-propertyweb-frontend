@@ -495,6 +495,15 @@ export default {
     //   return /.+@.+\..+/.test(this.inputEmail);
 
     //   },
+    senderName() {
+      const str = this.propertyDetailObj.propertyClass || "";
+      if (!str) return "";
+
+      const formatted =
+        str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+
+      return formatted + "s";
+    },
   },
   watch: {
     propertyDetailObj: {
@@ -699,7 +708,7 @@ export default {
         const boundary = "boundary_string";
         const email = [
           "To: " + this.primaryTo.join(", "),
-          "From:" + this.userEmail,
+          `From: Bimsara ${this.senderName} <${this.userEmail}>`,
           "Cc:" + this.ccTo.join(",") + "," + this.IccTo.join(","),
           "Subject:" + this.emailSubject,
           "MIME-Version: 1.0",
