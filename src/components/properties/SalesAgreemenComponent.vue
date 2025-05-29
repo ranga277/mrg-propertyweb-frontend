@@ -425,8 +425,8 @@ export default {
       ccToEmails: [],
       primaryTo: [],
       ccTo: [],
-      // IccTo: [],
-      IccTo: ["bimsara@bimsara.com", "compliance@bimsara.com"],
+      IccTo: [],
+      //IccTo: ["bimsara@bimsara.com", "compliance@bimsara.com"],
 
       emailTypes: [
         { id: 1, name: "Work", description: "This is the description of work" },
