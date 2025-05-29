@@ -1103,6 +1103,11 @@
                       </div>
 
                       <div
+                      v-if="
+                              checkUserPermissions([
+                                UserRoleEnums.CEO
+                              ])
+                            "
                         :style="{ color: primaryColor }"
                         style="display: flex; cursor: pointer"
                         @click="addNewItem('Common Facility')"
@@ -1152,6 +1157,11 @@
                       </div>
 
                       <div
+                      v-if="
+                              checkUserPermissions([
+                                UserRoleEnums.CEO
+                              ])
+                            "
                         :style="{ color: primaryColor }"
                         style="display: flex; cursor: pointer"
                         @click="addNewItem('Recreational Facility')"
@@ -1434,6 +1444,7 @@
                             Tower Based Facilities
 
                             <div
+                            
                               :style="{ color: primaryColor }"
                               style="display: flex; cursor: pointer"
                               @click="

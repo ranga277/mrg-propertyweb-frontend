@@ -344,7 +344,7 @@
                     </v-col>
                     <v-icon v-if="
                               checkUserPermissions([
-                                UserRoleEnums.SUPER_ADMIN
+                                UserRoleEnums.CEO
                               ])
                             "
                       :color="primaryColor"
@@ -2190,6 +2190,11 @@
 
                             <!-- <v-spacer></v-spacer> -->
                             <div
+                              v-if="
+                              checkUserPermissions([
+                                UserRoleEnums.CEO
+                              ])
+                            "
                               @click="addNewItem('Living And Common Areas')"
                               style="display: flex"
                             >
@@ -2247,6 +2252,11 @@
 
                             <!-- <v-spacer></v-spacer> -->
                             <div
+                              v-if="
+                              checkUserPermissions([
+                                UserRoleEnums.CEO
+                              ])
+                            "
                               @click="addNewItem('Bedrooms And Bathrooms')"
                               style="display: flex"
                             >
@@ -2304,6 +2314,11 @@
 
                             <!-- <v-spacer></v-spacer> -->
                             <div
+                            v-if="
+                              checkUserPermissions([
+                                UserRoleEnums.CEO
+                              ])
+                            "
                               @click="addNewItem('Kitchen And Dining')"
                               style="display: flex"
                             >
@@ -2359,6 +2374,11 @@
 
                             <!-- <v-spacer></v-spacer> -->
                             <div
+                            v-if="
+                              checkUserPermissions([
+                                UserRoleEnums.CEO
+                              ])
+                            "
                               @click="addNewItem('Laundry And Storage')"
                               style="display: flex"
                             >
@@ -2416,6 +2436,11 @@
 
                             <!-- <v-spacer></v-spacer> -->
                             <div
+                            v-if="
+                              checkUserPermissions([
+                                UserRoleEnums.CEO
+                              ])
+                            "
                               @click="addNewItem('Staff And Service Quarters')"
                               style="display: flex"
                             >
@@ -2473,6 +2498,11 @@
 
                             <!-- <v-spacer></v-spacer> -->
                             <div
+                            v-if="
+                              checkUserPermissions([
+                                UserRoleEnums.CEO
+                              ])
+                            "
                               @click="addNewItem('Security And Safety')"
                               style="display: flex"
                             >
@@ -2530,6 +2560,11 @@
 
                             <!-- <v-spacer></v-spacer> -->
                             <div
+                            v-if="
+                              checkUserPermissions([
+                                UserRoleEnums.CEO
+                              ])
+                            "
                               @click="addNewItem('Utility And Technology')"
                               style="display: flex"
                             >
@@ -2587,6 +2622,11 @@
 
                             <!-- <v-spacer></v-spacer> -->
                             <div
+                            v-if="
+                              checkUserPermissions([
+                                UserRoleEnums.CEO
+                              ])
+                            "
                               @click="
                                 addNewItem(
                                   'Outdoor And Infrastructure',
@@ -2653,6 +2693,11 @@
 
                             <!-- <v-spacer></v-spacer> -->
                             <div
+                            v-if="
+                              checkUserPermissions([
+                                UserRoleEnums.CEO
+                              ])
+                            "
                               @click="addNewItem('Additional Features')"
                               style="display: flex"
                             >
