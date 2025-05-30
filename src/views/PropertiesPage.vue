@@ -2309,7 +2309,7 @@ export default {
           }
           this.items = response.data;
           this.setProcessing(true);
-          await this.processItems();
+          // await this.processItems();
           this.setProcessing(false);
           this.loading = false;
         },
