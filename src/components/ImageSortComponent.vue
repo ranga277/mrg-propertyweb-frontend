@@ -12,7 +12,22 @@
       @start="onStart"
       @end="onEnd"
     >
-      <div class="image-container" v-for="item in images" :key="item.sortIndex">
+      <div
+        class="position-relative"
+        v-for="item in images"
+        :key="item.sortIndex"
+      >
+      <v-btn
+          icon
+          size="small"
+          class="position-absolute top-1 right-0"
+          @click="deleteImage(item)"
+          style="z-index: 1; width: 25px; height: 25px"
+        >
+          <v-icon>mdi-close</v-icon> </v-btn
+        >
+      <div class="image-container  mr-2 mt-2">
+        
         <v-img
           :src="item.documentUrl"
           alt="Uploaded image"
@@ -20,12 +35,13 @@
           lazy-src="@/assets/placeholder.png"
         />
       </div>
+      </div>
     </VueDraggable>
 
     <!-- {{ images }} -->
   </div>
 </template>
-  
+
 <script>
 import { VueDraggable } from "vue-draggable-plus";
 // import Service from "@/services/api.service";
@@ -49,6 +65,7 @@ export default {
     images: {
       handler: function (val) {
         this.$emit("images-items-after-sorting-emitted", val);
+        console.log("Sorted images", val);
       },
       deep: true,
     },
@@ -68,6 +85,11 @@ export default {
         });
       }
     },
+    deleteImage(item) {
+      this.images = this.images.filter(
+        (attachment) => attachment.documentId !== item.documentId
+      );
+    }
   },
   mounted() {
     EventBus.on("attachedPhotos-emitted", this.attachedPhotosEmitted);
@@ -77,7 +99,7 @@ export default {
   },
 };
 </script>
-  
+
 <style scoped>
 .upload-area-select {
   display: flex;
@@ -160,4 +182,3 @@ export default {
   cursor: pointer !important;
 }
 </style>
-  
