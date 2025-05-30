@@ -1431,6 +1431,15 @@ export default {
 
       console.log("Changed plan Obj", this.promotionPlanObj);
     },
+    activeTab(val) {
+      if (val !== this.tabType.PROMOTIONS) {
+        return;
+      }
+
+      // console.log("SALES_AGREEMENT");
+
+      this.initializeGapi();
+    },
     //   selectedPlanTab: {
     //     handler(val) {
     //     this.getPromotionPlan(val);
@@ -1497,6 +1506,27 @@ export default {
     //   this.selectedTypeTab = item;
     //    this.refreshKey = Math.random();
     // },
+    initializeGapi() {
+      console.log("Calling initializeGapi>>>>>>>");
+      // Check if the user is already logged in
+      if (sessionStorage.getItem("loggedIn") == "true") {
+        this.$emit("logged-in", "true");
+        // console.log("User is already signed in");
+        // return this.getCalendarsList();
+        return;
+      }
+
+      // If GAPI is already initialized, attempt to sign in
+      if (Service.initialized) {
+        return Service.signIn(
+          () => {
+            this.$emit("logged-in", "true"); // Call your method AFTER successful sign-in
+            // this.getCalendarsList(); // Then call getCalendarsList()
+          },
+          (error) => console.error("Sign-in error:", error)
+        );
+      }
+    },
     tabChanged(item) {
       //this.x = item.promotionId;
       this.selectedPlanTab = item.promotionPlanId;

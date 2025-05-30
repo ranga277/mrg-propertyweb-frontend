@@ -237,6 +237,7 @@ export default {
               cAStatus: this.$route.query.cAStatus,
               inspectionStatus: this.$route.query.inspectionStatus,
               page: this.$route.query.page,
+              itemsPerPage: this.$route.query.itemsPerPage
             },
           });
           break;
@@ -306,6 +307,7 @@ export default {
                 cAStatus: this.$route.query.cAStatus,
                 inspectionStatus: this.$route.query.inspectionStatus,
                 page: this.$route.query.page,
+                itemsPerPage: this.$route.query.itemsPerPage
               },
             });
           break;

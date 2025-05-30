@@ -349,9 +349,7 @@
               flex-direction: row;
             "
           >
-            <div  style="font-size: 14px; font-weight: bold">
-              CA Status
-            </div>
+            <div style="font-size: 14px; font-weight: bold">CA Status</div>
             <div
               :style="{
                 width: '16px',
@@ -360,7 +358,8 @@
                 backgroundColor: '#FFEB3B',
               }"
               class="mx-2"
-            ></div><div style="font-size: 14px" class="mr-4">Sent</div>
+            ></div>
+            <div style="font-size: 14px" class="mr-4">Sent</div>
             <div
               :style="{
                 width: '16px',
@@ -369,7 +368,8 @@
                 backgroundColor: '#8B4000',
               }"
               class="mx-2"
-            ></div><div style="font-size: 14px" class="mr-4">Informed</div>
+            ></div>
+            <div style="font-size: 14px" class="mr-4">Informed</div>
             <div
               :style="{
                 width: '16px',
@@ -378,8 +378,9 @@
                 backgroundColor: '#4CAF50',
               }"
               class="mx-2"
-            ></div><div style="font-size: 14px" class="mr-4">Signed</div>
-            <div  style="font-size: 14px; font-weight: bold" class="ml-4 mr-2">
+            ></div>
+            <div style="font-size: 14px" class="mr-4">Signed</div>
+            <div style="font-size: 14px; font-weight: bold" class="ml-4 mr-2">
               Recommended
             </div>
             <div
@@ -512,6 +513,17 @@
                     gap: 8px;
                   "
                 >
+                  <v-icon
+                    v-if="item.keyIsAvailable"
+                    color="white"
+                    size="20"
+                    style="
+                      background-color: red;
+                      border-radius: 50%;
+                      padding: 10px;
+                    "
+                    >mdi-key</v-icon
+                  >
                   <div
                     v-if="item.commissionAgreementStatus"
                     :style="{
@@ -573,6 +585,10 @@
                 { text: '20', value: 20 },
                 { text: '50', value: 50 },
                 { text: '100', value: 100 },
+                { text: '200', value: 200 },
+                { text: '500', value: 500 },
+                { text: '1000', value: 1000 },
+                { text: 'All', value: -1 },
               ]"
               item-title="text"
               item-value="value"
@@ -585,7 +601,7 @@
           </div>
 
           <div>
-            <div class="pagination">
+            <div v-if="itemsPerPage != -1" class="pagination">
               <v-btn
                 variant="text"
                 @click="firstPage"
@@ -700,7 +716,7 @@ export default {
       primaryColor: ColorVariables.mainTxtColor,
       items: [],
       loading: false,
-      itemsPerPage: 20,
+      itemsPerPage: 100,
       headers: [
         //{ title: "Image", key: "imageUrl", width: "120px" },
         { title: "ID", key: "propertyId", minWidth: "120px" },
@@ -853,12 +869,14 @@ export default {
         this.$route.query.page ||
         this.$route.query.filteredStatus ||
         this.$route.query.cAStatus ||
-        this.$route.query.inspectionStatus)
+        this.$route.query.inspectionStatus ||
+        this.$route.query.itemsPerPage)
     ) {
       this.searchStr = this.$route.query.searchStr;
       this.filteredStatus = this.$route.query.filteredStatus;
       this.cAStatus = this.$route.query.cAStatus;
       this.inspectionStatus = this.$route.query.inspectionStatus;
+      this.itemsPerPage = this.$route.query.itemsPerPage;
       this.searchEnterClicked(this.$route.query.page);
     }
     this.$router.replace({
@@ -1281,6 +1299,7 @@ export default {
           cAStatus: this.cAStatus,
           inspectionStatus: this.inspectionStatus,
           page: this.currentPage,
+          itemsPerPage: this.itemsPerPage,
         },
       });
     },
