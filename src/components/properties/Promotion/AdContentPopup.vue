@@ -1,6 +1,7 @@
 <template>
   <div>
     <v-btn color="#B12721" @click="copyText">Copy Property Details</v-btn>
+    <!-- <v-btn color="#B12721" @click="editPropertyDialog = true" class="ml-1">Edit Property Details</v-btn> -->
     <v-card
       v-for="(value, key) in propertyDetailObj"
       :key="key"
@@ -109,12 +110,118 @@
       </v-card-text>
     </v-card>
   </div>
+  <v-dialog
+    :retain-focus="false"
+    v-model="editPropertyDialog"
+    persistent
+    max-width="500"
+  >
+    <v-card>
+      <v-toolbar color="primaryColor" density="compact" :flat="true">
+        <v-toolbar-title
+          >Edit Property Details</v-toolbar-title
+        >
+        <v-spacer></v-spacer>
+        <v-btn icon="mdi-close" @click="closeEditPropertyDialog"></v-btn>
+        <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
+      </v-toolbar>
+      <v-card-text class="mt-4 pb-0">
+        <v-form ref="addItemRef">
+          <v-container>
+            <div>Unique Selling Proposition (USP)</div>
+            <v-textarea
+                              
+                              type="text"
+                              v-model="tempUniqueSellingProposition"
+                              placeholder=""
+                              density="compact"
+                              rows="2"
+                              variant="outlined"
+                              bg-color="white"
+                              hide-details
+                            ></v-textarea>
+          </v-container>
+          <v-container>
+            <div>Technical &amp; Branded Features</div>
+            <v-textarea
+                              
+                              type="text"
+                              v-model="tempTechnicalBrandedFeatures"
+                              placeholder=""
+                              density="compact"
+                              rows="2"
+                              variant="outlined"
+                              bg-color="white"
+                              hide-details
+                            ></v-textarea>
+          </v-container>
+          <v-container>
+            <div>Aesthetic &amp; Design Features</div>
+            <v-textarea
+                              
+                              type="text"
+                              v-model="tempAestheticDesignFeatures"
+                              placeholder=""
+                              density="compact"
+                              rows="2"
+                              variant="outlined"
+                              bg-color="white"
+                              hide-details
+                            ></v-textarea>
+          </v-container>
+          <v-container>
+            <div>Inspection Arrangements</div>
+            <v-textarea
+                              
+                              type="text"
+                              v-model="tempInspectionArrangements"
+                              placeholder=""
+                              density="compact"
+                              rows="2"
+                              variant="outlined"
+                              bg-color="white"
+                              hide-details
+                            ></v-textarea>
+          </v-container>
+        </v-form>
+      </v-card-text>
+
+      <v-card-actions class="px-9 pb-4 mt-5">
+        <v-btn
+          color="#B12721"
+          width="200px"
+          class="px-4"
+          variant="outlined"
+          rounded
+          @click="cancelEditPropertyDialog"
+        >
+          Cancel
+        </v-btn>
+        <v-spacer></v-spacer>
+        <v-btn
+          color="#B12721"
+          class="px-4"
+          width="200px"
+          variant="flat"
+          rounded
+          @click="pushAddItem"
+        >
+          Add
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
 </template>
 <script>
 export default {
   data() {
     return {
       hideName: true,
+      editPropertyDialog: false,
+      tempUniqueSellingProposition: "",
+      tempTechnicalBrandedFeatures: "",
+      tempAestheticDesignFeatures: "",
+      tempInspectionArrangements: "",
       //localPropertyData: {},
     };
   },
@@ -338,7 +445,11 @@ export default {
         "promotionalTargetBudget",
         "promotionDeadline",
         "locationVerified",
-        "recommended"
+        "recommended",
+        "sourceType",
+        "salutation",
+        "contactNumber",
+        "sourceData"
       ]);
 
       return hiddenKeys.has(key);
@@ -361,6 +472,23 @@ export default {
       } else {
         return true;
       }
+    },
+    editProperty() {
+
+    },
+    closeEditPropertyDialog() {
+      this.editPropertyDialog = false;
+      this.tempUniqueSellingProposition = "",
+      this.tempTechnicalBrandedFeatures = "",
+      this.tempAestheticDesignFeatures = "",
+      this.tempInspectionArrangements = ""
+    },
+    cancelEditPropertyDialog() {
+      this.editPropertyDialog = false;
+      this.tempUniqueSellingProposition = "",
+      this.tempTechnicalBrandedFeatures = "",
+      this.tempAestheticDesignFeatures = "",
+      this.tempInspectionArrangements = ""
     },
   },
 };
