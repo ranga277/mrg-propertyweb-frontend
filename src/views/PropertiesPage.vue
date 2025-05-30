@@ -625,8 +625,8 @@
                 { text: '100', value: 100 },
                 { text: '200', value: 200 },
                 { text: '500', value: 500 },
-                { text: '1000', value: 1000 },
-                { text: 'All', value: -1 },
+                // { text: '1000', value: 1000 },
+                // { text: 'All', value: -1 },
               ]"
               item-title="text"
               item-value="value"
@@ -2309,7 +2309,7 @@ export default {
           }
           this.items = response.data;
           this.setProcessing(true);
-          await this.processItems();
+          // await this.processItems();
           this.setProcessing(false);
           this.loading = false;
         },
