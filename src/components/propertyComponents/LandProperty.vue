@@ -4665,7 +4665,13 @@ export default {
         } else {
           this.$router.push({
             path: "/properties",
-            query: { type: this.$route.query.type },
+            query: { type: this.$route.query.type,last: this.$route.query.last,
+                searchStr: this.$route.query.searchStr,
+                filteredStatus: this.$route.query.filteredStatus,
+                cAStatus: this.$route.query.cAStatus,
+                inspectionStatus: this.$route.query.inspectionStatus,
+                page: this.$route.query.page,
+                itemsPerPage: this.$route.query.itemsPerPage },
           });
         }
       } else {
@@ -4681,7 +4687,13 @@ export default {
                 this.$route.params.id +
                 "/" +
                 this.$route.query.type,
-              query: { last: this.$route.query.last },
+              query: { last: this.$route.query.last,
+                searchStr: this.$route.query.searchStr,
+                filteredStatus: this.$route.query.filteredStatus,
+                cAStatus: this.$route.query.cAStatus,
+                inspectionStatus: this.$route.query.inspectionStatus,
+                page: this.$route.query.page,
+                itemsPerPage: this.$route.query.itemsPerPage },
             });
             break;
           case "s_d":
