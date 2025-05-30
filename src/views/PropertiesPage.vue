@@ -465,12 +465,50 @@
                 <div
                   v-if="item"
                   :style="{
-                    color: item.sellerName == 'Private Seller' ? '#B12721' : '',
+                    color:
+                      checkUserPermissions([
+                        UserRoleEnums.BDE,
+                        UserRoleEnums.FRANCHISEE,
+                      ]) &&
+                      (item.rentAgentId === this.getUser.id ||
+                        item.sellAgentId === this.getUser.id)
+                        ? '#B12721'
+                        : '',
                     fontWeight:
-                      item.sellerName == 'Private Seller' ? 'bold' : '',
+                      checkUserPermissions([
+                        UserRoleEnums.BDE,
+                        UserRoleEnums.FRANCHISEE,
+                      ]) &&
+                      (item.rentAgentId === this.getUser.id ||
+                        item.sellAgentId === this.getUser.id)
+                        ? 'bold'
+                        : '',
                   }"
                 >
-                  {{ item.sellerName }}
+                  {{
+                    checkUserPermissions([
+                      UserRoleEnums.BDE,
+                      UserRoleEnums.FRANCHISEE,
+                    ])
+                      ? item.rentAgentId === this.getUser.id ||
+                        item.sellAgentId === this.getUser.id
+                        ? item.sellerName.length > 22
+                          ? item.sellerType == "PERSONAL"
+                            ? item.sellerSalutation +
+                              item.sellerName.substring(0, 21) +
+                              "..."
+                            : item.sellerName.substring(0, 21) + "..."
+                          : item.sellerType == "PERSONAL"
+                            ? item.sellerSalutation + item.sellerName : item.sellerName
+                        : "Private Seller"
+                      : item.sellerName.length > 22
+                      ? item.sellerType == "PERSONAL"
+                        ? item.sellerSalutation +
+                          item.sellerName.substring(0, 21) +
+                          "..."
+                        : item.sellerName.substring(0, 21) + "..."
+                      : item.sellerType == "PERSONAL" ? item.sellerSalutation + item.sellerName : item.sellerName
+                  }}
                 </div>
               </template>
               <template v-slot:[`item.inspectionPersonName`]="{ item }">
@@ -843,7 +881,7 @@ export default {
     EventBus.on("refresh-data-after-defaultImageUploaderOpen", this.reloadList);
     EventBus.on("new-buyer-create-emitted", this.closeBuyerDialog);
     this.setProcessing(true);
-    await this.processItems();
+    // await this.processItems();
     this.setProcessing(false);
   },
 
@@ -1361,6 +1399,17 @@ export default {
           orderFields: ["createdAt desc"],
         },
       };
+      if (itemsPerPage == -1) {
+        options = {
+          data: {
+            skip: 0,
+            limit: this.totalCount,
+            descending: false,
+            filterData: [],
+            orderFields: ["createdAt desc"],
+          },
+        };
+      }
 
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
@@ -1527,7 +1576,7 @@ export default {
           }
           this.items = response.data;
           this.setProcessing(true);
-          await this.processItems();
+          // await this.processItems();
           this.setProcessing(false);
           this.loading = false;
         },
@@ -1717,6 +1766,17 @@ export default {
           orderFields: ["createdAt desc"],
         },
       };
+      if (itemsPerPage == -1) {
+        options = {
+          data: {
+            skip: 0,
+            limit: this.totalCount,
+            descending: false,
+            filterData: [],
+            orderFields: ["createdAt desc"],
+          },
+        };
+      }
 
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
@@ -1883,7 +1943,7 @@ export default {
           }
           this.items = response.data;
           this.setProcessing(true);
-          await this.processItems();
+          // await this.processItems();
           this.setProcessing(false);
           this.loading = false;
         },
@@ -2072,6 +2132,17 @@ export default {
           orderFields: ["createdAt desc"],
         },
       };
+      if (itemsPerPage == -1) {
+        options = {
+          data: {
+            skip: 0,
+            limit: this.totalCount,
+            descending: false,
+            filterData: [],
+            orderFields: ["createdAt desc"],
+          },
+        };
+      }
 
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
