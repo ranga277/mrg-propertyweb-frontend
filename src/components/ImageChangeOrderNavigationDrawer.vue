@@ -25,7 +25,7 @@
         Image Change Order
       </div>
     </v-row>
-    <v-row 
+    <v-row
       class="rowContainerWrapper"
       style="display: flex; flex-direction: column; flex: 1 0 auto"
     >
@@ -94,6 +94,7 @@ export default {
     ...mapActions(["setProcessing"]),
     imagesEmitted(items) {
       this.images = items;
+      EventBus.emit("images-items-after-sorting-emitted", items);
     },
     async saveSortingOrder() {
       if (this.images.length > 0) {
@@ -235,5 +236,4 @@ export default {
 };
 </script>
 
-<style>
-</style>
+<style></style>

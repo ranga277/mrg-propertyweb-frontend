@@ -291,6 +291,9 @@ export default {
         }
       }
     },
+    imagesEmitted(items) {
+      this.items = items;
+    },
   },
   mounted() {
     EventBus.on("property-status-change-emitted", this.statusChanged);
@@ -303,6 +306,7 @@ export default {
       "transfer-document-updation-details-to-other-property-detail-component",
       this.updationDone
     );
+    EventBus.on("images-items-after-sorting-emitted", this.imagesEmitted);
   },
   beforeUnmount() {
     EventBus.off("property-status-change-emitted", this.statusChanged);
@@ -315,10 +319,9 @@ export default {
       "transfer-document-updation-details-to-other-property-detail-component",
       this.updationDone
     );
+    EventBus.off("images-items-after-sorting-emitted", this.imagesEmitted);
   },
 };
 </script>
 
-
-<style>
-</style>
+<style></style>
