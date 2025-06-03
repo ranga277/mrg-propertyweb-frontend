@@ -5984,6 +5984,7 @@ export default {
   emits: ["addButtonDisable", "updatePromotionsList"],
   async created() {
     this.newPropertyDetailObj = { ...this.propertyDetailObj }; //This is only used for adContentPopup
+    this.getProperty();
     console.log("PropertyDetailObj:", this.propertyDetailObj);
     // this.isSTAFF =
     //   this.getUser.roles.includes(UserRoleEnums.STAFF) ||
@@ -8586,23 +8587,20 @@ export default {
       }
     },
 
-    getProperty(data) {
+    getProperty() {
       console.log("Inside get property");
       if (
         this.newPropertyDetailObj.propertyClass == PropertyTypeEnums.APARTMENT
       ) {
-        this.newPropertyDetailObj = data;
-        //this.getApartmentDetails(this.propertyDetailObj.propertyId);
+        this.getApartmentDetails(this.propertyDetailObj.pid);
       } else if (
         this.newPropertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE
       ) {
-        this.newPropertyDetailObj = data;
-        //this.getHouseDetails(this.propertyDetailObj.propertyId);
+        this.getHouseDetails(this.propertyDetailObj.pid);
       } else if (
         this.newPropertyDetailObj.propertyClass == PropertyTypeEnums.LAND
       ) {
-        this.newPropertyDetailObj = data;
-        //this.getLandDetails(this.propertyDetailObj.propertyId);
+        this.getLandDetails(this.propertyDetailObj.pid);
       }
     },
     getApartmentDetails(id) {

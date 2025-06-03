@@ -216,7 +216,7 @@
 import Service from "@/services/api.service";
 import { PropertyTypeEnums } from "@/commons/enums";
 import { mapActions } from "vuex";
-//import EventBus from "@/commons/EventBus";
+import EventBus from "@/commons/EventBus";
 
 export default {
   data() {
@@ -520,6 +520,7 @@ export default {
         (res) => {
           this.newPropertyDetailObj = res.data;
           this.$emit("property-data-edited", res.data);
+          EventBus.emit("property-data-edited", res.data);
           this.getProperty();
         },
         (err) => {
@@ -543,6 +544,7 @@ export default {
         (res) => {
           this.newPropertyDetailObj = res.data;
           this.$emit("property-data-edited", res.data);
+          EventBus.emit("property-data-edited", res.data);
           this.getProperty();
         },
         (err) => {
@@ -566,6 +568,7 @@ export default {
         (res) => {
           this.newPropertyDetailObj = res.data;
           this.$emit("property-data-edited", res.data);
+          EventBus.emit("property-data-edited", res.data);
           this.getProperty();
         },
         (err) => {
@@ -579,7 +582,7 @@ export default {
         }
       );
     },
-    
+
     closeEditPropertyDialog() {
       this.editPropertyDialog = false;
       this.tempUniqueSellingProposition =
