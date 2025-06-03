@@ -308,15 +308,15 @@ export default {
 
       this.selectedItem = [
         this.buildSection(
-          "AND THE LESSEE TO THE INTENT THAT THE OBLIGATIONS MAY CONTINUE THROUGHOUT THE SAID TERM HEREBY CREATED COVENANTS WITH THE LESSORS AS FOLLOWS:",
+          "AND THE TENANT TO THE INTENT THAT THE OBLIGATIONS MAY CONTINUE THROUGHOUT THE SAID TERM HEREBY CREATED COVENANTS WITH THE LANDLORDS AS FOLLOWS:",
           getSelectedClauses("First")
         ) +
           this.buildSection(
-            "AND THE LESSORS DOTH HEREBY COVENANT AND AGREE WITH THE LESSEE AS FOLLOWS:",
+            "AND THE LANDLORDS DOTH HEREBY COVENANT AND AGREE WITH THE TENANT AS FOLLOWS:",
             getSelectedClauses("Second")
           ) +
           this.buildSection(
-            "PROVIDED ALWAYS and it is hereby agreed by and between the Lessors and the Lessee as follows:",
+            "PROVIDED ALWAYS and it is hereby agreed by and between the LANDLORDS and the Tenant as follows:",
             getSelectedClauses("Third")
           ),
       ];
