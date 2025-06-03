@@ -1,9 +1,15 @@
 <template>
   <div>
     <v-btn color="#B12721" @click="copyText">Copy Property Details</v-btn>
-    <!-- <v-btn color="#B12721" @click="editPropertyDialog = true" class="ml-1">Edit Property Details</v-btn> -->
+    <v-btn
+      color="#B12721"
+      @click="editPropertyDialog = true"
+      class="ml-1"
+      :disabled="!canUpdate"
+      >Edit Property Details</v-btn
+    >
     <v-card
-      v-for="(value, key) in propertyDetailObj"
+      v-for="(value, key) in newPropertyDetailObj"
       :key="key"
       class="my-0 py-0"
       flat
@@ -114,13 +120,11 @@
     :retain-focus="false"
     v-model="editPropertyDialog"
     persistent
-    max-width="500"
+    max-width="1200px"
   >
     <v-card>
       <v-toolbar color="primaryColor" density="compact" :flat="true">
-        <v-toolbar-title
-          >Edit Property Details</v-toolbar-title
-        >
+        <v-toolbar-title>Edit Property Details</v-toolbar-title>
         <v-spacer></v-spacer>
         <v-btn icon="mdi-close" @click="closeEditPropertyDialog"></v-btn>
         <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
@@ -130,58 +134,54 @@
           <v-container>
             <div>Unique Selling Proposition (USP)</div>
             <v-textarea
-                              
-                              type="text"
-                              v-model="tempUniqueSellingProposition"
-                              placeholder=""
-                              density="compact"
-                              rows="2"
-                              variant="outlined"
-                              bg-color="white"
-                              hide-details
-                            ></v-textarea>
+              type="text"
+              v-model="tempUniqueSellingProposition"
+              placeholder=""
+              density="compact"
+              rows="2"
+              variant="outlined"
+              bg-color="white"
+              hide-details
+            ></v-textarea>
           </v-container>
           <v-container>
             <div>Technical &amp; Branded Features</div>
             <v-textarea
-                              
-                              type="text"
-                              v-model="tempTechnicalBrandedFeatures"
-                              placeholder=""
-                              density="compact"
-                              rows="2"
-                              variant="outlined"
-                              bg-color="white"
-                              hide-details
-                            ></v-textarea>
+              type="text"
+              v-model="tempTechnicalBrandedFeatures"
+              placeholder=""
+              density="compact"
+              rows="2"
+              variant="outlined"
+              bg-color="white"
+              hide-details
+            ></v-textarea>
           </v-container>
           <v-container>
             <div>Aesthetic &amp; Design Features</div>
             <v-textarea
-                              
-                              type="text"
-                              v-model="tempAestheticDesignFeatures"
-                              placeholder=""
-                              density="compact"
-                              rows="2"
-                              variant="outlined"
-                              bg-color="white"
-                              hide-details
-                            ></v-textarea>
+              type="text"
+              v-model="tempAestheticDesignFeatures"
+              placeholder=""
+              density="compact"
+              rows="2"
+              variant="outlined"
+              bg-color="white"
+              hide-details
+            ></v-textarea>
           </v-container>
           <v-container>
             <div>Inspection Arrangements</div>
             <v-textarea
-                              
-                              type="text"
-                              v-model="tempInspectionArrangements"
-                              placeholder=""
-                              density="compact"
-                              rows="2"
-                              variant="outlined"
-                              bg-color="white"
-                              hide-details
-                            ></v-textarea>
+              type="text"
+              v-model="tempInspectionArrangements"
+              placeholder=""
+              density="compact"
+              rows="2"
+              variant="outlined"
+              bg-color="white"
+              hide-details
+            ></v-textarea>
           </v-container>
         </v-form>
       </v-card-text>
@@ -204,7 +204,7 @@
           width="200px"
           variant="flat"
           rounded
-          @click="pushAddItem"
+          @click="editProperty"
         >
           Add
         </v-btn>
@@ -213,6 +213,11 @@
   </v-dialog>
 </template>
 <script>
+import Service from "@/services/api.service";
+import { PropertyTypeEnums } from "@/commons/enums";
+import { mapActions } from "vuex";
+import EventBus from "@/commons/EventBus";
+
 export default {
   data() {
     return {
@@ -222,21 +227,27 @@ export default {
       tempTechnicalBrandedFeatures: "",
       tempAestheticDesignFeatures: "",
       tempInspectionArrangements: "",
+      newPropertyDetailObj: {},
       //localPropertyData: {},
     };
   },
   props: {
     propertyDetailObj: Object,
+    canUpdate: Boolean,
   },
   created() {
-    // this.localPropertyData = { ...this.propertyDetailObj };
-    // // Add new 'data' object
-    // this.localPropertyData.data = {
-    //   // your data fields go here
-    //   someKey: "some value",
-    // };
+    this.newPropertyDetailObj = { ...this.propertyDetailObj };
+    this.tempUniqueSellingProposition =
+      this.newPropertyDetailObj.uniqueSellingProposition;
+    this.tempTechnicalBrandedFeatures =
+      this.newPropertyDetailObj.technicalBrandedFeatures;
+    this.tempAestheticDesignFeatures =
+      this.newPropertyDetailObj.aestheticDesignFeatures;
+    this.tempInspectionArrangements =
+      this.newPropertyDetailObj.inspectionArrangements;
   },
   methods: {
+    ...mapActions(["setProcessing"]),
     formatValue(val) {
       if (typeof val === "object") {
         return JSON.stringify(val, null, 2);
@@ -350,7 +361,7 @@ export default {
     },
 
     copyText() {
-      const text = this.convertToReadableText(this.propertyDetailObj);
+      const text = this.convertToReadableText(this.newPropertyDetailObj);
       navigator.clipboard.writeText(text).then(() => {
         //alert("Copied!");
         this.Alert.success("Copied!", true);
@@ -449,7 +460,7 @@ export default {
         "sourceType",
         "salutation",
         "contactNumber",
-        "sourceData"
+        "sourceData",
       ]);
 
       return hiddenKeys.has(key);
@@ -474,21 +485,125 @@ export default {
       }
     },
     editProperty() {
-
+      this.newPropertyDetailObj.uniqueSellingProposition =
+        this.tempUniqueSellingProposition;
+      this.newPropertyDetailObj.technicalBrandedFeatures =
+        this.tempTechnicalBrandedFeatures;
+      this.newPropertyDetailObj.aestheticDesignFeatures =
+        this.tempAestheticDesignFeatures;
+      this.newPropertyDetailObj.inspectionArrangements =
+        this.tempInspectionArrangements;
+      if (
+        this.newPropertyDetailObj.propertyClass == PropertyTypeEnums.APARTMENT
+      ) {
+        this.updateApartment(this.newPropertyDetailObj);
+      } else if (
+        this.newPropertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE
+      ) {
+        this.updateHouse(this.newPropertyDetailObj);
+      } else if (
+        this.newPropertyDetailObj.propertyClass == PropertyTypeEnums.LAND
+      ) {
+        this.updateLand(this.newPropertyDetailObj);
+      }
+      //here need to add update requests for types as well
+      this.setProcessing(false);
+      this.closeEditPropertyDialog();
     },
+    updateApartment(requestObj) {
+      const options = {
+        data: requestObj,
+      };
+
+      Service.updateApartment(
+        options,
+        (res) => {
+          this.newPropertyDetailObj = res.data;
+          this.$emit("property-data-edited", res.data);
+          EventBus.emit("property-data-edited", res.data);
+          this.getProperty();
+        },
+        (err) => {
+          console.log(err);
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    updateHouse(requestObj) {
+      const options = {
+        data: requestObj,
+      };
+
+      Service.updateHouse(
+        options,
+        (res) => {
+          this.newPropertyDetailObj = res.data;
+          this.$emit("property-data-edited", res.data);
+          EventBus.emit("property-data-edited", res.data);
+          this.getProperty();
+        },
+        (err) => {
+          console.log(err);
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    updateLand(requestObj) {
+      const options = {
+        data: requestObj,
+      };
+
+      Service.updateLand(
+        options,
+        (res) => {
+          this.newPropertyDetailObj = res.data;
+          this.$emit("property-data-edited", res.data);
+          EventBus.emit("property-data-edited", res.data);
+          this.getProperty();
+        },
+        (err) => {
+          console.log(err);
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+
     closeEditPropertyDialog() {
       this.editPropertyDialog = false;
-      this.tempUniqueSellingProposition = "",
-      this.tempTechnicalBrandedFeatures = "",
-      this.tempAestheticDesignFeatures = "",
-      this.tempInspectionArrangements = ""
+      this.tempUniqueSellingProposition =
+        this.newPropertyDetailObj.uniqueSellingProposition;
+      this.tempTechnicalBrandedFeatures =
+        this.newPropertyDetailObj.technicalBrandedFeatures;
+      this.tempAestheticDesignFeatures =
+        this.newPropertyDetailObj.aestheticDesignFeatures;
+      this.tempInspectionArrangements =
+        this.newPropertyDetailObj.inspectionArrangements;
     },
     cancelEditPropertyDialog() {
       this.editPropertyDialog = false;
-      this.tempUniqueSellingProposition = "",
-      this.tempTechnicalBrandedFeatures = "",
-      this.tempAestheticDesignFeatures = "",
-      this.tempInspectionArrangements = ""
+      this.tempUniqueSellingProposition =
+        this.newPropertyDetailObj.uniqueSellingProposition;
+      this.tempTechnicalBrandedFeatures =
+        this.newPropertyDetailObj.technicalBrandedFeatures;
+      this.tempAestheticDesignFeatures =
+        this.newPropertyDetailObj.aestheticDesignFeatures;
+      this.tempInspectionArrangements =
+        this.newPropertyDetailObj.inspectionArrangements;
     },
   },
 };
