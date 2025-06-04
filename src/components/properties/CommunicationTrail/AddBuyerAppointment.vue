@@ -10,7 +10,7 @@
         >
           <v-expansion-panel>
             <v-expansion-panel-title>
-              Apponinments
+              Appointments
 
               <v-btn
                 class="ma-1 mt-n2 mb-n1 ml-3"
@@ -29,7 +29,7 @@
                   class="ma-0"
                 >
                   <v-expansion-panel-title>
-                    Apponinment {{ index + 1 }}
+                    Appointment {{ index + 1 }}
                   </v-expansion-panel-title>
                   <v-expansion-panel-text>
                     <v-row no-gutters class="mt-n4">
@@ -412,23 +412,34 @@
                         </div>
                       </v-col>
                       <v-col class="pa-0">
-                        <v-btn
-                class=""
-                @click="showAppointmentDescription()"
-                v-if="appointment.data.description"
-              >
-                Show/Hide Description
-              </v-btn>
-              <div
-              v-if="showAppointmentDescriptionDialog"
-                v-html="appointment.data.description"
-                style="
-                 padding: 2px;
-                  white-space: normal;
-                  background-color: rgba(245, 245, 245);
-                "
-              ></div>
-              <!-- <textarea
+                        <v-row
+                          no-gutters
+                          style="
+                            display: flex;
+                            align-items: center;
+                            justify-content: flex-end;
+                          "
+                        >
+                          <v-btn
+                            class=""
+                            @click="showAppointmentDescription()"
+                            v-if="appointment.data.description"
+                            :style="{ 'border': '2px solid ' + primaryColor }"
+                          >
+                            Show/Hide Description
+                          </v-btn>
+                        </v-row>
+
+                        <div
+                          v-if="showAppointmentDescriptionDialog"
+                          v-html="appointment.data.description"
+                          style="
+                            padding: 2px;
+                            white-space: normal;
+                            background-color: rgba(245, 245, 245);
+                          "
+                        ></div>
+                        <!-- <textarea
                 type="text"
                 v-model="eventData.description"
                 style="
@@ -442,7 +453,7 @@
                 "
                 class="rounded-lg pa-2"
               /> -->
-            </v-col>
+                      </v-col>
                       <!-- <v-row v-if="appointment.data.type == 'Accompanied'" no-gutters  style="background-color: white; padding:0px; margin: 0px;" > -->
                       <v-col
                         cols="12"
@@ -600,7 +611,7 @@
                 <!-- <v-expansion-panels> -->
                 <v-expansion-panel v-if="addAppointmet">
                   <v-expansion-panel-title>
-                    Apponinment {{ this.appointmentCount + 1 }}
+                    Appointment {{ this.appointmentCount + 1 }}
                   </v-expansion-panel-title>
                   <v-expansion-panel-text class="no-padding">
                     <v-row no-gutters>
@@ -2919,7 +2930,7 @@ export default {
       },
       depositLR: null,
       depositTR: null,
-      showAppointmentDescriptionDialog: false
+      showAppointmentDescriptionDialog: false,
     };
   },
   props: {
@@ -2931,6 +2942,19 @@ export default {
 
   mounted() {
     this.getStaffList();
+    if (this.selectedBuyer) {
+      this.clearDocument();
+      this.getWorkFlows("appointment");
+      this.getWorkFlows("offerSheet");
+      this.getWorkFlows("tenantVetting");
+      this.loadWorkflow(WorkFlowEnums.INVENTORY);
+      this.loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
+      this.loadWorkflow(WorkFlowEnums.INVOICE_DOCUMENT);
+      this.loadWorkflow("transactionCoordination");
+      this.getWorkFlows("leaseAgreemetStatus");
+
+      // this.getDetails();
+    }
     // this.offerCount = this.offerList.length ? this.offerList.length : 0;
   },
   watch: {
@@ -3975,10 +3999,11 @@ export default {
       // Update displayed value (with commas)
 
       // Store raw number in data model (without commas)
-      this.buyerOffers.find(item => item.id === offer.id).data[propertyKey + "Formatted"] = decimal
-        ? `${integer}.${decimal}`
-        : integer;
-        this.buyerOffers.find(item => item.id === offer.id).data[propertyKey] = parseFloat(input) || 0;
+      this.buyerOffers.find((item) => item.id === offer.id).data[
+        propertyKey + "Formatted"
+      ] = decimal ? `${integer}.${decimal}` : integer;
+      this.buyerOffers.find((item) => item.id === offer.id).data[propertyKey] =
+        parseFloat(input) || 0;
       // let rawValue = parseFloat(input.replace(/,/g, ""));
       // if (!isNaN(rawValue)) {
 
@@ -3990,9 +4015,14 @@ export default {
       // }
     },
 
-    blockFirstZero(event, propertyKey,offer) {
+    blockFirstZero(event, propertyKey, offer) {
       if (
-        this.buyerOffers.find(item => item.id === offer.id).data[propertyKey + "Formatted"] && this.buyerOffers.find(item => item.id === offer.id).data[propertyKey + "Formatted"].length === 0 &&
+        this.buyerOffers.find((item) => item.id === offer.id).data[
+          propertyKey + "Formatted"
+        ] &&
+        this.buyerOffers.find((item) => item.id === offer.id).data[
+          propertyKey + "Formatted"
+        ].length === 0 &&
         event.key === "0"
       ) {
         event.preventDefault();
@@ -4126,9 +4156,10 @@ export default {
         );
       }
     },
-    showAppointmentDescription(){
-      this.showAppointmentDescriptionDialog = !this.showAppointmentDescriptionDialog;
-    }
+    showAppointmentDescription() {
+      this.showAppointmentDescriptionDialog =
+        !this.showAppointmentDescriptionDialog;
+    },
   },
 };
 </script>
