@@ -109,7 +109,7 @@
           v-model="dataObj.removeAdvertisements"
           class="ma-0 pa-0"
         ></v-checkbox>
-        <v-checkbox
+        <!-- <v-checkbox
           label="Invoice Handed Over to Landlord"
           color="red-darken-3"
           hide-details
@@ -124,14 +124,30 @@
           density="compact"
           v-model="dataObj.serviceFeeRequired"
           class="ma-0 pa-0"
-        ></v-checkbox>
+        ></v-checkbox> -->
         <v-checkbox
-          label="Google Feedback Received"
+          label="Google Review Received"
           color="red-darken-3"
           hide-details
           density="compact"
           v-model="dataObj.googleFeedbackReceived"
           class="ma-0 pa-0"
+        ></v-checkbox>
+        <v-checkbox
+          label="Landlord"
+          color="red-darken-3"
+          hide-details
+          density="compact"
+          v-model="dataObj.googleFeedbackReceivedLandloard"
+          class="ma-0 pa-0 ml-4"
+        ></v-checkbox>
+        <v-checkbox
+          label="Tenant"
+          color="red-darken-3"
+          hide-details
+          density="compact"
+          v-model="dataObj.googleFeedbackReceivedTenat"
+          class="ma-0 pa-0 ml-4"
         ></v-checkbox>
         <v-row
           class="rowContainerWrapper pa-3"
@@ -182,6 +198,8 @@ export default {
         invoiceHandedOver: false,
         serviceFeeRequired: false,
         googleFeedbackReceived: false,
+        googleFeedbackReceivedLandloard: false,
+        googleFeedbackReceivedTenat: false,
       },
       listId: null,
       landlordEmail: null,
@@ -257,6 +275,8 @@ export default {
         invoiceHandedOver: false,
         serviceFeeRequired: false,
         googleFeedbackReceived: false,
+        googleFeedbackReceivedLandloard: false,
+        googleFeedbackReceivedTenat: false,
       };
       this.listId = null;
       this.landlordEmail = null;
