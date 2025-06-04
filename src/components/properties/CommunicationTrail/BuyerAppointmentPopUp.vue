@@ -309,7 +309,7 @@
               <div
                 v-html="eventData.description"
                 style="
-                 padding: 2px;
+                  padding: 2px;
                   white-space: normal;
                   background-color: rgba(245, 245, 245);
                 "
@@ -546,9 +546,29 @@ export default {
           this.propertyDetailObj.locationLatitude;
         this.eventData.requestObj.locationLongitude =
           this.propertyDetailObj.locationLongitude;
+        this.setLocation(
+          this.eventData.requestObj.locationLatitude,
+          this.eventData.requestObj.locationLongitude
+        );
       } else if (newVal === "bimsaraHO") {
         this.eventData.requestObj.locationLatitude = 6.918645239515895;
         this.eventData.requestObj.locationLongitude = 79.89480650658733;
+        this.setLocation(
+          this.eventData.requestObj.locationLatitude,
+          this.eventData.requestObj.locationLongitude
+        );
+      } else if (newVal === "setLocation") {
+        const locationLinePrefix = "<b>- Location Pin :</b> ";
+
+        const lines = this.eventData.description
+          ? this.eventData.description.split("<br>")
+          : [];
+
+        const updatedLines = lines
+          .filter((line) => !line.startsWith(locationLinePrefix))
+          .filter((line) => line.trim() !== "");
+          
+        this.eventData.description = updatedLines.join("<br>");
       }
     },
   },
@@ -825,30 +845,40 @@ export default {
     //   console.log(googleMapsLink);
     // },
     setLocation(locationLatitude, locationLongitude) {
-  if (!locationLatitude || !locationLongitude) {
-    console.error("Invalid latitude or longitude");
-    return;
-  }
+      if (!locationLatitude || !locationLongitude) {
+        console.error("Invalid latitude or longitude");
+        return;
+      }
 
-  const locationLinePrefix = '<b>- Buyer meeting location:</b> ';
-  const googleMapsLink = `https://www.google.com/maps?q=${locationLatitude},${locationLongitude}`;
-  const locationLine = `${locationLinePrefix}<a href="${googleMapsLink}" target="_blank">${googleMapsLink}</a><br>`;
+      let locationLinePrefix = "";
+      if (this.selectedLocationType === "BUYER") {
+        locationLinePrefix = "<b>- Buyer meeting location :</b> ";
+      } else if (this.selectedLocationType === "DEFAULT") {
+        locationLinePrefix = "<b>- Location Pin :</b> ";
+      }
 
-  // Remove existing location line if it exists
-  const lines = this.eventData.description
-    ? this.eventData.description.split('<br>')
-    : [];
+      const googleMapsLink = `https://www.google.com/maps?q=${locationLatitude},${locationLongitude}`;
+      const locationLine = `${locationLinePrefix}<a href="${googleMapsLink}" target="_blank">${googleMapsLink}</a>`;
 
-  const updatedLines = lines
-    .filter(line => !line.startsWith(locationLinePrefix))
-    .filter(line => line.trim() !== '');
+      // Split existing lines
+      const lines = this.eventData.description
+        ? this.eventData.description.split("<br>")
+        : [];
 
-  // Add the new clickable location line
-  updatedLines.push(locationLine);
+      const updatedLines = lines
+        .filter((line) => !line.startsWith(locationLinePrefix))
+        .filter((line) => line.trim() !== "");
 
-  this.eventData.description = updatedLines.join('<br>');
-}
-,
+      // Insert location line conditionally at top or bottom
+      if (this.selectedLocationType === "DEFAULT") {
+        updatedLines.unshift(locationLine); // Add to top
+      } else {
+        updatedLines.push(locationLine); // Add to bottom
+      }
+
+      this.eventData.description = updatedLines.join("<br>");
+    },
+
     setLocationsTriggered(item) {
       if (this.selectedLocationType == "DEFAULT") {
         if (item.locations.length > 0) {
@@ -862,6 +892,10 @@ export default {
           this.eventData.requestObj.localAuthorityArea =
             item.locations[0].dsDivision;
         }
+        this.setLocation(
+          this.eventData.requestObj.locationLatitude,
+          this.eventData.requestObj.locationLongitude
+        );
       } else if (this.selectedLocationType == "BUYER") {
         if (item.locations.length > 0) {
           console.log("setLocationsTriggered");
