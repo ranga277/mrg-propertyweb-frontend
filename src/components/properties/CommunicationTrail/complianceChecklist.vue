@@ -324,6 +324,89 @@
             flex: 0;
           "
         >
+          <!-- <v-container class="ma-0 mb-3">
+          <v-expansion-panels
+            v-model="leaseAgreementAppointment"
+            expand
+            focusable
+          >
+            <v-expansion-panel value="leaseAgreementAppointment">
+              <v-expansion-panel-title>
+                Lease Agreement Appointment
+              </v-expansion-panel-title>
+              <v-expansion-panel-text>
+                <v-col class="pa-1">
+                  <v-row no-gutters>
+                    <v-col cols="12" md="2"> Date </v-col>
+                    <v-col
+                      cols="12"
+                      md="10"
+                      style="background-color: #eae0d566"
+                    >
+                      :
+                      {{
+                        dataObj.transactionDetails.date
+                          ? dataObj.transactionDetails.date
+                          : "---"
+                      }}
+                    </v-col>
+                  </v-row>
+                  <v-row no-gutters>
+                    <v-col cols="12" md="2"> Start Time </v-col>
+                    <v-col
+                      cols="12"
+                      md="10"
+                      style="background-color: #eae0d566"
+                    >
+                      :
+                      {{
+                        dataObj.transactionDetails.startTime
+                          ? dataObj.transactionDetails.startTime
+                          : "---"
+                      }}
+                    </v-col>
+                  </v-row>
+                  <v-row no-gutters>
+                    <v-col cols="12" md="2"> End Time </v-col>
+                    <v-col
+                      cols="12"
+                      md="10"
+                      style="background-color: #eae0d566"
+                    >
+                      :
+                      {{
+                        dataObj.transactionDetails.endTime
+                          ? dataObj.transactionDetails.endTime
+                          : "---"
+                      }}
+                    </v-col>
+                  </v-row>
+                  <v-row no-gutters>
+                    <v-col cols="12" md="2"> Venue </v-col>
+                    <v-col
+                      cols="12"
+                      md="10"
+                      style="background-color: #eae0d566"
+                    >
+                      :
+                      <a
+                        :href="dataObj.transactionDetails.venue"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {{
+                          dataObj.transactionDetails.venue
+                            ? "see location"
+                            : "---"
+                        }}
+                      </a>
+                    </v-col>
+                  </v-row>
+                </v-col>
+              </v-expansion-panel-text>
+            </v-expansion-panel>
+          </v-expansion-panels>
+        </v-container> -->
           <v-btn @click="actionClicked()">
             {{ this.listId ? "Update Changes" : "Save Changes" }}
           </v-btn>
@@ -379,6 +462,17 @@ export default {
       lesseeLegalFeeFormatted: "",
       lessorLegalFeeFormatted: "",
       agencyFeeFormatted: "",
+      leaseAgreementAppointment: "leaseAgreementAppointment",
+      transactionDetails: {
+        startTime: null,
+        endTime: null,
+        date: null,
+        venue: null,
+        title: null,
+        description: null,
+        inviteesList: null,
+        appointmentType: null,
+      },
     };
   },
   props: {
@@ -587,5 +681,4 @@ export default {
 };
 </script>
 
-<style>
-</style>
+<style></style>

@@ -2505,7 +2505,7 @@
           </v-expansion-panel>
         </v-expansion-panels>
       </v-container>
-      <v-container class="ma-0 pa-0 mb-3">
+      <!-- <v-container class="ma-0 pa-0 mb-3">
         <v-expansion-panels
           expand
           focusable
@@ -2525,7 +2525,7 @@
             </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
-      </v-container>
+      </v-container> -->
       <v-container class="ma-0 pa-0 mb-3">
         <v-expansion-panels
           expand
@@ -2795,7 +2795,7 @@ import BuyerAppointmentPopUp from "./BuyerAppointmentPopUp.vue";
 import InventoryCreatePopup from "./popups/InventoryCreatePopup.vue";
 import InventoryViewPopup from "./popups/InventoryViewPopup.vue";
 import complianceChecklist from "./complianceChecklist.vue";
-import TransactionObservationChecklist from "./TransactionObservationChecklist.vue";
+//import TransactionObservationChecklist from "./TransactionObservationChecklist.vue";
 import ClauseSelectPopupNew from "./popups/ClauseSelectPopupNew.vue";
 // import LeaseAgreementStatusChecklist from "./LeaseAgreementStatusChecklist.vue";
 // import LeaseAgreementPreparedBy from "./LeaseAgreementPreparedBy.vue";
@@ -2827,7 +2827,7 @@ export default {
     // LeaseAgreementPreparedBy,
     LeaseAgreeementAppoinment,
     LeaseAgreeementAppoinmentPopup,
-    TransactionObservationChecklist,
+    //TransactionObservationChecklist,
     PostTransactionFollowup,
     ClauseSelectPopupNew,
     InvoicePopup,
