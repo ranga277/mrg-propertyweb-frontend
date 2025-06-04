@@ -4894,12 +4894,11 @@
                   >
                     <div class="position-relative">
                       <v-btn
-                      v-if="canUpdate"
+                        v-if="canUpdate"
                         icon
                         size="small"
                         class="position-absolute top-1 right-0"
                         @click="deleteAttachmentTemp(item)"
-                        
                         style="z-index: 1; width: 25px; height: 25px"
                       >
                         <v-icon>mdi-close</v-icon>
@@ -5274,7 +5273,11 @@
             >
               <div style="font-weight: bold" class="mb-2">Property Info</div>
               <v-card>
-                <AdContentPopup :propertyDetailObj="propertyDetailObj" />
+                <AdContentPopup
+                  :propertyDetailObj="newPropertyDetailObj"
+                  :canUpdate="canUpdate"
+                  @property-data-edited="getProperty"
+                />
                 <!-- <PropertyInfoComponent
                   :activeTab="tabType.INFO"
                   :tabType="tabType"
@@ -5612,6 +5615,7 @@ import { QuillEditor } from "@vueup/vue-quill";
 import AddToCommunicationTrailDrawer from "./AddToCommunicationTrailDrawer.vue";
 import { mapGetters } from "vuex";
 import { VueDraggable } from "vue-draggable-plus";
+import { PropertyTypeEnums } from "@/commons/enums";
 //import ImageSortComponent from "@/components/ImageSortComponent.vue";
 // import { UserRoleEnums } from "@/commons/enums";
 //import { ref } from 'vue';
@@ -5784,6 +5788,7 @@ export default {
       viewAttachmentsDialog: false,
       viewFinalImagesDialog: false,
       OrderedAttachments: [],
+      newPropertyDetailObj: {},
     };
   },
   props: {
@@ -5978,6 +5983,8 @@ export default {
   },
   emits: ["addButtonDisable", "updatePromotionsList"],
   async created() {
+    this.newPropertyDetailObj = { ...this.propertyDetailObj }; //This is only used for adContentPopup
+    this.getProperty();
     console.log("PropertyDetailObj:", this.propertyDetailObj);
     // this.isSTAFF =
     //   this.getUser.roles.includes(UserRoleEnums.STAFF) ||
@@ -8578,6 +8585,78 @@ export default {
       } else {
         this.Alert.error("No images found!", true);
       }
+    },
+
+    getProperty() {
+      console.log("Inside get property");
+      if (
+        this.newPropertyDetailObj.propertyClass == PropertyTypeEnums.APARTMENT
+      ) {
+        this.getApartmentDetails(this.propertyDetailObj.pid);
+      } else if (
+        this.newPropertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE
+      ) {
+        this.getHouseDetails(this.propertyDetailObj.pid);
+      } else if (
+        this.newPropertyDetailObj.propertyClass == PropertyTypeEnums.LAND
+      ) {
+        this.getLandDetails(this.propertyDetailObj.pid);
+      }
+    },
+    getApartmentDetails(id) {
+      this.setProcessing(true);
+      const options = {
+        id: id,
+        data: {},
+      };
+      Service.getApartment(
+        options,
+        (res) => {
+          console.log(res.data);
+          this.newPropertyDetailObj = res.data;
+        },
+        (err) => {
+          console.log(err);
+        }
+      );
+    },
+    getHouseDetails(id) {
+      this.setProcessing(true);
+      const options = {
+        id: id,
+        data: {},
+      };
+      Service.getHouse(
+        options,
+        (res) => {
+          console.log("Got House", res.data);
+          this.newPropertyDetailObj = res.data;
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+        }
+      );
+    },
+    getLandDetails(id) {
+      this.setProcessing(true);
+      const options = {
+        id: id,
+        data: {},
+      };
+      Service.getLand(
+        options,
+        (res) => {
+          console.log(res.data);
+          this.newPropertyDetailObj = res.data;
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+        }
+      );
     },
 
     // isValidEmail(email) {

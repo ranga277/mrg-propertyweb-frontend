@@ -2,8 +2,12 @@
   <div>
     <v-row no-gutters>
       <v-col cols="12" class="d-flex flex-column ma-0 pa-0">
-        <v-container class="ma-0 mb-3">
-          <v-expansion-panels v-model="leaseAgreementAppointment" expand focusable>
+        <!-- <v-container class="ma-0 mb-3">
+          <v-expansion-panels
+            v-model="leaseAgreementAppointment"
+            expand
+            focusable
+          >
             <v-expansion-panel value="leaseAgreementAppointment">
               <v-expansion-panel-title>
                 Lease Agreement Appointment
@@ -80,9 +84,96 @@
               </v-expansion-panel-text>
             </v-expansion-panel>
           </v-expansion-panels>
-        </v-container>
+        </v-container> -->
         <v-checkbox
-          label="Notify Lessor by email"
+          label="Inventory Handed Over to Landlord"
+          color="red-darken-3"
+          hide-details
+          density="compact"
+          v-model="dataObj.inventoryHandedOver"
+          class="ma-0 pa-0"
+        ></v-checkbox>
+        <v-checkbox
+          label="Landlord Received All the Payments as Agreed"
+          color="red-darken-3"
+          hide-details
+          density="compact"
+          v-model="dataObj.landlordReceivedPayment"
+          class="ma-0 pa-0"
+        ></v-checkbox>
+        <v-checkbox
+          label="Invoice Handed Over to Landlord"
+          color="red-darken-3"
+          hide-details
+          density="compact"
+          v-model="dataObj.invoicesHandedOver"
+          class="ma-0 pa-0"
+        ></v-checkbox>
+        <v-checkbox
+          label="Service Fee Required"
+          color="red-darken-3"
+          hide-details
+          density="compact"
+          v-model="dataObj.serviceFeeRequired"
+          class="ma-0 pa-0"
+        ></v-checkbox>
+
+        <v-checkbox
+          label="Tenant Obligation Completed"
+          color="red-darken-3"
+          hide-details
+          density="compact"
+          v-model="dataObj.tenantObligationCompleted"
+          class="ma-0 pa-0"
+        ></v-checkbox>
+        <v-checkbox
+          label="Landlord Obligation Completed"
+          color="red-darken-3"
+          hide-details
+          density="compact"
+          v-model="dataObj.landlordObligationCompleted"
+          class="ma-0 pa-0"
+        ></v-checkbox>
+        <v-checkbox
+          label="Invoice Presented"
+          color="red-darken-3"
+          hide-details
+          density="compact"
+          v-model="dataObj.invoicePresented"
+          class="ma-0 pa-0"
+        ></v-checkbox>
+        <v-row class="ma-0 pa-0">
+          <v-checkbox
+            label="Payment Collected"
+            color="red-darken-3"
+            hide-details
+            density="compact"
+            v-model="dataObj.paymentCollected"
+            class="ma-0 pa-0 mr-4"
+          ></v-checkbox>
+          <v-select
+            :items="['Direct Transfer', 'Cash', 'Cheque', 'Payorder']"
+            v-model="dataObj.paymentCollectedMethod"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
+            hide-details
+            max-width="360"
+            placeholder="Select"
+            style="width: min-content"
+          ></v-select>
+        </v-row>
+        <v-checkbox
+          label="Add comments box"
+          color="red-darken-3"
+          hide-details
+          density="compact"
+          v-model="dataObj.addCommentsBoxSelected"
+          class="ma-0 pa-0"
+        ></v-checkbox>
+
+        <!-- <v-checkbox
+          label="Notify Landlord by email"
           color="red-darken-3"
           hide-details
           density="compact"
@@ -90,7 +181,7 @@
           class="ma-0 pa-0"
         ></v-checkbox>
         <v-checkbox
-          label="Notify Lessee by email"
+          label="Notify Tenant by email"
           color="red-darken-3"
           hide-details
           density="compact"
@@ -199,7 +290,7 @@
           density="compact"
           v-model="dataObj.isPostTransactionFollowupDone"
           class="ma-0 pa-0"
-        ></v-checkbox>
+        ></v-checkbox> -->
 
         <v-row
           class="rowContainerWrapper pa-3"
@@ -250,18 +341,28 @@ export default {
           inviteesList: null,
           appointmentType: null,
         },
-        isSharedConfirmationEmail: false,
-        isPaymentCollected: false,
-        paymentCollectedAmount: 0,
-        paymentCollectedDate: null,
-        isInvoicesGenerated: false,
-        isCommissionAgreementDetailsShared: false,
-        isLandlordPaymentDone: false,
-        isPostTransactionFollowupDone: false,
-        notifiedLessor: false,
-        notifiedLessee: false,
-        notifiedNotary: false,
-        notifiedPowerOfAttorny: false,
+        inventoryHandedOver: false,
+        landlordReceivedPayment: false,
+        invoicesHandedOver: false,
+        serviceFeeRequired: false,
+        tenantObligationCompleted: false,
+        landlordObligationCompleted: false,
+        invoicePresented: false,
+        paymentCollected: false,
+        paymentCollectedMethod: "",
+        addCommentsBoxSelected: false,
+        // isSharedConfirmationEmail: false,
+        // isPaymentCollected: false,
+        // paymentCollectedAmount: 0,
+        // paymentCollectedDate: null,
+        // isInvoicesGenerated: false,
+        // isCommissionAgreementDetailsShared: false,
+        // isLandlordPaymentDone: false,
+        // isPostTransactionFollowupDone: false,
+        // notifiedLessor: false,
+        // notifiedLessee: false,
+        // notifiedNotary: false,
+        // notifiedPowerOfAttorny: false,
       },
       leaseAgreementAppointment: "leaseAgreementAppointment",
       // RichTextEditorEnums,
@@ -388,18 +489,28 @@ export default {
           inviteesList: null,
           appointmentType: null,
         },
-        isSharedConfirmationEmail: false,
-        isPaymentCollected: false,
-        paymentCollectedAmount: 0,
-        paymentCollectedDate: null,
-        isInvoicesGenerated: false,
-        isCommissionAgreementDetailsShared: false,
-        isLandlordPaymentDone: false,
-        isPostTransactionFollowupDone: false,
-        notifiedLessor: false,
-        notifiedLessee: false,
-        notifiedNotary: false,
-        notifiedPowerOfAttorny: false,
+        inventoryHandedOver: false,
+        landlordReceivedPayment: false,
+        invoicesHandedOver: false,
+        serviceFeeRequired: false,
+        tenantObligationCompleted: false,
+        landlordObligationCompleted: false,
+        invoicePresented: false,
+        paymentCollected: false,
+        paymentCollectedMethod: "",
+        addCommentsBoxSelected: false,
+        // isSharedConfirmationEmail: false,
+        // isPaymentCollected: false,
+        // paymentCollectedAmount: 0,
+        // paymentCollectedDate: null,
+        // isInvoicesGenerated: false,
+        // isCommissionAgreementDetailsShared: false,
+        // isLandlordPaymentDone: false,
+        // isPostTransactionFollowupDone: false,
+        // notifiedLessor: false,
+        // notifiedLessee: false,
+        // notifiedNotary: false,
+        // notifiedPowerOfAttorny: false,
       }),
         (this.paymentCollectedAmountFormatted = "");
       this.listId = null;
@@ -555,5 +666,4 @@ export default {
 };
 </script>
 
-<style>
-</style>
+<style></style>

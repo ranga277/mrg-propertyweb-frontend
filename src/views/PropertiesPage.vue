@@ -181,7 +181,7 @@
           style="display: flex; justify-content: start; align-items: center"
         >
           <div
-            style="border: 2px solid #cbcbcb; border-radius: 10px; width: 80%"
+            style="border: 2px solid #cbcbcb; border-radius: 10px; width: 100%"
           >
             <div
               style="
@@ -202,13 +202,45 @@
                   align-items: center;
                 "
               >
-                <div
-                  style="display: flex; align-items: center; font-weight: 700"
-                  variant="text"
-                >
-                  <v-icon style="color: #0b2f74" class="pr-2"
-                    >mdi-filter-outline</v-icon
-                  >Filter by
+                <div>
+                  <!-- Filter by button -->
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      font-weight: 700;
+                      cursor: pointer;
+                    "
+                    @click="menu = !menu"
+                  >
+                    <v-icon style="color: #0b2f74" class="pr-2"
+                      >mdi-filter-outline</v-icon
+                    >
+                    Filter by
+                  </div>
+
+                  <!-- Dropdown menu -->
+                  <v-menu
+                    v-model="menu"
+                    :close-on-content-click="false"
+                    offset-y
+                    transition="scale-transition"
+                  >
+                    <template v-slot:activator="{ on, attrs }">
+                      <!-- Empty activator: manual toggle from above -->
+                      <span v-bind="attrs" v-on="on"></span>
+                    </template>
+
+                    <v-card style="min-width: 300px">
+                      <v-select
+                        v-model="selectedFilters"
+                        :items="filterOptions"
+                        label="Select filters"
+                        multiple
+                        chips
+                      ></v-select>
+                    </v-card>
+                  </v-menu>
                 </div>
               </div>
               <div class="px-2" style="border-right: 1px solid #cbcbcb">
@@ -499,7 +531,8 @@
                               "..."
                             : item.sellerName.substring(0, 21) + "..."
                           : item.sellerType == "PERSONAL"
-                            ? item.sellerSalutation + item.sellerName : item.sellerName
+                          ? item.sellerSalutation + item.sellerName
+                          : item.sellerName
                         : "Private Seller"
                       : item.sellerName.length > 22
                       ? item.sellerType == "PERSONAL"
@@ -507,7 +540,9 @@
                           item.sellerName.substring(0, 21) +
                           "..."
                         : item.sellerName.substring(0, 21) + "..."
-                      : item.sellerType == "PERSONAL" ? item.sellerSalutation + item.sellerName : item.sellerName
+                      : item.sellerType == "PERSONAL"
+                      ? item.sellerSalutation + item.sellerName
+                      : item.sellerName
                   }}
                 </div>
               </template>
@@ -864,6 +899,9 @@ export default {
       ],
       cAStatus: "",
       inspectionStatus: "",
+      menu: false,
+      selectedFilters: [],
+      filterOptions: ["Category A", "Category B", "Category C", "Category D"],
     };
   },
   components: {

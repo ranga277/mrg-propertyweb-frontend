@@ -104,6 +104,8 @@ import ApartmentInfo from "@/components/properties/PropertyInfo/ApartmentInfo.vu
 import HouseInfo from "@/components/properties/PropertyInfo/HouseInfo.vue";
 import LandInfo from "@/components/properties/PropertyInfo/LandInfo.vue";
 import { PropertyTypeEnums } from "@/commons/enums";
+import Service from "@/services/api.service";
+import { mapActions } from "vuex";
 
 export default {
   data() {
@@ -164,6 +166,7 @@ export default {
       this.closeNavigationDrawer
     );
     EventBus.on("property-status-change-emitted", this.statusChanged);
+    EventBus.on("property-data-edited", this.getProperty);
   },
   beforeUnmount() {
     EventBus.off(
@@ -171,9 +174,11 @@ export default {
       this.closeNavigationDrawer
     );
     EventBus.off("property-status-change-emitted", this.statusChanged);
+    EventBus.off("property-data-edited", this.getProperty);
   },
 
   methods: {
+    ...mapActions(["setProcessing"]),
     statusChanged(status) {
       this.unitRequestObj.status = status;
     },
@@ -191,6 +196,75 @@ export default {
     toggleUnitDetails() {
       this.showUnitDetails = !this.showUnitDetails;
       this.showProjectDetails = !this.showProjectDetails;
+    },
+    getProperty() {
+      console.log("Inside get property");
+      if (this.propertyDetailObj.propertyClass == PropertyTypeEnums.APARTMENT) {
+        this.getApartmentDetails(this.propertyDetailObj.pid);
+      } else if (
+        this.propertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE
+      ) {
+        this.getHouseDetails(this.propertyDetailObj.pid);
+      } else if (
+        this.propertyDetailObj.propertyClass == PropertyTypeEnums.LAND
+      ) {
+        this.getLandDetails(this.propertyDetailObj.pid);
+      }
+    },
+    getApartmentDetails(id) {
+      this.setProcessing(true);
+      const options = {
+        id: id,
+        data: {},
+      };
+      Service.getApartment(
+        options,
+        (res) => {
+          console.log(res.data);
+          this.unitRequestObj = res.data;
+        },
+        (err) => {
+          console.log(err);
+        }
+      );
+    },
+    getHouseDetails(id) {
+      this.setProcessing(true);
+      const options = {
+        id: id,
+        data: {},
+      };
+      Service.getHouse(
+        options,
+        (res) => {
+          console.log("Got House", res.data);
+          this.unitRequestObj = res.data;
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+        }
+      );
+    },
+    getLandDetails(id) {
+      this.setProcessing(true);
+      const options = {
+        id: id,
+        data: {},
+      };
+      Service.getLand(
+        options,
+        (res) => {
+          console.log(res.data);
+          this.unitRequestObj = res.data;
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+        }
+      );
     },
   },
 };
