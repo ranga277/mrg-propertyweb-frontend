@@ -2531,6 +2531,27 @@
           expand
           focusable
           :disabled="!selectedBuyer"
+          v-model="openPropertyReservation"
+        >
+          <v-expansion-panel>
+            <v-expansion-panel-title>
+              Reservation of Property
+            </v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <PropertyReservation
+                :pid="propertyDetailObj.pid"
+                :buyerId="selectedBuyer.buyerId"
+                :sellerId="propertyDetailObj.sellerId"
+              />
+            </v-expansion-panel-text>
+          </v-expansion-panel>
+        </v-expansion-panels>
+      </v-container>
+      <v-container class="ma-0 pa-0 mb-3">
+        <v-expansion-panels
+          expand
+          focusable
+          :disabled="!selectedBuyer"
           v-model="openPostTransactionFollowup"
         >
           <v-expansion-panel>
@@ -2779,6 +2800,7 @@ import ClauseSelectPopupNew from "./popups/ClauseSelectPopupNew.vue";
 // import LeaseAgreementStatusChecklist from "./LeaseAgreementStatusChecklist.vue";
 // import LeaseAgreementPreparedBy from "./LeaseAgreementPreparedBy.vue";
 import PostTransactionFollowup from "./postTransactionFollowup.vue";
+import PropertyReservation from "./PropertyReservation.vue";
 import {
   WorkFlowEnums,
   RichTextEditorEnums,
@@ -2809,6 +2831,7 @@ export default {
     PostTransactionFollowup,
     ClauseSelectPopupNew,
     InvoicePopup,
+    PropertyReservation,
   },
   data() {
     return {
@@ -2931,6 +2954,7 @@ export default {
       depositLR: null,
       depositTR: null,
       showAppointmentDescriptionDialog: false,
+      openPropertyReservation: null,
     };
   },
   props: {
