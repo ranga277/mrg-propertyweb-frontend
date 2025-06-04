@@ -33,7 +33,7 @@
         <div>
           <v-col cols="12" class="d-flex flex-column ma-0 pa-0">
             <v-row no-gutters>
-              If the Lessee is a limited liability company:
+              If the Tenant is a limited liability company:
             </v-row>
             <v-row no-gutters>
               <v-col cols="12" class="d-flex flex-column ma-0 pa-0 pl-2">
@@ -84,7 +84,7 @@
         <div>
           <v-col cols="12" class="d-flex flex-column ma-0 pa-0">
             <v-row no-gutters>
-              Payments due at signing by the lessee communicated:
+              Payments due at signing by the tenant communicated:
             </v-row>
             <v-row no-gutters>
               <v-col cols="12" class="d-flex flex-column ma-0 pa-0 pl-2">
@@ -209,7 +209,7 @@
         </div>
         <div>
           <v-col cols="12" class="d-flex flex-column ma-0 pa-0">
-            <v-row no-gutters> Lessor to Bring: </v-row>
+            <v-row no-gutters> Landlord to Bring: </v-row>
             <v-row no-gutters>
               <v-col cols="12" class="d-flex flex-column ma-0 pa-0 pl-2">
                 <v-checkbox

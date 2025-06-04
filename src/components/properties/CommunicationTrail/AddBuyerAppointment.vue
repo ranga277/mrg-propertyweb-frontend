@@ -411,6 +411,38 @@
                           </v-row>
                         </div>
                       </v-col>
+                      <v-col class="pa-0">
+                        <v-btn
+                class=""
+                @click="showAppointmentDescription()"
+                v-if="appointment.data.description"
+              >
+                Show/Hide Description
+              </v-btn>
+              <div
+              v-if="showAppointmentDescriptionDialog"
+                v-html="appointment.data.description"
+                style="
+                 padding: 2px;
+                  white-space: normal;
+                  background-color: rgba(245, 245, 245);
+                "
+              ></div>
+              <!-- <textarea
+                type="text"
+                v-model="eventData.description"
+                style="
+                  width: 750px;
+                  outline: none;
+                  border: 1px solid gainsboro;
+                  min-height: 100px;
+                  font-size: 14px;
+                  display: flex;
+                  padding: 10px;
+                "
+                class="rounded-lg pa-2"
+              /> -->
+            </v-col>
                       <!-- <v-row v-if="appointment.data.type == 'Accompanied'" no-gutters  style="background-color: white; padding:0px; margin: 0px;" > -->
                       <v-col
                         cols="12"
@@ -2887,6 +2919,7 @@ export default {
       },
       depositLR: null,
       depositTR: null,
+      showAppointmentDescriptionDialog: false
     };
   },
   props: {
@@ -4093,6 +4126,9 @@ export default {
         );
       }
     },
+    showAppointmentDescription(){
+      this.showAppointmentDescriptionDialog = !this.showAppointmentDescriptionDialog;
+    }
   },
 };
 </script>

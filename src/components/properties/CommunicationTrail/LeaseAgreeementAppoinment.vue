@@ -82,7 +82,7 @@
           </v-expansion-panels>
         </v-container>
         <v-checkbox
-          label="Notify Lessor by email"
+          label="Notify Landlord by email"
           color="red-darken-3"
           hide-details
           density="compact"
@@ -90,7 +90,7 @@
           class="ma-0 pa-0"
         ></v-checkbox>
         <v-checkbox
-          label="Notify Lessee by email"
+          label="Notify Tenant by email"
           color="red-darken-3"
           hide-details
           density="compact"
