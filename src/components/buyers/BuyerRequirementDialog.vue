@@ -1034,10 +1034,16 @@ export default {
                 };
 
                 obj.otherDetails = {
-                  contactPersonName: await this.setSeller(element), // Ensures setSeller completes before moving to the next element
+                  contactPersonName: element.sellerType == 'PERSONAL' ? element.sellerSalutation + ' ' + element.sellerName : element.sellerName,
                   contactPersonContactNo:
-                    this.setContactPersonContactNo(element),
+                    element.sellerMobile,
                 };
+
+                // obj.otherDetails = {
+                //   contactPersonName: await this.setSeller(element), // Ensures setSeller completes before moving to the next element
+                //   contactPersonContactNo:
+                //     this.setContactPersonContactNo(element),
+                // };
 
                 obj.allDetails = element;
                 obj.propertyId = element.pid;
@@ -1045,7 +1051,7 @@ export default {
                 if (element.previewImageUrl)
                   obj.imageUrl = globals.API_URL + element.previewImageUrl;
 
-                this.items.unshift(obj); // Add to the list after async operations are complete
+                this.items.push(obj); // Add to the list after async operations are complete
               }
             }
             this.setProcessing(false);
