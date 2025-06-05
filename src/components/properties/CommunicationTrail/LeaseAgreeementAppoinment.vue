@@ -2,7 +2,7 @@
   <div>
     <v-row no-gutters>
       <v-col cols="12" class="d-flex flex-column ma-0 pa-0">
-        <!-- <v-container class="ma-0 mb-3">
+        <v-container class="ma-0 mb-3">
           <v-expansion-panels
             v-model="leaseAgreementAppointment"
             expand
@@ -84,8 +84,8 @@
               </v-expansion-panel-text>
             </v-expansion-panel>
           </v-expansion-panels>
-        </v-container> -->
-        <v-checkbox
+        </v-container>
+        <!-- <v-checkbox
           label="Inventory Handed Over to Landlord"
           color="red-darken-3"
           hide-details
@@ -170,7 +170,7 @@
           density="compact"
           v-model="dataObj.addCommentsBoxSelected"
           class="ma-0 pa-0"
-        ></v-checkbox>
+        ></v-checkbox> -->
 
         <!-- <v-checkbox
           label="Notify Landlord by email"
@@ -292,7 +292,7 @@
           class="ma-0 pa-0"
         ></v-checkbox> -->
 
-        <v-row
+        <!-- <v-row
           class="rowContainerWrapper pa-3"
           style="
             display: flex;
@@ -304,7 +304,7 @@
           <v-btn @click="actionClicked()">
             {{ this.listId ? "Update Details" : "Save Details" }}
           </v-btn>
-        </v-row>
+        </v-row> -->
       </v-col>
     </v-row>
     <!-- <RichTextEditorPopup
@@ -351,18 +351,18 @@ export default {
         paymentCollected: false,
         paymentCollectedMethod: "",
         addCommentsBoxSelected: false,
-        // isSharedConfirmationEmail: false,
-        // isPaymentCollected: false,
-        // paymentCollectedAmount: 0,
-        // paymentCollectedDate: null,
-        // isInvoicesGenerated: false,
-        // isCommissionAgreementDetailsShared: false,
-        // isLandlordPaymentDone: false,
-        // isPostTransactionFollowupDone: false,
-        // notifiedLessor: false,
-        // notifiedLessee: false,
-        // notifiedNotary: false,
-        // notifiedPowerOfAttorny: false,
+        isSharedConfirmationEmail: false,
+        isPaymentCollected: false,
+        paymentCollectedAmount: 0,
+        paymentCollectedDate: null,
+        isInvoicesGenerated: false,
+        isCommissionAgreementDetailsShared: false,
+        isLandlordPaymentDone: false,
+        isPostTransactionFollowupDone: false,
+        notifiedLessor: false,
+        notifiedLessee: false,
+        notifiedNotary: false,
+        notifiedPowerOfAttorny: false,
       },
       leaseAgreementAppointment: "leaseAgreementAppointment",
       // RichTextEditorEnums,
@@ -499,18 +499,18 @@ export default {
         paymentCollected: false,
         paymentCollectedMethod: "",
         addCommentsBoxSelected: false,
-        // isSharedConfirmationEmail: false,
-        // isPaymentCollected: false,
-        // paymentCollectedAmount: 0,
-        // paymentCollectedDate: null,
-        // isInvoicesGenerated: false,
-        // isCommissionAgreementDetailsShared: false,
-        // isLandlordPaymentDone: false,
-        // isPostTransactionFollowupDone: false,
-        // notifiedLessor: false,
-        // notifiedLessee: false,
-        // notifiedNotary: false,
-        // notifiedPowerOfAttorny: false,
+        isSharedConfirmationEmail: false,
+        isPaymentCollected: false,
+        paymentCollectedAmount: 0,
+        paymentCollectedDate: null,
+        isInvoicesGenerated: false,
+        isCommissionAgreementDetailsShared: false,
+        isLandlordPaymentDone: false,
+        isPostTransactionFollowupDone: false,
+        notifiedLessor: false,
+        notifiedLessee: false,
+        notifiedNotary: false,
+        notifiedPowerOfAttorny: false,
       }),
         (this.paymentCollectedAmountFormatted = "");
       this.listId = null;

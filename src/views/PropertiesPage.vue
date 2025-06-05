@@ -2390,22 +2390,22 @@ export default {
         },
         {
           property: "createdAt",
-          value: CommonFunctions.dateToEpochSeconds(this.filters.startDate)
-            ? 0
+          value: this.filters.startDate
+            ? CommonFunctions.dateToEpochSeconds(this.filters.startDate)
             : null,
           operator: this.FilteringOperators.GREATER_THAN,
           groupingOperator: "AND",
           group: "search",
         },
-        {
-          property: "createdAt",
-          value: CommonFunctions.dateToEpochSeconds(this.filters.endDate)
-            ? 0
-            : null,
-          operator: this.FilteringOperators.LESS_THAN,
-          groupingOperator: "AND",
-          group: "search",
-        },
+        // {
+        //   property: "createdAt",
+        //   value: CommonFunctions.dateToEpochSeconds(this.filters.endDate)
+        //     ? 0
+        //     : null,
+        //   operator: this.FilteringOperators.LESS_THAN,
+        //   groupingOperator: "AND",
+        //   group: "search",
+        // },
         {
           property: "promotionalTargetBudget",
           value: this.filters.priceMin ? this.filters.priceMin : "",
