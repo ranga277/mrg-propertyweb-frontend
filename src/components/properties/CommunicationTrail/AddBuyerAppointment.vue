@@ -424,7 +424,7 @@
                             class=""
                             @click="showAppointmentDescription()"
                             v-if="appointment.data.description"
-                            :style="{ 'border': '2px solid ' + primaryColor }"
+                            :style="{ border: '2px solid ' + primaryColor }"
                           >
                             Show/Hide Description
                           </v-btn>
@@ -460,6 +460,50 @@
                         v-if="appointment.data.type == 'Accompanied'"
                         class="mt-3 ml-2 mb-n7"
                       >
+                        <p>Confirm Appointment via text/whatsapp</p>
+
+                        <v-row no-gutters class="mt-n3">
+                          <v-col cols="12">
+                            <v-checkbox
+                              label="Landlord"
+                              color="red-darken-3"
+                              dense
+                              v-model="
+                                appointment.data.landlordConfirmedViaMobile
+                              "
+                              class="ma-0 pa-0"
+                              hide-details
+                            ></v-checkbox>
+                          </v-col>
+                        </v-row>
+                        <v-row no-gutters class="mt-n5">
+                          <v-col cols="12">
+                            <v-checkbox
+                              label="Tenant"
+                              color="red-darken-3"
+                              dense
+                              v-model="
+                                appointment.data.tenantConfirmedViaMobile
+                              "
+                              class="ma-0 pa-0"
+                              hide-details
+                            ></v-checkbox>
+                          </v-col>
+                        </v-row>
+                        <v-row no-gutters class="mt-n5">
+                          <v-col cols="12">
+                            <v-checkbox
+                              label="Field Officer"
+                              color="red-darken-3"
+                              dense
+                              v-model="
+                                appointment.data.fieldOfficerConfirmedViaMobile
+                              "
+                              class="ma-0 pa-0"
+                              hide-details
+                            ></v-checkbox>
+                          </v-col>
+                        </v-row>
                         <v-radio-group
                           color="red-darken-3"
                           v-model="
@@ -482,11 +526,23 @@
                             class="ma-0 pa-0 mt-n3"
                           ></v-radio>
                         </v-radio-group>
+                        <v-row no-gutters class="mt-n5">
+                          <v-col cols="12">
+                            <v-checkbox
+                              label="Landlord Mobile"
+                              color="red-darken-3"
+                              dense
+                              v-model="appointment.data.isLandlordMobile"
+                              class="ma-0 pa-0"
+                              hide-details
+                            ></v-checkbox>
+                          </v-col>
+                        </v-row>
                       </v-col>
                       <!-- </v-row> -->
                       <v-col cols="12" class="pa-0 ma-0">
                         <div style="border-radius: 5px; padding: 10px">
-                          <p>Calendar event general note</p>
+                          <!-- <p>Calendar event general note</p>
                           <v-row no-gutters class="mt-n3">
                             <v-col cols="12">
                               <v-checkbox
@@ -501,7 +557,7 @@
                                 class="ma-0 pa-0"
                               ></v-checkbox>
                             </v-col>
-                          </v-row>
+                          </v-row> -->
                           <!-- <v-row no-gutters class="mt-n5">
                                                     <v-col cols="12">
                                                         <v-checkbox label="Property ref ID" color="red-darken-3" dense   hide-details
@@ -509,7 +565,7 @@
                                                             class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
                                                 </v-row> -->
-                          <v-row no-gutters class="mt-n5">
+                          <!-- <v-row no-gutters class="mt-n5">
                             <v-col cols="12">
                               <v-checkbox
                                 label="Google Pin"
@@ -520,7 +576,7 @@
                                 class="ma-0 pa-0"
                               ></v-checkbox>
                             </v-col>
-                          </v-row>
+                          </v-row> -->
                           <!-- <p>Confirm Appointment via email</p>
                                                 <v-row no-gutters class="mt-n3">
                                                     <v-col cols="12">
@@ -542,52 +598,6 @@
                                                                 " class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
                                                 </v-row> -->
-
-                          <p>Confirm Appointment via text/whatsapp</p>
-
-                          <v-row no-gutters class="mt-n3">
-                            <v-col cols="12">
-                              <v-checkbox
-                                label="Landlord"
-                                color="red-darken-3"
-                                dense
-                                v-model="
-                                  appointment.data.landlordConfirmedViaMobile
-                                "
-                                class="ma-0 pa-0"
-                                hide-details
-                              ></v-checkbox>
-                            </v-col>
-                          </v-row>
-                          <v-row no-gutters class="mt-n5">
-                            <v-col cols="12">
-                              <v-checkbox
-                                label="Tenant"
-                                color="red-darken-3"
-                                dense
-                                v-model="
-                                  appointment.data.tenantConfirmedViaMobile
-                                "
-                                class="ma-0 pa-0"
-                                hide-details
-                              ></v-checkbox>
-                            </v-col>
-                          </v-row>
-                          <v-row no-gutters class="mt-n5">
-                            <v-col cols="12">
-                              <v-checkbox
-                                label="Field Officer"
-                                color="red-darken-3"
-                                dense
-                                v-model="
-                                  appointment.data
-                                    .fieldOfficerConfirmedViaMobile
-                                "
-                                class="ma-0 pa-0"
-                                hide-details
-                              ></v-checkbox>
-                            </v-col>
-                          </v-row>
 
                           <v-row no-gutters>
                             <v-col cols="12" class="d-flex justify-center">
@@ -1003,7 +1013,22 @@
                     Offer {{ index + 1 }} - {{ formatedDate(offer.createdAt) }}
                   </v-expansion-panel-title>
                   <v-expansion-panel-text>
-                    <v-row no-gutters class="ma-0 pa-0 mt-n2">
+                    <v-radio-group
+                      color="red-darken-3"
+                      v-model="offer.data.responseStatus"
+                    >
+                      <v-radio
+                        label="Responded"
+                        value="Responded"
+                        class="ma-0 pa-0 mt-n1"
+                      ></v-radio>
+                      <v-radio
+                        label="Declined"
+                        value="Declined"
+                        class="ma-0 pa-0 mt-n3"
+                      ></v-radio>
+                    </v-radio-group>
+                    <!-- <v-row no-gutters class="ma-0 pa-0 mt-n2">
                       <v-col cols="12">
                         <v-checkbox
                           label="Offer  and info Sheet sent and client responded"
@@ -1026,7 +1051,7 @@
                           v-model="offer.data.clientDeclinedOffer"
                         ></v-checkbox>
                       </v-col>
-                    </v-row>
+                    </v-row> -->
                     <v-row no-gutters class="ma-0 pa-0 mt-n2">
                       <v-label
                         >Current landlord information of this tenant</v-label
@@ -1182,10 +1207,13 @@
                                         </v-text-field>
                                       </div>
                                     </div>
+                                    <p style="color: gray" class="ma-3">
+                                      Yearly
+                                    </p>
 
                                     <!-- </v-col>
                                   <v-col cols="12" md="7" class="d-flex ml-10 " > -->
-                                    <div class="d-flex">
+                                    <!-- <div class="d-flex">
                                       <p style="color: gray" class="ma-3">
                                         Frequency:
                                       </p>
@@ -1207,7 +1235,7 @@
                                           variant="solo"
                                         ></v-combobox>
                                       </div>
-                                    </div>
+                                    </div> -->
                                   </v-col>
                                 </v-row>
                                 <v-row no-gutters class="ma-0 pa-0">
@@ -1382,6 +1410,21 @@
                                       />
                                     </div>
                                   </v-col>
+                                  <v-radio-group
+                                    color="red-darken-3"
+                                    v-model="offer.data.termsStatusLR"
+                                  >
+                                    <v-radio
+                                      label="Terms agreed"
+                                      value="Terms agreed"
+                                      class="ma-0 pa-0 mt-n1"
+                                    ></v-radio>
+                                    <v-radio
+                                      label="Offer withdrawn"
+                                      value="Offer withdrawn"
+                                      class="ma-0 pa-0 mt-n3"
+                                    ></v-radio>
+                                  </v-radio-group>
                                 </v-row>
                               </v-expansion-panel-text>
                             </v-expansion-panel>
@@ -1475,10 +1518,13 @@
                                         </v-text-field>
                                       </div>
                                     </div>
+                                    <p style="color: gray" class="ma-3">
+                                      Yearly
+                                    </p>
 
                                     <!-- </v-col>
                                   <v-col cols="12" md="7" class="d-flex ml-10 " > -->
-                                    <div class="d-flex">
+                                    <!-- <div class="d-flex">
                                       <p style="color: gray" class="ma-3">
                                         Frequency:
                                       </p>
@@ -1500,7 +1546,7 @@
                                           variant="solo"
                                         ></v-combobox>
                                       </div>
-                                    </div>
+                                    </div> -->
                                   </v-col>
                                 </v-row>
                                 <v-row no-gutters class="ma-0 pa-0">
@@ -1676,6 +1722,21 @@
                                       />
                                     </div>
                                   </v-col>
+                                  <v-radio-group
+                                    color="red-darken-3"
+                                    v-model="offer.data.termsStatusTR"
+                                  >
+                                    <v-radio
+                                      label="Terms agreed"
+                                      value="Terms agreed"
+                                      class="ma-0 pa-0 mt-n1"
+                                    ></v-radio>
+                                    <v-radio
+                                      label="Offer withdrawn"
+                                      value="Offer withdrawn"
+                                      class="ma-0 pa-0 mt-n3"
+                                    ></v-radio>
+                                  </v-radio-group>
                                 </v-row>
                               </v-expansion-panel-text>
                             </v-expansion-panel>
@@ -1686,7 +1747,7 @@
 
                     <v-row no-gutters>
                       <v-col cols="12" class="d-flex justify-center">
-                        <v-btn class="ma-1" @click="updateOfferSheet(offer)">
+                        <v-btn class="ma-1" @click="updateOfferSheet(offer, index)">
                           Save Changes
                         </v-btn>
                       </v-col>
@@ -2563,6 +2624,10 @@
                 :pid="propertyDetailObj.pid"
                 :buyerId="selectedBuyer.buyerId"
                 :sellerId="propertyDetailObj.sellerId"
+                :sellerName = "propertyDetailObj.sellerName"
+                :buyerName = "selectedBuyer.displayText
+        ? selectedBuyer.displayText.split('-')[0].trim()
+        : null"
               />
             </v-expansion-panel-text>
           </v-expansion-panel>
@@ -3067,6 +3132,7 @@ export default {
       eventData.accompaniedInfo.isKeyWithUs = this.isKeyWithUs;
       eventData.accompaniedInfo.isKeyWithLandlord = this.isKeyWithLandlord;
       eventData.accompaniedInfo.appointmetStatus = this.appointmetStatus;
+      eventData.accompaniedInfo.isLandlordMobile = this.isLandlordMobile;
 
       eventData.unaccompaniedInfo.tenantName = this.tenantName;
       eventData.unaccompaniedInfo.isTenantNameChecked =
@@ -3193,6 +3259,8 @@ export default {
               appointment.data.accompaniedInfo?.isKeyWithLandlord || false,
             appointmetStatus:
               appointment.data.accompaniedInfo?.appointmetStatus || null,
+            isLandlordMobile:
+              appointment.data.accompaniedInfo?.isLandlordMobile || null,
           };
         } else {
           baseData.data.unaccompaniedInfo = {
@@ -3965,7 +4033,7 @@ export default {
       );
     },
 
-    updateOfferSheet(offer) {
+    updateOfferSheet(offer,index) {
       const options = {
         data: offer,
       };
@@ -3979,10 +4047,144 @@ export default {
           });
           this.offerPanel = null;
           console.log(response);
+          const type = "Negotiate terms updated";
+          const time = Math.floor(new Date().getTime() / 1000);
+
+          // Format landlord remarks
+          const offerName = `Offer ${ index + 1 } - ${ this.formatedDate(offer.createdAt) }`;
+          const landlordChecklist = `
+Landlord's Remarks:
+- Payment Frequency: ${
+            offer.data.IsPaymentFrequencyLR
+              ? offer.data.paymentFrequencyLR? offer.data.paymentFrequencyLR
+              : "Not specified"
+              : "Not specified"
+          }
+- Periodic Rent Increment: ${
+            offer.data.IsperiodicRentIncrementLR
+              ? offer.data.periodicRentIncrementPrecentageLR? `${offer.data.periodicRentIncrementPrecentageLR}% Yearly`
+              : "Not specified"
+              : "Not specified"
+          }
+- Rental Term/ Lease Duration: ${
+            offer.data.IsRentalTermLR
+              ? offer.data.rentalTermLR? `${offer.data.rentalTermLR} Month(s)`
+              : "Not specified"
+              : "Not specified"
+          }
+- Rent in Advance: ${
+            offer.data.IsRentInAdvanceMethodLR
+              ? offer.data.rentInAdvanceMethodLR? `${offer.data.rentInAdvanceMethodLR} Month(s), Comment: ${
+                  offer.data.rentInAdvanceCommentLR || "None"
+                }`
+              : "Not specified"
+              : "Not specified"
+          }
+- Security Deposit: ${
+            offer.data.IsSecurityDepositLR
+              ? offer.data.securityDepositLRFormatted? offer.data.securityDepositLRFormatted
+              : "Not specified"
+              : "Not specified"
+          }
+- Date of Commencement: ${
+            offer.data.IsdateOfCommencementLR
+              ? offer.data.dateOfCommencementLR? offer.data.dateOfCommencementLR
+              : "Not specified"
+              : "Not specified"
+          }
+- Status: ${offer.data.termsStatusLR || "Not specified"}
+`;
+
+          // Format tenant remarks
+          const tenantChecklist = `
+Tenant's Remarks:
+- Payment Frequency: ${
+            offer.data.IsPaymentFrequencyTR
+              ? offer.data.paymentFrequencyTR ? offer.data.paymentFrequencyTR
+              : "Not specified"
+              : "Not specified"
+          }
+- Periodic Rent Increment: ${
+            offer.data.IsperiodicRentIncrementTR
+              ? offer.data.periodicRentIncrementPrecentageTR ?`${offer.data.periodicRentIncrementPrecentageTR}% Yearly`
+              : "Not specified"
+              : "Not specified"
+          }
+- Rental Term/ Lease Duration: ${
+            offer.data.IsRentalTermTR
+              ? offer.data.rentalTermTR ? `${offer.data.rentalTermTR} Month(s)`
+              : "Not specified"
+              : "Not specified"
+          }
+- Rent in Advance: ${
+            offer.data.IsRentInAdvanceMethodTR
+              ? offer.data.rentInAdvanceMethodTR ? `${offer.data.rentInAdvanceMethodTR} Month(s), Comment: ${
+                  offer.data.rentInAdvanceCommentTR || "None"
+                }`
+              : "Not specified"
+              : "Not specified"
+          }
+- Security Deposit: ${
+            offer.data.IsSecurityDepositTR
+              ? offer.data.securityDepositTRFormatted ? offer.data.securityDepositTRFormatted
+              : "Not specified"
+              : "Not specified"
+          }
+- Date of Commencement: ${
+            offer.data.IsdateOfCommencementTR
+              ? offer.data.dateOfCommencementTR ? offer.data.dateOfCommencementTR
+              : "Not specified"
+              : "Not specified"
+          }
+- Status: ${offer.data.termsStatusTR || "Not specified"}
+`;
+
+          const comment = offerName + "\n" + landlordChecklist + "\n" + tenantChecklist;
+
+          // Save the comment
+          console.log("COM ENTRY",type,offerName, comment, time);
+          this.createCommunicationTrail(type, comment, time);
           this.getWorkFlows("offerSheet");
         },
         (error) => {
           console.log(error);
+        }
+      );
+    },
+    createCommunicationTrail(type, comment, time) {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          propertyId: this.propertyDetailObj.pid,
+          type: "Buyer",
+          ownerId: this.selectedBuyer.buyerId,
+          ownerName: this.selectedBuyer.displayText
+        ? this.selectedBuyer.displayText.split("-")[0].trim()
+        : null,
+          action: type,
+          comment: comment,
+          actionAt: time,
+          attachments: [],
+        },
+      };
+      console.log(options.data);
+      this.setProcessing(false);
+
+      Service.createCommunicationTrail(
+        options,
+        (response) => {
+          console.log(response);
+          this.setProcessing(false);
+          EventBus.emit("offer-sheet-negotiate-terms-updated");
+        },
+        (error) => {
+          console.log(error);
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error.response.data.fault.description,
+            toastId: "00002",
+          });
+          this.setProcessing(false);
         }
       );
     },
