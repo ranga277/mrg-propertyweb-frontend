@@ -176,6 +176,7 @@
             Property List
           </div>
         </div> -->
+
         <div
           class="pt-4 px-0 pl-4"
           style="display: flex; justify-content: start; align-items: center"
@@ -194,6 +195,7 @@
               "
               class="pa-2 v-card-content-txt-color"
             >
+              <!-- Filter by button -->
               <div
                 class="pr-2"
                 style="
@@ -202,47 +204,23 @@
                   align-items: center;
                 "
               >
-                <div>
-                  <!-- Filter by button -->
-                  <div
-                    style="
-                      display: flex;
-                      align-items: center;
-                      font-weight: 700;
-                      cursor: pointer;
-                    "
-                    @click="menu = !menu"
-                  >
-                    <v-icon style="color: #0b2f74" class="pr-2"
-                      >mdi-filter-outline</v-icon
-                    >
-                    Filter by
-                  </div>
-
-                  <!-- Dropdown menu -->
-                  <v-menu
-                    v-model="menu"
-                    :close-on-content-click="false"
-                    offset-y
-                    transition="scale-transition"
-                  >
-                    <template v-slot:activator="{ on, attrs }">
-                      <!-- Empty activator: manual toggle from above -->
-                      <span v-bind="attrs" v-on="on"></span>
-                    </template>
-
-                    <v-card style="min-width: 300px">
-                      <v-select
-                        v-model="selectedFilters"
-                        :items="filterOptions"
-                        label="Select filters"
-                        multiple
-                        chips
-                      ></v-select>
-                    </v-card>
-                  </v-menu>
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    font-weight: 700;
+                    cursor: pointer;
+                  "
+                  @click="isAccordionOpen = !isAccordionOpen"
+                >
+                  <v-icon style="color: #0b2f74" class="pr-2">
+                    mdi-filter-outline
+                  </v-icon>
+                  Filter by
                 </div>
               </div>
+
+              <!-- Status dropdown -->
               <div class="px-2" style="border-right: 1px solid #cbcbcb">
                 <v-select
                   :items="statuses"
@@ -255,7 +233,21 @@
                   @update:modelValue="filterStatusValueChanged"
                 ></v-select>
               </div>
+              <!-- Status dropdown -->
+              <!-- <div class="px-2" style="border-right: 1px solid #cbcbcb">
+                <v-select
+                  :items="cities"
+                  min-width="130"
+                  variant="plain"
+                  density="compact"
+                  hide-details
+                  label="City"
+                  v-model="city"
+                  @update:modelValue="filterCitiesValueChanged"
+                ></v-select>
+              </div> -->
 
+              <!-- Search bar -->
               <div
                 class="px-2"
                 style="border-right: 1px solid #cbcbcb; flex: 1 0 auto"
@@ -273,27 +265,34 @@
                       : 'ID | Seller Name | Seller Mobile | Area/City | Town '
                   "
                   append-inner-icon="mdi-magnify"
-                >
-                </v-text-field>
+                ></v-text-field>
               </div>
-              <!-- <div class="px-2" style="border-right: 1px solid #cbcbcb">
-                                <v-select min-width="130" variant="plain" density="compact" hide-details
-                                    label="Type"></v-select>
-                            </div> -->
+
+              <!-- Reset button -->
               <div class="pl-2" style="display: flex; align-items: center">
                 <v-btn
                   style="color: #ea0234; font-weight: 700"
                   variant="text"
                   @click="resetFilter"
-                  ><v-icon style="color: #ea0234" class="pr-2"
-                    >mdi-replay</v-icon
-                  >Reset</v-btn
                 >
+                  <v-icon style="color: #ea0234" class="pr-2">
+                    mdi-replay
+                  </v-icon>
+                  Reset
+                </v-btn>
               </div>
             </div>
+
+            <!-- Accordion panel under main bar -->
+            <FilterAccordion
+              v-if="isAccordionOpen"
+              :filters="filters"
+              :location-options="locationOptions"
+              @apply="(updated) => (filters = updated)"
+              @reset="resetFilters"
+            />
           </div>
         </div>
-
         <div
           style="display: flex; align-items: start; flex-direction: row"
           class="mt-0 ml-5"
@@ -771,6 +770,7 @@ import {
   PropertyStatusEnums,
   PropertyTypeEnums,
   UserRoleEnums,
+  CommonEnums,
 } from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
 import globals from "@/globals";
@@ -780,6 +780,7 @@ import EventBus from "@/commons/EventBus";
 import { mapGetters } from "vuex";
 import { mapActions } from "vuex";
 import ModifyBuyerPage from "@/components/buyers/ModifyBuyerPage.vue";
+import FilterAccordion from "@/components/properties/FilterAccordion.vue";
 
 export default {
   data() {
@@ -788,6 +789,7 @@ export default {
       PropertyTypeEnums,
       primaryColor: ColorVariables.mainTxtColor,
       items: [],
+      isAccordionOpen: false,
       loading: false,
       itemsPerPage: 100,
       headers: [
@@ -897,17 +899,34 @@ export default {
         "BUYER_DECLINED",
         "SOLD",
       ],
+      cities: ["Galle", "Colombo"],
       cAStatus: "",
       inspectionStatus: "",
       menu: false,
       selectedFilters: [],
       filterOptions: ["Category A", "Category B", "Category C", "Category D"],
+      startDateMenu: false,
+      endDateMenu: false,
+      locationOptions: ["Colombo", "Kandy", "Galle", "Matara"],
+      filters: {
+        refNo: "",
+        sellerNo: "",
+        sellerName: "",
+        location: "",
+        landExtentMin: "",
+        landExtentMax: "",
+        priceMin: "",
+        priceMax: "",
+        startDate: "",
+        endDate: "",
+      },
     };
   },
   components: {
     TableThumbnailImageComponent,
     ImageUploadNavigationDrawer,
     ModifyBuyerPage,
+    FilterAccordion,
   },
   computed: {
     totalPages() {
@@ -1014,9 +1033,20 @@ export default {
       },
     ];
     this.getListData(this.tabValue);
+    this.getCommon(CommonEnums.HOUSE_ADDRESS_TOWNS);
+  },
+  watch: {
+    filters: {
+      deep: true,
+      handler(newVal) {
+        console.log(newVal);
+        this.getListData(this.tabValue);
+      },
+    },
   },
   methods: {
     ...mapActions(["setProcessing"]),
+
     async processItems() {
       if (this.items && this.items.length > 0) {
         console.log("Processing");
@@ -1132,6 +1162,9 @@ export default {
       this.getListData(this.tabValue);
     },
     filterStatusValueChanged() {
+      this.getListData(this.tabValue);
+    },
+    filterCitiesValueChanged() {
       this.getListData(this.tabValue);
     },
     getListData(tabValue) {
@@ -1449,155 +1482,116 @@ export default {
         };
       }
 
-      if (
-        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
-      ) {
-        options.data.filterData = [
-          {
-            property: "status",
-            value: this.filteredStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-          },
-          {
-            property: "commissionAgreementStatus",
-            value: this.cAStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "propertyInspectionStatus",
-            value: this.inspectionStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "rentOrSell",
-            value: this.getUserDetails.transactionType,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            group: "rentOrSell",
-            groupingOperator: "AND",
-          },
-          {
-            property: "rentOrSell",
-            value: "BOTH",
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "OR",
-            group: "rentOrSell",
-          },
-          {
-            property: "propertyId",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            group: "search",
-            groupingOperator: "AND",
-          },
-          {
-            property: "sellerName",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "primaryContactNumber",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "projectName",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "locationCity",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-        ];
-      } else {
-        options.data.filterData = [
-          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-            ? [
-                {
-                  property: "createdBy",
-                  value: this.getUser.id,
-                  operator: this.FilteringOperators.STRING_EQUAL,
-                },
-              ]
-            : []),
-          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-            ? [
-                // {
-                //   property: "status",
-                //   value: PropertyStatusEnums.REGISTERED,
-                //   operator: this.FilteringOperators.STRING_EQUAL,
-                //   groupingOperator: "AND",
-                // },
-              ]
-            : []),
-          {
-            property: "status",
-            value: this.filteredStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-          },
-          {
-            property: "commissionAgreementStatus",
-            value: this.cAStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "propertyInspectionStatus",
-            value: this.inspectionStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "propertyId",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            group: "search",
-            groupingOperator: "AND",
-            ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]) && {
+      const baseFilters = [
+        {
+          property: "status",
+          value: this.filteredStatus,
+          operator: this.FilteringOperators.STRING_EQUAL,
+        },
+        {
+          property: "commissionAgreementStatus",
+          value: this.cAStatus,
+          operator: this.FilteringOperators.STRING_EQUAL,
+          groupingOperator: "AND",
+        },
+        {
+          property: "propertyInspectionStatus",
+          value: this.inspectionStatus,
+          operator: this.FilteringOperators.STRING_EQUAL,
+          groupingOperator: "AND",
+        },
+      ];
+
+      const rentOrSellFilters = this.checkUserPermissions([
+        UserRoleEnums.BDE,
+        UserRoleEnums.FRANCHISEE,
+      ])
+        ? [
+            {
+              property: "rentOrSell",
+              value: this.getUserDetails.transactionType,
+              operator: this.FilteringOperators.STRING_EQUAL,
+              group: "rentOrSell",
               groupingOperator: "AND",
-            }),
-          },
-          {
-            property: "sellerName",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "primaryContactNumber",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "projectName",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "locationCity",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-        ];
-      }
+            },
+            {
+              property: "rentOrSell",
+              value: "BOTH",
+              operator: this.FilteringOperators.STRING_EQUAL,
+              groupingOperator: "OR",
+              group: "rentOrSell",
+            },
+          ]
+        : [];
+
+      const dataEntryFilters = this.checkUserPermissions([
+        UserRoleEnums.DATA_ENTRY,
+      ])
+        ? [
+            {
+              property: "createdBy",
+              value: this.getUser.id,
+              operator: this.FilteringOperators.STRING_EQUAL,
+            },
+            // Uncomment if you want to enforce REGISTERED status
+            // {
+            //   property: "status",
+            //   value: PropertyStatusEnums.REGISTERED,
+            //   operator: this.FilteringOperators.STRING_EQUAL,
+            //   groupingOperator: "AND",
+            // },
+          ]
+        : [];
+
+      const searchFilters = this.isAccordionOpen
+        ? []
+        : [
+            {
+              property: "propertyId",
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
+              group: "search",
+              groupingOperator: "AND",
+            },
+            {
+              property: "sellerName",
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "primaryContactNumber",
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "projectName",
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "locationCity",
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
+            },
+          ];
+
+      const advancedFilters = this.getAdvancedFilters();
+
+      options.data.filterData = [
+        ...dataEntryFilters,
+        ...baseFilters,
+        ...rentOrSellFilters,
+        ...searchFilters,
+        ...advancedFilters,
+      ];
 
       Service.getApartmentsList(
         options,
@@ -1631,156 +1625,116 @@ export default {
         },
       };
 
-      if (
-        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
-      ) {
-        options.data.filterData = [
-          {
-            property: "status",
-            value: this.filteredStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-          },
-          {
-            property: "commissionAgreementStatus",
-            value: this.cAStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "propertyInspectionStatus",
-            value: this.inspectionStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "rentOrSell",
-            value: this.getUserDetails.transactionType,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            group: "rentOrSell",
-            groupingOperator: "AND",
-          },
-          {
-            property: "rentOrSell",
-            value: "BOTH",
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "OR",
-            group: "rentOrSell",
-          },
-          {
-            property: "propertyId",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            group: "search",
-            groupingOperator: "AND",
-          },
-          {
-            property: "sellerName",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "primaryContactNumber",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "projectName",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "locationCity",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-        ];
-      } else {
-        options.data.filterData = [
-          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-            ? [
-                {
-                  property: "createdBy",
-                  value: this.getUser.id,
-                  operator: this.FilteringOperators.STRING_EQUAL,
-                },
-              ]
-            : []),
-          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-            ? [
-                // {
-                //   property: "status",
-                //   value: PropertyStatusEnums.REGISTERED,
-                //   operator: this.FilteringOperators.STRING_EQUAL,
-                //   groupingOperator: "AND",
-                // },
-              ]
-            : []),
+      const baseFilters = [
+        {
+          property: "status",
+          value: this.filteredStatus,
+          operator: this.FilteringOperators.STRING_EQUAL,
+        },
+        {
+          property: "commissionAgreementStatus",
+          value: this.cAStatus,
+          operator: this.FilteringOperators.STRING_EQUAL,
+          groupingOperator: "AND",
+        },
+        {
+          property: "propertyInspectionStatus",
+          value: this.inspectionStatus,
+          operator: this.FilteringOperators.STRING_EQUAL,
+          groupingOperator: "AND",
+        },
+      ];
 
-          {
-            property: "status",
-            value: this.filteredStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-          },
-          {
-            property: "commissionAgreementStatus",
-            value: this.cAStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "propertyInspectionStatus",
-            value: this.inspectionStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "propertyId",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            group: "search",
-            groupingOperator: "AND",
-            ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]) && {
+      const rentOrSellFilters = this.checkUserPermissions([
+        UserRoleEnums.BDE,
+        UserRoleEnums.FRANCHISEE,
+      ])
+        ? [
+            {
+              property: "rentOrSell",
+              value: this.getUserDetails.transactionType,
+              operator: this.FilteringOperators.STRING_EQUAL,
+              group: "rentOrSell",
               groupingOperator: "AND",
-            }),
-          },
-          {
-            property: "sellerName",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "primaryContactNumber",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "projectName",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "locationCity",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-        ];
-      }
+            },
+            {
+              property: "rentOrSell",
+              value: "BOTH",
+              operator: this.FilteringOperators.STRING_EQUAL,
+              groupingOperator: "OR",
+              group: "rentOrSell",
+            },
+          ]
+        : [];
+
+      const dataEntryFilters = this.checkUserPermissions([
+        UserRoleEnums.DATA_ENTRY,
+      ])
+        ? [
+            {
+              property: "createdBy",
+              value: this.getUser.id,
+              operator: this.FilteringOperators.STRING_EQUAL,
+            },
+            // Uncomment if you want to enforce REGISTERED status
+            // {
+            //   property: "status",
+            //   value: PropertyStatusEnums.REGISTERED,
+            //   operator: this.FilteringOperators.STRING_EQUAL,
+            //   groupingOperator: "AND",
+            // },
+          ]
+        : [];
+
+      const searchFilters = this.isAccordionOpen
+        ? []
+        : [
+            {
+              property: "propertyId",
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
+              group: "search",
+              groupingOperator: "AND",
+            },
+            {
+              property: "sellerName",
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "primaryContactNumber",
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "projectName",
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
+            },
+            {
+              property: "locationCity",
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
+            },
+          ];
+
+      const advancedFilters = this.getAdvancedFilters();
+
+      options.data.filterData = [
+        ...dataEntryFilters,
+        ...baseFilters,
+        ...rentOrSellFilters,
+        ...searchFilters,
+        ...advancedFilters,
+      ];
 
       Service.getApartmentsCount(
         options,
@@ -1816,155 +1770,102 @@ export default {
         };
       }
 
-      if (
-        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
-      ) {
-        options.data.filterData = [
-          {
-            property: "status",
-            value: this.filteredStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-          },
-          {
-            property: "commissionAgreementStatus",
-            value: this.cAStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "propertyInspectionStatus",
-            value: this.inspectionStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "rentOrSell",
-            value: this.getUserDetails.transactionType,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            group: "rentOrSell",
-            groupingOperator: "AND",
-          },
-          {
-            property: "rentOrSell",
-            value: "BOTH",
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "OR",
-            group: "rentOrSell",
-          },
-          {
-            property: "propertyId",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            group: "search",
-            groupingOperator: "AND",
-          },
-          {
-            property: "sellerName",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "primaryContactNumber",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "locationCity",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "addressTown",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-        ];
-      } else {
-        options.data.filterData = [
-          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-            ? [
-                {
-                  property: "createdBy",
-                  value: this.getUser.id,
-                  operator: this.FilteringOperators.STRING_EQUAL,
-                },
-              ]
-            : []),
-          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-            ? [
-                {
-                  property: "status",
-                  value: PropertyStatusEnums.REGISTERED,
-                  operator: this.FilteringOperators.STRING_EQUAL,
-                  groupingOperator: "AND",
-                },
-              ]
-            : []),
-          {
-            property: "status",
-            value: this.filteredStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-          },
-          {
-            property: "commissionAgreementStatus",
-            value: this.cAStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "propertyInspectionStatus",
-            value: this.inspectionStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "propertyId",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            group: "search",
-            groupingOperator: "AND",
-            ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]) && {
+      const isBDEOrFranchisee = this.checkUserPermissions([
+        UserRoleEnums.BDE,
+        UserRoleEnums.FRANCHISEE,
+      ]);
+      const isDataEntry = this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]);
+
+      const baseFilters = [
+        {
+          property: "status",
+          value: this.filteredStatus,
+          operator: this.FilteringOperators.STRING_EQUAL,
+        },
+        {
+          property: "commissionAgreementStatus",
+          value: this.cAStatus,
+          operator: this.FilteringOperators.STRING_EQUAL,
+          groupingOperator: "AND",
+        },
+        {
+          property: "propertyInspectionStatus",
+          value: this.inspectionStatus,
+          operator: this.FilteringOperators.STRING_EQUAL,
+          groupingOperator: "AND",
+        },
+      ];
+
+      const rentOrSellFilters = isBDEOrFranchisee
+        ? [
+            {
+              property: "rentOrSell",
+              value: this.getUserDetails.transactionType,
+              operator: this.FilteringOperators.STRING_EQUAL,
+              group: "rentOrSell",
               groupingOperator: "AND",
-            }),
-          },
-          {
-            property: "sellerName",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "primaryContactNumber",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "locationCity",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "addressTown",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-        ];
-      }
+            },
+            {
+              property: "rentOrSell",
+              value: "BOTH",
+              operator: this.FilteringOperators.STRING_EQUAL,
+              group: "rentOrSell",
+              groupingOperator: "OR",
+            },
+          ]
+        : [];
+
+      const dataEntryFilters = isDataEntry
+        ? [
+            {
+              property: "createdBy",
+              value: this.getUser.id,
+              operator: this.FilteringOperators.STRING_EQUAL,
+            },
+            {
+              property: "status",
+              value: PropertyStatusEnums.REGISTERED,
+              operator: this.FilteringOperators.STRING_EQUAL,
+              groupingOperator: "AND",
+            },
+          ]
+        : [];
+
+      const searchFields = [
+        "sellerName",
+        "primaryContactNumber",
+        "locationCity",
+        "addressTown",
+      ];
+
+      const searchFilters = this.isAccordionOpen
+        ? []
+        : [
+            {
+              property: "propertyId",
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
+              group: "search",
+              groupingOperator: "AND",
+            },
+            ...searchFields.map((field) => ({
+              property: field,
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
+              group: "search",
+              groupingOperator: "OR",
+            })),
+          ];
+
+      const advancedFilters = this.getAdvancedFilters();
+
+      options.data.filterData = [
+        ...(isBDEOrFranchisee ? [] : dataEntryFilters),
+        ...baseFilters,
+        ...rentOrSellFilters,
+        ...searchFilters,
+        ...advancedFilters,
+      ];
 
       Service.getHousesList(
         options,
@@ -1998,155 +1899,102 @@ export default {
         },
       };
 
-      if (
-        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
-      ) {
-        options.data.filterData = [
-          {
-            property: "status",
-            value: this.filteredStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-          },
-          {
-            property: "commissionAgreementStatus",
-            value: this.cAStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "propertyInspectionStatus",
-            value: this.inspectionStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "rentOrSell",
-            value: this.getUserDetails.transactionType,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            group: "rentOrSell",
-            groupingOperator: "AND",
-          },
-          {
-            property: "rentOrSell",
-            value: "BOTH",
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "OR",
-            group: "rentOrSell",
-          },
-          {
-            property: "propertyId",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            group: "search",
-            groupingOperator: "AND",
-          },
-          {
-            property: "sellerName",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "primaryContactNumber",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "locationCity",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "addressTown",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-        ];
-      } else {
-        options.data.filterData = [
-          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-            ? [
-                {
-                  property: "createdBy",
-                  value: this.getUser.id,
-                  operator: this.FilteringOperators.STRING_EQUAL,
-                },
-              ]
-            : []),
-          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-            ? [
-                {
-                  property: "status",
-                  value: PropertyStatusEnums.REGISTERED,
-                  operator: this.FilteringOperators.STRING_EQUAL,
-                  groupingOperator: "AND",
-                },
-              ]
-            : []),
-          {
-            property: "status",
-            value: this.filteredStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-          },
-          {
-            property: "commissionAgreementStatus",
-            value: this.cAStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "propertyInspectionStatus",
-            value: this.inspectionStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "propertyId",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            group: "search",
-            groupingOperator: "AND",
-            ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]) && {
+      const isBDEOrFranchisee = this.checkUserPermissions([
+        UserRoleEnums.BDE,
+        UserRoleEnums.FRANCHISEE,
+      ]);
+      const isDataEntry = this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]);
+
+      const baseFilters = [
+        {
+          property: "status",
+          value: this.filteredStatus,
+          operator: this.FilteringOperators.STRING_EQUAL,
+        },
+        {
+          property: "commissionAgreementStatus",
+          value: this.cAStatus,
+          operator: this.FilteringOperators.STRING_EQUAL,
+          groupingOperator: "AND",
+        },
+        {
+          property: "propertyInspectionStatus",
+          value: this.inspectionStatus,
+          operator: this.FilteringOperators.STRING_EQUAL,
+          groupingOperator: "AND",
+        },
+      ];
+
+      const rentOrSellFilters = isBDEOrFranchisee
+        ? [
+            {
+              property: "rentOrSell",
+              value: this.getUserDetails.transactionType,
+              operator: this.FilteringOperators.STRING_EQUAL,
+              group: "rentOrSell",
               groupingOperator: "AND",
-            }),
-          },
-          {
-            property: "sellerName",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "primaryContactNumber",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "locationCity",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "addressTown",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-        ];
-      }
+            },
+            {
+              property: "rentOrSell",
+              value: "BOTH",
+              operator: this.FilteringOperators.STRING_EQUAL,
+              group: "rentOrSell",
+              groupingOperator: "OR",
+            },
+          ]
+        : [];
+
+      const dataEntryFilters = isDataEntry
+        ? [
+            {
+              property: "createdBy",
+              value: this.getUser.id,
+              operator: this.FilteringOperators.STRING_EQUAL,
+            },
+            {
+              property: "status",
+              value: PropertyStatusEnums.REGISTERED,
+              operator: this.FilteringOperators.STRING_EQUAL,
+              groupingOperator: "AND",
+            },
+          ]
+        : [];
+
+      const searchFields = [
+        "sellerName",
+        "primaryContactNumber",
+        "locationCity",
+        "addressTown",
+      ];
+
+      const searchFilters = this.isAccordionOpen
+        ? []
+        : [
+            {
+              property: "propertyId",
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
+              group: "search",
+              groupingOperator: "AND",
+            },
+            ...searchFields.map((field) => ({
+              property: field,
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
+              group: "search",
+              groupingOperator: "OR",
+            })),
+          ];
+
+      const advancedFilters = this.getAdvancedFilters();
+
+      options.data.filterData = [
+        ...(isBDEOrFranchisee ? [] : dataEntryFilters),
+        ...baseFilters,
+        ...rentOrSellFilters,
+        ...searchFilters,
+        ...advancedFilters,
+      ];
 
       Service.getHousesCount(
         options,
@@ -2182,155 +2030,102 @@ export default {
         };
       }
 
-      if (
-        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
-      ) {
-        options.data.filterData = [
-          {
-            property: "status",
-            value: this.filteredStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-          },
-          {
-            property: "commissionAgreementStatus",
-            value: this.cAStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "propertyInspectionStatus",
-            value: this.inspectionStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "rentOrSell",
-            value: this.getUserDetails.transactionType,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            group: "rentOrSell",
-            groupingOperator: "AND",
-          },
-          {
-            property: "rentOrSell",
-            value: "BOTH",
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "OR",
-            group: "rentOrSell",
-          },
-          {
-            property: "propertyId",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            group: "search",
-            groupingOperator: "AND",
-          },
-          {
-            property: "sellerName",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "primaryContactNumber",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "locationCity",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "addressTown",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-        ];
-      } else {
-        options.data.filterData = [
-          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-            ? [
-                {
-                  property: "createdBy",
-                  value: this.getUser.id,
-                  operator: this.FilteringOperators.STRING_EQUAL,
-                },
-              ]
-            : []),
-          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-            ? [
-                {
-                  property: "status",
-                  value: PropertyStatusEnums.REGISTERED,
-                  operator: this.FilteringOperators.STRING_EQUAL,
-                  groupingOperator: "AND",
-                },
-              ]
-            : []),
-          {
-            property: "status",
-            value: this.filteredStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-          },
-          {
-            property: "commissionAgreementStatus",
-            value: this.cAStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "propertyInspectionStatus",
-            value: this.inspectionStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "propertyId",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            group: "search",
-            groupingOperator: "AND",
-            ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]) && {
+      const isBDEOrFranchisee = this.checkUserPermissions([
+        UserRoleEnums.BDE,
+        UserRoleEnums.FRANCHISEE,
+      ]);
+      const isDataEntry = this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]);
+
+      const baseFilters = [
+        {
+          property: "status",
+          value: this.filteredStatus,
+          operator: this.FilteringOperators.STRING_EQUAL,
+        },
+        {
+          property: "commissionAgreementStatus",
+          value: this.cAStatus,
+          operator: this.FilteringOperators.STRING_EQUAL,
+          groupingOperator: "AND",
+        },
+        {
+          property: "propertyInspectionStatus",
+          value: this.inspectionStatus,
+          operator: this.FilteringOperators.STRING_EQUAL,
+          groupingOperator: "AND",
+        },
+      ];
+
+      const rentOrSellFilters = isBDEOrFranchisee
+        ? [
+            {
+              property: "rentOrSell",
+              value: this.getUserDetails.transactionType,
+              operator: this.FilteringOperators.STRING_EQUAL,
+              group: "rentOrSell",
               groupingOperator: "AND",
-            }),
-          },
-          {
-            property: "sellerName",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "primaryContactNumber",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "locationCity",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "addressTown",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-        ];
-      }
+            },
+            {
+              property: "rentOrSell",
+              value: "BOTH",
+              operator: this.FilteringOperators.STRING_EQUAL,
+              group: "rentOrSell",
+              groupingOperator: "OR",
+            },
+          ]
+        : [];
+
+      const dataEntryFilters = isDataEntry
+        ? [
+            {
+              property: "createdBy",
+              value: this.getUser.id,
+              operator: this.FilteringOperators.STRING_EQUAL,
+            },
+            {
+              property: "status",
+              value: PropertyStatusEnums.REGISTERED,
+              operator: this.FilteringOperators.STRING_EQUAL,
+              groupingOperator: "AND",
+            },
+          ]
+        : [];
+
+      const searchFields = [
+        "sellerName",
+        "primaryContactNumber",
+        "locationCity",
+        "addressTown",
+      ];
+
+      const searchFilters = this.isAccordionOpen
+        ? []
+        : [
+            {
+              property: "propertyId",
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
+              group: "search",
+              groupingOperator: "AND",
+            },
+            ...searchFields.map((field) => ({
+              property: field,
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
+              group: "search",
+              groupingOperator: "OR",
+            })),
+          ];
+
+      const advancedFilters = this.getAdvancedFilters();
+
+      options.data.filterData = [
+        ...(isBDEOrFranchisee ? [] : dataEntryFilters),
+        ...baseFilters,
+        ...rentOrSellFilters,
+        ...searchFilters,
+        ...advancedFilters,
+      ];
 
       Service.getLandsList(
         options,
@@ -2364,155 +2159,102 @@ export default {
         },
       };
 
-      if (
-        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
-      ) {
-        options.data.filterData = [
-          {
-            property: "status",
-            value: this.filteredStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-          },
-          {
-            property: "commissionAgreementStatus",
-            value: this.cAStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "propertyInspectionStatus",
-            value: this.inspectionStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "rentOrSell",
-            value: this.getUserDetails.transactionType,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            group: "rentOrSell",
-            groupingOperator: "AND",
-          },
-          {
-            property: "rentOrSell",
-            value: "BOTH",
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "OR",
-            group: "rentOrSell",
-          },
-          {
-            property: "propertyId",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            group: "search",
-            groupingOperator: "AND",
-          },
-          {
-            property: "sellerName",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "primaryContactNumber",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "locationCity",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "addressTown",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-        ];
-      } else {
-        options.data.filterData = [
-          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-            ? [
-                {
-                  property: "createdBy",
-                  value: this.getUser.id,
-                  operator: this.FilteringOperators.STRING_EQUAL,
-                },
-              ]
-            : []),
-          ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-            ? [
-                {
-                  property: "status",
-                  value: PropertyStatusEnums.REGISTERED,
-                  operator: this.FilteringOperators.STRING_EQUAL,
-                  groupingOperator: "AND",
-                },
-              ]
-            : []),
-          {
-            property: "status",
-            value: this.filteredStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-          },
-          {
-            property: "commissionAgreementStatus",
-            value: this.cAStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "propertyInspectionStatus",
-            value: this.inspectionStatus,
-            operator: this.FilteringOperators.STRING_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "propertyId",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            group: "search",
-            groupingOperator: "AND",
-            ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]) && {
+      const isBDEOrFranchisee = this.checkUserPermissions([
+        UserRoleEnums.BDE,
+        UserRoleEnums.FRANCHISEE,
+      ]);
+      const isDataEntry = this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]);
+
+      const baseFilters = [
+        {
+          property: "status",
+          value: this.filteredStatus,
+          operator: this.FilteringOperators.STRING_EQUAL,
+        },
+        {
+          property: "commissionAgreementStatus",
+          value: this.cAStatus,
+          operator: this.FilteringOperators.STRING_EQUAL,
+          groupingOperator: "AND",
+        },
+        {
+          property: "propertyInspectionStatus",
+          value: this.inspectionStatus,
+          operator: this.FilteringOperators.STRING_EQUAL,
+          groupingOperator: "AND",
+        },
+      ];
+
+      const rentOrSellFilters = isBDEOrFranchisee
+        ? [
+            {
+              property: "rentOrSell",
+              value: this.getUserDetails.transactionType,
+              operator: this.FilteringOperators.STRING_EQUAL,
+              group: "rentOrSell",
               groupingOperator: "AND",
-            }),
-          },
-          {
-            property: "sellerName",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "primaryContactNumber",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "locationCity",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-          {
-            property: "addressTown",
-            value: this.searchStr,
-            operator: this.FilteringOperators.CONTAINS,
-            groupingOperator: "OR",
-            group: "search",
-          },
-        ];
-      }
+            },
+            {
+              property: "rentOrSell",
+              value: "BOTH",
+              operator: this.FilteringOperators.STRING_EQUAL,
+              group: "rentOrSell",
+              groupingOperator: "OR",
+            },
+          ]
+        : [];
+
+      const dataEntryFilters = isDataEntry
+        ? [
+            {
+              property: "createdBy",
+              value: this.getUser.id,
+              operator: this.FilteringOperators.STRING_EQUAL,
+            },
+            {
+              property: "status",
+              value: PropertyStatusEnums.REGISTERED,
+              operator: this.FilteringOperators.STRING_EQUAL,
+              groupingOperator: "AND",
+            },
+          ]
+        : [];
+
+      const searchFields = [
+        "sellerName",
+        "primaryContactNumber",
+        "locationCity",
+        "addressTown",
+      ];
+
+      const searchFilters = this.isAccordionOpen
+        ? []
+        : [
+            {
+              property: "propertyId",
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
+              group: "search",
+              groupingOperator: "AND",
+            },
+            ...searchFields.map((field) => ({
+              property: field,
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
+              group: "search",
+              groupingOperator: "OR",
+            })),
+          ];
+
+      const advancedFilters = this.getAdvancedFilters();
+
+      options.data.filterData = [
+        ...(isBDEOrFranchisee ? [] : dataEntryFilters),
+        ...baseFilters,
+        ...rentOrSellFilters,
+        ...searchFilters,
+        ...advancedFilters,
+      ];
 
       Service.getLandsCount(
         options,
@@ -2566,6 +2308,119 @@ export default {
         // default:
         //   return "#BDBDBD"; // Grey for unknown
       }
+    },
+    getCommon(type) {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          type: type
+        },
+      };
+      Service.getCommon(
+        options,
+        (res) => {
+          this.locationOptions = res.data;
+        },
+        (err) => {
+          console.log(err);
+        }
+      );
+    },
+    /**Filters */
+
+    resetFilters() {
+      this.filters = {
+        refNo: "",
+        sellerNo: "",
+        sellerName: "",
+        location: null,
+        landExtentMin: null,
+        landExtentMax: null,
+        priceMin: null,
+        priceMax: null,
+        startDate: null,
+        endDate: null,
+      };
+    },
+    getAdvancedFilters() {
+      if (!this.isAccordionOpen) return [];
+
+      return [
+        {
+          property: "propertyId",
+          value: this.filters.refNo,
+          operator: this.FilteringOperators.CONTAINS,
+          group: "search",
+          groupingOperator: "AND",
+        },
+        {
+          property: "sellerName",
+          value: this.filters.sellerName,
+          operator: this.FilteringOperators.CONTAINS,
+          groupingOperator: "AND",
+          group: "search",
+        },
+        {
+          property: "primaryContactNumber",
+          value: this.filters.sellerNo,
+          operator: this.FilteringOperators.CONTAINS,
+          groupingOperator: "AND",
+          group: "search",
+        },
+        {
+          property: "locationCity",
+          value: this.filters.location,
+          operator: this.FilteringOperators.CONTAINS,
+          groupingOperator: "AND",
+          group: "search",
+        },
+        {
+          property: "unitAreaSqft",
+          value: this.filters.landExtentMin,
+          operator: this.FilteringOperators.GREATER_THAN,
+          groupingOperator: "AND",
+          group: "search",
+        },
+        {
+          property: "unitAreaSqft",
+          value: this.filters.landExtentMax,
+          operator: this.FilteringOperators.LESS_THAN,
+          groupingOperator: "AND",
+          group: "search",
+        },
+        {
+          property: "createdAt",
+          value: CommonFunctions.dateToEpochSeconds(this.filters.startDate)
+            ? 0
+            : null,
+          operator: this.FilteringOperators.GREATER_THAN,
+          groupingOperator: "AND",
+          group: "search",
+        },
+        {
+          property: "createdAt",
+          value: CommonFunctions.dateToEpochSeconds(this.filters.endDate)
+            ? 0
+            : null,
+          operator: this.FilteringOperators.LESS_THAN,
+          groupingOperator: "AND",
+          group: "search",
+        },
+        {
+          property: "promotionalTargetBudget",
+          value: this.filters.priceMin ? this.filters.priceMin : "",
+          operator: this.FilteringOperators.GREATER_THAN,
+          groupingOperator: "AND",
+          group: "search",
+        },
+        {
+          property: "promotionalTargetBudget",
+          value: this.filters.priceMax ? this.filters.priceMax : "",
+          operator: this.FilteringOperators.LESS_THAN,
+          groupingOperator: "AND",
+          group: "search",
+        },
+      ];
     },
   },
 };

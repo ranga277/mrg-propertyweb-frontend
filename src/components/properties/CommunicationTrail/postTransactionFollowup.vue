@@ -2,7 +2,7 @@
   <div>
     <v-row no-gutters>
       <v-col cols="12" class="d-flex flex-column ma-0 pa-0">
-        <v-row no-gutters style="font-weight: bold;">
+        <v-row no-gutters style="font-weight: bold">
           Email Template to Request Feedback :
         </v-row>
         <v-row no-gutters>
@@ -62,7 +62,7 @@
           class="ma-0 pa-0"
         ></v-checkbox>
         <v-row no-gutters>
-          <v-col cols="12" md="4"> 
+          <v-col cols="12" md="4">
             If Not Sent Feedback Email, Type the Reason:
           </v-col>
           <v-col cols="12" md="8">
@@ -86,7 +86,7 @@
           class="ma-0 pa-0"
         ></v-checkbox>
         <v-row no-gutters>
-          <v-col cols="12" md="4"> 
+          <v-col cols="12" md="4">
             If Not Sent Feedback Email, Type the Reason:
           </v-col>
           <v-col cols="12" md="8">
@@ -216,6 +216,8 @@ export default {
     pid: String,
     buyerId: String,
     sellerId: String,
+    sellerName: String,
+    buyerName: String,
   },
   created() {
     this.getCommon(CommonEnums.POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE);
@@ -391,8 +393,22 @@ export default {
             const tenantEmailPicked = res.data.find(
               (item) => item.name === CommonEnums.TENANT_EMAIL
             );
-            this.landlordEmail = [landlordEmailPicked.value.content];
-            this.tenantEmail = [tenantEmailPicked.value.content];
+            // this.landlordEmail = [
+            //   landlordEmailPicked.value.content,
+            // ];
+            // this.tenantEmail = [tenantEmailPicked.value.content];
+            this.landlordEmail = [
+              landlordEmailPicked.value.content.replace(
+                "LandlordName",
+                this.sellerName
+              ),
+            ];
+            this.tenantEmail = [
+              tenantEmailPicked.value.content.replace(
+                "TenantName",
+                this.buyerName
+              ),
+            ];
 
             if (next) {
               next();
