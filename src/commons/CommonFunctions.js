@@ -85,8 +85,9 @@ class CommonFunctions {
     return formattedTime;
   }
 
-  dateToEpochSeconds(dateStr) {
-    return Math.floor(new Date(dateStr).getTime() / 1000);
+  dateToEpochSeconds(dateStr) { 
+    const eDate = Math.floor(new Date(dateStr).getTime() / 1000);
+    return eDate;
   }
 
   underScoreRemove(word) {
