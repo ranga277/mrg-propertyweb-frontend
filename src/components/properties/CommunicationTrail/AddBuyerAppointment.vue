@@ -532,13 +532,31 @@
                               label="Landlord Mobile"
                               color="red-darken-3"
                               dense
-                              v-model="appointment.data.isLandlordMobile"
+                              v-model="appointment.data.accompaniedInfo.isAccompaniedLandlordMobile"
                               class="ma-0 pa-0"
                               hide-details
                             ></v-checkbox>
                           </v-col>
                         </v-row>
                       </v-col>
+                      <v-col
+                        cols="12"
+                        v-if="appointment.data.type == 'Unaccompanied'"
+                        class="mt-3 ml-2 mb-n7"
+                      >
+                      <v-row no-gutters class="mt-n5">
+                          <v-col cols="12">
+                            <v-checkbox
+                              label="Landlord Mobile"
+                              color="red-darken-3"
+                              dense
+                              v-model="appointment.data.unaccompaniedInfo.isUnaccompaniedLandlordMobile"
+                              class="ma-0 pa-0"
+                              hide-details
+                            ></v-checkbox>
+                          </v-col>
+                        </v-row>
+                    </v-col>
                       <!-- </v-row> -->
                       <v-col cols="12" class="pa-0 ma-0">
                         <div style="border-radius: 5px; padding: 10px">
@@ -2951,6 +2969,8 @@ export default {
       inventoryItems: [],
       inventoryWorkflowId: null,
       appointmetStatus: null,
+      isAccompaniedLandlordMobile: false,
+      isUnaccompaniedLandlordMobile: false,
       tenantInformed: null,
       isVehicleNumberChecked: false,
       isTenantInformed: false,
@@ -3132,7 +3152,7 @@ export default {
       eventData.accompaniedInfo.isKeyWithUs = this.isKeyWithUs;
       eventData.accompaniedInfo.isKeyWithLandlord = this.isKeyWithLandlord;
       eventData.accompaniedInfo.appointmetStatus = this.appointmetStatus;
-      eventData.accompaniedInfo.isLandlordMobile = this.isLandlordMobile;
+      eventData.accompaniedInfo.isAccompaniedLandlordMobile = this.isAccompaniedLandlordMobile;
 
       eventData.unaccompaniedInfo.tenantName = this.tenantName;
       eventData.unaccompaniedInfo.isTenantNameChecked =
@@ -3148,6 +3168,7 @@ export default {
       eventData.unaccompaniedInfo.isTenantInformed = this.isTenantInformed;
       eventData.unaccompaniedInfo.tenantInformed = this.tenantInformed;
       eventData.unaccompaniedInfo.isLandlordInformed = this.isLandlordInformed;
+      eventData.unaccompaniedInfo.isUnaccompaniedLandlordMobile = this.isUnaccompaniedLandlordMobile;
 
       eventData.isLandlordTenantsContactsChecked =
         this.isLandlordTenantsContactsChecked;
@@ -3259,8 +3280,8 @@ export default {
               appointment.data.accompaniedInfo?.isKeyWithLandlord || false,
             appointmetStatus:
               appointment.data.accompaniedInfo?.appointmetStatus || null,
-            isLandlordMobile:
-              appointment.data.accompaniedInfo?.isLandlordMobile || null,
+            isAccompaniedLandlordMobile:
+              appointment.data.accompaniedInfo?.isAccompaniedLandlordMobile || null,
           };
         } else {
           baseData.data.unaccompaniedInfo = {
@@ -3281,6 +3302,8 @@ export default {
               appointment.data.unaccompaniedInfo?.isTenantInformed || false,
             tenantInformed:
               appointment.data.unaccompaniedInfo?.tenantInformed || false,
+              isUnaccompaniedLandlordMobile:
+              appointment.data.unaccompaniedInfo?.isUnaccompaniedLandlordMobile || null,
           };
         }
 
