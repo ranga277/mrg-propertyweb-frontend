@@ -2483,13 +2483,26 @@
           v-model="openEmailContent"
         >
           <v-expansion-panel>
-            <v-expansion-panel-title> Email Content </v-expansion-panel-title>
+            <v-expansion-panel-title> Email Content 
+              <!-- <LeaseAgreeementAppoinmentPopup
+                v-if="!(transactionList.length > 0)"
+                :calanderList="calanderList"
+                class="ma-1 mt-n3 mb-n2 ml-2"
+                :buyer="selectedBuyer"
+                :propertyDetailObj="propertyDetailObj"
+                @appointment-create-clicked="handleLeaseAgreementCreate"
+                ref="childRef"
+                :dialogVisible="openLeaseAgreementAppointmant"
+              >
+              </LeaseAgreeementAppoinmentPopup> -->
+            </v-expansion-panel-title>
             <v-expansion-panel-text>
               <complianceChecklist
                 :pid="propertyDetailObj.pid"
                 :buyerId="selectedBuyer.buyerId"
                 @appointment-create-clicked="handleLAPTab"
                 :sellerId="propertyDetailObj.sellerId"
+                :transactionDetailsObj="transactionDetails"
               />
             </v-expansion-panel-text>
           </v-expansion-panel>
@@ -2522,13 +2535,13 @@
           expand
           focusable
           :disabled="!selectedBuyer"
-          :readonly="!(transactionList.length > 0)"
+          
         >
           <v-expansion-panel value="transactionCoordination">
             <v-expansion-panel-title>
               Finalizing the transaction
               <!-- {{  transactionList.length ? transactionList.length : "no list"}} -->
-              <LeaseAgreeementAppoinmentPopup
+              <!-- <LeaseAgreeementAppoinmentPopup
                 v-if="!(transactionList.length > 0)"
                 :calanderList="calanderList"
                 class="ma-1 mt-n3 mb-n2 ml-2"
@@ -2538,11 +2551,11 @@
                 ref="childRef"
                 :dialogVisible="openLeaseAgreementAppointmant"
               >
-              </LeaseAgreeementAppoinmentPopup>
+              </LeaseAgreeementAppoinmentPopup> -->
             </v-expansion-panel-title>
             <v-expansion-panel-text>
               <!-- {{ transactionDetails }} -->
-              <LeaseAgreeementAppoinment
+              <FinalizingTransaction
                 :propertyDetailObj="propertyDetailObj"
                 :pid="propertyDetailObj.pid"
                 :buyerId="selectedBuyer.buyerId"
@@ -2550,6 +2563,14 @@
                 :sellerId="propertyDetailObj.sellerId"
                 :transactionDetailsObj="transactionDetails"
               />
+              <!-- <LeaseAgreeementAppoinment
+                :propertyDetailObj="propertyDetailObj"
+                :pid="propertyDetailObj.pid"
+                :buyerId="selectedBuyer.buyerId"
+                @close-panel="closePanal"
+                :sellerId="propertyDetailObj.sellerId"
+                :transactionDetailsObj="transactionDetails"
+              /> -->
             </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
@@ -2947,6 +2968,7 @@ import ClauseSelectPopupNew from "./popups/ClauseSelectPopupNew.vue";
 // import LeaseAgreementPreparedBy from "./LeaseAgreementPreparedBy.vue";
 import PostTransactionFollowup from "./postTransactionFollowup.vue";
 import PropertyReservation from "./PropertyReservation.vue";
+import FinalizingTransaction from "./FinalizingTransaction.vue";
 import {
   WorkFlowEnums,
   RichTextEditorEnums,
@@ -2957,8 +2979,8 @@ import {
 import { mapActions, mapGetters } from "vuex";
 import AddOffer from "./AddOffer.vue";
 import RichTextEditorPopup from "./popups/RichTextEditorPopup.vue";
-import LeaseAgreeementAppoinment from "./LeaseAgreeementAppoinment.vue";
-import LeaseAgreeementAppoinmentPopup from "./LeaseAgreeementAppoinmentPopup.vue";
+//import LeaseAgreeementAppoinment from "./LeaseAgreeementAppoinment.vue";
+//import LeaseAgreeementAppoinmentPopup from "./LeaseAgreeementAppoinmentPopup.vue";
 import InvoicePopup from "./popups/InvoicePopup.vue";
 
 export default {
@@ -2971,13 +2993,14 @@ export default {
     complianceChecklist,
     // LeaseAgreementStatusChecklist,
     // LeaseAgreementPreparedBy,
-    LeaseAgreeementAppoinment,
-    LeaseAgreeementAppoinmentPopup,
+    //LeaseAgreeementAppoinment,
+    //LeaseAgreeementAppoinmentPopup,
     //TransactionObservationChecklist,
     PostTransactionFollowup,
     ClauseSelectPopupNew,
     InvoicePopup,
     PropertyReservation,
+    FinalizingTransaction,
   },
   data() {
     return {
