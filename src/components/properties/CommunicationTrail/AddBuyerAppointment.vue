@@ -1821,8 +1821,8 @@
                   </v-radio-group>
                 </v-col>
               </v-row>
-              <v-row no-gutters>
-                <v-label>Current Landlord Verification</v-label>
+              <v-row no-gutters v-if="buyerOffers.length && buyerOffers[buyerOffers.length - 1].data.currentLandlordInfoOfTenant === 'Provided'">
+                <v-label>Current Landlord Vetting</v-label>
                 <v-col cols="12">
                   <v-radio-group
                     color="red-darken-3"
@@ -2172,7 +2172,41 @@
                     </v-btn>
                   </v-col>
                 </v-row>
+                <v-row no-gutters>
+                  <v-checkbox
+                    hide-details
+                    density="compact"
+                    color="red-darken-3"
+                    label="Draft inventory shared with landlord"
+                    v-model="inventoryWorkflow.data.sharedWithlandLord"
+                  ></v-checkbox>
+                </v-row>
+                <v-row no-gutters>
+                  <v-checkbox
+                    hide-details
+                    density="compact"
+                    color="red-darken-3"
+                    label="Landload approved inventory"
+                    v-model="inventoryWorkflow.data.landLordApproved"
+                  ></v-checkbox>
+                </v-row>
+                <v-row no-gutters>
+                  <v-checkbox
+                    hide-details
+                    density="compact"
+                    color="red-darken-3"
+                    label="Inventory printed and delivered to Landload"
+                    v-model="inventoryWorkflow.data.deliveredToLandlord"
+                  ></v-checkbox>
+                </v-row>
               </v-col>
+              <v-btn @click="saveWorkflow(
+        inventoryWorkflow.id,
+        WorkFlowEnums.INVENTORY,
+        inventoryWorkflow.data
+      )">
+                Save
+              </v-btn>
             </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
@@ -2271,8 +2305,17 @@
                                             </v-icon>
                                         </v-btn>
                                     </v-row> -->
-                <v-row no-gutters> Lease agreement prepared by: </v-row>
+                <v-row no-gutters v-if="
+                    legalAgreementWorkflow &&
+                    legalAgreement &&
+                    legalAgreement.length > 0
+                  "> Lease agreement prepared by: </v-row>
                 <v-radio-group
+                  v-if="
+                    legalAgreementWorkflow &&
+                    legalAgreement &&
+                    legalAgreement.length > 0
+                  "
                   v-model="legalAgreementObject.preparedBy"
                   inline
                   hide-details
@@ -2362,7 +2405,11 @@
                     </v-row>
                   </v-col>
                 </v-row>
-                <v-row no-gutters>
+                <v-row no-gutters v-if="
+                    legalAgreementWorkflow &&
+                    legalAgreement &&
+                    legalAgreement.length > 0
+                  ">
                   <v-checkbox
                     hide-details
                     density="compact"
@@ -2372,7 +2419,11 @@
                     :value="true"
                   ></v-checkbox>
                 </v-row>
-                <v-row no-gutters>
+                <v-row no-gutters v-if="
+                    legalAgreementWorkflow &&
+                    legalAgreement &&
+                    legalAgreement.length > 0
+                  ">
                   <v-checkbox
                     hide-details
                     density="compact"
@@ -2382,7 +2433,11 @@
                     :value="true"
                   ></v-checkbox>
                 </v-row>
-                <v-row no-gutters>
+                <v-row no-gutters v-if="
+                    legalAgreementWorkflow &&
+                    legalAgreement &&
+                    legalAgreement.length > 0
+                  ">
                   <v-checkbox
                     hide-details
                     density="compact"
@@ -2392,7 +2447,11 @@
                     :value="true"
                   ></v-checkbox>
                 </v-row>
-                <v-row no-gutters>
+                <v-row no-gutters v-if="
+                    legalAgreementWorkflow &&
+                    legalAgreement &&
+                    legalAgreement.length > 0
+                  ">
                   <v-checkbox
                     hide-details
                     density="compact"
@@ -2402,7 +2461,11 @@
                     :value="true"
                   ></v-checkbox>
                 </v-row>
-                <v-row>
+                <v-row v-if="
+                    legalAgreementWorkflow &&
+                    legalAgreement &&
+                    legalAgreement.length > 0
+                  ">
                   <v-spacer></v-spacer>
                   <v-btn @click="saveAgreementDetails()">Save Details</v-btn>
                   <v-spacer></v-spacer>
@@ -2988,7 +3051,7 @@ export default {
       tenantNIC: null,
       vehicleNumber: null,
       isLandlordInformed: false,
-
+      inventoryWorkflow: {},
       inventoryItems: [],
       inventoryWorkflowId: null,
       appointmetStatus: null,
@@ -3789,6 +3852,8 @@ export default {
             console.log("Inventory Items :", response.data);
             if (response.data.length > 0) {
               if (workflowType === WorkFlowEnums.INVENTORY) {
+                this.inventoryWorkflow = response.data[0];
+                console.log("INV WORKFLOW", this.inventoryWorkflow);
                 if (response.data[0].data.inventoryItems.length > 8) {
                   this.inventoryItems =
                     response.data[0].data.inventoryItems.slice(0, 8);
@@ -3894,7 +3959,13 @@ export default {
         options,
         (response) => {
           if (workflowType === WorkFlowEnums.INVENTORY) {
-            this.inventoryItems = response.data.inventoryItems;
+            this.inventoryWorkflow = response.data;
+            if (response.data.inventoryItems.length > 8) {
+                  this.inventoryItems =
+                    response.data.inventoryItems.slice(0, 8);
+                } else {
+                  this.inventoryItems = response.data.inventoryItems;
+                }
             this.inventoryWorkflowId = response.data.id;
           } else if (workflowType === WorkFlowEnums.LEGAL_AGREEMENT) {
             this.legalAgreementWorkflow = response.data;
