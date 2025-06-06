@@ -1205,6 +1205,7 @@
                   </v-text-field>
                 </v-col>
               </v-row>
+              <v-col class="pa-2 ma-0 my-1" style="border-radius: 10px;border: 2px solid #e6e8eb;">
               <div style="font-weight: bold" class="pt-3">Ad Content</div>
               <v-row
                 v-if="
@@ -1215,8 +1216,8 @@
                 class="rowContainerWrapper py-1"
                 style="display: flex; align-items: center"
               >
-                <v-col class="pa-0 pr-2" cols="5"> Heading </v-col>
-                <v-col class="pa-0 pl-2" cols="7">
+                <v-col class="pa-0 pr-2" cols="4"> Heading </v-col>
+                <v-col class="pa-0 pl-2" cols="8">
                   <v-text-field
                     :readonly="!canUpdate"
                     hide-details
@@ -1281,6 +1282,7 @@
                   > -->
                 </v-col>
                 <v-col class="pa-0 pl-0" cols="12">
+                  
                   <v-row
                     class="rowContainerWrapper mb-2"
                     style="display: flex; justify-content: flex-end; flex: 0"
@@ -1297,11 +1299,6 @@
                     >
                       View
                     </v-btn>
-                  </v-row>
-                  <v-row
-                    class="rowContainerWrapper mb-2"
-                    style="display: flex; justify-content: flex-end; flex: 0"
-                  >
                     <v-btn
                       @click="ViewPropertyImages"
                       :readonly="!canUpdate"
@@ -1328,7 +1325,7 @@
                       "
                     >
                       <v-icon class="mr-3">mdi-upload</v-icon>
-                      Upload New document
+                      Upload Images
                     </v-btn>
                     <v-btn
                       @click="downloadDocuments('adContent')"
@@ -1372,8 +1369,8 @@
                 class="rowContainerWrapper py-1"
                 style="display: flex; align-items: center"
               >
-                <v-col class="pa-0 pr-2" cols="5"> Link </v-col>
-                <v-col class="pa-0 pl-2" cols="7">
+                <v-col class="pa-0 pr-2" cols="4"> Link </v-col>
+                <v-col class="pa-0 pl-2" cols="8">
                   <v-text-field
                     :readonly="!canUpdate"
                     hide-details
@@ -1386,10 +1383,12 @@
                   </v-text-field>
                 </v-col>
               </v-row>
+              </v-col>
               <v-row
                 v-if="this.checkIsFilled()"
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
+                class="rowContainerWrapper pa-2 ma-0  my-1"
+                style="display: flex; align-items: center;border-radius: 10px;border: 2px solid #e6e8eb;"
+              
               >
                 <v-col
                   class="pa-0 pr-2 pt-3"
@@ -1398,8 +1397,9 @@
                   >Final Advertisement Image</v-col
                 >
                 <v-col class="pa-0 pl-0" cols="12">
+                  
                   <v-row
-                    class="rowContainerWrapper mb-2"
+                    class="rowContainerWrapper mb-0"
                     style="display: flex; justify-content: flex-end; flex: 0"
                   >
                     <v-btn
@@ -1414,11 +1414,6 @@
                     >
                       View
                     </v-btn>
-                  </v-row>
-                  <v-row
-                    class="rowContainerWrapper mb-0"
-                    style="display: flex; justify-content: flex-end; flex: 0"
-                  >
                     <v-btn
                       :disabled="!canUpdate"
                       variant="outlined"
@@ -1431,7 +1426,7 @@
                         background-color: white;
                       "
                       @click="selectFinalImage"
-                      >Browse</v-btn
+                      >upload Advertisement </v-btn
                     >
                     <v-btn
                       @click="downloadDocuments('finalImages')"
@@ -1473,8 +1468,8 @@
                 class="rowContainerWrapper py-1"
                 style="display: flex; align-items: center"
               >
-                <v-col class="pa-0 pr-2" cols="5"> Ad Link </v-col>
-                <v-col class="pa-0 pl-2" cols="7">
+                <v-col class="pa-0 pr-2" cols="4"> Ad Link </v-col>
+                <v-col class="pa-0 pl-2" cols="8">
                   <v-text-field
                     hide-details
                     variant="outlined"
@@ -2403,7 +2398,7 @@
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Duration Defined (Total Days/Weeks)
+                    Duration Defined
                   </div>
                 </div>
               </v-col>
@@ -2444,7 +2439,7 @@
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Frequency Set (Daily/Targeted Intervals/ Once a Week)
+                    Frequency Set
                   </div>
                 </div>
               </v-col>
@@ -2772,7 +2767,7 @@
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Ad Link Emailed to Owners (If available)
+                    Ad Link Emailed to Owners
                   </div>
                 </div>
               </v-col>
