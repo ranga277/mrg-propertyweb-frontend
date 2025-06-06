@@ -532,7 +532,10 @@
                               label="Landlord Mobile"
                               color="red-darken-3"
                               dense
-                              v-model="appointment.data.accompaniedInfo.isAccompaniedLandlordMobile"
+                              v-model="
+                                appointment.data.accompaniedInfo
+                                  .isAccompaniedLandlordMobile
+                              "
                               class="ma-0 pa-0"
                               hide-details
                             ></v-checkbox>
@@ -544,19 +547,22 @@
                         v-if="appointment.data.type == 'Unaccompanied'"
                         class="mt-3 ml-2 mb-n7"
                       >
-                      <v-row no-gutters class="mt-n5">
+                        <v-row no-gutters class="mt-n5">
                           <v-col cols="12">
                             <v-checkbox
                               label="Landlord Mobile"
                               color="red-darken-3"
                               dense
-                              v-model="appointment.data.unaccompaniedInfo.isUnaccompaniedLandlordMobile"
+                              v-model="
+                                appointment.data.unaccompaniedInfo
+                                  .isUnaccompaniedLandlordMobile
+                              "
                               class="ma-0 pa-0"
                               hide-details
                             ></v-checkbox>
                           </v-col>
                         </v-row>
-                    </v-col>
+                      </v-col>
                       <!-- </v-row> -->
                       <v-col cols="12" class="pa-0 ma-0">
                         <div style="border-radius: 5px; padding: 10px">
@@ -1765,7 +1771,10 @@
 
                     <v-row no-gutters>
                       <v-col cols="12" class="d-flex justify-center">
-                        <v-btn class="ma-1" @click="updateOfferSheet(offer, index)">
+                        <v-btn
+                          class="ma-1"
+                          @click="updateOfferSheet(offer, index)"
+                        >
                           Save Changes
                         </v-btn>
                       </v-col>
@@ -2483,7 +2492,8 @@
           v-model="openEmailContent"
         >
           <v-expansion-panel>
-            <v-expansion-panel-title> Email Content 
+            <v-expansion-panel-title>
+              Email contain for appointment confirmation
               <!-- <LeaseAgreeementAppoinmentPopup
                 v-if="!(transactionList.length > 0)"
                 :calanderList="calanderList"
@@ -2499,10 +2509,16 @@
             <v-expansion-panel-text>
               <complianceChecklist
                 :pid="propertyDetailObj.pid"
+                :calanderList="calanderList"
+                :propertyDetailObj="propertyDetailObj"
+                :transactionList="transactionList"
                 :buyerId="selectedBuyer.buyerId"
+                :buyer="selectedBuyer"
                 @appointment-create-clicked="handleLAPTab"
+                @close-panel="closePanal"
                 :sellerId="propertyDetailObj.sellerId"
                 :transactionDetailsObj="transactionDetails"
+                ref="childRef"
               />
             </v-expansion-panel-text>
           </v-expansion-panel>
@@ -2529,52 +2545,6 @@
           </v-expansion-panel>
         </v-expansion-panels>
       </v-container> -->
-      <v-container class="ma-0 pa-0 mb-3">
-        <v-expansion-panels
-          v-model="openTransactionCoordination"
-          expand
-          focusable
-          :disabled="!selectedBuyer"
-          
-        >
-          <v-expansion-panel value="transactionCoordination">
-            <v-expansion-panel-title>
-              Finalizing the transaction
-              <!-- {{  transactionList.length ? transactionList.length : "no list"}} -->
-              <!-- <LeaseAgreeementAppoinmentPopup
-                v-if="!(transactionList.length > 0)"
-                :calanderList="calanderList"
-                class="ma-1 mt-n3 mb-n2 ml-2"
-                :buyer="selectedBuyer"
-                :propertyDetailObj="propertyDetailObj"
-                @appointment-create-clicked="handleLeaseAgreementCreate"
-                ref="childRef"
-                :dialogVisible="openLeaseAgreementAppointmant"
-              >
-              </LeaseAgreeementAppoinmentPopup> -->
-            </v-expansion-panel-title>
-            <v-expansion-panel-text>
-              <!-- {{ transactionDetails }} -->
-              <FinalizingTransaction
-                :propertyDetailObj="propertyDetailObj"
-                :pid="propertyDetailObj.pid"
-                :buyerId="selectedBuyer.buyerId"
-                @close-panel="closePanal"
-                :sellerId="propertyDetailObj.sellerId"
-                :transactionDetailsObj="transactionDetails"
-              />
-              <!-- <LeaseAgreeementAppoinment
-                :propertyDetailObj="propertyDetailObj"
-                :pid="propertyDetailObj.pid"
-                :buyerId="selectedBuyer.buyerId"
-                @close-panel="closePanal"
-                :sellerId="propertyDetailObj.sellerId"
-                :transactionDetailsObj="transactionDetails"
-              /> -->
-            </v-expansion-panel-text>
-          </v-expansion-panel>
-        </v-expansion-panels>
-      </v-container>
       <v-container class="ma-0 pa-0 mb-3">
         <v-expansion-panels
           expand
@@ -2668,6 +2638,52 @@
           </v-expansion-panel>
         </v-expansion-panels>
       </v-container>
+      <v-container class="ma-0 pa-0 mb-3">
+        <v-expansion-panels
+          v-model="openTransactionCoordination"
+          expand
+          focusable
+          :disabled="!selectedBuyer"
+        >
+          <v-expansion-panel value="transactionCoordination">
+            <v-expansion-panel-title>
+              Finalizing the transaction
+              <!-- {{  transactionList.length ? transactionList.length : "no list"}} -->
+              <!-- <LeaseAgreeementAppoinmentPopup
+                v-if="!(transactionList.length > 0)"
+                :calanderList="calanderList"
+                class="ma-1 mt-n3 mb-n2 ml-2"
+                :buyer="selectedBuyer"
+                :propertyDetailObj="propertyDetailObj"
+                @appointment-create-clicked="handleLeaseAgreementCreate"
+                ref="childRef"
+                :dialogVisible="openLeaseAgreementAppointmant"
+              >
+              </LeaseAgreeementAppoinmentPopup> -->
+            </v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <!-- {{ transactionDetails }} -->
+              <FinalizingTransaction
+                :propertyDetailObj="propertyDetailObj"
+                :pid="propertyDetailObj.pid"
+                :buyerId="selectedBuyer.buyerId"
+                @close-panel="closePanal"
+                :sellerId="propertyDetailObj.sellerId"
+                :transactionDetailsObj="transactionDetails"
+              />
+              <!-- <LeaseAgreeementAppoinment
+                :propertyDetailObj="propertyDetailObj"
+                :pid="propertyDetailObj.pid"
+                :buyerId="selectedBuyer.buyerId"
+                @close-panel="closePanal"
+                :sellerId="propertyDetailObj.sellerId"
+                :transactionDetailsObj="transactionDetails"
+              /> -->
+            </v-expansion-panel-text>
+          </v-expansion-panel>
+        </v-expansion-panels>
+      </v-container>
+
       <!-- <v-container class="ma-0 pa-0 mb-3">
         <v-expansion-panels
           expand
@@ -2726,10 +2742,12 @@
                 :pid="propertyDetailObj.pid"
                 :buyerId="selectedBuyer.buyerId"
                 :sellerId="propertyDetailObj.sellerId"
-                :sellerName = "propertyDetailObj.sellerName"
-                :buyerName = "selectedBuyer.displayText
-        ? selectedBuyer.displayText.split('-')[0].trim()
-        : null"
+                :sellerName="propertyDetailObj.sellerName"
+                :buyerName="
+                  selectedBuyer.displayText
+                    ? selectedBuyer.displayText.split('-')[0].trim()
+                    : null
+                "
               />
             </v-expansion-panel-text>
           </v-expansion-panel>
@@ -3150,7 +3168,17 @@ export default {
 
       // this.getDetails();
     }
+    EventBus.on(
+      "appointment-create-clicked",
+      this.handleLeaseAgreementAppointmentCreate
+    );
     // this.offerCount = this.offerList.length ? this.offerList.length : 0;
+  },
+  beforeUnmount() {
+    EventBus.off(
+      "appointment-create-clicked",
+      this.handleLeaseAgreementAppointmentCreate
+    );
   },
   watch: {
     selectedBuyer: {
@@ -3238,7 +3266,8 @@ export default {
       eventData.accompaniedInfo.isKeyWithUs = this.isKeyWithUs;
       eventData.accompaniedInfo.isKeyWithLandlord = this.isKeyWithLandlord;
       eventData.accompaniedInfo.appointmetStatus = this.appointmetStatus;
-      eventData.accompaniedInfo.isAccompaniedLandlordMobile = this.isAccompaniedLandlordMobile;
+      eventData.accompaniedInfo.isAccompaniedLandlordMobile =
+        this.isAccompaniedLandlordMobile;
 
       eventData.unaccompaniedInfo.tenantName = this.tenantName;
       eventData.unaccompaniedInfo.isTenantNameChecked =
@@ -3254,7 +3283,8 @@ export default {
       eventData.unaccompaniedInfo.isTenantInformed = this.isTenantInformed;
       eventData.unaccompaniedInfo.tenantInformed = this.tenantInformed;
       eventData.unaccompaniedInfo.isLandlordInformed = this.isLandlordInformed;
-      eventData.unaccompaniedInfo.isUnaccompaniedLandlordMobile = this.isUnaccompaniedLandlordMobile;
+      eventData.unaccompaniedInfo.isUnaccompaniedLandlordMobile =
+        this.isUnaccompaniedLandlordMobile;
 
       eventData.isLandlordTenantsContactsChecked =
         this.isLandlordTenantsContactsChecked;
@@ -3310,7 +3340,14 @@ export default {
       } else {
         this.transactionDetails.venue = "";
       }
-      // console.log(this.transactionDetails);
+      console.log(this.transactionDetails);
+      this.$emit("lease-agreement-appointment-create-clicked", eventData);
+      console.log("Event data", eventData);
+    },
+    handleLeaseAgreementAppointmentCreate(eventData) {
+      eventData.pid = this.propertyDetailObj.pid;
+      eventData.sellerId = this.propertyDetailObj.sellerId;
+      eventData.buyerId = this.selectedBuyer.buyerId;
       this.$emit("lease-agreement-appointment-create-clicked", eventData);
     },
     resetForm() {
@@ -3367,7 +3404,8 @@ export default {
             appointmetStatus:
               appointment.data.accompaniedInfo?.appointmetStatus || null,
             isAccompaniedLandlordMobile:
-              appointment.data.accompaniedInfo?.isAccompaniedLandlordMobile || null,
+              appointment.data.accompaniedInfo?.isAccompaniedLandlordMobile ||
+              null,
           };
         } else {
           baseData.data.unaccompaniedInfo = {
@@ -3388,8 +3426,9 @@ export default {
               appointment.data.unaccompaniedInfo?.isTenantInformed || false,
             tenantInformed:
               appointment.data.unaccompaniedInfo?.tenantInformed || false,
-              isUnaccompaniedLandlordMobile:
-              appointment.data.unaccompaniedInfo?.isUnaccompaniedLandlordMobile || null,
+            isUnaccompaniedLandlordMobile:
+              appointment.data.unaccompaniedInfo
+                ?.isUnaccompaniedLandlordMobile || null,
           };
         }
 
@@ -3451,6 +3490,8 @@ export default {
             this.appointmentCount = this.buyerAppoinments.length
               ? this.buyerAppoinments.length
               : 0;
+            // console.log("TRANSACTIONList----", response.data);
+            // this.transactionList = response.data;
           } else if (workFlowType === "offerSheet") {
             this.buyerOffers = response.data;
             this.buyerOffers.forEach((element) => {
@@ -3895,7 +3936,6 @@ export default {
                       : false,
                 };
               } else if (workflowType === "transactionCoordination") {
-                // console.log("TRANSACTION----", response.data[0]);
                 this.transactionList = response.data;
               } else if (workflowType === WorkFlowEnums.INVOICE_DOCUMENT) {
                 this.invoiceWorkflow = response.data[0];
@@ -3922,7 +3962,6 @@ export default {
                 };
                 console.log("Legal Agreement Items :" + response.data);
               } else if (workflowType === "transactionCoordination") {
-                // console.log("TRANSACTION----NULL");
                 this.transactionList = [];
               } else if (workflowType === WorkFlowEnums.INVOICE_DOCUMENT) {
                 this.invoiceWorkflow = null;
@@ -4150,7 +4189,7 @@ export default {
       );
     },
 
-    updateOfferSheet(offer,index) {
+    updateOfferSheet(offer, index) {
       const options = {
         data: offer,
       };
@@ -4168,45 +4207,53 @@ export default {
           const time = Math.floor(new Date().getTime() / 1000);
 
           // Format landlord remarks
-          const offerName = `Offer ${ index + 1 } - ${ this.formatedDate(offer.createdAt) }`;
+          const offerName = `Offer ${index + 1} - ${this.formatedDate(
+            offer.createdAt
+          )}`;
           const landlordChecklist = `
 Landlord's Remarks:
 - Payment Frequency: ${
             offer.data.IsPaymentFrequencyLR
-              ? offer.data.paymentFrequencyLR? offer.data.paymentFrequencyLR
-              : "Not specified"
+              ? offer.data.paymentFrequencyLR
+                ? offer.data.paymentFrequencyLR
+                : "Not specified"
               : "Not specified"
           }
 - Periodic Rent Increment: ${
             offer.data.IsperiodicRentIncrementLR
-              ? offer.data.periodicRentIncrementPrecentageLR? `${offer.data.periodicRentIncrementPrecentageLR}% Yearly`
-              : "Not specified"
+              ? offer.data.periodicRentIncrementPrecentageLR
+                ? `${offer.data.periodicRentIncrementPrecentageLR}% Yearly`
+                : "Not specified"
               : "Not specified"
           }
 - Rental Term/ Lease Duration: ${
             offer.data.IsRentalTermLR
-              ? offer.data.rentalTermLR? `${offer.data.rentalTermLR} Month(s)`
-              : "Not specified"
+              ? offer.data.rentalTermLR
+                ? `${offer.data.rentalTermLR} Month(s)`
+                : "Not specified"
               : "Not specified"
           }
 - Rent in Advance: ${
             offer.data.IsRentInAdvanceMethodLR
-              ? offer.data.rentInAdvanceMethodLR? `${offer.data.rentInAdvanceMethodLR} Month(s), Comment: ${
-                  offer.data.rentInAdvanceCommentLR || "None"
-                }`
-              : "Not specified"
+              ? offer.data.rentInAdvanceMethodLR
+                ? `${offer.data.rentInAdvanceMethodLR} Month(s), Comment: ${
+                    offer.data.rentInAdvanceCommentLR || "None"
+                  }`
+                : "Not specified"
               : "Not specified"
           }
 - Security Deposit: ${
             offer.data.IsSecurityDepositLR
-              ? offer.data.securityDepositLRFormatted? offer.data.securityDepositLRFormatted
-              : "Not specified"
+              ? offer.data.securityDepositLRFormatted
+                ? offer.data.securityDepositLRFormatted
+                : "Not specified"
               : "Not specified"
           }
 - Date of Commencement: ${
             offer.data.IsdateOfCommencementLR
-              ? offer.data.dateOfCommencementLR? offer.data.dateOfCommencementLR
-              : "Not specified"
+              ? offer.data.dateOfCommencementLR
+                ? offer.data.dateOfCommencementLR
+                : "Not specified"
               : "Not specified"
           }
 - Status: ${offer.data.termsStatusLR || "Not specified"}
@@ -4217,49 +4264,56 @@ Landlord's Remarks:
 Tenant's Remarks:
 - Payment Frequency: ${
             offer.data.IsPaymentFrequencyTR
-              ? offer.data.paymentFrequencyTR ? offer.data.paymentFrequencyTR
-              : "Not specified"
+              ? offer.data.paymentFrequencyTR
+                ? offer.data.paymentFrequencyTR
+                : "Not specified"
               : "Not specified"
           }
 - Periodic Rent Increment: ${
             offer.data.IsperiodicRentIncrementTR
-              ? offer.data.periodicRentIncrementPrecentageTR ?`${offer.data.periodicRentIncrementPrecentageTR}% Yearly`
-              : "Not specified"
+              ? offer.data.periodicRentIncrementPrecentageTR
+                ? `${offer.data.periodicRentIncrementPrecentageTR}% Yearly`
+                : "Not specified"
               : "Not specified"
           }
 - Rental Term/ Lease Duration: ${
             offer.data.IsRentalTermTR
-              ? offer.data.rentalTermTR ? `${offer.data.rentalTermTR} Month(s)`
-              : "Not specified"
+              ? offer.data.rentalTermTR
+                ? `${offer.data.rentalTermTR} Month(s)`
+                : "Not specified"
               : "Not specified"
           }
 - Rent in Advance: ${
             offer.data.IsRentInAdvanceMethodTR
-              ? offer.data.rentInAdvanceMethodTR ? `${offer.data.rentInAdvanceMethodTR} Month(s), Comment: ${
-                  offer.data.rentInAdvanceCommentTR || "None"
-                }`
-              : "Not specified"
+              ? offer.data.rentInAdvanceMethodTR
+                ? `${offer.data.rentInAdvanceMethodTR} Month(s), Comment: ${
+                    offer.data.rentInAdvanceCommentTR || "None"
+                  }`
+                : "Not specified"
               : "Not specified"
           }
 - Security Deposit: ${
             offer.data.IsSecurityDepositTR
-              ? offer.data.securityDepositTRFormatted ? offer.data.securityDepositTRFormatted
-              : "Not specified"
+              ? offer.data.securityDepositTRFormatted
+                ? offer.data.securityDepositTRFormatted
+                : "Not specified"
               : "Not specified"
           }
 - Date of Commencement: ${
             offer.data.IsdateOfCommencementTR
-              ? offer.data.dateOfCommencementTR ? offer.data.dateOfCommencementTR
-              : "Not specified"
+              ? offer.data.dateOfCommencementTR
+                ? offer.data.dateOfCommencementTR
+                : "Not specified"
               : "Not specified"
           }
 - Status: ${offer.data.termsStatusTR || "Not specified"}
 `;
 
-          const comment = offerName + "\n" + landlordChecklist + "\n" + tenantChecklist;
+          const comment =
+            offerName + "\n" + landlordChecklist + "\n" + tenantChecklist;
 
           // Save the comment
-          console.log("COM ENTRY",type,offerName, comment, time);
+          console.log("COM ENTRY", type, offerName, comment, time);
           this.createCommunicationTrail(type, comment, time);
           this.getWorkFlows("offerSheet");
         },
@@ -4276,8 +4330,8 @@ Tenant's Remarks:
           type: "Buyer",
           ownerId: this.selectedBuyer.buyerId,
           ownerName: this.selectedBuyer.displayText
-        ? this.selectedBuyer.displayText.split("-")[0].trim()
-        : null,
+            ? this.selectedBuyer.displayText.split("-")[0].trim()
+            : null,
           action: type,
           comment: comment,
           actionAt: time,

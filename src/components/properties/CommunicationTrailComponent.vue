@@ -1561,6 +1561,7 @@ export default {
         options,
         (response) => {
           this.appointments = response.data.items;
+          console.log("getAppointmentsList",response.data.items);
         },
         (error) => {
           EventBus.emit("showToast", {
@@ -1666,9 +1667,9 @@ export default {
           this.fetchAppointments();
 
           if (this.newEntryUserType === "Buyer") {
-            // console.log("BeforecreateDBEntrey");
+             console.log("BeforecreateDBEntrey");
             this.createDBEntrey(eventData, response.data);
-            if (eventData.appointmentType != "leaseAgreementAppointment") {
+            if (eventData.title != "Lease Agreement Appointment") {
               this.$refs.childRef.closePanal();
               this.$refs.childRef.clearAddBuyer();
             }
@@ -1824,18 +1825,18 @@ export default {
                   inviteesList: response.attendees,
                   appointmentType: eventData.appointmentType,
                 },
-                isSharedConfirmationEmail: false,
-                isPaymentCollected: false,
-                paymentCollectedAmount: 0,
-                paymentCollectedDate: null,
-                isInvoicesGenerated: false,
-                isCommissionAgreementDetailsShared: false,
-                isLandlordPaymentDone: false,
-                isPostTransactionFollowupDone: false,
-                lesserEmailWithTags: null,
-                lesserEmailText: null,
-                lesseeEmailWithTags: null,
-                lesseeEmailText: null,
+                // isSharedConfirmationEmail: false,
+                // isPaymentCollected: false,
+                // paymentCollectedAmount: 0,
+                // paymentCollectedDate: null,
+                // isInvoicesGenerated: false,
+                // isCommissionAgreementDetailsShared: false,
+                // isLandlordPaymentDone: false,
+                // isPostTransactionFollowupDone: false,
+                // lesserEmailWithTags: null,
+                // lesserEmailText: null,
+                // lesseeEmailWithTags: null,
+                // lesseeEmailText: null,
               },
             },
           };
@@ -1847,11 +1848,13 @@ export default {
           (response) => {
             console.log("createDBEntrey");
             console.log(response);
-            if (eventData.appointmentType === "leaseAgreementAppointment") {
+            if (eventData.title === "Lease Agreement Appointment") {
               this.$refs.childRef.openTransactionCoordination =
                 "transactionCoordination";
               this.$refs.childRef.loadWorkflow("transactionCoordination");
               EventBus.emit("get-lease-agreement-appointment-details");
+            
+              
             } else {
               this.$refs.childRef.getWorkFlows("appointment");
             }

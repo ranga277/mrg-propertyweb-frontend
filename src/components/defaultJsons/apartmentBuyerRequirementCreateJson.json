@@ -31,5 +31,7 @@
   "noOfParkingsFilter": false,
   "noOfParkings": 0,
   "maidsRoom": false,
-  "maidToiletAndBathroom": false
+  "maidToiletAndBathroom": false,
+  "recommended": false,
+  "locationVerified": false
 }
