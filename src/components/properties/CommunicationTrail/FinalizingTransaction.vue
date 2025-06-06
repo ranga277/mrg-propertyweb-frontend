@@ -69,7 +69,7 @@
             class="ma-0 pa-0 mr-4"
           ></v-checkbox>
           <v-select
-            :disabled="dataObj.paymentCollected"
+            :disabled="!dataObj.paymentCollected"
             :items="['Direct Transfer', 'Cash', 'Cheque', 'Payorder']"
             v-model="dataObj.paymentCollectedMethod"
             density="compact"

@@ -2721,6 +2721,7 @@
                 :pid="propertyDetailObj.pid"
                 :buyerId="selectedBuyer.buyerId"
                 :sellerId="propertyDetailObj.sellerId"
+                @close-panel="closePanal"
               />
             </v-expansion-panel-text>
           </v-expansion-panel>
@@ -2748,6 +2749,7 @@
                     ? selectedBuyer.displayText.split('-')[0].trim()
                     : null
                 "
+                @close-panel="closePanal"
               />
             </v-expansion-panel-text>
           </v-expansion-panel>
@@ -3144,6 +3146,7 @@ export default {
       depositTR: null,
       showAppointmentDescriptionDialog: false,
       openPropertyReservation: null,
+
     };
   },
   props: {
@@ -3217,6 +3220,9 @@ export default {
       this.openLeaseAgreementPreparation = null;
       this.openTransactionCoordination = null;
       this.openLeaseAgreement = null;
+      this.openEmailContent = null;
+      this.openPropertyReservation = null;
+      this.openPostTransactionFollowup = null;
       this.inventoryPanal = null;
       this.buyerOffers = [];
       this.selectedOfficer = null;
