@@ -2377,14 +2377,14 @@ export default {
         {
           property: "unitAreaSqft",
           value: this.filters.landExtentMin,
-          operator: this.FilteringOperators.GREATER_THAN,
+          operator: this.FilteringOperators.GREATER_THAN_EQUAL,
           groupingOperator: "AND",
           group: "search",
         },
         {
           property: "unitAreaSqft",
           value: this.filters.landExtentMax,
-          operator: this.FilteringOperators.LESS_THAN,
+          operator: this.FilteringOperators.LESS_THAN_EQUAL,
           groupingOperator: "AND",
           group: "search",
         },
@@ -2393,7 +2393,7 @@ export default {
           value: this.filters.startDate
             ? CommonFunctions.dateToEpochSeconds(this.filters.startDate)
             : null,
-          operator: this.FilteringOperators.GREATER_THAN,
+          operator: this.FilteringOperators.GREATER_THAN_EQUAL,
           groupingOperator: "AND",
           group: "search",
         },
@@ -2402,21 +2402,21 @@ export default {
         //   value: CommonFunctions.dateToEpochSeconds(this.filters.endDate)
         //     ? 0
         //     : null,
-        //   operator: this.FilteringOperators.LESS_THAN,
+        //   operator: this.FilteringOperators.LESS_THAN_EQUAL,
         //   groupingOperator: "AND",
         //   group: "search",
         // },
         {
           property: "promotionalTargetBudget",
           value: this.filters.priceMin ? this.filters.priceMin : "",
-          operator: this.FilteringOperators.GREATER_THAN,
+          operator: this.FilteringOperators.GREATER_THAN_EQUAL,
           groupingOperator: "AND",
           group: "search",
         },
         {
           property: "promotionalTargetBudget",
           value: this.filters.priceMax ? this.filters.priceMax : "",
-          operator: this.FilteringOperators.LESS_THAN,
+          operator: this.FilteringOperators.LESS_THAN_EQUAL,
           groupingOperator: "AND",
           group: "search",
         },
