@@ -351,7 +351,7 @@
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
 // import { DateTime } from "luxon";
 import Service from "@/services/api.service";
-// import EventBus from "@/commons/EventBus";
+import EventBus from "@/commons/EventBus";
 
 export default {
   data() {
@@ -567,7 +567,8 @@ export default {
         this.Alert.error("Seller has no emails added", true);
         return;
       }
-      this.$emit("appointment-create-clicked", this.eventData);
+      EventBus.emit("appointment-create-clicked", this.eventData);
+      console.log("AAA" );
       this.eventData.inviteesList = this.eventData.inviteesList.filter(
         (invitee) =>
           !this.buyer.buyerEmails.some(

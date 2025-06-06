@@ -402,15 +402,12 @@ export default {
     this.getDetailLists();
   },
   mounted() {
-    EventBus.on(
-      "get-lease-agreement-appointment-details",
-      this.getDetailLists()
-    );
+    EventBus.on("get-lease-agreement-appointment-details", this.getDetailLists);
   },
   beforeUnmount() {
     EventBus.off(
       "get-lease-agreement-appointment-details",
-      this.getDetailLists()
+      this.getDetailLists
     );
   },
   computed: {
@@ -452,6 +449,7 @@ export default {
         options,
         (response) => {
           if (response.data.length > 0) {
+            console.log("#getBuyerAppointments 0", response.data);
             this.listId = response.data[0].id;
             this.dataObj = response.data[0].data;
             this.paymentCollectedAmountFormatted = this.formatProperties(
@@ -468,6 +466,7 @@ export default {
             //   this.lesseeEmail = [response.data[0].data.lesseeEmailWithTags];
             // }
           } else {
+            console.log("#getBuyerAppointments >>>", response.data);
             this.resetData();
             this.dataObj.transactionDetails = this.transactionDetailsObj;
           }
