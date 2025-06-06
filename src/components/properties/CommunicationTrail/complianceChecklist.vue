@@ -315,6 +315,25 @@
             class="ma-0 pa-0"
           ></v-checkbox>
         </v-col>
+        <LeaseAgreeementAppoinmentPopup
+          v-if="!hasAppointments"
+          :calanderList="calanderList"
+          class="ma-1 mt-n3 mb-n2 ml-2"
+          :buyer="buyer"
+          :propertyDetailObj="propertyDetailObj"
+          ref="childRef"
+          :dialogVisible="openLeaseAgreementAppointmant"
+        >
+        </LeaseAgreeementAppoinmentPopup>
+        <LeaseAgreeementAppoinment
+          v-if="hasAppointments"
+          :propertyDetailObj="propertyDetailObj"
+          :pid="propertyDetailObj.pid"
+          :buyerId="buyerId"
+          @close-panel="closePanal"
+          :sellerId="propertyDetailObj.sellerId"
+          :transactionDetailsObj="transactionDetails"
+        />
         <v-row
           class="rowContainerWrapper pa-3"
           style="
@@ -324,100 +343,6 @@
             flex: 0;
           "
         >
-        <!-- <LeaseAgreeementAppoinmentPopup
-                v-if="!(transactionList.length > 0)"
-                :calanderList="calanderList"
-                class="ma-1 mt-n3 mb-n2 ml-2"
-                :buyer="selectedBuyer"
-                :propertyDetailObj="propertyDetailObj"
-                @appointment-create-clicked="handleLeaseAgreementCreate"
-                ref="childRef"
-                :dialogVisible="openLeaseAgreementAppointmant"
-              >
-              </LeaseAgreeementAppoinmentPopup> -->
-          <!-- <v-container class="ma-0 mb-3">
-            <v-expansion-panels
-              v-model="leaseAgreementAppointment"
-              expand
-              focusable
-            >
-              <v-expansion-panel value="leaseAgreementAppointment">
-                <v-expansion-panel-title>
-                  Lease Agreement Appointment
-                </v-expansion-panel-title>
-                <v-expansion-panel-text>
-                  <v-col class="pa-1">
-                    <v-row no-gutters>
-                      <v-col cols="12" md="2"> Date </v-col>
-                      <v-col
-                        cols="12"
-                        md="10"
-                        style="background-color: #eae0d566"
-                      >
-                        :
-                        {{
-                          dataObj.transactionDetails.date
-                            ? dataObj.transactionDetails.date
-                            : "---"
-                        }}
-                      </v-col>
-                    </v-row>
-                    <v-row no-gutters>
-                      <v-col cols="12" md="2"> Start Time </v-col>
-                      <v-col
-                        cols="12"
-                        md="10"
-                        style="background-color: #eae0d566"
-                      >
-                        :
-                        {{
-                          dataObj.transactionDetails.startTime
-                            ? dataObj.transactionDetails.startTime
-                            : "---"
-                        }}
-                      </v-col>
-                    </v-row>
-                    <v-row no-gutters>
-                      <v-col cols="12" md="2"> End Time </v-col>
-                      <v-col
-                        cols="12"
-                        md="10"
-                        style="background-color: #eae0d566"
-                      >
-                        :
-                        {{
-                          dataObj.transactionDetails.endTime
-                            ? dataObj.transactionDetails.endTime
-                            : "---"
-                        }}
-                      </v-col>
-                    </v-row>
-                    <v-row no-gutters>
-                      <v-col cols="12" md="2"> Venue </v-col>
-                      <v-col
-                        cols="12"
-                        md="10"
-                        style="background-color: #eae0d566"
-                      >
-                        :
-                        <a
-                          :href="dataObj.transactionDetails.venue"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {{
-                            dataObj.transactionDetails.venue
-                              ? "see location"
-                              : "---"
-                          }}
-                        </a>
-                      </v-col>
-                    </v-row>
-                  </v-col>
-                </v-expansion-panel-text>
-              </v-expansion-panel>
-            </v-expansion-panels>
-          </v-container> -->
           <v-btn @click="actionClicked()">
             {{ this.listId ? "Update Changes" : "Save Changes" }}
           </v-btn>
@@ -430,7 +355,8 @@
 <script>
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
-//import LeaseAgreeementAppoinmentPopup from "./LeaseAgreeementAppoinmentPopup.vue";
+import LeaseAgreeementAppoinment from "./LeaseAgreeementAppoinment.vue";
+import LeaseAgreeementAppoinmentPopup from "./LeaseAgreeementAppoinmentPopup.vue";
 export default {
   data() {
     return {
@@ -485,19 +411,28 @@ export default {
         inviteesList: null,
         appointmentType: null,
       },
+      openLeaseAgreementAppointmant: false,
+      hasAppointments: false,
     };
   },
   components: {
-    //LeaseAgreeementAppoinmentPopup
+    LeaseAgreeementAppoinmentPopup,
+    LeaseAgreeementAppoinment,
   },
   props: {
     pid: String,
     buyerId: String,
+    buyer: Object,
     sellerId: String,
     transactionDetailsObj: Object,
+    propertyDetailObj: Object,
+    transactionList: Array,
+    calanderList: Array,
   },
   created() {
     this.getDetailLists();
+    console.log("#transactionDetailsObj", this.transactionDetailsObj);
+    this.hasAppointments = this.transactionList.length > 0;
   },
   watch: {
     buyerId: {
@@ -507,6 +442,9 @@ export default {
         }
       },
       deep: true,
+    },
+    transactionList: function (val) {
+      this.hasAppointments = val.length > 0;
     },
   },
   methods: {
@@ -703,6 +641,12 @@ export default {
     formatProperties(value) {
       if (value == 0) return "";
       else return Math.round(value).toLocaleString("en-US");
+    },
+    closePanal() {
+      this.$emit("close-panel");
+    },
+    resetForm() {
+      this.$refs.childRef.resetForm();
     },
   },
 };
