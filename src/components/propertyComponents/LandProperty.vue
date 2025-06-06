@@ -342,18 +342,15 @@
                         @update:modelValue="sourceChanged"
                         :rules="requiredRule"
                         required
-                      ></v-select>  
+                      ></v-select>
                     </v-col>
-                    <v-icon v-if="
-                              checkUserPermissions([
-                                UserRoleEnums.CEO
-                              ])
-                            "
-                        :color="primaryColor"
-                        size="30"
-                        @click="addNewItem('Source', true)"
-                        >mdi-plus</v-icon
-                      >
+                    <v-icon
+                      v-if="checkUserPermissions([UserRoleEnums.CEO])"
+                      :color="primaryColor"
+                      size="30"
+                      @click="addNewItem('Source', true)"
+                      >mdi-plus</v-icon
+                    >
                   </v-row>
                   <v-row class="rowContainerWrapper d-flex align-center">
                     <v-col
@@ -885,7 +882,7 @@
                       hide-details
                       clearable
                       v-model="requestObj.propertyInspectionStatus"
-                      :items="['Done', 'Dispense With', 'Required']"
+                      :items="['Done', 'Dispensed With', 'Required']"
                       placeholder="Select Property Inspection Status"
                     >
                     </v-select>
@@ -1804,11 +1801,7 @@
                           >
                             <div style="font-size: 20px">Boundaries</div>
                             <div
-                            v-if="
-                              checkUserPermissions([
-                                UserRoleEnums.CEO
-                              ])
-                            "
+                              v-if="checkUserPermissions([UserRoleEnums.CEO])"
                               @click="addNewItem('Boundary')"
                               style="display: flex"
                             >
@@ -1881,11 +1874,7 @@
                               Utilities & Infrastructure
                             </div>
                             <div
-                            v-if="
-                              checkUserPermissions([
-                                UserRoleEnums.CEO
-                              ])
-                            "
+                              v-if="checkUserPermissions([UserRoleEnums.CEO])"
                               @click="addNewItem('Utility / Infrastructure')"
                               style="display: flex"
                             >
@@ -2608,14 +2597,15 @@
                                   Inspection Person Instruction
                                 </div>
                               </v-col>
-                              <v-col class="pa-0" cols="12" md="3">
-                                <v-text-field
+                              <v-col class="pa-0" cols="12" md="10">
+                                <v-textarea
+                                  rows="3"
                                   v-model="requestObj.inspectionInstruction"
                                   density="compact"
                                   variant="outlined"
                                   placeholder="Enter Inspection Person Instruction"
                                   hide-details
-                                ></v-text-field>
+                                ></v-textarea>
                               </v-col>
                             </v-row>
                           </div>
@@ -2665,7 +2655,7 @@
                                 </div>
                               </v-row>
                               <v-row class="rowContainerWrapper">
-                                <v-col class="pa-0" cols="12" md="5">
+                                <v-col class="pa-0" cols="12" md="9">
                                   <v-card
                                     v-if="requestObj.landmarks.length > 0"
                                     class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
@@ -2761,7 +2751,7 @@
                                 </div>
                               </v-row>
                               <v-row class="rowContainerWrapper">
-                                <v-col class="pa-0" cols="12" md="5">
+                                <v-col class="pa-0" cols="12" md="9">
                                   <v-card
                                     v-if="requestObj.towns.length > 0"
                                     class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
@@ -2857,7 +2847,7 @@
                                 </div>
                               </v-row>
                               <v-row class="rowContainerWrapper">
-                                <v-col class="pa-0" cols="12" md="5">
+                                <v-col class="pa-0" cols="12" md="9">
                                   <v-card
                                     v-if="requestObj.busStops.length > 0"
                                     class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
@@ -2955,7 +2945,7 @@
                                 </div>
                               </v-row>
                               <v-row class="rowContainerWrapper">
-                                <v-col class="pa-0" cols="12" md="5">
+                                <v-col class="pa-0" cols="12" md="9">
                                   <v-card
                                     v-if="requestObj.railwayStations.length > 0"
                                     class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
@@ -3053,7 +3043,7 @@
                                 </div>
                               </v-row>
                               <v-row class="rowContainerWrapper">
-                                <v-col class="pa-0" cols="12" md="5">
+                                <v-col class="pa-0" cols="12" md="9">
                                   <v-card
                                     v-if="requestObj.metroStations.length > 0"
                                     class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
@@ -3879,33 +3869,33 @@ export default {
       categoryList: [],
       landmarksHeaders: [
         { title: "Landmarks", key: "name" },
-        { title: "Distance", key: "distance" },
-        { title: "", key: "actions", sortable: false },
+        { title: "Distance", key: "distance", width: "120" },
+        { title: "", key: "actions", sortable: false, width: "80" },
       ],
       townsHeaders: [
         { title: "Towns", key: "name" },
-        { title: "Distance", key: "distance" },
-        { title: "", key: "actions", sortable: false },
+        { title: "Distance", key: "distance", width: "120" },
+        { title: "", key: "actions", sortable: false, width: "80" },
       ],
       busStopsHeaders: [
         { title: "Bus Stops", key: "name" },
-        { title: "Distance", key: "distance" },
-        { title: "", key: "actions", sortable: false },
+        { title: "Distance", key: "distance", width: "120" },
+        { title: "", key: "actions", sortable: false, width: "80" },
       ],
       railwayStationsHeaders: [
         { title: "Railway Stations", key: "name" },
-        { title: "Distance", key: "distance" },
-        { title: "", key: "actions", sortable: false },
+        { title: "Distance", key: "distance", width: "120" },
+        { title: "", key: "actions", sortable: false, width: "80" },
       ],
       metroStationsHeaders: [
         { title: "Metro Stations", key: "name" },
-        { title: "Distance", key: "distance" },
-        { title: "", key: "actions", sortable: false },
+        { title: "Distance", key: "distance", width: "120" },
+        { title: "", key: "actions", sortable: false, width: "80" },
       ],
       promotionHeaders: [
         { title: "Name", key: "name" },
         { title: "Description", key: "description" },
-        { title: "", key: "actions", sortable: false },
+        { title: "", key: "actions", sortable: false, width: "80" },
       ],
       directionList: [
         "North",
@@ -4665,13 +4655,16 @@ export default {
         } else {
           this.$router.push({
             path: "/properties",
-            query: { type: this.$route.query.type,last: this.$route.query.last,
-                searchStr: this.$route.query.searchStr,
-                filteredStatus: this.$route.query.filteredStatus,
-                cAStatus: this.$route.query.cAStatus,
-                inspectionStatus: this.$route.query.inspectionStatus,
-                page: this.$route.query.page,
-                itemsPerPage: this.$route.query.itemsPerPage },
+            query: {
+              type: this.$route.query.type,
+              last: this.$route.query.last,
+              searchStr: this.$route.query.searchStr,
+              filteredStatus: this.$route.query.filteredStatus,
+              cAStatus: this.$route.query.cAStatus,
+              inspectionStatus: this.$route.query.inspectionStatus,
+              page: this.$route.query.page,
+              itemsPerPage: this.$route.query.itemsPerPage,
+            },
           });
         }
       } else {
@@ -4687,13 +4680,15 @@ export default {
                 this.$route.params.id +
                 "/" +
                 this.$route.query.type,
-              query: { last: this.$route.query.last,
+              query: {
+                last: this.$route.query.last,
                 searchStr: this.$route.query.searchStr,
                 filteredStatus: this.$route.query.filteredStatus,
                 cAStatus: this.$route.query.cAStatus,
                 inspectionStatus: this.$route.query.inspectionStatus,
                 page: this.$route.query.page,
-                itemsPerPage: this.$route.query.itemsPerPage },
+                itemsPerPage: this.$route.query.itemsPerPage,
+              },
             });
             break;
           case "s_d":

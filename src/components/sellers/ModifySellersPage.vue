@@ -80,11 +80,7 @@
                         required
                       ></v-select>
                       <v-icon
-                      v-if="
-                              checkUserPermissions([
-                                UserRoleEnums.CEO
-                              ])
-                            "
+                        v-if="checkUserPermissions([UserRoleEnums.CEO])"
                         :color="primaryColor"
                         size="30"
                         @click="addNewItem"
@@ -202,7 +198,14 @@
                     </div>
                   </v-col>
                   <v-col cols="12" md="12" class="pb-0">
-                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 3%">
+                    <div
+                      style="
+                        display: flex;
+                        flex-wrap: wrap;
+                        align-items: center;
+                        gap: 3%;
+                      "
+                    >
                       <div
                         class="label-text-style"
                         style="display: flex; gap: 5px"
@@ -1886,7 +1889,7 @@ export default {
             salutation: this.salutation,
             authorizedPerson: this.authorizedPerson,
             broker: this.broker,
-            fullName: this.fullName,
+            fullName: this.type == "PERSONAL" ? this.capitalizeName(this.fullName) : this.fullName,
             primaryContactNumber: this.primaryContact,
             whatsAppNumber: this.whatsAppNumber,
             otherContactNumbers: contactNumbers ?? [],
@@ -1945,6 +1948,14 @@ export default {
         }
       }, 100);
     },
+    capitalizeName(name) {
+      return name
+        .split(" ")
+        .map(
+          (word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+        )
+        .join(" ");
+    },
     createSeller() {
       this.$refs.formSeller.validate();
       this.scrollIntoErrorField();
@@ -1980,7 +1991,7 @@ export default {
           data: {
             type: this.type,
             salutation: this.salutation,
-            fullName: this.fullName,
+            fullName: this.type == "PERSONAL" ? this.capitalizeName(this.fullName) : this.fullName,
             authorizedPerson: this.authorizedPerson,
             broker: this.broker,
             primaryContactNumber: this.primaryContact,

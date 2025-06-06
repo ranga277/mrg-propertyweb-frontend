@@ -207,6 +207,32 @@
               >
                 <v-col class="pa-0" cols="12" md="5">
                   <v-row class="rowContainerWrapper">
+                    <div class="info-header">Seller Name</div>
+                  </v-row>
+                </v-col>
+                <v-col class="pa-0" cols="12" md="7">
+                  <v-row
+                    class="rowContainerWrapper"
+                    style="display: flex; align-items: center"
+                  >
+                    <div class="info-text">
+                      :
+                      {{
+                        propertyDetailObj.sellerId
+                          ?  propertyDetailObj.sellerType == "PERSONAL" ? propertyDetailObj.sellerSalutation + propertyDetailObj.sellerName : propertyDetailObj.sellerName
+                          : "---"
+                      }}
+                    </div>
+                  </v-row>
+                </v-col>
+              </v-row>
+              
+              <v-row
+                class="rowContainerWrapper"
+                style="display: flex; align-items: center"
+              >
+                <v-col class="pa-0" cols="12" md="5">
+                  <v-row class="rowContainerWrapper">
                     <div class="info-header">City / Town</div>
                   </v-row>
                 </v-col>
@@ -408,6 +434,31 @@
             </div>
 
             <div style="display: flex; flex-direction: column; width: 50%">
+              <v-row
+                class="rowContainerWrapper"
+                style="display: flex; align-items: center"
+              >
+                <v-col class="pa-0" cols="12" md="5">
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Seller Mobile</div>
+                  </v-row>
+                </v-col>
+                <v-col class="pa-0" cols="12" md="7">
+                  <v-row
+                    class="rowContainerWrapper"
+                    style="display: flex; align-items: center"
+                  >
+                    <div class="info-text">
+                      :
+                      {{
+                        propertyDetailObj.sellerId
+                          ? propertyDetailObj.sellerMobile
+                          : "---"
+                      }}
+                    </div>
+                  </v-row>
+                </v-col>
+              </v-row>
               <v-row
                 class="rowContainerWrapper"
                 style="display: flex; align-items: center"
@@ -840,7 +891,7 @@ export default {
         //   value: "PROPERTY_INFO",
         // },
         // {
-        //   name: "State Change",
+        //   name: "Change Status",
         //   value: "STATE_CHANGE",
         // },
         // {
@@ -1048,7 +1099,7 @@ export default {
                   value: "PROPERTY_INFO",
                 },
                 {
-                  name: "State Change",
+                  name: "Change Status",
                   value: "STATE_CHANGE",
                 },
                 {
@@ -1081,7 +1132,7 @@ export default {
                   value: "PROPERTY_INFO",
                 },
                 {
-                  name: "State Change",
+                  name: "Change Status",
                   value: "STATE_CHANGE",
                 },
                 {
@@ -1112,7 +1163,7 @@ export default {
                   value: "PROPERTY_INFO",
                 },
                 {
-                  name: "State Change",
+                  name: "Change Status",
                   value: "STATE_CHANGE",
                 },
                 {
@@ -1145,7 +1196,7 @@ export default {
                   value: "PROPERTY_INFO",
                 },
                 {
-                  name: "State Change",
+                  name: "Change Status",
                   value: "STATE_CHANGE",
                 },
                 {
@@ -1184,7 +1235,7 @@ export default {
                 ? []
                 : [
                     {
-                      name: "State Change",
+                      name: "Change Status",
                       value: "STATE_CHANGE",
                     },
                   ]),

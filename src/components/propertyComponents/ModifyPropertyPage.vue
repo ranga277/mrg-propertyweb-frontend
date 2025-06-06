@@ -80,6 +80,7 @@
       <v-btn
         @click="actionButtonClicked"
         :color="primaryColor"
+        :disabled="processing"
         variant="outlined"
         style="font-weight: bold"
         >{{
@@ -131,6 +132,7 @@ export default {
           disabled: true,
         },
       ],
+      processing: false,
     };
   },
   components: {
@@ -206,6 +208,7 @@ export default {
   },
   methods: {
     actionButtonClicked() {
+      this.processing = true;
       EventBus.emit(
         "property-create-update-action-btn-clicked",
         this.$route.query.type
@@ -257,7 +260,7 @@ export default {
                 cAStatus: this.$route.query.cAStatus,
                 inspectionStatus: this.$route.query.inspectionStatus,
                 page: this.$route.query.page,
-                itemsPerPage: this.$route.query.itemsPerPage
+                itemsPerPage: this.$route.query.itemsPerPage,
               },
             });
             break;
