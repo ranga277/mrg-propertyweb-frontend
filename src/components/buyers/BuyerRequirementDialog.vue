@@ -155,11 +155,11 @@
                   v-model:expanded="expanded"
                   :headers="headers"
                   :loading="loading"
-                  :items="items"
+                  :items="paginatedItems"
                   :fixed-header="true"
                   item-value="propertyId"
                   return-object
-                  :items-per-page="itemsPerPage"
+                  hide-default-footer
                   class="custom-table py-1"
                   hide-default-header
                   show-expand
@@ -393,6 +393,88 @@
                 </v-data-table>
               </div>
             </v-card>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+              class="main-btn-theme-class"
+            >
+              <div>
+                <v-btn
+                  density="compact"
+                  style="min-width: 0; padding: 0; margin: 5px"
+                >
+                  <v-icon style="min-width: 0; padding: 0">mdi-tune</v-icon>
+                </v-btn>
+
+                <v-btn
+                  density="compact"
+                  style="min-width: 0; padding: 0; margin: 5px"
+                  @click="reloadList"
+                >
+                  <v-icon style="min-width: 0; padding: 0">mdi-refresh</v-icon>
+                </v-btn>
+              </div>
+
+              <div class="d-flex align-center">
+                Items per page:
+                <v-select
+                  v-model="itemsPerPage"
+                  :items="[
+                    { text: '20', value: 20 },
+                    { text: '50', value: 50 },
+                    { text: '100', value: 100 },
+                    { text: '200', value: 200 },
+                    { text: '500', value: 500 },
+                    // { text: '1000', value: 1000 },
+                    // { text: 'All', value: -1 },
+                  ]"
+                  item-title="text"
+                  item-value="value"
+                  variant="outlined"
+                  density="compact"
+                  hide-details
+                  style="margin-left: 10px"
+                  @update:model-value="reloadList"
+                ></v-select>
+              </div>
+
+              <div>
+                <div v-if="itemsPerPage != -1" class="pagination">
+                  <v-btn
+                    variant="text"
+                    @click="firstPage"
+                    :disabled="currentPage === 1"
+                  >
+                    <v-icon>mdi-page-first</v-icon>
+                  </v-btn>
+                  <v-btn
+                    variant="text"
+                    @click="prevPage"
+                    :disabled="currentPage === 1"
+                  >
+                    <v-icon>mdi-chevron-left</v-icon>
+                  </v-btn>
+                  <span> {{ currentPage }} of {{ totalPages }}</span>
+                  <v-btn
+                    variant="text"
+                    @click="nextPage"
+                    :disabled="currentPage === totalPages"
+                  >
+                    <v-icon>mdi-chevron-right</v-icon>
+                  </v-btn>
+                  <v-btn
+                    variant="text"
+                    @click="lastPage"
+                    :disabled="currentPage === totalPages"
+                  >
+                    <v-icon>mdi-page-last</v-icon>
+                  </v-btn>
+                </div>
+              </div>
+            </div>
             <v-row
               class="rowContainerWrapper"
               style="
@@ -404,7 +486,7 @@
             >
               <v-col class="px-0" cols="7">
                 <div style="font-weight: bold">
-                  Total items: {{ items.length }}
+                  Total items: {{ totalCount }}
                 </div>
               </v-col>
               <v-col
@@ -524,7 +606,6 @@ export default {
       ],
       loading: false,
       items: [],
-      itemsPerPage: 10,
       propertyClasses: [
         { name: "Land", value: PropertyTypeEnums.LAND },
         {
@@ -541,6 +622,9 @@ export default {
       valueMappingAttributes: [],
       sellerObj: {},
       sellerVal: "",
+      totalCount: 0,
+      currentPage: 1,
+      itemsPerPage: 10,
     };
   },
   components: {
@@ -558,11 +642,19 @@ export default {
     alreadyShared() {
       var sharedCount = 0;
       if (this.items.length > 0) {
-        var sharedItems = this.items.filter((x) => x.allDetails.shared == true);
+        var sharedItems = this.items.filter((x) => x.allDetails.share == true);
         sharedCount = sharedItems.length;
       }
       return sharedCount;
     },
+    totalPages() {
+      return Math.ceil(this.totalCount / this.itemsPerPage);
+    },
+    paginatedItems() {
+    const start = (this.currentPage - 1) * this.itemsPerPage;
+    const end = start + this.itemsPerPage;
+    return this.items.slice(start, end);
+  },
 
     ...mapGetters(["getUser", "getUserDetails"]),
   },
@@ -587,9 +679,14 @@ export default {
             "BUY"
               ? "SELL"
               : "RENT";
+          this.searchBuyerRequirementCount(this.buyerRequirementId);
+          this.firstPage();
           this.searchBuyerRequirement(
             this.buyerRequirementId,
-            this.searchedTransactionType
+            this.searchedTransactionType,
+            this.currentPage,
+            this.itemsPerPage,
+            true
           );
         } else {
           this.items = [];
@@ -660,6 +757,7 @@ export default {
     ...mapActions(["setProcessing"]),
 
     getNestedValue(obj, path) {
+      // if (!path || typeof path !== 'string') return undefined;
       return path.split(".").reduce((acc, key) => acc && acc[key], obj);
     },
     filterPropertyClasses(list) {
@@ -806,9 +904,14 @@ export default {
       this.buyerRequirementId = obj.id;
       this.searchedTransactionType =
         obj.transactionType == "BUY" ? "SELL" : "RENT";
+      this.searchBuyerRequirementCount(this.buyerRequirementId);
+      this.firstPage();
       this.searchBuyerRequirement(
         this.buyerRequirementId,
-        this.searchedTransactionType
+        this.searchedTransactionType,
+        this.currentPage,
+        this.itemsPerPage,
+        true
       );
     },
     setBudget(searchedTransactionType, item) {
@@ -997,16 +1100,46 @@ export default {
         );
       });
     },
-    async searchBuyerRequirement(id, searchedTransactionType) {
+    searchBuyerRequirementCount(id) {
       this.setProcessing(true);
       const options = { id: id, data: {} };
+
+      Service.searchBuyerRequirementCount(
+        options,
+        (response) => {
+          this.totalCount = response.data.count;
+        },
+        (error) => {
+          this.setProcessing(false);
+          console.log("error", error);
+        }
+      );
+    },
+    async searchBuyerRequirement(
+      id,
+      searchedTransactionType,
+      currentPage,
+      itemsPerPage,
+      reset = false
+    ) {
+      this.setProcessing(true);
+      const options = {
+        id: id,
+        data: {
+          skip: (currentPage - 1) * itemsPerPage, // 1-> 0-10 , 2-> 10-20
+          limit: itemsPerPage,
+        },
+      };
 
       Service.searchBuyerRequirement(
         options,
         async (response) => {
           if (response.data) {
-            this.selected = [];
-            this.items = [];
+            if (reset) {
+              this.selected = [];
+              this.items = [];
+            }
+
             if (response.data.length > 0) {
               response.data.sort((a, b) => b.share - a.share);
 
@@ -1034,9 +1167,11 @@ export default {
                 };
 
                 obj.otherDetails = {
-                  contactPersonName: element.sellerType == 'PERSONAL' ? element.sellerSalutation + ' ' + element.sellerName : element.sellerName,
-                  contactPersonContactNo:
-                    element.sellerMobile,
+                  contactPersonName:
+                    element.sellerType == "PERSONAL"
+                      ? element.sellerSalutation + " " + element.sellerName
+                      : element.sellerName,
+                  contactPersonContactNo: element.sellerMobile,
                 };
 
                 // obj.otherDetails = {
@@ -1074,6 +1209,8 @@ export default {
         transactionType: "Sales Divition",
         acceptableLocations: "City",
         preferedProjectId: "Project Name",
+        // recommended: "Recommended",
+        // locationVerified: "Location Verified",
         age: "Age",
         budgetFilter: "Price",
         sqftAreaFilter: "Square Footage",
@@ -1118,6 +1255,8 @@ export default {
         acceptableLocations: "dsDivision",
         preferedProjectId: "projectName",
         age: "age",
+        recommended: "recommended",
+        locationVerified: "locationVerified",
         budgetFilter:
           this.requestObj.transactionType === "RENT"
             ? "rentInformation.rentFee"
@@ -1189,6 +1328,8 @@ export default {
             (value === true && key !== "lookForOther") ||
             ([
               "age",
+              "recommended",
+              "locationVerified",
               "preferedProjectId",
               "unitDirection",
               "condition",
@@ -1247,6 +1388,72 @@ export default {
         diffYears = "< 1";
       }
       return diffYears + " Years";
+    },
+    reloadList() {
+      this.searchBuyerRequirement(
+        this.buyerRequirementId,
+        this.searchedTransactionType,
+        this.currentPage,
+        this.itemsPerPage
+      );
+    },
+    firstPage() {
+      this.currentPage = 1;
+      // this.searchBuyerRequirement(
+      //       this.buyerRequirementId,
+      //       this.searchedTransactionType,
+      //       this.currentPage,
+      //       this.itemsPerPage
+      //     );
+    },
+    prevPage() {
+      if (this.currentPage > 1) {
+        this.currentPage--;
+        // this.searchBuyerRequirement(
+        //     this.buyerRequirementId,
+        //     this.searchedTransactionType,
+        //     this.currentPage,
+        //     this.itemsPerPage
+        //   );
+      }
+    },
+    nextPage() {
+      if (this.currentPage < this.totalPages) {
+        const newPage = this.currentPage + 1;
+        if (!this.areItemsLoadedForPage(newPage)) {
+          this.searchBuyerRequirement(
+            this.buyerRequirementId,
+            this.searchedTransactionType,
+            newPage,
+            this.itemsPerPage
+          );
+        }
+        this.currentPage = newPage;
+      }
+    },
+
+    lastPage() {
+      if (!this.areItemsLoadedForPage(this.totalPages)) {
+        this.searchBuyerRequirement(
+          this.buyerRequirementId,
+          this.searchedTransactionType,
+          this.totalPages,
+          this.itemsPerPage
+        );
+      }
+      this.currentPage = this.totalPages;
+    },
+    areItemsLoadedForPage(page) {
+      const startIndex = (page - 1) * this.itemsPerPage;
+      const expectedCount =
+        page === this.totalPages
+          ? this.totalCount - startIndex // May be less than itemsPerPage
+          : this.itemsPerPage;
+
+      return (
+        this.items.slice(startIndex, startIndex + expectedCount).length ===
+        expectedCount
+      );
     },
   },
 };

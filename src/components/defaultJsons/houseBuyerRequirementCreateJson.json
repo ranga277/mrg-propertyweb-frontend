@@ -38,5 +38,7 @@
   "noOfAttachedBathrooms": 0,
   "noOfParkingsFilter": false,
   "noOfCoveredParkings": 0,
-  "noOfUnCoveredParkings": 0
+  "noOfUnCoveredParkings": 0,
+  "recommended": false,
+  "locationVerified": false
 }

@@ -124,6 +124,28 @@
       </v-btn>
     </div>
   </v-col>
+  <!-- <v-col cols="12" class="pb-0" >
+    <div style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center">
+      <v-checkbox
+        v-model="inputObj.recommended"
+        :color="primaryBtnColor"
+        hide-details
+        density="compact"
+      ></v-checkbox>
+      Recommended
+    </div>
+  </v-col>
+  <v-col cols="12" class="pb-0" >
+    <div style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center">
+      <v-checkbox
+        v-model="inputObj.locationVerified"
+        :color="primaryBtnColor"
+        hide-details
+        density="compact"
+      ></v-checkbox>
+      Location Verified
+    </div>
+  </v-col> -->
 
   <v-col cols="12" class="pb-0">
     <div style="font-size: 16px; font-weight: bold; display: flex; gap: 5px">
