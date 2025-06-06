@@ -260,6 +260,14 @@
                   >
                   </v-text-field>
                 </v-row>
+                <v-checkbox
+                    label="50 % of the stamp duty (If agree to share)"
+                    color="red-darken-3"
+                    hide-details
+                    density="compact"
+                    v-model="dataObj.checkStampDuty"
+                    class="ma-0 pa-0"
+                  ></v-checkbox>
                 <v-row no-gutters>
                   <v-checkbox
                     label="Agency Fee Rs."
@@ -285,10 +293,10 @@
             </v-row>
           </v-col>
         </div>
-        <v-row no-gutters> Email prepared and forwarded to </v-row>
+        <v-row no-gutters> Separate emails prepared and forwarded to </v-row>
         <v-col class="pa-0 pl-2">
           <v-checkbox
-            label="Landlord"
+            label="Landlord / POA"
             color="red-darken-3"
             hide-details
             density="compact"
@@ -297,7 +305,7 @@
             class="ma-0 pa-0"
           ></v-checkbox>
           <v-checkbox
-            label="Tenant"
+            label="Tenant / POA"
             color="red-darken-3"
             hide-details
             density="compact"
@@ -649,6 +657,12 @@ export default {
       this.$refs.childRef.resetForm();
     },
   },
+  // mounted()  {
+  //   EventBus.on("get-lease-agreement-appointment-details", this.hasAppointments=true);
+  // },
+  // beforeUnmount() {
+  //   EventBus.off("get-lease-agreement-appointment-details", this.hasAppointments=true);
+  // },
 };
 </script>
 

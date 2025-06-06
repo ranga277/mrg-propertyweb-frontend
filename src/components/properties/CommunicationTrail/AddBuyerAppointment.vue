@@ -2493,7 +2493,7 @@
         >
           <v-expansion-panel>
             <v-expansion-panel-title>
-              Email Content
+              Email contain for appointment confirmation
               <!-- <LeaseAgreeementAppoinmentPopup
                 v-if="!(transactionList.length > 0)"
                 :calanderList="calanderList"
@@ -3490,8 +3490,8 @@ export default {
             this.appointmentCount = this.buyerAppoinments.length
               ? this.buyerAppoinments.length
               : 0;
-            console.log("TRANSACTIONList----", response.data);
-            this.transactionList = response.data;
+            // console.log("TRANSACTIONList----", response.data);
+            // this.transactionList = response.data;
           } else if (workFlowType === "offerSheet") {
             this.buyerOffers = response.data;
             this.buyerOffers.forEach((element) => {
@@ -3936,7 +3936,6 @@ export default {
                       : false,
                 };
               } else if (workflowType === "transactionCoordination") {
-                console.log("TRANSACTION----", response.data[0]);
                 this.transactionList = response.data;
               } else if (workflowType === WorkFlowEnums.INVOICE_DOCUMENT) {
                 this.invoiceWorkflow = response.data[0];
@@ -3963,7 +3962,6 @@ export default {
                 };
                 console.log("Legal Agreement Items :" + response.data);
               } else if (workflowType === "transactionCoordination") {
-                console.log("TRANSACTION----NULL");
                 this.transactionList = [];
               } else if (workflowType === WorkFlowEnums.INVOICE_DOCUMENT) {
                 this.invoiceWorkflow = null;
