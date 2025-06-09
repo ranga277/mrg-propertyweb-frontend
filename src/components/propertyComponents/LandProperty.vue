@@ -4388,6 +4388,9 @@ export default {
         !this.commissionAgreementInformedMethodError
       ) {
         this.setProcessing(true);
+        EventBus.emit(
+        "property-create-valid-action-clicked"
+      );
         this.updateActualValue("Save");
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
@@ -4558,6 +4561,9 @@ export default {
         !this.commissionAgreementInformedMethodError
       ) {
         this.setProcessing(true);
+        EventBus.emit(
+        "property-create-valid-action-clicked"
+      );
         this.updateActualValue("Update");
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;

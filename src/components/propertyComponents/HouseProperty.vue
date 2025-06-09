@@ -1358,7 +1358,7 @@
                           <div
                             style="
                               display: grid;
-                              grid-template-columns: 1fr 1fr 1fr;
+                              grid-template-columns: 1fr 1fr 1fr 1fr;
                               row-gap: 5px;
                               column-gap: 5px;
                               align-items: center;
@@ -1389,6 +1389,38 @@
                                     @update:focused="setNumberOfBedRooms"
                                     style="width: 150px"
                                   ></v-text-field>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="pt-2">
+                              <div
+                                style="
+                                  display: flex;
+                                  align-items: center;
+                                  gap: 10px;
+                                "
+                              >
+                                <div>
+                                  <div style="display: flex">No. of A/Cs</div>
+                                </div>
+                                <div>
+                                  <div class="mb-0">
+                                    <v-text-field
+                                      v-model.number="item.noOfACs"
+                                      type="number"
+                                      min="0"
+                                      label=""
+                                      variant="outlined"
+                                      density="compact"
+                                      persistent-counter
+                                      placeholder=""
+                                      bg-color="white"
+                                      hide-details
+                                      v-on:keypress="isNumberPositive($event)"
+                                      @update:focused="setNoOfAC"
+                                      style="width: 150px"
+                                    ></v-text-field>
+                                  </div>
                                 </div>
                               </div>
                             </div>
@@ -1437,12 +1469,16 @@
                                 "
                               >
                                 <div>
-                                  <div style="display: flex">No. of A/Cs</div>
+                                  <div style="display: flex">
+                                    Common Bathrooms
+                                  </div>
                                 </div>
                                 <div>
                                   <div class="mb-0">
                                     <v-text-field
-                                      v-model.number="item.noOfACs"
+                                      v-model.number="
+                                        item.noOfCommonBathrooms
+                                      "
                                       type="number"
                                       min="0"
                                       label=""
@@ -1453,13 +1489,14 @@
                                       bg-color="white"
                                       hide-details
                                       v-on:keypress="isNumberPositive($event)"
-                                      @update:focused="setNoOfAC"
+                                      @update:focused="setCommonBathrooms"
                                       style="width: 150px"
                                     ></v-text-field>
                                   </div>
                                 </div>
                               </div>
                             </div>
+                            
                           </div>
                         </v-col>
                       </v-row>
@@ -1755,7 +1792,7 @@
                         <v-col class="pa-0" cols="12" md="2">
                           <div style="display: flex; gap: 5px">
                             Furnished
-                            <div style="color: red">*</div>
+                            <!-- <div style="color: red">*</div> -->
                           </div>
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
@@ -1786,8 +1823,7 @@
                             v-model="requestObj.furniture"
                             item-title="name"
                             item-value="value"
-                            required
-                            :rules="[isRequired]"
+                            
                           >
                           </v-select>
                         </v-col>
@@ -5039,6 +5075,7 @@ export default {
       this.requestObj.noOfFloors = this.requestObj.floors.length;
       var totalBedrooms = 0;
       var totalAttachedBathrooms = 0;
+      var totalCommonBathrooms = 0;
       var totalACs = 0;
       if (this.requestObj.floors.length > 0) {
         for (let index = 0; index < this.requestObj.floors.length; index++) {
@@ -5051,11 +5088,14 @@ export default {
           totalBedrooms = totalBedrooms + element.noOfBedRooms;
           totalAttachedBathrooms =
             totalAttachedBathrooms + element.noOfAttachedBathrooms;
+          totalCommonBathrooms =
+            totalCommonBathrooms + element.noOfCommonBathrooms;
           totalACs = totalACs + element.noOfACs;
         }
       }
       this.requestObj.noOfBedrooms = totalBedrooms;
       this.requestObj.noOfAttachedBathrooms = totalAttachedBathrooms;
+      this.requestObj.noOfCommonBathrooms = totalCommonBathrooms;
       this.requestObj.noOfACs = totalACs;
     },
     isNumberPositive(e) {
@@ -5203,7 +5243,7 @@ export default {
         this.requestObj.rentOrSell &&
         this.requestObj.categories.length > 0 &&
         this.requestObj.ownership &&
-        this.requestObj.furniture &&
+        // this.requestObj.furniture &&
         this.requestObj.electricity &&
         this.requestObj.exclusive !== null &&
         this.requestObj.exclusive !== "" &&
@@ -5217,6 +5257,9 @@ export default {
         !this.commissionAgreementInformedMethodError
       ) {
         this.setProcessing(true);
+        EventBus.emit(
+        "property-create-valid-action-clicked"
+      );
         this.updateActualValue("Save");
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
@@ -5383,7 +5426,7 @@ export default {
         this.requestObj.rentOrSell &&
         this.requestObj.categories.length > 0 &&
         this.requestObj.ownership &&
-        this.requestObj.furniture &&
+        // this.requestObj.furniture &&
         this.requestObj.electricity &&
         this.requestObj.exclusive !== null &&
         this.requestObj.exclusive !== "" &&
@@ -5397,6 +5440,9 @@ export default {
         !this.commissionAgreementInformedMethodError
       ) {
         this.setProcessing(true);
+        EventBus.emit(
+        "property-create-valid-action-clicked"
+      );
         this.updateActualValue("Update");
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
@@ -6132,6 +6178,7 @@ export default {
         ground: null,
         noOfBedRooms: 0,
         noOfAttachedBathrooms: 0,
+        noOfCommonBathrooms: 0,
         noOfACs: 0,
       });
     },
@@ -7184,6 +7231,17 @@ export default {
             totalAttachedBathrooms + element.noOfAttachedBathrooms;
         }
         this.requestObj.noOfAttachedBathrooms = totalAttachedBathrooms;
+      }
+    },
+    setCommonBathrooms(val) {
+      if (!val) {
+        var totalCommonBathrooms = 0;
+        for (let index = 0; index < this.requestObj.floors.length; index++) {
+          const element = this.requestObj.floors[index];
+          totalCommonBathrooms =
+            totalCommonBathrooms + element.noOfCommonBathrooms;
+        }
+        this.requestObj.noOfCommonBathrooms = totalCommonBathrooms;
       }
     },
     setNoOfAC(val) {
