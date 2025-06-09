@@ -5971,16 +5971,21 @@ export default {
           this.promotionObj.platformName != this.item.platformName ||
           this.promotionObj.siteName != this.item.siteName ||
           this.promotionObj.adSize != this.item.adSize ||
-          (this.promotionObj.adSchedule && this.dates.length != this.promotionObj.adSchedule.length) ||
-          (this.promotionObj.promotionType == "E-flyer" && this.promotionObj.adSchedule && this.dateTimes.length != this.promotionObj.adSchedule.length) ||
-          (this.promotionObj.promotionType == "E-flyer" && this.promotionObj.carrier && this.selectedCarrier.length != this.promotionObj.carrier.length) ||
+          (this.promotionObj.adSchedule &&
+            this.dates.length != this.promotionObj.adSchedule.length) ||
+          (this.promotionObj.promotionType == "E-flyer" &&
+            this.promotionObj.adSchedule &&
+            this.dateTimes.length != this.promotionObj.adSchedule.length) ||
+          (this.promotionObj.promotionType == "E-flyer" &&
+            this.promotionObj.carrier &&
+            this.selectedCarrier.length != this.promotionObj.carrier.length) ||
           //this.dates.some((val, i) => val != this.promotionObj.adSchedule[i]) ||
-      //     this.promotionObj.adSchedule.some(
-      //   (prev) =>
-      //     !this.dates.some(
-      //       (newAtt) => newAtt.value == prev.value
-      //     )
-      // ) ||
+          //     this.promotionObj.adSchedule.some(
+          //   (prev) =>
+          //     !this.dates.some(
+          //       (newAtt) => newAtt.value == prev.value
+          //     )
+          // ) ||
           !this.isScheduleChanged ||
           // (this.promotionObj.publishDate != null &&
           //   (this.promotionObj.promotionType == "Paper Advertisement" ||
@@ -5992,14 +5997,32 @@ export default {
           // (this.promotionObj.publishDate == 0 &&
           //   this.promotionObj.publishDate != null) ||
 
-          ((this.promotionObj.promotionType == "Website Advertisement Promotions" || this.promotionObj.promotionType == "Social Media") && this.promotionObj.duration && this.promotionObj.duration.type != this.item.duration.type) ||
-          ((this.promotionObj.promotionType == "Website Advertisement Promotions" || this.promotionObj.promotionType == "Social Media") && this.promotionObj.duration && this.promotionObj.duration.times != this.item.duration.times) ||
-          (this.promotionObj.promotionType == "Website Advertisement Promotions" && this.promotionObj.frequency != this.item.frequency) ||
-          (this.promotionObj.promotionType == "Social Media" && this.frequencyList.length != this.item.socialMediaFrequency.length) ||
-          (this.promotionObj.promotionType == "Social Media" && this.DemographicsEntryList.length != this.item.demographics.length) ||
-          (this.promotionObj.promotionType == "Onsite-Sign Board" && this.promotionObj.boardNumber != this.item.boardNumber) ||
-          (this.promotionObj.promotionType == "Brochure" && this.promotionObj.destributionMethod != this.item.destributionMethod) ||
-          (this.promotionObj.promotionType == "Brochure" && this.selectedTargetAudience != this.item.targetAudience) ||
+          ((this.promotionObj.promotionType ==
+            "Website Advertisement Promotions" ||
+            this.promotionObj.promotionType == "Social Media") &&
+            this.promotionObj.duration &&
+            this.promotionObj.duration.type != this.item.duration.type) ||
+          ((this.promotionObj.promotionType ==
+            "Website Advertisement Promotions" ||
+            this.promotionObj.promotionType == "Social Media") &&
+            this.promotionObj.duration &&
+            this.promotionObj.duration.times != this.item.duration.times) ||
+          (this.promotionObj.promotionType ==
+            "Website Advertisement Promotions" &&
+            this.promotionObj.frequency != this.item.frequency) ||
+          (this.promotionObj.promotionType == "Social Media" &&
+            this.frequencyList.length !=
+              this.item.socialMediaFrequency.length) ||
+          (this.promotionObj.promotionType == "Social Media" &&
+            this.DemographicsEntryList.length !=
+              this.item.demographics.length) ||
+          (this.promotionObj.promotionType == "Onsite-Sign Board" &&
+            this.promotionObj.boardNumber != this.item.boardNumber) ||
+          (this.promotionObj.promotionType == "Brochure" &&
+            this.promotionObj.destributionMethod !=
+              this.item.destributionMethod) ||
+          (this.promotionObj.promotionType == "Brochure" &&
+            this.selectedTargetAudience != this.item.targetAudience) ||
           (this.prePublishTime == 0 &&
             this.promotionObj.promotionType == "E-flyer" &&
             this.promotionObj.publishTime != this.prePublishTime) ||
@@ -6026,7 +6049,8 @@ export default {
           //         (this.promotionObj.adContent.text &&
           // this.promotionObj.adContent.text != this.item.adContent.text) ||
           this.isfinalAdImageChanged() ||
-          this.isattachnemt
+          this.isattachnemt ||
+          (this.tempChecklistValues.length && Object.values(this.promotionObj.checklist).some((val) => val === true))
         );
         //}
       } else {
@@ -8932,17 +8956,17 @@ export default {
     },
 
     isScheduleChanged() {
-    const a = [...this.dates].sort();
-    const b = [...this.promotionObj.adSchedule].sort();
+      const a = [...this.dates].sort();
+      const b = [...this.promotionObj.adSchedule].sort();
 
-    if (a.length != b.length) return true;
+      if (a.length != b.length) return true;
 
-    for (let i = 0; i < a.length; i++) {
-      if (a[i] != b[i]) return true;
-    }
+      for (let i = 0; i < a.length; i++) {
+        if (a[i] != b[i]) return true;
+      }
 
-    return false;
-  }
+      return false;
+    },
 
     // getIsPromotionChanged() {
     //   if (this.isUnsavedPromotion) {
