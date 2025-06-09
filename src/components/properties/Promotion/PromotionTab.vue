@@ -26,6 +26,7 @@
               background-color: white;
               border-color: #e6e8eb;
             "
+            :disabled="!isPromotionChanged"
           >
             <v-icon class="mr-3">mdi-window-close</v-icon>
             Cancel
@@ -61,6 +62,7 @@
               border-color: #e6e8eb;
               color: #556b78;
             "
+            :disabled="!isPromotionChanged"
           >
             <v-icon class="mr-3">mdi-content-save</v-icon>
             {{ item.promotionId != 1 ? "Update" : "Save" }}
@@ -388,15 +390,15 @@
                             style="white-space: nowrap; align-content: start"
                             class="ma-0 py-0 px-1 text-center align-center justify-center"
                           >
-                          <input
-                  type="date"
-                  id="date"
-                  name="date"
-                  v-model="row.date"
-                  :color="primaryColor"
-             class="mr-1 rounded-lg pa-2"
-              style="width: 100%; height: 40px;"
-                />
+                            <input
+                              type="date"
+                              id="date"
+                              name="date"
+                              v-model="row.date"
+                              :color="primaryColor"
+                              class="mr-1 rounded-lg pa-2"
+                              style="width: 100%; height: 40px"
+                            />
                             <!-- <v-date-input
                               density="compact"
                               placeholder="Set a date"
@@ -3914,8 +3916,7 @@
                       )
                     "
                     :readonly="
-                      promotionObj.checklist.quotationCalled ||
-                      isSTAFF
+                      promotionObj.checklist.quotationCalled || isSTAFF
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3946,7 +3947,6 @@
                     "
                     :readonly="
                       !promotionObj.checklist.adScheduled ||
-                      promotionObj.checklist.carrierDecided.some(Boolean) ||
                       promotionObj.checklist.wordingApproved ||
                       promotionObj.checklist.photographsSelected ||
                       promotionObj.checklist.artworkApproved ||
@@ -3961,7 +3961,7 @@
                   </div>
                 </div>
               </v-col>
-              <v-col cols="12" class="pb-0">
+              <!-- <v-col cols="12" class="pb-0">
                 <div
                   style="
                     display: flex;
@@ -3977,8 +3977,8 @@
                     Carrier Decided
                   </div>
                 </div>
-              </v-col>
-              <v-container  v-if="promotionObj.checklist">
+              </v-col> -->
+              <!-- <v-container v-if="promotionObj.checklist">
                 <v-col
                   v-for="(item, index) in promotionObj.checklist.carrierDecided"
                   :key="index"
@@ -4027,7 +4027,7 @@
                     </div>
                   </div>
                 </v-col>
-              </v-container>
+              </v-container> -->
               <v-col cols="12" class="pb-0">
                 <div
                   style="
@@ -4052,7 +4052,6 @@
                     :readonly="
                       !promotionObj.checklist.adScheduled ||
                       !promotionObj.checklist.quotationCalled ||
-                      !promotionObj.checklist.carrierDecided.every(Boolean) ||
                       promotionObj.checklist.photographsSelected ||
                       promotionObj.checklist.artworkApproved ||
                       promotionObj.checklist.paidAndConfirmed ||
@@ -4090,7 +4089,6 @@
                     :readonly="
                       !promotionObj.checklist.adScheduled ||
                       !promotionObj.checklist.quotationCalled ||
-                      !promotionObj.checklist.carrierDecided.some(Boolean) ||
                       !promotionObj.checklist.wordingApproved ||
                       promotionObj.checklist.artworkApproved ||
                       promotionObj.checklist.paidAndConfirmed ||
@@ -4128,7 +4126,6 @@
                     :readonly="
                       !promotionObj.checklist.adScheduled ||
                       !promotionObj.checklist.quotationCalled ||
-                      !promotionObj.checklist.carrierDecided.some(Boolean) ||
                       !promotionObj.checklist.wordingApproved ||
                       !promotionObj.checklist.photographsSelected ||
                       promotionObj.checklist.paidAndConfirmed ||
@@ -4166,7 +4163,6 @@
                     :readonly="
                       !promotionObj.checklist.adScheduled ||
                       !promotionObj.checklist.quotationCalled ||
-                      !promotionObj.checklist.carrierDecided.some(Boolean) ||
                       !promotionObj.checklist.wordingApproved ||
                       !promotionObj.checklist.photographsSelected ||
                       !promotionObj.checklist.artworkApproved ||
@@ -4204,7 +4200,6 @@
                     :readonly="
                       !promotionObj.checklist.adScheduled ||
                       !promotionObj.checklist.quotationCalled ||
-                      !promotionObj.checklist.carrierDecided.some(Boolean) ||
                       !promotionObj.checklist.wordingApproved ||
                       !promotionObj.checklist.photographsSelected ||
                       !promotionObj.checklist.artworkApproved ||
@@ -4242,7 +4237,6 @@
                     :readonly="
                       !promotionObj.checklist.adScheduled ||
                       !promotionObj.checklist.quotationCalled ||
-                      !promotionObj.checklist.carrierDecided.some(Boolean) ||
                       !promotionObj.checklist.wordingApproved ||
                       !promotionObj.checklist.photographsSelected ||
                       !promotionObj.checklist.artworkApproved ||
@@ -5591,14 +5585,14 @@
           <v-container>
             <div>Date</div>
             <input
-                  type="date"
-                  id="date"
-                  name="date"
-                  v-model="newDateTime.date"
-                  :color="primaryColor"
-             class="mr-3 rounded-lg pa-2"
+              type="date"
+              id="date"
+              name="date"
+              v-model="newDateTime.date"
+              :color="primaryColor"
+              class="mr-3 rounded-lg pa-2"
               style="width: 100%; height: 40px; border: 1px solid #556b78"
-                />
+            />
             <!-- <v-date-input
               density="compact"
               variant="outlined"
@@ -5977,6 +5971,17 @@ export default {
           this.promotionObj.platformName != this.item.platformName ||
           this.promotionObj.siteName != this.item.siteName ||
           this.promotionObj.adSize != this.item.adSize ||
+          (this.promotionObj.adSchedule && this.dates.length != this.promotionObj.adSchedule.length) ||
+          (this.promotionObj.promotionType == "E-flyer" && this.promotionObj.adSchedule && this.dateTimes.length != this.promotionObj.adSchedule.length) ||
+          (this.promotionObj.promotionType == "E-flyer" && this.promotionObj.carrier && this.selectedCarrier.length != this.promotionObj.carrier.length) ||
+          //this.dates.some((val, i) => val != this.promotionObj.adSchedule[i]) ||
+      //     this.promotionObj.adSchedule.some(
+      //   (prev) =>
+      //     !this.dates.some(
+      //       (newAtt) => newAtt.value == prev.value
+      //     )
+      // ) ||
+          !this.isScheduleChanged ||
           // (this.promotionObj.publishDate != null &&
           //   (this.promotionObj.promotionType == "Paper Advertisement" ||
           //     this.promotionObj.promotionType == "Website Advertisement" ||
@@ -5986,6 +5991,15 @@ export default {
           //     this.item.publishDate) ||
           // (this.promotionObj.publishDate == 0 &&
           //   this.promotionObj.publishDate != null) ||
+
+          ((this.promotionObj.promotionType == "Website Advertisement Promotions" || this.promotionObj.promotionType == "Social Media") && this.promotionObj.duration && this.promotionObj.duration.type != this.item.duration.type) ||
+          ((this.promotionObj.promotionType == "Website Advertisement Promotions" || this.promotionObj.promotionType == "Social Media") && this.promotionObj.duration && this.promotionObj.duration.times != this.item.duration.times) ||
+          (this.promotionObj.promotionType == "Website Advertisement Promotions" && this.promotionObj.frequency != this.item.frequency) ||
+          (this.promotionObj.promotionType == "Social Media" && this.frequencyList.length != this.item.socialMediaFrequency.length) ||
+          (this.promotionObj.promotionType == "Social Media" && this.DemographicsEntryList.length != this.item.demographics.length) ||
+          (this.promotionObj.promotionType == "Onsite-Sign Board" && this.promotionObj.boardNumber != this.item.boardNumber) ||
+          (this.promotionObj.promotionType == "Brochure" && this.promotionObj.destributionMethod != this.item.destributionMethod) ||
+          (this.promotionObj.promotionType == "Brochure" && this.selectedTargetAudience != this.item.targetAudience) ||
           (this.prePublishTime == 0 &&
             this.promotionObj.promotionType == "E-flyer" &&
             this.promotionObj.publishTime != this.prePublishTime) ||
@@ -6019,6 +6033,7 @@ export default {
         return this.promotionObj.promotionType != "Paper Advertisement";
       }
     },
+
     isRepublishChanged() {
       return (
         this.republishObj.description != "" ||
@@ -6117,6 +6132,12 @@ export default {
     },
     selectedPropertyImages(newSelection) {
       console.log("Selected Items:", newSelection);
+    },
+    isPromotionChanged(newChanges) {
+      console.log("Selected Items:", newChanges);
+      if (this.isPromotionChanged) {
+        this.$emit("Unsaved-changes", true);
+      }
     },
     //@change:modelValue="promotionTypeChanged(promotionObj.promotionType)"
     // pid: function (val) {
@@ -6329,11 +6350,15 @@ export default {
         }
         console.log("DateTimes Array", this.dateTimes);
         if (this.promotionObj.promotionType == "E-flyer") {
-          this.promotionObj.adSchedule = this.dateTimes.map(({ date, time }) => {
-  const dateTimeString = `${date}T${time}:00`; // Make it ISO 8601 format
-  const unixTimestamp = Math.floor(new Date(dateTimeString).getTime() / 1000);
-  return unixTimestamp;
-});
+          this.promotionObj.adSchedule = this.dateTimes.map(
+            ({ date, time }) => {
+              const dateTimeString = `${date}T${time}:00`; // Make it ISO 8601 format
+              const unixTimestamp = Math.floor(
+                new Date(dateTimeString).getTime() / 1000
+              );
+              return unixTimestamp;
+            }
+          );
 
           console.log("Converted adSchedule:", this.promotionObj.adSchedule);
           //this.promotionObj.publishTime = 0;
@@ -6376,6 +6401,7 @@ export default {
             this.Alert.success("Promotion created!", true);
             this.$emit("addButtonDisable");
             this.$emit("updatePromotionsList", "NEW");
+            this.$emit("Unsaved-changes", false);
             // this.deletedAttachments.forEach((element) => {
             //   this.deleteDocument(element);
             // });
@@ -6466,11 +6492,15 @@ export default {
         }
         console.log("DateTimes Array", this.dateTimes);
         if (this.promotionObj.promotionType == "E-flyer") {
-        this.promotionObj.adSchedule = this.dateTimes.map(({ date, time }) => {
-  const dateTimeString = `${date}T${time}:00`; // Make it ISO 8601 format
-  const unixTimestamp = Math.floor(new Date(dateTimeString).getTime() / 1000);
-  return unixTimestamp;
-});
+          this.promotionObj.adSchedule = this.dateTimes.map(
+            ({ date, time }) => {
+              const dateTimeString = `${date}T${time}:00`; // Make it ISO 8601 format
+              const unixTimestamp = Math.floor(
+                new Date(dateTimeString).getTime() / 1000
+              );
+              return unixTimestamp;
+            }
+          );
 
           console.log("Converted adSchedule:", this.promotionObj.adSchedule);
           //this.promotionObj.publishTime = 0;
@@ -6526,6 +6556,7 @@ export default {
             this.getPromotion();
             this.finalImage = [];
             this.tempChecklistValues = [];
+            this.$emit("Unsaved-changes", false);
 
             //this.selectedTab = this.promotionObj.promotionId
           },
@@ -7301,12 +7332,12 @@ export default {
             this.promotionObj.adSchedule.length > 0
           ) {
             if (this.promotionObj.promotionType == "E-flyer") {
-              this.dateTimes = this.promotionObj.adSchedule.map(timestamp => {
-  const dateObj = new Date(timestamp * 1000); // Convert to milliseconds
-  const date = dateObj.toISOString().split("T")[0]; // "YYYY-MM-DD"
-  const time = dateObj.toTimeString().slice(0, 5); // "HH:MM"
-  return { date, time };
-});
+              this.dateTimes = this.promotionObj.adSchedule.map((timestamp) => {
+                const dateObj = new Date(timestamp * 1000); // Convert to milliseconds
+                const date = dateObj.toISOString().split("T")[0]; // "YYYY-MM-DD"
+                const time = dateObj.toTimeString().slice(0, 5); // "HH:MM"
+                return { date, time };
+              });
 
               console.log("Converted dateTimes:", this.dateTimes);
             }
@@ -8575,8 +8606,7 @@ export default {
       this.newDemographic = {};
     },
     addDateTime() {
-      
-        console.log("Added DateTimes Array", this.newDateTime);
+      console.log("Added DateTimes Array", this.newDateTime);
       this.dateTimes.push({
         date: this.newDateTime.date,
         time: this.newDateTime.time,
@@ -8900,6 +8930,27 @@ export default {
         return { date: adjustedDate, time };
       });
     },
+
+    isScheduleChanged() {
+    const a = [...this.dates].sort();
+    const b = [...this.promotionObj.adSchedule].sort();
+
+    if (a.length != b.length) return true;
+
+    for (let i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return true;
+    }
+
+    return false;
+  }
+
+    // getIsPromotionChanged() {
+    //   if (this.isUnsavedPromotion) {
+    //     return this.isPromotionChanged;
+    //   } else {
+    //     return false;
+    //   }
+    // },
 
     // isValidEmail(email) {
     //   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
