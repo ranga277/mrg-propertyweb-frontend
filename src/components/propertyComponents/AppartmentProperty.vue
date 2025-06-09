@@ -1093,7 +1093,7 @@
                       hide-details
                       clearable
                       v-model="requestObj.propertyInspectionStatus"
-                      :items="['Done', 'Dispense With', 'Required']"
+                      :items="['Done', 'Dispensed With', 'Required']"
                       placeholder="Select Property Inspection Status"
                     >
                     </v-select>
@@ -1557,6 +1557,10 @@
                           {
                             name: 'Semi Furnished',
                             value: 'Semi Furnished',
+                          },
+                          {
+                            name: 'Fully Furnished',
+                            value: 'Fully Furnished',
                           },
                         ]"
                         v-model="requestObj.furniture"
@@ -2494,14 +2498,15 @@
                               Inspection Person Instruction
                             </div>
                           </v-col>
-                          <v-col class="pa-0" cols="12" md="3">
-                            <v-text-field
+                          <v-col class="pa-0" cols="12" md="10">
+                            <v-textarea
                               v-model="requestObj.inspectionInstruction"
+                              rows="3"
                               density="compact"
                               variant="outlined"
                               placeholder="Enter Inspection Person Instruction"
                               hide-details
-                            ></v-text-field>
+                            ></v-textarea>
                           </v-col>
                         </v-row>
                       </div>
@@ -3232,7 +3237,7 @@ export default {
       promotionHeaders: [
         { title: "Name", key: "name" },
         { title: "Description", key: "description" },
-        { title: "", key: "actions", sortable: false },
+        { title: "", key: "actions", sortable: false , width: "80"},
       ],
       viewDialog: false,
       addItemObj: {},

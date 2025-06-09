@@ -25,8 +25,8 @@
             >
               {{
                 componentMode || $route.params.id == "x"
-                  ? "Add New " + getTitle('Buyer')
-                  : "Update " + getTitle('Buyer')
+                  ? "Add New " + getTitle("Buyer")
+                  : "Update " + getTitle("Buyer")
               }}
             </div>
           </div>
@@ -46,7 +46,10 @@
             >
               <v-col cols="12" mb="12" class="pb-0">
                 <div style="display: flex; align-items: center; gap: 10px">
-                  <div class="pb-2 mr-4 label-text-style" style="display: flex; gap: 5px">
+                  <div
+                    class="pb-2 mr-4 label-text-style"
+                    style="display: flex; gap: 5px"
+                  >
                     Name
                     <div style="color: red">*</div>
                   </div>
@@ -81,7 +84,10 @@
                 <v-row class="d-flex align-center flex-wrap">
                   <v-col cols="12" md="5">
                     <div style="display: flex; align-items: center; gap: 18px">
-                      <div class="pb-2  label-text-style" style="display: flex; gap: 5px">
+                      <div
+                        class="pb-2 label-text-style"
+                        style="display: flex; gap: 5px"
+                      >
                         Mobile Number
                         <div style="color: red">*</div>
                       </div>
@@ -115,7 +121,10 @@
                         align-items: center;
                       "
                     >
-                      <div class="pb-2 mr-2 label-text-style" style="display: flex; gap: 5px">
+                      <div
+                        class="pb-2 mr-2 label-text-style"
+                        style="display: flex; gap: 5px"
+                      >
                         Whatsapp Number
                         <!-- <div style="color: red">*</div> -->
                       </div>
@@ -268,7 +277,9 @@
               </v-col>
               <v-col cols="5" class="pb-0">
                 <div style="display: flex; gap: 10px; align-items: center">
-                  <div class="pb-2 label-text-style">{{ getTitle('Buyer') + "'s Overseas Number"}}</div>
+                  <div class="pb-2 label-text-style">
+                    {{ getTitle("Buyer") + "'s Overseas Number" }}
+                  </div>
                   <vue-tel-input
                     style="width: min-content"
                     v-model="overseasNumber.countryCode"
@@ -329,7 +340,10 @@
               </v-col>
               <v-col cols="12" mb="12" class="pb-0">
                 <div style="display: flex; gap: 3%">
-                  <div class="pb-2 mr-4 label-text-style" style="display: flex; gap: 5px">
+                  <div
+                    class="pb-2 mr-4 label-text-style"
+                    style="display: flex; gap: 5px"
+                  >
                     Address
                     <!-- <div style="color: red">*</div> -->
                   </div>
@@ -766,8 +780,8 @@
         style="font-weight: bold"
         >{{
           componentMode || $route.params.id == "x"
-            ? "Create " + getTitle('Buyer')
-            : "Update " + getTitle('Buyer')
+            ? "Create " + getTitle("Buyer")
+            : "Update " + getTitle("Buyer")
         }}</v-btn
       >
     </v-row>
@@ -920,7 +934,7 @@ export default {
     );
   },
   computed: {
-    ...mapGetters(["getUser","getUserDetails"]),
+    ...mapGetters(["getUser", "getUserDetails"]),
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -1252,6 +1266,14 @@ export default {
         }
       }, 100);
     },
+    capitalizeName(name) {
+      return name
+        .split(" ")
+        .map(
+          (word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+        )
+        .join(" ");
+    },
     createBuyer() {
       this.$refs.formBuyer.validate();
       this.scrollIntoErrorField();
@@ -1283,7 +1305,7 @@ export default {
         const options = {
           data: {
             salutation: this.salutation,
-            fullName: this.fullName,
+            fullName: this.capitalizeName(this.fullName),
             mobileNumber: this.mobileNumber,
             whatsAppNumber: this.whatsAppNumber,
             otherContactNumbers: contactNumbers ?? [],
@@ -1361,7 +1383,7 @@ export default {
           data: {
             buyerId: this.$route.params.id,
             salutation: this.salutation,
-            fullName: this.fullName,
+            fullName: this.capitalizeName(this.fullName),
             mobileNumber: this.mobileNumber,
             whatsAppNumber: this.whatsAppNumber,
             otherContactNumbers: contactNumbers ?? [],
@@ -1609,10 +1631,10 @@ export default {
         requestObj = JSON.parse(JSON.stringify(LandBuyerRequirementCreateJson));
       }
       requestObj.buyerId = bid;
-      requestObj.transactionType = this.pTransactionType == "SELL" ? "BUY" : "RENT";
+      requestObj.transactionType =
+        this.pTransactionType == "SELL" ? "BUY" : "RENT";
       // console.log("PROPERTY_CLASS_SET",requestObj);
       return requestObj;
-      
     },
     createBuyerRequirement(reqObj) {
       // console.log("CREATE_BUYER_REQUIREMENT_STARTED");
@@ -1653,7 +1675,11 @@ export default {
         options,
         (response) => {
           if (response) {
-            this.Alert.success(this.getTitle('Buyer') + "created and requirement shared successfully!", false);
+            this.Alert.success(
+              this.getTitle("Buyer") +
+                "created and requirement shared successfully!",
+              false
+            );
             EventBus.emit("new-buyer-create-emitted", true);
             this.setProcessing(false);
           }
@@ -1669,10 +1695,13 @@ export default {
         }
       );
     },
-    getTitle(title){
-      if(this.getUser && (this.getUser.type == "AGENT" || (this.getUser.type == "STAFF" && this.getUser.roles.some(
-          (role) => role === StaffTypesEnums.BDE
-        )))){
+    getTitle(title) {
+      if (
+        this.getUser &&
+        (this.getUser.type == "AGENT" ||
+          (this.getUser.type == "STAFF" &&
+            this.getUser.roles.some((role) => role === StaffTypesEnums.BDE)))
+      ) {
         if (this.getUserDetails.transactionType == "RENT") {
           return "Tenant";
         } else if (this.getUserDetails.transactionType == "SELL") {
@@ -1680,12 +1709,11 @@ export default {
         } else {
           return title;
         }
-      }else{
+      } else {
         return title;
       }
-    }
+    },
   },
-  
 };
 </script>
 
@@ -1714,7 +1742,7 @@ export default {
   font-weight: bold;
 }
 
-.label-text-style{
+.label-text-style {
   font-size: 15px;
 }
 </style>

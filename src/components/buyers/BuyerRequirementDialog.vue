@@ -651,10 +651,10 @@ export default {
       return Math.ceil(this.totalCount / this.itemsPerPage);
     },
     paginatedItems() {
-    const start = (this.currentPage - 1) * this.itemsPerPage;
-    const end = start + this.itemsPerPage;
-    return this.items.slice(start, end);
-  },
+      const start = (this.currentPage - 1) * this.itemsPerPage;
+      const end = start + this.itemsPerPage;
+      return this.items.slice(start, end);
+    },
 
     ...mapGetters(["getUser", "getUserDetails"]),
   },
@@ -1328,8 +1328,8 @@ export default {
             (value === true && key !== "lookForOther") ||
             ([
               "age",
-              "recommended",
-              "locationVerified",
+              // "recommended",
+              // "locationVerified",
               "preferedProjectId",
               "unitDirection",
               "condition",
@@ -1340,8 +1340,8 @@ export default {
               "houseDirection",
               "application",
               "accessRoad",
-              "noOfCoveredParkings",
-              "noOfUnCoveredParkings",
+              // "noOfCoveredParkings",
+              // "noOfUnCoveredParkings",
               "categories",
               "landShapes",
               "acceptableLocations",
@@ -1357,6 +1357,22 @@ export default {
               value: key,
               type: valueMapping[key], // Identifies it as a true attribute
             });
+          }
+          if (key === "noOfParkingsFilter" && value === true) {
+            if (this.requestObj.noOfCoveredParkings != null) {
+              acc.push({
+                label: labelMapping["noOfCoveredParkings"],
+                value: "noOfCoveredParkings",
+                type: valueMapping["noOfCoveredParkings"],
+              });
+            }
+            if (this.requestObj.noOfUnCoveredParkings != null) {
+              acc.push({
+                label: labelMapping["noOfUnCoveredParkings"],
+                value: "noOfUnCoveredParkings",
+                type: valueMapping["noOfUnCoveredParkings"],
+              });
+            }
           }
           return acc;
         },

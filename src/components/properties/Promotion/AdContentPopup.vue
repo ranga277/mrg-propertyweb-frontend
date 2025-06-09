@@ -6,7 +6,7 @@
       @click="editPropertyDialog = true"
       class="ml-1"
       :disabled="!canUpdate"
-      >Edit Property Details</v-btn
+      >Add UPSs/Features</v-btn
     >
     <v-card
       v-for="(value, key) in newPropertyDetailObj"
@@ -124,7 +124,7 @@
   >
     <v-card>
       <v-toolbar color="primaryColor" density="compact" :flat="true">
-        <v-toolbar-title>Edit Property Details</v-toolbar-title>
+        <v-toolbar-title>Add UPSs/Features</v-toolbar-title>
         <v-spacer></v-spacer>
         <v-btn icon="mdi-close" @click="closeEditPropertyDialog"></v-btn>
         <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
