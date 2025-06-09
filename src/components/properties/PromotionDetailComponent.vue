@@ -29,6 +29,7 @@
                 show-arrows
                 grow
                 width="100%"
+                :disabled="isUnsavedPromotion"
               >
                 <template v-slot:tab="{ item }">
                   <v-tab
@@ -598,6 +599,8 @@
               :promotionPlanId="promotionPlanObj.promotionPlanId"
               @addButtonDisable="isAddButtonDisabled = false"
               @updatePromotionsList="updatePromotionsList"
+              ref="childRef"
+              @Unsaved-changes="unsavedPromotion"
             />
           </v-tabs-window-item>
           <div
@@ -670,6 +673,7 @@ export default {
   data() {
     return {
       btnColor: ColorVariables.mainBtnColor,
+      primaryBtnColor: ColorVariables.mainTxtColor,
       selectedTab: "",
       tabsKey: 0,
       promotionsList: [],
@@ -761,6 +765,7 @@ export default {
       emittedSelectedTab: "",
       expandTabs: false,
       expandedTab: "",
+      isUnsavedPromotion: false,
     };
   },
   components: {
@@ -818,12 +823,36 @@ export default {
   emits: ["updatePromotionsList"],
   methods: {
     ...mapActions(["setProcessing"]),
+    unsavedPromotion(isUnsavedPromotion) {
+      this.isUnsavedPromotion = isUnsavedPromotion;
+    },
     tabTypeChanged(item) {
-      //this.x = item.promotionId;
-      this.selectedTypeTab = item;
-      this.expandedTab = item;
-      //this.expandTabs = !this.expandTabs;
-      // this.refreshKey = Math.random();
+      //const child = this.$refs.childRef;
+      //console.log("childRef", this.$refs.childRef.getIsPromotionChanged());
+  //     if (!this.$refs.childRef) {
+  //       console.warn('Child component not yet mounted!');
+  //       this.selectedTypeTab = item;
+  //       this.expandedTab = item;
+  //   return;
+  //       //popup
+  //       //console.log("Save unsaved Changes", child.isPromotionChanged);
+  //     }
+  //     else if (this.$refs.childRef) {
+  //   // handle unsaved changes
+  //   console.log("Save unsaved Changes", this.$refs.childRef);
+  // }
+  if (this.isUnsavedPromotion) {
+    // handle unsaved changes
+    console.log("Save unsaved Changes", this.isUnsavedPromotion);
+  }
+      else {
+        //this.x = item.promotionId;
+        this.selectedTypeTab = item;
+        this.expandedTab = item;
+        //console.log("No Changes", child.isPromotionChanged);
+        //this.expandTabs = !this.expandTabs;
+        // this.refreshKey = Math.random();
+      }
     },
     tabChanged(item) {
       //this.x = item.promotionId;
