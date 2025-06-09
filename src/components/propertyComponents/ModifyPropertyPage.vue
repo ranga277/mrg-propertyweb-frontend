@@ -144,6 +144,18 @@ export default {
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
   },
+  mounted() {
+    EventBus.on(
+      "property-create-valid-action-clicked",
+      this.disableActionBtn
+    );
+  },
+  beforeUnmount() {
+    EventBus.off(
+      "property-create-valid-action-clicked",
+      this.disableActionBtn
+    );
+  },
   created() {
     if (this.$route.query.type) {
       // this.activeTab = this.$route.query.type;
@@ -207,8 +219,10 @@ export default {
     }
   },
   methods: {
-    actionButtonClicked() {
+    disableActionBtn(){
       this.processing = true;
+    },
+    actionButtonClicked() {
       EventBus.emit(
         "property-create-update-action-btn-clicked",
         this.$route.query.type

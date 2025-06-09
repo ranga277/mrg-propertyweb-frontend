@@ -38,6 +38,14 @@
         {
             "name": "Villas",
             "value": "VILLAS"
+        },
+        {
+            "name": "2 units house",
+            "value": "2_UNITS_HOUSE"
+        },
+        {
+            "name": "3 units house",
+            "value": "3_UNITS_HOUSE"
         }
         
     ],
