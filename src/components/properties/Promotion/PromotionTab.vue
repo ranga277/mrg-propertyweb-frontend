@@ -333,22 +333,122 @@
                 class="rowContainerWrapper py-1"
                 style="display: flex; align-items: center"
               >
-                <v-col class="pa-0 pr-2 text-wrap" cols="4">
+                <v-col class="pa-0 pr-2 text-wrap" cols="12">
                   Schedule Dates
                 </v-col>
-                <v-col class="pa-0 pl-2 pt-1" cols="8">
-                  <!-- <v-menu
-                    ref="menu"
-                    v-model="menu"
-                    :readonly="!canUpdate"
-                    variant="outlined"
-                    density="compact"
-                    :close-on-content-click="false"
-                    transition="scale-transition"
-                    offset-y
-                    min-width="auto"
-                  > -->
-                  <!-- <template v-slot:activator="{ on, attrs }"> -->
+                <v-col class="pa-0 pl-2 pt-1" cols="12">
+                  <v-row class="rowContainerWrapper py-1">
+                    <v-table
+                      density="compact"
+                      style="
+                        width: 100%;
+                        table-layout: auto;
+                        border-radius: 10px;
+                        flex: 1 0 auto;
+                        overflow-y: auto;
+                        border: 1px solid #dcdcdc;
+                      "
+                    >
+                      <thead>
+                        <tr>
+                          <th
+                            class="text-left text-center"
+                            style="width: 100%; table-layout: auto"
+                          >
+                            Date
+                          </th>
+                          <th class="text-left">Time</th>
+                          <th class="text-left text-center">
+                            <v-icon
+                              :color="primaryColor"
+                              :disabled="!canUpdate"
+                              size="40"
+                              @click="viewAddDateTimeDialog = true"
+                            >
+                              mdi-plus
+                            </v-icon>
+                          </th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr
+                          v-if="dateTimes.length == 0"
+                          class="justify-center align-center"
+                        >
+                          <td></td>
+                          <td>No data available</td>
+                        </tr>
+                        <tr
+                          v-for="(row, index) in dateTimes"
+                          :key="index"
+                          class="justify-center align-center"
+                        >
+                          <td
+                            style="white-space: nowrap; align-content: start"
+                            class="ma-0 py-0 px-1 text-center align-center justify-center"
+                          >
+                          <input
+                  type="date"
+                  id="date"
+                  name="date"
+                  v-model="row.date"
+                  :color="primaryColor"
+             class="mr-1 rounded-lg pa-2"
+              style="width: 100%; height: 40px;"
+                />
+                            <!-- <v-date-input
+                              density="compact"
+                              placeholder="Set a date"
+                              bg-color="white"
+                              :color="primaryColor"
+                              v-model="row.date"
+                              prepend-icon=""
+                              :hide-actions="true"
+                              hide-details
+                              required
+                              variant="plain"
+                              style="width: 100%"
+                              :rules="[(v) => !!v || '*Required']"
+                            ></v-date-input> -->
+                          </td>
+
+                          <td
+                            style="white-space: nowrap"
+                            class="ma-0 pa-0 text-center"
+                          >
+                            <input
+                              type="time"
+                              id="time"
+                              name="time"
+                              v-model="row.time"
+                              class="mr-1 rounded-lg pa-2"
+                              style="width: 100%; height: 40px"
+                            />
+                          </td>
+
+                          <td>
+                            <v-btn
+                              @click="deleteRow('dateTimes', index)"
+                              class="main-txt-color-class"
+                              flat
+                              style="
+                                font-weight: 600;
+                                display: flex;
+                                background-color: white;
+                                border-color: #e6e8eb;
+                              "
+                            >
+                              <v-icon>mdi-delete</v-icon>
+                            </v-btn>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </v-table>
+                  </v-row>
+                </v-col>
+                <!-- <v-col class="pa-0 pl-2 pt-1" cols="8">
+                  
                   <v-date-input
                     v-model="dates"
                     label="Select Dates"
@@ -374,18 +474,8 @@
                     :disabled="!canUpdate"
                     v-on="on"
                   ></v-combobox>
-                  <!-- </template> -->
-                  <!-- </v-menu> -->
-                  <!-- <div class="width:40px;">
-                    <v-date-picker
-                      v-model="dates"
-                      multiple
-                      :readonly="!canUpdate"
-                      :disabled="!canUpdate"
-                      width="300px"
-                    ></v-date-picker>
-                  </div> -->
-                </v-col>
+                  
+                </v-col> -->
               </v-row>
 
               <v-row
@@ -933,7 +1023,7 @@
                   </v-row>
                 </v-col> -->
               </v-row>
-              <v-row
+              <!-- <v-row
                 v-if="promotionObj.promotionType == 'E-flyer'"
                 class="rowContainerWrapper py-1"
                 style="display: flex; align-items: center"
@@ -949,20 +1039,9 @@
                     style="width: 100%; height: 40px; border: 1px solid #556b78"
                     :readonly="!canUpdate"
                   />
-                  <!-- <v-date-input
-                    :readonly="this.promotionObj.status === 'Published'"
-                    v-model="promotionObj.publishTime"
-                    label="Select a time"
-                    prepend-icon=""
-                    variant="outlined"
-                    density="compact"
-                    append-inner-icon="$calendar"
-                    hide-details
-                    :hide-actions="true"
-                    style="border-radius: 5px"
-                  ></v-date-input> -->
+                  
                 </v-col>
-              </v-row>
+              </v-row> -->
               <v-row
                 v-if="promotionObj.promotionType == 'E-flyer'"
                 class="rowContainerWrapper py-1"
@@ -1205,37 +1284,40 @@
                   </v-text-field>
                 </v-col>
               </v-row>
-              <v-col class="pa-2 ma-0 my-1" style="border-radius: 10px;border: 2px solid #e6e8eb;">
-              <div style="font-weight: bold" class="pt-3">Ad Content</div>
-              <v-row
-                v-if="
-                  promotionObj.promotionType == 'Website Advertisement' ||
-                  promotionObj.promotionType ==
-                    'Website Advertisement Promotions'
-                "
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
+              <v-col
+                class="pa-2 ma-0 my-1"
+                style="border-radius: 10px; border: 2px solid #e6e8eb"
               >
-                <v-col class="pa-0 pr-2" cols="4"> Heading </v-col>
-                <v-col class="pa-0 pl-2" cols="8">
-                  <v-text-field
-                    :readonly="!canUpdate"
-                    hide-details
-                    variant="outlined"
-                    v-model="promotionObj.adContent.heading"
-                    type="text"
-                    density="compact"
-                  >
-                  </v-text-field>
-                </v-col>
-              </v-row>
-              <v-row
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
-                <v-col class="pa-0 pr-2" cols="4"> Text </v-col>
-                <v-col class="pa-0 pl-2" cols="8">
-                  <!-- <v-textarea
+                <div style="font-weight: bold" class="pt-3">Ad Content</div>
+                <v-row
+                  v-if="
+                    promotionObj.promotionType == 'Website Advertisement' ||
+                    promotionObj.promotionType ==
+                      'Website Advertisement Promotions'
+                  "
+                  class="rowContainerWrapper py-1"
+                  style="display: flex; align-items: center"
+                >
+                  <v-col class="pa-0 pr-2" cols="4"> Heading </v-col>
+                  <v-col class="pa-0 pl-2" cols="8">
+                    <v-text-field
+                      :readonly="!canUpdate"
+                      hide-details
+                      variant="outlined"
+                      v-model="promotionObj.adContent.heading"
+                      type="text"
+                      density="compact"
+                    >
+                    </v-text-field>
+                  </v-col>
+                </v-row>
+                <v-row
+                  class="rowContainerWrapper py-1"
+                  style="display: flex; align-items: center"
+                >
+                  <v-col class="pa-0 pr-2" cols="4"> Text </v-col>
+                  <v-col class="pa-0 pl-2" cols="8">
+                    <!-- <v-textarea
                     :readonly="!canUpdate"
                     type="text"
                     v-model="promotionObj.adContent.text"
@@ -1246,49 +1328,8 @@
                     bg-color="white"
                     hide-details
                   ></v-textarea> -->
-                  <v-btn
-                    @click="adTemplateDialog = true"
-                    class="main-btn-theme-class mb-1"
-                    variant="outlined"
-                    style="
-                      font-weight: 600;
-                      display: flex;
-                      background-color: white;
-                    "
-                  >
-                    View
-                  </v-btn>
-                  <!-- <v-row no-gutters align="center" justify="center">
                     <v-btn
-                      class="ml-2"
-                      @click="openRichTextEditor(CommonEnums.LANDLORD_EMAIL)"
-                    >
-                      View & Edit
-                    </v-btn>
-                  </v-row> -->
-                </v-col>
-              </v-row>
-              <v-row
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
-                <v-col class="pa-0 pr-2" cols="12">
-                  Attachments
-                  <!-- <v-icon
-                    class="mr-3"
-                    style="color: #556b78"
-                    @click="addDocument"
-                    >mdi-upload</v-icon
-                  > -->
-                </v-col>
-                <v-col class="pa-0 pl-0" cols="12">
-                  
-                  <v-row
-                    class="rowContainerWrapper mb-2"
-                    style="display: flex; justify-content: flex-end; flex: 0"
-                  >
-                    <v-btn
-                      @click="OpenViewAttachmentsDialog"
+                      @click="adTemplateDialog = true"
                       class="main-btn-theme-class mb-1"
                       variant="outlined"
                       style="
@@ -1299,96 +1340,140 @@
                     >
                       View
                     </v-btn>
+                    <!-- <v-row no-gutters align="center" justify="center">
                     <v-btn
-                      @click="ViewPropertyImages"
-                      :readonly="!canUpdate"
-                      class="main-btn-theme-class mb-1"
-                      variant="outlined"
-                      style="
-                        font-weight: 600;
-                        display: flex;
-                        background-color: white;
-                      "
+                      class="ml-2"
+                      @click="openRichTextEditor(CommonEnums.LANDLORD_EMAIL)"
                     >
-                      <v-icon class="mr-3">mdi-upload</v-icon>
-                      Property Images
+                      View & Edit
                     </v-btn>
-                    <v-btn
-                      @click="selectFiles"
-                      :readonly="!canUpdate"
-                      class="main-btn-theme-class mb-1"
-                      variant="outlined"
-                      style="
-                        font-weight: 600;
-                        display: flex;
-                        background-color: white;
-                      "
+                  </v-row> -->
+                  </v-col>
+                </v-row>
+                <v-row
+                  class="rowContainerWrapper py-1"
+                  style="display: flex; align-items: center"
+                >
+                  <v-col class="pa-0 pr-2" cols="12">
+                    Attachments
+                    <!-- <v-icon
+                    class="mr-3"
+                    style="color: #556b78"
+                    @click="addDocument"
+                    >mdi-upload</v-icon
+                  > -->
+                  </v-col>
+                  <v-col class="pa-0 pl-0" cols="12">
+                    <v-row
+                      class="rowContainerWrapper mb-2"
+                      style="display: flex; justify-content: flex-end; flex: 0"
                     >
-                      <v-icon class="mr-3">mdi-upload</v-icon>
-                      Upload Images
-                    </v-btn>
-                    <v-btn
-                      @click="downloadDocuments('adContent')"
-                      class="main-btn-theme-class mb-1"
-                      variant="outlined"
-                      style="
-                        font-weight: 600;
-                        display: flex;
-                        background-color: white;
-                      "
-                      :readonly="
-                        isSTAFF &&
-                        !(
-                          promotionObj.checklist.readyToPublish ||
-                          promotionObj.checklist.readyToPost
-                        )
-                      "
-                    >
-                      <v-icon class="mr-3">mdi-download</v-icon>
-                      Download Images
-                    </v-btn>
-                  </v-row>
+                      <v-btn
+                        @click="OpenViewAttachmentsDialog"
+                        class="main-btn-theme-class mb-1"
+                        variant="outlined"
+                        style="
+                          font-weight: 600;
+                          display: flex;
+                          background-color: white;
+                        "
+                      >
+                        View
+                      </v-btn>
+                      <v-btn
+                        @click="ViewPropertyImages"
+                        :readonly="!canUpdate"
+                        class="main-btn-theme-class mb-1"
+                        variant="outlined"
+                        style="
+                          font-weight: 600;
+                          display: flex;
+                          background-color: white;
+                        "
+                      >
+                        <v-icon class="mr-3">mdi-upload</v-icon>
+                        Property Images
+                      </v-btn>
+                      <v-btn
+                        @click="selectFiles"
+                        :readonly="!canUpdate"
+                        class="main-btn-theme-class mb-1"
+                        variant="outlined"
+                        style="
+                          font-weight: 600;
+                          display: flex;
+                          background-color: white;
+                        "
+                      >
+                        <v-icon class="mr-3">mdi-upload</v-icon>
+                        Upload Images
+                      </v-btn>
+                      <v-btn
+                        @click="downloadDocuments('adContent')"
+                        class="main-btn-theme-class mb-1"
+                        variant="outlined"
+                        style="
+                          font-weight: 600;
+                          display: flex;
+                          background-color: white;
+                        "
+                        :readonly="
+                          isSTAFF &&
+                          !(
+                            promotionObj.checklist.readyToPublish ||
+                            promotionObj.checklist.readyToPost
+                          )
+                        "
+                      >
+                        <v-icon class="mr-3">mdi-download</v-icon>
+                        Download Images
+                      </v-btn>
+                    </v-row>
 
-                  <!-- <input
+                    <!-- <input
                     type="file"
                     ref="existAdditionalDocUpload"
                     accept="application/pdf,image/jpg,image/jpeg,image/png"
                     style="display: none"
                     @change="(event) => handleFileUpload(event)"
                   /> -->
-                  <input
-                    ref="fileInputAddDocument"
-                    type="file"
-                    style="display: none"
-                    @change="onFileChange"
-                  />
-                </v-col>
-              </v-row>
-              <v-row
-                v-if="promotionObj.promotionType == 'Social Media'"
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
-                <v-col class="pa-0 pr-2" cols="4"> Link </v-col>
-                <v-col class="pa-0 pl-2" cols="8">
-                  <v-text-field
-                    :readonly="!canUpdate"
-                    hide-details
-                    variant="outlined"
-                    v-model="promotionObj.adContent.link"
-                    type="text"
-                    label="Social Media Link"
-                    density="compact"
-                  >
-                  </v-text-field>
-                </v-col>
-              </v-row>
+                    <input
+                      ref="fileInputAddDocument"
+                      type="file"
+                      style="display: none"
+                      @change="onFileChange"
+                    />
+                  </v-col>
+                </v-row>
+                <v-row
+                  v-if="promotionObj.promotionType == 'Social Media'"
+                  class="rowContainerWrapper py-1"
+                  style="display: flex; align-items: center"
+                >
+                  <v-col class="pa-0 pr-2" cols="4"> Link </v-col>
+                  <v-col class="pa-0 pl-2" cols="8">
+                    <v-text-field
+                      :readonly="!canUpdate"
+                      hide-details
+                      variant="outlined"
+                      v-model="promotionObj.adContent.link"
+                      type="text"
+                      label="Social Media Link"
+                      density="compact"
+                    >
+                    </v-text-field>
+                  </v-col>
+                </v-row>
               </v-col>
               <v-row
                 v-if="this.checkIsFilled()"
-                class="rowContainerWrapper pa-2 ma-0  my-1"
-                style="display: flex; align-items: center;border-radius: 10px;border: 2px solid #e6e8eb;"
-              
+                class="rowContainerWrapper pa-2 ma-0 my-1"
+                style="
+                  display: flex;
+                  align-items: center;
+                  border-radius: 10px;
+                  border: 2px solid #e6e8eb;
+                "
               >
                 <v-col
                   class="pa-0 pr-2 pt-3"
@@ -1397,7 +1482,6 @@
                   >Final Advertisement Image</v-col
                 >
                 <v-col class="pa-0 pl-0" cols="12">
-                  
                   <v-row
                     class="rowContainerWrapper mb-0"
                     style="display: flex; justify-content: flex-end; flex: 0"
@@ -1426,8 +1510,8 @@
                         background-color: white;
                       "
                       @click="selectFinalImage"
-                      >upload Advertisement </v-btn
-                    >
+                      >upload Advertisement
+                    </v-btn>
                     <v-btn
                       @click="downloadDocuments('finalImages')"
                       class="main-btn-theme-class"
@@ -3831,13 +3915,6 @@
                     "
                     :readonly="
                       promotionObj.checklist.quotationCalled ||
-                      promotionObj.checklist.carrierDecided.some(Boolean) ||
-                      promotionObj.checklist.wordingApproved ||
-                      promotionObj.checklist.photographsSelected ||
-                      promotionObj.checklist.artworkApproved ||
-                      promotionObj.checklist.paidAndConfirmed ||
-                      promotionObj.checklist.emailed ||
-                      promotionObj.checklist.campaignEnded ||
                       isSTAFF
                     "
                   ></v-checkbox>
@@ -3901,7 +3978,7 @@
                   </div>
                 </div>
               </v-col>
-              <v-container>
+              <v-container  v-if="promotionObj.checklist">
                 <v-col
                   v-for="(item, index) in promotionObj.checklist.carrierDecided"
                   :key="index"
@@ -3924,8 +4001,8 @@
                       @update:modelValue="
                         checkboxValueChanged(
                           'carrierDecided',
-                          item.value,
-                          index
+                          promotionObj.checklist.carrierDecided[index],
+                          index + 1
                         )
                       "
                       :readonly="
@@ -5498,6 +5575,86 @@
   </v-dialog>
   <v-dialog
     :retain-focus="false"
+    v-model="viewAddDateTimeDialog"
+    persistent
+    max-width="500"
+  >
+    <v-card>
+      <v-toolbar color="primaryColor" density="compact" :flat="true">
+        <v-toolbar-title>Add New Entry</v-toolbar-title>
+        <v-spacer></v-spacer>
+        <v-btn icon="mdi-close" @click="viewAddDateTimeDialog"></v-btn>
+        <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
+      </v-toolbar>
+      <v-card-text class="mt-4 pb-0">
+        <v-form ref="addItemRef">
+          <v-container>
+            <div>Date</div>
+            <input
+                  type="date"
+                  id="date"
+                  name="date"
+                  v-model="newDateTime.date"
+                  :color="primaryColor"
+             class="mr-3 rounded-lg pa-2"
+              style="width: 100%; height: 40px; border: 1px solid #556b78"
+                />
+            <!-- <v-date-input
+              density="compact"
+              variant="outlined"
+              placeholder="Set a date"
+              bg-color="white"
+              :color="primaryColor"
+              v-model="newDateTime.date"
+              prepend-icon=""
+              :hide-actions="true"
+              append-inner-icon="$calendar"
+              hide-details
+              required
+              :rules="[(v) => !!v || '*Required']"
+            ></v-date-input> -->
+          </v-container>
+          <v-container>
+            <div>Time</div>
+            <input
+              type="time"
+              id="time"
+              name="time"
+              v-model="newDateTime.time"
+              class="mr-3 rounded-lg pa-2"
+              style="width: 100%; height: 40px; border: 1px solid #556b78"
+            />
+          </v-container>
+        </v-form>
+      </v-card-text>
+
+      <v-card-actions class="px-9 pb-4 mt-5">
+        <v-btn
+          color="#B12721"
+          width="200px"
+          class="px-4"
+          variant="outlined"
+          rounded
+          @click="cancelAddDateTimeDialog"
+        >
+          Cancel
+        </v-btn>
+        <v-spacer></v-spacer>
+        <v-btn
+          color="#B12721"
+          class="px-4"
+          width="200px"
+          variant="flat"
+          rounded
+          @click="addDateTime"
+        >
+          Add
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+  <v-dialog
+    :retain-focus="false"
     v-model="viewAddDemographicDialog"
     persistent
     max-width="500"
@@ -5784,6 +5941,9 @@ export default {
       viewFinalImagesDialog: false,
       OrderedAttachments: [],
       newPropertyDetailObj: {},
+      dateTimes: [],
+      viewAddDateTimeDialog: false,
+      newDateTime: {},
     };
   },
   props: {
@@ -6167,9 +6327,22 @@ export default {
         if (this.promotionObj.promotionType != "E-flyer") {
           this.promotionObj.publishTime = 0;
         }
-        this.promotionObj.adSchedule = this.dates.map(
-          (date) => new Date(date).getTime() / 1000
-        );
+        console.log("DateTimes Array", this.dateTimes);
+        if (this.promotionObj.promotionType == "E-flyer") {
+          this.promotionObj.adSchedule = this.dateTimes.map(({ date, time }) => {
+  const dateTimeString = `${date}T${time}:00`; // Make it ISO 8601 format
+  const unixTimestamp = Math.floor(new Date(dateTimeString).getTime() / 1000);
+  return unixTimestamp;
+});
+
+          console.log("Converted adSchedule:", this.promotionObj.adSchedule);
+          //this.promotionObj.publishTime = 0;
+        }
+        if (this.promotionObj.promotionType == "Paper Advertisement") {
+          this.promotionObj.adSchedule = this.dates.map(
+            (date) => new Date(date).getTime() / 1000
+          );
+        }
         this.promotionObj.designCost = Math.round(this.tempDesignCost);
         this.promotionObj.publisingCost = Math.round(this.tempPublishingCost);
         this.promotionObj.demographics = this.selectedDemographics;
@@ -6288,10 +6461,25 @@ export default {
           typeof this.tempPublishingCost === "string"
             ? Math.round(parseFloat(this.tempPublishingCost.replace(/,/g, "")))
             : Math.round(this.tempPublishingCost);
+        if (this.promotionObj.promotionType != "E-flyer") {
+          this.promotionObj.publishTime = 0;
+        }
+        console.log("DateTimes Array", this.dateTimes);
+        if (this.promotionObj.promotionType == "E-flyer") {
+        this.promotionObj.adSchedule = this.dateTimes.map(({ date, time }) => {
+  const dateTimeString = `${date}T${time}:00`; // Make it ISO 8601 format
+  const unixTimestamp = Math.floor(new Date(dateTimeString).getTime() / 1000);
+  return unixTimestamp;
+});
 
-        this.promotionObj.adSchedule = this.dates.map(
-          (date) => new Date(date).getTime() / 1000
-        );
+          console.log("Converted adSchedule:", this.promotionObj.adSchedule);
+          //this.promotionObj.publishTime = 0;
+        }
+        if (this.promotionObj.promotionType == "Paper Advertisement") {
+          this.promotionObj.adSchedule = this.dates.map(
+            (date) => new Date(date).getTime() / 1000
+          );
+        }
         // this.promotionObj.adSchedule = this.dates;
         this.promotionObj.demographics = this.selectedDemographics;
         this.promotionObj.carrier = this.selectedCarrier;
@@ -7112,11 +7300,23 @@ export default {
             this.promotionObj.adSchedule &&
             this.promotionObj.adSchedule.length > 0
           ) {
-            this.dates = this.promotionObj.adSchedule.map((date) =>
-              date != 0 ? new Date(date * 1000) : null
-            );
+            if (this.promotionObj.promotionType == "E-flyer") {
+              this.dateTimes = this.promotionObj.adSchedule.map(timestamp => {
+  const dateObj = new Date(timestamp * 1000); // Convert to milliseconds
+  const date = dateObj.toISOString().split("T")[0]; // "YYYY-MM-DD"
+  const time = dateObj.toTimeString().slice(0, 5); // "HH:MM"
+  return { date, time };
+});
+
+              console.log("Converted dateTimes:", this.dateTimes);
+            }
+            if (this.promotionObj.promotionType == "Paper Advertisement") {
+              this.dates = this.promotionObj.adSchedule.map((date) =>
+                date != 0 ? new Date(date * 1000) : null
+              );
+            }
           } else {
-            this.dates = [];
+            this.dateTimes = [];
           }
           this.editor = this.promotionObj.adContent.text;
           console.log("AAAAAAA", this.dates);
@@ -8346,6 +8546,9 @@ export default {
       ) {
         this.DemographicsEntryList.splice(index, 1);
       }
+      if (array === "dateTimes" && index >= 0 && index < array.length) {
+        this.dateTimes.splice(index, 1);
+      }
     },
     closeAddFrequencyDialog() {
       this.viewAddFrequencyDialog = false;
@@ -8370,6 +8573,24 @@ export default {
     cancelAddDemographicDialog() {
       this.viewAddDemographicDialog = false;
       this.newDemographic = {};
+    },
+    addDateTime() {
+      
+        console.log("Added DateTimes Array", this.newDateTime);
+      this.dateTimes.push({
+        date: this.newDateTime.date,
+        time: this.newDateTime.time,
+      });
+      this.viewAddDateTimeDialog = false;
+      this.newDateTime = {};
+    },
+    closeDateTimeDialog() {
+      this.viewAddDateTimeDialog = false;
+      this.newDateTime = {};
+    },
+    cancelAddDateTimeDialog() {
+      this.viewAddDateTimeDialog = false;
+      this.newDateTime = {};
     },
     downloadDocuments(type) {
       console.log("Inside download image method:");
@@ -8652,6 +8873,32 @@ export default {
           this.setProcessing(false);
         }
       );
+    },
+    convertToAdSchedule() {
+      return this.dateTimes.map(({ date, time }) => {
+        const iso = `${date}T${time}:00`;
+        const dt = new Date(iso);
+        return Math.floor(dt.getTime() / 1000);
+      });
+    },
+    convertToLocalOffset(dateTimes) {
+      // Get local timezone offset (e.g., +05:30)
+      const getLocalOffset = () => {
+        const offsetMinutes = new Date().getTimezoneOffset(); // -330 for +05:30
+        const sign = offsetMinutes <= 0 ? "+" : "-";
+        const abs = Math.abs(offsetMinutes);
+        const hours = String(Math.floor(abs / 60)).padStart(2, "0");
+        const minutes = String(abs % 60).padStart(2, "0");
+        return `${sign}${hours}:${minutes}`;
+      };
+
+      const localOffset = getLocalOffset();
+
+      // Convert each item in the array
+      return dateTimes.map(({ date, time }) => {
+        const adjustedDate = date.replace(".000Z", localOffset);
+        return { date: adjustedDate, time };
+      });
     },
 
     // isValidEmail(email) {
