@@ -134,9 +134,10 @@
                                     align-items: left;
                                   "
                                 >
-                                  <span class="tab-text">
-                                    {{ item.paperName }}
+                                  <span class="tab-text" >
+                                    {{ item.paperName }} ({{item.promotionId}})
                                   </span>
+                                  
                                   <v-icon class="ml-2 mr-0"
                                     >mdi-chevron-right</v-icon
                                   >
@@ -192,7 +193,7 @@
                                   "
                                 >
                                   <span class="tab-text">
-                                    {{ item.siteName }}
+                                    {{ item.siteName }} ({{item.promotionId}})
                                   </span>
                                   <v-icon class="ml-2 mr-0"
                                     >mdi-chevron-right</v-icon
@@ -249,7 +250,7 @@
                                   "
                                 >
                                   <span class="tab-text">
-                                    {{ item.siteName }}
+                                    {{ item.siteName }} ({{item.promotionId}})
                                   </span>
                                   <v-icon class="ml-2 mr-0"
                                     >mdi-chevron-right</v-icon
@@ -305,7 +306,7 @@
                                   "
                                 >
                                   <span class="tab-text">
-                                    {{ item.platformName }}
+                                    {{ item.platformName }} ({{item.promotionId}})
                                   </span>
                                   <v-icon class="ml-2 mr-0"
                                     >mdi-chevron-right</v-icon
