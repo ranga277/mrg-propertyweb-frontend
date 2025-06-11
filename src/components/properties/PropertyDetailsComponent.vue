@@ -623,7 +623,7 @@
                 <v-tab
                   :disabled="
                     item.value == tabType.PROPERTY_DOCS &&
-                    propertyDetailObj.status == PropertyStatusEnums.REGISTERED
+                    propertyDetailObj.status == PropertyStatusEnums.REGISTERED || isUnsavedPromotion
                   "
                   :value="item.value"
                   @click="changeTab(item.value)"
@@ -915,6 +915,7 @@ export default {
       promotionBudget: 0,
       loggedIn: sessionStorage.getItem("loggedIn") === "true",
       userEmail: "",
+      isUnsavedPromotion: false,
     };
   },
 
@@ -979,11 +980,19 @@ export default {
       "close-property-detail-navigation-drawer",
       this.closeNavigationDrawer
     );
+    EventBus.on(
+      "Unsaved-changes",
+      this.unsavedPromotionAlert
+    );
   },
   beforeUnmount() {
     EventBus.off(
       "close-property-detail-navigation-drawer",
       this.closeNavigationDrawer
+    );
+    EventBus.off(
+      "Unsaved-changes",
+      this.UnsavedPromotionAlert
     );
   },
   watch: {
@@ -1662,6 +1671,10 @@ export default {
     getReadableDateTime(timestamp) {
       // const commonFunctions = new CommonFunctions();
       return CommonFunctions.getReadableDateTime(timestamp);
+    },
+    unsavedPromotionAlert(value) {
+      console.log("unsavedPromotionAlert", value);
+      this.isUnsavedPromotion = value;
     },
   },
 };

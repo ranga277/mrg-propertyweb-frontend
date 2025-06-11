@@ -2423,23 +2423,74 @@ export default {
         //   groupingOperator: "AND",
         //   group: "search",
         // },
-        {
-          property: "promotionalTargetBudget",
+
+        // {
+        //   property:
+        //     this.getUserDetails.transactionType &&
+        //     this.getUserDetails.transactionType === "SELL"
+        //       ? "price"
+        //       : this.getUserDetails.transactionType &&
+        //         this.getUserDetails.transactionType === "RENT"
+        //       ? "rentFee"
+        //       : "",
+        //   value: this.filters.priceMin ? this.filters.priceMin : "",
+        //   operator: this.FilteringOperators.GREATER_THAN_EQUAL,
+        //   groupingOperator: "AND",
+        //   group: "search",
+        // },
+        // {
+        //   property:
+        //     this.getUserDetails.transactionType &&
+        //     this.getUserDetails.transactionType === "SELL"
+        //       ? "price"
+        //       : this.getUserDetails.transactionType &&
+        //         this.getUserDetails.transactionType === "RENT"
+        //       ? "rentFee"
+        //       : "",
+        //   value: this.filters.priceMax ? this.filters.priceMax : "",
+        //   operator: this.FilteringOperators.LESS_THAN_EQUAL,
+        //   groupingOperator: "AND",
+        //   group: "search",
+        // },
+      ];
+
+      let xFilters = [];
+      let priceFilters = [];
+
+      if (this.getUserDetails.transactionType === "SELL") {
+        priceFilters.push({
+          property: "price",
           value: this.filters.priceMin ? this.filters.priceMin : "",
           operator: this.FilteringOperators.GREATER_THAN_EQUAL,
           groupingOperator: "AND",
           group: "search",
-        },
-        {
-          property: "promotionalTargetBudget",
-          value: this.filters.priceMax ? this.filters.priceMax : "",
-          operator: this.FilteringOperators.LESS_THAN_EQUAL,
+        });
+      } else if (this.getUserDetails.transactionType === "RENT") {
+        priceFilters.push({
+          property: "rentFee",
+          value: this.filters.priceMin ? this.filters.priceMin : "",
+          operator: this.FilteringOperators.GREATER_THAN_EQUAL,
           groupingOperator: "AND",
           group: "search",
-        },
-      ];
-
-      let xFilters = [];
+        });
+      } else {
+        priceFilters.push(
+          {
+            property: "price",
+            value: this.filters.priceMin ? this.filters.priceMin : "",
+            operator: this.FilteringOperators.GREATER_THAN_EQUAL,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "rentFee",
+            value: this.filters.priceMin ? this.filters.priceMin : "",
+            operator: this.FilteringOperators.GREATER_THAN_EQUAL,
+            groupingOperator: "OR",
+            group: "search",
+          }
+        );
+      }
 
       if (this.tabValue == PropertyTypeEnums.HOUSE) {
         xFilters = [
@@ -2459,7 +2510,7 @@ export default {
           },
         ];
       }
-      aFilters = [...xFilters, ...aFilters];
+      aFilters = [...xFilters, ...aFilters,...priceFilters];
 
       return aFilters;
     },
