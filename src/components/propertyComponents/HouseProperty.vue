@@ -342,11 +342,8 @@
                         required
                       ></v-select>
                     </v-col>
-                    <v-icon v-if="
-                              checkUserPermissions([
-                                UserRoleEnums.CEO
-                              ])
-                            "
+                    <v-icon
+                      v-if="checkUserPermissions([UserRoleEnums.CEO])"
                       :color="primaryColor"
                       size="30"
                       @click="addNewItem('Source', true)"
@@ -882,7 +879,7 @@
                       hide-details
                       clearable
                       v-model="requestObj.propertyInspectionStatus"
-                      :items="['Done', 'Dispense With', 'Required']"
+                      :items="['Done', 'Dispensed With', 'Required']"
                       placeholder="Select Property Inspection Status"
                     >
                     </v-select>
@@ -1334,7 +1331,7 @@
                             >
                               <div style="display: flex; gap: 5px">
                                 Flooring
-                                <div style="color: red">*</div>
+                                <!-- <div style="color: red">*</div> -->
                               </div>
                               <v-select
                                 class="custom-error-field"
@@ -1345,9 +1342,7 @@
                                 :items="groundTypes"
                                 variant="outlined"
                                 width="300px"
-                                required
                                 bg-color="white"
-                                :rules="[isRequired]"
                               >
                               </v-select>
                             </div>
@@ -1363,7 +1358,7 @@
                           <div
                             style="
                               display: grid;
-                              grid-template-columns: 1fr 1fr 1fr;
+                              grid-template-columns: 1fr 1fr 1fr 1fr;
                               row-gap: 5px;
                               column-gap: 5px;
                               align-items: center;
@@ -1394,6 +1389,38 @@
                                     @update:focused="setNumberOfBedRooms"
                                     style="width: 150px"
                                   ></v-text-field>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="pt-2">
+                              <div
+                                style="
+                                  display: flex;
+                                  align-items: center;
+                                  gap: 10px;
+                                "
+                              >
+                                <div>
+                                  <div style="display: flex">No. of A/Cs</div>
+                                </div>
+                                <div>
+                                  <div class="mb-0">
+                                    <v-text-field
+                                      v-model.number="item.noOfACs"
+                                      type="number"
+                                      min="0"
+                                      label=""
+                                      variant="outlined"
+                                      density="compact"
+                                      persistent-counter
+                                      placeholder=""
+                                      bg-color="white"
+                                      hide-details
+                                      v-on:keypress="isNumberPositive($event)"
+                                      @update:focused="setNoOfAC"
+                                      style="width: 150px"
+                                    ></v-text-field>
+                                  </div>
                                 </div>
                               </div>
                             </div>
@@ -1442,12 +1469,16 @@
                                 "
                               >
                                 <div>
-                                  <div style="display: flex">No. of A/Cs</div>
+                                  <div style="display: flex">
+                                    Common Bathrooms
+                                  </div>
                                 </div>
                                 <div>
                                   <div class="mb-0">
                                     <v-text-field
-                                      v-model.number="item.noOfACs"
+                                      v-model.number="
+                                        item.noOfCommonBathrooms
+                                      "
                                       type="number"
                                       min="0"
                                       label=""
@@ -1458,13 +1489,14 @@
                                       bg-color="white"
                                       hide-details
                                       v-on:keypress="isNumberPositive($event)"
-                                      @update:focused="setNoOfAC"
+                                      @update:focused="setCommonBathrooms"
                                       style="width: 150px"
                                     ></v-text-field>
                                   </div>
                                 </div>
                               </div>
                             </div>
+                            
                           </div>
                         </v-col>
                       </v-row>
@@ -1760,7 +1792,7 @@
                         <v-col class="pa-0" cols="12" md="2">
                           <div style="display: flex; gap: 5px">
                             Furnished
-                            <div style="color: red">*</div>
+                            <!-- <div style="color: red">*</div> -->
                           </div>
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
@@ -1783,12 +1815,15 @@
                                 name: 'Semi Furnished',
                                 value: 'Semi Furnished',
                               },
+                              {
+                                name: 'Fully Furnished',
+                                value: 'Fully Furnished',
+                              },
                             ]"
                             v-model="requestObj.furniture"
                             item-title="name"
                             item-value="value"
-                            required
-                            :rules="[isRequired]"
+                            
                           >
                           </v-select>
                         </v-col>
@@ -2133,7 +2168,7 @@
                         <v-col class="pa-0" cols="12" md="2">
                           <div class="pb-2" style="display: flex; gap: 5px">
                             Year of Construction
-                            <div style="color: red">*</div>
+                            <!-- <div style="color: red">*</div> -->
                           </div>
                         </v-col>
                         <v-col class="pa-0" cols="12" md="1">
@@ -2145,7 +2180,6 @@
                             density="compact"
                             :rules="[yearRule]"
                             @keypress="isYearValid"
-                            required
                           ></v-text-field>
                         </v-col>
                       </v-row>
@@ -2190,11 +2224,7 @@
 
                             <!-- <v-spacer></v-spacer> -->
                             <div
-                              v-if="
-                              checkUserPermissions([
-                                UserRoleEnums.CEO
-                              ])
-                            "
+                              v-if="checkUserPermissions([UserRoleEnums.CEO])"
                               @click="addNewItem('Living And Common Areas')"
                               style="display: flex"
                             >
@@ -2252,11 +2282,7 @@
 
                             <!-- <v-spacer></v-spacer> -->
                             <div
-                              v-if="
-                              checkUserPermissions([
-                                UserRoleEnums.CEO
-                              ])
-                            "
+                              v-if="checkUserPermissions([UserRoleEnums.CEO])"
                               @click="addNewItem('Bedrooms And Bathrooms')"
                               style="display: flex"
                             >
@@ -2314,11 +2340,7 @@
 
                             <!-- <v-spacer></v-spacer> -->
                             <div
-                            v-if="
-                              checkUserPermissions([
-                                UserRoleEnums.CEO
-                              ])
-                            "
+                              v-if="checkUserPermissions([UserRoleEnums.CEO])"
                               @click="addNewItem('Kitchen And Dining')"
                               style="display: flex"
                             >
@@ -2374,11 +2396,7 @@
 
                             <!-- <v-spacer></v-spacer> -->
                             <div
-                            v-if="
-                              checkUserPermissions([
-                                UserRoleEnums.CEO
-                              ])
-                            "
+                              v-if="checkUserPermissions([UserRoleEnums.CEO])"
                               @click="addNewItem('Laundry And Storage')"
                               style="display: flex"
                             >
@@ -2436,11 +2454,7 @@
 
                             <!-- <v-spacer></v-spacer> -->
                             <div
-                            v-if="
-                              checkUserPermissions([
-                                UserRoleEnums.CEO
-                              ])
-                            "
+                              v-if="checkUserPermissions([UserRoleEnums.CEO])"
                               @click="addNewItem('Staff And Service Quarters')"
                               style="display: flex"
                             >
@@ -2498,11 +2512,7 @@
 
                             <!-- <v-spacer></v-spacer> -->
                             <div
-                            v-if="
-                              checkUserPermissions([
-                                UserRoleEnums.CEO
-                              ])
-                            "
+                              v-if="checkUserPermissions([UserRoleEnums.CEO])"
                               @click="addNewItem('Security And Safety')"
                               style="display: flex"
                             >
@@ -2560,11 +2570,7 @@
 
                             <!-- <v-spacer></v-spacer> -->
                             <div
-                            v-if="
-                              checkUserPermissions([
-                                UserRoleEnums.CEO
-                              ])
-                            "
+                              v-if="checkUserPermissions([UserRoleEnums.CEO])"
                               @click="addNewItem('Utility And Technology')"
                               style="display: flex"
                             >
@@ -2622,11 +2628,7 @@
 
                             <!-- <v-spacer></v-spacer> -->
                             <div
-                            v-if="
-                              checkUserPermissions([
-                                UserRoleEnums.CEO
-                              ])
-                            "
+                              v-if="checkUserPermissions([UserRoleEnums.CEO])"
                               @click="
                                 addNewItem(
                                   'Outdoor And Infrastructure',
@@ -2693,11 +2695,7 @@
 
                             <!-- <v-spacer></v-spacer> -->
                             <div
-                            v-if="
-                              checkUserPermissions([
-                                UserRoleEnums.CEO
-                              ])
-                            "
+                              v-if="checkUserPermissions([UserRoleEnums.CEO])"
                               @click="addNewItem('Additional Features')"
                               style="display: flex"
                             >
@@ -3442,14 +3440,15 @@
                                   Inspection Person Instruction
                                 </div>
                               </v-col>
-                              <v-col class="pa-0" cols="12" md="3">
-                                <v-text-field
+                              <v-col class="pa-0" cols="12" md="10">
+                                <v-textarea
+                                  rows="3"
                                   v-model="requestObj.inspectionInstruction"
                                   density="compact"
                                   variant="outlined"
                                   placeholder="Enter Inspection Person Instruction"
                                   hide-details
-                                ></v-text-field>
+                                ></v-textarea>
                               </v-col>
                             </v-row>
                           </div>
@@ -3499,7 +3498,7 @@
                                 </div>
                               </v-row>
                               <v-row class="rowContainerWrapper">
-                                <v-col class="pa-0" cols="12" md="5">
+                                <v-col class="pa-0" cols="12" md="9">
                                   <v-card
                                     v-if="requestObj.landmarks.length > 0"
                                     class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
@@ -3595,7 +3594,7 @@
                                 </div>
                               </v-row>
                               <v-row class="rowContainerWrapper">
-                                <v-col class="pa-0" cols="12" md="5">
+                                <v-col class="pa-0" cols="12" md="9">
                                   <v-card
                                     v-if="requestObj.towns.length > 0"
                                     class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
@@ -3691,7 +3690,7 @@
                                 </div>
                               </v-row>
                               <v-row class="rowContainerWrapper">
-                                <v-col class="pa-0" cols="12" md="5">
+                                <v-col class="pa-0" cols="12" md="9">
                                   <v-card
                                     v-if="requestObj.busStops.length > 0"
                                     class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
@@ -3789,7 +3788,7 @@
                                 </div>
                               </v-row>
                               <v-row class="rowContainerWrapper">
-                                <v-col class="pa-0" cols="12" md="5">
+                                <v-col class="pa-0" cols="12" md="9">
                                   <v-card
                                     v-if="requestObj.railwayStations.length > 0"
                                     class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
@@ -3887,7 +3886,7 @@
                                 </div>
                               </v-row>
                               <v-row class="rowContainerWrapper">
-                                <v-col class="pa-0" cols="12" md="5">
+                                <v-col class="pa-0" cols="12" md="9">
                                   <v-card
                                     v-if="requestObj.metroStations.length > 0"
                                     class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
@@ -4728,33 +4727,33 @@ export default {
       categoryList: [],
       landmarksHeaders: [
         { title: "Landmarks", key: "name" },
-        { title: "Distance", key: "distance" },
-        { title: "", key: "actions", sortable: false },
+        { title: "Distance", key: "distance", width: "120" },
+        { title: "", key: "actions", sortable: false, width: "80" },
       ],
       townsHeaders: [
         { title: "Towns", key: "name" },
-        { title: "Distance", key: "distance" },
-        { title: "", key: "actions", sortable: false },
+        { title: "Distance", key: "distance", width: "120" },
+        { title: "", key: "actions", sortable: false, width: "80" },
       ],
       busStopsHeaders: [
         { title: "Bus Stops", key: "name" },
-        { title: "Distance", key: "distance" },
-        { title: "", key: "actions", sortable: false },
+        { title: "Distance", key: "distance", width: "120" },
+        { title: "", key: "actions", sortable: false, width: "80" },
       ],
       railwayStationsHeaders: [
         { title: "Railway Stations", key: "name" },
-        { title: "Distance", key: "distance" },
-        { title: "", key: "actions", sortable: false },
+        { title: "Distance", key: "distance", width: "120" },
+        { title: "", key: "actions", sortable: false, width: "80" },
       ],
       metroStationsHeaders: [
         { title: "Metro Stations", key: "name" },
-        { title: "Distance", key: "distance" },
-        { title: "", key: "actions", sortable: false },
+        { title: "Distance", key: "distance", width: "120" },
+        { title: "", key: "actions", sortable: false, width: "80" },
       ],
       promotionHeaders: [
         { title: "Name", key: "name" },
         { title: "Description", key: "description" },
-        { title: "", key: "actions", sortable: false },
+        { title: "", key: "actions", sortable: false, width: "80" },
       ],
       directionList: [
         "North",
@@ -4917,8 +4916,12 @@ export default {
       };
     },
     yearRule() {
-      return (v) =>
-        (v >= 1800 && v <= new Date().getFullYear()) || "Enter a valid year";
+      return (v) => {
+        if (!v) return true; // Allow empty or null value
+        return (
+          (v >= 1800 && v <= new Date().getFullYear()) || "Enter a valid year"
+        );
+      };
     },
   },
   watch: {
@@ -5072,6 +5075,7 @@ export default {
       this.requestObj.noOfFloors = this.requestObj.floors.length;
       var totalBedrooms = 0;
       var totalAttachedBathrooms = 0;
+      var totalCommonBathrooms = 0;
       var totalACs = 0;
       if (this.requestObj.floors.length > 0) {
         for (let index = 0; index < this.requestObj.floors.length; index++) {
@@ -5084,11 +5088,14 @@ export default {
           totalBedrooms = totalBedrooms + element.noOfBedRooms;
           totalAttachedBathrooms =
             totalAttachedBathrooms + element.noOfAttachedBathrooms;
+          totalCommonBathrooms =
+            totalCommonBathrooms + element.noOfCommonBathrooms;
           totalACs = totalACs + element.noOfACs;
         }
       }
       this.requestObj.noOfBedrooms = totalBedrooms;
       this.requestObj.noOfAttachedBathrooms = totalAttachedBathrooms;
+      this.requestObj.noOfCommonBathrooms = totalCommonBathrooms;
       this.requestObj.noOfACs = totalACs;
     },
     isNumberPositive(e) {
@@ -5236,20 +5243,23 @@ export default {
         this.requestObj.rentOrSell &&
         this.requestObj.categories.length > 0 &&
         this.requestObj.ownership &&
-        this.requestObj.furniture &&
+        // this.requestObj.furniture &&
         this.requestObj.electricity &&
         this.requestObj.exclusive !== null &&
         this.requestObj.exclusive !== "" &&
-        this.validateYear() &&
+        // this.validateYear() &&
         this.validateRentOrSell() &&
-        (this.requestObj.floors.length == 0 ||
-          (this.requestObj.floors.length > 0 &&
-            this.requestObj.floors.filter(
-              (x) => x.ground != null && x.ground != "" && x.ground != undefined
-            ).length == this.requestObj.floors.length)) &&
+        // (this.requestObj.floors.length == 0 ||
+        //   (this.requestObj.floors.length > 0 &&
+        //     this.requestObj.floors.filter(
+        //       (x) => x.ground != null && x.ground != "" && x.ground != undefined
+        //     ).length == this.requestObj.floors.length)) &&
         !this.commissionAgreementInformedMethodError
       ) {
         this.setProcessing(true);
+        EventBus.emit(
+        "property-create-valid-action-clicked"
+      );
         this.updateActualValue("Save");
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
@@ -5300,6 +5310,13 @@ export default {
             res.data.commissionAgreementStatus;
           this.prevPropertyInspectionStatus = res.data.propertyInspectionStatus;
           this.prevPropertyGrade = res.data.propertyGrade;
+          if (this.requestObj.floors?.length > 0) {
+            this.requestObj.floors.forEach((floor) => {
+              if (floor.ground === "null") {
+                floor.ground = null;
+              }
+            });
+          }
           // this.prevPromotionalTargetBudget = res.data.promotionalTargetBudget;
           // this.prevPromotionDeadline = res.data.promotionDeadline;
 
@@ -5409,20 +5426,23 @@ export default {
         this.requestObj.rentOrSell &&
         this.requestObj.categories.length > 0 &&
         this.requestObj.ownership &&
-        this.requestObj.furniture &&
+        // this.requestObj.furniture &&
         this.requestObj.electricity &&
         this.requestObj.exclusive !== null &&
         this.requestObj.exclusive !== "" &&
-        this.validateYear() &&
+        // this.validateYear() &&
         this.validateRentOrSell() &&
-        (this.requestObj.floors.length == 0 ||
-          (this.requestObj.floors.length > 0 &&
-            this.requestObj.floors.filter(
-              (x) => x.ground != null && x.ground != "" && x.ground != undefined
-            ).length == this.requestObj.floors.length)) &&
+        // (this.requestObj.floors.length == 0 ||
+        //   (this.requestObj.floors.length > 0 &&
+        //     this.requestObj.floors.filter(
+        //       (x) => x.ground != null && x.ground != "" && x.ground != undefined
+        //     ).length == this.requestObj.floors.length)) &&
         !this.commissionAgreementInformedMethodError
       ) {
         this.setProcessing(true);
+        EventBus.emit(
+        "property-create-valid-action-clicked"
+      );
         this.updateActualValue("Update");
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
@@ -5515,13 +5535,16 @@ export default {
         } else {
           this.$router.push({
             path: "/properties",
-            query: { type: this.$route.query.type,last: this.$route.query.last,
-                searchStr: this.$route.query.searchStr,
-                filteredStatus: this.$route.query.filteredStatus,
-                cAStatus: this.$route.query.cAStatus,
-                inspectionStatus: this.$route.query.inspectionStatus,
-                page: this.$route.query.page,
-                itemsPerPage: this.$route.query.itemsPerPage },
+            query: {
+              type: this.$route.query.type,
+              last: this.$route.query.last,
+              searchStr: this.$route.query.searchStr,
+              filteredStatus: this.$route.query.filteredStatus,
+              cAStatus: this.$route.query.cAStatus,
+              inspectionStatus: this.$route.query.inspectionStatus,
+              page: this.$route.query.page,
+              itemsPerPage: this.$route.query.itemsPerPage,
+            },
           });
         }
       } else {
@@ -5537,13 +5560,15 @@ export default {
                 this.$route.params.id +
                 "/" +
                 this.$route.query.type,
-              query: { last: this.$route.query.last,
+              query: {
+                last: this.$route.query.last,
                 searchStr: this.$route.query.searchStr,
                 filteredStatus: this.$route.query.filteredStatus,
                 cAStatus: this.$route.query.cAStatus,
                 inspectionStatus: this.$route.query.inspectionStatus,
                 page: this.$route.query.page,
-                itemsPerPage: this.$route.query.itemsPerPage },
+                itemsPerPage: this.$route.query.itemsPerPage,
+              },
             });
             break;
           case "s_d":
@@ -6153,6 +6178,7 @@ export default {
         ground: null,
         noOfBedRooms: 0,
         noOfAttachedBathrooms: 0,
+        noOfCommonBathrooms: 0,
         noOfACs: 0,
       });
     },
@@ -7205,6 +7231,17 @@ export default {
             totalAttachedBathrooms + element.noOfAttachedBathrooms;
         }
         this.requestObj.noOfAttachedBathrooms = totalAttachedBathrooms;
+      }
+    },
+    setCommonBathrooms(val) {
+      if (!val) {
+        var totalCommonBathrooms = 0;
+        for (let index = 0; index < this.requestObj.floors.length; index++) {
+          const element = this.requestObj.floors[index];
+          totalCommonBathrooms =
+            totalCommonBathrooms + element.noOfCommonBathrooms;
+        }
+        this.requestObj.noOfCommonBathrooms = totalCommonBathrooms;
       }
     },
     setNoOfAC(val) {

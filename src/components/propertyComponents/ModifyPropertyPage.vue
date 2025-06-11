@@ -80,6 +80,7 @@
       <v-btn
         @click="actionButtonClicked"
         :color="primaryColor"
+        :disabled="processing"
         variant="outlined"
         style="font-weight: bold"
         >{{
@@ -131,6 +132,7 @@ export default {
           disabled: true,
         },
       ],
+      processing: false,
     };
   },
   components: {
@@ -141,6 +143,18 @@ export default {
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
+  },
+  mounted() {
+    EventBus.on(
+      "property-create-valid-action-clicked",
+      this.disableActionBtn
+    );
+  },
+  beforeUnmount() {
+    EventBus.off(
+      "property-create-valid-action-clicked",
+      this.disableActionBtn
+    );
   },
   created() {
     if (this.$route.query.type) {
@@ -205,6 +219,9 @@ export default {
     }
   },
   methods: {
+    disableActionBtn(){
+      this.processing = true;
+    },
     actionButtonClicked() {
       EventBus.emit(
         "property-create-update-action-btn-clicked",
@@ -257,7 +274,7 @@ export default {
                 cAStatus: this.$route.query.cAStatus,
                 inspectionStatus: this.$route.query.inspectionStatus,
                 page: this.$route.query.page,
-                itemsPerPage: this.$route.query.itemsPerPage
+                itemsPerPage: this.$route.query.itemsPerPage,
               },
             });
             break;

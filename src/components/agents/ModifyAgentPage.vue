@@ -45,7 +45,10 @@
             >
               <v-col cols="12" class="pb-0">
                 <div style="display: flex; align-items: center; gap: 10px">
-                  <div class="pb-2 mr-2 label-text-style" style="display: flex; gap: 5px">
+                  <div
+                    class="pb-2 mr-2 label-text-style"
+                    style="display: flex; gap: 5px"
+                  >
                     Name
                     <div style="color: red">*</div>
                   </div>
@@ -80,7 +83,10 @@
                 <v-row class="d-flex align-center flex-wrap">
                   <v-col cols="12" md="4">
                     <div style="display: flex; align-items: center; gap: 18px">
-                      <div class="pb-2 label-text-style" style="display: flex; gap: 5px">
+                      <div
+                        class="pb-2 label-text-style"
+                        style="display: flex; gap: 5px"
+                      >
                         Mobile Number
                         <div style="color: red">*</div>
                       </div>
@@ -114,7 +120,10 @@
                         align-items: center;
                       "
                     >
-                      <div class="pb-2 mr-2 label-text-style" style="display: flex; gap: 5px">
+                      <div
+                        class="pb-2 mr-2 label-text-style"
+                        style="display: flex; gap: 5px"
+                      >
                         Whatsapp Number
                         <!-- <div style="color: red">*</div> -->
                       </div>
@@ -267,7 +276,10 @@
               </v-col>
               <v-col cols="12" md="12" class="pb-0">
                 <div style="display: flex; gap: 3%">
-                  <div class="pb-2 mr-4 label-text-style" style="display: flex; gap: 5px">
+                  <div
+                    class="pb-2 mr-4 label-text-style"
+                    style="display: flex; gap: 5px"
+                  >
                     Address
                     <!-- <div style="color: red">*</div> -->
                   </div>
@@ -285,7 +297,10 @@
               <v-col cols="12" md="12" class="pb-0">
                 <v-row class="d-flex align-center flex-wrap">
                   <v-col cols="12" md="6">
-                    <div class="pb-2 label-text-style" style="display: flex; gap: 5px">
+                    <div
+                      class="pb-2 label-text-style"
+                      style="display: flex; gap: 5px"
+                    >
                       NIC / Passport Number / Business Registration Number
                       <!-- <div style="color: red">*</div> -->
                     </div>
@@ -362,7 +377,10 @@
             </v-col> -->
 
               <v-col cols="12" md="6" class="pb-0">
-                <div class="pb-2 label-text-style" style="display: flex; gap: 5px">
+                <div
+                  class="pb-2 label-text-style"
+                  style="display: flex; gap: 5px"
+                >
                   Sales Division
                   <div style="color: red">*</div>
                 </div>
@@ -394,7 +412,10 @@
                 </v-radio-group>
               </v-col>
               <v-col cols="12" md="12" class="pb-0">
-                <div class="pb-2 label-text-style" style="display: flex; gap: 5px">
+                <div
+                  class="pb-2 label-text-style"
+                  style="display: flex; gap: 5px"
+                >
                   Property Category
                   <div style="color: red">*</div>
                 </div>
@@ -427,7 +448,10 @@
                 </v-radio-group>
               </v-col>
               <v-col cols="12" md="12" class="pb-0">
-                <div class="pb-2 label-text-style" style="display: flex; gap: 5px">
+                <div
+                  class="pb-2 label-text-style"
+                  style="display: flex; gap: 5px"
+                >
                   Property Sub Categories
                   <div style="color: red">*</div>
                 </div>
@@ -463,7 +487,10 @@
                 </div>
               </v-col>
               <v-col cols="12" md="6" class="pb-0">
-                <div class="pb-2 label-text-style" style="display: flex; gap: 5px">
+                <div
+                  class="pb-2 label-text-style"
+                  style="display: flex; gap: 5px"
+                >
                   Assign Price Range
                   <div style="color: red">*</div>
                 </div>
@@ -475,7 +502,10 @@
                     gap: 10px;
                   "
                 >
-                  <div class="label-text-style" style="display: flex; align-items: center; gap: 10px">
+                  <div
+                    class="label-text-style"
+                    style="display: flex; align-items: center; gap: 10px"
+                  >
                     Min
                     <v-text-field
                       class="custom-error-field"
@@ -495,7 +525,10 @@
                       @blur="validateOnBlur"
                     ></v-text-field>
                   </div>
-                  <div class="label-text-style" style="display: flex; align-items: center; gap: 10px">
+                  <div
+                    class="label-text-style"
+                    style="display: flex; align-items: center; gap: 10px"
+                  >
                     Max
                     <v-text-field
                       class="custom-error-field"
@@ -582,9 +615,7 @@
           class="main-v-card-border-color-class"
           style="border-radius: 10px; background-color: white"
         >
-          <div
-            class="secondary-txt-color mb-2 label-text-style"
-          >
+          <div class="secondary-txt-color mb-2 label-text-style">
             NIC / Passport Number / Business Registration Number
           </div>
           <div
@@ -1552,6 +1583,14 @@ export default {
         }
       }, 100);
     },
+    capitalizeName(name) {
+      return name
+        .split(" ")
+        .map(
+          (word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+        )
+        .join(" ");
+    },
     createAgent() {
       this.$refs.formAgent.validate();
       this.validateMaxPrice();
@@ -1564,7 +1603,7 @@ export default {
         this.propertyClass &&
         this.transactionType &&
         this.categories.length > 0 &&
-        !this.minPriceError && 
+        !this.minPriceError &&
         !this.maxPriceError &&
         (this.emails.length > 0
           ? this.emails.filter(
@@ -1590,7 +1629,7 @@ export default {
           const options = {
             data: {
               salutation: this.salutation,
-              fullName: this.fullName,
+              fullName: this.capitalizeName(this.fullName),
               mobileNumber: this.mobileNumber,
               sameAsMobile: this.sameAsMobile,
               whatsAppNumber: this.whatsAppNumber,
@@ -1647,7 +1686,7 @@ export default {
         this.propertyClass &&
         this.transactionType &&
         this.categories.length > 0 &&
-        !this.minPriceError && 
+        !this.minPriceError &&
         !this.maxPriceError &&
         (this.emails.length > 0
           ? this.emails.filter(
@@ -1674,7 +1713,7 @@ export default {
             data: {
               agentId: this.$route.params.id,
               salutation: this.salutation,
-              fullName: this.fullName,
+              fullName: this.capitalizeName(this.fullName),
               mobileNumber: this.mobileNumber,
               sameAsMobile: this.sameAsMobile,
               whatsAppNumber: this.whatsAppNumber,
@@ -1920,7 +1959,7 @@ export default {
         this.categories.push(element.value);
       }
     },
-    validateOnBlur(){
+    validateOnBlur() {
       this.validateMinPrice();
       this.validateMaxPrice();
     },
@@ -1943,22 +1982,22 @@ export default {
       }
     },
     validateMaxPrice() {
-        if (!this.priceRangeMax) {
+      if (!this.priceRangeMax) {
+        this.maxPriceError = true;
+        this.maxPriceErrorMsg = "Maximum Price cannot be empty.";
+      } else if (this.priceRangeMin) {
+        if (this.priceRangeMax <= this.priceRangeMin) {
           this.maxPriceError = true;
-          this.maxPriceErrorMsg = "Maximum Price cannot be empty.";
-        } else if (this.priceRangeMin) {
-          if (this.priceRangeMax <= this.priceRangeMin) {
-            this.maxPriceError = true;
-            this.maxPriceErrorMsg =
-              "Maximum Price cannot be less than or equal to Minimum Price.";
-          } else {
-            this.maxPriceError = false;
-            this.maxPriceErrorMsg = "";
-          }
+          this.maxPriceErrorMsg =
+            "Maximum Price cannot be less than or equal to Minimum Price.";
         } else {
-          this.minPriceError = false;
-          this.minPriceErrorMsg = "";
+          this.maxPriceError = false;
+          this.maxPriceErrorMsg = "";
         }
+      } else {
+        this.minPriceError = false;
+        this.minPriceErrorMsg = "";
+      }
     },
   },
 };
@@ -1988,7 +2027,7 @@ export default {
   font-weight: bold;
 }
 
-.label-text-style{
+.label-text-style {
   font-size: 15px;
 }
 </style>
@@ -1999,6 +2038,4 @@ export default {
   font-size: 15px; /* Custom font size */
   font-weight: bold; /* Optional: Make it bold */
 }
-
-
 </style>

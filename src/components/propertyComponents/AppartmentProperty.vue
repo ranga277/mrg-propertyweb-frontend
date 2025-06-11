@@ -1093,7 +1093,7 @@
                       hide-details
                       clearable
                       v-model="requestObj.propertyInspectionStatus"
-                      :items="['Done', 'Dispense With', 'Required']"
+                      :items="['Done', 'Dispensed With', 'Required']"
                       placeholder="Select Property Inspection Status"
                     >
                     </v-select>
@@ -1535,7 +1535,7 @@
                     <v-col class="pa-0" cols="12" md="2">
                       <div style="display: flex; gap: 5px">
                         Furnished
-                        <div style="color: red">*</div>
+                        <!-- <div style="color: red">*</div> -->
                       </div>
                     </v-col>
                     <v-col class="pa-0" cols="12" md="3">
@@ -1558,12 +1558,15 @@
                             name: 'Semi Furnished',
                             value: 'Semi Furnished',
                           },
+                          {
+                            name: 'Fully Furnished',
+                            value: 'Fully Furnished',
+                          },
                         ]"
                         v-model="requestObj.furniture"
                         item-title="name"
                         item-value="value"
-                        required
-                        :rules="[isRequired]"
+                        
                       >
                       </v-select>
                     </v-col>
@@ -2494,14 +2497,15 @@
                               Inspection Person Instruction
                             </div>
                           </v-col>
-                          <v-col class="pa-0" cols="12" md="3">
-                            <v-text-field
+                          <v-col class="pa-0" cols="12" md="10">
+                            <v-textarea
                               v-model="requestObj.inspectionInstruction"
+                              rows="3"
                               density="compact"
                               variant="outlined"
                               placeholder="Enter Inspection Person Instruction"
                               hide-details
-                            ></v-text-field>
+                            ></v-textarea>
                           </v-col>
                         </v-row>
                       </div>
@@ -3232,7 +3236,7 @@ export default {
       promotionHeaders: [
         { title: "Name", key: "name" },
         { title: "Description", key: "description" },
-        { title: "", key: "actions", sortable: false },
+        { title: "", key: "actions", sortable: false , width: "80"},
       ],
       viewDialog: false,
       addItemObj: {},
@@ -3247,10 +3251,18 @@ export default {
       "property-create-update-action-btn-clicked",
       this.actionButtonClicked
     );
+    EventBus.on(
+      "property-create-valid-action-clicked",
+      this.actionButtonClicked
+    );
   },
   beforeUnmount() {
     EventBus.off(
       "property-create-update-action-btn-clicked",
+      this.actionButtonClicked
+    );
+    EventBus.off(
+      "property-create-valid-action-clicked",
       this.actionButtonClicked
     );
   },
@@ -3624,7 +3636,7 @@ export default {
         this.requestObj.rentOrSell &&
         this.requestObj.categories.length > 0 &&
         this.requestObj.ownership &&
-        this.requestObj.furniture &&
+        //this.requestObj.furniture &&
         this.requestObj.exclusive !== null &&
         this.requestObj.exclusive !== "" &&
         (this.towerList.length == 0 ||
@@ -3635,6 +3647,9 @@ export default {
         !this.commissionAgreementInformedMethodError
       ) {
         this.setProcessing(true);
+        EventBus.emit(
+        "property-create-valid-action-clicked"
+      );
         this.updateActualValue("Save");
         // var obj = JSON.parse(JSON.stringify(this.requestObj));
         // if (obj.projectId == "No Project") obj.projectId = "";
@@ -3787,7 +3802,7 @@ export default {
         this.requestObj.rentOrSell &&
         this.requestObj.categories.length > 0 &&
         this.requestObj.ownership &&
-        this.requestObj.furniture &&
+        // this.requestObj.furniture &&
         this.requestObj.exclusive !== null &&
         this.requestObj.exclusive !== "" &&
         (this.towerList.length == 0 ||
@@ -3798,6 +3813,9 @@ export default {
         !this.commissionAgreementInformedMethodError
       ) {
         this.setProcessing(true);
+        EventBus.emit(
+        "property-create-valid-action-clicked"
+      );
         this.updateActualValue("Update");
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;

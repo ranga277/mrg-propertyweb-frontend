@@ -27,5 +27,7 @@
   "accessRoad": [],
   "utilitiesAndInfrastructure": [],
   "boundaries": [],
-  "soilCondition": []
+  "soilCondition": [],
+  "recommended": false,
+  "locationVerified": false
 }
