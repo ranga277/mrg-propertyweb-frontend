@@ -176,7 +176,6 @@
             Property List
           </div>
         </div> -->
-
         <div
           class="pt-4 px-0 pl-4"
           style="display: flex; justify-content: start; align-items: center"
@@ -915,6 +914,8 @@ export default {
         location: "",
         landExtentMin: "",
         landExtentMax: "",
+        areaSqftMin: "",
+        areaSqftMax: "",
         priceMin: "",
         priceMax: "",
         startDate: "",
@@ -1158,6 +1159,7 @@ export default {
       this.filteredStatus = null;
       this.cAStatus = "";
       this.inspectionStatus = "";
+      this.resetFilters();
       this.setListDataHeaders(this.tabValue);
       this.getListData(this.tabValue);
     },
@@ -2313,7 +2315,7 @@ export default {
       this.setProcessing(true);
       const options = {
         data: {
-          type: type
+          type: type,
         },
       };
       Service.getCommon(
@@ -2336,6 +2338,8 @@ export default {
         location: null,
         landExtentMin: null,
         landExtentMax: null,
+        areaSqftMin: null,
+        areaSqftMax: null,
         priceMin: null,
         priceMax: null,
         startDate: null,
@@ -2345,7 +2349,7 @@ export default {
     getAdvancedFilters() {
       if (!this.isAccordionOpen) return [];
 
-      return [
+      let aFilters = [
         {
           property: "propertyId",
           value: this.filters.refNo,
@@ -2375,15 +2379,28 @@ export default {
           group: "search",
         },
         {
-          property: "unitAreaSqft",
-          value: this.filters.landExtentMin,
+          property:
+            this.tabValue == PropertyTypeEnums.APARTMENT
+              ? "unitAreaSqft"
+              : "landAreaPerch",
+          value:
+            this.tabValue == PropertyTypeEnums.APARTMENT
+              ? this.filters.areaSqftMin
+              : this.filters.landExtentMin,
           operator: this.FilteringOperators.GREATER_THAN_EQUAL,
           groupingOperator: "AND",
           group: "search",
         },
         {
-          property: "unitAreaSqft",
-          value: this.filters.landExtentMax,
+          property:
+            this.tabValue == PropertyTypeEnums.APARTMENT
+              ? "unitAreaSqft"
+              : "landAreaPerch",
+
+          value:
+            this.tabValue == PropertyTypeEnums.APARTMENT
+              ? this.filters.areaSqftMax
+              : this.filters.landExtentMax,
           operator: this.FilteringOperators.LESS_THAN_EQUAL,
           groupingOperator: "AND",
           group: "search",
@@ -2421,6 +2438,30 @@ export default {
           group: "search",
         },
       ];
+
+      let xFilters = [];
+
+      if (this.tabValue == PropertyTypeEnums.HOUSE) {
+        xFilters = [
+          {
+            property: "houseAreaSqft",
+            value: this.filters.landExtentMin,
+            operator: this.FilteringOperators.GREATER_THAN_EQUAL,
+            groupingOperator: "AND",
+            group: "search",
+          },
+          {
+            property: "houseAreaSqft",
+            value: this.filters.landExtentMax,
+            operator: this.FilteringOperators.LESS_THAN_EQUAL,
+            groupingOperator: "AND",
+            group: "search",
+          },
+        ];
+      }
+      aFilters = [...xFilters, ...aFilters];
+
+      return aFilters;
     },
   },
 };
