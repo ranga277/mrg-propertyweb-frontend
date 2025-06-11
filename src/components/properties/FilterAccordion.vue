@@ -7,7 +7,7 @@
             <v-container fluid>
               <!-- Row 1 -->
               <v-row dense class="mb-2">
-                <v-col cols="12" md="3">
+                <v-col cols="2" md="2.4">
                   <v-text-field
                     small
                     variant="outlined"
@@ -19,7 +19,7 @@
                     label="Ref No"
                   />
                 </v-col>
-                <v-col cols="12" md="3">
+                <v-col cols="2" md="2.4">
                   <v-text-field
                     variant="outlined"
                     density="compact"
@@ -30,19 +30,20 @@
                     label="Seller No"
                   />
                 </v-col>
-                <v-col cols="12" md="3">
+                <v-col cols="3" md="2.4">
                   <v-text-field
                     variant="outlined"
                     density="compact"
                     placeholder="Seller Name"
                     bg-color="white"
                     hide-details
+                    clearable
                     v-model="filtersData.sellerName"
                     label="Seller Name"
                   />
                 </v-col>
-                <v-col cols="12" md="3">
-                  <v-select
+                <v-col cols="3" md="2.4">
+                  <v-combobox
                     variant="outlined"
                     density="compact"
                     placeholder="Location"
@@ -53,12 +54,29 @@
                     label="Location"
                   />
                 </v-col>
+                <v-col cols="2" md="2.4">
+                  <v-date-input
+                    label="Created date"
+                    prepend-icon=""
+                    variant="outlined"
+                    density="compact"
+                    prepend-inner-icon="$calendar"
+                    v-model="filtersData.startDate"
+                  ></v-date-input>
+                  <!-- <input
+                    type="date"
+                    v-model="filtersData.startDate"
+                    class="custom-date-input"
+                    placeholder="Start Date"
+                  /> -->
+                </v-col>
               </v-row>
 
               <!-- Row 2 -->
               <v-row dense class="mb-2">
                 <v-col cols="2" md="2.4">
                   <v-text-field
+                    :disabled="tabValue === PropertyTypeEnums.APARTMENT"
                     variant="outlined"
                     density="compact"
                     placeholder="Land Extent Min"
@@ -71,6 +89,7 @@
                 </v-col>
                 <v-col cols="2" md="2.4">
                   <v-text-field
+                    :disabled="tabValue === PropertyTypeEnums.APARTMENT"
                     variant="outlined"
                     density="compact"
                     placeholder="Land Extent Max"
@@ -81,6 +100,33 @@
                     type="number"
                   />
                 </v-col>
+                <v-col cols="2" md="2.4">
+                  <v-text-field
+                    :disabled="tabValue === PropertyTypeEnums.LAND"
+                    variant="outlined"
+                    density="compact"
+                    placeholder="Area Sqft Min"
+                    bg-color="white"
+                    hide-details
+                    v-model="filtersData.areaSqftMin"
+                    label="Area Sqft Min"
+                    type="number"
+                  />
+                </v-col>
+                <v-col cols="2" md="2.4">
+                  <v-text-field
+                    :disabled="tabValue === PropertyTypeEnums.LAND"
+                    variant="outlined"
+                    density="compact"
+                    placeholder="Area Sqft Max"
+                    bg-color="white"
+                    hide-details
+                    v-model="filtersData.areaSqftMax"
+                    label="Area Sqft Max"
+                    type="number"
+                  />
+                </v-col>
+
                 <v-col cols="2" md="2.4">
                   <v-text-field
                     variant="outlined"
@@ -105,26 +151,10 @@
                     type="number"
                   />
                 </v-col>
-                <v-col md="2.4">
-                  <v-date-input
-                    label="Created date"
-                    prepend-icon=""
-                    variant="outlined"
-                    density="compact"
-                    prepend-inner-icon="$calendar"
-                    v-model="filtersData.startDate"
-                  ></v-date-input>
-                  <!-- <input
-                    type="date"
-                    v-model="filtersData.startDate"
-                    class="custom-date-input"
-                    placeholder="Start Date"
-                  /> -->
-                </v-col>
               </v-row>
 
               <!-- Buttons -->
-              <v-row justify="end" >
+              <v-row justify="end">
                 <v-btn
                   color="#ea0234"
                   variant="text"
@@ -155,6 +185,7 @@
 
 
 <script>
+import { PropertyTypeEnums } from "@/commons/enums";
 export default {
   props: {
     filters: Object,
@@ -162,10 +193,12 @@ export default {
   },
   data() {
     return {
+      PropertyTypeEnums,
       panel: [0],
       startDateMenu: false,
       endDateMenu: false,
       filtersData: { ...this.filters },
+      tabValue: PropertyTypeEnums.APARTMENT,
     };
   },
   watch: {
@@ -174,6 +207,9 @@ export default {
       handler(newVal) {
         this.filtersData = { ...newVal };
       },
+    },
+    "$route.query.type"(newVal) {
+      this.tabValue = newVal;
     },
   },
 };
@@ -197,8 +233,7 @@ export default {
   border-color: #1976d2; /* Vuetify primary color */
   outline: none;
 }
-.v-expansion-panel-text__wrapper{
+.v-expansion-panel-text__wrapper {
   padding: 0px 0px 0px 0px !important;
-  
 }
 </style>
