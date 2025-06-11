@@ -336,22 +336,22 @@ export default {
           ],
         },
   
-        {
-          title: "Call Recordings",
-          value: "Call Recordings",
-          prependIcon: "mdi-phone",
-          appendIcon: "mdi-chevron-right",
-          activeColor: "#19CAD0",
-          baseColor: "#3A3A3A",
-          redirect: "/call_list",
-          permission: [
-            UserRoleEnums.CEO,
-            UserRoleEnums.MANAGER,
-            UserRoleEnums.BDE,
-            UserRoleEnums.FRANCHISEE,
+        // {
+        //   title: "Call Recordings",
+        //   value: "Call Recordings",
+        //   prependIcon: "mdi-phone",
+        //   appendIcon: "mdi-chevron-right",
+        //   activeColor: "#19CAD0",
+        //   baseColor: "#3A3A3A",
+        //   redirect: "/call_list",
+        //   permission: [
+        //     UserRoleEnums.CEO,
+        //     UserRoleEnums.MANAGER,
+        //     UserRoleEnums.BDE,
+        //     UserRoleEnums.FRANCHISEE,
 
-          ],
-        },
+        //   ],
+        // },
         {
           title: "Documents",
           value: "Documents",

@@ -7,7 +7,7 @@ export const buyerActions = [
     { action: "Agreed to buy", color: "#004D40" },
     { action: "Declined", color: "orange" },
     { action: "Complained", color: "red" },
-    { action: "Call Recording", color: "green" },
+    // { action: "Call Recording", color: "green" },
 ];
 
 export const sellerActions =  [
@@ -19,7 +19,7 @@ export const sellerActions =  [
     { action: "Exclusive Agreed", color: "#007427" },
     { action: "Terms shared", color: "#0277BD" },
     { action: "Document shared", color: "#33196E" },
-    { action: "Call Recording", color: "green" },
+    // { action: "Call Recording", color: "green" },
   ];
 
 
