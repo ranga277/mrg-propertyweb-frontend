@@ -181,6 +181,11 @@ class Service {
     options.method = Methods.POST;
     CALLERS.caller(options, callback, errorCallback);
   }
+  searchBuyerRequirementCount(options, callback, errorCallback) {
+    options.url = `/buyer_requirement/${options.id}/search_count`;
+    options.method = Methods.POST;
+    CALLERS.caller(options, callback, errorCallback);
+  }
 
   getBuyerRequirement(options, callback, errorCallback) {
     options.url = `/buyer_requirement/${options.id}`;

@@ -1691,6 +1691,14 @@ export default {
         } else return false;
       }
     },
+    capitalizeName(name) {
+      return name
+        .split(" ")
+        .map(
+          (word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+        )
+        .join(" ");
+    },
     createStaff() {
       this.$refs.formStaff.validate();
       this.scrollIntoErrorField();
@@ -1728,7 +1736,7 @@ export default {
             data: {
               salutation: this.salutation,
               type: this.tabValue,
-              fullName: this.fullName,
+              fullName: this.capitalizeName(this.fullName),
               mobileNumber: this.mobileNumber,
               sameAsMobile: this.sameAsMobile,
               whatsAppNumber: this.whatsAppNumber,
@@ -1811,7 +1819,7 @@ export default {
               staffId: this.$route.params.id,
               salutation: this.salutation,
               type: this.tabValue,
-              fullName: this.fullName,
+              fullName: this.capitalizeName(this.fullName),
               mobileNumber: this.mobileNumber,
               sameAsMobile: this.sameAsMobile,
               whatsAppNumber: this.whatsAppNumber,

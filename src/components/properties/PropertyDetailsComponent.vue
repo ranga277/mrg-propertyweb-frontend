@@ -207,6 +207,32 @@
               >
                 <v-col class="pa-0" cols="12" md="5">
                   <v-row class="rowContainerWrapper">
+                    <div class="info-header">Seller Name</div>
+                  </v-row>
+                </v-col>
+                <v-col class="pa-0" cols="12" md="7">
+                  <v-row
+                    class="rowContainerWrapper"
+                    style="display: flex; align-items: center"
+                  >
+                    <div class="info-text">
+                      :
+                      {{
+                        propertyDetailObj.sellerId
+                          ?  propertyDetailObj.sellerType == "PERSONAL" ? propertyDetailObj.sellerSalutation + propertyDetailObj.sellerName : propertyDetailObj.sellerName
+                          : "---"
+                      }}
+                    </div>
+                  </v-row>
+                </v-col>
+              </v-row>
+              
+              <v-row
+                class="rowContainerWrapper"
+                style="display: flex; align-items: center"
+              >
+                <v-col class="pa-0" cols="12" md="5">
+                  <v-row class="rowContainerWrapper">
                     <div class="info-header">City / Town</div>
                   </v-row>
                 </v-col>
@@ -414,6 +440,31 @@
               >
                 <v-col class="pa-0" cols="12" md="5">
                   <v-row class="rowContainerWrapper">
+                    <div class="info-header">Seller Mobile</div>
+                  </v-row>
+                </v-col>
+                <v-col class="pa-0" cols="12" md="7">
+                  <v-row
+                    class="rowContainerWrapper"
+                    style="display: flex; align-items: center"
+                  >
+                    <div class="info-text">
+                      :
+                      {{
+                        propertyDetailObj.sellerId
+                          ? propertyDetailObj.sellerMobile
+                          : "---"
+                      }}
+                    </div>
+                  </v-row>
+                </v-col>
+              </v-row>
+              <v-row
+                class="rowContainerWrapper"
+                style="display: flex; align-items: center"
+              >
+                <v-col class="pa-0" cols="12" md="5">
+                  <v-row class="rowContainerWrapper">
                     <div class="info-header">Property Grade</div>
                   </v-row>
                 </v-col>
@@ -572,7 +623,7 @@
                 <v-tab
                   :disabled="
                     item.value == tabType.PROPERTY_DOCS &&
-                    propertyDetailObj.status == PropertyStatusEnums.REGISTERED
+                    propertyDetailObj.status == PropertyStatusEnums.REGISTERED || isUnsavedPromotion
                   "
                   :value="item.value"
                   @click="changeTab(item.value)"
@@ -840,7 +891,7 @@ export default {
         //   value: "PROPERTY_INFO",
         // },
         // {
-        //   name: "State Change",
+        //   name: "Change Status",
         //   value: "STATE_CHANGE",
         // },
         // {
@@ -864,6 +915,7 @@ export default {
       promotionBudget: 0,
       loggedIn: sessionStorage.getItem("loggedIn") === "true",
       userEmail: "",
+      isUnsavedPromotion: false,
     };
   },
 
@@ -928,11 +980,19 @@ export default {
       "close-property-detail-navigation-drawer",
       this.closeNavigationDrawer
     );
+    EventBus.on(
+      "Unsaved-changes",
+      this.unsavedPromotionAlert
+    );
   },
   beforeUnmount() {
     EventBus.off(
       "close-property-detail-navigation-drawer",
       this.closeNavigationDrawer
+    );
+    EventBus.off(
+      "Unsaved-changes",
+      this.UnsavedPromotionAlert
     );
   },
   watch: {
@@ -1048,7 +1108,7 @@ export default {
                   value: "PROPERTY_INFO",
                 },
                 {
-                  name: "State Change",
+                  name: "Change Status",
                   value: "STATE_CHANGE",
                 },
                 {
@@ -1081,7 +1141,7 @@ export default {
                   value: "PROPERTY_INFO",
                 },
                 {
-                  name: "State Change",
+                  name: "Change Status",
                   value: "STATE_CHANGE",
                 },
                 {
@@ -1112,7 +1172,7 @@ export default {
                   value: "PROPERTY_INFO",
                 },
                 {
-                  name: "State Change",
+                  name: "Change Status",
                   value: "STATE_CHANGE",
                 },
                 {
@@ -1145,7 +1205,7 @@ export default {
                   value: "PROPERTY_INFO",
                 },
                 {
-                  name: "State Change",
+                  name: "Change Status",
                   value: "STATE_CHANGE",
                 },
                 {
@@ -1184,7 +1244,7 @@ export default {
                 ? []
                 : [
                     {
-                      name: "State Change",
+                      name: "Change Status",
                       value: "STATE_CHANGE",
                     },
                   ]),
@@ -1611,6 +1671,10 @@ export default {
     getReadableDateTime(timestamp) {
       // const commonFunctions = new CommonFunctions();
       return CommonFunctions.getReadableDateTime(timestamp);
+    },
+    unsavedPromotionAlert(value) {
+      console.log("unsavedPromotionAlert", value);
+      this.isUnsavedPromotion = value;
     },
   },
 };

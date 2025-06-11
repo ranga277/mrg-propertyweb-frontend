@@ -103,7 +103,9 @@ export const FilteringOperators = {
   STRING_NOT_EQUAL: "STRING_NOT_EQUAL",
   LESS_THAN: "LESS_THAN",
   GREATER_THAN: "GREATER_THAN",
-  CUSTOM: "CUSTOM",
+  CUSTOM: "CUSTOM",  
+  LESS_THAN_EQUAL:"LESS_THAN_EQUAL",
+  GREATER_THAN_EQUAL:"GREATER_THAN_EQUAL",
 };
 
 export const StaffTypesEnums = {

@@ -278,6 +278,38 @@
           </div>
         </v-col>
       </v-row>
+      <v-row v-if="dataObj.obsoleteURL" class="rowContainerWrapper">
+        <v-col class="pa-0" cols="12" md="2">
+          <v-row class="rowContainerWrapper text-label-style">
+            Obsolete URL
+          </v-row>
+        </v-col>
+        <v-col
+          class="pa-0"
+          cols="12"
+          md="10"
+          style="display: flex; gap: 10px; align-items: center"
+        >
+          <div class="text-value-style">
+            :
+            {{
+              dataObj.obsoleteURL ? dataObj.obsoleteURL : "---"
+            }}
+          </div>
+          <v-btn
+            :color="primaryColor"
+            style="color: white"
+            size="small"
+            @click="
+              copyObsoleteURL(dataObj.obsoleteURL)
+            "
+            outlined
+          >
+            <v-icon left>mdi-content-copy</v-icon>
+            {{ urlButtonText }}
+          </v-btn>
+        </v-col>
+      </v-row>
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Recommended</div>
@@ -1217,6 +1249,7 @@ export default {
         { title: "Name", key: "name" },
         { title: "Description", key: "description" },
       ],
+      urlButtonText: "Copy",
     };
   },
   components: {
@@ -1469,6 +1502,28 @@ export default {
     getReadableDateTime(timestamp) {
       // const commonFunctions = new CommonFunctions();
       return CommonFunctions.getReadableDateTime(timestamp);
+    },
+    copyObsoleteURL(url) {
+      if (!url) {
+        console.error("Invalid url");
+        return;
+      }
+
+      // Copy the link to the clipboard
+      navigator.clipboard
+        .writeText(url)
+        .then(() => {
+          // Update button text to "Copied"
+          this.urlButtonText = "Copied";
+
+          // Reset the button text after 2 seconds
+          setTimeout(() => {
+            this.urlButtonText = "Copy";
+          }, 2000);
+        })
+        .catch((error) => {
+          console.error("Failed to copy the link to clipboard:", error);
+        });
     },
   },
 };

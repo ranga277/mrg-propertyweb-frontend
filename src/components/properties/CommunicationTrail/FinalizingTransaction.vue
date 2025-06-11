@@ -2,7 +2,7 @@
   <div>
     <v-row no-gutters>
       <v-col cols="12" class="d-flex flex-column ma-0 pa-0">
-        <v-checkbox
+        <!-- <v-checkbox
           label="Inventory Handed Over to Landlord"
           color="red-darken-3"
           hide-details
@@ -33,7 +33,7 @@
           density="compact"
           v-model="dataObj.serviceFeeRequired"
           class="ma-0 pa-0"
-        ></v-checkbox>
+        ></v-checkbox> -->
 
         <v-checkbox
           label="Tenant Obligation Completed"
@@ -69,6 +69,7 @@
             class="ma-0 pa-0 mr-4"
           ></v-checkbox>
           <v-select
+            :disabled="!dataObj.paymentCollected"
             :items="['Direct Transfer', 'Cash', 'Cheque', 'Payorder']"
             v-model="dataObj.paymentCollectedMethod"
             density="compact"
@@ -78,16 +79,22 @@
             max-width="360"
             placeholder="Select"
             style="width: min-content"
+            class="mb-2"
           ></v-select>
         </v-row>
-        <v-checkbox
-          label="Add comments box"
-          color="red-darken-3"
-          hide-details
+        <v-row class="ma-0 pa-0">
+          Comment
+        <v-text-field
+          
+          class="ma-0 pa-0 pl-2"
+          v-model="dataObj.comment"
           density="compact"
-          v-model="dataObj.addCommentsBoxSelected"
-          class="ma-0 pa-0"
-        ></v-checkbox>
+          placeholder=""
+          hide-details
+          variant="outlined"
+        >
+        </v-text-field>
+        </v-row>
 
         <!-- <v-checkbox
           label="Notify Landlord by email"
@@ -267,7 +274,7 @@ export default {
         invoicePresented: false,
         paymentCollected: false,
         paymentCollectedMethod: "",
-        addCommentsBoxSelected: false,
+        comment: "",
         isSharedConfirmationEmail: false,
         isPaymentCollected: false,
         paymentCollectedAmount: 0,
@@ -321,13 +328,13 @@ export default {
   mounted() {
     EventBus.on(
       "get-lease-agreement-appointment-details",
-      this.getDetailLists()
+      this.getDetailLists
     );
   },
   beforeUnmount() {
     EventBus.off(
       "get-lease-agreement-appointment-details",
-      this.getDetailLists()
+      this.getDetailLists
     );
   },
   computed: {
@@ -415,7 +422,7 @@ export default {
         invoicePresented: false,
         paymentCollected: false,
         paymentCollectedMethod: "",
-        addCommentsBoxSelected: false,
+        comment: "",
         isSharedConfirmationEmail: false,
         isPaymentCollected: false,
         paymentCollectedAmount: 0,

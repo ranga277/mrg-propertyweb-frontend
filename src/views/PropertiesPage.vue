@@ -176,7 +176,6 @@
             Property List
           </div>
         </div> -->
-
         <div
           class="pt-4 px-0 pl-4"
           style="display: flex; justify-content: start; align-items: center"
@@ -915,6 +914,8 @@ export default {
         location: "",
         landExtentMin: "",
         landExtentMax: "",
+        areaSqftMin: "",
+        areaSqftMax: "",
         priceMin: "",
         priceMax: "",
         startDate: "",
@@ -1158,6 +1159,7 @@ export default {
       this.filteredStatus = null;
       this.cAStatus = "";
       this.inspectionStatus = "";
+      this.resetFilters();
       this.setListDataHeaders(this.tabValue);
       this.getListData(this.tabValue);
     },
@@ -1347,13 +1349,13 @@ export default {
             // { title: "Note", key: "note" },
             // { title: "Condition", key: "condition", minWidth: "200px" },
             { title: "Sales Division", key: "rentOrSell", minWidth: "75px" },
-            { title: "Status", key: "status" },
+            // { title: "Status", key: "status" },
             // { title: "Sqft Area", key: "houseAreaSqft" },
             // {
             //   title: "Land Perch",
             //   key: "landAreaPerch",
             // },
-            { title: "Furniture", key: "furniture" },
+            // { title: "Furniture", key: "furniture" },
 
             // {
             //   title: "No of Covered Parkings",
@@ -2313,7 +2315,7 @@ export default {
       this.setProcessing(true);
       const options = {
         data: {
-          type: type
+          type: type,
         },
       };
       Service.getCommon(
@@ -2336,6 +2338,8 @@ export default {
         location: null,
         landExtentMin: null,
         landExtentMax: null,
+        areaSqftMin: null,
+        areaSqftMax: null,
         priceMin: null,
         priceMax: null,
         startDate: null,
@@ -2345,7 +2349,7 @@ export default {
     getAdvancedFilters() {
       if (!this.isAccordionOpen) return [];
 
-      return [
+      let aFilters = [
         {
           property: "propertyId",
           value: this.filters.refNo,
@@ -2375,16 +2379,29 @@ export default {
           group: "search",
         },
         {
-          property: "unitAreaSqft",
-          value: this.filters.landExtentMin,
-          operator: this.FilteringOperators.GREATER_THAN,
+          property:
+            this.tabValue == PropertyTypeEnums.APARTMENT
+              ? "unitAreaSqft"
+              : "landAreaPerch",
+          value:
+            this.tabValue == PropertyTypeEnums.APARTMENT
+              ? this.filters.areaSqftMin
+              : this.filters.landExtentMin,
+          operator: this.FilteringOperators.GREATER_THAN_EQUAL,
           groupingOperator: "AND",
           group: "search",
         },
         {
-          property: "unitAreaSqft",
-          value: this.filters.landExtentMax,
-          operator: this.FilteringOperators.LESS_THAN,
+          property:
+            this.tabValue == PropertyTypeEnums.APARTMENT
+              ? "unitAreaSqft"
+              : "landAreaPerch",
+
+          value:
+            this.tabValue == PropertyTypeEnums.APARTMENT
+              ? this.filters.areaSqftMax
+              : this.filters.landExtentMax,
+          operator: this.FilteringOperators.LESS_THAN_EQUAL,
           groupingOperator: "AND",
           group: "search",
         },
@@ -2393,7 +2410,7 @@ export default {
           value: this.filters.startDate
             ? CommonFunctions.dateToEpochSeconds(this.filters.startDate)
             : null,
-          operator: this.FilteringOperators.GREATER_THAN,
+          operator: this.FilteringOperators.GREATER_THAN_EQUAL,
           groupingOperator: "AND",
           group: "search",
         },
@@ -2402,25 +2419,100 @@ export default {
         //   value: CommonFunctions.dateToEpochSeconds(this.filters.endDate)
         //     ? 0
         //     : null,
-        //   operator: this.FilteringOperators.LESS_THAN,
+        //   operator: this.FilteringOperators.LESS_THAN_EQUAL,
         //   groupingOperator: "AND",
         //   group: "search",
         // },
-        {
-          property: "promotionalTargetBudget",
-          value: this.filters.priceMin ? this.filters.priceMin : "",
-          operator: this.FilteringOperators.GREATER_THAN,
-          groupingOperator: "AND",
-          group: "search",
-        },
-        {
-          property: "promotionalTargetBudget",
-          value: this.filters.priceMax ? this.filters.priceMax : "",
-          operator: this.FilteringOperators.LESS_THAN,
-          groupingOperator: "AND",
-          group: "search",
-        },
+
+        // {
+        //   property:
+        //     this.getUserDetails.transactionType &&
+        //     this.getUserDetails.transactionType === "SELL"
+        //       ? "price"
+        //       : this.getUserDetails.transactionType &&
+        //         this.getUserDetails.transactionType === "RENT"
+        //       ? "rentFee"
+        //       : "",
+        //   value: this.filters.priceMin ? this.filters.priceMin : "",
+        //   operator: this.FilteringOperators.GREATER_THAN_EQUAL,
+        //   groupingOperator: "AND",
+        //   group: "search",
+        // },
+        // {
+        //   property:
+        //     this.getUserDetails.transactionType &&
+        //     this.getUserDetails.transactionType === "SELL"
+        //       ? "price"
+        //       : this.getUserDetails.transactionType &&
+        //         this.getUserDetails.transactionType === "RENT"
+        //       ? "rentFee"
+        //       : "",
+        //   value: this.filters.priceMax ? this.filters.priceMax : "",
+        //   operator: this.FilteringOperators.LESS_THAN_EQUAL,
+        //   groupingOperator: "AND",
+        //   group: "search",
+        // },
       ];
+
+      let xFilters = [];
+      let priceFilters = [];
+
+      if (this.getUserDetails.transactionType === "SELL") {
+        priceFilters.push({
+          property: "price",
+          value: this.filters.priceMin ? this.filters.priceMin : "",
+          operator: this.FilteringOperators.GREATER_THAN_EQUAL,
+          groupingOperator: "AND",
+          group: "search",
+        });
+      } else if (this.getUserDetails.transactionType === "RENT") {
+        priceFilters.push({
+          property: "rentFee",
+          value: this.filters.priceMin ? this.filters.priceMin : "",
+          operator: this.FilteringOperators.GREATER_THAN_EQUAL,
+          groupingOperator: "AND",
+          group: "search",
+        });
+      } else {
+        priceFilters.push(
+          {
+            property: "price",
+            value: this.filters.priceMin ? this.filters.priceMin : "",
+            operator: this.FilteringOperators.GREATER_THAN_EQUAL,
+            groupingOperator: "OR",
+            group: "search",
+          },
+          {
+            property: "rentFee",
+            value: this.filters.priceMin ? this.filters.priceMin : "",
+            operator: this.FilteringOperators.GREATER_THAN_EQUAL,
+            groupingOperator: "OR",
+            group: "search",
+          }
+        );
+      }
+
+      if (this.tabValue == PropertyTypeEnums.HOUSE) {
+        xFilters = [
+          {
+            property: "houseAreaSqft",
+            value: this.filters.landExtentMin,
+            operator: this.FilteringOperators.GREATER_THAN_EQUAL,
+            groupingOperator: "AND",
+            group: "search",
+          },
+          {
+            property: "houseAreaSqft",
+            value: this.filters.landExtentMax,
+            operator: this.FilteringOperators.LESS_THAN_EQUAL,
+            groupingOperator: "AND",
+            group: "search",
+          },
+        ];
+      }
+      aFilters = [...xFilters, ...aFilters,...priceFilters];
+
+      return aFilters;
     },
   },
 };

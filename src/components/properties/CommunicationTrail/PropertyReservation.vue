@@ -160,6 +160,7 @@ export default {
           });
           this.getDetailLists();
           this.$emit("appointment-create-clicked");
+          this.$emit("close-panel");
         },
         (error) => {
           console.log(error);
@@ -189,6 +190,7 @@ export default {
           });
           this.getDetailLists();
           this.$emit("appointment-create-clicked");
+          this.$emit("close-panel");
         },
         (error) => {
           console.log(error);
