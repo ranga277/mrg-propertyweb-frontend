@@ -398,6 +398,7 @@
                               :color="primaryColor"
                               class="mr-1 rounded-lg pa-2"
                               style="width: 100%; height: 40px"
+                              :readonly="!canUpdate"
                             />
                             <!-- <v-date-input
                               density="compact"
@@ -426,11 +427,13 @@
                               v-model="row.time"
                               class="mr-1 rounded-lg pa-2"
                               style="width: 100%; height: 40px"
+                              :readonly="!canUpdate"
                             />
                           </td>
 
                           <td>
                             <v-btn
+                            v-if="canUpdate"
                               @click="deleteRow('dateTimes', index)"
                               class="main-txt-color-class"
                               flat
@@ -763,6 +766,7 @@
                               required
                               variant="plain"
                               style="width: 100%"
+                              :readonly="!canUpdate"
                               :rules="[(v) => !!v || '*Required']"
                             ></v-date-input>
                           </td>
@@ -777,6 +781,7 @@
                               density="compact"
                               variant="plain"
                               placeholder="Number"
+                              :readonly="!canUpdate"
                             ></v-text-field>
                           </td>
 
@@ -790,12 +795,14 @@
                               density="compact"
                               variant="plain"
                               placeholder="Amount (USD)"
+                              :readonly="!canUpdate"
                             ></v-text-field>
                           </td>
 
                           <td>
                             <v-btn
                               @click="deleteRow('frequencyList', index)"
+                              v-if="canUpdate"
                               class="main-txt-color-class"
                               flat
                               style="
@@ -950,6 +957,7 @@
 
                           <td>
                             <v-btn
+                            v-if="canUpdate"
                               @click="deleteRow('DemographicsEntryList', index)"
                               class="main-txt-color-class"
                               flat
@@ -6116,6 +6124,46 @@
       </v-card-actions>
     </v-card>
   </v-dialog>
+  <v-dialog
+    :retain-focus="false"
+    v-model="viewUnsavedPromotionAlertDialog"
+    persistent
+    max-width="500"
+  >
+    <v-card>
+      <v-toolbar color="primaryColor" density="compact" :flat="true">
+        <v-toolbar-title>Save Changes</v-toolbar-title>
+        <v-spacer></v-spacer>
+      </v-toolbar>
+      <v-card-text class="mt-4 pb-0">
+        <div>Do you want to save changes before leaving?</div>
+      </v-card-text>
+
+      <v-card-actions class="px-9 pb-4 mt-5">
+        <v-btn
+          color="#B12721"
+          width="200px"
+          class="px-4"
+          variant="outlined"
+          rounded
+          @click="discardUnsavedPromotion"
+        >
+          Discard
+        </v-btn>
+        <v-spacer></v-spacer>
+        <v-btn
+          color="#B12721"
+          class="px-4"
+          width="200px"
+          variant="flat"
+          rounded
+          @click="saveUnsavedPromotion"
+        >
+          Save Changes
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
 
   <AddToCommunicationTrailDrawer
     :promotionObj="promotionObj"
@@ -6327,6 +6375,7 @@ export default {
       dateTimes: [],
       viewAddDateTimeDialog: false,
       newDateTime: {},
+      viewUnsavedPromotionAlertDialog: false,
     };
   },
   props: {
@@ -6447,6 +6496,7 @@ export default {
         //}
       } else {
         this.$emit("Unsaved-changes", true);
+        EventBus.emit("Unsaved-changes", true);
         return true;
         //return this.promotionObj.promotionType != "Paper Advertisement";
       }
@@ -6555,6 +6605,7 @@ export default {
       console.log("Selected Items:", newChanges);
       if (this.isPromotionChanged) {
         this.$emit("Unsaved-changes", true);
+        EventBus.emit("Unsaved-changes", true);
       }
     },
     //@change:modelValue="promotionTypeChanged(promotionObj.promotionType)"
@@ -6615,6 +6666,10 @@ export default {
   },
   mounted() {
     window.addEventListener("resize", this.handleResize);
+    EventBus.on(
+      "unsaved-promotion-alert-emitted",
+      this.openUnsavedPromotionAlert
+    );
     // EventBus.on(
     //   "close-property-detail-navigation-drawer",
     //   this.closeNavigationDrawer
@@ -6623,6 +6678,10 @@ export default {
   },
   beforeUnmount() {
     window.removeEventListener("resize", this.handleResize);
+    EventBus.off(
+      "unsaved-promotion-alert-emitted",
+      this.openUnsavedPromotionAlert
+    );
     // EventBus.off(
     //   "close-property-detail-navigation-drawer",
     //   this.closeNavigationDrawer
@@ -6820,6 +6879,7 @@ export default {
             this.$emit("addButtonDisable");
             this.$emit("updatePromotionsList", "NEW");
             this.$emit("Unsaved-changes", false);
+            EventBus.emit("Unsaved-changes", false);
             // this.deletedAttachments.forEach((element) => {
             //   this.deleteDocument(element);
             // });
@@ -6975,6 +7035,7 @@ export default {
             this.finalImage = [];
             this.tempChecklistValues = [];
             this.$emit("Unsaved-changes", false);
+            EventBus.emit("Unsaved-changes", false);
 
             //this.selectedTab = this.promotionObj.promotionId
           },
@@ -7534,6 +7595,7 @@ export default {
 
     cancel() {
       this.setProcessing(false);
+      EventBus.emit("Unsaved-changes", false);
       this.$emit("Unsaved-changes", false);
       this.$emit("addButtonDisable");
       if (this.item.promotionId != "1") {
@@ -8796,7 +8858,7 @@ export default {
                 return `<tr>
         <td style="border: 1px solid #ccc; padding: 5px;">${formattedDate}</td>
         <td style="border: 1px solid #ccc; padding: 5px;">${entry.days}</td>
-        <td style="border: 1px solid #ccc; padding: 5px;">${entry.amount}</td>
+        <td style="border: 1px solid #ccc; padding: 5px;">${entry.amount}$</td>
       </tr>`;
               })
               .join("");
@@ -9475,6 +9537,14 @@ export default {
       }
 
       return false;
+    },
+
+    openUnsavedPromotionAlert() {
+      this.viewUnsavedPromotionAlertDialog = true;
+      console.log(
+        "openUnsavedPromotionAlert",
+        this.viewUnsavedPromotionAlertDialog
+      );
     },
 
     // getIsPromotionChanged() {
