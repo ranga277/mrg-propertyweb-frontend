@@ -619,6 +619,11 @@
                   <!-- <span v-else>{{ "---" }}</span> -->
                 </div>
               </template>
+              <template v-slot:[`item.addressTown`]="{ item }">
+                <div>
+                  {{ item.addressTown ? item.addressTown : '---' }}
+                </div>
+              </template>
             </v-data-table>
 
             <!-- <v-row> -->
@@ -1296,7 +1301,8 @@ export default {
             { title: "Seller No.", key: "sellerMobile", minWidth: "100px" },
             // { title: "Project Name", key: "projectName", minWidth: "200px" },
             // { title: "Address", key: "address", minWidth: "100px" },
-            { title: "Area/City", key: "locationCity" },
+            // { title: "Area/City", key: "locationCity" },
+            { title: "Town", key: "addressTown" },
             // { title: "Seller Status", key: "ownership", minWidth: "200px" },
             {
               title: "Property Grade",
@@ -1353,7 +1359,8 @@ export default {
             { title: "Seller No.", key: "sellerMobile", minWidth: "100px" },
             // { title: "Project Name", key: "projectName", minWidth: "200px" },
             // { title: "Address", key: "address", minWidth: "200px" },
-            { title: "Area/City", key: "locationCity" },
+            { title: "Town", key: "addressTown" },
+            // { title: "Area/City", key: "locationCity" },
             // { title: "Seller Status", key: "ownership", minWidth: "200px" },
             {
               title: "Property Grade",
