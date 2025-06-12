@@ -42,7 +42,10 @@
       </v-row> -->
       <div
         class="main-v-card-border-color-class"
-        style="border-radius: 10px; background-color: white"
+        :style="{
+    borderRadius: '10px',
+    backgroundColor: (propertyDetailObj.status === 'READY_TO_SELL' && (!propertyDetailObj.commissionAgreementStatus || !propertyDetailObj.propertyInspectionStatus || !propertyDetailObj.propertyGrade || !propertyDetailObj.locationVerified)) ? '#FFCCCC' : 'white'
+  }"
         v-if="!showOnlySubTabs"
       >
         <v-row

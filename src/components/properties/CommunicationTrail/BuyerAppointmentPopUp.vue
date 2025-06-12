@@ -609,10 +609,21 @@ export default {
       if (newVal === "bimsaraHO") {
         this.buyerLocationObj.locationLatitude = 6.918645239515895;
         this.buyerLocationObj.locationLongitude = 79.89480650658733;
-        this.setLocation(
-          this.buyerLocationObj.locationLatitude,
-          this.buyerLocationObj.locationLongitude
-        );
+
+        const locationLinePrefix = "<b>- Buyer meeting location :</b> ";
+        const locationLine = `${locationLinePrefix}Bimsara HO`;
+
+        const lines = this.eventData.description
+          ? this.eventData.description.split("<br>")
+          : [];
+
+        const updatedLines = lines
+          .filter((line) => !line.startsWith(locationLinePrefix))
+          .filter((line) => line.trim() !== "");
+          
+        updatedLines.push(locationLine);
+
+      this.eventData.description = updatedLines.join("<br>");
       } else if (newVal === "setLocation") {
         this.buyerLocationPinValue = "";
         this.buyerLocationObj = {

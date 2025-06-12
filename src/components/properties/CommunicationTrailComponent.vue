@@ -1593,7 +1593,8 @@ export default {
       }
       const date = new Date(datetimeStart);
 
-      date.setTime(date.getTime() + 3600000 * 6.5);
+      // date.setTime(date.getTime() + 3600000 * 6.5);
+      date.setTime(date.getTime() + (3600000 * 5.5) + (60000 * 45));
 
       let datetimeEnd = eventData.endTime
         ? `${eventData.startDate}T${eventData.endTime}:00`
