@@ -973,8 +973,16 @@ export default {
       this.cAStatus = this.$route.query.cAStatus;
       this.inspectionStatus = this.$route.query.inspectionStatus;
       this.itemsPerPage = this.$route.query.itemsPerPage;
+       this.filters = this.$route.query.filters
+      ? JSON.parse(this.$route.query.filters)
+      : null;
+    if (this.filters) {
+      this.isAccordionOpen = true;
+    }
       this.searchEnterClicked(this.$route.query.page);
     }
+
+   
     this.$router.replace({
       query: {
         // ...this.$route.query, // keep existing searchStr, page, etc.
@@ -1159,7 +1167,7 @@ export default {
       this.filteredStatus = null;
       this.cAStatus = "";
       this.inspectionStatus = "";
-      this.resetFilters();
+      // this.resetFilters();
       this.setListDataHeaders(this.tabValue);
       this.getListData(this.tabValue);
     },
@@ -1400,9 +1408,11 @@ export default {
       }
     },
     openSelectedRowDialog(event, row) {
+      console.log("PASSING FILTERS>>>", this.filters);
       event;
       this.$router.push({
-        path: "/properties/" + row.item.pid + "/" + row.item.propertyClass,
+        // path: "/properties/" + row.item.pid + "/" + row.item.propertyClass,
+        name: "PropertiesDetailsPage",
         query: {
           last: "p_d",
           searchStr: this.searchStr,
@@ -1411,6 +1421,11 @@ export default {
           inspectionStatus: this.inspectionStatus,
           page: this.currentPage,
           itemsPerPage: this.itemsPerPage,
+          filters: this.filters ? JSON.stringify(this.filters) : "",
+        },
+        params: {
+          id: row.item.pid,
+          class: row.item.propertyClass,
         },
       });
     },
@@ -2510,7 +2525,7 @@ export default {
           },
         ];
       }
-      aFilters = [...xFilters, ...aFilters,...priceFilters];
+      aFilters = [...xFilters, ...aFilters, ...priceFilters];
 
       return aFilters;
     },
