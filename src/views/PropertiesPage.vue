@@ -252,6 +252,7 @@
                 style="border-right: 1px solid #cbcbcb; flex: 1 0 auto"
               >
                 <v-text-field
+                  :disabled="isAccordionOpen"
                   variant="plain"
                   density="compact"
                   hide-details
@@ -973,16 +974,15 @@ export default {
       this.cAStatus = this.$route.query.cAStatus;
       this.inspectionStatus = this.$route.query.inspectionStatus;
       this.itemsPerPage = this.$route.query.itemsPerPage;
-       this.filters = this.$route.query.filters
-      ? JSON.parse(this.$route.query.filters)
-      : null;
-    if (this.filters) {
-      this.isAccordionOpen = true;
-    }
+      this.filters = this.$route.query.filters
+        ? JSON.parse(this.$route.query.filters)
+        : null;
+      if (this.filters) {
+        this.isAccordionOpen = true;
+      }
       this.searchEnterClicked(this.$route.query.page);
     }
 
-   
     this.$router.replace({
       query: {
         // ...this.$route.query, // keep existing searchStr, page, etc.
@@ -1052,10 +1052,17 @@ export default {
         this.getListData(this.tabValue);
       },
     },
+    isAccordionOpen(val) {
+      if (val) {
+        this.resetFilter();
+      }
+    },
   },
   methods: {
     ...mapActions(["setProcessing"]),
-
+    clearSearchStr() {
+      this.searchStr = "";
+    },
     async processItems() {
       if (this.items && this.items.length > 0) {
         console.log("Processing");
