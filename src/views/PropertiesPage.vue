@@ -252,6 +252,7 @@
                 style="border-right: 1px solid #cbcbcb; flex: 1 0 auto"
               >
                 <v-text-field
+                  :disabled="isAccordionOpen"
                   variant="plain"
                   density="compact"
                   hide-details
@@ -618,6 +619,11 @@
                   <!-- <span v-else>{{ "---" }}</span> -->
                 </div>
               </template>
+              <template v-slot:[`item.addressTown`]="{ item }">
+                <div>
+                  {{ item.addressTown ? item.addressTown : '---' }}
+                </div>
+              </template>
             </v-data-table>
 
             <!-- <v-row> -->
@@ -973,8 +979,15 @@ export default {
       this.cAStatus = this.$route.query.cAStatus;
       this.inspectionStatus = this.$route.query.inspectionStatus;
       this.itemsPerPage = this.$route.query.itemsPerPage;
+      this.filters = this.$route.query.filters
+        ? JSON.parse(this.$route.query.filters)
+        : null;
+      if (this.filters) {
+        this.isAccordionOpen = true;
+      }
       this.searchEnterClicked(this.$route.query.page);
     }
+
     this.$router.replace({
       query: {
         // ...this.$route.query, // keep existing searchStr, page, etc.
@@ -1044,10 +1057,17 @@ export default {
         this.getListData(this.tabValue);
       },
     },
+    isAccordionOpen(val) {
+      if (val) {
+        this.resetFilter();
+      }
+    },
   },
   methods: {
     ...mapActions(["setProcessing"]),
-
+    clearSearchStr() {
+      this.searchStr = "";
+    },
     async processItems() {
       if (this.items && this.items.length > 0) {
         console.log("Processing");
@@ -1159,7 +1179,7 @@ export default {
       this.filteredStatus = null;
       this.cAStatus = "";
       this.inspectionStatus = "";
-      this.resetFilters();
+      // this.resetFilters();
       this.setListDataHeaders(this.tabValue);
       this.getListData(this.tabValue);
     },
@@ -1281,7 +1301,8 @@ export default {
             { title: "Seller No.", key: "sellerMobile", minWidth: "100px" },
             // { title: "Project Name", key: "projectName", minWidth: "200px" },
             // { title: "Address", key: "address", minWidth: "100px" },
-            { title: "Area/City", key: "locationCity" },
+            // { title: "Area/City", key: "locationCity" },
+            { title: "Town", key: "addressTown" },
             // { title: "Seller Status", key: "ownership", minWidth: "200px" },
             {
               title: "Property Grade",
@@ -1338,7 +1359,8 @@ export default {
             { title: "Seller No.", key: "sellerMobile", minWidth: "100px" },
             // { title: "Project Name", key: "projectName", minWidth: "200px" },
             // { title: "Address", key: "address", minWidth: "200px" },
-            { title: "Area/City", key: "locationCity" },
+            { title: "Town", key: "addressTown" },
+            // { title: "Area/City", key: "locationCity" },
             // { title: "Seller Status", key: "ownership", minWidth: "200px" },
             {
               title: "Property Grade",
@@ -1400,9 +1422,11 @@ export default {
       }
     },
     openSelectedRowDialog(event, row) {
+      console.log("PASSING FILTERS>>>", this.filters);
       event;
       this.$router.push({
-        path: "/properties/" + row.item.pid + "/" + row.item.propertyClass,
+        // path: "/properties/" + row.item.pid + "/" + row.item.propertyClass,
+        name: "PropertiesDetailsPage",
         query: {
           last: "p_d",
           searchStr: this.searchStr,
@@ -1411,6 +1435,11 @@ export default {
           inspectionStatus: this.inspectionStatus,
           page: this.currentPage,
           itemsPerPage: this.itemsPerPage,
+          filters: this.filters ? JSON.stringify(this.filters) : "",
+        },
+        params: {
+          id: row.item.pid,
+          class: row.item.propertyClass,
         },
       });
     },
@@ -2510,7 +2539,7 @@ export default {
           },
         ];
       }
-      aFilters = [...xFilters, ...aFilters,...priceFilters];
+      aFilters = [...xFilters, ...aFilters, ...priceFilters];
 
       return aFilters;
     },

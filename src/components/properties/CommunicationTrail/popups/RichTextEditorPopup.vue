@@ -159,7 +159,6 @@ export default {
 
   methods: {
     loadData() {
-      console.log("PPPPPPP", JSON.stringify(this.items));
       if (this.items) {
         const propItems = JSON.parse(JSON.stringify(this.items));
         if (this.documentType === RichTextEditorEnums.CLAUSE_AGREEMENT) {

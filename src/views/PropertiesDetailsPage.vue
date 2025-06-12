@@ -172,6 +172,9 @@ export default {
     }
   },
   mounted() {
+    //  const filters = this.$route.query.filters
+    // ? JSON.parse(this.$route.query.filters)
+    // : null;
     EventBus.on(
       "property-project-detail-obj-emitted",
       this.projectDetailsEmitted
@@ -184,6 +187,16 @@ export default {
       this.projectDetailsEmitted
     );
     EventBus.off("property-detail-obj-emitted", this.propertyDetailsEmitted);
+  },
+  props: ['filters'],
+
+  watch: {
+    filters: {
+      deep: true,
+      handler(newVal) {
+        console.log("FILTERS>>>>>",newVal);
+      },
+    },
   },
 
   methods: {
@@ -237,7 +250,7 @@ export default {
               cAStatus: this.$route.query.cAStatus,
               inspectionStatus: this.$route.query.inspectionStatus,
               page: this.$route.query.page,
-              itemsPerPage: this.$route.query.itemsPerPage
+              itemsPerPage: this.$route.query.itemsPerPage,
             },
           });
           break;
@@ -299,7 +312,7 @@ export default {
         case "p_d":
           console.log(this.$route.params.class, this.$route.query),
             this.$router.push({
-              path: "/properties",
+              name: "PropertiesPage",
               query: {
                 type: this.$route.params.class,
                 searchStr: this.$route.query.searchStr,
@@ -307,7 +320,11 @@ export default {
                 cAStatus: this.$route.query.cAStatus,
                 inspectionStatus: this.$route.query.inspectionStatus,
                 page: this.$route.query.page,
-                itemsPerPage: this.$route.query.itemsPerPage
+                itemsPerPage: this.$route.query.itemsPerPage,
+                filters: this.$route.query.filters
+              },
+              params: {
+                filters: this.filters, // custom object
               },
             });
           break;
