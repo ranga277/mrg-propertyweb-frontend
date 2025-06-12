@@ -433,7 +433,7 @@
 
                           <td>
                             <v-btn
-                            v-if="canUpdate"
+                              v-if="canUpdate"
                               @click="deleteRow('dateTimes', index)"
                               class="main-txt-color-class"
                               flat
@@ -957,7 +957,7 @@
 
                           <td>
                             <v-btn
-                            v-if="canUpdate"
+                              v-if="canUpdate"
                               @click="deleteRow('DemographicsEntryList', index)"
                               class="main-txt-color-class"
                               flat
@@ -3127,7 +3127,6 @@
                       promotionObj.checklist.completed ||
                       isSTAFF
                     "
-                    
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Number of Boards and Size Decided
@@ -6827,7 +6826,7 @@ export default {
           this.promotionObj.publishTime = 0;
         }
         console.log("DateTimes Array", this.dateTimes);
-        
+
         if (this.promotionObj.promotionType == "Paper Advertisement") {
           this.promotionObj.adSchedule = this.dates.map(
             (date) => new Date(date).getTime() / 1000
@@ -6854,20 +6853,17 @@ export default {
         this.promotionObj.socialMediaFrequency = this.frequencyList;
         this.promotionObj.demographics = this.DemographicsEntryList;
         this.promotionObj.promotionPlanId = this.promotionPlanId;
-        if (this.promotionObj.promotionType == "E-flyer") {
-          this.promotionObj.adSchedule = this.dateTimes.map(
-            ({ date, time }) => {
-              const dateTimeString = `${date}T${time}:00`; // Make it ISO 8601 format
-              const unixTimestamp = Math.floor(
-                new Date(dateTimeString).getTime() / 1000
-              );
-              return unixTimestamp;
-            }
-          );
+        if (this.promotionObj.promotionType === "E-flyer") {
+  this.promotionObj.adSchedule = this.dateTimes.map(({ date, time }) => {
+    const dateTimeString = `${date} ${time}`; // "YYYY-MM-DD HH:mm:ss"
+    const unixTimestamp = Math.floor(
+      new Date(dateTimeString).getTime() / 1000
+    );
+    return unixTimestamp;
+  });
 
-          console.log("Converted adSchedule:", this.promotionObj.adSchedule);
-          //this.promotionObj.publishTime = 0;
-        }
+  console.log("Converted adSchedule:", this.promotionObj.adSchedule);
+}
         const options = {
           data: this.promotionObj,
           id: this.pid,
@@ -6898,7 +6894,7 @@ export default {
 
     update() {
       //console.log("CHecklist:::::::::", this.promotionObj);
-
+      console.log("socialMediaFrequency", this.frequencyList);
       if (this.$refs.formPromotion.validate()) {
         this.setProcessing(true);
         if (this.promotionObj.adContent) {
@@ -6970,7 +6966,7 @@ export default {
         if (this.promotionObj.promotionType != "E-flyer") {
           this.promotionObj.publishTime = 0;
         }
-        
+
         if (this.promotionObj.promotionType == "Paper Advertisement") {
           this.promotionObj.adSchedule = this.dates.map(
             (date) => new Date(date).getTime() / 1000
@@ -6995,23 +6991,22 @@ export default {
         }
 
         this.promotionObj.socialMediaFrequency = this.frequencyList;
+        console.log("socialMediaFrequency", this.frequencyList);
         this.promotionObj.demographics = this.DemographicsEntryList;
         this.promotionObj.promotionPlanId = this.promotionPlanId;
         console.log("DateTimes Array", this.dateTimes);
-        if (this.promotionObj.promotionType == "E-flyer") {
-          this.promotionObj.adSchedule = this.dateTimes.map(
-            ({ date, time }) => {
-              const dateTimeString = `${date}T${time}:00`; // Make it ISO 8601 format
-              const unixTimestamp = Math.floor(
-                new Date(dateTimeString).getTime() / 1000
-              );
-              return unixTimestamp;
-            }
-          );
+        if (this.promotionObj.promotionType === "E-flyer") {
+  this.promotionObj.adSchedule = this.dateTimes.map(({ date, time }) => {
+    const dateTimeString = `${date} ${time}`; // "YYYY-MM-DD HH:mm:ss"
+    const unixTimestamp = Math.floor(
+      new Date(dateTimeString).getTime() / 1000
+    );
+    return unixTimestamp;
+  });
 
-          console.log("Converted adSchedule:", this.promotionObj.adSchedule);
-          //this.promotionObj.publishTime = 0;
-        }
+  console.log("Converted adSchedule:", this.promotionObj.adSchedule);
+}
+
         // this.promotionObj.designCost = this.tempDesignCost.toLocaleString('en-US');
         // this.promotionObj.publisingCost = 0;
         const options = {
@@ -7683,6 +7678,10 @@ export default {
           //     ? new Date(this.promotionObj.publishDate * 1000)
           //     : null;
           console.log("Get Promotion: this.promotionObj", this.promotionObj);
+          console.log(
+            "socialMediaFrequency",
+            this.promotionObj.socialMediaFrequency
+          );
           this.selectedDemographics = this.promotionObj.demographics;
           this.selectedCarrier = this.promotionObj.carrier;
           this.selectedTargetAudience = this.promotionObj.targetAudience;
@@ -7815,13 +7814,25 @@ export default {
             this.promotionObj.adSchedule &&
             this.promotionObj.adSchedule.length > 0
           ) {
-            if (this.promotionObj.promotionType == "E-flyer") {
-              this.dateTimes = this.promotionObj.adSchedule.map((timestamp) => {
-                const dateObj = new Date(timestamp * 1000); // Convert to milliseconds
-                const date = dateObj.toISOString().split("T")[0]; // "YYYY-MM-DD"
-                const time = dateObj.toTimeString().slice(0, 5); // "HH:MM"
-                return { date, time };
-              });
+            if (this.promotionObj.promotionType === "E-flyer") {
+              console.log("Ad schedule dateTimes:", this.promotionObj.adSchedule);
+  this.dateTimes = this.promotionObj.adSchedule.map((timestamp) => {
+    if (timestamp === 0) {
+      return { date: null, time: null };
+    }
+
+    const dateObj = new Date(timestamp * 1000);
+
+    const date = dateObj.toLocaleDateString('en-CA'); // YYYY-MM-DD in local time
+    const hours = String(dateObj.getHours()).padStart(2, '0');
+    const minutes = String(dateObj.getMinutes()).padStart(2, '0');
+    const time = `${hours}:${minutes}`;
+
+    // Return a new object — do not mutate timestamp
+    return { date, time };
+  });
+
+
 
               console.log("Converted dateTimes:", this.dateTimes);
             }
@@ -7831,7 +7842,7 @@ export default {
               );
             }
           } else {
-            this.dateTimes = [];
+            this.dates = [];
           }
           this.editor = this.promotionObj.adContent.text;
           console.log("AAAAAAA", this.dates);
@@ -7840,16 +7851,16 @@ export default {
             this.promotionObj.socialMediaFrequency.length > 0
           ) {
             this.frequencyList = this.promotionObj.socialMediaFrequency;
-              this.promotionObj.socialMediaFrequency.map((timestamp) => {
-                const dateObj = new Date(timestamp.startDate * 1000); // Convert to milliseconds
-                const date = dateObj.toISOString().split("T")[0]; // "YYYY-MM-DD"
-                timestamp.startDate = date;
-              });
+            this.promotionObj.socialMediaFrequency.map((timestamp) => {
+              const dateObj = new Date(timestamp.startDate * 1000); // Convert to milliseconds
+              const date = dateObj.toLocaleDateString('en-CA');
+              //const date = dateObj.toISOString().split("T")[0]; // "YYYY-MM-DD"
+              timestamp.startDate = date;
+            });
 
-              console.log("Converted frequency:", this.frequencyList);
-            
+            console.log("Converted frequency:", this.frequencyList);
           } else {
-            this.dateTimes = [];
+            this.frequencyList = [];
           }
         },
         (error) => {
@@ -8838,6 +8849,7 @@ export default {
                 <li><strong>Site Name:</strong> ${this.promotionObj.siteName}</li>
               </ul>
               <p>Please proceed with the publication process.</p>
+              <p><strong>Heading:</strong> ${this.promotionObj.adContent.heading}</p>
               <p><strong>Ad Content:</strong> ${this.promotionObj.adContent.text}</p>
               <p>Regards,<br/>${this.getUser.username}</p>
             `;
@@ -8859,6 +8871,7 @@ export default {
       <li><strong>Frequency:</strong> ${frequency}</li>
     </ul>
     <p>Please proceed with the publication process.</p>
+    <p><strong>Heading:</strong> ${this.promotionObj.adContent.heading}</p>
     <p><strong>Ad Content:</strong> ${this.promotionObj.adContent.text}</p>
     <p>Regards,<br/>${this.getUser.username}</p>
   `;
@@ -8867,19 +8880,19 @@ export default {
 
           case "Social Media": {
             const frequencyRows = this.frequencyList
-  .map((entry) => {
-    //const date = new Date(Number(entry.startDate) * 1000); // <== Fix here
-    // const dd = String(date.getDate()).padStart(2, '0');
-    // const mm = String(date.getMonth() + 1).padStart(2, '0');
-    // const yyyy = date.getFullYear();
-    // const formattedDate = `${dd}-${mm}-${yyyy}`;
-    return `<tr>
+              .map((entry) => {
+                //const date = new Date(Number(entry.startDate) * 1000); // <== Fix here
+                // const dd = String(date.getDate()).padStart(2, '0');
+                // const mm = String(date.getMonth() + 1).padStart(2, '0');
+                // const yyyy = date.getFullYear();
+                // const formattedDate = `${dd}-${mm}-${yyyy}`;
+                return `<tr>
       <td style="border: 1px solid #ccc; padding: 5px;">${entry.startDate}</td>
       <td style="border: 1px solid #ccc; padding: 5px;">${entry.days}</td>
       <td style="border: 1px solid #ccc; padding: 5px;">${entry.amount}</td>
     </tr>`;
-  })
-  .join("");
+              })
+              .join("");
             const frequencyTable = `
     <table style="border-collapse: collapse; width: 100%; margin-top: 10px;">
       <thead>
