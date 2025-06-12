@@ -433,7 +433,7 @@
 
                           <td>
                             <v-btn
-                            v-if="canUpdate"
+                              v-if="canUpdate"
                               @click="deleteRow('dateTimes', index)"
                               class="main-txt-color-class"
                               flat
@@ -957,7 +957,7 @@
 
                           <td>
                             <v-btn
-                            v-if="canUpdate"
+                              v-if="canUpdate"
                               @click="deleteRow('DemographicsEntryList', index)"
                               class="main-txt-color-class"
                               flat
@@ -2099,7 +2099,7 @@
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Ads Removed (after campaign or upon successful deal)
+                    Ads Removed
                   </div>
                 </div>
               </v-col>
@@ -3127,7 +3127,6 @@
                       promotionObj.checklist.completed ||
                       isSTAFF
                     "
-                    
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Number of Boards and Size Decided
@@ -3418,7 +3417,7 @@
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Informed Owners by Email (Include photos if possible)
+                    Informed Owners by Email
                   </div>
                 </div>
               </v-col>
@@ -3562,8 +3561,7 @@
                     :readonly="isSTAFF"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Signage Complies with Local Regulatory Standards (e.g.
-                    Permissions, Safety Standards)
+                    Signage Complies with Local Regulatory Standards
                   </div>
                 </div>
               </v-col>
@@ -3967,8 +3965,7 @@
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Distribution Plan Finalised (when, where and who will
-                    distribute)
+                    Distribution Plan Finalised
                   </div>
                 </div>
               </v-col>
@@ -4128,7 +4125,7 @@
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Ads Scheduled (Dates, Times Specified)
+                    Ads Scheduled
                   </div>
                 </div>
               </v-col>
@@ -4507,7 +4504,7 @@
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Ad Link/Flyer Emailed to Owners (If available)
+                    Ad Link/Flyer Emailed to Owners
                   </div>
                 </div>
               </v-col>
@@ -4673,8 +4670,7 @@
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Google Ads Conversion Tracking Set (to measure inquiries,
-                    calls, or form submissions)
+                    Google Ads Conversion Tracking Set
                   </div>
                 </div>
               </v-col>
@@ -4874,7 +4870,7 @@
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Ad Link Emailed to Owners (If available)
+                    Ad Link Emailed to Owners
                   </div>
                 </div>
               </v-col>
@@ -4915,8 +4911,7 @@
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Product Updated as ‘Sold’ (Price Hidden) (Upon Deal
-                    Completion)
+                    Product Updated as ‘Sold’
                   </div>
                 </div>
               </v-col>
@@ -4956,8 +4951,7 @@
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Google Review Included in Product Description (if Desired
-                    and Possible)
+                    Google Review Included in Product Description
                   </div>
                 </div>
               </v-col>
@@ -5306,7 +5300,7 @@
     v-model="viewAttachmentsDialog"
     persistent
     max-width="1000"
-    max-height="700"
+    max-height="600"
   >
     <v-card>
       <v-toolbar color="primaryColor" density="compact" :flat="true">
@@ -5315,7 +5309,7 @@
         <v-btn icon="mdi-close" @click="viewAttachmentsDialog = false"></v-btn>
         <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
       </v-toolbar>
-      <v-card-text class="mt-4 pb-0">
+      <v-card-text class="mt-4 pb-0 flex-grow-1" style="overflow-y: auto">
         <div
           style="
             display: flex;
@@ -5381,30 +5375,7 @@
               </div>
             </v-col>
           </v-row>
-          <div
-            class="pa-3 list-wrapper-background-color"
-            style="border-top: 1px solid #cbcbcb"
-          >
-            <div
-              style="
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                height: 100%;
-                gap: 5%;
-              "
-            >
-              <v-btn
-                variant="outlined"
-                :color="btnColor"
-                width="200px"
-                style="background-color: white; font-weight: bold"
-                @click="saveImageOrder"
-                :disabled="!canUpdate"
-                >Save Image Order</v-btn
-              >
-            </div>
-          </div>
+
           <!-- <div
             class="d-flex align-center"
             style="margin-top: 10px; margin-bottom: 10px"
@@ -5522,29 +5493,17 @@
                     </v-data-table> -->
         </div>
       </v-card-text>
-      <!-- <v-card-actions class="px-9 pb-4 mt-5">
+      <v-card-actions class="px-9 pb-4 mt-5 justify-center">
         <v-btn
-          color="#B12721"
-          width="200px"
-          class="px-4"
           variant="outlined"
-          rounded
-          @click="closePropertyImagesDialog"
-        >
-          Cancel
-        </v-btn>
-        <v-spacer></v-spacer>
-        <v-btn
-          color="#B12721"
-          class="px-4"
+          :color="btnColor"
           width="200px"
-          variant="flat"
-          rounded
-          @click="addPropertyImageToAttchments"
+          style="background-color: white; font-weight: bold"
+          @click="saveImageOrder"
+          :disabled="!canUpdate"
+          >Save Image Order</v-btn
         >
-          Confirm
-        </v-btn>
-      </v-card-actions> -->
+      </v-card-actions>
     </v-card>
   </v-dialog>
   <v-dialog
@@ -6827,7 +6786,7 @@ export default {
           this.promotionObj.publishTime = 0;
         }
         console.log("DateTimes Array", this.dateTimes);
-        
+
         if (this.promotionObj.promotionType == "Paper Advertisement") {
           this.promotionObj.adSchedule = this.dates.map(
             (date) => new Date(date).getTime() / 1000
@@ -6854,10 +6813,10 @@ export default {
         this.promotionObj.socialMediaFrequency = this.frequencyList;
         this.promotionObj.demographics = this.DemographicsEntryList;
         this.promotionObj.promotionPlanId = this.promotionPlanId;
-        if (this.promotionObj.promotionType == "E-flyer") {
+        if (this.promotionObj.promotionType === "E-flyer") {
           this.promotionObj.adSchedule = this.dateTimes.map(
             ({ date, time }) => {
-              const dateTimeString = `${date}T${time}:00`; // Make it ISO 8601 format
+              const dateTimeString = `${date} ${time}`; // "YYYY-MM-DD HH:mm:ss"
               const unixTimestamp = Math.floor(
                 new Date(dateTimeString).getTime() / 1000
               );
@@ -6866,7 +6825,6 @@ export default {
           );
 
           console.log("Converted adSchedule:", this.promotionObj.adSchedule);
-          //this.promotionObj.publishTime = 0;
         }
         const options = {
           data: this.promotionObj,
@@ -6898,7 +6856,7 @@ export default {
 
     update() {
       //console.log("CHecklist:::::::::", this.promotionObj);
-
+      console.log("socialMediaFrequency", this.frequencyList);
       if (this.$refs.formPromotion.validate()) {
         this.setProcessing(true);
         if (this.promotionObj.adContent) {
@@ -6970,7 +6928,7 @@ export default {
         if (this.promotionObj.promotionType != "E-flyer") {
           this.promotionObj.publishTime = 0;
         }
-        
+
         if (this.promotionObj.promotionType == "Paper Advertisement") {
           this.promotionObj.adSchedule = this.dates.map(
             (date) => new Date(date).getTime() / 1000
@@ -6995,13 +6953,14 @@ export default {
         }
 
         this.promotionObj.socialMediaFrequency = this.frequencyList;
+        console.log("socialMediaFrequency", this.frequencyList);
         this.promotionObj.demographics = this.DemographicsEntryList;
         this.promotionObj.promotionPlanId = this.promotionPlanId;
         console.log("DateTimes Array", this.dateTimes);
-        if (this.promotionObj.promotionType == "E-flyer") {
+        if (this.promotionObj.promotionType === "E-flyer") {
           this.promotionObj.adSchedule = this.dateTimes.map(
             ({ date, time }) => {
-              const dateTimeString = `${date}T${time}:00`; // Make it ISO 8601 format
+              const dateTimeString = `${date} ${time}`; // "YYYY-MM-DD HH:mm:ss"
               const unixTimestamp = Math.floor(
                 new Date(dateTimeString).getTime() / 1000
               );
@@ -7010,8 +6969,8 @@ export default {
           );
 
           console.log("Converted adSchedule:", this.promotionObj.adSchedule);
-          //this.promotionObj.publishTime = 0;
         }
+
         // this.promotionObj.designCost = this.tempDesignCost.toLocaleString('en-US');
         // this.promotionObj.publisingCost = 0;
         const options = {
@@ -7116,6 +7075,9 @@ export default {
             //this.finalImage = [];
 
             this.getPromotion();
+
+            this.$emit("Unsaved-changes", false);
+            EventBus.emit("Unsaved-changes", false);
             //this.finalImage = [];
             //this.selectedTab = this.promotionObj.promotionId
           },
@@ -7632,7 +7594,11 @@ export default {
             console.log(res.data);
             this.Alert.success("Promotion deleted!", true);
             //this.$emit("updatePromotionsList"), this.setProcessing(false);
+            this.$emit("Unsaved-changes", false);
+            EventBus.emit("Unsaved-changes", false);
             this.$emit("updatePromotionsList", "DELETE OCCURED");
+
+            
           },
           (error) => {
             console.log(error);
@@ -7683,6 +7649,10 @@ export default {
           //     ? new Date(this.promotionObj.publishDate * 1000)
           //     : null;
           console.log("Get Promotion: this.promotionObj", this.promotionObj);
+          console.log(
+            "socialMediaFrequency",
+            this.promotionObj.socialMediaFrequency
+          );
           this.selectedDemographics = this.promotionObj.demographics;
           this.selectedCarrier = this.promotionObj.carrier;
           this.selectedTargetAudience = this.promotionObj.targetAudience;
@@ -7815,11 +7785,24 @@ export default {
             this.promotionObj.adSchedule &&
             this.promotionObj.adSchedule.length > 0
           ) {
-            if (this.promotionObj.promotionType == "E-flyer") {
+            if (this.promotionObj.promotionType === "E-flyer") {
+              console.log(
+                "Ad schedule dateTimes:",
+                this.promotionObj.adSchedule
+              );
               this.dateTimes = this.promotionObj.adSchedule.map((timestamp) => {
-                const dateObj = new Date(timestamp * 1000); // Convert to milliseconds
-                const date = dateObj.toISOString().split("T")[0]; // "YYYY-MM-DD"
-                const time = dateObj.toTimeString().slice(0, 5); // "HH:MM"
+                if (timestamp === 0) {
+                  return { date: null, time: null };
+                }
+
+                const dateObj = new Date(timestamp * 1000);
+
+                const date = dateObj.toLocaleDateString("en-CA"); // YYYY-MM-DD in local time
+                const hours = String(dateObj.getHours()).padStart(2, "0");
+                const minutes = String(dateObj.getMinutes()).padStart(2, "0");
+                const time = `${hours}:${minutes}`;
+
+                // Return a new object — do not mutate timestamp
                 return { date, time };
               });
 
@@ -7831,7 +7814,7 @@ export default {
               );
             }
           } else {
-            this.dateTimes = [];
+            this.dates = [];
           }
           this.editor = this.promotionObj.adContent.text;
           console.log("AAAAAAA", this.dates);
@@ -7840,16 +7823,16 @@ export default {
             this.promotionObj.socialMediaFrequency.length > 0
           ) {
             this.frequencyList = this.promotionObj.socialMediaFrequency;
-              this.promotionObj.socialMediaFrequency.map((timestamp) => {
-                const dateObj = new Date(timestamp.startDate * 1000); // Convert to milliseconds
-                const date = dateObj.toISOString().split("T")[0]; // "YYYY-MM-DD"
-                timestamp.startDate = date;
-              });
+            this.promotionObj.socialMediaFrequency.map((timestamp) => {
+              const dateObj = new Date(timestamp.startDate * 1000); // Convert to milliseconds
+              const date = dateObj.toLocaleDateString("en-CA");
+              //const date = dateObj.toISOString().split("T")[0]; // "YYYY-MM-DD"
+              timestamp.startDate = date;
+            });
 
-              console.log("Converted frequency:", this.frequencyList);
-            
+            console.log("Converted frequency:", this.frequencyList);
           } else {
-            this.dateTimes = [];
+            this.frequencyList = [];
           }
         },
         (error) => {
@@ -8838,6 +8821,7 @@ export default {
                 <li><strong>Site Name:</strong> ${this.promotionObj.siteName}</li>
               </ul>
               <p>Please proceed with the publication process.</p>
+              <p><strong>Heading:</strong> ${this.promotionObj.adContent.heading}</p>
               <p><strong>Ad Content:</strong> ${this.promotionObj.adContent.text}</p>
               <p>Regards,<br/>${this.getUser.username}</p>
             `;
@@ -8859,6 +8843,7 @@ export default {
       <li><strong>Frequency:</strong> ${frequency}</li>
     </ul>
     <p>Please proceed with the publication process.</p>
+    <p><strong>Heading:</strong> ${this.promotionObj.adContent.heading}</p>
     <p><strong>Ad Content:</strong> ${this.promotionObj.adContent.text}</p>
     <p>Regards,<br/>${this.getUser.username}</p>
   `;
@@ -8867,19 +8852,19 @@ export default {
 
           case "Social Media": {
             const frequencyRows = this.frequencyList
-  .map((entry) => {
-    //const date = new Date(Number(entry.startDate) * 1000); // <== Fix here
-    // const dd = String(date.getDate()).padStart(2, '0');
-    // const mm = String(date.getMonth() + 1).padStart(2, '0');
-    // const yyyy = date.getFullYear();
-    // const formattedDate = `${dd}-${mm}-${yyyy}`;
-    return `<tr>
+              .map((entry) => {
+                //const date = new Date(Number(entry.startDate) * 1000); // <== Fix here
+                // const dd = String(date.getDate()).padStart(2, '0');
+                // const mm = String(date.getMonth() + 1).padStart(2, '0');
+                // const yyyy = date.getFullYear();
+                // const formattedDate = `${dd}-${mm}-${yyyy}`;
+                return `<tr>
       <td style="border: 1px solid #ccc; padding: 5px;">${entry.startDate}</td>
       <td style="border: 1px solid #ccc; padding: 5px;">${entry.days}</td>
       <td style="border: 1px solid #ccc; padding: 5px;">${entry.amount}</td>
     </tr>`;
-  })
-  .join("");
+              })
+              .join("");
             const frequencyTable = `
     <table style="border-collapse: collapse; width: 100%; margin-top: 10px;">
       <thead>

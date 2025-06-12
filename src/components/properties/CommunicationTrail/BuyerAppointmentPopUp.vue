@@ -195,12 +195,12 @@
               </v-row> -->
 
             <!-- Location Selection -->
-            <v-row class="d-flex ma-1">
+            <!-- <v-row class="d-flex ma-1">
               <div class="mr-3 d-flex align-center">
                 <label class="mr-r"
                   ><strong
                     ><span class="mr-1">Location</span>
-                    <!-- <span style="color: red">*</span> -->
+                    <span style="color: red">*</span>
                   </strong></label
                 >
               </div>
@@ -244,13 +244,13 @@
               </div>
             </v-row>
             <v-row class="ma-1" v-if="selectedLocation === 'setLocation'">
-              <!-- <input type="text" placeholder="Google Maps Location Coordinates" style="
+              <input type="text" placeholder="Google Maps Location Coordinates" style="
                     width: 100% ;
                     height: 40px;
                     border: none;
                     outline: none;
                     box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-                  " class="rounded-lg pa-2" /> -->
+                  " class="rounded-lg pa-2" />
 
               <v-textarea
                 class="custom-error-field"
@@ -272,15 +272,49 @@
                 @click="onClickLocationPin('DEFAULT')"
                 >mdi-map-marker-outline</v-icon
               >
-            </v-row>
-            <v-row class="ma-1 mt-2">
+            </v-row> -->
+            <v-row class="d-flex ma-1">
               <div class="mr-3 d-flex align-center">
+                <label class="mr-r"
+                  ><strong
+                    ><span class="mr-1">Buyer Meeting Location</span>
+                    <!-- <span style="color: red">*</span> -->
+                  </strong></label
+                >
+              </div>
+
+              <div class="mr-3 d-flex align-center">
+                <input
+                  type="radio"
+                  id="bimsaraHO"
+                  name="location"
+                  value="bimsaraHO"
+                  style="accent-color: red; height: 18px; width: 18px"
+                  v-model="selectedLocation"
+                />
+                <label for="bimsaraHO" class="ma-1">Bimsara HO</label>
+              </div>
+
+              <div class="mr-3 d-flex align-center">
+                <input
+                  type="radio"
+                  id="setLocation"
+                  name="location"
+                  value="setLocation"
+                  style="accent-color: red; height: 18px; width: 18px"
+                  v-model="selectedLocation"
+                />
+                <label for="setLocation" class="ma-1">Set The Location</label>
+              </div>
+            </v-row>
+            <v-row class="ma-1 mt-2" v-if="selectedLocation === 'setLocation'">
+              <!-- <div class="mr-3 d-flex align-center">
                 <label class="mr-r"
                   ><strong
                     ><span class="mr-1">Buyer Meeting Location</span>
                   </strong></label
                 >
-              </div>
+              </div> -->
 
               <v-textarea
                 class="custom-error-field"
@@ -425,7 +459,7 @@ export default {
       localDialogVisible: false,
       showLoactionsDialog: false,
       selectedLocationObj: {},
-      selectedLocationType: "DEFAULT",
+      selectedLocationType: "BUYER",
       buyerLocationObj: {
         locationLatitude: null,
         locationLongitude: null,
@@ -540,25 +574,44 @@ export default {
       this.buyerLocationPinValue = newVal; // Update the value reactively
     },
 
+    // selectedLocation(newVal) {
+    //   if (newVal === "propertyLocation") {
+    //     this.eventData.requestObj.locationLatitude =
+    //       this.propertyDetailObj.locationLatitude;
+    //     this.eventData.requestObj.locationLongitude =
+    //       this.propertyDetailObj.locationLongitude;
+    //     this.setLocation(
+    //       this.eventData.requestObj.locationLatitude,
+    //       this.eventData.requestObj.locationLongitude
+    //     );
+    //   } else if (newVal === "bimsaraHO") {
+    //     this.eventData.requestObj.locationLatitude = 6.918645239515895;
+    //     this.eventData.requestObj.locationLongitude = 79.89480650658733;
+    //     this.setLocation(
+    //       this.eventData.requestObj.locationLatitude,
+    //       this.eventData.requestObj.locationLongitude
+    //     );
+    //   } else if (newVal === "setLocation") {
+    //     const locationLinePrefix = "<b>- Location Pin :</b> ";
+
+    //     const lines = this.eventData.description
+    //       ? this.eventData.description.split("<br>")
+    //       : [];
+
+    //     const updatedLines = lines
+    //       .filter((line) => !line.startsWith(locationLinePrefix))
+    //       .filter((line) => line.trim() !== "");
+
+    //     this.eventData.description = updatedLines.join("<br>");
+    //   }
+    // },
     selectedLocation(newVal) {
-      if (newVal === "propertyLocation") {
-        this.eventData.requestObj.locationLatitude =
-          this.propertyDetailObj.locationLatitude;
-        this.eventData.requestObj.locationLongitude =
-          this.propertyDetailObj.locationLongitude;
-        this.setLocation(
-          this.eventData.requestObj.locationLatitude,
-          this.eventData.requestObj.locationLongitude
-        );
-      } else if (newVal === "bimsaraHO") {
-        this.eventData.requestObj.locationLatitude = 6.918645239515895;
-        this.eventData.requestObj.locationLongitude = 79.89480650658733;
-        this.setLocation(
-          this.eventData.requestObj.locationLatitude,
-          this.eventData.requestObj.locationLongitude
-        );
-      } else if (newVal === "setLocation") {
-        const locationLinePrefix = "<b>- Location Pin :</b> ";
+      if (newVal === "bimsaraHO") {
+        this.buyerLocationObj.locationLatitude = 6.918645239515895;
+        this.buyerLocationObj.locationLongitude = 79.89480650658733;
+
+        const locationLinePrefix = "<b>- Buyer meeting location :</b> ";
+        const locationLine = `${locationLinePrefix}Bimsara HO`;
 
         const lines = this.eventData.description
           ? this.eventData.description.split("<br>")
@@ -568,6 +621,35 @@ export default {
           .filter((line) => !line.startsWith(locationLinePrefix))
           .filter((line) => line.trim() !== "");
           
+        updatedLines.push(locationLine);
+
+      this.eventData.description = updatedLines.join("<br>");
+      } else if (newVal === "setLocation") {
+        this.buyerLocationPinValue = "";
+        this.buyerLocationObj = {
+          locationLatitude: null,
+          locationLongitude: null,
+          locationCity: "",
+          province: "",
+          district: "",
+          dsDivision: "",
+          isLocationCanShare: false,
+          addressAssessmentNo: "",
+          addressStreetName: "",
+          addressTown: null,
+          localAuthorityArea: "",
+        };
+
+        const locationLinePrefix = "<b>- Buyer meeting location :</b> ";
+
+        const lines = this.eventData.description
+          ? this.eventData.description.split("<br>")
+          : [];
+
+        const updatedLines = lines
+          .filter((line) => !line.startsWith(locationLinePrefix))
+          .filter((line) => line.trim() !== "");
+
         this.eventData.description = updatedLines.join("<br>");
       }
     },
@@ -626,8 +708,14 @@ export default {
         buyer: this.appointmentDetails.buyer.displayText,
         // meetingLocation: this.propertyDetailObj.meetingLocation
       };
+      this.eventData.requestObj.locationLatitude =
+        this.propertyDetailObj.locationLatitude;
+      this.eventData.requestObj.locationLongitude =
+        this.propertyDetailObj.locationLongitude;
+      const googleMapsLink = `https://www.google.com/maps?q=${this.eventData.requestObj.locationLatitude},${this.eventData.requestObj.locationLongitude}`;
 
       this.eventData.description =
+        `<b>- Location Pin :</b> <a href="${googleMapsLink}" target="_blank">${googleMapsLink}</a><br>` +
         `<b>- Address:</b> ${dataObj.address}<br>` +
         `<b>- Inspection details:</b> ${dataObj.inspectionDetails}<br>` +
         `<b>- Property ID:</b> ${dataObj.propertyId}<br>` +

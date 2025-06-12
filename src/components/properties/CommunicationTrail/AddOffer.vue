@@ -556,13 +556,14 @@ export default {
             console.log("Error creating event:", error);
           }
         );
-      } else {
-        EventBus.emit("showToast", {
-          type: "error",
-          message: "Buyer PRIMARY email is not set",
-          toastId: "00003",
-        });
-      }
+      } 
+      // else {
+      //   EventBus.emit("showToast", {
+      //     type: "error",
+      //     message: "Buyer PRIMARY email is not set",
+      //     toastId: "00003",
+      //   });
+      // }
     },
     sendNotification() {
       let toEmail = [...this.currentUserEmails, ...this.ceoEmails];
@@ -637,13 +638,14 @@ export default {
             console.log("Error creating event:", error);
           }
         );
-      } else {
-        EventBus.emit("showToast", {
-          type: "error",
-          message: "Buyer PRIMARY email is not set",
-          toastId: "00003",
-        });
-      }
+      } 
+      // else {
+      //   EventBus.emit("showToast", {
+      //     type: "error",
+      //     message: "Buyer PRIMARY email is not set",
+      //     toastId: "00003",
+      //   });
+      // }
     },
     searchGoogleForm() {
       this.userEmail = sessionStorage.getItem("userEmail")
@@ -778,15 +780,16 @@ export default {
 
         if (this.buyerPrimaryEmail.length > 0) {
           this.emailTo = this.buyerPrimaryEmail;
-        } else {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: "Buyer PRIMARY email is not set",
-            toastId: "00003",
-          });
+        } 
+        // else {
+        //   EventBus.emit("showToast", {
+        //     type: "error",
+        //     message: "Buyer PRIMARY email is not set",
+        //     toastId: "00003",
+        //   });
 
-          return;
-        }
+        //   return;
+        // }
         this.buyerCCEmail = this.buyer.buyerEmails
           .filter((email) => email.type === "CC")
           .map((email) => email.name);
@@ -795,14 +798,15 @@ export default {
           this.ccTo = this.buyerCCEmail;
           console.log(this.ccTo);
         }
-      } else {
-        EventBus.emit("showToast", {
-          type: "error",
-          message: "Buyer PRIMARY email is not set",
-          toastId: "00003",
-        });
-        return;
-      }
+      } 
+      // else {
+      //   EventBus.emit("showToast", {
+      //     type: "error",
+      //     message: "Buyer PRIMARY email is not set",
+      //     toastId: "00003",
+      //   });
+      //   return;
+      // }
     },
     getStaffList() {
       const options = {
