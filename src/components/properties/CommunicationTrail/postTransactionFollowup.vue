@@ -281,8 +281,8 @@ export default {
         googleFeedbackReceivedTenat: false,
       };
       this.listId = null;
-      this.landlordEmail = null;
-      this.tenantEmail = null;
+      // this.landlordEmail = null;
+      // this.tenantEmail = null;
       this.selectedItem = null;
       this.selectedType = null;
       this.showRichTextEditorPopup = false;
@@ -427,6 +427,7 @@ export default {
     },
     openRichTextEditor(type) {
       this.selectedType = type;
+      console.log("TYPE", type, "landlordEmail", this.landlordEmail, "tenantEmail", this.tenantEmail);
       if (type == CommonEnums.LANDLORD_EMAIL) {
         this.selectedItem = this.landlordEmail;
       } else if (type == CommonEnums.TENANT_EMAIL) {
