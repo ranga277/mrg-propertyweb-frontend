@@ -982,9 +982,9 @@ export default {
       this.filters = this.$route.query.filters
         ? JSON.parse(this.$route.query.filters)
         : null;
-      if (this.filters) {
-        this.isAccordionOpen = true;
-      }
+      // if (this.filters) {
+      //   this.isAccordionOpen = true;
+      // }
       this.searchEnterClicked(this.$route.query.page);
     }
 
