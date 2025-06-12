@@ -2099,7 +2099,7 @@
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Ads Removed (after campaign or upon successful deal)
+                    Ads Removed
                   </div>
                 </div>
               </v-col>
@@ -3417,7 +3417,7 @@
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Informed Owners by Email (Include photos if possible)
+                    Informed Owners by Email
                   </div>
                 </div>
               </v-col>
@@ -3561,8 +3561,7 @@
                     :readonly="isSTAFF"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Signage Complies with Local Regulatory Standards (e.g.
-                    Permissions, Safety Standards)
+                    Signage Complies with Local Regulatory Standards
                   </div>
                 </div>
               </v-col>
@@ -3966,8 +3965,7 @@
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Distribution Plan Finalised (when, where and who will
-                    distribute)
+                    Distribution Plan Finalised
                   </div>
                 </div>
               </v-col>
@@ -4127,7 +4125,7 @@
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Ads Scheduled (Dates, Times Specified)
+                    Ads Scheduled
                   </div>
                 </div>
               </v-col>
@@ -4506,7 +4504,7 @@
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Ad Link/Flyer Emailed to Owners (If available)
+                    Ad Link/Flyer Emailed to Owners
                   </div>
                 </div>
               </v-col>
@@ -4672,8 +4670,7 @@
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Google Ads Conversion Tracking Set (to measure inquiries,
-                    calls, or form submissions)
+                    Google Ads Conversion Tracking Set
                   </div>
                 </div>
               </v-col>
@@ -4873,7 +4870,7 @@
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Ad Link Emailed to Owners (If available)
+                    Ad Link Emailed to Owners
                   </div>
                 </div>
               </v-col>
@@ -4914,8 +4911,7 @@
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Product Updated as ‘Sold’ (Price Hidden) (Upon Deal
-                    Completion)
+                    Product Updated as ‘Sold’
                   </div>
                 </div>
               </v-col>
@@ -4955,8 +4951,7 @@
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
-                    Google Review Included in Product Description (if Desired
-                    and Possible)
+                    Google Review Included in Product Description
                   </div>
                 </div>
               </v-col>
@@ -5305,7 +5300,7 @@
     v-model="viewAttachmentsDialog"
     persistent
     max-width="1000"
-    max-height="700"
+    max-height="600"
   >
     <v-card>
       <v-toolbar color="primaryColor" density="compact" :flat="true">
@@ -5314,7 +5309,7 @@
         <v-btn icon="mdi-close" @click="viewAttachmentsDialog = false"></v-btn>
         <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
       </v-toolbar>
-      <v-card-text class="mt-4 pb-0">
+      <v-card-text class="mt-4 pb-0 flex-grow-1" style="overflow-y: auto">
         <div
           style="
             display: flex;
@@ -5380,30 +5375,7 @@
               </div>
             </v-col>
           </v-row>
-          <div
-            class="pa-3 list-wrapper-background-color"
-            style="border-top: 1px solid #cbcbcb"
-          >
-            <div
-              style="
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                height: 100%;
-                gap: 5%;
-              "
-            >
-              <v-btn
-                variant="outlined"
-                :color="btnColor"
-                width="200px"
-                style="background-color: white; font-weight: bold"
-                @click="saveImageOrder"
-                :disabled="!canUpdate"
-                >Save Image Order</v-btn
-              >
-            </div>
-          </div>
+
           <!-- <div
             class="d-flex align-center"
             style="margin-top: 10px; margin-bottom: 10px"
@@ -5521,29 +5493,17 @@
                     </v-data-table> -->
         </div>
       </v-card-text>
-      <!-- <v-card-actions class="px-9 pb-4 mt-5">
+      <v-card-actions class="px-9 pb-4 mt-5 justify-center">
         <v-btn
-          color="#B12721"
-          width="200px"
-          class="px-4"
           variant="outlined"
-          rounded
-          @click="closePropertyImagesDialog"
-        >
-          Cancel
-        </v-btn>
-        <v-spacer></v-spacer>
-        <v-btn
-          color="#B12721"
-          class="px-4"
+          :color="btnColor"
           width="200px"
-          variant="flat"
-          rounded
-          @click="addPropertyImageToAttchments"
+          style="background-color: white; font-weight: bold"
+          @click="saveImageOrder"
+          :disabled="!canUpdate"
+          >Save Image Order</v-btn
         >
-          Confirm
-        </v-btn>
-      </v-card-actions> -->
+      </v-card-actions>
     </v-card>
   </v-dialog>
   <v-dialog
@@ -6854,16 +6814,18 @@ export default {
         this.promotionObj.demographics = this.DemographicsEntryList;
         this.promotionObj.promotionPlanId = this.promotionPlanId;
         if (this.promotionObj.promotionType === "E-flyer") {
-  this.promotionObj.adSchedule = this.dateTimes.map(({ date, time }) => {
-    const dateTimeString = `${date} ${time}`; // "YYYY-MM-DD HH:mm:ss"
-    const unixTimestamp = Math.floor(
-      new Date(dateTimeString).getTime() / 1000
-    );
-    return unixTimestamp;
-  });
+          this.promotionObj.adSchedule = this.dateTimes.map(
+            ({ date, time }) => {
+              const dateTimeString = `${date} ${time}`; // "YYYY-MM-DD HH:mm:ss"
+              const unixTimestamp = Math.floor(
+                new Date(dateTimeString).getTime() / 1000
+              );
+              return unixTimestamp;
+            }
+          );
 
-  console.log("Converted adSchedule:", this.promotionObj.adSchedule);
-}
+          console.log("Converted adSchedule:", this.promotionObj.adSchedule);
+        }
         const options = {
           data: this.promotionObj,
           id: this.pid,
@@ -6996,16 +6958,18 @@ export default {
         this.promotionObj.promotionPlanId = this.promotionPlanId;
         console.log("DateTimes Array", this.dateTimes);
         if (this.promotionObj.promotionType === "E-flyer") {
-  this.promotionObj.adSchedule = this.dateTimes.map(({ date, time }) => {
-    const dateTimeString = `${date} ${time}`; // "YYYY-MM-DD HH:mm:ss"
-    const unixTimestamp = Math.floor(
-      new Date(dateTimeString).getTime() / 1000
-    );
-    return unixTimestamp;
-  });
+          this.promotionObj.adSchedule = this.dateTimes.map(
+            ({ date, time }) => {
+              const dateTimeString = `${date} ${time}`; // "YYYY-MM-DD HH:mm:ss"
+              const unixTimestamp = Math.floor(
+                new Date(dateTimeString).getTime() / 1000
+              );
+              return unixTimestamp;
+            }
+          );
 
-  console.log("Converted adSchedule:", this.promotionObj.adSchedule);
-}
+          console.log("Converted adSchedule:", this.promotionObj.adSchedule);
+        }
 
         // this.promotionObj.designCost = this.tempDesignCost.toLocaleString('en-US');
         // this.promotionObj.publisingCost = 0;
@@ -7111,6 +7075,9 @@ export default {
             //this.finalImage = [];
 
             this.getPromotion();
+
+            this.$emit("Unsaved-changes", false);
+            EventBus.emit("Unsaved-changes", false);
             //this.finalImage = [];
             //this.selectedTab = this.promotionObj.promotionId
           },
@@ -7627,7 +7594,11 @@ export default {
             console.log(res.data);
             this.Alert.success("Promotion deleted!", true);
             //this.$emit("updatePromotionsList"), this.setProcessing(false);
+            this.$emit("Unsaved-changes", false);
+            EventBus.emit("Unsaved-changes", false);
             this.$emit("updatePromotionsList", "DELETE OCCURED");
+
+            
           },
           (error) => {
             console.log(error);
@@ -7815,24 +7786,25 @@ export default {
             this.promotionObj.adSchedule.length > 0
           ) {
             if (this.promotionObj.promotionType === "E-flyer") {
-              console.log("Ad schedule dateTimes:", this.promotionObj.adSchedule);
-  this.dateTimes = this.promotionObj.adSchedule.map((timestamp) => {
-    if (timestamp === 0) {
-      return { date: null, time: null };
-    }
+              console.log(
+                "Ad schedule dateTimes:",
+                this.promotionObj.adSchedule
+              );
+              this.dateTimes = this.promotionObj.adSchedule.map((timestamp) => {
+                if (timestamp === 0) {
+                  return { date: null, time: null };
+                }
 
-    const dateObj = new Date(timestamp * 1000);
+                const dateObj = new Date(timestamp * 1000);
 
-    const date = dateObj.toLocaleDateString('en-CA'); // YYYY-MM-DD in local time
-    const hours = String(dateObj.getHours()).padStart(2, '0');
-    const minutes = String(dateObj.getMinutes()).padStart(2, '0');
-    const time = `${hours}:${minutes}`;
+                const date = dateObj.toLocaleDateString("en-CA"); // YYYY-MM-DD in local time
+                const hours = String(dateObj.getHours()).padStart(2, "0");
+                const minutes = String(dateObj.getMinutes()).padStart(2, "0");
+                const time = `${hours}:${minutes}`;
 
-    // Return a new object — do not mutate timestamp
-    return { date, time };
-  });
-
-
+                // Return a new object — do not mutate timestamp
+                return { date, time };
+              });
 
               console.log("Converted dateTimes:", this.dateTimes);
             }
@@ -7853,7 +7825,7 @@ export default {
             this.frequencyList = this.promotionObj.socialMediaFrequency;
             this.promotionObj.socialMediaFrequency.map((timestamp) => {
               const dateObj = new Date(timestamp.startDate * 1000); // Convert to milliseconds
-              const date = dateObj.toLocaleDateString('en-CA');
+              const date = dateObj.toLocaleDateString("en-CA");
               //const date = dateObj.toISOString().split("T")[0]; // "YYYY-MM-DD"
               timestamp.startDate = date;
             });

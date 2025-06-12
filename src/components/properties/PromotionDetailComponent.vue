@@ -669,6 +669,7 @@ import PromotionTab from "@/components/properties/Promotion/PromotionTab.vue";
 //import PromotionDetailsComponent from "@/components/properties/Promotion/PromotionDetailsComponent.vue";
 //import PromotionsSideBar from "@/components/properties/Promotion/PromotionsSideBar.vue";
 import CommonFunctions from "@/commons/CommonFunctions";
+import EventBus from "@/commons/EventBus";
 
 export default {
   data() {
@@ -1089,6 +1090,7 @@ export default {
           this.promotionObj = findObj;
           this.selectedTab = this.promotionObj.promotionId;
         }
+        EventBus.emit("Unsaved-changes", false);
       }
 
       console.log("selected tab before getlist tab", this.selectedTab);
