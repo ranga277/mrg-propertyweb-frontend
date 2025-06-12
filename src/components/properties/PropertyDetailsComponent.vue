@@ -44,7 +44,7 @@
         class="main-v-card-border-color-class"
         :style="{
     borderRadius: '10px',
-    backgroundColor: (propertyDetailObj.status === 'READY_TO_SELL' && (!propertyDetailObj.commissionAgreementStatus || !propertyDetailObj.propertyInspectionStatus || !propertyDetailObj.propertyGrade || !propertyDetailObj.locationVerified)) ? '#FFCCCC' : 'white'
+    backgroundColor: (propertyDetailObj.status === 'READY_TO_SELL' && (propertyDetailObj.commissionAgreementStatus !== 'Signed'  || !propertyDetailObj.propertyInspectionStatus || !propertyDetailObj.propertyGrade || !propertyDetailObj.locationVerified)) ? '#FFCCCC' : 'white'
   }"
         v-if="!showOnlySubTabs"
       >
