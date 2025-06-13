@@ -3832,7 +3832,7 @@
                       !promotionObj.checklist.quotationCalled ||
                       !promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.photographsSelected ||
-                      !promotionObj.checklist.readyToPublish ||
+                      promotionObj.checklist.readyToPublish ||
                       promotionObj.checklist.orderGiven ||
                       promotionObj.checklist.distributionPlanFinished ||
                       promotionObj.checklist.distributionStarted ||
@@ -4906,7 +4906,6 @@
                       !promotionObj.checklist.emailed ||
                       promotionObj.checklist.googleReviewIncluded ||
                       promotionObj.checklist.campaignEnded ||
-                      !canUpdat ||
                       isSTAFF
                     "
                   ></v-checkbox>
@@ -6336,6 +6335,7 @@ export default {
       viewAddDateTimeDialog: false,
       newDateTime: {},
       viewUnsavedPromotionAlertDialog: false,
+      isAdContentTextChanged: false,
     };
   },
   props: {
@@ -6351,16 +6351,6 @@ export default {
   computed: {
     ...mapGetters(["getUser"]),
     isPromotionChanged() {
-      // console.log(
-      //   "PromotionObj publishTime",
-      //   new Date(
-      //     `${new Date().toISOString().split("T")[0]}T${
-      //       this.promotionObj.publishTime
-      //     }`
-      //   ).getTime() / 1000
-      // );
-      //console.log("prePublishTime", this.prePublishTime);
-      //console.log("PromotionObj publishTime 0", this.promotionObj.publishTime);
       if (this.item.promotionId != 1) {
         return (
           this.promotionObj.promotionType != this.item.promotionType ||
@@ -6369,7 +6359,8 @@ export default {
           this.promotionObj.platformName != this.item.platformName ||
           this.promotionObj.siteName != this.item.siteName ||
           this.promotionObj.adSize != this.item.adSize ||
-          (this.promotionObj.adSchedule &&
+          (this.promotionObj.promotionType == "Paper Advertisement" &&
+            this.promotionObj.adSchedule &&
             this.dates.length != this.promotionObj.adSchedule.length) ||
           (this.promotionObj.promotionType == "E-flyer" &&
             this.promotionObj.adSchedule &&
@@ -6384,7 +6375,17 @@ export default {
           //       (newAtt) => newAtt.value == prev.value
           //     )
           // ) ||
-          !this.isScheduleChanged ||
+
+          // console.log(
+          //   "PromotionObj publishTime",
+          //   new Date(
+          //     `${new Date().toISOString().split("T")[0]}T${
+          //       this.promotionObj.publishTime
+          //     }`
+          //   ).getTime() / 1000
+          // );
+          //console.log("prePublishTime", this.prePublishTime);
+          //console.log("PromotionObj publishTime 0", this.promotionObj.publishTime);
           // (this.promotionObj.publishDate != null &&
           //   (this.promotionObj.promotionType == "Paper Advertisement" ||
           //     this.promotionObj.promotionType == "Website Advertisement" ||
@@ -6394,6 +6395,20 @@ export default {
           //     this.item.publishDate) ||
           // (this.promotionObj.publishDate == 0 &&
           //   this.promotionObj.publishDate != null) ||
+          // (this.prePublishTime == 0 &&
+          //   this.promotionObj.promotionType == "E-flyer" &&
+          //   this.promotionObj.publishTime != this.prePublishTime) ||
+          // (this.prePublishTime != 0 &&
+          //   this.promotionObj.promotionType == "E-flyer" &&
+          //   new Date(
+          //     `${new Date().toISOString().split("T")[0]}T${
+          //       this.promotionObj.publishTime
+          //     }`
+          //   ).getTime() /
+          //     1000 !=
+          //     this.prePublishTime) ||
+
+          //!this.isScheduleChanged ||
 
           ((this.promotionObj.promotionType ==
             "Website Advertisement Promotions" ||
@@ -6421,18 +6436,6 @@ export default {
               this.item.destributionMethod) ||
           (this.promotionObj.promotionType == "Brochure" &&
             this.selectedTargetAudience != this.item.targetAudience) ||
-          (this.prePublishTime == 0 &&
-            this.promotionObj.promotionType == "E-flyer" &&
-            this.promotionObj.publishTime != this.prePublishTime) ||
-          (this.prePublishTime != 0 &&
-            this.promotionObj.promotionType == "E-flyer" &&
-            new Date(
-              `${new Date().toISOString().split("T")[0]}T${
-                this.promotionObj.publishTime
-              }`
-            ).getTime() /
-              1000 !=
-              this.prePublishTime) ||
           this.promotionObj.designCost !=
             (typeof this.tempDesignCost === "string"
               ? Math.round(parseFloat(this.tempDesignCost.replace(/,/g, "")))
@@ -6444,17 +6447,25 @@ export default {
                 )
               : Math.round(this.tempPublishingCost)) ||
           this.promotionObj.quantity != this.item.quantity ||
-          //         (this.promotionObj.adContent.text &&
-          // this.promotionObj.adContent.text != this.item.adContent.text) ||
+          (this.promotionObj.adContent &&
+            this.item.adContent &&
+            this.item.adContent.text != this.promotionObj.adContent.text) ||
+          (this.promotionObj.adContent &&
+            this.item.adContent &&
+            this.promotionObj.adContent.heading !=
+              this.item.adContent.heading) ||
+          this.isAdContentTextChanged ||
           this.isfinalAdImageChanged() ||
           this.isattachnemt ||
-          (this.tempChecklistValues.length &&
-            Object.values(this.promotionObj.checklist).some(
-              (val) => val === true
-            ))
+          this.tempChecklistValues.length != 0
+          // (this.tempChecklistValues.length != 0 &&
+          //   Object.values(this.promotionObj.checklist).some(
+          //     (val) => val === true
+          //   ))
         );
         //}
       } else {
+        //Creating NEW
         this.$emit("Unsaved-changes", true);
         EventBus.emit("Unsaved-changes", true);
         return true;
@@ -6512,10 +6523,12 @@ export default {
     },
   },
   watch: {
-    selectedTab: function (val) {
+    selectedTab: async function (val) {
       if (val && val == this.item.promotionId) {
         if (this.item.promotionId != 1) {
-          this.getPromotion();
+          await this.getPromotion();
+          this.$emit("Unsaved-changes", false);
+          EventBus.emit("Unsaved-changes", false);
         }
       }
     },
@@ -6607,7 +6620,7 @@ export default {
     //   this.item.publishDate != 0 ? new Date(this.item.publishDate) : null;
     if (this.item.promotionId != 1) {
       console.log("CREATED:", this.item);
-      this.getPromotion();
+      await this.getPromotion();
     }
     if (this.promotionObj.promotionType == "Paper Advertisement") {
       await this.getCommon(CommonEnums.PROMOTION_PAPER_NAMES);
@@ -6844,6 +6857,7 @@ export default {
             //   this.deleteDocument(element);
             // });
             //this.getPromotion();
+            this.isAdContentTextChanged = false;
             this.setProcessing(false);
           },
           (err) => {
@@ -6996,6 +7010,7 @@ export default {
             this.getPromotion();
             this.finalImage = [];
             this.tempChecklistValues = [];
+            this.isAdContentTextChanged = false;
             this.$emit("Unsaved-changes", false);
             EventBus.emit("Unsaved-changes", false);
 
@@ -7597,8 +7612,7 @@ export default {
             this.$emit("Unsaved-changes", false);
             EventBus.emit("Unsaved-changes", false);
             this.$emit("updatePromotionsList", "DELETE OCCURED");
-
-            
+            this.isAdContentTextChanged = false;
           },
           (error) => {
             console.log(error);
@@ -7614,7 +7628,7 @@ export default {
       }
     },
 
-    getPromotion() {
+    async getPromotion() {
       //this.setProcessing(true);
       // const dateEpoch = new Date(this.promotionObj.publishDate).getTime();
       // this.promotionObj.publishDate = dateEpoch;
@@ -7720,6 +7734,8 @@ export default {
             await this.getCommon(CommonEnums.PROMOTION_PAPER_ADSIZES);
             if (this.promotionObj.checklist.contentApproved === true) {
               this.canUpdate = false;
+            } else {
+              this.canUpdate = true;
             }
           }
           if (this.promotionObj.promotionType == "Website Advertisement") {
@@ -7728,6 +7744,8 @@ export default {
             console.log("AAAAAAA", this.promotionObj.checklist.headingApproved);
             if (this.promotionObj.checklist.headingApproved === true) {
               this.canUpdate = false;
+            } else {
+              this.canUpdate = true;
             }
           }
           if (
@@ -7741,6 +7759,8 @@ export default {
             if (this.promotionObj.checklist.headingApproved === true) {
               console.log("PROMOTION_WEB_PROMOTION_SITE_NAMES");
               this.canUpdate = false;
+            } else {
+              this.canUpdate = true;
             }
           }
           if (this.promotionObj.promotionType == "Social Media") {
@@ -7751,6 +7771,8 @@ export default {
             );
             if (this.promotionObj.checklist.budgetChecked === true) {
               this.canUpdate = false;
+            } else {
+              this.canUpdate = true;
             }
           }
           if (this.promotionObj.promotionType == "Onsite-Sign Board") {
@@ -7759,6 +7781,8 @@ export default {
             );
             if (this.promotionObj.checklist.siteInspected === true) {
               this.canUpdate = false;
+            } else {
+              this.canUpdate = true;
             }
           }
           if (this.promotionObj.promotionType == "Brochure") {
@@ -7768,17 +7792,23 @@ export default {
             );
             if (this.promotionObj.checklist.targetedAudienceDecided === true) {
               this.canUpdate = false;
+            } else {
+              this.canUpdate = true;
             }
           }
           if (this.promotionObj.promotionType == "E-flyer") {
             await this.getCommon(CommonEnums.PROMOTION_EFLYER_CARRIER);
             if (this.promotionObj.checklist.adScheduled === true) {
               this.canUpdate = false;
+            } else {
+              this.canUpdate = true;
             }
           }
           if (this.promotionObj.promotionType == "Google Ads") {
             if (this.promotionObj.checklist.contentApproved === true) {
               this.canUpdate = false;
+            } else {
+              this.canUpdate = true;
             }
           }
           if (
@@ -7945,6 +7975,11 @@ export default {
           this.canUpdate = false;
         }
       }
+      const checklist = this.promotionObj.checklist || {};
+      const anyChecklistTrue = Object.values(checklist).some(
+        (value) => value === true
+      );
+      this.canUpdate = !anyChecklistTrue;
     },
 
     // getImage(documentId){
@@ -8774,6 +8809,7 @@ export default {
       this.adTemplateDialog = false;
     },
     saveAdTemplateDialog() {
+      this.isAdContentTextChanged = true;
       this.promotionObj.adContent.text = this.editor;
       this.adTemplateDialog = false;
     },
