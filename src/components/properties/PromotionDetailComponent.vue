@@ -134,10 +134,12 @@
                                     align-items: left;
                                   "
                                 >
-                                  <span class="tab-text" >
-                                    {{ item.paperName }} ({{item.promotionId}})
+                                  <span class="tab-text">
+                                    {{ item.paperName }} ({{
+                                      item.promotionId
+                                    }})
                                   </span>
-                                  
+
                                   <v-icon class="ml-2 mr-0"
                                     >mdi-chevron-right</v-icon
                                   >
@@ -193,7 +195,7 @@
                                   "
                                 >
                                   <span class="tab-text">
-                                    {{ item.siteName }} ({{item.promotionId}})
+                                    {{ item.siteName }} ({{ item.promotionId }})
                                   </span>
                                   <v-icon class="ml-2 mr-0"
                                     >mdi-chevron-right</v-icon
@@ -250,7 +252,7 @@
                                   "
                                 >
                                   <span class="tab-text">
-                                    {{ item.siteName }} ({{item.promotionId}})
+                                    {{ item.siteName }} ({{ item.promotionId }})
                                   </span>
                                   <v-icon class="ml-2 mr-0"
                                     >mdi-chevron-right</v-icon
@@ -306,7 +308,9 @@
                                   "
                                 >
                                   <span class="tab-text">
-                                    {{ item.platformName }} ({{item.promotionId}})
+                                    {{ item.platformName }} ({{
+                                      item.promotionId
+                                    }})
                                   </span>
                                   <v-icon class="ml-2 mr-0"
                                     >mdi-chevron-right</v-icon
@@ -829,32 +833,11 @@ export default {
       this.isUnsavedPromotion = isUnsavedPromotion;
     },
     tabTypeChanged(item) {
-      //const child = this.$refs.childRef;
-      //console.log("childRef", this.$refs.childRef.getIsPromotionChanged());
-  //     if (!this.$refs.childRef) {
-  //       console.warn('Child component not yet mounted!');
-  //       this.selectedTypeTab = item;
-  //       this.expandedTab = item;
-  //   return;
-  //       //popup
-  //       //console.log("Save unsaved Changes", child.isPromotionChanged);
-  //     }
-  //     else if (this.$refs.childRef) {
-  //   // handle unsaved changes
-  //   console.log("Save unsaved Changes", this.$refs.childRef);
-  // }
-  if (this.isUnsavedPromotion) {
-    // handle unsaved changes
-    console.log("Save unsaved Changes", this.isUnsavedPromotion);
-  }
-      else {
-        //this.x = item.promotionId;
-        this.selectedTypeTab = item;
-        this.expandedTab = item;
-        //console.log("No Changes", child.isPromotionChanged);
-        //this.expandTabs = !this.expandTabs;
-        // this.refreshKey = Math.random();
-      }
+      this.selectedTypeTab = item;
+      this.expandedTab = item;
+      //console.log("No Changes", child.isPromotionChanged);
+      //this.expandTabs = !this.expandTabs;
+      // this.refreshKey = Math.random();
     },
     tabChanged(item) {
       //this.x = item.promotionId;
