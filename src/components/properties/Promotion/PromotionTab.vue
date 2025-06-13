@@ -3832,7 +3832,7 @@
                       !promotionObj.checklist.quotationCalled ||
                       !promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.photographsSelected ||
-                      !promotionObj.checklist.readyToPublish ||
+                      promotionObj.checklist.readyToPublish ||
                       promotionObj.checklist.orderGiven ||
                       promotionObj.checklist.distributionPlanFinished ||
                       promotionObj.checklist.distributionStarted ||
@@ -4906,7 +4906,6 @@
                       !promotionObj.checklist.emailed ||
                       promotionObj.checklist.googleReviewIncluded ||
                       promotionObj.checklist.campaignEnded ||
-                      !canUpdat ||
                       isSTAFF
                     "
                   ></v-checkbox>
