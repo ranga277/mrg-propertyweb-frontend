@@ -6458,10 +6458,11 @@ export default {
           this.isAdContentTextChanged ||
           this.isfinalAdImageChanged() ||
           this.isattachnemt ||
-          (this.tempChecklistValues.length != 0 &&
-            Object.values(this.promotionObj.checklist).some(
-              (val) => val === true
-            ))
+          this.tempChecklistValues.length != 0
+          // (this.tempChecklistValues.length != 0 &&
+          //   Object.values(this.promotionObj.checklist).some(
+          //     (val) => val === true
+          //   ))
         );
         //}
       } else {
@@ -7734,6 +7735,8 @@ export default {
             await this.getCommon(CommonEnums.PROMOTION_PAPER_ADSIZES);
             if (this.promotionObj.checklist.contentApproved === true) {
               this.canUpdate = false;
+            } else {
+              this.canUpdate = true;
             }
           }
           if (this.promotionObj.promotionType == "Website Advertisement") {
@@ -7742,6 +7745,8 @@ export default {
             console.log("AAAAAAA", this.promotionObj.checklist.headingApproved);
             if (this.promotionObj.checklist.headingApproved === true) {
               this.canUpdate = false;
+            } else {
+              this.canUpdate = true;
             }
           }
           if (
@@ -7755,6 +7760,8 @@ export default {
             if (this.promotionObj.checklist.headingApproved === true) {
               console.log("PROMOTION_WEB_PROMOTION_SITE_NAMES");
               this.canUpdate = false;
+            } else {
+              this.canUpdate = true;
             }
           }
           if (this.promotionObj.promotionType == "Social Media") {
@@ -7765,6 +7772,8 @@ export default {
             );
             if (this.promotionObj.checklist.budgetChecked === true) {
               this.canUpdate = false;
+            } else {
+              this.canUpdate = true;
             }
           }
           if (this.promotionObj.promotionType == "Onsite-Sign Board") {
@@ -7773,6 +7782,8 @@ export default {
             );
             if (this.promotionObj.checklist.siteInspected === true) {
               this.canUpdate = false;
+            } else {
+              this.canUpdate = true;
             }
           }
           if (this.promotionObj.promotionType == "Brochure") {
@@ -7782,17 +7793,23 @@ export default {
             );
             if (this.promotionObj.checklist.targetedAudienceDecided === true) {
               this.canUpdate = false;
+            } else {
+              this.canUpdate = true;
             }
           }
           if (this.promotionObj.promotionType == "E-flyer") {
             await this.getCommon(CommonEnums.PROMOTION_EFLYER_CARRIER);
             if (this.promotionObj.checklist.adScheduled === true) {
               this.canUpdate = false;
+            } else {
+              this.canUpdate = true;
             }
           }
           if (this.promotionObj.promotionType == "Google Ads") {
             if (this.promotionObj.checklist.contentApproved === true) {
               this.canUpdate = false;
+            } else {
+              this.canUpdate = true;
             }
           }
           if (
@@ -7959,6 +7976,11 @@ export default {
           this.canUpdate = false;
         }
       }
+      const checklist = this.promotionObj.checklist || {};
+      const anyChecklistTrue = Object.values(checklist).some(
+        (value) => value === true
+      );
+      this.canUpdate = !anyChecklistTrue;
     },
 
     // getImage(documentId){
