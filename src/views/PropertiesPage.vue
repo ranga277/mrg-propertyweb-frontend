@@ -1793,7 +1793,7 @@ export default {
           limit: itemsPerPage,
           descending: false,
           filterData: [],
-          orderFields: ["createdAt desc"],
+          orderFields: ["p.createdAt desc"],
         },
       };
       if (itemsPerPage == -1) {
@@ -1803,7 +1803,7 @@ export default {
             limit: this.totalCount,
             descending: false,
             filterData: [],
-            orderFields: ["createdAt desc"],
+            orderFields: ["p.createdAt desc"],
           },
         };
       }
@@ -1816,18 +1816,18 @@ export default {
 
       const baseFilters = [
         {
-          property: "status",
+          property: "p.status",
           value: this.filteredStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
         },
         {
-          property: "commissionAgreementStatus",
+          property: "p.commissionAgreementStatus",
           value: this.cAStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
         {
-          property: "propertyInspectionStatus",
+          property: "p.propertyInspectionStatus",
           value: this.inspectionStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
@@ -1856,12 +1856,12 @@ export default {
       const dataEntryFilters = isDataEntry
         ? [
             {
-              property: "createdBy",
+              property: "p.createdBy",
               value: this.getUser.id,
               operator: this.FilteringOperators.STRING_EQUAL,
             },
             {
-              property: "status",
+              property: "p.status",
               value: PropertyStatusEnums.REGISTERED,
               operator: this.FilteringOperators.STRING_EQUAL,
               groupingOperator: "AND",
@@ -1870,27 +1870,25 @@ export default {
         : [];
 
       const searchFields = [
-        "sellerName",
-        "primaryContactNumber",
-        "locationCity",
-        "addressTown",
+        "s.fullName",
+        "s.primaryContactNumber",
+        "p.locationCity",
+        "h.addressTown",
       ];
 
       const searchFilters = this.isAccordionOpen
         ? []
         : [
             {
-              property: "propertyId",
+              property: "p.propertyId",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
-              group: "search",
               groupingOperator: "AND",
             },
             ...searchFields.map((field) => ({
               property: field,
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
-              group: "search",
               groupingOperator: "OR",
             })),
           ];
@@ -1945,18 +1943,18 @@ export default {
 
       const baseFilters = [
         {
-          property: "status",
+          property: "p.status",
           value: this.filteredStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
         },
         {
-          property: "commissionAgreementStatus",
+          property: "p.commissionAgreementStatus",
           value: this.cAStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
         {
-          property: "propertyInspectionStatus",
+          property: "p.propertyInspectionStatus",
           value: this.inspectionStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
@@ -1985,12 +1983,12 @@ export default {
       const dataEntryFilters = isDataEntry
         ? [
             {
-              property: "createdBy",
+              property: "p.createdBy",
               value: this.getUser.id,
               operator: this.FilteringOperators.STRING_EQUAL,
             },
             {
-              property: "status",
+              property: "p.status",
               value: PropertyStatusEnums.REGISTERED,
               operator: this.FilteringOperators.STRING_EQUAL,
               groupingOperator: "AND",
@@ -1999,27 +1997,24 @@ export default {
         : [];
 
       const searchFields = [
-        "sellerName",
-        "primaryContactNumber",
-        "locationCity",
-        "addressTown",
+        "s.fullName",
+        "s.primaryContactNumber",
+        "p.locationCity",
+        "h.addressTown",
       ];
-
       const searchFilters = this.isAccordionOpen
         ? []
         : [
             {
-              property: "propertyId",
+              property: "p.propertyId",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
-              group: "search",
               groupingOperator: "AND",
             },
             ...searchFields.map((field) => ({
               property: field,
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
-              group: "search",
               groupingOperator: "OR",
             })),
           ];
@@ -2053,7 +2048,7 @@ export default {
           limit: itemsPerPage,
           descending: false,
           filterData: [],
-          orderFields: ["createdAt desc"],
+          orderFields: ["p.createdAt desc"],
         },
       };
       if (itemsPerPage == -1) {
@@ -2063,7 +2058,7 @@ export default {
             limit: this.totalCount,
             descending: false,
             filterData: [],
-            orderFields: ["createdAt desc"],
+            orderFields: ["p.createdAt desc"],
           },
         };
       }
@@ -2076,18 +2071,18 @@ export default {
 
       const baseFilters = [
         {
-          property: "status",
+          property: "p.status",
           value: this.filteredStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
         },
         {
-          property: "commissionAgreementStatus",
+          property: "p.commissionAgreementStatus",
           value: this.cAStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
         {
-          property: "propertyInspectionStatus",
+          property: "p.propertyInspectionStatus",
           value: this.inspectionStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
@@ -2116,12 +2111,12 @@ export default {
       const dataEntryFilters = isDataEntry
         ? [
             {
-              property: "createdBy",
+              property: "p.createdBy",
               value: this.getUser.id,
               operator: this.FilteringOperators.STRING_EQUAL,
             },
             {
-              property: "status",
+              property: "p.status",
               value: PropertyStatusEnums.REGISTERED,
               operator: this.FilteringOperators.STRING_EQUAL,
               groupingOperator: "AND",
@@ -2129,28 +2124,26 @@ export default {
           ]
         : [];
 
-      const searchFields = [
-        "sellerName",
-        "primaryContactNumber",
-        "locationCity",
-        "addressTown",
+     const searchFields = [
+        "s.fullName",
+        "s.primaryContactNumber",
+        "p.locationCity",
+        "l.addressTown",
       ];
 
       const searchFilters = this.isAccordionOpen
         ? []
         : [
             {
-              property: "propertyId",
+              property: "p.propertyId",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
-              group: "search",
               groupingOperator: "AND",
             },
             ...searchFields.map((field) => ({
               property: field,
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
-              group: "search",
               groupingOperator: "OR",
             })),
           ];
@@ -2205,18 +2198,18 @@ export default {
 
       const baseFilters = [
         {
-          property: "status",
+          property: "p.status",
           value: this.filteredStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
         },
         {
-          property: "commissionAgreementStatus",
+          property: "p.commissionAgreementStatus",
           value: this.cAStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
         {
-          property: "propertyInspectionStatus",
+          property: "p.propertyInspectionStatus",
           value: this.inspectionStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
@@ -2245,12 +2238,12 @@ export default {
       const dataEntryFilters = isDataEntry
         ? [
             {
-              property: "createdBy",
+              property: "p.createdBy",
               value: this.getUser.id,
               operator: this.FilteringOperators.STRING_EQUAL,
             },
             {
-              property: "status",
+              property: "p.status",
               value: PropertyStatusEnums.REGISTERED,
               operator: this.FilteringOperators.STRING_EQUAL,
               groupingOperator: "AND",
@@ -2258,28 +2251,26 @@ export default {
           ]
         : [];
 
-      const searchFields = [
-        "sellerName",
-        "primaryContactNumber",
-        "locationCity",
-        "addressTown",
+   const searchFields = [
+        "s.fullName",
+        "s.primaryContactNumber",
+        "p.locationCity",
+        "l.addressTown",
       ];
 
       const searchFilters = this.isAccordionOpen
         ? []
         : [
             {
-              property: "propertyId",
+              property: "p.propertyId",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
-              group: "search",
               groupingOperator: "AND",
             },
             ...searchFields.map((field) => ({
               property: field,
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
-              group: "search",
               groupingOperator: "OR",
             })),
           ];
@@ -2403,32 +2394,28 @@ export default {
 
       let aFilters = [
         {
-          property: "propertyId",
+          property: "p.propertyId",
           value: this.filters.refNo,
           operator: this.FilteringOperators.CONTAINS,
-          group: "search",
           groupingOperator: "AND",
         },
         {
-          property: "sellerName",
+          property: "s.fullName",
           value: this.filters.sellerName,
           operator: this.FilteringOperators.CONTAINS,
           groupingOperator: "AND",
-          group: "search",
         },
         {
-          property: "primaryContactNumber",
+          property: "s.primaryContactNumber",
           value: this.filters.sellerNo,
           operator: this.FilteringOperators.CONTAINS,
           groupingOperator: "AND",
-          group: "search",
         },
         {
-          property: "locationCity",
+          property: "p.locationCity",
           value: this.filters.location,
           operator: this.FilteringOperators.CONTAINS,
           groupingOperator: "AND",
-          group: "search",
         },
         {
           property:
@@ -2441,7 +2428,6 @@ export default {
               : this.filters.landExtentMin,
           operator: this.FilteringOperators.GREATER_THAN_EQUAL,
           groupingOperator: "AND",
-          group: "search",
         },
         {
           property:
@@ -2455,21 +2441,18 @@ export default {
               : this.filters.landExtentMax,
           operator: this.FilteringOperators.LESS_THAN_EQUAL,
           groupingOperator: "AND",
-          group: "search",
         },
         {
-          property: "createdAt",
+          property: "p.createdAt",
           value: dayStart,
           operator: this.FilteringOperators.GREATER_THAN_EQUAL,
           groupingOperator: "AND",
-          group: "search",
         },
         {
-          property: "createdAt",
+          property: "p.createdAt",
           value: dayEnd,
           operator: this.FilteringOperators.LESS_THAN_EQUAL,
           groupingOperator: "AND",
-          group: "search",
         },
       ];
 
@@ -2478,35 +2461,31 @@ export default {
 
       if (this.getUserDetails.transactionType === "SELL") {
         priceFilters.push({
-          property: "price",
+          property: "si.price",
           value: this.filters.priceMin ? this.filters.priceMin : "",
           operator: this.FilteringOperators.GREATER_THAN_EQUAL,
           groupingOperator: "AND",
-          group: "search",
         });
       } else if (this.getUserDetails.transactionType === "RENT") {
         priceFilters.push({
-          property: "rentFee",
+          property: "ri.rentFee",
           value: this.filters.priceMin ? this.filters.priceMin : "",
           operator: this.FilteringOperators.GREATER_THAN_EQUAL,
           groupingOperator: "AND",
-          group: "search",
         });
       } else {
         priceFilters.push(
           {
-            property: "price",
+            property: "si.price",
             value: this.filters.priceMin ? this.filters.priceMin : "",
             operator: this.FilteringOperators.GREATER_THAN_EQUAL,
-            groupingOperator: "OR",
-            group: "search",
+            groupingOperator: "AND",
           },
           {
-            property: "rentFee",
+            property: "ri.rentFee",
             value: this.filters.priceMin ? this.filters.priceMin : "",
             operator: this.FilteringOperators.GREATER_THAN_EQUAL,
-            groupingOperator: "OR",
-            group: "search",
+            groupingOperator: "AND",
           }
         );
       }
@@ -2514,18 +2493,16 @@ export default {
       if (this.tabValue == PropertyTypeEnums.HOUSE) {
         xFilters = [
           {
-            property: "houseAreaSqft",
-            value: this.filters.landExtentMin,
+            property: "h.houseAreaSqft",
+            value: this.filters.areaSqftMin,
             operator: this.FilteringOperators.GREATER_THAN_EQUAL,
             groupingOperator: "AND",
-            group: "search",
           },
           {
-            property: "houseAreaSqft",
-            value: this.filters.landExtentMax,
+            property: "h.houseAreaSqft",
+            value: this.filters.areaSqftMax,
             operator: this.FilteringOperators.LESS_THAN_EQUAL,
             groupingOperator: "AND",
-            group: "search",
           },
         ];
       }
