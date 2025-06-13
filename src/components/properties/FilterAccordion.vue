@@ -63,12 +63,6 @@
                     prepend-inner-icon="$calendar"
                     v-model="filtersData.startDate"
                   ></v-date-input>
-                  <!-- <input
-                    type="date"
-                    v-model="filtersData.startDate"
-                    class="custom-date-input"
-                    placeholder="Start Date"
-                  /> -->
                 </v-col>
               </v-row>
 

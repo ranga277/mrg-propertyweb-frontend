@@ -215,7 +215,7 @@
                   <v-icon style="color: #0b2f74" class="pr-2">
                     mdi-filter-outline
                   </v-icon>
-                  Filter by
+                  Filter by                  
                 </div>
               </div>
 
@@ -621,7 +621,7 @@
               </template>
               <template v-slot:[`item.addressTown`]="{ item }">
                 <div>
-                  {{ item.addressTown ? item.addressTown : '---' }}
+                  {{ item.addressTown ? item.addressTown : "---" }}
                 </div>
               </template>
             </v-data-table>
@@ -982,9 +982,16 @@ export default {
       this.filters = this.$route.query.filters
         ? JSON.parse(this.$route.query.filters)
         : null;
-      // if (this.filters) {
-      //   this.isAccordionOpen = true;
-      // }
+
+      // console.log("filters>>>", JSON.stringify(this.filters));
+      const hasValidFilter = Object.values(this.filters).some((value) => {
+        return value !== "" && value !== null && value !== "0" && value !== 0;
+      });
+
+      // console.log(hasValidFilter);
+      if (hasValidFilter) {
+        this.isAccordionOpen = true;
+      }
       this.searchEnterClicked(this.$route.query.page);
     }
 
@@ -2378,6 +2385,16 @@ export default {
     getAdvancedFilters() {
       if (!this.isAccordionOpen) return [];
 
+      const inputDate = new Date(this.filters.startDate); // parses ISO string
+      const localDate = new Date(
+        inputDate.getFullYear(),
+        inputDate.getMonth(),
+        inputDate.getDate()
+      );
+
+      const dayStart = localDate.getTime() / 1000; // 12:00 AM local time
+      const dayEnd = (localDate.getTime() + 24 * 60 * 60 * 1000 - 1) / 1000; // 11:59:59 PM
+
       let aFilters = [
         {
           property: "propertyId",
@@ -2436,51 +2453,18 @@ export default {
         },
         {
           property: "createdAt",
-          value: this.filters.startDate
-            ? CommonFunctions.dateToEpochSeconds(this.filters.startDate)
-            : null,
+          value: dayStart,
           operator: this.FilteringOperators.GREATER_THAN_EQUAL,
           groupingOperator: "AND",
           group: "search",
         },
-        // {
-        //   property: "createdAt",
-        //   value: CommonFunctions.dateToEpochSeconds(this.filters.endDate)
-        //     ? 0
-        //     : null,
-        //   operator: this.FilteringOperators.LESS_THAN_EQUAL,
-        //   groupingOperator: "AND",
-        //   group: "search",
-        // },
-
-        // {
-        //   property:
-        //     this.getUserDetails.transactionType &&
-        //     this.getUserDetails.transactionType === "SELL"
-        //       ? "price"
-        //       : this.getUserDetails.transactionType &&
-        //         this.getUserDetails.transactionType === "RENT"
-        //       ? "rentFee"
-        //       : "",
-        //   value: this.filters.priceMin ? this.filters.priceMin : "",
-        //   operator: this.FilteringOperators.GREATER_THAN_EQUAL,
-        //   groupingOperator: "AND",
-        //   group: "search",
-        // },
-        // {
-        //   property:
-        //     this.getUserDetails.transactionType &&
-        //     this.getUserDetails.transactionType === "SELL"
-        //       ? "price"
-        //       : this.getUserDetails.transactionType &&
-        //         this.getUserDetails.transactionType === "RENT"
-        //       ? "rentFee"
-        //       : "",
-        //   value: this.filters.priceMax ? this.filters.priceMax : "",
-        //   operator: this.FilteringOperators.LESS_THAN_EQUAL,
-        //   groupingOperator: "AND",
-        //   group: "search",
-        // },
+        {
+          property: "createdAt",
+          value: dayEnd,
+          operator: this.FilteringOperators.LESS_THAN_EQUAL,
+          groupingOperator: "AND",
+          group: "search",
+        },
       ];
 
       let xFilters = [];
