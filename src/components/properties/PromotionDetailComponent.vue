@@ -831,6 +831,7 @@ export default {
     ...mapActions(["setProcessing"]),
     unsavedPromotion(isUnsavedPromotion) {
       this.isUnsavedPromotion = isUnsavedPromotion;
+      this.$emit("Unsaved-changes", true);
     },
     tabTypeChanged(item) {
       this.selectedTypeTab = item;
