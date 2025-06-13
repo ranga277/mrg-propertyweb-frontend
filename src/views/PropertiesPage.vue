@@ -215,7 +215,7 @@
                   <v-icon style="color: #0b2f74" class="pr-2">
                     mdi-filter-outline
                   </v-icon>
-                  Filter by                  
+                  Filter by
                 </div>
               </div>
 
@@ -2384,16 +2384,22 @@ export default {
     },
     getAdvancedFilters() {
       if (!this.isAccordionOpen) return [];
+      let dayStart;
+      let dayEnd;
+      if (this.filters.startDate) {
+        const inputDate = new Date(this.filters.startDate); // parses ISO string
+        const localDate = new Date(
+          inputDate.getFullYear(),
+          inputDate.getMonth(),
+          inputDate.getDate()
+        );
 
-      const inputDate = new Date(this.filters.startDate); // parses ISO string
-      const localDate = new Date(
-        inputDate.getFullYear(),
-        inputDate.getMonth(),
-        inputDate.getDate()
-      );
-
-      const dayStart = localDate.getTime() / 1000; // 12:00 AM local time
-      const dayEnd = (localDate.getTime() + 24 * 60 * 60 * 1000 - 1) / 1000; // 11:59:59 PM
+        dayStart = localDate.getTime() / 1000; // 12:00 AM local time
+        dayEnd = (localDate.getTime() + 24 * 60 * 60 * 1000 - 1) / 1000; // 11:59:59 PM
+      } else {
+        dayStart = null;
+        dayEnd = null;
+      }
 
       let aFilters = [
         {
