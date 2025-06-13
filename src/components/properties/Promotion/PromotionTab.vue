@@ -6309,7 +6309,7 @@ export default {
       NotifyAgentDialog: false,
       agentEmail: "",
       primaryTo: [],
-      emailSubject: "Ready to Publish",
+      emailSubject: "- Ready to Publish",
       emailTempalteDetailBody: "The promotion item is ready to publish.",
       showAddToCommunicationTrailDrawer: false,
       viewAddFrequencyDialog: false,
@@ -8827,6 +8827,7 @@ export default {
 
       if (this.userEmail) {
         var formattedDateTimes = [];
+        this.emailSubject = `${this.propertyDetailObj.propertyId} ${this.promotionObj.promotionType} ${this.promotionObj.promotionId} ${this.emailSubject}`;
 
         switch (this.promotionObj.promotionType) {
           case "Paper Advertisement":
@@ -8979,7 +8980,6 @@ export default {
               <ul>
                 <li><strong>Property ID:</strong> ${this.propertyDetailObj.propertyId}</li>
                 <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
-                <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
                 <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
                 <li><strong>Ad Schedule Dates:</strong><br/>${formattedDateTimes}</li>
               </ul>
