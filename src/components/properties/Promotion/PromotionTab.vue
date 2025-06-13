@@ -7481,7 +7481,7 @@ export default {
 
         case "E-flyer":
           if (
-            this.promotionObj.publishTime != "" &&
+            //this.promotionObj.publishTime != "" &&
             this.promotionObj.dates != [] &&
             this.promotionObj.selectedCarrier != []
             // this.promotionObj.designCost != 0.0 &&
@@ -8898,7 +8898,7 @@ export default {
                 return `<tr>
       <td style="border: 1px solid #ccc; padding: 5px;">${entry.startDate}</td>
       <td style="border: 1px solid #ccc; padding: 5px;">${entry.days}</td>
-      <td style="border: 1px solid #ccc; padding: 5px;">${entry.amount}</td>
+      <td style="border: 1px solid #ccc; padding: 5px;">${entry.amount}$</td>
     </tr>`;
               })
               .join("");
