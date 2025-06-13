@@ -32,6 +32,7 @@
               class="ma-0"
               density="compact"
               show-arrows
+              :disabled="isUnsavedPromotion"
             >
               <template v-slot:tab="{ item }">
                 <v-tab :value="item.promotionPlanId" @click="tabChanged(item)"
@@ -1252,6 +1253,7 @@
       :isPublic="isPublic"
       :isBuyerRequirementMode="isBuyerRequirementMode"
       @updatePromotionsList="getPromotionPlan(promotionPlanObj.promotionPlanId)"
+      @Unsaved-changes="unsavedPromotion"
     />
   </div>
   <!-- </div> -->
@@ -1387,6 +1389,7 @@ export default {
       isOneSelected: true,
       currentPromotionPlanObj: {},
       activatorRef: null,
+      isUnsavedPromotion: false,
     };
   },
   components: {
@@ -1841,11 +1844,11 @@ export default {
               if (!this.selectedPlanTab) {
                 //onload
                 this.getPromotionPlan(
-                  this.promotionPlansList[0].promotionPlanId
+                  this.promotionPlansList[this.promotionPlansList.length-1].promotionPlanId
                 );
                 //this.promotionPlanObj = this.promotionPlansList[0];
                 this.selectedPlanTab =
-                  this.promotionPlansList[0].promotionPlanId;
+                  this.promotionPlansList[this.promotionPlansList.length-1].promotionPlanId;
               } else {
                 // if (this.selectedTab == "DELETE OCCURED") {
                 //   this.promotionObj =
@@ -2594,6 +2597,9 @@ export default {
       //     default:
       //       return [];
       //   }
+    },
+    unsavedPromotion(isUnsavedPromotion) {
+      this.isUnsavedPromotion = isUnsavedPromotion;
     },
     // refresh(obj) {
     //   if (obj) {
