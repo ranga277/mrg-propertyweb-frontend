@@ -7,7 +7,7 @@
             <v-container fluid>
               <!-- Row 1 -->
               <v-row>
-                {{this.getUserDetails.transactionType}}
+                {{ this.getUserDetails.transactionType }}
                 <v-radio-group
                   v-model="rentOrSell"
                   inline
@@ -252,7 +252,8 @@ export default {
   mounted() {
     this.rentOrSell = this.getUserDetails.transactionType;
     if (this.filters.refNo) {
-      this.rentOrSell = this.filters.refNo.slice(0,1)=== 'S'?'SELL':'RENT';
+      this.rentOrSell =
+        this.filters.refNo.slice(0, 1) === "S" ? "SELL" : "RENT";
       this.refPrefix = this.getPropertyPrefix;
       this.refNo = this.filters.refNo.slice(-5);
     }
