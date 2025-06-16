@@ -7,9 +7,14 @@
             <v-container fluid>
               <!-- Row 1 -->
               <v-row>
-                <v-radio-group v-model="rentOrSell" inline @change="formatNumber">
-                  <v-radio label="RENT" value="rent"></v-radio>
-                  <v-radio label="SELL" value="sell"></v-radio>
+                {{this.getUserDetails.transactionType}}
+                <v-radio-group
+                  v-model="rentOrSell"
+                  inline
+                  @change="formatNumber"
+                >
+                  <v-radio label="RENT" value="RENT"></v-radio>
+                  <v-radio label="SELL" value="SELL"></v-radio>
                 </v-radio-group>
               </v-row>
               <v-row dense class="mb-2">
@@ -172,7 +177,10 @@
                   color="#ea0234"
                   variant="text"
                   class="mr-3"
-                  @click="refNo = ''; $emit('reset')"
+                  @click="
+                    refNo = '';
+                    $emit('reset');
+                  "
                 >
                   <v-icon left style="color: #ea0234" class="pr-2"
                     >mdi-replay</v-icon
@@ -212,7 +220,8 @@ export default {
       PropertyTypeEnums,
       UserRoleEnums,
       panel: [0],
-      refNo:null,
+      refNo: null,
+      refPrefix: "",
       startDateMenu: false,
       endDateMenu: false,
       filtersData: { ...this.filters },
@@ -239,6 +248,15 @@ export default {
       ? this.$route.query.type
       : PropertyTypeEnums.APARTMENT;
   },
+
+  mounted() {
+    this.rentOrSell = this.getUserDetails.transactionType;
+    if (this.filters.refNo) {
+      this.rentOrSell = this.filters.refNo.slice(0,1)=== 'S'?'SELL':'RENT';
+      this.refPrefix = this.getPropertyPrefix;
+      this.refNo = this.filters.refNo.slice(-5);
+    }
+  },
   watch: {
     filters: {
       deep: true,
@@ -257,7 +275,8 @@ export default {
     formatNumber() {
       const num = parseInt(this.refNo, 10);
       if (!isNaN(num) && num >= 0 && num <= 99999) {
-        this.filtersData.refNo = this.getPropertyPrefix + num.toString().padStart(5, "0");
+        this.filtersData.refNo =
+          this.getPropertyPrefix + num.toString().padStart(5, "0");
       } else {
         this.filtersData.refNo = "";
       }
