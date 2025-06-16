@@ -782,7 +782,7 @@ import globals from "@/globals";
 import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
 import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
 import EventBus from "@/commons/EventBus";
-import { mapGetters,mapActions } from "vuex";
+import { mapGetters, mapActions } from "vuex";
 import ModifyBuyerPage from "@/components/buyers/ModifyBuyerPage.vue";
 import FilterAccordion from "@/components/properties/FilterAccordion.vue";
 
@@ -2386,22 +2386,25 @@ export default {
     },
     getAdvancedFilters() {
       if (!this.isAccordionOpen) return [];
-      let dayStart;
-      let dayEnd;
-      if (this.filters.startDate) {
-        const inputDate = new Date(this.filters.startDate); // parses ISO string
-        const localDate = new Date(
-          inputDate.getFullYear(),
-          inputDate.getMonth(),
-          inputDate.getDate()
-        );
+      // let dayStart;
+      // let dayEnd;
+      // if (this.filters.startDate) {
+      //   const inputDate = new Date(this.filters.startDate); // parses ISO string
+      //   const localDate = new Date(
+      //     inputDate.getFullYear(),
+      //     inputDate.getMonth(),
+      //     inputDate.getDate()
+      //   );
 
-        dayStart = localDate.getTime() / 1000; // 12:00 AM local time
-        dayEnd = (localDate.getTime() + 24 * 60 * 60 * 1000 - 1) / 1000; // 11:59:59 PM
-      } else {
-        dayStart = null;
-        dayEnd = null;
-      }
+      //   dayStart = localDate.getTime() / 1000; // 12:00 AM local time
+      //   dayEnd = (localDate.getTime() + 24 * 60 * 60 * 1000 - 1) / 1000; // 11:59:59 PM
+      // } else {
+      //   dayStart = null;
+      //   dayEnd = null;
+      // }
+
+      let startEpoch = CommonFunctions.dateToEpochSeconds(this.filters.startDate);
+      let endEpoch =  CommonFunctions.dateToEpochSeconds(this.filters.endDate);
 
       let aFilters = [
         {
@@ -2435,9 +2438,11 @@ export default {
         },
         {
           property:
-            this.tabValue == PropertyTypeEnums.APARTMENT
-              ? "unitAreaSqft"
-              : "h.landAreaPerch",
+            this.tabValue == PropertyTypeEnums.HOUSE
+              ? "h.landAreaPerch"
+              : this.tabValue == PropertyTypeEnums.LAND
+              ? "l.landAreaPerch"
+              : "unitAreaSqft",
           value:
             this.tabValue == PropertyTypeEnums.APARTMENT
               ? this.filters.areaSqftMin
@@ -2447,9 +2452,11 @@ export default {
         },
         {
           property:
-            this.tabValue == PropertyTypeEnums.APARTMENT
-              ? "unitAreaSqft"
-              : "h.landAreaPerch",
+            this.tabValue == PropertyTypeEnums.HOUSE
+              ? "h.landAreaPerch"
+              : this.tabValue == PropertyTypeEnums.LAND
+              ? "l.landAreaPerch"
+              : "unitAreaSqft",
 
           value:
             this.tabValue == PropertyTypeEnums.APARTMENT
@@ -2460,13 +2467,13 @@ export default {
         },
         {
           property: "p.createdAt",
-          value: dayStart,
+          value: startEpoch,
           operator: this.FilteringOperators.GREATER_THAN_EQUAL,
           groupingOperator: "AND",
         },
         {
           property: "p.createdAt",
-          value: dayEnd,
+          value: endEpoch,
           operator: this.FilteringOperators.LESS_THAN_EQUAL,
           groupingOperator: "AND",
         },
@@ -2489,7 +2496,7 @@ export default {
           groupingOperator: "AND",
         });
       } else if (this.getUserDetails.transactionType === "RENT") {
-         priceFilters.push(
+        priceFilters.push(
           {
             property: "ri.rentFee",
             value: this.filters.priceMin ? this.filters.priceMin : "",
@@ -2503,22 +2510,23 @@ export default {
             groupingOperator: "AND",
           }
         );
-      } else {
-        priceFilters.push(
-          {
-            property: "ri.rentFee",
-            value: this.filters.priceMin ? this.filters.priceMin : "",
-            operator: this.FilteringOperators.GREATER_THAN_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "ri.rentFee",
-            value: this.filters.priceMin ? this.filters.priceMin : "",
-            operator: this.FilteringOperators.LESS_THAN_EQUAL,
-            groupingOperator: "AND",
-          }
-        );
-      }
+      } 
+      // else {
+      //   priceFilters.push(
+      //     {
+      //       property: "ri.rentFee",
+      //       value: this.filters.priceMin ? this.filters.priceMin : "",
+      //       operator: this.FilteringOperators.GREATER_THAN_EQUAL,
+      //       groupingOperator: "AND",
+      //     },
+      //     {
+      //       property: "ri.rentFee",
+      //       value: this.filters.priceMin ? this.filters.priceMin : "",
+      //       operator: this.FilteringOperators.LESS_THAN_EQUAL,
+      //       groupingOperator: "AND",
+      //     }
+      //   );
+      // }
 
       if (this.tabValue == PropertyTypeEnums.HOUSE) {
         xFilters = [

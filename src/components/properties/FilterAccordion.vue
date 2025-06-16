@@ -30,7 +30,7 @@
                     label="Seller No"
                   />
                 </v-col>
-                <v-col cols="3" md="2.4">
+                <v-col cols="2" md="2.4">
                   <v-text-field
                     variant="outlined"
                     density="compact"
@@ -42,7 +42,7 @@
                     label="Seller Name"
                   />
                 </v-col>
-                <v-col cols="3" md="2.4">
+                <v-col cols="2" md="2.4">
                   <v-combobox
                     variant="outlined"
                     density="compact"
@@ -56,12 +56,22 @@
                 </v-col>
                 <v-col cols="2" md="2.4">
                   <v-date-input
-                    label="Created date"
+                    label="From"
                     prepend-icon=""
                     variant="outlined"
                     density="compact"
                     prepend-inner-icon="$calendar"
                     v-model="filtersData.startDate"
+                  ></v-date-input>
+                </v-col>
+                <v-col cols="2" md="2.4">
+                  <v-date-input
+                    label="To"
+                    prepend-icon=""
+                    variant="outlined"
+                    density="compact"
+                    prepend-inner-icon="$calendar"
+                    v-model="filtersData.endDate"
                   ></v-date-input>
                 </v-col>
               </v-row>
