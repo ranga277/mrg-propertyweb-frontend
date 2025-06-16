@@ -782,8 +782,7 @@ import globals from "@/globals";
 import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
 import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
 import EventBus from "@/commons/EventBus";
-import { mapGetters } from "vuex";
-import { mapActions } from "vuex";
+import { mapGetters,mapActions } from "vuex";
 import ModifyBuyerPage from "@/components/buyers/ModifyBuyerPage.vue";
 import FilterAccordion from "@/components/properties/FilterAccordion.vue";
 
@@ -2424,7 +2423,12 @@ export default {
           groupingOperator: "AND",
         },
         {
-          property: "p.locationCity",
+          property:
+            this.tabValue == PropertyTypeEnums.HOUSE
+              ? "h.addressTown"
+              : this.tabValue == PropertyTypeEnums.LAND
+              ? "l.addressTown"
+              : "addressTown",
           value: this.filters.location,
           operator: this.FilteringOperators.CONTAINS,
           groupingOperator: "AND",
@@ -2433,7 +2437,7 @@ export default {
           property:
             this.tabValue == PropertyTypeEnums.APARTMENT
               ? "unitAreaSqft"
-              : "l.landAreaPerch",
+              : "h.landAreaPerch",
           value:
             this.tabValue == PropertyTypeEnums.APARTMENT
               ? this.filters.areaSqftMin
@@ -2445,7 +2449,7 @@ export default {
           property:
             this.tabValue == PropertyTypeEnums.APARTMENT
               ? "unitAreaSqft"
-              : "l.landAreaPerch",
+              : "h.landAreaPerch",
 
           value:
             this.tabValue == PropertyTypeEnums.APARTMENT
@@ -2478,17 +2482,31 @@ export default {
           operator: this.FilteringOperators.GREATER_THAN_EQUAL,
           groupingOperator: "AND",
         });
-      } else if (this.getUserDetails.transactionType === "RENT") {
         priceFilters.push({
-          property: "ri.rentFee",
-          value: this.filters.priceMin ? this.filters.priceMin : "",
-          operator: this.FilteringOperators.GREATER_THAN_EQUAL,
+          property: "si.price",
+          value: this.filters.priceMax ? this.filters.priceMax : "",
+          operator: this.FilteringOperators.LESS_THAN_EQUAL,
           groupingOperator: "AND",
         });
+      } else if (this.getUserDetails.transactionType === "RENT") {
+         priceFilters.push(
+          {
+            property: "ri.rentFee",
+            value: this.filters.priceMin ? this.filters.priceMin : "",
+            operator: this.FilteringOperators.GREATER_THAN_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "ri.rentFee",
+            value: this.filters.priceMax ? this.filters.priceMax : "",
+            operator: this.FilteringOperators.LESS_THAN_EQUAL,
+            groupingOperator: "AND",
+          }
+        );
       } else {
         priceFilters.push(
           {
-            property: "si.price",
+            property: "ri.rentFee",
             value: this.filters.priceMin ? this.filters.priceMin : "",
             operator: this.FilteringOperators.GREATER_THAN_EQUAL,
             groupingOperator: "AND",
@@ -2496,7 +2514,7 @@ export default {
           {
             property: "ri.rentFee",
             value: this.filters.priceMin ? this.filters.priceMin : "",
-            operator: this.FilteringOperators.GREATER_THAN_EQUAL,
+            operator: this.FilteringOperators.LESS_THAN_EQUAL,
             groupingOperator: "AND",
           }
         );

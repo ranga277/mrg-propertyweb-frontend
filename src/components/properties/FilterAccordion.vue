@@ -179,7 +179,9 @@
 
 
 <script>
-import { PropertyTypeEnums } from "@/commons/enums";
+import { PropertyTypeEnums, UserRoleEnums } from "@/commons/enums";
+import { mapGetters } from "vuex";
+import CommonFunctions from "@/commons/CommonFunctions";
 export default {
   props: {
     filters: Object,
@@ -188,12 +190,26 @@ export default {
   data() {
     return {
       PropertyTypeEnums,
+      UserRoleEnums,
       panel: [0],
       startDateMenu: false,
       endDateMenu: false,
       filtersData: { ...this.filters },
       tabValue: PropertyTypeEnums.APARTMENT,
     };
+  },
+  computed: {
+    ...mapGetters(["getUser", "getUserDetails"]),
+  },
+  created() {
+    this.tabValue = this.checkUserPermissions([
+      UserRoleEnums.BDE,
+      UserRoleEnums.FRANCHISEE,
+    ])
+      ? this.getUserDetails.propertyClass
+      : this.$route.query.type
+      ? this.$route.query.type
+      : PropertyTypeEnums.APARTMENT;
   },
   watch: {
     filters: {
@@ -206,6 +222,11 @@ export default {
       this.tabValue = newVal;
     },
   },
+  methods:{
+      checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
+  }
 };
 </script>
 <style scoped>
