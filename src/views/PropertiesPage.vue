@@ -2403,14 +2403,18 @@ export default {
       //   dayEnd = null;
       // }
 
-      let startEpoch = CommonFunctions.dateToEpochSeconds(this.filters.startDate);
-      let endEpoch =  CommonFunctions.dateToEpochSeconds(this.filters.endDate);
+      let startEpoch = this.filters.startDate
+        ? CommonFunctions.dateToEpochSeconds(this.filters.startDate)
+        : null;
+      let endEpoch = this.filters.endDate
+        ? CommonFunctions.dateToEpochSeconds(this.filters.endDate)
+        : null;
 
       let aFilters = [
         {
           property: "p.propertyId",
           value: this.filters.refNo,
-          operator: this.FilteringOperators.CONTAINS,
+          operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
         {
@@ -2510,7 +2514,7 @@ export default {
             groupingOperator: "AND",
           }
         );
-      } 
+      }
       // else {
       //   priceFilters.push(
       //     {
