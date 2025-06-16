@@ -1546,14 +1546,14 @@ export default {
       ])
         ? [
             {
-              property: "rentOrSell",
+              property: "p.rentOrSell",
               value: this.getUserDetails.transactionType,
               operator: this.FilteringOperators.STRING_EQUAL,
               group: "rentOrSell",
               groupingOperator: "AND",
             },
             {
-              property: "rentOrSell",
+              property: "p.rentOrSell",
               value: "BOTH",
               operator: this.FilteringOperators.STRING_EQUAL,
               groupingOperator: "OR",
@@ -1689,14 +1689,14 @@ export default {
       ])
         ? [
             {
-              property: "rentOrSell",
+              property: "p.rentOrSell",
               value: this.getUserDetails.transactionType,
               operator: this.FilteringOperators.STRING_EQUAL,
               group: "rentOrSell",
               groupingOperator: "AND",
             },
             {
-              property: "rentOrSell",
+              property: "p.rentOrSell",
               value: "BOTH",
               operator: this.FilteringOperators.STRING_EQUAL,
               groupingOperator: "OR",
@@ -1837,19 +1837,22 @@ export default {
       const rentOrSellFilters = isBDEOrFranchisee
         ? [
             {
-              property: "rentOrSell",
-              value: this.getUserDetails.transactionType,
-              operator: this.FilteringOperators.STRING_EQUAL,
+              property: "p.rentOrSell",
+              value:
+                this.getUserDetails.transactionType === "SELL"
+                  ? "RENT"
+                  : "SELL",
+              operator: this.FilteringOperators.STRING_NOT_EQUAL,
               group: "rentOrSell",
               groupingOperator: "AND",
             },
-            {
-              property: "rentOrSell",
-              value: "BOTH",
-              operator: this.FilteringOperators.STRING_EQUAL,
-              group: "rentOrSell",
-              groupingOperator: "OR",
-            },
+            // {
+            //   property: "p.rentOrSell",
+            //   value: "BOTH",
+            //   operator: this.FilteringOperators.STRING_EQUAL,
+            //   group: "rentOrSell",
+            //   groupingOperator: "OR",
+            // },
           ]
         : [];
 
@@ -1964,19 +1967,22 @@ export default {
       const rentOrSellFilters = isBDEOrFranchisee
         ? [
             {
-              property: "rentOrSell",
-              value: this.getUserDetails.transactionType,
-              operator: this.FilteringOperators.STRING_EQUAL,
+              property: "p.rentOrSell",
+              value:
+                this.getUserDetails.transactionType === "SELL"
+                  ? "RENT"
+                  : "SELL",
+              operator: this.FilteringOperators.STRING_NOT_EQUAL,
               group: "rentOrSell",
               groupingOperator: "AND",
             },
-            {
-              property: "rentOrSell",
-              value: "BOTH",
-              operator: this.FilteringOperators.STRING_EQUAL,
-              group: "rentOrSell",
-              groupingOperator: "OR",
-            },
+            // {
+            //   property: "p.rentOrSell",
+            //   value: "BOTH",
+            //   operator: this.FilteringOperators.STRING_EQUAL,
+            //   group: "rentOrSell",
+            //   groupingOperator: "OR",
+            // },
           ]
         : [];
 
@@ -2092,19 +2098,22 @@ export default {
       const rentOrSellFilters = isBDEOrFranchisee
         ? [
             {
-              property: "rentOrSell",
-              value: this.getUserDetails.transactionType,
-              operator: this.FilteringOperators.STRING_EQUAL,
+              property: "p.rentOrSell",
+              value:
+                this.getUserDetails.transactionType === "SELL"
+                  ? "RENT"
+                  : "SELL",
+              operator: this.FilteringOperators.STRING_NOT_EQUAL,
               group: "rentOrSell",
               groupingOperator: "AND",
             },
-            {
-              property: "rentOrSell",
-              value: "BOTH",
-              operator: this.FilteringOperators.STRING_EQUAL,
-              group: "rentOrSell",
-              groupingOperator: "OR",
-            },
+            // {
+            //   property: "p.rentOrSell",
+            //   value: "BOTH",
+            //   operator: this.FilteringOperators.STRING_EQUAL,
+            //   group: "rentOrSell",
+            //   groupingOperator: "OR",
+            // },
           ]
         : [];
 
@@ -2124,7 +2133,7 @@ export default {
           ]
         : [];
 
-     const searchFields = [
+      const searchFields = [
         "s.fullName",
         "s.primaryContactNumber",
         "p.locationCity",
@@ -2219,19 +2228,22 @@ export default {
       const rentOrSellFilters = isBDEOrFranchisee
         ? [
             {
-              property: "rentOrSell",
-              value: this.getUserDetails.transactionType,
-              operator: this.FilteringOperators.STRING_EQUAL,
+              property: "p.rentOrSell",
+              value:
+                this.getUserDetails.transactionType === "SELL"
+                  ? "RENT"
+                  : "SELL",
+              operator: this.FilteringOperators.STRING_NOT_EQUAL,
               group: "rentOrSell",
               groupingOperator: "AND",
             },
-            {
-              property: "rentOrSell",
-              value: "BOTH",
-              operator: this.FilteringOperators.STRING_EQUAL,
-              group: "rentOrSell",
-              groupingOperator: "OR",
-            },
+            // {
+            //   property: "p.rentOrSell",
+            //   value: "BOTH",
+            //   operator: this.FilteringOperators.STRING_EQUAL,
+            //   group: "rentOrSell",
+            //   groupingOperator: "OR",
+            // },
           ]
         : [];
 
@@ -2251,7 +2263,7 @@ export default {
           ]
         : [];
 
-   const searchFields = [
+      const searchFields = [
         "s.fullName",
         "s.primaryContactNumber",
         "p.locationCity",
@@ -2421,7 +2433,7 @@ export default {
           property:
             this.tabValue == PropertyTypeEnums.APARTMENT
               ? "unitAreaSqft"
-              : "landAreaPerch",
+              : "l.landAreaPerch",
           value:
             this.tabValue == PropertyTypeEnums.APARTMENT
               ? this.filters.areaSqftMin
@@ -2433,7 +2445,7 @@ export default {
           property:
             this.tabValue == PropertyTypeEnums.APARTMENT
               ? "unitAreaSqft"
-              : "landAreaPerch",
+              : "l.landAreaPerch",
 
           value:
             this.tabValue == PropertyTypeEnums.APARTMENT
