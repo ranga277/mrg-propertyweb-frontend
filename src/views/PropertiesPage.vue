@@ -982,7 +982,7 @@ export default {
         ? JSON.parse(this.$route.query.filters)
         : null;
 
-      // console.log("filters>>>", JSON.stringify(this.filters));
+        // console.log("filters>>>", JSON.stringify(this.filters));
       const hasValidFilter = Object.values(this.filters).some((value) => {
         return value !== "" && value !== null && value !== "0" && value !== 0;
       });
