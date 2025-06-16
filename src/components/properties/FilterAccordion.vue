@@ -6,17 +6,26 @@
           <v-card flat class="rounded-lg" color="white">
             <v-container fluid>
               <!-- Row 1 -->
+              <v-row>
+                <v-radio-group v-model="rentOrSell" inline @change="formatNumber">
+                  <v-radio label="RENT" value="rent"></v-radio>
+                  <v-radio label="SELL" value="sell"></v-radio>
+                </v-radio-group>
+              </v-row>
               <v-row dense class="mb-2">
                 <v-col cols="2" md="2.4">
                   <v-text-field
+                    :prefix="getPropertyPrefix"
                     small
                     variant="outlined"
                     density="compact"
                     placeholder="Ref No"
                     bg-color="white"
                     hide-details
-                    v-model="filtersData.refNo"
+                    v-model="refNo"
                     label="Ref No"
+                    type="number"
+                    @blur="formatNumber"
                   />
                 </v-col>
                 <v-col cols="2" md="2.4">
@@ -163,7 +172,7 @@
                   color="#ea0234"
                   variant="text"
                   class="mr-3"
-                  @click="$emit('reset')"
+                  @click="refNo = ''; $emit('reset')"
                 >
                   <v-icon left style="color: #ea0234" class="pr-2"
                     >mdi-replay</v-icon
@@ -199,9 +208,11 @@ export default {
   },
   data() {
     return {
+      rentOrSell: null,
       PropertyTypeEnums,
       UserRoleEnums,
       panel: [0],
+      refNo:null,
       startDateMenu: false,
       endDateMenu: false,
       filtersData: { ...this.filters },
@@ -210,6 +221,13 @@ export default {
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
+    getPropertyPrefix() {
+      if (!this.rentOrSell || !this.tabValue) return "";
+      return (
+        this.rentOrSell.charAt(0).toUpperCase() +
+        this.tabValue.charAt(0).toUpperCase()
+      );
+    },
   },
   created() {
     this.tabValue = this.checkUserPermissions([
@@ -232,11 +250,19 @@ export default {
       this.tabValue = newVal;
     },
   },
-  methods:{
-      checkUserPermissions(permission) {
+  methods: {
+    checkUserPermissions(permission) {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },
-  }
+    formatNumber() {
+      const num = parseInt(this.refNo, 10);
+      if (!isNaN(num) && num >= 0 && num <= 99999) {
+        this.filtersData.refNo = this.getPropertyPrefix + num.toString().padStart(5, "0");
+      } else {
+        this.filtersData.refNo = "";
+      }
+    },
+  },
 };
 </script>
 <style scoped>
