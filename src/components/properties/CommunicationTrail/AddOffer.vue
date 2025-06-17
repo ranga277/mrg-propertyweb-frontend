@@ -888,7 +888,7 @@ export default {
       Service.fetchSignature(
         {},
         (resopnse) => {
-          //   console.log(">>>>>>>>Signature", signature);
+          console.log("signature>>>>>",resopnse);
           this.signature = resopnse.data.sendAs[0].signature;
         },
         (error) => {
