@@ -153,15 +153,15 @@
         </template>
       </v-tabs>
       <v-spacer></v-spacer>
-      <v-btn
+      <!-- <v-btn
         variant="outlined"
         :color="btnColor"
         class="px-4 mr-3"
         style="background-color: white; font-weight: bold"
         >
-        <!-- <v-icon class="mr-3">mdi-pencil</v-icon> -->
+        
         Count</v-btn
-      >
+      > -->
     </v-row>
     <v-row class="rowContainerWrapper pb-3 px-3">
       <div
