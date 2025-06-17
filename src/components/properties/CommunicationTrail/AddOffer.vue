@@ -534,6 +534,7 @@ export default {
         Service.sendEmail(
           options,
           (response) => {
+            console.log("QQQQQQQQQQQQQQQQQQQQQQQ",response);
             EventBus.emit("showToast", {
               type: "update",
               message: "Offer sheet  " + response.data.labelIds[0] + "!",
