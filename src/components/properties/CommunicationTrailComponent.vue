@@ -1536,11 +1536,13 @@ export default {
           // );
         
           const defaulCalendarName = globals.DEFAULT_CALENDAR;
+          console.log("XXXXXXXXXXXXXXXXXXXXX",defaulCalendarName)
           this.calendarId = this.getCalendarIdBySummary(
             response.data.items,
             defaulCalendarName
             // "cal-prop-web"
           );
+          console.log("EEEEEEEEEEEEEEEEE",this.calendarId)
           if (this.calendarId) {
             this.fetchAppointments();
           }
