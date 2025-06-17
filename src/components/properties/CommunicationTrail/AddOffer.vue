@@ -222,7 +222,7 @@ export default {
   },
   methods: {
     updateenableCreate() {
-      console.log("CONTROLL",this.emailTo.length,this.selectedTemplate);
+      console.log("CONTROLL", this.emailTo.length, this.selectedTemplate);
       this.enableCreate =
         this.emailTo.length > 0 && this.selectedTemplate !== null;
     },
@@ -240,7 +240,7 @@ export default {
     },
 
     openOfferSheetTamplate(id) {
-    console.log("openOfferSheetTamplate",id);  
+      console.log("openOfferSheetTamplate", id);
       console.log(`${globals.GOOGLE_FORM_API}${id}`);
       window.open(`${globals.GOOGLE_FORM_API}${id}`, "_blank");
     },
@@ -519,7 +519,6 @@ export default {
           // "</html>",
         ].join("\n");
 
-        
         console.log(email);
         // Encode email in Base64 URL-safe format
         // Encode email in Base64 URL-safe format
@@ -533,11 +532,11 @@ export default {
             raw: base64EncodedEmail,
           }),
         };
-       console.log("RRRRRRRRRR",options.data);
+        console.log("RRRRRRRRRR", options.data);
         Service.sendEmail(
           options,
           (response) => {
-            console.log("QQQQQQQQQQQQQQQQQQQQQQQ",response);
+            console.log("QQQQQQQQQQQQQQQQQQQQQQQ", response);
             EventBus.emit("showToast", {
               type: "update",
               message: "Offer sheet  " + response.data.labelIds[0] + "!",
@@ -560,7 +559,7 @@ export default {
             console.log("Error creating event:", error);
           }
         );
-      } 
+      }
       // else {
       //   EventBus.emit("showToast", {
       //     type: "error",
@@ -604,7 +603,7 @@ export default {
           // "</html>",
         ].join("\n");
 
-        console.log(email);
+        console.log("XEMAIL>>>>",email);
         // Encode email in Base64 URL-safe format
         // Encode email in Base64 URL-safe format
         const base64EncodedEmail = btoa(email)
@@ -617,7 +616,7 @@ export default {
             raw: base64EncodedEmail,
           }),
         };
-
+        console.log("ZZZZZZ>>", options.data);
         Service.sendEmail(
           options,
           (response) => {
@@ -642,7 +641,7 @@ export default {
             console.log("Error creating event:", error);
           }
         );
-      } 
+      }
       // else {
       //   EventBus.emit("showToast", {
       //     type: "error",
@@ -784,7 +783,7 @@ export default {
 
         if (this.buyerPrimaryEmail.length > 0) {
           this.emailTo = this.buyerPrimaryEmail;
-        } 
+        }
         // else {
         //   EventBus.emit("showToast", {
         //     type: "error",
@@ -802,7 +801,7 @@ export default {
           this.ccTo = this.buyerCCEmail;
           console.log(this.ccTo);
         }
-      } 
+      }
       // else {
       //   EventBus.emit("showToast", {
       //     type: "error",
