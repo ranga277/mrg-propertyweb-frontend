@@ -30,7 +30,7 @@
           <div style="display: flex; gap: 10px; align-items: center">
             <v-btn
               v-if="propertyDetailObj.rentOrSell === 'RENT'"
-              @click="openClonePropertyPopup"
+              @click="openGetAvailableDatePopup"
               class="main-btn-theme-class"
               variant="outlined"
               style="font-weight: 600; display: flex; background-color: white"
@@ -113,6 +113,62 @@
       </v-col>
     </v-card>
   </v-dialog>
+  <v-dialog
+    :retain-focus="false"
+    v-model="showGetAvailableDatePopup"
+    persistent
+    max-width="500"
+  >
+    <v-card>
+      <v-toolbar color="primaryColor" density="compact" :flat="true">
+        <!-- <v-toolbar-title>Available At </v-toolbar-title> -->
+        <v-spacer></v-spacer>
+        <v-btn icon="mdi-close" @click="closeGetAvailableDatePopup"></v-btn>
+        <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
+      </v-toolbar>
+      <v-card-text class="mt-4 pb-0">
+        <v-form ref="cloneRef">
+          <v-container>
+            <div>Available At </div>
+            
+            <input
+                              type="date"
+                              id="date"
+                              name="date"
+                              v-model="cloneAvailableAt"
+                              :color="primaryColor"
+                              class="mr-1 rounded-lg pa-2"
+                              style="width: 100%; height: 40px; border: 1px solid #556b78"
+                            />
+          </v-container>
+        </v-form>
+      </v-card-text>
+
+      <v-card-actions class="px-9 pb-4 mt-5">
+        <v-btn
+          color="#B12721"
+          width="200px"
+          class="px-4"
+          variant="outlined"
+          rounded
+          @click="closeGetAvailableDatePopup"
+        >
+          Cancel
+        </v-btn>
+        <v-spacer></v-spacer>
+        <v-btn
+          color="#B12721"
+          class="px-4"
+          width="200px"
+          variant="flat"
+          rounded
+          @click="openClonePropertyPopup"
+        >
+          Set
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
   <!-- <StateChangeDrawer :showStateChangeDrawer="showStateChangeDrawer" /> -->
 </template>
 
@@ -142,6 +198,8 @@ export default {
       propertyProjectDetailObj: {},
       propertyDetailObj: {},
       showClonePopup: false,
+      showGetAvailableDatePopup: false,
+      cloneAvailableAt: 0,
     };
   },
 
@@ -271,7 +329,15 @@ export default {
           break;
       }
     },
+    openGetAvailableDatePopup() {
+      this.showGetAvailableDatePopup = true;
+    },
+    closeGetAvailableDatePopup() {
+      this.cloneAvailableAt = 0;
+      this.showGetAvailableDatePopup = false;
+    },
     openClonePropertyPopup() {
+      this.showGetAvailableDatePopup = false;
       this.showClonePopup = true;
     },
     closeClonePropertyPopup() {
@@ -282,9 +348,20 @@ export default {
       this.showClonePopup = false;
     },
     cloneProperty() {
+      if (
+          this.cloneAvailableAt == null ||
+          this.cloneAvailableAt == 0
+        ) {
+          this.cloneAvailableAt = 0;
+        } else {
+          const dateEpoch =
+            new Date(this.cloneAvailableAt).getTime() / 1000;
+          this.cloneAvailableAt = dateEpoch;
+        }
       console.log("clone", this.selectedProperty);
       const options = {
         id: this.selectedProperty.pid,
+        data: {availableAt: this.cloneAvailableAt},
       };
 
       Service.cloneProperty(
