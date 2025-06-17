@@ -519,7 +519,7 @@ export default {
           // "</html>",
         ].join("\n");
 
-        console.log(email);
+        
         // Encode email in Base64 URL-safe format
         // Encode email in Base64 URL-safe format
         const base64EncodedEmail = btoa(email)
@@ -532,7 +532,7 @@ export default {
             raw: base64EncodedEmail,
           }),
         };
-
+       console.log("RRRRRRRRRR",options.data);
         Service.sendEmail(
           options,
           (response) => {
