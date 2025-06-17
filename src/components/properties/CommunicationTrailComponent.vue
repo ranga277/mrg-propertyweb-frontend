@@ -1183,6 +1183,7 @@ import {
   CommunicationTrailStateEnums,
   UserRoleEnums,
   PropertyStatusEnums,
+  UserTypeEnums,
 } from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { mapActions, mapGetters } from "vuex";
@@ -2523,7 +2524,9 @@ export default {
       const options = {
         id: this.getUser.id,
       };
-      if (this.getUser.roles[0] === UserRoleEnums.FRANCHISEE) {
+      // console.log("USERRRRRRRRRRRR---",this.getUser.type);
+      
+      if (this.getUser.type === UserTypeEnums.AGENT) {
         Service.getAgent(
           options,
           (response) => {

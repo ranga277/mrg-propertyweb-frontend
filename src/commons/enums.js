@@ -9,6 +9,11 @@ export const UserRoleEnums = {
   DATA_ENTRY: "DATA_ENTRY",
 };
 
+export const UserTypeEnums = {
+  AGENT: "AGENT",
+  STAFF: "STAFF",
+};
+
 export const CommonEnums = {
   APARTMENT_PROJECT_COMMON_FACILITIES: "APARTMENT_PROJECT_COMMON_FACILITIES",
   APARTMENT_PROJECT_RECREATIONAL_FACILITIES:
