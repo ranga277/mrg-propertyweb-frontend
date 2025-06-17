@@ -481,7 +481,6 @@ export default {
     //     ];
 
     sendEmail() {
-      console.log("HIIIIII>>");
       let toEmail = this.emailTo;
       let cc = [...this.ccTo, ...this.currentUserEmails, ...this.ceoEmails];
       let formEmail = this.userEmail;
