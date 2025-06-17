@@ -580,7 +580,8 @@
                   >
                     <div class="info-text">
                       :
-                      {{ getReadableDateTime(propertyDetailObj.updatedAt) }}
+                      
+                      {{ propertyDetailObj.updatedAt == 0 ? '---' : getReadableDateTime(propertyDetailObj.updatedAt) }}
                     </div>
                   </v-row>
                 </v-col>

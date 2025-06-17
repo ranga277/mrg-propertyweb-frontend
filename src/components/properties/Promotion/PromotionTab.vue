@@ -501,6 +501,7 @@
                     class="multi-line-dates mb-1"
                     prepend-icon=""
                     append-inner-icon="mdi-calendar"
+                    @update:modelValue="checkIsScheduleChanged"
                   ></v-date-input>
                   <v-combobox
                     v-if="formattedDates.length != 0"
@@ -1074,6 +1075,7 @@
                         density="compact"
                         variant="outlined"
                         :items="CarrierList"
+                        @update:modelValue="checkCarriersEqual"
                       >
                         <template v-slot:selection="{ item, index }">
                           <v-chip v-if="index < 1" :text="item.title"></v-chip>
@@ -6337,9 +6339,16 @@ export default {
       newDateTime: {},
       viewUnsavedPromotionAlertDialog: false,
       isAdContentTextChanged: false,
+      isScheduleChanged: false,
       prevHeading: "",
       prevLink: "",
       prevAdLink: "",
+      isFrequencyChanged: false,
+      isDemographicsChanged: false,
+      isDateTimesChanged: false,
+      isCarriersChanged: false,
+      onloadDatetimes: [],
+
     };
   },
   props: {
@@ -6412,8 +6421,11 @@ export default {
           //     1000 !=
           //     this.prePublishTime) ||
 
-          //!this.isScheduleChanged ||
-
+          this.isScheduleChanged ||
+          this.isFrequencyChanged ||
+          this.isDemographicsChanged ||
+          this.isDateTimesChanged ||
+          this.isCarriersChanged ||
           ((this.promotionObj.promotionType ==
             "Website Advertisement Promotions" ||
             this.promotionObj.promotionType == "Social Media") &&
@@ -6451,23 +6463,18 @@ export default {
                 )
               : Math.round(this.tempPublishingCost)) ||
           this.promotionObj.quantity != this.item.quantity ||
-          
-            (this.promotionObj.adContent.heading &&
+          (this.promotionObj.adContent.heading &&
             this.prevHeading != this.promotionObj.adContent.heading) ||
-            (this.promotionObj.adContent.link &&
+          (this.promotionObj.adContent.link &&
             this.prevLink != this.promotionObj.adContent.link) ||
-            (this.promotionObj.adLink &&
+          (this.promotionObj.adLink &&
             this.prevAdLink != this.promotionObj.adLink) ||
-          //   (this.promotionObj.promotionType == "Social Media" && this.promotionObj.adContent.link && this.item.adContent.link &&
-            // this.promotionObj.adContent.link !=
-            //   this.item.adContent.link) ||
-            this.isLinkChanged ||
+          this.isLinkChanged ||
           this.isAdContentTextChanged ||
           this.isattachnemt ||
           this.isFinalImage ||
           (this.promotionObj.adLink &&
-            this.promotionObj.adLink !=
-              this.item.adLink) ||
+            this.promotionObj.adLink != this.item.adLink) ||
           this.tempChecklistValues.length != 0
           // (this.tempChecklistValues.length != 0 &&
           //   Object.values(this.promotionObj.checklist).some(
@@ -6590,8 +6597,7 @@ export default {
       if (this.isPromotionChanged) {
         this.$emit("Unsaved-changes", true);
         EventBus.emit("Unsaved-changes", true);
-      }
-      else {
+      } else {
         this.$emit("Unsaved-changes", false);
         EventBus.emit("Unsaved-changes", false);
       }
@@ -6873,6 +6879,11 @@ export default {
             // });
             //this.getPromotion();
             this.isAdContentTextChanged = false;
+            this.isScheduleChanged = false;
+            this.isFrequencyChanged = false,
+            this.isDemographicsChanged = false,
+            this.isDateTimesChanged = false,
+            this.isCarriersChanged = false,
             this.isattachnemt = false;
             this.isFinalImage = false;
             this.setProcessing(false);
@@ -7028,6 +7039,11 @@ export default {
             this.finalImage = [];
             this.tempChecklistValues = [];
             this.isAdContentTextChanged = false;
+            this.isScheduleChanged = false;
+            this.isFrequencyChanged = false,
+            this.isDemographicsChanged = false,
+            this.isDateTimesChanged = false,
+            this.isCarriersChanged = false,
             this.isattachnemt = false;
             this.isFinalImage = false;
             this.$emit("Unsaved-changes", false);
@@ -7395,7 +7411,7 @@ export default {
           if (
             //this.promotionObj.publishTime != ""
             // this.promotionObj.designCost != 0.0 &&
-             this.promotionObj.publisingCost != 0.0
+            this.promotionObj.publisingCost != 0.0
           ) {
             this.isRequiredFilled = true;
           } else {
@@ -7634,6 +7650,11 @@ export default {
             EventBus.emit("Unsaved-changes", false);
             this.$emit("updatePromotionsList", "DELETE OCCURED");
             this.isAdContentTextChanged = false;
+            this.isScheduleChanged = false;
+            this.isFrequencyChanged = false,
+            this.isDemographicsChanged = false,
+            this.isDateTimesChanged = false,
+            this.isCarriersChanged = false,
             this.isattachnemt = false;
             this.isFinalImage = false;
           },
@@ -7858,7 +7879,7 @@ export default {
                 // Return a new object — do not mutate timestamp
                 return { date, time };
               });
-
+              this.onloadDatetimes = this.dateTimes;
               console.log("Converted dateTimes:", this.dateTimes);
             }
             if (this.promotionObj.promotionType == "Paper Advertisement") {
@@ -7871,8 +7892,12 @@ export default {
           }
           this.editor = this.promotionObj.adContent.text;
           this.prevHeading = this.promotionObj.adContent.heading;
-          this.prevLink = this.promotionObj.adContent.link ? this.promotionObj.adContent.link : "";
-          this.prevAdLink = this.promotionObj.adLink ? this.promotionObj.adLink : "";
+          this.prevLink = this.promotionObj.adContent.link
+            ? this.promotionObj.adContent.link
+            : "";
+          this.prevAdLink = this.promotionObj.adLink
+            ? this.promotionObj.adLink
+            : "";
           //this.prevAdLink = this.promotionObj.adLink;
           console.log("AAAAAAA", this.dates);
           if (
@@ -7891,7 +7916,6 @@ export default {
           } else {
             this.frequencyList = [];
           }
-          
         },
         (error) => {
           console.log(error);
@@ -9230,10 +9254,12 @@ export default {
       });
       this.viewAddFrequencyDialog = false;
       this.newFrequency = {};
+      this.isFrequencyChanged = this.checkFrequenciesEqual;
     },
     deleteRow(array, index) {
       if (array === "frequencyList" && index >= 0 && index < array.length) {
         this.frequencyList.splice(index, 1);
+        this.isFrequencyChanged = this.checkFrequenciesEqual;
       }
       if (
         array === "DemographicsEntryList" &&
@@ -9241,9 +9267,11 @@ export default {
         index < array.length
       ) {
         this.DemographicsEntryList.splice(index, 1);
+        this.isDemographicsChanged = this.checkDemographicsEqual;
       }
       if (array === "dateTimes" && index >= 0 && index < array.length) {
         this.dateTimes.splice(index, 1);
+        this.isDateTimesChanged = this.checkDateTimesEqual;
       }
     },
     closeAddFrequencyDialog() {
@@ -9261,6 +9289,7 @@ export default {
       });
       this.viewAddDemographicDialog = false;
       this.newDemographic = {};
+      this.isDemographicsChanged = this.checkDemographicsEqual;
     },
     closeAddDemographicDialog() {
       this.viewAddDemographicDialog = false;
@@ -9278,6 +9307,7 @@ export default {
       });
       this.viewAddDateTimeDialog = false;
       this.newDateTime = {};
+      this.isDateTimesChanged = this.checkDateTimesEqual;
     },
     closeDateTimeDialog() {
       this.viewAddDateTimeDialog = false;
@@ -9492,7 +9522,7 @@ export default {
       if (this.OrderedAttachments.length > 0) {
         this.setProcessing(true);
         this.attachments = this.OrderedAttachments;
-        if(this.isAtachementChanged) {
+        if (this.isAtachementChanged) {
           this.isattachnemt = true;
         }
         this.viewAttachmentsDialog = false;
@@ -9599,18 +9629,28 @@ export default {
       });
     },
 
-    isScheduleChanged() {
-      const a = [...this.dates].sort();
-      const b = [...this.promotionObj.adSchedule].sort();
+    checkIsScheduleChanged() {
+  console.log("checkIsScheduleChanged");
 
-      if (a.length != b.length) return true;
+  const a = [...this.dates].sort(); // clone & sort
+  const b = [...this.promotionObj.adSchedule].sort();
 
-      for (let i = 0; i < a.length; i++) {
-        if (a[i] != b[i]) return true;
-      }
+  if (a.length !== b.length) {
+    this.isScheduleChanged = true;
+    return;
+  }
 
-      return false;
-    },
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i]) {
+      this.isScheduleChanged = true;
+      return;
+    }
+  }
+
+  this.isScheduleChanged = false;
+  console.log("IsScheduleChanged", this.isScheduleChanged);
+},
+
 
     openUnsavedPromotionAlert() {
       this.viewUnsavedPromotionAlertDialog = true;
@@ -9619,7 +9659,97 @@ export default {
         this.viewUnsavedPromotionAlertDialog
       );
     },
+    checkFrequenciesEqual() {
+    const a = this.frequencyList;
+    const b = this.promotionObj.socialMediaFrequency;
 
+    if (a.length !== b.length) return false;
+
+    // Sort both arrays by startDate for consistent order
+    const sortedA = [...a].sort((x, y) => x.startDate - y.startDate);
+    const sortedB = [...b].sort((x, y) => x.startDate - y.startDate);
+
+    for (let i = 0; i < sortedA.length; i++) {
+      const itemA = sortedA[i];
+      const itemB = sortedB[i];
+
+      if (
+        itemA.startDate !== itemB.startDate ||
+        itemA.days !== itemB.days ||
+        itemA.amount !== itemB.amount
+      ) {
+        return false;
+      }
+    }
+
+    return true;
+  },
+  checkDemographicsEqual() {
+    const a = this.demographicsList;
+    const b = this.promotionObj.demographics;
+
+    if (a.length !== b.length) return false;
+
+    // Sort both arrays by demographic for consistent order
+    const sortedA = [...a].sort((x, y) => x.demographic.localeCompare(y.demographic));
+    const sortedB = [...b].sort((x, y) => x.demographic.localeCompare(y.demographic));
+
+    for (let i = 0; i < sortedA.length; i++) {
+      const itemA = sortedA[i];
+      const itemB = sortedB[i];
+
+      if (
+        itemA.demographic !== itemB.demographic ||
+        itemA.description !== itemB.description
+      ) {
+        return false;
+      }
+    }
+
+    return true;
+  },
+  checkDateTimesEqual() {
+  console.log("checkIsScheduleChanged");
+
+  const a = [...this.dateTimes].sort(); // clone & sort
+  const b = [...this.onloadDatetimes].sort();
+
+  if (a.length !== b.length) {
+    this.isDateTimesChanged = true;
+    return;
+  }
+
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i]) {
+      this.isDateTimesChanged = true;
+      return;
+    }
+  }
+
+  this.isDateTimesChanged = false;
+  console.log("isDateTimesChanged", this.isDateTimesChanged);
+},
+checkCarriersEqual() {
+    const a = [...this.selectedCarrier]; // your local list
+    const b = [...this.promotionObj.carrier]; // the one to compare
+
+    if (a.length !== b.length) {
+      this.isCarriersChanged = true;
+      return;}
+
+    // Sort both arrays for consistent comparison
+    a.sort();
+    b.sort();
+
+    for (let i = 0; i < a.length; i++) {
+      if (a[i] !== b[i]) {
+        this.isCarriersChanged = true;
+      return;
+      }
+    }
+
+    this.isCarriersChanged = false;
+  }
     // getIsPromotionChanged() {
     //   if (this.isUnsavedPromotion) {
     //     return this.isPromotionChanged;

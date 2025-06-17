@@ -831,7 +831,10 @@ export default {
     ...mapActions(["setProcessing"]),
     unsavedPromotion(isUnsavedPromotion) {
       this.isUnsavedPromotion = isUnsavedPromotion;
-      this.$emit("Unsaved-changes", true);
+      if(isUnsavedPromotion) {
+        this.$emit("Unsaved-changes", true);
+      }
+      
     },
     tabTypeChanged(item) {
       this.selectedTypeTab = item;
@@ -1075,6 +1078,7 @@ export default {
           this.selectedTab = this.promotionObj.promotionId;
         }
         EventBus.emit("Unsaved-changes", false);
+        this.$emit("Unsaved-changes", false);
       }
 
       console.log("selected tab before getlist tab", this.selectedTab);
