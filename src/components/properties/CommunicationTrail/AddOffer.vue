@@ -222,7 +222,7 @@ export default {
   },
   methods: {
     updateenableCreate() {
-      console.log("CONTROLL",this.emailTo.length,this.selectedTemplate);
+      console.log("CONTROLL", this.emailTo.length, this.selectedTemplate);
       this.enableCreate =
         this.emailTo.length > 0 && this.selectedTemplate !== null;
     },
@@ -517,7 +517,7 @@ export default {
           // "</html>",
         ].join("\n");
 
-        console.log(email);
+        console.log("Z>>>>>>", email);
         // Encode email in Base64 URL-safe format
         // Encode email in Base64 URL-safe format
         const base64EncodedEmail = btoa(email)
@@ -530,6 +530,7 @@ export default {
             raw: base64EncodedEmail,
           }),
         };
+        console.log("Q>>>>", options.data);
 
         Service.sendEmail(
           options,
@@ -556,7 +557,7 @@ export default {
             console.log("Error creating event:", error);
           }
         );
-      } 
+      }
       // else {
       //   EventBus.emit("showToast", {
       //     type: "error",
@@ -638,7 +639,7 @@ export default {
             console.log("Error creating event:", error);
           }
         );
-      } 
+      }
       // else {
       //   EventBus.emit("showToast", {
       //     type: "error",
@@ -780,7 +781,7 @@ export default {
 
         if (this.buyerPrimaryEmail.length > 0) {
           this.emailTo = this.buyerPrimaryEmail;
-        } 
+        }
         // else {
         //   EventBus.emit("showToast", {
         //     type: "error",
@@ -798,7 +799,7 @@ export default {
           this.ccTo = this.buyerCCEmail;
           console.log(this.ccTo);
         }
-      } 
+      }
       // else {
       //   EventBus.emit("showToast", {
       //     type: "error",
