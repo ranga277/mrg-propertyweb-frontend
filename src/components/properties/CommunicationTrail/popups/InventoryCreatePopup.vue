@@ -420,6 +420,9 @@ export default {
             checkInPerson: '',
             checkOutTime: '',
             checkInTime: '',
+            sharedWithlandLord: false,
+            landLordApproved: false,
+            deliveredToLandlord: false,
 
             btnColor: ColorVariables.mainBtnColor,
 
@@ -868,6 +871,9 @@ Although the above items have been outlined, whether or not we are able to move 
                         this.inventoryItems = response.data.data.inventoryItems;
                         this.checkInPerson = response.data.data.checkInPerson ?? '';
                         this.checkOutPerson = response.data.data.checkOutPerson ?? '';
+                        this.sharedWithlandLord = response.data.data.sharedWithlandLord ?? 'false';
+                        this.landLordApproved = response.data.data.sharedWithlandLord ?? 'false';
+                        this.deliveredToLandlord = response.data.data.sharedWithlandLord ?? 'false';
                         // const now = Math.floor(new Date().getTime() / 1000);
 
                         console.log("--->>>", response.data.data.checkInTime, response.data.data.checkOutTime);
@@ -918,7 +924,10 @@ Although the above items have been outlined, whether or not we are able to move 
                             checkOutPerson: this.checkOutPerson? this.checkOutPerson: '',
                             checkInTime: this.checkInTime ? new Date(this.checkInTime).getTime() / 1000 : 0,
                             checkOutTime:this.checkOutTime ? new Date(this.checkOutTime).getTime() / 1000 :0,
-                            inventoryItems: this.inventoryItems
+                            inventoryItems: this.inventoryItems,
+                            sharedWithlandLord: this.sharedWithlandLord,
+                            landLordApproved: this.landLordApproved,
+                            deliveredToLandlord: this.deliveredToLandlord,
                         }
                     }
                 };

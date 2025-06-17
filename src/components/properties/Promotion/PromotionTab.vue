@@ -6267,6 +6267,7 @@ export default {
       dates: [],
       menu: false,
       isattachnemt: false,
+      isFinalImage: false,
       deletedAttachments: [],
       showPdfDialog: false,
       showImageDialog: false,
@@ -6336,6 +6337,9 @@ export default {
       newDateTime: {},
       viewUnsavedPromotionAlertDialog: false,
       isAdContentTextChanged: false,
+      prevHeading: "",
+      prevLink: "",
+      prevAdLink: "",
     };
   },
   props: {
@@ -6447,16 +6451,23 @@ export default {
                 )
               : Math.round(this.tempPublishingCost)) ||
           this.promotionObj.quantity != this.item.quantity ||
-          (this.promotionObj.adContent &&
-            this.item.adContent &&
-            this.item.adContent.text != this.promotionObj.adContent.text) ||
-          (this.promotionObj.adContent &&
-            this.item.adContent &&
-            this.promotionObj.adContent.heading !=
-              this.item.adContent.heading) ||
+          
+            (this.promotionObj.adContent.heading &&
+            this.prevHeading != this.promotionObj.adContent.heading) ||
+            (this.promotionObj.adContent.link &&
+            this.prevLink != this.promotionObj.adContent.link) ||
+            (this.promotionObj.adLink &&
+            this.prevAdLink != this.promotionObj.adLink) ||
+          //   (this.promotionObj.promotionType == "Social Media" && this.promotionObj.adContent.link && this.item.adContent.link &&
+            // this.promotionObj.adContent.link !=
+            //   this.item.adContent.link) ||
+            this.isLinkChanged ||
           this.isAdContentTextChanged ||
-          this.isfinalAdImageChanged() ||
           this.isattachnemt ||
+          this.isFinalImage ||
+          (this.promotionObj.adLink &&
+            this.promotionObj.adLink !=
+              this.item.adLink) ||
           this.tempChecklistValues.length != 0
           // (this.tempChecklistValues.length != 0 &&
           //   Object.values(this.promotionObj.checklist).some(
@@ -6579,6 +6590,10 @@ export default {
       if (this.isPromotionChanged) {
         this.$emit("Unsaved-changes", true);
         EventBus.emit("Unsaved-changes", true);
+      }
+      else {
+        this.$emit("Unsaved-changes", false);
+        EventBus.emit("Unsaved-changes", false);
       }
     },
     //@change:modelValue="promotionTypeChanged(promotionObj.promotionType)"
@@ -6858,6 +6873,8 @@ export default {
             // });
             //this.getPromotion();
             this.isAdContentTextChanged = false;
+            this.isattachnemt = false;
+            this.isFinalImage = false;
             this.setProcessing(false);
           },
           (err) => {
@@ -7011,6 +7028,8 @@ export default {
             this.finalImage = [];
             this.tempChecklistValues = [];
             this.isAdContentTextChanged = false;
+            this.isattachnemt = false;
+            this.isFinalImage = false;
             this.$emit("Unsaved-changes", false);
             EventBus.emit("Unsaved-changes", false);
 
@@ -7374,9 +7393,9 @@ export default {
           break;
         case "E-flyer":
           if (
-            this.promotionObj.publishTime != ""
+            //this.promotionObj.publishTime != ""
             // this.promotionObj.designCost != 0.0 &&
-            // this.promotionObj.publisingCost != 0.0
+             this.promotionObj.publisingCost != 0.0
           ) {
             this.isRequiredFilled = true;
           } else {
@@ -7481,7 +7500,7 @@ export default {
 
         case "E-flyer":
           if (
-            this.promotionObj.publishTime != "" &&
+            //this.promotionObj.publishTime != "" &&
             this.promotionObj.dates != [] &&
             this.promotionObj.selectedCarrier != []
             // this.promotionObj.designCost != 0.0 &&
@@ -7574,7 +7593,7 @@ export default {
     },
 
     cancel() {
-      this.setProcessing(false);
+      this.setProcessing(true);
       EventBus.emit("Unsaved-changes", false);
       this.$emit("Unsaved-changes", false);
       this.$emit("addButtonDisable");
@@ -7583,6 +7602,8 @@ export default {
       }
 
       this.$emit("updatePromotionsList", this.item.promotionId);
+      this.isattachnemt = false;
+      this.isFinalImage = false;
       this.setProcessing(false);
     },
 
@@ -7613,6 +7634,8 @@ export default {
             EventBus.emit("Unsaved-changes", false);
             this.$emit("updatePromotionsList", "DELETE OCCURED");
             this.isAdContentTextChanged = false;
+            this.isattachnemt = false;
+            this.isFinalImage = false;
           },
           (error) => {
             console.log(error);
@@ -7847,6 +7870,10 @@ export default {
             this.dates = [];
           }
           this.editor = this.promotionObj.adContent.text;
+          this.prevHeading = this.promotionObj.adContent.heading;
+          this.prevLink = this.promotionObj.adContent.link ? this.promotionObj.adContent.link : "";
+          this.prevAdLink = this.promotionObj.adLink ? this.promotionObj.adLink : "";
+          //this.prevAdLink = this.promotionObj.adLink;
           console.log("AAAAAAA", this.dates);
           if (
             this.promotionObj.socialMediaFrequency &&
@@ -7864,6 +7891,7 @@ export default {
           } else {
             this.frequencyList = [];
           }
+          
         },
         (error) => {
           console.log(error);
@@ -8055,8 +8083,8 @@ export default {
       this.$refs.fileInputAddDocument.click();
     },
     async selectFinalImage() {
-      await this.checkPublishReady();
-      if (this.isRequiredFilled) {
+      //await this.checkPublishReady();
+      if (this.checkIsFilled) {
         this.$refs.fileInputAddFinalImage.click();
       } else {
         this.Alert.error(
@@ -8135,7 +8163,7 @@ export default {
       this.deletedAttachments.push(item);
     },
     deleteFinalImageTemp(item) {
-      //this.isattachnemt = true;
+      this.isFinalImage = true;
       //filter using document id
       //remove from temp array
       this.finalImage = this.finalImage.filter(
@@ -8243,6 +8271,7 @@ export default {
             this.Alert.success("Document added successfully!", false);
             //this.documentId = response.data.documentId;
             this.finalImage.push(response.data);
+            this.isFinalImage = true;
             // this.promotionObj.finalAdImage = response.data;
             //this.promotionObj.finalAdImage = response.data.documentId;
             console.log("event send", response.data.documentId);
@@ -8370,6 +8399,7 @@ export default {
         if (!exists) {
           console.log("Adding new item:", item);
           this.attachments.push(item);
+          this.isattachnemt = true;
         } else {
           console.log("Item already exists, skipping:", item);
         }
@@ -8746,7 +8776,7 @@ export default {
     },
 
     isAtachementChanged() {
-      // const prevAttachments = this.promotionObj.adContent.attachments || [];
+      const prevAttachments = this.promotionObj.adContent.attachments || [];
       const newAttachments = this.attachments || [];
 
       // If lengths are different, change is detected
@@ -8756,13 +8786,14 @@ export default {
       // console.log(this.prevAttachments);
       // return true;
 
-      const hasChanged = this.prevAttachments.some(
+      const hasChanged = prevAttachments.some(
         (prev) =>
           !newAttachments.some(
             (newAtt) => newAtt.documentId === prev.documentId
           )
       );
-      this.isattachnemt = hasChanged;
+      //this.isattachnemt = hasChanged;
+      return hasChanged;
     },
     isfinalAdImageChanged() {
       const newImages = this.finalImage || [];
@@ -8771,6 +8802,7 @@ export default {
         (prev) =>
           !newImages.some((newAtt) => newAtt.documentId === prev.documentId)
       );
+      //this.isFinalImage = hasChanged;
       return hasChanged;
       // const newImage = this.finalImage[0]?.documentId || null;
       // const prevImage = this.promotionObj.finalAdImages?.documentId || null;
@@ -8898,7 +8930,7 @@ export default {
                 return `<tr>
       <td style="border: 1px solid #ccc; padding: 5px;">${entry.startDate}</td>
       <td style="border: 1px solid #ccc; padding: 5px;">${entry.days}</td>
-      <td style="border: 1px solid #ccc; padding: 5px;">${entry.amount}</td>
+      <td style="border: 1px solid #ccc; padding: 5px;">${entry.amount}$</td>
     </tr>`;
               })
               .join("");
@@ -9460,6 +9492,9 @@ export default {
       if (this.OrderedAttachments.length > 0) {
         this.setProcessing(true);
         this.attachments = this.OrderedAttachments;
+        if(this.isAtachementChanged) {
+          this.isattachnemt = true;
+        }
         this.viewAttachmentsDialog = false;
       } else {
         this.Alert.error("No images found!", true);

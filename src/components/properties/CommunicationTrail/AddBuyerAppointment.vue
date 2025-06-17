@@ -1830,7 +1830,14 @@
                   </v-radio-group>
                 </v-col>
               </v-row>
-              <v-row no-gutters v-if="buyerOffers.length && buyerOffers[buyerOffers.length - 1].data.currentLandlordInfoOfTenant === 'Provided'">
+              <v-row
+                no-gutters
+                v-if="
+                  buyerOffers.length &&
+                  buyerOffers[buyerOffers.length - 1].data
+                    .currentLandlordInfoOfTenant === 'Provided'
+                "
+              >
                 <v-label>Current Landlord Vetting</v-label>
                 <v-col cols="12">
                   <v-radio-group
@@ -2038,8 +2045,8 @@
         <v-expansion-panels
           expand
           focusable
-          :disabled="!selectedBuyer"
           v-model="inventoryPanal"
+          :disabled="!selectedBuyer"
         >
           <v-expansion-panel>
             <v-expansion-panel-title>
@@ -2209,11 +2216,15 @@
                   ></v-checkbox>
                 </v-row>
               </v-col>
-              <v-btn @click="saveWorkflow(
-        inventoryWorkflow.id,
-        WorkFlowEnums.INVENTORY,
-        inventoryWorkflow.data
-      )">
+              <v-btn
+                @click="
+                  saveWorkflow(
+                    inventoryWorkflow.id,
+                    WorkFlowEnums.INVENTORY,
+                    inventoryWorkflow.data
+                  )
+                "
+              >
                 Save
               </v-btn>
             </v-expansion-panel-text>
@@ -2314,11 +2325,16 @@
                                             </v-icon>
                                         </v-btn>
                                     </v-row> -->
-                <v-row no-gutters v-if="
+                <v-row
+                  no-gutters
+                  v-if="
                     legalAgreementWorkflow &&
                     legalAgreement &&
                     legalAgreement.length > 0
-                  "> Lease agreement prepared by: </v-row>
+                  "
+                >
+                  Lease agreement prepared by:
+                </v-row>
                 <v-radio-group
                   v-if="
                     legalAgreementWorkflow &&
@@ -2414,11 +2430,14 @@
                     </v-row>
                   </v-col>
                 </v-row>
-                <v-row no-gutters v-if="
+                <v-row
+                  no-gutters
+                  v-if="
                     legalAgreementWorkflow &&
                     legalAgreement &&
                     legalAgreement.length > 0
-                  ">
+                  "
+                >
                   <v-checkbox
                     hide-details
                     density="compact"
@@ -2428,11 +2447,14 @@
                     :value="true"
                   ></v-checkbox>
                 </v-row>
-                <v-row no-gutters v-if="
+                <v-row
+                  no-gutters
+                  v-if="
                     legalAgreementWorkflow &&
                     legalAgreement &&
                     legalAgreement.length > 0
-                  ">
+                  "
+                >
                   <v-checkbox
                     hide-details
                     density="compact"
@@ -2442,11 +2464,14 @@
                     :value="true"
                   ></v-checkbox>
                 </v-row>
-                <v-row no-gutters v-if="
+                <v-row
+                  no-gutters
+                  v-if="
                     legalAgreementWorkflow &&
                     legalAgreement &&
                     legalAgreement.length > 0
-                  ">
+                  "
+                >
                   <v-checkbox
                     hide-details
                     density="compact"
@@ -2456,11 +2481,14 @@
                     :value="true"
                   ></v-checkbox>
                 </v-row>
-                <v-row no-gutters v-if="
+                <v-row
+                  no-gutters
+                  v-if="
                     legalAgreementWorkflow &&
                     legalAgreement &&
                     legalAgreement.length > 0
-                  ">
+                  "
+                >
                   <v-checkbox
                     hide-details
                     density="compact"
@@ -2470,11 +2498,13 @@
                     :value="true"
                   ></v-checkbox>
                 </v-row>
-                <v-row v-if="
+                <v-row
+                  v-if="
                     legalAgreementWorkflow &&
                     legalAgreement &&
                     legalAgreement.length > 0
-                  ">
+                  "
+                >
                   <v-spacer></v-spacer>
                   <v-btn @click="saveAgreementDetails()">Save Details</v-btn>
                   <v-spacer></v-spacer>
@@ -3071,7 +3101,13 @@ export default {
       tenantNIC: null,
       vehicleNumber: null,
       isLandlordInformed: false,
-      inventoryWorkflow: {},
+      inventoryWorkflow: {
+        data: {
+          sharedWithlandLord: false,
+          landLordApproved: false,
+          deliveredToLandlord: false,
+        },
+      },
       inventoryItems: [],
       inventoryWorkflowId: null,
       appointmetStatus: null,
@@ -3146,7 +3182,6 @@ export default {
       depositTR: null,
       showAppointmentDescriptionDialog: false,
       openPropertyReservation: null,
-
     };
   },
   props: {
@@ -3899,6 +3934,15 @@ export default {
             console.log("Inventory Items :", response.data);
             if (response.data.length > 0) {
               if (workflowType === WorkFlowEnums.INVENTORY) {
+                this.inventoryItems = [];
+                this.inventoryWorkflow = {
+                  data: {
+                    sharedWithlandLord: false,
+                    landLordApproved: false,
+                    deliveredToLandlord: false,
+                  },
+                };
+                this.inventoryWorkflowId = null;
                 this.inventoryWorkflow = response.data[0];
                 console.log("INV WORKFLOW", this.inventoryWorkflow);
                 if (response.data[0].data.inventoryItems.length > 8) {
@@ -3954,6 +3998,14 @@ export default {
             } else {
               if (workflowType === WorkFlowEnums.INVENTORY) {
                 this.inventoryItems = [];
+                this.inventoryWorkflow = {
+                  data: {
+                    sharedWithlandLord: false,
+                    landLordApproved: false,
+                    deliveredToLandlord: false,
+                  },
+                };
+                this.inventoryWorkflowId = null;
               } else if (workflowType === WorkFlowEnums.LEGAL_AGREEMENT) {
                 this.legalAgreementWorkflow = null;
                 this.legalAgreementId = null;
@@ -4006,12 +4058,12 @@ export default {
           if (workflowType === WorkFlowEnums.INVENTORY) {
             this.inventoryWorkflow = response.data;
             if (response.data.inventoryItems.length > 8) {
-                  this.inventoryItems =
-                    response.data.inventoryItems.slice(0, 8);
-                } else {
-                  this.inventoryItems = response.data.inventoryItems;
-                }
+              this.inventoryItems = response.data.inventoryItems.slice(0, 8);
+            } else {
+              this.inventoryItems = response.data.inventoryItems;
+            }
             this.inventoryWorkflowId = response.data.id;
+            this.inventoryPanal = null;
           } else if (workflowType === WorkFlowEnums.LEGAL_AGREEMENT) {
             this.legalAgreementWorkflow = response.data;
             this.legalAgreement = [response.data.data.agreementWithTags];
@@ -4023,10 +4075,9 @@ export default {
               sharedWithTenant: response.data.data.sharedWithTenant,
               tenantAgreed: response.data.data.tenantAgreed,
             };
+            this.openLeaseAgreement = null;
           }
-
           this.setProcessing(false);
-          this.openLeaseAgreement = null;
         },
         (error) => {
           console.log(error);

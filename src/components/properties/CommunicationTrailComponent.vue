@@ -1178,6 +1178,7 @@
 <script>
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
+import globals from "@/globals";
 import {
   CommunicationTrailStateEnums,
   UserRoleEnums,
@@ -1532,10 +1533,12 @@ export default {
           //   response.data.items,
           //   "cal-prop-web"
           // );
+        
+          const defaulCalendarName = globals.DEFAULT_CALENDAR;
           this.calendarId = this.getCalendarIdBySummary(
             response.data.items,
+            defaulCalendarName
             // "cal-prop-web"
-            "Bimsara Event- MRG"
           );
           if (this.calendarId) {
             this.fetchAppointments();

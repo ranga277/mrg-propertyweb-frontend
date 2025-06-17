@@ -6,17 +6,30 @@
           <v-card flat class="rounded-lg" color="white">
             <v-container fluid>
               <!-- Row 1 -->
+              <v-row>
+                <v-radio-group
+                  v-model="rentOrSell"
+                  inline
+                  @change="formatNumber"
+                >
+                  <v-radio label="RENT" value="RENT"></v-radio>
+                  <v-radio label="SELL" value="SELL"></v-radio>
+                </v-radio-group>
+              </v-row>
               <v-row dense class="mb-2">
                 <v-col cols="2" md="2.4">
                   <v-text-field
+                    :prefix="getPropertyPrefix"
                     small
                     variant="outlined"
                     density="compact"
                     placeholder="Ref No"
                     bg-color="white"
                     hide-details
-                    v-model="filtersData.refNo"
+                    v-model="refNo"
                     label="Ref No"
+                    type="number"
+                    @blur="formatNumber"
                   />
                 </v-col>
                 <v-col cols="2" md="2.4">
@@ -30,7 +43,7 @@
                     label="Seller No"
                   />
                 </v-col>
-                <v-col cols="3" md="2.4">
+                <v-col cols="2" md="2.4">
                   <v-text-field
                     variant="outlined"
                     density="compact"
@@ -42,7 +55,7 @@
                     label="Seller Name"
                   />
                 </v-col>
-                <v-col cols="3" md="2.4">
+                <v-col cols="2" md="2.4">
                   <v-combobox
                     variant="outlined"
                     density="compact"
@@ -56,12 +69,22 @@
                 </v-col>
                 <v-col cols="2" md="2.4">
                   <v-date-input
-                    label="Created date"
+                    label="From"
                     prepend-icon=""
                     variant="outlined"
                     density="compact"
                     prepend-inner-icon="$calendar"
                     v-model="filtersData.startDate"
+                  ></v-date-input>
+                </v-col>
+                <v-col cols="2" md="2.4">
+                  <v-date-input
+                    label="To"
+                    prepend-icon=""
+                    variant="outlined"
+                    density="compact"
+                    prepend-inner-icon="$calendar"
+                    v-model="filtersData.endDate"
                   ></v-date-input>
                 </v-col>
               </v-row>
@@ -153,7 +176,10 @@
                   color="#ea0234"
                   variant="text"
                   class="mr-3"
-                  @click="$emit('reset')"
+                  @click="
+                    refNo = '';
+                    $emit('reset');
+                  "
                 >
                   <v-icon left style="color: #ea0234" class="pr-2"
                     >mdi-replay</v-icon
@@ -179,7 +205,9 @@
 
 
 <script>
-import { PropertyTypeEnums } from "@/commons/enums";
+import { PropertyTypeEnums, UserRoleEnums } from "@/commons/enums";
+import { mapGetters } from "vuex";
+import CommonFunctions from "@/commons/CommonFunctions";
 export default {
   props: {
     filters: Object,
@@ -187,13 +215,50 @@ export default {
   },
   data() {
     return {
+      rentOrSell: null,
       PropertyTypeEnums,
+      UserRoleEnums,
       panel: [0],
+      refNo: null,
+      refPrefix: "",
       startDateMenu: false,
       endDateMenu: false,
       filtersData: { ...this.filters },
       tabValue: PropertyTypeEnums.APARTMENT,
     };
+  },
+  computed: {
+    ...mapGetters(["getUser", "getUserDetails"]),
+    getPropertyPrefix() {
+      if (!this.rentOrSell || !this.tabValue) return "";
+      return this.tabValue === PropertyTypeEnums.LAND &&
+        this.rentOrSell == "RENT"
+        ? "R" + this.tabValue.charAt(0).toUpperCase()
+        : this.rentOrSell == "RENT"
+        ? "L" + this.tabValue.charAt(0).toUpperCase()
+        : this.rentOrSell.charAt(0).toUpperCase() +
+          this.tabValue.charAt(0).toUpperCase();
+    },
+  },
+  created() {
+    this.tabValue = this.checkUserPermissions([
+      UserRoleEnums.BDE,
+      UserRoleEnums.FRANCHISEE,
+    ])
+      ? this.getUserDetails.propertyClass
+      : this.$route.query.type
+      ? this.$route.query.type
+      : PropertyTypeEnums.APARTMENT;
+  },
+
+  mounted() {
+    this.rentOrSell = this.getUserDetails.transactionType;
+    if (this.filters.refNo) {
+      this.rentOrSell =
+        this.filters.refNo.slice(0, 1) === "S" ? "SELL" : "RENT";
+      this.refPrefix = this.getPropertyPrefix;
+      this.refNo = this.filters.refNo.slice(-5);
+    }
   },
   watch: {
     filters: {
@@ -204,6 +269,20 @@ export default {
     },
     "$route.query.type"(newVal) {
       this.tabValue = newVal;
+    },
+  },
+  methods: {
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    },
+    formatNumber() {
+      const num = parseInt(this.refNo, 10);
+      if (!isNaN(num) && num >= 0 && num <= 99999) {
+        this.filtersData.refNo =
+          this.getPropertyPrefix + num.toString().padStart(5, "0");
+      } else {
+        this.filtersData.refNo = "";
+      }
     },
   },
 };
