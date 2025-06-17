@@ -7,7 +7,6 @@
             <v-container fluid>
               <!-- Row 1 -->
               <v-row>
-                {{ this.getUserDetails.transactionType }}
                 <v-radio-group
                   v-model="rentOrSell"
                   inline
@@ -232,10 +231,13 @@ export default {
     ...mapGetters(["getUser", "getUserDetails"]),
     getPropertyPrefix() {
       if (!this.rentOrSell || !this.tabValue) return "";
-      return (
-        this.rentOrSell.charAt(0).toUpperCase() +
-        this.tabValue.charAt(0).toUpperCase()
-      );
+      return this.tabValue === PropertyTypeEnums.LAND &&
+        this.rentOrSell == "RENT"
+        ? "R" + this.tabValue.charAt(0).toUpperCase()
+        : this.rentOrSell == "RENT"
+        ? "L" + this.tabValue.charAt(0).toUpperCase()
+        : this.rentOrSell.charAt(0).toUpperCase() +
+          this.tabValue.charAt(0).toUpperCase();
     },
   },
   created() {
