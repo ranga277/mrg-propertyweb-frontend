@@ -519,7 +519,7 @@ export default {
           // "</html>",
         ].join("\n");
 
-        console.log(email);
+        console.log("Z>>>>>>", email);
         // Encode email in Base64 URL-safe format
         // Encode email in Base64 URL-safe format
         const base64EncodedEmail = btoa(email)
@@ -532,6 +532,7 @@ export default {
             raw: base64EncodedEmail,
           }),
         };
+        console.log("Q>>>>", options.data);
 
         Service.sendEmail(
           options,
@@ -874,7 +875,7 @@ export default {
                 "/FormLink",
                 `https://docs.google.com/forms/d/${this.currentGoogleFormId}/viewform`
               );
-            console.log("email Body", this.emailBody);
+            // console.log("email Body", this.emailBody);
             this.sendEmail();
           } else {
             console.error("emailBodydata is undefined or null");
