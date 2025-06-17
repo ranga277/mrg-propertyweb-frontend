@@ -495,76 +495,64 @@ export default {
       }
 
       if (toEmail) {
-        // const boundary = "boundary_string";
+        try {
+          const email = [
+            "To:" + toEmail.join(", "),
+            "Cc:" + cc.join(","),
+            "From:" + formEmail,
+            "Subject: Property Offer Sheet",
+            "MIME-Version: 1.0",
+            "Content-Type: text/html; charset=UTF-8",
+            "",
+            this.emailBody,
+          ].join("\n");
 
-        const email = [
-          "To:" + toEmail.join(", "),
-          "Cc:" + cc.join(","),
-          "From:" + formEmail,
-          "Subject: Property Offer Sheet",
-          "MIME-Version: 1.0",
-          "Content-Type: text/html; charset=UTF-8",
-          "",
-          this.emailBody,
-          // "<html>",
-          // "<body>",
-          // "<p>Hello,</p>",
-          // "<p>Please fill out the form using the link below:</p>",
-          // `<p><a href="https://docs.google.com/forms/d/${this.currentGoogleFormId}/viewform" target="_blank">Google Form</a></p>`,
-          // "<p>Best regards,</p>",
-          // "<p>Your Team</p>",
-          // "</body>",
-          // "</html>",
-        ].join("\n");
+          // Encode email in Base64 URL-safe format
+          const base64EncodedEmail = btoa(email)
+            .replace(/\+/g, "-")
+            .replace(/\//g, "_")
+            .replace(/=+$/, "");
 
-        console.log("Z>>>>>>");
-        // Encode email in Base64 URL-safe format
-        // Encode email in Base64 URL-safe format
-        const base64EncodedEmail = btoa(email)
-          .replace(/\+/g, "-")
-          .replace(/\//g, "_")
-          .replace(/=+$/, "");
-        console.log("Y>>>>", options.data);
-        const options = {
-          data: JSON.stringify({
-            raw: base64EncodedEmail,
-          }),
-        };
-        console.log("Q>>>>", options.data);
+          const options = {
+            data: JSON.stringify({
+              raw: base64EncodedEmail,
+            }),
+          };
 
-        Service.sendEmail(
-          options,
-          (response) => {
-            EventBus.emit("showToast", {
-              type: "update",
-              message: "Offer sheet  " + response.data.labelIds[0] + "!",
-              toastId: "00001",
-              updateTo: "success",
-              autoClose: 5000,
-            });
+          Service.sendEmail(
+            options,
+            (response) => {
+              EventBus.emit("showToast", {
+                type: "update",
+                message: "Offer sheet " + response.data.labelIds[0] + "!",
+                toastId: "00001",
+                updateTo: "success",
+                autoClose: 5000,
+              });
 
-            this.createOfferSheet();
-            // this.sendNotification();
-          },
-          (error) => {
-            EventBus.emit("showToast", {
-              type: "update",
-              message: error,
-              toastId: "00001",
-              updateTo: "error",
-              autoClose: 5000,
-            });
-            console.log("Error creating event:", error);
-          }
-        );
+              this.createOfferSheet();
+              // this.sendNotification();
+            },
+            (error) => {
+              EventBus.emit("showToast", {
+                type: "update",
+                message: error,
+                toastId: "00001",
+                updateTo: "error",
+                autoClose: 5000,
+              });
+              console.log("Error sending email:", error);
+            }
+          );
+        } catch (err) {
+          console.error("Unexpected error in sendEmail:", err);
+          EventBus.emit("showToast", {
+            type: "error",
+            message: "Something went wrong while sending the email.",
+            toastId: "00004",
+          });
+        }
       }
-      // else {
-      //   EventBus.emit("showToast", {
-      //     type: "error",
-      //     message: "Buyer PRIMARY email is not set",
-      //     toastId: "00003",
-      //   });
-      // }
     },
     sendNotification() {
       let toEmail = [...this.currentUserEmails, ...this.ceoEmails];
