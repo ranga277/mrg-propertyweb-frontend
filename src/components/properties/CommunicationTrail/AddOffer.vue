@@ -240,6 +240,8 @@ export default {
     },
 
     openOfferSheetTamplate(id) {
+    console.log("openOfferSheetTamplate",id);  
+      console.log(`${globals.GOOGLE_FORM_API}${id}`);
       window.open(`${globals.GOOGLE_FORM_API}${id}`, "_blank");
     },
 
