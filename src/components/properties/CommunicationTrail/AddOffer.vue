@@ -510,10 +510,12 @@ export default {
           ].join("\n");
 
           // Encode email in Base64 URL-safe format
-          const base64EncodedEmail = btoa(email)
-            .replace(/\+/g, "-")
-            .replace(/\//g, "_")
-            .replace(/=+$/, "");
+          // const base64EncodedEmail = btoa(email)
+          //   .replace(/\+/g, "-")
+          //   .replace(/\//g, "_")
+          //   .replace(/=+$/, "");
+
+          const base64EncodedEmail = this.encodeToBase64Unicode(email);
 
           const options = {
             data: JSON.stringify({
@@ -556,6 +558,17 @@ export default {
         }
       }
     },
+
+    encodeToBase64Unicode(str) {
+      const utf8Bytes = new TextEncoder().encode(str);
+      let binary = "";
+      utf8Bytes.forEach((b) => (binary += String.fromCharCode(b)));
+      return btoa(binary)
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/, "");
+    },
+
     sendNotification() {
       let toEmail = [...this.currentUserEmails, ...this.ceoEmails];
       console.log("toEmail", toEmail);
