@@ -873,7 +873,7 @@ export default {
                 "/FormLink",
                 `https://docs.google.com/forms/d/${this.currentGoogleFormId}/viewform`
               );
-            console.log("email Body", this.emailBody);
+            // console.log("email Body", this.emailBody);
             this.sendEmail();
           } else {
             console.error("emailBodydata is undefined or null");
