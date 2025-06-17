@@ -520,6 +520,7 @@ export default {
         ].join("\n");
 
         
+        console.log(email);
         // Encode email in Base64 URL-safe format
         // Encode email in Base64 URL-safe format
         const base64EncodedEmail = btoa(email)
