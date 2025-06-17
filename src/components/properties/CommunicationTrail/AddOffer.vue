@@ -519,14 +519,14 @@ export default {
           // "</html>",
         ].join("\n");
 
-        console.log("Z>>>>>>", email);
+        console.log("Z>>>>>>");
         // Encode email in Base64 URL-safe format
         // Encode email in Base64 URL-safe format
         const base64EncodedEmail = btoa(email)
           .replace(/\+/g, "-")
           .replace(/\//g, "_")
           .replace(/=+$/, "");
-
+        console.log("Y>>>>", options.data);
         const options = {
           data: JSON.stringify({
             raw: base64EncodedEmail,
