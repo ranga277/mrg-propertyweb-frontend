@@ -284,6 +284,7 @@
                         display: flex;
                         justify-content: space-between;
                         align-items: center;
+                        width:100%;
                       "
                     >
                       <v-autocomplete
@@ -767,7 +768,7 @@
                               required
                               variant="plain"
                               style="width: 100%"
-                              :readonly="!canUpdate"
+                              readonly
                               :rules="[(v) => !!v || '*Required']"
                             ></v-date-input>
                           </td>
@@ -782,7 +783,7 @@
                               density="compact"
                               variant="plain"
                               placeholder="Number"
-                              :readonly="!canUpdate"
+                              readonly
                             ></v-text-field>
                           </td>
 
@@ -796,7 +797,7 @@
                               density="compact"
                               variant="plain"
                               placeholder="Amount (USD)"
-                              :readonly="!canUpdate"
+                              readonly
                             ></v-text-field>
                           </td>
 
