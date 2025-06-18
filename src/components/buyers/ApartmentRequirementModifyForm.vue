@@ -129,6 +129,17 @@
         class="custom-table"
         hide-default-footer
       >
+        <template v-slot:[`item.name`]="props">
+          <v-text-field
+            v-model="props.item.name"
+            label="Edit Location"
+            variant="underlined"
+            density="compact"
+            hide-details
+            single-line
+            dense
+          ></v-text-field>
+        </template>
         <template v-slot:[`item.cities`]="props">
           {{ props.item.cities.join(",") }}
         </template>
@@ -788,6 +799,7 @@ export default {
       ],
       occupationTypes: ["Vacant", "Owner Occupied", "Rented"],
       headersLocation: [
+        { title: "Location", key: "name" },
         { title: "City", key: "cities" },
         // { title: "Latitude", key: "latitude" },
         // { title: "Longitude", key: "longitude" },
