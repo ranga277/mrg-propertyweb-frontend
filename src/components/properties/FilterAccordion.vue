@@ -215,6 +215,7 @@ export default {
   props: {
     filters: Object,
     locationOptions: Array,
+    rentOrSellSelected: String,
   },
   data() {
     return {
@@ -257,7 +258,11 @@ export default {
   },
 
   mounted() {
-    this.rentOrSell = this.getUserDetails.transactionType;
+    this.rentOrSell = this.hasPermission
+      ? this.getUserDetails.transactionType
+      : this.rentOrSellSelected
+      ? this.rentOrSellSelected
+      : "RENT";
     if (this.filters.refNo) {
       this.rentOrSell =
         this.filters.refNo.slice(0, 1) === "S" ? "SELL" : "RENT";
@@ -265,12 +270,16 @@ export default {
       this.refNo = this.filters.refNo.slice(-5);
     }
   },
+
   watch: {
     filters: {
       deep: true,
       handler(newVal) {
         this.filtersData = { ...newVal };
       },
+    },
+    rentOrSellSelected(val) {
+      this.rentOrSell = val;
     },
     "$route.query.type"(newVal) {
       this.tabValue = newVal;
