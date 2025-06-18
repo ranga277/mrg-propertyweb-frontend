@@ -297,6 +297,7 @@
               v-if="isAccordionOpen"
               :filters="filters"
               :location-options="locationOptions"
+              @rent-or-sell-changed="handleRentOrSell"
               @apply="(updated) => (filters = updated)"
               @reset="resetFilters"
             />
@@ -936,6 +937,7 @@ export default {
         startDate: "",
         endDate: "",
       },
+      rentOrSell: "",
     };
   },
   components: {
@@ -992,7 +994,7 @@ export default {
         ? JSON.parse(this.$route.query.filters)
         : null;
 
-        // console.log("filters>>>", JSON.stringify(this.filters));
+      // console.log("filters>>>", JSON.stringify(this.filters));
       const hasValidFilter = Object.values(this.filters).some((value) => {
         return value !== "" && value !== null && value !== "0" && value !== 0;
       });
@@ -2496,51 +2498,41 @@ export default {
       let xFilters = [];
       let priceFilters = [];
 
-      if (this.getUserDetails.transactionType === "SELL") {
-        priceFilters.push({
-          property: "si.price",
-          value: this.filters.priceMin ? this.filters.priceMin : "",
+      const isBDEOrFranchisee = this.checkUserPermissions([
+        UserRoleEnums.BDE,
+        UserRoleEnums.FRANCHISEE,
+      ]);
+
+      const getPriceFilter = (property) => [
+        {
+          property,
+          value: this.filters.priceMin || "",
           operator: this.FilteringOperators.GREATER_THAN_EQUAL,
           groupingOperator: "AND",
-        });
-        priceFilters.push({
-          property: "si.price",
-          value: this.filters.priceMax ? this.filters.priceMax : "",
+        },
+        {
+          property,
+          value: this.filters.priceMax || "",
           operator: this.FilteringOperators.LESS_THAN_EQUAL,
           groupingOperator: "AND",
-        });
-      } else if (this.getUserDetails.transactionType === "RENT") {
-        priceFilters.push(
-          {
-            property: "ri.rentFee",
-            value: this.filters.priceMin ? this.filters.priceMin : "",
-            operator: this.FilteringOperators.GREATER_THAN_EQUAL,
-            groupingOperator: "AND",
-          },
-          {
-            property: "ri.rentFee",
-            value: this.filters.priceMax ? this.filters.priceMax : "",
-            operator: this.FilteringOperators.LESS_THAN_EQUAL,
-            groupingOperator: "AND",
-          }
-        );
+        },
+      ];
+
+      // Apply filters based on user role and transaction type
+      if (isBDEOrFranchisee) {
+        if (this.getUserDetails.transactionType === "SELL") {
+          priceFilters.push(...getPriceFilter("si.price"));
+        } else if (this.getUserDetails.transactionType === "RENT") {
+          priceFilters.push(...getPriceFilter("ri.rentFee"));
+        }
       }
-      // else {
-      //   priceFilters.push(
-      //     {
-      //       property: "ri.rentFee",
-      //       value: this.filters.priceMin ? this.filters.priceMin : "",
-      //       operator: this.FilteringOperators.GREATER_THAN_EQUAL,
-      //       groupingOperator: "AND",
-      //     },
-      //     {
-      //       property: "ri.rentFee",
-      //       value: this.filters.priceMin ? this.filters.priceMin : "",
-      //       operator: this.FilteringOperators.LESS_THAN_EQUAL,
-      //       groupingOperator: "AND",
-      //     }
-      //   );
-      // }
+
+      // Apply filters based on UI selection
+      if (this.rentOrSell === "SELL") {
+        priceFilters.push(...getPriceFilter("si.price"));
+      } else if (this.rentOrSell === "RENT") {
+        priceFilters.push(...getPriceFilter("ri.rentFee"));
+      }
 
       if (this.tabValue == PropertyTypeEnums.HOUSE) {
         xFilters = [
@@ -2562,6 +2554,10 @@ export default {
 
       return aFilters;
     },
+    handleRentOrSell(value){
+      console.log("HHHHHHH", value);
+      this.rentOrSell = value;
+    }
   },
 };
 </script>
