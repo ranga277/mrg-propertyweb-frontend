@@ -6,11 +6,14 @@
           <v-card flat class="rounded-lg" color="white">
             <v-container fluid>
               <!-- Row 1 -->
-              <v-row>
+              <v-row v-if="!hasPermission">
                 <v-radio-group
                   v-model="rentOrSell"
                   inline
-                  @change="this.$emit('rent-or-sell-changed', this.rentOrSell), formatNumber"
+                  @change="
+                    this.$emit('rent-or-sell-changed', this.rentOrSell),
+                      formatNumber
+                  "
                 >
                   <v-radio label="RENT" value="RENT"></v-radio>
                   <v-radio label="SELL" value="SELL"></v-radio>
@@ -241,10 +244,12 @@ export default {
     },
   },
   created() {
-    this.tabValue = this.checkUserPermissions([
+    this.hasPermission = this.checkUserPermissions([
       UserRoleEnums.BDE,
       UserRoleEnums.FRANCHISEE,
-    ])
+    ]);
+
+    this.tabValue = this.hasPermission
       ? this.getUserDetails.propertyClass
       : this.$route.query.type
       ? this.$route.query.type
