@@ -246,18 +246,8 @@ export default {
     );
     EventBus.off("property-detail-obj-emitted", this.propertyDetailsEmitted);
   },
-  props: ['filters'],
 
-  watch: {
-    filters: {
-      deep: true,
-      handler(newVal) {
-        console.log("FILTERS>>>>>",newVal);
-      },
-    },
-  },
-
-  methods: {
+   methods: {
     ...mapActions(["setProcessing"]),
     projectDetailsEmitted(propertyProjectDetailObj) {
       this.propertyProjectDetailObj = propertyProjectDetailObj;
@@ -398,7 +388,8 @@ export default {
                 inspectionStatus: this.$route.query.inspectionStatus,
                 page: this.$route.query.page,
                 itemsPerPage: this.$route.query.itemsPerPage,
-                filters: this.$route.query.filters
+                filters: this.$route.query.filters,
+                rentOrSell: this.$route.query.rentOrSell,
               },
               params: {
                 filters: this.filters, // custom object
