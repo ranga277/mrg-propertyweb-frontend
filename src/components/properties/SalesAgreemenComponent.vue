@@ -1073,7 +1073,7 @@ export default {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <style>
     #scoped-email {
-      font-family: Arial, sans-serif;
+      font-family: Verdana, sans-serif;
       line-height: 1.6;
       background-color: rgb(255, 255, 255); 
       color: rgb(11, 83, 148);
