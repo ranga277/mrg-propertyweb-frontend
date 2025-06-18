@@ -258,7 +258,11 @@ export default {
   },
 
   mounted() {
-    this.rentOrSell = this.getUserDetails.transactionType?this.getUserDetails.transactionType:this.rentOrSellSelected;    
+    this.rentOrSell = this.hasPermission
+      ? this.getUserDetails.transactionType
+      : this.rentOrSellSelected
+      ? this.rentOrSellSelected
+      : "RENT";
     if (this.filters.refNo) {
       this.rentOrSell =
         this.filters.refNo.slice(0, 1) === "S" ? "SELL" : "RENT";
