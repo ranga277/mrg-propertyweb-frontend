@@ -2525,13 +2525,22 @@ export default {
         } else if (this.getUserDetails.transactionType === "RENT") {
           priceFilters.push(...getPriceFilter("ri.rentFee"));
         }
-      }
+      } else {
+        // Apply filters based on UI selection
+        if (this.rentOrSell === "SELL") {
+          priceFilters.push(...getPriceFilter("si.price"));
+        } else if (this.rentOrSell === "RENT") {
+          priceFilters.push(...getPriceFilter("ri.rentFee"));
+        }
 
-      // Apply filters based on UI selection
-      if (this.rentOrSell === "SELL") {
-        priceFilters.push(...getPriceFilter("si.price"));
-      } else if (this.rentOrSell === "RENT") {
-        priceFilters.push(...getPriceFilter("ri.rentFee"));
+        // Add rentOrSell mismatch filter
+        priceFilters.push({
+          property: "p.rentOrSell",
+          value: this.rentOrSell === "SELL" ? "RENT" : "SELL",
+          operator: this.FilteringOperators.STRING_NOT_EQUAL,
+          group: "rentOrSell",
+          groupingOperator: "AND",
+        });
       }
 
       if (this.tabValue == PropertyTypeEnums.HOUSE) {
@@ -2554,10 +2563,10 @@ export default {
 
       return aFilters;
     },
-    handleRentOrSell(value){
+    handleRentOrSell(value) {
       console.log("HHHHHHH", value);
       this.rentOrSell = value;
-    }
+    },
   },
 };
 </script>
