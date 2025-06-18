@@ -13,7 +13,7 @@
     @update:modelValue="tabChanged"
   >
     <v-tab>By Coordinates</v-tab>
-    <v-tab >By Link</v-tab>
+    <v-tab>By Link</v-tab>
     <v-tab>By Current Location</v-tab>
     <v-tab>By Manually</v-tab>
   </v-tabs>
@@ -45,7 +45,6 @@
     ></v-text-field>
     <v-btn @click="addPinFromLink">Add Pin</v-btn>
   </div>
-  
 
   <div class="mt-2" v-if="selectedTab == 3">
     Enter the city where you will select the pin location on the map
@@ -298,13 +297,13 @@ export default {
           };
           this.coordinateInput = "";
           const [, latStr, lngStr] = match;
-  const lat = parseFloat(latStr);
-  const lng = parseFloat(lngStr);
+          const lat = parseFloat(latStr);
+          const lng = parseFloat(lngStr);
 
-  this.addNewLocation(lat, lng);
-  this.mapCenter = { lat, lng };
-  this.mapZoom = 16;
-  // console.log({ lat, lng });
+          this.addNewLocation(lat, lng);
+          this.mapCenter = { lat, lng };
+          this.mapZoom = 16;
+          // console.log({ lat, lng });
           console.log(obj);
         } else {
           console.error("Coordinates not found in the URL");
@@ -568,67 +567,49 @@ export default {
       }
     },
     async addPin(event) {
-      // if (this.city) {
       const lat = event.latLng.lat();
       const lng = event.latLng.lng();
       const radius = this.radius;
-      const cities = [];
-      var locationDetails = await this.setDetails(lat, lng);
+
+      const locationDetails = await this.setDetails(lat, lng);
       const province = locationDetails.province;
       const district = locationDetails.district;
       const dsDivision = locationDetails.dsDivision;
+      const cities = [];
       cities.push(locationDetails.city);
-      if (this.locationPinsLimit) {
-        if (this.locations.length < this.locationPinsLimit) {
-          if (this.isRadiusInputAvailable)
-            this.locations.push({
-              lat,
-              lng,
-              radius,
-              cities,
-              province,
-              district,
-              dsDivision,
-            });
-          else
-            this.locations.push({
-              lat,
-              lng,
-              cities,
-              province,
-              district,
-              dsDivision,
-            });
-          this.setCircles({ lat, lng }, this.radius);
-        }
-      } else {
-        if (this.isRadiusInputAvailable)
-          this.locations.push({
-            lat,
-            lng,
-            radius,
-            cities,
-            province,
-            district,
-            dsDivision,
-          });
-        else
-          this.locations.push({
-            lat,
-            lng,
-            cities,
-            province,
-            district,
-            dsDivision,
-          });
-        this.setCircles({ lat, lng }, this.radius);
+
+      // Build location object with mandatory fields
+      const locationObj = {
+        lat,
+        lng,
+        cities,
+        province,
+        district,
+        dsDivision,
+      };
+
+      // Add radius if applicable
+      if (this.isRadiusInputAvailable) {
+        locationObj.radius = radius;
       }
-      // } else {
-      //   this.Alert.info(
-      //     "Please enter the city where you will select the pin location on the map.",
-      //     true
-      //   );
-      // }
+
+      // Add city only if this.city exists
+      if (this.city) {
+        locationObj.name = this.city;
+      }
+
+      // Check locationPinsLimit
+      if (
+        this.locationPinsLimit &&
+        this.locations.length >= this.locationPinsLimit
+      ) {
+        return; // limit reached, do not add more
+      }
+
+      // Push to locations
+      this.locations.push(locationObj);
+
+      this.setCircles({ lat, lng }, radius);
     },
     removePin(index) {
       this.locations.splice(index, 1);
