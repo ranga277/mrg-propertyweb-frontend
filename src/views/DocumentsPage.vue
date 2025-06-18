@@ -83,6 +83,7 @@
                       UserRoleEnums.SUPER_ADMIN,
                     ])
                   "
+                  :options="options"
                   theme="snow"
                 />
               </v-col>
@@ -122,6 +123,7 @@
               ref="qeditorCreate"
               :content-type="'html'"
               theme="snow"
+              :options="options"
             />
           </v-col>
         </v-row>
@@ -163,6 +165,87 @@ export default {
       createNewDocumentDialog: false,
       newDocumentContent: null,
       newDocumentName: null,
+      options: {
+        debug: "info",
+        modules: {
+          toolbar: [
+            ["bold", "italic", "underline", "strike"], // Toggle buttons
+            ["blockquote", "code-block"], // Block formats
+            // ["link", "image", "video", "formula"], // Media
+            ["link", "formula"],
+
+            [{ header: 1 }, { header: 2 }], // Headers
+            [{ list: "ordered" }, { list: "bullet" },],
+            [{ script: "sub" }, { script: "super" }],
+            [{ indent: "-1" }, { indent: "+1" }],
+
+            [{ size: ["small", false, "large", "huge"] }],
+            [{ header: [1, 2, 3, 4, 5, 6, false] }],
+
+            // Text & background colors
+            [
+              {
+                color: [
+                  "#000000",
+                  "#e60000",
+                  "#ff9900",
+                  "#ffff00",
+                  "#008a00",
+                  "#0066cc",
+                  "#9933ff",
+                  "#ffffff",
+                  "#facccc",
+                  "#ffebcc",
+                  "#ffffcc",
+                  "#cce8cc",
+                  "#cce0f5",
+                  "#ebd6ff",
+                ],
+              },
+              {
+                background: [
+                  "#000000",
+                  "#e60000",
+                  "#ff9900",
+                  "#ffff00",
+                  "#008a00",
+                  "#0066cc",
+                  "#9933ff",
+                  "#ffffff",
+                  "#facccc",
+                  "#ffebcc",
+                  "#ffffcc",
+                  "#cce8cc",
+                  "#cce0f5",
+                  "#ebd6ff",
+                ],
+              },
+            ],
+
+            // Font family
+            [
+              {
+                font: [
+                  "sans-serif",
+                  "serif",
+                  "monospace",
+                ],
+              },
+            ],
+
+            // Text alignment
+            [
+              {
+                align: ["", "center", "right", "justify"],
+              },
+            ],
+
+            ["clean"], // Remove formatting
+          ],
+        },
+        placeholder: "",
+        theme: "snow",
+      },
     };
   },
 
@@ -246,11 +329,11 @@ export default {
       if (val) {
         console.log(val);
         // this.getCommons(val.name);
-        if (this.selectedType === CommonEnums.RENTAL_CA_OUTSTATION || this.selectedType === CommonEnums.RENTAL_CA_WITHIN_THE_AREA) {
-          this.editor = `${val.body}`;
-        } else {
-          this.editor = `${val.value.content}`;
-        }
+        // if (this.selectedType === CommonEnums.RENTAL_CA_OUTSTATION || this.selectedType === CommonEnums.RENTAL_CA_WITHIN_THE_AREA) {
+        //   this.editor = `${val.body}`;
+        // } else {
+        this.editor = `${val.value.content}`;
+        // }
       }
     },
   },
@@ -274,30 +357,35 @@ export default {
         text = text.split("_").join(" ");
         text = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
 
-        if (type === CommonEnums.RENTAL_CA_OUTSTATION || type === CommonEnums.RENTAL_CA_WITHIN_THE_AREA) {
+        if (
+          type === CommonEnums.RENTAL_CA_OUTSTATION ||
+          type === CommonEnums.RENTAL_CA_WITHIN_THE_AREA
+        ) {
           let name = commonKeys[i].name;
           name = name.split("_").join(" ");
           if (commonKeys[i].name == "COMBINED_EX_VS_NE") {
-            name = "Combined EX Vs NE"
+            name = "Combined EX Vs NE";
           } else if (commonKeys[i].name == "EXCLUSIVE") {
-            name = "Exclusive"
+            name = "Exclusive";
           } else if (commonKeys[i].name == "NON_EXCLUSIVE") {
-            name = "Non Exclusive"
+            name = "Non Exclusive";
           } else if (commonKeys[i].name == "PRIVATE_NE") {
-            name = "Private NE"
+            name = "Private NE";
           }
-          documentsObjectList.push({
-            text: name,
-            value: commonKeys[i],
-            data: commonKeys[i].body,
-          });
-        } else {
-          documentsObjectList.push({
-            text: text,
-            value: commonKeys[i],
-            data: commonKeys[i].value,
-          });
+          // documentsObjectList.push({
+          //   text: name,
+          //   value: commonKeys[i],
+          //   data: commonKeys[i].body,
+          // });
+          text = name;
         }
+        // else {
+        documentsObjectList.push({
+          text: text,
+          value: commonKeys[i],
+          data: commonKeys[i].value,
+        });
+        // }
       }
 
       return documentsObjectList;
@@ -348,9 +436,10 @@ export default {
         data: {
           type: type,
           name: name,
-          ...(this.selectedType === CommonEnums.RENTAL_CA_OUTSTATION || type === CommonEnums.RENTAL_CA_WITHIN_THE_AREA
-            ? { body: value }
-            : { value: value }),
+          value: value,
+          // ...(this.selectedType === CommonEnums.RENTAL_CA_OUTSTATION || type === CommonEnums.RENTAL_CA_WITHIN_THE_AREA
+          //   ? { body: value }
+          //   : { value: value }),
         },
       };
 
@@ -373,9 +462,10 @@ export default {
         data: {
           type: type,
           name: name,
-          ...(this.selectedType === CommonEnums.RENTAL_CA_OUTSTATION || type === CommonEnums.RENTAL_CA_WITHIN_THE_AREA
-            ? { body: data }
-            : { value: data }),
+          value: data,
+          // ...(this.selectedType === CommonEnums.RENTAL_CA_OUTSTATION || type === CommonEnums.RENTAL_CA_WITHIN_THE_AREA
+          //   ? { body: data }
+          //   : { value: data }),
         },
       };
 
@@ -391,49 +481,49 @@ export default {
     },
 
     saveDocument() {
-      if (this.selectedType == CommonEnums.RENTAL_CA_OUTSTATION || this.selectedType == CommonEnums.RENTAL_CA_WITHIN_THE_AREA) {
-        this.updateCommon(
-          this.selectedType,
-          this.selectedCommonName.name,
-          this.newDocumentContent
-        );
-      } else {
-        this.updateCommon(this.selectedType, this.selectedCommonName.name, {
-          content: this.editor,
-          contentText: this.$refs.qeditor.getText(),
-        });
-      }
+      // if (this.selectedType == CommonEnums.RENTAL_CA_OUTSTATION || this.selectedType == CommonEnums.RENTAL_CA_WITHIN_THE_AREA) {
+      //   this.updateCommon(
+      //     this.selectedType,
+      //     this.selectedCommonName.name,
+      //     this.newDocumentContent
+      //   );
+      // } else {
+      this.updateCommon(this.selectedType, this.selectedCommonName.name, {
+        content: this.editor,
+        contentText: this.$refs.qeditor.getText(),
+      });
+      // }
     },
 
     createDocument() {
       this.createNewDocumentDialog = false;
 
       const commonName = this.newDocumentName
-  .trim() // Remove leading/trailing spaces
-  .split(/\s+/) // Split by any number of spaces
-  .join("_")
-  .toUpperCase();
-      if (this.selectedType == CommonEnums.RENTAL_CA_OUTSTATION || this.selectedType == CommonEnums.RENTAL_CA_WITHIN_THE_AREA) {
-        this.createCommon(
-          this.selectedType,
-          commonName,
-          this.newDocumentContent
-        );
-      } else {
-        this.createCommon(
-          this.selectedType,
-          commonName,
-          {
-            content: this.newDocumentContent,
-            contentText: this.$refs.qeditorCreate.getText(),
-          },
-          () => {
-            this.newDocumentName = null;
-            this.newDocumentContent = null;
-            this.getCommons(this.selectedType);
-          }
-        );
-      }
+        .trim() // Remove leading/trailing spaces
+        .split(/\s+/) // Split by any number of spaces
+        .join("_")
+        .toUpperCase();
+      // if (this.selectedType == CommonEnums.RENTAL_CA_OUTSTATION || this.selectedType == CommonEnums.RENTAL_CA_WITHIN_THE_AREA) {
+      //   this.createCommon(
+      //     this.selectedType,
+      //     commonName,
+      //     this.newDocumentContent
+      //   );
+      // } else {
+      this.createCommon(
+        this.selectedType,
+        commonName,
+        {
+          content: this.newDocumentContent,
+          contentText: this.$refs.qeditorCreate.getText(),
+        },
+        () => {
+          this.newDocumentName = null;
+          this.newDocumentContent = null;
+          this.getCommons(this.selectedType);
+        }
+      );
+      // }
     },
   },
 };

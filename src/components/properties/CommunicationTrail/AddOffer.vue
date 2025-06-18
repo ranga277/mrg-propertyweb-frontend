@@ -571,7 +571,6 @@ export default {
 
     sendNotification() {
       let toEmail = [...this.currentUserEmails, ...this.ceoEmails];
-      console.log("toEmail", toEmail);
       let formEmail = this.userEmail;
 
       if (!formEmail) {
@@ -820,7 +819,6 @@ export default {
         options,
 
         (response) => {
-          console.log("response", response.data);
           this.officerList = response.data.map((staff) => ({
             satffId: staff.staffId, // Ensure this matches the correct field for the unique ID
             staffEmails: staff.emails,
@@ -838,8 +836,6 @@ export default {
           this.currentUserEmails = this.getUserDetails.emails
             .filter((email) => email.type === "Primary")
             .map((email) => email.name);
-
-          console.log("this.ceoEmails", this.ceoEmails);
           console.log(response.data);
           console.log(this.getUser);
           console.log(this.getUserDetails);
@@ -850,8 +846,6 @@ export default {
       );
     },
     getEmailTempalteDetail() {
-      console.log("getEmailTempalte");
-
       const options = {
         data: {
           type: CommonEnums.OFFER_SHEET_EMAIL_BODY,
@@ -862,11 +856,9 @@ export default {
       Service.getEmailTempalteDetail(
         options,
         (response) => {
-          console.log("getEmailTempalte");
           this.emailBody = response.data.value.content;
           const buyerName =
             this.buyer.salutation + this.buyer.displayText.split("-")[0];
-
           if (this.emailBody) {
             this.emailBody = this.emailBody
               .replace("BuyerName", buyerName)
@@ -890,7 +882,6 @@ export default {
       Service.fetchSignature(
         {},
         (resopnse) => {
-          //   console.log(">>>>>>>>Signature", signature);
           this.signature = resopnse.data.sendAs[0].signature;
         },
         (error) => {
