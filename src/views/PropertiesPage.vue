@@ -938,7 +938,7 @@ export default {
         startDate: "",
         endDate: "",
       },
-      rentOrSell: "",
+      rentOrSell: "RENT",
     };
   },
   components: {
@@ -2565,6 +2565,8 @@ export default {
           priceFilters.push(...getPriceFilter("ri.rentFee"));
         }
       } else {
+
+        console.log(">>>>>>>>>>>>",isBDEOrFranchisee,this.rentOrSell);
         // Apply filters based on UI selection
         if (this.rentOrSell === "SELL") {
           priceFilters.push(...getPriceFilter("si.price"));
