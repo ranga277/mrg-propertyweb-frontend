@@ -10,7 +10,7 @@
                 <v-radio-group
                   v-model="rentOrSell"
                   inline
-                  @change="formatNumber"
+                  @change="this.$emit('rent-or-sell-changed', this.rentOrSell), formatNumber"
                 >
                   <v-radio label="RENT" value="RENT"></v-radio>
                   <v-radio label="SELL" value="SELL"></v-radio>
