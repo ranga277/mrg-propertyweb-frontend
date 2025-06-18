@@ -297,6 +297,7 @@
               v-if="isAccordionOpen"
               :filters="filters"
               :location-options="locationOptions"
+              :rentOrSellSelected="rentOrSell"
               @rent-or-sell-changed="handleRentOrSell"
               @apply="(updated) => (filters = updated)"
               @reset="resetFilters"
@@ -993,6 +994,7 @@ export default {
       this.filters = this.$route.query.filters
         ? JSON.parse(this.$route.query.filters)
         : null;
+      this.rentOrSell = this.$route.query.rentOrSell;
 
       // console.log("filters>>>", JSON.stringify(this.filters));
       const hasValidFilter = Object.values(this.filters).some((value) => {
@@ -1000,7 +1002,7 @@ export default {
       });
 
       // console.log(hasValidFilter);
-      if (hasValidFilter) {
+      if (hasValidFilter || this.rentOrSell) {
         this.isAccordionOpen = true;
       }
       this.searchEnterClicked(this.$route.query.page);
@@ -1454,6 +1456,7 @@ export default {
           page: this.currentPage,
           itemsPerPage: this.itemsPerPage,
           filters: this.filters ? JSON.stringify(this.filters) : "",
+          rentOrSell: this.rentOrSell ? this.rentOrSell : "",
         },
         params: {
           id: row.item.pid,
