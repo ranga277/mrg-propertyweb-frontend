@@ -1552,6 +1552,12 @@ export default {
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
+        {
+          property: "availableAt",
+          value: Math.floor(Date.now() / 1000),
+          operator: "LESS_THAN_EQUAL",
+          groupingOperator: "AND",
+        },
       ];
 
       const rentOrSellFilters = this.checkUserPermissions([
@@ -1560,14 +1566,14 @@ export default {
       ])
         ? [
             {
-              property: "p.rentOrSell",
+              property: "rentOrSell",
               value: this.getUserDetails.transactionType,
               operator: this.FilteringOperators.STRING_EQUAL,
               group: "rentOrSell",
               groupingOperator: "AND",
             },
             {
-              property: "p.rentOrSell",
+              property: "rentOrSell",
               value: "BOTH",
               operator: this.FilteringOperators.STRING_EQUAL,
               groupingOperator: "OR",
@@ -1695,6 +1701,12 @@ export default {
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
+        {
+          property: "availableAt",
+          value: Math.floor(Date.now() / 1000),
+          operator: "LESS_THAN_EQUAL",
+          groupingOperator: "AND",
+        },
       ];
 
       const rentOrSellFilters = this.checkUserPermissions([
@@ -1703,14 +1715,14 @@ export default {
       ])
         ? [
             {
-              property: "p.rentOrSell",
+              property: "rentOrSell",
               value: this.getUserDetails.transactionType,
               operator: this.FilteringOperators.STRING_EQUAL,
               group: "rentOrSell",
               groupingOperator: "AND",
             },
             {
-              property: "p.rentOrSell",
+              property: "rentOrSell",
               value: "BOTH",
               operator: this.FilteringOperators.STRING_EQUAL,
               groupingOperator: "OR",
@@ -1846,6 +1858,12 @@ export default {
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
+        {
+          property: "p.availableAt",
+          value: Math.floor(Date.now() / 1000),
+          operator: "LESS_THAN_EQUAL",
+          groupingOperator: "AND",
+        },
       ];
 
       const rentOrSellFilters = isBDEOrFranchisee
@@ -1974,6 +1992,12 @@ export default {
           property: "p.propertyInspectionStatus",
           value: this.inspectionStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
+          groupingOperator: "AND",
+        },
+        {
+          property: "p.availableAt",
+          value: Math.floor(Date.now() / 1000),
+          operator: "LESS_THAN_EQUAL",
           groupingOperator: "AND",
         },
       ];
@@ -2107,6 +2131,12 @@ export default {
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
+        {
+          property: "p.availableAt",
+          value: Math.floor(Date.now() / 1000),
+          operator: "LESS_THAN_EQUAL",
+          groupingOperator: "AND",
+        },
       ];
 
       const rentOrSellFilters = isBDEOrFranchisee
@@ -2235,6 +2265,12 @@ export default {
           property: "p.propertyInspectionStatus",
           value: this.inspectionStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
+          groupingOperator: "AND",
+        },
+        {
+          property: "p.availableAt",
+          value: Math.floor(Date.now() / 1000),
+          operator: "LESS_THAN_EQUAL",
           groupingOperator: "AND",
         },
       ];
