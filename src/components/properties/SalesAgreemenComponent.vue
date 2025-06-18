@@ -425,7 +425,7 @@ export default {
       ccToEmails: [],
       primaryTo: [],
       ccTo: [],
-      // IccTo: [],
+      // IccTo: [""],
       IccTo: ["bimsara@bimsara.com", "compliance@bimsara.com"],
 
       emailTypes: [
@@ -1069,47 +1069,63 @@ export default {
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Real Estate Agent Responsibilities</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <style>
-    body {
+    #scoped-email {
       font-family: Arial, sans-serif;
       line-height: 1.6;
-      margin: 20px;
+      background-color: rgb(255, 255, 255); 
+      color: rgb(11, 83, 148);
     }
-    p {
+    #scoped-email p {
       margin: 10px 0;
     }
-    ul, ol {
+    #scoped-email ul, #scoped-email ol {
       margin: 10px 0 10px 20px;
     }
-    a {
+    #scoped-email a {
       color: rgb(11,83,148);
       text-decoration: none;
     }
-    a:hover {
+    #scoped-email a:hover {
       text-decoration: underline;
       color: rgb(11,83,148);
+    }
+    #scoped-email table {
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    #scoped-email th, #scoped-email td {
+      border: 1px solid #000;
+      padding: 8px; 
+      vertical-align: top;
+      text-align: left;
     }
   </style>
 </head>
 <body>
-  %%BODY_CONTENT%%
+  <div id="scoped-email">
+    %%BODY_CONTENT%%
+  </div>
 </body>
 </html>
 `;
 
-          if (
-            this.emailTempalteDetail.body.trim().startsWith("<!DOCTYPE html>")
-          ) {
-            this.emailTempalteDetailBody = this.emailTempalteDetail.body;
-          } else {
-            this.emailTempalteDetailBody = htmlTemplate.replace(
-              "%%BODY_CONTENT%%",
-              this.emailTempalteDetail.body
-            );
-          }
+          // if (
+          //   this.emailTempalteDetail.body.trim().startsWith("<!DOCTYPE html>")
+          // ) {
+          //   this.emailTempalteDetailBody = this.emailTempalteDetail.body;
+          // } else {
+          // let htmlContent = this.emailTempalteDetail.value.content;
+          let htmlContentRaw = this.emailTempalteDetail.value.content;
+let htmlContent = this.restructureQuillLists(htmlContentRaw);
+
+          this.emailTempalteDetailBody = htmlTemplate.replace(
+            "%%BODY_CONTENT%%",
+            htmlContent
+          );
+          // }
           // this.emailTempalteDetailBody = this.emailTempalteDetail.body.datareplace("{{name}}",this.getUserDetails.fullName);
           const sellerName = this.setSellerName(this.propertyDetailObj);
           //   const senderName =
@@ -1128,6 +1144,87 @@ export default {
         }
       );
     },
+  restructureQuillLists(htmlString) {
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(htmlString, "text/html");
+
+  const olTypeMap = {
+    0: "1",  // decimal
+    1: "a",  // lower-alpha
+    2: "i",  // lower-roman
+  };
+
+  const lists = doc.body.querySelectorAll("ol, ul");
+
+  lists.forEach((list) => {
+    const items = Array.from(list.children).filter((el) => el.tagName === "LI");
+
+    const stack = [];
+
+    function createList(indent, baseTagName) {
+      const tagName = baseTagName; // 'ol' or 'ul'
+      const newList = doc.createElement(tagName);
+      if (tagName === "ol") {
+        newList.type = olTypeMap[indent] || "1";
+      }
+      return newList;
+    }
+
+    list.innerHTML = "";
+
+    items.forEach((li) => {
+      // Get indent level
+      let indent = 0;
+      const indentClass = Array.from(li.classList).find((cls) => cls.startsWith("ql-indent-"));
+      if (indentClass) {
+        indent = parseInt(indentClass.replace("ql-indent-", ""), 10);
+      }
+
+      // If stack is empty, start a new list with this indent
+      if (stack.length === 0) {
+        const newRootList = createList(indent, list.tagName.toLowerCase());
+        stack.push({ indent, listElement: newRootList });
+      }
+
+      // Pop stack if we're outdenting
+      while (stack.length > 0 && indent < stack[stack.length - 1].indent) {
+        stack.pop();
+      }
+
+      if (stack.length === 0 || indent > stack[stack.length - 1].indent) {
+        // Try to nest under last <li>
+        const parentLi = stack.length > 0 ? stack[stack.length - 1].listElement.lastElementChild : null;
+        const newNestedList = createList(indent, list.tagName.toLowerCase());
+
+        if (parentLi) {
+          parentLi.appendChild(newNestedList);
+        } else {
+          // No parent <li> available, create new list at same level
+          list.parentNode.insertBefore(newNestedList, list.nextSibling);
+        }
+
+        stack.push({ indent, listElement: newNestedList });
+      } else if (indent !== stack[stack.length - 1].indent) {
+        // Realign stack
+        while (stack.length > 0 && indent < stack[stack.length - 1].indent) {
+          stack.pop();
+        }
+        if (stack.length === 0) {
+          const newList = createList(indent, list.tagName.toLowerCase());
+          stack.push({ indent, listElement: newList });
+        }
+      }
+
+      stack[stack.length - 1].listElement.appendChild(li);
+    });
+
+    if (stack.length > 0) {
+      list.replaceWith(stack[0].listElement);
+    }
+  });
+
+  return doc.body.innerHTML;
+},
     setSubject() {
       if (!this.propertyDetailObj) return;
 
