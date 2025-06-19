@@ -307,7 +307,7 @@
                     <v-col cols="12" md="3" class="pa-0">
                       <v-row class="rowContainerWrapper">
                         <v-col class="pa-0" cols="12">
-                          {{ getReadableDateTime(requestObj.updatedAt) }}
+                          {{ requestObj.updatedAt == 0 ? '---' : getReadableDateTime(requestObj.updatedAt) }}
                         </v-col>
                       </v-row>
                     </v-col>

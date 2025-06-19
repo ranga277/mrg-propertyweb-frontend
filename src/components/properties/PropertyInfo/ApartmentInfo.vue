@@ -124,7 +124,7 @@
         </v-col>
         <v-col class="pa-0" cols="12" md="4">
           <div class="text-value-style">
-            : {{ getReadableDateTime(dataObj.updatedAt) }}
+            : {{ dataObj.updatedAt == 0 ? '---' : getReadableDateTime(dataObj.updatedAt) }}
           </div>
         </v-col>
       </v-row>
