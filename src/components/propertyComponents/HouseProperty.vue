@@ -307,7 +307,11 @@
                     <v-col cols="12" md="3" class="pa-0">
                       <v-row class="rowContainerWrapper">
                         <v-col class="pa-0" cols="12">
-                          {{ requestObj.updatedAt == 0 ? '---' : getReadableDateTime(requestObj.updatedAt) }}
+                          {{
+                            requestObj.updatedAt == 0
+                              ? "---"
+                              : getReadableDateTime(requestObj.updatedAt)
+                          }}
                         </v-col>
                       </v-row>
                     </v-col>
@@ -1476,9 +1480,7 @@
                                 <div>
                                   <div class="mb-0">
                                     <v-text-field
-                                      v-model.number="
-                                        item.noOfCommonBathrooms
-                                      "
+                                      v-model.number="item.noOfCommonBathrooms"
                                       type="number"
                                       min="0"
                                       label=""
@@ -1496,7 +1498,6 @@
                                 </div>
                               </div>
                             </div>
-                            
                           </div>
                         </v-col>
                       </v-row>
@@ -1681,9 +1682,12 @@
                         <v-col class="pa-0" cols="12" md="3">
                           <v-checkbox
                             :readonly="
-                              $route.query.id != 'x' &&
-                              requestObj.houseAtLandValue &&
-                              requestObj.referencePropertyId
+                              requestObj.houseAtLandValue
+                                ? true
+                                : false &&
+                                  $route.query.id != 'x' &&
+                                  requestObj.houseAtLandValue &&
+                                  requestObj.referencePropertyId
                                 ? true
                                 : false
                             "
@@ -1823,7 +1827,6 @@
                             v-model="requestObj.furniture"
                             item-title="name"
                             item-value="value"
-                            
                           >
                           </v-select>
                         </v-col>
@@ -5257,9 +5260,7 @@ export default {
         !this.commissionAgreementInformedMethodError
       ) {
         this.setProcessing(true);
-        EventBus.emit(
-        "property-create-valid-action-clicked"
-      );
+        EventBus.emit("property-create-valid-action-clicked");
         this.updateActualValue("Save");
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
@@ -5440,92 +5441,94 @@ export default {
         !this.commissionAgreementInformedMethodError
       ) {
         this.setProcessing(true);
-        EventBus.emit(
-        "property-create-valid-action-clicked"
-      );
+        EventBus.emit("property-create-valid-action-clicked");
         this.updateActualValue("Update");
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
         this.requestObj.promotionDeadline = dateEpoch;
-        const options = {
-          data: this.requestObj,
-        };
+        if (this.requestObj.houseAtLandValue) {
+          this.showApplicationConfirmDialog = true;
+        } else {
+          const options = {
+            data: this.requestObj,
+          };
 
-        Service.updateHouse(
-          options,
-          (res) => {
-            console.log(res.data);
-            this.Alert.success("House updated!", true);
-            if (
-              this.requestObj.commissionAgreementStatus !==
-              this.prevCommissionAgreementStatus
-            ) {
-              const type = "Commision Agreement Status Updated";
-              const comment =
-                "Commision Agreement Status changed to " +
-                this.requestObj.commissionAgreementStatus;
-              const time = Math.floor(new Date().getTime() / 1000);
-              this.createCommunicationTrail(type, comment, time);
+          Service.updateHouse(
+            options,
+            (res) => {
+              console.log(res.data);
+              this.Alert.success("House updated!", true);
+              if (
+                this.requestObj.commissionAgreementStatus !==
+                this.prevCommissionAgreementStatus
+              ) {
+                const type = "Commision Agreement Status Updated";
+                const comment =
+                  "Commision Agreement Status changed to " +
+                  this.requestObj.commissionAgreementStatus;
+                const time = Math.floor(new Date().getTime() / 1000);
+                this.createCommunicationTrail(type, comment, time);
+              }
+              if (
+                this.requestObj.commissionAgreementInformedMethod &&
+                this.requestObj.commissionAgreementInformedMethod !==
+                  this.prevCommissionAgreementInformedMethod
+              ) {
+                const type = "Commision Agreement Informed Method Updated";
+                const comment =
+                  "Commision Agreement Informed Method changed to " +
+                  this.requestObj.commissionAgreementInformedMethod;
+                const time = Math.floor(new Date().getTime() / 1000);
+                this.createCommunicationTrail(type, comment, time);
+              }
+              if (this.requestObj.propertyGrade !== this.prevPropertyGrade) {
+                const type = "Property Grade Updated";
+                const comment =
+                  "Property Grade changed to " + this.requestObj.propertyGrade;
+                const time = Math.floor(new Date().getTime() / 1000);
+                this.createCommunicationTrail(type, comment, time);
+              }
+              if (
+                this.requestObj.propertyInspectionStatus !==
+                this.prevPropertyInspectionStatus
+              ) {
+                const type = "Property Inspection Status Updated";
+                const comment =
+                  "Property Inspection Status changed to " +
+                  this.requestObj.propertyInspectionStatus;
+                const time = Math.floor(new Date().getTime() / 1000);
+                this.createCommunicationTrail(type, comment, time);
+              }
+              // if (
+              //   this.requestObj.promotionalTargetBudget !==
+              //   this.prevPromotionalTargetBudget
+              // ) {
+              //   const type = "Promotional Target Budget Updated";
+              //   const comment =
+              //     "Promotional Target Budget changed to Rs." +
+              //     this.requestObj.promotionalTargetBudgetFormatted;
+              //   const time = Math.floor(new Date().getTime() / 1000);
+              //   this.createCommunicationTrail(type, comment, time);
+              // }
+              // if (
+              //   this.requestObj.promotionDeadline !== this.prevPromotionDeadline
+              // ) {
+              //   const type = "Promotional Deadline Updated";
+              //   const comment =
+              //     "Promotional Deadline changed to " +
+              //     new Date(this.requestObj.promotionDeadline * 1000);
+              //   const time = Math.floor(new Date().getTime() / 1000);
+              //   this.createCommunicationTrail(type, comment, time);
+              // }
+              this.goToBackPage();
+              this.setProcessing(false);
+            },
+            (err) => {
+              this.Alert.error(err.response.data.fault.description, true);
+              this.setProcessing(false);
             }
-            if (
-              this.requestObj.commissionAgreementInformedMethod &&
-              this.requestObj.commissionAgreementInformedMethod !==
-                this.prevCommissionAgreementInformedMethod
-            ) {
-              const type = "Commision Agreement Informed Method Updated";
-              const comment =
-                "Commision Agreement Informed Method changed to " +
-                this.requestObj.commissionAgreementInformedMethod;
-              const time = Math.floor(new Date().getTime() / 1000);
-              this.createCommunicationTrail(type, comment, time);
-            }
-            if (this.requestObj.propertyGrade !== this.prevPropertyGrade) {
-              const type = "Property Grade Updated";
-              const comment =
-                "Property Grade changed to " + this.requestObj.propertyGrade;
-              const time = Math.floor(new Date().getTime() / 1000);
-              this.createCommunicationTrail(type, comment, time);
-            }
-            if (
-              this.requestObj.propertyInspectionStatus !==
-              this.prevPropertyInspectionStatus
-            ) {
-              const type = "Property Inspection Status Updated";
-              const comment =
-                "Property Inspection Status changed to " +
-                this.requestObj.propertyInspectionStatus;
-              const time = Math.floor(new Date().getTime() / 1000);
-              this.createCommunicationTrail(type, comment, time);
-            }
-            // if (
-            //   this.requestObj.promotionalTargetBudget !==
-            //   this.prevPromotionalTargetBudget
-            // ) {
-            //   const type = "Promotional Target Budget Updated";
-            //   const comment =
-            //     "Promotional Target Budget changed to Rs." +
-            //     this.requestObj.promotionalTargetBudgetFormatted;
-            //   const time = Math.floor(new Date().getTime() / 1000);
-            //   this.createCommunicationTrail(type, comment, time);
-            // }
-            // if (
-            //   this.requestObj.promotionDeadline !== this.prevPromotionDeadline
-            // ) {
-            //   const type = "Promotional Deadline Updated";
-            //   const comment =
-            //     "Promotional Deadline changed to " +
-            //     new Date(this.requestObj.promotionDeadline * 1000);
-            //   const time = Math.floor(new Date().getTime() / 1000);
-            //   this.createCommunicationTrail(type, comment, time);
-            // }
-            this.goToBackPage();
-            this.setProcessing(false);
-          },
-          (err) => {
-            this.Alert.error(err.response.data.fault.description, true);
-            this.setProcessing(false);
-          }
-        );
+          );
+        }
       }
     },
     goToBackPage() {

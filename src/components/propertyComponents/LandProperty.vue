@@ -308,7 +308,11 @@
                     <v-col cols="12" md="3" class="pa-0">
                       <v-row class="rowContainerWrapper">
                         <v-col class="pa-0" cols="12">
-                          {{ requestObj.updatedAt == 0 ? '---' : getReadableDateTime(requestObj.updatedAt) }}
+                          {{
+                            requestObj.updatedAt == 0
+                              ? "---"
+                              : getReadableDateTime(requestObj.updatedAt)
+                          }}
                         </v-col>
                       </v-row>
                     </v-col>
@@ -1637,6 +1641,9 @@
                         <v-col class="pa-0" cols="12" md="3">
                           <v-checkbox
                             :readonly="
+                              requestObj.houseAtLandValue
+                                ? true
+                                : false &&
                               $route.query.id != 'x' &&
                               requestObj.houseAtLandValue &&
                               requestObj.referencePropertyId
@@ -4388,9 +4395,7 @@ export default {
         !this.commissionAgreementInformedMethodError
       ) {
         this.setProcessing(true);
-        EventBus.emit(
-        "property-create-valid-action-clicked"
-      );
+        EventBus.emit("property-create-valid-action-clicked");
         this.updateActualValue("Save");
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
@@ -4561,9 +4566,7 @@ export default {
         !this.commissionAgreementInformedMethodError
       ) {
         this.setProcessing(true);
-        EventBus.emit(
-        "property-create-valid-action-clicked"
-      );
+        EventBus.emit("property-create-valid-action-clicked");
         this.updateActualValue("Update");
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
@@ -4573,6 +4576,9 @@ export default {
           const dateEpoch = new Date(this.requestObj.approvedDate).getTime();
           reqObj.approvedDate = dateEpoch;
         }
+        if (this.requestObj.houseAtLandValue) {
+          this.showApplicationConfirmDialog = true;
+        } else {
         const options = {
           data: reqObj,
         };
@@ -4652,6 +4658,7 @@ export default {
             this.setProcessing(false);
           }
         );
+        }
       }
     },
     goToBackPage() {
