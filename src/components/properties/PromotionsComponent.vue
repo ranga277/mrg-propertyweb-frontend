@@ -1921,6 +1921,7 @@ export default {
         this.isOneSelected = Object.values(item.promotionTypes).some(
           (value) => value === true
         );
+        item.promotionBudget = this.tempBudget;
         console.log(
           "isOneSelected",
           this.promotionPlanObj,
@@ -1930,9 +1931,10 @@ export default {
         );
         if (
           item.promotionDeadline &&
-          this.tempBudget > 0.0 &&
+          item.promotionBudget > 0 &&
           this.isOneSelected
         ) {
+          
           this.isSubmitted = false;
           this.update(item);
 
