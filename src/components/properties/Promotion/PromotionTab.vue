@@ -8884,7 +8884,7 @@ export default {
 
       if (this.userEmail) {
         var formattedDateTimes = [];
-        this.emailSubject = `${this.propertyDetailObj.propertyId} ${this.promotionObj.promotionType} ${this.promotionObj.promotionId} ${this.emailSubject}`;
+        this.emailSubject = `${this.propertyDetailObj.propertyId} ${this.promotionObj.promotionType} ${this.promotionObj.promotionId} - Ready to Publish`;
 
         switch (this.promotionObj.promotionType) {
           case "Paper Advertisement":
@@ -9194,6 +9194,7 @@ export default {
             this.ccTo = [];
             this.IccTo = null;
             this.NotifyAgentDialog = false;
+            this.agentEmail = "";
           },
           (error) => {
             EventBus.emit("showToast", {
