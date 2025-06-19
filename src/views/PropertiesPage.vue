@@ -1552,12 +1552,12 @@ export default {
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
-        {
-          property: "availableAt",
-          value: Math.floor(Date.now() / 1000),
-          operator: "LESS_THAN_EQUAL",
-          groupingOperator: "AND",
-        },
+        // {
+        //   property: "availableAt",
+        //   value: Math.floor(Date.now() / 1000),
+        //   operator: "LESS_THAN_EQUAL",
+        //   groupingOperator: "AND",
+        // },
       ];
 
       const rentOrSellFilters = this.checkUserPermissions([
@@ -1701,12 +1701,12 @@ export default {
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
-        {
-          property: "availableAt",
-          value: Math.floor(Date.now() / 1000),
-          operator: "LESS_THAN_EQUAL",
-          groupingOperator: "AND",
-        },
+        // {
+        //   property: "availableAt",
+        //   value: Math.floor(Date.now() / 1000),
+        //   operator: "LESS_THAN_EQUAL",
+        //   groupingOperator: "AND",
+        // },
       ];
 
       const rentOrSellFilters = this.checkUserPermissions([
@@ -1858,12 +1858,12 @@ export default {
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
-        {
-          property: "p.availableAt",
-          value: Math.floor(Date.now() / 1000),
-          operator: "LESS_THAN_EQUAL",
-          groupingOperator: "AND",
-        },
+        // {
+        //   property: "p.availableAt",
+        //   value: Math.floor(Date.now() / 1000),
+        //   operator: "LESS_THAN_EQUAL",
+        //   groupingOperator: "AND",
+        // },
       ];
 
       const rentOrSellFilters = isBDEOrFranchisee
@@ -1994,12 +1994,12 @@ export default {
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
-        {
-          property: "p.availableAt",
-          value: Math.floor(Date.now() / 1000),
-          operator: "LESS_THAN_EQUAL",
-          groupingOperator: "AND",
-        },
+        // {
+        //   property: "p.availableAt",
+        //   value: Math.floor(Date.now() / 1000),
+        //   operator: "LESS_THAN_EQUAL",
+        //   groupingOperator: "AND",
+        // },
       ];
 
       const rentOrSellFilters = isBDEOrFranchisee
@@ -2131,12 +2131,12 @@ export default {
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
-        {
-          property: "p.availableAt",
-          value: Math.floor(Date.now() / 1000),
-          operator: "LESS_THAN_EQUAL",
-          groupingOperator: "AND",
-        },
+        // {
+        //   property: "p.availableAt",
+        //   value: Math.floor(Date.now() / 1000),
+        //   operator: "LESS_THAN_EQUAL",
+        //   groupingOperator: "AND",
+        // },
       ];
 
       const rentOrSellFilters = isBDEOrFranchisee
@@ -2267,12 +2267,12 @@ export default {
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
-        {
-          property: "p.availableAt",
-          value: Math.floor(Date.now() / 1000),
-          operator: "LESS_THAN_EQUAL",
-          groupingOperator: "AND",
-        },
+        // {
+        //   property: "p.availableAt",
+        //   value: Math.floor(Date.now() / 1000),
+        //   operator: "LESS_THAN_EQUAL",
+        //   groupingOperator: "AND",
+        // },
       ];
 
       const rentOrSellFilters = isBDEOrFranchisee
