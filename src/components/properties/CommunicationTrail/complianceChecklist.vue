@@ -261,13 +261,13 @@
                   </v-text-field>
                 </v-row>
                 <v-checkbox
-                    label="50 % of the stamp duty (If agree to share)"
-                    color="red-darken-3"
-                    hide-details
-                    density="compact"
-                    v-model="dataObj.checkStampDuty"
-                    class="ma-0 pa-0"
-                  ></v-checkbox>
+                  label="50 % of the stamp duty (If agree to share)"
+                  color="red-darken-3"
+                  hide-details
+                  density="compact"
+                  v-model="dataObj.checkStampDuty"
+                  class="ma-0 pa-0"
+                ></v-checkbox>
                 <v-row no-gutters>
                   <v-checkbox
                     label="Agency Fee Rs."
@@ -343,17 +343,27 @@
           :transactionDetailsObj="transactionDetails"
         />
         <v-row
-          class="rowContainerWrapper pa-3"
+          class="rowContainerWrapper"
           style="
             display: flex;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-end;
             flex: 0;
           "
         >
-          <v-btn @click="actionClicked()">
-            {{ this.listId ? "Update Changes" : "Save Changes" }}
-          </v-btn>
+          {{
+            "Last Updated: " +
+            formatDate(
+              complianceWorkflow?.updatedAt !== 0
+                ? complianceWorkflow?.updatedAt
+                : complianceWorkflow?.createdAt
+            )
+          }}
+          <v-col cols="12" class="d-flex justify-center">
+            <v-btn @click="actionClicked()">
+              {{ this.listId ? "Update Changes" : "Save Changes" }}
+            </v-btn>
+          </v-col>
         </v-row>
       </v-col>
     </v-row>
@@ -368,6 +378,7 @@ import LeaseAgreeementAppoinmentPopup from "./LeaseAgreeementAppoinmentPopup.vue
 export default {
   data() {
     return {
+      complianceWorkflow: {},
       dataObj: {
         isTimeDateVenueAgreed: false,
         isNicCopyBrought: false,
@@ -477,6 +488,7 @@ export default {
         options,
         (response) => {
           if (response.data.length > 0) {
+            this.complianceWorkflow = response.data[0];
             this.listId = response.data[0].id;
             this.dataObj = response.data[0].data;
             this.leaseRentFeeFormatted = this.formatProperties(
@@ -655,6 +667,17 @@ export default {
     },
     resetForm() {
       this.$refs.childRef.resetForm();
+    },
+    formatDate(epoch) {
+      if (!epoch) return "N/A";
+      const date = new Date(epoch * 1000); // multiply by 1000 here
+      return new Intl.DateTimeFormat("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      }).format(date);
     },
   },
   // mounted()  {
