@@ -154,13 +154,23 @@
           style="
             display: flex;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-end;
             flex: 0;
           "
         >
-          <v-btn @click="actionClicked()">
-            {{ this.listId ? "Update Changes" : "Save Changes" }}
-          </v-btn>
+          {{
+            "Last Updated: " +
+            formatDate(
+              postTransactionWorkflow?.updatedAt !== 0
+                ? postTransactionWorkflow?.updatedAt
+                : postTransactionWorkflow?.createdAt
+            )
+          }}
+          <v-col cols="12" class="d-flex justify-center">
+            <v-btn @click="actionClicked()">
+              {{ this.listId ? "Update Changes" : "Save Changes" }}
+            </v-btn>
+          </v-col>
         </v-row>
       </v-col>
     </v-row>
@@ -189,6 +199,7 @@ export default {
     return {
       CommonEnums,
       RichTextEditorEnums,
+      postTransactionWorkflow: {},
       dataObj: {
         sentFeedbackEmailLandlord: false,
         landlordEmailNotSendReason: null,
@@ -256,6 +267,7 @@ export default {
         options,
         (response) => {
           if (response.data.length > 0) {
+            this.postTransactionWorkflow = response.data[0];
             this.listId = response.data[0].id;
             this.dataObj = response.data[0].data;
           } else {
@@ -427,13 +439,31 @@ export default {
     },
     openRichTextEditor(type) {
       this.selectedType = type;
-      console.log("TYPE", type, "landlordEmail", this.landlordEmail, "tenantEmail", this.tenantEmail);
+      console.log(
+        "TYPE",
+        type,
+        "landlordEmail",
+        this.landlordEmail,
+        "tenantEmail",
+        this.tenantEmail
+      );
       if (type == CommonEnums.LANDLORD_EMAIL) {
         this.selectedItem = this.landlordEmail;
       } else if (type == CommonEnums.TENANT_EMAIL) {
         this.selectedItem = this.tenantEmail;
       }
       this.showRichTextEditorPopup = true;
+    },
+    formatDate(epoch) {
+      if (!epoch) return "N/A";
+      const date = new Date(epoch * 1000); // multiply by 1000 here
+      return new Intl.DateTimeFormat("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      }).format(date);
     },
   },
 };

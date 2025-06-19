@@ -34,8 +34,8 @@
           v-model="dataObj.paymentPropertyStatus"
         >
           <v-radio
-            label="Payment received and property received"
-            value="Payment received and property received"
+            label="Payment received and property reserved"
+            value="Payment received and property reserved"
           ></v-radio>
           <v-radio
             class="mt-n3"
@@ -48,13 +48,23 @@
           style="
             display: flex;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-end;
             flex: 0;
           "
         >
-          <v-btn @click="actionClicked()">
-            {{ this.listId ? "Update Changes" : "Save Changes" }}
-          </v-btn>
+          {{
+            "Last Updated: " +
+            formatDate(
+              reservationWorkflow?.updatedAt !== 0
+                ? reservationWorkflow?.updatedAt
+                : reservationWorkflow?.createdAt
+            )
+          }}
+          <v-col cols="12" class="d-flex justify-center">
+            <v-btn @click="actionClicked()">
+              {{ this.listId ? "Update Changes" : "Save Changes" }}
+            </v-btn>
+          </v-col>
         </v-row>
       </v-col>
     </v-row>
@@ -67,6 +77,7 @@ import EventBus from "@/commons/EventBus";
 export default {
   data() {
     return {
+      reservationWorkflow: {},
       dataObj: {
         landlordSharedBankDetail: false,
         comittedAdvancePayment: false,
@@ -116,6 +127,7 @@ export default {
         options,
         (response) => {
           if (response.data.length > 0) {
+            this.reservationWorkflow = response.data[0];
             this.listId = response.data[0].id;
             this.dataObj = response.data[0].data;
           } else {
@@ -225,6 +237,17 @@ export default {
     formatProperties(value) {
       if (value == 0) return "";
       else return Math.round(value).toLocaleString("en-US");
+    },
+    formatDate(epoch) {
+      if (!epoch) return "N/A";
+      const date = new Date(epoch * 1000); // multiply by 1000 here
+      return new Intl.DateTimeFormat("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      }).format(date);
     },
   },
 };

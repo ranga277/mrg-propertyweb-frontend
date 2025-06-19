@@ -460,7 +460,7 @@
                         v-if="appointment.data.type == 'Accompanied'"
                         class="mt-3 ml-2 mb-n7"
                       >
-                        <p>Confirm Appointment via text/whatsapp</p>
+                        <p>Confirmed Appointment via text/whatsapp</p>
 
                         <v-row no-gutters class="mt-n3">
                           <v-col cols="12">
@@ -623,7 +623,18 @@
                                                     </v-col>
                                                 </v-row> -->
 
-                          <v-row no-gutters>
+                          <v-row
+                            no-gutters
+                            style="display: flex; justify-content: flex-end"
+                          >
+                            {{
+                              "Last Updated: " +
+                              formatDate(
+                                appointment?.updatedAt !== 0
+                                  ? appointment?.updatedAt
+                                  : appointment?.createdAt
+                              )
+                            }}
                             <v-col cols="12" class="d-flex justify-center">
                               <v-btn
                                 class="ma-1"
@@ -1077,11 +1088,34 @@
                       </v-col>
                     </v-row> -->
                     <v-row no-gutters class="ma-0 pa-0 mt-n2">
-                      <v-label
-                        >Current landlord information of this tenant</v-label
-                      >
+                      <v-label>completeness of the offer sheet</v-label>
+
                       <v-col cols="12">
-                        <v-radio-group
+                        <v-checkbox
+                          label="Occupation / professional background"
+                          color="red-darken-3"
+                          hide-details
+                          dense
+                          class="ma-0 pa-0 mt-n3"
+                          v-model="offer.data.offerBackground"
+                        ></v-checkbox>
+                        <v-checkbox
+                          label="Referees"
+                          color="red-darken-3"
+                          hide-details
+                          dense
+                          class="ma-0 pa-0 mt-n3"
+                          v-model="offer.data.offerReferees"
+                        ></v-checkbox>
+                        <v-checkbox
+                          label="Current landload"
+                          color="red-darken-3"
+                          hide-details
+                          dense
+                          class="ma-0 pa-0 mt-n3"
+                          v-model="offer.data.offerCurrentLandlord"
+                        ></v-checkbox>
+                        <!-- <v-radio-group
                           color="red-darken-3"
                           v-model="offer.data.currentLandlordInfoOfTenant"
                         >
@@ -1095,7 +1129,7 @@
                             value="Not applicable"
                             class="ma-0 pa-0 mt-n3"
                           ></v-radio>
-                        </v-radio-group>
+                        </v-radio-group> -->
                       </v-col>
                     </v-row>
                     <v-expansion-panels
@@ -1140,7 +1174,11 @@
                               </v-radio-group>
                             </v-col>
                           </v-row>
-                          <v-expansion-panels expand focusable>
+                          <v-expansion-panels
+                            expand
+                            focusable
+                            v-model="offerRemarksPanal"
+                          >
                             <v-expansion-panel>
                               <v-expansion-panel-title>
                                 Negotiate Terms Checklist(Landlord’s Remarks):
@@ -1200,9 +1238,30 @@
                                     class="d-flex ml-5 mt-n7"
                                   >
                                     <div class="d-flex">
-                                      <p style="color: gray" class="ma-3">
-                                        Precentage:
-                                      </p>
+                                      <div class="d-flex">
+                                        <v-text-field
+                                          v-model="offer.data.precentageValueLR"
+                                          type="number"
+                                          density="compact"
+                                          variant="outlined"
+                                          hide-details
+                                          :min="0"
+                                          :max="100"
+                                          style="
+                                            width: 90px !important;
+                                            max-height: 10px !important;
+                                            padding: 0px;
+                                          "
+                                          @input="
+                                            onDecimalPercentageInput(
+                                              index,
+                                              'precentageValueLR',
+                                              $event
+                                            )
+                                          "
+                                        />
+                                      </div>
+                                      <p style="color: gray" class="ma-3">%</p>
 
                                       <div class="d-flex">
                                         <v-text-field
@@ -1437,6 +1496,7 @@
                                   <v-radio-group
                                     color="red-darken-3"
                                     v-model="offer.data.termsStatusLR"
+                                    :disabled="isLRDisabled(index)"
                                   >
                                     <v-radio
                                       label="Terms agreed"
@@ -1511,9 +1571,30 @@
                                     class="d-flex ml-5 mt-n7"
                                   >
                                     <div class="d-flex">
-                                      <p style="color: gray" class="ma-3">
-                                        Precentage:
-                                      </p>
+                                      <div class="d-flex">
+                                        <v-text-field
+                                          v-model="offer.data.precentageValueTR"
+                                          type="number"
+                                          density="compact"
+                                          variant="outlined"
+                                          hide-details
+                                          :min="0"
+                                          :max="100"
+                                          style="
+                                            width: 90px !important;
+                                            max-height: 10px !important;
+                                            padding: 0px;
+                                          "
+                                          @input="
+                                            onDecimalPercentageInput(
+                                              index,
+                                              'precentageValueTR',
+                                              $event
+                                            )
+                                          "
+                                        />
+                                      </div>
+                                      <p style="color: gray" class="ma-3">%</p>
 
                                       <div class="d-flex">
                                         <v-text-field
@@ -1749,6 +1830,7 @@
                                   <v-radio-group
                                     color="red-darken-3"
                                     v-model="offer.data.termsStatusTR"
+                                    :disabled="isTRDisabled(index)"
                                   >
                                     <v-radio
                                       label="Terms agreed"
@@ -1769,7 +1851,18 @@
                       </v-expansion-panel>
                     </v-expansion-panels>
 
-                    <v-row no-gutters>
+                    <v-row
+                      no-gutters
+                      style="display: flex; justify-content: flex-end"
+                    >
+                      {{
+                        "Last Updated: " +
+                        formatDate(
+                          offer?.updatedAt !== 0
+                            ? offer?.updatedAt
+                            : offer?.createdAt
+                        )
+                      }}
                       <v-col cols="12" class="d-flex justify-center">
                         <v-btn
                           class="ma-1"
@@ -1834,8 +1927,7 @@
                 no-gutters
                 v-if="
                   buyerOffers.length &&
-                  buyerOffers[buyerOffers.length - 1].data
-                    .currentLandlordInfoOfTenant === 'Provided'
+                  buyerOffers[buyerOffers.length - 1].data.offerCurrentLandlord
                 "
               >
                 <v-label>Current Landlord Vetting</v-label>
@@ -2030,13 +2122,43 @@
                   ></v-checkbox>
                 </v-col>
               </v-row>
-              <v-row>
+              <v-row style="display: flex; justify-content: flex-end">
+                {{
+                  "Last Updated: " +
+                  formatDate(
+                    tenantVettingList[0]?.updatedAt !== 0
+                      ? tenantVettingList[0]?.updatedAt
+                      : tenantVettingList[0]?.createdAt
+                  )
+                }}
                 <v-col cols="12" class="d-flex justify-center">
                   <v-btn class="ma-1" @click="saveTenantVettingChecklist()">
                     Save Changes
                   </v-btn>
                 </v-col>
               </v-row>
+            </v-expansion-panel-text>
+          </v-expansion-panel>
+        </v-expansion-panels>
+      </v-container>
+      <v-container class="ma-0 pa-0 mb-3">
+        <v-expansion-panels
+          expand
+          focusable
+          :disabled="!selectedBuyer"
+          v-model="openPropertyReservation"
+        >
+          <v-expansion-panel>
+            <v-expansion-panel-title>
+              Reservation of Property
+            </v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <PropertyReservation
+                :pid="propertyDetailObj.pid"
+                :buyerId="selectedBuyer.buyerId"
+                :sellerId="propertyDetailObj.sellerId"
+                @close-panel="closePanal"
+              />
             </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
@@ -2216,17 +2338,30 @@
                   ></v-checkbox>
                 </v-row>
               </v-col>
-              <v-btn
-                @click="
-                  saveWorkflow(
-                    inventoryWorkflow.id,
-                    WorkFlowEnums.INVENTORY,
-                    inventoryWorkflow.data
+              <v-row style="display: flex; justify-content: flex-end">
+                {{
+                  "Last Updated: " +
+                  formatDate(
+                    inventoryWorkflow?.updatedAt !== 0
+                      ? inventoryWorkflow?.updatedAt
+                      : inventoryWorkflow?.createdAt
                   )
-                "
-              >
-                Save
-              </v-btn>
+                }}
+                <v-col cols="12" class="d-flex justify-center">
+                  <v-btn
+                    class="ma-1"
+                    @click="
+                      saveWorkflow(
+                        inventoryWorkflow.id,
+                        WorkFlowEnums.INVENTORY,
+                        inventoryWorkflow.data
+                      )
+                    "
+                  >
+                    Save Changes
+                  </v-btn>
+                </v-col>
+              </v-row>
             </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
@@ -2504,10 +2639,21 @@
                     legalAgreement &&
                     legalAgreement.length > 0
                   "
+                  style="display: flex; justify-content: flex-end"
                 >
-                  <v-spacer></v-spacer>
-                  <v-btn @click="saveAgreementDetails()">Save Details</v-btn>
-                  <v-spacer></v-spacer>
+                  {{
+                    "Last Updated: " +
+                    formatDate(
+                      legalAgreementWorkflow?.updatedAt !== 0
+                        ? legalAgreementWorkflow?.updatedAt
+                        : legalAgreementWorkflow?.createdAt
+                    )
+                  }}
+                  <v-col cols="12" class="d-flex justify-center">
+                    <v-btn class="ma-1" @click="saveAgreementDetails()">
+                      Save Changes
+                    </v-btn>
+                  </v-col>
                 </v-row>
               </v-col>
             </v-expansion-panel-text>
@@ -2664,6 +2810,17 @@
                   </v-col>
                 </v-row>
               </v-col>
+              <v-row style="display: flex; justify-content: flex-end">
+                {{
+                    "Last Updated: " +
+                    formatDate(
+                      invoiceWorkflow?.updatedAt !== 0
+                        ? invoiceWorkflow?.updatedAt
+                        : invoiceWorkflow?.createdAt
+                    )
+                  }}
+              </v-row>
+              
             </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
@@ -2735,28 +2892,7 @@
           </v-expansion-panel>
         </v-expansion-panels>
       </v-container> -->
-      <v-container class="ma-0 pa-0 mb-3">
-        <v-expansion-panels
-          expand
-          focusable
-          :disabled="!selectedBuyer"
-          v-model="openPropertyReservation"
-        >
-          <v-expansion-panel>
-            <v-expansion-panel-title>
-              Reservation of Property
-            </v-expansion-panel-title>
-            <v-expansion-panel-text>
-              <PropertyReservation
-                :pid="propertyDetailObj.pid"
-                :buyerId="selectedBuyer.buyerId"
-                :sellerId="propertyDetailObj.sellerId"
-                @close-panel="closePanal"
-              />
-            </v-expansion-panel-text>
-          </v-expansion-panel>
-        </v-expansion-panels>
-      </v-container>
+      
       <v-container class="ma-0 pa-0 mb-3">
         <v-expansion-panels
           expand
@@ -3182,6 +3318,7 @@ export default {
       depositTR: null,
       showAppointmentDescriptionDialog: false,
       openPropertyReservation: null,
+      offerRemarksPanal: null,
     };
   },
   props: {
@@ -3237,6 +3374,11 @@ export default {
       },
       deep: true,
     },
+    // offerRemarksPanal: {
+    //   handler(newValue, oldValue) {
+    //     console.log("OFFER_REMARKS_PANAL",newValue, oldValue);
+    //   }
+    // }
   },
 
   computed: {
@@ -4278,8 +4420,9 @@ Landlord's Remarks:
           }
 - Periodic Rent Increment: ${
             offer.data.IsperiodicRentIncrementLR
-              ? offer.data.periodicRentIncrementPrecentageLR
-                ? `${offer.data.periodicRentIncrementPrecentageLR}% Yearly`
+              ? offer.data.precentageValueLR !== undefined &&
+                offer.data.periodicRentIncrementPrecentageLR !== undefined
+                ? `${offer.data.precentageValueLR}% ${offer.data.periodicRentIncrementPrecentageLR} yearly`
                 : "Not specified"
               : "Not specified"
           }
@@ -4328,8 +4471,9 @@ Tenant's Remarks:
           }
 - Periodic Rent Increment: ${
             offer.data.IsperiodicRentIncrementTR
-              ? offer.data.periodicRentIncrementPrecentageTR
-                ? `${offer.data.periodicRentIncrementPrecentageTR}% Yearly`
+              ? offer.data.precentageValueTR !== undefined &&
+                offer.data.periodicRentIncrementPrecentageTR !== undefined
+                ? `${offer.data.precentageValueTR}% ${offer.data.periodicRentIncrementPrecentageTR} yearly`
                 : "Not specified"
               : "Not specified"
           }
@@ -4365,9 +4509,12 @@ Tenant's Remarks:
           }
 - Status: ${offer.data.termsStatusTR || "Not specified"}
 `;
-
-          const comment =
-            offerName + "\n" + landlordChecklist + "\n" + tenantChecklist;
+          var comment = null;
+          if (this.offerRemarksPanal == 0) {
+            comment = offerName + "\n" + landlordChecklist;
+          } else if (this.offerRemarksPanal == 1) {
+            comment = offerName + "\n" + tenantChecklist;
+          }
 
           // Save the comment
           console.log("COM ENTRY", type, offerName, comment, time);
@@ -4613,6 +4760,35 @@ Tenant's Remarks:
     showAppointmentDescription() {
       this.showAppointmentDescriptionDialog =
         !this.showAppointmentDescriptionDialog;
+    },
+    onDecimalPercentageInput(index, field, event) {
+      let val = parseFloat(event.target.value);
+
+      if (isNaN(val)) val = 0;
+      if (val < 0) val = 0;
+      if (val > 100) val = 100;
+
+      // Round to 2 decimal places if needed
+      this.buyerOffers[index].data[field] = Math.round(val * 100) / 100;
+    },
+    isTRDisabled(index) {
+      const item = this.buyerOffers?.[index];
+      return item?.data?.termsStatusLR === "Terms agreed";
+    },
+    isLRDisabled(index) {
+      const item = this.buyerOffers?.[index];
+      return item?.data?.termsStatusTR === "Terms agreed";
+    },
+    formatDate(epoch) {
+      if (!epoch) return "N/A";
+      const date = new Date(epoch * 1000); // multiply by 1000 here
+      return new Intl.DateTimeFormat("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      }).format(date);
     },
   },
 };

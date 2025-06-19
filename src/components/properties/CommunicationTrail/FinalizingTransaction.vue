@@ -217,17 +217,28 @@
         ></v-checkbox> -->
 
         <v-row
-          class="rowContainerWrapper pa-3"
+          class="rowContainerWrapper"
           style="
             display: flex;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-end;
             flex: 0;
           "
         >
-          <v-btn @click="actionClicked()">
+        {{
+                    "Last Updated: " +
+                    formatDate(
+                      transactionWorkflow?.updatedAt !== 0
+                        ? transactionWorkflow?.updatedAt
+                        : transactionWorkflow?.createdAt
+                    )
+                  }}
+                  <v-col cols="12" class="d-flex justify-center">
+<v-btn @click="actionClicked()">
             {{ this.listId ? "Update Details" : "Save Details" }}
           </v-btn>
+                  </v-col>
+          
         </v-row>
       </v-col>
     </v-row>
@@ -254,6 +265,7 @@ import CommonFunctions from "@/commons/CommonFunctions";
 export default {
   data() {
     return {
+      transactionWorkflow: {},
       dataObj: {
         transactionDetails: {
           startTime: null,
@@ -376,6 +388,7 @@ export default {
         options,
         (response) => {
           if (response.data.length > 0) {
+            this.transactionWorkflow = response.data[0];
             this.listId = response.data[0].id;
             this.dataObj = response.data[0].data;
             this.paymentCollectedAmountFormatted = this.formatProperties(
@@ -541,6 +554,17 @@ export default {
     formatProperties(value) {
       if (value == 0) return "";
       else return Math.round(value).toLocaleString("en-US");
+    },
+    formatDate(epoch) {
+      if (!epoch) return "N/A";
+      const date = new Date(epoch * 1000); // multiply by 1000 here
+      return new Intl.DateTimeFormat("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      }).format(date);
     },
     // getCommon(type, next) {
     //   this.setProcessing(true);
