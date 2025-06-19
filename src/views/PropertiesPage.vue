@@ -469,6 +469,24 @@
               hide-default-footer
               density="compact"
             >
+              <template v-slot:[`item.propertyId`]="{ item }">
+                <div
+                  :style="{
+                    cursor: 'pointer',
+                    backgroundColor: item.propertyId?.includes('-')
+                      ? '#FFE0B2'
+                      : item.status === 'READY_TO_SELL' &&
+                        (item.commissionAgreementStatus !== 'Signed' ||
+                          !item.propertyInspectionStatus ||
+                          !item.propertyGrade ||
+                          !item.locationVerified)
+                      ? '#FFCCCC'
+                      : 'white',
+                  }"
+                >
+                  {{ item.propertyId }}
+                </div>
+              </template>
               <template v-slot:[`item.imageUrl`]="{ item }">
                 <TableThumbnailImageComponent :item="item" />
               </template>
@@ -2565,8 +2583,7 @@ export default {
           priceFilters.push(...getPriceFilter("ri.rentFee"));
         }
       } else {
-
-        console.log(">>>>>>>>>>>>",isBDEOrFranchisee,this.rentOrSell);
+        console.log(">>>>>>>>>>>>", isBDEOrFranchisee, this.rentOrSell);
         // Apply filters based on UI selection
         if (this.rentOrSell === "SELL") {
           priceFilters.push(...getPriceFilter("si.price"));
@@ -2608,6 +2625,20 @@ export default {
       console.log("HHHHHHH", value);
       this.rentOrSell = value;
     },
+    getRowClass(item) {
+      if (item.propertyId?.includes("-")) {
+        return "warning-row";
+      }
+
+      const isProblematic =
+        item.status === "READY_TO_SELL" &&
+        (item.commissionAgreementStatus !== "Signed" ||
+          !item.propertyInspectionStatus ||
+          !item.propertyGrade ||
+          !item.locationVerified);
+
+      return isProblematic ? "error-row" : "";
+    },
   },
 };
 </script>
@@ -2623,5 +2654,12 @@ export default {
 }
 .small-radio-labels ::v-deep(.v-label) {
   font-size: 14px;
+}
+.warning-row {
+  background-color: #ffe0b2 !important; /* warning-orange */
+}
+
+.error-row {
+  background-color: #ffcccc !important; /* light red */
 }
 </style>
