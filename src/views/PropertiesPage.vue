@@ -2625,20 +2625,6 @@ export default {
       console.log("HHHHHHH", value);
       this.rentOrSell = value;
     },
-    getRowClass(item) {
-      if (item.propertyId?.includes("-")) {
-        return "warning-row";
-      }
-
-      const isProblematic =
-        item.status === "READY_TO_SELL" &&
-        (item.commissionAgreementStatus !== "Signed" ||
-          !item.propertyInspectionStatus ||
-          !item.propertyGrade ||
-          !item.locationVerified);
-
-      return isProblematic ? "error-row" : "";
-    },
   },
 };
 </script>
@@ -2654,12 +2640,5 @@ export default {
 }
 .small-radio-labels ::v-deep(.v-label) {
   font-size: 14px;
-}
-.warning-row {
-  background-color: #ffe0b2 !important; /* warning-orange */
-}
-
-.error-row {
-  background-color: #ffcccc !important; /* light red */
 }
 </style>
