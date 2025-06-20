@@ -1573,7 +1573,7 @@ export default {
           const options = {
             data: {
               calendarId: this.calendarId,
-              maxResults: 10,
+              maxResults: 2500,
             },
           };
 
