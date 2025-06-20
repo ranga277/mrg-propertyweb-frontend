@@ -317,6 +317,31 @@
                       </v-row>
                     </v-col>
                   </v-row>
+                  <v-row
+                    v-if="requestObj.propertyId?.includes('-')"
+                    class="rowContainerWrapper d-flex align-center pb-0"
+                  >
+                    <v-col class="pa-0" cols="12" md="2">
+                      <div style="display: flex; gap: 5px">Available At</div>
+                    </v-col>
+                    <v-col cols="12" md="2" class="pa-0">
+                      <v-row class="rowContainerWrapper">
+                        <v-col class="pa-0" cols="12">
+                          <v-date-input
+                            v-model="requestObj.availableAt"
+                            label="Select a date"
+                            prepend-icon=""
+                            variant="outlined"
+                            density="compact"
+                            append-inner-icon="$calendar"
+                            hide-details
+                            :hide-actions="true"
+                            style="border-radius: 5px"
+                          ></v-date-input>
+                        </v-col>
+                      </v-row>
+                    </v-col>
+                  </v-row>
 
                   <v-row class="rowContainerWrapper d-flex align-center pb-0">
                     <v-col cols="12" md="2" class="pa-0">
@@ -4461,6 +4486,12 @@ export default {
           this.setCommissionAgreementMethod(
             this.requestObj.commissionAgreementStatus
           );
+          if (this.requestObj.propertyId?.includes("-")) {
+            this.requestObj.availableAt =
+              this.requestObj.availableAt != 0
+                ? new Date(this.requestObj.availableAt * 1000)
+                : null;
+          }
           this.requestObj.promotionDeadline =
             this.requestObj.promotionDeadline != 0
               ? new Date(this.requestObj.promotionDeadline * 1000)
@@ -4571,6 +4602,11 @@ export default {
       ) {
         this.setProcessing(true);
         this.updateActualValue("Update");
+        if (this.requestObj.propertyId?.includes("-")) {
+          const availableDateEpoch =
+            new Date(this.requestObj.availableAt).getTime() / 1000;
+          this.requestObj.availableAt = availableDateEpoch;
+        }
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
         this.requestObj.promotionDeadline = dateEpoch;
