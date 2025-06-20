@@ -1682,10 +1682,8 @@
                         <v-col class="pa-0" cols="12" md="3">
                           <v-checkbox
                             :readonly="
-                              requestObj.houseAtLandValue
-                                ? true
-                                : false &&
-                                  $route.query.id != 'x' &&
+                            onGetHouseAtLandValue &&
+                              $route.query.id != 'x' &&
                                   requestObj.houseAtLandValue &&
                                   requestObj.referencePropertyId
                                 ? true
@@ -4702,6 +4700,7 @@ export default {
           contactNumber: "",
         },
         data: {},
+        onGetHouseAtLandValue: false,
       },
       sourceList: [],
       salutationList: CommonFunctions.getSalutationsList(),
@@ -5193,7 +5192,9 @@ export default {
       this.showApplicationConfirmDialog = false;
       this.setProcessing(false);
     },
-    confirmApplicationConfirmDialog() {
+    confirmApplicationConfirmDialog() 
+    {
+      EventBus.emit("property-create-valid-action-clicked");
       const options = {
         data: this.requestObj,
       };
@@ -5260,7 +5261,7 @@ export default {
         !this.commissionAgreementInformedMethodError
       ) {
         this.setProcessing(true);
-        EventBus.emit("property-create-valid-action-clicked");
+        
         this.updateActualValue("Save");
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
@@ -5268,6 +5269,7 @@ export default {
         if (this.$route.params.id == "x" && this.requestObj.houseAtLandValue) {
           this.showApplicationConfirmDialog = true;
         } else {
+          EventBus.emit("property-create-valid-action-clicked");
           const options = {
             data: this.requestObj,
           };
@@ -5311,6 +5313,7 @@ export default {
             res.data.commissionAgreementStatus;
           this.prevPropertyInspectionStatus = res.data.propertyInspectionStatus;
           this.prevPropertyGrade = res.data.propertyGrade;
+          this.onGetHouseAtLandValue = this.requestObj.houseAtLandValue;
           if (this.requestObj.floors?.length > 0) {
             this.requestObj.floors.forEach((floor) => {
               if (floor.ground === "null") {
@@ -5441,7 +5444,7 @@ export default {
         !this.commissionAgreementInformedMethodError
       ) {
         this.setProcessing(true);
-        EventBus.emit("property-create-valid-action-clicked");
+        
         this.updateActualValue("Update");
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
@@ -5449,6 +5452,7 @@ export default {
         if (this.requestObj.houseAtLandValue) {
           this.showApplicationConfirmDialog = true;
         } else {
+          EventBus.emit("property-create-valid-action-clicked");
           const options = {
             data: this.requestObj,
           };
