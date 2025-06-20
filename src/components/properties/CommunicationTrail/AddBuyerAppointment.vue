@@ -457,7 +457,7 @@
                       <!-- <v-row v-if="appointment.data.type == 'Accompanied'" no-gutters  style="background-color: white; padding:0px; margin: 0px;" > -->
                       <v-col
                         cols="12"
-                        v-if="appointment.data.type == 'Accompanied'"
+                        
                         class="mt-3 ml-2 mb-n7"
                       >
                         <p>Confirmed Appointment via text/whatsapp</p>
@@ -490,7 +490,7 @@
                             ></v-checkbox>
                           </v-col>
                         </v-row>
-                        <v-row no-gutters class="mt-n5">
+                        <v-row no-gutters class="mt-n5" v-if="appointment.data.type == 'Accompanied'">
                           <v-col cols="12">
                             <v-checkbox
                               label="Field Officer"
@@ -507,7 +507,7 @@
                         <v-radio-group
                           color="red-darken-3"
                           v-model="
-                            appointment.data.accompaniedInfo.appointmetStatus
+                            appointment.data.appointmetStatus
                           "
                         >
                           <v-radio
@@ -526,7 +526,7 @@
                             class="ma-0 pa-0 mt-n3"
                           ></v-radio>
                         </v-radio-group>
-                        <v-row no-gutters class="mt-n5">
+                        <!-- <v-row no-gutters class="mt-n5">
                           <v-col cols="12">
                             <v-checkbox
                               label="Landlord Mobile"
@@ -540,29 +540,9 @@
                               hide-details
                             ></v-checkbox>
                           </v-col>
-                        </v-row>
+                        </v-row> -->
                       </v-col>
-                      <v-col
-                        cols="12"
-                        v-if="appointment.data.type == 'Unaccompanied'"
-                        class="mt-3 ml-2 mb-n7"
-                      >
-                        <v-row no-gutters class="mt-n5">
-                          <v-col cols="12">
-                            <v-checkbox
-                              label="Landlord Mobile"
-                              color="red-darken-3"
-                              dense
-                              v-model="
-                                appointment.data.unaccompaniedInfo
-                                  .isUnaccompaniedLandlordMobile
-                              "
-                              class="ma-0 pa-0"
-                              hide-details
-                            ></v-checkbox>
-                          </v-col>
-                        </v-row>
-                      </v-col>
+                      
                       <!-- </v-row> -->
                       <v-col cols="12" class="pa-0 ma-0">
                         <div style="border-radius: 5px; padding: 10px">
@@ -3448,7 +3428,7 @@ export default {
       eventData.accompaniedInfo.fieldOfficer = this.selectedOfficer;
       eventData.accompaniedInfo.isKeyWithUs = this.isKeyWithUs;
       eventData.accompaniedInfo.isKeyWithLandlord = this.isKeyWithLandlord;
-      eventData.accompaniedInfo.appointmetStatus = this.appointmetStatus;
+      
       eventData.accompaniedInfo.isAccompaniedLandlordMobile =
         this.isAccompaniedLandlordMobile;
 
@@ -3479,6 +3459,7 @@ export default {
         this.fieldOfficerConfirmedViaEmai;
       eventData.fieldOfficerConfirmedViaMobile =
         this.fieldOfficerConfirmedViaMobile;
+      eventData.appointmetStatus = this.appointmetStatus;
       eventData.landlordConfirmedViaMobile = this.landlordConfirmedViaMobile;
       eventData.tenantConfirmedViaMobile = this.tenantConfirmedViaMobile;
 
@@ -3565,6 +3546,8 @@ export default {
               appointment.data.fieldOfficerConfirmedViaMobile,
             landlordConfirmedViaMobile:
               appointment.data.landlordConfirmedViaMobile,
+            appointmetStatus:
+              appointment.data.appointmetStatus || null,
             tenantConfirmedViaMobile: appointment.data.tenantConfirmedViaMobile,
           },
         };
@@ -3584,8 +3567,6 @@ export default {
             isKeyWithUs: appointment.data.accompaniedInfo?.isKeyWithUs || false,
             isKeyWithLandlord:
               appointment.data.accompaniedInfo?.isKeyWithLandlord || false,
-            appointmetStatus:
-              appointment.data.accompaniedInfo?.appointmetStatus || null,
             isAccompaniedLandlordMobile:
               appointment.data.accompaniedInfo?.isAccompaniedLandlordMobile ||
               null,

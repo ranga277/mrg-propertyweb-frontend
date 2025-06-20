@@ -17,7 +17,7 @@ class Service {
     // this.API_KEY = "AIzaSyD-jiXQIeSp4ynTxrujukPDQDVau_lAy_o"; // Replace with your API Key
     // this.SCOPES = "https://www.googleapis.com/auth/calendar";
     // this.initialized = false;
-    this.gauthConfig = require('../../google_auth_config.json');
+    this.gauthConfig = require("../../google_auth_config.json");
     console.log("Constructor calling....");
     this.tokenRefreshTimer = null;
     this.init(
@@ -26,7 +26,7 @@ class Service {
       },
       (error) => {
         this.initialized = false;
-        console.error("Error initializing GAPI:", error)
+        console.error("Error initializing GAPI:", error);
       }
     );
   }
@@ -709,11 +709,11 @@ class Service {
     const authResponse = user.getAuthResponse(); // Get access token
     const accessToken = authResponse.access_token;
 
-    sessionStorage.setItem('loggedIn', 'true');
-    sessionStorage.setItem('userEmail', userEmail);
+    sessionStorage.setItem("loggedIn", "true");
+    sessionStorage.setItem("userEmail", userEmail);
     // sessionStorage.setItem('accessToken', accessToken); // Store access token
 
-    console.log('Session restored for:', userEmail, "Token:", accessToken);
+    console.log("Session restored for:", userEmail, "Token:", accessToken);
   }
 
   signIn(callback, errorCallback) {
@@ -737,7 +737,9 @@ class Service {
     const checkPopupClosed = setInterval(() => {
       if (popupClosed) {
         clearInterval(checkPopupClosed);
-        errorCallback("Sign-in popup was closed before completing authentication.");
+        errorCallback(
+          "Sign-in popup was closed before completing authentication."
+        );
       }
     }, 500); // Check every 500ms
 
@@ -748,7 +750,10 @@ class Service {
         const userEmail = userProfile.getEmail();
         console.log("Signed-in user:", userEmail);
 
-        sessionStorage.setItem('accessToken',user.getAuthResponse().access_token);
+        sessionStorage.setItem(
+          "accessToken",
+          user.getAuthResponse().access_token
+        );
 
         // Restore session after successful sign-in
         this.restoreSession(user);
@@ -765,10 +770,9 @@ class Service {
       });
   }
 
-
   signOut(callback, errorCallback) {
     // Check if the user is logged in by checking sessionStorage
-    if (sessionStorage.getItem('loggedIn') != 'true') {
+    if (sessionStorage.getItem("loggedIn") != "true") {
       console.log("User is not signed in. Sign-out skipped.");
       if (callback) callback(); // Optionally handle this case in the callback
       return;
@@ -787,7 +791,7 @@ class Service {
         // Clear the sessionStorage logged-in status
         sessionStorage.removeItem("loggedIn");
         sessionStorage.removeItem("userEmail");
-        sessionStorage.removeItem('accessToken');
+        sessionStorage.removeItem("accessToken");
         clearTimeout(this.tokenRefreshTimer);
         console.log("User signed out successfully");
         if (callback) callback();
@@ -807,23 +811,22 @@ class Service {
       if (!authInstance || !authInstance.isSignedIn.get()) {
         throw new Error("User is not signed in.");
       }
-  
+
       const user = authInstance.currentUser.get();
-  
+
       // Refresh token silently
       const authResponse = await user.reloadAuthResponse();
       const newToken = authResponse.access_token;
-  
+
       sessionStorage.setItem("accessToken", newToken);
       console.log("Access token refreshed:", newToken);
-  
+
       return newToken;
     } catch (error) {
       console.error("Failed to refresh token:", error);
       throw error;
     }
   }
-  
 
   scheduleTokenRefresh() {
     try {
@@ -832,7 +835,7 @@ class Service {
       const authResponse = user.getAuthResponse();
       const expiresAt = authResponse.expires_at;
       const refreshInMs = expiresAt - Date.now() - 5 * 60 * 1000; // 5 minutes before expiry
-  
+
       if (refreshInMs > 0) {
         this.tokenRefreshTimer = setTimeout(async () => {
           try {
@@ -842,14 +845,17 @@ class Service {
             console.error("Token refresh failed:", error);
           }
         }, refreshInMs);
-  
-        console.log(`Scheduled token refresh in ${refreshInMs / 1000} seconds ${this.tokenRefreshTimer}`);
+
+        console.log(
+          `Scheduled token refresh in ${refreshInMs / 1000} seconds ${
+            this.tokenRefreshTimer
+          }`
+        );
       }
     } catch (error) {
       console.error("Error scheduling token refresh:", error);
     }
   }
-  
 
   //Gmail
   sendEmail(options, callback, errorCallback) {
@@ -883,13 +889,14 @@ class Service {
     //   return errorCallback("GAPI client not initialized. Call init() first.");
     // }
 
-    options.url = `/calendars/${options.data.calendarId}/events`;
+    options.url = `/calendars/${options.data.calendarId}/events?maxResults=${options.data.maxResults}`;
+    if (options.data.pageToken) {
+      options.url += `&pageToken=${options.data.pageToken}`;
+    }
     options.method = Methods.GET;
     options.headers = {
       Authorization: `Bearer ${sessionStorage.getItem("accessToken")}`, // Attach OAuth 2.0 token
     };
-
-    console.log(">>>>>>>>>>>>>>", options.url);
 
     CALLERS.googleAPICaller(options, callback, errorCallback);
   }
@@ -978,8 +985,6 @@ class Service {
     options.method = Methods.PUT;
     CALLERS.caller(options, callback, errorCallback);
   }
-
-
 
   getEmailTempalte(options, callback, errorCallback) {
     options.url = "/common/list";
@@ -1099,7 +1104,6 @@ class Service {
     let fileName = options.fileName;
     let newTitle = options.newTitle;
 
-
     const script = document.createElement("script");
     script.src = `${scriptUrl}?callback=${callbackName}&accessToken=${accessToken}&templateformId=${templateformId}&copyFolderId=${copyFolderId}&fileName=${encodeURIComponent(
       fileName
@@ -1157,9 +1161,8 @@ class Service {
     let templats = {};
 
     const query = `'${folderId}' in parents and mimeType = 'application/vnd.google-apps.folder'`;
-    const url = globals.GOOGLE_DRIVE_API_URL + `/files?q=${encodeURIComponent(
-      query
-    )}`;
+    const url =
+      globals.GOOGLE_DRIVE_API_URL + `/files?q=${encodeURIComponent(query)}`;
 
     fetch(url, {
       method: "GET",
@@ -1177,27 +1180,21 @@ class Service {
               this.searchGoogleFormTamplatesFiles(
                 folder,
                 (response) => {
-
                   if (folder.name === "OFFER RENT") {
                     templats.rent = response;
                   } else {
                     templats.sell = response;
                   }
                   callback(templats);
-
                 },
                 (error) => {
                   console.log(error);
                   errorCallback(error);
-
-
                 }
               );
             }
-
           });
           callback(templats);
-
         } else {
           console.log("No folders found in the folder.");
         }
@@ -1214,9 +1211,8 @@ class Service {
     // Construct the query to find Google Forms in the specified folder
     const query = `'${folder.id}' in parents and mimeType = 'application/vnd.google-apps.form'`;
 
-    const url = globals.GOOGLE_DRIVE_API_URL + `/files?q=${encodeURIComponent(
-      query
-    )}`;
+    const url =
+      globals.GOOGLE_DRIVE_API_URL + `/files?q=${encodeURIComponent(query)}`;
 
     fetch(url, {
       method: "GET",
@@ -1228,12 +1224,8 @@ class Service {
       .then((data) => {
         const files = data.files || [];
 
-
-
         if (files.length > 0) {
           callback(files);
-
-
         } else {
           console.log("No Google Forms found in the folder " + folder.name);
         }
