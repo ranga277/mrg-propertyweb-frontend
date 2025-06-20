@@ -316,6 +316,31 @@
                       </v-row>
                     </v-col>
                   </v-row>
+                  <v-row
+                    v-if="requestObj.propertyId?.includes('-')"
+                    class="rowContainerWrapper d-flex align-center pb-0"
+                  >
+                    <v-col class="pa-0" cols="12" md="2">
+                      <div style="display: flex; gap: 5px">Available At</div>
+                    </v-col>
+                    <v-col cols="12" md="2" class="pa-0">
+                      <v-row class="rowContainerWrapper">
+                        <v-col class="pa-0" cols="12">
+                          <v-date-input
+                            v-model="requestObj.availableAt"
+                            label="Select a date"
+                            prepend-icon=""
+                            variant="outlined"
+                            density="compact"
+                            append-inner-icon="$calendar"
+                            hide-details
+                            :hide-actions="true"
+                            style="border-radius: 5px"
+                          ></v-date-input>
+                        </v-col>
+                      </v-row>
+                    </v-col>
+                  </v-row>
                   <v-row class="rowContainerWrapper d-flex align-center pb-0">
                     <v-col cols="12" md="2" class="pa-0">
                       <div
@@ -2616,72 +2641,88 @@
                           </div>
                         </v-col>
                         <v-col class="px-0 pt-0" cols="12">
-                          <div
-                            style="
-                              display: flex;
-                              border-bottom: 1px solid black;
-                              gap: 20px;
-                            "
-                          >
-                            <div style="font-size: 18px">
-                              Outdoor And Infrastructure
-                            </div>
+  <!-- Section Title and Add Button -->
+  <div
+    style="
+      display: flex;
+      border-bottom: 1px solid black;
+      gap: 20px;
+    "
+  >
+    <div style="font-size: 18px">Outdoor And Infrastructure</div>
 
-                            <!-- <v-spacer></v-spacer> -->
-                            <div
-                              v-if="checkUserPermissions([UserRoleEnums.CEO])"
-                              @click="
-                                addNewItem(
-                                  'Outdoor And Infrastructure',
-                                  false,
-                                  true
-                                )
-                              "
-                              style="display: flex"
-                            >
-                              <v-icon
-                                :color="primaryColor"
-                                class="mr-2"
-                                style="cursor: pointer"
-                                >mdi-plus</v-icon
-                              >
-                              <div
-                                style="cursor: pointer"
-                                class="main-txt-color-class"
-                              >
-                                Add New
-                              </div>
-                            </div>
-                          </div>
-                          <div
-                            style="
-                              display: grid;
-                              grid-template-columns: 1fr 1fr 1fr 1fr;
-                              row-gap: 5px;
-                              column-gap: 5px;
-                              align-items: center;
-                            "
-                          >
-                            <div
-                              v-for="(
-                                item, idx
-                              ) in requestObj.outdoorAndInfrastructure"
-                              :key="idx"
-                              class="d-flex align-center"
-                            >
-                              <v-checkbox
-                                v-model="item.selected"
-                                hide-details
-                                :color="primaryColor"
-                                density="compact"
-                              ></v-checkbox>
-                              <div>{{ item.name }}</div>
-                              <v-icon v-if="item.gated" class="pl-2">
-                                mdi-alpha-g-circle
-                              </v-icon>
-                            </div>
-                          </div>
-                        </v-col>
+    <div
+      v-if="checkUserPermissions([UserRoleEnums.CEO])"
+      @click="addNewItem('Outdoor And Infrastructure', false, true)"
+      style="display: flex"
+    >
+      <v-icon
+        :color="primaryColor"
+        class="mr-2"
+        style="cursor: pointer"
+      >
+        mdi-plus
+      </v-icon>
+      <div style="cursor: pointer" class="main-txt-color-class">
+        Add New
+      </div>
+    </div>
+  </div>
+
+  <!-- Non Gated Items -->
+  <!-- <div class="font-weight-medium mt-2 mb-1">Gated</div> -->
+  <div
+    style="
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      row-gap: 5px;
+      column-gap: 5px;
+      align-items: center;
+    "
+  >
+    <div
+      v-for="(item, idx) in requestObj.outdoorAndInfrastructure.filter(i => !i.gated)"
+      :key="'gated-' + idx"
+      class="d-flex align-center"
+    >
+      <v-checkbox
+        v-model="item.selected"
+        hide-details
+        :color="primaryColor"
+        density="compact"
+      />
+      <div>{{ item.name }}</div>
+    </div>
+  </div>
+
+  <!-- Non-Gated Items -->
+  <div class="mt-4 mb-1" style="text-decoration: underline; font-weight: bold">Gated</div>
+  <div
+    style="
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      row-gap: 5px;
+      column-gap: 5px;
+      align-items: center;
+    "
+  >
+    <div
+      v-for="(item, idx) in requestObj.outdoorAndInfrastructure.filter(i => i.gated)"
+      :key="'non-gated-' + idx"
+      class="d-flex align-center"
+    >
+      <v-checkbox
+        v-model="item.selected"
+        hide-details
+        :color="primaryColor"
+        density="compact"
+      />
+      <div>{{ item.name }}</div>
+      <v-icon class="pl-2">mdi-alpha-g-circle</v-icon>
+    </div>
+  </div>
+</v-col>
+
                         <v-col class="px-0 pt-0" cols="12">
                           <div
                             style="
@@ -5327,6 +5368,12 @@ export default {
           this.setCommissionAgreementMethod(
             this.requestObj.commissionAgreementStatus
           );
+          if (this.requestObj.propertyId?.includes("-")) {
+            this.requestObj.availableAt =
+              this.requestObj.availableAt != 0
+                ? new Date(this.requestObj.availableAt * 1000)
+                : null;
+          }
           // this.requestObj.promotionDeadline =
           //   this.requestObj.promotionDeadline != 0
           //     ? new Date(this.requestObj.promotionDeadline * 1000)
@@ -5446,6 +5493,11 @@ export default {
         this.setProcessing(true);
         
         this.updateActualValue("Update");
+        if (this.requestObj.propertyId?.includes("-")) {
+          const availableDateEpoch =
+            new Date(this.requestObj.availableAt).getTime() / 1000;
+          this.requestObj.availableAt = availableDateEpoch;
+        }
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
         this.requestObj.promotionDeadline = dateEpoch;

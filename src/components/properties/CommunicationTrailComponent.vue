@@ -1341,10 +1341,13 @@ export default {
 
       // Step 1: Filter appointments
       const filteredAppointments = this.appointments.filter((appointment) => {
-        return (
-          appointment.description && appointment.description.startsWith(prefix)
-        );
+        return appointment.description &&
+          appointment.description.startsWith(prefix)
+          ? appointment
+          : "";
       });
+
+      console.log("filteredAppointments", filteredAppointments, prefix);
 
       // Step 2: Sort appointments by date (descending order)
       const sortedAppointments = filteredAppointments.slice().sort((a, b) => {
@@ -1397,7 +1400,10 @@ export default {
     EventBus.off("commentSubmitted", this.handleComment);
     EventBus.off("actionTimeSubmitted", this.handleActionTime);
     EventBus.off("property-status-change-emitted", this.statusChanged);
-    EventBus.off("offer-sheet-negotiate-terms-updated", this.getCommunicationTrailsCount);
+    EventBus.off(
+      "offer-sheet-negotiate-terms-updated",
+      this.getCommunicationTrailsCount
+    );
   },
   mounted() {
     this.selfActions = slfAc[this.getUser.roles[0]];
@@ -1405,7 +1411,10 @@ export default {
     this.selectedCommunicationTrailEntry = null;
     this.attachments = [];
     EventBus.on("property-status-change-emitted", this.statusChanged);
-    EventBus.on("offer-sheet-negotiate-terms-updated", this.getCommunicationTrailsCount);
+    EventBus.on(
+      "offer-sheet-negotiate-terms-updated",
+      this.getCommunicationTrailsCount
+    );
 
     console.log("USER>>>>>", this.getUser, this.activeTab);
     this.getUserDetails();
@@ -1534,7 +1543,7 @@ export default {
           //   response.data.items,
           //   "cal-prop-web"
           // );
-        
+
           const defaulCalendarName = globals.DEFAULT_CALENDAR;
           console.log("XXXXXXXXXXXXXXXXXXXXX",defaulCalendarName)
           this.calendarId = this.getCalendarIdBySummary(
@@ -1557,27 +1566,49 @@ export default {
         }
       );
     },
-    fetchAppointments() {
-      const options = {
-        data: {
-          calendarId: this.calendarId,
-        },
-      };
-      Service.getAppointmentsList(
-        options,
-        (response) => {
-          this.appointments = response.data.items;
-          console.log("getAppointmentsList",response.data.items);
-        },
-        (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
+    async fetchAppointments() {
+      try {
+        let allAppointments = [];
+        let nextPageToken = null;
+
+        do {
+          const options = {
+            data: {
+              calendarId: this.calendarId,
+              maxResults: 2500,
+            },
+          };
+
+          // Include the pageToken if we have one
+          if (nextPageToken) {
+            options.data.pageToken = nextPageToken;
+          }
+
+          // Await the response from Service.getAppointmentsList
+          const response = await new Promise((resolve, reject) => {
+            Service.getAppointmentsList(
+              options,
+              (res) => resolve(res),
+              (err) => reject(err)
+            );
           });
-          console.log("error", error);
-        }
-      );
+
+          allAppointments = allAppointments.concat(response.data.items);
+          nextPageToken = response.data.nextPageToken;
+          console.log("nextPageToken", nextPageToken);
+        } while (nextPageToken);
+
+        // After all pages are fetched
+        this.appointments = allAppointments;
+        console.log("AppointmentsCount", allAppointments.length);
+      } catch (error) {
+        EventBus.emit("showToast", {
+          type: "error",
+          message: error,
+          toastId: "00001",
+        });
+        console.log("error", error);
+      }
     },
 
     createEvent(eventData) {
@@ -1600,7 +1631,7 @@ export default {
       const date = new Date(datetimeStart);
 
       // date.setTime(date.getTime() + 3600000 * 6.5);
-      date.setTime(date.getTime() + (3600000 * 5.5) + (60000 * 45));
+      date.setTime(date.getTime() + 3600000 * 5.5 + 60000 * 45);
 
       let datetimeEnd = eventData.endTime
         ? `${eventData.startDate}T${eventData.endTime}:00`
@@ -1630,7 +1661,7 @@ export default {
           : this.calendarId,
         data: {
           summary: eventData.title, // Event title
-          description: `${this.propertyDetailObj.propertyId}:${eventData.description}`,// Event description
+          description: `${this.propertyDetailObj.propertyId}:${eventData.description}`, // Event description
           start: {
             dateTime: datetimeStart, // Replace with dynamic start time
             timeZone: "Asia/Colombo", // Adjust timezone as needed
@@ -1674,7 +1705,7 @@ export default {
           this.fetchAppointments();
 
           if (this.newEntryUserType === "Buyer") {
-             console.log("BeforecreateDBEntrey");
+            console.log("BeforecreateDBEntrey");
             this.createDBEntrey(eventData, response.data);
             if (eventData.title != "Lease Agreement Appointment") {
               this.$refs.childRef.closePanal();
@@ -1860,8 +1891,6 @@ export default {
                 "transactionCoordination";
               this.$refs.childRef.loadWorkflow("transactionCoordination");
               EventBus.emit("get-lease-agreement-appointment-details");
-            
-              
             } else {
               this.$refs.childRef.getWorkFlows("appointment");
             }
@@ -2462,26 +2491,26 @@ export default {
 
       return Service.getMedia(options) + "&random=" + Math.random();
     },
-    getAppointmentsList() {
-      const options = {
-        data: {},
-      };
+    // getAppointmentsList() {
+    //   const options = {
+    //     data: {},
+    //   };
 
-      Service.getAppointmentsList(
-        options,
-        (response) => {
-          this.appointments = response.data.items;
-        },
-        (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00001",
-          });
-          console.log("error", error);
-        }
-      );
-    },
+    //   Service.getAppointmentsList(
+    //     options,
+    //     (response) => {
+    //       this.appointments = response.data.items;
+    //     },
+    //     (error) => {
+    //       EventBus.emit("showToast", {
+    //         type: "error",
+    //         message: error,
+    //         toastId: "00001",
+    //       });
+    //       console.log("error", error);
+    //     }
+    //   );
+    // },
     filterEventsByDate(events, selectedDate) {
       return events.filter((event) => {
         const startDate = event.start?.dateTime
@@ -2527,7 +2556,7 @@ export default {
         id: this.getUser.id,
       };
       // console.log("USERRRRRRRRRRRR---",this.getUser.type);
-      
+
       if (this.getUser.type === UserTypeEnums.AGENT) {
         Service.getAgent(
           options,

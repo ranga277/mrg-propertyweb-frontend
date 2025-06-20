@@ -128,6 +128,16 @@
           </div>
         </v-col>
       </v-row>
+      <v-row v-if="dataObj.propertyId?.includes('-')" class="rowContainerWrapper">
+        <v-col  class="pa-0" cols="12" md="2">
+          <div class="text-label-style">Available At</div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="2">
+          <div class="text-value-style">
+            : {{ dataObj.availableAt == 0 ? '---' : getReadableDateTime(dataObj.availableAt) }}
+          </div>
+        </v-col>
+      </v-row>
       <v-row class="rowContainerWrapper" v-if="dataObj.sourceType == 'Referral'">
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Referral Name</div>
