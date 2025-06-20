@@ -1641,6 +1641,7 @@
                         <v-col class="pa-0" cols="12" md="3">
                           <v-checkbox
                             :readonly="
+                            onGetHouseAtLandValue &&
                               requestObj.houseAtLandValue
                                 ? true
                                 : false &&
@@ -3849,6 +3850,7 @@ export default {
         // promotionalTargetBudgetFormatted: "",
         // promotionDeadline: null,
         data: {},
+        onGetHouseAtLandValue: false,
       },
       sourceList: [],
       salutationList: CommonFunctions.getSalutationsList(),
@@ -4395,7 +4397,6 @@ export default {
         !this.commissionAgreementInformedMethodError
       ) {
         this.setProcessing(true);
-        EventBus.emit("property-create-valid-action-clicked");
         this.updateActualValue("Save");
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
@@ -4403,7 +4404,8 @@ export default {
         if (this.$route.params.id == "x" && this.requestObj.houseAtLandValue) {
           this.showApplicationConfirmDialog = true;
         } else {
-          var reqObj = JSON.parse(JSON.stringify(this.requestObj));
+          EventBus.emit("property-create-valid-action-clicked");
+        var reqObj = JSON.parse(JSON.stringify(this.requestObj));
           if (this.requestObj.approvedDate) {
             const dateEpoch = new Date(this.requestObj.approvedDate).getTime();
             reqObj.approvedDate = dateEpoch;
@@ -4451,6 +4453,8 @@ export default {
             res.data.commissionAgreementStatus;
           this.prevPropertyInspectionStatus = res.data.propertyInspectionStatus;
           this.prevPropertyGrade = res.data.propertyGrade;
+          this.onGetHouseAtLandValue = this.requestObj.houseAtLandValue;
+          
           // this.prevPromotionalTargetBudget = res.data.promotionalTargetBudget;
           // this.prevPromotionDeadline = res.data.promotionDeadline;
 
@@ -4566,7 +4570,6 @@ export default {
         !this.commissionAgreementInformedMethodError
       ) {
         this.setProcessing(true);
-        EventBus.emit("property-create-valid-action-clicked");
         this.updateActualValue("Update");
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
@@ -4579,7 +4582,8 @@ export default {
         if (this.requestObj.houseAtLandValue) {
           this.showApplicationConfirmDialog = true;
         } else {
-        const options = {
+          EventBus.emit("property-create-valid-action-clicked");
+          const options = {
           data: reqObj,
         };
 
@@ -5975,6 +5979,7 @@ export default {
       this.setProcessing(false);
     },
     confirmApplicationConfirmDialog() {
+      EventBus.emit("property-create-valid-action-clicked");
       var reqObj = JSON.parse(JSON.stringify(this.requestObj));
       if (this.requestObj.approvedDate) {
         const dateEpoch = new Date(this.requestObj.approvedDate).getTime();
