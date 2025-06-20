@@ -5740,7 +5740,7 @@
                   icon
                   color="#B12721"
                   @click="copyAdContentToClipboard"
-                  title="Copy HTML"
+                  title="Copy Content"
                 >
                   <v-icon>mdi-content-copy</v-icon>
                 </v-btn>
