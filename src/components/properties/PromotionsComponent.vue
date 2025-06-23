@@ -1208,14 +1208,23 @@
                         @change="checkIsSubmitted(item)"
                       ></v-checkbox>
                     </v-col>
+                    <v-spacer></v-spacer>
                     <v-btn
                       @click="actionButtonClicked(item)"
                       :disabled="!(n == promotionPlansList.length - 1)"
                       :color="primaryColor"
                       variant="outlined"
                       style="font-weight: bold"
-                      class="mt-0"
-                      >Save Plan</v-btn
+                      class="mt-0 pa-0"
+                      >Save</v-btn
+                    >
+                    <v-btn
+                      @click="deletePromotionPlan(item)"
+                      :color="primaryColor"
+                      variant="outlined"
+                      style="font-weight: bold"
+                      class="mt-0 pa-0 ml-1"
+                      >Delete</v-btn
                     >
                   </v-row>
                 </v-card-text>
@@ -1251,6 +1260,7 @@
       :pid="propertyDetailObj.pid"
       :promotionPlanObj="promotionPlanObj"
       :isPublic="isPublic"
+      :isLatest="(promotionPlanObj.promotionPlanId == promotionPlansList[promotionPlansList.length - 1].promotionPlanId)"
       :isBuyerRequirementMode="isBuyerRequirementMode"
       @updatePromotionsList="getPromotionPlan(promotionPlanObj.promotionPlanId)"
       @Unsaved-changes="unsavedPromotion"
@@ -1844,11 +1854,14 @@ export default {
               if (!this.selectedPlanTab) {
                 //onload
                 this.getPromotionPlan(
-                  this.promotionPlansList[this.promotionPlansList.length-1].promotionPlanId
+                  this.promotionPlansList[this.promotionPlansList.length - 1]
+                    .promotionPlanId
                 );
                 //this.promotionPlanObj = this.promotionPlansList[0];
                 this.selectedPlanTab =
-                  this.promotionPlansList[this.promotionPlansList.length-1].promotionPlanId;
+                  this.promotionPlansList[
+                    this.promotionPlansList.length - 1
+                  ].promotionPlanId;
               } else {
                 // if (this.selectedTab == "DELETE OCCURED") {
                 //   this.promotionObj =
@@ -1934,7 +1947,6 @@ export default {
           item.promotionBudget > 0 &&
           this.isOneSelected
         ) {
-          
           this.isSubmitted = false;
           this.update(item);
 
@@ -2178,6 +2190,48 @@ export default {
             //   this.finalImage = [];
             //   this.tempChecklistValues = [];
             //   //this.selectedTab = this.promotionObj.promotionId
+          },
+          (error) => {
+            console.log(error);
+            this.Alert.error(
+              error.response
+                ? error.response.data.fault.description
+                : "Something went wrong !",
+              true
+            );
+            this.setProcessing(false);
+          }
+        );
+      }
+    },
+    deletePromotionPlan(item) {
+      if (this.$refs.formPromotionPlan.validate()) {
+        this.setProcessing(true);
+        // const dateEpoch = new Date(this.promotionObj.publishDate).getTime();
+        // this.promotionObj.publishDate = dateEpoch;
+
+        // const today = new Date().toISOString().split("T")[0];
+        // const timeEpoch = new Date(
+        //   `${today}T${this.promotionObj.publishTime}`
+        // ).getTime();
+        // this.promotionObj.publishTime = timeEpoch;
+        const options = {
+          data: item,
+          id: this.pid,
+          promotionPlanId: item.promotionPlanId,
+        };
+
+        Service.deletePromotionPlan(
+          options,
+          (res) => {
+            console.log(res.data);
+            this.Alert.success("Promotion plan deleted!", true);
+            this.getPromotionPlansList(item.promotionPlanId);
+            //this.$emit("updatePromotionsList"), this.setProcessing(false);
+            //this.$emit("Unsaved-changes", false);
+            //EventBus.emit("Unsaved-changes", false);
+            //this.$emit("updatePromotionsList", "DELETE OCCURED");
+            this.setProcessing(false);
           },
           (error) => {
             console.log(error);

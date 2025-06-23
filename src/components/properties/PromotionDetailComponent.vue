@@ -573,7 +573,7 @@
           <div>
             <v-btn
               @click="addNewPromotion"
-              :disabled="isAddButtonDisabled"
+              :disabled="isAddButtonDisabled || !isLatest"
               class="main-txt-color-class"
               variant="outlined"
               style="
@@ -601,6 +601,7 @@
               :propertyDetailObj="propertyDetailObj"
               :isBuyerRequirementMode="isBuyerRequirementMode"
               :isPublic="isPublic"
+              :isLatest="isLatest"
               :promotionPlanId="promotionPlanObj.promotionPlanId"
               @addButtonDisable="isAddButtonDisabled = false"
               @updatePromotionsList="updatePromotionsList"
@@ -785,6 +786,7 @@ export default {
     buyerId: String,
     pid: String,
     isPublic: Boolean,
+    isLatest:Boolean,
     promotionPlanObj: Object,
     scrollNotNeeded: Boolean,
     isBuyerRequirementMode: Boolean,
@@ -809,6 +811,7 @@ export default {
     this.promotionsList = [];
     console.log("PromotionsList From parent", this.promotionPlanObj);
     this.getPromotionsList();
+
     //this.getPromotionsList();
   },
   computed: {

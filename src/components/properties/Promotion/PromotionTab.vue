@@ -284,7 +284,7 @@
                         display: flex;
                         justify-content: space-between;
                         align-items: center;
-                        width:100%;
+                        width: 100%;
                       "
                     >
                       <v-autocomplete
@@ -6349,7 +6349,6 @@ export default {
       isDateTimesChanged: false,
       isCarriersChanged: false,
       onloadDatetimes: [],
-
     };
   },
   props: {
@@ -6359,6 +6358,7 @@ export default {
     propertyDetailObj: Object,
     selectedTab: String,
     isPublic: Boolean,
+    isLatest: Boolean,
     isBuyerRequirementMode: Boolean,
     propertyProjectDetailObj: Object,
   },
@@ -6623,6 +6623,7 @@ export default {
   },
   emits: ["addButtonDisable", "updatePromotionsList"],
   async created() {
+    this.canUpdate = this.isLatest;
     this.newPropertyDetailObj = { ...this.propertyDetailObj }; //This is only used for adContentPopup
     this.getProperty();
     console.log("PropertyDetailObj:", this.propertyDetailObj);
@@ -6881,11 +6882,11 @@ export default {
             //this.getPromotion();
             this.isAdContentTextChanged = false;
             this.isScheduleChanged = false;
-            this.isFrequencyChanged = false,
-            this.isDemographicsChanged = false,
-            this.isDateTimesChanged = false,
-            this.isCarriersChanged = false,
-            this.isattachnemt = false;
+            (this.isFrequencyChanged = false),
+              (this.isDemographicsChanged = false),
+              (this.isDateTimesChanged = false),
+              (this.isCarriersChanged = false),
+              (this.isattachnemt = false);
             this.isFinalImage = false;
             this.setProcessing(false);
           },
@@ -7041,11 +7042,11 @@ export default {
             this.tempChecklistValues = [];
             this.isAdContentTextChanged = false;
             this.isScheduleChanged = false;
-            this.isFrequencyChanged = false,
-            this.isDemographicsChanged = false,
-            this.isDateTimesChanged = false,
-            this.isCarriersChanged = false,
-            this.isattachnemt = false;
+            (this.isFrequencyChanged = false),
+              (this.isDemographicsChanged = false),
+              (this.isDateTimesChanged = false),
+              (this.isCarriersChanged = false),
+              (this.isattachnemt = false);
             this.isFinalImage = false;
             this.$emit("Unsaved-changes", false);
             EventBus.emit("Unsaved-changes", false);
@@ -7652,11 +7653,11 @@ export default {
             this.$emit("updatePromotionsList", "DELETE OCCURED");
             this.isAdContentTextChanged = false;
             this.isScheduleChanged = false;
-            this.isFrequencyChanged = false,
-            this.isDemographicsChanged = false,
-            this.isDateTimesChanged = false,
-            this.isCarriersChanged = false,
-            this.isattachnemt = false;
+            (this.isFrequencyChanged = false),
+              (this.isDemographicsChanged = false),
+              (this.isDateTimesChanged = false),
+              (this.isCarriersChanged = false),
+              (this.isattachnemt = false);
             this.isFinalImage = false;
           },
           (error) => {
@@ -7780,7 +7781,7 @@ export default {
             if (this.promotionObj.checklist.contentApproved === true) {
               this.canUpdate = false;
             } else {
-              this.canUpdate = true;
+              this.canUpdate = this.isLatest;
             }
           }
           if (this.promotionObj.promotionType == "Website Advertisement") {
@@ -7790,7 +7791,7 @@ export default {
             if (this.promotionObj.checklist.headingApproved === true) {
               this.canUpdate = false;
             } else {
-              this.canUpdate = true;
+              this.canUpdate = this.isLatest;
             }
           }
           if (
@@ -7805,7 +7806,7 @@ export default {
               console.log("PROMOTION_WEB_PROMOTION_SITE_NAMES");
               this.canUpdate = false;
             } else {
-              this.canUpdate = true;
+              this.canUpdate = this.isLatest;
             }
           }
           if (this.promotionObj.promotionType == "Social Media") {
@@ -7817,7 +7818,7 @@ export default {
             if (this.promotionObj.checklist.budgetChecked === true) {
               this.canUpdate = false;
             } else {
-              this.canUpdate = true;
+              this.canUpdate = this.isLatest;
             }
           }
           if (this.promotionObj.promotionType == "Onsite-Sign Board") {
@@ -7827,7 +7828,7 @@ export default {
             if (this.promotionObj.checklist.siteInspected === true) {
               this.canUpdate = false;
             } else {
-              this.canUpdate = true;
+              this.canUpdate = this.isLatest;
             }
           }
           if (this.promotionObj.promotionType == "Brochure") {
@@ -7838,7 +7839,7 @@ export default {
             if (this.promotionObj.checklist.targetedAudienceDecided === true) {
               this.canUpdate = false;
             } else {
-              this.canUpdate = true;
+              this.canUpdate = this.isLatest;
             }
           }
           if (this.promotionObj.promotionType == "E-flyer") {
@@ -7846,14 +7847,14 @@ export default {
             if (this.promotionObj.checklist.adScheduled === true) {
               this.canUpdate = false;
             } else {
-              this.canUpdate = true;
+              this.canUpdate = this.isLatest;
             }
           }
           if (this.promotionObj.promotionType == "Google Ads") {
             if (this.promotionObj.checklist.contentApproved === true) {
               this.canUpdate = false;
             } else {
-              this.canUpdate = true;
+              this.canUpdate = this.isLatest;
             }
           }
           if (
@@ -8032,7 +8033,7 @@ export default {
       const anyChecklistTrue = Object.values(checklist).some(
         (value) => value === true
       );
-      this.canUpdate = !anyChecklistTrue;
+      this.canUpdate = !anyChecklistTrue && this.isLatest;
     },
 
     // getImage(documentId){
@@ -9632,27 +9633,26 @@ export default {
     },
 
     checkIsScheduleChanged() {
-  console.log("checkIsScheduleChanged");
+      console.log("checkIsScheduleChanged");
 
-  const a = [...this.dates].sort(); // clone & sort
-  const b = [...this.promotionObj.adSchedule].sort();
+      const a = [...this.dates].sort(); // clone & sort
+      const b = [...this.promotionObj.adSchedule].sort();
 
-  if (a.length !== b.length) {
-    this.isScheduleChanged = true;
-    return;
-  }
+      if (a.length !== b.length) {
+        this.isScheduleChanged = true;
+        return;
+      }
 
-  for (let i = 0; i < a.length; i++) {
-    if (a[i] !== b[i]) {
-      this.isScheduleChanged = true;
-      return;
-    }
-  }
+      for (let i = 0; i < a.length; i++) {
+        if (a[i] !== b[i]) {
+          this.isScheduleChanged = true;
+          return;
+        }
+      }
 
-  this.isScheduleChanged = false;
-  console.log("IsScheduleChanged", this.isScheduleChanged);
-},
-
+      this.isScheduleChanged = false;
+      console.log("IsScheduleChanged", this.isScheduleChanged);
+    },
 
     openUnsavedPromotionAlert() {
       this.viewUnsavedPromotionAlertDialog = true;
@@ -9662,96 +9662,101 @@ export default {
       );
     },
     checkFrequenciesEqual() {
-    const a = this.frequencyList;
-    const b = this.promotionObj.socialMediaFrequency;
+      const a = this.frequencyList;
+      const b = this.promotionObj.socialMediaFrequency;
 
-    if (a.length !== b.length) return false;
+      if (a.length !== b.length) return false;
 
-    // Sort both arrays by startDate for consistent order
-    const sortedA = [...a].sort((x, y) => x.startDate - y.startDate);
-    const sortedB = [...b].sort((x, y) => x.startDate - y.startDate);
+      // Sort both arrays by startDate for consistent order
+      const sortedA = [...a].sort((x, y) => x.startDate - y.startDate);
+      const sortedB = [...b].sort((x, y) => x.startDate - y.startDate);
 
-    for (let i = 0; i < sortedA.length; i++) {
-      const itemA = sortedA[i];
-      const itemB = sortedB[i];
+      for (let i = 0; i < sortedA.length; i++) {
+        const itemA = sortedA[i];
+        const itemB = sortedB[i];
 
-      if (
-        itemA.startDate !== itemB.startDate ||
-        itemA.days !== itemB.days ||
-        itemA.amount !== itemB.amount
-      ) {
-        return false;
+        if (
+          itemA.startDate !== itemB.startDate ||
+          itemA.days !== itemB.days ||
+          itemA.amount !== itemB.amount
+        ) {
+          return false;
+        }
       }
-    }
 
-    return true;
-  },
-  checkDemographicsEqual() {
-    const a = this.demographicsList;
-    const b = this.promotionObj.demographics;
+      return true;
+    },
+    checkDemographicsEqual() {
+      const a = this.demographicsList;
+      const b = this.promotionObj.demographics;
 
-    if (a.length !== b.length) return false;
+      if (a.length !== b.length) return false;
 
-    // Sort both arrays by demographic for consistent order
-    const sortedA = [...a].sort((x, y) => x.demographic.localeCompare(y.demographic));
-    const sortedB = [...b].sort((x, y) => x.demographic.localeCompare(y.demographic));
+      // Sort both arrays by demographic for consistent order
+      const sortedA = [...a].sort((x, y) =>
+        x.demographic.localeCompare(y.demographic)
+      );
+      const sortedB = [...b].sort((x, y) =>
+        x.demographic.localeCompare(y.demographic)
+      );
 
-    for (let i = 0; i < sortedA.length; i++) {
-      const itemA = sortedA[i];
-      const itemB = sortedB[i];
+      for (let i = 0; i < sortedA.length; i++) {
+        const itemA = sortedA[i];
+        const itemB = sortedB[i];
 
-      if (
-        itemA.demographic !== itemB.demographic ||
-        itemA.description !== itemB.description
-      ) {
-        return false;
+        if (
+          itemA.demographic !== itemB.demographic ||
+          itemA.description !== itemB.description
+        ) {
+          return false;
+        }
       }
-    }
 
-    return true;
-  },
-  checkDateTimesEqual() {
-  console.log("checkIsScheduleChanged");
+      return true;
+    },
+    checkDateTimesEqual() {
+      console.log("checkIsScheduleChanged");
 
-  const a = [...this.dateTimes].sort(); // clone & sort
-  const b = [...this.onloadDatetimes].sort();
+      const a = [...this.dateTimes].sort(); // clone & sort
+      const b = [...this.onloadDatetimes].sort();
 
-  if (a.length !== b.length) {
-    this.isDateTimesChanged = true;
-    return;
-  }
+      if (a.length !== b.length) {
+        this.isDateTimesChanged = true;
+        return;
+      }
 
-  for (let i = 0; i < a.length; i++) {
-    if (a[i] !== b[i]) {
-      this.isDateTimesChanged = true;
-      return;
-    }
-  }
+      for (let i = 0; i < a.length; i++) {
+        if (a[i] !== b[i]) {
+          this.isDateTimesChanged = true;
+          return;
+        }
+      }
 
-  this.isDateTimesChanged = false;
-  console.log("isDateTimesChanged", this.isDateTimesChanged);
-},
-checkCarriersEqual() {
-    const a = [...this.selectedCarrier]; // your local list
-    const b = [...this.promotionObj.carrier]; // the one to compare
+      this.isDateTimesChanged = false;
+      console.log("isDateTimesChanged", this.isDateTimesChanged);
+    },
+    checkCarriersEqual() {
+      const a = [...this.selectedCarrier]; // your local list
+      const b = [...this.promotionObj.carrier]; // the one to compare
 
-    if (a.length !== b.length) {
-      this.isCarriersChanged = true;
-      return;}
-
-    // Sort both arrays for consistent comparison
-    a.sort();
-    b.sort();
-
-    for (let i = 0; i < a.length; i++) {
-      if (a[i] !== b[i]) {
+      if (a.length !== b.length) {
         this.isCarriersChanged = true;
-      return;
+        return;
       }
-    }
 
-    this.isCarriersChanged = false;
-  }
+      // Sort both arrays for consistent comparison
+      a.sort();
+      b.sort();
+
+      for (let i = 0; i < a.length; i++) {
+        if (a[i] !== b[i]) {
+          this.isCarriersChanged = true;
+          return;
+        }
+      }
+
+      this.isCarriersChanged = false;
+    },
     // getIsPromotionChanged() {
     //   if (this.isUnsavedPromotion) {
     //     return this.isPromotionChanged;
