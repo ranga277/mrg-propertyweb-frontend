@@ -1098,7 +1098,9 @@ class Service {
   //
 
   createGoogleForm(options, callback) {
-    console.log(options);
+   
+
+  
     const scriptUrl = globals.PROPERTY_WEB_APP_SCRIPT_API;
     const callbackName = "handleResponse";
     const accessToken = sessionStorage.getItem("accessToken");
@@ -1112,10 +1114,19 @@ class Service {
     let fileName = options.fileName;
     let newTitle = options.newTitle;
 
+     
+
     const script = document.createElement("script");
     script.src = `${scriptUrl}?callback=${callbackName}&accessToken=${accessToken}&templateformId=${templateformId}&copyFolderId=${copyFolderId}&fileName=${encodeURIComponent(
       fileName
     )}&newTitle=${encodeURIComponent(newTitle)}`;
+    // Catch unexpected loading errors
+script.onerror = function (error) {
+  console.error("Failed to load script:", error);
+  // You can also show a user-friendly message or handle fallback logic here
+  // alert("An unexpected error occurred while loading the script.");
+};
+
     console.log(script.src);
     document.body.appendChild(script);
     window[callbackName] = (response) => {

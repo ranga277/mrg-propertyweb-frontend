@@ -275,19 +275,20 @@ export default {
 
     createGoogleForm() {
       // this.enableCreate = true;
+  
 
       let copyFolderId = "";
 
       let fileName = "";
       let newTitle = "";
-      if (
+    if (
         this.propertyDetailObj.propertyClass === PropertyTypeEnums.HOUSE &&
         this.propertyDetailObj.rentOrSell === "SELL"
       ) {
         copyFolderId = globals.HOUSE_SELL_FOLDER;
 
         newTitle =
-          "SALE OF HOUSE AT" +
+          "Formal Submission of Offer to Purchase the Property at " +
           (this.propertyDetailObj.addressAssessmentNo
             ? this.propertyDetailObj.addressAssessmentNo + ", "
             : "") +
@@ -296,21 +297,14 @@ export default {
             : "") +
           (this.propertyDetailObj.addressTown
             ? this.propertyDetailObj.addressTown + " "
-            : "") +
-          (this.propertyDetailObj.sellerSalutation &&
-          this.propertyDetailObj.sellerName
-            ? "- OWNED BY " + this.setSellerName(this.propertyDetailObj)
-            : "") +
-          (this.propertyDetailObj.propertyId
-            ? "(" + this.propertyDetailObj.propertyId + ")"
-            : "");
+            : "") ;
       } else if (
         this.propertyDetailObj.propertyClass === PropertyTypeEnums.HOUSE &&
         this.propertyDetailObj.rentOrSell === "RENT"
       ) {
         copyFolderId = globals.HOUSE_RENT_FOLDER;
         newTitle =
-          "LEASE OF HOUSE AT " +
+          "Help the Landlord Make an Informed Decision - Tell Us About Yourself -" +
           (this.propertyDetailObj.addressAssessmentNo
             ? this.propertyDetailObj.addressAssessmentNo + ", "
             : "") +
@@ -319,14 +313,7 @@ export default {
             : "") +
           (this.propertyDetailObj.addressTown
             ? this.propertyDetailObj.addressTown + " "
-            : "") +
-          (this.propertyDetailObj.sellerSalutation &&
-          this.propertyDetailObj.sellerName
-            ? "- OWNED BY " + this.setSellerName(this.propertyDetailObj)
-            : "") +
-          (this.propertyDetailObj.propertyId
-            ? "(" + this.propertyDetailObj.propertyId + ")"
-            : "");
+            : "") ;
       } else if (
         this.propertyDetailObj.propertyClass === PropertyTypeEnums.APARTMENT &&
         this.propertyDetailObj.rentOrSell === "RENT"
@@ -362,7 +349,7 @@ export default {
       ) {
         copyFolderId = globals.LAND_SELL_FOLDER;
         newTitle =
-          "SALE OF LAND AT " +
+          "Formal Submission of Offer to Purchase the Property at " +
           (this.propertyDetailObj.addressAssessmentNo
             ? this.propertyDetailObj.addressAssessmentNo + ", "
             : "") +
@@ -371,18 +358,13 @@ export default {
             : "") +
           (this.propertyDetailObj.addressTown
             ? this.propertyDetailObj.addressTown + " "
-            : "") +
-          (this.propertyDetailObj.sellerSalutation &&
-          this.propertyDetailObj.sellerName
-            ? "- OWNED BY " + this.setSellerName(this.propertyDetailObj)
-            : "") +
-          (this.propertyDetailObj.propertyId
-            ? "(" + this.propertyDetailObj.propertyId + ")"
-            : "");
+            : "") 
+         
+        
       } else {
         copyFolderId = globals.LAND_RENT_FOLDER;
         newTitle =
-          "LEASE OF LAND AT " +
+          "Help the Landlord Make an Informed Decision - Tell Us About Yourself -  " +
           (this.propertyDetailObj.addressAssessmentNo
             ? this.propertyDetailObj.addressAssessmentNo + ", "
             : "") +
@@ -391,15 +373,11 @@ export default {
             : "") +
           (this.propertyDetailObj.addressTown
             ? this.propertyDetailObj.addressTown + " "
-            : "") +
-          (this.propertyDetailObj.sellerSalutation &&
-          this.propertyDetailObj.sellerName
-            ? "- OWNED BY " + this.setSellerName(this.propertyDetailObj)
-            : "") +
-          (this.propertyDetailObj.propertyId
-            ? "(" + this.propertyDetailObj.propertyId + ")"
             : "");
+          
+          
       }
+      
       fileName =
         this.propertyDetailObj.propertyId +
         " : " +
@@ -412,6 +390,7 @@ export default {
         newTitle: newTitle,
         propertyObj: this.propertyDetailObj,
       };
+      
 
       if (this.buyerPrimaryEmail) {
         EventBus.emit("showToast", {
@@ -419,13 +398,14 @@ export default {
           message: "Offer sheet is being created...",
           toastId: "00001",
         });
+
         Service.createGoogleForm(
           oprions,
-
+   
           (res) => {
             console.log("script excecuted>>>>>", res);
             this.currentGoogleFormId = res.data;
-            this.getEmailTempalteDetail();
+            this.getEmailTempalteDetail(oprions.newTitle);
 
             // this.dialog = false;
           },
@@ -480,7 +460,61 @@ export default {
     //       this.emailTempalteDetailBody,
     //     ];
 
-    sendEmail() {
+    sendEmail(title) {
+
+   const htmlTemplate = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    #scoped-email {
+      font-family: Verdana, sans-serif;
+      line-height: 1.6;
+      background-color: rgb(255, 255, 255); 
+      color: rgb(11, 83, 148);
+    }
+    #scoped-email p {
+      margin: 10px 0;
+    }
+    #scoped-email ul, #scoped-email ol {
+      margin: 10px 0 10px 20px;
+    }
+    #scoped-email a {
+      color: rgb(11,83,148);
+      text-decoration: none;
+    }
+    #scoped-email a:hover {
+      text-decoration: underline;
+      color: rgb(11,83,148);
+    }
+    #scoped-email table {
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    #scoped-email th, #scoped-email td {
+      border: 1px solid #000;
+      padding: 8px; 
+      vertical-align: top;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div id="scoped-email">
+    %%BODY_CONTENT%%
+  </div>
+</body>
+</html>
+`;
+
+        let emailBody = htmlTemplate.replace(
+            "%%BODY_CONTENT%%",
+            this.emailBody
+          );
+
+
       let toEmail = this.emailTo;
       let cc = [...this.ccTo, ...this.currentUserEmails, ...this.ceoEmails];
       let formEmail = this.userEmail;
@@ -500,11 +534,11 @@ export default {
             "To:" + toEmail.join(", "),
             "Cc:" + cc.join(","),
             "From:" + formEmail,
-            "Subject: Property Offer Sheet",
+            "Subject:"+title,
             "MIME-Version: 1.0",
             "Content-Type: text/html; charset=UTF-8",
             "",
-            this.emailBody,
+            emailBody,
           ].join("\n");
 
           // Encode email in Base64 URL-safe format
@@ -843,7 +877,7 @@ export default {
         }
       );
     },
-    getEmailTempalteDetail() {
+    getEmailTempalteDetail(title) {
       const options = {
         data: {
           type: CommonEnums.OFFER_SHEET_EMAIL_BODY,
@@ -866,7 +900,7 @@ export default {
                 `https://docs.google.com/forms/d/${this.currentGoogleFormId}/viewform`
               );
             // console.log("email Body", this.emailBody);
-            this.sendEmail();
+            this.sendEmail(title);
           } else {
             console.error("emailBodydata is undefined or null");
           }
