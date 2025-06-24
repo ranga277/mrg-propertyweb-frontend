@@ -6687,6 +6687,7 @@ export default {
   methods: {
     ...mapActions(["setProcessing"]),
     async actionButtonClicked() {
+      // console.log("PROMO_OBJ", this.promotionObj);
       if (this.item.promotionId != 1) {
         switch (this.promotionObj.promotionType) {
           case "Paper Advertisement":
@@ -6901,6 +6902,7 @@ export default {
     update() {
       //console.log("CHecklist:::::::::", this.promotionObj);
       console.log("socialMediaFrequency", this.frequencyList);
+      // console.log("PROMO_OBJ_UPDATE", this.promotionObj);
       if (this.$refs.formPromotion.validate()) {
         this.setProcessing(true);
         if (this.promotionObj.adContent) {
@@ -7116,9 +7118,10 @@ export default {
                 return;
               }
             });
-            this.tempChecklistValues = [];
             console.log("Checklist Item updated", response.data);
             this.Alert.success("Checklist updated!", true);
+            this.update();
+            this.tempChecklistValues = [];
             this.setProcessing(false);
 
             // this.deletedAttachments.forEach((element) => {
@@ -7126,7 +7129,7 @@ export default {
             // });
             //this.finalImage = [];
 
-            this.getPromotion();
+            // this.getPromotion();
 
             this.$emit("Unsaved-changes", false);
             EventBus.emit("Unsaved-changes", false);
