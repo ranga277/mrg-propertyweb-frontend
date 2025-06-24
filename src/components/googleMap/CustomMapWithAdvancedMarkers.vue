@@ -13,7 +13,7 @@
     @update:modelValue="tabChanged"
   >
     <v-tab>By Coordinates</v-tab>
-    <v-tab>By Link</v-tab>
+    <v-tab disabled>By Link</v-tab>
     <v-tab>By Current Location</v-tab>
     <v-tab>By Manually</v-tab>
   </v-tabs>
