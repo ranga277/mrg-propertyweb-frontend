@@ -1404,6 +1404,10 @@ export default {
       "offer-sheet-negotiate-terms-updated",
       this.getCommunicationTrailsCount
     );
+    EventBus.off(
+      "promotion-entry-added",
+      this.getCommunicationTrailsCount
+    );
   },
   mounted() {
     this.selfActions = slfAc[this.getUser.roles[0]];
@@ -1413,6 +1417,10 @@ export default {
     EventBus.on("property-status-change-emitted", this.statusChanged);
     EventBus.on(
       "offer-sheet-negotiate-terms-updated",
+      this.getCommunicationTrailsCount
+    );
+    EventBus.on(
+      "promotion-entry-added",
       this.getCommunicationTrailsCount
     );
 

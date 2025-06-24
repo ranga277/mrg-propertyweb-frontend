@@ -521,6 +521,7 @@ export default {
           console.log("Promotion communication trial entry added!", response);
           this.Alert.success("Entry added to Communication Trial!", true);
           this.showDialog = false;
+          EventBus.emit("promotion-entry-added");
           this.setProcessing(false);
         },
         (error) => {
