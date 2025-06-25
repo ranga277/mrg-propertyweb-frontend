@@ -31,7 +31,7 @@
                 </div>
               </div>
             </v-col>
-            <v-col cols="3" class="pb-0">
+            <!-- <v-col cols="3" class="pb-0">
               <div
                 style="
                   display: flex;
@@ -45,8 +45,20 @@
                   {{ requirementObj.email ? requirementObj.email : "---" }}
                 </div>
               </div>
-            </v-col>
+            </v-col> -->
             <v-col cols="3" class="pb-0">
+              <v-row
+              class="mx-0 mb-0 mt-1"
+            >
+              <v-btn
+                variant="outlined"
+                @click="openBuyerRequirmentsDialog"
+                density="compact"
+                >View</v-btn
+              >
+            </v-row>
+             </v-col>
+            <!-- <v-col cols="3" class="pb-0">
               <div
                 style="
                   display: flex;
@@ -73,8 +85,8 @@
                   }}
                 </div>
               </div>
-            </v-col>
-            <v-col cols="3" class="pb-0">
+            </v-col> -->
+            <!-- <v-col cols="3" class="pb-0">
               <div
                 style="
                   display: flex;
@@ -92,8 +104,8 @@
                   }}
                 </div>
               </div>
-            </v-col>
-            <v-col cols="3" class="pb-0">
+            </v-col> -->
+            <!-- <v-col cols="3" class="pb-0">
               <div
                 style="
                   display: flex;
@@ -111,8 +123,8 @@
                   }}
                 </div>
               </div>
-            </v-col>
-            <v-col cols="3" class="pb-0">
+            </v-col> -->
+            <!-- <v-col cols="3" class="pb-0">
               <div
                 style="
                   display: flex;
@@ -133,8 +145,8 @@
                   }}
                 </div>
               </div>
-            </v-col>
-            <v-col cols="3" class="pb-0">
+            </v-col> -->
+            <!-- <v-col cols="3" class="pb-0">
               <div
                 style="
                   display: flex;
@@ -152,8 +164,8 @@
                   }}
                 </div>
               </div>
-            </v-col>
-            <v-col cols="3" class="pb-0">
+            </v-col> -->
+            <!-- <v-col cols="3" class="pb-0">
               <div
                 style="
                   display: flex;
@@ -179,7 +191,7 @@
                         ? requirementObj.furnishing.join(",")
                         : "---"
                       : "---"
-                  }}
+                  }} -->
                   <!-- <div
                           :disabled="loadingData"
                           style="
@@ -191,9 +203,9 @@
                         >
                           view
                         </div> -->
-                </div>
+                <!-- </div>
               </div>
-            </v-col>
+            </v-col> -->
             <v-col cols="6">
               <div
                 style="
@@ -372,11 +384,12 @@
                 :items-per-page="itemsPerPage"
                 class="custom-table"
                 hide-default-footer
+                density="compact"
                 @click:row="openSelectedRowDialog"
               >
-                <template v-slot:[`item.imageUrl`]="{ item }">
+                <!-- <template v-slot:[`item.imageUrl`]="{ item }">
                   <TableThumbnailImageComponent :item="item" />
-                </template>
+                </template> -->
                 <template v-slot:[`item.status`]="{ item }">
                   {{ underScoreRemove(item.status) }}
                 </template>
@@ -433,20 +446,6 @@
             </div>
           </v-card>
         </div>
-      </v-row>
-      <v-row
-        class="mx-0 mb-0 mt-2 py-2 main-v-card-border-color-class list-wrapper-background-color"
-        style="flex: 0; border-radius: 10px"
-        justify="center"
-        align="center"
-      >
-        <v-btn
-          class="main-btn-theme-class"
-          variant="outlined"
-          style="font-weight: 600; display: flex; background-color: white"
-          @click="openBuyerRequirmentsDialog"
-          >Matching Property List</v-btn
-        >
       </v-row>
     </v-col>
   </v-row>
@@ -519,7 +518,7 @@
 
 <script>
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
-import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
+// import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
 import { mapActions } from "vuex";
@@ -542,9 +541,9 @@ export default {
       itemsPerPage: 10,
       currentPage: 1,
       headers: [
-        { title: "Image", key: "imageUrl", width: "120px" },
+        // { title: "Image", key: "imageUrl", width: "120px" },
         { title: "ID", key: "propertyId" },
-        { title: "Date", key: "createdAtReadable" },
+        { title: "Date", key: "createdAtReadable", minWidth: "150px" },
         {
           title: "Property Category",
           key: "propertyClass",
@@ -598,7 +597,7 @@ export default {
     },
   },
   components: {
-    TableThumbnailImageComponent,
+    // TableThumbnailImageComponent,
   },
   created() {
     this.getBuyerRequirement();
@@ -739,7 +738,7 @@ export default {
               return b.createdAt - a.createdAt;
             });
             response.data.forEach((element) => {
-              element.createdAtReadable = CommonFunctions.getReadableDateTime(
+              element.createdAtReadable = CommonFunctions.getReadableDateOnly(
                 element.createdAt
               );
               if (element.previewImageUrl)
