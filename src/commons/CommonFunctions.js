@@ -51,6 +51,17 @@ class CommonFunctions {
     }
   }
 
+  getReadableDateOnly(timeStamp) {
+    try {
+      var date = new Date(timeStamp * 1000);
+      var formattedDateTime = date.toLocaleDateString("en-CA");
+
+      return formattedDateTime;
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
   getReadableDate(timeStamp) {
     try {
       var date = new Date(timeStamp * 1000);

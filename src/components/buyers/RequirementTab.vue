@@ -373,15 +373,19 @@
                 class="custom-table"
                 hide-default-footer
                 @click:row="openSelectedRowDialog"
+                density="compact"
               >
-                <template v-slot:[`item.imageUrl`]="{ item }">
+                <!-- <template v-slot:[`item.imageUrl`]="{ item }">
                   <TableThumbnailImageComponent :item="item" />
-                </template>
+                </template> -->
                 <template v-slot:[`item.status`]="{ item }">
                   {{ underScoreRemove(item.status) }}
                 </template>
                 <template v-slot:[`item.shareInterestStatus`]="{ item }">
                   {{ underScoreRemove(item.shareInterestStatus) }}
+                </template>
+                <template v-slot:[`item.createdAtReadable`]="{ item }">
+                    {{ (item.createdAtReadable)}}
                 </template>
                 <template v-slot:[`item.locationCity`]="{ item }">
                   {{ item.locationCity ? item.locationCity : "---" }}
@@ -414,6 +418,7 @@
                     >
                     <v-btn
                       rounded
+                      density="compact"
                       variant="outlined"
                       :color="btnColor"
                       v-if="
@@ -519,7 +524,7 @@
 
 <script>
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
-import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
+// import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
 import { mapActions } from "vuex";
@@ -542,9 +547,9 @@ export default {
       itemsPerPage: 10,
       currentPage: 1,
       headers: [
-        { title: "Image", key: "imageUrl", width: "120px" },
+        // { title: "Image", key: "imageUrl", width: "120px" },
         { title: "ID", key: "propertyId" },
-        { title: "Date", key: "createdAtReadable" },
+        { title: "Date", key: "createdAtReadable" , minWidth: "120px"},
         {
           title: "Property Category",
           key: "propertyClass",
@@ -598,7 +603,7 @@ export default {
     },
   },
   components: {
-    TableThumbnailImageComponent,
+    // TableThumbnailImageComponent,
   },
   created() {
     this.getBuyerRequirement();
@@ -739,7 +744,7 @@ export default {
               return b.createdAt - a.createdAt;
             });
             response.data.forEach((element) => {
-              element.createdAtReadable = CommonFunctions.getReadableDateTime(
+              element.createdAtReadable = CommonFunctions.getReadableDateOnly(
                 element.createdAt
               );
               if (element.previewImageUrl)
