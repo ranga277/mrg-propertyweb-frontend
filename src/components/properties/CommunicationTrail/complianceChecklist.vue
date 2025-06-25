@@ -325,7 +325,7 @@
         </v-col>
         <LeaseAgreeementAppoinmentPopup
           v-if="!hasAppointments"
-          :calanderList="calanderList"
+          :calendarList="calendarList"
           class="ma-1 mt-n3 mb-n2 ml-2"
           :buyer="buyer"
           :propertyDetailObj="propertyDetailObj"
@@ -446,7 +446,7 @@ export default {
     transactionDetailsObj: Object,
     propertyDetailObj: Object,
     transactionList: Array,
-    calanderList: Array,
+    calendarList: Array,
   },
   created() {
     this.getDetailLists();

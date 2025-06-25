@@ -2426,13 +2426,15 @@ export default {
     },
     getNextMonthAvailableApartmentsList(currentPage, itemsPerPage) {
       this.loading = true;
-      let today = new Date();
-      let oneMonthLater = new Date();
-      oneMonthLater.setMonth(today.getMonth() + 1);
-
-      let startEpoch = CommonFunctions.dateToEpochSeconds(today);
-      let endEpoch = CommonFunctions.dateToEpochSeconds(oneMonthLater);
+      const now = new Date();
+      // Set startEpoch to today at 12:00 AM
+      const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+      let startEpoch = Math.floor(startOfDay.getTime() / 1000);
+      // Set endEpoch to same day next month at 12:00 PM
+      const oneMonthLater = new Date(now.getFullYear(), now.getMonth() + 1, now.getDate(), 12, 0, 0);
+      let endEpoch = Math.floor(oneMonthLater.getTime() / 1000);
       console.log("startEpoch endEpoch", startEpoch, endEpoch);
+
       var options = {
         data: {
           skip: (currentPage - 1) * itemsPerPage, // 1-> 0-10 , 2-> 10-20
@@ -2615,12 +2617,13 @@ export default {
           filterData: [],
         },
       };
-      let today = new Date();
-      let oneMonthLater = new Date();
-      oneMonthLater.setMonth(today.getMonth() + 1);
-
-      let startEpoch = CommonFunctions.dateToEpochSeconds(today);
-      let endEpoch = CommonFunctions.dateToEpochSeconds(oneMonthLater);
+      const now = new Date();
+      // Set startEpoch to today at 12:00 AM
+      const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+      let startEpoch = Math.floor(startOfDay.getTime() / 1000);
+      // Set endEpoch to same day next month at 12:00 PM
+      const oneMonthLater = new Date(now.getFullYear(), now.getMonth() + 1, now.getDate(), 12, 0, 0);
+      let endEpoch = Math.floor(oneMonthLater.getTime() / 1000);
       console.log("startEpoch endEpoch", startEpoch, endEpoch);
       const baseFilters = [
         {
@@ -2758,12 +2761,13 @@ export default {
     },
     getNextMonthAvailableHousesList(currentPage, itemsPerPage) {
       this.loading = true;
-      let today = new Date();
-      let oneMonthLater = new Date();
-      oneMonthLater.setMonth(today.getMonth() + 1);
-
-      let startEpoch = CommonFunctions.dateToEpochSeconds(today);
-      let endEpoch = CommonFunctions.dateToEpochSeconds(oneMonthLater);
+      const now = new Date();
+      // Set startEpoch to today at 12:00 AM
+      const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+      let startEpoch = Math.floor(startOfDay.getTime() / 1000);
+      // Set endEpoch to same day next month at 12:00 PM
+      const oneMonthLater = new Date(now.getFullYear(), now.getMonth() + 1, now.getDate(), 12, 0, 0);
+      let endEpoch = Math.floor(oneMonthLater.getTime() / 1000);
       console.log("startEpoch endEpoch", startEpoch, endEpoch);
       var options = {
         data: {
@@ -2928,12 +2932,13 @@ export default {
       );
     },
     getNextMonthAvailableHousesCount() {
-      let today = new Date();
-      let oneMonthLater = new Date();
-      oneMonthLater.setMonth(today.getMonth() + 1);
-
-      let startEpoch = CommonFunctions.dateToEpochSeconds(today);
-      let endEpoch = CommonFunctions.dateToEpochSeconds(oneMonthLater);
+      const now = new Date();
+      // Set startEpoch to today at 12:00 AM
+      const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+      let startEpoch = Math.floor(startOfDay.getTime() / 1000);
+      // Set endEpoch to same day next month at 12:00 PM
+      const oneMonthLater = new Date(now.getFullYear(), now.getMonth() + 1, now.getDate(), 12, 0, 0);
+      let endEpoch = Math.floor(oneMonthLater.getTime() / 1000);
       console.log("startEpoch endEpoch", startEpoch, endEpoch);
       var options = {
         data: {
@@ -3069,12 +3074,13 @@ export default {
     },
     getNextMonthAvailableLandsList(currentPage, itemsPerPage) {
       this.loading = true;
-      let today = new Date();
-      let oneMonthLater = new Date();
-      oneMonthLater.setMonth(today.getMonth() + 1);
-
-      let startEpoch = CommonFunctions.dateToEpochSeconds(today);
-      let endEpoch = CommonFunctions.dateToEpochSeconds(oneMonthLater);
+      const now = new Date();
+      // Set startEpoch to today at 12:00 AM
+      const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+      let startEpoch = Math.floor(startOfDay.getTime() / 1000);
+      // Set endEpoch to same day next month at 12:00 PM
+      const oneMonthLater = new Date(now.getFullYear(), now.getMonth() + 1, now.getDate(), 12, 0, 0);
+      let endEpoch = Math.floor(oneMonthLater.getTime() / 1000);
       console.log("startEpoch endEpoch", startEpoch, endEpoch);
       var options = {
         data: {
@@ -3239,12 +3245,13 @@ export default {
       );
     },
     getNextMonthAvailableLandsCount() {
-      let today = new Date();
-      let oneMonthLater = new Date();
-      oneMonthLater.setMonth(today.getMonth() + 1);
-
-      let startEpoch = CommonFunctions.dateToEpochSeconds(today);
-      let endEpoch = CommonFunctions.dateToEpochSeconds(oneMonthLater);
+      const now = new Date();
+      // Set startEpoch to today at 12:00 AM
+      const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+      let startEpoch = Math.floor(startOfDay.getTime() / 1000);
+      // Set endEpoch to same day next month at 12:00 PM
+      const oneMonthLater = new Date(now.getFullYear(), now.getMonth() + 1, now.getDate(), 12, 0, 0);
+      let endEpoch = Math.floor(oneMonthLater.getTime() / 1000);
       console.log("startEpoch endEpoch", startEpoch, endEpoch);
       var options = {
         data: {

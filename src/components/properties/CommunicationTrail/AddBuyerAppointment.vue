@@ -800,7 +800,7 @@
                                 </v-btn> -->
 
                             <BuyerAppointmentPopUp
-                              :calanderList="calanderList"
+                              :calendarList="calendarList"
                               :propertyDetailObj="propertyDetailObj"
                               @appointment-create-clicked="handleCreate"
                               ref="childRef"
@@ -972,7 +972,7 @@
 
                           <v-col cols="12" class="d-flex justify-center mt-n10">
                             <BuyerAppointmentPopUp
-                              :calanderList="calanderList"
+                              :calendarList="calendarList"
                               :propertyDetailObj="propertyDetailObj"
                               @appointment-create-clicked="handleCreate"
                               ref="childRef"
@@ -2652,7 +2652,7 @@
               7. Email contain for appointment confirmation
               <!-- <LeaseAgreeementAppoinmentPopup
                 v-if="!(transactionList.length > 0)"
-                :calanderList="calanderList"
+                :calendarList="calendarList"
                 class="ma-1 mt-n3 mb-n2 ml-2"
                 :buyer="selectedBuyer"
                 :propertyDetailObj="propertyDetailObj"
@@ -2665,7 +2665,7 @@
             <v-expansion-panel-text>
               <complianceChecklist
                 :pid="propertyDetailObj.pid"
-                :calanderList="calanderList"
+                :calendarList="calendarList"
                 :propertyDetailObj="propertyDetailObj"
                 :transactionList="transactionList"
                 :buyerId="selectedBuyer.buyerId"
@@ -2818,7 +2818,7 @@
               <!-- {{  transactionList.length ? transactionList.length : "no list"}} -->
               <!-- <LeaseAgreeementAppoinmentPopup
                 v-if="!(transactionList.length > 0)"
-                :calanderList="calanderList"
+                :calendarList="calendarList"
                 class="ma-1 mt-n3 mb-n2 ml-2"
                 :buyer="selectedBuyer"
                 :propertyDetailObj="propertyDetailObj"
@@ -3041,7 +3041,7 @@
     </v-row>
 
     <!-- <BuyerAppointmentPopUp  v-if="openBuyerAppointmant"
-                :calanderList="calanderList"
+                :calendarList="calendarList"
                 :dialogVisible="openBuyerAppointmant"
                 :propertyDetailObj="propertyDetailObj"
                 @appointment-create-clicked="handleCreate"
@@ -3304,7 +3304,7 @@ export default {
   props: {
     dialogVisible: Boolean,
     propertyDetailObj: Object,
-    calanderList: Array,
+    calendarList: Array,
     selectedBuyer: Object,
   },
 
@@ -3398,7 +3398,7 @@ export default {
     },
     addBuyerAppointment() {
       this.openPanel = 1;
-      console.log(this.calanderList);
+      console.log(this.calendarList);
       // this.appointmentCount++;
       this.addAppointmet = true;
     },

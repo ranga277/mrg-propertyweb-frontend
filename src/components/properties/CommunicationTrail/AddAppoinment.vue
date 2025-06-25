@@ -4,22 +4,27 @@
       <!-- Activator Button -->
       <template v-slot:activator="{ props: activatorProps }">
         <v-btn class="ma-1" v-bind="activatorProps">
-          <v-icon start class="bg-grey rounded-lg " >mdi-plus</v-icon>
-           Appointment
+          <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon>
+          Appointment
         </v-btn>
       </template>
-   
 
       <!-- Dialog Content -->
       <template v-slot:default="{ isActive }">
         <v-card>
           <v-card-title class="headline ma-3 d-flex">
             Add Appointment
-
+            <!-- {{ newEntryUserType === "Self" ? "SELF" : "SELLER" }} -->
             <v-spacer></v-spacer>
             <!-- Pushes the cross icon to the right -->
 
-            <v-icon @click="isActive.value = false; resetForm()">mdi-close</v-icon>
+            <v-icon
+              @click="
+                isActive.value = false;
+                resetForm();
+              "
+              >mdi-close</v-icon
+            >
           </v-card-title>
 
           <v-card-text class="ma-2">
@@ -89,7 +94,6 @@
                 <div class="ml-8">
                   <label class="mr-2"><strong>End Time</strong></label>
                   <input
-                  
                     type="time"
                     id="time"
                     name="time"
@@ -137,6 +141,27 @@
                 />
               </v-col>
             </v-row> -->
+            <v-row class="d-flex" v-if="newEntryUserType == 'Seller'">
+              <v-col cols="3" class="d-flex">
+                <v-chip color="#C8A218" text-color="amber darken-2"
+                  >Field Officer</v-chip
+                >
+              </v-col>
+              <v-col cols="4">
+                <v-select
+                  v-model="eventData.fieldOfficer"
+                  :items="officerList"
+                  density="compact"
+                  variant="solo"
+                  dense
+                  hide-details
+                  item-value="staffId"
+                  item-title="displayText"
+                  return-object
+                  @update:model-value="changeFieldOfficer"
+                ></v-select>
+              </v-col>
+            </v-row>
 
             <v-row class="d-flex">
               <v-col cols="8" class="d-flex">
@@ -172,7 +197,7 @@
               <v-col cols="12" class="d-flex align-center">
                 <v-chip-group>
                   <v-chip
-                    v-for="(invitee, index) in eventData.inviteesList"
+                    v-for="(invitee, index) in displayInvitees"
                     :key="invitee.email"
                     closable
                     @click:close="removeInvitee(index)"
@@ -190,8 +215,7 @@
                   ><strong
                     ><span class="mr-1">Location</span>
                     <!-- <span style="color: red">*</span> -->
-                    </strong
-                  ></label
+                  </strong></label
                 >
               </div>
 
@@ -269,19 +293,18 @@
               <br />
 
               <textarea
-  v-model="eventData.description"
-  style="
-    width: 750px;
-    outline: none;
-    border: 1px solid gainsboro;
-    min-height: 100px;
-    font-size: 14px;
-    display: flex;
-    padding: 10px;
-  "
-  class="rounded-lg pa-2"
-></textarea>
-
+                v-model="eventData.description"
+                style="
+                  width: 750px;
+                  outline: none;
+                  border: 1px solid gainsboro;
+                  min-height: 100px;
+                  font-size: 14px;
+                  display: flex;
+                  padding: 10px;
+                "
+                class="rounded-lg pa-2"
+              ></textarea>
             </v-row>
             <v-row class="ma-2">
               <v-expansion-panels>
@@ -289,7 +312,7 @@
                   <v-expansion-panel-text>
                     <v-radio-group v-model="eventData.selectedCalendar">
                       <v-radio
-                        v-for="(calendar, index) in calanderList"
+                        v-for="(calendar, index) in calendarList"
                         :key="index"
                         :label="calendar.summary"
                         :value="calendar.id"
@@ -305,7 +328,10 @@
           <v-card-actions class="ma-3">
             <v-spacer></v-spacer>
             <v-btn
-              @click="isActive.value = false ; resetForm()"
+              @click="
+                isActive.value = false;
+                resetForm();
+              "
               style="color: red; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2)"
               >Cancel</v-btn
             >
@@ -313,7 +339,11 @@
             <v-btn
               @click="handleClick"
               style="color: balck; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2)"
-              :disabled="eventData.startDate==='' || eventData.startTime==='' || eventData.selectedCalendar===''"
+              :disabled="
+                eventData.startDate === '' ||
+                eventData.startTime === '' ||
+                eventData.selectedCalendar === ''
+              "
               >Create Appointment</v-btn
             >
           </v-card-actions>
@@ -335,8 +365,8 @@
 </template>
 
 <script>
+import Service from "@/services/api.service";
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
-
 
 export default {
   data() {
@@ -349,12 +379,13 @@ export default {
       // selectedCalendar:null,
       selectedLocation: "",
       eventData: {
-        startDate: '',          
-        startTime: '',
-        endTime:'',
+        startDate: "",
+        startTime: "",
+        endTime: "",
         title: "",
         description: "",
         selectedCalendar: "",
+        fieldOfficer: null,
 
         requestObj: {
           locationLatitude: null,
@@ -377,7 +408,8 @@ export default {
 
       locationPinValue: "",
       inputEmail: "",
-
+      officerList: [],
+      previousFieldOfficerEmail: null,
       // emailList1: ["madu@gamil", "pasi@gail.com", "tharidu@gamail.com"]
     };
   },
@@ -405,11 +437,22 @@ export default {
       if (!this.inputEmail) return false;
       return /.+@.+\..+/.test(this.inputEmail);
     },
+    displayInvitees() {
+      if (this.eventData.inviteesList?.length > 0) {
+        var list = this.eventData.inviteesList;
+        return list.filter(
+          (invitee) => !invitee.role || invitee.role !== "Field Officer"
+        );
+      } else {
+        return this.eventData.inviteesList;
+      }
+    },
   },
   props: {
     dialogVisible: Boolean,
-    propertyDetailObj:Object,
+    propertyDetailObj: Object,
     calanderList: Array,
+    newEntryUserType: String,
   },
   watch: {
     dialogVisible(val) {
@@ -417,9 +460,9 @@ export default {
       this.localDialogVisible = val; // Sync prop with local state
       if (!this.localDialogVisible) {
         this.eventData = {
-          startDate: '',            
-          startTime: '',
-          endTime: '',
+          startDate: "",
+          startTime: "",
+          endTime: "",
           title: "",
           description: "",
           selectedCalendar: "",
@@ -432,22 +475,22 @@ export default {
     computedLocation(newVal) {
       this.locationPinValue = newVal; // Update the value reactively
     },
-    selectedLocation(newVal){
-      
-      if(newVal==='propertyLocation'){
-
-        this.eventData. requestObj.locationLatitude=this.propertyDetailObj.locationLatitude;
-        this.eventData. requestObj.locationLongitude=this.propertyDetailObj.locationLongitude;
-       
-
-
-      }else if(newVal==='bimsaraHO'){
-        this.eventData. requestObj.locationLatitude=6.918645239515895;
-        this.eventData. requestObj.locationLongitude=79.89480650658733;
-
+    selectedLocation(newVal) {
+      if (newVal === "propertyLocation") {
+        this.eventData.requestObj.locationLatitude =
+          this.propertyDetailObj.locationLatitude;
+        this.eventData.requestObj.locationLongitude =
+          this.propertyDetailObj.locationLongitude;
+      } else if (newVal === "bimsaraHO") {
+        this.eventData.requestObj.locationLatitude = 6.918645239515895;
+        this.eventData.requestObj.locationLongitude = 79.89480650658733;
       }
+    },
+  },
+  mounted() {
+    if (this.newEntryUserType == "Seller") {
+      this.getStaffList();
     }
-
   },
   components: {
     SetAcceptableLocation,
@@ -462,7 +505,10 @@ export default {
       }
     },
     removeInvitee(index) {
-      this.eventData.inviteesList.splice(index, 1); // Remove item by index
+      const emailToRemove = this.displayInvitees[index].email;
+      this.eventData.inviteesList = this.eventData.inviteesList?.filter(
+        (i) => i.email !== emailToRemove
+      );
     },
 
     resetForm() {
@@ -472,12 +518,13 @@ export default {
       (this.inviteesList = []),
         (this.inputEmail = null),
         (this.eventData = {
-          startDate:'',           
-          startTime:'',
-          endTime:'',
+          startDate: "",
+          startTime: "",
+          endTime: "",
           title: "",
           description: "",
           selectedCalendar: "",
+          fieldOfficer: null,
           Invitee: null,
           requestObj: {
             locationLatitude: null,
@@ -553,6 +600,53 @@ export default {
         this.eventData.requestObj.localAuthorityArea =
           item.locations[0].dsDivision;
       }
+    },
+    getStaffList() {
+      const options = {
+        data: {},
+      };
+      Service.getStaffList(
+        options,
+
+        (response) => {
+          this.officerList = response.data.map((staff) => ({
+            satffId: staff.staffId, // Ensure this matches the correct field for the unique ID
+            staffEmails: staff.emails,
+            displayText: `${staff.fullName} - ${staff.mobileNumber}`, // Combine full name and mobile number
+          }));
+        },
+        (error) => {
+          console.log(error);
+        }
+      );
+    },
+    changeFieldOfficer(newOfficer) {
+      console.log("NEWOFFICER", newOfficer);
+      if (!newOfficer || !newOfficer.staffEmails) return;
+
+      const primaryEmail = newOfficer.staffEmails.find(
+        (e) => e.type === "Primary"
+      )?.name;
+      if (!primaryEmail) return;
+
+      // Remove previously added field officer (based on matching email)
+      if (
+        this.eventData.inviteesList?.length > 0 &&
+        this.previousFieldOfficerEmail
+      ) {
+        this.eventData.inviteesList = this.eventData.inviteesList.filter(
+          (invitee) => invitee.email !== this.previousFieldOfficerEmail
+        );
+      }
+
+      // Add the new one
+      this.eventData.inviteesList?.push({
+        email: primaryEmail,
+        role: "Field Officer", // tag only this one
+      });
+
+      // Track this for removal later
+      this.previousFieldOfficerEmail = primaryEmail;
     },
   },
 };

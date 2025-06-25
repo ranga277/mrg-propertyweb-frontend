@@ -122,7 +122,7 @@
                               class="d-flex flex-column ma-0 pa-0"
                             >
                               <v-checkbox
-                                label="Landlord available"
+                                label="Seller available"
                                 color="red-darken-3"
                                 hide-details
                                 dense
@@ -134,7 +134,7 @@
                                 class="ma-0 pa-0"
                               ></v-checkbox>
                               <v-checkbox
-                                label="Tenant available"
+                                label="Buyer available"
                                 color="red-darken-3"
                                 dense
                                 hide-details
@@ -204,7 +204,7 @@
                             </v-col>
                             <v-col cols="12" md="5" class="mt-n4 ml-n7">
                               <v-checkbox
-                                label="With the Landlord"
+                                label="With the Seller"
                                 color="red-darken-3"
                                 dense
                                 hide-details
@@ -321,7 +321,7 @@
                           <v-row no-gutters>
                             <v-col cols="12" md="4" class="mt-n2">
                               <v-checkbox
-                                label="Landlord Informed"
+                                label="Seller Informed"
                                 color="red-darken-3"
                                 dense
                                 hide-details
@@ -384,7 +384,7 @@
                           <v-row no-gutters>
                             <v-col cols="12" md="4" class="mt-n2">
                               <v-checkbox
-                                label="Tenant Informed"
+                                label="Buyer Informed"
                                 color="red-darken-3"
                                 dense
                                 hide-details
@@ -430,8 +430,10 @@
                             Show/Hide Description
                           </v-btn>
                         </v-row>
+                   
 
                         <div
+                        
                           v-if="showAppointmentDescriptionDialog"
                           v-html="appointment.data.description"
                           style="
@@ -466,7 +468,7 @@
                         <v-row no-gutters class="mt-n3">
                           <v-col cols="12">
                             <v-checkbox
-                              label="Landlord"
+                              label="Seller"
                               color="red-darken-3"
                               dense
                               v-model="
@@ -480,7 +482,7 @@
                         <v-row no-gutters class="mt-n5">
                           <v-col cols="12">
                             <v-checkbox
-                              label="Tenant"
+                              label="Buyer"
                               color="red-darken-3"
                               dense
                               v-model="
@@ -725,7 +727,7 @@
                               class="d-flex flex-column ma-0 pa-0"
                             >
                               <v-checkbox
-                                label="Landlord available"
+                                label="Seller available"
                                 color="red-darken-3"
                                 hide-details
                                 dense
@@ -734,7 +736,7 @@
                               ></v-checkbox>
 
                               <v-checkbox
-                                label="Tenant available"
+                                label="Buyer available"
                                 color="red-darken-3"
                                 dense
                                 hide-details
@@ -787,7 +789,7 @@
                             </v-col>
                             <v-col cols="12" md="5" class="ml-n5 mt-n4">
                               <v-checkbox
-                                label="With the Landlord"
+                                label="With the Seller"
                                 color="red-darken-3"
                                 dense
                                 v-model="isKeyWithLandlord"
@@ -801,7 +803,7 @@
                                 </v-btn> -->
 
                             <BuyerAppointmentPopUp
-                              :calanderList="calanderList"
+                              :calendarList="calendarList"
                               :propertyDetailObj="propertyDetailObj"
                               @appointment-create-clicked="handleCreate"
                               ref="childRef"
@@ -835,7 +837,7 @@
                           <v-row no-gutters>
                             <v-col cols="12" md="4">
                               <v-checkbox
-                                label="Tenant Name"
+                                label="Buyer Name"
                                 color="red-darken-3"
                                 dense
                                 v-model="isTenantNameChecked"
@@ -849,7 +851,7 @@
                                 class="rounded-lg pa-2"
                                 variant="solo"
                                 style="min-width: 300px"
-                                placeholder="Tenant Name"
+                                placeholder="Buyer Name"
                                 v-model="tenantName"
                               />
                             </v-col>
@@ -857,7 +859,7 @@
                           <v-row no-gutters class="mt-n6">
                             <v-col cols="12" md="4">
                               <v-checkbox
-                                label="Tenant NIC"
+                                label="Buyer NIC"
                                 color="red-darken-3"
                                 dense
                                 v-model="isTenantNICChecked"
@@ -870,7 +872,7 @@
                                 type="text"
                                 class="rounded-lg pa-2"
                                 variant="solo"
-                                placeholder="Tenant NIC"
+                                placeholder="Buyer NIC"
                                 v-model="tenantNIC"
                               />
                             </v-col>
@@ -900,7 +902,7 @@
                           <v-row no-gutters class="mt-n6">
                             <v-col cols="12" md="4" class="mt-n1">
                               <v-checkbox
-                                label="Landlord Informed"
+                                label="Seller Informed"
                                 color="red-darken-3"
                                 dense
                                 v-model="isLandlordInformed"
@@ -952,7 +954,7 @@
                           <v-row no-gutters class="mt-n5">
                             <v-col cols="12" md="4">
                               <v-checkbox
-                                label="Tenant Informed"
+                                label="Buyer Informed"
                                 color="red-darken-3"
                                 dense
                                 v-model="isTenantInformed"
@@ -965,7 +967,7 @@
                                 type="text"
                                 class="rounded-lg pa-2"
                                 variant="solo"
-                                placeholder="Landlord contact number"
+                                placeholder="Seller contact number"
                                 v-model="tenantInformed"
                               />
                             </v-col>
@@ -973,7 +975,7 @@
 
                           <v-col cols="12" class="d-flex justify-center mt-n10">
                             <BuyerAppointmentPopUp
-                              :calanderList="calanderList"
+                              :calendarList="calendarList"
                               :propertyDetailObj="propertyDetailObj"
                               @appointment-create-clicked="handleCreate"
                               ref="childRef"
@@ -1183,7 +1185,7 @@ export default {
   props: {
     dialogVisible: Boolean,
     propertyDetailObj: Object,
-    calanderList: Array,
+    calendarList: Array,
     selectedBuyer: Object,
   },
 
@@ -1277,7 +1279,7 @@ export default {
     },
     addBuyerAppointment() {
       this.openPanel = 1;
-      console.log(this.calanderList);
+      console.log(this.calendarList);
       // this.appointmentCount++;
       this.addAppointmet = true;
     },
