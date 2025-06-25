@@ -206,6 +206,12 @@
                 <!-- </div>
               </div>
             </v-col> -->
+
+             <v-col cols="3">
+              <v-btn @click="openRecordings" style="height: 28px">
+                Recordings : {{ requirementObj.attachments?.length }}
+              </v-btn>
+            </v-col>
             <v-col cols="6">
               <div
                 style="
@@ -236,11 +242,7 @@
                 </div>
               </div>
             </v-col>
-            <v-col cols="3">
-              <v-btn @click="openRecordings" style="height: 28px">
-                Recordings : {{ requirementObj.attachments?.length }}
-              </v-btn>
-            </v-col>
+           
           </v-row>
         </div>
       </div>
