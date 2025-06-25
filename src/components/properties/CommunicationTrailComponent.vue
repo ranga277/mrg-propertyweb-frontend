@@ -904,6 +904,23 @@
               >
               </AddBuyerAppointment>
 
+                  <AddBuyerAppointmentSell
+                v-if="
+                  newEntryUserType == 'Buyer' &&
+                  propertyDetailObj.rentOrSell === 'SELL'
+                "
+                :calanderList="calanderList"
+                :dialogVisible="dialogVisible"
+                :propertyDetailObj="propertyDetailObj"
+                :selectedBuyer="selectedBuyerId"
+                @buyer-appointment-create-clicked="handleCreateBuyerAppointment"
+                @lease-agreement-appointment-create-clicked="
+                  handleCreateLeaseAgreementAppointment
+                "
+                ref="childRef"
+              >
+              </AddBuyerAppointmentSell>
+
               <!-- Add -->
               <AddAction
                 :newEntryUserType="newEntryUserType"
@@ -1190,6 +1207,7 @@ import { mapActions, mapGetters } from "vuex";
 import AddAction from "./CommunicationTrail/AddAction.vue";
 import AddAppoinment from "./CommunicationTrail/AddAppoinment.vue";
 import AddBuyerAppointment from "./CommunicationTrail/AddBuyerAppointment.vue";
+import AddBuyerAppointmentSell from "./CommunicationTrail/AddBuyerAppointmentSell.vue";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import {
   buyerActions,
@@ -1202,6 +1220,7 @@ export default {
     AddAction,
     AddAppoinment,
     AddBuyerAppointment,
+    AddBuyerAppointmentSell
   },
   data() {
     return {

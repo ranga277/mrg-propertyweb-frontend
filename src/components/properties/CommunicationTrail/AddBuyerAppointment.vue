@@ -10,7 +10,7 @@
         >
           <v-expansion-panel>
             <v-expansion-panel-title>
-              Appointments
+              1. Appointments
 
               <v-btn
                 class="ma-1 mt-n2 mb-n1 ml-3"
@@ -1007,7 +1007,7 @@
         >
           <v-expansion-panel class="ma-0">
             <v-expansion-panel-title>
-              Offer Sheets
+             2. Offer Sheets
               <div class="ma-1 mt-n2 mb-n1 ml-3">
                 <AddOffer
                   :propertyDetailObj="propertyDetailObj"
@@ -1869,7 +1869,7 @@
         >
           <v-expansion-panel>
             <v-expansion-panel-title>
-              Tenant Vetting Checklist
+              3. Tenant Vetting Checklist
             </v-expansion-panel-title>
             <v-expansion-panel-text>
               <!-- <v-row no-gutters>
@@ -2130,7 +2130,7 @@
         >
           <v-expansion-panel>
             <v-expansion-panel-title>
-              Reservation of Property
+              4. Reservation of Property
             </v-expansion-panel-title>
             <v-expansion-panel-text>
               <PropertyReservation
@@ -2152,7 +2152,7 @@
         >
           <v-expansion-panel>
             <v-expansion-panel-title>
-              Inventory
+              5. Inventory
 
               <v-btn
                 :disabled="
@@ -2420,7 +2420,7 @@
         >
           <v-expansion-panel>
             <v-expansion-panel-title>
-              <span>Lease Agreement</span>
+              <span> 6. Lease Agreement</span>
               <v-btn
                 class="ma-1 mt-n2 mb-n1 ml-3"
                 @click="openLeaseAgreementClausePopup"
@@ -2649,7 +2649,7 @@
         >
           <v-expansion-panel>
             <v-expansion-panel-title>
-              Email contain for appointment confirmation
+              7. Email contain for appointment confirmation
               <!-- <LeaseAgreeementAppoinmentPopup
                 v-if="!(transactionList.length > 0)"
                 :calanderList="calanderList"
@@ -2710,7 +2710,7 @@
         >
           <v-expansion-panel>
             <v-expansion-panel-title>
-              <span>Invoice Preparation</span>
+              <span>8 .Invoice Preparation</span>
               <v-btn class="ma-1 mt-n2 mb-n1 ml-3" @click="openInvoicePopup">
                 <v-icon variant="flat" start class="bg-grey rounded-lg"
                   >mdi-plus</v-icon
@@ -2814,7 +2814,7 @@
         >
           <v-expansion-panel value="transactionCoordination">
             <v-expansion-panel-title>
-              Finalizing the transaction
+              9. Finalizing the transaction
               <!-- {{  transactionList.length ? transactionList.length : "no list"}} -->
               <!-- <LeaseAgreeementAppoinmentPopup
                 v-if="!(transactionList.length > 0)"
@@ -2882,7 +2882,7 @@
         >
           <v-expansion-panel>
             <v-expansion-panel-title>
-              Post Transaction Followup
+              10. Post Transaction Followup
             </v-expansion-panel-title>
             <v-expansion-panel-text>
               <PostTransactionFollowup
