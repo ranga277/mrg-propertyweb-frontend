@@ -384,7 +384,7 @@
                 :items-per-page="itemsPerPage"
                 class="custom-table"
                 hide-default-footer
-                density="compact"
+                density="compact"                
                 @click:row="openSelectedRowDialog"
               >
                 <!-- <template v-slot:[`item.imageUrl`]="{ item }">

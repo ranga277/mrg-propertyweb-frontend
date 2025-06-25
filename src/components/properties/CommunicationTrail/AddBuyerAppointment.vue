@@ -2449,6 +2449,7 @@
                   "
                 >
                   Lease agreement prepared by:
+                 
                 </v-row>
                 <v-radio-group
                   v-if="
@@ -2541,6 +2542,23 @@
                         "
                       >
                         Edit Agreement
+                      </v-btn>
+                        <v-btn
+                        class="ml-2"
+                        @click="downloadPDF"
+                        v-if="
+                          checkUserPermissions([
+                            UserRoleEnums.BDE,
+                            UserRoleEnums.CEO,
+                            UserRoleEnums.SUPER_ADMIN,
+                            UserRoleEnums.FRANCHISEE,
+                            UserRoleEnums.MANAGER,
+                            UserRoleEnums.STAFF,
+                            UserRoleEnums.TC,
+                          ])
+                        "
+                      >
+                        Download Agreement
                       </v-btn>
                     </v-row>
                   </v-col>
@@ -3148,6 +3166,8 @@ import RichTextEditorPopup from "./popups/RichTextEditorPopup.vue";
 //import LeaseAgreeementAppoinment from "./LeaseAgreeementAppoinment.vue";
 //import LeaseAgreeementAppoinmentPopup from "./LeaseAgreeementAppoinmentPopup.vue";
 import InvoicePopup from "./popups/InvoicePopup.vue";
+import html2canvas from 'html2canvas';
+import jsPDF from 'jspdf';
 
 export default {
   components: {
@@ -4738,6 +4758,131 @@ Tenant's Remarks:
         );
       }
     },
+    downloadPDF() {
+
+
+const fullHtmlString = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lease Agreement</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 40px;
+    }
+    #pdf-content {
+      background-color: white;
+      padding: 40px;
+      width: 800px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      line-height: 1.6;
+      color: #333;
+    }
+    h3 {
+      text-transform: uppercase;
+      color: #333;
+    }
+    ol[type="a"] {
+      margin-top: 20px;
+      padding-left: 20px;
+    }
+    ol li {
+      margin-bottom: 15px;
+      text-align: justify;
+    }
+  </style>
+</head>
+<body>
+  <div id="pdf-content">
+    ${this.legalAgreement}
+  </div>
+</body>
+</html>
+`;
+
+ 
+// const htmlContent = `<div id="pdf-content">${this.$refs.qeditor.getHTML()}</div>`;
+
+const container = document.createElement('div'); // ✅ real DOM element
+container.innerHTML = fullHtmlString;
+container.style.position = 'absolute';
+container.style.left = '-9999px';
+container.style.width = '800px'; // optional: set a fixed width for better layout
+
+document.body.appendChild(container);
+
+const content = container.querySelector('#pdf-content');
+
+html2canvas(content, {
+  scale: 2,
+  useCORS: true,
+  letterRendering: 1,
+  allowTaint: false,
+  backgroundColor: '#ffffff'
+}).then((canvas) => {
+  const pdf = new jsPDF('p', 'mm', 'legal');
+  const pdfWidth = pdf.internal.pageSize.getWidth();
+  const pdfHeight = pdf.internal.pageSize.getHeight();
+
+  const imgWidth = pdfWidth;
+  const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+  let heightLeft = imgHeight;
+
+  const topMargin = 15;
+  const bottomMargin = 30; // Larger bottom margin to avoid cutting text
+  const availableHeight = pdfHeight - topMargin - bottomMargin;
+
+  let position = 0;
+
+  while (heightLeft > 0) {
+    // Use slightly less than available height to avoid cutting lines
+    const safeHeight = availableHeight * 0.95; // Use 95% of available space
+    const remainingHeight = Math.min(heightLeft, safeHeight);
+
+    const sourceY = position * (canvas.height / imgHeight);
+    const sourceHeight = remainingHeight * (canvas.height / imgHeight);
+
+    const pageCanvas = document.createElement("canvas");
+    pageCanvas.width = canvas.width;
+    pageCanvas.height = sourceHeight;
+
+    const ctx = pageCanvas.getContext("2d");
+    ctx.fillStyle = 'white';
+    ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+    
+    ctx.drawImage(
+      canvas,
+      0, sourceY, canvas.width, sourceHeight,
+      0, 0, canvas.width, sourceHeight
+    );
+
+    const pageData = pageCanvas.toDataURL("image/png", 0.95);
+    pdf.addImage(pageData, 'PNG', 0, topMargin, imgWidth, remainingHeight);
+
+    heightLeft -= remainingHeight;
+    position += remainingHeight;
+    
+    if (heightLeft > 0) {
+      pdf.addPage();
+    }
+  }
+
+  pdf.save("lease_agreement.pdf");
+  document.body.removeChild(container);
+});
+
+
+
+
+},
+
     showAppointmentDescription() {
       this.showAppointmentDescriptionDialog =
         !this.showAppointmentDescriptionDialog;
