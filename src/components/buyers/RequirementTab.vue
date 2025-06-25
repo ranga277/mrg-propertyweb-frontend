@@ -945,8 +945,7 @@ export default {
       };
       var audioUrl = "";
       try {
-        const url = Service.getMedia(options);
-        audioUrl = url + "&random=" + Math.random();
+        audioUrl = Service.getMedia(options);
       } catch (e) {
         console.error("Failed to load audio:", e);
         audioUrl = ""; // or handle error

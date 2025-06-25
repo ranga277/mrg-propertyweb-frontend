@@ -450,6 +450,7 @@
                   :calanderList="calanderList"
                   :dialogVisible="dialogVisible"
                   :propertyDetailObj="propertyDetailObj"
+                  :newEntryUserType="newEntryUserType"
                   @appointment-create-clicked="handleCreate"
                   ref="childRef"
                 >
@@ -882,6 +883,7 @@
                 :calanderList="calanderList"
                 :dialogVisible="dialogVisible"
                 :propertyDetailObj="propertyDetailObj"
+                :newEntryUserType="newEntryUserType"
                 @appointment-create-clicked="handleCreate"
                 ref="childRef"
               >
