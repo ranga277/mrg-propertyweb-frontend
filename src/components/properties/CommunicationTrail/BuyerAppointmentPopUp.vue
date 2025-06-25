@@ -308,7 +308,8 @@
               <div class="mr-3 d-flex align-center">
                 <label class="mr-r"
                   ><strong
-                    ><span class="mr-1">Buyer Meeting Location</span>
+                    ><span class="mr-1" v-if="propertyDetailObj.rentOrSell === 'RENT'">Tenant Meeting Location</span>
+                    <span class="mr-1" v-else>Buyer Meeting Location</span>
                     <!-- <span style="color: red">*</span> -->
                   </strong></label
                 >
@@ -637,11 +638,13 @@ export default {
     //   }
     // },
     selectedLocation(newVal) {
+        
+
       if (newVal === "bimsaraHO") {
         this.buyerLocationObj.locationLatitude = 6.918645239515895;
         this.buyerLocationObj.locationLongitude = 79.89480650658733;
 
-        const locationLinePrefix = "<b>- Buyer meeting location :</b> ";
+        const locationLinePrefix = this.propertyDetailObj.rentOrSell === 'RENT'? "<b>- Tenant meeting location :</b> " : "<b>- Buyer meeting location :</b> ";
         const locationLine = `${locationLinePrefix}Bimsara HO`;
 
         const lines = this.eventData.description
@@ -671,7 +674,7 @@ export default {
           localAuthorityArea: "",
         };
 
-        const locationLinePrefix = "<b>- Buyer meeting location :</b> ";
+        const locationLinePrefix = this.propertyDetailObj.rentOrSell === 'RENT'? "<b>- Tenant meeting location :</b> " : "<b>- Buyer meeting location :</b> ";
 
         const lines = this.eventData.description
           ? this.eventData.description.split("<br>")
@@ -745,12 +748,24 @@ export default {
         this.propertyDetailObj.locationLongitude;
       const googleMapsLink = `https://www.google.com/maps?q=${this.eventData.requestObj.locationLatitude},${this.eventData.requestObj.locationLongitude}`;
 
-      this.eventData.description =
+      if( this.propertyDetailObj.rentOrSell === 'SELL'){
+         this.eventData.description =
         `<b>- Location Pin :</b> <a href="${googleMapsLink}" target="_blank">${googleMapsLink}</a><br>` +
         `<b>- Address:</b> ${dataObj.address}<br>` +
         `<b>- Inspection details:</b> ${dataObj.inspectionDetails}<br>` +
         `<b>- Property ID:</b> ${dataObj.propertyId}<br>` +
         `<b>- Buyer details:</b> ${dataObj.buyer}<br>`;
+
+      }else{
+         this.eventData.description =
+        `<b>- Location Pin :</b> <a href="${googleMapsLink}" target="_blank">${googleMapsLink}</a><br>` +
+        `<b>- Address:</b> ${dataObj.address}<br>` +
+        `<b>- Inspection details:</b> ${dataObj.inspectionDetails}<br>` +
+        `<b>- Property ID:</b> ${dataObj.propertyId}<br>` +
+        `<b>- Tenant details:</b> ${dataObj.buyer}<br>`;
+      }
+
+     
       // `- Meeting Location: ${dataObj.meetingLocation}`;
 
       // if (this.appointmentDetails.buyer.buyerEmails.length > 0) {
@@ -971,7 +986,8 @@ export default {
 
       let locationLinePrefix = "";
       if (this.selectedLocationType === "BUYER") {
-        locationLinePrefix = "<b>- Buyer meeting location :</b> ";
+        // locationLinePrefix = "<b>- Buyer meeting location :</b> ";
+        locationLinePrefix = this.propertyDetailObj.rentOrSell === 'RENT'? "<b>- Tenant meeting location :</b> " : "<b>- Buyer meeting location :</b> "
       } else if (this.selectedLocationType === "DEFAULT") {
         locationLinePrefix = "<b>- Location Pin :</b> ";
       }
