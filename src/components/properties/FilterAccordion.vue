@@ -1,25 +1,27 @@
 <template>
-  <v-expansion-panels v-model="panel" flat tile class="ga-0">
-    <v-expansion-panel elevation="0">
-      <v-expansion-panel-text>
+  <v-expansion-panels v-model="panel" flat tile class="ga-0" density="compact" hide-details >
+    <v-expansion-panel elevation="0" density="compact" hide-details>
+      <v-expansion-panel-text class="pa-0 ma-0">
         <template v-slot:default>
-          <v-card flat class="rounded-lg" color="white">
+          <v-card flat class="rounded-lg pa-0 ma-0" color="white" density="compact">
             <v-container fluid>
               <!-- Row 1 -->
-              <v-row v-if="!hasPermission">
+              <v-row v-if="!hasPermission" class="mb-2">
                 <v-radio-group
                   v-model="rentOrSell"
                   inline
+                  hide-details
+                  density="compact"
                   @change="
                     this.$emit('rent-or-sell-changed', this.rentOrSell),
                       formatNumber
                   "
                 >
-                  <v-radio label="RENT" value="RENT"></v-radio>
+                  <v-radio label="RENT" value="RENT" hide-details density="compact"></v-radio>
                   <v-radio label="SELL" value="SELL"></v-radio>
                 </v-radio-group>
               </v-row>
-              <v-row dense class="mb-2">
+              <v-row dense>
                 <v-col cols="2" md="2.4">
                   <v-text-field
                     :prefix="getPropertyPrefix"
@@ -76,6 +78,7 @@
                     prepend-icon=""
                     variant="outlined"
                     density="compact"
+                    hide-details
                     prepend-inner-icon="$calendar"
                     v-model="filtersData.startDate"
                   ></v-date-input>
@@ -86,6 +89,7 @@
                     prepend-icon=""
                     variant="outlined"
                     density="compact"
+                    hide-details
                     prepend-inner-icon="$calendar"
                     v-model="filtersData.endDate"
                   ></v-date-input>
@@ -179,6 +183,7 @@
                   color="#ea0234"
                   variant="text"
                   class="mr-3"
+                  density="compact"
                   @click="
                     refNo = '';
                     $emit('reset');
@@ -192,6 +197,7 @@
                 <v-btn
                   color="primary"
                   variant="flat"
+                  density="compact"
                   @click="$emit('apply', filtersData)"
                 >
                   <v-icon left>mdi-check</v-icon> Apply
@@ -320,6 +326,12 @@ export default {
   border-color: #1976d2; /* Vuetify primary color */
   outline: none;
 }
+.v-expansion-panel-text__wrapper {
+  padding: 0px 0px 0px 0px !important;
+}
+</style>
+
+<style>
 .v-expansion-panel-text__wrapper {
   padding: 0px 0px 0px 0px !important;
 }

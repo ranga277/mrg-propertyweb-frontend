@@ -187,7 +187,7 @@
           </div>
         </div> -->
         <div
-          class="pt-4 px-0 pl-4"
+          class="pt-2 pl-4"
           style="display: flex; justify-content: start; align-items: center"
         >
           <div
@@ -202,7 +202,7 @@
                 width: 100%;
                 border-radius: 10px;
               "
-              class="pa-2 v-card-content-txt-color"
+              class="pl-2 pr-2 v-card-content-txt-color"
             >
               <!-- Filter by button -->
               <div
@@ -318,12 +318,14 @@
               flex-direction: row;
             "
           >
-            <div class="mb-5" style="font-size: 14px; font-weight: bold">
+            <div class="" style="font-size: 14px; font-weight: bold">
               CA Status
             </div>
             <v-radio-group
               color="red-darken-3"
               inline
+              density="compact"
+              hide-details
               class="small-radio-labels ma-0 pa-0"
               style="font-size: 14px"
               v-model="cAStatus"
@@ -335,11 +337,15 @@
                 label="Informed"
                 value="Informed"
                 class="ma-0 pa-0"
+                density="compact"
+              hide-details
               ></v-radio>
               <v-radio
                 label="Signed"
                 value="Signed"
                 class="ma-0 pa-0"
+                density="compact"
+              hide-details
               ></v-radio>
               <v-radio label="All" value="" class="ma-0 pa-0"></v-radio>
             </v-radio-group>
@@ -354,7 +360,7 @@
               flex-direction: row;
             "
           >
-            <div class="mb-5" style="font-size: 14px; font-weight: bold">
+            <div style="font-size: 14px; font-weight: bold">
               Inspection
             </div>
             <v-radio-group
@@ -363,26 +369,32 @@
               class="small-radio-labels"
               style="font-size: 14px"
               v-model="inspectionStatus"
+              density="compact"
+              hide-details
               @update:modelValue="filterStatusValueChanged"
             >
-              <v-radio label="Done" value="Done" class="ma-0 pa-0"></v-radio>
+              <v-radio label="Done" value="Done" class="ma-0 pa-0" density="compact" hide-details inline></v-radio>
               <v-radio
                 label="Dispense With"
                 value="Dispense With"
                 class="ma-0 pa-0"
+                density="compact"
+              hide-details
               ></v-radio>
               <v-radio
                 label="Required"
                 value="Required"
                 class="ma-0 pa-0"
+                density="compact"
+              hide-details
               ></v-radio>
-              <v-radio label="All" value="" class="ma-0 pa-0"></v-radio>
+              <v-radio label="All" value="" class="ma-0 pa-0" density="compact" hide-details></v-radio>
             </v-radio-group>
           </div>
         </div>
         <div
           style="display: flex; align-items: start; flex-direction: row"
-          class="mt-0 ml-5"
+          class="mt-1 ml-5"
         >
           <div
             class="ma-0 pa-0 mb-2"
@@ -557,9 +569,9 @@
                         ? item.sellerName.length > 22
                           ? item.sellerType == "PERSONAL"
                             ? item.sellerSalutation +
-                              item.sellerName.substring(0, 21) +
+                              item.sellerName.substring(0, 16) +
                               "..."
-                            : item.sellerName.substring(0, 21) + "..."
+                            : item.sellerName.substring(0, 16) + "..."
                           : item.sellerType == "PERSONAL"
                           ? item.sellerSalutation + item.sellerName
                           : item.sellerName
@@ -567,9 +579,9 @@
                       : item.sellerName.length > 22
                       ? item.sellerType == "PERSONAL"
                         ? item.sellerSalutation +
-                          item.sellerName.substring(0, 21) +
+                          item.sellerName.substring(0, 16) +
                           "..."
-                        : item.sellerName.substring(0, 21) + "..."
+                        : item.sellerName.substring(0, 16) + "..."
                       : item.sellerType == "PERSONAL"
                       ? item.sellerSalutation + item.sellerName
                       : item.sellerName
