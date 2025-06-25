@@ -930,7 +930,7 @@
               >
               </AddBuyerAppointment>
 
-                   <AddBuyerAppointmentSell
+              <AddBuyerAppointmentSell
                 v-if="
                   newEntryUserType == 'Buyer' &&
                   propertyDetailObj.rentOrSell === 'SELL'
@@ -1241,29 +1241,19 @@ import {
   selfActions as slfAc,
 } from "@/commons/CommonChipStyles";
 
-
 export default {
   components: {
     AddAction,
     AddAppoinment,
     AddBuyerAppointment,
-    AddBuyerAppointmentSell
+    AddBuyerAppointmentSell,
   },
   data() {
     return {
       selectedCalendar: null,
       selectedCalendars: [],
       emailList: ["madu@gamil", "pasi@gail.com", "tharidu@gamail.com"],
-      calendarList: [
-        {
-          id: "en.lk#holiday@group.v.calendar.google.com",
-          summary: "Holidays in Sri Lanka",
-        },
-        {
-          id: "wishwanath@microrsg.com",
-          summary: "wishwanath@microrsg.com",
-        },
-      ],
+      calendarList: [],
       CommunicationTrailStateEnums,
       communicationTrailData: [],
       UserRoleEnums,
@@ -1615,7 +1605,9 @@ export default {
         (response) => {
           console.log("Calendar list loaded>>>>>>");
           console.log(response.data.items);
-          this.calendarList = response.data.items;
+          this.calendarList = response.data.items.filter(
+            (cal) => cal.summary !== "Holidays in Sri Lanka"
+          );
 
           // this.calendarId = this.getCalendarIdBySummary(
           //   response.data.items,
@@ -1624,7 +1616,6 @@ export default {
 
           const defaulCalendarName = globals.DEFAULT_CALENDAR;
           this.calendarId = this.getCalendarIdBySummary(
-            response.data.items,
             defaulCalendarName
             // "cal-prop-web"
           );
@@ -2031,8 +2022,8 @@ export default {
       }
     },
 
-    getCalendarIdBySummary(calendars, summary) {
-      const calendar = calendars.find(
+    getCalendarIdBySummary(summary) {
+      const calendar = this.calendarList.find(
         (calendar) => calendar.summary.toLowerCase() === summary.toLowerCase()
       );
       // this.selectedCalendar = calendar;
