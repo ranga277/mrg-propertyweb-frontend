@@ -6794,56 +6794,56 @@ export default {
       if (this.item.promotionId != 1) {
         switch (this.promotionObj.promotionType) {
           case "Paper Advertisement":
-            if (this.promotionObj.checklist.contentApproved === true) {
+            if (this.prePromotionObj.checklist.contentApproved === true) {
               await this.updateChecklist();
             } else {
               this.update();
             }
             break;
           case "Website Advertisement":
-            if (this.promotionObj.checklist.headingApproved === true) {
+            if (this.prePromotionObj.checklist.headingApproved === true) {
               await this.updateChecklist();
             } else {
               this.update();
             }
             break;
           case "Website Advertisement Promotions":
-            if (this.promotionObj.checklist.headingApproved === true) {
+            if (this.prePromotionObj.checklist.headingApproved === true) {
               await this.updateChecklist();
             } else {
               this.update();
             }
             break;
           case "Social Media":
-            if (this.promotionObj.checklist.budgetChecked === true) {
+            if (this.prePromotionObj.checklist.budgetChecked === true) {
               await this.updateChecklist();
             } else {
               this.update();
             }
             break;
           case "Onsite-Sign Board":
-            if (this.promotionObj.checklist.siteInspected === true) {
+            if (this.prePromotionObj.checklist.siteInspected === true) {
               await this.updateChecklist();
             } else {
               this.update();
             }
             break;
           case "Brochure":
-            if (this.promotionObj.checklist.targetedAudienceDecided === true) {
+            if (this.prePromotionObj.checklist.targetedAudienceDecided === true) {
               await this.updateChecklist();
             } else {
               this.update();
             }
             break;
           case "E-flyer":
-            if (this.promotionObj.checklist.adScheduled === true) {
+            if (this.prePromotionObj.checklist.adScheduled === true) {
               await this.updateChecklist();
             } else {
               this.update();
             }
             break;
           case "Google Ads":
-            if (this.promotionObj.checklist.contentApproved === true) {
+            if (this.prePromotionObj.checklist.contentApproved === true) {
               await this.updateChecklist();
             } else {
               this.update();

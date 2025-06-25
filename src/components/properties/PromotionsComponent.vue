@@ -1219,6 +1219,7 @@
                       >Save</v-btn
                     >
                     <v-btn
+                      v-if="(promotionsList && promotionsList.length == 0)"
                       @click="deletePromotionPlan(item)"
                       :color="primaryColor"
                       variant="outlined"
