@@ -612,7 +612,7 @@
               </template>
               <template v-slot:[`item.addBuyer`]="{ item }">
                 <div v-if="item && item.status == 'READY_TO_SELL'">
-                  <v-btn @click.stop="openBuyerDialog(item)" density="compact" > Add Buyer </v-btn>
+                  <v-btn @click.stop="openBuyerDialog(item)" density="compact"> Add Buyer </v-btn>
                 </div>
               </template>
               <template v-slot:[`item.propertyGrade`]="{ item }">

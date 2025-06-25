@@ -31,7 +31,7 @@
                 </div>
               </div>
             </v-col>
-            <v-col cols="3" class="pb-0">
+            <!-- <v-col cols="3" class="pb-0">
               <div
                 style="
                   display: flex;
@@ -45,8 +45,20 @@
                   {{ requirementObj.email ? requirementObj.email : "---" }}
                 </div>
               </div>
-            </v-col>
+            </v-col> -->
             <v-col cols="3" class="pb-0">
+              <v-row
+              class="mx-0 mb-0 mt-1"
+            >
+              <v-btn
+                variant="outlined"
+                @click="openBuyerRequirmentsDialog"
+                density="compact"
+                >View</v-btn
+              >
+            </v-row>
+             </v-col>
+            <!-- <v-col cols="3" class="pb-0">
               <div
                 style="
                   display: flex;
@@ -73,8 +85,8 @@
                   }}
                 </div>
               </div>
-            </v-col>
-            <v-col cols="3" class="pb-0">
+            </v-col> -->
+            <!-- <v-col cols="3" class="pb-0">
               <div
                 style="
                   display: flex;
@@ -92,8 +104,8 @@
                   }}
                 </div>
               </div>
-            </v-col>
-            <v-col cols="3" class="pb-0">
+            </v-col> -->
+            <!-- <v-col cols="3" class="pb-0">
               <div
                 style="
                   display: flex;
@@ -111,8 +123,8 @@
                   }}
                 </div>
               </div>
-            </v-col>
-            <v-col cols="3" class="pb-0">
+            </v-col> -->
+            <!-- <v-col cols="3" class="pb-0">
               <div
                 style="
                   display: flex;
@@ -133,8 +145,8 @@
                   }}
                 </div>
               </div>
-            </v-col>
-            <v-col cols="3" class="pb-0">
+            </v-col> -->
+            <!-- <v-col cols="3" class="pb-0">
               <div
                 style="
                   display: flex;
@@ -152,8 +164,8 @@
                   }}
                 </div>
               </div>
-            </v-col>
-            <v-col cols="3" class="pb-0">
+            </v-col> -->
+            <!-- <v-col cols="3" class="pb-0">
               <div
                 style="
                   display: flex;
@@ -179,7 +191,7 @@
                         ? requirementObj.furnishing.join(",")
                         : "---"
                       : "---"
-                  }}
+                  }} -->
                   <!-- <div
                           :disabled="loadingData"
                           style="
@@ -191,9 +203,9 @@
                         >
                           view
                         </div> -->
-                </div>
+                <!-- </div>
               </div>
-            </v-col>
+            </v-col> -->
             <v-col cols="6">
               <div
                 style="
@@ -372,6 +384,7 @@
                 :items-per-page="itemsPerPage"
                 class="custom-table"
                 hide-default-footer
+                density="compact"
                 @click:row="openSelectedRowDialog"
                 density="compact"
               >
@@ -438,20 +451,6 @@
             </div>
           </v-card>
         </div>
-      </v-row>
-      <v-row
-        class="mx-0 mb-0 mt-2 py-2 main-v-card-border-color-class list-wrapper-background-color"
-        style="flex: 0; border-radius: 10px"
-        justify="center"
-        align="center"
-      >
-        <v-btn
-          class="main-btn-theme-class"
-          variant="outlined"
-          style="font-weight: 600; display: flex; background-color: white"
-          @click="openBuyerRequirmentsDialog"
-          >Matching Property List</v-btn
-        >
       </v-row>
     </v-col>
   </v-row>
@@ -549,7 +548,7 @@ export default {
       headers: [
         // { title: "Image", key: "imageUrl", width: "120px" },
         { title: "ID", key: "propertyId" },
-        { title: "Date", key: "createdAtReadable" , minWidth: "120px"},
+        { title: "Date", key: "createdAtReadable", minWidth: "150px" },
         {
           title: "Property Category",
           key: "propertyClass",
