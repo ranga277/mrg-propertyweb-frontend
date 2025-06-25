@@ -725,6 +725,7 @@
                 <v-icon>mdi-chevron-left</v-icon>
               </v-btn>
               <span> {{ currentPage }} of {{ totalPages }}</span>
+              
               <v-btn
                 variant="text"
                 @click="nextPage"
@@ -739,6 +740,7 @@
               >
                 <v-icon>mdi-page-last</v-icon>
               </v-btn>
+              <span class="pr-2"> Total Count: {{ totalCount }}</span>
             </div>
           </div>
         </div>

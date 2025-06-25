@@ -935,7 +935,7 @@
                   newEntryUserType == 'Buyer' &&
                   propertyDetailObj.rentOrSell === 'SELL'
                 "
-                :calanderList="calanderList"
+                :calendarList="calendarList"
                 :dialogVisible="dialogVisible"
                 :propertyDetailObj="propertyDetailObj"
                 :selectedBuyer="selectedBuyerId"
