@@ -835,7 +835,7 @@ export default {
     unsavedPromotion(isUnsavedPromotion) {
       this.isUnsavedPromotion = isUnsavedPromotion;
       if(isUnsavedPromotion) {
-        this.$emit("Unsaved-changes", true);
+        this.$emit("Unsaved-changes", isUnsavedPromotion);
       }
       
     },

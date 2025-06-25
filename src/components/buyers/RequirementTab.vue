@@ -226,7 +226,7 @@
             </v-col>
             <v-col cols="3">
               <v-btn @click="openRecordings" style="height: 28px">
-                Recordings
+                Recordings : {{ requirementObj.attachments?.length }}
               </v-btn>
             </v-col>
           </v-row>

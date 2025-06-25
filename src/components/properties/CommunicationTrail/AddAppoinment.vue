@@ -451,7 +451,7 @@ export default {
   props: {
     dialogVisible: Boolean,
     propertyDetailObj: Object,
-    calanderList: Array,
+    calendarList: Array,
     newEntryUserType: String,
   },
   watch: {
