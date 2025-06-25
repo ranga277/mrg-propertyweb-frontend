@@ -179,9 +179,40 @@
               </v-col>
             </v-row>
 
-            <!-- <v-row class="d-flex mt-1" no-gutters>
+             <v-row class="d-flex">
+              <v-col cols="8" class="d-flex">
+                <label class="mr-3"><strong>Invitee</strong></label>
+                <!-- 
+           <input type="text" placeholder="" v-model="eventData.Invitee"  class="rounded-lg pa-2" 
+                  style="
+                    width: 280px;
+                    height: 40px;
+                    border: none;
+                    outline: none;
+                    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+                   
+                  " /> -->
+
+                <v-text-field
+                  v-model="inputEmail"
+                  label="Enter a Email"
+                  clearable
+                  :rules="emailRules"
+                ></v-text-field>
+                <v-btn
+                  color="primary"
+                  @click="addInvitee"
+                  class="ma-2"
+                  :disabled="!isEmailValid"
+                  >Add</v-btn
+                >
+              </v-col>
+            </v-row>
+
+            <v-row class="d-flex mt-1" no-gutters>
                 <v-col cols="12" class="d-flex align-center">
                   <v-chip-group>
+                    
                     <v-chip
                       v-for="(invitee, index) in eventData.inviteesList"
                       :key="invitee.email"
@@ -192,7 +223,7 @@
                     </v-chip>
                   </v-chip-group>
                 </v-col>
-              </v-row> -->
+              </v-row>
 
             <!-- Location Selection -->
             <!-- <v-row class="d-flex ma-1">
@@ -790,16 +821,16 @@ export default {
     //     }
     //   );
     // },
-    // addInvitee() {
-    //   this.eventData.inviteesList = this.eventData.inviteesList || [];
-    //   if (this.inputEmail.trim() !== "") {
-    //     this.eventData.inviteesList.push({ email: this.inputEmail });
-    //     this.inputEmail = ""; // Clear the input field after adding
-    //   }
-    // },
-    // removeInvitee(index) {
-    //   this.eventData.inviteesList.splice(index, 1); // Remove item by index
-    // },
+    addInvitee() {
+      this.eventData.inviteesList = this.eventData.inviteesList || [];
+      if (this.inputEmail.trim() !== "") {
+        this.eventData.inviteesList.push({ email: this.inputEmail });
+        this.inputEmail = ""; // Clear the input field after adding
+      }
+    },
+    removeInvitee(index) {
+      this.eventData.inviteesList.splice(index, 1); // Remove item by index
+    },
 
     resetForm() {
       this.localDialogVisible = false;
