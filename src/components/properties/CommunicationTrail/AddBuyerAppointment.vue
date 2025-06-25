@@ -2524,7 +2524,7 @@
                           ])
                         "
                       >
-                        View Agreement
+                        View
                       </v-btn>
                       <v-btn
                         class="ml-2"
@@ -2541,7 +2541,7 @@
                           ])
                         "
                       >
-                        Edit Agreement
+                        Edit
                       </v-btn>
                         <v-btn
                         class="ml-2"
@@ -2558,7 +2558,7 @@
                           ])
                         "
                       >
-                        Download Agreement
+                        Download
                       </v-btn>
                     </v-row>
                   </v-col>
