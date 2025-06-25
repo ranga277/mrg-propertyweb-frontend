@@ -386,7 +386,6 @@
                 hide-default-footer
                 density="compact"
                 @click:row="openSelectedRowDialog"
-                density="compact"
               >
                 <!-- <template v-slot:[`item.imageUrl`]="{ item }">
                   <TableThumbnailImageComponent :item="item" />
