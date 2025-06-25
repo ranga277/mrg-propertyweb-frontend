@@ -801,7 +801,7 @@
                                 </v-btn> -->
 
                             <BuyerAppointmentPopUp
-                              :calanderList="calanderList"
+                              :calendarList="calendarList"
                               :propertyDetailObj="propertyDetailObj"
                               @appointment-create-clicked="handleCreate"
                               ref="childRef"
@@ -973,7 +973,7 @@
 
                           <v-col cols="12" class="d-flex justify-center mt-n10">
                             <BuyerAppointmentPopUp
-                              :calanderList="calanderList"
+                              :calendarList="calendarList"
                               :propertyDetailObj="propertyDetailObj"
                               @appointment-create-clicked="handleCreate"
                               ref="childRef"
@@ -1183,7 +1183,7 @@ export default {
   props: {
     dialogVisible: Boolean,
     propertyDetailObj: Object,
-    calanderList: Array,
+    calendarList: Array,
     selectedBuyer: Object,
   },
 
@@ -1277,7 +1277,7 @@ export default {
     },
     addBuyerAppointment() {
       this.openPanel = 1;
-      console.log(this.calanderList);
+      console.log(this.calendarList);
       // this.appointmentCount++;
       this.addAppointmet = true;
     },

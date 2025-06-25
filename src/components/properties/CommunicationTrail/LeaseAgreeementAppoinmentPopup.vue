@@ -298,7 +298,7 @@
                   <v-expansion-panel-text>
                     <v-radio-group v-model="eventData.selectedCalendar">
                       <v-radio
-                        v-for="(calendar, index) in calanderList"
+                        v-for="(calendar, index) in calendarList"
                         :key="index"
                         :label="calendar.summary"
                         :value="calendar.id"
@@ -428,7 +428,7 @@ export default {
   props: {
     dialogVisible: Boolean,
     propertyDetailObj: Object,
-    calanderList: Array,
+    calendarList: Array,
     buyer: Object,
   },
   watch: {
