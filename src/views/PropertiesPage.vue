@@ -153,6 +153,8 @@
         </template>
       </v-tabs>
       <v-spacer></v-spacer>
+      
+        <div style="display: flex; flex-direction: column; align-items: end;" class="mr-3">
       <v-btn
         variant="outlined"
         :color="btnColor"
@@ -163,6 +165,9 @@
         <!-- <v-icon class="mr-3">mdi-pencil</v-icon> -->
         {{ nextMonthAvailableCount }}</v-btn
       >
+        
+      <span>Available List</span></div>
+     
     </v-row>
     <v-row class="rowContainerWrapper pb-3 px-3">
       <div
