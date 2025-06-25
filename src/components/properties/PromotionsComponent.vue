@@ -1260,7 +1260,10 @@
       :pid="propertyDetailObj.pid"
       :promotionPlanObj="promotionPlanObj"
       :isPublic="isPublic"
-      :isLatest="(promotionPlanObj.promotionPlanId == promotionPlansList[promotionPlansList.length - 1].promotionPlanId)"
+      :isLatest="
+        promotionPlanObj.promotionPlanId ==
+        promotionPlansList[promotionPlansList.length - 1].promotionPlanId
+      "
       :isBuyerRequirementMode="isBuyerRequirementMode"
       @updatePromotionsList="getPromotionPlan(promotionPlanObj.promotionPlanId)"
       @Unsaved-changes="unsavedPromotion"
@@ -1294,6 +1297,7 @@ import PromotionDetailComponent from "@/components/properties/PromotionDetailCom
 //import PromotionDetailsComponent from "@/components/properties/Promotion/PromotionDetailsComponent.vue";
 //import PromotionsSideBar from "@/components/properties/Promotion/PromotionsSideBar.vue";
 import CommonFunctions from "@/commons/CommonFunctions";
+import EventBus from "@/commons/EventBus";
 
 export default {
   data() {
@@ -1511,6 +1515,16 @@ export default {
       this.getFullTotal();
     }, 1000);
     this.activatorRef = this.$refs.activatorRef;
+    EventBus.on(
+      "Unsaved-changes-promo",
+      this.unsavedPromotionAlert
+    );
+  },
+  beforeUnmount() {
+    EventBus.off(
+      "Unsaved-changes-promo",
+      this.unsavedPromotionAlert
+    );
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -2657,6 +2671,10 @@ export default {
     unsavedPromotion(isUnsavedPromotion) {
       this.isUnsavedPromotion = isUnsavedPromotion;
     },
+    unsavedPromotionAlert(value) {
+      console.log("unsavedPromotionAlert", value);
+      this.isUnsavedPromotion = value;
+    },
     // refresh(obj) {
     //   if (obj) {
     //     this.getPromotionsList();
@@ -2670,6 +2688,7 @@ export default {
     //   }
     // },
   },
+  
 
   // requiredCategoriesRule() {
   //   var isOneSelected = false;
