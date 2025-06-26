@@ -933,7 +933,7 @@
                             <v-col
                               cols="12"
                               md="4"
-                              class="d-flex align-center mt-n4"
+                              class="d-flex align-center"
                             >
                               <input
                                 type="date"
@@ -953,7 +953,7 @@
                             <v-col
                               cols="12"
                               md="3"
-                              class="d-flex align-center mt-n4"
+                              class="d-flex align-center"
                             >
                               <input
                                 type="time"
@@ -972,7 +972,7 @@
                           </v-row>
 
                           <!-- Reduce space between checkboxes -->
-                          <v-row no-gutters class="ma-0 pa-0 mt-n10">
+                          <v-row no-gutters class="ma-0 pa-0">
                             <v-col
                               cols="12"
                               class="d-flex flex-column ma-0 pa-0"
@@ -992,7 +992,7 @@
                                 density="compact"
                                 hide-details
                                 v-model="isTenantAvailable"
-                                class="ma-0 pa-0 mt-n4"
+                                class="ma-0 pa-0"
                               ></v-checkbox>
                             </v-col>
                           </v-row>
@@ -1014,7 +1014,7 @@
                                                 v-model="selectedOfficer" class="ma-0 pa-0"></v-select> -->
                             </v-col>
 
-                            <v-col cols="12" md="6" class="mt-n2">
+                            <v-col cols="12" md="6" class="">
                               <v-checkbox
                                 label="Field Officer available"
                                 color="red-darken-3"
@@ -1024,11 +1024,11 @@
                               ></v-checkbox>
                             </v-col>
                           </v-row>
-                          <v-row no-gutters class="ml-2 mr-2 mt-n4">
+                          <v-row no-gutters class="ml-2 mr-2">
                             <v-col cols="12" md="2">
                               <p>Keys:</p>
                             </v-col>
-                            <v-col cols="12" md="3" class="ml-n10 mt-n4">
+                            <v-col cols="12" md="3" class="ml-n10">
                               <v-checkbox
                                 label="With Us"
                                 color="red-darken-3"
@@ -1037,7 +1037,7 @@
                                 class="ma-0 pa-0"
                               ></v-checkbox>
                             </v-col>
-                            <v-col cols="12" md="5" class="ml-n5 mt-n4">
+                            <v-col cols="12" md="5" class="ml-n5">
                               <v-checkbox
                                 label="With the Landlord"
                                 color="red-darken-3"
@@ -1047,7 +1047,7 @@
                               ></v-checkbox>
                             </v-col>
                           </v-row>
-                          <v-col cols="12" class="d-flex justify-center mt-n7">
+                          <v-col cols="12" class="d-flex justify-center">
                             <!-- <v-btn class="ma-1" @click="openBuyerAppointmant=true">
                                     Create Appoinment
                                 </v-btn> -->
@@ -1106,7 +1106,7 @@
                               />
                             </v-col>
                           </v-row>
-                          <v-row no-gutters class="mt-n6">
+                          <v-row no-gutters>
                             <v-col cols="12" md="4">
                               <v-checkbox
                                 label="Tenant NIC"
@@ -1127,7 +1127,7 @@
                               />
                             </v-col>
                           </v-row>
-                          <v-row no-gutters class="mt-n7">
+                          <v-row no-gutters class="">
                             <v-col cols="12" md="4">
                               <v-checkbox
                                 label="Vehicle Number"
@@ -1149,8 +1149,8 @@
                             </v-col>
                           </v-row>
 
-                          <v-row no-gutters class="mt-n6">
-                            <v-col cols="12" md="4" class="mt-n1">
+                          <v-row no-gutters class="">
+                            <v-col cols="12" md="4" class="">
                               <v-checkbox
                                 label="Landlord Informed"
                                 color="red-darken-3"
@@ -1163,7 +1163,7 @@
                             <v-col
                               cols="12"
                               md="4"
-                              class="d-flex align-center mt-n8"
+                              class="d-flex align-center"
                             >
                               <input
                                 type="date"
@@ -1183,7 +1183,7 @@
                             <v-col
                               cols="12"
                               md="3"
-                              class="d-flex align-center mt-n10 ml-n1"
+                              class="d-flex align-center"
                             >
                               <input
                                 type="time"
@@ -1201,7 +1201,7 @@
                             </v-col>
                           </v-row>
 
-                          <v-row no-gutters class="mt-n5">
+                          <v-row no-gutters class="">
                             <v-col cols="12" md="4">
                               <v-checkbox
                                 label="Tenant Informed"
@@ -1223,7 +1223,7 @@
                             </v-col>
                           </v-row>
 
-                          <v-col cols="12" class="d-flex justify-center mt-n10">
+                          <v-col cols="12" class="d-flex justify-center">
                             <BuyerAppointmentPopUp
                               :calendarList="calendarList"
                               :propertyDetailObj="propertyDetailObj"
