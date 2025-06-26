@@ -213,6 +213,19 @@
                       density="compact"
                       >Calculate</v-btn
                     >
+
+                    <v-btn
+                      v-if="idx !== 0"
+                      icon
+                      color="red"
+                      size="30"
+                      class="ml-2"
+                      @click="deleteItem(item, 'total')"
+                    >
+                      <v-icon size="20"
+                        >mdi-delete</v-icon
+                      >
+                    </v-btn>
                   </v-row>
                 </v-col>
                 <v-col class="pa-0" cols="12" v-if="item.text">
@@ -471,6 +484,16 @@ export default {
           if (index > -1) {
             this.invoiceObject.additionalExpenses.splice(index, 1);
           }
+          break;
+        }
+
+        case "total": {
+          const index = this.invoiceObject.total.yearRange.indexOf(item);
+          if (index > -1) {
+            this.invoiceObject.total.yearRange.splice(index, 1);
+          }
+          // Recalculate IDs after deletion
+          this.calculateTotal(item);
           break;
         }
 
