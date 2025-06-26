@@ -2,17 +2,13 @@
   <div>
     <v-row no-gutters>
       <v-container class="ma-0 pa-0 mt-3 mb-3">
-        <v-expansion-panels
-          expand
-          focusable
-          :disabled="!selectedBuyer"
-          v-model="openPanel"
-        >
-          <v-expansion-panel>
-            <v-expansion-panel-title>
-              Appointments
+        <div height="50" width="100" class="d-flex justify-space-between align-center" style="border: 1px solid #e0e0e0; border-radius: 10px; padding: 5px;">
+            
+            <div>1. Appointments</div>
 
+            <div class="d-flex align-center">
               <v-btn
+                :disabled="!selectedBuyer"
                 class="ma-1 mt-n2 mb-n1 ml-3"
                 @click="addBuyerAppointment()"
                 v-if="!addAppointmet"
@@ -20,15 +16,274 @@
                 <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon>
                 Appointment
               </v-btn>
-            </v-expansion-panel-title>
-            <v-expansion-panel-text>
-              <v-expansion-panels>
+  
+              <v-btn :disabled="!selectedBuyer" variant="elevated" icon @click="selectedBuyer ? showAppointmentPopup = true: null" >
+                <v-icon>mdi-open-in-new</v-icon>                
+              </v-btn>
+
+            </div>
+        </div>
+        <div height="50" width="100" class="d-flex justify-space-between align-center mt-2" style="border: 1px solid #e0e0e0; border-radius: 10px; padding: 5px;">
+            
+            <div> 2. Offer Sheets </div>
+
+            <div class="d-flex align-center">
+              <AddOffer
+                  :propertyDetailObj="propertyDetailObj"
+                  :buyer="selectedBuyer"
+                  @get-offers="getWorkFlows('offerSheet')"
+                >
+                </AddOffer>
+  
+              <v-btn class="ml-2" :disabled="!selectedBuyer" variant="elevated" icon @click=" selectedBuyer ? showOfferPopup = true : null" >
+                <v-icon>mdi-open-in-new</v-icon>                
+              </v-btn>
+
+            </div>
+        </div>
+        <div height="50" width="100" class="d-flex justify-space-between align-center mt-2" style="border: 1px solid #e0e0e0; border-radius: 10px; padding: 5px;">
+            
+            <div> 3. Tenant Vetting Checklist </div>
+
+            <div class="d-flex align-center">
+              
+              
+              <v-btn class="ml-2" :disabled="!selectedBuyer" variant="elevated" icon @click="selectedBuyer ? showTenantVettingPopup = true: null" >
+                <v-icon>mdi-open-in-new</v-icon>                
+              </v-btn>
+
+            </div>
+        </div>
+        <div height="50" width="100" class="d-flex justify-space-between align-center mt-2" style="border: 1px solid #e0e0e0; border-radius: 10px; padding: 5px;">
+            
+            <div> 4. Reservation of Property </div>
+
+            <div class="d-flex align-center">
+              
+              
+              <v-btn class="ml-2" :disabled="!selectedBuyer" variant="elevated" icon @click=" selectedBuyer ? showReservationOfPropertyPopup = true: null" >
+                <v-icon>mdi-open-in-new</v-icon>                
+              </v-btn>
+
+            </div>
+        </div>
+        <div height="50" width="100" class="d-flex justify-space-between align-center mt-2" style="border: 1px solid #e0e0e0; border-radius: 10px; padding: 5px;">
+            
+            <div> 5. Inventory </div>
+
+            <div class="d-flex align-center">
+              <v-btn
+                :disabled="
+                  selectedBuyer === null ||
+                  selectedBuyer === undefined ||
+                  propertyDetailObj === null ||
+                  propertyDetailObj === undefined
+                "
+                class="ml-3 ma-1 mt-n2 mb-n1"
+                @click="showInventryPopup = true"
+              >
+                <v-icon variant="flat" start class="bg-grey rounded-lg"
+                  >mdi-plus</v-icon
+                >
+                Inventory
+              </v-btn>
+              
+              <v-btn class="ml-2" :disabled="!selectedBuyer" variant="elevated" icon @click="selectedBuyer ? showInventryDetailsPopup = true: null" >
+                <v-icon>mdi-open-in-new</v-icon>                
+              </v-btn>
+
+            </div>
+        </div>
+        <div height="50" width="100" class="d-flex justify-space-between align-center mt-2" style="border: 1px solid #e0e0e0; border-radius: 10px; padding: 5px;">
+            
+            <div> 6. Lease Agreement </div>
+
+            <div class="d-flex align-center">
+              
+              <v-btn
+                class="ma-1 mt-n2 mb-n1 ml-3"
+                @click="openLeaseAgreementClausePopup"
+                :disabled="!selectedBuyer"
+              >
+                <v-icon variant="flat" start class="bg-grey rounded-lg"
+                  >mdi-plus</v-icon
+                >
+                Lease Agreement
+              </v-btn>
+              <v-btn class="ml-2" :disabled="!selectedBuyer" variant="elevated" icon @click="selectedBuyer ? showLeeseAgreementPopup = true: null" >
+                <v-icon>mdi-open-in-new</v-icon>                
+              </v-btn>
+
+            </div>
+        </div>
+        <div height="50" width="100" class="d-flex justify-space-between align-center mt-2" style="border: 1px solid #e0e0e0; border-radius: 10px; padding: 5px;">
+            
+            <div> 7. Email contain for appointment confirmation </div>
+
+            <div class="d-flex align-center">
+              
+              <v-btn class="ml-2" :disabled="!selectedBuyer" variant="elevated" icon @click="selectedBuyer ? showEmailContentPopup = true: null" >
+                <v-icon>mdi-open-in-new</v-icon>                
+              </v-btn>
+
+            </div>
+        </div>
+        <div height="50" width="100" class="d-flex justify-space-between align-center mt-2" style="border: 1px solid #e0e0e0; border-radius: 10px; padding: 5px;">
+            
+            <div> <span>8 .Invoice Preparation</span> </div>
+
+            <div class="d-flex align-center">
+              
+              <v-btn class="ma-1 mt-n2 mb-n1 ml-3" @click="openInvoicePopup" :disabled="!selectedBuyer">
+                <v-icon variant="flat" start class="bg-grey rounded-lg"
+                  >mdi-plus</v-icon
+                >
+                Invoice
+              </v-btn>
+              <v-btn class="ml-2" :disabled="!selectedBuyer" variant="elevated" icon @click="selectedBuyer ? showInvoicePreparationPopup = true: null" >
+                <v-icon>mdi-open-in-new</v-icon>                
+              </v-btn>
+
+            </div>
+        </div>
+        <div height="50" width="100" class="d-flex justify-space-between align-center mt-2" style="border: 1px solid #e0e0e0; border-radius: 10px; padding: 5px;">
+            
+            <div> 9. Finalizing the transaction </div>
+
+            <div class="d-flex align-center">
+              
+              
+              <v-btn class="ml-2" :disabled="!selectedBuyer" variant="elevated" icon @click="selectedBuyer ? showFinalizingTransactionPopup = true: null">
+                <v-icon>mdi-open-in-new</v-icon>                
+              </v-btn>
+
+            </div>
+        </div>
+        <div height="50" width="100" class="d-flex justify-space-between align-center mt-2" style="border: 1px solid #e0e0e0; border-radius: 10px; padding: 5px;">
+            
+            <div> 10. Post Transaction Followup  </div>
+
+            <div class="d-flex align-center">
+              
+              
+              <v-btn class="ml-2" :disabled="!selectedBuyer" variant="elevated" icon @click="selectedBuyer ? showPostTransactionFollowupPopup = true: null" >
+                <v-icon>mdi-open-in-new</v-icon>                
+              </v-btn>
+
+            </div>
+        </div>
+      </v-container>
+
+    </v-row>
+
+    <!-- <BuyerAppointmentPopUp  v-if="openBuyerAppointmant"
+                :calendarList="calendarList"
+                :dialogVisible="openBuyerAppointmant"
+                :propertyDetailObj="propertyDetailObj"
+                @appointment-create-clicked="handleCreate"
+                ref="childRef"
+              ></BuyerAppointmentPopUp> -->
+
+    <InventoryCreatePopup
+      v-model="showInventryPopup"
+      :selectedBuyer="selectedBuyer"
+      :selectedProperty="propertyDetailObj"
+      :inventoryWorkflowId="inventoryWorkflowId"
+      @update-inventoryWorkflowId="updateInventoryWorkflowId"
+      @closed="
+        () => {
+          loadWorkflow(WorkFlowEnums.INVENTORY);
+        }
+      "
+    />
+
+    <InventoryViewPopup
+      v-model="showInventryViewPopup"
+      :selectedBuyer="selectedBuyer"
+      :selectedProperty="propertyDetailObj"
+      :inventoryWorkflowId="inventoryWorkflowId"
+    />
+
+    <ClauseSelectPopupNew
+      v-model="showAgreementClauseSelectPopupNew"
+      :selectedBuyer="selectedBuyer"
+      :selectedProperty="propertyDetailObj"
+      :id="legalAgreementId"
+      @closed="
+        () => {
+          loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
+        }
+      "
+    />
+
+    <InvoicePopup
+      v-model="showInvoicePopup"
+      :selectedBuyer="selectedBuyer"
+      :selectedProperty="propertyDetailObj"
+      :id="invoiceId"
+      @closed="
+        () => {
+          loadWorkflow(WorkFlowEnums.INVOICE_DOCUMENT);
+        }
+      "
+    />
+
+    <RichTextEditorPopup
+      v-model="showRichTextEditorPopup"
+      :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
+      :items="legalAgreement"
+      :readOnlyEditor="true"
+    />
+    <RichTextEditorPopup
+      v-model="showRichTextEditorPopupEdit"
+      :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
+      :items="legalAgreement"
+      @save="handleSaveAgreement"
+    />
+    <RichTextEditorPopup
+      v-model="showRichTextEditorInvoicePopup"
+      :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
+      :items="invoiceDocument"
+      :readOnlyEditor="true"
+    />
+    <RichTextEditorPopup
+      v-model="showRichTextEditorInvoicePopupEdit"
+      :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
+      :items="invoiceDocument"
+      @save="handleSaveInvoice"
+    />
+
+    <v-dialog
+      v-model="showAppointmentPopup"
+      scrollable 
+      persistent :overlay="false"
+      height="90vh"
+      width="60vw"
+      transition="dialog-transition"
+    >
+
+      <v-card>
+        <v-card-title class="text-h5 ">
+          <v-col>
+            <v-row>
+              <span>
+                1. Appointments
+              </span>
+              <v-spacer></v-spacer>
+              <v-btn icon @click="showAppointmentPopup = false">
+                <v-icon>mdi-close</v-icon>
+              </v-btn>
+            </v-row>
+          </v-col>
+        </v-card-title>
+        <v-card-text>
+          <v-expansion-panels>
                 <v-expansion-panel
                   v-for="(appointment, index) in buyerAppoinments"
                   :key="index"
                   class="ma-0"
                 >
-                  <v-expansion-panel-title>
+                  <v-expansion-panel-title height="">
                     Appointment {{ index + 1 }}
                   </v-expansion-panel-title>
                   <v-expansion-panel-text>
@@ -58,7 +313,7 @@
                                 label="Appointment Date/time"
                                 color="red-darken-3"
                                 hide-details
-                                dense
+                                density="compact"
                                 v-model="
                                   appointment.data.accompaniedInfo.isDateSet
                                 "
@@ -100,7 +355,7 @@
                                 :value="
                                   formatedTime(appointment.data.startTime)
                                 "
-                                class="rounded-lg pa-2"
+                                class="rounded-lg"
                                 readonly
                                 style="
                                   width: 80px;
@@ -124,7 +379,7 @@
                                 label="Landlord available"
                                 color="red-darken-3"
                                 hide-details
-                                dense
+                                density="compact"
                                 v-model="
                                   appointment.data.accompaniedInfo
                                     .isLandlordAvaliable
@@ -135,7 +390,7 @@
                               <v-checkbox
                                 label="Tenant available"
                                 color="red-darken-3"
-                                dense
+                                density="compact"
                                 hide-details
                                 v-model="
                                   appointment.data.accompaniedInfo
@@ -152,9 +407,9 @@
                               <!-- <v-select :value="appointment.data.accompaniedInfo.fieldOfficer"
                                             item-value="staffId"
                                             item-title="displayText"
-                                                variant="solo" dense readonly class="ma-0 pa-0"></v-select> -->
+                                                variant="solo" density="compact" readonly class="ma-0 pa-0"></v-select> -->
                               <!-- <v-combobox v-model="appointment.data.accompaniedInfo.fieldOfficer 
-                                                            " :items="officerList" variant="solo" dense readonly item-value="staffId" hide-details
+                                                            " :items="officerList" variant="solo" density="compact" readonly item-value="staffId" hide-details
                                                             density="compact"
                                                             item-title="displayText"></v-combobox> -->
                               <v-combobox
@@ -164,7 +419,6 @@
                                 :items="officerList"
                                 density="compact"
                                 variant="solo"
-                                dense
                                 item-value="staffId"
                                 readonly
                                 item-title="displayText"
@@ -176,7 +430,7 @@
                                 label="Field Officer available"
                                 color="red-darken-3"
                                 hide-details
-                                dense
+                                density="compact"
                                 v-model="
                                   appointment.data.accompaniedInfo
                                     .isFieldOfficerAvailable
@@ -192,7 +446,7 @@
                               <v-checkbox
                                 label="With Us"
                                 color="red-darken-3"
-                                dense
+                                density="compact"
                                 v-model="
                                   appointment.data.accompaniedInfo.isKeyWithUs
                                 "
@@ -205,7 +459,7 @@
                               <v-checkbox
                                 label="With the Landlord"
                                 color="red-darken-3"
-                                dense
+                                density="compact"
                                 hide-details
                                 v-model="
                                   appointment.data.accompaniedInfo
@@ -236,7 +490,7 @@
                               <v-checkbox
                                 label="Tenant Name"
                                 color="red-darken-3"
-                                dense
+                                density="compact"
                                 placeholder="Tenant Name"
                                 hide-details
                                 v-model="
@@ -265,7 +519,7 @@
                               <v-checkbox
                                 label="Tenant NIC"
                                 color="red-darken-3"
-                                dense
+                                density="compact"
                                 hide-details
                                 v-model="
                                   appointment.data.unaccompaniedInfo
@@ -293,7 +547,7 @@
                               <v-checkbox
                                 label="Vehicle Number"
                                 color="red-darken-3"
-                                dense
+                                density="compact"
                                 hide-details
                                 v-model="
                                   appointment.data.unaccompaniedInfo
@@ -322,7 +576,7 @@
                               <v-checkbox
                                 label="Landlord Informed"
                                 color="red-darken-3"
-                                dense
+                                density="compact"
                                 hide-details
                                 v-model="
                                   appointment.data.unaccompaniedInfo
@@ -385,7 +639,7 @@
                               <v-checkbox
                                 label="Tenant Informed"
                                 color="red-darken-3"
-                                dense
+                                density="compact"
                                 hide-details
                                 readonly
                                 v-model="
@@ -452,7 +706,7 @@
                   padding: 10px;
                 "
                 class="rounded-lg pa-2"
-              /> -->
+                /> -->
                       </v-col>
                       <!-- <v-row v-if="appointment.data.type == 'Accompanied'" no-gutters  style="background-color: white; padding:0px; margin: 0px;" > -->
                       <v-col
@@ -467,7 +721,7 @@
                             <v-checkbox
                               label="Landlord"
                               color="red-darken-3"
-                              dense
+                              density="compact"
                               v-model="
                                 appointment.data.landlordConfirmedViaMobile
                               "
@@ -481,7 +735,7 @@
                             <v-checkbox
                               label="Tenant"
                               color="red-darken-3"
-                              dense
+                              density="compact"
                               v-model="
                                 appointment.data.tenantConfirmedViaMobile
                               "
@@ -495,7 +749,7 @@
                             <v-checkbox
                               label="Field Officer"
                               color="red-darken-3"
-                              dense
+                              density="compact"
                               v-model="
                                 appointment.data.fieldOfficerConfirmedViaMobile
                               "
@@ -531,7 +785,7 @@
                             <v-checkbox
                               label="Landlord Mobile"
                               color="red-darken-3"
-                              dense
+                              density="compact"
                               v-model="
                                 appointment.data.accompaniedInfo
                                   .isAccompaniedLandlordMobile
@@ -557,14 +811,14 @@
                                     .isLandlordTenantsContactsChecked
                                 "
                                 color="red-darken-3"
-                                dense
+                                density="compact"
                                 class="ma-0 pa-0"
                               ></v-checkbox>
                             </v-col>
                           </v-row> -->
                           <!-- <v-row no-gutters class="mt-n5">
                                                     <v-col cols="12">
-                                                        <v-checkbox label="Property ref ID" color="red-darken-3" dense   hide-details
+                                                        <v-checkbox label="Property ref ID" color="red-darken-3" density="compact"   hide-details
                                                             v-model="appointment.data.isPropertyRefIdChecked"
                                                             class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
@@ -574,7 +828,7 @@
                               <v-checkbox
                                 label="Google Pin"
                                 color="red-darken-3"
-                                dense
+                                density="compact"
                                 hide-details
                                 v-model="appointment.data.isGooglePinChecked"
                                 class="ma-0 pa-0"
@@ -584,20 +838,20 @@
                           <!-- <p>Confirm Appointment via email</p>
                                                 <v-row no-gutters class="mt-n3">
                                                     <v-col cols="12">
-                                                        <v-checkbox label="Landlord" color="red-darken-3" dense v-model="appointment.data.landlordConfirmedViaEmail
+                                                        <v-checkbox label="Landlord" color="red-darken-3" density="compact" v-model="appointment.data.landlordConfirmedViaEmail
                                                             " class="ma-0 pa-0"   hide-details></v-checkbox>
                                                     </v-col>
                                                 </v-row>
                                                 <v-row no-gutters class="mt-n5">
                                                     <v-col cols="12">
-                                                        <v-checkbox label="Tenant" color="red-darken-3" dense   hide-details
+                                                        <v-checkbox label="Tenant" color="red-darken-3" density="compact"   hide-details
                                                             v-model="appointment.data.tenantConfirmedViaEmail"
                                                             class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
                                                 </v-row>
                                                 <v-row no-gutters class="mt-n5">
                                                     <v-col cols="12">
-                                                        <v-checkbox label="Field Officer" color="red-darken-3" dense   hide-details
+                                                        <v-checkbox label="Field Officer" color="red-darken-3" density="compact"   hide-details
                                                             v-model="appointment.data.fieldOfficerConfirmedViaEmail
                                                                 " class="ma-0 pa-0"></v-checkbox>
                                                     </v-col>
@@ -631,7 +885,7 @@
                 </v-expansion-panel>
                 <!-- </v-expansion-panels> -->
                 <!-- </v-container>
-        <v-container class="ma-0" v-if="addAppointmet"> -->
+               <v-container class="ma-0" v-if="addAppointmet"> -->
                 <!-- <v-container class="ma-0"> -->
                 <!-- <v-expansion-panels> -->
                 <v-expansion-panel v-if="addAppointmet">
@@ -647,7 +901,7 @@
                         <v-select
                           :items="appointmentTypes"
                           variant="solo"
-                          dense
+                          density="compact"
                           class="ma-0 pa-0"
                           v-model="slectedAppinmentType"
                         ></v-select>
@@ -670,7 +924,7 @@
                               <v-checkbox
                                 label="Appointment Date/time"
                                 color="red-darken-3"
-                                dense
+                                density="compact"
                                 v-model="isDateSet"
                                 class="ma-0 pa-0"
                               ></v-checkbox>
@@ -679,7 +933,7 @@
                             <v-col
                               cols="12"
                               md="4"
-                              class="d-flex align-center mt-n4"
+                              class="d-flex align-center"
                             >
                               <input
                                 type="date"
@@ -699,7 +953,7 @@
                             <v-col
                               cols="12"
                               md="3"
-                              class="d-flex align-center mt-n4"
+                              class="d-flex align-center"
                             >
                               <input
                                 type="time"
@@ -718,7 +972,7 @@
                           </v-row>
 
                           <!-- Reduce space between checkboxes -->
-                          <v-row no-gutters class="ma-0 pa-0 mt-n10">
+                          <v-row no-gutters class="ma-0 pa-0">
                             <v-col
                               cols="12"
                               class="d-flex flex-column ma-0 pa-0"
@@ -727,7 +981,7 @@
                                 label="Landlord available"
                                 color="red-darken-3"
                                 hide-details
-                                dense
+                                density="compact"
                                 v-model="isLandlordAvaliable"
                                 class="ma-0 pa-0"
                               ></v-checkbox>
@@ -735,10 +989,10 @@
                               <v-checkbox
                                 label="Tenant available"
                                 color="red-darken-3"
-                                dense
+                                density="compact"
                                 hide-details
                                 v-model="isTenantAvailable"
-                                class="ma-0 pa-0 mt-n4"
+                                class="ma-0 pa-0"
                               ></v-checkbox>
                             </v-col>
                           </v-row>
@@ -750,57 +1004,56 @@
                                 :items="officerList"
                                 density="compact"
                                 variant="solo"
-                                dense
                                 item-value="staffId"
                                 item-title="displayText"
                               ></v-combobox>
                               <!--                  
-                                            <v-select :items="officerList" variant="solo" dense
+                                            <v-select :items="officerList" variant="solo" density="compact"
                                             item-value="staffId"
                                             item-title="displayText"
                                                 v-model="selectedOfficer" class="ma-0 pa-0"></v-select> -->
                             </v-col>
 
-                            <v-col cols="12" md="6" class="mt-n2">
+                            <v-col cols="12" md="6" class="">
                               <v-checkbox
                                 label="Field Officer available"
                                 color="red-darken-3"
-                                dense
+                                density="compact"
                                 v-model="isFieldOfficerAvailable"
                                 class="ma-0 pa-0"
                               ></v-checkbox>
                             </v-col>
                           </v-row>
-                          <v-row no-gutters class="ml-2 mr-2 mt-n4">
+                          <v-row no-gutters class="ml-2 mr-2">
                             <v-col cols="12" md="2">
                               <p>Keys:</p>
                             </v-col>
-                            <v-col cols="12" md="3" class="ml-n10 mt-n4">
+                            <v-col cols="12" md="3" class="ml-n10">
                               <v-checkbox
                                 label="With Us"
                                 color="red-darken-3"
-                                dense
+                                density="compact"
                                 v-model="isKeyWithUs"
                                 class="ma-0 pa-0"
                               ></v-checkbox>
                             </v-col>
-                            <v-col cols="12" md="5" class="ml-n5 mt-n4">
+                            <v-col cols="12" md="5" class="ml-n5">
                               <v-checkbox
                                 label="With the Landlord"
                                 color="red-darken-3"
-                                dense
+                                density="compact"
                                 v-model="isKeyWithLandlord"
                                 class="ma-0 pa-0"
                               ></v-checkbox>
                             </v-col>
                           </v-row>
-                          <v-col cols="12" class="d-flex justify-center mt-n7">
+                          <v-col cols="12" class="d-flex justify-center">
                             <!-- <v-btn class="ma-1" @click="openBuyerAppointmant=true">
                                     Create Appoinment
                                 </v-btn> -->
 
                             <BuyerAppointmentPopUp
-                              :calanderList="calanderList"
+                              :calendarList="calendarList"
                               :propertyDetailObj="propertyDetailObj"
                               @appointment-create-clicked="handleCreate"
                               ref="childRef"
@@ -836,7 +1089,7 @@
                               <v-checkbox
                                 label="Tenant Name"
                                 color="red-darken-3"
-                                dense
+                                density="compact"
                                 v-model="isTenantNameChecked"
                                 class="ma-0 pa-0"
                               ></v-checkbox>
@@ -853,12 +1106,12 @@
                               />
                             </v-col>
                           </v-row>
-                          <v-row no-gutters class="mt-n6">
+                          <v-row no-gutters>
                             <v-col cols="12" md="4">
                               <v-checkbox
                                 label="Tenant NIC"
                                 color="red-darken-3"
-                                dense
+                                density="compact"
                                 v-model="isTenantNICChecked"
                                 class="ma-0 pa-0"
                               ></v-checkbox>
@@ -874,12 +1127,12 @@
                               />
                             </v-col>
                           </v-row>
-                          <v-row no-gutters class="mt-n7">
+                          <v-row no-gutters class="">
                             <v-col cols="12" md="4">
                               <v-checkbox
                                 label="Vehicle Number"
                                 color="red-darken-3"
-                                dense
+                                density="compact"
                                 v-model="isVehicleNumberChecked"
                                 class="ma-0 pa-0"
                               ></v-checkbox>
@@ -896,12 +1149,12 @@
                             </v-col>
                           </v-row>
 
-                          <v-row no-gutters class="mt-n6">
-                            <v-col cols="12" md="4" class="mt-n1">
+                          <v-row no-gutters class="">
+                            <v-col cols="12" md="4" class="">
                               <v-checkbox
                                 label="Landlord Informed"
                                 color="red-darken-3"
-                                dense
+                                density="compact"
                                 v-model="isLandlordInformed"
                                 class="ma-0 pa-0"
                               ></v-checkbox>
@@ -910,7 +1163,7 @@
                             <v-col
                               cols="12"
                               md="4"
-                              class="d-flex align-center mt-n8"
+                              class="d-flex align-center"
                             >
                               <input
                                 type="date"
@@ -930,7 +1183,7 @@
                             <v-col
                               cols="12"
                               md="3"
-                              class="d-flex align-center mt-n10 ml-n1"
+                              class="d-flex align-center"
                             >
                               <input
                                 type="time"
@@ -948,12 +1201,12 @@
                             </v-col>
                           </v-row>
 
-                          <v-row no-gutters class="mt-n5">
+                          <v-row no-gutters class="">
                             <v-col cols="12" md="4">
                               <v-checkbox
                                 label="Tenant Informed"
                                 color="red-darken-3"
-                                dense
+                                density="compact"
                                 v-model="isTenantInformed"
                                 class="ma-0 pa-0"
                               ></v-checkbox>
@@ -970,9 +1223,9 @@
                             </v-col>
                           </v-row>
 
-                          <v-col cols="12" class="d-flex justify-center mt-n10">
+                          <v-col cols="12" class="d-flex justify-center">
                             <BuyerAppointmentPopUp
-                              :calanderList="calanderList"
+                              :calendarList="calendarList"
                               :propertyDetailObj="propertyDetailObj"
                               @appointment-create-clicked="handleCreate"
                               ref="childRef"
@@ -993,32 +1246,34 @@
                   </v-expansion-panel-text>
                 </v-expansion-panel>
               </v-expansion-panels>
-            </v-expansion-panel-text>
-          </v-expansion-panel>
-        </v-expansion-panels>
-      </v-container>
+        </v-card-text>
+      </v-card>
+    </v-dialog>
 
-      <v-container class="ma-0 pa-0 mb-3">
-        <v-expansion-panels
-          expand
-          focusable
-          :disabled="!selectedBuyer"
-          v-model="offerPanel"
-        >
-          <v-expansion-panel class="ma-0">
-            <v-expansion-panel-title>
-              Offer Sheets
-              <div class="ma-1 mt-n2 mb-n1 ml-3">
-                <AddOffer
-                  :propertyDetailObj="propertyDetailObj"
-                  :buyer="selectedBuyer"
-                  @get-offers="getWorkFlows('offerSheet')"
-                >
-                </AddOffer>
-              </div>
-            </v-expansion-panel-title>
-            <v-expansion-panel-text>
-              <v-expansion-panels>
+    <v-dialog
+      v-model="showOfferPopup"
+      scrollable 
+      persistent :overlay="false"
+      height="90vh"
+      width="60vw"
+      transition="dialog-transition"
+    >
+    <v-card>
+        <v-card-title class="text-h5 ">
+          <v-col>
+            <v-row>
+              <span>
+                2. Offer Sheet
+              </span>
+              <v-spacer></v-spacer>
+              <v-btn icon @click="showOfferPopup = false">
+                <v-icon>mdi-close</v-icon>
+              </v-btn>
+            </v-row>
+          </v-col>
+        </v-card-title>
+        <v-card-text>
+          <v-expansion-panels>
                 <v-expansion-panel
                   v-for="(offer, index) in buyerOffers"
                   :key="index"
@@ -1050,7 +1305,7 @@
                           hide-details
                           v-model="offer.data.offerInfoSheetResponded"
                           color="red-darken-3"
-                          dense
+                          density="compact"
                           class="ma-0 pa-0 mt-n3"
                         ></v-checkbox>
                       </v-col>
@@ -1061,7 +1316,7 @@
                           label="Client declined to submit an offer"
                           hide-details
                           color="red-darken-3"
-                          dense
+                          density="compact"
                           class="ma-0 pa-0 mt-n5"
                           v-model="offer.data.clientDeclinedOffer"
                         ></v-checkbox>
@@ -1075,7 +1330,7 @@
                           label="Occupation / professional background"
                           color="red-darken-3"
                           hide-details
-                          dense
+                          density="compact"
                           class="ma-0 pa-0 mt-n3"
                           v-model="offer.data.offerBackground"
                         ></v-checkbox>
@@ -1083,7 +1338,7 @@
                           label="Referees"
                           color="red-darken-3"
                           hide-details
-                          dense
+                          density="compact"
                           class="ma-0 pa-0 mt-n3"
                           v-model="offer.data.offerReferees"
                         ></v-checkbox>
@@ -1091,7 +1346,7 @@
                           label="Current landload"
                           color="red-darken-3"
                           hide-details
-                          dense
+                          density="compact"
                           class="ma-0 pa-0 mt-n3"
                           v-model="offer.data.offerCurrentLandlord"
                         ></v-checkbox>
@@ -1122,34 +1377,40 @@
                           Buyer Offer Details:
                         </v-expansion-panel-title>
                         <v-expansion-panel-text>
-                          <v-row no-gutters class="ma-0 pa-0 mt-n2">
+                          <v-row no-gutters class="ma-0 pa-0">
                             <v-col cols="12">
                               <v-checkbox
                                 label="Share Offer with Landlord"
                                 color="red-darken-3"
-                                dense
-                                class="ma-0 pa-0 mt-n3"
+                                density="compact"
+                                class="ma-0 pa-0"
                                 v-model="offer.data.shareOfferwithLandlord"
                               ></v-checkbox>
                             </v-col>
                           </v-row>
 
-                          <v-row no-gutters class="ma-0 pa-0 mt-n7">
+                          <v-row no-gutters class="ma-0 pa-0">
                             <v-label>Received Feedback from Landlord </v-label>
                             <v-col cols="12">
                               <v-radio-group
                                 color="red-darken-3"
                                 v-model="offer.data.receivedFeedback"
+                                density="compact"
+                                hide-details
                               >
                                 <v-radio
                                   label="Agreed"
                                   value="Agreed"
-                                  class="ma-0 pa-0 mt-n1"
+                                  class="ma-0 pa-0"
+                                  density="compact"
+                                hide-details
                                 ></v-radio>
                                 <v-radio
                                   label="Disagreed"
                                   value="Disagreed"
-                                  class="ma-0 pa-0 mt-n3"
+                                  class="ma-0 pa-0"
+                                  density="compact"
+                                hide-details
                                 ></v-radio>
                               </v-radio-group>
                             </v-col>
@@ -1168,13 +1429,13 @@
                                   Based on the Landlord’s feedback, please check
                                   the items that require nogotiation.
                                 </p>
-                                <v-row no-gutters class="ma-0 pa-0 mt-n3">
+                                <v-row no-gutters class="ma-0 pa-0">
                                   <v-col cols="12" md="18" class="d-flex">
                                     <div>
                                       <v-checkbox
                                         label="Payment Frequency"
                                         color="red-darken-3"
-                                        dense
+                                        density="compact"
                                         hide-details
                                         v-model="
                                           offer.data.IsPaymentFrequencyLR
@@ -1186,7 +1447,7 @@
                                     <div>
                                       <v-combobox
                                         v-model="offer.data.paymentFrequencyLR"
-                                        class="mt-2 pa-0"
+                                        class="pa-0"
                                         :items="[
                                           'Monthly',
                                           'Quarterly',
@@ -1200,26 +1461,19 @@
                                     </div>
                                   </v-col>
                                 </v-row>
-                                <v-row no-gutters class="ma-0 pa-0 mt-n4">
-                                  <v-col cols="12" md="12">
-                                    <v-checkbox
+                                <v-row no-gutters class="ma-0 pa-0">
+                                  <v-checkbox
                                       label="Periodic Rent Increment"
                                       color="red-darken-3"
                                       v-model="
                                         offer.data.IsperiodicRentIncrementLR
                                       "
-                                      dense
+                                      density="compact"
+                                      hide-details
                                       class="ma-0 pa-0"
-                                    ></v-checkbox>
-                                  </v-col>
-                                  <v-col
-                                    cols="12"
-                                    md="12"
-                                    class="d-flex ml-5 mt-n7"
-                                  >
-                                    <div class="d-flex">
-                                      <div class="d-flex">
-                                        <v-text-field
+                                  ></v-checkbox>
+
+                                    <v-text-field
                                           v-model="offer.data.precentageValueLR"
                                           type="number"
                                           density="compact"
@@ -1227,8 +1481,8 @@
                                           hide-details
                                           :min="0"
                                           :max="100"
+                                          max-width="100"
                                           style="
-                                            width: 90px !important;
                                             max-height: 10px !important;
                                             padding: 0px;
                                           "
@@ -1240,21 +1494,17 @@
                                             )
                                           "
                                         />
-                                      </div>
-                                      <p style="color: gray" class="ma-3">%</p>
+                                      <p style="color: gray">%</p>
 
-                                      <div class="d-flex">
                                         <v-text-field
-                                          dense
-                                          variant="outlined"
-                                          auto-grow
                                           density="compact"
+                                          variant="outlined"
                                           style="
-                                            width: 80px !important;
                                             max-height: 10px !important;
                                             padding: 0px;
                                           "
                                           hide-details
+                                           max-width="100"
                                           v-model="
                                             offer.data
                                               .periodicRentIncrementPrecentageLR
@@ -1268,14 +1518,12 @@
                                           "
                                         >
                                         </v-text-field>
-                                      </div>
-                                    </div>
-                                    <p style="color: gray" class="ma-3">
-                                      Yearly
-                                    </p>
+                                        <p style="color: gray">
+                                          Yearly
+                                        </p>
 
                                     <!-- </v-col>
-                                  <v-col cols="12" md="7" class="d-flex ml-10 " > -->
+                                   <v-col cols="12" md="7" class="d-flex ml-10 " > -->
                                     <!-- <div class="d-flex">
                                       <p style="color: gray" class="ma-3">
                                         Frequency:
@@ -1299,7 +1547,8 @@
                                         ></v-combobox>
                                       </div>
                                     </div> -->
-                                  </v-col>
+                                  
+                                 
                                 </v-row>
                                 <v-row no-gutters class="ma-0 pa-0">
                                   <v-col cols="12" md="12" class="d-flex">
@@ -1307,8 +1556,9 @@
                                       <v-checkbox
                                         label="Rental Term/ Lease Duration"
                                         color="red-darken-3"
-                                        dense
                                         hide-details
+                                        density="compact"
+                                        variant="outlined"
                                         class="ma-0 pa-0 mr-2"
                                         v-model="offer.data.IsRentalTermLR"
                                       ></v-checkbox>
@@ -1347,7 +1597,7 @@
                                         color="red-darken-3"
                                         type="number"
                                         hide-details
-                                        dense
+                                        density="compact"
                                         class="ma-0 pa-0"
                                         v-model="
                                           offer.data.IsRentInAdvanceMethodLR
@@ -1380,20 +1630,22 @@
                                       </v-text-field>
                                       <span>Month(s)</span>
                                     </div>
-                                    <v-text-field
-                                      variant="solo"
-                                      auto-grow
+                                    
+                                  </v-col>
+                                </v-row>
+                                <v-row no-gutters class="ma-0 pa-0">
+                                  <v-textarea
+                                      variant="outlined"
                                       density="compact"
                                       hide-details
                                       placeholder="Comment"
-                                      class="ml-2"
                                       v-model="
                                         offer.data.rentInAdvanceCommentLR
                                       "
-                                      type="text"
+                                      class="ml-2"  
+                                      auto-grow
                                     >
-                                    </v-text-field>
-                                  </v-col>
+                                    </v-textarea>
                                 </v-row>
                                 <v-row no-gutters class="ma-0 pa-0">
                                   <v-col cols="12" md="10" class="d-flex">
@@ -1401,7 +1653,7 @@
                                       <v-checkbox
                                         label="Security Deposit Rs."
                                         color="red-darken-3"
-                                        dense
+                                        density="compact"
                                         hide-details
                                         v-model="offer.data.IsSecurityDepositLR"
                                         class="ma-0 pa-0"
@@ -1438,13 +1690,13 @@
                                     </div>
                                   </v-col>
                                 </v-row>
-                                <v-row no-gutters class="ma-0 pa-0 mt-n3">
+                                <v-row no-gutters class="ma-0 pa-0">
                                   <v-col cols="12" md="12" class="d-flex">
                                     <div>
                                       <v-checkbox
                                         label="Date of Commencement"
                                         color="red-darken-3"
-                                        dense
+                                        density="compact"
                                         hide-details
                                         v-model="
                                           offer.data.IsdateOfCommencementLR
@@ -1481,12 +1733,12 @@
                                     <v-radio
                                       label="Terms agreed"
                                       value="Terms agreed"
-                                      class="ma-0 pa-0 mt-n1"
+                                      class="ma-0 pa-0"
                                     ></v-radio>
                                     <v-radio
                                       label="Offer withdrawn"
                                       value="Offer withdrawn"
-                                      class="ma-0 pa-0 mt-n3"
+                                      class="ma-0 pa-0"
                                     ></v-radio>
                                   </v-radio-group>
                                 </v-row>
@@ -1501,13 +1753,13 @@
                                   Based on the Tenant’s feedback, please check
                                   the items that require nogotiation.
                                 </p>
-                                <v-row no-gutters class="ma-0 pa-0 mt-n3">
+                                <v-row no-gutters class="ma-0 pa-0">
                                   <v-col cols="12" md="18" class="d-flex">
                                     <div>
                                       <v-checkbox
                                         label="Payment Frequency"
                                         color="red-darken-3"
-                                        dense
+                                        density="compact"
                                         hide-details
                                         v-model="
                                           offer.data.IsPaymentFrequencyTR
@@ -1519,7 +1771,7 @@
                                     <div>
                                       <v-combobox
                                         v-model="offer.data.paymentFrequencyTR"
-                                        class="mt-2 pa-0"
+                                        class=" pa-0"
                                         :items="[
                                           'Monthly',
                                           'Quarterly',
@@ -1533,106 +1785,67 @@
                                     </div>
                                   </v-col>
                                 </v-row>
-                                <v-row no-gutters class="ma-0 pa-0 mt-n4">
-                                  <v-col cols="12" md="12">
+                                <v-row no-gutters class="ma-0 pa-0">
+                                  
                                     <v-checkbox
                                       label="Periodic Rent Increment"
                                       color="red-darken-3"
                                       v-model="
                                         offer.data.IsperiodicRentIncrementTR
                                       "
-                                      dense
+                                      density="compact"
                                       class="ma-0 pa-0"
                                     ></v-checkbox>
-                                  </v-col>
-                                  <v-col
-                                    cols="12"
-                                    md="12"
-                                    class="d-flex ml-5 mt-n7"
-                                  >
-                                    <div class="d-flex">
-                                      <div class="d-flex">
-                                        <v-text-field
-                                          v-model="offer.data.precentageValueTR"
-                                          type="number"
-                                          density="compact"
-                                          variant="outlined"
-                                          hide-details
-                                          :min="0"
-                                          :max="100"
-                                          style="
-                                            width: 90px !important;
-                                            max-height: 10px !important;
-                                            padding: 0px;
-                                          "
-                                          @input="
-                                            onDecimalPercentageInput(
-                                              index,
-                                              'precentageValueTR',
-                                              $event
-                                            )
-                                          "
-                                        />
-                                      </div>
-                                      <p style="color: gray" class="ma-3">%</p>
+                                      
+                                         <v-text-field
+                                            v-model="offer.data.precentageValueTR"
+                                            type="number"
+                                            density="compact"
+                                            variant="outlined"
+                                            hide-details
+                                            :min="0"
+                                            :max="100"
+                                            max-width="100"
+                                            style="
+                                              padding: 0px;
+                                              max-height: 10px !important;
+                                            "
+                                            @input="
+                                              onDecimalPercentageInput(
+                                                index,
+                                                'precentageValueTR',
+                                                $event
+                                              )
+                                            "
+                                          />
+                                        <span>%</span>
 
-                                      <div class="d-flex">
-                                        <v-text-field
-                                          dense
-                                          variant="outlined"
-                                          auto-grow
-                                          density="compact"
-                                          style="
-                                            width: 80px !important;
-                                            max-height: 10px !important;
-                                            padding: 0px;
-                                          "
-                                          hide-details
-                                          v-model="
-                                            offer.data
-                                              .periodicRentIncrementPrecentageTR
-                                          "
-                                          type="number"
-                                          @input="
-                                            offer.data.periodicRentIncrementPrecentageTR =
-                                              offer.data.periodicRentIncrementPrecentageTR
-                                                .replace(/\D/g, '')
-                                                .slice(0, 2)
-                                          "
-                                        >
-                                        </v-text-field>
-                                      </div>
-                                    </div>
-                                    <p style="color: gray" class="ma-3">
-                                      Yearly
-                                    </p>
-
-                                    <!-- </v-col>
-                                  <v-col cols="12" md="7" class="d-flex ml-10 " > -->
-                                    <!-- <div class="d-flex">
-                                      <p style="color: gray" class="ma-3">
-                                        Frequency:
-                                      </p>
-
-                                      <div>
-                                        <v-combobox
-                                          v-model="
-                                            offer.data
-                                              .periodicRentIncrementFrequencyTR
-                                          "
-                                          :items="[
-                                            'Monthly',
-                                            'Quarterly',
-                                            'Yearly',
-                                          ]"
-                                          style="width: 140px"
-                                          hide-details
-                                          density="compact"
-                                          variant="solo"
-                                        ></v-combobox>
-                                      </div>
-                                    </div> -->
-                                  </v-col>
+                                          <v-text-field
+                                            density="compact"
+                                            variant="outlined"
+                                            max-width="100"
+                                            style="
+                                              padding: 0px;
+                                              max-height: 10px !important;
+                                            "
+                                            hide-details
+                                            v-model="
+                                              offer.data
+                                                .periodicRentIncrementPrecentageTR
+                                            "
+                                            type="number"
+                                            @input="
+                                              offer.data.periodicRentIncrementPrecentageTR =
+                                                offer.data.periodicRentIncrementPrecentageTR
+                                                  .replace(/\D/g, '')
+                                                  .slice(0, 2)
+                                            "
+                                          >
+                                          </v-text-field>
+                                      <span>
+                                        Yearly
+                                      </span>                                       
+                                  
                                 </v-row>
                                 <v-row no-gutters class="ma-0 pa-0">
                                   <v-col cols="12" md="12" class="d-flex">
@@ -1640,7 +1853,7 @@
                                       <v-checkbox
                                         label="Rental Term/ Lease Duration"
                                         color="red-darken-3"
-                                        dense
+                                        density="compact"
                                         hide-details
                                         class="ma-0 pa-0 mr-2"
                                         v-model="offer.data.IsRentalTermTR"
@@ -1681,7 +1894,7 @@
                                         color="red-darken-3"
                                         type="number"
                                         hide-details
-                                        dense
+                                        density="compact"
                                         class="ma-0 pa-0"
                                         v-model="
                                           offer.data.IsRentInAdvanceMethodTR
@@ -1714,9 +1927,12 @@
                                       </v-text-field>
                                       <span>Month(s)</span>
                                     </div>
-                                    <v-text-field
-                                      variant="solo"
-                                      auto-grow
+                                    
+                                  </v-col>
+                                </v-row>
+                                <v-row no-gutters class="ma-0 pa-0">
+                                  <v-textarea
+                                      variant="outlined"
                                       density="compact"
                                       placeholder="Comment"
                                       hide-details
@@ -1726,8 +1942,7 @@
                                       "
                                       type="text"
                                     >
-                                    </v-text-field>
-                                  </v-col>
+                                    </v-textarea>
                                 </v-row>
                                 <v-row no-gutters class="ma-0 pa-0">
                                   <v-col cols="12" md="10" class="d-flex">
@@ -1735,7 +1950,7 @@
                                       <v-checkbox
                                         label="Security Deposit Rs."
                                         color="red-darken-3"
-                                        dense
+                                        density="compact"
                                         hide-details
                                         v-model="offer.data.IsSecurityDepositTR"
                                         class="ma-0 pa-0"
@@ -1772,13 +1987,13 @@
                                     </div>
                                   </v-col>
                                 </v-row>
-                                <v-row no-gutters class="ma-0 pa-0 mt-n3">
+                                <v-row no-gutters class="ma-0 pa-0">
                                   <v-col cols="12" md="12" class="d-flex">
                                     <div>
                                       <v-checkbox
                                         label="Date of Commencement"
                                         color="red-darken-3"
-                                        dense
+                                        density="compact"
                                         hide-details
                                         v-model="
                                           offer.data.IsdateOfCommencementTR
@@ -1815,12 +2030,12 @@
                                     <v-radio
                                       label="Terms agreed"
                                       value="Terms agreed"
-                                      class="ma-0 pa-0 mt-n1"
+                                      class="ma-0 pa-0"
                                     ></v-radio>
                                     <v-radio
                                       label="Offer withdrawn"
                                       value="Offer withdrawn"
-                                      class="ma-0 pa-0 mt-n3"
+                                      class="ma-0 pa-0"
                                     ></v-radio>
                                   </v-radio-group>
                                 </v-row>
@@ -1855,26 +2070,36 @@
                   </v-expansion-panel-text>
                 </v-expansion-panel>
               </v-expansion-panels>
-            </v-expansion-panel-text>
-          </v-expansion-panel>
-        </v-expansion-panels>
-      </v-container>
+        </v-card-text>
+      </v-card>
+    </v-dialog>
 
-      <v-container class="ma-0 pa-0 mb-3">
-        <v-expansion-panels
-          v-model="openPanelTenant"
-          :disabled="!selectedBuyer"
-          expand
-          focusable
-        >
-          <v-expansion-panel>
-            <v-expansion-panel-title>
-              Tenant Vetting Checklist
-            </v-expansion-panel-title>
-            <v-expansion-panel-text>
-              <!-- <v-row no-gutters>
+    <v-dialog
+      v-model="showTenantVettingPopup"
+      scrollable 
+      persistent :overlay="false"
+      height="90vh"
+      width="60vw"
+      transition="dialog-transition"
+    >
+    <v-card>
+        <v-card-title class="text-h5 ">
+          <v-col>
+            <v-row>
+              <span>
+                3. Tenant Vetting Checklist
+              </span>
+              <v-spacer></v-spacer>
+              <v-btn icon @click="showTenantVettingPopup = false">
+                <v-icon>mdi-close</v-icon>
+              </v-btn>
+            </v-row>
+          </v-col>
+        </v-card-title>
+        <v-card-text>
+           <!-- <v-row no-gutters>
                             <v-col cols="12"> 
-                                <v-checkbox label="Employee verification" color="red-darken-3" dense hide-details
+                                <v-checkbox label="Employee verification" color="red-darken-3" density="compact" hide-details
                                     v-model="Employeeverify.isEmployeeverify" class="ma-0 pa-0"></v-checkbox>
                             </v-col>
                         </v-row> -->
@@ -2095,7 +2320,7 @@
                   <v-checkbox
                     label="Tenant vetting approved by Landlord"
                     color="red-darken-3"
-                    dense
+                    density="compact"
                     hide-details
                     v-model="Employeeverify.IsTenantvettingapproved"
                     class="ma-0 pa-0"
@@ -2117,61 +2342,66 @@
                   </v-btn>
                 </v-col>
               </v-row>
-            </v-expansion-panel-text>
-          </v-expansion-panel>
-        </v-expansion-panels>
-      </v-container>
-      <v-container class="ma-0 pa-0 mb-3">
-        <v-expansion-panels
-          expand
-          focusable
-          :disabled="!selectedBuyer"
-          v-model="openPropertyReservation"
-        >
-          <v-expansion-panel>
-            <v-expansion-panel-title>
-              Reservation of Property
-            </v-expansion-panel-title>
-            <v-expansion-panel-text>
-              <PropertyReservation
+        </v-card-text>
+      </v-card>
+    </v-dialog>
+
+    <v-dialog
+      v-model="showReservationOfPropertyPopup"
+      scrollable 
+      persistent :overlay="false"
+      height="90vh"
+      width="60vw"
+      transition="dialog-transition"
+    >
+    <v-card>
+        <v-card-title class="text-h5 ">
+          <v-col>
+            <v-row>
+              <span>
+                4. Reservation of Property
+              </span>
+              <v-spacer></v-spacer>
+              <v-btn icon @click="showReservationOfPropertyPopup = false">
+                <v-icon>mdi-close</v-icon>
+              </v-btn>
+            </v-row>
+          </v-col>
+        </v-card-title>
+        <v-card-text>
+          <PropertyReservation
                 :pid="propertyDetailObj.pid"
                 :buyerId="selectedBuyer.buyerId"
                 :sellerId="propertyDetailObj.sellerId"
                 @close-panel="closePanal"
               />
-            </v-expansion-panel-text>
-          </v-expansion-panel>
-        </v-expansion-panels>
-      </v-container>
-      <v-container class="ma-0 pa-0 mb-3">
-        <v-expansion-panels
-          expand
-          focusable
-          v-model="inventoryPanal"
-          :disabled="!selectedBuyer"
-        >
-          <v-expansion-panel>
-            <v-expansion-panel-title>
-              Inventory
-
-              <v-btn
-                :disabled="
-                  selectedBuyer === null ||
-                  selectedBuyer === undefined ||
-                  propertyDetailObj === null ||
-                  propertyDetailObj === undefined
-                "
-                class="ml-3 ma-1 mt-n2 mb-n1"
-                @click="showInventryPopup = true"
-              >
-                <v-icon variant="flat" start class="bg-grey rounded-lg"
-                  >mdi-plus</v-icon
-                >
-                Inventory
+        </v-card-text>
+    </v-card>
+    </v-dialog> 
+    <v-dialog
+      v-model="showInventryDetailsPopup"
+      scrollable 
+      persistent :overlay="false"
+      height="90vh"
+      width="60vw"
+      transition="dialog-transition"
+    >
+    <v-card>
+        <v-card-title class="text-h5 ">
+          <v-col>
+            <v-row>
+              <span>
+                5. Inventory
+              </span>
+              <v-spacer></v-spacer>
+              <v-btn icon @click="showInventryDetailsPopup = false">
+                <v-icon>mdi-close</v-icon>
               </v-btn>
-              <!-- <v-btn variant="flat" icon="mdi-refresh" @click="loadInventoryWorkflow()"  :disabled="(selectedBuyer === null || selectedBuyer === undefined) || (propertyDetailObj === null || propertyDetailObj === undefined)"></v-btn> -->
-            </v-expansion-panel-title>
-            <v-expansion-panel-text>
+            </v-row>
+          </v-col>
+        </v-card-title>
+        <v-card-text>
+         
               <v-col>
                 <v-row>
                   <v-col>
@@ -2342,96 +2572,34 @@
                   </v-btn>
                 </v-col>
               </v-row>
-            </v-expansion-panel-text>
-          </v-expansion-panel>
-        </v-expansion-panels>
-      </v-container>
-
-      <!-- <v-container  class="ma-0 mt-n6" >
-                <v-expansion-panels v-model="openleaseASChecklistPanal" :disabled="!selectedBuyer" expand focusable>
-                    <v-expansion-panel>
-                        <v-expansion-panel-title>
-                            Lease Agreement Status Checklist
-                        </v-expansion-panel-title>
-                        <v-expansion-panel-text>
-                            <v-row no-gutters>
-                                <v-col cols="12">
-                                    <v-checkbox label="Landlord Agreed" color="red-darken-3" dense hide-details
-                                    v-model="leaseAgreeementStatus.isLandlordAgreed"
-                                        class="ma-0 pa-0 mt-n4"></v-checkbox>
-                                </v-col>
-                            </v-row>
-                            <v-row no-gutters>
-                                <v-col cols="12">
-                                    <v-checkbox label="Tenant Agreed" color="red-darken-3" dense hide-details
-                                        v-model="leaseAgreeementStatus.isTenantAgreed"
-                                        class="ma-0 pa-0 mt-n6"></v-checkbox>
-                                </v-col>
-                            </v-row>
-                            <v-row no-gutters>
-                                <v-col cols="12">
-                                    <v-checkbox label="Request Advance Payment from Tenant" color="red-darken-3" dense hide-details
-                                        v-model="leaseAgreeementStatus.isRequestAdvancePaymentfromTenant"
-                                        class="ma-0 pa-0 mt-n6"></v-checkbox>
-                                </v-col>
-                            </v-row>
-                         
-                     
-                            <v-row>
-                            <v-col cols="12" class="d-flex justify-center" >
-                                <v-btn class="ma-1" @click="saveLeaseASChecklist()">
-                                    Save Changes
-                                </v-btn>
-                            </v-col>
-                        </v-row>
-                        </v-expansion-panel-text>
-                    </v-expansion-panel>
-                </v-expansion-panels>
-            </v-container> -->
-
-      <!-- <v-container class="ma-0 pa-0 mb-3">
-        <v-expansion-panels
-          expand
-          focusable
-          :disabled="!selectedBuyer"
-          v-model="openLeaseAgreementPreparation"
-        >
-          <v-expansion-panel>
-            <v-expansion-panel-title>
-              Lease Agreement Preparation By
-            </v-expansion-panel-title>
-            <v-expansion-panel-text>
-              <LeaseAgreementPreparedBy
-                :pid="propertyDetailObj.pid"
-                :buyerId="selectedBuyer.buyerId"
-                :sellerId="propertyDetailObj.sellerId"
-              />
-            </v-expansion-panel-text>
-          </v-expansion-panel>
-        </v-expansion-panels>
-      </v-container> -->
-
-      <v-container class="ma-0 pa-0 mb-3">
-        <v-expansion-panels
-          expand
-          focusable
-          v-model="openLeaseAgreement"
-          :disabled="!selectedBuyer"
-        >
-          <v-expansion-panel>
-            <v-expansion-panel-title>
-              <span>Lease Agreement</span>
-              <v-btn
-                class="ma-1 mt-n2 mb-n1 ml-3"
-                @click="openLeaseAgreementClausePopup"
-              >
-                <v-icon variant="flat" start class="bg-grey rounded-lg"
-                  >mdi-plus</v-icon
-                >
-                Lease Agreement
+            
+        </v-card-text>
+    </v-card>
+    </v-dialog> 
+    <v-dialog
+      v-model="showLeeseAgreementPopup"
+      scrollable 
+      persistent :overlay="false"
+      height="90vh"
+      width="60vw"
+      transition="dialog-transition"
+    >
+    <v-card>
+        <v-card-title class="text-h5 ">
+          <v-col>
+            <v-row>
+              <span>
+                6. Lease Agreement
+              </span>
+              <v-spacer></v-spacer>
+              <v-btn icon @click="showLeeseAgreementPopup = false">
+                <v-icon>mdi-close</v-icon>
               </v-btn>
-            </v-expansion-panel-title>
-            <v-expansion-panel-text>
+            </v-row>
+          </v-col>
+        </v-card-title>
+        <v-card-text>
+         
               <v-col>
                 <!-- <v-row>
                                         <v-btn icon flat @click="loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT)">
@@ -2449,6 +2617,7 @@
                   "
                 >
                   Lease agreement prepared by:
+                 
                 </v-row>
                 <v-radio-group
                   v-if="
@@ -2523,7 +2692,7 @@
                           ])
                         "
                       >
-                        View Agreement
+                        View
                       </v-btn>
                       <v-btn
                         class="ml-2"
@@ -2540,7 +2709,24 @@
                           ])
                         "
                       >
-                        Edit Agreement
+                        Edit
+                      </v-btn>
+                        <v-btn
+                        class="ml-2"
+                        @click="downloadPDF"
+                        v-if="
+                          checkUserPermissions([
+                            UserRoleEnums.BDE,
+                            UserRoleEnums.CEO,
+                            UserRoleEnums.SUPER_ADMIN,
+                            UserRoleEnums.FRANCHISEE,
+                            UserRoleEnums.MANAGER,
+                            UserRoleEnums.STAFF,
+                            UserRoleEnums.TC,
+                          ])
+                        "
+                      >
+                        Download
                       </v-btn>
                     </v-row>
                   </v-col>
@@ -2636,36 +2822,35 @@
                   </v-col>
                 </v-row>
               </v-col>
-            </v-expansion-panel-text>
-          </v-expansion-panel>
-        </v-expansion-panels>
-      </v-container>
-      <v-container class="ma-0 pa-0 mb-3">
-        <v-expansion-panels
-          expand
-          focusable
-          :disabled="!selectedBuyer"
-          v-model="openEmailContent"
-        >
-          <v-expansion-panel>
-            <v-expansion-panel-title>
-              Email contain for appointment confirmation
-              <!-- <LeaseAgreeementAppoinmentPopup
-                v-if="!(transactionList.length > 0)"
-                :calanderList="calanderList"
-                class="ma-1 mt-n3 mb-n2 ml-2"
-                :buyer="selectedBuyer"
-                :propertyDetailObj="propertyDetailObj"
-                @appointment-create-clicked="handleLeaseAgreementCreate"
-                ref="childRef"
-                :dialogVisible="openLeaseAgreementAppointmant"
-              >
-              </LeaseAgreeementAppoinmentPopup> -->
-            </v-expansion-panel-title>
-            <v-expansion-panel-text>
-              <complianceChecklist
+        </v-card-text>
+    </v-card>
+    </v-dialog> 
+    <v-dialog
+      v-model="showEmailContentPopup"
+      scrollable 
+      persistent :overlay="false"
+      height="90vh"
+      width="60vw"
+      transition="dialog-transition"
+    >
+    <v-card>
+        <v-card-title class="text-h5 ">
+          <v-col>
+            <v-row>
+              <span>
+                7. Email contain for appointment confirmation
+              </span>
+              <v-spacer></v-spacer>
+              <v-btn icon @click="showEmailContentPopup = false">
+                <v-icon>mdi-close</v-icon>
+              </v-btn>
+            </v-row>
+          </v-col>
+        </v-card-title>
+        <v-card-text>
+          <complianceChecklist
                 :pid="propertyDetailObj.pid"
-                :calanderList="calanderList"
+                :calendarList="calendarList"
                 :propertyDetailObj="propertyDetailObj"
                 :transactionList="transactionList"
                 :buyerId="selectedBuyer.buyerId"
@@ -2676,50 +2861,33 @@
                 :transactionDetailsObj="transactionDetails"
                 ref="childRef"
               />
-            </v-expansion-panel-text>
-          </v-expansion-panel>
-        </v-expansion-panels>
-      </v-container>
-      <!-- <v-container class="ma-0 pa-0 mb-3">
-        <v-expansion-panels
-          expand
-          focusable
-          :disabled="!selectedBuyer"
-          v-model="leaseAgreementStatusChecklist"
-        >
-          <v-expansion-panel>
-            <v-expansion-panel-title>
-              Lease Agreement Status Checklist
-            </v-expansion-panel-title>
-            <v-expansion-panel-text>
-              <LeaseAgreementStatusChecklist
-                :pid="propertyDetailObj.pid"
-                :buyerId="selectedBuyer.buyerId"
-                :sellerId="propertyDetailObj.sellerId"
-              />
-            </v-expansion-panel-text>
-          </v-expansion-panel>
-        </v-expansion-panels>
-      </v-container> -->
-      <v-container class="ma-0 pa-0 mb-3">
-        <v-expansion-panels
-          expand
-          focusable
-          v-model="openInvoice"
-          :disabled="!selectedBuyer"
-        >
-          <v-expansion-panel>
-            <v-expansion-panel-title>
-              <span>Invoice Preparation</span>
-              <v-btn class="ma-1 mt-n2 mb-n1 ml-3" @click="openInvoicePopup">
-                <v-icon variant="flat" start class="bg-grey rounded-lg"
-                  >mdi-plus</v-icon
-                >
-                Invoice
+        </v-card-text>
+    </v-card>
+    </v-dialog> 
+    <v-dialog
+      v-model="showInvoicePreparationPopup"
+      scrollable 
+      persistent :overlay="false"
+      height="90vh"
+      width="60vw"
+      transition="dialog-transition"
+    >
+    <v-card>
+        <v-card-title class="text-h5 ">
+          <v-col>
+            <v-row>
+              <span>
+                8 .Invoice Preparation
+              </span>
+              <v-spacer></v-spacer>
+              <v-btn icon @click="showInvoicePreparationPopup = false">
+                <v-icon>mdi-close</v-icon>
               </v-btn>
-            </v-expansion-panel-title>
-            <v-expansion-panel-text>
-              <v-col>
+            </v-row>
+          </v-col>
+        </v-card-title>
+        <v-card-text>
+          <v-col>
                 <!-- <v-row>
                                         <v-btn icon flat @click="loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT)">
                                             <v-icon>
@@ -2801,36 +2969,34 @@
                   }}
               </v-row>
               
-            </v-expansion-panel-text>
-          </v-expansion-panel>
-        </v-expansion-panels>
-      </v-container>
-      <v-container class="ma-0 pa-0 mb-3">
-        <v-expansion-panels
-          v-model="openTransactionCoordination"
-          expand
-          focusable
-          :disabled="!selectedBuyer"
-        >
-          <v-expansion-panel value="transactionCoordination">
-            <v-expansion-panel-title>
-              Finalizing the transaction
-              <!-- {{  transactionList.length ? transactionList.length : "no list"}} -->
-              <!-- <LeaseAgreeementAppoinmentPopup
-                v-if="!(transactionList.length > 0)"
-                :calanderList="calanderList"
-                class="ma-1 mt-n3 mb-n2 ml-2"
-                :buyer="selectedBuyer"
-                :propertyDetailObj="propertyDetailObj"
-                @appointment-create-clicked="handleLeaseAgreementCreate"
-                ref="childRef"
-                :dialogVisible="openLeaseAgreementAppointmant"
-              >
-              </LeaseAgreeementAppoinmentPopup> -->
-            </v-expansion-panel-title>
-            <v-expansion-panel-text>
-              <!-- {{ transactionDetails }} -->
-              <FinalizingTransaction
+            
+        </v-card-text>
+    </v-card>
+    </v-dialog> 
+    <v-dialog
+      v-model="showFinalizingTransactionPopup"
+      scrollable 
+      persistent :overlay="false"
+      height="90vh"
+      width="60vw"
+      transition="dialog-transition"
+    >
+    <v-card>
+        <v-card-title class="text-h5 ">
+          <v-col>
+            <v-row>
+              <span>
+                 9. Finalizing the transaction
+              </span>
+              <v-spacer></v-spacer>
+              <v-btn icon @click="showFinalizingTransactionPopup = false">
+                <v-icon>mdi-close</v-icon>
+              </v-btn>
+            </v-row>
+          </v-col>
+        </v-card-title>
+        <v-card-text>
+           <FinalizingTransaction
                 :propertyDetailObj="propertyDetailObj"
                 :pid="propertyDetailObj.pid"
                 :buyerId="selectedBuyer.buyerId"
@@ -2838,54 +3004,34 @@
                 :sellerId="propertyDetailObj.sellerId"
                 :transactionDetailsObj="transactionDetails"
               />
-              <!-- <LeaseAgreeementAppoinment
-                :propertyDetailObj="propertyDetailObj"
-                :pid="propertyDetailObj.pid"
-                :buyerId="selectedBuyer.buyerId"
-                @close-panel="closePanal"
-                :sellerId="propertyDetailObj.sellerId"
-                :transactionDetailsObj="transactionDetails"
-              /> -->
-            </v-expansion-panel-text>
-          </v-expansion-panel>
-        </v-expansion-panels>
-      </v-container>
-
-      <!-- <v-container class="ma-0 pa-0 mb-3">
-        <v-expansion-panels
-          expand
-          focusable
-          :disabled="!selectedBuyer"
-          v-model="openTransactionObservations"
-        >
-          <v-expansion-panel>
-            <v-expansion-panel-title>
-              Observation during transaction
-            </v-expansion-panel-title>
-            <v-expansion-panel-text>
-              <TransactionObservationChecklist
-                :pid="propertyDetailObj.pid"
-                :buyerId="selectedBuyer.buyerId"
-                :sellerId="propertyDetailObj.sellerId"
-              />
-            </v-expansion-panel-text>
-          </v-expansion-panel>
-        </v-expansion-panels>
-      </v-container> -->
-      
-      <v-container class="ma-0 pa-0 mb-3">
-        <v-expansion-panels
-          expand
-          focusable
-          :disabled="!selectedBuyer"
-          v-model="openPostTransactionFollowup"
-        >
-          <v-expansion-panel>
-            <v-expansion-panel-title>
-              Post Transaction Followup
-            </v-expansion-panel-title>
-            <v-expansion-panel-text>
-              <PostTransactionFollowup
+              
+        </v-card-text>
+    </v-card>
+    </v-dialog> 
+    <v-dialog
+      v-model="showPostTransactionFollowupPopup"
+      scrollable 
+      persistent :overlay="false"
+      height="90vh"
+      width="60vw"
+      transition="dialog-transition"
+    >
+    <v-card>
+        <v-card-title class="text-h5 ">
+          <v-col>
+            <v-row>
+              <span>
+                10. Post Transaction Followup
+              </span>
+              <v-spacer></v-spacer>
+              <v-btn icon @click="showPostTransactionFollowupPopup = false">
+                <v-icon>mdi-close</v-icon>
+              </v-btn>
+            </v-row>
+          </v-col>
+        </v-card-title>
+        <v-card-text>
+          <PostTransactionFollowup
                 :pid="propertyDetailObj.pid"
                 :buyerId="selectedBuyer.buyerId"
                 :sellerId="propertyDetailObj.sellerId"
@@ -2897,225 +3043,10 @@
                 "
                 @close-panel="closePanal"
               />
-            </v-expansion-panel-text>
-          </v-expansion-panel>
-        </v-expansion-panels>
-      </v-container>
+        </v-card-text>
+    </v-card>
+    </v-dialog> 
 
-      <!-- <v-container class="ma-0 mb-3">
-                <v-expansion-panels expand focusable>
-                    <v-expansion-panel>
-                        <v-expansion-panel-title>
-                            Transaction Cordination 
-                        </v-expansion-panel-title>
-                        <v-expansion-panel-text>
-                            <v-container>
-                                <v-col>
-                                    <v-row>
-                                        <v-col>
-                                            <v-row>
-                                                Email Template for Appointment: 
-                                            </v-row>
-                                            <v-row>
-                                                <v-col align="center">
-                                                    <v-img 
-                                                    class="my-3 mx-0" 
-                                                    style="position: relative; overflow: hidden" 
-                                                    max-height="300" max-width="150"
-                                                    lazy-src="@/assets/placeholder.png"   cover />
-                                                    <span>
-                                                        Lesser's Email
-                                                    </span>
-                                                    <div class="d-flex justify-space-between align-center">
-                                                        <v-btn>Copy Email</v-btn>
-                                                        <v-btn>View Email</v-btn>
-                                                    </div>
-                                                </v-col>
-                                                <v-col align="center" class="mt-1">
-                                                    <v-img 
-                                                    class="my-3 mx-0" 
-                                                    style="position: relative; overflow: hidden" 
-                                                    max-height="300" max-width="150"
-                                                    lazy-src="@/assets/placeholder.png" cover />
-                                                    <span>
-                                                        Lessesee's Email
-                                                    </span>
-                                                    <div class="d-flex justify-space-between align-center">
-                                                        <v-btn>Copy Email</v-btn>
-                                                        <v-btn>View Email</v-btn>
-                                                    </div>
-                                                </v-col>
-                                            </v-row>
-                                        </v-col>
-                                    </v-row>
-                                   <v-row>
-                                        <v-col>
-                                            <v-row align="center">
-                                                <v-col no-gutters>
-                                                    <div class="d-flex align-center">
-                                                        <v-checkbox hide-details density="compact"></v-checkbox>
-                                                        <div>Bimsara shared the transaction confirmation email</div>
-                                                    </div>
-                                                </v-col>
-                                            </v-row>
-                                            <v-row align="center">
-                                                <v-col no-gutters>
-                                                    <div class="d-flex">
-                                                        <v-checkbox hide-details density="compact"></v-checkbox>
-                                                        <div class="d-flex align-center">
-                                                            <span>
-                                                                Payment Collected
-                                                            </span>
-                                                            <div class="d-flex align-center">
-                                                                <span>
-                                                                    Amount
-                                                                </span> 
-                                                                <v-text-field
-                                                                    hide-details
-                                                                    class="ml-1"
-                                                                    density="compact"
-                                                                    placeholder="Amount"
-                                                                    variant="outlined"
-                                                                    min-width="100"
-                                                                ></v-text-field>
-                                                            </div>
-                                                            <div class="d-flex align-center">
-                                                                <span>
-                                                                    Set Date
-                                                                </span> 
-                                                                <v-text-field
-                                                                    class="ml-1"
-                                                                    hide-details
-                                                                    density="compact"
-                                                                    placeholder="Date"
-                                                                    variant="outlined"
-                                                                    min-width="100"
-                                                                ></v-text-field>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </v-col>
-                                            </v-row>
-                                            <v-row align="center">
-                                                <v-col no-gutters>
-                                                    <div class="d-flex align-center">
-                                                        <v-checkbox hide-details density="compact"></v-checkbox>
-                                                        <div>Invoices generated</div>
-                                                    </div>
-                                                </v-col>
-                                            </v-row>
-                                            <v-row class="d-flex align-center ">
-                                                
-                                                <v-col no-gutters>
-                                                    <div class="d-flex align-center">
-                                                        <v-checkbox hide-details density="compact"></v-checkbox>
-                                                        <div class="d-flex align-center"><span>Commission Agreement details shared by Bimsara</span> <v-btn>Invoice Details</v-btn> </div>
-                                                    </div>
-                                                </v-col>
-                                            </v-row>
-                                            <v-row align="center">
-                                                <v-col no-gutters>
-                                                    <div class="d-flex align-center">
-                                                        <v-checkbox hide-details density="compact"></v-checkbox>
-                                                        <div>Landlord commission payment done</div>
-                                                    </div>
-                                                </v-col>
-                                            </v-row>
-                                            <v-row align="center">
-                                                <v-col no-gutters>
-                                                    <div class="d-flex align-center">
-                                                        <v-checkbox hide-details density="compact"></v-checkbox>
-                                                        <div>Buyer commission payment done</div>
-                                                    </div>
-                                                </v-col>
-                                            </v-row>
-                                        
-                                        </v-col>
-                                   </v-row>
-                                </v-col>
-                            </v-container>
-                        </v-expansion-panel-text>
-                    </v-expansion-panel>
-                </v-expansion-panels>
-            </v-container> -->
-    </v-row>
-
-    <!-- <BuyerAppointmentPopUp  v-if="openBuyerAppointmant"
-                :calanderList="calanderList"
-                :dialogVisible="openBuyerAppointmant"
-                :propertyDetailObj="propertyDetailObj"
-                @appointment-create-clicked="handleCreate"
-                ref="childRef"
-              ></BuyerAppointmentPopUp> -->
-
-    <InventoryCreatePopup
-      v-model="showInventryPopup"
-      :selectedBuyer="selectedBuyer"
-      :selectedProperty="propertyDetailObj"
-      :inventoryWorkflowId="inventoryWorkflowId"
-      @update-inventoryWorkflowId="updateInventoryWorkflowId"
-      @closed="
-        () => {
-          loadWorkflow(WorkFlowEnums.INVENTORY);
-        }
-      "
-    />
-
-    <InventoryViewPopup
-      v-model="showInventryViewPopup"
-      :selectedBuyer="selectedBuyer"
-      :selectedProperty="propertyDetailObj"
-      :inventoryWorkflowId="inventoryWorkflowId"
-    />
-
-    <ClauseSelectPopupNew
-      v-model="showAgreementClauseSelectPopupNew"
-      :selectedBuyer="selectedBuyer"
-      :selectedProperty="propertyDetailObj"
-      :id="legalAgreementId"
-      @closed="
-        () => {
-          loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
-        }
-      "
-    />
-
-    <InvoicePopup
-      v-model="showInvoicePopup"
-      :selectedBuyer="selectedBuyer"
-      :selectedProperty="propertyDetailObj"
-      :id="invoiceId"
-      @closed="
-        () => {
-          loadWorkflow(WorkFlowEnums.INVOICE_DOCUMENT);
-        }
-      "
-    />
-
-    <RichTextEditorPopup
-      v-model="showRichTextEditorPopup"
-      :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
-      :items="legalAgreement"
-      :readOnlyEditor="true"
-    />
-    <RichTextEditorPopup
-      v-model="showRichTextEditorPopupEdit"
-      :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
-      :items="legalAgreement"
-      @save="handleSaveAgreement"
-    />
-    <RichTextEditorPopup
-      v-model="showRichTextEditorInvoicePopup"
-      :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
-      :items="invoiceDocument"
-      :readOnlyEditor="true"
-    />
-    <RichTextEditorPopup
-      v-model="showRichTextEditorInvoicePopupEdit"
-      :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
-      :items="invoiceDocument"
-      @save="handleSaveInvoice"
-    />
   </div>
 </template>
 <script>
@@ -3148,6 +3079,8 @@ import RichTextEditorPopup from "./popups/RichTextEditorPopup.vue";
 //import LeaseAgreeementAppoinment from "./LeaseAgreeementAppoinment.vue";
 //import LeaseAgreeementAppoinmentPopup from "./LeaseAgreeementAppoinmentPopup.vue";
 import InvoicePopup from "./popups/InvoicePopup.vue";
+import html2canvas from 'html2canvas';
+import jsPDF from 'jspdf';
 
 export default {
   components: {
@@ -3299,12 +3232,24 @@ export default {
       showAppointmentDescriptionDialog: false,
       openPropertyReservation: null,
       offerRemarksPanal: null,
+
+      
+      showAppointmentPopup: false,
+      showOfferPopup: false,
+      showTenantVettingPopup: false,
+      showReservationOfPropertyPopup: false,
+      showInventryDetailsPopup: false,
+      showLeeseAgreementPopup: false,
+      showEmailContentPopup: false,
+      showInvoicePreparationPopup: false,
+      showFinalizingTransactionPopup: false,
+      showPostTransactionFollowupPopup: false,
     };
   },
   props: {
     dialogVisible: Boolean,
     propertyDetailObj: Object,
-    calanderList: Array,
+    calendarList: Array,
     selectedBuyer: Object,
   },
 
@@ -3398,7 +3343,8 @@ export default {
     },
     addBuyerAppointment() {
       this.openPanel = 1;
-      console.log(this.calanderList);
+      this.showAppointmentPopup = true;
+      console.log(this.calendarList);
       // this.appointmentCount++;
       this.addAppointmet = true;
     },
@@ -4738,6 +4684,131 @@ Tenant's Remarks:
         );
       }
     },
+    downloadPDF() {
+
+
+const fullHtmlString = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lease Agreement</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 40px;
+    }
+    #pdf-content {
+      background-color: white;
+      padding: 40px;
+      width: 800px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      line-height: 1.6;
+      color: #333;
+    }
+    h3 {
+      text-transform: uppercase;
+      color: #333;
+    }
+    ol[type="a"] {
+      margin-top: 20px;
+      padding-left: 20px;
+    }
+    ol li {
+      margin-bottom: 15px;
+      text-align: justify;
+    }
+  </style>
+</head>
+<body>
+  <div id="pdf-content">
+    ${this.legalAgreement}
+  </div>
+</body>
+</html>
+`;
+
+ 
+// const htmlContent = `<div id="pdf-content">${this.$refs.qeditor.getHTML()}</div>`;
+
+const container = document.createElement('div'); // ✅ real DOM element
+container.innerHTML = fullHtmlString;
+container.style.position = 'absolute';
+container.style.left = '-9999px';
+container.style.width = '800px'; // optional: set a fixed width for better layout
+
+document.body.appendChild(container);
+
+const content = container.querySelector('#pdf-content');
+
+html2canvas(content, {
+  scale: 2,
+  useCORS: true,
+  letterRendering: 1,
+  allowTaint: false,
+  backgroundColor: '#ffffff'
+}).then((canvas) => {
+  const pdf = new jsPDF('p', 'mm', 'legal');
+  const pdfWidth = pdf.internal.pageSize.getWidth();
+  const pdfHeight = pdf.internal.pageSize.getHeight();
+
+  const imgWidth = pdfWidth;
+  const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+  let heightLeft = imgHeight;
+
+  const topMargin = 15;
+  const bottomMargin = 30; // Larger bottom margin to avoid cutting text
+  const availableHeight = pdfHeight - topMargin - bottomMargin;
+
+  let position = 0;
+
+  while (heightLeft > 0) {
+    // Use slightly less than available height to avoid cutting lines
+    const safeHeight = availableHeight * 0.95; // Use 95% of available space
+    const remainingHeight = Math.min(heightLeft, safeHeight);
+
+    const sourceY = position * (canvas.height / imgHeight);
+    const sourceHeight = remainingHeight * (canvas.height / imgHeight);
+
+    const pageCanvas = document.createElement("canvas");
+    pageCanvas.width = canvas.width;
+    pageCanvas.height = sourceHeight;
+
+    const ctx = pageCanvas.getContext("2d");
+    ctx.fillStyle = 'white';
+    ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+    
+    ctx.drawImage(
+      canvas,
+      0, sourceY, canvas.width, sourceHeight,
+      0, 0, canvas.width, sourceHeight
+    );
+
+    const pageData = pageCanvas.toDataURL("image/png", 0.95);
+    pdf.addImage(pageData, 'PNG', 0, topMargin, imgWidth, remainingHeight);
+
+    heightLeft -= remainingHeight;
+    position += remainingHeight;
+    
+    if (heightLeft > 0) {
+      pdf.addPage();
+    }
+  }
+
+  pdf.save("lease_agreement.pdf");
+  document.body.removeChild(container);
+});
+
+
+
+
+},
+
     showAppointmentDescription() {
       this.showAppointmentDescriptionDialog =
         !this.showAppointmentDescriptionDialog;

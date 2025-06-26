@@ -88,6 +88,17 @@
             class="carousel-item-container"
           >
             <OriginalImageComponent :item="item" />
+            <span 
+            style="position: absolute; top: 10px; right: 10px">
+              <v-btn
+                variant="flat"
+                icon
+                color="red"
+                @click="deleteImage(item);"
+              >
+                <v-icon>mdi-trash-can</v-icon>
+              </v-btn>
+            </span>
           </v-carousel-item>
         </v-carousel>
       </v-card-text>
@@ -105,10 +116,13 @@ import { mapGetters } from "vuex";
 import { UserRoleEnums } from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
 import OriginalImageComponent from "@/components/OriginalImageComponent.vue";
+import { PropertyTypeEnums } from "@/commons/enums";
+
 
 export default {
   data() {
     return {
+      PropertyTypeEnums,
       dialogOpen: false,
       primaryColor: ColorVariables.mainTxtColor,
       btnColor: ColorVariables.mainBtnColor,
@@ -231,6 +245,7 @@ export default {
       this.items = [];
       this.detailObj = {};
     },
+    
     changeImageOrder() {
       var obj = JSON.parse(JSON.stringify(this.detailObj));
       obj.attachedPhotos = this.items;
@@ -293,6 +308,96 @@ export default {
     },
     imagesEmitted(items) {
       this.items = items;
+    },
+
+    deleteImage(item) {
+      this.items = this.items.filter(
+        (attachment) => attachment.documentId !== item.documentId
+      );
+      this.detailObj.attachedPhotos = this.items;
+      if (this.detailObj.propertyClass == PropertyTypeEnums.APARTMENT) {
+        this.updateApartment(this.detailObj);
+      } else if (this.detailObj.propertyClass == PropertyTypeEnums.HOUSE) {
+        this.updateHouse(this.detailObj);
+      } else if (this.detailObj.propertyClass == PropertyTypeEnums.LAND) {
+        this.updateLand(this.detailObj);
+      }
+    },
+
+    updateApartment(requestObj) {
+      const options = {
+        data: requestObj,
+      };
+
+      Service.updateApartment(
+        options,
+        (res) => {
+          if (res.data) {
+            this.Alert.success("Image Deleted!", false);
+            this.setProcessing(false);
+          }
+        },
+        (err) => {
+          console.log(err);
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+          this.setProcessing(false);
+        }
+      );
+    },
+    updateHouse(requestObj) {
+      const options = {
+        data: requestObj,
+      };
+
+      Service.updateHouse(
+        options,
+        (res) => {
+          if (res.data) {
+            this.Alert.success("Image Deleted!", false);
+            this.setProcessing(false);
+          }
+        },
+        (err) => {
+          console.log(err);
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+          this.setProcessing(false);
+        }
+      );
+    },
+    updateLand(requestObj) {
+      const options = {
+        data: requestObj,
+      };
+
+      Service.updateLand(
+        options,
+        (res) => {
+          if (res.data) {
+            this.Alert.success("Image Deleted!", false);
+            this.setProcessing(false);
+          }
+        },
+        (err) => {
+          console.log(err);
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+          this.setProcessing(false);
+        }
+      );
     },
   },
   mounted() {

@@ -53,18 +53,45 @@
                     :key="`${section}:${clause.name}`"
                   >
                     <v-col class="pa-0" cols="12">
-                      <v-checkbox
-                        v-model="sectionSelections[section]"
-                        :label="getReadableCommonName(clause.name)"
-                        :value="`${section}:${clause.name}`"
+                      <v-row
+                        no-gutters
                         dense
-                        hide-details
-                      />
+                        style="
+                          display: flex;
+                          justify-content: space-between;
+                          align-items: center;
+                        "
+                      >
+                        <v-checkbox
+                          v-model="sectionSelections[section]"
+                          :label="getReadableCommonName(clause.name)"
+                          :value="`${section}:${clause.name}`"
+                          :color="primaryColor"
+                          dense
+                          hide-details
+                        />
+                        <v-btn
+                          v-if="
+                            sectionSelections[section]?.includes(
+                              `${section}:${clause.name}`
+                            )
+                          "
+                          density="compact"
+                          @click="editClause(`${section}:${clause.name}`)"
+                        >
+                          {{
+                            selectedEditClause == `${section}:${clause.name}`
+                              ? "Stop Editting"
+                              : "Edit"
+                          }}
+                        </v-btn>
+                      </v-row>
+
                       <v-textarea
                         v-if="
                           sectionSelections[section]?.includes(
                             `${section}:${clause.name}`
-                          )
+                          ) && selectedEditClause == `${section}:${clause.name}`
                         "
                         v-model="editedClauses[`${section}:${clause.name}`]"
                         auto-grow
@@ -98,7 +125,7 @@
           style="display: flex; align-items: center; justify-content: center"
         >
           <v-btn variant="outlined" @click="handleViewDocument">{{
-            this.id ? "Update" : "Save"
+            this.id ? "Recreate" : "Save"
           }}</v-btn>
         </v-card-actions>
       </v-card>
@@ -117,6 +144,7 @@
   
   <script>
 import RichTextEditorPopup from "../popups/RichTextEditorPopup.vue";
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import {
   CommonEnums,
   RichTextEditorEnums,
@@ -136,6 +164,7 @@ export default {
   },
   data() {
     return {
+      primaryColor: ColorVariables.mainTxtColor,
       RichTextEditorEnums,
       internalDialog: this.modelValue,
       sectionFirstClauses: [],
@@ -151,6 +180,7 @@ export default {
       showRichTextEditorPopupEdit: false,
       sectionKeys: ["First", "Second", "Third"],
       type: null,
+      selectedEditClause: null,
     };
   },
   computed: {
@@ -387,6 +417,13 @@ export default {
       text = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
 
       return text;
+    },
+    editClause(name) {
+      if (this.selectedEditClause == name) {
+        this.selectedEditClause = null;
+      } else {
+        this.selectedEditClause = name;
+      }
     },
   },
 };

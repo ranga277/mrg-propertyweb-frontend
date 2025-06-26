@@ -179,9 +179,40 @@
               </v-col>
             </v-row>
 
-            <!-- <v-row class="d-flex mt-1" no-gutters>
+             <v-row class="d-flex">
+              <v-col cols="8" class="d-flex">
+                <label class="mr-3"><strong>Invitee</strong></label>
+                <!-- 
+           <input type="text" placeholder="" v-model="eventData.Invitee"  class="rounded-lg pa-2" 
+                  style="
+                    width: 280px;
+                    height: 40px;
+                    border: none;
+                    outline: none;
+                    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+                   
+                  " /> -->
+
+                <v-text-field
+                  v-model="inputEmail"
+                  label="Enter a Email"
+                  clearable
+                  :rules="emailRules"
+                ></v-text-field>
+                <v-btn
+                  color="primary"
+                  @click="addInvitee"
+                  class="ma-2"
+                  :disabled="!isEmailValid"
+                  >Add</v-btn
+                >
+              </v-col>
+            </v-row>
+
+            <v-row class="d-flex mt-1" no-gutters>
                 <v-col cols="12" class="d-flex align-center">
                   <v-chip-group>
+                    
                     <v-chip
                       v-for="(invitee, index) in eventData.inviteesList"
                       :key="invitee.email"
@@ -192,7 +223,7 @@
                     </v-chip>
                   </v-chip-group>
                 </v-col>
-              </v-row> -->
+              </v-row>
 
             <!-- Location Selection -->
             <!-- <v-row class="d-flex ma-1">
@@ -277,7 +308,8 @@
               <div class="mr-3 d-flex align-center">
                 <label class="mr-r"
                   ><strong
-                    ><span class="mr-1">Buyer Meeting Location</span>
+                    ><span class="mr-1" v-if="propertyDetailObj.rentOrSell === 'RENT'">Tenant Meeting Location</span>
+                    <span class="mr-1" v-else>Buyer Meeting Location</span>
                     <!-- <span style="color: red">*</span> -->
                   </strong></label
                 >
@@ -369,7 +401,7 @@
                   <v-expansion-panel-text>
                     <v-radio-group v-model="eventData.selectedCalendar">
                       <v-radio
-                        v-for="(calendar, index) in calanderList"
+                        v-for="(calendar, index) in calendarList"
                         :key="index"
                         :label="calendar.summary"
                         :value="calendar.id"
@@ -545,7 +577,7 @@ export default {
   props: {
     dialogVisible: Boolean,
     propertyDetailObj: Object,
-    calanderList: Array,
+    calendarList: Array,
     appointmentDetails: Object,
   },
   mounted() {},
@@ -606,11 +638,13 @@ export default {
     //   }
     // },
     selectedLocation(newVal) {
+        
+
       if (newVal === "bimsaraHO") {
         this.buyerLocationObj.locationLatitude = 6.918645239515895;
         this.buyerLocationObj.locationLongitude = 79.89480650658733;
 
-        const locationLinePrefix = "<b>- Buyer meeting location :</b> ";
+        const locationLinePrefix = this.propertyDetailObj.rentOrSell === 'RENT'? "<b>- Tenant meeting location :</b> " : "<b>- Buyer meeting location :</b> ";
         const locationLine = `${locationLinePrefix}Bimsara HO`;
 
         const lines = this.eventData.description
@@ -640,7 +674,7 @@ export default {
           localAuthorityArea: "",
         };
 
-        const locationLinePrefix = "<b>- Buyer meeting location :</b> ";
+        const locationLinePrefix = this.propertyDetailObj.rentOrSell === 'RENT'? "<b>- Tenant meeting location :</b> " : "<b>- Buyer meeting location :</b> ";
 
         const lines = this.eventData.description
           ? this.eventData.description.split("<br>")
@@ -714,12 +748,24 @@ export default {
         this.propertyDetailObj.locationLongitude;
       const googleMapsLink = `https://www.google.com/maps?q=${this.eventData.requestObj.locationLatitude},${this.eventData.requestObj.locationLongitude}`;
 
-      this.eventData.description =
+      if( this.propertyDetailObj.rentOrSell === 'SELL'){
+         this.eventData.description =
         `<b>- Location Pin :</b> <a href="${googleMapsLink}" target="_blank">${googleMapsLink}</a><br>` +
         `<b>- Address:</b> ${dataObj.address}<br>` +
         `<b>- Inspection details:</b> ${dataObj.inspectionDetails}<br>` +
         `<b>- Property ID:</b> ${dataObj.propertyId}<br>` +
         `<b>- Buyer details:</b> ${dataObj.buyer}<br>`;
+
+      }else{
+         this.eventData.description =
+        `<b>- Location Pin :</b> <a href="${googleMapsLink}" target="_blank">${googleMapsLink}</a><br>` +
+        `<b>- Address:</b> ${dataObj.address}<br>` +
+        `<b>- Inspection details:</b> ${dataObj.inspectionDetails}<br>` +
+        `<b>- Property ID:</b> ${dataObj.propertyId}<br>` +
+        `<b>- Tenant details:</b> ${dataObj.buyer}<br>`;
+      }
+
+     
       // `- Meeting Location: ${dataObj.meetingLocation}`;
 
       // if (this.appointmentDetails.buyer.buyerEmails.length > 0) {
@@ -790,16 +836,16 @@ export default {
     //     }
     //   );
     // },
-    // addInvitee() {
-    //   this.eventData.inviteesList = this.eventData.inviteesList || [];
-    //   if (this.inputEmail.trim() !== "") {
-    //     this.eventData.inviteesList.push({ email: this.inputEmail });
-    //     this.inputEmail = ""; // Clear the input field after adding
-    //   }
-    // },
-    // removeInvitee(index) {
-    //   this.eventData.inviteesList.splice(index, 1); // Remove item by index
-    // },
+    addInvitee() {
+      this.eventData.inviteesList = this.eventData.inviteesList || [];
+      if (this.inputEmail.trim() !== "") {
+        this.eventData.inviteesList.push({ email: this.inputEmail });
+        this.inputEmail = ""; // Clear the input field after adding
+      }
+    },
+    removeInvitee(index) {
+      this.eventData.inviteesList.splice(index, 1); // Remove item by index
+    },
 
     resetForm() {
       this.localDialogVisible = false;
@@ -940,7 +986,8 @@ export default {
 
       let locationLinePrefix = "";
       if (this.selectedLocationType === "BUYER") {
-        locationLinePrefix = "<b>- Buyer meeting location :</b> ";
+        // locationLinePrefix = "<b>- Buyer meeting location :</b> ";
+        locationLinePrefix = this.propertyDetailObj.rentOrSell === 'RENT'? "<b>- Tenant meeting location :</b> " : "<b>- Buyer meeting location :</b> "
       } else if (this.selectedLocationType === "DEFAULT") {
         locationLinePrefix = "<b>- Location Pin :</b> ";
       }

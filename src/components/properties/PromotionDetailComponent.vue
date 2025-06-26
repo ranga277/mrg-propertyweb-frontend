@@ -72,15 +72,14 @@
                             {{ item.tabName }}
                           </span>
                           <div>
-                            <v-chip
+                            <!-- <v-chip
                               v-chip
-                              :color="primaryBtnColor"
                               text-color="white"
                               size="x-small"
                               class="mr-0"
-                            >
-                              {{ getSelectedTypeCount(item.type) }}
-                            </v-chip>
+                            > -->
+                              <span>{{ getSelectedTypeCount(item.type) }} </span>
+                            <!-- </v-chip> -->
                             <v-icon class="ml-2 mr-0">mdi-chevron-right</v-icon>
                           </div>
                         </div>
@@ -835,7 +834,7 @@ export default {
     unsavedPromotion(isUnsavedPromotion) {
       this.isUnsavedPromotion = isUnsavedPromotion;
       if(isUnsavedPromotion) {
-        this.$emit("Unsaved-changes", true);
+        this.$emit("Unsaved-changes", isUnsavedPromotion);
       }
       
     },

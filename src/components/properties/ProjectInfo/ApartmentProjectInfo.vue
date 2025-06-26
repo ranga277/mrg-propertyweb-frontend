@@ -1,18 +1,24 @@
 <template>
-  <v-col class="pa-0" style="
+  <v-col
+    class="pa-0"
+    style="
       display: flex;
       flex-direction: column;
       gap: 4px;
       height: 100px;
       flex: 1 0 auto;
-    ">
-    <v-row class="rowContainerWrapper" style="
+    "
+  >
+    <v-row
+      class="rowContainerWrapper"
+      style="
         display: flex;
         align-items: center;
         justify-content: space-between;
         flex: 0;
         border-bottom: 1px solid black;
-      ">
+      "
+    >
       <div style="font-weight: bold; font-size: 20px">General Details</div>
     </v-row>
     <div style="display: flex; flex-direction: column; gap: 4px">
@@ -61,7 +67,12 @@
         </v-col>
       </v-row>
       <v-row class="rowContainerWrapper">
-        <v-col class="pa-0 text-label-style" cols="12" md="2" style="align-self: center">
+        <v-col
+          class="pa-0 text-label-style"
+          cols="12"
+          md="2"
+          style="align-self: center"
+        >
           <div>Location</div>
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
@@ -70,52 +81,84 @@
               :
               {{
                 dataObj.province &&
-                  dataObj.district &&
-                  dataObj.locationCity &&
-                  dataObj.dsDivision
+                dataObj.district &&
+                dataObj.locationCity &&
+                dataObj.dsDivision
                   ? dataObj.province +
-                  ", " +
-                  dataObj.district +
-                  " District, " +
-                  dataObj.locationCity +
-                  " City, " +
-                  dataObj.dsDivision +
-                  " District Secretory Division"
+                    ", " +
+                    dataObj.district +
+                    " District, " +
+                    dataObj.locationCity +
+                    " City, " +
+                    dataObj.dsDivision +
+                    " District Secretory Division"
                   : "---"
               }}
             </div>
 
             <div>
-              <v-btn v-if="
-                isPublic == false ||
-                (isPublic &&
-                  unitRequestObj &&
-                  unitRequestObj.isLocationCanShare)
-              " :color="primaryColor" @click="
-                  viewLocation
-                " variant="outlined">
+              <v-btn
+                v-if="
+                  isPublic == false ||
+                  (isPublic &&
+                    unitRequestObj &&
+                    unitRequestObj.isLocationCanShare)
+                "
+                :color="primaryColor"
+                size="small"
+                @click="viewLocation"
+                variant="outlined"
+              >
                 <v-icon left>mdi-map-marker</v-icon>
                 View
               </v-btn>
             </div>
-
             <div>
-              <v-btn v-if="
-                isPublic == false ||
-                (isPublic &&
-                  unitRequestObj &&
-                  unitRequestObj.isLocationCanShare)
-              " :color="primaryColor" style="color: white" @click="
+              <v-btn
+                v-if="
+                  isPublic == false ||
+                  (isPublic &&
+                    unitRequestObj &&
+                    unitRequestObj.isLocationCanShare)
+                "
+                :color="primaryColor"
+                style="color: white"
+                size="small"
+                @click="
                   copyLocation(
                     dataObj.locationLatitude,
                     dataObj.locationLongitude
                   )
-                  " outlined>
+                "
+                outlined
+              >
                 <v-icon left>mdi-content-copy</v-icon>
                 {{ buttonText }}
               </v-btn>
             </div>
-
+            <div>
+              <v-btn
+                v-if="
+                  isPublic == false ||
+                  (isPublic &&
+                    unitRequestObj &&
+                    unitRequestObj.isLocationCanShare)
+                "
+                :color="primaryColor"
+                style="color: white"
+                size="small"
+                @click="
+                  goToLocation(
+                    dataObj.locationLatitude,
+                    dataObj.locationLongitude
+                  )
+                "
+                outlined
+              >
+                <v-icon left>mdi-map-marker</v-icon>
+                Open in Maps
+              </v-btn>
+            </div>
           </div>
         </v-col>
       </v-row>
@@ -132,9 +175,18 @@
       <v-row class="rowContainerWrapper" v-if="dataObj.landmarks.length > 0">
         <v-col class="pa-0" cols="12" md="5">
           <div class="text-label-style">Landmarks</div>
-          <v-card class="main-v-card-border-color-class pa-2 list-wrapper-background-color my-2" variant="outlined">
-            <v-data-table density="compact" :headers="landmarksHeaders" :items="dataObj.landmarks" :fixed-header="true"
-              class="custom-table" hide-default-footer>
+          <v-card
+            class="main-v-card-border-color-class pa-2 list-wrapper-background-color my-2"
+            variant="outlined"
+          >
+            <v-data-table
+              density="compact"
+              :headers="landmarksHeaders"
+              :items="dataObj.landmarks"
+              :fixed-header="true"
+              class="custom-table"
+              hide-default-footer
+            >
               <template v-slot:[`item.name`]="{ item }">
                 {{ item.name }}
               </template>
@@ -149,9 +201,18 @@
       <v-row class="rowContainerWrapper" v-if="dataObj.towns.length > 0">
         <v-col class="pa-0" cols="12" md="5">
           <div class="text-label-style">Towns</div>
-          <v-card class="main-v-card-border-color-class pa-2 list-wrapper-background-color my-2" variant="outlined">
-            <v-data-table density="compact" :headers="townsHeaders" :items="dataObj.towns" :fixed-header="true"
-              class="custom-table" hide-default-footer>
+          <v-card
+            class="main-v-card-border-color-class pa-2 list-wrapper-background-color my-2"
+            variant="outlined"
+          >
+            <v-data-table
+              density="compact"
+              :headers="townsHeaders"
+              :items="dataObj.towns"
+              :fixed-header="true"
+              class="custom-table"
+              hide-default-footer
+            >
               <template v-slot:[`item.name`]="{ item }">
                 {{ item.name }}
               </template>
@@ -167,9 +228,18 @@
         <v-col class="pa-0" cols="12" md="5">
           <div class="text-label-style">Bus Stops</div>
 
-          <v-card class="main-v-card-border-color-class pa-2 list-wrapper-background-color my-2" variant="outlined">
-            <v-data-table density="compact" :headers="busStopsHeaders" :items="dataObj.busStops" :fixed-header="true"
-              class="custom-table" hide-default-footer>
+          <v-card
+            class="main-v-card-border-color-class pa-2 list-wrapper-background-color my-2"
+            variant="outlined"
+          >
+            <v-data-table
+              density="compact"
+              :headers="busStopsHeaders"
+              :items="dataObj.busStops"
+              :fixed-header="true"
+              class="custom-table"
+              hide-default-footer
+            >
               <template v-slot:[`item.name`]="{ item }">
                 {{ item.name }}
               </template>
@@ -181,13 +251,25 @@
         </v-col>
       </v-row>
 
-      <v-row class="rowContainerWrapper" v-if="dataObj.railwayStations.length > 0">
+      <v-row
+        class="rowContainerWrapper"
+        v-if="dataObj.railwayStations.length > 0"
+      >
         <v-col class="pa-0" cols="12" md="5">
           <div class="text-label-style">Railway Stations</div>
 
-          <v-card class="main-v-card-border-color-class pa-2 list-wrapper-background-color my-2" variant="outlined">
-            <v-data-table density="compact" :headers="railwayStationsHeaders" :items="dataObj.railwayStations"
-              :fixed-header="true" class="custom-table" hide-default-footer>
+          <v-card
+            class="main-v-card-border-color-class pa-2 list-wrapper-background-color my-2"
+            variant="outlined"
+          >
+            <v-data-table
+              density="compact"
+              :headers="railwayStationsHeaders"
+              :items="dataObj.railwayStations"
+              :fixed-header="true"
+              class="custom-table"
+              hide-default-footer
+            >
               <template v-slot:[`item.name`]="{ item }">
                 {{ item.name }}
               </template>
@@ -199,12 +281,24 @@
         </v-col>
       </v-row>
 
-      <v-row class="rowContainerWrapper" v-if="dataObj.metroStations.length > 0">
+      <v-row
+        class="rowContainerWrapper"
+        v-if="dataObj.metroStations.length > 0"
+      >
         <v-col class="pa-0" cols="12" md="5">
           <div class="text-label-style">Metro Stations</div>
-          <v-card class="main-v-card-border-color-class pa-2 list-wrapper-background-color my-2" variant="outlined">
-            <v-data-table density="compact" :headers="metroStationsHeaders" :items="dataObj.metroStations"
-              :fixed-header="true" class="custom-table" hide-default-footer>
+          <v-card
+            class="main-v-card-border-color-class pa-2 list-wrapper-background-color my-2"
+            variant="outlined"
+          >
+            <v-data-table
+              density="compact"
+              :headers="metroStationsHeaders"
+              :items="dataObj.metroStations"
+              :fixed-header="true"
+              class="custom-table"
+              hide-default-footer
+            >
               <template v-slot:[`item.name`]="{ item }">
                 {{ item.name }}
               </template>
@@ -309,99 +403,157 @@
       </v-row>
 
       <v-row class="rowContainerWrapper">
-        <v-col class="pa-0 text-label-style" cols="12" md="2" style="align-self: center">
+        <v-col
+          class="pa-0 text-label-style"
+          cols="12"
+          md="2"
+          style="align-self: center"
+        >
           <div>Parking</div>
         </v-col>
-        <v-col class="pa-0" cols="12" md="10" style="display: flex; align-items: center; gap: 5px">
+        <v-col
+          class="pa-0"
+          cols="12"
+          md="10"
+          style="display: flex; align-items: center; gap: 5px"
+        >
           :
           <div class="d-flex align-center" style="gap: 3%; width: 100%">
-            <div class="d-flex align-center" v-for="(item, idx) in dataObj.parking" :key="idx">
+            <div
+              class="d-flex align-center"
+              v-for="(item, idx) in dataObj.parking"
+              :key="idx"
+            >
               <div>{{ item.name }}</div>
-              <v-checkbox v-model="item.selected" hide-details density="compact" readonly
-                :color="primaryColor"></v-checkbox>
+              <v-checkbox
+                v-model="item.selected"
+                hide-details
+                density="compact"
+                readonly
+                :color="primaryColor"
+              ></v-checkbox>
             </div>
           </div>
         </v-col>
       </v-row>
     </div>
-    <v-row class="rowContainerWrapper" style="
+    <v-row
+      class="rowContainerWrapper"
+      style="
         display: flex;
         align-items: center;
         justify-content: space-between;
         flex: 0;
         border-bottom: 1px solid black;
-      ">
+      "
+    >
       <div style="font-weight: bold; font-size: 20px">Common Facilities</div>
     </v-row>
     <div>
-      <div v-if="
-        dataObj.commonFacilities.filter((item) => item.selected).length > 0
-      " style="
+      <div
+        v-if="
+          dataObj.commonFacilities.filter((item) => item.selected).length > 0
+        "
+        style="
           display: grid;
           grid-template-columns: 1fr 1fr 1fr 1fr;
           row-gap: 5px;
           column-gap: 5px;
-        ">
-        <div v-for="(item, idx) in dataObj.commonFacilities.filter(
-          (item) => item.selected
-        )" :key="idx" class="d-flex align-center">
-          <v-checkbox readonly v-model="item.selected" hide-details density="compact"
-            :color="primaryColor"></v-checkbox>
+        "
+      >
+        <div
+          v-for="(item, idx) in dataObj.commonFacilities.filter(
+            (item) => item.selected
+          )"
+          :key="idx"
+          class="d-flex align-center"
+        >
+          <v-checkbox
+            readonly
+            v-model="item.selected"
+            hide-details
+            density="compact"
+            :color="primaryColor"
+          ></v-checkbox>
           <div>{{ item.name }}</div>
         </div>
       </div>
-      <div v-else style="
+      <div
+        v-else
+        style="
           text-align: center;
           border-radius: 10px;
           border: 1px solid #d3d3d3;
-        ">
+        "
+      >
         No data available
       </div>
     </div>
-    <v-row class="rowContainerWrapper" style="
+    <v-row
+      class="rowContainerWrapper"
+      style="
         display: flex;
         align-items: center;
         justify-content: space-between;
         flex: 0;
         border-bottom: 1px solid black;
-      ">
+      "
+    >
       <div style="font-weight: bold; font-size: 20px" class="">
         Recreational Facilities
       </div>
     </v-row>
     <div>
-      <div v-if="
-        dataObj.additionalFeatures.filter((item) => item.selected).length > 0
-      " style="
+      <div
+        v-if="
+          dataObj.additionalFeatures.filter((item) => item.selected).length > 0
+        "
+        style="
           display: grid;
           grid-template-columns: 1fr 1fr 1fr 1fr;
           row-gap: 5px;
           column-gap: 5px;
-        ">
-        <div v-for="(item, idx) in dataObj.additionalFeatures.filter(
-          (item) => item.selected
-        )" :key="idx" class="d-flex align-center">
-          <v-checkbox readonly v-model="item.selected" hide-details density="compact"
-            :color="primaryColor"></v-checkbox>
+        "
+      >
+        <div
+          v-for="(item, idx) in dataObj.additionalFeatures.filter(
+            (item) => item.selected
+          )"
+          :key="idx"
+          class="d-flex align-center"
+        >
+          <v-checkbox
+            readonly
+            v-model="item.selected"
+            hide-details
+            density="compact"
+            :color="primaryColor"
+          ></v-checkbox>
           <div>{{ item.name }}</div>
         </div>
       </div>
-      <div v-else style="
+      <div
+        v-else
+        style="
           text-align: center;
           border-radius: 10px;
           border: 1px solid #d3d3d3;
-        ">
+        "
+      >
         No data available
       </div>
     </div>
 
-    <v-row class="rowContainerWrapper" style="
+    <v-row
+      class="rowContainerWrapper"
+      style="
         display: flex;
         align-items: center;
         justify-content: space-between;
         flex: 0;
         border-bottom: 1px solid black;
-      ">
+      "
+    >
       <div style="font-weight: bold; font-size: 20px" class="">
         Tower Details
       </div>
@@ -422,28 +574,49 @@
       </v-col>
     </v-row>
     <div>
-      <v-col v-for="(item, idx) in filterTowers(dataObj.towers, selectedTower)" cols="12" md="12" :key="idx"
-        class="main-v-card-border-color-class list-wrapper-background-color mb-3 pa-3" style="
+      <v-col
+        v-for="(item, idx) in filterTowers(dataObj.towers, selectedTower)"
+        cols="12"
+        md="12"
+        :key="idx"
+        class="main-v-card-border-color-class list-wrapper-background-color mb-3 pa-3"
+        style="
           display: flex;
           flex-direction: column;
           gap: 10px;
           border-radius: 5px;
-        ">
+        "
+      >
         <v-row class="rowContainerWrapper pa-0">
-          <v-col class="pa-0 text-label-style" cols="12" md="2" style="align-self: center">
-            <div>Tower No. or Name </div>
+          <v-col
+            class="pa-0 text-label-style"
+            cols="12"
+            md="2"
+            style="align-self: center"
+          >
+            <div>Tower No. or Name</div>
           </v-col>
           <v-col class="pa-0 text-value-style" cols="12" md="2">
             : {{ item.name ? item.name : "---" }}
           </v-col>
-          <v-col class="pa-0 pl-4 text-label-style" cols="12" md="2" style="align-self: center">
-            <div>No. of Floors </div>
+          <v-col
+            class="pa-0 pl-4 text-label-style"
+            cols="12"
+            md="2"
+            style="align-self: center"
+          >
+            <div>No. of Floors</div>
           </v-col>
           <v-col class="pa-0 text-value-style" cols="12" md="2">
             : {{ item.noOfFloors ? item.noOfFloors : "---" }}
           </v-col>
-          <v-col class="pa-0 pl-4 text-label-style" cols="12" md="2" style="align-self: center">
-            <div>Elevators </div>
+          <v-col
+            class="pa-0 pl-4 text-label-style"
+            cols="12"
+            md="2"
+            style="align-self: center"
+          >
+            <div>Elevators</div>
           </v-col>
           <v-col class="pa-0 text-value-style" cols="12" md="2">
             : {{ item.noOfElevators ? item.noOfElevators : "---" }}
@@ -452,49 +625,67 @@
 
         <v-row class="rowContainerWrapper">
           <v-col class="pa-0 text-label-style" cols="12" md="2">
-            <div>Deed Status </div>
+            <div>Deed Status</div>
           </v-col>
           <v-col class="pa-0 text-value-style" cols="12" md="2">
             : {{ item.deedStatus ? item.deedStatus : "---" }}
           </v-col>
           <v-col class="pa-0 pl-4 text-label-style" cols="12" md="2">
-            <div>Age </div>
+            <div>Age</div>
           </v-col>
           <v-col class="pa-0 text-value-style" cols="12" md="2">
-            : {{ item.yearOfConstruction ? claculateAge(item.yearOfConstruction) : "---" }}
+            :
+            {{
+              item.yearOfConstruction
+                ? claculateAge(item.yearOfConstruction)
+                : "---"
+            }}
           </v-col>
         </v-row>
 
-        <v-row class="rowContainerWrapper" style="display: flex; flex-direction: column">
+        <v-row
+          class="rowContainerWrapper"
+          style="display: flex; flex-direction: column"
+        >
           <div style="border-bottom: 1px solid black">
             Tower Based Facilities
           </div>
 
-          <div v-if="item.features && item.features.length > 0" style="
-                display: grid;
-                grid-template-columns: 1fr 1fr 1fr 1fr;
-                row-gap: 5px;
-                column-gap: 5px;
-              ">
+          <div
+            v-if="item.features && item.features.length > 0"
+            style="
+              display: grid;
+              grid-template-columns: 1fr 1fr 1fr 1fr;
+              row-gap: 5px;
+              column-gap: 5px;
+            "
+          >
             <div v-for="(item, idx) in item.features" :key="idx">
               <span class="d-flex align-center">
-                <v-checkbox v-model="item.selected" hide-details density="compact" :color="primaryColor"
-                  readonly></v-checkbox>
+                <v-checkbox
+                  v-model="item.selected"
+                  hide-details
+                  density="compact"
+                  :color="primaryColor"
+                  readonly
+                ></v-checkbox>
                 <div>{{ item.name }}</div>
               </span>
-
             </div>
           </div>
           <div v-else style="padding-top: 5px">No tower based facilities</div>
-
-
         </v-row>
       </v-col>
     </div>
   </v-col>
-  <ViewAcceptableLocationDialog :title="'View Project Location'" :isRadiusInputAvailable="false"
-    :showLocationsDialog="showLocationsDialog" :locationPinsLimit="1" :selectedLocationObj="selectedLocationObj"
-    @close-dialog-view-location="closeViewLocationsDialog" />
+  <ViewAcceptableLocationDialog
+    :title="'View Project Location'"
+    :isRadiusInputAvailable="false"
+    :showLocationsDialog="showLocationsDialog"
+    :locationPinsLimit="1"
+    :selectedLocationObj="selectedLocationObj"
+    @close-dialog-view-location="closeViewLocationsDialog"
+  />
 </template>
 
 <script>
@@ -618,6 +809,15 @@ export default {
       this.showLocationsDialog = false;
       this.selectedLocationObj = {};
     },
+    goToLocation(locationLatitude, locationLongitude) {
+      if (!locationLatitude || !locationLongitude) {
+        console.error("Invalid latitude or longitude");
+        return;
+      }
+
+      const googleMapsLink = `https://www.google.com/maps?q=${locationLatitude},${locationLongitude}`;
+      window.open(googleMapsLink, "_blank");
+    },
     copyLocation(locationLatitude, locationLongitude) {
       if (!locationLatitude || !locationLongitude) {
         console.error("Invalid latitude or longitude");
@@ -718,9 +918,9 @@ export default {
       const currentDate = new Date();
       var diffYears = currentDate.getFullYear() - year;
       if (diffYears == 0) {
-        diffYears = "< 1"
+        diffYears = "< 1";
       }
-      return (diffYears + " Years");
+      return diffYears + " Years";
     },
   },
   created() {

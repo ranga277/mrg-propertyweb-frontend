@@ -31,7 +31,7 @@
                 </div>
               </div>
             </v-col>
-            <v-col cols="3" class="pb-0">
+            <!-- <v-col cols="3" class="pb-0">
               <div
                 style="
                   display: flex;
@@ -45,8 +45,20 @@
                   {{ requirementObj.email ? requirementObj.email : "---" }}
                 </div>
               </div>
-            </v-col>
+            </v-col> -->
             <v-col cols="3" class="pb-0">
+              <v-row
+              class="mx-0 mb-0 mt-1"
+            >
+              <v-btn
+                variant="outlined"
+                @click="openBuyerRequirmentsDialog"
+                density="compact"
+                >View</v-btn
+              >
+            </v-row>
+             </v-col>
+            <!-- <v-col cols="3" class="pb-0">
               <div
                 style="
                   display: flex;
@@ -73,8 +85,8 @@
                   }}
                 </div>
               </div>
-            </v-col>
-            <v-col cols="3" class="pb-0">
+            </v-col> -->
+            <!-- <v-col cols="3" class="pb-0">
               <div
                 style="
                   display: flex;
@@ -92,8 +104,8 @@
                   }}
                 </div>
               </div>
-            </v-col>
-            <v-col cols="3" class="pb-0">
+            </v-col> -->
+            <!-- <v-col cols="3" class="pb-0">
               <div
                 style="
                   display: flex;
@@ -111,8 +123,8 @@
                   }}
                 </div>
               </div>
-            </v-col>
-            <v-col cols="3" class="pb-0">
+            </v-col> -->
+            <!-- <v-col cols="3" class="pb-0">
               <div
                 style="
                   display: flex;
@@ -133,8 +145,8 @@
                   }}
                 </div>
               </div>
-            </v-col>
-            <v-col cols="3" class="pb-0">
+            </v-col> -->
+            <!-- <v-col cols="3" class="pb-0">
               <div
                 style="
                   display: flex;
@@ -152,8 +164,8 @@
                   }}
                 </div>
               </div>
-            </v-col>
-            <v-col cols="3" class="pb-0">
+            </v-col> -->
+            <!-- <v-col cols="3" class="pb-0">
               <div
                 style="
                   display: flex;
@@ -179,7 +191,7 @@
                         ? requirementObj.furnishing.join(",")
                         : "---"
                       : "---"
-                  }}
+                  }} -->
                   <!-- <div
                           :disabled="loadingData"
                           style="
@@ -191,10 +203,16 @@
                         >
                           view
                         </div> -->
-                </div>
+                <!-- </div>
               </div>
+            </v-col> -->
+
+             <v-col cols="3">
+              <v-btn @click="openRecordings" style="height: 28px">
+                Recordings : {{ requirementObj.attachments?.length }}
+              </v-btn>
             </v-col>
-            <v-col cols="9">
+            <v-col cols="6">
               <div
                 style="
                   display: flex;
@@ -224,6 +242,7 @@
                 </div>
               </div>
             </v-col>
+           
           </v-row>
         </div>
       </div>
@@ -367,16 +386,20 @@
                 :items-per-page="itemsPerPage"
                 class="custom-table"
                 hide-default-footer
+                density="compact"                
                 @click:row="openSelectedRowDialog"
               >
-                <template v-slot:[`item.imageUrl`]="{ item }">
+                <!-- <template v-slot:[`item.imageUrl`]="{ item }">
                   <TableThumbnailImageComponent :item="item" />
-                </template>
+                </template> -->
                 <template v-slot:[`item.status`]="{ item }">
                   {{ underScoreRemove(item.status) }}
                 </template>
                 <template v-slot:[`item.shareInterestStatus`]="{ item }">
                   {{ underScoreRemove(item.shareInterestStatus) }}
+                </template>
+                <template v-slot:[`item.createdAtReadable`]="{ item }">
+                    {{ (item.createdAtReadable)}}
                 </template>
                 <template v-slot:[`item.locationCity`]="{ item }">
                   {{ item.locationCity ? item.locationCity : "---" }}
@@ -409,6 +432,7 @@
                     >
                     <v-btn
                       rounded
+                      density="compact"
                       variant="outlined"
                       :color="btnColor"
                       v-if="
@@ -429,27 +453,78 @@
           </v-card>
         </div>
       </v-row>
-      <v-row
-        class="mx-0 mb-0 mt-2 py-2 main-v-card-border-color-class list-wrapper-background-color"
-        style="flex: 0; border-radius: 10px"
-        justify="center"
-        align="center"
-      >
-        <v-btn
-          class="main-btn-theme-class"
-          variant="outlined"
-          style="font-weight: 600; display: flex; background-color: white"
-          @click="openBuyerRequirmentsDialog"
-          >Matching Property List</v-btn
-        >
-      </v-row>
     </v-col>
   </v-row>
+  <v-dialog v-model="showDialog" max-width="500px" persistent>
+    <v-card class="pa-4" style="border-radius: 5px" height="700px">
+      <v-col class="pa-0">
+        <v-row
+          class="rowContainerWrapper pb-2"
+          style="display: flex; justify-content: space-between"
+        >
+          <div class="text-h6 font-weight-bold">
+            Recordings List<v-btn
+              class="ml-2"
+              @click="$refs.audioInput.click()"
+            >
+              Upload new
+            </v-btn>
+          </div>
+          <v-btn icon="mdi-close" size="30" @click="closeDialog"></v-btn>
+        </v-row>
+        <v-row
+          class="rowContainerWrapper"
+          align="center"
+          justify="space-between"
+        >
+          <!-- Hidden audio file input -->
+          <input
+            ref="audioInput"
+            type="file"
+            accept="audio/*"
+            style="display: none"
+            @change="handleFileUpload($event, 'audio')"
+          />
+        </v-row>
+
+        <!-- List of audio files -->
+        <v-row style="flex: 1" class="rowContainerWrapper mt-4" dense>
+          <v-col
+            v-for="(audio, index) in requirementObj.attachments"
+            :key="index"
+            cols="12"
+            class="d-flex"
+          >
+            <v-col class="pa-0">
+              <v-row class="rowContainerWrapper">
+                <div class="text-body-2 font-weight-medium mb-1">
+                  {{ audio.name || "Untitled Recording" }}
+                </div>
+              </v-row>
+              <v-row class="rowContainerWrapper" style="align-items: center">
+                <audio :src="getAudioUrl(audio)" controls style="flex: 1" />
+                <v-btn
+                  icon
+                  color="red"
+                  size="small"
+                  @click="deleteDocument(index, audio.documentId)"
+                  class="ml-2"
+                >
+                  <v-icon>mdi-delete</v-icon>
+                </v-btn>
+              </v-row>
+            </v-col>
+          </v-col>
+        </v-row>
+      </v-col>
+      <!-- Title and Upload Button -->
+    </v-card>
+  </v-dialog>
 </template>
 
 <script>
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
-import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
+// import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
 import { mapActions } from "vuex";
@@ -472,9 +547,9 @@ export default {
       itemsPerPage: 10,
       currentPage: 1,
       headers: [
-        { title: "Image", key: "imageUrl", width: "120px" },
+        // { title: "Image", key: "imageUrl", width: "120px" },
         { title: "ID", key: "propertyId" },
-        { title: "Date", key: "createdAtReadable" },
+        { title: "Date", key: "createdAtReadable", minWidth: "150px" },
         {
           title: "Property Category",
           key: "propertyClass",
@@ -505,6 +580,7 @@ export default {
         },
       ],
       items: [],
+      showDialog: false,
     };
   },
   props: {
@@ -527,7 +603,7 @@ export default {
     },
   },
   components: {
-    TableThumbnailImageComponent,
+    // TableThumbnailImageComponent,
   },
   created() {
     this.getBuyerRequirement();
@@ -668,7 +744,7 @@ export default {
               return b.createdAt - a.createdAt;
             });
             response.data.forEach((element) => {
-              element.createdAtReadable = CommonFunctions.getReadableDateTime(
+              element.createdAtReadable = CommonFunctions.getReadableDateOnly(
                 element.createdAt
               );
               if (element.previewImageUrl)
@@ -742,6 +818,146 @@ export default {
     filterStatusValueChanged() {},
     getWithCommas(data) {
       return CommonFunctions.numberWithCommas(data);
+    },
+    openRecordings() {
+      this.showDialog = true;
+    },
+    handleFileUpload(e, mediaType, type = "UPLOAD") {
+      const files = Array.from(e.target.files || e.dataTransfer.files); // Convert FileList to Array
+
+      if (!files.length) return;
+
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          // Add media type checks here if needed
+          if (type === "UPLOAD") {
+            this.uploadAttachment(file, mediaType);
+          } else if (type === "REPLACE") {
+            this.replaceImage(file, mediaType);
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+      //document.getElementById("attachmentAddButton").scrollIntoView();
+      // Reset the input so that re-selecting the same files triggers the change event again
+      e.target.value = "";
+    },
+    uploadAttachment(image, mediaType) {
+      this.setProcessing(true);
+      let formData = new FormData();
+      formData.append("name", image.name.slice(0, 17) + "...");
+      formData.append(
+        "description",
+        "Buyer Requirement: " + this.requirementObj.buyerRequirementId
+      );
+      if (image) {
+        formData.append("file", image);
+        formData.append("mediaType", mediaType);
+      }
+      formData.append("type", "BUYER_REQUIREMENT");
+      const options = {
+        data: formData,
+      };
+      Service.createDocument(
+        options,
+        (response) => {
+          if (response.status === 200) {
+            var obj = response.data;
+            const options = {
+              isThumb: true,
+              id: response.data.documentId,
+            };
+            obj.documentUrl =
+              Service.getMedia(options) + "&random=" + Math.random();
+
+            this.requirementObj.attachments.push(obj);
+            console.log("ATTACHMENTS", this.requirementObj.attachments);
+            this.updateBuyerRequirement();
+            this.setProcessing(false);
+            obj = {};
+          }
+        },
+        (error) => {
+          this.setProcessing(false);
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    deleteDocument(index, documentId) {
+      this.setProcessing(true);
+      const options = {
+        id: documentId,
+      };
+      Service.deleteDocument(
+        options,
+        (response) => {
+          if (response.status === 204) {
+            this.requirementObj.attachments.splice(index, 1);
+            this.updateBuyerRequirement();
+            this.setProcessing(false);
+          }
+        },
+        (error) => {
+          this.setProcessing(false);
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Error deleting attachment !",
+            true
+          );
+        }
+      );
+    },
+    closeDialog() {
+      this.showDialog = false;
+    },
+    updateBuyerRequirement() {
+      this.setProcessing(true);
+      //   this.inputObj.name = "RQ " + (this.requirementList.length + 1);
+      const options = {
+        data: this.requirementObj,
+      };
+
+      Service.updateBuyerRequirement(
+        options,
+        (response) => {
+          if (response.data) {
+            this.getBuyerRequirement();
+            EventBus.emit("refresh-buyer-requirement-list", {
+              id: response.data.buyerRequirementId,
+              transactionType: response.data.transactionType,
+            });
+          }
+        },
+        (error) => {
+          console.log("error", error);
+          this.setProcessing(false);
+        }
+      );
+    },
+    getAudioUrl(audio) {
+      if (!audio || !audio.documentId) return "";
+      this.setProcessing(true);
+      const options = {
+        isThumb: false,
+        id: audio.documentId,
+      };
+      var audioUrl = "";
+      try {
+        audioUrl = Service.getMedia(options);
+      } catch (e) {
+        console.error("Failed to load audio:", e);
+        audioUrl = ""; // or handle error
+      } finally {
+        this.setProcessing(false);
+      }
+      return audioUrl;
     },
   },
 };

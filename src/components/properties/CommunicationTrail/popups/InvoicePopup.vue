@@ -45,11 +45,11 @@
               style="font-weight: bold; display: flex; align-items: center"
             >
               Section 02 - Additional Clauses
-              <v-btn class="ml-2" @click="addItem('clause')">Add New</v-btn>
+              <!-- <v-btn class="ml-2" @click="addItem('clause')">Add New</v-btn> -->
             </v-row>
             <v-row class="rowContainerWrapper">
               <v-col class="pa-0" cols="12" md="12">
-                <v-card
+                <!-- <v-card
                   v-if="invoiceObject.additionalClauses.length > 0"
                   class="main-v-card-border-color-class pa-2 list-wrapper-background-color"
                   variant="outlined"
@@ -85,7 +85,21 @@
                       ></v-text-field>
                     </template>
                   </v-data-table>
-                </v-card>
+                </v-card> -->
+                <div
+                  style="display: flex; align-items: center"
+                  v-for="(clause, index) in invoiceObject.additionalClauses"
+                  :key="index"
+                >
+                  <v-checkbox
+                    :color="primaryColor"
+                    v-model="clause.checked"
+                    density="compact"
+                    hide-details
+                  >
+                  </v-checkbox>
+                  {{ clause.clause }}
+                </div>
 
                 <!-- <div v-else>No Landmarks Added</div> -->
               </v-col>
@@ -199,6 +213,19 @@
                       density="compact"
                       >Calculate</v-btn
                     >
+
+                    <v-btn
+                      v-if="idx !== 0"
+                      icon
+                      color="red"
+                      size="30"
+                      class="ml-2"
+                      @click="deleteItem(item, 'total')"
+                    >
+                      <v-icon size="20"
+                        >mdi-delete</v-icon
+                      >
+                    </v-btn>
                   </v-row>
                 </v-col>
                 <v-col class="pa-0" cols="12" v-if="item.text">
@@ -332,6 +359,7 @@
   
   <script>
 import RichTextEditorPopup from "./RichTextEditorPopup.vue";
+import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import {
   PropertyTypeEnums,
   // CommonEnums,
@@ -356,8 +384,22 @@ export default {
       internalDialog: this.modelValue,
       selectedItem: "",
       showRichTextEditorPopupEdit: false,
+      primaryColor: ColorVariables.mainTxtColor,
       invoiceObject: {
-        additionalClauses: [],
+        additionalClauses: [
+          { clause: "identifying and", checked: false },
+          { clause: "screening a qualified tenant,", checked: false },
+          {
+            clause: "preparing the inventory and a check-in condition report,",
+            checked: false,
+          },
+          { clause: "negotiating rental terms, and", checked: false },
+          {
+            clause: "liaising between the landlord, tenant and",
+            checked: false,
+          },
+          { clause: "appointed notaries", checked: false },
+        ],
         additionalExpenses: [],
         total: {
           totalText: null,
@@ -413,9 +455,10 @@ export default {
       this.$emit("closed");
     },
     addItem(type) {
-      if (type == "clause") {
-        this.invoiceObject.additionalClauses.push({ name: "" });
-      } else if (type == "expense") {
+      // if (type == "clause") {
+      //   this.invoiceObject.additionalClauses.push({ name: "" });
+      // } else
+      if (type == "expense") {
         this.invoiceObject.additionalExpenses.push({ name: "", value: 0 });
       } else if (type == "total") {
         this.invoiceObject.total.yearRange.push({
@@ -429,18 +472,28 @@ export default {
     },
     deleteItem(item, type) {
       switch (type) {
-        case "clause": {
-          const index = this.invoiceObject.additionalClauses.indexOf(item);
-          if (index > -1) {
-            this.invoiceObject.additionalClauses.splice(index, 1);
-          }
-          break;
-        }
+        // case "clause": {
+        //   const index = this.invoiceObject.additionalClauses.indexOf(item);
+        //   if (index > -1) {
+        //     this.invoiceObject.additionalClauses.splice(index, 1);
+        //   }
+        //   break;
+        // }
         case "expense": {
           const index = this.invoiceObject.additionalExpenses.indexOf(item);
           if (index > -1) {
             this.invoiceObject.additionalExpenses.splice(index, 1);
           }
+          break;
+        }
+
+        case "total": {
+          const index = this.invoiceObject.total.yearRange.indexOf(item);
+          if (index > -1) {
+            this.invoiceObject.total.yearRange.splice(index, 1);
+          }
+          // Recalculate IDs after deletion
+          this.calculateTotal(item);
           break;
         }
 
@@ -469,7 +522,21 @@ export default {
               this.invoiceObject = response.data[0].data.invoiceObject;
             } else {
               this.invoiceObject = {
-                additionalClauses: [],
+                additionalClauses: [
+                  { clause: "identifying and", checked: false },
+                  { clause: "screening a qualified tenant,", checked: false },
+                  {
+                    clause:
+                      "preparing the inventory and a check-in condition report,",
+                    checked: false,
+                  },
+                  { clause: "negotiating rental terms, and", checked: false },
+                  {
+                    clause: "liaising between the landlord, tenant and",
+                    checked: false,
+                  },
+                  { clause: "appointed notaries", checked: false },
+                ],
                 additionalExpenses: [],
                 total: {
                   totalText: null,
@@ -504,21 +571,24 @@ export default {
         const buyerName =
           this.selectedBuyer?.displayText.split("-")[0].trim() || "[Buyer]";
 
-        const clauseNames = this.invoiceObject.additionalClauses
-          .map((c) => c.name.trim())
+        var clauseList = this.invoiceObject.additionalClauses;
+        const clauseNames = clauseList
+          .filter((c) => c.checked) // only where checked is true
+          .map((c) => c.clause.trim()) // extract and trim the clause text
           .filter(Boolean);
 
-        let clauseTexts = "";
-        if (clauseNames.length === 1) {
-          clauseTexts = clauseNames[0];
-        } else if (clauseNames.length === 2) {
-          clauseTexts = `${clauseNames[0]} and ${clauseNames[1]}`;
-        } else if (clauseNames.length > 2) {
-          clauseTexts =
-            clauseNames.slice(0, -1).join(", ") +
-            ", and " +
-            clauseNames[clauseNames.length - 1];
-        }
+        // let clauseTexts = "";
+        // if (clauseNames.length === 1) {
+        //   clauseTexts = clauseNames[0];
+        // } else if (clauseNames.length === 2) {
+        //   clauseTexts = `${clauseNames[0]} and ${clauseNames[1]}`;
+        // } else if (clauseNames.length > 2) {
+        //   clauseTexts =
+        //     clauseNames.slice(0, -1).join(", ") +
+        //     ", and " +
+        //     clauseNames[clauseNames.length - 1];
+        // }
+        const clauseTexts = clauseNames.length > 0 ? clauseNames.join(' ') : "";
 
         const expenses = this.invoiceObject.additionalExpenses || [];
         const formattedExpenses = expenses
@@ -553,13 +623,7 @@ export default {
       <h2 style="text-decoration: underline; text-align: center;">LEASE OF PROPERTY</h2>
       <p>Agency fees for providing real estate agency services in connection with the lease of the property at <strong>${finalAddress}</strong>.</p>
       <p style="text-decoration: underline;">Services Offered:</p>
-      <p>Conducting advertising and publicity campaigns across multiple media platforms to generate awareness, arranging property inspections for prospective tenants${
-        clauseTexts
-          ? clauseNames.length === 1
-            ? ` and <strong>${clauseTexts}</strong>`
-            : `, <strong>${clauseTexts}</strong>`
-          : ""
-      } up to the signing of the 'Agreement to Lease,' thereby successfully facilitating the completion of the lease of the property to <strong>${buyerName}</strong>.
+      <p>Conducting advertising and publicity campaigns across multiple media platforms to generate awareness, arranging property inspections for prospective tenants${clauseTexts == '' ? '' : `, <strong>${clauseTexts}</strong>`} up to the signing of the 'Agreement to Lease,' thereby successfully facilitating the completion of the lease of the property to <strong>${buyerName}</strong>.
       </p>
       ${feeBreakdownHTML}
       ${expensesHTML}
@@ -758,12 +822,12 @@ export default {
       const invoice = this.invoiceObject;
 
       // Check if additionalClauses has at least one valid name
-      if (
-        !Array.isArray(invoice.additionalClauses) ||
-        invoice.additionalClauses.length === 0
-      ) {
-        return true;
-      }
+      // if (
+      //   !Array.isArray(invoice.additionalClauses) ||
+      //   invoice.additionalClauses.length === 0
+      // ) {
+      //   return true;
+      // }
 
       // Check if additionalExpenses has at least one item with name and value
       if (

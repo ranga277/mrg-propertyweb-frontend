@@ -47,8 +47,18 @@
               </quill-editor>
             </v-col>
           </v-row>
+
+     
         </v-container>
+    
+    
+ 
+      
       </v-card-text>
+       
+      
+      
+     
 
       <!-- <v-card-actions>
                 <v-spacer></v-spacer>
@@ -63,12 +73,14 @@ import { QuillEditor } from "@vueup/vue-quill";
 import "@vueup/vue-quill/dist/vue-quill.snow.css";
 import { RichTextEditorEnums } from "@/commons/enums";
 
+
 export default {
   components: {
     QuillEditor,
   },
   data() {
     return {
+      
       editor: null,
       options: {
         debug: "info",
@@ -173,9 +185,13 @@ export default {
           this.editor = clausesTemp.join("");
         } else if (this.documentType === RichTextEditorEnums.DOCUMENT_VIEW) {
           this.editor = propItems.join("\n");
+          console.log(this.editor);
         }
       }
     },
+
+
+
 
     onEditorChange({ delta, oldContent, sources }) {
       delta, oldContent, sources;
@@ -203,6 +219,7 @@ export default {
   content: counter(item, lower-alpha) ") " !important;
   counter-increment: item !important;
 }
+
 
 /* .ql-editor ol, .ql-editor ul{
     list-style-type: upper-alpha !important;

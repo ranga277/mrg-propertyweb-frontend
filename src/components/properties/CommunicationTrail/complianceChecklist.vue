@@ -112,6 +112,7 @@
                     placeholder="Lease rent Rs."
                     hide-details
                     variant="outlined"
+                    max-width="300"
                     v-on:keypress="blockFirstZero($event, 'leaseRentFee')"
                     @input="onInput($event, 'leaseRentFee')"
                   >
@@ -133,6 +134,7 @@
                     placeholder="Rent in Advance Rs."
                     hide-details
                     variant="outlined"
+                    max-width="300"
                     v-on:keypress="blockFirstZero($event, 'rentInAdvance')"
                     @input="onInput($event, 'rentInAdvance')"
                   >
@@ -153,6 +155,7 @@
                     density="compact"
                     placeholder="Security Deposit Rs."
                     hide-details
+                    max-width="300"
                     variant="outlined"
                     v-on:keypress="
                       blockFirstZero($event, 'securityDepositAmount')
@@ -176,6 +179,7 @@
                     density="compact"
                     placeholder="Stamp Duty Rs."
                     hide-details
+                    max-width="300"
                     variant="outlined"
                     v-on:keypress="blockFirstZero($event, 'stampDutyAmount')"
                     @input="onInput($event, 'stampDutyAmount')"
@@ -197,6 +201,7 @@
                     density="compact"
                     placeholder="50% of the Legal Fees Rs."
                     hide-details
+                    max-width="300"
                     variant="outlined"
                     v-on:keypress="blockFirstZero($event, 'lesseeLegalFee')"
                     @input="onInput($event, 'lesseeLegalFee')"
@@ -236,6 +241,7 @@
                     placeholder="Inventory and Property Inspection Report"
                     hide-details
                     variant="outlined"
+                    max-width="300"
                   >
                   </v-text-field>
                 </v-row>
@@ -257,6 +263,7 @@
                     variant="outlined"
                     v-on:keypress="blockFirstZero($event, 'lessorLegalFee')"
                     @input="onInput($event, 'lessorLegalFee')"
+                    max-width="300"
                   >
                   </v-text-field>
                 </v-row>
@@ -286,6 +293,7 @@
                     variant="outlined"
                     v-on:keypress="blockFirstZero($event, 'agencyFee')"
                     @input="onInput($event, 'agencyFee')"
+                    max-width="300"
                   >
                   </v-text-field>
                 </v-row>
@@ -325,7 +333,7 @@
         </v-col>
         <LeaseAgreeementAppoinmentPopup
           v-if="!hasAppointments"
-          :calanderList="calanderList"
+          :calendarList="calendarList"
           class="ma-1 mt-n3 mb-n2 ml-2"
           :buyer="buyer"
           :propertyDetailObj="propertyDetailObj"
@@ -446,7 +454,7 @@ export default {
     transactionDetailsObj: Object,
     propertyDetailObj: Object,
     transactionList: Array,
-    calanderList: Array,
+    calendarList: Array,
   },
   created() {
     this.getDetailLists();

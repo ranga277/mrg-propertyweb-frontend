@@ -214,6 +214,30 @@
           style="flex: 1 0 auto; overflow-y: auto; height: 100px"
           v-else
         >
+          <v-container class="pa-2">
+            <v-card flat class="pa-0">
+              <v-list density="compact" class="py-0">
+                <v-list-item
+                  v-for="calendar in calendarList"
+                  :key="calendar.id"
+                  density="compact"
+                  class="py-0"
+                >
+                  <template #prepend>
+                    <v-checkbox
+                      :model-value="isSelected(calendar)"
+                      @change="toggleCalendar(calendar)"
+                      :label="calendar.summary"
+                      density="compact"
+                      hide-details
+                      class="mt-0 pt-0"
+                    />
+                  </template>
+                </v-list-item>
+              </v-list>
+            </v-card>
+          </v-container>
+
           <div>
             <v-list class="appointment-list">
               <h4 class="appointment-list-title">Appointments</h4>
@@ -447,9 +471,10 @@
 
                 <AddAppoinment
                   v-if="newEntryUserType != 'Buyer'"
-                  :calanderList="calanderList"
+                  :calendarList="calendarList"
                   :dialogVisible="dialogVisible"
                   :propertyDetailObj="propertyDetailObj"
+                  :newEntryUserType="newEntryUserType"
                   @appointment-create-clicked="handleCreate"
                   ref="childRef"
                 >
@@ -457,7 +482,7 @@
 
                 <!-- <AddBuyerAppointment 
                   v-if="newEntryUserType == 'Buyer' && propertyDetailObj.rentOrSell==='RENT'"
-                  :calanderList="calanderList"
+                  :calendarList="calendarList"
                   :dialogVisible="dialogVisible"
                   :propertyDetailObj="propertyDetailObj"
                   :selectedBuyer="selectedBuyerId"
@@ -879,9 +904,10 @@
 
               <AddAppoinment
                 v-if="newEntryUserType != 'Buyer'"
-                :calanderList="calanderList"
+                :calendarList="calendarList"
                 :dialogVisible="dialogVisible"
                 :propertyDetailObj="propertyDetailObj"
+                :newEntryUserType="newEntryUserType"
                 @appointment-create-clicked="handleCreate"
                 ref="childRef"
               >
@@ -892,7 +918,7 @@
                   newEntryUserType == 'Buyer' &&
                   propertyDetailObj.rentOrSell === 'RENT'
                 "
-                :calanderList="calanderList"
+                :calendarList="calendarList"
                 :dialogVisible="dialogVisible"
                 :propertyDetailObj="propertyDetailObj"
                 :selectedBuyer="selectedBuyerId"
@@ -903,6 +929,23 @@
                 ref="childRef"
               >
               </AddBuyerAppointment>
+
+              <AddBuyerAppointmentSell
+                v-if="
+                  newEntryUserType == 'Buyer' &&
+                  propertyDetailObj.rentOrSell === 'SELL'
+                "
+                :calendarList="calendarList"
+                :dialogVisible="dialogVisible"
+                :propertyDetailObj="propertyDetailObj"
+                :selectedBuyer="selectedBuyerId"
+                @buyer-appointment-create-clicked="handleCreateBuyerAppointment"
+                @lease-agreement-appointment-create-clicked="
+                  handleCreateLeaseAgreementAppointment
+                "
+                ref="childRef"
+              >
+              </AddBuyerAppointmentSell>
 
               <!-- Add -->
               <AddAction
@@ -1190,6 +1233,7 @@ import { mapActions, mapGetters } from "vuex";
 import AddAction from "./CommunicationTrail/AddAction.vue";
 import AddAppoinment from "./CommunicationTrail/AddAppoinment.vue";
 import AddBuyerAppointment from "./CommunicationTrail/AddBuyerAppointment.vue";
+import AddBuyerAppointmentSell from "./CommunicationTrail/AddBuyerAppointmentSell.vue";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import {
   buyerActions,
@@ -1202,12 +1246,14 @@ export default {
     AddAction,
     AddAppoinment,
     AddBuyerAppointment,
+    AddBuyerAppointmentSell,
   },
   data() {
     return {
       selectedCalendar: null,
+      selectedCalendars: [],
       emailList: ["madu@gamil", "pasi@gail.com", "tharidu@gamail.com"],
-      calanderList: [],
+      calendarList: [],
       CommunicationTrailStateEnums,
       communicationTrailData: [],
       UserRoleEnums,
@@ -1331,6 +1377,13 @@ export default {
         this.selectedBuyerId = null;
       }
     },
+    selectedCalendars: {
+      handler() {
+        this.fetchAppointments();
+      },
+      deep: true,
+      immediate: false, // set to true if you want to fetch on initial load too
+    },
   },
 
   computed: {
@@ -1404,10 +1457,6 @@ export default {
       "offer-sheet-negotiate-terms-updated",
       this.getCommunicationTrailsCount
     );
-    EventBus.off(
-      "promotion-entry-added",
-      this.getCommunicationTrailsCount
-    );
   },
   mounted() {
     this.selfActions = slfAc[this.getUser.roles[0]];
@@ -1417,10 +1466,6 @@ export default {
     EventBus.on("property-status-change-emitted", this.statusChanged);
     EventBus.on(
       "offer-sheet-negotiate-terms-updated",
-      this.getCommunicationTrailsCount
-    );
-    EventBus.on(
-      "promotion-entry-added",
       this.getCommunicationTrailsCount
     );
 
@@ -1441,6 +1486,7 @@ export default {
   methods: {
     ...mapActions(["setProcessing"]),
     /*==================================================================================*/
+
     initializeGapi() {
       console.log("Calling initializeGapi>>>>>>>");
       // Check if the user is already logged in
@@ -1483,6 +1529,20 @@ export default {
       //   },
       //   (error) => console.error("Error initializing GAPI:", error)
       // );
+    },
+
+    isSelected(calendar) {
+      return this.selectedCalendars.some((c) => c.id === calendar.id);
+    },
+    toggleCalendar(calendar) {
+      const index = this.selectedCalendars.findIndex(
+        (c) => c.id === calendar.id
+      );
+      if (index === -1) {
+        this.selectedCalendars.push(calendar);
+      } else {
+        this.selectedCalendars.splice(index, 1);
+      }
     },
 
     disableAdd() {
@@ -1545,7 +1605,9 @@ export default {
         (response) => {
           console.log("Calendar list loaded>>>>>>");
           console.log(response.data.items);
-          this.calanderList = response.data.items;
+          this.calendarList = response.data.items.filter(
+            (cal) => cal.summary !== "Holidays in Sri Lanka"
+          );
 
           // this.calendarId = this.getCalendarIdBySummary(
           //   response.data.items,
@@ -1555,14 +1617,12 @@ export default {
           const defaulCalendarName = globals.DEFAULT_CALENDAR;
           console.log("XXXXXXXXXXXXXXXXXXXXX",defaulCalendarName)
           this.calendarId = this.getCalendarIdBySummary(
-            response.data.items,
             defaulCalendarName
             // "cal-prop-web"
           );
-          console.log("EEEEEEEEEEEEEEEEE",this.calendarId)
-          if (this.calendarId) {
-            this.fetchAppointments();
-          }
+          // if (this.calendarId) {
+          // this.fetchAppointments();
+          // }
         },
         (error) => {
           EventBus.emit("showToast", {
@@ -1574,51 +1634,97 @@ export default {
         }
       );
     },
+    // async fetchAppointments() {
+    //   try {
+    //     let allAppointments = [];
+    //     let nextPageToken = null;
+
+    //     do {
+    //       const options = {
+    //         data: {
+    //           calendarId: this.calendarId,
+    //           maxResults: 2500,
+    //         },
+    //       };
+
+    //       // Include the pageToken if we have one
+    //       if (nextPageToken) {
+    //         options.data.pageToken = nextPageToken;
+    //       }
+
+    //       // Await the response from Service.getAppointmentsList
+    //       const response = await new Promise((resolve, reject) => {
+    //         Service.getAppointmentsList(
+    //           options,
+    //           (res) => resolve(res),
+    //           (err) => reject(err)
+    //         );
+    //       });
+
+    //       allAppointments = allAppointments.concat(response.data.items);
+    //       nextPageToken = response.data.nextPageToken;
+    //       console.log("nextPageToken", nextPageToken);
+    //     } while (nextPageToken);
+
+    //     // After all pages are fetched
+    //     this.appointments = allAppointments;
+    //     console.log("AppointmentsCount", allAppointments.length);
+    //   } catch (error) {
+    //     EventBus.emit("showToast", {
+    //       type: "error",
+    //       message: error,
+    //       toastId: "00001",
+    //     });
+    //     console.log("error", error);
+    //   }
+    // },
     async fetchAppointments() {
       try {
         let allAppointments = [];
-        let nextPageToken = null;
 
-        do {
-          const options = {
-            data: {
-              calendarId: this.calendarId,
-              maxResults: 2500,
-            },
-          };
+        for (const calendar of this.selectedCalendars) {
+          let nextPageToken = null;
 
-          // Include the pageToken if we have one
-          if (nextPageToken) {
-            options.data.pageToken = nextPageToken;
-          }
+          do {
+            const options = {
+              data: {
+                calendarId: calendar.id,
+                maxResults: 2500,
+              },
+            };
 
-          // Await the response from Service.getAppointmentsList
-          const response = await new Promise((resolve, reject) => {
-            Service.getAppointmentsList(
-              options,
-              (res) => resolve(res),
-              (err) => reject(err)
+            if (nextPageToken) {
+              options.data.pageToken = nextPageToken;
+            }
+
+            const response = await new Promise((resolve, reject) => {
+              Service.getAppointmentsList(
+                options,
+                (res) => resolve(res),
+                (err) => reject(err)
+              );
+            });
+
+            allAppointments = allAppointments.concat(response.data.items);
+            nextPageToken = response.data.nextPageToken;
+            console.log(
+              `nextPageToken for ${calendar.summary}:`,
+              nextPageToken
             );
-          });
+          } while (nextPageToken);
+        }
 
-          allAppointments = allAppointments.concat(response.data.items);
-          nextPageToken = response.data.nextPageToken;
-          console.log("nextPageToken", nextPageToken);
-        } while (nextPageToken);
-
-        // After all pages are fetched
         this.appointments = allAppointments;
-        console.log("AppointmentsCount", allAppointments.length);
+        console.log("Total Appointments Count:", allAppointments.length);
       } catch (error) {
         EventBus.emit("showToast", {
           type: "error",
           message: error,
           toastId: "00001",
         });
-        console.log("error", error);
+        console.error("Error fetching appointments:", error);
       }
     },
-
     createEvent(eventData) {
       console.log(this.eventData);
       this.dialogVisible = true;
@@ -1917,10 +2023,13 @@ export default {
       }
     },
 
-    getCalendarIdBySummary(calendars, summary) {
-      const calendar = calendars.find(
+    getCalendarIdBySummary(summary) {
+      const calendar = this.calendarList.find(
         (calendar) => calendar.summary.toLowerCase() === summary.toLowerCase()
       );
+      // this.selectedCalendar = calendar;
+
+      this.selectedCalendars = [calendar]; // 👈 pre-select
       return calendar ? calendar.id : null; // Return the ID or null if not found
     },
 

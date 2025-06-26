@@ -6,7 +6,7 @@
     >
       <v-col
         class="pa-0"
-        style="display: flex; flex-direction: column; height: 100px; gap: 10px"
+        style="display: flex; flex-direction: column; height: 100px; gap: 2px"
       >
         <div style="font-size: 16px" class="mb-2">
           <!-- {{ requestObj }} -->

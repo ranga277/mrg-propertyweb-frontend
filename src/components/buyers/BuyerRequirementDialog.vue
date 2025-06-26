@@ -886,6 +886,7 @@ export default {
             this.requestObj.budgetMaxFormatted = this.formatProperties(
               this.requestObj.budgetMax
             );
+            this.searchClicked(this.requestObj.propertyClass, false);
             this.setProcessing(false);
           }
         },
@@ -1199,7 +1200,7 @@ export default {
       );
     },
 
-    searchClicked(propertyClass) {
+    searchClicked(propertyClass, emit = true) {
       console.log(
         "getBuyerRequirement" + JSON.stringify(this.requestObj, null, 2)
       );
@@ -1209,8 +1210,8 @@ export default {
         transactionType: "Sales Divition",
         acceptableLocations: "City",
         preferedProjectId: "Project Name",
-        // recommended: "Recommended",
-        // locationVerified: "Location Verified",
+        recommended: "Recommended",
+        locationVerified: "Location Verified",
         age: "Age",
         budgetFilter: "Price",
         sqftAreaFilter: "Square Footage",
@@ -1325,7 +1326,10 @@ export default {
         (acc, [key, value]) => {
           // if ((value === true && key != 'lookForOther') || ["age", "preferedProjectId", "unitDirection", "condition", "furnishing", "occupation", "views"].includes(key)) {
           if (
-            (value === true && key !== "lookForOther") ||
+            (value === true &&
+              key !== "lookForOther" &&
+              key !== "recommended" &&
+              key !== "locationVerified") ||
             ([
               "age",
               // "recommended",
@@ -1380,7 +1384,10 @@ export default {
       );
       console.log(this.trueAttributes);
 
-      EventBus.emit("search-clicked-emitted", propertyClass);
+      if(emit){
+        EventBus.emit("search-clicked-emitted", propertyClass);
+      }
+      
     },
     onSelect(item, event) {
       this.selected.push(item);

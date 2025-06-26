@@ -124,27 +124,44 @@
         </v-col>
         <v-col class="pa-0" cols="12" md="4">
           <div class="text-value-style">
-            : {{ dataObj.updatedAt == 0 ? '---' : getReadableDateTime(dataObj.updatedAt) }}
+            :
+            {{
+              dataObj.updatedAt == 0
+                ? "---"
+                : getReadableDateTime(dataObj.updatedAt)
+            }}
           </div>
         </v-col>
       </v-row>
-      <v-row v-if="dataObj.propertyId?.includes('-')" class="rowContainerWrapper">
-        <v-col  class="pa-0" cols="12" md="2">
+      <v-row
+        v-if="dataObj.propertyId?.includes('-')"
+        class="rowContainerWrapper"
+      >
+        <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Available At</div>
         </v-col>
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-value-style">
-            : {{ dataObj.availableAt == 0 ? '---' : getReadableDateTime(dataObj.availableAt) }}
+            :
+            {{
+              dataObj.availableAt == 0
+                ? "---"
+                : getReadableDateTime(dataObj.availableAt)
+            }}
           </div>
         </v-col>
       </v-row>
-      <v-row class="rowContainerWrapper" v-if="dataObj.sourceType == 'Referral'">
+      <v-row
+        class="rowContainerWrapper"
+        v-if="dataObj.sourceType == 'Referral'"
+      >
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Referral Name</div>
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
           <div class="text-value-style">
-            : {{ dataObj.sourceData.salutation }} {{  dataObj.sourceData.name ? dataObj.sourceData.name : "---" }} 
+            : {{ dataObj.sourceData.salutation }}
+            {{ dataObj.sourceData.name ? dataObj.sourceData.name : "---" }}
           </div>
         </v-col>
       </v-row>
@@ -154,17 +171,25 @@
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
           <div class="text-value-style">
-            : {{ dataObj.sourceType ? dataObj.sourceType : "---" }} 
+            : {{ dataObj.sourceType ? dataObj.sourceType : "---" }}
           </div>
         </v-col>
       </v-row>
-      <v-row class="rowContainerWrapper" v-if="dataObj.sourceType == 'Referral'">
+      <v-row
+        class="rowContainerWrapper"
+        v-if="dataObj.sourceType == 'Referral'"
+      >
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Referral Mobile</div>
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
           <div class="text-value-style">
-            : {{ dataObj.sourceData.contactNumber ? dataObj.sourceData.contactNumber : "---"}}
+            :
+            {{
+              dataObj.sourceData.contactNumber
+                ? dataObj.sourceData.contactNumber
+                : "---"
+            }}
           </div>
         </v-col>
       </v-row>
@@ -393,6 +418,19 @@
             <v-icon left>mdi-content-copy</v-icon>
             {{ buttonText }}
           </v-btn>
+          <v-btn
+            v-if="isPublic == false || (isPublic && dataObj.isLocationCanShare)"
+            :color="primaryColor"
+            style="color: white"
+            size="small"
+            @click="
+              goToLocation(dataObj.locationLatitude, dataObj.locationLongitude)
+            "
+            outlined
+          >
+            <v-icon left>mdi-map-marker</v-icon>
+            Open in Maps
+          </v-btn>
         </v-col>
       </v-row>
       <v-row v-if="dataObj.obsoleteURL" class="rowContainerWrapper">
@@ -409,17 +447,13 @@
         >
           <div class="text-value-style">
             :
-            {{
-              dataObj.obsoleteURL ? dataObj.obsoleteURL : "---"
-            }}
+            {{ dataObj.obsoleteURL ? dataObj.obsoleteURL : "---" }}
           </div>
           <v-btn
             :color="primaryColor"
             style="color: white"
             size="small"
-            @click="
-              copyObsoleteURL(dataObj.obsoleteURL)
-            "
+            @click="copyObsoleteURL(dataObj.obsoleteURL)"
             outlined
           >
             <v-icon left>mdi-content-copy</v-icon>
@@ -2241,6 +2275,15 @@ export default {
       } else {
         return list;
       }
+    },
+    goToLocation(locationLatitude, locationLongitude) {
+      if (!locationLatitude || !locationLongitude) {
+        console.error("Invalid latitude or longitude");
+        return;
+      }
+
+      const googleMapsLink = `https://www.google.com/maps?q=${locationLatitude},${locationLongitude}`;
+      window.open(googleMapsLink, "_blank");
     },
     copyLocation(locationLatitude, locationLongitude) {
       if (!locationLatitude || !locationLongitude) {

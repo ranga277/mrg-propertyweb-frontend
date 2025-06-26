@@ -6,7 +6,7 @@
     >
       <v-col
         class="pa-0"
-        style="display: flex; flex-direction: column; height: 100px; gap: 10px"
+        style="display: flex; flex-direction: column; height: 100px; gap: 2px"
       >
         <div style="font-size: 16px" class="mb-2">
           <!-- {{ requestObj }} -->
@@ -2811,7 +2811,7 @@
                         <v-col class="px-0 pt-0" cols="12">
                           <div v-if="requestObj.rentOrSell == 'RENT'">
                             <v-row
-                              class="rowContainerWrapper my-2"
+                              class="rowContainerWrapper"
                               style="
                                 font-size: 20px;
                                 font-weight: bold;
