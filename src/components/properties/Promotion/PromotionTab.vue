@@ -6381,7 +6381,7 @@ export default {
       tempPublishingCost: 0.0,
       tempRepublishCost: 0.0,
       isUpdatedFinalAdImage: false,
-      prePromotionObj: null,
+      prePromotionObj: {},
       prePublishTime: 0,
       viewAddListItemDialog: false,
       paperNamesList: [],
@@ -6790,7 +6790,8 @@ export default {
   methods: {
     ...mapActions(["setProcessing"]),
     async actionButtonClicked() {
-      // console.log("PROMO_OBJ", this.promotionObj);
+      console.log("PROMO_OBJ", this.promotionObj.checklist);
+      console.log("PREPROMO_OBJ", this.prePromotionObj.checklist.contentApproved);
       if (this.item.promotionId != 1) {
         switch (this.promotionObj.promotionType) {
           case "Paper Advertisement":
@@ -6798,8 +6799,11 @@ export default {
               this.prePromotionObj.checklist.contentApproved === true ||
               this.promotionObj.checklist.contentApproved === true
             ) {
+              console.log("**updateChecklist");
               await this.updateChecklist();
             } else {
+              console.log("**update");
+              await this.updateChecklist();
               this.update();
             }
             break;
@@ -7258,7 +7262,7 @@ export default {
             // });
             //this.finalImage = [];
 
-            // this.getPromotion();
+             this.getPromotion();
 
             this.$emit("Unsaved-changes", false);
             EventBus.emit("Unsaved-changes", false);
@@ -7839,6 +7843,7 @@ export default {
           console.log(res.data);
           console.log("Get Promotion:", res.data);
           this.promotionObj = res.data;
+          this.prePromotionObj = res.data;
           // this.promotionObj.publishDate =
           //   this.promotionObj.publishDate != 0
           //     ? new Date(this.promotionObj.publishDate * 1000)
@@ -7904,12 +7909,12 @@ export default {
           console.log("final image get", this.finalImage);
           //this.finalImage = this.promotionObj.finalAdImage;
 
-          if (
-            this.prePromotionObj == null ||
-            this.prePromotionObj.promotionId != this.promotionObj.promotionId
-          ) {
-            this.prePromotionObj = this.promotionObj;
-          }
+          // if (
+          //   this.prePromotionObj == null ||
+          //   this.prePromotionObj.promotionId != this.promotionObj.promotionId
+          // ) {
+          
+          //}
           if (this.promotionObj.promotionType == "Paper Advertisement") {
             await this.getCommon(CommonEnums.PROMOTION_PAPER_NAMES);
             await this.getCommon(CommonEnums.PROMOTION_PAPER_ADSIZES);
