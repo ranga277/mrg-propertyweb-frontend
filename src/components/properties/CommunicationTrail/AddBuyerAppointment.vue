@@ -118,7 +118,7 @@
         </div>
         <div height="50" width="100" class="d-flex justify-space-between align-center mt-2" style="border: 1px solid #e0e0e0; border-radius: 10px; padding: 5px;">
             
-            <div> 7. Email contain for appointment confirmation </div>
+            <div> 7. Email content for appointment confirmation </div>
 
             <div class="d-flex align-center">
               
@@ -1731,8 +1731,8 @@
                                     :disabled="isLRDisabled(index)"
                                   >
                                     <v-radio
-                                      label="Terms agreed"
-                                      value="Terms agreed"
+                                      label="Terms agreed by Tenant"
+                                      value="Terms agreed by Tenant"
                                       class="ma-0 pa-0"
                                     ></v-radio>
                                     <v-radio
@@ -2028,8 +2028,8 @@
                                     :disabled="isTRDisabled(index)"
                                   >
                                     <v-radio
-                                      label="Terms agreed"
-                                      value="Terms agreed"
+                                      label="Terms agreed by LandLord"
+                                      value="Terms agreed by LandLord"
                                       class="ma-0 pa-0"
                                     ></v-radio>
                                     <v-radio
@@ -2838,7 +2838,7 @@
           <v-col>
             <v-row>
               <span>
-                7. Email contain for appointment confirmation
+                7. Email content for appointment confirmation
               </span>
               <v-spacer></v-spacer>
               <v-btn icon @click="showEmailContentPopup = false">
