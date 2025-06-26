@@ -5398,7 +5398,7 @@ export default {
         this.requestObj.categories.length > 0 &&
         this.requestObj.ownership &&
         // this.requestObj.furniture &&
-        this.requestObj.electricity &&
+        // this.requestObj.electricity &&
         this.requestObj.exclusive !== null &&
         this.requestObj.exclusive !== "" &&
         // this.validateYear() &&
@@ -5587,7 +5587,7 @@ export default {
         this.requestObj.categories.length > 0 &&
         this.requestObj.ownership &&
         // this.requestObj.furniture &&
-        this.requestObj.electricity &&
+        // this.requestObj.electricity &&
         this.requestObj.exclusive !== null &&
         this.requestObj.exclusive !== "" &&
         // this.validateYear() &&
