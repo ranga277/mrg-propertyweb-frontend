@@ -6791,7 +6791,7 @@ export default {
     ...mapActions(["setProcessing"]),
     async actionButtonClicked() {
       console.log("PROMO_OBJ", this.promotionObj.checklist);
-      console.log("PREPROMO_OBJ", this.prePromotionObj.checklist.contentApproved);
+      //console.log("PREPROMO_OBJ", this.prePromotionObj.checklist.contentApproved);
       if (this.item.promotionId != 1) {
         switch (this.promotionObj.promotionType) {
           case "Paper Advertisement":
