@@ -103,6 +103,7 @@
               <v-btn
                 class="ma-1 mt-n2 mb-n1 ml-3"
                 @click="openLeaseAgreementClausePopup"
+                :disabled="!selectedBuyer"
               >
                 <v-icon variant="flat" start class="bg-grey rounded-lg"
                   >mdi-plus</v-icon
@@ -133,7 +134,7 @@
 
             <div class="d-flex align-center">
               
-              <v-btn class="ma-1 mt-n2 mb-n1 ml-3" @click="openInvoicePopup">
+              <v-btn class="ma-1 mt-n2 mb-n1 ml-3" @click="openInvoicePopup" :disabled="!selectedBuyer">
                 <v-icon variant="flat" start class="bg-grey rounded-lg"
                   >mdi-plus</v-icon
                 >
@@ -257,7 +258,7 @@
       scrollable 
       persistent :overlay="false"
       height="90vh"
-      width="90vw"
+      width="60vw"
       transition="dialog-transition"
     >
 
@@ -1254,7 +1255,7 @@
       scrollable 
       persistent :overlay="false"
       height="90vh"
-      width="90vw"
+      width="60vw"
       transition="dialog-transition"
     >
     <v-card>
@@ -2078,7 +2079,7 @@
       scrollable 
       persistent :overlay="false"
       height="90vh"
-      width="90vw"
+      width="60vw"
       transition="dialog-transition"
     >
     <v-card>
@@ -2350,7 +2351,7 @@
       scrollable 
       persistent :overlay="false"
       height="90vh"
-      width="90vw"
+      width="60vw"
       transition="dialog-transition"
     >
     <v-card>
@@ -2382,7 +2383,7 @@
       scrollable 
       persistent :overlay="false"
       height="90vh"
-      width="90vw"
+      width="60vw"
       transition="dialog-transition"
     >
     <v-card>
@@ -2580,7 +2581,7 @@
       scrollable 
       persistent :overlay="false"
       height="90vh"
-      width="90vw"
+      width="60vw"
       transition="dialog-transition"
     >
     <v-card>
@@ -2829,7 +2830,7 @@
       scrollable 
       persistent :overlay="false"
       height="90vh"
-      width="90vw"
+      width="60vw"
       transition="dialog-transition"
     >
     <v-card>
@@ -2868,7 +2869,7 @@
       scrollable 
       persistent :overlay="false"
       height="90vh"
-      width="90vw"
+      width="60vw"
       transition="dialog-transition"
     >
     <v-card>
@@ -2977,7 +2978,7 @@
       scrollable 
       persistent :overlay="false"
       height="90vh"
-      width="90vw"
+      width="60vw"
       transition="dialog-transition"
     >
     <v-card>
@@ -3012,7 +3013,7 @@
       scrollable 
       persistent :overlay="false"
       height="90vh"
-      width="90vw"
+      width="60vw"
       transition="dialog-transition"
     >
     <v-card>
