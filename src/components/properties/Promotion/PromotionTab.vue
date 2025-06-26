@@ -6793,94 +6793,95 @@ export default {
       console.log("PROMO_OBJ", this.promotionObj.checklist);
       //console.log("PREPROMO_OBJ", this.prePromotionObj.checklist.contentApproved);
       if (this.item.promotionId != 1) {
-        switch (this.promotionObj.promotionType) {
-          case "Paper Advertisement":
-            if (
-              this.prePromotionObj.checklist.contentApproved === true ||
-              this.promotionObj.checklist.contentApproved === true
-            ) {
-              console.log("**updateChecklist");
-              await this.updateChecklist();
-            } else {
-              console.log("**update");
-              await this.updateChecklist();
-              this.update();
-            }
-            break;
-          case "Website Advertisement":
-            if (
-              this.prePromotionObj.checklist.headingApproved === true ||
-              this.promotionObj.checklist.headingApproved === true
-            ) {
-              await this.updateChecklist();
-            } else {
-              this.update();
-            }
-            break;
-          case "Website Advertisement Promotions":
-            if (
-              this.prePromotionObj.checklist.headingApproved === true ||
-              this.promotionObj.checklist.headingApproved === true
-            ) {
-              await this.updateChecklist();
-            } else {
-              this.update();
-            }
-            break;
-          case "Social Media":
-            if (
-              this.prePromotionObj.checklist.budgetChecked === true ||
-              this.promotionObj.checklist.budgetChecked === true
-            ) {
-              await this.updateChecklist();
-            } else {
-              this.update();
-            }
-            break;
-          case "Onsite-Sign Board":
-            if (
-              this.prePromotionObj.checklist.siteInspected === true ||
-              this.promotionObj.checklist.siteInspected === true
-            ) {
-              await this.updateChecklist();
-            } else {
-              this.update();
-            }
-            break;
-          case "Brochure":
-            if (
-              this.prePromotionObj.checklist.targetedAudienceDecided === true ||
-              this.promotionObj.checklist.targetedAudienceDecided === true
-            ) {
-              await this.updateChecklist();
-            } else {
-              this.update();
-            }
-            break;
-          case "E-flyer":
-            if (
-              this.prePromotionObj.checklist.adScheduled === true ||
-              this.promotionObj.checklist.adScheduled === true
-            ) {
-              await this.updateChecklist();
-            } else {
-              this.update();
-            }
-            break;
-          case "Google Ads":
-            if (
-              this.prePromotionObj.checklist.contentApproved === true ||
-              this.promotionObj.checklist.contentApproved === true
-            ) {
-              await this.updateChecklist();
-            } else {
-              this.update();
-            }
-            break;
+        await this.updateChecklist();
+        // switch (this.promotionObj.promotionType) {
+        //   case "Paper Advertisement":
+        //     if (
+        //       this.prePromotionObj.checklist.contentApproved === true ||
+        //       this.promotionObj.checklist.contentApproved === true
+        //     ) {
+        //       console.log("**updateChecklist");
+        //       await this.updateChecklist();
+        //     } else {
+        //       console.log("**update");
+        //       await this.updateChecklist();
+        //       this.update();
+        //     }
+        //     break;
+        //   case "Website Advertisement":
+        //     if (
+        //       this.prePromotionObj.checklist.headingApproved === true ||
+        //       this.promotionObj.checklist.headingApproved === true
+        //     ) {
+        //       await this.updateChecklist();
+        //     } else {
+        //       this.update();
+        //     }
+        //     break;
+        //   case "Website Advertisement Promotions":
+        //     if (
+        //       this.prePromotionObj.checklist.headingApproved === true ||
+        //       this.promotionObj.checklist.headingApproved === true
+        //     ) {
+        //       await this.updateChecklist();
+        //     } else {
+        //       this.update();
+        //     }
+        //     break;
+        //   case "Social Media":
+        //     if (
+        //       this.prePromotionObj.checklist.budgetChecked === true ||
+        //       this.promotionObj.checklist.budgetChecked === true
+        //     ) {
+        //       await this.updateChecklist();
+        //     } else {
+        //       this.update();
+        //     }
+        //     break;
+        //   case "Onsite-Sign Board":
+        //     if (
+        //       this.prePromotionObj.checklist.siteInspected === true ||
+        //       this.promotionObj.checklist.siteInspected === true
+        //     ) {
+        //       await this.updateChecklist();
+        //     } else {
+        //       this.update();
+        //     }
+        //     break;
+        //   case "Brochure":
+        //     if (
+        //       this.prePromotionObj.checklist.targetedAudienceDecided === true ||
+        //       this.promotionObj.checklist.targetedAudienceDecided === true
+        //     ) {
+        //       await this.updateChecklist();
+        //     } else {
+        //       this.update();
+        //     }
+        //     break;
+        //   case "E-flyer":
+        //     if (
+        //       this.prePromotionObj.checklist.adScheduled === true ||
+        //       this.promotionObj.checklist.adScheduled === true
+        //     ) {
+        //       await this.updateChecklist();
+        //     } else {
+        //       this.update();
+        //     }
+        //     break;
+        //   case "Google Ads":
+        //     if (
+        //       this.prePromotionObj.checklist.contentApproved === true ||
+        //       this.promotionObj.checklist.contentApproved === true
+        //     ) {
+        //       await this.updateChecklist();
+        //     } else {
+        //       this.update();
+        //     }
+        //     break;
 
-          default:
-            break;
-        }
+        //   default:
+        //     break;
+        // }
       } else {
         this.isSubmitted = true;
         if (
@@ -7262,7 +7263,7 @@ export default {
             // });
             //this.finalImage = [];
 
-             this.getPromotion();
+             //this.getPromotion();
 
             this.$emit("Unsaved-changes", false);
             EventBus.emit("Unsaved-changes", false);
