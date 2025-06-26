@@ -98,7 +98,7 @@
           style="display: flex; align-items: center; justify-content: center"
         >
           <v-btn variant="outlined" @click="handleViewDocument">{{
-            this.id ? "Update" : "Save"
+            this.id ? "Recreate" : "Save"
           }}</v-btn>
         </v-card-actions>
       </v-card>
