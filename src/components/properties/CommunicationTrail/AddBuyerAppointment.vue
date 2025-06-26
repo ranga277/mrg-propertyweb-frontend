@@ -2711,7 +2711,7 @@
                       >
                         Edit
                       </v-btn>
-                        <v-btn 
+                        <v-btn disabled
                         class="ml-2"
                         @click="downloadPDF"
                         v-if="
