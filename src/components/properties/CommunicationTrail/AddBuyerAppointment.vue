@@ -2711,7 +2711,7 @@
                       >
                         Edit
                       </v-btn>
-                        <v-btn
+                        <v-btn 
                         class="ml-2"
                         @click="downloadPDF"
                         v-if="
@@ -2727,7 +2727,7 @@
                         "
                       >
                         Download
-                      </v-btn>
+                      </v-btn> 
                     </v-row>
                   </v-col>
                 </v-row>
@@ -3081,6 +3081,7 @@ import RichTextEditorPopup from "./popups/RichTextEditorPopup.vue";
 import InvoicePopup from "./popups/InvoicePopup.vue";
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
+// import html2pdf from 'html2pdf.js';
 
 export default {
   components: {
@@ -4684,10 +4685,9 @@ Tenant's Remarks:
         );
       }
     },
-    downloadPDF() {
+    downloadPDF() { 
 
-
-const fullHtmlString = `
+  const fullHtmlString = `
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -4714,14 +4714,16 @@ const fullHtmlString = `
       text-transform: uppercase;
       color: #333;
     }
-    ol[type="a"] {
-      margin-top: 20px;
-      padding-left: 20px;
-    }
+  
     ol li {
       margin-bottom: 15px;
       text-align: justify;
     }
+    ol {
+    list-style-type: lower-alpha;
+     margin: 20px 0 0 1.5em; /* top, right, bottom, left */
+    padding-left: 0;
+  }
   </style>
 </head>
 <body>
@@ -4732,9 +4734,8 @@ const fullHtmlString = `
 </html>
 `;
 
- 
-// const htmlContent = `<div id="pdf-content">${this.$refs.qeditor.getHTML()}</div>`;
 
+console.log(fullHtmlString);
 const container = document.createElement('div'); // ✅ real DOM element
 container.innerHTML = fullHtmlString;
 container.style.position = 'absolute';
@@ -4745,13 +4746,29 @@ document.body.appendChild(container);
 
 const content = container.querySelector('#pdf-content');
 
-html2canvas(content, {
+
+
+      // const options = {
+      //   margin:       0.5,
+      //   filename:     'lease_agreement.pdf',
+      //   image:        { type: 'jpeg', quality: 0.98 },
+      //   html2canvas:  { scale: 2 },
+      //   jsPDF:        { unit: 'in', format: 'legal', orientation: 'portrait' }
+      // };
+
+      // html2pdf().set(options).from(container).save();
+
+    const options=  {
   scale: 2,
   useCORS: true,
   letterRendering: 1,
   allowTaint: false,
   backgroundColor: '#ffffff'
-}).then((canvas) => {
+}
+
+
+      
+html2canvas(content, options).then((canvas) => {
   const pdf = new jsPDF('p', 'mm', 'legal');
   const pdfWidth = pdf.internal.pageSize.getWidth();
   const pdfHeight = pdf.internal.pageSize.getHeight();
@@ -4762,7 +4779,7 @@ html2canvas(content, {
   let heightLeft = imgHeight;
 
   const topMargin = 15;
-  const bottomMargin = 30; // Larger bottom margin to avoid cutting text
+  const bottomMargin = 10; // Larger bottom margin to avoid cutting text
   const availableHeight = pdfHeight - topMargin - bottomMargin;
 
   let position = 0;
@@ -4785,7 +4802,7 @@ html2canvas(content, {
     
     ctx.drawImage(
       canvas,
-      0, sourceY, canvas.width, sourceHeight,
+      0, sourceY, canvas.width, sourceHeight, 
       0, 0, canvas.width, sourceHeight
     );
 
@@ -4804,6 +4821,7 @@ html2canvas(content, {
   document.body.removeChild(container);
 });
 
+  
 
 
 
