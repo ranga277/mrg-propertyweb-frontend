@@ -3,7 +3,7 @@
     <template v-slot:activator="{ props: activatorProps }">
       <v-btn
         v-bind="activatorProps"
-        :disabled="!userEmail"
+        :disabled="!userEmail || !buyer"
         @click="setDocument"
       >
         <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon> Offer
