@@ -4544,7 +4544,10 @@ export default {
                 this.formatProperties(
                   this.requestObj.sellInformation.sinkingFund
                 );
-              this.getAgent(this.requestObj.sellAgentId, "SELL");
+                if (this.requestObj.sellAgentId) {
+                  this.getAgent(this.requestObj.sellAgentId, "SELL");
+                }
+              
             } else if (this.requestObj.rentOrSell == "RENT") {
               // this.rentAgent = this.rentAgentsList.find(
               //   (item) => item.agentId == this.requestObj.rentAgentId
