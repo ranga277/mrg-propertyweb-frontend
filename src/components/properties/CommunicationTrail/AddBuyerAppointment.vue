@@ -2777,7 +2777,7 @@
                     hide-details
                     density="compact"
                     color="red-darken-3"
-                    label="Shared With Tenent"
+                    label="Shared With Tenant"
                     v-model="legalAgreementObject.sharedWithTenant"
                     :value="true"
                   ></v-checkbox>
@@ -4125,6 +4125,11 @@ export default {
       Service.AddAppointmentEvent(
         options,
         (response) => {
+          EventBus.emit("showToast", {
+            type: "success",
+            message: `Saved Changes`,
+            toastId: "00001",
+          });
           if (workflowType === WorkFlowEnums.INVENTORY) {
             this.inventoryWorkflow = response.data;
             if (response.data.inventoryItems.length > 8) {
