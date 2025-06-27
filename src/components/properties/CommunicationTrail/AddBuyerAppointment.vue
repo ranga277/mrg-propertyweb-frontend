@@ -3048,14 +3048,14 @@
                 :sellerName="propertyDetailObj.sellerName"
                 :sellerSalutation="propertyDetailObj.sellerSalutation
                 ? propertyDetailObj.sellerSalutation
-                : ''"
+                : '' "
                 :buyerName="
                   selectedBuyer.displayText
                     ? selectedBuyer.displayText.split('-')[0].trim()
                     : null
                 "
-                :buyerSalutation="propertyDetailObj.buyerSalutation
-                ? propertyDetailObj.buyerSalutation
+                :buyerSalutation="selectedBuyer.salutation
+                ? selectedBuyer.salutation
                 : ''"
                 @close-panel="closePanal"
               />
