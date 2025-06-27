@@ -21,7 +21,7 @@
     >
       <v-icon @click="closeNavigation"> mdi-close </v-icon>
       <div class="main-txt-color-class" style="font-size: 18px">
-        Communication Trial
+        Communication Trail
       </div>
     </v-row>
     <v-divider style="flex: 0"></v-divider>
@@ -512,14 +512,14 @@ export default {
           attachments: this.attachments,
         },
       };
-      console.log("Promotion communication trial entry data", options.data);
+      console.log("Promotion communication trail entry data", options.data);
       this.setProcessing(false);
 
       Service.createCommunicationTrail(
         options,
         (response) => {
-          console.log("Promotion communication trial entry added!", response);
-          this.Alert.success("Entry added to Communication Trial!", true);
+          console.log("Promotion communication trail entry added!", response);
+          this.Alert.success("Entry added to Communication trail!", true);
           this.showDialog = false;
           EventBus.emit("promotion-entry-added");
           this.setProcessing(false);
