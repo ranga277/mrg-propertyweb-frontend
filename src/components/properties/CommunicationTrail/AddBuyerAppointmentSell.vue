@@ -2642,7 +2642,7 @@ Tenant's Remarks:
       return item?.data?.termsStatusTR === "Terms agreed";
     },
     formatDate(epoch) {
-      if (!epoch) return "N/A";
+      if (!epoch) return "-";
       const date = new Date(epoch * 1000); // multiply by 1000 here
       return new Intl.DateTimeFormat("en-US", {
         year: "numeric",

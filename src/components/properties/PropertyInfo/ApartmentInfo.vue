@@ -124,17 +124,30 @@
         </v-col>
         <v-col class="pa-0" cols="12" md="4">
           <div class="text-value-style">
-            : {{ dataObj.updatedAt == 0 ? '---' : getReadableDateTime(dataObj.updatedAt) }}
+            :
+            {{
+              dataObj.updatedAt == 0
+                ? "---"
+                : getReadableDateTime(dataObj.updatedAt)
+            }}
           </div>
         </v-col>
       </v-row>
-      <v-row v-if="dataObj.propertyId?.includes('-')" class="rowContainerWrapper">
-        <v-col  class="pa-0" cols="12" md="2">
+      <v-row
+        v-if="dataObj.propertyId?.includes('-')"
+        class="rowContainerWrapper"
+      >
+        <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Available At</div>
         </v-col>
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-value-style">
-            : {{ dataObj.availableAt == 0 ? '---' : getReadableDateTime(dataObj.availableAt) }}
+            :
+            {{
+              dataObj.availableAt == 0
+                ? "---"
+                : getReadableDateTime(dataObj.availableAt)
+            }}
           </div>
         </v-col>
       </v-row>
@@ -144,27 +157,39 @@
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
           <div class="text-value-style">
-            : {{ dataObj.sourceType ? dataObj.sourceType : "---" }} 
+            : {{ dataObj.sourceType ? dataObj.sourceType : "---" }}
           </div>
         </v-col>
       </v-row>
-      <v-row class="rowContainerWrapper" v-if="dataObj.sourceType == 'Referral'">
+      <v-row
+        class="rowContainerWrapper"
+        v-if="dataObj.sourceType == 'Referral'"
+      >
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Referral Name</div>
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
           <div class="text-value-style">
-            : {{ dataObj.sourceData.salutation }} {{  dataObj.sourceData.name ? dataObj.sourceData.name : "---" }} 
+            : {{ dataObj.sourceData.salutation }}
+            {{ dataObj.sourceData.name ? dataObj.sourceData.name : "---" }}
           </div>
         </v-col>
       </v-row>
-      <v-row class="rowContainerWrapper" v-if="dataObj.sourceType == 'Referral'">
+      <v-row
+        class="rowContainerWrapper"
+        v-if="dataObj.sourceType == 'Referral'"
+      >
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Referral Mobile</div>
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
           <div class="text-value-style">
-            : {{ dataObj.sourceData.contactNumber ? dataObj.sourceData.contactNumber : "---"}}
+            :
+            {{
+              dataObj.sourceData.contactNumber
+                ? dataObj.sourceData.contactNumber
+                : "---"
+            }}
           </div>
         </v-col>
       </v-row>
@@ -302,17 +327,13 @@
         >
           <div class="text-value-style">
             :
-            {{
-              dataObj.obsoleteURL ? dataObj.obsoleteURL : "---"
-            }}
+            {{ dataObj.obsoleteURL ? dataObj.obsoleteURL : "---" }}
           </div>
           <v-btn
             :color="primaryColor"
             style="color: white"
             size="small"
-            @click="
-              copyObsoleteURL(dataObj.obsoleteURL)
-            "
+            @click="copyObsoleteURL(dataObj.obsoleteURL)"
             outlined
           >
             <v-icon left>mdi-content-copy</v-icon>
@@ -1309,11 +1330,11 @@ export default {
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
         var tempArr = [];
-        if (this.getUserDetails.propertyClass == PropertyTypeEnums.APARTMENT) {
+        if (this.getUserDetails?.propertyClass == PropertyTypeEnums.APARTMENT) {
           for (let index = 0; index < list.length; index++) {
             const element = list[index];
-            if (this.getUserDetails.categories.length > 0) {
-              if (this.getUserDetails.categories.includes(element.value)) {
+            if (this.getUserDetails?.categories.length > 0) {
+              if (this.getUserDetails?.categories.includes(element.value)) {
                 tempArr.push(element);
               }
             } else {
@@ -1344,8 +1365,8 @@ export default {
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
-        if (this.getUserDetails.transactionType == "RENT") {
-          if (item.rentAgentId == this.getUser.id) {
+        if (this.getUserDetails?.transactionType == "RENT") {
+          if (item.rentAgentId == this.getUser?.id) {
             if (
               (item.sellerSalutation + " " + item.sellerName).length >
               characterLength
@@ -1381,8 +1402,8 @@ export default {
           } else {
             this.sellerVal = "Private Seller";
           }
-        } else if (this.getUserDetails.transactionType == "SELL") {
-          if (item.sellAgentId == this.getUser.id) {
+        } else if (this.getUserDetails?.transactionType == "SELL") {
+          if (item.sellAgentId == this.getUser?.id) {
             if (
               (item.sellerSalutation + " " + item.sellerName).length >
               characterLength
@@ -1447,26 +1468,27 @@ export default {
         id: item,
         data: {},
       };
-
-      Service.getSeller(
-        options,
-        (response) => {
-          this.loadingData = false;
-          this.sellerObj = response.data;
-          //this.setProcessing(false);
-          this.setSellerName(this.dataObj);
-        },
-        (error) => {
-          this.loadingData = false;
-          this.Alert.error(
-            error.response
-              ? error.response.data.fault.description
-              : "Something went wrong !",
-            true
-          );
-          //this.setProcessing(false);
-        }
-      );
+      if (this.getUser) {
+        Service.getSeller(
+          options,
+          (response) => {
+            this.loadingData = false;
+            this.sellerObj = response.data;
+            //this.setProcessing(false);
+            this.setSellerName(this.dataObj);
+          },
+          (error) => {
+            this.loadingData = false;
+            this.Alert.error(
+              error.response
+                ? error.response.data.fault.description
+                : "Something went wrong !",
+              true
+            );
+            //this.setProcessing(false);
+          }
+        );
+      }
     },
     getWithCommas(data) {
       return CommonFunctions.numberWithCommas(data);

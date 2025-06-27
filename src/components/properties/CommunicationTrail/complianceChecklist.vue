@@ -23,7 +23,7 @@
           class="ma-0 pa-0"
         ></v-checkbox>
         <v-checkbox
-          label="Arrange the Witnesses"
+          label="Arrange witnesses"
           color="red-darken-3"
           hide-details
           density="compact"
@@ -33,7 +33,7 @@
         <div>
           <v-col cols="12" class="d-flex flex-column ma-0 pa-0">
             <v-row no-gutters>
-              If the Tenant is a limited liability company:
+              The following documents are required, If the Tenant is a limited liability company:
             </v-row>
             <v-row no-gutters>
               <v-col cols="12" class="d-flex flex-column ma-0 pa-0 pl-2">
@@ -677,7 +677,7 @@ export default {
       this.$refs.childRef.resetForm();
     },
     formatDate(epoch) {
-      if (!epoch) return "N/A";
+      if (!epoch) return "-";
       const date = new Date(epoch * 1000); // multiply by 1000 here
       return new Intl.DateTimeFormat("en-US", {
         year: "numeric",

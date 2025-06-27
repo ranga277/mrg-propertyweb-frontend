@@ -505,7 +505,10 @@
                   EntryAction="UPDATE"
                 />
                 <div class="d-flex align-center">
+       
                   <h4 class="mt-3 mr-3">Attachments</h4>
+ 
+    />
 
                   <div class="mr-2">
                     <v-btn
@@ -572,6 +575,8 @@
                 </div>
 
                 <div class="d-flex align-center" style="margin-top: 10px">
+       
+
                   <div
                     class="pa-2 rounded-lg mt-2 ml-5"
                     style="
@@ -581,6 +586,7 @@
                       font-size: 12px;
                     "
                   >
+                             
                     <v-row>
                       <v-col
                         v-for="(document, index) in attachments"
@@ -780,22 +786,54 @@
                       </v-btn>
                     </v-card-actions>
                     <v-card-text class="d-flex justify-center">
+    <v-progress-circular
+      v-if="loadingAudio"
+      indeterminate
+      color="red"
+      size="60"
+      class="audio-spinner"
+    />
+
+
+                 
                       <!-- Image Viewer -->
-                      <img
+                  
+                       
+                            <img
                         v-if="selectedMedia.type === 'image'"
                         :src="selectedMedia.src"
                         alt="Full View"
                         style="max-width: 100%; height: auto"
                       />
                       <!-- Audio Player -->
-                      <audio
-                        v-else-if="selectedMedia.type === 'audio'"
+                
+
+                      
+    <!-- Audio Player -->
+        <audio style="width: 100%;" v-else-if="selectedMedia.type === 'audio'"
+                        
                         ref="dialogAudioPlayer"
                         controls
                       >
-                        <source :src="selectedMedia.src" type="audio/mp3" />
+                        <!-- <source :src="selectedMedia.src" type="audio/mp3" /> -->
                         Your browser does not support the audio element.
                       </audio>
+
+    <!-- Vuetify Loading Spinner Overlay -->
+
+   
+
+    <!-- Vuetify Loading Spinner Overlay -->
+    
+
+
+                      
+
+    
+
+                      <!-- <AudioPlay v-else-if="selectedMedia.type === 'audio'" :audioSrc="selectedMedia1"></AudioPlay> -->
+
+  
                     </v-card-text>
                   </v-card>
                 </v-dialog>
@@ -896,9 +934,9 @@
                     {{ this.user.fullName }}
                   </v-chip>
                 </v-col>
-                <!-- <v-col cols="6"  class="d-flex justify-end" >
+                <v-col cols="6"  class="d-flex justify-end" >
                     <v-btn  @click="callerListDialog=true">Add Call Recording</v-btn>
-                  </v-col> -->
+                  </v-col>
               </v-row>
               <!-- Appointment -->
 
@@ -1215,7 +1253,19 @@
         <v-btn variant="text" @click="callerListDialog = false">Close</v-btn>
       </v-card-actions>
     </v-card>
+
+
   </v-dialog>
+<!-- <v-progress-circular
+      v-if="uploading"
+      indeterminate
+      color="red"
+      size="60"
+      class="spinner"/> -->
+
+ 
+
+
 </template>
 
 <script>
@@ -1235,6 +1285,8 @@ import AddAppoinment from "./CommunicationTrail/AddAppoinment.vue";
 import AddBuyerAppointment from "./CommunicationTrail/AddBuyerAppointment.vue";
 import AddBuyerAppointmentSell from "./CommunicationTrail/AddBuyerAppointmentSell.vue";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+
+// import AudioPlay from "../mediaViewers/AudioPlay.vue";
 import {
   buyerActions,
   sellerActions,
@@ -1247,6 +1299,7 @@ export default {
     AddAppoinment,
     AddBuyerAppointment,
     AddBuyerAppointmentSell,
+    // AudioPlay
   },
   data() {
     return {
@@ -1258,6 +1311,8 @@ export default {
       communicationTrailData: [],
       UserRoleEnums,
       PropertyStatusEnums,
+      loadingAudio:false,
+      uploading:false,
       // images: [
       //   "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
       //   "https://cdn.vuetifyjs.com/images/parallax/material2.jpg",
@@ -1297,6 +1352,9 @@ export default {
       currentTime: new Date().toISOString().slice(11, 16),
       mediaPreviewDialog: false,
       selectedMedia: { src: "", type: "image" },
+   //   selectedMedia1:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+       //selectedMedia1:"https://propertyweb-api-d.microrsg.com/media?thumb=false&mediaId=bf6c8517-8e37-49b1-bf00-a45115398a35&random=0.2858062179291163",
+              selectedMedia1:"https://propertyweb-api-s.microrsg.com/recording?recording=/recordings/211194df-0484-4344-a5f0-178d00946f72/45 min.mp4",
       appointments: [],
       tabs: [
         {
@@ -1459,6 +1517,7 @@ export default {
     );
   },
   mounted() {
+    
     this.selfActions = slfAc[this.getUser.roles[0]];
     this.newCommunicationTrailEntry = null;
     this.selectedCommunicationTrailEntry = null;
@@ -2067,16 +2126,20 @@ export default {
     },
 
     handleMediaPreview(docId, type) {
+      
       this.selectedMedia.type = type;
       this.selectedMedia.src = this.getMedia(docId, false);
       if (type === "audio") {
+        
+        this.loadAndPlay();
+
         // Play the audio immediately when clicked
-        this.$nextTick(() => {
-          const audioElement = this.$refs.dialogAudioPlayer;
-          if (audioElement) {
-            audioElement.play();
-          }
-        });
+        // this.$nextTick(() => {
+        //   const audioElement = this.$refs.dialogAudioPlayer;
+        //   if (audioElement) {
+        //     audioElement.play();
+        //   }
+        // });
       }
       this.mediaPreviewDialog = true;
     },
@@ -2317,7 +2380,7 @@ export default {
         },
       };
       console.log(options.data);
-      this.setProcessing(false);
+      // this.setProcessing(false);
 
       Service.createCommunicationTrail(
         options,
@@ -2366,7 +2429,7 @@ export default {
         },
       };
 
-      this.setProcessing(false);
+      // this.setProcessing(false);
 
       console.log(this.selectedCommunicationTrailEntry);
 
@@ -2506,8 +2569,10 @@ export default {
     getMediaType(file) {
       return CommonFunctions.getMediaType(file);
     },
-    uploadImage(image, mediaType) {
+
+     uploadImage(image, mediaType) {
       this.setProcessing(true);
+      this.uploading=true;
       let formData = new FormData();
       formData.append("name", image.name.slice(0, 17) + "...");
       formData.append("description", "sample description");
@@ -2521,19 +2586,21 @@ export default {
       };
       Service.createDocument(
         options,
-        (response) => {
+        (response) =>  {
           if (response.status === 200) {
             var obj = response.data;
             const options = {
               isThumb: true,
               id: response.data.documentId,
             };
-            obj.documentUrl =
-              Service.getMedia(options) + "&random=" + Math.random();
+          
+            obj.documentUrl = Service.getMedia(options) + "&random=" + Math.random();
+         
 
             this.attachments.push(obj);
             console.log(this.attachments);
             this.setProcessing(false);
+              this.uploading=false;
             obj = {};
           }
         },
@@ -2721,6 +2788,43 @@ export default {
       }
       return "#37474f";
     },
+
+     async loadAndPlay() {
+      // this.setProcessing(true); 
+      this.loadingAudio = true; // show spinner
+      try {
+    
+    
+    const url = this.selectedMedia.src;
+
+    const file = await this.urlToFile(url, 'audio.mp3', 'audio/mpeg');
+    const blobUrl = URL.createObjectURL(file);
+     
+  
+    
+    const audio = this.$refs.dialogAudioPlayer;
+   
+
+    audio.src = blobUrl;
+    audio.load(); // Ensures audio is reloaded before playing
+        
+    // Optionally auto-play after load:
+    // await audio.play();
+
+  } catch (error) {
+    console.error('Error loading audio:', error);
+  } finally {
+
+    this.loadingAudio = false;
+    // this.setProcessing(false);
+  }
+    },
+
+    async urlToFile(url, filename, mimeType) {
+      const response = await fetch(url);
+      const blob = await response.blob();
+      return new File([blob], filename, { type: mimeType });
+    }
   },
 };
 </script>
@@ -2785,4 +2889,43 @@ custom-combobox-container {
 .caller-item:hover {
   background-color: #f0f0f0;
 }
+.fullscreen-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(255, 255, 255, 0.7); /* Optional light overlay */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* Make sure it’s above other content */
+}
+
+
+
+
+
+.audio-spinner {
+
+  top :10px;
+  bottom: 10px; /* adjust based on your browser’s progress bar height */
+  left: 50%;
+ 
+  z-index: 5;
+ 
+}
+
+
+.spinner {
+
+  /* top :50%; */
+
+  left: 50%;
+
+ 
+}
+
+
+
 </style>

@@ -37,7 +37,7 @@
               !(
                 promotionObj.checklist.readyToPublish ||
                 promotionObj.checklist.readyToPost
-              )
+              ) && canUpdate
             "
             @click="deletePromotion"
             class="main-txt-color-class"
@@ -9561,14 +9561,14 @@ export default {
           attachments: [],
         },
       };
-      console.log("Promotion communication trial entry data", options.data);
+      console.log("Promotion communication trail entry data", options.data);
       this.setProcessing(false);
 
       Service.createCommunicationTrail(
         options,
         (response) => {
-          console.log("Promotion communication trial entry added!", response);
-          this.Alert.success("Entry added to Communication Trial!", true);
+          console.log("Promotion communication trail entry added!", response);
+          this.Alert.success("Entry added to Communication trail!", true);
           this.showDialog = false;
           EventBus.emit("promotion-entry-added");
           this.setProcessing(false);

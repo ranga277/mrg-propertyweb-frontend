@@ -1703,11 +1703,11 @@ export default {
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
         var tempArr = [];
-        if (this.getUserDetails.propertyClass == PropertyTypeEnums.LAND) {
+        if (this.getUserDetails?.propertyClass == PropertyTypeEnums.LAND) {
           for (let index = 0; index < list.length; index++) {
             const element = list[index];
-            if (this.getUserDetails.categories.length > 0) {
-              if (this.getUserDetails.categories.includes(element.value)) {
+            if (this.getUserDetails?.categories.length > 0) {
+              if (this.getUserDetails?.categories.includes(element.value)) {
                 tempArr.push(element);
               }
             } else {
@@ -1792,26 +1792,27 @@ export default {
         id: item,
         data: {},
       };
-
-      Service.getSeller(
-        options,
-        (response) => {
-          this.loadingData = false;
-          this.sellerObj = response.data;
-          //this.setProcessing(false);
-          this.setSellerName(this.dataObj);
-        },
-        (error) => {
-          this.loadingData = false;
-          this.Alert.error(
-            error.response
-              ? error.response.data.fault.description
-              : "Something went wrong !",
-            true
-          );
-          //this.setProcessing(false);
-        }
-      );
+      if (this.getUser) {
+        Service.getSeller(
+          options,
+          (response) => {
+            this.loadingData = false;
+            this.sellerObj = response.data;
+            //this.setProcessing(false);
+            this.setSellerName(this.dataObj);
+          },
+          (error) => {
+            this.loadingData = false;
+            this.Alert.error(
+              error.response
+                ? error.response.data.fault.description
+                : "Something went wrong !",
+              true
+            );
+            //this.setProcessing(false);
+          }
+        );
+      }
     },
     setSellerName(item) {
       const characterLength = 101;
@@ -1820,8 +1821,8 @@ export default {
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
-        if (this.getUserDetails.transactionType == "RENT") {
-          if (item.rentAgentId == this.getUser.id) {
+        if (this.getUserDetails?.transactionType == "RENT") {
+          if (item.rentAgentId == this.getUser?.id) {
             if (
               (item.sellerSalutation + " " + item.sellerName).length >
               characterLength
@@ -1851,8 +1852,8 @@ export default {
           } else {
             return "Private Seller";
           }
-        } else if (this.getUserDetails.transactionType == "SELL") {
-          if (item.sellAgentId == this.getUser.id) {
+        } else if (this.getUserDetails?.transactionType == "SELL") {
+          if (item.sellAgentId == this.getUser?.id) {
             if (
               (item.sellerSalutation + " " + item.sellerName).length >
               characterLength

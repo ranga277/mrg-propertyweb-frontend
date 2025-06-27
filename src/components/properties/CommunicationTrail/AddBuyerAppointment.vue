@@ -118,7 +118,7 @@
         </div>
         <div height="50" width="100" class="d-flex justify-space-between align-center mt-2" style="border: 1px solid #e0e0e0; border-radius: 10px; padding: 5px;">
             
-            <div> 7. Email contain for appointment confirmation </div>
+            <div> 7. Email content for appointment confirmation </div>
 
             <div class="d-flex align-center">
               
@@ -1731,13 +1731,18 @@
                                     :disabled="isLRDisabled(index)"
                                   >
                                     <v-radio
-                                      label="Terms agreed"
-                                      value="Terms agreed"
+                                      label="Terms agreed by Tenant"
+                                      value="Terms agreed by Tenant"
                                       class="ma-0 pa-0"
                                     ></v-radio>
                                     <v-radio
                                       label="Offer withdrawn"
                                       value="Offer withdrawn"
+                                      class="ma-0 pa-0"
+                                    ></v-radio>
+                                    <v-radio
+                                      label="Forward Counter offer Forwarded to Tenant"
+                                      value="Forward Counter offer Forwarded to Tenant"
                                       class="ma-0 pa-0"
                                     ></v-radio>
                                   </v-radio-group>
@@ -2028,13 +2033,18 @@
                                     :disabled="isTRDisabled(index)"
                                   >
                                     <v-radio
-                                      label="Terms agreed"
-                                      value="Terms agreed"
+                                      label="Terms agreed by LandLord"
+                                      value="Terms agreed by LandLord"
                                       class="ma-0 pa-0"
                                     ></v-radio>
                                     <v-radio
                                       label="Offer withdrawn"
                                       value="Offer withdrawn"
+                                      class="ma-0 pa-0"
+                                    ></v-radio>
+                                    <v-radio
+                                      label="Forward Counter offer Forwarded to Tenant"
+                                      value="Forward Counter offer Forwarded to Tenant"
                                       class="ma-0 pa-0"
                                     ></v-radio>
                                   </v-radio-group>
@@ -2711,7 +2721,7 @@
                       >
                         Edit
                       </v-btn>
-                        <v-btn
+                        <v-btn disabled
                         class="ml-2"
                         @click="downloadPDF"
                         v-if="
@@ -2727,7 +2737,7 @@
                         "
                       >
                         Download
-                      </v-btn>
+                      </v-btn> 
                     </v-row>
                   </v-col>
                 </v-row>
@@ -2777,7 +2787,7 @@
                     hide-details
                     density="compact"
                     color="red-darken-3"
-                    label="Shared With Tenent"
+                    label="Shared With Tenant"
                     v-model="legalAgreementObject.sharedWithTenant"
                     :value="true"
                   ></v-checkbox>
@@ -2838,7 +2848,7 @@
           <v-col>
             <v-row>
               <span>
-                7. Email contain for appointment confirmation
+                7. Email content for appointment confirmation
               </span>
               <v-spacer></v-spacer>
               <v-btn icon @click="showEmailContentPopup = false">
@@ -3036,11 +3046,17 @@
                 :buyerId="selectedBuyer.buyerId"
                 :sellerId="propertyDetailObj.sellerId"
                 :sellerName="propertyDetailObj.sellerName"
+                :sellerSalutation="propertyDetailObj.sellerSalutation
+                ? propertyDetailObj.sellerSalutation
+                : '' "
                 :buyerName="
                   selectedBuyer.displayText
                     ? selectedBuyer.displayText.split('-')[0].trim()
                     : null
                 "
+                :buyerSalutation="selectedBuyer.salutation
+                ? selectedBuyer.salutation
+                : ''"
                 @close-panel="closePanal"
               />
         </v-card-text>
@@ -3081,6 +3097,7 @@ import RichTextEditorPopup from "./popups/RichTextEditorPopup.vue";
 import InvoicePopup from "./popups/InvoicePopup.vue";
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
+// import html2pdf from 'html2pdf.js';
 
 export default {
   components: {
@@ -4124,6 +4141,11 @@ export default {
       Service.AddAppointmentEvent(
         options,
         (response) => {
+          EventBus.emit("showToast", {
+            type: "success",
+            message: `Saved Changes`,
+            toastId: "00001",
+          });
           if (workflowType === WorkFlowEnums.INVENTORY) {
             this.inventoryWorkflow = response.data;
             if (response.data.inventoryItems.length > 8) {
@@ -4684,10 +4706,9 @@ Tenant's Remarks:
         );
       }
     },
-    downloadPDF() {
+    downloadPDF() { 
 
-
-const fullHtmlString = `
+  const fullHtmlString = `
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -4714,14 +4735,16 @@ const fullHtmlString = `
       text-transform: uppercase;
       color: #333;
     }
-    ol[type="a"] {
-      margin-top: 20px;
-      padding-left: 20px;
-    }
+  
     ol li {
       margin-bottom: 15px;
       text-align: justify;
     }
+    ol {
+    list-style-type: lower-alpha;
+     margin: 20px 0 0 1.5em; /* top, right, bottom, left */
+    padding-left: 0;
+  }
   </style>
 </head>
 <body>
@@ -4732,9 +4755,8 @@ const fullHtmlString = `
 </html>
 `;
 
- 
-// const htmlContent = `<div id="pdf-content">${this.$refs.qeditor.getHTML()}</div>`;
 
+console.log(fullHtmlString);
 const container = document.createElement('div'); // ✅ real DOM element
 container.innerHTML = fullHtmlString;
 container.style.position = 'absolute';
@@ -4745,13 +4767,29 @@ document.body.appendChild(container);
 
 const content = container.querySelector('#pdf-content');
 
-html2canvas(content, {
+
+
+      // const options = {
+      //   margin:       0.5,
+      //   filename:     'lease_agreement.pdf',
+      //   image:        { type: 'jpeg', quality: 0.98 },
+      //   html2canvas:  { scale: 2 },
+      //   jsPDF:        { unit: 'in', format: 'legal', orientation: 'portrait' }
+      // };
+
+      // html2pdf().set(options).from(container).save();
+
+    const options=  {
   scale: 2,
   useCORS: true,
   letterRendering: 1,
   allowTaint: false,
   backgroundColor: '#ffffff'
-}).then((canvas) => {
+}
+
+
+      
+html2canvas(content, options).then((canvas) => {
   const pdf = new jsPDF('p', 'mm', 'legal');
   const pdfWidth = pdf.internal.pageSize.getWidth();
   const pdfHeight = pdf.internal.pageSize.getHeight();
@@ -4762,7 +4800,7 @@ html2canvas(content, {
   let heightLeft = imgHeight;
 
   const topMargin = 15;
-  const bottomMargin = 30; // Larger bottom margin to avoid cutting text
+  const bottomMargin = 10; // Larger bottom margin to avoid cutting text
   const availableHeight = pdfHeight - topMargin - bottomMargin;
 
   let position = 0;
@@ -4785,7 +4823,7 @@ html2canvas(content, {
     
     ctx.drawImage(
       canvas,
-      0, sourceY, canvas.width, sourceHeight,
+      0, sourceY, canvas.width, sourceHeight, 
       0, 0, canvas.width, sourceHeight
     );
 
@@ -4804,6 +4842,7 @@ html2canvas(content, {
   document.body.removeChild(container);
 });
 
+  
 
 
 
@@ -4832,7 +4871,7 @@ html2canvas(content, {
       return item?.data?.termsStatusTR === "Terms agreed";
     },
     formatDate(epoch) {
-      if (!epoch) return "N/A";
+      if (!epoch) return "-";
       const date = new Date(epoch * 1000); // multiply by 1000 here
       return new Intl.DateTimeFormat("en-US", {
         year: "numeric",
