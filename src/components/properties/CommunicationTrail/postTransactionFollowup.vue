@@ -3,7 +3,7 @@
     <v-row no-gutters>
       <v-col cols="12" class="d-flex flex-column ma-0 pa-0">
         <v-row no-gutters style="font-weight: bold">
-          Email Template to Request Feedback :
+          Template to request Google Review :
         </v-row>
         <v-row no-gutters>
           <v-col cols="4">
@@ -54,7 +54,7 @@
           </v-col>
         </v-row>
         <v-checkbox
-          label="Send Feedback Email to Landlord"
+          label="Request sent to landload"
           color="red-darken-3"
           hide-details
           density="compact"
@@ -63,7 +63,7 @@
         ></v-checkbox>
         <v-row no-gutters>
           <v-col cols="12" md="4">
-            If Not Sent Feedback Email, Type the Reason:
+            If not, type the reason:
           </v-col>
           <v-col cols="12" md="8">
             <v-text-field
@@ -78,7 +78,7 @@
           </v-col>
         </v-row>
         <v-checkbox
-          label="Send Feedback Email to Tenant"
+          label="Request sent to tenant"
           color="red-darken-3"
           hide-details
           density="compact"
@@ -87,7 +87,7 @@
         ></v-checkbox>
         <v-row no-gutters>
           <v-col cols="12" md="4">
-            If Not Sent Feedback Email, Type the Reason:
+            If not, type the reason:
           </v-col>
           <v-col cols="12" md="8">
             <v-text-field
@@ -125,14 +125,7 @@
           v-model="dataObj.serviceFeeRequired"
           class="ma-0 pa-0"
         ></v-checkbox> -->
-        <v-checkbox
-          label="Google Review Received"
-          color="red-darken-3"
-          hide-details
-          density="compact"
-          v-model="dataObj.googleFeedbackReceived"
-          class="ma-0 pa-0"
-        ></v-checkbox>
+        <span class="mt-1">Google Review Received</span>
         <v-checkbox
           label="Landlord"
           color="red-darken-3"
@@ -229,6 +222,8 @@ export default {
     sellerId: String,
     sellerName: String,
     buyerName: String,
+    sellerSalutation: String,
+    buyerSalutation: String,
   },
   created() {
     this.getCommon(CommonEnums.POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE);
@@ -411,16 +406,18 @@ export default {
             //   landlordEmailPicked.value.content,
             // ];
             // this.tenantEmail = [tenantEmailPicked.value.content];
+            const seller = this.sellerSalutation + this.sellerName;
+            const buyer = this.buyerSalutation + this.buyerName;
             this.landlordEmail = [
               landlordEmailPicked.value.content.replace(
                 "LandlordName",
-                this.sellerName
+                seller
               ),
             ];
             this.tenantEmail = [
               tenantEmailPicked.value.content.replace(
                 "TenantName",
-                this.buyerName
+                buyer
               ),
             ];
 
@@ -455,7 +452,7 @@ export default {
       this.showRichTextEditorPopup = true;
     },
     formatDate(epoch) {
-      if (!epoch) return "N/A";
+      if (!epoch) return "-";
       const date = new Date(epoch * 1000); // multiply by 1000 here
       return new Intl.DateTimeFormat("en-US", {
         year: "numeric",
