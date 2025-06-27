@@ -3,7 +3,7 @@
     <v-row no-gutters>
       <v-col cols="12" class="d-flex flex-column ma-0 pa-0">
         <v-checkbox
-          label="Landlord bank account detail shared"
+          label="Bank account details shared"
           color="red-darken-3"
           hide-details
           density="compact"
@@ -11,7 +11,7 @@
           class="ma-0 pa-0"
         ></v-checkbox>
         <v-checkbox
-          label="Advance payment commited"
+          label="Reservation advanced agreed"
           color="red-darken-3"
           hide-details
           density="compact"
@@ -39,8 +39,8 @@
           ></v-radio>
           <v-radio
             class="mt-n3"
-            label="Tenant requested agreement prior the advance payment"
-            value="Tenant requested agreement prior the advance payment"
+            label="Tenant requested agreement prior to advance payment"
+            value=" Tenant requested agreement prior to advance payment"
           ></v-radio>
         </v-radio-group>
         <v-row
