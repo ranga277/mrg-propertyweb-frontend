@@ -1740,6 +1740,11 @@
                                       value="Offer withdrawn"
                                       class="ma-0 pa-0"
                                     ></v-radio>
+                                    <v-radio
+                                      label="Forward Counter offer Forwarded to Tenant"
+                                      value="Forward Counter offer Forwarded to Tenant"
+                                      class="ma-0 pa-0"
+                                    ></v-radio>
                                   </v-radio-group>
                                 </v-row>
                               </v-expansion-panel-text>
@@ -2035,6 +2040,11 @@
                                     <v-radio
                                       label="Offer withdrawn"
                                       value="Offer withdrawn"
+                                      class="ma-0 pa-0"
+                                    ></v-radio>
+                                    <v-radio
+                                      label="Forward Counter offer Forwarded to Tenant"
+                                      value="Forward Counter offer Forwarded to Tenant"
                                       class="ma-0 pa-0"
                                     ></v-radio>
                                   </v-radio-group>
@@ -3036,11 +3046,17 @@
                 :buyerId="selectedBuyer.buyerId"
                 :sellerId="propertyDetailObj.sellerId"
                 :sellerName="propertyDetailObj.sellerName"
+                :sellerSalutation="propertyDetailObj.sellerSalutation
+                ? propertyDetailObj.sellerSalutation
+                : ''"
                 :buyerName="
                   selectedBuyer.displayText
                     ? selectedBuyer.displayText.split('-')[0].trim()
                     : null
                 "
+                :buyerSalutation="propertyDetailObj.buyerSalutation
+                ? propertyDetailObj.buyerSalutation
+                : ''"
                 @close-panel="closePanal"
               />
         </v-card-text>
