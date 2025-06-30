@@ -116,26 +116,48 @@
 
                   </v-card-title>
                   <v-card-text>
-                    <div class="d-flex">
-                      <div class="mr-3">
-                        <strong>{{ selectedCaller.contactName || "Unsaved Number" }}</strong>
-                        <p>{{ selectedCaller.mobileNumber || "No phone number" }}</p>
+                  <div class="d-flex align-items-stretch" style="gap: 10px; width: 100%;">
+  <!-- Contact Info -->
+  <div  style="min-width: 0; width:15% ; margin-top:8px">
+    <strong>{{ selectedCaller.contactName || "Unsaved Number" }}</strong>
+    <p>{{ selectedCaller.mobileNumber || "No phone number" }}</p>
+  </div>
 
-                      </div>
+  <!-- Note -->
+  <div style="min-width: 0; width:35%; margin-top:8px">
+    <v-text-field
+      density="compact"
+      hide-details
+      dense
+      variant="outlined"
+      :value="selectedCaller.note"
+      readonly
+    ></v-text-field>
+  </div>
 
-                      <v-text-field density="compact" hide-details dense variant="outlined" :value="selectedCaller.note"
-                        readonly></v-text-field>
-                      <div class="ml-3">
+  <!-- Audio -->
+  <div  style="min-width: 0; width:50%">
+    <AudioPlay
+      :audioSrc="`${apiUrl}/recording?recording=${selectedCaller.recording}`"
+      :key="audioCount"
+    />
+  </div>
+
+                      
+                       
+                        
+                      <!-- <div class="ml-3">
+                     
                         <audio ref="dialogAudioPlayer" controls>
                           <source :src="`${apiUrl}/recording?recording=${selectedCaller.recording}`" />
                           Your browser does not support the audio element.
                         </audio>
-                      </div>
+                      </div> -->
                     </div>
 
                   </v-card-text>
                 </v-card>
-
+ 
 
               </v-col>
             </v-row>
@@ -288,6 +310,7 @@ import {
   FilteringOperators,
   PropertyTypeEnums
 } from "@/commons/enums";
+import AudioPlay from '@/components/mediaViewers/AudioPlay.vue';
 
 
 export default {
@@ -305,6 +328,7 @@ export default {
       searchCaller: null,
       switchIgnore: false,
       switchInsert: false,
+      audioCount:0,
 
       totalCount: 0,
       currentPage: 1,
@@ -334,6 +358,7 @@ export default {
   },
 
   components: {
+    AudioPlay
 
   },
   mounted() {
@@ -360,12 +385,13 @@ export default {
     },
     selectedCaller(newValue, oldValue) {
       if (newValue !== oldValue) {
-        this.$nextTick(() => {
-          const audioElement = this.$refs.dialogAudioPlayer;
-          if (audioElement) {
-            audioElement.load();
-          }
-        });
+        this.audioCount++;
+        // this.$nextTick(() => {
+        //   const audioElement = this.$refs.dialogAudioPlayer;
+        //   if (audioElement) {
+        //     audioElement.load();
+        //   }
+        // });
       }
     },
 

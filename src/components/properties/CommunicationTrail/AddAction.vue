@@ -195,6 +195,7 @@
                   <v-text-field :value="selectedCaller.note" readonly variant="outlined" hide-details
                     density="compact"></v-text-field>
                   <div class="ml-3">
+                    <!-- <AudioPlay :audioSrc="getAudioUrl(audio)"></AudioPlay> -->
                     <audio ref="dialogAudioPlayer" controls>
                       <source :src="`${apiUrl}/recording?recording=${selectedCaller.recording}`" />
                       Your browser does not support the audio element.
@@ -231,6 +232,8 @@ import { CommunicationTrailStateEnums } from "@/commons/enums";
 import { mapGetters } from "vuex";
 import { DateTime } from "luxon";
 import { buyerActions, sellerActions, selfActions } from "@/commons/CommonChipStyles";
+
+// import AudioPlay from '@/components/mediaViewers/AudioPlay.vue';
 
 
 export default {
@@ -273,6 +276,9 @@ export default {
       switchIgnore: false,
       switchInsert: false
     };
+  },
+  components: {   
+    // AudioPlay,
   },
   computed: {
     ...mapGetters(["getUser"]),
