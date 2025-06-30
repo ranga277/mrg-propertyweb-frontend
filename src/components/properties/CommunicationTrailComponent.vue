@@ -786,14 +786,14 @@
                       </v-btn>
                     </v-card-actions>
                     <v-card-text class="d-flex justify-center">
-    <v-progress-circular
+                        <!-- <v-progress-circular
       v-if="loadingAudio"
       indeterminate
       color="red"
       size="60"
       class="audio-spinner"
-    />
-
+    /> -->
+  
 
                  
                       <!-- Image Viewer -->
@@ -806,18 +806,20 @@
                         style="max-width: 100%; height: auto"
                       />
                       <!-- Audio Player -->
-                
+    
+  
+
+                <AudioPlay :audioSrc="this.selectedMedia.src" v-else-if="selectedMedia.type === 'audio' && this.selectedMedia.src"></AudioPlay>
 
                       
     <!-- Audio Player -->
-        <audio style="width: 100%;" v-else-if="selectedMedia.type === 'audio'"
+        <!-- <audio style="width: 100%;" v-else-if="selectedMedia.type === 'audio'"
                         
                         ref="dialogAudioPlayer"
                         controls
-                      >
-                        <!-- <source :src="selectedMedia.src" type="audio/mp3" /> -->
+                      >                    
                         Your browser does not support the audio element.
-                      </audio>
+                      </audio> -->
 
     <!-- Vuetify Loading Spinner Overlay -->
 
@@ -1286,7 +1288,7 @@ import AddBuyerAppointment from "./CommunicationTrail/AddBuyerAppointment.vue";
 import AddBuyerAppointmentSell from "./CommunicationTrail/AddBuyerAppointmentSell.vue";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 
-// import AudioPlay from "../mediaViewers/AudioPlay.vue";
+import AudioPlay from "../mediaViewers/AudioPlay.vue";
 import {
   buyerActions,
   sellerActions,
@@ -1299,7 +1301,7 @@ export default {
     AddAppoinment,
     AddBuyerAppointment,
     AddBuyerAppointmentSell,
-    // AudioPlay
+    AudioPlay
   },
   data() {
     return {
@@ -2128,18 +2130,18 @@ export default {
       
       this.selectedMedia.type = type;
       this.selectedMedia.src = this.getMedia(docId, false);
-      if (type === "audio") {
+      // if (type === "audio") {
         
-        this.loadAndPlay();
+      //   this.loadAndPlay();
 
-        // Play the audio immediately when clicked
-        // this.$nextTick(() => {
-        //   const audioElement = this.$refs.dialogAudioPlayer;
-        //   if (audioElement) {
-        //     audioElement.play();
-        //   }
-        // });
-      }
+      //   // Play the audio immediately when clicked
+      //   // this.$nextTick(() => {
+      //   //   const audioElement = this.$refs.dialogAudioPlayer;
+      //   //   if (audioElement) {
+      //   //     audioElement.play();
+      //   //   }
+      //   // });
+      // }
       this.mediaPreviewDialog = true;
     },
     groupAttachments(attachments) {
