@@ -498,7 +498,8 @@
                 </div>
               </v-row>
               <v-row class="rowContainerWrapper" style="align-items: center">
-                <audio :src="getAudioUrl(audio)" controls style="flex: 1" />
+                <AudioPlay :audioSrc="getAudioUrl(audio)" style="flex: 1"></AudioPlay>
+                <!-- <audio :src="getAudioUrl(audio)" controls style="flex: 1" /> -->
                 <v-btn
                   icon
                   color="red"
@@ -527,6 +528,7 @@ import { mapActions } from "vuex";
 import globals from "@/globals";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { PropertyStatusEnums, ShareInterestStatusEnums } from "@/commons/enums";
+import AudioPlay from "../mediaViewers/AudioPlay.vue";
 
 export default {
   data() {
@@ -600,6 +602,7 @@ export default {
   },
   components: {
     // TableThumbnailImageComponent,
+    AudioPlay
   },
   created() {
     this.getBuyerRequirement();
