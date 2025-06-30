@@ -15,11 +15,11 @@
         style="display: flex; justify-content: center; width: 180px"
         class="flash-container"
       >
-        <v-img
+        <!-- <v-img
           src="@/assets/bimsaraLogo.svg"
           class="image-flash"
           width="180px"
-        ></v-img>
+        ></v-img> -->
         <div class="flash-overlay"></div>
       </div>
       <div style="font-size: 20px; z-index: 0" class="secondary-txt-color">

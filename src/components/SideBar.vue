@@ -15,7 +15,7 @@
       style="display: flex; justify-content: center; padding: 20px 50px"
       class="flash-container"
     >
-      <v-img src="@/assets/bimsaraLogo.svg" class="image-flash"></v-img>
+      <!-- <v-img src="@/assets/bimsaraLogo.svg" class="image-flash"></v-img> -->
       <div class="flash-overlay"></div>
     </div>
 

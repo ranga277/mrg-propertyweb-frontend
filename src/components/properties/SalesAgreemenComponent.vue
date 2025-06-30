@@ -425,8 +425,8 @@ export default {
       ccToEmails: [],
       primaryTo: [],
       ccTo: [],
-      // IccTo: [""],
-      IccTo: ["bimsara@bimsara.com", "compliance@bimsara.com"],
+      IccTo: [""],
+      // IccTo: ["bimsara@bimsara.com", "compliance@bimsara.com"],
 
       emailTypes: [
         { id: 1, name: "Work", description: "This is the description of work" },
@@ -499,14 +499,14 @@ export default {
       var str = "";
       if (this.propertyDetailObj.rentOrSell == "SELL") {
         if (this.propertyDetailObj.propertyClass == "APARTMENT") {
-          str = "Bimsara APARTMENTS - Bimasara Real Estate";
+          str = "APARTMENTS - Real Estate";
         } else if (this.propertyDetailObj.propertyClass == "HOUSE") {
-          str = "Bimsara HOUSES - Bimasara Real Estate";
+          str = "HOUSES - Real Estate";
         } else if (this.propertyDetailObj.propertyClass == "LAND") {
-          str = "Bimsara LANDS - Bimasara Real Estate";
+          str = "LANDS - Real Estate";
         }
       } else if (this.propertyDetailObj.rentOrSell == "RENT") {
-        str = "Bimsara RENTALS - Bimasara Real Estate";
+        str = "RENTALS - Real Estate";
       }
 
       return str;

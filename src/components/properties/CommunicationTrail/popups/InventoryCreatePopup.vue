@@ -24,11 +24,11 @@
                         </v-col>
                     </v-row>
                     <v-row>
-                        <v-btn variant="text" density="compact" @click="inventoryAgreementBodyDialog = true">
+                        <!-- <v-btn variant="text" density="compact" @click="inventoryAgreementBodyDialog = true">
                             <span style="color: blue; text-decoration: underline;">
                                 View
                             </span>
-                        </v-btn>
+                        </v-btn> -->
 
                     </v-row>
                     <v-row>

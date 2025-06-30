@@ -223,13 +223,13 @@
               <div class="mr-3 d-flex align-center">
                 <input
                   type="radio"
-                  id="bimsaraHO"
+                  id="Head Office"
                   name="location"
-                  value="bimsaraHO"
+                  value="Head Office"
                   style="accent-color: red; height: 18px; width: 18px"
                   v-model="selectedLocation"
                 />
-                <label for="bimsaraHO" class="ma-1">Bimsara HO</label>
+                <label for="Head Office" class="ma-1">Head Office</label>
               </div>
 
               <div class="mr-3 d-flex align-center">
@@ -459,7 +459,7 @@ export default {
           this.propertyDetailObj.locationLatitude;
         this.eventData.requestObj.locationLongitude =
           this.propertyDetailObj.locationLongitude;
-      } else if (newVal === "bimsaraHO") {
+      } else if (newVal === "Head Office") {
         this.eventData.requestObj.locationLatitude = 6.918645239515895;
         this.eventData.requestObj.locationLongitude = 79.89480650658733;
       }

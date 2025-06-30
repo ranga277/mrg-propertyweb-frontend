@@ -106,13 +106,13 @@
                   >
                     <v-container class="pa-6">
                       <v-row class="" justify="end">
-                        <v-img
+                        <!-- <v-img
                           rounded="lg"
                           src="@/assets/bimsaraLogo.svg"
                           max-height="100"
                           max-width="180"
                         >
-                        </v-img>
+                        </v-img> -->
                       </v-row>
                     </v-container>
                     <v-container class="pa-6">
@@ -120,7 +120,8 @@
                         class=""
                         style="font-size: 35px; font-weight: bold"
                       >
-                        Bimsara Property
+                        <!-- Bimsara  -->
+                        Property
                       </v-row>
                       <v-row class="" style="font-size: 30px; font-weight: 200">
                         User Portal
@@ -206,7 +207,7 @@ export default {
         (response) => {
           this.setUserDetails(response.data);
           this.$router.push("/");
-          this.Alert.success("Welcome to Bimsara User Portal!",
+          this.Alert.success("Welcome to User Portal!",
             false
           );
         },
@@ -231,7 +232,7 @@ export default {
         (response) => {
           this.setUserDetails(response.data);
           this.$router.push("/");
-          this.Alert.success("Welcome to Bimsara User Portal!",
+          this.Alert.success("Welcome to User Portal!",
             false
           );
         },
