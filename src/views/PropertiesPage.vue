@@ -1037,11 +1037,11 @@ export default {
       this.inspectionStatus = this.$route.query.inspectionStatus;
       this.itemsPerPage = this.$route.query.itemsPerPage;
       if (this.$route.query.type != PropertyTypeEnums.APARTMENT) {
-        console.log("this.$route.query.isAccordionOpen",this.$route.query.isAccordionOpen);
+        // console.log("this.$route.query.isAccordionOpen",this.$route.query.isAccordionOpen);
         if(this.$route.query.isAccordionOpen == "true" || this.$route.query.isAccordionOpen == true){
           this.isAccordionOpen = true;
         }
-        console.log("this.isAccordionOpen",this.isAccordionOpen);
+        // console.log("this.isAccordionOpen",this.isAccordionOpen);
         this.filters = this.$route.query.filters
           ? JSON.parse(this.$route.query.filters)
           : null;
