@@ -1592,7 +1592,7 @@ export default {
           limit: itemsPerPage,
           descending: false,
           filterData: [],
-          orderFields: ["createdAt desc"],
+          orderFields: ["propertyId desc"],
         },
       };
       if (itemsPerPage == -1) {
@@ -1602,7 +1602,7 @@ export default {
             limit: this.totalCount,
             descending: false,
             filterData: [],
-            orderFields: ["createdAt desc"],
+            orderFields: ["propertyId desc"],
           },
         };
       }
@@ -1892,7 +1892,7 @@ export default {
           limit: itemsPerPage,
           descending: false,
           filterData: [],
-          orderFields: ["p.createdAt desc"],
+          orderFields: ["p.propertyId desc"],
         },
       };
       if (itemsPerPage == -1) {
@@ -1902,7 +1902,7 @@ export default {
             limit: this.totalCount,
             descending: false,
             filterData: [],
-            orderFields: ["p.createdAt desc"],
+            orderFields: ["p.propertyId desc"],
           },
         };
       }
@@ -2165,7 +2165,7 @@ export default {
           limit: itemsPerPage,
           descending: false,
           filterData: [],
-          orderFields: ["p.createdAt desc"],
+          orderFields: ["p.propertyId desc"],
         },
       };
       if (itemsPerPage == -1) {
@@ -2175,7 +2175,7 @@ export default {
             limit: this.totalCount,
             descending: false,
             filterData: [],
-            orderFields: ["p.createdAt desc"],
+            orderFields: ["p.propertyId desc"],
           },
         };
       }
@@ -2448,7 +2448,7 @@ export default {
           limit: itemsPerPage,
           descending: false,
           filterData: [],
-          orderFields: ["createdAt desc"],
+          orderFields: ["propertyId desc"],
         },
       };
       if (itemsPerPage == -1) {
@@ -2458,7 +2458,7 @@ export default {
             limit: this.totalCount,
             descending: false,
             filterData: [],
-            orderFields: ["createdAt desc"],
+            orderFields: ["propertyId desc"],
           },
         };
       }
@@ -2782,7 +2782,7 @@ export default {
           limit: itemsPerPage,
           descending: false,
           filterData: [],
-          orderFields: ["p.createdAt desc"],
+          orderFields: ["p.propertyId desc"],
         },
       };
       if (itemsPerPage == -1) {
@@ -2792,7 +2792,7 @@ export default {
             limit: this.totalCount,
             descending: false,
             filterData: [],
-            orderFields: ["p.createdAt desc"],
+            orderFields: ["p.propertyId desc"],
           },
         };
       }
@@ -3095,7 +3095,7 @@ export default {
           limit: itemsPerPage,
           descending: false,
           filterData: [],
-          orderFields: ["p.createdAt desc"],
+          orderFields: ["p.propertyId desc"],
         },
       };
       if (itemsPerPage == -1) {
@@ -3105,7 +3105,7 @@ export default {
             limit: this.totalCount,
             descending: false,
             filterData: [],
-            orderFields: ["p.createdAt desc"],
+            orderFields: ["p.propertyId desc"],
           },
         };
       }
