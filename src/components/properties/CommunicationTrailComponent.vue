@@ -937,7 +937,7 @@
                   </v-chip>
                 </v-col>
                 <v-col cols="6"  class="d-flex justify-end" >
-                    <v-btn  @click="callerListDialog=true">Add Call Recording</v-btn>
+                    <!-- <v-btn  @click="callerListDialog=true">Add Call Recording</v-btn> -->
                   </v-col>
               </v-row>
               <!-- Appointment -->
