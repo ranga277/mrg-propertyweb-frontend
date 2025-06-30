@@ -153,21 +153,24 @@
         </template>
       </v-tabs>
       <v-spacer></v-spacer>
-      
-        <div style="display: flex; flex-direction: column; align-items: end;" class="mr-3">
-      <v-btn
-        variant="outlined"
-        :color="btnColor"
-        class="px-4 mr-3"
-        style="background-color: white; font-weight: bold"
-        @click="getnextMonthAvailableListData(tabValue)"
+
+      <div
+        style="display: flex; flex-direction: column; align-items: end"
+        class="mr-3"
       >
-        <!-- <v-icon class="mr-3">mdi-pencil</v-icon> -->
-        {{ nextMonthAvailableCount }}</v-btn
-      >
-        
-      <span>Available List</span></div>
-     
+        <v-btn
+          variant="outlined"
+          :color="btnColor"
+          class="px-4 mr-3"
+          style="background-color: white; font-weight: bold"
+          @click="getnextMonthAvailableListData(tabValue)"
+        >
+          <!-- <v-icon class="mr-3">mdi-pencil</v-icon> -->
+          {{ nextMonthAvailableCount }}</v-btn
+        >
+
+        <span>Available List</span>
+      </div>
     </v-row>
     <v-row class="rowContainerWrapper pb-3 px-3">
       <div
@@ -218,20 +221,33 @@
                   align-items: center;
                 "
               >
-                <div
+                <!-- <div
                   style="
                     display: flex;
                     align-items: center;
                     font-weight: 700;
                     cursor: pointer;
                   "
+                  :disabled="this.$route.query.type == PropertyTypeEnums.APARTMENT"
                   @click="isAccordionOpen = !isAccordionOpen"
                 >
                   <v-icon style="color: #0b2f74" class="pr-2">
                     mdi-filter-outline
                   </v-icon>
                   Filter by
-                </div>
+                </div> -->
+                <v-btn
+                  :disabled="$route.query.type == PropertyTypeEnums.APARTMENT"
+                  @click="isAccordionOpen = !isAccordionOpen"
+                  class="d-flex align-center font-weight-bold"
+                  variant="solo"
+                  text
+                >
+                  <v-icon left style="color: #0b2f74"
+                    >mdi-filter-outline</v-icon
+                  >
+                  Filter by
+                </v-btn>
               </div>
 
               <!-- Status dropdown -->
@@ -605,7 +621,9 @@
               </template>
               <template v-slot:[`item.addBuyer`]="{ item }">
                 <div v-if="item && item.status == 'READY_TO_SELL'">
-                  <v-btn @click.stop="openBuyerDialog(item)" density="compact"> Add Buyer </v-btn>
+                  <v-btn @click.stop="openBuyerDialog(item)" density="compact">
+                    Add Buyer
+                  </v-btn>
                 </div>
               </template>
               <template v-slot:[`item.propertyGrade`]="{ item }">
@@ -730,7 +748,7 @@
                 <v-icon>mdi-chevron-left</v-icon>
               </v-btn>
               <span> {{ currentPage }} of {{ totalPages }}</span>
-              
+
               <v-btn
                 variant="text"
                 @click="nextPage"
@@ -1018,20 +1036,27 @@ export default {
       this.cAStatus = this.$route.query.cAStatus;
       this.inspectionStatus = this.$route.query.inspectionStatus;
       this.itemsPerPage = this.$route.query.itemsPerPage;
-      this.filters = this.$route.query.filters
-        ? JSON.parse(this.$route.query.filters)
-        : null;
-      this.rentOrSell = this.$route.query.rentOrSell;
+      if (this.$route.query.type != PropertyTypeEnums.APARTMENT) {
+        console.log("this.$route.query.isAccordionOpen",this.$route.query.isAccordionOpen);
+        if(this.$route.query.isAccordionOpen == "true" || this.$route.query.isAccordionOpen == true){
+          this.isAccordionOpen = true;
+        }
+        console.log("this.isAccordionOpen",this.isAccordionOpen);
+        this.filters = this.$route.query.filters
+          ? JSON.parse(this.$route.query.filters)
+          : null;
+        this.rentOrSell = this.$route.query.rentOrSell;
+      }
 
       // console.log("filters>>>", JSON.stringify(this.filters));
-      const hasValidFilter = Object.values(this.filters).some((value) => {
-        return value !== "" && value !== null && value !== "0" && value !== 0;
-      });
+      // const hasValidFilter = Object.values(this.filters).some((value) => {
+      //   return value !== "" && value !== null && value !== "0" && value !== 0;
+      // });
 
       // console.log(hasValidFilter);
-      if (hasValidFilter || this.rentOrSell) {
-        this.isAccordionOpen = true;
-      }
+      // if (hasValidFilter || this.rentOrSell) {
+      //   this.isAccordionOpen = true;
+      // }
       this.searchEnterClicked(this.$route.query.page);
     }
 
@@ -1527,6 +1552,7 @@ export default {
           inspectionStatus: this.inspectionStatus,
           page: this.currentPage,
           itemsPerPage: this.itemsPerPage,
+          isAccordionOpen: this.isAccordionOpen,
           filters: this.filters ? JSON.stringify(this.filters) : "",
           rentOrSell: this.rentOrSell ? this.rentOrSell : "",
         },
@@ -2435,10 +2461,24 @@ export default {
       this.loading = true;
       const now = new Date();
       // Set startEpoch to today at 12:00 AM
-      const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+      const startOfDay = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate(),
+        0,
+        0,
+        0
+      );
       let startEpoch = Math.floor(startOfDay.getTime() / 1000);
       // Set endEpoch to same day next month at 12:00 PM
-      const oneMonthLater = new Date(now.getFullYear(), now.getMonth() + 1, now.getDate(), 12, 0, 0);
+      const oneMonthLater = new Date(
+        now.getFullYear(),
+        now.getMonth() + 1,
+        now.getDate(),
+        12,
+        0,
+        0
+      );
       let endEpoch = Math.floor(oneMonthLater.getTime() / 1000);
       console.log("startEpoch endEpoch", startEpoch, endEpoch);
 
@@ -2626,10 +2666,24 @@ export default {
       };
       const now = new Date();
       // Set startEpoch to today at 12:00 AM
-      const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+      const startOfDay = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate(),
+        0,
+        0,
+        0
+      );
       let startEpoch = Math.floor(startOfDay.getTime() / 1000);
       // Set endEpoch to same day next month at 12:00 PM
-      const oneMonthLater = new Date(now.getFullYear(), now.getMonth() + 1, now.getDate(), 12, 0, 0);
+      const oneMonthLater = new Date(
+        now.getFullYear(),
+        now.getMonth() + 1,
+        now.getDate(),
+        12,
+        0,
+        0
+      );
       let endEpoch = Math.floor(oneMonthLater.getTime() / 1000);
       console.log("startEpoch endEpoch", startEpoch, endEpoch);
       const baseFilters = [
@@ -2770,10 +2824,24 @@ export default {
       this.loading = true;
       const now = new Date();
       // Set startEpoch to today at 12:00 AM
-      const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+      const startOfDay = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate(),
+        0,
+        0,
+        0
+      );
       let startEpoch = Math.floor(startOfDay.getTime() / 1000);
       // Set endEpoch to same day next month at 12:00 PM
-      const oneMonthLater = new Date(now.getFullYear(), now.getMonth() + 1, now.getDate(), 12, 0, 0);
+      const oneMonthLater = new Date(
+        now.getFullYear(),
+        now.getMonth() + 1,
+        now.getDate(),
+        12,
+        0,
+        0
+      );
       let endEpoch = Math.floor(oneMonthLater.getTime() / 1000);
       console.log("startEpoch endEpoch", startEpoch, endEpoch);
       var options = {
@@ -2941,10 +3009,24 @@ export default {
     getNextMonthAvailableHousesCount() {
       const now = new Date();
       // Set startEpoch to today at 12:00 AM
-      const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+      const startOfDay = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate(),
+        0,
+        0,
+        0
+      );
       let startEpoch = Math.floor(startOfDay.getTime() / 1000);
       // Set endEpoch to same day next month at 12:00 PM
-      const oneMonthLater = new Date(now.getFullYear(), now.getMonth() + 1, now.getDate(), 12, 0, 0);
+      const oneMonthLater = new Date(
+        now.getFullYear(),
+        now.getMonth() + 1,
+        now.getDate(),
+        12,
+        0,
+        0
+      );
       let endEpoch = Math.floor(oneMonthLater.getTime() / 1000);
       console.log("startEpoch endEpoch", startEpoch, endEpoch);
       var options = {
@@ -3083,10 +3165,24 @@ export default {
       this.loading = true;
       const now = new Date();
       // Set startEpoch to today at 12:00 AM
-      const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+      const startOfDay = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate(),
+        0,
+        0,
+        0
+      );
       let startEpoch = Math.floor(startOfDay.getTime() / 1000);
       // Set endEpoch to same day next month at 12:00 PM
-      const oneMonthLater = new Date(now.getFullYear(), now.getMonth() + 1, now.getDate(), 12, 0, 0);
+      const oneMonthLater = new Date(
+        now.getFullYear(),
+        now.getMonth() + 1,
+        now.getDate(),
+        12,
+        0,
+        0
+      );
       let endEpoch = Math.floor(oneMonthLater.getTime() / 1000);
       console.log("startEpoch endEpoch", startEpoch, endEpoch);
       var options = {
@@ -3254,10 +3350,24 @@ export default {
     getNextMonthAvailableLandsCount() {
       const now = new Date();
       // Set startEpoch to today at 12:00 AM
-      const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+      const startOfDay = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate(),
+        0,
+        0,
+        0
+      );
       let startEpoch = Math.floor(startOfDay.getTime() / 1000);
       // Set endEpoch to same day next month at 12:00 PM
-      const oneMonthLater = new Date(now.getFullYear(), now.getMonth() + 1, now.getDate(), 12, 0, 0);
+      const oneMonthLater = new Date(
+        now.getFullYear(),
+        now.getMonth() + 1,
+        now.getDate(),
+        12,
+        0,
+        0
+      );
       let endEpoch = Math.floor(oneMonthLater.getTime() / 1000);
       console.log("startEpoch endEpoch", startEpoch, endEpoch);
       var options = {
