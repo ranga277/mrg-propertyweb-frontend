@@ -2,98 +2,204 @@
   <div class="content-wrap">
     <v-row class="rowContainerWrapper">
       <v-col cols="12" class="colContainerWrapper pa-3">
-
-        <v-card style="height:100vh;">
+        <v-card style="height: 100vh">
           <v-card-title>
-            <p class="main-txt-color-class" style="font-size: 23px;font-weight: bold;">
+            <p
+              class="main-txt-color-class"
+              style="font-size: 23px; font-weight: bold"
+            >
               Call Recordings
             </p>
           </v-card-title>
           <v-card-text>
-
-            <v-row style="height:60vh; overflow-y: auto;" no-gutters>
+            <v-row style="height: 50vh; overflow-y: auto" no-gutters>
               <v-col no-gutters>
                 <v-container class="ma-0 pa-0">
                   <div class="d-flex justify-end align-center">
-                    <div v-if="checkUserPermissions([
-                      UserRoleEnums.CEO,
-
-                    ])" class="d-flex mr-4 align-center">
-                      <label class=" mr-2">Ignore</label>
-                      <v-switch hide-details v-model="switchIgnore" color="primary" density="compact"></v-switch>
+                    <div
+                      v-if="checkUserPermissions([UserRoleEnums.CEO])"
+                      class="d-flex mr-4 align-center"
+                    >
+                      <label class="mr-2">Ignore</label>
+                      <v-switch
+                        hide-details
+                        v-model="switchIgnore"
+                        color="primary"
+                        density="compact"
+                      ></v-switch>
                     </div>
 
                     <div class="d-flex mr-4 align-center" v-if="!switchIgnore">
-                      <label class=" mr-2">Attached</label>
-                      <v-switch v-model="switchInsert" hide-details color="primary" density="compact"></v-switch>
+                      <label class="mr-2">Attached</label>
+                      <v-switch
+                        v-model="switchInsert"
+                        hide-details
+                        color="primary"
+                        density="compact"
+                      ></v-switch>
                     </div>
                   </div>
 
-                  <v-text-field variant="outlined" density="compact" hide-details single-line dense
-                    v-model="searchCaller" label="Search Caller" prepend-inner-icon="mdi-magnify"
-                    clearable></v-text-field>
-                  <v-container style="overflow-y: auto;">
-                    <v-row v-for="(caller, index) in filteredCallers" :key="index" @click="selectedCaller = caller"
+                  <v-text-field
+                    variant="outlined"
+                    density="compact"
+                    hide-details
+                    single-line
+                    dense
+                    v-model="searchCaller"
+                    label="Search Caller"
+                    prepend-inner-icon="mdi-magnify"
+                    clearable
+                  ></v-text-field>
+                  <v-container style="overflow-y: auto">
+                    <v-row
+                      v-for="(caller, index) in filteredCallers"
+                      :key="index"
+                      @click="selectedCaller = caller"
                       class="caller-item pa-1 mb-1"
-                      :style="{ backgroundColor: selectedCaller ? selectedCaller.recordingId === caller.recordingId ? '#bbc6d1' : '' : '' }"
-                      no-gutters>
+                      :style="{
+                        backgroundColor: selectedCaller
+                          ? selectedCaller.recordingId === caller.recordingId
+                            ? '#bbc6d1'
+                            : ''
+                          : '',
+                      }"
+                      no-gutters
+                    >
                       <v-col md="2" class="pl-3">
-                        <strong>{{ caller.contactName ? caller.contactName : "Unsaved Number" }}</strong>
-                        <p>{{ caller.mobileNumber ? caller.mobileNumber : "" }}</p>
+                        <strong>{{ formatDate(caller.callEndedAt) }}</strong>
+                        <p>{{ formatTime(caller.callEndedAt) }}</p>
                       </v-col>
-                      <v-col md="10" class="d-flex align-center pr-3">
+                      <v-col md="2" class="pl-3">
+                        <!-- <p>{{caller.type? caller.type :"NO Type"}}</p> -->
+                        <v-chip
+                          v-if="caller.type"
+                          :color="getCallTypeColor(caller.type)"
+                          dark
+                        >
+                          {{ caller.type }}
+                        </v-chip>
+                       <div v-else
+  style=" 
+    background-color: #E2E2E34D;
+    color: #000;
+    width: 100px;
+    height: 32px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  "
+>
 
-                        <v-text-field bg-color="white" dense density="compact" variant="outlined" hide-details
-                          :value="caller.note" readonly></v-text-field>
+</div>
+</v-col>
 
-                        <v-icon class="ml-2" color="green" size="32px" @click="handleMediaPreview">{{ "mdi-headphones"
-                          }}</v-icon>
 
+                      <v-col md="2" class="pl-3">
+                        <strong>{{
+                          caller.contactName
+                            ? caller.contactName
+                            : "Unsaved Number"
+                        }}</strong>
+                        <p>
+                          {{ caller.mobileNumber ? caller.mobileNumber : "" }}
+                        </p>
                       </v-col>
-
-
+                      <v-col md="6" class="d-flex align-center pr-3">
+                        <v-text-field
+                          bg-color="white"
+                          dense
+                          density="compact"
+                          variant="outlined"
+                          hide-details
+                          :value="caller.note"
+                          readonly
+                        ></v-text-field>
+                        <v-icon
+                          class="ml-2"
+                          color="green"
+                          size="32px"
+                          @click="handleMediaPreview"
+                          >{{ "mdi-headphones" }}</v-icon
+                        >
+                      </v-col>
                     </v-row>
                   </v-container>
-
-
                 </v-container>
               </v-col>
-
             </v-row>
             <v-divider class="my-3"></v-divider>
-            <v-row style="flex-basis: 20%; height: 25vh;" v-if="selectedCaller">
+            <v-row style="flex-basis: 20%; height: 35vh" v-if="selectedCaller">
               <v-col>
                 <v-card class="selected-caller pa-3">
-
                   <div class="pa-3 mb-3">
                     <v-row>
                       <v-row align-content="center">
-                        <v-btn-toggle :disabled="!selectedProperty" v-model="entryUserType" mandatory
-                          color="rgb(95, 158, 160)" density="compact"
-                          style="border: 1px solid; border-color: gainsboro;" variant="flat" divided>
-                          <v-btn :value="CommunicationTrailStateEnums.SELLER"> Seller </v-btn>
-                          <v-btn :value="CommunicationTrailStateEnums.BUYER"> Buyer</v-btn>
-                          <v-btn :value="CommunicationTrailStateEnums.SELF"> Self </v-btn>
+                        <v-btn-toggle
+                          :disabled="!selectedProperty"
+                          v-model="entryUserType"
+                          mandatory
+                          color="rgb(95, 158, 160)"
+                          density="compact"
+                          style="border: 1px solid; border-color: gainsboro"
+                          variant="flat"
+                          divided
+                        >
+                          <v-btn :value="CommunicationTrailStateEnums.SELLER">
+                            Seller
+                          </v-btn>
+                          <v-btn :value="CommunicationTrailStateEnums.BUYER">
+                            Buyer</v-btn
+                          >
+                          <v-btn :value="CommunicationTrailStateEnums.SELF">
+                            Self
+                          </v-btn>
                         </v-btn-toggle>
 
-                        <div class="ml-3 d-flex align-center"
-                          v-if="entryUserType === CommunicationTrailStateEnums.BUYER">
+                        <div
+                          class="ml-3 d-flex align-center"
+                          v-if="
+                            entryUserType === CommunicationTrailStateEnums.BUYER
+                          "
+                        >
                           <span>
-                            {{ buyersList.length != 0 ? "Select Buyer" : "No Buyers" }}
+                            {{
+                              buyersList.length != 0
+                                ? "Select Buyer"
+                                : "No Buyers"
+                            }}
                           </span>
-                          <v-combobox v-if="buyersList.length != 0" v-model="selectedBuyerId" :items="buyersList"
-                            style="width: 250px" item-value="buyerId" item-title="displayText" class="ml-3"
+                          <v-combobox
+                            v-if="buyersList.length != 0"
+                            v-model="selectedBuyerId"
+                            :items="buyersList"
+                            style="width: 250px"
+                            item-value="buyerId"
+                            item-title="displayText"
+                            class="ml-3"
                             placeholder="No Buyer Selected"
-                            variant="outlined" dense density="compact" hide-details></v-combobox>
-
+                            variant="outlined"
+                            dense
+                            density="compact"
+                            hide-details
+                          ></v-combobox>
                         </div>
                       </v-row>
 
-
-                      <v-btn color="primary" @click="addEntryToTrail()"
-                        :disabled="!selectedCaller || !selectedProperty || (entryUserType === CommunicationTrailStateEnums.BUYER ? !selectedBuyerId : false)">Add
-                        to Trail</v-btn>
-
+                      <v-btn
+                        color="primary"
+                        @click="addEntryToTrail()"
+                        :disabled="
+                          !selectedCaller ||
+                          !selectedProperty ||
+                          (entryUserType === CommunicationTrailStateEnums.BUYER
+                            ? !selectedBuyerId
+                            : false)
+                        "
+                        >Add to Trail</v-btn
+                      >
                     </v-row>
                   </div>
                   <v-card-title>
@@ -105,196 +211,299 @@
                         <span v-if="selectedProperty">
                           {{ selectedProperty.propertyId }}
                         </span>
-                        <span v-else style="color: red;">
+                        <span v-else style="color: red">
                           No Property Selected
                         </span>
 
-                        <v-btn class="ml-2" variant="outlined" @click="drawer = true;"> {{ selectedProperty ? 'Change' :
-                          'Add' }} </v-btn>
+                        <v-btn
+                          class="ml-2"
+                          variant="outlined"
+                          @click="drawer = true"
+                        >
+                          {{ selectedProperty ? "Change" : "Add" }}
+                        </v-btn>
                       </div>
                     </div>
-
                   </v-card-title>
                   <v-card-text>
-                  <div class="d-flex align-items-stretch" style="gap: 10px; width: 100%;">
-  <!-- Contact Info -->
-  <div  style="min-width: 0; width:15% ; margin-top:8px">
-    <strong>{{ selectedCaller.contactName || "Unsaved Number" }}</strong>
-    <p>{{ selectedCaller.mobileNumber || "No phone number" }}</p>
-  </div>
+                    <v-row>
+                      <v-col cols="6">
+                        <div
+                          style="min-width: 0; margin-top: 5px"
+                          class="d-flex"
+                        >
+                          <strong style="margin-right: 10px">{{
+                            selectedCaller.contactName || "Unsaved Number"
+                          }}</strong>
+                          <p>
+                            {{
+                              selectedCaller.mobileNumber || "No phone number"
+                            }}
+                          </p>
+                        </div>
 
-  <!-- Note -->
-  <div style="min-width: 0; width:35%; margin-top:8px">
-    <v-text-field
-      density="compact"
-      hide-details
-      dense
-      variant="outlined"
-      :value="selectedCaller.note"
-      readonly
-    ></v-text-field>
-  </div>
+                        <!-- Note -->
+                        <div style="min-width: 0; margin-top: 5px">
+                          <v-text-field
+                            density="compact"
+                            hide-details
+                            dense
+                            variant="outlined"
+                            :value="selectedCaller.note"
+                            readonly
+                          ></v-text-field>
+                        </div>
 
-  <!-- Audio -->
-  <div  style="min-width: 0; width:50%">
-    <AudioPlay
-      :audioSrc="`${apiUrl}/recording?recording=${selectedCaller.recording}`"
-      :key="audioCount"
-    />
-  </div>
-
-                      
-                       
-                        
-                      <!-- <div class="ml-3">
-                     
-                        <audio ref="dialogAudioPlayer" controls>
-                          <source :src="`${apiUrl}/recording?recording=${selectedCaller.recording}`" />
-                          Your browser does not support the audio element.
-                        </audio>
-                      </div> -->
-                    </div>
-
+                        <!-- Audio -->
+                        <div style="min-width: 0; margin-top: 5px">
+                          <AudioPlay
+                            :audioSrc="`${apiUrl}/recording?recording=${selectedCaller.recording}`"
+                            :key="audioCount"
+                          />
+                        </div>
+                      </v-col>
+                      <v-col cols="6">
+                        <p style="color: red; margin-top: 5px">
+                          Select Call Type
+                        </p>
+                        <div class="d-flex" style="margin-top: 5px; width: 85%">
+                          <strong style="margin-right: 5px; margin-top: 12px"
+                            >Call Type</strong
+                          >
+                          <v-select
+                            hide-details
+                            placeholder="Select Call Type"
+                            variant="outlined"
+                            density="compact"
+                            item-title="type"
+                            item-value="shortName"
+                            :items="callTypes"
+                            v-model="selectedCallType"
+                            style="margin-top: 5px"
+                          >
+                          </v-select>
+                        </div>
+                        <v-btn
+                          style="position: absolute; right: 0; margin: 10px"
+                          @click="saveCallType"
+                        >
+                          Save
+                        </v-btn>
+                      </v-col>
+                    </v-row>
                   </v-card-text>
                 </v-card>
- 
-
               </v-col>
             </v-row>
-
-
-
-
-
           </v-card-text>
           <!-- <v-card-actions>
             <v-btn variant="text" @click="hadleCaller" :disabled="selectedCaller == null">OK</v-btn>
             <v-btn variant="text" @click="callerListDialog = false">Close</v-btn>
           </v-card-actions> -->
         </v-card>
-
-
-
       </v-col>
     </v-row>
 
-    <v-navigation-drawer v-model="drawer" class="customNavigationDrawer" temporary location="right" width="500"
-      style="display: flex; flex-direction: column" elevation="2">
-
+    <v-navigation-drawer
+      v-model="drawer"
+      class="customNavigationDrawer"
+      temporary
+      location="right"
+      width="500"
+      style="display: flex; flex-direction: column"
+      elevation="2"
+    >
       <v-card>
-        <v-col v-if="selectedCaller" style="border-left-style: solid; border-left-color: #c6c2c2;">
+        <v-col
+          v-if="selectedCaller"
+          style="border-left-style: solid; border-left-color: #c6c2c2"
+        >
           <div class="pa-3">
             <v-row class="d-flex justify-end">
-              <v-btn variant="outlined" density="compact" size="x-large" @click="drawer = false">
+              <v-btn
+                variant="outlined"
+                density="compact"
+                size="x-large"
+                @click="drawer = false"
+              >
                 <!-- @click="selectedCaller = null; selectedProperty = null; selectedBuyerId = null"> -->
                 <v-icon>mdi-close</v-icon>
               </v-btn>
             </v-row>
-            <v-row class=" text-h6 pb-3">
-              Select Property
-            </v-row>
+            <v-row class="text-h6 pb-3"> Select Property </v-row>
 
-            <v-row class="pt-3">
-              Property Class
-            </v-row>
+            <v-row class="pt-3"> Property Class </v-row>
             <!--  BDE, FRANCHISEE-->
             <v-row>
-              <v-select :disabled="isPropertyDetailsDisabled" item-title="name" item-value="value"
+              <v-select
+                :disabled="isPropertyDetailsDisabled"
+                item-title="name"
+                item-value="value"
                 v-model="propertyClass"
-                :items="[{ name: 'Apartment', value: PropertyTypeEnums.APARTMENT }, { name: 'Land', value: PropertyTypeEnums.LAND }, { name: 'House', value: PropertyTypeEnums.HOUSE }, { name: 'Commercial', value: PropertyTypeEnums.COMMERCIAL_PROPERTY }]"
-                variant="outlined" density="compact" hide-details dense></v-select>
+                :items="[
+                  { name: 'Apartment', value: PropertyTypeEnums.APARTMENT },
+                  { name: 'Land', value: PropertyTypeEnums.LAND },
+                  { name: 'House', value: PropertyTypeEnums.HOUSE },
+                  {
+                    name: 'Commercial',
+                    value: PropertyTypeEnums.COMMERCIAL_PROPERTY,
+                  },
+                ]"
+                variant="outlined"
+                density="compact"
+                hide-details
+                dense
+              ></v-select>
             </v-row>
 
-            <v-row class="pt-3">
-              Select Transaction Type
+            <v-row class="pt-3"> Select Transaction Type </v-row>
+
+            <v-row>
+              <v-select
+                :disabled="isPropertyDetailsDisabled"
+                item-title="name"
+                item-value="value"
+                v-model="transactionType"
+                :items="[
+                  { name: 'Rent', value: 'RENT' },
+                  { name: 'Sell', value: 'SELL' },
+                ]"
+                variant="outlined"
+                density="compact"
+                hide-details
+                dense
+              ></v-select>
+            </v-row>
+
+            <v-row class="pt-3"> Property List </v-row>
+
+            <v-row>
+              <v-text-field
+                label="Search"
+                variant="outlined"
+                density="compact"
+                hide-details
+                single-line
+                v-model="searchStr"
+                @keydown.enter="searchEnterClicked()"
+                @click:append-inner="searchEnterClicked"
+                append-inner-icon="mdi-magnify"
+                dense
+              ></v-text-field>
             </v-row>
 
             <v-row>
-              <v-select :disabled="isPropertyDetailsDisabled" item-title="name" item-value="value"
-                v-model="transactionType" :items="[{ name: 'Rent', value: 'RENT', }, { name: 'Sell', value: 'SELL', }]"
-                variant="outlined" density="compact" hide-details dense></v-select>
-            </v-row>
-
-            <v-row class="pt-3">
-              Property List
-            </v-row>
-
-            <v-row>
-              <v-text-field label="Search" variant="outlined" density="compact" hide-details single-line
-                v-model="searchStr" @keydown.enter="searchEnterClicked()" @click:append-inner="searchEnterClicked"
-                append-inner-icon="mdi-magnify" dense></v-text-field>
-            </v-row>
-
-            <v-row>
-              <v-col style="height:400px; overflow-y: scroll;">
-                <v-row v-for="(item, index) in items" :key="index"
-                  @click="selectedProperty = item; entryUserType = CommunicationTrailStateEnums.SELLER; drawer = false">
-                  <v-card class="pa-2 mx-auto mt-2" width="100%" outlined height="100px" style="cursor: pointer;"
-                    :color="selectedProperty ? selectedProperty.propertyId == item.propertyId ? '#b6b2b2' : '' : ''">
-
+              <v-col style="height: 400px; overflow-y: scroll">
+                <v-row
+                  v-for="(item, index) in items"
+                  :key="index"
+                  @click="
+                    selectedProperty = item;
+                    entryUserType = CommunicationTrailStateEnums.SELLER;
+                    drawer = false;
+                  "
+                >
+                  <v-card
+                    class="pa-2 mx-auto mt-2"
+                    width="100%"
+                    outlined
+                    height="100px"
+                    style="cursor: pointer"
+                    :color="
+                      selectedProperty
+                        ? selectedProperty.propertyId == item.propertyId
+                          ? '#b6b2b2'
+                          : ''
+                        : ''
+                    "
+                  >
                     <v-card-title>
                       <div class="d-flex justify-start align-center">
-                        <div> Property ID : {{ item.propertyId }}</div>
+                        <div>Property ID : {{ item.propertyId }}</div>
                       </div>
-
                     </v-card-title>
 
                     <v-card-text>
-                      <div> Project Name : {{ item.projectName }}</div>
-                      <div>
-                        Seller Name : {{ item.sellerName }}
-                      </div>
+                      <div>Project Name : {{ item.projectName }}</div>
+                      <div>Seller Name : {{ item.sellerName }}</div>
                     </v-card-text>
                   </v-card>
                 </v-row>
               </v-col>
-
             </v-row>
 
-            <v-row style="
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-                  " class="main-btn-theme-class">
+            <v-row
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+              class="main-btn-theme-class"
+            >
               <div>
-                <v-btn density="compact" style="min-width: 0; padding: 0; margin: 5px">
+                <v-btn
+                  density="compact"
+                  style="min-width: 0; padding: 0; margin: 5px"
+                >
                   <v-icon style="min-width: 0; padding: 0">mdi-tune</v-icon>
                 </v-btn>
 
-                <v-btn density="compact" style="min-width: 0; padding: 0; margin: 5px" @click="reloadList">
+                <v-btn
+                  density="compact"
+                  style="min-width: 0; padding: 0; margin: 5px"
+                  @click="reloadList"
+                >
                   <v-icon style="min-width: 0; padding: 0">mdi-refresh</v-icon>
                 </v-btn>
               </div>
 
-              <div class="pagination" style="display: flex; align-items: center; justify-content: center;">
-                <v-btn variant="text" @click="firstPage" :disabled="currentPage === 1">
+              <div
+                class="pagination"
+                style="
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                "
+              >
+                <v-btn
+                  variant="text"
+                  @click="firstPage"
+                  :disabled="currentPage === 1"
+                >
                   <v-icon>mdi-page-first</v-icon>
                 </v-btn>
-                <v-btn variant="text" @click="prevPage" :disabled="currentPage === 1">
+                <v-btn
+                  variant="text"
+                  @click="prevPage"
+                  :disabled="currentPage === 1"
+                >
                   <v-icon>mdi-chevron-left</v-icon>
                 </v-btn>
                 <span> {{ currentPage }} of {{ totalPages }}</span>
-                <v-btn variant="text" @click="nextPage" :disabled="currentPage === totalPages">
+                <v-btn
+                  variant="text"
+                  @click="nextPage"
+                  :disabled="currentPage === totalPages"
+                >
                   <v-icon>mdi-chevron-right</v-icon>
                 </v-btn>
-                <v-btn variant="text" @click="lastPage" :disabled="currentPage === totalPages">
+                <v-btn
+                  variant="text"
+                  @click="lastPage"
+                  :disabled="currentPage === totalPages"
+                >
                   <v-icon>mdi-page-last</v-icon>
                 </v-btn>
               </div>
             </v-row>
           </div>
 
-
           <!-- <v-row>
                   <v-btn @click="navigateToPropertyDetails">Navigate to Property Details</v-btn>
                 </v-row> -->
-
         </v-col>
       </v-card>
-
     </v-navigation-drawer>
-
-
   </div>
 </template>
 <script>
@@ -302,33 +511,50 @@ import Service from "@/services/api.service";
 import { UserRoleEnums } from "@/commons/enums";
 
 import { mapGetters } from "vuex";
-import globals from '@/globals';
+import globals from "@/globals";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { mapActions } from "vuex";
 import {
   CommunicationTrailStateEnums,
   FilteringOperators,
-  PropertyTypeEnums
+  PropertyTypeEnums,
 } from "@/commons/enums";
-import AudioPlay from '@/components/mediaViewers/AudioPlay.vue';
-
+import AudioPlay from "@/components/mediaViewers/AudioPlay.vue";
+import { callTypes } from "@/commons/CommonChipStyles";
 
 export default {
-
   data() {
     return {
       UserRoleEnums,
+      callTypes,
       callerListDialog: false,
-      callerList: [{ name: "madushan", phone: "0756432788", note: "this is the call recordoing of madushan" },
-      { name: "dasun", phone: "0777862788", note: "this is the call recordoing of dasun" },
-      { name: "kalum", phone: "0787862788", note: "this is the call recordoing of kalum" },
-      { name: "", phone: "077868700", note: "this is the call recordoing of Unkonwn" }
+      callerList: [
+        // {
+        //   name: "madushan",
+        //   phone: "0756432788",
+        //   note: "this is the call recordoing of madushan",
+        // },
+        // {
+        //   name: "dasun",
+        //   phone: "0777862788",
+        //   note: "this is the call recordoing of dasun",
+        // },
+        // {
+        //   name: "kalum",
+        //   phone: "0787862788",
+        //   note: "this is the call recordoing of kalum",
+        // },
+        // {
+        //   name: "",
+        //   phone: "077868700",
+        //   note: "this is the call recordoing of Unkonwn",
+        // },
       ],
       selectedCaller: null,
       searchCaller: null,
       switchIgnore: false,
       switchInsert: false,
-      audioCount:0,
+      audioCount: 0,
 
       totalCount: 0,
       currentPage: 1,
@@ -339,7 +565,7 @@ export default {
       selectedBuyerId: null,
       buyersList: [],
 
-      transactionType: 'RENT',
+      transactionType: "RENT",
       propertyClass: PropertyTypeEnums.APARTMENT,
       searchStr: null,
       PropertyTypeEnums,
@@ -351,18 +577,17 @@ export default {
       CommunicationTrailStateEnums,
 
       attachments: [],
+      selectedCallType: null,
 
       drawer: false,
-
     };
   },
 
   components: {
-    AudioPlay
-
+    AudioPlay,
   },
   mounted() {
-    this.getCallerList()
+    this.getCallerList();
     this.getListData(this.propertyClass);
     if (!this.getUser.roles.includes(UserRoleEnums.CEO)) {
       this.transactionType = this.getUserDetails.transactionType;
@@ -422,23 +647,23 @@ export default {
     },
 
     isPropertyDetailsDisabled() {
-
       if (this.getUser.roles.includes(UserRoleEnums.CEO)) {
         return false;
-      } else if (this.getUser.roles.includes(UserRoleEnums.BDE) || this.getUser.roles.includes(UserRoleEnums.FRANCHISEE)) {
+      } else if (
+        this.getUser.roles.includes(UserRoleEnums.BDE) ||
+        this.getUser.roles.includes(UserRoleEnums.FRANCHISEE)
+      ) {
         return true;
       } else {
         return true;
       }
-    }
-
+    },
   },
   methods: {
     ...mapActions(["setProcessing"]),
     getCallerList() {
-
       const options = {
-        id: this.getUser.roles[0] === 'FRANCHISEE' ? this.getUser.id : "ALL",
+        id: this.getUser.roles[0] === "FRANCHISEE" ? this.getUser.id : "ALL",
         data: {
           limit: 20,
           skip: 0,
@@ -446,17 +671,16 @@ export default {
             {
               property: "ignored",
               value: this.switchIgnore ? this.switchIgnore : false,
-              operator: "EQUAL"
+              operator: "EQUAL",
             },
             {
               property: "attached",
               value: this.switchInsert ? this.switchInsert : false,
               operator: "EQUAL",
-              groupingOperator: "AND"
-            }
-          ]
-        }
-
+              groupingOperator: "AND",
+            },
+          ],
+        },
       };
       Service.getCallerList(
         options,
@@ -464,11 +688,11 @@ export default {
           this.callerList = response.data;
           // this.callerList = [...this.callerList , ...response.data]
           this.callerListDialog = true;
-
         },
         (error) => {
           console.log(error);
-        });
+        }
+      );
     },
 
     checkUserPermissions(permission) {
@@ -477,7 +701,6 @@ export default {
 
     handleMediaPreview() {
       console.log("handleMediaPreview");
-
 
       // Play the audio immediately when clicked
       this.$nextTick(() => {
@@ -493,7 +716,7 @@ export default {
       console.log("getCallRecording");
       const options = {
         id: this.selectedCaller.recording,
-        responseType: 'blob'
+        responseType: "blob",
       };
 
       Service.getCallRecording(
@@ -503,12 +726,14 @@ export default {
           let blob = new Blob([response.data], { type: "audio/mp3" });
 
           // Convert Blob to a File
-          let file = new File([blob], "" + this.selectedCaller.recording, { type: "audio/mp3" })
+          let file = new File([blob], "" + this.selectedCaller.recording, {
+            type: "audio/mp3",
+          });
           this.selectedCaller.recordingFile = file;
           // this.action.selectedCaller = this.selectedCaller;
 
           console.log("getCallRecording", this.selectedCaller.recordingFile);
-          this.uploadImage(this.selectedCaller.recordingFile, 'audio');
+          this.uploadImage(this.selectedCaller.recordingFile, "audio");
         },
         (error) => {
           console.error("getCallRecording - ", error);
@@ -528,7 +753,8 @@ export default {
       this.actionTimeAt = Math.floor(new Date().getTime() / 1000);
 
       if (this.attachments.length > 0) {
-        this.actionTimeAt = this.selectedCaller.callEndedAt - this.selectedCaller.callDuration;
+        this.actionTimeAt =
+          this.selectedCaller.callEndedAt - this.selectedCaller.callDuration;
       }
 
       this.setProcessing(true);
@@ -540,14 +766,14 @@ export default {
             this.entryUserType === CommunicationTrailStateEnums.SELLER
               ? this.selectedProperty.sellerId
               : this.entryUserType === CommunicationTrailStateEnums.BUYER
-                ? this.selectedBuyerId.buyerId
-                : "1234",
+              ? this.selectedBuyerId.buyerId
+              : "1234",
           ownerName:
             this.entryUserType === CommunicationTrailStateEnums.SELLER
               ? this.selectedProperty.sellerName
               : this.entryUserType === CommunicationTrailStateEnums.BUYER
-                ? this.selectedBuyerId.displayText.split(" - ")[0]
-                : "1234",
+              ? this.selectedBuyerId.displayText.split(" - ")[0]
+              : "1234",
           action: "Call Recording",
           comment: this.selectedCaller.note,
           actionAt: this.actionTimeAt,
@@ -572,7 +798,6 @@ export default {
           this.entryUserType = CommunicationTrailStateEnums.SELLER;
           this.resetFilter();
           this.getCallerList();
-
         },
         (error) => {
           console.log(error);
@@ -588,20 +813,17 @@ export default {
         "selectedCaller",
         JSON.stringify(this.selectedCaller)
       );
-      this.$router.push(
-        {
-          path: "/properties/" + "460cbb41-74a4-4646-a420-840be4bff986" + "/APARTMENT",
-          query: {
-            last: "p_d",
-            recording: this.selectedCaller.recording,
-            agentId: this.selectedCaller.agentId,
-
-          },
-
-
-
-        }
-      );
+      this.$router.push({
+        path:
+          "/properties/" +
+          "460cbb41-74a4-4646-a420-840be4bff986" +
+          "/APARTMENT",
+        query: {
+          last: "p_d",
+          recording: this.selectedCaller.recording,
+          agentId: this.selectedCaller.agentId,
+        },
+      });
     },
 
     uploadImage(image, mediaType) {
@@ -637,7 +859,6 @@ export default {
             // obj = {};
             console.log("upload Completed");
             this.updateRecordingSate();
-
           }
         },
         (error) => {
@@ -669,7 +890,6 @@ export default {
           this.addCommunicationTrail();
         },
         (error) => {
-
           console.log("updateRecodingState - error", error);
         }
       );
@@ -698,15 +918,18 @@ export default {
           this.buyersList = buyers;
 
           console.log("buyerList", typeof this.buyersList, response.data);
-
         },
         (error) => {
           console.log(error);
-
         }
       );
     },
-
+    formatTime(timestamp) {
+      return CommonFunctions.getReadableTime(timestamp);
+    },
+    formatDate(timestamp) {
+      return CommonFunctions.getReadableDate(timestamp);
+    },
     searchEnterClicked() {
       this.currentPage = 1;
       this.getListData(this.propertyClass);
@@ -831,7 +1054,6 @@ export default {
       );
     },
 
-
     getApartmentsList(currentPage, itemsPerPage) {
       FilteringOperators;
       this.loading = true;
@@ -888,12 +1110,10 @@ export default {
               groupingOperator: "OR",
               group: "search",
             },
-
           ],
           orderFields: ["createdAt desc"],
         },
       };
-
 
       Service.getApartmentsList(
         options,
@@ -920,39 +1140,37 @@ export default {
         }
       );
     },
-     
 
     getLandsCount() {
       var options = {
         data: {
           filterData: [
-           {
-          property: "p.rentOrSell",
-          value: this.transactionType,
-          operator: FilteringOperators.STRING_EQUAL,
-          groupingOperator: "AND",      
-        },
-        {
-          property: "p.propertyId",
-          value: this.searchStr,
-          operator: FilteringOperators.CONTAINS,
-          groupingOperator: "AND",          
+            {
+              property: "p.rentOrSell",
+              value: this.transactionType,
+              operator: FilteringOperators.STRING_EQUAL,
+              groupingOperator: "AND",
+            },
+            {
+              property: "p.propertyId",
+              value: this.searchStr,
+              operator: FilteringOperators.CONTAINS,
+              groupingOperator: "AND",
+            },
+            {
+              property: "s.fullName",
+              value: this.searchStr,
+              operator: FilteringOperators.CONTAINS,
+              groupingOperator: "AND",
+            },
 
-        },
-        {
-          property: "s.fullName",
-          value: this.searchStr,
-          operator: FilteringOperators.CONTAINS,
-          groupingOperator: "AND",        
-        },
-       
-        {
-          property: "l.addressTown",
-          value: this.searchStr,
-          operator: FilteringOperators.CONTAINS,
-          groupingOperator: "AND",
-          group: "search",
-        },
+            {
+              property: "l.addressTown",
+              value: this.searchStr,
+              operator: FilteringOperators.CONTAINS,
+              groupingOperator: "AND",
+              group: "search",
+            },
           ],
         },
       };
@@ -967,7 +1185,6 @@ export default {
           console.log("error", error);
         }
       );
-
     },
 
     getLandsList(currentPage, itemsPerPage) {
@@ -979,37 +1196,35 @@ export default {
           descending: false,
           orderFields: ["p.createdAt desc"],
           filterData: [
-           {
-          property: "p.rentOrSell",
-          value: this.transactionType,
-          operator: FilteringOperators.STRING_EQUAL,
-          groupingOperator: "AND",      
-        },
-        {
-          property: "p.propertyId",
-          value: this.searchStr,
-          operator: FilteringOperators.CONTAINS,
-          groupingOperator: "AND",          
+            {
+              property: "p.rentOrSell",
+              value: this.transactionType,
+              operator: FilteringOperators.STRING_EQUAL,
+              groupingOperator: "AND",
+            },
+            {
+              property: "p.propertyId",
+              value: this.searchStr,
+              operator: FilteringOperators.CONTAINS,
+              groupingOperator: "AND",
+            },
+            {
+              property: "s.fullName",
+              value: this.searchStr,
+              operator: FilteringOperators.CONTAINS,
+              groupingOperator: "AND",
+            },
 
-        },
-        {
-          property: "s.fullName",
-          value: this.searchStr,
-          operator: FilteringOperators.CONTAINS,
-          groupingOperator: "AND",        
-        },
-       
-        {
-          property: "l.addressTown",
-          value: this.searchStr,
-          operator: FilteringOperators.CONTAINS,
-          groupingOperator: "AND",
-          group: "search",
-        },
+            {
+              property: "l.addressTown",
+              value: this.searchStr,
+              operator: FilteringOperators.CONTAINS,
+              groupingOperator: "AND",
+              group: "search",
+            },
           ],
         },
       };
-
 
       Service.getLandsList(
         options,
@@ -1033,6 +1248,26 @@ export default {
         }
       );
     },
+    saveCallType() {
+      const options = {
+        id: this.selectedCaller.recordingId,
+        data: {
+          type: this.selectedCallType,
+        },
+      };
+
+      Service.updateRecodingState(
+        options,
+        (response) => {
+          response;
+          console.log("updateRecodingType - response", response);
+          this.getCallerList();
+        },
+        (error) => {
+          console.log("updateRecodingType  - error", error);
+        }
+      );
+    },
 
     getHousesCount() {
       var options = {
@@ -1041,28 +1276,26 @@ export default {
         },
       };
 
-
       options.data.filterData = [
         {
           property: "p.rentOrSell",
           value: this.transactionType,
           operator: FilteringOperators.STRING_EQUAL,
-          groupingOperator: "AND",      
+          groupingOperator: "AND",
         },
         {
           property: "p.propertyId",
           value: this.searchStr,
           operator: FilteringOperators.CONTAINS,
-          groupingOperator: "AND",          
-
+          groupingOperator: "AND",
         },
         {
           property: "s.fullName",
           value: this.searchStr,
           operator: FilteringOperators.CONTAINS,
-          groupingOperator: "AND",        
+          groupingOperator: "AND",
         },
-       
+
         {
           property: "h.addressTown",
           value: this.searchStr,
@@ -1071,7 +1304,6 @@ export default {
           group: "search",
         },
       ];
-
 
       Service.getHousesCount(
         options,
@@ -1097,29 +1329,26 @@ export default {
         },
       };
 
-
-    
-          options.data.filterData = [
+      options.data.filterData = [
         {
           property: "p.rentOrSell",
           value: this.transactionType,
           operator: FilteringOperators.STRING_EQUAL,
-          groupingOperator: "AND",      
+          groupingOperator: "AND",
         },
         {
           property: "p.propertyId",
           value: this.searchStr,
           operator: FilteringOperators.CONTAINS,
-          groupingOperator: "AND",          
-
+          groupingOperator: "AND",
         },
         {
           property: "s.fullName",
           value: this.searchStr,
           operator: FilteringOperators.CONTAINS,
-          groupingOperator: "AND",        
+          groupingOperator: "AND",
         },
-       
+
         {
           property: "h.addressTown",
           value: this.searchStr,
@@ -1127,9 +1356,7 @@ export default {
           groupingOperator: "AND",
           group: "search",
         },
-      
       ];
-
 
       Service.getHousesList(
         options,
@@ -1155,38 +1382,37 @@ export default {
         }
       );
     },
-
-
-
-  }
-
-
+    getCallTypeColor(shortName) {
+      const type = this.callTypes.find((item) => item.shortName === shortName);
+      return type?.color || "#607D8B"; // optional chaining with fallback
+    },
+  },
 };
-
 </script>
 <style scoped>
 .selected-caller-background {
   background-color: #bbc6d1 !important;
   /* Vuetify primary blue */
   color: black;
-
 }
 
 .caller-item {
   padding: 3px;
   cursor: pointer;
   transition: background-color 0.3s ease-in-out;
-  border: 1px solid transparent;
-  border-radius: 10px;
+ 
+
+  border-bottom:1px solid;
 
   display: flex;
   align-items: center;
-  background-color: #f0f0f0;
+  background-color: weight;
 }
 
 .caller-item-selected {
   background-color: #f0f0f0;
 }
 
-.caller-item:hover {}
+.caller-item:hover {
+}
 </style>
