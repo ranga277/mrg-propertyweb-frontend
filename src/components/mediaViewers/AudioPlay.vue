@@ -1,107 +1,84 @@
 <template>
-<div class="audio-player">
-  <audio ref="audio" @timeupdate="updateProgress" @loadedmetadata="loadMetadata">
-    <source :src="audioSrc" type="audio/mp3" />
-    Your browser does not support the audio element.
-  </audio>
+  <div class="audio-player-container">
+    <audio
+      ref="dialogAudioPlayer"
+      controls
+      style="width: 100%;"
+    >
+      Your browser does not support the audio element.
+    </audio>
 
-  <div class="controls">
-   <button @click="togglePlay">
-  {{ isPlaying ? '⏸️' : '▶️' }}
-</button>
-
-    <div class="progress-bar" @click="seek($event)">
-      <div class="progress" :style="{ width: progress + '%' }"></div>
-    </div>
-
-    <span>{{ formatTime(currentTime) }} / {{ formatTime(duration) }}</span>
+    <v-progress-circular
+      v-if="loadingAudio"
+      indeterminate
+      color="red"
+      size="60"
+      class="audio-spinner"
+    />
   </div>
-</div>
-
 </template>
+
 <script>
 export default {
   data() {
     return {
-      isPlaying: false,
-      duration: 0,
-      currentTime: 0,
-      progress: 0,
-    //   audioSrc: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3', // replace with your URL
+      loadingAudio:false,
+  
     };
   },
-    props: {
-   
+  props: {
     audioSrc: String,
-    
   },
   mounted() {
-  console.log('Audio Source:', this.audioSrc);
-},
+    this.loadAndPlay()
+   
+  },
   methods: {
-    togglePlay() {
-      const audio = this.$refs.audio;
-      if (audio.paused) {
-        audio.play();
-        this.isPlaying = true;
-      } else {
-        audio.pause();
-        this.isPlaying = false;
+    async loadAndPlay() {
+      // this.setProcessing(true);
+      this.loadingAudio = true; // show spinner
+      try {
+        const url = this.audioSrc;
+        console.log(this.audioSrc);
+
+        const file = await this.urlToFile(url, "audio.mp3", "audio/mpeg");
+        const blobUrl = URL.createObjectURL(file);
+
+        const audio = this.$refs.dialogAudioPlayer;
+
+        audio.src = blobUrl;
+        audio.load(); // Ensures audio is reloaded before playing
+
+        // Optionally auto-play after load:
+        // await audio.play();
+      } catch (error) {
+        console.error("Error loading audio:", error);
+      } finally {
+        this.loadingAudio = false;
+        // this.setProcessing(false);
       }
     },
-    updateProgress() {
-      const audio = this.$refs.audio;
-      this.currentTime = audio.currentTime;
-      this.progress = (audio.currentTime / audio.duration) * 100;
-    },
-    loadMetadata() {
-      this.duration = this.$refs.audio.duration;
-    },
-    formatTime(seconds) {
-      const mins = Math.floor(seconds / 60);
-      const secs = Math.floor(seconds % 60);
-      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-    },
-    seek(event) {
-      const bar = event.currentTarget;
-      const clickX = event.offsetX;
-      const width = bar.clientWidth;
-      const ratio = clickX / width;
-      const audio = this.$refs.audio;
-      audio.currentTime = ratio * audio.duration;
-    },
+      async urlToFile(url, filename, mimeType) {
+      const response = await fetch(url);
+      const blob = await response.blob();
+      return new File([blob], filename, { type: mimeType });
+    }
   },
 };
 </script>
 <style scoped>
-.audio-player {
+.audio-player-container {
+  position: relative;
   width: 100%;
 }
 
-.controls {
-  display: flex;
-  align-items: center;
-  gap: 10px; /* space between elements */
+.audio-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  pointer-events: none;
 }
-
-button {
-  padding: 6px 12px;
-}
-
-.progress-bar {
-  flex: 1; /* take available width */
-  height: 6px;
-  background-color: #ccc;
-  border-radius: 3px;
-  cursor: pointer;
-  position: relative;
-}
-
-.progress {
-  height: 100%;
-  background-color: #42b983;
-  width: 0%;
-  border-radius: 3px;
-}
-
 </style>
+
