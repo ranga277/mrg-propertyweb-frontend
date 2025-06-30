@@ -1573,6 +1573,7 @@
                     v-model="promotionObj.adLink"
                     type="text"
                     density="compact"
+                    :readonly="!isLatest"
                   >
                   </v-text-field>
                 </v-col>
@@ -1584,6 +1585,7 @@
                 <v-col class="pa-0 pr-2" cols="4"> Comment </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-text-field
+                    :readonly="!canUpdate"
                     hide-details
                     variant="outlined"
                     v-model="promotionObj.comment"
