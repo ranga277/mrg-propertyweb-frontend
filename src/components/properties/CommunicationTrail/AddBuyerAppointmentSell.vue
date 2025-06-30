@@ -1202,6 +1202,17 @@ export default {
       this.loadWorkflow("transactionCoordination");
       this.getWorkFlows("leaseAgreemetStatus");
 
+      if (
+        this.propertyDetailObj.propertyClass == "HOUSE" &&
+        this.propertyDetailObj.keyIsAvailable
+      ) {
+        this.isKeyWithUs = true;
+        this.isKeyWithLandlord = false;
+      } else {
+        this.isKeyWithUs = false;
+        this.isKeyWithLandlord = false;
+      }
+
       // this.getDetails();
     }
     EventBus.on(
@@ -1575,8 +1586,16 @@ export default {
       this.isTenantAvailable = false;
       this.isFieldOfficerAvailable = false;
       this.fieldOfficer = null;
-      this.isKeyWithUs = false;
-      this.isKeyWithLandlord = false;
+      if (
+        this.propertyDetailObj.propertyClass == "HOUSE" &&
+        this.propertyDetailObj.keyIsAvailable
+      ) {
+        this.isKeyWithUs = true;
+        this.isKeyWithLandlord = false;
+      } else {
+        this.isKeyWithUs = false;
+        this.isKeyWithLandlord = false;
+      }
       this.isTenantNameChecked = false;
       this.tenantName = this.selectedBuyer.displayText
         ? this.selectedBuyer.displayText.split("-")[0].trim()

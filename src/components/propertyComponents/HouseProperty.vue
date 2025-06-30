@@ -1708,9 +1708,12 @@
                           <v-checkbox
                             :readonly="
                               onGetHouseAtLandValue &&
-                              $route.query.id != 'x' &&
-                              requestObj.houseAtLandValue &&
-                              requestObj.referencePropertyId
+                              requestObj.houseAtLandValue
+                                ? true
+                                : false &&
+                                  $route.query.id != 'x' &&
+                                  requestObj.houseAtLandValue &&
+                                  requestObj.referencePropertyId
                                 ? true
                                 : false
                             "
