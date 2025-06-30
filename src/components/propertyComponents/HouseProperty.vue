@@ -1043,14 +1043,15 @@
                         <div class="pb-2">Street Name</div>
                       </v-col>
                       <v-col class="pa-0" cols="12" md="3">
-                        <v-text-field
+                        <v-textarea
                           v-model="requestObj.addressStreetName"
                           placeholder="Enter Street Name"
                           density="compact"
                           variant="outlined"
                           bg-color="white"
                           hide-details
-                        ></v-text-field>
+                          rows="3"
+                        ></v-textarea>
                       </v-col>
                     </v-row>
                     <v-row class="rowContainerWrapper pt-2">
@@ -1708,9 +1709,12 @@
                           <v-checkbox
                             :readonly="
                               onGetHouseAtLandValue &&
-                              $route.query.id != 'x' &&
-                              requestObj.houseAtLandValue &&
-                              requestObj.referencePropertyId
+                              requestObj.houseAtLandValue
+                                ? true
+                                : false &&
+                                  $route.query.id != 'x' &&
+                                  requestObj.houseAtLandValue &&
+                                  requestObj.referencePropertyId
                                 ? true
                                 : false
                             "

@@ -453,7 +453,7 @@ export default {
 
       inputToEmail: "",
       inputToCCEmail: "",
-      emailList: ["john@example.com", "jane@example.com", "doe@example.com"],
+      // emailList: ["john@example.com", "jane@example.com", "doe@example.com"],
       isEmailValid: false,
       isEmailValid2: false,
 
@@ -463,18 +463,18 @@ export default {
           !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || "Enter a valid email", // Email format validation
       ],
 
-      commissionAgreemetICC: {
-        "Commission Agreement - Land Sales": [
-          "bimsara@bimsara.com",
-          "apartmanets@bimsara.com",
-          "houses@bimsara.com",
-          "lands@bimsara.com",
-        ],
-        "Commission Agreement - Land Sales2": [
-          "mrana@ou.ac.lk",
-          "pasi@gmail.com",
-        ],
-      },
+      // commissionAgreemetICC: {
+      //   "Commission Agreement - Land Sales": [
+      //     "bimsara@bimsara.com",
+      //     "apartmanets@bimsara.com",
+      //     "houses@bimsara.com",
+      //     "lands@bimsara.com",
+      //   ],
+      //   "Commission Agreement - Land Sales2": [
+      //     "mrana@ou.ac.lk",
+      //     "pasi@gmail.com",
+      //   ],
+      // },
     };
   },
   props: {
@@ -1119,7 +1119,7 @@ export default {
           // } else {
           // let htmlContent = this.emailTempalteDetail.value.content;
           let htmlContentRaw = this.emailTempalteDetail.value.content;
-let htmlContent = this.restructureQuillLists(htmlContentRaw);
+          let htmlContent = this.restructureQuillLists(htmlContentRaw);
 
           this.emailTempalteDetailBody = htmlTemplate.replace(
             "%%BODY_CONTENT%%",
@@ -1144,87 +1144,103 @@ let htmlContent = this.restructureQuillLists(htmlContentRaw);
         }
       );
     },
-  restructureQuillLists(htmlString) {
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(htmlString, "text/html");
+    restructureQuillLists(htmlString) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(htmlString, "text/html");
 
-  const olTypeMap = {
-    0: "1",  // decimal
-    1: "a",  // lower-alpha
-    2: "i",  // lower-roman
-  };
+      const olTypeMap = {
+        0: "1", // decimal
+        1: "a", // lower-alpha
+        2: "i", // lower-roman
+      };
 
-  const lists = doc.body.querySelectorAll("ol, ul");
+      const lists = doc.body.querySelectorAll("ol, ul");
 
-  lists.forEach((list) => {
-    const items = Array.from(list.children).filter((el) => el.tagName === "LI");
+      lists.forEach((list) => {
+        const items = Array.from(list.children).filter(
+          (el) => el.tagName === "LI"
+        );
 
-    const stack = [];
+        const stack = [];
 
-    function createList(indent, baseTagName) {
-      const tagName = baseTagName; // 'ol' or 'ul'
-      const newList = doc.createElement(tagName);
-      if (tagName === "ol") {
-        newList.type = olTypeMap[indent] || "1";
-      }
-      return newList;
-    }
-
-    list.innerHTML = "";
-
-    items.forEach((li) => {
-      // Get indent level
-      let indent = 0;
-      const indentClass = Array.from(li.classList).find((cls) => cls.startsWith("ql-indent-"));
-      if (indentClass) {
-        indent = parseInt(indentClass.replace("ql-indent-", ""), 10);
-      }
-
-      // If stack is empty, start a new list with this indent
-      if (stack.length === 0) {
-        const newRootList = createList(indent, list.tagName.toLowerCase());
-        stack.push({ indent, listElement: newRootList });
-      }
-
-      // Pop stack if we're outdenting
-      while (stack.length > 0 && indent < stack[stack.length - 1].indent) {
-        stack.pop();
-      }
-
-      if (stack.length === 0 || indent > stack[stack.length - 1].indent) {
-        // Try to nest under last <li>
-        const parentLi = stack.length > 0 ? stack[stack.length - 1].listElement.lastElementChild : null;
-        const newNestedList = createList(indent, list.tagName.toLowerCase());
-
-        if (parentLi) {
-          parentLi.appendChild(newNestedList);
-        } else {
-          // No parent <li> available, create new list at same level
-          list.parentNode.insertBefore(newNestedList, list.nextSibling);
+        function createList(indent, baseTagName) {
+          const tagName = baseTagName; // 'ol' or 'ul'
+          const newList = doc.createElement(tagName);
+          // console.log("List Item", list.hasAttribute('type'));
+          if (tagName === "ol" && !list.hasAttribute("type")) {
+            newList.type = olTypeMap[indent] || "1";
+          } else if (tagName === "ol" && list.hasAttribute("type")) {
+            newList.type = list.getAttribute("type");
+          }
+          return newList;
         }
 
-        stack.push({ indent, listElement: newNestedList });
-      } else if (indent !== stack[stack.length - 1].indent) {
-        // Realign stack
-        while (stack.length > 0 && indent < stack[stack.length - 1].indent) {
-          stack.pop();
+        list.innerHTML = "";
+
+        items.forEach((li) => {
+          // Get indent level
+          let indent = 0;
+          const indentClass = Array.from(li.classList).find((cls) =>
+            cls.startsWith("ql-indent-")
+          );
+          if (indentClass) {
+            indent = parseInt(indentClass.replace("ql-indent-", ""), 10);
+          }
+
+          // If stack is empty, start a new list with this indent
+          if (stack.length === 0) {
+            const newRootList = createList(indent, list.tagName.toLowerCase());
+            stack.push({ indent, listElement: newRootList });
+          }
+
+          // Pop stack if we're outdenting
+          while (stack.length > 0 && indent < stack[stack.length - 1].indent) {
+            stack.pop();
+          }
+
+          if (stack.length === 0 || indent > stack[stack.length - 1].indent) {
+            // Try to nest under last <li>
+            const parentLi =
+              stack.length > 0
+                ? stack[stack.length - 1].listElement.lastElementChild
+                : null;
+            const newNestedList = createList(
+              indent,
+              list.tagName.toLowerCase()
+            );
+
+            if (parentLi) {
+              parentLi.appendChild(newNestedList);
+            } else {
+              // No parent <li> available, create new list at same level
+              list.parentNode.insertBefore(newNestedList, list.nextSibling);
+            }
+
+            stack.push({ indent, listElement: newNestedList });
+          } else if (indent !== stack[stack.length - 1].indent) {
+            // Realign stack
+            while (
+              stack.length > 0 &&
+              indent < stack[stack.length - 1].indent
+            ) {
+              stack.pop();
+            }
+            if (stack.length === 0) {
+              const newList = createList(indent, list.tagName.toLowerCase());
+              stack.push({ indent, listElement: newList });
+            }
+          }
+
+          stack[stack.length - 1].listElement.appendChild(li);
+        });
+
+        if (stack.length > 0) {
+          list.replaceWith(stack[0].listElement);
         }
-        if (stack.length === 0) {
-          const newList = createList(indent, list.tagName.toLowerCase());
-          stack.push({ indent, listElement: newList });
-        }
-      }
+      });
 
-      stack[stack.length - 1].listElement.appendChild(li);
-    });
-
-    if (stack.length > 0) {
-      list.replaceWith(stack[0].listElement);
-    }
-  });
-
-  return doc.body.innerHTML;
-},
+      return doc.body.innerHTML;
+    },
     setSubject() {
       if (!this.propertyDetailObj) return;
 
