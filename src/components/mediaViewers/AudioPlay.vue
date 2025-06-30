@@ -39,7 +39,7 @@ export default {
       this.loadingAudio = true; // show spinner
       try {
         const url = this.audioSrc;
-        console.log(this.audioSrc);
+        
 
         const file = await this.urlToFile(url, "audio.mp3", "audio/mpeg");
         const blobUrl = URL.createObjectURL(file);

@@ -4721,6 +4721,9 @@ export default {
               inspectionStatus: this.$route.query.inspectionStatus,
               page: this.$route.query.page,
               itemsPerPage: this.$route.query.itemsPerPage,
+              isAccordionOpen: this.$route.query.isAccordionOpen,
+              filters: this.$route.query.filters,
+              rentOrSell: this.$route.query.rentOrSell,
             },
           });
         }
@@ -4745,6 +4748,9 @@ export default {
                 inspectionStatus: this.$route.query.inspectionStatus,
                 page: this.$route.query.page,
                 itemsPerPage: this.$route.query.itemsPerPage,
+                isAccordionOpen: this.$route.query.isAccordionOpen,
+                filters: this.$route.query.filters,
+                rentOrSell: this.$route.query.rentOrSell,
               },
             });
             break;
