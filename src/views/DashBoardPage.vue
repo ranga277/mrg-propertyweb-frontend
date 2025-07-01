@@ -65,6 +65,52 @@
         <div style="font-size: 18px; font-weight: bold" class="mb-2">
           Recently Engaged Properties
         </div>
+        <!-- style="height: 120px; border: 1px solid gainsboro; border-radius: 10px; margin-bottom: 3px;" -->
+        <div 
+          style="margin-bottom: 3px;"
+          class="d-flex justify-space-around align-center"
+        >
+          <div>
+            <v-card width="200px" height="120px" :loading="currentSummeryLoading === propertySummeryType.PENDING">
+              <v-card-text >
+                  <v-col align-self="center" class="text-center">
+                    <p class="text-h2">{{ propertyStatusSummary.pendingCount }}</p>
+                    <p>Pending</p>
+                  </v-col>
+              </v-card-text>
+            </v-card>
+          </div>
+          <div>
+           <v-card  width="200px" height="120px" :loading="currentSummeryLoading === propertySummeryType.CA_SENT">
+              <v-card-text >
+                 <v-col align-self="center" class="text-center">
+                  <p class="text-h2">{{ propertyStatusSummary.caSentCount }}</p>
+                 <p>CA Sent</p>
+                 </v-col>
+              </v-card-text>
+            </v-card>
+          </div>
+          <div>
+            <v-card  width="200px" height="120px" :loading="currentSummeryLoading === propertySummeryType.CA_INFORM">
+              <v-card-text>
+                <v-col align-self="center" class="text-center">
+                  <p class="text-h2">{{ propertyStatusSummary.caInformCount }}</p>
+                  <p>CA Inform</p>
+                </v-col>
+              </v-card-text>
+            </v-card>
+          </div>
+          <div>
+           <v-card  width="200px" height="120px" :loading="currentSummeryLoading === propertySummeryType.INSPECTION_REQUIRED">
+              <v-card-text>
+                  <v-col align-self="center" class="text-center">
+                    <p class="text-h2">{{ propertyStatusSummary.inspectionRequiredCount }}</p>
+                    <p>Inspection Required</p>
+                  </v-col>
+              </v-card-text>
+            </v-card>
+          </div>
+        </div>
         <div
           style="
             display: flex;
@@ -103,6 +149,7 @@
                 @click:row="openSelectedRowDialog"
                 class="custom-table py-1"
                 hide-default-footer
+                density="compact"
               >
                 <template v-slot:[`item.imageUrl`]="{ item }">
                   <TableThumbnailImageComponent :item="item" />
@@ -270,11 +317,29 @@ export default {
       drawer: false,
       expanded: [],
       searchStr: "",
+
+      propertyStatusSummary: {
+        pendingCount:0,
+        caSentCount:0,
+        caInformCount:0,
+        inspectionRequiredCount:0,
+      },
+      currentSummeryLoading: null,
+      propertySummeryType: {
+        PENDING: "pending",
+        CA_SENT: "caSent",
+        CA_INFORM: "caInform",
+        INSPECTION_REQUIRED: "inspectionRequired",
+      },
     };
   },
   created() {
     this.getPropertiesCount();
     this.getPropertiesList(this.currentPage, this.itemsPerPage);
+    this.getPropertySummeries(this.propertySummeryType.PENDING);
+    this.getPropertySummeries(this.propertySummeryType.CA_SENT);
+    this.getPropertySummeries(this.propertySummeryType.CA_INFORM);
+    this.getPropertySummeries(this.propertySummeryType.INSPECTION_REQUIRED);
   },
   computed: {
     totalPages() {
@@ -347,17 +412,128 @@ export default {
         return true;
       else return false;
     },
+
+    getPropertySummeries(type){
+      this.currentSummeryLoading = type;
+      const options = {
+        data: {
+          filterData: [
+            ...(
+              type === this.propertySummeryType.PENDING
+              ? [
+                  {
+                    property: "status",
+                    value: PropertyStatusEnums.PENDING,
+                    operator: "STRING_EQUAL",
+                    groupingOperator: "AND",
+                  },
+                  {
+                    property: "commissionAgreementStatus",
+                    value: "",
+                    operator: "STRING_EQUAL",
+                    groupingOperator: "AND",
+                  },
+                  {
+                    property: "commissionAgreementStatus",
+                    value: "Informed",
+                    operator: "STRING_NOT_EQUAL",
+                    groupingOperator: "AND",
+                  },
+                  {
+                    property: "commissionAgreementStatus",
+                    value: "Sent",
+                    operator: "STRING_NOT_EQUAL",
+                    groupingOperator: "AND",
+                  },
+                  {
+                    property: "commissionAgreementStatus",
+                    value: "Signed",
+                    operator: "STRING_NOT_EQUAL",
+                    groupingOperator: "AND",
+                  },
+                ]
+              : 
+              type === this.propertySummeryType.CA_SENT
+              ? [
+                {
+                  "property": "commissionAgreementStatus",
+                  "value": "Sent",
+                  "operator": "STRING_EQUAL",
+                  "groupingOperator": "AND"
+                },
+              ]
+              : type === this.propertySummeryType.CA_INFORM
+              ? [
+                {
+                  "property": "commissionAgreementStatus",
+                  "value": "Inform",
+                  "operator": "STRING_EQUAL",
+                  "groupingOperator": "AND"
+                },
+              ]
+              : type === this.propertySummeryType.INSPECTION_REQUIRED
+              ? [
+                {
+                  "property": "propertyInspectionStatus",
+                  "value": "Required",
+                  "operator": "STRING_EQUAL",
+                  "groupingOperator": "AND"
+                }
+              ]
+              : []
+
+            )
+          ],
+        },
+      };
+
+      Service.getPropertiesCount(
+        options,
+        (response) => {
+
+          switch (type) {
+            case this.propertySummeryType.PENDING:
+              this.propertyStatusSummary.pendingCount = response.data.count;
+              break;
+            case this.propertySummeryType.CA_SENT:
+              this.propertyStatusSummary.caSentCount = response.data.count;
+              break;
+            case this.propertySummeryType.CA_INFORM:
+              this.propertyStatusSummary.caInformCount = response.data.count;
+              break;
+            case this.propertySummeryType.INSPECTION_REQUIRED:
+              this.propertyStatusSummary.inspectionRequiredCount = response.data.count;
+              break;
+            default:
+              break;
+          }
+
+          this.currentSummeryLoading = null;
+
+        },
+        (error) => {
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+          this.currentSummeryLoading = null;
+        }
+      );
+    },
+
     getPropertiesCount() {
       const options = {
         data: {
           filterData: [
-            {
-              property: "createdBy",
-              value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-                ? this.getUser.id
-                : null,
-              operator: this.FilteringOperators.STRING_EQUAL,
-            },
+            // {
+            //   property: "createdBy",
+            //   value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            //     ? this.getUser.id
+            //     : null,
+            //   operator: this.FilteringOperators.STRING_EQUAL,
+            // },
             {
               property: "own",
               value: this.isfilterByOwn([
@@ -367,29 +543,22 @@ export default {
               operator: this.FilteringOperators.CUSTOM,
               groupingOperator: "AND",
             },
-            ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-              ? [
-                  {
-                    property: "status",
-                    value: PropertyStatusEnums.REGISTERED,
-                    operator: this.FilteringOperators.STRING_EQUAL,
-                    groupingOperator: "AND",
-                  },
-                ]
-              : []),
+            // ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            //   ? [
+            //       {
+            //         property: "status",
+            //         value: PropertyStatusEnums.REGISTERED,
+            //         operator: this.FilteringOperators.STRING_EQUAL,
+            //         groupingOperator: "AND",
+            //       },
+            //     ]
+            //   : []),
             {
               property: "propertyId",
               value: this.searchStr,
               operator: "CONTAINS",
               group: "search",
               groupingOperator: "AND",
-            },
-            {
-              property: "locationCity",
-              value: this.searchStr,
-              operator: "CONTAINS",
-              groupingOperator: "OR",
-              group: "search",
             },
           ],
         },
@@ -419,13 +588,13 @@ export default {
           limit: itemsPerPage,
           descending: false,
           filterData: [
-            {
-              property: "createdBy",
-              value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-                ? this.getUser.id
-                : null,
-              operator: this.FilteringOperators.STRING_EQUAL,
-            },
+            // {
+            //   property: "createdBy",
+            //   value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            //     ? this.getUser.id
+            //     : null,
+            //   operator: this.FilteringOperators.STRING_EQUAL,
+            // },
             {
               property: "own",
               value: this.isfilterByOwn([
@@ -435,29 +604,22 @@ export default {
               operator: this.FilteringOperators.CUSTOM,
               groupingOperator: "AND",
             },
-            ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-              ? [
-                  {
-                    property: "status",
-                    value: PropertyStatusEnums.REGISTERED,
-                    operator: this.FilteringOperators.STRING_EQUAL,
-                    groupingOperator: "AND",
-                  },
-                ]
-              : []),
+            // ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            //   ? [
+            //       {
+            //         property: "status",
+            //         value: PropertyStatusEnums.REGISTERED,
+            //         operator: this.FilteringOperators.STRING_EQUAL,
+            //         groupingOperator: "AND",
+            //       },
+            //     ]
+            //   : []),
             {
               property: "propertyId",
               value: this.searchStr,
               operator: "CONTAINS",
               group: "search",
               groupingOperator: "AND",
-            },
-            {
-              property: "locationCity",
-              value: this.searchStr,
-              operator: "CONTAINS",
-              groupingOperator: "OR",
-              group: "search",
             },
           ],
           orderFields: ["createdAt desc"],
