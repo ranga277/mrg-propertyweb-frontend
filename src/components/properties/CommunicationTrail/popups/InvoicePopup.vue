@@ -222,9 +222,7 @@
                       class="ml-2"
                       @click="deleteItem(item, 'total')"
                     >
-                      <v-icon size="20"
-                        >mdi-delete</v-icon
-                      >
+                      <v-icon size="20">mdi-delete</v-icon>
                     </v-btn>
                   </v-row>
                 </v-col>
@@ -333,6 +331,9 @@
 
         <!-- Actions (Sticky Footer) -->
         <v-divider />
+        <div style="display: flex; align-items: center; justify-content: flex-end; padding-right: 10px;">
+          Actual Total: Rs. {{ actualTotal.toLocaleString() }}
+        </div>
         <v-card-actions
           style="display: flex; align-items: center; justify-content: center"
         >
@@ -342,7 +343,9 @@
             @click="handleViewDocument"
             >{{ this.id ? "Update" : "Save" }}</v-btn
           >
+          
         </v-card-actions>
+        
       </v-card>
     </v-dialog>
 
@@ -427,7 +430,18 @@ export default {
       ],
     };
   },
-  computed: {},
+  computed: {
+    actualTotal() {
+      const yearRangeTotal = this.invoiceObject.total.totalVal;
+
+      const additionalExpensesTotal = this.invoiceObject.additionalExpenses.reduce(
+        (sum, exp) => sum + (Number(exp.value) || 0),
+        0
+      );
+
+      return yearRangeTotal + additionalExpensesTotal;
+    },
+  },
   // created() {
   //   if (this.id) {
   //     this.loadWorkflow(this.id);
@@ -588,7 +602,7 @@ export default {
         //     ", and " +
         //     clauseNames[clauseNames.length - 1];
         // }
-        const clauseTexts = clauseNames.length > 0 ? clauseNames.join(' ') : "";
+        const clauseTexts = clauseNames.length > 0 ? clauseNames.join(" ") : "";
 
         const expenses = this.invoiceObject.additionalExpenses || [];
         const formattedExpenses = expenses
@@ -623,7 +637,9 @@ export default {
       <h2 style="text-decoration: underline; text-align: center;">LEASE OF PROPERTY</h2>
       <p>Agency fees for providing real estate agency services in connection with the lease of the property at <strong>${finalAddress}</strong>.</p>
       <p style="text-decoration: underline;">Services Offered:</p>
-      <p>Conducting advertising and publicity campaigns across multiple media platforms to generate awareness, arranging property inspections for prospective tenants${clauseTexts == '' ? '' : `, <strong>${clauseTexts}</strong>`} up to the signing of the 'Agreement to Lease,' thereby successfully facilitating the completion of the lease of the property to <strong>${buyerName}</strong>.
+      <p>Conducting advertising and publicity campaigns across multiple media platforms to generate awareness, arranging property inspections for prospective tenants${
+        clauseTexts == "" ? "" : `, <strong>${clauseTexts}</strong>`
+      } up to the signing of the 'Agreement to Lease,' thereby successfully facilitating the completion of the lease of the property to <strong>${buyerName}</strong>.
       </p>
       ${feeBreakdownHTML}
       ${expensesHTML}
