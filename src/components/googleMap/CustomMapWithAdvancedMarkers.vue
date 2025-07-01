@@ -6,12 +6,7 @@
         {{ country.name }}
       </option>
     </select> -->
-  <v-tabs
-    v-model="selectedTab"
-    :color="primaryColor"
-    fixed-tabs
-    @update:modelValue="tabChanged"
-  >
+  <v-tabs v-model="selectedTab" :color="primaryColor" fixed-tabs @update:modelValue="tabChanged">
     <v-tab>By Coordinates</v-tab>
     <v-tab disabled>By Link</v-tab>
     <v-tab>By Current Location</v-tab>
@@ -21,28 +16,16 @@
     Enter coordinates where you want to select the pin location on the map
   </div>
   <div class="my-2" v-if="selectedTab == 0">
-    <v-text-field
-      hide-details
-      density="compact"
-      variant="outlined"
-      v-model="coordinateInput"
-      placeholder="Enter latitude, longitude"
-      append-inner-icon="mdi-magnify"
-      @click:append-inner="addPinFromCoordinates"
-      @keydown.enter="addPinFromCoordinates"
-    ></v-text-field>
+    <v-text-field hide-details density="compact" variant="outlined" v-model="coordinateInput"
+      placeholder="Enter latitude, longitude" append-inner-icon="mdi-magnify"
+      @click:append-inner="addPinFromCoordinates" @keydown.enter="addPinFromCoordinates"></v-text-field>
   </div>
   <div class="mt-2" v-if="selectedTab == 1">
     Enter link where you want to select the pin location on the map
   </div>
   <div class="my-2" v-if="selectedTab == 1">
-    <v-text-field
-      hide-details
-      density="compact"
-      variant="outlined"
-      v-model="sharedLocationLink"
-      placeholder="Paste shared location link here"
-    ></v-text-field>
+    <v-text-field hide-details density="compact" variant="outlined" v-model="sharedLocationLink"
+      placeholder="Paste shared location link here"></v-text-field>
     <v-btn @click="addPinFromLink">Add Pin</v-btn>
   </div>
 
@@ -50,68 +33,29 @@
     Enter the city where you will select the pin location on the map
   </div>
   <div class="my-2" v-if="selectedTab == 3">
-    <v-text-field
-      hide-details
-      density="compact"
-      variant="outlined"
-      v-model="city"
-      placeholder="Enter city"
-      append-inner-icon="mdi-magnify"
-      @click:append-inner="changeCityToGetFocusIntoSelectedCity"
-      @keydown.enter="changeCityToGetFocusIntoSelectedCity"
-    ></v-text-field>
+    <v-text-field hide-details density="compact" variant="outlined" v-model="city" placeholder="Enter city"
+      append-inner-icon="mdi-magnify" @click:append-inner="changeCityToGetFocusIntoSelectedCity"
+      @keydown.enter="changeCityToGetFocusIntoSelectedCity"></v-text-field>
   </div>
   <div v-if="isRadiusInputAvailable">Radius (Km)</div>
   <div class="my-2" v-if="isRadiusInputAvailable">
-    <v-text-field
-      hide-details
-      density="compact"
-      variant="outlined"
-      type="number"
-      v-model.number="radius"
-      id="radius"
-      placeholder="Enter radius in km"
-      @update:modelValue="changeRadius"
-      min="0"
-    ></v-text-field>
+    <v-text-field hide-details density="compact" variant="outlined" type="number" v-model.number="radius" id="radius"
+      placeholder="Enter radius in km" @update:modelValue="changeRadius" min="0"></v-text-field>
   </div>
 
-  <div
-    style="display: flex; justify-content: space-between; align-items: center"
-  >
+  <div style="display: flex; justify-content: space-between; align-items: center">
     <div class="mb-2">{{ locationSelectTopic }}</div>
-    <v-btn
-      color="success"
-      @click="addCurrentLocationPin"
-      class="my-4"
-      v-if="selectedTab == 2"
-    >
+    <v-btn color="success" @click="addCurrentLocationPin" class="my-4" v-if="selectedTab == 2">
       Set Current Location
     </v-btn>
   </div>
 
-  <GoogleMap
-    :api-key="Globals.GOOGLE_MAP_API_KEY"
-    :map-id="Globals.GOOGLE_MAP_ID"
-    style="width: 100%; flex: 1 0 auto; border: 1px solid grey"
-    :center="mapCenter"
-    :zoom="mapZoom"
-    @click="addPin"
-  >
+  <GoogleMap :api-key="Globals.GOOGLE_MAP_API_KEY" :map-id="Globals.GOOGLE_MAP_ID"
+    style="width: 100%; flex: 1 0 auto; border: 1px solid grey" :center="mapCenter" :zoom="mapZoom" @click="addPin">
     <MarkerCluster>
-      <AdvancedMarker
-        v-for="(location, i) in locations"
-        :key="i"
-        :options="{ position: location }"
-        :pin-options="pinOptions"
-        @dragend.stop="onPinDragEnd(i, $event)"
-        @click="removePin(i)"
-      />
-      <Circle
-        v-for="(circle, i) in circles"
-        :key="i + refreshKey"
-        :options="circle"
-      />
+      <AdvancedMarker v-for="(location, i) in locations" :key="i" :options="{ position: location }"
+        :pin-options="pinOptions" @dragend.stop="onPinDragEnd(i, $event)" @click="removePin(i)" />
+      <Circle v-for="(circle, i) in circles" :key="i + refreshKey" :options="circle" />
     </MarkerCluster>
   </GoogleMap>
   <div class="mt-2" style="font-weight: bold">
@@ -120,13 +64,13 @@
       {{
         locations.length > 0
           ? locations[0].province +
-            ", " +
-            locations[0].district +
-            " District, " +
-            locations[0].cities[0] +
-            " City, " +
-            locations[0].dsDivision +
-            " District Secretory Division"
+          ", " +
+          locations[0].district +
+          " District, " +
+          locations[0].cities[0] +
+          " City, " +
+          locations[0].dsDivision +
+          " District Secretory Division"
           : "---"
       }}
     </li>
@@ -486,6 +430,7 @@ export default {
         const response = await axios.get(
           `https://maps.googleapis.com/maps/api/geocode/json?latlng=${lat},${lng}&key=${Globals.GOOGLE_MAP_API_KEY}`
         );
+        console.log("get map response ",response);
 
         if (response.data.results.length > 0) {
           const addressComponents = response.data.results[0].address_components;
@@ -567,49 +512,65 @@ export default {
       }
     },
     async addPin(event) {
-      const lat = event.latLng.lat();
-      const lng = event.latLng.lng();
-      const radius = this.radius;
 
-      const locationDetails = await this.setDetails(lat, lng);
-      const province = locationDetails.province;
-      const district = locationDetails.district;
-      const dsDivision = locationDetails.dsDivision;
-      const cities = [];
-      cities.push(locationDetails.city);
+      try {
+        const lat = event.latLng.lat();
+        const lng = event.latLng.lng();
+        const radius = this.radius;
 
-      // Build location object with mandatory fields
-      const locationObj = {
-        lat,
-        lng,
-        cities,
-        province,
-        district,
-        dsDivision,
-      };
+        const locationDetails = await this.setDetails(lat, lng);
+        const province = locationDetails.province;
+        const district = locationDetails.district;
+        const dsDivision = locationDetails.dsDivision;
+        const cities = [];
+        cities.push(locationDetails.city);
 
-      // Add radius if applicable
-      if (this.isRadiusInputAvailable) {
-        locationObj.radius = radius;
+        // Build location object with mandatory fields
+        const locationObj = {
+          lat,
+          lng,
+          cities,
+          province,
+          district,
+          dsDivision,
+        };
+
+        // Add radius if applicable
+        if (this.isRadiusInputAvailable) {
+          locationObj.radius = radius;
+        }
+
+        // Add city only if this.city exists
+        if (this.city) {
+          locationObj.name = this.city;
+        }
+
+        // Check locationPinsLimit
+        if (
+          this.locationPinsLimit &&
+          this.locations.length >= this.locationPinsLimit
+        ) {
+          return; // limit reached, do not add more
+        }
+
+        // Push to locations
+        this.locations.push(locationObj);
+
+        // Draw circle on the map
+        this.setCircles({ lat, lng }, radius);
+
+      } catch (error) {
+        console.error("Error occurred while processing location:", error);
+
+        EventBus.emit("showToast", {
+          type: "error",
+          message: error,
+          toastId: "00003",
+        });
+        // Optionally, show user feedback
+        
       }
 
-      // Add city only if this.city exists
-      if (this.city) {
-        locationObj.name = this.city;
-      }
-
-      // Check locationPinsLimit
-      if (
-        this.locationPinsLimit &&
-        this.locations.length >= this.locationPinsLimit
-      ) {
-        return; // limit reached, do not add more
-      }
-
-      // Push to locations
-      this.locations.push(locationObj);
-
-      this.setCircles({ lat, lng }, radius);
     },
     removePin(index) {
       this.locations.splice(index, 1);
@@ -746,5 +707,4 @@ export default {
 };
 </script>
 
-<style>
-</style>
+<style></style>
