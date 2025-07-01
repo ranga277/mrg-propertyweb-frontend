@@ -1872,8 +1872,11 @@ export default {
             toastId: "00002",
           });
           console.log("Event created:", response);
-
-          this.$refs.childRef.resetForm();
+          try {
+            this.$refs.childRef.resetForm();
+          } catch (error) {
+            console.error("Error resetting form:", error);
+          }
 
           // this.dialogVisible = false;
           this.fetchAppointments();
