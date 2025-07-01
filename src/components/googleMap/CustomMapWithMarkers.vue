@@ -153,6 +153,7 @@ export default {
         const response = await axios.get(
           `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&radius=${radiusInMeters}&type=locality&key=${Globals.GOOGLE_MAP_API_KEY}`
         );
+        
         this.nearbyCities = response.data.results.map((place) => ({
           name: place.name,
           distance: (place.distance || 0) / 1000, // Distance, if provided, converted to km
