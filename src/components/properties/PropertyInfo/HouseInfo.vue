@@ -304,16 +304,6 @@
       </v-row>
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
-          <div class="text-label-style">Location Verified</div>
-        </v-col>
-        <v-col class="pa-0" cols="12" md="10">
-          <div class="text-value-style">
-            : {{ dataObj.locationVerified ? "Yes" : "No" }}
-          </div>
-        </v-col>
-      </v-row>
-      <v-row class="rowContainerWrapper">
-        <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Recommended</div>
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
@@ -459,6 +449,16 @@
             <v-icon left>mdi-content-copy</v-icon>
             {{ urlButtonText }}
           </v-btn>
+        </v-col>
+      </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0" cols="12" md="2">
+          <div class="text-label-style">Location Verified</div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="10">
+          <div class="text-value-style">
+            : {{ dataObj.locationVerified ? "Yes" : "No" }}
+          </div>
         </v-col>
       </v-row>
       <v-row class="rowContainerWrapper">
@@ -1728,7 +1728,9 @@
               class="rowContainerWrapper"
               style="display: flex; align-items: center; gap: 20px"
             >
-              : {{ getWithCommas(dataObj.rentInformation.rentFee) }}
+              <span class="text-value-style">
+                : {{ getWithCommas(dataObj.rentInformation.rentFee) }}
+              </span>
               <v-checkbox
                 readonly
                 v-model="dataObj.rentInformation.includeManagementFee"
@@ -1772,6 +1774,19 @@
                 ? getWithCommas(dataObj.rentInformation.managementFee) +
                   " / " +
                   dataObj.rentInformation.managementFeeType.toLowerCase()
+                : "---"
+            }}
+          </v-col>
+        </v-row>
+        <v-row class="rowContainerWrapper">
+          <v-col class="pa-0" cols="12" md="2">
+            <div class="text-label-style">Invoice Fee</div>
+          </v-col>
+          <v-col class="pa-0 text-value-style" cols="12" md="10">
+            :
+            {{
+              dataObj.rentInformation.invoiceFee
+                ? getWithCommas(dataObj.rentInformation.invoiceFee)
                 : "---"
             }}
           </v-col>

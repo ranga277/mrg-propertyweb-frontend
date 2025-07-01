@@ -955,6 +955,19 @@
             }}
           </v-col>
         </v-row>
+        <v-row class="rowContainerWrapper">
+          <v-col class="pa-0" cols="12" md="2">
+            <div class="text-label-style">Invoice Fee</div>
+          </v-col>
+          <v-col class="pa-0 text-value-style" cols="12" md="10">
+            :
+            {{
+              dataObj.rentInformation.invoiceFee
+                ? getWithCommas(dataObj.rentInformation.invoiceFee)
+                : "---"
+            }}
+          </v-col>
+        </v-row>
       </div>
     </div>
     <div v-if="dataObj.rentOrSell == 'SELL' || dataObj.rentOrSell == 'BOTH'">

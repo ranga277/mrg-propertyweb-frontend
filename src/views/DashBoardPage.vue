@@ -51,19 +51,21 @@
         <!-- style="height: 120px; border: 1px solid gainsboro; border-radius: 10px; margin-bottom: 3px;" -->
         <div style="margin-bottom: 3px;" class="d-flex justify-space-around align-center">
           <div>
-            <v-card width="200px" height="120px" @click="currentSelectedFilter = propertyStatusSummary.pendingCount; setFilters()"
-              :color="currentSelectedFilter === propertyStatusSummary.pendingCount ? '#B12721' : 'white'">
+            <v-card width="200px" height="120px"
+              @click="currentSelectedFilter = propertySummeryType.PENDING; setFilters()"
+              :color="currentSelectedFilter === propertySummeryType.PENDING ? '#B12721' : 'white'">
               <v-card-text>
                 <v-col align-self="center" class="text-center">
                   <p class="text-h2">{{ propertyStatusSummary.pendingCount }}</p>
-                  <p>Pending</p>
+                  <p>CA Pending</p>
                 </v-col>
               </v-card-text>
             </v-card>
           </div>
           <div>
-            <v-card width="200px" height="120px" @click="currentSelectedFilter = propertyStatusSummary.caSentCount; setFilters()"
-              :color="currentSelectedFilter === propertyStatusSummary.caSentCount ? '#B12721' : 'white'">
+            <v-card width="200px" height="120px"
+              @click="currentSelectedFilter = propertySummeryType.CA_SENT; setFilters()"
+              :color="currentSelectedFilter === propertySummeryType.CA_SENT ? '#B12721' : 'white'">
               <v-card-text>
                 <v-col align-self="center" class="text-center">
                   <p class="text-h2">{{ propertyStatusSummary.caSentCount }}</p>
@@ -73,8 +75,9 @@
             </v-card>
           </div>
           <div>
-            <v-card width="200px" height="120px" @click="currentSelectedFilter = propertyStatusSummary.caInformCount; setFilters()"
-              :color="currentSelectedFilter === propertyStatusSummary.caInformCount ? '#B12721' : 'white'">
+            <v-card width="200px" height="120px"
+              @click="currentSelectedFilter = propertySummeryType.CA_INFORM; setFilters()"
+              :color="currentSelectedFilter === propertySummeryType.CA_INFORM ? '#B12721' : 'white'">
               <v-card-text>
                 <v-col align-self="center" class="text-center">
                   <p class="text-h2">{{ propertyStatusSummary.caInformCount }}</p>
@@ -85,8 +88,8 @@
           </div>
           <div>
             <v-card width="200px" height="120px"
-              @click="currentSelectedFilter = propertyStatusSummary.inspectionRequiredCount; setFilters()"
-              :color="currentSelectedFilter === propertyStatusSummary.inspectionRequiredCount ? '#B12721' : 'white'">
+              @click="currentSelectedFilter = propertySummeryType.INSPECTION_REQUIRED; setFilters()"
+              :color="currentSelectedFilter === propertySummeryType.INSPECTION_REQUIRED ? '#B12721' : 'white'">
               <v-card-text>
                 <v-col align-self="center" class="text-center">
                   <p class="text-h2">{{ propertyStatusSummary.inspectionRequiredCount }}</p>
@@ -344,7 +347,7 @@ export default {
 
     setFilters() {
       switch (this.currentSelectedFilter) {
-        case this.propertyStatusSummary.pendingCount: {
+        case this.propertySummeryType.PENDING: {
 
           const pendingFilter = [
             {
@@ -383,7 +386,7 @@ export default {
           this.getPropertiesList(this.currentPage, this.itemsPerPage, pendingFilter);
           break;
         }
-        case this.propertyStatusSummary.caSentCount: {
+        case this.propertySummeryType.CA_SENT: {
           const caSentFilter = [
             {
               property: "commissionAgreementStatus",
@@ -398,11 +401,11 @@ export default {
           break;
         }
 
-        case this.propertyStatusSummary.caInformCount: {
+        case this.propertySummeryType.CA_INFORM: {
           const caInformFilter = [
             {
               property: "commissionAgreementStatus",
-              value: "Inform",
+              value: "Informed",
               operator: "STRING_EQUAL",
               groupingOperator: "AND",
             },
@@ -412,7 +415,7 @@ export default {
           break;
         }
 
-        case this.propertyStatusSummary.inspectionRequiredCount: {
+        case this.propertySummeryType.INSPECTION_REQUIRED: {
           const inspectionRequiredFilter = [
             {
               property: "propertyInspectionStatus",
@@ -483,7 +486,7 @@ export default {
                     ? [
                       {
                         "property": "commissionAgreementStatus",
-                        "value": "Inform",
+                        "value": "Informed",
                         "operator": "STRING_EQUAL",
                         "groupingOperator": "AND"
                       },

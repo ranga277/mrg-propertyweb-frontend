@@ -2240,6 +2240,42 @@
                                   </div>
                                 </v-col>
                               </v-row>
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="display: flex; align-items: center"
+                                v-if="id != 'x'"
+                              >
+                                <v-col class="pa-0" cols="12" md="2">
+                                  Invoice Fee
+                                </v-col>
+                                <v-col class="pa-0" cols="12" md="3">
+                                  <v-text-field
+                                    v-model="
+                                      requestObj.rentInformation
+                                        .invoiceFeeFormatted
+                                    "
+                                    density="compact"
+                                    hide-details
+                                    variant="outlined"
+                                    placeholder="Enter Invoice Fee Amount"
+                                    @input="
+                                      onInput(
+                                        $event,
+                                        requestObj.rentOrSell,
+                                        'invoiceFee'
+                                      )
+                                    "
+                                    v-on:keypress="
+                                      blockFirstZero(
+                                        $event,
+                                        requestObj.rentOrSell,
+                                        'invoiceFee'
+                                      )
+                                    "
+                                  >
+                                  </v-text-field>
+                                </v-col>
+                              </v-row>
                               <!-- <v-row
                                 class="rowContainerWrapper"
                                 style="display: flex; align-items: center"
@@ -4567,6 +4603,10 @@ export default {
                 this.formatProperties(
                   this.requestObj.rentInformation.sinkingFund
                 );
+              this.requestObj.rentInformation.invoiceFeeFormatted =
+                this.formatProperties(
+                  this.requestObj.rentInformation.invoiceFee
+                );
               this.getAgent(this.requestObj.rentAgentId, "RENT");
             } else if (this.requestObj.rentOrSell == "BOTH") {
               // this.rentAgent = this.rentAgentsList.find(
@@ -5159,6 +5199,8 @@ export default {
         includingSinkingFund: false,
         sinkingFund: 0,
         sinkingFundFormatted: "",
+        invoiceFee: 0,
+        invoiceFeeFormatted: "",
       };
     },
     defaultSellInformation() {
