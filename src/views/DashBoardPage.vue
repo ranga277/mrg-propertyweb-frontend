@@ -651,7 +651,7 @@ export default {
 
             ...filterArray || []
           ],
-          orderFields: ["createdAt desc"],
+          orderFields: ["propertyId desc"],
         },
       };
 
