@@ -3165,7 +3165,7 @@ export default {
         exclusive: null,
         sameAsOwner: false,
         yearOfConstruction: null,
-        commissionAgreementStatus: null,
+        commissionAgreementStatus: "",
         propertyInspectionStatus: null,
         commissionAgreementInformedMethod: null,
         propertyGrade: null,

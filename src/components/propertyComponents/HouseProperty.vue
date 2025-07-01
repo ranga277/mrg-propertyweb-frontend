@@ -4751,7 +4751,7 @@ export default {
         sameAsOwner: false,
         yearOfConstruction: null,
         houseAtLandValue: false,
-        commissionAgreementStatus: null,
+        commissionAgreementStatus: "",
         propertyInspectionStatus: null,
         commissionAgreementInformedMethod: null,
         propertyGrade: null,
