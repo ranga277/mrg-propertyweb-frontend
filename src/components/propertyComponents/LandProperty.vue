@@ -3855,7 +3855,7 @@ export default {
         totalValue: 0,
         totalValueFormatted: "",
         houseAtLandValue: false,
-        commissionAgreementStatus: null,
+        commissionAgreementStatus: "",
         propertyInspectionStatus: null,
         commissionAgreementInformedMethod: null,
         propertyGrade: null,
