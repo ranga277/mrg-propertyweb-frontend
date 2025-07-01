@@ -49,11 +49,11 @@
           Recently Engaged Properties
         </div> -->
         <!-- style="height: 120px; border: 1px solid gainsboro; border-radius: 10px; margin-bottom: 3px;" -->
-        <div style="margin-bottom: 3px;" class="d-flex justify-space-around align-center">
+        <div style="margin-bottom: 10px; margin-top: 10px" class="d-flex justify-space-around align-center">
           <div>
             <v-card width="200px" height="120px"
               @click="currentSelectedFilter = propertySummeryType.PENDING; setFilters()"
-              :color="currentSelectedFilter === propertySummeryType.PENDING ? '#B12721' : 'white'">
+              :color="currentSelectedFilter === propertySummeryType.PENDING ? '#B12721' : '#fcbd8e'">
               <v-card-text>
                 <v-col align-self="center" class="text-center">
                   <p class="text-h2">{{ propertyStatusSummary.pendingCount }}</p>
@@ -65,7 +65,7 @@
           <div>
             <v-card width="200px" height="120px"
               @click="currentSelectedFilter = propertySummeryType.CA_SENT; setFilters()"
-              :color="currentSelectedFilter === propertySummeryType.CA_SENT ? '#B12721' : 'white'">
+              :color="currentSelectedFilter === propertySummeryType.CA_SENT ? '#B12721' : '#fcbd8e'">
               <v-card-text>
                 <v-col align-self="center" class="text-center">
                   <p class="text-h2">{{ propertyStatusSummary.caSentCount }}</p>
@@ -77,7 +77,7 @@
           <div>
             <v-card width="200px" height="120px"
               @click="currentSelectedFilter = propertySummeryType.CA_INFORM; setFilters()"
-              :color="currentSelectedFilter === propertySummeryType.CA_INFORM ? '#B12721' : 'white'">
+              :color="currentSelectedFilter === propertySummeryType.CA_INFORM ? '#B12721' : '#fcbd8e'">
               <v-card-text>
                 <v-col align-self="center" class="text-center">
                   <p class="text-h2">{{ propertyStatusSummary.caInformCount }}</p>
@@ -89,7 +89,7 @@
           <div>
             <v-card width="200px" height="120px"
               @click="currentSelectedFilter = propertySummeryType.INSPECTION_REQUIRED; setFilters()"
-              :color="currentSelectedFilter === propertySummeryType.INSPECTION_REQUIRED ? '#B12721' : 'white'">
+              :color="currentSelectedFilter === propertySummeryType.INSPECTION_REQUIRED ? '#B12721' : '#fcbd8e'">
               <v-card-text>
                 <v-col align-self="center" class="text-center">
                   <p class="text-h2">{{ propertyStatusSummary.inspectionRequiredCount }}</p>
