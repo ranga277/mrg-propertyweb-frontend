@@ -304,6 +304,7 @@ class CALLERS {
                 callback(response);
             })
             .catch(function (error) {
+                console.log("[Error]", error, "[URL]", url, "[options]", options);
                 try {
                     if (error.response.data.fault.code == 511 || error.response.data.fault.code == 513) {
                         Alert.error("Something went wrong !", true);
@@ -312,8 +313,8 @@ class CALLERS {
                     }
                 } catch (err) {
                     if (err) {
-                        console.log("Server Access Failed!");
-                        Alert.error("Something went wrong !", true);
+                        console.log("Server Access Failed! ", err);
+                        Alert.error(`Something went wrong !`, true);
                     }
                 }
             });
