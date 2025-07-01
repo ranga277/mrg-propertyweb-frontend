@@ -499,7 +499,16 @@ export default {
                       ]
                       : []
 
-            )
+            ),
+            {
+              property: "own",
+              value: this.isfilterByOwn([
+                UserRoleEnums.BDE,
+                UserRoleEnums.FRANCHISEE,
+              ]),
+              operator: this.FilteringOperators.CUSTOM,
+              groupingOperator: "AND",
+            },
           ],
         },
       };
