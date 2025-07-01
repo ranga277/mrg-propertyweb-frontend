@@ -404,9 +404,12 @@ export default {
             // if (response.data[0].data.lesseeEmailWithTags) {
             //   this.lesseeEmail = [response.data[0].data.lesseeEmailWithTags];
             // }
+
+            this.$emit("data-loaded", this.dataObj);
           } else {
             this.resetData();
             this.dataObj.transactionDetails = this.transactionDetailsObj;
+            this.$emit("data-loaded", this.dataObj);
           }
         },
         (error) => {
