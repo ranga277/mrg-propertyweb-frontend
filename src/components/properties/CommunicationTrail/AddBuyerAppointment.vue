@@ -2884,7 +2884,16 @@
               </v-col>
             </v-row>
           </v-col>
-          <v-row style="display: flex; justify-content: flex-end">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: flex-end;
+            "
+          >
+            Actual Total: Rs. {{ actualTotal.toLocaleString() }}
+          </div>
+          <v-row class="rowContainerWrapper" style="display: flex; justify-content: flex-end">
             {{
               "Last Updated: " +
               formatDate(
@@ -3301,6 +3310,18 @@ export default {
 
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
+    actualTotal() {
+      const yearRangeTotal =
+        this.invoiceWorkflow.data.invoiceObject.total.totalVal;
+
+      const additionalExpensesTotal =
+        this.invoiceWorkflow.data.invoiceObject.additionalExpenses.reduce(
+          (sum, exp) => sum + (Number(exp.value) || 0),
+          0
+        );
+
+      return yearRangeTotal + additionalExpensesTotal;
+    },
   },
 
   methods: {
