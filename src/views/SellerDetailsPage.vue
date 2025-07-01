@@ -393,6 +393,23 @@
                       </div>
                     </div>
                   </v-col>
+                  <v-col cols="6" class="pb-0" v-if="showDetails && sellerObj && sellerObj.sourceType == 'Referral' ? true : false">
+                    <div
+                      style="
+                        display: flex;
+                        gap: 3%;
+                        align-items: center;
+                        flex-wrap: wrap;
+                      "
+                    >
+                      <div class="info-header">Referral Name :</div>
+                      <div class="info-text">
+                        {{
+                          sellerObj.sourceData.name ? sellerObj.sourceData.name : "---"
+                        }}
+                      </div>
+                    </div>
+                  </v-col>
                   <v-col
                     cols="6"
                     class="pb-0"
