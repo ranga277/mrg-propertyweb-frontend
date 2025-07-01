@@ -427,10 +427,13 @@ export default {
     },
     async setDetails(lat, lng) {
       try {
-        const response = await axios.get(
+        const cleanAxios = axios.create(); // No Authorization by default
+
+        const response = await cleanAxios.get(
           `https://maps.googleapis.com/maps/api/geocode/json?latlng=${lat},${lng}&key=${Globals.GOOGLE_MAP_API_KEY}`
         );
-        console.log("get map response ",response);
+
+        console.log("get map response ", response);
 
         if (response.data.results.length > 0) {
           const addressComponents = response.data.results[0].address_components;
@@ -568,7 +571,7 @@ export default {
           toastId: "00003",
         });
         // Optionally, show user feedback
-        
+
       }
 
     },
