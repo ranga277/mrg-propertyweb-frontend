@@ -2,33 +2,18 @@
   <div class="content-wrap" style="background-color: white">
     <v-row class="rowContainerWrapper" style="flex: 0">
       <v-col cols="12" class="colContainerWrapper px-3 pb-0">
-        <div
-          style="
+        <div style="
             display: flex;
             justify-content: space-between;
             align-items: center;
-          "
-        >
+          ">
           <v-spacer></v-spacer>
-          <v-text-field
-            variant="outlined"
-            density="compact"
-            hide-details
-            v-model="searchStr"
-            @keydown.enter="searchEnterClicked"
-            @click:append-inner="searchEnterClicked"
-            placeholder="ID | Area/City"
-            append-inner-icon="mdi-magnify"
-            rounded
-          >
+          <v-text-field variant="outlined" density="compact" hide-details v-model="searchStr"
+            @keydown.enter="searchEnterClicked" @click:append-inner="searchEnterClicked" placeholder="ID | Area/City"
+            append-inner-icon="mdi-magnify" rounded>
           </v-text-field>
-          <v-btn class="ml-3"
-            style="color: #ea0234; font-weight: 700"
-            variant="outlined"
-            @click="resetFilter"
-            ><v-icon style="color: #ea0234" class="pr-2">mdi-replay</v-icon
-            >Reset Filter</v-btn
-          >
+          <v-btn class="ml-3" style="color: #ea0234; font-weight: 700" variant="outlined" @click="resetFilter"><v-icon
+              style="color: #ea0234" class="pr-2">mdi-replay</v-icon>Reset Filter</v-btn>
           <!-- <v-btn color="white" class="active-button pl-8 pr-8 ma-2">
             <v-icon>mdi-map-search-outline</v-icon>
             <div style="text-decoration: underline">Set on map</div>
@@ -54,59 +39,87 @@
     </v-row>
 
     <v-row class="rowContainerWrapper pb-3 px-3">
-      <div
-        style="
+      <div style="
           display: flex;
           flex-direction: column;
           flex: 1 0 auto;
           width: 100%;
-        "
-      >
-        <div style="font-size: 18px; font-weight: bold" class="mb-2">
+        ">
+        <!-- <div style="font-size: 18px; font-weight: bold" class="mb-2">
           Recently Engaged Properties
+        </div> -->
+        <!-- style="height: 120px; border: 1px solid gainsboro; border-radius: 10px; margin-bottom: 3px;" -->
+        <div style="margin-bottom: 3px;" class="d-flex justify-space-around align-center">
+          <div>
+            <v-card width="200px" height="120px"
+              @click="currentSelectedFilter = propertySummeryType.PENDING; setFilters()"
+              :color="currentSelectedFilter === propertySummeryType.PENDING ? '#B12721' : 'white'">
+              <v-card-text>
+                <v-col align-self="center" class="text-center">
+                  <p class="text-h2">{{ propertyStatusSummary.pendingCount }}</p>
+                  <p>CA Pending</p>
+                </v-col>
+              </v-card-text>
+            </v-card>
+          </div>
+          <div>
+            <v-card width="200px" height="120px"
+              @click="currentSelectedFilter = propertySummeryType.CA_SENT; setFilters()"
+              :color="currentSelectedFilter === propertySummeryType.CA_SENT ? '#B12721' : 'white'">
+              <v-card-text>
+                <v-col align-self="center" class="text-center">
+                  <p class="text-h2">{{ propertyStatusSummary.caSentCount }}</p>
+                  <p>CA Sent</p>
+                </v-col>
+              </v-card-text>
+            </v-card>
+          </div>
+          <div>
+            <v-card width="200px" height="120px"
+              @click="currentSelectedFilter = propertySummeryType.CA_INFORM; setFilters()"
+              :color="currentSelectedFilter === propertySummeryType.CA_INFORM ? '#B12721' : 'white'">
+              <v-card-text>
+                <v-col align-self="center" class="text-center">
+                  <p class="text-h2">{{ propertyStatusSummary.caInformCount }}</p>
+                  <p>CA Inform</p>
+                </v-col>
+              </v-card-text>
+            </v-card>
+          </div>
+          <div>
+            <v-card width="200px" height="120px"
+              @click="currentSelectedFilter = propertySummeryType.INSPECTION_REQUIRED; setFilters()"
+              :color="currentSelectedFilter === propertySummeryType.INSPECTION_REQUIRED ? '#B12721' : 'white'">
+              <v-card-text>
+                <v-col align-self="center" class="text-center">
+                  <p class="text-h2">{{ propertyStatusSummary.inspectionRequiredCount }}</p>
+                  <p>Inspection Required</p>
+                </v-col>
+              </v-card-text>
+            </v-card>
+          </div>
         </div>
-        <div
-          style="
+        <div style="
             display: flex;
             flex-direction: column;
             flex: 1 0 auto;
             width: 100%;
             border-radius: 10px;
-          "
-          class="main-v-card-border-color-class list-wrapper-background-color"
-        >
-          <v-card
-            variant="outlined"
-            color="#cbcbcb"
-            style="
+          " class="main-v-card-border-color-class list-wrapper-background-color">
+          <v-card variant="outlined" color="#cbcbcb" style="
               background-color: white;
               display: flex;
               flex-direction: column;
               flex: 1 0 auto;
-            "
-            rounded="lg"
-            class="mx-3 mt-3"
-          >
-            <div
-              style="display: flex; flex-direction: column; flex: 1 0 auto"
-              class="main-txt-color-class"
-            >
-              <v-data-table
-                style="flex: 1 0 auto; height: 100px; overflow-y: auto"
-                :headers="headers"
-                :loading="loading"
-                :items="items"
-                :fixed-header="true"
-                item-value="id"
-                return-object
-                :items-per-page="itemsPerPage"
-                @click:row="openSelectedRowDialog"
-                class="custom-table py-1"
-                hide-default-footer
-              >
-                <template v-slot:[`item.imageUrl`]="{ item }">
+            " rounded="lg" class="mx-3 mt-3">
+            <div style="display: flex; flex-direction: column; flex: 1 0 auto" class="main-txt-color-class">
+              <v-data-table style="flex: 1 0 auto; height: 100px; overflow-y: auto" :headers="headers"
+                :loading="loading" :items="items" :fixed-header="true" item-value="id" return-object
+                :items-per-page="itemsPerPage" @click:row="openSelectedRowDialog" class="custom-table py-1"
+                hide-default-footer density="compact">
+                <!-- <template v-slot:[`item.imageUrl`]="{ item }">
                   <TableThumbnailImageComponent :item="item" />
-                </template>
+                </template> -->
                 <template v-slot:[`item.propertyItemCol`]="{ item }">
                   <div style="font-weight: bold">
                     {{ item.propertyItemCol.propertyItem }}
@@ -122,81 +135,44 @@
                     </h4> -->
                 </template>
                 <template v-slot:[`item.action`]="{ item }">
-                  <v-col
-                    style="display: flex"
-                    class="align-center justify-center"
-                  >
-                    <v-btn
-                      v-if="item"
-                      color="white"
-                      class="active-button pl-8 pr-8 ma-2"
-                      >Inactive
+                  <v-col style="display: flex" class="align-center justify-center">
+                    <v-btn v-if="item" color="white" class="active-button pl-8 pr-8 ma-2">Inactive
                     </v-btn>
-                    <v-btn
-                      v-if="item"
-                      color="white"
-                      class="active-button pl-8 pr-8 ma-2"
-                      >Archive
+                    <v-btn v-if="item" color="white" class="active-button pl-8 pr-8 ma-2">Archive
                     </v-btn>
                   </v-col>
                 </template>
               </v-data-table>
             </div>
           </v-card>
-          <div
-            style="
+          <div style="
               display: flex;
               justify-content: space-between;
               align-items: center;
-            "
-            class="main-btn-theme-class"
-          >
+            " class="main-btn-theme-class">
             <div>
-              <v-btn
-                density="compact"
-                style="min-width: 0; padding: 0; margin: 5px"
-              >
+              <v-btn density="compact" style="min-width: 0; padding: 0; margin: 5px">
                 <v-icon style="min-width: 0; padding: 0">mdi-tune</v-icon>
               </v-btn>
 
-              <v-btn
-                density="compact"
-                style="min-width: 0; padding: 0; margin: 5px"
-                @click="reloadList"
-              >
+              <v-btn density="compact" style="min-width: 0; padding: 0; margin: 5px" @click="reloadList">
                 <v-icon style="min-width: 0; padding: 0">mdi-refresh</v-icon>
               </v-btn>
             </div>
 
             <div>
               <div class="pagination">
-                <v-btn
-                  variant="text"
-                  @click="firstPage"
-                  :disabled="currentPage === 1"
-                >
+                <v-btn variant="text" @click="firstPage" :disabled="currentPage === 1">
                   <v-icon>mdi-page-first</v-icon>
                 </v-btn>
-                <v-btn
-                  variant="text"
-                  @click="prevPage"
-                  :disabled="currentPage === 1"
-                >
+                <v-btn variant="text" @click="prevPage" :disabled="currentPage === 1">
                   <v-icon>mdi-chevron-left</v-icon>
                 </v-btn>
                 <span> {{ currentPage }} of {{ totalPages }}</span>
-                <v-btn
-                  variant="text"
-                  @click="nextPage"
-                  :disabled="currentPage === totalPages"
-                >
+                <v-btn variant="text" @click="nextPage" :disabled="currentPage === totalPages">
                   <v-icon>mdi-chevron-right</v-icon>
                 </v-btn>
-                <v-btn
-                  variant="text"
-                  @click="lastPage"
-                  :disabled="currentPage === totalPages"
-                >
+                <v-btn variant="text" @click="lastPage" :disabled="currentPage === totalPages">
                   <v-icon>mdi-page-last</v-icon>
                 </v-btn>
               </div>
@@ -217,18 +193,18 @@ import globals from "@/globals";
 import Service from "@/services/api.service";
 import { PropertyStatusEnums, UserRoleEnums } from "@/commons/enums";
 import NotificationDrawer from "@/components/NotificationDrawer.vue";
-import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
+// import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
 import { mapGetters } from "vuex";
 
 export default {
   components: {
     NotificationDrawer,
-    TableThumbnailImageComponent,
+    // TableThumbnailImageComponent,
   },
   data() {
     return {
       headers: [
-        { title: "Image", key: "imageUrl", width: "120px" },
+        // { title: "Image", key: "imageUrl", width: "120px" },
         { title: "ID", key: "propertyId" },
         { title: "Date", key: "createdAtReadable" },
         {
@@ -270,11 +246,30 @@ export default {
       drawer: false,
       expanded: [],
       searchStr: "",
+
+      propertyStatusSummary: {
+        pendingCount: 0,
+        caSentCount: 0,
+        caInformCount: 0,
+        inspectionRequiredCount: 0,
+      },
+      currentSelectedFilter: null,
+      currentFilters: [],
+      propertySummeryType: {
+        PENDING: "pending",
+        CA_SENT: "caSent",
+        CA_INFORM: "caInform",
+        INSPECTION_REQUIRED: "inspectionRequired",
+      },
     };
   },
   created() {
     this.getPropertiesCount();
     this.getPropertiesList(this.currentPage, this.itemsPerPage);
+    this.getPropertySummeries(this.propertySummeryType.PENDING);
+    this.getPropertySummeries(this.propertySummeryType.CA_SENT);
+    this.getPropertySummeries(this.propertySummeryType.CA_INFORM);
+    this.getPropertySummeries(this.propertySummeryType.INSPECTION_REQUIRED);
   },
   computed: {
     totalPages() {
@@ -283,7 +278,7 @@ export default {
     ...mapGetters(["getUser", "getUserDetails"]),
   },
   methods: {
-    editUser() {},
+    editUser() { },
     checkUserPermissions(permission) {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },
@@ -295,6 +290,8 @@ export default {
     resetFilter() {
       this.currentPage = 1;
       this.searchStr = "";
+      this.currentSelectedFilter = null;
+      this.currentFilters = [];
       this.getPropertiesCount();
       this.getPropertiesList(this.currentPage, this.itemsPerPage);
     },
@@ -347,17 +344,165 @@ export default {
         return true;
       else return false;
     },
-    getPropertiesCount() {
+
+    setFilters() {
+      switch (this.currentSelectedFilter) {
+        case this.propertySummeryType.PENDING: {
+
+          const pendingFilter = [
+            {
+              property: "status",
+              value: PropertyStatusEnums.PENDING,
+              operator: "STRING_EQUAL",
+              groupingOperator: "AND",
+            },
+            {
+              property: "commissionAgreementStatus",
+              value: "",
+              operator: "STRING_EQUAL",
+              groupingOperator: "AND",
+            },
+            {
+              property: "commissionAgreementStatus",
+              value: "Informed",
+              operator: "STRING_NOT_EQUAL",
+              groupingOperator: "AND",
+            },
+            {
+              property: "commissionAgreementStatus",
+              value: "Sent",
+              operator: "STRING_NOT_EQUAL",
+              groupingOperator: "AND",
+            },
+            {
+              property: "commissionAgreementStatus",
+              value: "Signed",
+              operator: "STRING_NOT_EQUAL",
+              groupingOperator: "AND",
+            },
+          ];
+
+          this.getPropertiesCount(pendingFilter);
+          this.getPropertiesList(this.currentPage, this.itemsPerPage, pendingFilter);
+          break;
+        }
+        case this.propertySummeryType.CA_SENT: {
+          const caSentFilter = [
+            {
+              property: "commissionAgreementStatus",
+              value: "Sent",
+              operator: "STRING_EQUAL",
+              groupingOperator: "AND",
+            },
+          ];
+
+          this.getPropertiesCount(caSentFilter);
+          this.getPropertiesList(this.currentPage, this.itemsPerPage, caSentFilter);
+          break;
+        }
+
+        case this.propertySummeryType.CA_INFORM: {
+          const caInformFilter = [
+            {
+              property: "commissionAgreementStatus",
+              value: "Informed",
+              operator: "STRING_EQUAL",
+              groupingOperator: "AND",
+            },
+          ];
+          this.getPropertiesCount(caInformFilter);
+          this.getPropertiesList(this.currentPage, this.itemsPerPage, caInformFilter);
+          break;
+        }
+
+        case this.propertySummeryType.INSPECTION_REQUIRED: {
+          const inspectionRequiredFilter = [
+            {
+              property: "propertyInspectionStatus",
+              value: "Required",
+              operator: "STRING_EQUAL",
+              groupingOperator: "AND",
+            },
+          ];
+          this.getPropertiesCount(inspectionRequiredFilter);
+          this.getPropertiesList(this.currentPage, this.itemsPerPage, inspectionRequiredFilter);
+          break;
+        }
+
+        default:
+          break;
+      }
+    },
+
+    getPropertySummeries(type) {
       const options = {
         data: {
           filterData: [
-            {
-              property: "createdBy",
-              value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-                ? this.getUser.id
-                : null,
-              operator: this.FilteringOperators.STRING_EQUAL,
-            },
+            ...(
+              type === this.propertySummeryType.PENDING
+                ? [
+                  {
+                    property: "status",
+                    value: PropertyStatusEnums.PENDING,
+                    operator: "STRING_EQUAL",
+                    groupingOperator: "AND",
+                  },
+                  {
+                    property: "commissionAgreementStatus",
+                    value: "",
+                    operator: "STRING_EQUAL",
+                    groupingOperator: "AND",
+                  },
+                  {
+                    property: "commissionAgreementStatus",
+                    value: "Informed",
+                    operator: "STRING_NOT_EQUAL",
+                    groupingOperator: "AND",
+                  },
+                  {
+                    property: "commissionAgreementStatus",
+                    value: "Sent",
+                    operator: "STRING_NOT_EQUAL",
+                    groupingOperator: "AND",
+                  },
+                  {
+                    property: "commissionAgreementStatus",
+                    value: "Signed",
+                    operator: "STRING_NOT_EQUAL",
+                    groupingOperator: "AND",
+                  },
+                ]
+                :
+                type === this.propertySummeryType.CA_SENT
+                  ? [
+                    {
+                      "property": "commissionAgreementStatus",
+                      "value": "Sent",
+                      "operator": "STRING_EQUAL",
+                      "groupingOperator": "AND"
+                    },
+                  ]
+                  : type === this.propertySummeryType.CA_INFORM
+                    ? [
+                      {
+                        "property": "commissionAgreementStatus",
+                        "value": "Informed",
+                        "operator": "STRING_EQUAL",
+                        "groupingOperator": "AND"
+                      },
+                    ]
+                    : type === this.propertySummeryType.INSPECTION_REQUIRED
+                      ? [
+                        {
+                          "property": "propertyInspectionStatus",
+                          "value": "Required",
+                          "operator": "STRING_EQUAL",
+                          "groupingOperator": "AND"
+                        }
+                      ]
+                      : []
+
+            ),
             {
               property: "own",
               value: this.isfilterByOwn([
@@ -367,16 +512,72 @@ export default {
               operator: this.FilteringOperators.CUSTOM,
               groupingOperator: "AND",
             },
-            ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-              ? [
-                  {
-                    property: "status",
-                    value: PropertyStatusEnums.REGISTERED,
-                    operator: this.FilteringOperators.STRING_EQUAL,
-                    groupingOperator: "AND",
-                  },
-                ]
-              : []),
+          ],
+        },
+      };
+
+      Service.getPropertiesCount(
+        options,
+        (response) => {
+
+          switch (type) {
+            case this.propertySummeryType.PENDING:
+              this.propertyStatusSummary.pendingCount = response.data.count;
+              break;
+            case this.propertySummeryType.CA_SENT:
+              this.propertyStatusSummary.caSentCount = response.data.count;
+              break;
+            case this.propertySummeryType.CA_INFORM:
+              this.propertyStatusSummary.caInformCount = response.data.count;
+              break;
+            case this.propertySummeryType.INSPECTION_REQUIRED:
+              this.propertyStatusSummary.inspectionRequiredCount = response.data.count;
+              break;
+            default:
+              break;
+          }
+        },
+        (error) => {
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+
+    getPropertiesCount(filterArray) {
+      const options = {
+        data: {
+          filterData: [
+            // {
+            //   property: "createdBy",
+            //   value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            //     ? this.getUser.id
+            //     : null,
+            //   operator: this.FilteringOperators.STRING_EQUAL,
+            // },
+            {
+              property: "own",
+              value: this.isfilterByOwn([
+                UserRoleEnums.BDE,
+                UserRoleEnums.FRANCHISEE,
+              ]),
+              operator: this.FilteringOperators.CUSTOM,
+              groupingOperator: "AND",
+            },
+            // ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            //   ? [
+            //       {
+            //         property: "status",
+            //         value: PropertyStatusEnums.REGISTERED,
+            //         operator: this.FilteringOperators.STRING_EQUAL,
+            //         groupingOperator: "AND",
+            //       },
+            //     ]
+            //   : []),
             {
               property: "propertyId",
               value: this.searchStr,
@@ -384,13 +585,8 @@ export default {
               group: "search",
               groupingOperator: "AND",
             },
-            {
-              property: "locationCity",
-              value: this.searchStr,
-              operator: "CONTAINS",
-              groupingOperator: "OR",
-              group: "search",
-            },
+
+            ...filterArray || []
           ],
         },
       };
@@ -411,7 +607,7 @@ export default {
       );
     },
 
-    getPropertiesList(currentPage, itemsPerPage) {
+    getPropertiesList(currentPage, itemsPerPage, filterArray) {
       this.loading = true;
       const options = {
         data: {
@@ -419,13 +615,13 @@ export default {
           limit: itemsPerPage,
           descending: false,
           filterData: [
-            {
-              property: "createdBy",
-              value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-                ? this.getUser.id
-                : null,
-              operator: this.FilteringOperators.STRING_EQUAL,
-            },
+            // {
+            //   property: "createdBy",
+            //   value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            //     ? this.getUser.id
+            //     : null,
+            //   operator: this.FilteringOperators.STRING_EQUAL,
+            // },
             {
               property: "own",
               value: this.isfilterByOwn([
@@ -435,16 +631,16 @@ export default {
               operator: this.FilteringOperators.CUSTOM,
               groupingOperator: "AND",
             },
-            ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
-              ? [
-                  {
-                    property: "status",
-                    value: PropertyStatusEnums.REGISTERED,
-                    operator: this.FilteringOperators.STRING_EQUAL,
-                    groupingOperator: "AND",
-                  },
-                ]
-              : []),
+            // ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            //   ? [
+            //       {
+            //         property: "status",
+            //         value: PropertyStatusEnums.REGISTERED,
+            //         operator: this.FilteringOperators.STRING_EQUAL,
+            //         groupingOperator: "AND",
+            //       },
+            //     ]
+            //   : []),
             {
               property: "propertyId",
               value: this.searchStr,
@@ -452,13 +648,8 @@ export default {
               group: "search",
               groupingOperator: "AND",
             },
-            {
-              property: "locationCity",
-              value: this.searchStr,
-              operator: "CONTAINS",
-              groupingOperator: "OR",
-              group: "search",
-            },
+
+            ...filterArray || []
           ],
           orderFields: ["createdAt desc"],
         },
@@ -502,16 +693,19 @@ export default {
 canvas.custom-canvas {
   width: 100% !important;
 }
+
 .ready-to-sell-status-preview {
   background-color: #6191f24d;
   color: #2b6ef6;
   font-weight: 700;
 }
+
 .pending-status-preview {
   background-color: #f9c05d4d;
   color: #e19511 !important;
   font-weight: 700;
 }
+
 .media-scroller {
   display: grid;
   grid-auto-flow: column;
@@ -519,6 +713,7 @@ canvas.custom-canvas {
   overflow-x: auto;
   overscroll-behavior-inline: contain;
 }
+
 .rounded-bottom-left {
   border-radius: 0 0 0 8px;
   position: fixed;
