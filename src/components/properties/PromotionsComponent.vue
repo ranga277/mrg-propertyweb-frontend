@@ -2228,7 +2228,10 @@ export default {
       // const selectedPlan = this.promotionPlansList[newVal];
       // if (selectedPlan) {
       if (newVal != "1") {
-        this.getPromotionPlan(newVal);
+        if(newVal != "") {
+          this.getPromotionPlan(newVal);
+        }
+        
         //  }
         console.log("Changed plan", this.promotionPlanObj);
       }
