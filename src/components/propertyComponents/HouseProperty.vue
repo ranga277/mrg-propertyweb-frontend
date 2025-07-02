@@ -366,7 +366,7 @@
                         variant="outlined"
                         bg-color="white"
                         hide-details
-                        @update:modelValue="sourceChanged"
+                        
                         :rules="requiredRule"
                         required
                       ></v-select>
@@ -927,8 +927,9 @@
                     <v-col class="pa-0" cols="12" md="2">
                       Property Grade
                     </v-col>
-                    <v-col class="pa-0" cols="12" md="3">
-                      <v-select
+                    <v-col class="pa-0" cols="12" md="6">
+                      <StarRatingComponent v-model="requestObj.propertyGrade" />
+                      <!-- <v-select
                         density="compact"
                         variant="outlined"
                         hide-details
@@ -936,7 +937,7 @@
                         :items="['High', 'Medium', 'Low']"
                         placeholder="Select Property Grade"
                       >
-                      </v-select>
+                      </v-select> -->
                     </v-col>
                   </v-row>
                   <!-- <v-row
@@ -4705,6 +4706,7 @@ import CommonFunctions from "@/commons/CommonFunctions";
 import { mapGetters } from "vuex";
 import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json";
 import currencyCodes from "currency-codes";
+import StarRatingComponent from "@/components/utils/StarRatingComponent.vue";
 
 export default {
   data() {
@@ -4790,7 +4792,7 @@ export default {
         commissionAgreementStatus: "",
         propertyInspectionStatus: null,
         commissionAgreementInformedMethod: null,
-        propertyGrade: null,
+        propertyGrade: 0,
         locationVerified: false,
         uniqueSellingProposition: "",
         technicalBrandedFeatures: "",
@@ -4809,6 +4811,7 @@ export default {
         },
         data: {},
       },
+      tempRequestObj: {},
       onGetHouseAtLandValue: false,
       sourceList: [],
       salutationList: CommonFunctions.getSalutationsList(),
@@ -5042,6 +5045,7 @@ export default {
   components: {
     SetAcceptableLocation,
     AddItemDialog,
+    StarRatingComponent,
   },
   props: {
     type: String,
@@ -5307,6 +5311,7 @@ export default {
           data: this.requestObj,
         };
 
+
         Service.updateHouse(
           options,
           (res) => {
@@ -5491,6 +5496,13 @@ export default {
         options,
         (res) => {
           this.requestObj = res.data;
+          this.tempRequestObj = JSON.parse(JSON.stringify(this.requestObj));
+          if(this.requestObj.propertyGrade){
+            //Check if propertyGrade is a number. if it is a string, convert it to a number
+            this.requestObj.propertyGrade = parseFloat(this.requestObj.propertyGrade);
+          } else {
+            this.requestObj.propertyGrade = 0;
+          }
           if (this.id != "x") {
             this.getSeller(this.requestObj.sellerId);
           }
@@ -5565,6 +5577,7 @@ export default {
                 this.formatProperties(
                   this.requestObj.sellInformation.sinkingFund
                 );
+
               if (this.requestObj.sellAgentId) {
                 this.getAgent(this.requestObj.sellAgentId, "SELL");
               }
@@ -7626,6 +7639,14 @@ export default {
       // const commonFunctions = new CommonFunctions();
       return CommonFunctions.getReadableDateTime(timestamp);
     },
+
+    convertStringToNumber(value){
+      if (value) {
+        const numberValue = parseFloat(value.replace(/,/g, ""));
+        return isNaN(numberValue) ? 0 : numberValue;
+      }
+      return 0;
+    }
   },
 };
 </script>

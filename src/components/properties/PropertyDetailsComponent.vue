@@ -419,6 +419,29 @@
               >
                 <v-col class="pa-0" cols="12" md="5">
                   <v-row class="rowContainerWrapper">
+                    <div class="info-header">Source Type</div>
+                  </v-row>
+                </v-col>
+                <v-col class="pa-0" cols="12" md="7">
+                  <v-row
+                    class="rowContainerWrapper"
+                    style="display: flex; align-items: center"
+                  >
+                    <div class="info-text">
+                      :
+                      {{
+                          propertyDetailObj.sourceType ? propertyDetailObj.sourceType : "---"
+                        }}
+                    </div>
+                  </v-row>
+                </v-col>
+              </v-row>
+              <v-row
+                class="rowContainerWrapper"
+                style="display: flex; align-items: center"
+              >
+                <v-col class="pa-0" cols="12" md="5">
+                  <v-row class="rowContainerWrapper">
                     <div class="info-header">Created At</div>
                   </v-row>
                 </v-col>
@@ -563,7 +586,30 @@
                   </v-row>
                 </v-col>
               </v-row>
-
+              <v-row
+                class="rowContainerWrapper"
+                style="display: flex; align-items: center"
+                v-if="propertyDetailObj.sourceType == 'Referral' ? true : false"
+              >
+                <v-col class="pa-0" cols="12" md="5">
+                  <v-row class="rowContainerWrapper">
+                    <div class="info-header">Referral Name</div>
+                  </v-row>
+                </v-col>
+                <v-col class="pa-0" cols="12" md="7">
+                  <v-row
+                    class="rowContainerWrapper"
+                    style="display: flex; align-items: center"
+                  >
+                    <div class="info-text">
+                      :
+                      {{
+                          propertyDetailObj.sourceData.name ? propertyDetailObj.sourceData.name : "---"
+                        }}
+                    </div>
+                  </v-row>
+                </v-col>
+              </v-row>
               <v-row
                 class="rowContainerWrapper"
                 style="display: flex; align-items: center"
