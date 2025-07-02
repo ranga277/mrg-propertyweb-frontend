@@ -4027,7 +4027,7 @@ export default {
         Service.getBuyerAppointments(
           options,
           (response) => {
-            console.log("Inventory Items :", response.data);
+            console.log("Inventory Items :", response.data , " - " , workflowType, " - " , response.data.length);
             if (response.data.length > 0) {
               if (workflowType === WorkFlowEnums.INVENTORY) {
                 this.inventoryItems = [];
@@ -4040,7 +4040,8 @@ export default {
                 };
                 this.inventoryWorkflowId = null;
                 this.inventoryWorkflow = response.data[0];
-                console.log("INV WORKFLOW", this.inventoryWorkflow);
+                this.inventoryWorkflowId = this.inventoryWorkflow.id;
+                console.log("INV WORKFLOW", this.inventoryWorkflowId);
                 if (response.data[0].data.inventoryItems.length > 8) {
                   this.inventoryItems =
                     response.data[0].data.inventoryItems.slice(0, 8);
@@ -4048,7 +4049,7 @@ export default {
                   this.inventoryItems = response.data[0].data.inventoryItems;
                 }
                 // this.inventoryItems = response.data[0].data.inventoryItems;
-                this.inventoryWorkflowId = response.data[0].id;
+                
                 this.getDocumentItems(this.inventoryItems);
               } else if (workflowType === WorkFlowEnums.LEGAL_AGREEMENT) {
                 this.legalAgreementWorkflow = response.data[0];

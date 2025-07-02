@@ -571,6 +571,8 @@ Although the above items have been outlined, whether or not we are able to move 
         ...mapActions(["setProcessing"]),
         addInventoryObject() {
 
+            this.setProcessing(true);
+
             if (this.inventoryItems === undefined) {
                 this.inventoryItems = [];
             }
@@ -591,6 +593,7 @@ Although the above items have been outlined, whether or not we are able to move 
                 () => {
                     this.Alert.error("Failed to upload image", true);
                     this.addEditInventoryItemDialog = false;
+                    this.setProcessing(false);
                 }
             );
 
@@ -606,6 +609,8 @@ Although the above items have been outlined, whether or not we are able to move 
             // }
             const index = this.inventoryItems.findIndex(item => item.id === this.selectedInventoryObject.id);
 
+            this.setProcessing(true);
+
             if (index !== -1) {
                 this.inventoryItems[index] = this.selectedInventoryObject
                 this.setEmptyObject();
@@ -618,6 +623,7 @@ Although the above items have been outlined, whether or not we are able to move 
                     () => {
                         this.Alert.error("Failed to upload image", true);
                         this.addEditInventoryItemDialog = false;
+                        this.setProcessing(false);
                     }
                 );
             }
@@ -890,12 +896,15 @@ Although the above items have been outlined, whether or not we are able to move 
                             this.checkInTime = dateTime.split("T")[0];
                         }
 
+                        this.setProcessing(false);
+
                         // this.checkInTime = DateTime.fromSeconds(parseInt(response.data.data.checkInTime ? response.data.data.checkInTime : now)).setZone("Asia/Colombo").toISO({ suppressMilliseconds: true, includeOffset: false }).slice(0, 16) ?? '';
                         // this.checkOutTime = DateTime.fromSeconds(parseInt(response.data.data.checkOutTime ?response.data.data.checkOutTime : now)).setZone("Asia/Colombo").toISO({ suppressMilliseconds: true, includeOffset: false }).slice(0, 16) ?? '';
                         this.getDocumentItems(this.inventoryItems);
                     },
                     (error) => {
                         console.log(error);
+                        this.setProcessing(false);
                     }
                 )
 
