@@ -76,7 +76,7 @@
             justify-content: end;
             align-items: center;
           "
-          v-if="!isSTAFF"
+          v-if="!isSTAFF && isLatest"
         >
           <v-btn
             @click="
