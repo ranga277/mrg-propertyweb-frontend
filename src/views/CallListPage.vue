@@ -3,16 +3,16 @@
     <v-row class="rowContainerWrapper">
       <v-col cols="12" class="colContainerWrapper pa-3">
         <v-card style="height: 100vh">
-          <v-card-title>
-            <p
+          <v-card-title style="height: 0px;">
+            <!-- <p
               class="main-txt-color-class"
               style="font-size: 23px; font-weight: bold"
             >
               Call Recordings
-            </p>
+            </p> -->
           </v-card-title>
           <v-card-text>
-            <v-row style="height: 12vh;" no-gutters>
+            <v-row style="height: 15vh;" no-gutters>
               <v-col no-gutters cols="12">
                                   <div class="d-flex justify-center mb-1">
                     <v-tabs
@@ -28,13 +28,14 @@
                       <v-tab class="custom-tab" :class="{ active: tab === 1 }"
                         >Action Pending</v-tab
                       >
-                      <v-tab class="custom-tab" :class="{ active: tab === 2 }"
+                      <v-tab v-if="checkUserPermissions([UserRoleEnums.CEO])" class="custom-tab" :class="{ active: tab === 2 }"
                         >Ignored</v-tab
                       >
                     </v-tabs>
                   </div>
 
   <div class="d-flex justify-center">
+   
     <v-text-field
      style="width: 80%; max-width: 800px;"
       variant="outlined"
@@ -46,13 +47,14 @@
       label="Search Caller"
       prepend-inner-icon="mdi-magnify"
       clearable
+
     ></v-text-field>
   </div>
 
               </v-col>
 
             </v-row>
-            <v-row style="height: 38vh; overflow-y: auto" no-gutters>
+            <v-row style="height: 35vh; overflow-y: auto" no-gutters>
               <v-col no-gutters>
                 <v-container class="ma-0 pa-0">
                   <!-- <div class="d-flex justify-end align-center">
@@ -83,7 +85,7 @@
 
                   <v-container style="overflow-y: auto">
                     <v-row
-                      v-for="(caller, index) in filteredCallers"
+                      v-for="(caller, index) in callerList"
                       :key="index"
                       @click="selectedCaller = caller"
                       class="caller-item pa-1 mb-1"
@@ -102,7 +104,7 @@
                       </v-col>
                       <v-col md="2" class="pl-3">
                         <!-- <p>{{caller.type? caller.type :"NO Type"}}</p> -->
-                        <v-chip
+                        <v-chip style="height: 25px;"
                           v-if="caller.type"
                           :color="getCallTypeColor(caller.type)"
                           dark
@@ -115,7 +117,7 @@
                             background-color: #e2e2e34d;
                             color: #000;
                             width: 100px;
-                            height: 32px;
+                            height: 25px;
                             border-radius: 16px;
                             display: flex;
                             align-items: center;
@@ -159,7 +161,7 @@
                 
               </v-col>
             </v-row>
-            <v-row style="height: vh;" no-gutters>
+            <v-row style="height: 3vh;" no-gutters>
               <v-col>
                 <div
                   style="
@@ -246,9 +248,9 @@
               </v-col>
             </v-row>
             <v-divider class="my-3"></v-divider>
-            <v-row style="flex-basis: 20%; height: 35vh" v-if="selectedCaller">
-              <v-col>
-                <v-card class="selected-caller pa-3">
+            <v-row style="flex-basis: 20%; height: 35vh" v-if="selectedCaller" no-gutters>
+              <v-col no-gutters>
+                <v-card class="selected-caller">
                   <v-card-title
                     style="height: 0; padding: 0; margin: 0"
                   ></v-card-title>
@@ -755,6 +757,14 @@ export default {
         this.selectedCaller = null;
       }
     },
+
+     searchCaller(newValue, oldValue) {
+      if (newValue !== oldValue) {
+        this.currentPageCaller = 1;
+        this.getCallerList();
+        this.selectedCaller = null;
+      }
+    },
     selectedCaller(newValue, oldValue) {
       if (newValue !== oldValue) {
         this.audioCount++;
@@ -838,6 +848,30 @@ export default {
           value: true,
           operator: "EQUAL",
         });
+      }
+      if(this.searchCaller){
+         filterData.push({
+          property: "note",
+          value: this.searchCaller,
+          operator: "CONTAINS",
+          groupingOperator: "AND",
+          group:"search"
+        });
+        filterData.push({
+          property: "mobileNumbe",
+          value: this.searchCaller,
+          operator: "CONTAINS",
+          groupingOperator: "OR",
+          group:"search"
+        });
+        filterData.push({
+          property: "contactName",
+          value: this.searchCaller,
+          operator: "CONTAINS",
+          groupingOperator: "OR",
+          group:"search"
+        });
+
       }
 
       const options = {
