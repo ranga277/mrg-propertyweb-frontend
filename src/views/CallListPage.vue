@@ -12,10 +12,50 @@
             </p>
           </v-card-title>
           <v-card-text>
-            <v-row style="height: 50vh; overflow-y: auto" no-gutters>
+            <v-row style="height: 12vh;" no-gutters>
+              <v-col no-gutters cols="12">
+                                  <div class="d-flex justify-center mb-1">
+                    <v-tabs
+                      v-model="tab"
+                      align-tabs="center"
+                      background-color="white"
+                      slider-color="#B12721"
+                      class="custom-tabs"
+                    >
+                      <v-tab class="custom-tab" :class="{ active: tab === 0 }"
+                        >All</v-tab
+                      >
+                      <v-tab class="custom-tab" :class="{ active: tab === 1 }"
+                        >Action Pending</v-tab
+                      >
+                      <v-tab class="custom-tab" :class="{ active: tab === 2 }"
+                        >Ignored</v-tab
+                      >
+                    </v-tabs>
+                  </div>
+
+  <div class="d-flex justify-center">
+    <v-text-field
+     style="width: 80%; max-width: 800px;"
+      variant="outlined"
+      density="compact"
+      hide-details
+      single-line
+      dense
+      v-model="searchCaller"
+      label="Search Caller"
+      prepend-inner-icon="mdi-magnify"
+      clearable
+    ></v-text-field>
+  </div>
+
+              </v-col>
+
+            </v-row>
+            <v-row style="height: 38vh; overflow-y: auto" no-gutters>
               <v-col no-gutters>
                 <v-container class="ma-0 pa-0">
-                  <div class="d-flex justify-end align-center">
+                  <!-- <div class="d-flex justify-end align-center">
                     <div
                       v-if="checkUserPermissions([UserRoleEnums.CEO])"
                       class="d-flex mr-4 align-center"
@@ -38,19 +78,9 @@
                         density="compact"
                       ></v-switch>
                     </div>
-                  </div>
+                  </div> -->
 
-                  <v-text-field
-                    variant="outlined"
-                    density="compact"
-                    hide-details
-                    single-line
-                    dense
-                    v-model="searchCaller"
-                    label="Search Caller"
-                    prepend-inner-icon="mdi-magnify"
-                    clearable
-                  ></v-text-field>
+
                   <v-container style="overflow-y: auto">
                     <v-row
                       v-for="(caller, index) in filteredCallers"
@@ -79,23 +109,21 @@
                         >
                           {{ caller.type }}
                         </v-chip>
-                       <div v-else
-  style=" 
-    background-color: #E2E2E34D;
-    color: #000;
-    width: 100px;
-    height: 32px;
-    border-radius: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-  "
->
-
-</div>
-</v-col>
-
+                        <div
+                          v-else
+                          style="
+                            background-color: #e2e2e34d;
+                            color: #000;
+                            width: 100px;
+                            height: 32px;
+                            border-radius: 16px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-size: 14px;
+                          "
+                        ></div>
+                      </v-col>
 
                       <v-col md="2" class="pl-3">
                         <strong>{{
@@ -128,103 +156,103 @@
                     </v-row>
                   </v-container>
                 </v-container>
+                
+              </v-col>
+            </v-row>
+            <v-row style="height: vh;" no-gutters>
+              <v-col>
+                <div
+                  style="
+                    position: sticky;
+                    bottom: 0;
+                    z-index: 2;
+                    background: white;
+                    padding: 8px 12px;
+                    border-top: 1px solid #e0e0e0;
+                  "
+                >
+                  <v-row
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+
+                      align-items: center;
+                    "
+                    class="main-btn-theme-class"
+                  >
+                    <div>
+                      <v-btn
+                        density="compact"
+                        style="min-width: 0; padding: 0; margin: 5px"
+                      >
+                        <v-icon style="min-width: 0; padding: 0"
+                          >mdi-tune</v-icon
+                        >
+                      </v-btn>
+
+                      <v-btn
+                        density="compact"
+                        style="min-width: 0; padding: 0; margin: 5px"
+                        @click="getCallerList"
+                      >
+                        <v-icon style="min-width: 0; padding: 0"
+                          >mdi-refresh</v-icon
+                        >
+                      </v-btn>
+                    </div>
+
+                    <div
+                      class="pagination"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                      "
+                    >
+                      <v-btn
+                        variant="text"
+                        @click="firstPageCaller"
+                        :disabled="currentPageCaller === 1"
+                      >
+                        <v-icon>mdi-page-first</v-icon>
+                      </v-btn>
+                      <v-btn
+                        variant="text"
+                        @click="prevPageCaller"
+                        :disabled="currentPageCaller === 1"
+                      >
+                        <v-icon>mdi-chevron-left</v-icon>
+                      </v-btn>
+                      <span>
+                        {{ currentPageCaller }} of {{ totalPagesCaller }}</span
+                      >
+                      <v-btn
+                        variant="text"
+                        @click="nextPageCaller"
+                        :disabled="currentPageCaller === totalPagesCaller"
+                      >
+                        <v-icon>mdi-chevron-right</v-icon>
+                      </v-btn>
+                      <v-btn
+                        variant="text"
+                        @click="lastPageCaller"
+                        :disabled="currentPageCaller === totalPagesCaller"
+                      >
+                        <v-icon>mdi-page-last</v-icon>
+                      </v-btn>
+                    </div>
+                  </v-row>
+                </div>
               </v-col>
             </v-row>
             <v-divider class="my-3"></v-divider>
             <v-row style="flex-basis: 20%; height: 35vh" v-if="selectedCaller">
               <v-col>
                 <v-card class="selected-caller pa-3">
-                  <div class="pa-3 mb-3">
-                    <v-row>
-                      <v-row align-content="center">
-                        <v-btn-toggle
-                          :disabled="!selectedProperty"
-                          v-model="entryUserType"
-                          mandatory
-                          color="rgb(95, 158, 160)"
-                          density="compact"
-                          style="border: 1px solid; border-color: gainsboro"
-                          variant="flat"
-                          divided
-                        >
-                          <v-btn :value="CommunicationTrailStateEnums.SELLER">
-                            Seller
-                          </v-btn>
-                          <v-btn :value="CommunicationTrailStateEnums.BUYER">
-                            Buyer</v-btn
-                          >
-                          <v-btn :value="CommunicationTrailStateEnums.SELF">
-                            Self
-                          </v-btn>
-                        </v-btn-toggle>
+                  <v-card-title
+                    style="height: 0; padding: 0; margin: 0"
+                  ></v-card-title>
 
-                        <div
-                          class="ml-3 d-flex align-center"
-                          v-if="
-                            entryUserType === CommunicationTrailStateEnums.BUYER
-                          "
-                        >
-                          <span>
-                            {{
-                              buyersList.length != 0
-                                ? "Select Buyer"
-                                : "No Buyers"
-                            }}
-                          </span>
-                          <v-combobox
-                            v-if="buyersList.length != 0"
-                            v-model="selectedBuyerId"
-                            :items="buyersList"
-                            style="width: 250px"
-                            item-value="buyerId"
-                            item-title="displayText"
-                            class="ml-3"
-                            placeholder="No Buyer Selected"
-                            variant="outlined"
-                            dense
-                            density="compact"
-                            hide-details
-                          ></v-combobox>
-                        </div>
-                      </v-row>
-
-                      <v-btn
-                        color="primary"
-                        @click="addEntryToTrail()"
-                        :disabled="
-                          !selectedCaller ||
-                          !selectedProperty ||
-                          (entryUserType === CommunicationTrailStateEnums.BUYER
-                            ? !selectedBuyerId
-                            : false)
-                        "
-                        >Add to Trail</v-btn
-                      >
-                    </v-row>
-                  </div>
-                  <v-card-title>
-                    <div class="d-flex align-center justify-space-between">
-                      <span>Selected Caller </span>
-                      <div>
-                        Property ID :
-
-                        <span v-if="selectedProperty">
-                          {{ selectedProperty.propertyId }}
-                        </span>
-                        <span v-else style="color: red">
-                          No Property Selected
-                        </span>
-
-                        <v-btn
-                          class="ml-2"
-                          variant="outlined"
-                          @click="drawer = true"
-                        >
-                          {{ selectedProperty ? "Change" : "Add" }}
-                        </v-btn>
-                      </div>
-                    </div>
-                  </v-card-title>
                   <v-card-text>
                     <v-row>
                       <v-col cols="6">
@@ -284,11 +312,117 @@
                           </v-select>
                         </div>
                         <v-btn
-                          style="position: absolute; right: 0; margin: 10px"
+                          style="position: absolute; right: 17px; margin: 10px"
                           @click="saveCallType"
+                          :disabled="!selectedCallType"
                         >
                           Save
                         </v-btn>
+                      </v-col>
+                    </v-row>
+                    <v-divider class="my-3"></v-divider>
+                    <v-row>
+                      <v-col cols="12">
+                        <strong style="color: #b12721"
+                          >Add to Communication Trair
+                        </strong>
+                        <div class="d-flex align-center justify-space-between">
+                          <div class="d-flex">
+                            <div>
+                              Property ID :
+
+                              <span v-if="selectedProperty">
+                                {{ selectedProperty.propertyId }}
+                              </span>
+                              <span v-else style="color: red">
+                                No Property Selected
+                              </span>
+
+                              <v-btn class="ml-2" @click="drawer = true">
+                                {{ selectedProperty ? "Change" : "Add" }}
+                              </v-btn>
+                            </div>
+
+                            <div class="pa-3 ml-3">
+                              <v-row align-content="center">
+                                <v-btn-toggle
+                                  :disabled="!selectedProperty"
+                                  v-model="entryUserType"
+                                  mandatory
+                                  color="rgb(95, 158, 160)"
+                                  density="compact"
+                                  style="
+                                    border: 1px solid;
+                                    border-color: gainsboro;
+                                  "
+                                  variant="flat"
+                                  divided
+                                >
+                                  <v-btn
+                                    :value="CommunicationTrailStateEnums.SELLER"
+                                  >
+                                    Seller
+                                  </v-btn>
+                                  <v-btn
+                                    :value="CommunicationTrailStateEnums.BUYER"
+                                  >
+                                    Buyer</v-btn
+                                  >
+                                  <v-btn
+                                    :value="CommunicationTrailStateEnums.SELF"
+                                  >
+                                    Self
+                                  </v-btn>
+                                </v-btn-toggle>
+
+                                <div
+                                  class="ml-3 d-flex align-center"
+                                  v-if="
+                                    entryUserType ===
+                                    CommunicationTrailStateEnums.BUYER
+                                  "
+                                >
+                                  <span>
+                                    {{
+                                      buyersList.length != 0
+                                        ? "Select Buyer"
+                                        : "No Buyers"
+                                    }}
+                                  </span>
+                                  <v-combobox
+                                    v-if="buyersList.length != 0"
+                                    v-model="selectedBuyerId"
+                                    :items="buyersList"
+                                    style="width: 250px"
+                                    item-value="buyerId"
+                                    item-title="displayText"
+                                    class="ml-3"
+                                    placeholder="No Buyer Selected"
+                                    variant="outlined"
+                                    dense
+                                    density="compact"
+                                    hide-details
+                                  ></v-combobox>
+                                </div>
+                              </v-row>
+                            </div>
+                          </div>
+
+                          <div>
+                            <v-btn
+                              @click="addEntryToTrail()"
+                              :disabled="
+                                !selectedCaller ||
+                                !selectedProperty ||
+                                (entryUserType ===
+                                CommunicationTrailStateEnums.BUYER
+                                  ? !selectedBuyerId
+                                  : false)
+                              "
+                              >Add to Trail</v-btn
+                            >
+                          </div>
+                        </div>
                       </v-col>
                     </v-row>
                   </v-card-text>
@@ -528,6 +662,7 @@ export default {
       UserRoleEnums,
       callTypes,
       callerListDialog: false,
+      tab: 0,
       callerList: [
         // {
         //   name: "madushan",
@@ -559,6 +694,10 @@ export default {
       totalCount: 0,
       currentPage: 1,
       itemsPerPage: 6,
+
+      totalCountCaller: 0,
+      currentPageCaller: 1,
+      itemsPerPageCaller: 10,
       loading: false,
       items: [],
 
@@ -595,15 +734,23 @@ export default {
     }
   },
   watch: {
-    switchIgnore(newValue, oldValue) {
-      if (newValue !== oldValue) {
-        this.getCallerList();
-        this.selectedCaller = null;
-      }
-    },
+    // switchIgnore(newValue, oldValue) {
+    //   if (newValue !== oldValue) {
+    //     this.getCallerList();
+    //     this.selectedCaller = null;
+    //   }
+    // },
 
-    switchInsert(newValue, oldValue) {
+    // switchInsert(newValue, oldValue) {
+    //   if (newValue !== oldValue) {
+    //     this.getCallerList();
+    //     this.selectedCaller = null;
+    //   }
+    // },
+
+    tab(newValue, oldValue) {
       if (newValue !== oldValue) {
+        this.currentPageCaller = 1;
         this.getCallerList();
         this.selectedCaller = null;
       }
@@ -611,6 +758,7 @@ export default {
     selectedCaller(newValue, oldValue) {
       if (newValue !== oldValue) {
         this.audioCount++;
+        this.selectedCallType = newValue?.type || null;
         // this.$nextTick(() => {
         //   const audioElement = this.$refs.dialogAudioPlayer;
         //   if (audioElement) {
@@ -645,6 +793,9 @@ export default {
     totalPages() {
       return Math.ceil(this.totalCount / this.itemsPerPage);
     },
+    totalPagesCaller() {
+      return Math.ceil(this.totalCountCaller / this.itemsPerPageCaller);
+    },
 
     isPropertyDetailsDisabled() {
       if (this.getUser.roles.includes(UserRoleEnums.CEO)) {
@@ -662,24 +813,53 @@ export default {
   methods: {
     ...mapActions(["setProcessing"]),
     getCallerList() {
+      const filterData = [];
+      if (this.tab == 0) {
+        filterData.push({
+          property: "ignored",
+          value: false,
+          operator: "EQUAL",
+        });
+      } else if (this.tab == 1) {
+        filterData.push({
+          property: "ignored",
+          value: false,
+          operator: "EQUAL",
+        });
+        filterData.push({
+          property: "attached",
+          value: false,
+          operator: "EQUAL",
+          groupingOperator: "AND",
+        });
+      } else {
+        filterData.push({
+          property: "ignored",
+          value: true,
+          operator: "EQUAL",
+        });
+      }
+
       const options = {
         id: this.getUser.roles[0] === "FRANCHISEE" ? this.getUser.id : "ALL",
         data: {
-          limit: 20,
-          skip: 0,
-          filterData: [
-            {
-              property: "ignored",
-              value: this.switchIgnore ? this.switchIgnore : false,
-              operator: "EQUAL",
-            },
-            {
-              property: "attached",
-              value: this.switchInsert ? this.switchInsert : false,
-              operator: "EQUAL",
-              groupingOperator: "AND",
-            },
-          ],
+          skip: (this.currentPageCaller - 1) * this.itemsPerPageCaller, // 1-> 0-10 , 2-> 10-20
+          limit: this.itemsPerPageCaller,
+          // filterData: [
+          //   {
+          //     property: "ignored",
+          //     value: this.switchIgnore ,
+          //     operator: "EQUAL",
+          //   },
+          //   {
+          //     property: "attached",
+          //     value: this.switchInsert,
+          //     operator: "EQUAL",
+          //     groupingOperator: "AND",
+          //   },
+          // ],
+
+          filterData: filterData,
         },
       };
       Service.getCallerList(
@@ -688,6 +868,15 @@ export default {
           this.callerList = response.data;
           // this.callerList = [...this.callerList , ...response.data]
           this.callerListDialog = true;
+        },
+        (error) => {
+          console.log(error);
+        }
+      );
+      Service.getCallerCount(
+        options,
+        (response) => {
+          this.totalCountCaller = response.data.count;
         },
         (error) => {
           console.log(error);
@@ -879,6 +1068,7 @@ export default {
         id: this.selectedCaller.recordingId,
         data: {
           attach: true,
+          type: this.selectedCaller.type ? this.selectedCaller.type : "",
         },
       };
 
@@ -957,7 +1147,28 @@ export default {
         this.getListData(this.propertyClass);
       }
     },
+    nextPageCaller() {
+      if (this.currentPageCaller < this.totalPagesCaller) {
+        this.currentPageCaller++;
+        this.getCallerList();
+      }
+    },
 
+    lastPageCaller() {
+      this.currentPageCaller = this.totalPagesCaller;
+      this.getCallerList();
+    },
+
+    firstPageCaller() {
+      this.currentPageCaller = 1;
+      this.getCallerList();
+    },
+    prevPageCaller() {
+      if (this.currentPageCaller > 1) {
+        this.currentPageCaller--;
+        this.getCallerList();
+      }
+    },
     reloadList() {
       this.getListData(this.propertyClass);
     },
@@ -1252,6 +1463,7 @@ export default {
       const options = {
         id: this.selectedCaller.recordingId,
         data: {
+          attach: this.selectedCaller.attached,
           type: this.selectedCallType,
         },
       };
@@ -1262,6 +1474,7 @@ export default {
           response;
           console.log("updateRecodingType - response", response);
           this.getCallerList();
+          this.selectedCaller.type = this.selectedCallType;
         },
         (error) => {
           console.log("updateRecodingType  - error", error);
@@ -1400,9 +1613,8 @@ export default {
   padding: 3px;
   cursor: pointer;
   transition: background-color 0.3s ease-in-out;
- 
 
-  border-bottom:1px solid;
+  border-bottom: 1px solid;
 
   display: flex;
   align-items: center;
@@ -1413,6 +1625,20 @@ export default {
   background-color: #f0f0f0;
 }
 
-.caller-item:hover {
+.custom-tabs {
+  max-width: 400px;
+  width: 100%;
+}
+
+.custom-tab {
+  color: #666;
+  font-weight: 500;
+  min-width: unset;
+  border-bottom: 1px solid #ccc;
+}
+
+.custom-tab.active {
+  color: #b12721;
+  font-weight: 600;
 }
 </style>
