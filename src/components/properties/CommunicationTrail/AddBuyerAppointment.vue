@@ -2978,9 +2978,7 @@
                     ? selectedBuyer.displayText.split('-')[0].trim()
                     : null
                 "
-                :buyerSalutation="propertyDetailObj.buyerSalutation
-                ? propertyDetailObj.buyerSalutation
-                : ''"
+                :buyerSalutation="selectedBuyer.salutation ? selectedBuyer.salutation : ''"
                 @close-panel="closePanal"
                 @data-loaded="setTempEntryObject"
                 ref="postTransactionFollowupRef"
