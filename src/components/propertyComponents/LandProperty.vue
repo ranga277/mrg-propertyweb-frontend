@@ -930,8 +930,59 @@
                     <v-col class="pa-0" cols="12" md="2">
                       Property Grade
                     </v-col>
-                    <v-col class="pa-0" cols="12" md="3">
-                      <v-select
+                    <v-col class="pa-0" cols="12" md="10">
+
+                      <v-radio-group v-model="requestObj.propertyGrade" inline density="compact" hide-details >
+                        <v-radio
+                          :color="primaryColor"
+                          label="A"
+                          value="A"
+                          hide-details
+                          density="compact"
+                          class="mr-2"
+                        ></v-radio>
+                        <v-radio
+                          :color="primaryColor"
+                          label="AB"
+                          value="AB"
+                          hide-details
+                          density="compact"
+                           class="mr-2"
+                        ></v-radio>
+                        <v-radio
+                          :color="primaryColor"
+                          label="B"
+                          value="B"
+                          hide-details
+                          density="compact"
+                           class="mr-2"
+                        ></v-radio>
+                        <v-radio
+                          :color="primaryColor"
+                          label="BC"
+                          value="BC"
+                          hide-details
+                          density="compact"
+                           class="mr-2"
+                        ></v-radio>
+                        <v-radio
+                          :color="primaryColor"
+                          label="C"
+                          value="C"
+                          hide-details
+                          density="compact"
+                           class="mr-2"
+                        ></v-radio>
+                        <v-radio
+                          :color="primaryColor"
+                          label="CD"
+                          value="CD"
+                          hide-details
+                          density="compact"
+                        ></v-radio>
+                      </v-radio-group>
+
+                      <!-- <v-select
                         density="compact"
                         variant="outlined"
                         hide-details
@@ -939,7 +990,7 @@
                         :items="['High', 'Medium', 'Low']"
                         placeholder="Select Property Grade"
                       >
-                      </v-select>
+                      </v-select> -->
                     </v-col>
                   </v-row>
                   <!-- <v-row
