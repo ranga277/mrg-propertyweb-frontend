@@ -366,7 +366,6 @@
                         variant="outlined"
                         bg-color="white"
                         hide-details
-                        
                         :rules="requiredRule"
                         required
                       ></v-select>
@@ -3194,7 +3193,7 @@
                                     variant="outlined"
                                     placeholder="Enter Invoice Fee Amount"
                                     @input="
-                                      onInput(
+                                      invoiceFeeonInput(
                                         $event,
                                         requestObj.rentOrSell,
                                         'invoiceFee'
@@ -5311,7 +5310,6 @@ export default {
           data: this.requestObj,
         };
 
-
         Service.updateHouse(
           options,
           (res) => {
@@ -5497,9 +5495,11 @@ export default {
         (res) => {
           this.requestObj = res.data;
           this.tempRequestObj = JSON.parse(JSON.stringify(this.requestObj));
-          if(this.requestObj.propertyGrade){
+          if (this.requestObj.propertyGrade) {
             //Check if propertyGrade is a number. if it is a string, convert it to a number
-            this.requestObj.propertyGrade = parseFloat(this.requestObj.propertyGrade);
+            this.requestObj.propertyGrade = parseFloat(
+              this.requestObj.propertyGrade
+            );
           } else {
             this.requestObj.propertyGrade = 0;
           }
@@ -5600,9 +5600,7 @@ export default {
                   this.requestObj.rentInformation.sinkingFund
                 );
               this.requestObj.rentInformation.invoiceFeeFormatted =
-                this.formatProperties(
-                  this.requestObj.rentInformation.invoiceFee
-                );
+                this.invoiceformat(this.requestObj.rentInformation.invoiceFee);
               this.getAgent(this.requestObj.rentAgentId, "RENT");
             } else if (this.requestObj.rentOrSell == "BOTH") {
               // this.rentAgent = this.rentAgentsList.find(
@@ -6260,6 +6258,61 @@ export default {
         this.requestObj[propertyKey] = parseFloat(input) || 0;
       }
     },
+    invoiceFeeonInput(event, transactionType, propertyKey) {
+      let rawInput = event.target.value;
+
+      // Only allow digits and one dot
+      let sanitized = rawInput.replace(/[^0-9.]/g, "");
+
+      // Prevent multiple dots
+      const parts = sanitized.split(".");
+      if (parts.length > 2) {
+        sanitized = parts[0] + "." + parts[1];
+      }
+
+      let [integer, decimal] = sanitized.split(".");
+
+      // Handle empty input
+      if (!integer) integer = "0";
+
+      // Remove leading zero if not followed by dot
+      if (
+        integer.length > 1 &&
+        integer.startsWith("0") &&
+        !sanitized.startsWith("0.")
+      ) {
+        integer = integer.replace(/^0+/, "");
+      }
+
+      // Add comma formatting
+      const formattedInt = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+      // Limit decimal to 2 digits
+      if (decimal) {
+        decimal = decimal.substring(0, 2);
+      }
+
+      // Final formatted string
+      const formattedValue =
+        decimal !== undefined ? `${formattedInt}.${decimal}` : formattedInt;
+
+      // Parsed numeric value
+      const numericValue = parseFloat(sanitized.split('.')[0] + '.' + (sanitized.split('.')[1] || '').substring(0, 2)) || 0;
+
+      // Set values
+      const formattedKey = propertyKey + "Formatted";
+      if (transactionType === "SELL") {
+        this.requestObj.sellInformation[formattedKey] = formattedValue;
+        this.requestObj.sellInformation[propertyKey] = numericValue;
+      } else if (transactionType === "RENT") {
+        this.requestObj.rentInformation[formattedKey] = formattedValue;
+        this.requestObj.rentInformation[propertyKey] = numericValue;
+      } else if (transactionType === "PROMOTIONAL_TARGET_BUDGET") {
+        this.requestObj[formattedKey] = formattedValue;
+        this.requestObj[propertyKey] = numericValue;
+      }
+    },
+
     blockFirstZero(event, transactionType, propertyKey) {
       if (transactionType == "SELL") {
         if (
@@ -6290,6 +6343,15 @@ export default {
       if (value == 0) return "";
       else return Math.round(value).toLocaleString("en-US");
     },
+    invoiceformat(value) {
+      if (value == 0) return "";
+      else {
+        const parts = value.toString().split(".");
+        const integerPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        return parts[1] ? `${integerPart}.${parts[1]}` : integerPart;
+      }
+    },
+
     getClosestAgent(pClass, tType, div, dis, prov, price, categories) {
       const options = {
         data: {
@@ -7640,13 +7702,13 @@ export default {
       return CommonFunctions.getReadableDateTime(timestamp);
     },
 
-    convertStringToNumber(value){
+    convertStringToNumber(value) {
       if (value) {
         const numberValue = parseFloat(value.replace(/,/g, ""));
         return isNaN(numberValue) ? 0 : numberValue;
       }
       return 0;
-    }
+    },
   },
 };
 </script>
