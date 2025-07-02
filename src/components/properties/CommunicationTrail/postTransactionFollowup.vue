@@ -265,8 +265,11 @@ export default {
             this.postTransactionWorkflow = response.data[0];
             this.listId = response.data[0].id;
             this.dataObj = response.data[0].data;
+            this.$emit("data-loaded", this.dataObj);
+           
           } else {
             this.resetData();
+            this.$emit("data-loaded", this.dataObj);
           }
         },
         (error) => {

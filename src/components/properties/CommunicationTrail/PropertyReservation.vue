@@ -133,6 +133,7 @@ export default {
           } else {
             this.resetData();
           }
+          this.$emit("data-loaded", this.dataObj);
         },
         (error) => {
           console.log(error);

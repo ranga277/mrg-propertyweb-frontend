@@ -591,6 +591,15 @@ export default {
         },
       };
 
+      !filterArray ? options.data.filterData.push(
+          {
+            property: "status",
+            value: PropertyStatusEnums.INACTIVE,
+            operator: "STRING_NOT_EQUAL",
+            groupingOperator: "AND",
+          }
+      ): null
+
       Service.getPropertiesCount(
         options,
         (response) => {
@@ -651,9 +660,18 @@ export default {
 
             ...filterArray || []
           ],
-          orderFields: ["createdAt desc"],
+          orderFields: ["propertyId desc"],
         },
       };
+
+      !filterArray ? options.data.filterData.push(
+          {
+            property: "status",
+            value: PropertyStatusEnums.INACTIVE,
+            operator: "STRING_NOT_EQUAL",
+            groupingOperator: "AND",
+          }
+      ): null
 
       Service.getPropertiesList(
         options,

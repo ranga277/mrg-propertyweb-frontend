@@ -366,7 +366,7 @@
                         variant="outlined"
                         bg-color="white"
                         hide-details
-                        @update:modelValue="sourceChanged"
+                        
                         :rules="requiredRule"
                         required
                       ></v-select>
@@ -927,8 +927,9 @@
                     <v-col class="pa-0" cols="12" md="2">
                       Property Grade
                     </v-col>
-                    <v-col class="pa-0" cols="12" md="3">
-                      <v-select
+                    <v-col class="pa-0" cols="12" md="6">
+                      <StarRatingComponent v-model="requestObj.propertyGrade" />
+                      <!-- <v-select
                         density="compact"
                         variant="outlined"
                         hide-details
@@ -936,7 +937,7 @@
                         :items="['High', 'Medium', 'Low']"
                         placeholder="Select Property Grade"
                       >
-                      </v-select>
+                      </v-select> -->
                     </v-col>
                   </v-row>
                   <!-- <v-row
@@ -3174,6 +3175,42 @@
                                   </v-select>
                                 </v-col>
                               </v-row>
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="display: flex; align-items: center"
+                                v-if="id != 'x'"
+                              >
+                                <v-col class="pa-0" cols="12" md="2">
+                                  Invoice Fee
+                                </v-col>
+                                <v-col class="pa-0" cols="12" md="3">
+                                  <v-text-field
+                                    v-model="
+                                      requestObj.rentInformation
+                                        .invoiceFeeFormatted
+                                    "
+                                    density="compact"
+                                    hide-details
+                                    variant="outlined"
+                                    placeholder="Enter Invoice Fee Amount"
+                                    @input="
+                                      onInput(
+                                        $event,
+                                        requestObj.rentOrSell,
+                                        'invoiceFee'
+                                      )
+                                    "
+                                    v-on:keypress="
+                                      blockFirstZero(
+                                        $event,
+                                        requestObj.rentOrSell,
+                                        'invoiceFee'
+                                      )
+                                    "
+                                  >
+                                  </v-text-field>
+                                </v-col>
+                              </v-row>
                             </div>
                           </div>
                           <div v-if="requestObj.rentOrSell == 'SELL'">
@@ -4669,6 +4706,7 @@ import CommonFunctions from "@/commons/CommonFunctions";
 import { mapGetters } from "vuex";
 import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json";
 import currencyCodes from "currency-codes";
+import StarRatingComponent from "@/components/utils/StarRatingComponent.vue";
 
 export default {
   data() {
@@ -4754,7 +4792,7 @@ export default {
         commissionAgreementStatus: "",
         propertyInspectionStatus: null,
         commissionAgreementInformedMethod: null,
-        propertyGrade: null,
+        propertyGrade: 0,
         locationVerified: false,
         uniqueSellingProposition: "",
         technicalBrandedFeatures: "",
@@ -4773,6 +4811,7 @@ export default {
         },
         data: {},
       },
+      tempRequestObj: {},
       onGetHouseAtLandValue: false,
       sourceList: [],
       salutationList: CommonFunctions.getSalutationsList(),
@@ -5006,6 +5045,7 @@ export default {
   components: {
     SetAcceptableLocation,
     AddItemDialog,
+    StarRatingComponent,
   },
   props: {
     type: String,
@@ -5271,6 +5311,7 @@ export default {
           data: this.requestObj,
         };
 
+
         Service.updateHouse(
           options,
           (res) => {
@@ -5455,6 +5496,13 @@ export default {
         options,
         (res) => {
           this.requestObj = res.data;
+          this.tempRequestObj = JSON.parse(JSON.stringify(this.requestObj));
+          if(this.requestObj.propertyGrade){
+            //Check if propertyGrade is a number. if it is a string, convert it to a number
+            this.requestObj.propertyGrade = parseFloat(this.requestObj.propertyGrade);
+          } else {
+            this.requestObj.propertyGrade = 0;
+          }
           if (this.id != "x") {
             this.getSeller(this.requestObj.sellerId);
           }
@@ -5529,6 +5577,7 @@ export default {
                 this.formatProperties(
                   this.requestObj.sellInformation.sinkingFund
                 );
+
               if (this.requestObj.sellAgentId) {
                 this.getAgent(this.requestObj.sellAgentId, "SELL");
               }
@@ -5549,6 +5598,10 @@ export default {
               this.requestObj.rentInformation.sinkingFundFormatted =
                 this.formatProperties(
                   this.requestObj.rentInformation.sinkingFund
+                );
+              this.requestObj.rentInformation.invoiceFeeFormatted =
+                this.formatProperties(
+                  this.requestObj.rentInformation.invoiceFee
                 );
               this.getAgent(this.requestObj.rentAgentId, "RENT");
             } else if (this.requestObj.rentOrSell == "BOTH") {
@@ -6152,6 +6205,8 @@ export default {
         includingSinkingFund: false,
         sinkingFund: 0,
         sinkingFundFormatted: "",
+        invoiceFee: 0,
+        invoiceFeeFormatted: "",
       };
     },
     defaultSellInformation() {
@@ -7584,6 +7639,14 @@ export default {
       // const commonFunctions = new CommonFunctions();
       return CommonFunctions.getReadableDateTime(timestamp);
     },
+
+    convertStringToNumber(value){
+      if (value) {
+        const numberValue = parseFloat(value.replace(/,/g, ""));
+        return isNaN(numberValue) ? 0 : numberValue;
+      }
+      return 0;
+    }
   },
 };
 </script>

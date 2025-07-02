@@ -1009,6 +1009,11 @@ class Service {
     options.method = Methods.POST;
     CALLERS.caller(options, callback, errorCallback);
   }
+    getCallerCount(options, callback, errorCallback) {
+    options.url = `/communication_trails/recording/${options.id}/count`;
+    options.method = Methods.POST;
+    CALLERS.caller(options, callback, errorCallback);
+  }
 
   getCallRecording(options, callback, errorCallback) {
     options.url = `/recording?recording=/${options.id}`;

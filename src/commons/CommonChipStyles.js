@@ -62,3 +62,58 @@ export const sellerActions =  [
     BDE: [],
     DATA_ENTRY: [],
   };
+
+  
+export const callTypes = [
+  {
+    shortName: "T- New Ref ID",   
+    type: "New buyer with reference ad ID",
+    color: "#2B6EF6" 
+  },
+  {
+    shortName: "T- New Req", 
+    type: "New buyer with requirement",
+    color: "#2B6EF6"  
+  },
+  {
+    shortName: "T- Follow up",    
+    type: "Follow up call - buyer",
+    color: "#2B6EF6"  
+  },
+  {
+    shortName: "L- Follow up", 
+    type: "Follow up call - seller",
+    color: "#F62B9A"  
+  },
+  {
+    shortName: "L- New: Sell",  
+    type: "New seller listing - sell property",
+    color: "#F62B9A"  
+  },
+  {
+    shortName: "L- New: Rent",   
+    type: "New seller listing - rent property",
+    color: "#F62B9A"  
+  },
+  {
+    shortName: "L- Exist: Sell",    
+    type: "Existing seller listing - sell property",
+    color: "#F62B9A"  
+  },
+  {
+    shortName: "L- Exist: Rent",   
+    type: "Existing seller listing - rent property",
+    color: "#F62B9A"  
+  },
+  {
+    shortName: "O- Follow up",    
+    type: "Follow up - property related",
+    color: "#D57207"  
+  },
+  {
+    shortName: "Close case",   
+    type: "Close the case (note about the reason)",
+    color: "#8D0505"  
+  }
+];
+

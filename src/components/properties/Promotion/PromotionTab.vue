@@ -37,7 +37,8 @@
               !(
                 promotionObj.checklist.readyToPublish ||
                 promotionObj.checklist.readyToPost
-              ) && canUpdate
+              ) &&
+              canUpdate
             "
             @click="deletePromotion"
             class="main-txt-color-class"
@@ -76,7 +77,7 @@
             justify-content: end;
             align-items: center;
           "
-          v-if="!isSTAFF"
+          v-if="!isSTAFF && isLatest"
         >
           <v-btn
             @click="
@@ -1573,6 +1574,7 @@
                     v-model="promotionObj.adLink"
                     type="text"
                     density="compact"
+                    :readonly="!isLatest"
                   >
                   </v-text-field>
                 </v-col>
@@ -1584,6 +1586,7 @@
                 <v-col class="pa-0 pr-2" cols="4"> Comment </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-text-field
+                    :readonly="!canUpdate"
                     hide-details
                     variant="outlined"
                     v-model="promotionObj.comment"
@@ -6739,6 +6742,8 @@ export default {
     }
     if (this.propertyDetailObj.attachedPhotos) {
       this.propertyImages = this.propertyDetailObj.attachedPhotos;
+
+      
     }
     //console.log("Pre item publishTime", this.item.publishTime);
     //this.promotionObj = this.item;
@@ -7914,7 +7919,7 @@ export default {
           //   this.prePromotionObj == null ||
           //   this.prePromotionObj.promotionId != this.promotionObj.promotionId
           // ) {
-          
+
           //}
           if (this.promotionObj.promotionType == "Paper Advertisement") {
             await this.getCommon(CommonEnums.PROMOTION_PAPER_NAMES);
@@ -8059,6 +8064,7 @@ export default {
           } else {
             this.frequencyList = [];
           }
+          this.checkIsPropertyImage();
         },
         (error) => {
           console.log(error);
@@ -8071,6 +8077,16 @@ export default {
           this.setProcessing(false);
         }
       );
+    },
+    checkIsPropertyImage() {
+      this.propertyImages.forEach(proImage => {
+        const isPropertyImage = this.promotionObj.adContent.attachments.some(
+            (att) => proImage.documentId === att.documentId
+          );
+          if(isPropertyImage) {
+            this.selectedPropertyImages.push(proImage);
+          }
+      });
     },
     getReadablePublishTime(timeStamp) {
       var date = new Date(timeStamp);
@@ -8555,6 +8571,7 @@ export default {
     closePropertyImagesDialog() {
       this.viewPropertyImagesDialog = false;
       this.selectedPropertyImages = [];
+      this.checkIsPropertyImage();
     },
     addPropertyImageToAttchments() {
       this.selectedPropertyImages.forEach((item) => {
@@ -8572,6 +8589,7 @@ export default {
         }
       });
       this.selectedPropertyImages = [];
+      this.checkIsPropertyImage();
       this.viewPropertyImagesDialog = false;
     },
 
@@ -9044,7 +9062,7 @@ export default {
                 <li><strong>Ad Schedule:</strong>  ${this.formattedDates}</li>
                 ${commentHtml}
               </ul>
-              
+
               <p>Please proceed with the publication process.</p>
               <p><strong>Ad Content:</strong> ${this.promotionObj.adContent.text}</p>
               <p>Regards,<br/>${this.getUser.username}</p>
@@ -9161,7 +9179,7 @@ export default {
     <p><strong>Demographics:</strong></p>
     ${demographicsTable}
     ${commentHtml}
-    
+
     <p>Please proceed with the posting process.</p>
     <p><strong>Ad Content:</strong> ${this.promotionObj.adContent.text}</p>
     <p>Regards,<br/>${this.getUser.username}</p>
@@ -9191,7 +9209,7 @@ export default {
                 <li><strong>Ad Schedule Dates:</strong><br/>${formattedDateTimes}</li>
                 ${commentHtml}
               </ul>
-              
+
               <p>Please proceed with the process.</p>
               <p><strong>Ad Content:</strong> ${this.promotionObj.adContent.text}</p>
               <p>Regards,<br/>${this.getUser.username}</p>

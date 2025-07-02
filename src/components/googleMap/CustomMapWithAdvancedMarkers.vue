@@ -436,6 +436,8 @@ export default {
           `https://maps.googleapis.com/maps/api/geocode/json?latlng=${lat},${lng}&key=${Globals.GOOGLE_MAP_API_KEY}`
         )
 
+        console.log("get map response ", response);
+
         if (response.data.results.length > 0) {
           const addressComponents = response.data.results[0].address_components;
           const exactResult = response.data.results.find((result) =>
@@ -516,49 +518,65 @@ export default {
       }
     },
     async addPin(event) {
-      const lat = event.latLng.lat();
-      const lng = event.latLng.lng();
-      const radius = this.radius;
 
-      const locationDetails = await this.setDetails(lat, lng);
-      const province = locationDetails.province;
-      const district = locationDetails.district;
-      const dsDivision = locationDetails.dsDivision;
-      const cities = [];
-      cities.push(locationDetails.city);
+      try {
+        const lat = event.latLng.lat();
+        const lng = event.latLng.lng();
+        const radius = this.radius;
 
-      // Build location object with mandatory fields
-      const locationObj = {
-        lat,
-        lng,
-        cities,
-        province,
-        district,
-        dsDivision,
-      };
+        const locationDetails = await this.setDetails(lat, lng);
+        const province = locationDetails.province;
+        const district = locationDetails.district;
+        const dsDivision = locationDetails.dsDivision;
+        const cities = [];
+        cities.push(locationDetails.city);
 
-      // Add radius if applicable
-      if (this.isRadiusInputAvailable) {
-        locationObj.radius = radius;
+        // Build location object with mandatory fields
+        const locationObj = {
+          lat,
+          lng,
+          cities,
+          province,
+          district,
+          dsDivision,
+        };
+
+        // Add radius if applicable
+        if (this.isRadiusInputAvailable) {
+          locationObj.radius = radius;
+        }
+
+        // Add city only if this.city exists
+        if (this.city) {
+          locationObj.name = this.city;
+        }
+
+        // Check locationPinsLimit
+        if (
+          this.locationPinsLimit &&
+          this.locations.length >= this.locationPinsLimit
+        ) {
+          return; // limit reached, do not add more
+        }
+
+        // Push to locations
+        this.locations.push(locationObj);
+
+        // Draw circle on the map
+        this.setCircles({ lat, lng }, radius);
+
+      } catch (error) {
+        console.error("Error occurred while processing location:", error);
+
+        EventBus.emit("showToast", {
+          type: "error",
+          message: error,
+          toastId: "00003",
+        });
+        // Optionally, show user feedback
+
       }
 
-      // Add city only if this.city exists
-      if (this.city) {
-        locationObj.name = this.city;
-      }
-
-      // Check locationPinsLimit
-      if (
-        this.locationPinsLimit &&
-        this.locations.length >= this.locationPinsLimit
-      ) {
-        return; // limit reached, do not add more
-      }
-
-      // Push to locations
-      this.locations.push(locationObj);
-
-      this.setCircles({ lat, lng }, radius);
     },
     removePin(index) {
       this.locations.splice(index, 1);

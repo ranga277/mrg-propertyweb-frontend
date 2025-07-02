@@ -520,9 +520,11 @@ export default {
             this.agencyFeeFormatted = this.formatProperties(
               this.dataObj.agencyFee
             );
+            this.$emit("data-loaded", this.dataObj);
           } else {
             this.resetData();
             this.dataObj.transactionDetails = this.transactionDetailsObj;
+            this.$emit("data-loaded", this.dataObj);
           }
         },
         (error) => {

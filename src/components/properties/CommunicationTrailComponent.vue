@@ -937,7 +937,7 @@
                   </v-chip>
                 </v-col>
                 <v-col cols="6"  class="d-flex justify-end" >
-                    <v-btn  @click="callerListDialog=true">Add Call Recording</v-btn>
+                    <!-- <v-btn  @click="callerListDialog=true">Add Call Recording</v-btn> -->
                   </v-col>
               </v-row>
               <!-- Appointment -->
@@ -1873,8 +1873,11 @@ export default {
             toastId: "00002",
           });
           console.log("Event created:", response);
-
-          this.$refs.childRef.resetForm();
+          try {
+            this.$refs.childRef.resetForm();
+          } catch (error) {
+            console.error("Error resetting form:", error);
+          }
 
           // this.dialogVisible = false;
           this.fetchAppointments();
