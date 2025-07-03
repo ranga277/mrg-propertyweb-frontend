@@ -3589,6 +3589,19 @@
                             "
                           >
                             Landmarks and Other Details
+                              <v-btn class="ml-3"
+            
+            :color="primaryColor"
+            style="color: white"
+            size="small"
+            @click="
+              goToLocation(requestObj.locationLatitude, requestObj.locationLongitude)
+            "
+            outlined
+          >
+            <v-icon left>mdi-map-marker</v-icon>
+            Open in Maps
+          </v-btn>
                           </v-row>
                           <v-row class="rowContainerWrapper pt-2">
                             <v-col
@@ -7731,6 +7744,16 @@ export default {
       }
       return 0;
     },
+     goToLocation(locationLatitude, locationLongitude) {
+      if (!locationLatitude || !locationLongitude) {
+        console.error("Invalid latitude or longitude");
+        return;
+      }
+
+      const googleMapsLink = `https://www.google.com/maps?q=${locationLatitude},${locationLongitude}`;
+      window.open(googleMapsLink, "_blank");
+    },
+
   },
 };
 </script>

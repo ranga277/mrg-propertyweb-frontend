@@ -1842,7 +1842,20 @@ item, idx
                               font-weight: bold;
                               border-bottom: 1px solid black;
                             ">
-                            Landmarks and Other Details
+                            Landmarks and Other Details 
+                               <v-btn class="ml-3"
+            
+            :color="primaryColor"
+            style="color: white"
+            size="small"
+            @click="
+              goToLocation(requestObj.locationLatitude, requestObj.locationLongitude)
+            "
+            outlined
+          >
+            <v-icon left>mdi-map-marker</v-icon>
+            Open in Maps
+          </v-btn>
                           </v-row>
                           <v-row class="rowContainerWrapper pt-2">
                             <v-col class="pa-0" cols="12" md="12" style="
@@ -5033,6 +5046,16 @@ export default {
       // const commonFunctions = new CommonFunctions();
       return CommonFunctions.getReadableDateTime(timestamp);
     },
+     goToLocation(locationLatitude, locationLongitude) {
+      if (!locationLatitude || !locationLongitude) {
+        console.error("Invalid latitude or longitude");
+        return;
+      }
+
+      const googleMapsLink = `https://www.google.com/maps?q=${locationLatitude},${locationLongitude}`;
+      window.open(googleMapsLink, "_blank");
+    },
+    
   },
 };
 </script>
