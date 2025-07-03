@@ -2,48 +2,39 @@
   <div class="content-wrap">
     <v-row class="rowContainerWrapper">
       <v-col cols="12" class="colContainerWrapper pa-3">
-        <v-row
-          class="rowContainerWrapper pb-2"
-          style="
+        <v-row class="rowContainerWrapper pb-2" style="
             display: flex;
             flex: 0;
             justify-content: space-between;
             align-items: center;
-          "
-        >
+          ">
           <div style="display: flex; align-items: center">
-            <v-icon
-              class="mr-3 pa-4 main-txt-color-class main-border-color-class"
-              @click="goToProperyiesPage"
-              size="30"
-              style="border-radius: 8px"
-            >
+            <v-icon class="mr-3 pa-4 main-txt-color-class main-border-color-class" @click="goToProperyiesPage" size="30"
+              style="border-radius: 8px">
               mdi-chevron-left
             </v-icon>
-            <div
-              style="font-size: 23px; font-weight: bold"
-              class="main-txt-color-class"
-            >
+            <div style="font-size: 23px; font-weight: bold" class="main-txt-color-class">
               Property Details
             </div>
           </div>
           <div style="display: flex; gap: 10px; align-items: center">
-            <v-btn
-              v-if="propertyDetailObj.rentOrSell === 'RENT'"
-              @click="openGetAvailableDatePopup"
-              class="main-btn-theme-class"
-              variant="outlined"
-              style="font-weight: 600; display: flex; background-color: white"
-            >
+
+
+            <v-btn @click.stop="openBuyerDialog(propertyDetailObj)"
+              v-if="propertyDetailObj.status && propertyDetailObj.status == 'READY_TO_SELL'"
+              style="font-weight: 600; display: flex; background-color: white" class="main-btn-theme-class"
+              variant="outlined">
+              Add Buyer
+            </v-btn>
+
+            <v-btn v-if="propertyDetailObj.rentOrSell === 'RENT'" @click="openGetAvailableDatePopup"
+              class="main-btn-theme-class" variant="outlined"
+              style="font-weight: 600; display: flex; background-color: white">
               Clone Property
             </v-btn>
-            <v-btn
-              @click="editProperty"
-              class="main-btn-theme-class"
-              variant="outlined"
+            <v-btn @click="editProperty" class="main-btn-theme-class" variant="outlined"
               style="font-weight: 600; display: flex; background-color: white"
-              v-if="hasEditPropertyAccess(propertyDetailObj)"
-            >
+              v-if="hasEditPropertyAccess(propertyDetailObj)">
               <v-icon class="mr-3">mdi-pencil</v-icon>
               Edit Property
             </v-btn>
@@ -52,22 +43,15 @@
         <v-row class="rowContainerWrapper">
           <v-col class="pa-0" style="display: flex; flex-direction: column">
             <v-row class="rowContainerWrapper">
-              <div
-                style="
+              <div style="
                   display: flex;
                   flex-direction: column;
                   flex: 1 0 auto;
                   width: 100%;
                   border-radius: 10px;
-                "
-                class="main-v-card-border-color-class list-wrapper-background-color"
-              >
-                <PropertyDetailsComponent
-                  :selectedProperty="selectedProperty"
-                  :isPublic="false"
-                  :scrollNotNeeded="false"
-                  :isBuyerRequirementMode="false"
-                />
+                " class="main-v-card-border-color-class list-wrapper-background-color">
+                <PropertyDetailsComponent :selectedProperty="selectedProperty" :isPublic="false"
+                  :scrollNotNeeded="false" :isBuyerRequirementMode="false" />
               </div>
             </v-row>
           </v-col>
@@ -80,45 +64,27 @@
   <VideoUploadNavigationDrawer />
   <ImageChangeOrderNavigationDrawer />
   <VideoChangeOrderNavigationDrawer />
+  <BuyerDialogWrapper ref="buyerDialog" />
   <v-dialog v-model="showClonePopup" max-width="500px">
     <v-card class="pa-2" style="border-radius: 5px">
-      <v-col
-        class="colContainerWrapper d-flex align-center justify-center pt-2"
-        style="flex: 0"
-      >
+      <v-col class="colContainerWrapper d-flex align-center justify-center pt-2" style="flex: 0">
         <div style="font-size: 16px; display: flex; text-align: center">
           This will create a clone of this property with the same details. The
           new property's ID will be based on the original ID, followed by a dash
           and a number. Would you like to continue?
         </div>
-        <v-row
-          class="mt-3 rowContainerWrapper d-flex align-center justify-center"
-          style="flex: 0"
-        >
-          <v-btn
-            color="white"
-            class="warning-button pl-8 pr-8 mx-2"
-            @click="closeClonePropertyPopup"
-          >
+        <v-row class="mt-3 rowContainerWrapper d-flex align-center justify-center" style="flex: 0">
+          <v-btn color="white" class="warning-button pl-8 pr-8 mx-2" @click="closeClonePropertyPopup">
             Cancel
           </v-btn>
-          <v-btn
-            color="white"
-            class="active-button pl-8 pr-8 mx-2"
-            @click="confirmClonePropertyPopup"
-          >
+          <v-btn color="white" class="active-button pl-8 pr-8 mx-2" @click="confirmClonePropertyPopup">
             Confirm
           </v-btn>
         </v-row>
       </v-col>
     </v-card>
   </v-dialog>
-  <v-dialog
-    :retain-focus="false"
-    v-model="showGetAvailableDatePopup"
-    persistent
-    max-width="500"
-  >
+  <v-dialog :retain-focus="false" v-model="showGetAvailableDatePopup" persistent max-width="500">
     <v-card>
       <v-toolbar color="primaryColor" density="compact" :flat="true">
         <!-- <v-toolbar-title>Available At </v-toolbar-title> -->
@@ -130,40 +96,20 @@
         <v-form ref="cloneRef">
           <v-container>
             <div>Available At </div>
-            
-            <input
-                              type="date"
-                              id="date"
-                              name="date"
-                              v-model="cloneAvailableAt"
-                              :color="primaryColor"
-                              class="mr-1 rounded-lg pa-2"
-                              style="width: 100%; height: 40px; border: 1px solid #556b78"
-                            />
+
+            <input type="date" id="date" name="date" v-model="cloneAvailableAt" :color="primaryColor"
+              class="mr-1 rounded-lg pa-2" style="width: 100%; height: 40px; border: 1px solid #556b78" />
           </v-container>
         </v-form>
       </v-card-text>
 
       <v-card-actions class="px-9 pb-4 mt-5">
-        <v-btn
-          color="#B12721"
-          width="200px"
-          class="px-4"
-          variant="outlined"
-          rounded
-          @click="closeGetAvailableDatePopup"
-        >
+        <v-btn color="#B12721" width="200px" class="px-4" variant="outlined" rounded
+          @click="closeGetAvailableDatePopup">
           Cancel
         </v-btn>
         <v-spacer></v-spacer>
-        <v-btn
-          color="#B12721"
-          class="px-4"
-          width="200px"
-          variant="flat"
-          rounded
-          @click="openClonePropertyPopup"
-        >
+        <v-btn color="#B12721" class="px-4" width="200px" variant="flat" rounded @click="openClonePropertyPopup">
           Set
         </v-btn>
       </v-card-actions>
@@ -186,6 +132,7 @@ import { UserRoleEnums } from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { mapGetters } from "vuex";
 import Service from "@/services/api.service";
+import BuyerDialogWrapper from '@/views/BuyerDialogWrapper.vue'
 
 export default {
   data() {
@@ -211,6 +158,7 @@ export default {
     ImageChangeOrderNavigationDrawer,
     VideoChangeOrderNavigationDrawer,
     PropertyDetailsComponent,
+    BuyerDialogWrapper
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
@@ -247,7 +195,7 @@ export default {
     EventBus.off("property-detail-obj-emitted", this.propertyDetailsEmitted);
   },
 
-   methods: {
+  methods: {
     ...mapActions(["setProcessing"]),
     projectDetailsEmitted(propertyProjectDetailObj) {
       this.propertyProjectDetailObj = propertyProjectDetailObj;
@@ -342,19 +290,19 @@ export default {
     },
     cloneProperty() {
       if (
-          this.cloneAvailableAt == null ||
-          this.cloneAvailableAt == 0
-        ) {
-          this.cloneAvailableAt = 0;
-        } else {
-          const dateEpoch =
-            new Date(this.cloneAvailableAt).getTime() / 1000;
-          this.cloneAvailableAt = dateEpoch;
-        }
+        this.cloneAvailableAt == null ||
+        this.cloneAvailableAt == 0
+      ) {
+        this.cloneAvailableAt = 0;
+      } else {
+        const dateEpoch =
+          new Date(this.cloneAvailableAt).getTime() / 1000;
+        this.cloneAvailableAt = dateEpoch;
+      }
       console.log("clone", this.selectedProperty);
       const options = {
         id: this.selectedProperty.pid,
-        data: {availableAt: this.cloneAvailableAt},
+        data: { availableAt: this.cloneAvailableAt },
       };
 
       Service.cloneProperty(
@@ -425,6 +373,10 @@ export default {
     },
     toggleDetails() {
       this.showDetails = !this.showDetails;
+    },
+    openBuyerDialog(item) {
+      this.$refs.buyerDialog.openBuyerDialog(item);
+
     },
   },
 };
