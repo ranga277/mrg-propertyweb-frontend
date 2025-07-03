@@ -593,20 +593,10 @@
               justify-content: space-between;
             "
           >
-            <v-col class="pa-0 pr-3">
-              <v-row
-                class="rowContainerWrapper"
-                style="display: flex; align-items: center"
-              >
-                <v-col class="pa-0 pr-2" cols="5"> Other </v-col>
-                <v-col class="pa-0 pl-2" cols="7">
+            <v-col class="pa-0 pr-2" cols="2"> Other </v-col>
+                <v-col class="pa-0 pl-2" cols="10">
                   : {{ item.others ? item.others : "---" }}
                 </v-col>
-              </v-row>
-            </v-col>
-            <v-col></v-col>
-            <v-col></v-col>
-            <v-col></v-col>
           </v-row>
         </v-col>
       </div>
