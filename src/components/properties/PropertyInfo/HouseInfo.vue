@@ -540,8 +540,8 @@
                 class="rowContainerWrapper"
                 style="display: flex; align-items: center"
               >
-                <v-col class="pa-0 pr-2" cols="5"> No. of Bedrooms </v-col>
-                <v-col class="pa-0 pl-2" cols="7">
+                <v-col class="pa-0 pr-2" cols="10"> No. of Bedrooms </v-col>
+                <v-col class="pa-0 pl-2" cols="2">
                   : {{ item.noOfBedRooms ? item.noOfBedRooms : "---" }}
                 </v-col>
               </v-row>
@@ -551,8 +551,8 @@
                 class="rowContainerWrapper"
                 style="display: flex; align-items: center"
               >
-                <v-col class="pa-0 pr-2" cols="5"> Attached Bathrooms </v-col>
-                <v-col class="pa-0 pl-2" cols="7">
+                <v-col class="pa-0 pr-2" cols="10"> Attached Bathrooms </v-col>
+                <v-col class="pa-0 pl-2" cols="2">
                   :
                   {{
                     item.noOfAttachedBathrooms
@@ -567,8 +567,8 @@
                 class="rowContainerWrapper"
                 style="display: flex; align-items: center"
               >
-                <v-col class="pa-0 pr-2" cols="5"> No. of A/Cs</v-col>
-                <v-col class="pa-0 pl-2" cols="7">
+                <v-col class="pa-0 pr-2" cols="10"> No. of A/Cs</v-col>
+                <v-col class="pa-0 pl-2" cols="2">
                   : {{ item.noOfACs ? item.noOfACs : "---" }}
                 </v-col>
               </v-row>
@@ -578,23 +578,23 @@
                 class="rowContainerWrapper"
                 style="display: flex; align-items: center"
               >
-                <v-col class="pa-0 pr-2" cols="5"> Common Bathrooms </v-col>
-                <v-col class="pa-0 pl-2" cols="7">
+                <v-col class="pa-0 pr-2" cols="10"> Common Bathrooms </v-col>
+                <v-col class="pa-0 pl-2" cols="2">
                   : {{ item.noOfCommonBathrooms ? item.noOfCommonBathrooms : "---" }}
                 </v-col>
               </v-row>
             </v-col>
           </v-row>
           <v-row
-            class="rowContainerWrapper"
+            class="rowContainerWrapper mt-5"
             style="
               display: flex;
               align-items: center;
               justify-content: space-between;
             "
           >
-            <v-col class="pa-0 pr-2" cols="2"> Other </v-col>
-                <v-col class="pa-0 pl-2" cols="10">
+            <v-col class="pa-0 pr-2" cols="1"> Other </v-col>
+                <v-col class="pa-0 pl-2" cols="11">
                   : {{ item.others ? item.others : "---" }}
                 </v-col>
           </v-row>
