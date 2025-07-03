@@ -142,6 +142,11 @@
                     </v-btn>
                   </v-col>
                 </template>
+                <template v-slot:[`item.sourceType`]="{ item }">
+                <div>
+                  {{ item.sourceType ? item.sourceType : "---" }}
+                </div>
+              </template>
               </v-data-table>
             </div>
           </v-card>
@@ -217,6 +222,11 @@ export default {
           key: "rentOrSell",
           minWidth: "150px",
         },
+        {
+              title: "Source",
+              key: "sourceType",
+              minWidth: "75px",
+            },
         {
           title: "Area / City",
           key: "locationCity",

@@ -680,6 +680,11 @@
                   {{ item.addressTown ? item.addressTown : "---" }}
                 </div>
               </template>
+              <template v-slot:[`item.sourceType`]="{ item }">
+                <div>
+                  {{ item.sourceType ? item.sourceType : "---" }}
+                </div>
+              </template>
             </v-data-table>
 
             <!-- <v-row> -->
@@ -1349,6 +1354,11 @@ export default {
             { title: "Area/City", key: "locationCity" },
             // { title: "Seller Status", key: "ownership", minWidth: "200px" },
             {
+              title: "Source",
+              key: "sourceType",
+              minWidth: "75px",
+            },
+            {
               title: "Property Grade",
               key: "propertyGrade",
               minWidth: "75px",
@@ -1432,6 +1442,11 @@ export default {
             { title: "Town", key: "addressTown" },
             // { title: "Seller Status", key: "ownership", minWidth: "200px" },
             {
+              title: "Source",
+              key: "sourceType",
+              minWidth: "75px",
+            },
+            {
               title: "Property Grade",
               key: "propertyGrade",
               minWidth: "75x",
@@ -1489,6 +1504,11 @@ export default {
             { title: "Town", key: "addressTown" },
             // { title: "Area/City", key: "locationCity" },
             // { title: "Seller Status", key: "ownership", minWidth: "200px" },
+            {
+              title: "Source",
+              key: "sourceType",
+              minWidth: "75px",
+            },
             {
               title: "Property Grade",
               key: "propertyGrade",
