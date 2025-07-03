@@ -1500,7 +1500,7 @@ export default {
             // { title: "Note", key: "note" },
             // { title: "Condition", key: "condition", minWidth: "200px" },
             { title: "Sales Division", key: "rentOrSell", minWidth: "75px" },
-            // { title: "Status", key: "status" },
+            { title: "Status", key: "status" },
             // { title: "Sqft Area", key: "houseAreaSqft" },
             // {
             //   title: "Land Perch",

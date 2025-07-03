@@ -3,7 +3,7 @@
     <v-row class="rowContainerWrapper">
       <v-col cols="12" class="colContainerWrapper pa-3">
         <v-card style="height: 100vh">
-          <v-card-title style="height: 0px;">
+          <v-card-title style="height: 0px">
             <!-- <p
               class="main-txt-color-class"
               style="font-size: 23px; font-weight: bold"
@@ -12,47 +12,46 @@
             </p> -->
           </v-card-title>
           <v-card-text>
-            <v-row style="height: 15vh;" no-gutters>
+            <v-row style="height: 15vh" no-gutters>
               <v-col no-gutters cols="12">
-                                  <div class="d-flex justify-center mb-1">
-                    <v-tabs
-                      v-model="tab"
-                      align-tabs="center"
-                      background-color="white"
-                      slider-color="#B12721"
-                      class="custom-tabs"
+                <div class="d-flex justify-center mb-1">
+                  <v-tabs
+                    v-model="tab"
+                    align-tabs="center"
+                    background-color="white"
+                    slider-color="#B12721"
+                    class="custom-tabs"
+                  >
+                    <v-tab class="custom-tab" :class="{ active: tab === 0 }"
+                      >All</v-tab
                     >
-                      <v-tab class="custom-tab" :class="{ active: tab === 0 }"
-                        >All</v-tab
-                      >
-                      <v-tab class="custom-tab" :class="{ active: tab === 1 }"
-                        >Action Pending</v-tab
-                      >
-                      <v-tab v-if="checkUserPermissions([UserRoleEnums.CEO])" class="custom-tab" :class="{ active: tab === 2 }"
-                        >Ignored</v-tab
-                      >
-                    </v-tabs>
-                  </div>
+                    <v-tab class="custom-tab" :class="{ active: tab === 1 }"
+                      >Action Pending</v-tab
+                    >
+                    <v-tab
+                      v-if="checkUserPermissions([UserRoleEnums.CEO])"
+                      class="custom-tab"
+                      :class="{ active: tab === 2 }"
+                      >Ignored</v-tab
+                    >
+                  </v-tabs>
+                </div>
 
-  <div class="d-flex justify-center">
-   
-    <v-text-field
-     style="width: 80%; max-width: 800px;"
-      variant="outlined"
-      density="compact"
-      hide-details
-      single-line
-      dense
-      v-model="searchCaller"
-      label="Search Caller"
-      prepend-inner-icon="mdi-magnify"
-      clearable
-
-    ></v-text-field>
-  </div>
-
+                <div class="d-flex justify-center">
+                  <v-text-field
+                    style="width: 80%; max-width: 800px"
+                    variant="outlined"
+                    density="compact"
+                    hide-details
+                    single-line
+                    dense
+                    v-model="searchCaller"
+                    label="Search Caller"
+                    prepend-inner-icon="mdi-magnify"
+                    clearable
+                  ></v-text-field>
+                </div>
               </v-col>
-
             </v-row>
             <v-row style="height: 35vh; overflow-y: auto" no-gutters>
               <v-col no-gutters>
@@ -82,7 +81,6 @@
                     </div>
                   </div> -->
 
-
                   <v-container style="overflow-y: auto">
                     <v-row
                       v-for="(caller, index) in callerList"
@@ -104,7 +102,8 @@
                       </v-col>
                       <v-col md="2" class="pl-3">
                         <!-- <p>{{caller.type? caller.type :"NO Type"}}</p> -->
-                        <v-chip style="height: 25px;"
+                        <v-chip
+                          style="height: 25px"
                           v-if="caller.type"
                           :color="getCallTypeColor(caller.type)"
                           dark
@@ -158,10 +157,9 @@
                     </v-row>
                   </v-container>
                 </v-container>
-                
               </v-col>
             </v-row>
-            <v-row style="height: 3vh;" no-gutters>
+            <v-row style="height: 3vh" no-gutters>
               <v-col>
                 <div
                   style="
@@ -248,7 +246,11 @@
               </v-col>
             </v-row>
             <v-divider class="my-3"></v-divider>
-            <v-row style="flex-basis: 20%; height: 35vh" v-if="selectedCaller" no-gutters>
+            <v-row
+              style="flex-basis: 20%; height: 35vh"
+              v-if="selectedCaller"
+              no-gutters
+            >
               <v-col no-gutters>
                 <v-card class="selected-caller">
                   <v-card-title
@@ -758,7 +760,7 @@ export default {
       }
     },
 
-     searchCaller(newValue, oldValue) {
+    searchCaller(newValue, oldValue) {
       if (newValue !== oldValue) {
         this.currentPageCaller = 1;
         this.getCallerList();
@@ -849,29 +851,28 @@ export default {
           operator: "EQUAL",
         });
       }
-      if(this.searchCaller){
-         filterData.push({
+      if (this.searchCaller) {
+        filterData.push({
           property: "note",
           value: this.searchCaller,
           operator: "CONTAINS",
           groupingOperator: "AND",
-          group:"search"
+          group: "search",
         });
         filterData.push({
           property: "mobileNumbe",
           value: this.searchCaller,
           operator: "CONTAINS",
           groupingOperator: "OR",
-          group:"search"
+          group: "search",
         });
         filterData.push({
           property: "contactName",
           value: this.searchCaller,
           operator: "CONTAINS",
           groupingOperator: "OR",
-          group:"search"
+          group: "search",
         });
-
       }
 
       const options = {

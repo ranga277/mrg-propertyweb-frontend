@@ -2095,7 +2095,7 @@
                                   variant="outlined"
                                   placeholder="Enter Invoice Fee Amount"
                                   @input="
-                                    onInput(
+                                    invoiceFeeonInput(
                                       $event,
                                       requestObj.rentOrSell,
                                       'invoiceFee'
@@ -3841,7 +3841,7 @@ export default {
                   this.requestObj.rentInformation.sinkingFund
                 );
               this.requestObj.rentInformation.invoiceFeeFormatted =
-                this.formatProperties(
+                this.invoiceformat(
                   this.requestObj.rentInformation.invoiceFee
                 );
               this.getAgent(this.requestObj.rentAgentId, "RENT");
@@ -4536,6 +4536,65 @@ export default {
         this.requestObj[propertyKey] = parseFloat(input) || 0;
       }
     },
+ invoiceFeeonInput(event, transactionType, propertyKey) {
+  let rawInput = event.target.value;
+
+  // Only allow digits and one dot
+  let sanitized = rawInput.replace(/[^0-9.]/g, "");
+
+  // Prevent multiple dots
+  const parts = sanitized.split(".");
+  if (parts.length > 2) {
+    sanitized = parts[0] + "." + parts[1];
+  }
+
+  let [integer, decimal] = sanitized.split(".");
+
+  // Handle empty input
+  if (!integer) integer = "0";
+
+  // Remove leading zero if not followed by dot
+  if (
+    integer.length > 1 &&
+    integer.startsWith("0") &&
+    !sanitized.startsWith("0.")
+  ) {
+    integer = integer.replace(/^0+/, "");
+  }
+
+  // Add comma formatting
+  const formattedInt = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+  // Limit decimal to 3 digits (you can increase or decrease as needed)
+ if (decimal) {
+        decimal = decimal.substring(0, 2);
+      }
+
+
+  // Final formatted string
+  const formattedValue =
+    decimal !== undefined ? `${formattedInt}.${decimal}` : formattedInt;
+
+  // Parsed numeric value
+ const numericValue = parseFloat(sanitized.split('.')[0] + '.' + (sanitized.split('.')[1] || '').substring(0, 2)) || 0;
+
+
+  // Set values
+  const formattedKey = propertyKey + "Formatted";
+  if (transactionType === "SELL") {
+    this.requestObj.sellInformation[formattedKey] = formattedValue;
+    this.requestObj.sellInformation[propertyKey] = numericValue;
+  } else if (transactionType === "RENT") {
+    this.requestObj.rentInformation[formattedKey] = formattedValue;
+    this.requestObj.rentInformation[propertyKey] = numericValue;
+  } else if (transactionType === "PROMOTIONAL_TARGET_BUDGET") {
+    this.requestObj[formattedKey] = formattedValue;
+    this.requestObj[propertyKey] = numericValue;
+  }
+},
+
+
+
     blockFirstZero(event, transactionType, propertyKey) {
       if (transactionType == "SELL") {
         if (
@@ -4565,6 +4624,14 @@ export default {
     formatProperties(value) {
       if (value == 0) return "";
       else return Math.round(value).toLocaleString("en-US");
+    },
+     invoiceformat(value) {
+      if (value == 0) return "";
+      else {
+         const parts = value.toString().split('.');
+  const integerPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return parts[1] ? `${integerPart}.${parts[1]}` : integerPart;
+      }
     },
     getClosestAgent(pClass, tType, div, dis, prov, price, categories) {
       const options = {
