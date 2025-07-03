@@ -160,7 +160,6 @@
       >
         <v-btn
           variant="outlined"
-          :color="btnColor"
           class="px-4 mr-3"
           style="background-color: white; font-weight: bold"
           @click="getnextMonthAvailableListData(tabValue)"
@@ -568,7 +567,9 @@
                         : '',
                   }"
                 >
+                {{  }}
                   {{
+                    item.sellerName ?
                     checkUserPermissions([
                       UserRoleEnums.BDE,
                       UserRoleEnums.FRANCHISEE,
@@ -594,6 +595,7 @@
                       : item.sellerType == "PERSONAL"
                       ? item.sellerSalutation + item.sellerName
                       : item.sellerName
+                      : "--- No Seller ---"
                   }}
                 </div>
               </template>
@@ -1190,6 +1192,7 @@ export default {
     },
 
     setSellerName(item) {
+      console.log('item -> ', item);
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
@@ -1212,6 +1215,7 @@ export default {
     },
 
     formatSellerName(item) {
+      console.log('item.sellerSalutation -> ', item.sellerName);
       if ((item.sellerSalutation + " " + item.sellerName).length > 22) {
         if (this.sellerObj.type === "COOPERATE") {
           return item.sellerName.substring(0, 21) + "...";
@@ -1618,7 +1622,7 @@ export default {
           limit: itemsPerPage,
           descending: false,
           filterData: [],
-          orderFields: ["propertyId desc"],
+          orderFields: ["p.propertyId desc"],
         },
       };
       if (itemsPerPage == -1) {
@@ -1628,31 +1632,25 @@ export default {
             limit: this.totalCount,
             descending: false,
             filterData: [],
-            orderFields: ["propertyId desc"],
+            orderFields: ["p.propertyId desc"],
           },
         };
       }
 
       const baseFilters = [
-        this.filteredStatus ?
         {
-          property: "status",
+          property: "p.status",
           value: this.filteredStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
-        } :
+        },
         {
-            property: "status",
-            value: PropertyStatusEnums.INACTIVE,
-            operator: this.FilteringOperators.STRING_NOT_EQUAL,
-          },
-        {
-          property: "commissionAgreementStatus",
+          property: "p.commissionAgreementStatus",
           value: this.cAStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
         {
-          property: "propertyInspectionStatus",
+          property: "p.propertyInspectionStatus",
           value: this.inspectionStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
@@ -1671,18 +1669,13 @@ export default {
       ])
         ? [
             {
-              property: "rentOrSell",
-              value: this.getUserDetails.transactionType,
-              operator: this.FilteringOperators.STRING_EQUAL,
+              property: "p.rentOrSell",
+              value: this.getUserDetails.transactionType === "SELL"
+                  ? "RENT"
+                  : "SELL",
+              operator: this.FilteringOperators.STRING_NOT_EQUAL,
               group: "rentOrSell",
               groupingOperator: "AND",
-            },
-            {
-              property: "rentOrSell",
-              value: "BOTH",
-              operator: this.FilteringOperators.STRING_EQUAL,
-              groupingOperator: "OR",
-              group: "rentOrSell",
             },
           ]
         : [];
@@ -1692,7 +1685,7 @@ export default {
       ])
         ? [
             {
-              property: "createdBy",
+              property: "p.createdBy",
               value: this.getUser.id,
               operator: this.FilteringOperators.STRING_EQUAL,
             },
@@ -1705,45 +1698,65 @@ export default {
             // },
           ]
         : [];
-
+      
+      const searchFields = [
+        "s.fullName",
+        "s.primaryContactNumber",
+        "p.locationCity",
+        "au.projectName",
+      ];
       const searchFilters = this.isAccordionOpen
         ? []
         : [
-            {
-              property: "propertyId",
+           {
+              property: "p.propertyId",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
-              group: "search",
               groupingOperator: "AND",
             },
-            {
-              property: "sellerName",
+
+            ...searchFields.map((field) => ({
+              property: field,
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
               group: "search",
-            },
-            {
-              property: "primaryContactNumber",
-              value: this.searchStr,
-              operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "OR",
-              group: "search",
-            },
-            {
-              property: "projectName",
-              value: this.searchStr,
-              operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "OR",
-              group: "search",
-            },
-            {
-              property: "locationCity",
-              value: this.searchStr,
-              operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "OR",
-              group: "search",
-            },
+            })),
+            // {
+            //   property: "propertyId",
+            //   value: this.searchStr,
+            //   operator: this.FilteringOperators.CONTAINS,
+            //   group: "search",
+            //   groupingOperator: "AND",
+            // },
+            // {
+            //   property: "sellerName",
+            //   value: this.searchStr,
+            //   operator: this.FilteringOperators.CONTAINS,
+            //   groupingOperator: "OR",
+            //   group: "search",
+            // },
+            // {
+            //   property: "primaryContactNumber",
+            //   value: this.searchStr,
+            //   operator: this.FilteringOperators.CONTAINS,
+            //   groupingOperator: "OR",
+            //   group: "search",
+            // },
+            // {
+            //   property: "projectName",
+            //   value: this.searchStr,
+            //   operator: this.FilteringOperators.CONTAINS,
+            //   groupingOperator: "OR",
+            //   group: "search",
+            // },
+            // {
+            //   property: "locationCity",
+            //   value: this.searchStr,
+            //   operator: this.FilteringOperators.CONTAINS,
+            //   groupingOperator: "OR",
+            //   group: "search",
+            // },
           ];
 
       const advancedFilters = this.getAdvancedFilters();
@@ -1789,26 +1802,19 @@ export default {
       };
 
       const baseFilters = [
-        
-      this.filteredStatus ?
         {
-          property: "status",
+          property: "p.status",
           value: this.filteredStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
-        } :
+        },
         {
-            property: "status",
-            value: PropertyStatusEnums.INACTIVE,
-            operator: this.FilteringOperators.STRING_NOT_EQUAL,
-          },
-        {
-          property: "commissionAgreementStatus",
+          property: "p.commissionAgreementStatus",
           value: this.cAStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
         {
-          property: "propertyInspectionStatus",
+          property: "p.propertyInspectionStatus",
           value: this.inspectionStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
@@ -1821,24 +1827,20 @@ export default {
         // },
       ];
 
+      // Renter or Seller Filters
       const rentOrSellFilters = this.checkUserPermissions([
         UserRoleEnums.BDE,
         UserRoleEnums.FRANCHISEE,
       ])
         ? [
             {
-              property: "rentOrSell",
-              value: this.getUserDetails.transactionType,
-              operator: this.FilteringOperators.STRING_EQUAL,
+              property: "p.rentOrSell",
+              value: this.getUserDetails.transactionType === "SELL"
+                  ? "RENT"
+                  : "SELL",
+              operator: this.FilteringOperators.STRING_NOT_EQUAL,
               group: "rentOrSell",
               groupingOperator: "AND",
-            },
-            {
-              property: "rentOrSell",
-              value: "BOTH",
-              operator: this.FilteringOperators.STRING_EQUAL,
-              groupingOperator: "OR",
-              group: "rentOrSell",
             },
           ]
         : [];
@@ -1848,7 +1850,7 @@ export default {
       ])
         ? [
             {
-              property: "createdBy",
+              property: "p.createdBy",
               value: this.getUser.id,
               operator: this.FilteringOperators.STRING_EQUAL,
             },
@@ -1862,44 +1864,53 @@ export default {
           ]
         : [];
 
+      const searchFields = [
+        "s.fullName",
+        "s.primaryContactNumber",
+        "p.locationCity",
+        "au.projectName",
+      ];
       const searchFilters = this.isAccordionOpen
         ? []
         : [
             {
-              property: "propertyId",
+              property: "p.propertyId",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
-              group: "search",
               groupingOperator: "AND",
             },
-            {
-              property: "sellerName",
+
+            ...searchFields.map((field) => ({
+              property: field,
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
               group: "search",
-            },
-            {
-              property: "primaryContactNumber",
-              value: this.searchStr,
-              operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "OR",
-              group: "search",
-            },
-            {
-              property: "projectName",
-              value: this.searchStr,
-              operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "OR",
-              group: "search",
-            },
-            {
-              property: "locationCity",
-              value: this.searchStr,
-              operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "OR",
-              group: "search",
-            },
+            })),
+            // {
+            //   property: "sellerName",
+            //   value: this.searchStr,
+            //   operator: this.FilteringOperators.CONTAINS,
+            //   groupingOperator: "OR",
+            // },
+            // {
+            //   property: "primaryContactNumber",
+            //   value: this.searchStr,
+            //   operator: this.FilteringOperators.CONTAINS,
+            //   groupingOperator: "OR",
+            // },
+            // {
+            //   property: "projectName",
+            //   value: this.searchStr,
+            //   operator: this.FilteringOperators.CONTAINS,
+            //   groupingOperator: "OR",
+            // },
+            // {
+            //   property: "locationCity",
+            //   value: this.searchStr,
+            //   operator: this.FilteringOperators.CONTAINS,
+            //   groupingOperator: "OR",
+            // },
           ];
 
       const advancedFilters = this.getAdvancedFilters();
@@ -2130,8 +2141,7 @@ export default {
         ? [
             {
               property: "p.rentOrSell",
-              value:
-                this.getUserDetails.transactionType === "SELL"
+              value: this.getUserDetails.transactionType === "SELL"
                   ? "RENT"
                   : "SELL",
               operator: this.FilteringOperators.STRING_NOT_EQUAL,
@@ -2525,7 +2535,7 @@ export default {
           limit: itemsPerPage,
           descending: false,
           filterData: [],
-          orderFields: ["propertyId desc"],
+          orderFields: ["p.propertyId desc"],
         },
       };
       if (itemsPerPage == -1) {
@@ -2535,25 +2545,25 @@ export default {
             limit: this.totalCount,
             descending: false,
             filterData: [],
-            orderFields: ["propertyId desc"],
+            orderFields: ["p.propertyId desc"],
           },
         };
       }
 
       const baseFilters = [
         {
-          property: "status",
+          property: "p.status",
           value: null,
           operator: this.FilteringOperators.STRING_EQUAL,
         },
         {
-          property: "commissionAgreementStatus",
+          property: "p.commissionAgreementStatus",
           value: null,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
         {
-          property: "propertyInspectionStatus",
+          property: "p.propertyInspectionStatus",
           value: null,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
@@ -2565,13 +2575,13 @@ export default {
         //   groupingOperator: "AND",
         // },
         {
-          property: "availableAt",
+          property: "p.availableAt",
           value: startEpoch,
           operator: this.FilteringOperators.GREATER_THAN_EQUAL,
           groupingOperator: "AND",
         },
         {
-          property: "availableAt",
+          property: "p.availableAt",
           value: endEpoch,
           operator: this.FilteringOperators.LESS_THAN_EQUAL,
           groupingOperator: "AND",
@@ -2583,20 +2593,29 @@ export default {
         UserRoleEnums.FRANCHISEE,
       ])
         ? [
-            {
-              property: "rentOrSell",
-              value: "RENT",
-              operator: this.FilteringOperators.STRING_EQUAL,
+          {
+              property: "p.rentOrSell",
+              value: this.getUserDetails.transactionType === "SELL"
+                  ? "RENT"
+                  : "SELL",
+              operator: this.FilteringOperators.STRING_NOT_EQUAL,
               group: "rentOrSell",
               groupingOperator: "AND",
             },
-            {
-              property: "rentOrSell",
-              value: "RENT",
-              operator: this.FilteringOperators.STRING_EQUAL,
-              groupingOperator: "OR",
-              group: "rentOrSell",
-            },
+            // {
+            //   property: "rentOrSell",
+            //   value: "RENT",
+            //   operator: this.FilteringOperators.STRING_EQUAL,
+            //   group: "rentOrSell",
+            //   groupingOperator: "AND",
+            // },
+            // {
+            //   property: "rentOrSell",
+            //   value: "RENT",
+            //   operator: this.FilteringOperators.STRING_EQUAL,
+            //   groupingOperator: "OR",
+            //   group: "rentOrSell",
+            // },
           ]
         : [];
 
@@ -2605,7 +2624,7 @@ export default {
       ])
         ? [
             {
-              property: "createdBy",
+              property: "p.createdBy",
               value: "",
               operator: this.FilteringOperators.STRING_EQUAL,
             },
@@ -2623,35 +2642,35 @@ export default {
         ? []
         : [
             {
-              property: "propertyId",
+              property: "p.propertyId",
               value: "",
               operator: this.FilteringOperators.CONTAINS,
               group: "search",
               groupingOperator: "AND",
             },
             {
-              property: "sellerName",
+              property: "s.fullName",
               value: "",
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
               group: "search",
             },
             {
-              property: "primaryContactNumber",
+              property: "s.primaryContactNumber",
               value: "",
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
               group: "search",
             },
             {
-              property: "projectName",
+              property: "au.projectName",
               value: "",
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
               group: "search",
             },
             {
-              property: "locationCity",
+              property: "p.locationCity",
               value: "",
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
@@ -2725,30 +2744,30 @@ export default {
       console.log("startEpoch endEpoch", startEpoch, endEpoch);
       const baseFilters = [
         {
-          property: "status",
+          property: "p.status",
           value: null,
           operator: this.FilteringOperators.STRING_EQUAL,
         },
         {
-          property: "commissionAgreementStatus",
-          value: null,
-          operator: this.FilteringOperators.STRING_EQUAL,
-          groupingOperator: "AND",
-        },
-        {
-          property: "propertyInspectionStatus",
+          property: "p.commissionAgreementStatus",
           value: null,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
         {
-          property: "availableAt",
+          property: "p.propertyInspectionStatus",
+          value: null,
+          operator: this.FilteringOperators.STRING_EQUAL,
+          groupingOperator: "AND",
+        },
+        {
+          property: "p.availableAt",
           value: startEpoch,
           operator: this.FilteringOperators.GREATER_THAN_EQUAL,
           groupingOperator: "AND",
         },
         {
-          property: "availableAt",
+          property: "p.availableAt",
           value: endEpoch,
           operator: this.FilteringOperators.LESS_THAN_EQUAL,
           groupingOperator: "AND",
@@ -2760,20 +2779,29 @@ export default {
         UserRoleEnums.FRANCHISEE,
       ])
         ? [
-            {
+          {
               property: "p.rentOrSell",
-              value: "RENT",
-              operator: this.FilteringOperators.STRING_EQUAL,
+              value: this.getUserDetails.transactionType === "SELL"
+                  ? "RENT"
+                  : "SELL",
+              operator: this.FilteringOperators.STRING_NOT_EQUAL,
               group: "rentOrSell",
               groupingOperator: "AND",
             },
-            {
-              property: "p.rentOrSell",
-              value: "BOTH",
-              operator: this.FilteringOperators.STRING_EQUAL,
-              groupingOperator: "OR",
-              group: "rentOrSell",
-            },
+            // {
+            //   property: "p.rentOrSell",
+            //   value: "RENT",
+            //   operator: this.FilteringOperators.STRING_EQUAL,
+            //   group: "rentOrSell",
+            //   groupingOperator: "AND",
+            // },
+            // {
+            //   property: "p.rentOrSell",
+            //   value: "BOTH",
+            //   operator: this.FilteringOperators.STRING_EQUAL,
+            //   groupingOperator: "OR",
+            //   group: "rentOrSell",
+            // },
           ]
         : [];
 
@@ -2782,7 +2810,7 @@ export default {
       ])
         ? [
             {
-              property: "createdBy",
+              property: "p.createdBy",
               value: this.getUser.id,
               operator: this.FilteringOperators.STRING_EQUAL,
             },
@@ -2800,35 +2828,35 @@ export default {
         ? []
         : [
             {
-              property: "propertyId",
+              property: "p.propertyId",
               value: "",
               operator: this.FilteringOperators.CONTAINS,
               group: "search",
               groupingOperator: "AND",
             },
             {
-              property: "sellerName",
+              property: "s.fullName",
               value: "",
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
               group: "search",
             },
             {
-              property: "primaryContactNumber",
+              property: "s.primaryContactNumber",
               value: "",
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
               group: "search",
             },
             {
-              property: "projectName",
+              property: "au.projectName",
               value: "",
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
               group: "search",
             },
             {
-              property: "locationCity",
+              property: "p.locationCity",
               value: "",
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
@@ -3668,7 +3696,7 @@ export default {
               ? "h.addressTown"
               : this.tabValue == PropertyTypeEnums.LAND
               ? "l.addressTown"
-              : "addressTown",
+              : "au.projectName",
           value: this.filters.location,
           operator: this.FilteringOperators.CONTAINS,
           groupingOperator: "AND",
@@ -3678,8 +3706,8 @@ export default {
             this.tabValue == PropertyTypeEnums.HOUSE
               ? "h.landAreaPerch"
               : this.tabValue == PropertyTypeEnums.LAND
-              ? "l.landAreaPerch"
-              : "unitAreaSqft",
+                ? "l.landAreaPerch"
+              : "au.unitAreaSqft",
           value:
             this.tabValue == PropertyTypeEnums.APARTMENT
               ? this.filters.areaSqftMin
@@ -3693,7 +3721,7 @@ export default {
               ? "h.landAreaPerch"
               : this.tabValue == PropertyTypeEnums.LAND
               ? "l.landAreaPerch"
-              : "unitAreaSqft",
+              : "au.unitAreaSqft",
 
           value:
             this.tabValue == PropertyTypeEnums.APARTMENT
@@ -3830,7 +3858,7 @@ export default {
               ? "h.addressTown"
               : this.tabValue == PropertyTypeEnums.LAND
               ? "l.addressTown"
-              : "addressTown",
+              : "au.projectName",
           value: this.filters.location,
           operator: this.FilteringOperators.CONTAINS,
           groupingOperator: "AND",
@@ -3841,7 +3869,7 @@ export default {
               ? "h.landAreaPerch"
               : this.tabValue == PropertyTypeEnums.LAND
               ? "l.landAreaPerch"
-              : "unitAreaSqft",
+              : "au.unitAreaSqft",
           value:
             this.tabValue == PropertyTypeEnums.APARTMENT
               ? this.filters.areaSqftMin
@@ -3855,7 +3883,7 @@ export default {
               ? "h.landAreaPerch"
               : this.tabValue == PropertyTypeEnums.LAND
               ? "l.landAreaPerch"
-              : "unitAreaSqft",
+              : "au.unitAreaSqft",
 
           value:
             this.tabValue == PropertyTypeEnums.APARTMENT
