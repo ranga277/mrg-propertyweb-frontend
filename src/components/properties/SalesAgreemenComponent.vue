@@ -1119,11 +1119,11 @@ export default {
           // } else {
           // let htmlContent = this.emailTempalteDetail.value.content;
           let htmlContentRaw = this.emailTempalteDetail.value.content;
-          let htmlContent = this.restructureQuillLists(htmlContentRaw);
+          // let htmlContent = this.restructureQuillLists(htmlContentRaw);
 
           this.emailTempalteDetailBody = htmlTemplate.replace(
             "%%BODY_CONTENT%%",
-            htmlContent
+            htmlContentRaw
           );
           // }
           // this.emailTempalteDetailBody = this.emailTempalteDetail.body.datareplace("{{name}}",this.getUserDetails.fullName);
