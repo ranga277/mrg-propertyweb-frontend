@@ -573,6 +573,40 @@
                 </v-col>
               </v-row>
             </v-col>
+            <v-col class="pa-0 pl-3">
+              <v-row
+                class="rowContainerWrapper"
+                style="display: flex; align-items: center"
+              >
+                <v-col class="pa-0 pr-2" cols="5"> Common Bathrooms </v-col>
+                <v-col class="pa-0 pl-2" cols="7">
+                  : {{ item.noOfCommonBathrooms ? item.noOfCommonBathrooms : "---" }}
+                </v-col>
+              </v-row>
+            </v-col>
+          </v-row>
+          <v-row
+            class="rowContainerWrapper"
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+            "
+          >
+            <v-col class="pa-0 pr-3">
+              <v-row
+                class="rowContainerWrapper"
+                style="display: flex; align-items: center"
+              >
+                <v-col class="pa-0 pr-2" cols="5"> Other </v-col>
+                <v-col class="pa-0 pl-2" cols="7">
+                  : {{ item.others ? item.others : "---" }}
+                </v-col>
+              </v-row>
+            </v-col>
+            <v-col></v-col>
+            <v-col></v-col>
+            <v-col></v-col>
           </v-row>
         </v-col>
       </div>

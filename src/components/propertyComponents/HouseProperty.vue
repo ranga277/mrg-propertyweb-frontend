@@ -1524,7 +1524,24 @@
                                 </div>
                               </div>
                             </div>
+                            
                           </div>
+                          <div style="display: flex; gap: 3%">
+                              <div
+                                class="pb-2 mt-1 mr-4 label-text-style"
+                                style="display: flex; gap: 5px"
+                              >
+                                Other
+                              </div>
+                              <v-textarea
+                                v-model="item.others"
+                                rows="2"
+                                density="compact"
+                                variant="outlined"
+                                bg-color="white"
+                                hide-details
+                              ></v-textarea>
+                            </div>
                         </v-col>
                       </v-row>
                       <v-row
@@ -6297,7 +6314,12 @@ export default {
         decimal !== undefined ? `${formattedInt}.${decimal}` : formattedInt;
 
       // Parsed numeric value
-      const numericValue = parseFloat(sanitized.split('.')[0] + '.' + (sanitized.split('.')[1] || '').substring(0, 2)) || 0;
+      const numericValue =
+        parseFloat(
+          sanitized.split(".")[0] +
+            "." +
+            (sanitized.split(".")[1] || "").substring(0, 2)
+        ) || 0;
 
       // Set values
       const formattedKey = propertyKey + "Formatted";
