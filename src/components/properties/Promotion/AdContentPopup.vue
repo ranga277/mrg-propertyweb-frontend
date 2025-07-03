@@ -461,6 +461,7 @@ export default {
         "salutation",
         "contactNumber",
         "sourceData",
+        "invoiceFee"
       ]);
 
       return hiddenKeys.has(key);

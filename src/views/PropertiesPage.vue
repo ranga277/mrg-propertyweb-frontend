@@ -817,7 +817,10 @@
       </div>
     </v-row> -->
     <ImageUploadNavigationDrawer />
-    <v-dialog v-model="showDialog" height="90%" width="90%">
+
+    <BuyerDialogWrapper ref="buyerDialog" />
+
+    <!-- <v-dialog v-model="showDialog" height="90%" width="90%">
       <v-card style="flex: 1 0 auto">
         <v-row
           class="rowContainerWrapper"
@@ -834,7 +837,7 @@
           :pTransactionType="pTransactionType"
         />
       </v-card>
-    </v-dialog>
+    </v-dialog> -->
   </div>
 </template>
 
@@ -853,8 +856,10 @@ import TableThumbnailImageComponent from "@/components/TableThumbnailImageCompon
 import ImageUploadNavigationDrawer from "@/components/ImageUploadNavigationDrawer.vue";
 import EventBus from "@/commons/EventBus";
 import { mapGetters, mapActions } from "vuex";
-import ModifyBuyerPage from "@/components/buyers/ModifyBuyerPage.vue";
+// import ModifyBuyerPage from "@/components/buyers/ModifyBuyerPage.vue";
 import FilterAccordion from "@/components/properties/FilterAccordion.vue";
+import BuyerDialogWrapper from '@/views/BuyerDialogWrapper.vue'
+
 
 export default {
   data() {
@@ -1003,8 +1008,9 @@ export default {
   components: {
     TableThumbnailImageComponent,
     ImageUploadNavigationDrawer,
-    ModifyBuyerPage,
+    // ModifyBuyerPage,
     FilterAccordion,
+    BuyerDialogWrapper,
   },
   computed: {
     totalPages() {
@@ -3599,10 +3605,11 @@ export default {
     },
     openBuyerDialog(item) {
       // console.log(item);
-      this.pid = item.pid;
-      this.pClass = item.propertyClass;
-      this.pTransactionType = item.rentOrSell;
-      this.showDialog = true;
+       this.$refs.buyerDialog.openBuyerDialog(item);
+      // this.pid = item.pid;
+      // this.pClass = item.propertyClass;
+      // this.pTransactionType = item.rentOrSell;
+      // this.showDialog = true;
     },
     closeBuyerDialog() {
       this.showDialog = false;
