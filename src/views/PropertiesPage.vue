@@ -502,7 +502,12 @@
                           !item.propertyGrade ||
                           !item.locationVerified)
                       ? '#FFCCCC'
+                      
+                      :item.status === 'INCOMPLETED'
+        ? '#8B0000'
+        
                       : 'white',
+                      color: item.status === 'INCOMPLETED' ? 'white' : 'black'
                   }"
                 >
                   {{ item.propertyId }}
