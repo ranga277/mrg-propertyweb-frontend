@@ -80,8 +80,7 @@
                     density="compact"
                     hide-details
                     prepend-inner-icon="$calendar"
-                    v-model="filtersData.startDate"
-                    hide-details
+                    v-model="filtersData.startDate"                  
                   ></v-date-input>
                 </v-col>
                 <v-col cols="2" md="2.4">
@@ -93,7 +92,7 @@
                     hide-details
                     prepend-inner-icon="$calendar"
                     v-model="filtersData.endDate"
-                    hide-details
+                   
                   ></v-date-input>
                 </v-col>
               </v-row>
