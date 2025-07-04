@@ -8344,6 +8344,16 @@ export default {
         (attachment) => attachment.documentId !== item.documentId
       );
       this.deletedAttachments.push(item);
+      //this.propertyImages.forEach(proImage => {
+        const isPropertyImage = this.propertyImages.some(
+            (proImage) => proImage.documentId === item.documentId
+          );
+          if(isPropertyImage) {
+            this.selectedPropertyImages = this.selectedPropertyImages.filter(
+      (proImage) => proImage.documentId !== item.documentId
+    );
+          }
+      //});
     },
     deleteFinalImageTemp(item) {
       this.isFinalImage = true;
@@ -8570,8 +8580,8 @@ export default {
     },
     closePropertyImagesDialog() {
       this.viewPropertyImagesDialog = false;
-      this.selectedPropertyImages = [];
-      this.checkIsPropertyImage();
+      //this.selectedPropertyImages = [];
+      //this.checkIsPropertyImage();
     },
     addPropertyImageToAttchments() {
       this.selectedPropertyImages.forEach((item) => {
@@ -8588,8 +8598,8 @@ export default {
           console.log("Item already exists, skipping:", item);
         }
       });
-      this.selectedPropertyImages = [];
-      this.checkIsPropertyImage();
+      //this.selectedPropertyImages = [];
+      //this.checkIsPropertyImage();
       this.viewPropertyImagesDialog = false;
     },
 
@@ -9702,6 +9712,7 @@ export default {
       } else {
         this.Alert.error("No images found!", true);
       }
+      
     },
 
     getProperty() {
