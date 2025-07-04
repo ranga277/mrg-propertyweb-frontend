@@ -8,41 +8,17 @@
     </select> -->
   <div v-if="isRadiusInputAvailable">Radius (Km)</div>
   <div class="my-2" v-if="isRadiusInputAvailable">
-    <v-text-field
-      hide-details
-      density="compact"
-      variant="outlined"
-      type="number"
-      v-model.number="radius"
-      id="radius"
-      placeholder="Enter radius in km"
-      @update:modelValue="changeRadius"
-      min="0"
-    ></v-text-field>
+    <v-text-field hide-details density="compact" variant="outlined" type="number" v-model.number="radius" id="radius"
+      placeholder="Enter radius in km" @update:modelValue="changeRadius" min="0"></v-text-field>
   </div>
 
   <div class="mb-2">{{ locationSelectTopic }}</div>
-  <GoogleMap
-    :api-key="Globals.GOOGLE_MAP_API_KEY"
-    :map-id="Globals.GOOGLE_MAP_ID"
-    style="width: 100%; flex: 1 0 auto"
-    :center="mapCenter"
-    :zoom="mapZoom"
-    @click="addPin"
-  >
+  <GoogleMap :api-key="Globals.GOOGLE_MAP_API_KEY" :map-id="Globals.GOOGLE_MAP_ID" style="width: 100%; flex: 1 0 auto"
+    :center="mapCenter" :zoom="mapZoom" @click="addPin">
     <MarkerCluster>
-      <AdvancedMarker
-        v-for="(location, i) in locations"
-        :key="i"
-        :options="{ position: location }"
-        :pin-options="pinOptions"
-        @click="removePin(i)"
-      />
-      <Circle
-        v-for="(circle, i) in circles"
-        :key="i + refreshKey"
-        :options="circle"
-      />
+      <AdvancedMarker v-for="(location, i) in locations" :key="i" :options="{ position: location }"
+        :pin-options="pinOptions" @click="removePin(i)" />
+      <Circle v-for="(circle, i) in circles" :key="i + refreshKey" :options="circle" />
     </MarkerCluster>
   </GoogleMap>
 
@@ -202,13 +178,18 @@ export default {
     async getNearbyCities(position) {
       const { lat, lng } = position;
       const radiusInMeters = this.radius * 1000; // Convert km to meters
-      const url = `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&radius=${radiusInMeters}&type=locality&key=${Globals.GOOGLE_MAP_API_KEY}`;
+
 
       try {
-        // const response = await axios.get(
-        //   `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&radius=${radiusInMeters}&type=locality&key=${Globals.GOOGLE_MAP_API_KEY}`
-        // );
-         const response = await cleanAxios.get(url);
+        const response = await axios.get(
+          `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&radius=${radiusInMeters}&type=locality&key=${Globals.GOOGLE_MAP_API_KEY}`,
+          {
+            headers: {
+              Authorization: undefined
+            }
+          }
+        );
+
         this.nearbyCities = response.data.results.map((place) => ({
           name: place.name,
           distance: (place.distance || 0) / 1000, // Distance, if provided, converted to km
@@ -219,24 +200,20 @@ export default {
     },
     async getNearestCity(position) {
       const { lat, lng } = position;
-      
-const url = `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&rankby=distance&type=locality&key=${Globals.GOOGLE_MAP_API_KEY}`;
+
+
       try {
-        // const response = await axios.get(
-        //   `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&rankby=distance&type=locality&key=${Globals.GOOGLE_MAP_API_KEY}`,
-        //   {
-        //     headers: {
-        //       "content-type": "application/json",
-        //       Accept: "*/*",
-        //     },
-        //   }
-        // );
-        const response = await cleanAxios.get(url, {
-          headers: {
+        const response = await axios.get(
+          `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&rankby=distance&type=locality&key=${Globals.GOOGLE_MAP_API_KEY}`,
+          {
+            headers: {
+              Authorization: undefined,
               "content-type": "application/json",
               Accept: "*/*",
             },
-        });
+          }
+        );
+
 
         const nearestPlace = response.data.results[0];
         if (nearestPlace) {
@@ -253,13 +230,18 @@ const url = `https://maps.googleapis.com/maps/api/place/nearbysearch/json?locati
     },
     async getNearbyTowns(position) {
       const { lat, lng } = position;
-      const url=`https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&rankby=distance&type=locality&key=${Globals.GOOGLE_MAP_API_KEY}`;
+
 
       try {
-        // const response = await axios.get(
-        //   `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&rankby=distance&type=locality&key=${Globals.GOOGLE_MAP_API_KEY}`
-        // );
-        const response = await cleanAxios.get(url);
+        const response = await axios.get(
+          `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&rankby=distance&type=locality&key=${Globals.GOOGLE_MAP_API_KEY}`
+          , {
+            headers: {
+              Authorization: undefined
+            }
+          }
+        );
+
         this.nearbyTowns = response.data.results.map((place) => ({
           name: place.name,
           distance: 0, // Distance here is approximate
@@ -270,13 +252,18 @@ const url = `https://maps.googleapis.com/maps/api/place/nearbysearch/json?locati
     },
     async getNearbyRailwayStations(position) {
       const { lat, lng } = position;
-       const url=`https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&rankby=distance&type=train_station&key=${Globals.GOOGLE_MAP_API_KEY}`;
+
 
       try {
-        // const response = await axios.get(
-        //   `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&rankby=distance&type=train_station&key=${Globals.GOOGLE_MAP_API_KEY}`
-        // );
-        const response = await cleanAxios.get(url);
+        const response = await axios.get(
+          `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&rankby=distance&type=train_station&key=${Globals.GOOGLE_MAP_API_KEY}`
+          , {
+            headers: {
+              Authorization: undefined
+            }
+          }
+        );
+
         this.nearbyStations = response.data.results.map((place) => ({
           name: place.name,
           distance: 0, // Distance here is approximate
@@ -289,5 +276,4 @@ const url = `https://maps.googleapis.com/maps/api/place/nearbysearch/json?locati
 };
 </script>
 
-<style>
-</style>
+<style></style>
