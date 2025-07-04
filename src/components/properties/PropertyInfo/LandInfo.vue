@@ -1315,6 +1315,16 @@
             </div>
           </v-col>
         </v-row>
+        <v-row class="rowContainerWrapper">
+          <v-col class="pa-0" cols="12" md="3">
+            <div class="text-label-style">Key is With Us</div>
+          </v-col>
+          <v-col class="pa-0" cols="12" md="9">
+            <div class="text-value-style">
+              : {{ dataObj.keyIsAvailable ? "Yes" : "No" }}
+            </div>
+          </v-col>
+        </v-row>
         <v-row
           class="rowContainerWrapper"
           style="display: flex; align-items: center"

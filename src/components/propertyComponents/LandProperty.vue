@@ -1784,14 +1784,14 @@ item, idx
                                 density="compact" label="Same as Owner" :color="primaryColor"
                                 @update:modelValue="setContactPerson">
                               </v-checkbox>
-                              <!-- <v-checkbox
+                              <v-checkbox
                                 v-model="requestObj.keyIsAvailable"
                                 hide-details
                                 density="compact"
                                 label="Key is With Us"
                                 :color="primaryColor"
                               >
-                              </v-checkbox> -->
+                              </v-checkbox>
                               <v-checkbox v-model="requestObj.unaccompaniedViewingPermitted
                                 " hide-details density="compact" label="Unaccompanied Viewing Permitted"
                                 :color="primaryColor">
