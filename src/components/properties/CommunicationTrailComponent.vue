@@ -1865,7 +1865,7 @@ export default {
         },
       };
       console.log(eventData.requestObj);
-      console.log(options);
+      console.log(JSON.stringify(options));
       Service.createEvent(
         options,
         (response) => {

@@ -209,15 +209,16 @@ export default {
       }
     },
     async getLatLngFromPlaceId(placeId) {
-      const  url= `https://maps.googleapis.com/maps/api/place/details/json?placeid=${placeId}&key=${Globals.GOOGLE_MAP_API_KEY}`;
+      const url = `https://maps.googleapis.com/maps/api/place/details/json?placeid=${placeId}&key=${Globals.GOOGLE_MAP_API_KEY}`;
 
       try {
-          // const response = await axios.get(url);
-        const cleanAxios = axios.create(); // No Authorization by default
+        // const response = await axios.get(url);
+        const response = await axios.get(url, {
+          headers: {
+            Authorization: undefined,
+          },
+        });
 
-        const response = await cleanAxios.get(url);
-     
-      
         const lat = response.data.result.geometry.location.lat;
         const lng = response.data.result.geometry.location.lng;
         console.log(`Latitude: ${lat}, Longitude: ${lng}`);
@@ -432,14 +433,20 @@ export default {
     },
     async setDetails(lat, lng) {
       try {
-        // const response = await axios.get(
+       
+
+        //  const response = await axios.get(
         //   `https://maps.googleapis.com/maps/api/geocode/json?latlng=${lat},${lng}&key=${Globals.GOOGLE_MAP_API_KEY}`
         // );
-        const cleanAxios = axios.create(); // No Authorization by default
 
-        const response = await cleanAxios.get(
-          `https://maps.googleapis.com/maps/api/geocode/json?latlng=${lat},${lng}&key=${Globals.GOOGLE_MAP_API_KEY}`
-        )
+        const response = await axios.get(
+          `https://maps.googleapis.com/maps/api/geocode/json?latlng=${lat},${lng}&key=${Globals.GOOGLE_MAP_API_KEY}`,
+          {
+            headers: {
+              Authorization: undefined,
+            },
+          }
+        );
 
         console.log("get map response ", response);
 
@@ -523,7 +530,6 @@ export default {
       }
     },
     async addPin(event) {
-
       try {
         const lat = event.latLng.lat();
         const lng = event.latLng.lng();
@@ -569,7 +575,6 @@ export default {
 
         // Draw circle on the map
         this.setCircles({ lat, lng }, radius);
-
       } catch (error) {
         console.error("Error occurred while processing location:", error);
 
@@ -579,9 +584,7 @@ export default {
           toastId: "00003",
         });
         // Optionally, show user feedback
-
       }
-
     },
     removePin(index) {
       this.locations.splice(index, 1);
@@ -608,14 +611,16 @@ export default {
     async getNearbyCities(position) {
       const { lat, lng } = position;
       const radiusInMeters = this.radius * 1000; // Convert km to meters
-      const url=`https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&radius=${radiusInMeters}&type=locality&key=${Globals.GOOGLE_MAP_API_KEY}`;
 
       try {
-        // const response = await axios.get(
-        //   `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&radius=${radiusInMeters}&type=locality&key=${Globals.GOOGLE_MAP_API_KEY}`
-        // );
-         const cleanAxios = axios.create(); // No Authorization by default
-        const response = await cleanAxios.get(url);
+        const response = await axios.get(
+          `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&radius=${radiusInMeters}&type=locality&key=${Globals.GOOGLE_MAP_API_KEY}`,
+          {
+            headers: {
+              Authorization: undefined
+            }
+          }
+        );
 
         this.nearbyCities = response.data.results.map((place) => ({
           name: place.name,
@@ -627,30 +632,20 @@ export default {
     },
     async getNearestCity(position) {
       const { lat, lng } = position;
-      
 
       try {
-        // const response = await axios.get(
-        //   `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&rankby=distance&type=locality&key=${Globals.GOOGLE_MAP_API_KEY}`,
-        //   {
-        //     headers: {
-        //       "content-type": "application/json",
-        //       Accept: "*/*",
-        //     },
-        //   }
-        // );
+        const response = await axios.get(
+          `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&rankby=distance&type=locality&key=${Globals.GOOGLE_MAP_API_KEY}`,
+          {
+            headers: {
+              Authorization: undefined,
+              "content-type": "application/json",
+              Accept: "*/*",
+            },
+          }
+        );
 
-        const googleAxios = axios.create(); // This has no global headers
 
-const response = await googleAxios.get(
-  `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&rankby=distance&type=locality&key=${Globals.GOOGLE_MAP_API_KEY}`,
-  {
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "*/*"
-    }
-  }
-);
         const nearestPlace = response.data.results[0];
         if (nearestPlace) {
           this.nearestCity = {
@@ -666,36 +661,41 @@ const response = await googleAxios.get(
     },
     async getNearbyTowns(position) {
       const { lat, lng } = position;
-      const url= `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&rankby=distance&type=locality&key=${Globals.GOOGLE_MAP_API_KEY}`
 
       try {
+        const response = await axios.get(
+          `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&rankby=distance&type=locality&key=${Globals.GOOGLE_MAP_API_KEY}`
 
-       
-        // const response = await axios.get(
-        //   `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&rankby=distance&type=locality&key=${Globals.GOOGLE_MAP_API_KEY}`
-        // );
-          const cleanAxios = axios.create(); // No Authorization by default
-          const response = await cleanAxios.get(url);
+          , {
+            headers: {
+              Authorization: undefined
+            }
+          }
+
+        );
+
         this.nearbyTowns = response.data.results.map((place) => ({
           name: place.name,
           distance: 0, // Distance here is approximate
         }));
-        
       } catch (error) {
         console.error("Error fetching nearby towns:", error);
       }
     },
     async getNearbyRailwayStations(position) {
       const { lat, lng } = position;
-      const url= `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&rankby=distance&type=locality&key=${Globals.GOOGLE_MAP_API_KEY}`
 
 
       try {
-        // const response = await axios.get(
-        //   `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&rankby=distance&type=train_station&key=${Globals.GOOGLE_MAP_API_KEY}`
-        // );
-          const cleanAxios = axios.create(); // No Authorization by default
-          const response = await cleanAxios.get(url);
+        const response = await axios.get(
+          `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&rankby=distance&type=train_station&key=${Globals.GOOGLE_MAP_API_KEY}`
+
+          , {
+            headers: {
+              Authorization: undefined
+            }
+          });
+
         this.nearbyStations = response.data.results.map((place) => ({
           name: place.name,
           distance: 0, // Distance here is approximate
@@ -707,7 +707,7 @@ const response = await googleAxios.get(
     changeCityToGetFocusIntoSelectedCity() {
       this.locations = [];
       this.circles = [];
-      const cleanAxios = axios.create(); 
+
       if (this.city) {
         // Update city name in the first location's cities array
         // if (
@@ -720,20 +720,19 @@ const response = await googleAxios.get(
 
         // Fetch the city coordinates using Geocoding API
 
+        axios
+          .get(
+            `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(
+              this.city
+            )}&key=${Globals.GOOGLE_MAP_API_KEY}`,
+            {
+              headers: {
+                Authorization: undefined
+              }
+            }
+          )
 
-        // axios
-        //   .get(
-        //     `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(
-        //       this.city
-        //     )}&key=${Globals.GOOGLE_MAP_API_KEY}`
-        //   )
 
-           cleanAxios
-    .get(
-      `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(
-        this.city
-      )}&key=${Globals.GOOGLE_MAP_API_KEY}`
-    )
           .then((response) => {
             if (response.data.results.length > 0) {
               const location = response.data.results[0].geometry.location;
