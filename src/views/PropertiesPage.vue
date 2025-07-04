@@ -456,6 +456,39 @@
               }"
               class="mx-2"
             ></div>
+            <div style="font-size: 14px; font-weight: bold" class="ml-4 mr-2">
+              INCOMPLETED
+            </div>
+            <div
+              :style="{
+                width: '32px',
+                height: '16px',
+                backgroundColor: '#8B0000',
+              }"
+              class="mx-2"
+            ></div>
+            <div style="font-size: 14px; font-weight: bold" class="ml-4 mr-2">
+              Attention Required
+            </div>
+            <div
+              :style="{
+                width: '32px',
+                height: '16px',
+                backgroundColor: '#FFCCCC',
+              }"
+              class="mx-2"
+            ></div>
+            <div style="font-size: 14px; font-weight: bold" class="ml-4 mr-2">
+              Available At
+            </div>
+            <div
+              :style="{
+                width: '32px',
+                height: '16px',
+                backgroundColor: '#FFE0B2',
+              }"
+              class="mx-2"
+            ></div>
           </div>
         </div>
         <!-- <div>Property Inspection Status</div> -->
