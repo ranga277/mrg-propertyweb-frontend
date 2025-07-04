@@ -990,6 +990,7 @@ export default {
     resetFilter() {
       this.currentPage = 1;
       this.searchStr = "";
+      this.filteredStatus = null;
       this.getPropertiesCount();
       this.getPropertiesList(this.currentPage, this.itemsPerPage);
     },
