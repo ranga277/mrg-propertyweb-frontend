@@ -81,6 +81,7 @@
                     hide-details
                     prepend-inner-icon="$calendar"
                     v-model="filtersData.startDate"
+                    hide-details
                   ></v-date-input>
                 </v-col>
                 <v-col cols="2" md="2.4">
@@ -92,6 +93,7 @@
                     hide-details
                     prepend-inner-icon="$calendar"
                     v-model="filtersData.endDate"
+                    hide-details
                   ></v-date-input>
                 </v-col>
               </v-row>
@@ -177,6 +179,20 @@
                 </v-col>
               </v-row>
 
+              <v-row class="d-flex align-center">
+                  Order By :
+                  <v-checkbox 
+                  label="Status" 
+                  v-model="filtersData.orderBy" 
+                  multiple 
+                  :value="'p.status'" 
+                  density="compact" 
+                  hide-details></v-checkbox>
+                  <v-checkbox label="Source" v-model="filtersData.orderBy" multiple value="p.sourceType" density="compact" hide-details></v-checkbox>
+                  <!-- <v-checkbox label="Source" v-model="filtersData.orderBy" multiple :value="$route.query.type === 'HOUSE' ? 'p.status' : 'status'" density="compact" hide-details></v-checkbox> -->
+                  <v-checkbox label="Address Town" v-model="filtersData.orderBy" multiple :value="$route.query.type === 'HOUSE' ? 'h.addressTown' : 'LAND' ? 'l.addressTown' : 'au.projectName'" density="compact" hide-details></v-checkbox>
+              </v-row>
+
               <!-- Buttons -->
               <v-row justify="end">
                 <v-btn
@@ -197,8 +213,7 @@
                 <v-btn
                   color="primary"
                   variant="flat"
-                  density="compact"
-                  @click="$emit('apply', filtersData)"
+                  @click="emitFilterData();"
                 >
                   <v-icon left>mdi-check</v-icon> Apply
                 </v-btn>
@@ -303,6 +318,22 @@ export default {
       } else {
         this.filtersData.refNo = "";
       }
+    },
+
+    emitFilterData() {
+      let sortingOrder = [];
+      if(this.$route.query.type === 'HOUSE'){
+        sortingOrder = ['p.status','p.sourceType','h.addressTown'];
+      } else if(this.$route.query.type === 'LAND'){
+        sortingOrder = ['p.status','p.sourceType','l.addressTown'];
+      } else {
+        sortingOrder = ['p.status','p.sourceType','au.projectName'];
+      }
+      this.filtersData.orderBy.sort((a, b) => {
+        return sortingOrder.indexOf(a) - sortingOrder.indexOf(b);
+      });
+      this.$emit('apply', this.filtersData)
+      
     },
   },
 };
