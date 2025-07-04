@@ -458,7 +458,7 @@
                           >Filter by
                         </div>
                       </div>
-                      <!-- <div class="px-2" style="border-right: 1px solid #cbcbcb">
+                      <div class="px-2" style="border-right: 1px solid #cbcbcb">
                         <v-select
                           :items="statuses"
                           min-width="130"
@@ -469,7 +469,7 @@
                           v-model="filteredStatus"
                           @update:modelValue="filterStatusValueChanged"
                         ></v-select>
-                      </div> -->
+                      </div>
 
                       <div
                         class="px-2"
@@ -855,7 +855,17 @@ export default {
     return {
       primaryColor: ColorVariables.mainTxtColor,
       UserRoleEnums,
-      statuses: ["DRAFT", "RUNNING", "APPROVED"],
+      statuses: [
+        "READY_TO_SELL",
+        "REGISTERED",
+        "PENDING",
+        "INACTIVE",
+        "TRANSACTION_PENDING",
+        "TRANSACTION_COMPLETED",
+        "SALE_CONFIRMED",
+        "BUYER_DECLINED",
+        "SOLD",
+      ],
       filteredStatus: null,
       agentId: null,
       agentObj: {
@@ -980,6 +990,7 @@ export default {
     resetFilter() {
       this.currentPage = 1;
       this.searchStr = "";
+      this.filteredStatus = null;
       this.getPropertiesCount();
       this.getPropertiesList(this.currentPage, this.itemsPerPage);
     },
@@ -1012,8 +1023,8 @@ export default {
       this.getPropertiesList(this.currentPage, this.itemsPerPage);
     },
     filterStatusValueChanged() {
-      // this.getPropertiesCount();
-      // this.getPropertiesList(this.currentPage, this.itemsPerPage);
+      this.getPropertiesCount();
+      this.getPropertiesList(this.currentPage, this.itemsPerPage);
     },
     editAgent() {
       this.$router.push("/agents/modify/" + this.$route.params.id);
@@ -1074,6 +1085,19 @@ export default {
             value: this.agentId,
             operator: this.FilteringOperators.STRING_EQUAL,
           },
+          this.filteredStatus
+              ? {
+                  property: "status",
+                  value: this.filteredStatus,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                  groupingOperator: "AND",
+                }
+              : {
+                  property: "status",
+                  value: PropertyStatusEnums.INACTIVE,
+                  operator: this.FilteringOperators.STRING_NOT_EQUAL,
+                  groupingOperator: "AND",
+                },
           {
             property: "own",
             value: this.isfilterByOwn([
@@ -1123,6 +1147,19 @@ export default {
             value: this.agentId,
             operator: this.FilteringOperators.STRING_EQUAL,
           },
+          this.filteredStatus
+              ? {
+                  property: "status",
+                  value: this.filteredStatus,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                  groupingOperator: "AND",
+                }
+              : {
+                  property: "status",
+                  value: PropertyStatusEnums.INACTIVE,
+                  operator: this.FilteringOperators.STRING_NOT_EQUAL,
+                  groupingOperator: "AND",
+                },
           {
             property: "own",
             value: this.isfilterByOwn([
@@ -1202,6 +1239,19 @@ export default {
             value: this.agentId,
             operator: this.FilteringOperators.STRING_EQUAL,
           },
+          this.filteredStatus
+              ? {
+                  property: "status",
+                  value: this.filteredStatus,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                  groupingOperator: "AND",
+                }
+              : {
+                  property: "status",
+                  value: PropertyStatusEnums.INACTIVE,
+                  operator: this.FilteringOperators.STRING_NOT_EQUAL,
+                  groupingOperator: "AND",
+                },
           {
             property: "own",
             value: this.isfilterByOwn([
@@ -1251,6 +1301,19 @@ export default {
             value: this.agentId,
             operator: this.FilteringOperators.STRING_EQUAL,
           },
+          this.filteredStatus
+              ? {
+                  property: "status",
+                  value: this.filteredStatus,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                  groupingOperator: "AND",
+                }
+              : {
+                  property: "status",
+                  value: PropertyStatusEnums.INACTIVE,
+                  operator: this.FilteringOperators.STRING_NOT_EQUAL,
+                  groupingOperator: "AND",
+                },
           {
             property: "own",
             value: this.isfilterByOwn([

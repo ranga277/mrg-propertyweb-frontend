@@ -514,7 +514,12 @@
                           !item.propertyGrade ||
                           !item.locationVerified)
                       ? '#FFCCCC'
+                      
+                      :item.status === 'INCOMPLETED'
+        ? '#8B0000'
+        
                       : 'white',
+                      color: item.status === 'INCOMPLETED' ? 'white' : 'black'
                   }"
                 >
                   {{ item.propertyId }}
@@ -880,7 +885,7 @@ export default {
         //{ title: "Image", key: "imageUrl", width: "120px" },
         { title: "ID", key: "propertyId", minWidth: "120px" },
         { title: "Seller Name", key: "sellerName", minWidth: "200px" },
-        { title: "Seller No.", key: "sellerMobile", minWidth: "100px" },
+        { title: "Seller Phone", key: "sellerMobile", minWidth: "100px" },
 
         { title: "Project Name", key: "projectName", minWidth: "200px" },
         { title: "Area/City", key: "locationCity" },
@@ -1005,6 +1010,7 @@ export default {
         priceMax: "",
         startDate: "",
         endDate: "",
+        orderBy: [],
       },
       rentOrSell: "RENT",
       nextMonthAvailableCount: 0,
@@ -1280,6 +1286,21 @@ export default {
       this.filteredStatus = null;
       this.cAStatus = "";
       this.inspectionStatus = "";
+      this.filters = {
+        refNo: "",
+        sellerNo: "",
+        sellerName: "",
+        location: "",
+        landExtentMin: "",
+        landExtentMax: "",
+        areaSqftMin: "",
+        areaSqftMax: "",
+        priceMin: "",
+        priceMax: "",
+        startDate: "",
+        endDate: "",
+        orderBy: [],
+      };
       // this.resetFilters();
       this.setListDataHeaders(this.tabValue);
       this.getListData(this.tabValue);
@@ -1361,7 +1382,7 @@ export default {
             // { title: "Image", key: "imageUrl", width: "120px" },
             { title: "ID", key: "propertyId", minWidth: "120px" },
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
-            { title: "Seller No.", key: "sellerMobile", minWidth: "100px" },
+            { title: "Seller Phone", key: "sellerMobile", minWidth: "100px" },
             { title: "Project Name", key: "projectName", minWidth: "200px" },
             { title: "Area/City", key: "locationCity" },
             // { title: "Seller Status", key: "ownership", minWidth: "200px" },
@@ -1447,7 +1468,7 @@ export default {
             // { title: "Image", key: "imageUrl", width: "120px" },
             { title: "ID", key: "propertyId", minWidth: "120px" },
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
-            { title: "Seller No.", key: "sellerMobile", minWidth: "100px" },
+            { title: "Seller Phone", key: "sellerMobile", minWidth: "100px" },
             // { title: "Project Name", key: "projectName", minWidth: "200px" },
             // { title: "Address", key: "address", minWidth: "100px" },
             // { title: "Area/City", key: "locationCity" },
@@ -1510,7 +1531,7 @@ export default {
             // { title: "Image", key: "imageUrl", width: "120px" },
             { title: "ID", key: "propertyId", minWidth: "120px" },
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
-            { title: "Seller No.", key: "sellerMobile", minWidth: "100px" },
+            { title: "Seller Phone", key: "sellerMobile", minWidth: "100px" },
             // { title: "Project Name", key: "projectName", minWidth: "200px" },
             // { title: "Address", key: "address", minWidth: "200px" },
             { title: "Town", key: "addressTown" },
@@ -1676,10 +1697,16 @@ export default {
       }
 
       const baseFilters = [
+        this.filteredStatus ?
         {
           property: "p.status",
           value: this.filteredStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
+        } :
+        {
+          property: "p.status",
+          value: PropertyStatusEnums.INACTIVE,
+          operator: this.FilteringOperators.STRING_NOT_EQUAL,
         },
         {
           property: "p.commissionAgreementStatus",
@@ -1840,10 +1867,16 @@ export default {
       };
 
       const baseFilters = [
+        this.filteredStatus ?
         {
           property: "p.status",
           value: this.filteredStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
+        } :
+        {
+          property: "p.status",
+          value: PropertyStatusEnums.INACTIVE,
+          operator: this.FilteringOperators.STRING_NOT_EQUAL,
         },
         {
           property: "p.commissionAgreementStatus",
@@ -1993,6 +2026,11 @@ export default {
             orderFields: ["p.propertyId desc"],
           },
         };
+      }
+
+      if(this.isAccordionOpen && this.filters.orderBy.length > 0) {
+        const currentOrderBy = options.data.orderFields;
+        options.data.orderFields = this.filters.orderBy.concat(currentOrderBy);
       }
 
       const isBDEOrFranchisee = this.checkUserPermissions([
@@ -2267,6 +2305,12 @@ export default {
           orderFields: ["p.propertyId desc"],
         },
       };
+
+      if(this.isAccordionOpen && this.filters.orderBy.length > 0) {
+        const currentOrderBy = options.data.orderFields;
+         options.data.orderFields = this.filters.orderBy.concat(currentOrderBy);
+      }
+
       if (itemsPerPage == -1) {
         options = {
           data: {
@@ -3682,6 +3726,7 @@ export default {
         priceMax: null,
         startDate: null,
         endDate: null,
+        orderBy: []
       };
     },
     getAdvancedFilters() {

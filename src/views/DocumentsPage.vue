@@ -73,7 +73,8 @@
             </v-row>
             <v-row class="pt-3">
               <v-col>
-                <quill-editor
+                <TipTap v-model="editorHtml" @update:text="editorText = $event" />
+                <!-- <quill-editor
                   v-model:content="editor"
                   ref="qeditor"
                   :content-type="'html'"
@@ -85,7 +86,7 @@
                   "
                   :options="options"
                   theme="snow"
-                />
+                /> -->
               </v-col>
             </v-row>
           </v-container>
@@ -118,13 +119,17 @@
         </v-row>
         <v-row>
           <v-col cols="12">
-            <quill-editor
+            <TipTap
+              v-model="newDocumentContent"
+              @update:text="newDocumentContentText = $event"
+            />
+            <!-- <quill-editor
               v-model:content="newDocumentContent"
               ref="qeditorCreate"
               :content-type="'html'"
               theme="snow"
               :options="options"
-            />
+            /> -->
           </v-col>
         </v-row>
       </v-card-text>
@@ -140,21 +145,24 @@
 
 <script>
 import { CommonEnums, UserRoleEnums } from "@/commons/enums";
-import { QuillEditor } from "@vueup/vue-quill";
+// import { QuillEditor } from "@vueup/vue-quill";
 import "@vueup/vue-quill/dist/vue-quill.snow.css";
 import Service from "@/services/api.service";
 import { mapGetters } from "vuex";
 import CommonFunctions from "@/commons/CommonFunctions";
+import TipTap from "@/components/TipTap.vue";
 
 export default {
   components: {
-    QuillEditor,
+    // QuillEditor,
+    TipTap,
   },
   data() {
     return {
       UserRoleEnums,
 
-      editor: null,
+      editorHtml: null,
+      editorText: null,
 
       commonTypesList: [],
       selectedType: null,
@@ -164,6 +172,7 @@ export default {
 
       createNewDocumentDialog: false,
       newDocumentContent: null,
+      newDocumentContentText: null,
       newDocumentName: null,
       options: {
         debug: "info",
@@ -175,7 +184,7 @@ export default {
             ["link", "formula"],
 
             [{ header: 1 }, { header: 2 }], // Headers
-            [{ list: "ordered" }, { list: "bullet" },],
+            [{ list: "ordered" }, { list: "bullet" }],
             [{ script: "sub" }, { script: "super" }],
             [{ indent: "-1" }, { indent: "+1" }],
 
@@ -225,11 +234,7 @@ export default {
             // Font family
             [
               {
-                font: [
-                  "sans-serif",
-                  "serif",
-                  "monospace",
-                ],
+                font: ["sans-serif", "serif", "monospace"],
               },
             ],
 
@@ -318,7 +323,7 @@ export default {
 
   watch: {
     selectedType: function (val) {
-      this.editor = null;
+      this.editorHtml = null;
       if (val) {
         this.getCommons(val);
         this.selectedCommonName = null;
@@ -332,7 +337,7 @@ export default {
         // if (this.selectedType === CommonEnums.RENTAL_CA_OUTSTATION || this.selectedType === CommonEnums.RENTAL_CA_WITHIN_THE_AREA) {
         //   this.editor = `${val.body}`;
         // } else {
-        this.editor = `${val.value.content}`;
+        this.editorHtml = `${val.value.content}`;
         // }
       }
     },
@@ -489,8 +494,8 @@ export default {
       //   );
       // } else {
       this.updateCommon(this.selectedType, this.selectedCommonName.name, {
-        content: this.editor,
-        contentText: this.$refs.qeditor.getText(),
+        content: this.editorHtml,
+        contentText: this.editorText,
       });
       // }
     },
@@ -515,7 +520,7 @@ export default {
         commonName,
         {
           content: this.newDocumentContent,
-          contentText: this.$refs.qeditorCreate.getText(),
+          contentText: this.newDocumentContentText,
         },
         () => {
           this.newDocumentName = null;
