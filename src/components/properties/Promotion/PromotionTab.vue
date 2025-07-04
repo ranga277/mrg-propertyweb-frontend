@@ -8584,23 +8584,48 @@ export default {
       //this.checkIsPropertyImage();
     },
     addPropertyImageToAttchments() {
-      this.selectedPropertyImages.forEach((item) => {
-        // Check if the item already exists in attachments
-        const exists = this.attachments.some(
-          (attachment) => attachment.documentId === item.documentId // Adjust property name based on your object structure
-        );
+      // Add selected images if not already in attachments
+  this.selectedPropertyImages.forEach((item) => {
+    const exists = this.attachments.some(
+      (attachment) => attachment.documentId === item.documentId
+    );
 
-        if (!exists) {
-          console.log("Adding new item:", item);
-          this.attachments.push(item);
-          this.isattachnemt = true;
-        } else {
-          console.log("Item already exists, skipping:", item);
-        }
-      });
-      //this.selectedPropertyImages = [];
-      //this.checkIsPropertyImage();
-      this.viewPropertyImagesDialog = false;
+    if (!exists) {
+      console.log("Adding new item:", item);
+      this.attachments.push(item);
+      this.isattachnemt = true;
+    } else {
+      console.log("Item already exists, skipping:", item);
+    }
+  });
+
+  // Remove attachments that:
+  // - Are property images
+  // - BUT not in selectedPropertyImages
+  for (let i = this.attachments.length - 1; i >= 0; i--) {
+    const attachment = this.attachments[i];
+
+    let isPropertyImage = false;
+    this.propertyImages.forEach((image) => {
+      if (image.documentId === attachment.documentId) {
+        isPropertyImage = true;
+      }
+    });
+
+    let isSelectedPropertyImage = false;
+    this.selectedPropertyImages.forEach((selected) => {
+      if (selected.documentId === attachment.documentId) {
+        isSelectedPropertyImage = true;
+      }
+    });
+
+    if (isPropertyImage && !isSelectedPropertyImage) {
+      console.log("Removing attachment:", attachment);
+      this.attachments.splice(i, 1);
+    }
+  }
+
+  this.viewPropertyImagesDialog = false;
     },
 
     handleSelection(item, isSelected) {
@@ -8608,6 +8633,9 @@ export default {
         this.selectedPropertyImages.push(item);
       } else {
         this.selectedPropertyImages = this.selectedPropertyImages.filter(
+          (i) => i.id !== item.id
+        );
+        this.OrderedAttachments = this.OrderedAttachments.filter(
           (i) => i.id !== item.id
         );
       }
