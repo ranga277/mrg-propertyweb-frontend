@@ -1676,10 +1676,16 @@ export default {
       }
 
       const baseFilters = [
+        this.filteredStatus ?
         {
           property: "p.status",
           value: this.filteredStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
+        } :
+        {
+          property: "p.status",
+          value: PropertyStatusEnums.INACTIVE,
+          operator: this.FilteringOperators.STRING_NOT_EQUAL,
         },
         {
           property: "p.commissionAgreementStatus",
@@ -1840,10 +1846,16 @@ export default {
       };
 
       const baseFilters = [
+        this.filteredStatus ?
         {
           property: "p.status",
           value: this.filteredStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
+        } :
+        {
+          property: "p.status",
+          value: PropertyStatusEnums.INACTIVE,
+          operator: this.FilteringOperators.STRING_NOT_EQUAL,
         },
         {
           property: "p.commissionAgreementStatus",

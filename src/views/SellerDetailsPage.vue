@@ -24,7 +24,7 @@
               style="font-size: 23px; font-weight: bold"
               class="main-txt-color-class"
             >
-              {{ getTitle('Seller') }} Details
+              {{ getTitle("Seller") }} Details
             </div>
           </div>
           <div>
@@ -44,7 +44,7 @@
               style="font-weight: 600; display: flex; background-color: white"
             >
               <v-icon class="mr-3">mdi-pencil</v-icon>
-              Edit {{ getTitle('Seller') }}
+              Edit {{ getTitle("Seller") }}
             </v-btn>
           </div>
         </v-row>
@@ -63,28 +63,26 @@
                   flex: 0;
                 "
               >
-                <div style="font-weight: bold" class="px-3 pt-3 d-flex align-center">
-                 <span>
-                  {{ getTitle('Seller') }} Information
-                 </span>
-                 <div v-if="!showDetails" class="d-flex align-center">
-                  : &nbsp;
-                  <div v-if="sellerObj.type == 'PERSONAL'" >
+                <div
+                  style="font-weight: bold"
+                  class="px-3 pt-3 d-flex align-center"
+                >
+                  <span> {{ getTitle("Seller") }} Information </span>
+                  <div v-if="!showDetails" class="d-flex align-center">
+                    : &nbsp;
+                    <div v-if="sellerObj.type == 'PERSONAL'">
                       {{
-                            sellerObj.fullName && sellerObj.salutation
-                              ? sellerObj.salutation + " " + sellerObj.fullName
-                              : "---"
+                        sellerObj.fullName && sellerObj.salutation
+                          ? sellerObj.salutation + " " + sellerObj.fullName
+                          : "---"
                       }}
                     </div>
                     <div v-if="sellerObj.type == 'COOPERATE'">
-                        {{ sellerObj.fullName ? sellerObj.fullName : "---" }}
+                      {{ sellerObj.fullName ? sellerObj.fullName : "---" }}
                     </div>
-                 </div>
-                    
-                  <div>
-                </div>
-                
+                  </div>
 
+                  <div></div>
                 </div>
                 <v-icon
                   v-if="showDetails"
@@ -103,7 +101,7 @@
                   >mdi-chevron-down</v-icon
                 >
               </v-row>
-              <div style="flex: 0"  v-if="showDetails">
+              <div style="flex: 0" v-if="showDetails">
                 <v-row class="rowContainerWrapper pb-3">
                   <v-col cols="6" class="pb-0">
                     <div style="display: flex; gap: 3%; align-items: center">
@@ -393,7 +391,17 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="6" class="pb-0" v-if="showDetails && sellerObj && sellerObj.sourceType == 'Referral' ? true : false">
+                  <v-col
+                    cols="6"
+                    class="pb-0"
+                    v-if="
+                      showDetails &&
+                      sellerObj &&
+                      sellerObj.sourceType == 'Referral'
+                        ? true
+                        : false
+                    "
+                  >
                     <div
                       style="
                         display: flex;
@@ -405,16 +413,14 @@
                       <div class="info-header">Referral Name :</div>
                       <div class="info-text">
                         {{
-                          sellerObj.sourceData.name ? sellerObj.sourceData.name : "---"
+                          sellerObj.sourceData.name
+                            ? sellerObj.sourceData.name
+                            : "---"
                         }}
                       </div>
                     </div>
                   </v-col>
-                  <v-col
-                    cols="6"
-                    class="pb-0"
-                    v-if="showDetails && sellerObj"
-                  >
+                  <v-col cols="6" class="pb-0" v-if="showDetails && sellerObj">
                     <div
                       style="
                         display: flex;
@@ -511,11 +517,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col
-                    cols="6"
-                    class="pb-0"
-                    v-if="showDetails && sellerObj"
-                  >
+                  <v-col cols="6" class="pb-0" v-if="showDetails && sellerObj">
                     <div
                       style="
                         display: flex;
@@ -688,7 +690,7 @@
                           >Filter by
                         </div>
                       </div>
-                      <!-- <div class="px-2" style="border-right: 1px solid #cbcbcb">
+                      <div class="px-2" style="border-right: 1px solid #cbcbcb">
                         <v-select
                           :items="statuses"
                           min-width="130"
@@ -699,7 +701,7 @@
                           v-model="filteredStatus"
                           @update:modelValue="filterStatusValueChanged"
                         ></v-select>
-                      </div> -->
+                      </div>
 
                       <div
                         class="px-2"
@@ -916,7 +918,17 @@ export default {
     return {
       UserRoleEnums,
       SellerStatusEnums,
-      statuses: ["DRAFT", "RUNNING", "APPROVED"],
+      statuses: [
+        "READY_TO_SELL",
+        "REGISTERED",
+        "PENDING",
+        "INACTIVE",
+        "TRANSACTION_PENDING",
+        "TRANSACTION_COMPLETED",
+        "SALE_CONFIRMED",
+        "BUYER_DECLINED",
+        "SOLD",
+      ],
       filteredStatus: null,
       sellerId: null,
       sellerObj: {
@@ -1060,10 +1072,8 @@ export default {
         this.sellerId = sellerId;
         this.getSeller();
       } else {
-        var errmsg = this.getTitle('Seller') + " ID not found !";
-        this.Alert.error(errmsg,
-            true
-          );
+        var errmsg = this.getTitle("Seller") + " ID not found !";
+        this.Alert.error(errmsg, true);
       }
     },
     refreshStatusChanges() {
@@ -1124,8 +1134,8 @@ export default {
       this.getPropertiesList(this.currentPage, this.itemsPerPage);
     },
     filterStatusValueChanged() {
-      // this.getPropertiesCount();
-      // this.getPropertiesList(this.currentPage, this.itemsPerPage);
+      this.getPropertiesCount();
+      this.getPropertiesList(this.currentPage, this.itemsPerPage);
     },
     editSeller() {
       this.$router.push("/sellers/modify/" + this.$route.params.id);
@@ -1156,6 +1166,19 @@ export default {
               value: this.sellerId,
               operator: this.FilteringOperators.STRING_EQUAL,
             },
+            this.filteredStatus
+              ? {
+                  property: "status",
+                  value: this.filteredStatus,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                  groupingOperator: "AND",
+                }
+              : {
+                  property: "status",
+                  value: PropertyStatusEnums.INACTIVE,
+                  operator: this.FilteringOperators.STRING_NOT_EQUAL,
+                  groupingOperator: "AND",
+                },
             {
               property: "own",
               value: this.isfilterByOwn([
@@ -1230,6 +1253,19 @@ export default {
               value: this.sellerId,
               operator: this.FilteringOperators.STRING_EQUAL,
             },
+            this.filteredStatus
+              ? {
+                  property: "status",
+                  value: this.filteredStatus,
+                  operator: this.FilteringOperators.STRING_EQUAL,
+                  groupingOperator: "AND",
+                }
+              : {
+                  property: "status",
+                  value: PropertyStatusEnums.INACTIVE,
+                  operator: this.FilteringOperators.STRING_NOT_EQUAL,
+                  groupingOperator: "AND",
+                },
             {
               property: "own",
               value: this.isfilterByOwn([
@@ -1344,10 +1380,13 @@ export default {
     toggleDetails() {
       this.showDetails = !this.showDetails;
     },
-    getTitle(title){
-      if(this.getUser && (this.getUser.type == "AGENT" || (this.getUser.type == "STAFF" && this.getUser.roles.some(
-          (role) => role === StaffTypesEnums.BDE
-        )))){
+    getTitle(title) {
+      if (
+        this.getUser &&
+        (this.getUser.type == "AGENT" ||
+          (this.getUser.type == "STAFF" &&
+            this.getUser.roles.some((role) => role === StaffTypesEnums.BDE)))
+      ) {
         if (this.getUserDetails.transactionType == "RENT") {
           return "Landlord";
         } else if (this.getUserDetails.transactionType == "SELL") {
@@ -1355,10 +1394,10 @@ export default {
         } else {
           return title;
         }
-      }else{
+      } else {
         return title;
       }
-    }
+    },
   },
 };
 </script>
@@ -1399,6 +1438,4 @@ export default {
   color: #e19511 !important;
   font-weight: 700;
 }
-
-
 </style>
