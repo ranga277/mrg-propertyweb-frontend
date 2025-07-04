@@ -134,15 +134,39 @@
   <v-dialog v-model="showDialogNoAddressAssessmentNo" max-width="368px">
     <v-card class="pa-2" style="border-radius: 5px">
       <v-col
-        class="colContainerWrapper d-flex align-center justify-center pt-2"
+        class="colContainerWrapper d-flex pt-2"
         style="flex: 0"
       >
         <div
           class="mb-5"
           style="font-size: 18px; display: flex; font-weight: bold"
         >
-          Property assessment no is empty! Please update it to continue
+          Property assessment no. is empty! Please update it to continue
         </div>
+        <div class="mb-2" style="display: flex">
+          <span style="font-weight: bold; padding-right: 2px;">Note: </span> Please check the
+          following list.
+          
+        </div>
+        <div style="display: flex; flex-direction: column">
+            <span>Commission Agreement Status</span>
+            <span>Property Inspection Status</span>
+            <!-- <span>Property Grade</span> -->
+            <span
+              v-if="
+                propertyDetailObj.propertyClass == PropertyTypeEnums.LAND ||
+                propertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE
+              "
+              >Assessment Number</span
+            >
+            <span
+              v-if="
+                propertyDetailObj.propertyClass == PropertyTypeEnums.LAND ||
+                propertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE
+              "
+              >Location Verified</span
+            >
+          </div>
         <v-row
           class="rowContainerWrapper d-flex align-center justify-center"
           style="flex: 0"
@@ -161,15 +185,39 @@
   <v-dialog v-model="showDialogPropertyStatus" max-width="368px">
     <v-card class="pa-2" style="border-radius: 5px">
       <v-col
-        class="colContainerWrapper d-flex align-center justify-center pt-2"
+        class="colContainerWrapper d-flex pt-2"
         style="flex: 0"
       >
         <div
           class="mb-5"
           style="font-size: 18px; display: flex; font-weight: bold"
         >
-          {{propertyStatusFaultMsg}} Please update it to continue
+          {{ propertyStatusFaultMsg }} Please update it to continue
         </div>
+        <div class="mb-2" style="display: flex">
+          <span style="font-weight: bold; padding-right: 2px;">Note: </span> Please check the
+          following list.
+          
+        </div>
+        <div style="display: flex; flex-direction: column">
+            <span>Commission Agreement Status</span>
+            <span>Property Inspection Status</span>
+            <!-- <span>Property Grade</span> -->
+            <span
+              v-if="
+                propertyDetailObj.propertyClass == PropertyTypeEnums.LAND ||
+                propertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE
+              "
+              >Assessment Number</span
+            >
+            <span
+              v-if="
+                propertyDetailObj.propertyClass == PropertyTypeEnums.LAND ||
+                propertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE
+              "
+              >Location Verified</span
+            >
+          </div>
         <v-row
           class="rowContainerWrapper d-flex align-center justify-center"
           style="flex: 0"
@@ -193,11 +241,16 @@ import EventBus from "@/commons/EventBus";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import { mapGetters } from "vuex";
 import CommonFunctions from "@/commons/CommonFunctions";
-import { PropertyStatusEnums, UserRoleEnums } from "@/commons/enums";
+import {
+  PropertyStatusEnums,
+  PropertyTypeEnums,
+  UserRoleEnums,
+} from "@/commons/enums";
 
 export default {
   data() {
     return {
+      PropertyTypeEnums,
       btnColor: ColorVariables.mainBtnColor,
       selectedStatus: {},
       statusObj: {},
@@ -313,15 +366,19 @@ export default {
           } else if (error.response.data.fault.code == 521) {
             this.showDialogNoAddressAssessmentNo = true;
           } else if (error.response.data.fault.code == 522) {
-            this.propertyStatusFaultMsg = error.response.data.fault.description.replace("Action not allowed. ", "");
+            this.propertyStatusFaultMsg =
+              error.response.data.fault.description.replace(
+                "Action not allowed. ",
+                ""
+              );
             this.showDialogPropertyStatus = true;
           } else {
             this.Alert.error(
-            error.response
-              ? error.response.data.fault.description
-              : "Something went wrong !",
-            true
-          );
+              error.response
+                ? error.response.data.fault.description
+                : "Something went wrong !",
+              true
+            );
           }
         }
       );
@@ -343,7 +400,7 @@ export default {
                   UserRoleEnums.MANAGER,
                   UserRoleEnums.BDE,
                   UserRoleEnums.FRANCHISEE,
-                  UserRoleEnums.STAFF
+                  UserRoleEnums.STAFF,
                 ];
               } else if (
                 element.value == PropertyStatusEnums.TRANSACTION_PENDING
