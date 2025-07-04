@@ -1,7 +1,7 @@
 <template>
-  <v-expansion-panels v-model="panel" flat tile class="ga-0" density="compact" hide-details >
-    <v-expansion-panel elevation="0" density="compact" hide-details>
-      <v-expansion-panel-text class="pa-0 ma-0">
+  <v-expansion-panels v-model="panel" flat tile class="ga-0 pa-0">
+    <v-expansion-panel elevation="0">
+      <v-expansion-panel-text>
         <template v-slot:default>
           <v-card flat class="rounded-lg pa-0 ma-0" color="white" density="compact">
             <v-container fluid>
@@ -41,11 +41,11 @@
                   <v-text-field
                     variant="outlined"
                     density="compact"
-                    placeholder="Seller No"
+                    placeholder="Seller Phone"
                     bg-color="white"
                     hide-details
                     v-model="filtersData.sellerNo"
-                    label="Seller No"
+                    label="Seller Phone"
                   />
                 </v-col>
                 <v-col cols="2" md="2.4">
@@ -178,22 +178,24 @@
                 </v-col>
               </v-row>
 
-              <v-row class="d-flex align-center">
-                  Order By :
-                  <v-checkbox 
-                  label="Status" 
-                  v-model="filtersData.orderBy" 
-                  multiple 
-                  :value="'p.status'" 
-                  density="compact" 
-                  hide-details></v-checkbox>
-                  <v-checkbox label="Source" v-model="filtersData.orderBy" multiple value="p.sourceType" density="compact" hide-details></v-checkbox>
-                  <!-- <v-checkbox label="Source" v-model="filtersData.orderBy" multiple :value="$route.query.type === 'HOUSE' ? 'p.status' : 'status'" density="compact" hide-details></v-checkbox> -->
-                  <v-checkbox label="Address Town" v-model="filtersData.orderBy" multiple :value="$route.query.type === 'HOUSE' ? 'h.addressTown' : 'LAND' ? 'l.addressTown' : 'au.projectName'" density="compact" hide-details></v-checkbox>
-              </v-row>
-
+             
               <!-- Buttons -->
-              <v-row justify="end">
+              <v-row justify="end" no-gutters class="mt-2" >
+                <v-col>
+                  <v-row class="d-flex align-center">
+                    Order By :
+                     <v-checkbox 
+                     label="Status" 
+                     v-model="filtersData.orderBy" 
+                     multiple 
+                     :value="'p.status'" 
+                     density="compact" 
+                     hide-details></v-checkbox>
+                     <v-checkbox label="Source" v-model="filtersData.orderBy" multiple value="p.sourceType" density="compact" hide-details></v-checkbox>
+                     <!-- <v-checkbox label="Source" v-model="filtersData.orderBy" multiple :value="$route.query.type === 'HOUSE' ? 'p.status' : 'status'" density="compact" hide-details></v-checkbox> -->
+                     <v-checkbox label="Address Town" v-model="filtersData.orderBy" multiple :value="$route.query.type === 'HOUSE' ? 'h.addressTown' : 'LAND' ? 'l.addressTown' : 'au.projectName'" density="compact" hide-details></v-checkbox>
+                  </v-row>
+                </v-col>
                 <v-btn
                   color="#ea0234"
                   variant="text"
