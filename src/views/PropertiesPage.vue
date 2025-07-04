@@ -998,6 +998,7 @@ export default {
         priceMax: "",
         startDate: "",
         endDate: "",
+        orderBy: [],
       },
       rentOrSell: "RENT",
       nextMonthAvailableCount: 0,
@@ -1273,6 +1274,21 @@ export default {
       this.filteredStatus = null;
       this.cAStatus = "";
       this.inspectionStatus = "";
+      this.filters = {
+        refNo: "",
+        sellerNo: "",
+        sellerName: "",
+        location: "",
+        landExtentMin: "",
+        landExtentMax: "",
+        areaSqftMin: "",
+        areaSqftMax: "",
+        priceMin: "",
+        priceMax: "",
+        startDate: "",
+        endDate: "",
+        orderBy: [],
+      };
       // this.resetFilters();
       this.setListDataHeaders(this.tabValue);
       this.getListData(this.tabValue);
@@ -2000,6 +2016,11 @@ export default {
         };
       }
 
+      if(this.isAccordionOpen && this.filters.orderBy.length > 0) {
+        const currentOrderBy = options.data.orderFields;
+        options.data.orderFields = this.filters.orderBy.concat(currentOrderBy);
+      }
+
       const isBDEOrFranchisee = this.checkUserPermissions([
         UserRoleEnums.BDE,
         UserRoleEnums.FRANCHISEE,
@@ -2272,6 +2293,12 @@ export default {
           orderFields: ["p.propertyId desc"],
         },
       };
+
+      if(this.isAccordionOpen && this.filters.orderBy.length > 0) {
+        const currentOrderBy = options.data.orderFields;
+         options.data.orderFields = this.filters.orderBy.concat(currentOrderBy);
+      }
+
       if (itemsPerPage == -1) {
         options = {
           data: {
@@ -3687,6 +3714,7 @@ export default {
         priceMax: null,
         startDate: null,
         endDate: null,
+        orderBy: []
       };
     },
     getAdvancedFilters() {
