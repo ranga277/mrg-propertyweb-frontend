@@ -295,13 +295,15 @@ canvas.custom-canvas {
 }
 
 .text-value-style {
-  color: rgb(196, 94, 11);
-  font-weight: bold;
+  // color: rgb(196, 94, 11);
+  // font-weight: bold;
+  font-size: 14px;
 }
 
 .text-label-style {
   font-weight: bold;
   color: black;
+  font-size: 14px;
 }
 
 // @media (-webkit-device-pixel-ratio: 1.25) {
