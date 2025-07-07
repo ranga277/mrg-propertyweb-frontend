@@ -171,6 +171,97 @@
         <span>Available List</span>
       </div>
     </v-row>
+    <div
+          style="display: flex; align-items: start; flex-direction: row"
+          class="mt-0 ml-5"
+        >
+          <div
+            class="ma-0 pa-0 mb-2"
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              flex-direction: row;
+            "
+          >
+            <div style="font-size: 14px; font-weight: bold">CA Status</div>
+            <div
+              :style="{
+                width: '16px',
+                height: '16px',
+                borderRadius: '4px',
+                backgroundColor: '#FFEB3B',
+              }"
+              class="mx-2"
+            ></div>
+            <div style="font-size: 14px" class="mr-4">Sent</div>
+            <div
+              :style="{
+                width: '16px',
+                height: '16px',
+                borderRadius: '4px',
+                backgroundColor: '#8B4000',
+              }"
+              class="mx-2"
+            ></div>
+            <div style="font-size: 14px" class="mr-4">Informed</div>
+            <div
+              :style="{
+                width: '16px',
+                height: '16px',
+                borderRadius: '4px',
+                backgroundColor: '#4CAF50',
+              }"
+              class="mx-2"
+            ></div>
+            <div style="font-size: 14px" class="mr-4">Signed</div>
+            <div style="font-size: 14px; font-weight: bold" class="ml-4 mr-2">
+              Recommended
+            </div>
+            <div
+              :style="{
+                width: '16px',
+                height: '16px',
+                borderRadius: '4px',
+                backgroundColor: '#2196F3',
+              }"
+              class="mx-2"
+            ></div>
+            <div style="font-size: 14px; font-weight: bold" class="ml-4 mr-2">
+              INCOMPLETED
+            </div>
+            <div
+              :style="{
+                width: '32px',
+                height: '16px',
+                backgroundColor: '#8B0000',
+              }"
+              class="mx-2"
+            ></div>
+            <div style="font-size: 14px; font-weight: bold" class="ml-4 mr-2">
+              Attention Required
+            </div>
+            <div
+              :style="{
+                width: '32px',
+                height: '16px',
+                backgroundColor: '#FFCCCC',
+              }"
+              class="mx-2"
+            ></div>
+            <div style="font-size: 14px; font-weight: bold" class="ml-4 mr-2">
+              Available At
+            </div>
+            <div
+              :style="{
+                width: '32px',
+                height: '16px',
+                backgroundColor: '#FFE0B2',
+              }"
+              class="mx-2"
+            ></div>
+          </div>
+        </div>
     <v-row class="rowContainerWrapper pb-3 px-3">
       <div
         style="
@@ -317,6 +408,7 @@
             <FilterAccordion
               v-if="isAccordionOpen"
               :filters="filters"
+              :filteredStatus="filteredStatus"
               :location-options="locationOptions"
               :rentOrSellSelected="rentOrSell"
               @rent-or-sell-changed="handleRentOrSell"
@@ -325,7 +417,7 @@
             />
           </div>
         </div>
-        <div
+        <!-- <div
           style="display: flex; align-items: start; flex-direction: row"
           class="mt-0 ml-5"
         >
@@ -338,7 +430,7 @@
               flex-direction: row;
             "
           >
-            <div class="" style="font-size: 14px; font-weight: bold">
+            <div  style="font-size: 14px; font-weight: bold">
               CA Status
             </div>
             <v-radio-group
@@ -351,6 +443,8 @@
               v-model="cAStatus"
               :disabled="filteredStatus === 'REGISTERED'"
               @update:modelValue="filterStatusValueChanged"
+              hide-details
+              density="compact"
             >
               <v-radio label="Sent" value="Sent" class="ma-0 pa-0"></v-radio>
               <v-radio
@@ -392,6 +486,8 @@
               density="compact"
               hide-details
               @update:modelValue="filterStatusValueChanged"
+              hide-details
+              density="compact"
             >
               <v-radio label="Done" value="Done" class="ma-0 pa-0" density="compact" hide-details inline></v-radio>
               <v-radio
@@ -411,98 +507,7 @@
               <v-radio label="All" value="" class="ma-0 pa-0" density="compact" hide-details></v-radio>
             </v-radio-group>
           </div>
-        </div>
-        <div
-          style="display: flex; align-items: start; flex-direction: row"
-          class="mt-1 ml-5"
-        >
-          <div
-            class="ma-0 pa-0 mb-2"
-            style="
-              display: flex;
-              align-items: center;
-              justify-content: space-between;
-              flex-direction: row;
-            "
-          >
-            <div style="font-size: 14px; font-weight: bold">CA Status</div>
-            <div
-              :style="{
-                width: '16px',
-                height: '16px',
-                borderRadius: '4px',
-                backgroundColor: '#FFEB3B',
-              }"
-              class="mx-2"
-            ></div>
-            <div style="font-size: 14px" class="mr-4">Sent</div>
-            <div
-              :style="{
-                width: '16px',
-                height: '16px',
-                borderRadius: '4px',
-                backgroundColor: '#8B4000',
-              }"
-              class="mx-2"
-            ></div>
-            <div style="font-size: 14px" class="mr-4">Informed</div>
-            <div
-              :style="{
-                width: '16px',
-                height: '16px',
-                borderRadius: '4px',
-                backgroundColor: '#4CAF50',
-              }"
-              class="mx-2"
-            ></div>
-            <div style="font-size: 14px" class="mr-4">Signed</div>
-            <div style="font-size: 14px; font-weight: bold" class="ml-4 mr-2">
-              Recommended
-            </div>
-            <div
-              :style="{
-                width: '16px',
-                height: '16px',
-                borderRadius: '4px',
-                backgroundColor: '#2196F3',
-              }"
-              class="mx-2"
-            ></div>
-            <div style="font-size: 14px; font-weight: bold" class="ml-4 mr-2">
-              INCOMPLETED
-            </div>
-            <div
-              :style="{
-                width: '32px',
-                height: '16px',
-                backgroundColor: '#8B0000',
-              }"
-              class="mx-2"
-            ></div>
-            <div style="font-size: 14px; font-weight: bold" class="ml-4 mr-2">
-              Attention Required
-            </div>
-            <div
-              :style="{
-                width: '32px',
-                height: '16px',
-                backgroundColor: '#FFCCCC',
-              }"
-              class="mx-2"
-            ></div>
-            <div style="font-size: 14px; font-weight: bold" class="ml-4 mr-2">
-              Available At
-            </div>
-            <div
-              :style="{
-                width: '32px',
-                height: '16px',
-                backgroundColor: '#FFE0B2',
-              }"
-              class="mx-2"
-            ></div>
-          </div>
-        </div>
+        </div> -->
         <!-- <div>Property Inspection Status</div> -->
 
         <!-- </div> -->
@@ -534,7 +539,9 @@
               class="custom-table"
               hide-default-footer
               density="compact"
+              :row-props="colorItem"
             >
+              
               <template v-slot:[`item.propertyId`]="{ item }">
                 <div
                   :style="{
@@ -775,7 +782,7 @@
                 { text: '100', value: 100 },
                 { text: '200', value: 200 },
                 { text: '500', value: 500 },
-                // { text: '1000', value: 1000 },
+                { text: '1000', value: 1000 },
                 // { text: 'All', value: -1 },
               ]"
               item-title="text"
@@ -1047,6 +1054,8 @@ export default {
       },
       rentOrSell: "RENT",
       nextMonthAvailableCount: 0,
+
+      selectedProperty: null,
     };
   },
   components: {
@@ -1063,6 +1072,7 @@ export default {
     ...mapGetters(["getUser", "getUserDetails"]),
   },
   async mounted() {
+    this.selectedProperty = localStorage.getItem("selectedId");
     EventBus.on("refresh-data-after-defaultImageUploaderOpen", this.reloadList);
     EventBus.on("new-buyer-create-emitted", this.closeBuyerDialog);
     this.setProcessing(true);
@@ -1097,8 +1107,10 @@ export default {
     ) {
       this.searchStr = this.$route.query.searchStr;
       this.filteredStatus = this.$route.query.filteredStatus;
-      this.cAStatus = this.$route.query.cAStatus;
-      this.inspectionStatus = this.$route.query.inspectionStatus;
+      this.filters.cAStatus = this.$route.query.cAStatus;
+      // this.cAStatus = this.$route.query.cAStatus;
+      // this.inspectionStatus = this.$route.query.inspectionStatus;
+      this.filters.inspectionStatus = this.$route.query.inspectionStatus;
       this.itemsPerPage = this.$route.query.itemsPerPage;
       if (this.$route.query.type != PropertyTypeEnums.APARTMENT) {
         // console.log("this.$route.query.isAccordionOpen",this.$route.query.isAccordionOpen);
@@ -1317,8 +1329,8 @@ export default {
       this.searchStr = "";
       this.currentPage = 1;
       this.filteredStatus = null;
-      this.cAStatus = "";
-      this.inspectionStatus = "";
+      this.filters.cAStatus = "";
+      this.filters.inspectionStatus = "";
       this.filters = {
         refNo: "",
         sellerNo: "",
@@ -1342,9 +1354,9 @@ export default {
     filterStatusValueChanged() {
       this.getListData(this.tabValue);
     },
-    filterCitiesValueChanged() {
-      this.getListData(this.tabValue);
-    },
+    // filterCitiesValueChanged() {
+    //   this.getListData(this.tabValue);
+    // },
     getListData(tabValue) {
       switch (tabValue) {
         case PropertyTypeEnums.APARTMENT:
@@ -1637,15 +1649,19 @@ export default {
     openSelectedRowDialog(event, row) {
       console.log("PASSING FILTERS>>>", this.filters);
       event;
-      this.$router.push({
-        // path: "/properties/" + row.item.pid + "/" + row.item.propertyClass,
+      console.log('----> ', event.ctrlKey || event.metaKey);
+      localStorage.setItem("selectedId", row.item.pid);
+      this.selectedProperty = row.item.pid;
+
+      if (event.ctrlKey || event.metaKey) {
+         const routeData = this.$router.resolve({
         name: "PropertiesDetailsPage",
         query: {
           last: "p_d",
           searchStr: this.searchStr,
           filteredStatus: this.filteredStatus,
-          cAStatus: this.cAStatus,
-          inspectionStatus: this.inspectionStatus,
+          cAStatus: this.filters.cAStatus,
+          inspectionStatus: this.filters.inspectionStatus,
           page: this.currentPage,
           itemsPerPage: this.itemsPerPage,
           isAccordionOpen: this.isAccordionOpen,
@@ -1657,6 +1673,33 @@ export default {
           class: row.item.propertyClass,
         },
       });
+      window.open(routeData.href, '_blank');
+      } else {
+
+      this.$router.push({
+        // path: "/properties/" + row.item.pid + "/" + row.item.propertyClass,
+        name: "PropertiesDetailsPage",
+        query: {
+          last: "p_d",
+          searchStr: this.searchStr,
+          filteredStatus: this.filteredStatus,
+          cAStatus: this.filters.cAStatus,
+          inspectionStatus: this.filters.inspectionStatus,
+          page: this.currentPage,
+          itemsPerPage: this.itemsPerPage,
+          isAccordionOpen: this.isAccordionOpen,
+          filters: this.filters ? JSON.stringify(this.filters) : "",
+          rentOrSell: this.rentOrSell ? this.rentOrSell : "",
+        },
+        params: {
+          id: row.item.pid,
+          class: row.item.propertyClass,
+        },
+      });
+      }
+
+     
+      
     },
     searchEnterClicked(page = 1) {
       if (typeof page === "object") {
@@ -1670,8 +1713,8 @@ export default {
       this.currentPage = 1;
       this.searchStr = "";
       this.filteredStatus = null;
-      this.cAStatus = "";
-      this.inspectionStatus = "";
+      this.filters.cAStatus = "";
+      this.filters.inspectionStatus = "";
       this.getListData(this.tabValue);
     },
     reloadList() {
@@ -1743,13 +1786,13 @@ export default {
         },
         {
           property: "p.commissionAgreementStatus",
-          value: this.cAStatus,
+          value: this.filters.cAStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
         {
           property: "p.propertyInspectionStatus",
-          value: this.inspectionStatus,
+          value: this.filters.inspectionStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
@@ -1913,13 +1956,13 @@ export default {
         },
         {
           property: "p.commissionAgreementStatus",
-          value: this.cAStatus,
+          value: this.filters.cAStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
         {
           property: "p.propertyInspectionStatus",
-          value: this.inspectionStatus,
+          value: this.filters.inspectionStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
@@ -2086,13 +2129,13 @@ export default {
         },
         {
           property: "p.commissionAgreementStatus",
-          value: this.cAStatus,
+          value: this.filters.cAStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
         {
           property: "p.propertyInspectionStatus",
-          value: this.inspectionStatus,
+          value: this.filters.inspectionStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
@@ -2228,13 +2271,13 @@ export default {
         },
         {
           property: "p.commissionAgreementStatus",
-          value: this.cAStatus,
+          value: this.filters.cAStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
         {
           property: "p.propertyInspectionStatus",
-          value: this.inspectionStatus,
+          value: this.filters.inspectionStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
@@ -2376,13 +2419,13 @@ export default {
         },
         {
           property: "p.commissionAgreementStatus",
-          value: this.cAStatus,
+          value: this.filters.cAStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
         {
           property: "p.propertyInspectionStatus",
-          value: this.inspectionStatus,
+          value: this.filters.inspectionStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
@@ -2518,13 +2561,13 @@ export default {
         },
         {
           property: "p.commissionAgreementStatus",
-          value: this.cAStatus,
+          value: this.filters.cAStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
         {
           property: "p.propertyInspectionStatus",
-          value: this.inspectionStatus,
+          value: this.filters.inspectionStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
@@ -3059,13 +3102,13 @@ export default {
         },
         {
           property: "p.commissionAgreementStatus",
-          value: this.cAStatus,
+          value: this.filters.cAStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
         {
           property: "p.propertyInspectionStatus",
-          value: this.inspectionStatus,
+          value: this.filters.inspectionStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
@@ -3229,13 +3272,13 @@ export default {
         },
         {
           property: "p.commissionAgreementStatus",
-          value: this.cAStatus,
+          value: this.filters.cAStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
         {
           property: "p.propertyInspectionStatus",
-          value: this.inspectionStatus,
+          value: this.filters.inspectionStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
@@ -3400,13 +3443,13 @@ export default {
         },
         {
           property: "p.commissionAgreementStatus",
-          value: this.cAStatus,
+          value: this.filters.cAStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
         {
           property: "p.propertyInspectionStatus",
-          value: this.inspectionStatus,
+          value: this.filters.inspectionStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
@@ -3570,13 +3613,13 @@ export default {
         },
         {
           property: "p.commissionAgreementStatus",
-          value: this.cAStatus,
+          value: this.filters.cAStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
         {
           property: "p.propertyInspectionStatus",
-          value: this.inspectionStatus,
+          value: this.filters.inspectionStatus,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
@@ -4084,6 +4127,17 @@ export default {
       console.log("HHHHHHH", value);
       this.rentOrSell = value;
     },
+    colorItem(item){
+      // console.log('colorItem', item);
+      if(item && this.selectedProperty){
+        return item.internalItem.raw.pid === this.selectedProperty ? {
+          class: {
+            'selected-row': true,
+          },
+        } : {};
+      }
+      
+    }
   },
 };
 </script>
@@ -4100,4 +4154,12 @@ export default {
 .small-radio-labels ::v-deep(.v-label) {
   font-size: 14px;
 }
+
+</style>
+
+<style>
+.selected-row{
+  background-color: #6d9ced !important;  
+}
+
 </style>

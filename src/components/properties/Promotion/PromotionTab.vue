@@ -5850,14 +5850,15 @@
                 <!-- <v-btn color="#B12721" @click="copyAdContentToClipboard">Copy Ad Content</v-btn> -->
               </div>
 
-              <quill-editor
+              <!-- <quill-editor
                 v-model:content="editor"
                 ref="qeditor"
                 :content-type="'html'"
                 theme="snow"
                 style="min-height: 200px"
                 :read-only="!canUpdate"
-              />
+              /> -->
+              <TipTap v-model="editorHtml" :readOnlyEditor="!canUpdate" @update:text="editorText = $event" />
             </div>
           </div>
         </v-form>
@@ -6259,7 +6260,8 @@ import PdfViewerDialog from "@/components/mediaViewers/PdfViewerDialog.vue";
 import { CommonEnums, RichTextEditorEnums } from "@/commons/enums";
 import AdContentPopup from "./AdContentPopup.vue";
 //import PropertyInfoComponent from "@/components/properties/PropertyInfoComponent.vue";
-import { QuillEditor } from "@vueup/vue-quill";
+// import { QuillEditor } from "@vueup/vue-quill";
+import TipTap from "@/components/TipTap.vue";
 import AddToCommunicationTrailDrawer from "./AddToCommunicationTrailDrawer.vue";
 import { mapGetters } from "vuex";
 import { VueDraggable } from "vue-draggable-plus";
@@ -6412,6 +6414,8 @@ export default {
       tabType: { INFO: "INFO" },
       selectedItem: "",
       editor: null,
+      editorHtml: null,
+      editorText: null,
       hideContactInfo: false,
       NotifyAgentDialog: false,
       agentEmail: "",
@@ -6721,7 +6725,8 @@ export default {
     ImageViewerDialog,
     //RichTextEditorPopup,
     //PropertyInfoComponent,
-    QuillEditor,
+    // QuillEditor,
+    TipTap,
     AdContentPopup,
     AddToCommunicationTrailDrawer,
     VueDraggable,
@@ -8038,7 +8043,8 @@ export default {
           } else {
             this.dates = [];
           }
-          this.editor = this.promotionObj.adContent.text;
+          // this.editor = this.promotionObj.adContent.text;
+          this.editorHtml = this.promotionObj.adContent.text;
           this.prevHeading = this.promotionObj.adContent.heading;
           this.prevLink = this.promotionObj.adContent.link
             ? this.promotionObj.adContent.link
@@ -8584,23 +8590,48 @@ export default {
       //this.checkIsPropertyImage();
     },
     addPropertyImageToAttchments() {
-      this.selectedPropertyImages.forEach((item) => {
-        // Check if the item already exists in attachments
-        const exists = this.attachments.some(
-          (attachment) => attachment.documentId === item.documentId // Adjust property name based on your object structure
-        );
+      // Add selected images if not already in attachments
+  this.selectedPropertyImages.forEach((item) => {
+    const exists = this.attachments.some(
+      (attachment) => attachment.documentId === item.documentId
+    );
 
-        if (!exists) {
-          console.log("Adding new item:", item);
-          this.attachments.push(item);
-          this.isattachnemt = true;
-        } else {
-          console.log("Item already exists, skipping:", item);
-        }
-      });
-      //this.selectedPropertyImages = [];
-      //this.checkIsPropertyImage();
-      this.viewPropertyImagesDialog = false;
+    if (!exists) {
+      console.log("Adding new item:", item);
+      this.attachments.push(item);
+      this.isattachnemt = true;
+    } else {
+      console.log("Item already exists, skipping:", item);
+    }
+  });
+
+  // Remove attachments that:
+  // - Are property images
+  // - BUT not in selectedPropertyImages
+  for (let i = this.attachments.length - 1; i >= 0; i--) {
+    const attachment = this.attachments[i];
+
+    let isPropertyImage = false;
+    this.propertyImages.forEach((image) => {
+      if (image.documentId === attachment.documentId) {
+        isPropertyImage = true;
+      }
+    });
+
+    let isSelectedPropertyImage = false;
+    this.selectedPropertyImages.forEach((selected) => {
+      if (selected.documentId === attachment.documentId) {
+        isSelectedPropertyImage = true;
+      }
+    });
+
+    if (isPropertyImage && !isSelectedPropertyImage) {
+      console.log("Removing attachment:", attachment);
+      this.attachments.splice(i, 1);
+    }
+  }
+
+  this.viewPropertyImagesDialog = false;
     },
 
     handleSelection(item, isSelected) {
@@ -8608,6 +8639,9 @@ export default {
         this.selectedPropertyImages.push(item);
       } else {
         this.selectedPropertyImages = this.selectedPropertyImages.filter(
+          (i) => i.id !== item.id
+        );
+        this.OrderedAttachments = this.OrderedAttachments.filter(
           (i) => i.id !== item.id
         );
       }
@@ -9032,12 +9066,14 @@ export default {
         this.formattedTempPublishingCost.replace(/[^0-9,]/g, "");
     },
     cancelAdTemplateDialog() {
-      this.editor = this.promotionObj.adContent.text;
+      // this.editor = this.promotionObj.adContent.text;
+      this.editorHtml = this.promotionObj.adContent.text;
       this.adTemplateDialog = false;
     },
     saveAdTemplateDialog() {
       this.isAdContentTextChanged = true;
-      this.promotionObj.adContent.text = this.editor;
+      // this.promotionObj.adContent.text = this.editor;
+      this.promotionObj.adContent.text = this.editorHtml;
       this.adTemplateDialog = false;
     },
     async sendEmail() {
@@ -9648,7 +9684,8 @@ export default {
     // },
     copyAdContentToClipboard() {
       try {
-        const html = this.editor;
+        // const html = this.editor;
+        const html = this.editorHtml;
         if (!html) {
           alert("Editor is empty!");
           return;

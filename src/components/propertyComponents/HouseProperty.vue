@@ -4713,6 +4713,55 @@
         </v-col>
       </v-card>
     </v-dialog>
+
+
+    <v-dialog
+      v-model="showUpdatedDataDialog"
+      scrollable  
+      persistent :overlay="false"
+      width="80vw"
+      height="80vh"
+      transition="dialog-transition"
+    >
+      <v-card class="pa-2" style="border-radius: 5px">
+        <v-col
+        >
+          <div
+            class="mb-5"
+            style="font-size: 18px; display: flex; font-weight: bold"
+          >
+            Updated Data
+          </div>
+            <v-row
+              v-for="(item, index) in changedData"
+              :key="index"
+              style="border-bottom: 1px solid gainsboro;"
+            >
+              <v-col cols="3"><span style="font-weight: bold;">{{ item.key }}:</span></v-col>
+                    <v-col>
+                      <span>
+                        {{item.oldValue }}
+                      </span>
+                    </v-col>
+                    <v-col cols="1"><span style="color: green; font-weight: bold"> ➔ </span></v-col>
+                    <v-col>
+                      <span style="color: green">
+                      {{item.newValue}}</span>
+                    </v-col>
+            </v-row>
+        </v-col>
+        <v-card-actions>
+          <v-btn
+              color="white"
+              class="active-button pl-8 pr-8 mx-2"
+              @click="closeUpdatedValuesDialog();"
+            >
+              Close and Go back
+            </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+
   </div>
 </template>
 
@@ -4736,6 +4785,8 @@ import { mapGetters } from "vuex";
 import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json";
 import currencyCodes from "currency-codes";
 import StarRatingComponent from "@/components/utils/StarRatingComponent.vue";
+// import _ from "lodash";
+import PropertyValidation from "@/utils/PropertyValidation.js";
 
 export default {
   data() {
@@ -4985,6 +5036,9 @@ export default {
       sellerObj: {},
       // prevPromotionalTargetBudget: 0,
       // prevPromotionDeadline: null,
+
+      showUpdatedDataDialog: false,
+      changedData: [],
     };
   },
   computed: {
@@ -5655,6 +5709,7 @@ export default {
             CommonEnums.HOUSE_OUTDOOR_AND_INFRASTRUCTURE
           );
           this.getCommon("EDIT", CommonEnums.HOUSE_ADDITIONAL_FEATURES);
+          this.tempRequestObj = JSON.parse(JSON.stringify(this.requestObj));
           this.setProcessing(false);
         },
         (err) => {
@@ -5664,8 +5719,13 @@ export default {
       );
     },
     update() {
-      this.$refs.formHouseProperty.validate();
-      this.scrollIntoErrorField();
+      console.log('UPDATE Called');
+      try {
+        this.$refs.formHouseProperty.validate();
+        this.scrollIntoErrorField();
+      } catch (error) {
+        console.error("Validation error:", error);
+      }
       if (
         /^\d+(?:-\d+)?$/.test(this.idValue) &&
         this.requestObj.sellerId &&
@@ -5736,7 +5796,7 @@ export default {
               if (this.requestObj.propertyGrade !== this.prevPropertyGrade) {
                 const type = "Property Grade Updated";
                 const comment =
-                  "Property Grade changed to " + this.requestObj.propertyGrade;
+                  "Property Grade changed to " + this.requestObj.propertyGrade + "* Stars";
                 const time = Math.floor(new Date().getTime() / 1000);
                 this.createCommunicationTrail(type, comment, time);
               }
@@ -5772,10 +5832,12 @@ export default {
               //   const time = Math.floor(new Date().getTime() / 1000);
               //   this.createCommunicationTrail(type, comment, time);
               // }
-              this.goToBackPage();
+              // this.goToBackPage();
+              this.validateAllData();
               this.setProcessing(false);
             },
             (err) => {
+              console.log(err);
               this.Alert.error(err.response.data.fault.description, true);
               this.setProcessing(false);
             }
@@ -7695,18 +7757,18 @@ export default {
         this.commissionAgreementInformedMethodError = false;
       }
     },
-    createCommunicationTrail(type, comment, time) {
+    createCommunicationTrail(action, comment, time, {type = "Self"} = {}) {
       this.setProcessing(true);
       const options = {
         data: {
           propertyId: this.requestObj.pid,
-          type: "Self",
+          type: type,
           // ownerId: this.propertyDetailObj.sellerId,
 
           // ownerName: this.propertyDetailObj.sellerName,
           ownerId: this.getUser.id,
           ownerName: this.getUserDetails.fullName,
-          action: type,
+          action: action,
           comment: comment,
           actionAt: time,
           attachments: [],
@@ -7737,14 +7799,88 @@ export default {
       return CommonFunctions.getReadableDateTime(timestamp);
     },
 
-    convertStringToNumber(value) {
-      if (value) {
-        const numberValue = parseFloat(value.replace(/,/g, ""));
-        return isNaN(numberValue) ? 0 : numberValue;
+    validateAllData(){
+
+      try {
+        let changedData = [];
+  
+        const validation = new PropertyValidation(
+          "HOUSE",
+        );
+        changedData =  validation.validateHouse(
+          this.requestObj,
+          this.tempRequestObj,
+          {
+            filterCategoryList : this.filterCategoryList,
+            applicationList : this.applicationList,
+            conditionList : this.conditionList,
+            directionList : this.directionList,
+            solarTypeList : this.solarTypeList,
+            categoryList : this.categoryList,
+          }
+        );
+        
+        this.changedData = changedData;
+        this.showUpdatedDataDialog = true;
+        
+      } catch (error) {
+        console.error("Validation Error:", error);
+        this.Alert.error("Validation failed: " + error.message, true);
+        this.showUpdatedDataDialog = false;
+        this.goToBackPage();
       }
-      return 0;
+      
     },
-     goToLocation(locationLatitude, locationLongitude) {
+
+    closeUpdatedValuesDialog(){
+
+      let price;
+
+      if(this.requestObj.rentOrSell == 'SELL'){
+        price = this.changedData.filter((e) => e.key === "Price");
+      } else {
+        price = this.changedData.filter((e) => e.key === "Rent Fee");
+      }
+
+      this.changedData = this.changedData.filter((e) => e.key !== "Price" && e.key !== "Rent Fee");
+
+      console.log('price', price,'\n ->', this.changedData);
+
+      if(this.changedData.length > 0){
+        const action = "Property Details Updated";
+        const comment = this.changedData.map(
+          (item) => `${item.key} changed from ${item.oldValue} to ${item.newValue}`
+        ).join(", \n");
+  
+        this.createCommunicationTrail(
+          action,
+          comment,
+          Math.floor(new Date().getTime() / 1000),
+          {type: "System"}
+        );
+      }
+
+    
+      if(price.length > 0) {
+
+        const action = this.requestObj.rentOrSell == 'SELL' ? "Price Changed" : "Rent Fee Changed";
+        const comment = `${ this.requestObj.rentOrSell == 'SELL' ? 'Price' : 'Rent Fee'} changed from ${price[0].oldValue} to ${price[0].newValue}`;
+
+        this.createCommunicationTrail(
+          action,
+          comment,
+          Math.floor(new Date().getTime() / 1000),
+          {type: "System"}
+        );
+
+      }
+
+      this.showUpdatedDataDialog = false
+      this.goToBackPage();
+
+    },
+
+    goToLocation(locationLatitude, locationLongitude) {
       if (!locationLatitude || !locationLongitude) {
         console.error("Invalid latitude or longitude");
         return;

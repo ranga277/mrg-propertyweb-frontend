@@ -213,9 +213,49 @@
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Seller Mobile</div>
         </v-col>
-        <v-col class="pa-0" cols="12" md="10">
+        <v-col class="pa-0" cols="12" md="2">
           <div class="text-value-style">
-            : {{ dataObj.sellerMobile ? dataObj.sellerMobile : "---" }}
+            :
+            {{ dataObj.sellerMobile ? dataObj.sellerMobile : "---" }}
+          </div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="3">
+          <div class="text-value-style">
+            <span
+              v-if="
+                sellerObj.otherContactNumbers &&
+                sellerObj.otherContactNumbers.length >= 1 &&
+                sellerObj.otherContactNumbers[0].contactNumber
+              "
+            >
+              Other Number 1:
+              {{ sellerObj.otherContactNumbers[0].contactNumber }}
+            </span>
+          </div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="3">
+          <div class="text-value-style">
+            <span
+              v-if="
+                sellerObj.otherContactNumbers &&
+                sellerObj.otherContactNumbers.length >= 2 &&
+                sellerObj.otherContactNumbers[0].contactNumber
+              "
+            >
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Other Number 2:
+              {{ sellerObj.otherContactNumbers[1].contactNumber }}
+            </span>
+          </div>
+        </v-col>
+      </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0" cols="12" md="2">
+          <div class="text-label-style">Seller Email</div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="2">
+          <div class="text-value-style">
+            :
+            {{ sellerObj.emails && sellerObj.emails.length >= 1 ? sellerObj.emails[0].name : "---" }}
           </div>
         </v-col>
       </v-row>
