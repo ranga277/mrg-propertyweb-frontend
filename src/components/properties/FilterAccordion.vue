@@ -175,9 +175,88 @@
                 </v-col>
               </v-row>
 
-             
+              <v-row>
+                <div
+                  style="display: flex; align-items: start; flex-direction: row"
+                >
+                  <div
+                    class="ma-0 pa-0"
+                    style="
+                      display: flex;
+                      align-items: center;
+                      justify-content: space-between;
+                      flex-direction: row;
+                    "
+                  >
+                    <div  style="font-size: 14px; font-weight: bold">
+                      CA Status
+                    </div>
+                    <v-radio-group
+                      color="red-darken-3"
+                      inline
+                      class="small-radio-labels ma-0 pa-0"
+                      style="font-size: 14px"
+                      v-model="filtersData.cAStatus"
+                      :disabled="filteredStatus === 'REGISTERED'"
+                      @update:modelValue="filterStatusValueChanged"
+                      hide-details
+                      density="compact"
+                    >
+                      <v-radio label="Sent" value="Sent" class="ma-0 pa-0"></v-radio>
+                      <v-radio
+                        label="Informed"
+                        value="Informed"
+                        class="ma-0 pa-0"
+                      ></v-radio>
+                      <v-radio
+                        label="Signed"
+                        value="Signed"
+                        class="ma-0 pa-0"
+                      ></v-radio>
+                      <v-radio label="All" value="" class="ma-0 pa-0"></v-radio>
+                    </v-radio-group>
+                  </div>
+                  <div
+                    div
+                    class="ma-0 pa-0 ml-8"
+                    style="
+                      display: flex;
+                      align-items: center;
+                      justify-content: space-between;
+                      flex-direction: row;
+                    "
+                  >
+                    <div style="font-size: 14px; font-weight: bold">
+                      Inspection
+                    </div>
+                    <v-radio-group
+                      color="red-darken-3"
+                      inline
+                      class="small-radio-labels"
+                      style="font-size: 14px"
+                      v-model="filtersData.inspectionStatus"
+                      @update:modelValue="filterStatusValueChanged"
+                      hide-details
+                      density="compact"
+                    >
+                      <v-radio label="Done" value="Done" class="ma-0 pa-0"></v-radio>
+                      <v-radio
+                        label="Dispense With"
+                        value="Dispense With"
+                        class="ma-0 pa-0"
+                      ></v-radio>
+                      <v-radio
+                        label="Required"
+                        value="Required"
+                        class="ma-0 pa-0"
+                      ></v-radio>
+                      <v-radio label="All" value="" class="ma-0 pa-0"></v-radio>
+                    </v-radio-group>
+                  </div>
+                </div>
+              </v-row>
               <!-- Buttons -->
-              <v-row justify="end" no-gutters class="mt-2" >
+              <v-row class="mt-2" >
                 <v-col>
                   <v-row class="d-flex align-center">
                     Order By :
@@ -191,29 +270,33 @@
                      <v-checkbox label="Source" v-model="filtersData.orderBy" multiple value="p.sourceType" density="compact" hide-details></v-checkbox>
                      <!-- <v-checkbox label="Source" v-model="filtersData.orderBy" multiple :value="$route.query.type === 'HOUSE' ? 'p.status' : 'status'" density="compact" hide-details></v-checkbox> -->
                      <v-checkbox label="Address Town" v-model="filtersData.orderBy" multiple :value="$route.query.type === 'HOUSE' ? 'h.addressTown' : 'LAND' ? 'l.addressTown' : 'au.projectName'" density="compact" hide-details></v-checkbox>
+                     <v-checkbox label="Last Update At" v-model="filtersData.orderBy" multiple value="p.updatedAt desc" density="compact" hide-details></v-checkbox>
                   </v-row>
                 </v-col>
-                <v-btn
-                  color="#ea0234"
-                  variant="text"
-                  class="mr-3"
-                  @click="
-                    refNo = '';
-                    $emit('reset');
-                  "
-                >
-                  <v-icon left style="color: #ea0234" class="pr-2"
-                    >mdi-replay</v-icon
+                <v-col cols="3" >
+                  <v-btn
+                    color="#ea0234"
+                    variant="text"
+                    class="mr-3"
+                    @click="
+                      refNo = '';
+                      $emit('reset');
+                    "
                   >
-                  Reset
-                </v-btn>
-                <v-btn
-                  color="primary"
-                  variant="flat"
-                  @click="emitFilterData();"
-                >
-                  <v-icon left>mdi-check</v-icon> Apply
-                </v-btn>
+                    <v-icon left style="color: #ea0234" class="pr-2"
+                      >mdi-replay</v-icon
+                    >
+                    Reset
+                  </v-btn>
+                  <v-btn
+                    color="primary"
+                    variant="flat"
+                    @click="emitFilterData();"
+                  >
+                    <v-icon left>mdi-check</v-icon> Apply
+                  </v-btn>
+
+                </v-col>
               </v-row>
             </v-container>
           </v-card>
@@ -234,6 +317,7 @@ export default {
     filters: Object,
     locationOptions: Array,
     rentOrSellSelected: String,
+    filteredStatus: String,
   },
   data() {
     return {
@@ -320,11 +404,11 @@ export default {
     emitFilterData() {
       let sortingOrder = [];
       if(this.$route.query.type === 'HOUSE'){
-        sortingOrder = ['p.status','p.sourceType','h.addressTown'];
+        sortingOrder = ['p.status','p.sourceType','h.addressTown', 'p.updatedAt desc'];
       } else if(this.$route.query.type === 'LAND'){
-        sortingOrder = ['p.status','p.sourceType','l.addressTown'];
+        sortingOrder = ['p.status','p.sourceType','l.addressTown','p.updatedAt desc'];
       } else {
-        sortingOrder = ['p.status','p.sourceType','au.projectName'];
+        sortingOrder = ['p.status','p.sourceType','au.projectName','p.updatedAt desc'];
       }
       this.filtersData.orderBy.sort((a, b) => {
         return sortingOrder.indexOf(a) - sortingOrder.indexOf(b);
@@ -332,6 +416,9 @@ export default {
       this.$emit('apply', this.filtersData)
       
     },
+    filterStatusValueChanged(){
+       this.$emit('apply', this.filtersData)
+    }
   },
 };
 </script>
