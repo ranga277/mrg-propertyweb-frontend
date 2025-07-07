@@ -144,6 +144,35 @@
                       >
                     </v-col>
                   </v-row>
+                  <v-row class="rowContainerWrapper pt-2">
+                    <v-col class="pa-0" cols="12" md="2">
+                      <div class="pb-2">Town</div>
+                    </v-col>
+                    <v-col class="pa-0" cols="12" md="3">
+                      <v-autocomplete
+                        v-model="requestObj.addressTown"
+                        hide-details
+                        density="compact"
+                        variant="outlined"
+                        :items="townsList"
+                        placeholder="Select Town"
+                      >
+                      </v-autocomplete>
+                    </v-col>
+                    <v-col
+                      class="py-0"
+                      cols="12"
+                      md="2"
+                      style="align-self: center"
+                    >
+                      <v-icon
+                        :color="primaryColor"
+                        size="40"
+                        @click="addNewItem('Towns', false, false)"
+                        >mdi-plus</v-icon
+                      >
+                    </v-col>
+                  </v-row>
                   <v-row class="rowContainerWrapper align-center">
                     <v-col class="pa-0" cols="12" md="2">
                       <div>Additional Notes</div>
@@ -1103,11 +1132,7 @@
                       </div>
 
                       <div
-                      v-if="
-                              checkUserPermissions([
-                                UserRoleEnums.CEO
-                              ])
-                            "
+                        v-if="checkUserPermissions([UserRoleEnums.CEO])"
                         :style="{ color: primaryColor }"
                         style="display: flex; cursor: pointer"
                         @click="addNewItem('Common Facility')"
@@ -1157,11 +1182,7 @@
                       </div>
 
                       <div
-                      v-if="
-                              checkUserPermissions([
-                                UserRoleEnums.CEO
-                              ])
-                            "
+                        v-if="checkUserPermissions([UserRoleEnums.CEO])"
                         :style="{ color: primaryColor }"
                         style="display: flex; cursor: pointer"
                         @click="addNewItem('Recreational Facility')"
@@ -1444,7 +1465,6 @@
                             Tower Based Facilities
 
                             <div
-                            
                               :style="{ color: primaryColor }"
                               style="display: flex; cursor: pointer"
                               @click="
@@ -1566,7 +1586,7 @@
           class="mb-5"
           style="font-size: 18px; display: flex; font-weight: bold"
         >
-          Already exsists in {{ExistingFeature}}!
+          Already exsists in {{ ExistingFeature }}!
         </div>
         <div
           class="mb-5"
@@ -1604,11 +1624,14 @@ import Service from "@/services/api.service";
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
 import AddItemDialog from "@/components/AddItemDialogComponent.vue";
 import { mapActions } from "vuex";
+import { mapGetters } from "vuex";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
-import { CommonEnums } from "@/commons/enums";
+import { CommonEnums, UserRoleEnums } from "@/commons/enums";
+import CommonFunctions from "@/commons/CommonFunctions";
 export default {
   data() {
     return {
+      UserRoleEnums,
       primaryColor: ColorVariables.mainTxtColor,
       noOfTowers: 0,
       requestObj: {
@@ -1859,9 +1882,11 @@ export default {
       featureExistsData: {},
       ExistingFeature: "",
       includedTowerBasedFacilities: false,
+      townsList: []
     };
   },
   computed: {
+    ...mapGetters(["getUser", "getUserDetails"]),
     computedLocation() {
       if (
         this.requestObj.province &&
@@ -1897,6 +1922,7 @@ export default {
   created() {
     this.setNoOfTowers();
     this.setType();
+    this.getCommon("BOTH", CommonEnums.HOUSE_ADDRESS_TOWNS);
     if (this.id != "x") {
       this.getProjectDetails(this.id);
     } else {
@@ -1917,9 +1943,14 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
-    addNewItem(type, isDistanceAvailable = false) {
+    addNewItem(
+      type,
+      isDistanceAvailable = false,
+      isDescriptionAvailable = true
+    ) {
       this.addItemObj.title = type;
       this.addItemObj.showDistance = isDistanceAvailable;
+      this.addItemObj.showDescription = isDescriptionAvailable;
       this.viewDialog = true;
     },
     addNewTowerFacility(type, idx) {
@@ -1950,40 +1981,39 @@ export default {
             );
           } else {
             if (
-          this.requestObj.commonFacilities.some(
-            (feature) =>
-              feature.name.toLowerCase().replace(/\s+/g, "") ===
-              val.trim().toLowerCase().replace(/\s+/g, "")
-          )
-        ) {
-          var existsInOther = true;
-          this.ExistingFeature = "Common Facilities";
-        } else if (
-          this.requestObj.additionalFeatures.some(
-            (feature) =>
-              feature.name.toLowerCase().replace(/\s+/g, "") ===
-              val.trim().toLowerCase().replace(/\s+/g, "")
-          )
-        ) {
-          existsInOther = true;
-          this.ExistingFeature = "Recreational Features";
-        }
-        if (existsInOther) {
-          this.showFeatureExistsConfirmDialog = true;
-          // this.Alert.error("Already Existing in another feature list!", true);
-          this.featureExistsData.name = val;
-          this.featureExistsData.type = "Tower Based Facility";
-          this.setProcessing(false);
-        } else {
-          console.log(val, this.selectedTowerIdx);
-            this.requestObj.towers[this.selectedTowerIdx].features.push({
-              name: val,
-              selected: true,
-              checkBoxVisible: true,
-            });
-            this.includedTowerBasedFacilities = true;
-        }
-            
+              this.requestObj.commonFacilities.some(
+                (feature) =>
+                  feature.name.toLowerCase().replace(/\s+/g, "") ===
+                  val.trim().toLowerCase().replace(/\s+/g, "")
+              )
+            ) {
+              var existsInOther = true;
+              this.ExistingFeature = "Common Facilities";
+            } else if (
+              this.requestObj.additionalFeatures.some(
+                (feature) =>
+                  feature.name.toLowerCase().replace(/\s+/g, "") ===
+                  val.trim().toLowerCase().replace(/\s+/g, "")
+              )
+            ) {
+              existsInOther = true;
+              this.ExistingFeature = "Recreational Features";
+            }
+            if (existsInOther) {
+              this.showFeatureExistsConfirmDialog = true;
+              // this.Alert.error("Already Existing in another feature list!", true);
+              this.featureExistsData.name = val;
+              this.featureExistsData.type = "Tower Based Facility";
+              this.setProcessing(false);
+            } else {
+              console.log(val, this.selectedTowerIdx);
+              this.requestObj.towers[this.selectedTowerIdx].features.push({
+                name: val,
+                selected: true,
+                checkBoxVisible: true,
+              });
+              this.includedTowerBasedFacilities = true;
+            }
           }
           break;
         case "Common Facility":
@@ -2037,6 +2067,10 @@ export default {
             distance: dst,
           });
           break;
+        case "Towns":
+          this.createCommonValidate(val, CommonEnums.HOUSE_ADDRESS_TOWNS);
+
+          break;
         default:
           break;
       }
@@ -2049,32 +2083,27 @@ export default {
     },
     confirmFeatureExistsConfirmDialog() {
       this.setProcessing(true);
-      
-      
-        setTimeout(() => {
+
+      setTimeout(() => {
         this.showFeatureExistsConfirmDialog = false;
-        if(this.featureExistsData.type == "Tower Based Facility") {
-        console.log(this.featureExistsData.name, this.selectedTowerIdx);
-            this.requestObj.towers[this.selectedTowerIdx].features.push({
-              name: this.featureExistsData.name,
-              selected: true,
-              checkBoxVisible: true,
-            });
-            this.includedTowerBasedFacilities = true;
-            
-      }
-      else {
-        this.createCommon(
-          this.featureExistsData.name,
-          this.featureExistsData.type
-        );
-      }
-        
+        if (this.featureExistsData.type == "Tower Based Facility") {
+          console.log(this.featureExistsData.name, this.selectedTowerIdx);
+          this.requestObj.towers[this.selectedTowerIdx].features.push({
+            name: this.featureExistsData.name,
+            selected: true,
+            checkBoxVisible: true,
+          });
+          this.includedTowerBasedFacilities = true;
+        } else {
+          this.createCommon(
+            this.featureExistsData.name,
+            this.featureExistsData.type
+          );
+        }
+
         this.setProcessing(false);
         this.featureExistsData = {};
       }, 500);
-      
-      
     },
     closeFeatureExistsConfirmDialog() {
       this.showFeatureExistsConfirmDialog = false;
@@ -2177,6 +2206,11 @@ export default {
         (res) => {
           // console.log(res.data);
           var data = res.data;
+          if (type == CommonEnums.HOUSE_ADDRESS_TOWNS) {
+            if (mode == "BOTH") {
+              this.townsList = data;
+            }
+          }
           if (type == CommonEnums.APARTMENT_PROJECT_COMMON_FACILITIES) {
             for (let index = 0; index < data.length; index++) {
               const element = data[index];
@@ -2264,7 +2298,12 @@ export default {
       var exists = false;
       var existsInOther = false;
 
-      if (type == CommonEnums.APARTMENT_PROJECT_COMMON_FACILITIES) {
+      if (type == CommonEnums.HOUSE_ADDRESS_TOWNS) {
+        exists = this.townsList.some(
+          (feature) =>
+            feature.toLowerCase().replace(/\s+/g, "") === normalizedFeature
+        );
+      } else if (type == CommonEnums.APARTMENT_PROJECT_COMMON_FACILITIES) {
         exists = this.requestObj.commonFacilities.some(
           (feature) =>
             feature.name.toLowerCase().replace(/\s+/g, "") === normalizedFeature
@@ -2286,12 +2325,16 @@ export default {
 
       if (exists) {
         // console.log("------FEATURE EXISTS------");
-
-        this.Alert.error(
+        if (type == CommonEnums.HOUSE_ADDRESS_TOWNS) {
+          this.Alert.error("Already Existing in Towns !", true);
+        }
+        else {
+          this.Alert.error(
           "Alredy Existing in " + this.getReadableFeatureKey(type) + " !",
           true
         );
-
+        }
+        
         this.setProcessing(false);
       } else {
         // (this.requestObj.towers[this.selectedTowerIdx].features.length != 0) && (this.requestObj.towers[this.selectedTowerIdx].features.some(
@@ -2317,13 +2360,13 @@ export default {
         ) {
           existsInOther = true;
           this.ExistingFeature = "Recreational Features";
-        }
-        else if (
-          (this.includedTowerBasedFacilities == true) && (this.requestObj.towers[this.selectedTowerIdx].features.some(
-          (feature) =>
-            feature.name.toLowerCase().replace(/\s+/g, "") ===
-            normalizedFeature
-        ))
+        } else if (
+          this.includedTowerBasedFacilities == true &&
+          this.requestObj.towers[this.selectedTowerIdx].features.some(
+            (feature) =>
+              feature.name.toLowerCase().replace(/\s+/g, "") ===
+              normalizedFeature
+          )
         ) {
           existsInOther = true;
           this.ExistingFeature = "Tower Based Facilities";
@@ -2526,6 +2569,9 @@ export default {
         return true;
       }
       e.preventDefault();
+    },
+    checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },
   },
 };

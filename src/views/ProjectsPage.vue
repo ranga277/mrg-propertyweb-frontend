@@ -448,6 +448,7 @@ export default {
         { title: "Contractor", key: "contractor" },
         { title: "Developer", key: "company" },
         { title: "Address", key: "address" },
+        { title: "Town", key: "addressTown" },
         { title: "Area / City", key: "locationCity" },
         // { title: "Status", key: "status" },
         { title: "Created At", key: "createdAtReadable" },
@@ -524,6 +525,7 @@ export default {
             { title: "Contractor", key: "contractor" },
             { title: "Developer", key: "company" },
             { title: "Address", key: "address" },
+            { title: "Town", key: "addressTown" },
             // { title: "Status", key: "status" },
             { title: "Created At", key: "createdAtReadable" },
           ];
@@ -539,6 +541,7 @@ export default {
             { title: "Contractor", key: "contractor" },
             { title: "Developer", key: "company" },
             { title: "Address", key: "address" },
+            { title: "Town", key: "addressTown" },
             // { title: "Status", key: "status" },
             { title: "Created At", key: "createdAtReadable" },
           ];
