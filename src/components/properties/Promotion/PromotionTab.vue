@@ -5850,14 +5850,15 @@
                 <!-- <v-btn color="#B12721" @click="copyAdContentToClipboard">Copy Ad Content</v-btn> -->
               </div>
 
-              <quill-editor
+              <!-- <quill-editor
                 v-model:content="editor"
                 ref="qeditor"
                 :content-type="'html'"
                 theme="snow"
                 style="min-height: 200px"
                 :read-only="!canUpdate"
-              />
+              /> -->
+              <TipTap v-model="editorHtml" :readOnlyEditor="!canUpdate" @update:text="editorText = $event" />
             </div>
           </div>
         </v-form>
@@ -6259,7 +6260,8 @@ import PdfViewerDialog from "@/components/mediaViewers/PdfViewerDialog.vue";
 import { CommonEnums, RichTextEditorEnums } from "@/commons/enums";
 import AdContentPopup from "./AdContentPopup.vue";
 //import PropertyInfoComponent from "@/components/properties/PropertyInfoComponent.vue";
-import { QuillEditor } from "@vueup/vue-quill";
+// import { QuillEditor } from "@vueup/vue-quill";
+import TipTap from "@/components/TipTap.vue";
 import AddToCommunicationTrailDrawer from "./AddToCommunicationTrailDrawer.vue";
 import { mapGetters } from "vuex";
 import { VueDraggable } from "vue-draggable-plus";
@@ -6412,6 +6414,8 @@ export default {
       tabType: { INFO: "INFO" },
       selectedItem: "",
       editor: null,
+      editorHtml: null,
+      editorText: null,
       hideContactInfo: false,
       NotifyAgentDialog: false,
       agentEmail: "",
@@ -6721,7 +6725,8 @@ export default {
     ImageViewerDialog,
     //RichTextEditorPopup,
     //PropertyInfoComponent,
-    QuillEditor,
+    // QuillEditor,
+    TipTap,
     AdContentPopup,
     AddToCommunicationTrailDrawer,
     VueDraggable,
@@ -8038,7 +8043,8 @@ export default {
           } else {
             this.dates = [];
           }
-          this.editor = this.promotionObj.adContent.text;
+          // this.editor = this.promotionObj.adContent.text;
+          this.editorHtml = this.promotionObj.adContent.text;
           this.prevHeading = this.promotionObj.adContent.heading;
           this.prevLink = this.promotionObj.adContent.link
             ? this.promotionObj.adContent.link
@@ -9060,12 +9066,14 @@ export default {
         this.formattedTempPublishingCost.replace(/[^0-9,]/g, "");
     },
     cancelAdTemplateDialog() {
-      this.editor = this.promotionObj.adContent.text;
+      // this.editor = this.promotionObj.adContent.text;
+      this.editorHtml = this.promotionObj.adContent.text;
       this.adTemplateDialog = false;
     },
     saveAdTemplateDialog() {
       this.isAdContentTextChanged = true;
-      this.promotionObj.adContent.text = this.editor;
+      // this.promotionObj.adContent.text = this.editor;
+      this.promotionObj.adContent.text = this.editorHtml;
       this.adTemplateDialog = false;
     },
     async sendEmail() {
@@ -9676,7 +9684,8 @@ export default {
     // },
     copyAdContentToClipboard() {
       try {
-        const html = this.editor;
+        // const html = this.editor;
+        const html = this.editorHtml;
         if (!html) {
           alert("Editor is empty!");
           return;

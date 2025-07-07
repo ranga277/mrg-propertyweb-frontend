@@ -1,6 +1,10 @@
 <template>
   <div class="editor-container">
-    <div v-if="editor" class="menu-bar">
+    <div
+      v-if="editor && !readOnlyEditor"
+      class="menu-bar"
+      :class="{ 'disabled-div': readOnlyEditor }"
+    >
       <!-- Text Formatting Group -->
       <div class="toolbar-group">
         <button
@@ -225,8 +229,7 @@
             class="color-swatch"
             @click="setColor(color.value)"
             :title="color.name"
-          >
-          </button>
+          ></button>
         </div>
       </div>
       <!-- Other Actions Group -->
@@ -724,6 +727,9 @@ export default {
       type: String,
       //   default: '',
     },
+    readOnlyEditor: {
+      type: Boolean,
+    },
   },
   emits: ["update:modelValue", "update:html", "update:text"],
 
@@ -749,6 +755,11 @@ export default {
     modelValue(newVal) {
       if (this.editor && newVal && newVal !== this.editor.getHTML()) {
         this.editor.commands.setContent(newVal, false);
+      }
+    },
+    readOnlyEditor(newVal) {
+      if (this.editor) {
+        this.editor.setEditable(!newVal);
       }
     },
   },
@@ -784,6 +795,7 @@ export default {
       //     <p>Try it out! Create a list and press Tab to see the magic happen! ✨</p>
       //   `,
       content: this.modelValue || "",
+      editable: !this.readOnlyEditor,
       extensions: [
         StarterKit.configure({
           listItem: false,
@@ -1042,6 +1054,12 @@ export default {
 </script>
 
 <style scoped>
+.disabled-div,
+.disabled-div * {
+  pointer-events: none !important;
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+}
 .editor-container {
   margin: 0 auto;
   /* font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; */
