@@ -5719,8 +5719,13 @@ export default {
       );
     },
     update() {
-      this.$refs.formHouseProperty.validate();
-      this.scrollIntoErrorField();
+      console.log('UPDATE Called');
+      try {
+        this.$refs.formHouseProperty.validate();
+        this.scrollIntoErrorField();
+      } catch (error) {
+        console.error("Validation error:", error);
+      }
       if (
         /^\d+(?:-\d+)?$/.test(this.idValue) &&
         this.requestObj.sellerId &&
@@ -5832,6 +5837,7 @@ export default {
               this.setProcessing(false);
             },
             (err) => {
+              console.log(err);
               this.Alert.error(err.response.data.fault.description, true);
               this.setProcessing(false);
             }
@@ -7751,18 +7757,18 @@ export default {
         this.commissionAgreementInformedMethodError = false;
       }
     },
-    createCommunicationTrail(type, comment, time) {
+    createCommunicationTrail(action, comment, time, {type = "Self"} = {}) {
       this.setProcessing(true);
       const options = {
         data: {
           propertyId: this.requestObj.pid,
-          type: "Self",
+          type: type,
           // ownerId: this.propertyDetailObj.sellerId,
 
           // ownerName: this.propertyDetailObj.sellerName,
           ownerId: this.getUser.id,
           ownerName: this.getUserDetails.fullName,
-          action: type,
+          action: action,
           comment: comment,
           actionAt: time,
           attachments: [],
@@ -7794,56 +7800,77 @@ export default {
     },
 
     validateAllData(){
-      
-      let changedData = [];
 
-      const validation = new PropertyValidation(
-        "HOUSE",
-      );
-      changedData =  validation.validateHouse(
-        this.requestObj,
-        this.tempRequestObj,
-        {
-          filterCategoryList : this.filterCategoryList,
-          applicationList : this.applicationList,
-          conditionList : this.conditionList,
-          directionList : this.directionList,
-          solarTypeList : this.solarTypeList,
-          categoryList : this.categoryList,
-        }
-      );
+      try {
+        let changedData = [];
+  
+        const validation = new PropertyValidation(
+          "HOUSE",
+        );
+        changedData =  validation.validateHouse(
+          this.requestObj,
+          this.tempRequestObj,
+          {
+            filterCategoryList : this.filterCategoryList,
+            applicationList : this.applicationList,
+            conditionList : this.conditionList,
+            directionList : this.directionList,
+            solarTypeList : this.solarTypeList,
+            categoryList : this.categoryList,
+          }
+        );
+        
+        this.changedData = changedData;
+        this.showUpdatedDataDialog = true;
+        
+      } catch (error) {
+        console.error("Validation Error:", error);
+        this.Alert.error("Validation failed: " + error.message, true);
+        this.showUpdatedDataDialog = false;
+        this.goToBackPage();
+      }
       
-      this.changedData = changedData;
-      this.showUpdatedDataDialog = true;
     },
 
     closeUpdatedValuesDialog(){
 
-      const price = this.changedData.filter((e) => e.key === "Price");
+      let price;
 
-      this.changedData = this.changedData.filter((e) => e.key !== "Price");
+      if(this.requestObj.rentOrSell == 'SELL'){
+        price = this.changedData.filter((e) => e.key === "Price");
+      } else {
+        price = this.changedData.filter((e) => e.key === "Rent Fee");
+      }
 
-      const action = "Property Details Updated";
-      const comment = this.changedData.map(
-        (item) => `${item.key} changed from ${item.oldValue} to ${item.newValue}`
-      ).join(", \n");
+      this.changedData = this.changedData.filter((e) => e.key !== "Price" && e.key !== "Rent Fee");
 
-      this.createCommunicationTrail(
-        action,
-        comment,
-        Math.floor(new Date().getTime() / 1000)
-      );
+      console.log('price', price,'\n ->', this.changedData);
+
+      if(this.changedData.length > 0){
+        const action = "Property Details Updated";
+        const comment = this.changedData.map(
+          (item) => `${item.key} changed from ${item.oldValue} to ${item.newValue}`
+        ).join(", \n");
+  
+        this.createCommunicationTrail(
+          action,
+          comment,
+          Math.floor(new Date().getTime() / 1000),
+          {type: "System"}
+        );
+      }
 
     
       if(price.length > 0) {
 
-        const action = "Price Changed";
-        const comment = `Price changed from ${price[0].oldValue} to ${price[0].newValue}`;
+        const action = this.requestObj.rentOrSell == 'SELL' ? "Price Changed" : "Rent Fee Changed";
+        const comment = `${ this.requestObj.rentOrSell == 'SELL' ? 'Price' : 'Rent Fee'} changed from ${price[0].oldValue} to ${price[0].newValue}`;
 
         this.createCommunicationTrail(
           action,
           comment,
-          Math.floor(new Date().getTime() / 1000)
+          Math.floor(new Date().getTime() / 1000),
+          {type: "System"}
         );
 
       }

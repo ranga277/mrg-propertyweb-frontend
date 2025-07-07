@@ -47,10 +47,10 @@ class PropertyValidation {
     if (requestObj.sourceType !== tempRequestObj.sourceType) {
       const sourceType = requestObj.sourceType
         ? requestObj.sourceType
-        : "Not Specified";
+        : "<Empty>";
       const tempSourceType = tempRequestObj.sourceType
         ? tempRequestObj.sourceType
-        : "Not Specified";
+        : "<Empty>";
 
       changedData.push({
         key: "SourceType",
@@ -107,10 +107,10 @@ class PropertyValidation {
     ) {
       const inspectionStatus = requestObj.propertyInspectionStatus
         ? requestObj.propertyInspectionStatus
-        : "Not Specified";
+        : "<Empty>";
       const tempInspectionStatus = tempRequestObj.propertyInspectionStatus
         ? tempRequestObj.propertyInspectionStatus
-        : "Not Specified";
+        : "<Empty>";
 
       changedData.push({
         key: "Property Inspection Status",
@@ -125,10 +125,10 @@ class PropertyValidation {
     ) {
       const propertyGrade = requestObj.propertyGrade
         ? requestObj.propertyGrade
-        : "Not Specified";
+        : "<Empty>";
       const tempPropertyGrade = tempRequestObj.propertyGrade
         ? tempRequestObj.propertyGrade
-        : "Not Specified";
+        : "<Empty>";
 
       changedData.push({
         key: "Property Grade",
@@ -142,7 +142,7 @@ class PropertyValidation {
         key: "Address Assessment No",
         oldValue: tempRequestObj.addressAssessmentNo
           ? tempRequestObj.addressAssessmentNo
-          : "Not Specified",
+          : "<Empty>",
         newValue: requestObj.addressAssessmentNo,
       });
     }
@@ -152,7 +152,7 @@ class PropertyValidation {
         key: "Address Street",
         oldValue: tempRequestObj.addressStreetName
           ? tempRequestObj.addressStreetName
-          : "Not Specified",
+          : "<Empty>",
         newValue: requestObj.addressStreetName,
       });
     }
@@ -162,7 +162,7 @@ class PropertyValidation {
         key: "Address Town",
         oldValue: tempRequestObj.addressTown
           ? tempRequestObj.addressTown
-          : "Not Specified",
+          : "<Empty>",
         newValue: requestObj.addressTown,
       });
     }
@@ -233,7 +233,7 @@ class PropertyValidation {
                 );
               })
               .join(",")
-          : "Not Specified";
+          : "<Empty>";
 
       const tempApplication =
         tempRequestObj.application.length !== 0
@@ -244,7 +244,7 @@ class PropertyValidation {
                 );
               })
               .join(",")
-          : "Not Specified";
+          : "<Empty>";
 
       changedData.push({
         key: "Application",
@@ -258,7 +258,7 @@ class PropertyValidation {
         key: "Land Area (Perch)",
         oldValue: tempRequestObj.landAreaPerch
           ? tempRequestObj.landAreaPerch
-          : "Not Specified",
+          : "<Empty>",
         newValue: requestObj.landAreaPerch,
       });
     }
@@ -268,7 +268,7 @@ class PropertyValidation {
         key: "House Area (Sqft)",
         oldValue: tempRequestObj.houseAreaSqft
           ? tempRequestObj.houseAreaSqft
-          : "Not Specified",
+          : "<Empty>",
         newValue: requestObj.houseAreaSqft,
       });
     }
@@ -276,10 +276,10 @@ class PropertyValidation {
     if (requestObj.condition !== tempRequestObj.condition) {
       const condition =
         conditionList.find((c) => c === requestObj.condition) ||
-        "Not Specified";
+        "<Empty>";
       const tempCondition =
         conditionList.find((c) => c === tempRequestObj.condition) ||
-        "Not Specified";
+        "<Empty>";
 
       changedData.push({
         key: "Condition",
@@ -291,10 +291,10 @@ class PropertyValidation {
     if (requestObj.houseDirection !== tempRequestObj.houseDirection) {
       const direction =
         directionList.find((d) => d.value === requestObj.houseDirection)
-          ?.name || "Not Specified";
+          ?.name || "<Empty>";
       const tempDirection =
         directionList.find((d) => d.value === tempRequestObj.houseDirection)
-          ?.name || "Not Specified";
+          ?.name || "<Empty>";
 
       changedData.push({
         key: "House Direction",
@@ -306,10 +306,10 @@ class PropertyValidation {
     if (requestObj.furniture !== tempRequestObj.furniture) {
       const furniture = requestObj.furniture
         ? requestObj.furniture
-        : "Not Specified";
+        : "<Empty>";
       const tempFurniture = tempRequestObj.furniture
         ? tempRequestObj.furniture
-        : "Not Specified";
+        : "<Empty>";
 
       changedData.push({
         key: "Furniture",
@@ -323,7 +323,7 @@ class PropertyValidation {
         key: "Covered Parking",
         oldValue: tempRequestObj.noOfCoveredParkings
           ? tempRequestObj.noOfCoveredParkings
-          : "Not Specified",
+          : "<Empty>",
         newValue: requestObj.noOfCoveredParkings,
       });
     }
@@ -335,7 +335,7 @@ class PropertyValidation {
         key: "Parking Uncovered",
         oldValue: tempRequestObj.noOfUnCoveredParkings
           ? tempRequestObj.noOfUnCoveredParkings
-          : "Not Specified",
+          : "<Empty>",
         newValue: requestObj.noOfUnCoveredParkings,
       });
     }
@@ -343,10 +343,10 @@ class PropertyValidation {
     if (requestObj.accessRoad !== tempRequestObj.accessRoad) {
       const accessRoad = requestObj.accessRoad
         ? requestObj.accessRoad
-        : "Not Specified";
+        : "<Empty>";
       const tempAccessRoad = tempRequestObj.accessRoad
         ? tempRequestObj.accessRoad
-        : "Not Specified";
+        : "<Empty>";
 
       changedData.push({
         key: "Access Road",
@@ -360,7 +360,7 @@ class PropertyValidation {
         key: "Road Width",
         oldValue: tempRequestObj.roadWidth
           ? tempRequestObj.roadWidth
-          : "Not Specified",
+          : "<Empty>",
         newValue: requestObj.roadWidth,
       });
     }
@@ -384,7 +384,7 @@ class PropertyValidation {
           key: "Conditions",
           oldValue: tempRequestObj.petsAllowedCondition
             ? tempRequestObj.petsAllowedCondition
-            : "Not Specified",
+            : "<Empty>",
           newValue: requestObj.petsAllowedCondition,
         });
       }
@@ -394,11 +394,11 @@ class PropertyValidation {
       const hotWater =
         requestObj.hotWater.length > 0
           ? requestObj.hotWater.join(", ")
-          : "Not Specified";
+          : "<Empty>";
       const tempHotWater =
         tempRequestObj.hotWater.length > 0
           ? tempRequestObj.hotWater.join(", ")
-          : "Not Specified";
+          : "<Empty>";
 
       changedData.push({
         key: "Hot Water",
@@ -439,10 +439,10 @@ class PropertyValidation {
                 solarTypeList.find((t) => t.value === type)?.name || type
             )
             .join(", ")
-        : "Not Specified";
+        : "<Empty>";
       const tempSolarType = tempRequestObj.solarType
         ? tempRequestObj.solarType
-        : "Not Specified";
+        : "<Empty>";
 
       changedData.push({
         key: "Solar Type",
@@ -457,7 +457,7 @@ class PropertyValidation {
           key: "Solar Power (kW)",
           oldValue: tempRequestObj.solarPowerValue
             ? tempRequestObj.solarPowerValue
-            : "Not Specified",
+            : "<Empty>",
           newValue: requestObj.solarPowerValue,
         });
       }
@@ -465,10 +465,10 @@ class PropertyValidation {
       if (requestObj.solarPowerType !== tempRequestObj.solarPowerType) {
         const solarPowerType = requestObj.solarPowerType
           ? requestObj.solarPowerType
-          : "Not Specified";
+          : "<Empty>";
         const tempSolarPowerType = tempRequestObj.solarPowerType
           ? tempRequestObj.solarPowerType
-          : "Not Specified";
+          : "<Empty>";
 
         changedData.push({
           key: "Solar Power Type",
@@ -482,11 +482,11 @@ class PropertyValidation {
       const views =
         requestObj.views.length > 0
           ? requestObj.views.join(", ")
-          : "Not Specified";
+          : "<Empty>";
       const tempViews =
         tempRequestObj.views.length > 0
           ? tempRequestObj.views.join(", ")
-          : "Not Specified";
+          : "<Empty>";
 
       changedData.push({
         key: "Views",
@@ -500,7 +500,7 @@ class PropertyValidation {
         key: "Year of Construction",
         oldValue: tempRequestObj.yearOfConstruction
           ? tempRequestObj.yearOfConstruction
-          : "Not Specified",
+          : "<Empty>",
         newValue: requestObj.yearOfConstruction,
       });
     }
@@ -520,11 +520,11 @@ class PropertyValidation {
       const livingAndCommonAreas =
         livingAndCommonAreasData.length > 0
           ? livingAndCommonAreasData.map((area) => area.name).join(", ")
-          : "Not Specified";
+          : "<Empty>";
       const tempLivingAndCommonAreas =
         tempLivingAndCommonAreasData.length > 0
           ? tempLivingAndCommonAreasData.map((area) => area.name).join(", ")
-          : "Not Specified";
+          : "<Empty>";
 
       changedData.push({
         key: "Living and Common Areas",
@@ -546,11 +546,11 @@ class PropertyValidation {
       const bedroomsAndBathrooms =
         bedroomsAndBathroomsData.length > 0
           ? bedroomsAndBathroomsData.map((area) => area.name).join(", ")
-          : "Not Specified";
+          : "<Empty>";
       const tempBedroomsAndBathrooms =
         tempBedroomsAndBathroomsData.length > 0
           ? tempBedroomsAndBathroomsData.map((area) => area.name).join(", ")
-          : "Not Specified";
+          : "<Empty>";
 
       changedData.push({
         key: "Bedrooms and Bathrooms",
@@ -570,11 +570,11 @@ class PropertyValidation {
       const kitchenAndDining =
         kitchenAndDiningData.length > 0
           ? kitchenAndDiningData.map((area) => area.name).join(", ")
-          : "Not Specified";
+          : "<Empty>";
       const tempKitchenAndDining =
         tempKitchenAndDiningData.length > 0
           ? tempKitchenAndDiningData.map((area) => area.name).join(", ")
-          : "Not Specified";
+          : "<Empty>";
 
       changedData.push({
         key: "Kitchen and Dining",
@@ -594,11 +594,11 @@ class PropertyValidation {
       const laundryAndStorage =
         laundryAndStorageData.length > 0
           ? laundryAndStorageData.map((area) => area.name).join(", ")
-          : "Not Specified";
+          : "<Empty>";
       const tempLaundryAndStorage =
         tempLaundryAndStorageData.length > 0
           ? tempLaundryAndStorageData.map((area) => area.name).join(", ")
-          : "Not Specified";
+          : "<Empty>";
 
       changedData.push({
         key: "Laundry and Storage",
@@ -621,11 +621,11 @@ class PropertyValidation {
       const staffAndServiceQuarters =
         staffAndServiceQuartersData.length > 0
           ? staffAndServiceQuartersData.map((area) => area.name).join(", ")
-          : "Not Specified";
+          : "<Empty>";
       const tempStaffAndServiceQuarters =
         tempStaffAndServiceQuartersData.length > 0
           ? tempStaffAndServiceQuartersData.map((area) => area.name).join(", ")
-          : "Not Specified";
+          : "<Empty>";
 
       changedData.push({
         key: "Staff and Service Quarters",
@@ -645,11 +645,11 @@ class PropertyValidation {
       const securityAndSafety =
         securityAndSafetyData.length > 0
           ? securityAndSafetyData.map((area) => area.name).join(", ")
-          : "Not Specified";
+          : "<Empty>";
       const tempSecurityAndSafety =
         tempSecurityAndSafetyData.length > 0
           ? tempSecurityAndSafetyData.map((area) => area.name).join(", ")
-          : "Not Specified";
+          : "<Empty>";
 
       changedData.push({
         key: "Security and Safety",
@@ -671,11 +671,11 @@ class PropertyValidation {
       const utilityAndTechnology =
         utilityAndTechnologyData.length > 0
           ? utilityAndTechnologyData.map((area) => area.name).join(", ")
-          : "Not Specified";
+          : "<Empty>";
       const tempUtilityAndTechnology =
         tempUtilityAndTechnologyData.length > 0
           ? tempUtilityAndTechnologyData.map((area) => area.name).join(", ")
-          : "Not Specified";
+          : "<Empty>";
 
       changedData.push({
         key: "Utility and Technology",
@@ -698,11 +698,11 @@ class PropertyValidation {
       const outdoorAndInfrastructure =
         outdoorAndInfrastructureData.length > 0
           ? outdoorAndInfrastructureData.map((area) => area.name).join(", ")
-          : "Not Specified";
+          : "<Empty>";
       const tempOutdoorAndInfrastructure =
         tempOutdoorAndInfrastructureData.length > 0
           ? tempOutdoorAndInfrastructureData.map((area) => area.name).join(", ")
-          : "Not Specified";
+          : "<Empty>";
 
       changedData.push({
         key: "Outdoor and Infrastructure",
@@ -724,17 +724,130 @@ class PropertyValidation {
       const additionalFeatures =
         additionalFeaturesData.length > 0
           ? additionalFeaturesData.map((area) => area.name).join(", ")
-          : "Not Specified";
+          : "<Empty>";
       const tempAdditionalFeatures =
         tempAdditionalFeaturesData.length > 0
           ? tempAdditionalFeaturesData.map((area) => area.name).join(", ")
-          : "Not Specified";
+          : "<Empty>";
 
       changedData.push({
         key: "Additional Features",
         oldValue: tempAdditionalFeatures,
         newValue: additionalFeatures,
       });
+    }
+
+    if(requestObj.rentOrSell == 'RENT'){
+      if(requestObj.rentInformation.rentFeeFormatted !== tempRequestObj.rentInformation.rentFeeFormatted){
+        changedData.push({
+          key: "Rent Fee",
+          oldValue: tempRequestObj.rentInformation.rentFeeFormatted
+            ? tempRequestObj.rentInformation.rentFeeFormatted
+            : "<Empty>",
+          newValue: requestObj.rentInformation.rentFeeFormatted,
+        });
+      }
+
+      if(requestObj.rentInformation.onlyForeigners !== tempRequestObj.rentInformation.onlyForeigners){
+        const onlyForeigners = requestObj.rentInformation.onlyForeigners
+          ? "Yes"
+          : "No";
+        const tempOnlyForeigners = tempRequestObj.rentInformation.onlyForeigners
+          ? "Yes"
+          : "No";
+
+        changedData.push({
+          key: "Only Foreigners",
+          oldValue: tempOnlyForeigners,
+          newValue: onlyForeigners,
+        });
+      }
+
+      if(requestObj.rentInformation.minimumTermMonths !== tempRequestObj.rentInformation.minimumTermMonths){
+        changedData.push({
+          key: "Minimum Term (Months)",
+          oldValue: tempRequestObj.rentInformation.minimumTermMonths
+            ? tempRequestObj.rentInformation.minimumTermMonths
+            : "<Empty>",
+          newValue: requestObj.rentInformation.minimumTermMonths,
+        });
+      }
+
+      if(requestObj.rentInformation.rentInAdvanceMonth !== tempRequestObj.rentInformation.rentInAdvanceMonth){
+        changedData.push({
+          key: "Rent in Advance (Months)",
+          oldValue: tempRequestObj.rentInformation.rentInAdvanceMonth
+            ? tempRequestObj.rentInformation.rentInAdvanceMonth
+            : "<Empty>",
+          newValue: requestObj.rentInformation.rentInAdvanceMonth,
+        });
+      }
+
+      if(requestObj.rentInformation.securityDepositFormatted !== tempRequestObj.rentInformation.securityDepositFormatted){
+        changedData.push({
+          key: "Security Deposit",
+          oldValue: tempRequestObj.rentInformation.securityDepositFormatted
+            ? tempRequestObj.rentInformation.securityDepositFormatted
+            : "<Empty>",
+          newValue: requestObj.rentInformation.securityDepositFormatted,
+        });
+      }
+
+      if(requestObj.rentInformation.includeManagementFee !== tempRequestObj.rentInformation.includeManagementFee){
+        const includeManagementFee = requestObj.rentInformation.includeManagementFee
+          ? "Yes"
+          : "No";
+        const tempIncludeManagementFee = tempRequestObj.rentInformation.includeManagementFee
+          ? "Yes"
+          : "No";
+
+        changedData.push({
+          key: "Include Management Fee",
+          oldValue: tempIncludeManagementFee,
+          newValue: includeManagementFee,
+        });
+      }
+
+      if(requestObj.rentInformation.negotiable !== tempRequestObj.rentInformation.negotiable){
+        const negotiable = requestObj.rentInformation.negotiable ? "Yes" : "No";
+        const tempNegotiable = tempRequestObj.rentInformation.negotiable
+          ? "Yes"
+          : "No";
+
+        changedData.push({
+          key: "Rent Negotiable",
+          oldValue: tempNegotiable,
+          newValue: negotiable,
+        });
+      }
+
+      if(!requestObj.rentInformation.includeManagementFee && requestObj.outdoorAndInfrastructure && requestObj.outdoorAndInfrastructure.find((e) => e.name == 'Gated Community') && requestObj.outdoorAndInfrastructure.find((e) => e.name == 'Gated Community').selected){
+        if(requestObj.rentInformation.managementFeeFormatted !== tempRequestObj.rentInformation.managementFeeFormatted){
+          changedData.push({
+            key: "Management Fee Amount",
+            oldValue: tempRequestObj.rentInformation.managementFeeFormatted
+              ? tempRequestObj.rentInformation.managementFeeFormatted
+              : "<Empty>",
+            newValue: requestObj.rentInformation.managementFeeFormatted,
+          });
+        }
+
+        if(requestObj.rentInformation.managementFeeType !== tempRequestObj.rentInformation.managementFeeType){
+          const managementFeeType = requestObj.rentInformation.managementFeeType
+            ? requestObj.rentInformation.managementFeeType
+            : "<Empty>";
+          const tempManagementFeeType = tempRequestObj.rentInformation.managementFeeType
+            ? tempRequestObj.rentInformation.managementFeeType
+            : "<Empty>";
+
+          changedData.push({
+            key: "Management Fee Type",
+            oldValue: tempManagementFeeType,
+            newValue: managementFeeType,
+          });
+        }
+      }
+
     }
 
     if (requestObj.rentOrSell == "SELL") {
@@ -756,7 +869,7 @@ class PropertyValidation {
             key: "Management Fee Amount",
             oldValue: tempRequestObj.sellInformation.managementFeeFormatted
               ? tempRequestObj.sellInformation.managementFeeFormatted
-              : "Not Specified",
+              : "<Empty>",
             newValue: requestObj.sellInformation.managementFeeFormatted,
           });
         }
@@ -767,11 +880,11 @@ class PropertyValidation {
         ) {
           const managementFeeType = requestObj.sellInformation.managementFeeType
             ? requestObj.sellInformation.managementFeeType
-            : "Not Specified";
+            : "<Empty>";
           const tempManagementFeeType = tempRequestObj.sellInformation
             .managementFeeType
             ? tempRequestObj.sellInformation.managementFeeType
-            : "Not Specified";
+            : "<Empty>";
 
           changedData.push({
             key: "Management Fee Type",
@@ -789,7 +902,7 @@ class PropertyValidation {
           key: "Price",
           oldValue: tempRequestObj.sellInformation.priceFormatted
             ? tempRequestObj.sellInformation.priceFormatted
-            : "Not Specified",
+            : "<Empty>",
           newValue: requestObj.sellInformation.priceFormatted,
         });
       }
@@ -816,10 +929,10 @@ class PropertyValidation {
       ) {
         const currencyType = requestObj.sellInformation.currencyType
           ? requestObj.sellInformation.currencyType
-          : "Not Specified";
+          : "<Empty>";
         const tempCurrencyType = tempRequestObj.sellInformation.currencyType
           ? tempRequestObj.sellInformation.currencyType
-          : "Not Specified";
+          : "<Empty>";
 
         changedData.push({
           key: "Currency Type",
@@ -836,7 +949,7 @@ class PropertyValidation {
           key: "Currency Value",
           oldValue: tempRequestObj.sellInformation.currencyValueFormatted
             ? tempRequestObj.sellInformation.currencyValueFormatted
-            : "Not Specified",
+            : "<Empty>",
           newValue: requestObj.sellInformation.currencyValueFormatted,
         });
       }
@@ -856,10 +969,10 @@ class PropertyValidation {
     if (requestObj.keyIsAvailable !== tempRequestObj.keyIsAvailable) {
       const requestObjkeyIsAvailable = requestObj.requestObjkeyIsAvailable
         ? "Yes"
-        : "Not Specified";
+        : "<Empty>";
       const tempRequestObjkeyIsAvailable = tempRequestObj.tempRequestObjkeyIsAvailable
         ? "Yes"
-        : "Not Specified";
+        : "<Empty>";
 
       changedData.push({
         key: "Contact Person Details for Inspection : Key is With Us",
@@ -876,10 +989,10 @@ class PropertyValidation {
         key: "Contact Person Name for Inspection : Unaccompanied Viewing Permitted",
         oldValue: tempRequestObj.unaccompaniedViewingPermitted
           ? "Yes"
-          : "Not Specified",
+          : "<Empty>",
         newValue: requestObj.unaccompaniedViewingPermitted
           ? "Yes"
-          : "Not Specified",
+          : "<Empty>",
       });
     }
 
@@ -890,7 +1003,7 @@ class PropertyValidation {
         key: "Contact Person Name for Inspection",
         oldValue: tempRequestObj.inspectionPersonName
           ? tempRequestObj.inspectionPersonName
-          : "Not Specified",
+          : "<Empty>",
         newValue: requestObj.inspectionPersonName,
       });
     }
@@ -903,7 +1016,7 @@ class PropertyValidation {
         key: "Contact Person Contact for Inspection",
         oldValue: tempRequestObj.inspectionPersonContact
           ? tempRequestObj.inspectionPersonContact
-          : "Not Specified",
+          : "<Empty>",
         newValue: requestObj.inspectionPersonContact,
       });
     }
@@ -915,7 +1028,7 @@ class PropertyValidation {
         key: "Contact Person Instruction for Inspection",
         oldValue: tempRequestObj.inspectionInstruction
           ? tempRequestObj.inspectionInstruction
-          : "Not Specified",
+          : "<Empty>",
         newValue: requestObj.inspectionInstruction,
       });
     }
@@ -926,13 +1039,13 @@ class PropertyValidation {
           ? requestObj.landmarks
               .map((landmark) => `${landmark.name} : ${landmark.distance}`)
               .join(", ")
-          : "Not Specified";
+          : "<Empty>";
       const tempLandmarks =
         tempRequestObj.landmarks.length > 0
           ? tempRequestObj.landmarks
               .map((landmark) => `${landmark.name} : ${landmark.distance}`)
               .join(", ")
-          : "Not Specified";
+          : "<Empty>";
 
       changedData.push({
         key: "Landmarks",
@@ -947,13 +1060,13 @@ class PropertyValidation {
           ? requestObj.towns
               .map((town) => `${town.name} : ${town.distance}`)
               .join(", ")
-          : "Not Specified";
+          : "<Empty>";
       const tempTowns =
         tempRequestObj.towns.length > 0
           ? tempRequestObj.towns
               .map((town) => `${town.name} : ${town.distance}`)
               .join(", ")
-          : "Not Specified";
+          : "<Empty>";
 
       changedData.push({
         key: "Towns",
@@ -968,13 +1081,13 @@ class PropertyValidation {
           ? requestObj.busStops
               .map((busStop) => `${busStop.name} : ${busStop.distance}`)
               .join(", ")
-          : "Not Specified";
+          : "<Empty>";
       const tempBusStops =
         tempRequestObj.busStops.length > 0
           ? tempRequestObj.busStops
               .map((busStop) => `${busStop.name} : ${busStop.distance}`)
               .join(", ")
-          : "Not Specified";
+          : "<Empty>";
 
       changedData.push({
         key: "Bus Stops",
@@ -992,13 +1105,13 @@ class PropertyValidation {
           ? requestObj.railwayStations
               .map((stations) => `${stations.name} : ${stations.distance}`)
               .join(", ")
-          : "Not Specified";
+          : "<Empty>";
       const tempRailwayStations =
         tempRequestObj.railwayStations.length > 0
           ? tempRequestObj.railwayStations
               .map((stations) => `${stations.name} : ${stations.distance}`)
               .join(", ")
-          : "Not Specified";
+          : "<Empty>";
 
       changedData.push({
         key: "Railway Stations",
@@ -1015,13 +1128,13 @@ class PropertyValidation {
           ? requestObj.metroStations
               .map((stations) => `${stations.name} : ${stations.distance}`)
               .join(", ")
-          : "Not Specified";
+          : "<Empty>";
       const tempMetroStations =
         tempRequestObj.metroStations.length > 0
           ? tempRequestObj.metroStations
               .map((stations) => `${stations.name} : ${stations.distance}`)
               .join(", ")
-          : "Not Specified";
+          : "<Empty>";
 
       changedData.push({
         key: "Metro Stations",
@@ -1038,7 +1151,7 @@ class PropertyValidation {
         key: "Unique Selling Proposition",
         oldValue: tempRequestObj.uniqueSellingProposition
           ? tempRequestObj.uniqueSellingProposition
-          : "Not Specified",
+          : "<Empty>",
         newValue: requestObj.uniqueSellingProposition,
       });
     }
@@ -1051,7 +1164,7 @@ class PropertyValidation {
         key: "Technical Branded Features",
         oldValue: tempRequestObj.technicalBrandedFeatures
           ? tempRequestObj.technicalBrandedFeatures
-          : "Not Specified",
+          : "<Empty>",
         newValue: requestObj.technicalBrandedFeatures,
       });
     }
@@ -1064,7 +1177,7 @@ class PropertyValidation {
         key: "Aesthetic Design Features",
         oldValue: tempRequestObj.aestheticDesignFeatures
           ? tempRequestObj.aestheticDesignFeatures
-          : "Not Specified",
+          : "<Empty>",
         newValue: requestObj.aestheticDesignFeatures,
       });
     }
@@ -1077,7 +1190,7 @@ class PropertyValidation {
         key: "Inspection Arrangements",
         oldValue: tempRequestObj.inspectionArrangements
           ? tempRequestObj.inspectionArrangements
-          : "Not Specified",
+          : "<Empty>",
         newValue: requestObj.inspectionArrangements,
       });
     }
@@ -1112,7 +1225,7 @@ class PropertyValidation {
         key: "Description",
         oldValue: tempRequestObj.description
           ? tempRequestObj.description
-          : "Not Specified",
+          : "<Empty>",
         newValue: requestObj.description,
       });
     }
@@ -1163,10 +1276,10 @@ class PropertyValidation {
     if (requestObj.sourceType !== tempRequestObj.sourceType) {
       const sourceType = requestObj.sourceType
         ? requestObj.sourceType
-        : "Not Specified";
+        : "<Empty>";
       const tempSourceType = tempRequestObj.sourceType
         ? tempRequestObj.sourceType
-        : "Not Specified";
+        : "<Empty>";
 
       changedData.push({
         key: "SourceType",
@@ -1236,10 +1349,10 @@ class PropertyValidation {
     ) {
       const inspectionStatus = requestObj.propertyInspectionStatus
         ? requestObj.propertyInspectionStatus
-        : "Not Specified";
+        : "<Empty>";
       const tempInspectionStatus = tempRequestObj.propertyInspectionStatus
         ? tempRequestObj.propertyInspectionStatus
-        : "Not Specified";
+        : "<Empty>";
 
       changedData.push({
         key: "Property Inspection Status",
@@ -1254,10 +1367,10 @@ class PropertyValidation {
     ) {
       const propertyGrade = requestObj.propertyGrade
         ? requestObj.propertyGrade
-        : "Not Specified";
+        : "<Empty>";
       const tempPropertyGrade = tempRequestObj.propertyGrade
         ? tempRequestObj.propertyGrade
-        : "Not Specified";
+        : "<Empty>";
 
       changedData.push({
         key: "Property Grade",
@@ -1271,7 +1384,7 @@ class PropertyValidation {
         key: "Assessment Number",
         oldValue: tempRequestObj.addressAssessmentNo
           ? tempRequestObj.addressAssessmentNo
-          : "Not Specified",
+          : "<Empty>",
         newValue: requestObj.addressAssessmentNo,
       });
     }
@@ -1281,7 +1394,7 @@ class PropertyValidation {
         key: "Street Name",
         oldValue: tempRequestObj.addressStreetName
           ? tempRequestObj.addressStreetName
-          : "Not Specified",
+          : "<Empty>",
         newValue: requestObj.addressStreetName,
       });
     }
@@ -1291,7 +1404,7 @@ class PropertyValidation {
         key: "Town",
         oldValue: tempRequestObj.addressTown
           ? tempRequestObj.addressTown
-          : "Not Specified",
+          : "<Empty>",
         newValue: requestObj.addressTown,
       });
     }
@@ -1301,7 +1414,7 @@ class PropertyValidation {
         key: "Local Authority Area",
         oldValue: tempRequestObj.dsDivision
           ? tempRequestObj.dsDivision
-          : "Not Specified",
+          : "<Empty>",
         newValue: requestObj.dsDivision,
       });
     }
@@ -1309,10 +1422,10 @@ class PropertyValidation {
     if(requestObj.approvedSurveyPlan !== tempRequestObj.approvedSurveyPlan) {
       const approvedSurveyPlan = requestObj.approvedSurveyPlan
         ? requestObj.approvedSurveyPlan
-        : "Not Specified";
+        : "<Empty>";
       const tempApprovedSurveyPlan = tempRequestObj.approvedSurveyPlan
         ? tempRequestObj.approvedSurveyPlan
-        : "Not Specified";
+        : "<Empty>";
 
       changedData.push({
         key: "Approved Survey Plan",
@@ -1338,10 +1451,10 @@ class PropertyValidation {
     if(requestObj.permittedUse !== tempRequestObj.permittedUse) {
       const permittedUse = requestObj.permittedUse
         ? requestObj.permittedUse
-        : "Not Specified";
+        : "<Empty>";
       const tempPermittedUse = tempRequestObj.permittedUse
         ? tempRequestObj.permittedUse
-        : "Not Specified";
+        : "<Empty>";
 
       changedData.push({
         key: "Permitted Use",
@@ -1355,7 +1468,7 @@ class PropertyValidation {
         key: "Land Area (Perches)",
         oldValue: tempRequestObj.landAreaPerch
           ? tempRequestObj.landAreaPerch
-          : "Not Specified",
+          : "<Empty>",
         newValue: requestObj.landAreaPerch,
       });
     }
@@ -1366,7 +1479,7 @@ class PropertyValidation {
           key: "Price Per Perch",
           oldValue: tempRequestObj.pricePerPerchFormatted
             ? tempRequestObj.pricePerPerchFormatted
-            : "Not Specified",
+            : "<Empty>",
           newValue: requestObj.pricePerPerchFormatted,
         });
       }
@@ -1376,7 +1489,7 @@ class PropertyValidation {
           key: "Total Value",
           oldValue: tempRequestObj.totalValueFormatted
             ? tempRequestObj.totalValueFormatted
-            : "Not Specified",
+            : "<Empty>",
           newValue: requestObj.totalValueFormatted,
         });
       }
@@ -1386,10 +1499,10 @@ class PropertyValidation {
     if(requestObj.landShape !== tempRequestObj.landShape) {
       const landShape = requestObj.landShape
         ? requestObj.landShape
-        : "Not Specified";
+        : "<Empty>";
       const tempLandShape = tempRequestObj.landShape
         ? tempRequestObj.landShape
-        : "Not Specified";
+        : "<Empty>";
 
       changedData.push({
         key: "Land Shape",
@@ -1401,10 +1514,10 @@ class PropertyValidation {
     if(requestObj.direction !== tempRequestObj.direction) {
       const direction = requestObj.direction
         ? requestObj.direction
-        : "Not Specified";
+        : "<Empty>";
       const tempDirection = tempRequestObj.direction
         ? tempRequestObj.direction
-        : "Not Specified";
+        : "<Empty>";
 
       changedData.push({
         key: "Direction",
@@ -1416,10 +1529,10 @@ class PropertyValidation {
     if(requestObj.soilCondition !== tempRequestObj.soilCondition) {
       const soilCondition = requestObj.soilCondition
         ? requestObj.soilCondition
-        : "Not Specified";
+        : "<Empty>";
       const tempSoilCondition = tempRequestObj.soilCondition
         ? tempRequestObj.soilCondition
-        : "Not Specified";
+        : "<Empty>";
 
       changedData.push({
         key: "Soil Condition",
@@ -1431,10 +1544,10 @@ class PropertyValidation {
     if(requestObj.accessRoad !== tempRequestObj.accessRoad) {
       const accessRoad = requestObj.accessRoad
         ? requestObj.accessRoad
-        : "Not Specified";
+        : "<Empty>";
       const tempAccessRoad = tempRequestObj.accessRoad
         ? tempRequestObj.accessRoad
-        : "Not Specified";
+        : "<Empty>";
 
       changedData.push({
         key: "Road Condition",
@@ -1448,7 +1561,7 @@ class PropertyValidation {
         key: "Road Width",
         oldValue: tempRequestObj.roadWidth
           ? tempRequestObj.roadWidth
-          : "Not Specified",
+          : "<Empty>",
         newValue: requestObj.roadWidth,
       });
     }
