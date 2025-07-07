@@ -321,7 +321,7 @@ export default {
   },
   data() {
     return {
-      rentOrSell: null,
+      rentOrSell: "null",
       PropertyTypeEnums,
       UserRoleEnums,
       panel: [0],
@@ -361,13 +361,13 @@ export default {
 
   mounted() {
     this.rentOrSell = this.hasPermission
-      ? this.getUserDetails.transactionType
+      ? "SELL"
       : this.rentOrSellSelected
-      ? this.rentOrSellSelected
-      : "RENT";
+      ? "SELL"
+      : "SELL";
     if (this.filters.refNo) {
       this.rentOrSell =
-        this.filters.refNo.slice(0, 1) === "S" ? "SELL" : "RENT";
+        this.filters.refNo.slice(0, 1) === "S" ? "SELL" : "SELL";
       this.refPrefix = this.getPropertyPrefix;
       this.refNo = this.filters.refNo.slice(-5);
     }
