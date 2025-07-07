@@ -165,6 +165,15 @@
 
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0 text-label-style" cols="12" md="2">
+          <div>Town</div>
+        </v-col>
+        <v-col class="pa-0 text-value-style" cols="12" md="10">
+          : {{ dataObj.addressTown ? dataObj.addressTown : "---" }}
+        </v-col>
+      </v-row>
+
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0 text-label-style" cols="12" md="2">
           <div>Additional Notes</div>
         </v-col>
         <v-col class="pa-0 text-value-style" cols="12" md="10">
