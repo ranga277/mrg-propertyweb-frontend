@@ -27,10 +27,11 @@
                     </v-row>
                     <v-row>
                         <v-col>
-                            <quill-editor v-model:content="editor" ref="qeditor" :content-type="editorType"
+                            <!-- <quill-editor v-model:content="editor" ref="qeditor" :content-type="editorType"
                                 :read-only="readOnlyEditor"
                                 :options="options" @editorChange="onEditorChange" theme="snow">
-                            </quill-editor>
+                            </quill-editor> -->
+                            <TipTap v-model="editorHtml" :readOnlyEditor="readOnlyEditor" @update:text="editorText = $event" />
                         </v-col>
                     </v-row>
                 </v-container>
@@ -46,17 +47,21 @@
 </template>
 
 <script>
-import { QuillEditor } from '@vueup/vue-quill'
+// import { QuillEditor } from '@vueup/vue-quill'
 import '@vueup/vue-quill/dist/vue-quill.snow.css';
 import { RichTextEditorEnums } from '@/commons/enums';
+import TipTap from "@/components/TipTap.vue";
 
 export default {
     components: {
-        QuillEditor
+        // QuillEditor,
+        TipTap
     },
     data() {
         return {
             editor: null,
+            editorHtml: null,
+            editorText: null,
             options: {
                 debug: 'info',
                 modules: {
@@ -168,9 +173,11 @@ export default {
                     }
                     // console.log(clausesTemp);
                     this.editor = clausesTemp.join('');
+                    this.editorHtml = clausesTemp.join('');
                 } else if (this.documentType === RichTextEditorEnums.DOCUMENT_VIEW) {
                     // console.log(propItems);
                     this.editor = propItems.join('\n');
+                    this.editorHtml = clausesTemp.join('');
                 }
             }
 
@@ -184,12 +191,15 @@ export default {
         saveEditor() {
             // console.log(this.editor);
             // console.log(this.$refs.qeditor.getText());
-            this.$emit('save', this.editor, this.$refs.qeditor.getText());
+            // this.$emit('save', this.editor, this.$refs.qeditor.getText());
+            this.$emit('save', this.editorHtml, this.editorText);
             this.close();
         },
 
         close() {
-            this.editor = null
+            this.editor = null;
+            this.editorHtml = null;
+            this.editorText = null;
             this.show = false;
         }
     }
