@@ -534,7 +534,9 @@
               class="custom-table"
               hide-default-footer
               density="compact"
+              :row-props="colorItem"
             >
+              
               <template v-slot:[`item.propertyId`]="{ item }">
                 <div
                   :style="{
@@ -775,7 +777,7 @@
                 { text: '100', value: 100 },
                 { text: '200', value: 200 },
                 { text: '500', value: 500 },
-                // { text: '1000', value: 1000 },
+                { text: '1000', value: 1000 },
                 // { text: 'All', value: -1 },
               ]"
               item-title="text"
@@ -1047,6 +1049,8 @@ export default {
       },
       rentOrSell: "RENT",
       nextMonthAvailableCount: 0,
+
+      selectedProperty: null,
     };
   },
   components: {
@@ -1063,6 +1067,7 @@ export default {
     ...mapGetters(["getUser", "getUserDetails"]),
   },
   async mounted() {
+    this.selectedProperty = localStorage.getItem("selectedId");
     EventBus.on("refresh-data-after-defaultImageUploaderOpen", this.reloadList);
     EventBus.on("new-buyer-create-emitted", this.closeBuyerDialog);
     this.setProcessing(true);
@@ -1637,8 +1642,9 @@ export default {
     openSelectedRowDialog(event, row) {
       console.log("PASSING FILTERS>>>", this.filters);
       event;
-      this.$router.push({
-        // path: "/properties/" + row.item.pid + "/" + row.item.propertyClass,
+      localStorage.setItem("selectedId", row.item.pid);
+      this.selectedProperty = row.item.pid;
+      const routeData = this.$router.resolve({
         name: "PropertiesDetailsPage",
         query: {
           last: "p_d",
@@ -1657,6 +1663,28 @@ export default {
           class: row.item.propertyClass,
         },
       });
+      window.open(routeData.href, '_blank');
+      
+      // this.$router.push({
+      //   // path: "/properties/" + row.item.pid + "/" + row.item.propertyClass,
+      //   name: "PropertiesDetailsPage",
+      //   query: {
+      //     last: "p_d",
+      //     searchStr: this.searchStr,
+      //     filteredStatus: this.filteredStatus,
+      //     cAStatus: this.cAStatus,
+      //     inspectionStatus: this.inspectionStatus,
+      //     page: this.currentPage,
+      //     itemsPerPage: this.itemsPerPage,
+      //     isAccordionOpen: this.isAccordionOpen,
+      //     filters: this.filters ? JSON.stringify(this.filters) : "",
+      //     rentOrSell: this.rentOrSell ? this.rentOrSell : "",
+      //   },
+      //   params: {
+      //     id: row.item.pid,
+      //     class: row.item.propertyClass,
+      //   },
+      // });
     },
     searchEnterClicked(page = 1) {
       if (typeof page === "object") {
@@ -4084,6 +4112,17 @@ export default {
       console.log("HHHHHHH", value);
       this.rentOrSell = value;
     },
+    colorItem(item){
+      // console.log('colorItem', item);
+      if(item && this.selectedProperty){
+        return item.internalItem.raw.pid === this.selectedProperty ? {
+          class: {
+            'selected-row': true,
+          },
+        } : {};
+      }
+      
+    }
   },
 };
 </script>
@@ -4100,4 +4139,12 @@ export default {
 .small-radio-labels ::v-deep(.v-label) {
   font-size: 14px;
 }
+
+</style>
+
+<style>
+.selected-row{
+  background-color: #cfcfcf !important;  
+}
+
 </style>
