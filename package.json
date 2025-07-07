@@ -46,6 +46,7 @@
     "qalendar": "^3.8.1",
     "roboto-fontface": "*",
     "signal-exit": "^4.1.0",
+    "underscore": "^1.13.7",
     "util": "^0.12.5",
     "vue": "^3.4.29",
     "vue-chartjs": "^5.3.1",
