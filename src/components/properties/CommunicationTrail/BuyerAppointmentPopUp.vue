@@ -5,7 +5,8 @@
       <template v-slot:activator="{ props: activatorProps }">
         <v-btn
           class="ma-1"
-          v-bind="activatorProps"
+           v-bind="activatorProps"
+            :disabled="!canProceed"
           @click="
             async () => {
               await setData();
@@ -13,7 +14,7 @@
           "
         >
           <!-- <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon> -->
-          Create Appoinment
+          Create Appointment
         </v-btn>
       </template>
 
@@ -455,6 +456,7 @@ import Service from "@/services/api.service";
 import { mapActions } from "vuex";
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
 
+
 export default {
   data() {
     return {
@@ -573,6 +575,48 @@ export default {
 
       return title;
     },
+  
+    
+    canProceed() {
+
+    if(this.appointmentDetails.type === "Accompanied"){
+      
+    return (  
+     
+      this.appointmentDetails.isFieldOfficerAvailable &&
+      this.appointmentDetails.isTenantAvailable &&
+      this.appointmentDetails.isLandlordAvaliable &&
+      this.appointmentDetails.date &&
+      this.appointmentDetails.time&&
+      this.appointmentDetails.isDateSet &&
+      this.appointmentDetails.officer
+
+
+    );
+    } else{
+      console.log(this.appointmentDetails);
+          return (     
+      this.appointmentDetails.tenantName &&
+      this.appointmentDetails.isTenantNameChecked &&
+      this.appointmentDetails.tenantNIC&&
+      this.appointmentDetails.isTenantNICChecked&&
+      this.appointmentDetails.vehicleNumber &&
+      this.appointmentDetails.isVehicleNumberChecked &&
+       this.appointmentDetails.isLandlordInformed &&
+      this.appointmentDetails.isTenantInformed&&
+      this.appointmentDetails.tenantInformed&&
+     this.appointmentDetails.date &&
+      this.appointmentDetails.time
+     
+
+
+    );
+
+    }
+
+   
+
+  },
   },
   props: {
     dialogVisible: Boolean,
@@ -696,6 +740,8 @@ export default {
   methods: {
     ...mapActions(["setProcessing"]),
     async setData() {
+
+ 
       this.eventData.startDate = this.appointmentDetails.date;
       this.eventData.startTime = this.appointmentDetails.time;
 
@@ -791,6 +837,7 @@ export default {
       // }
 
       // this.getSeller();
+    
     },
 
     async getProjectAddress(id) {

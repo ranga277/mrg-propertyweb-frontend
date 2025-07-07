@@ -618,8 +618,8 @@ export default {
         this.selectedEmailType = null;
         this.emailTempalteDetailBody = "";
         // this.IccTo = null;
-        EventBus.emit("showToast", {
-          type: "error",
+        EventBus.emit("alert", {
+          type: "warning",
           message: "You are not logged into your Gmail account.",
           toastId: "00003",
         });
@@ -840,8 +840,8 @@ export default {
           }
         );
       } else {
-        EventBus.emit("showToast", {
-          type: "error",
+        EventBus.emit("alert", {
+          type: "warningr",
           message: "You are not logged into your Gmail account.",
           toastId: "00003",
         });
