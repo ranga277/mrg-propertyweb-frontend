@@ -1845,7 +1845,7 @@ export default {
         "s.primaryContactNumber",
         "p.locationCity",
         "au.projectName",
-        "p.description"
+        "au.description"
       ];
       const searchFilters = this.isAccordionOpen
         ? []
@@ -2017,7 +2017,7 @@ export default {
         "s.primaryContactNumber",
         "p.locationCity",
         "au.projectName",         
-        "p.description"
+        "au.description"
       ];
       const searchFilters = this.isAccordionOpen
         ? []
@@ -2193,7 +2193,7 @@ export default {
         "p.locationCity",
         "h.addressTown",
         "h.addressStreetName",
-        "p.description"
+        "h.description"
       ];
 
       const searchFilters = this.isAccordionOpen
@@ -2336,7 +2336,7 @@ export default {
         "p.locationCity",
         "h.addressTown",
         "h.addressStreetName",
-        "p.description"
+        "h.description"
       ];
       const searchFilters = this.isAccordionOpen
         ? []
@@ -2487,7 +2487,7 @@ export default {
         "p.locationCity",
         "l.addressTown",
         "l.addressStreetName",
-        "p.description"
+        "l.description"
       ];
 
       const searchFilters = this.isAccordionOpen
@@ -2631,7 +2631,7 @@ export default {
         "p.locationCity",
         "l.addressTown",
         "l.addressStreetName",
-        "p.description"
+        "l.description"
       ];
 
       const searchFilters = this.isAccordionOpen
