@@ -1870,7 +1870,7 @@
             <div>Rent in advance</div>
           </v-col>
           <v-col class="pa-0 text-value-style" cols="12" md="10">
-            : {{ dataObj.rentInformation.rentInAdvanceMonth + " months" }}
+            : {{ dataObj.rentInformation.rentInAdvanceMonth ? dataObj.rentInformation.rentInAdvanceMonth + " months" : "---" }}
           </v-col>
         </v-row>
         <v-row
@@ -1881,7 +1881,7 @@
             <div>Security Deposit</div>
           </v-col>
           <v-col class="pa-0 text-value-style" cols="12" md="10">
-            : {{ getWithCommas(dataObj.rentInformation.securityDeposit) }}
+            : {{ dataObj.rentInformation.securityDeposit ? getWithCommas(dataObj.rentInformation.securityDeposit) : "---" }}
           </v-col>
         </v-row>
         <v-row
