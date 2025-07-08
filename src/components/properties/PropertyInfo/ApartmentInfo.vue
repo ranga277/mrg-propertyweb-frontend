@@ -1071,7 +1071,7 @@
         "
         ref="sellDetailsSection"
       >
-        For Sell
+        Price To Be Quoted
         <v-icon
           v-if="showSellDetails"
           @click.stop="toggleSections('SELL_DETAILS')"

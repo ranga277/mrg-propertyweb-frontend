@@ -276,11 +276,52 @@ export default {
     createGoogleForm() {
       // this.enableCreate = true;
   
-
-      let copyFolderId = "";
-
+      const  {newTitle,copyFolderId} =this.setTitel();
+    
       let fileName = "";
-      let newTitle = "";
+      fileName =
+        this.propertyDetailObj.propertyId +
+        " : " +
+        this.getSelectedTemplate()?.name;
+
+      const oprions = {
+        templateId: this.selectedTemplate,
+        copyFolderId: copyFolderId,
+        fileName: fileName,
+        newTitle: newTitle,
+        propertyObj: this.propertyDetailObj,
+      };
+      
+
+      if (this.buyerPrimaryEmail) {
+        EventBus.emit("showToast", {
+          type: "loading",
+          message: "Offer sheet is being created...",
+          toastId: "00001",
+        });
+
+        Service.createGoogleForm(
+          oprions,
+   
+          (res) => {
+            console.log("script excecuted>>>>>", res);
+            this.currentGoogleFormId = res.data;
+            this.getEmailTempalteDetail(oprions.newTitle);
+
+            // this.dialog = false;
+          },
+          (error) => {
+            console.log(error);
+          }
+        );
+      }
+    },
+    setTitel(){
+     
+
+    
+      let newTitle ="";
+      let copyFolderId = "";
     if (
         this.propertyDetailObj.propertyClass === PropertyTypeEnums.HOUSE &&
         this.propertyDetailObj.rentOrSell === "SELL"
@@ -304,7 +345,7 @@ export default {
       ) {
         copyFolderId = globals.HOUSE_RENT_FOLDER;
         newTitle =
-          "Help the Landlord Make an Informed Decision - Tell Us About Yourself -" +
+          "Help the Landlord Make an Informed Decision - " +
           (this.propertyDetailObj.addressAssessmentNo
             ? this.propertyDetailObj.addressAssessmentNo + ", "
             : "") +
@@ -364,7 +405,7 @@ export default {
       } else {
         copyFolderId = globals.LAND_RENT_FOLDER;
         newTitle =
-          "Help the Landlord Make an Informed Decision - Tell Us About Yourself -  " +
+          "Help the Landlord Make an Informed Decision -  " +
           (this.propertyDetailObj.addressAssessmentNo
             ? this.propertyDetailObj.addressAssessmentNo + ", "
             : "") +
@@ -377,43 +418,8 @@ export default {
           
           
       }
-      
-      fileName =
-        this.propertyDetailObj.propertyId +
-        " : " +
-        this.getSelectedTemplate()?.name;
+      return {newTitle, copyFolderId}
 
-      const oprions = {
-        templateId: this.selectedTemplate,
-        copyFolderId: copyFolderId,
-        fileName: fileName,
-        newTitle: newTitle,
-        propertyObj: this.propertyDetailObj,
-      };
-      
-
-      if (this.buyerPrimaryEmail) {
-        EventBus.emit("showToast", {
-          type: "loading",
-          message: "Offer sheet is being created...",
-          toastId: "00001",
-        });
-
-        Service.createGoogleForm(
-          oprions,
-   
-          (res) => {
-            console.log("script excecuted>>>>>", res);
-            this.currentGoogleFormId = res.data;
-            this.getEmailTempalteDetail(oprions.newTitle);
-
-            // this.dialog = false;
-          },
-          (error) => {
-            console.log(error);
-          }
-        );
-      }
     },
     setSellerName(item) {
       if (item.sellerName.length > 0) {
@@ -708,20 +714,29 @@ export default {
       );
     },
     manageGoogleForm() {
+      console.log("offerSheetTemplates", this.currentGoogleForms);
       const exists = this.offerSheetTemplates.some(
         (template) => template.id === this.selectedTemplate
       );
       if (exists) {
-        this.createGoogleForm();
+          this.createGoogleForm();
+      
+        
       } else {
         this.currentGoogleFormId = this.selectedTemplate;
-        this.shareGoogleForm();
+       
+        
+        this.shareGoogleForm( ); 
+        
+        
       }
     },
 
     shareGoogleForm() {
       //  this.setBuyerEmail();
       // this.enableCreate = true;
+        const  {newTitle,copyFolderId} =this.setTitel();
+        console.log(copyFolderId);
 
       if (this.buyerPrimaryEmail) {
         EventBus.emit("showToast", {
@@ -729,7 +744,7 @@ export default {
           message: "Offer sheet is being shared...",
           toastId: "00001",
         });
-        this.getEmailTempalteDetail();
+        this.getEmailTempalteDetail(newTitle);
 
         // this.enableCreate = false;
       }
@@ -890,7 +905,8 @@ export default {
         (response) => {
           this.emailBody = response.data.value.content;
           const buyerName =
-            this.buyer.salutation + this.buyer.displayText.split("-")[0];
+            this.buyer.salutation +" " + this.buyer.displayText.split("-")[0].trim();
+            console.log("buyerName",buyerName+",");
           if (this.emailBody) {
             this.emailBody = this.emailBody
               .replace("BuyerName", buyerName)
@@ -899,7 +915,7 @@ export default {
                 "/FormLink",
                 `https://docs.google.com/forms/d/${this.currentGoogleFormId}/viewform`
               );
-            // console.log("email Body", this.emailBody);
+            console.log("email Body", this.emailBody);
             this.sendEmail(title);
           } else {
             console.error("emailBodydata is undefined or null");
