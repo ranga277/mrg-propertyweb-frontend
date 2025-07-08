@@ -382,8 +382,8 @@
                   @click:append-inner="searchEnterClicked"
                   :placeholder="
                     tabValue == PropertyTypeEnums.APARTMENT
-                      ? 'ID | Seller Name | Seller Mobile | Project Name | Area/City '
-                      : 'ID | Seller Name | Seller Mobile | Area/City | Town '
+                      ? 'ID | Seller Name | Seller Mobile | Description | Project Name | Area/City '
+                      : 'ID | Seller Name | Seller Mobile | Description | Area/City | Town '
                   "
                   append-inner-icon="mdi-magnify"
                 ></v-text-field>
@@ -1845,6 +1845,7 @@ export default {
         "s.primaryContactNumber",
         "p.locationCity",
         "au.projectName",
+        "p.description"
       ];
       const searchFilters = this.isAccordionOpen
         ? []
@@ -2015,7 +2016,8 @@ export default {
         "s.fullName",
         "s.primaryContactNumber",
         "p.locationCity",
-        "au.projectName",
+        "au.projectName",         
+        "p.description"
       ];
       const searchFilters = this.isAccordionOpen
         ? []
@@ -2190,6 +2192,8 @@ export default {
         "s.primaryContactNumber",
         "p.locationCity",
         "h.addressTown",
+        "h.addressStreetName",
+        "p.description"
       ];
 
       const searchFilters = this.isAccordionOpen
@@ -2331,6 +2335,8 @@ export default {
         "s.primaryContactNumber",
         "p.locationCity",
         "h.addressTown",
+        "h.addressStreetName",
+        "p.description"
       ];
       const searchFilters = this.isAccordionOpen
         ? []
@@ -2480,6 +2486,8 @@ export default {
         "s.primaryContactNumber",
         "p.locationCity",
         "l.addressTown",
+        "l.addressStreetName",
+        "p.description"
       ];
 
       const searchFilters = this.isAccordionOpen
@@ -2622,6 +2630,8 @@ export default {
         "s.primaryContactNumber",
         "p.locationCity",
         "l.addressTown",
+        "l.addressStreetName",
+        "p.description"
       ];
 
       const searchFilters = this.isAccordionOpen
