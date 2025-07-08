@@ -2085,31 +2085,30 @@
                               Invoice Fee
                             </v-col>
                             <v-col class="pa-0" cols="12" md="3">
-                                  <v-text-field
-                                  v-model="
-                                    requestObj.rentInformation
-                                      .invoiceFeeFormatted
-                                  "
-                                  density="compact"
-                                  hide-details
-                                  variant="outlined"
-                                  placeholder="Enter Invoice Fee Amount"
-                                  @input="
-                                    invoiceFeeonInput(
-                                      $event,
-                                      requestObj.rentOrSell,
-                                      'invoiceFee'
-                                    )
-                                  "
-                                  v-on:keypress="
-                                    blockFirstZero(
-                                      $event,
-                                      requestObj.rentOrSell,
-                                      'invoiceFee'
-                                    )
-                                  "
-                                >
-                                </v-text-field>
+                              <v-text-field
+                                v-model="
+                                  requestObj.rentInformation.invoiceFeeFormatted
+                                "
+                                density="compact"
+                                hide-details
+                                variant="outlined"
+                                placeholder="Enter Invoice Fee Amount"
+                                @input="
+                                  invoiceFeeonInput(
+                                    $event,
+                                    requestObj.rentOrSell,
+                                    'invoiceFee'
+                                  )
+                                "
+                                v-on:keypress="
+                                  blockFirstZero(
+                                    $event,
+                                    requestObj.rentOrSell,
+                                    'invoiceFee'
+                                  )
+                                "
+                              >
+                              </v-text-field>
                             </v-col>
                           </v-row>
                         </div>
@@ -2124,7 +2123,7 @@
                             border-bottom: 1px solid black;
                           "
                         >
-                          For Sell
+                          Price To Be Quoted
                         </v-row>
                         <div
                           style="
@@ -3172,20 +3171,20 @@ export default {
         projectId: null,
         type: "",
         unitNo: "",
-        noOfUnitsOnFloor: 0,
+        noOfUnitsOnFloor: null,
         towerNoOrName: "",
         floorNo: "",
-        noOfRooms: 0,
-        noOfACs: 0,
-        noOfAttachedBathrooms: 0,
-        noOfCommonBathrooms: 0,
-        unitAreaSqft: 0,
-        noOfBalconies: 0,
+        noOfRooms: null,
+        noOfACs: null,
+        noOfAttachedBathrooms: null,
+        noOfCommonBathrooms: null,
+        unitAreaSqft: null,
+        noOfBalconies: null,
         furniture: null,
         unitDirection: null,
         condition: null,
         views: [],
-        noOfParkings: 0,
+        noOfParkings: null,
         parkings: [],
         unitLayouts: [],
         attachedPhotos: [],
@@ -3193,7 +3192,7 @@ export default {
         inspectionPersonName: "",
         inspectionPersonContact: "",
         inspectionInstruction: "",
-        managementFee: 0,
+        managementFee: null,
         occupation: null,
         rentOrSell: "",
         maidRoom: false,
@@ -3288,7 +3287,7 @@ export default {
         };
       }),
       hasError: false,
-      age: 0,
+      age: null,
       isCommissionAgreementSent: false,
       isCommissionAgreementInformed: false,
       isCommissionAgreementSigned: false,
@@ -3689,9 +3688,342 @@ export default {
         }
       }, 100);
     },
+    setEmptyToZero() {
+      switch (this.requestObj.rentOrSell) {
+        case "RENT":
+          this.setEmptyIntToZeroRent();
+          break;
+        case "SELL":
+          this.setEmptyIntToZeroSell();
+          break;
+        case "BOTH":
+          this.setEmptyIntToZeroRent();
+          this.setEmptyIntToZeroSell();
+          break;
+        default:
+          break;
+      }
+    },
+    setEmptyIntToZeroRent() {
+      if (
+        this.requestObj.rentInformation.minimumTermMonths &&
+        this.requestObj.rentInformation.minimumTermMonths == null
+      ) {
+        this.requestObj.rentInformation.minimumTermMonths = 0;
+      }
+      if (
+        this.requestObj.rentInformation.rentInAdvanceMonth &&
+        this.requestObj.rentInformation.rentInAdvanceMonth == null
+      ) {
+        this.requestObj.rentInformation.rentInAdvanceMonth = 0;
+      }
+      if (
+        this.requestObj.rentInformation.securityDeposit &&
+        this.requestObj.rentInformation.securityDeposit == null
+      ) {
+        this.requestObj.rentInformation.securityDeposit = 0;
+      }
+      if (
+        this.requestObj.rentInformation.rentFee &&
+        this.requestObj.rentInformation.rentFee == null
+      ) {
+        this.requestObj.rentInformation.rentFee = 0;
+      }
+      if (
+        this.requestObj.rentInformation.managementFee &&
+        this.requestObj.rentInformation.managementFee == null
+      ) {
+        this.requestObj.rentInformation.managementFee = 0;
+      }
+      if (
+        this.requestObj.rentInformation.sinkingFund &&
+        this.requestObj.rentInformation.sinkingFund == null
+      ) {
+        this.requestObj.rentInformation.sinkingFund = 0;
+      }
+      if (
+        this.requestObj.rentInformation.invoiceFee &&
+        this.requestObj.rentInformation.invoiceFee == null
+      ) {
+        this.requestObj.rentInformation.invoiceFee = 0;
+      }
+      if (
+        this.requestObj.noOfUnitsOnFloor == null
+      ) {
+        this.requestObj.noOfUnitsOnFloor = 0;
+      }
+      if (this.requestObj.noOfRooms == null) {
+        this.requestObj.noOfRooms = 0;
+      }
+      if (this.requestObj.noOfACs == null) {
+        this.requestObj.noOfACs = 0;
+      }
+      if (
+        this.requestObj.noOfAttachedBathrooms == null
+      ) {
+        this.requestObj.noOfAttachedBathrooms = 0;
+      }
+      if (
+        this.requestObj.noOfCommonBathrooms == null
+      ) {
+        this.requestObj.noOfCommonBathrooms = 0;
+      }
+      if (
+        this.requestObj.unitAreaSqft == null
+      ) {
+        this.requestObj.unitAreaSqft = 0;
+      }
+      if (
+        this.requestObj.noOfBalconies == null
+      ) {
+        this.requestObj.noOfBalconies = 0;
+      }
+      if (
+        this.requestObj.noOfParkings == null
+      ) {
+        this.requestObj.noOfParkings = 0;
+      }
+      if (
+        this.requestObj.managementFee == null
+      ) {
+        this.requestObj.managementFee = 0;
+      }
+      if (this.requestObj.age == null) {
+        this.requestObj.age = 0;
+      }
+    },
+    setEmptyIntToZeroSell() {
+      if (
+        this.requestObj.sellInformation.price &&
+        this.requestObj.sellInformation.price == null
+      ) {
+        this.requestObj.sellInformation.price = 0;
+      }
+      if (
+        this.requestObj.sellInformation.currencyValue &&
+        this.requestObj.sellInformation.currencyValue == null
+      ) {
+        this.requestObj.sellInformation.currencyValue = 0;
+      }
+      if (
+        this.requestObj.sellInformation.managementFee &&
+        this.requestObj.sellInformation.managementFee == null
+      ) {
+        this.requestObj.sellInformation.managementFee = 0;
+      }
+      if (
+        this.requestObj.sellInformation.sinkingFund &&
+        this.requestObj.sellInformation.sinkingFund == null
+      ) {
+        this.requestObj.sellInformation.sinkingFund = 0;
+      }
+
+      if (this.requestObj.noOfUnitsOnFloor == null
+      ) {
+        this.requestObj.noOfUnitsOnFloor = 0;
+      }
+      if ( this.requestObj.noOfRooms == null) {
+        this.requestObj.noOfRooms = 0;
+      }
+      if ( this.requestObj.noOfACs == null) {
+        this.requestObj.noOfACs = 0;
+      }
+      if (
+        this.requestObj.noOfAttachedBathrooms == null
+      ) {
+        this.requestObj.noOfAttachedBathrooms = 0;
+      }
+      if (
+        this.requestObj.noOfCommonBathrooms == null
+      ) {
+        this.requestObj.noOfCommonBathrooms = 0;
+      }
+      if (
+        this.requestObj.unitAreaSqft == null
+      ) {
+        this.requestObj.unitAreaSqft = 0;
+      }
+      if (
+        this.requestObj.noOfBalconies == null
+      ) {
+        this.requestObj.noOfBalconies = 0;
+      }
+      if (
+        this.requestObj.noOfParkings == null
+      ) {
+        this.requestObj.noOfParkings = 0;
+      }
+      if (
+        this.requestObj.managementFee == null
+      ) {
+        this.requestObj.managementFee = 0;
+      }
+      if (this.requestObj.age == null) {
+        this.requestObj.age = 0;
+      }
+    },
+    setZeroIntToEmpty() {
+      console.log("Inside setZeroIntToEmpty", this.requestObj);
+      switch (this.requestObj.rentOrSell) {
+        case "RENT":
+          this.setZeroIntToEmptyRent();
+          break;
+        case "SELL":
+          console.log("Inside SELL", this.requestObj.rentOrSell);
+          this.setZeroIntToEmptySell();
+          break;
+        case "BOTH":
+          this.setZeroIntToEmptyRent();
+          this.setZeroIntToEmptySell();
+          break;
+        default:
+          break;
+      }
+    },
+    setZeroIntToEmptyRent() {
+      console.log("Inside setZeroIntToEmptyRent", this.requestObj.rentOrSell);
+      if (
+        this.requestObj.rentInformation.minimumTermMonths &&
+        this.requestObj.rentInformation.minimumTermMonths == 0
+      ) {
+        this.requestObj.rentInformation.minimumTermMonths = null;
+      }
+      if (
+        this.requestObj.rentInformation.rentInAdvanceMonth &&
+        this.requestObj.rentInformation.rentInAdvanceMonth == 0
+      ) {
+        this.requestObj.rentInformation.rentInAdvanceMonth = null;
+      }
+      if (
+        this.requestObj.rentInformation.securityDeposit &&
+        this.requestObj.rentInformation.securityDeposit == 0
+      ) {
+        this.requestObj.rentInformation.securityDeposit = null;
+      }
+      if (
+        this.requestObj.rentInformation.rentFee &&
+        this.requestObj.rentInformation.rentFee == 0
+      ) {
+        this.requestObj.rentInformation.rentFee = null;
+      }
+      if (
+        this.requestObj.rentInformation.managementFee &&
+        this.requestObj.rentInformation.managementFee == 0
+      ) {
+        this.requestObj.rentInformation.managementFee = null;
+      }
+      if (
+        this.requestObj.rentInformation.sinkingFund &&
+        this.requestObj.rentInformation.sinkingFund == 0
+      ) {
+        this.requestObj.rentInformation.sinkingFund = null;
+      }
+      if (
+        this.requestObj.rentInformation.invoiceFee &&
+        this.requestObj.rentInformation.invoiceFee == 0
+      ) {
+        this.requestObj.rentInformation.invoiceFee = null;
+      }
+
+      if (this.requestObj.noOfUnitsOnFloor == 0
+      ) {
+        this.requestObj.noOfUnitsOnFloor = null;
+      }
+      if (this.requestObj.noOfRooms == 0) {
+        this.requestObj.noOfRooms = null;
+      }
+      if (this.requestObj.noOfACs == 0) {
+        this.requestObj.noOfACs = null;
+      }
+      if (this.requestObj.noOfAttachedBathrooms == 0
+      ) {
+        this.requestObj.noOfAttachedBathrooms = null;
+      }
+      if (this.requestObj.noOfCommonBathrooms == 0
+      ) {
+        this.requestObj.noOfCommonBathrooms = null;
+      }
+      if (this.requestObj.unitAreaSqft == 0) {
+        this.requestObj.unitAreaSqft = null;
+      }
+      if (this.requestObj.noOfBalconies == 0) {
+        this.requestObj.noOfBalconies = null;
+      }
+      if (this.requestObj.noOfParkings == 0) {
+        this.requestObj.noOfParkings = null;
+      }
+      if (this.requestObj.managementFee == 0) {
+        this.requestObj.managementFee = null;
+      }
+      if (this.requestObj.age == 0) {
+        this.requestObj.age = null;
+      }
+    },
+    setZeroIntToEmptySell() {
+      if (
+        this.requestObj.sellInformation.price &&
+        this.requestObj.sellInformation.price == 0
+      ) {
+        this.requestObj.sellInformation.price = null;
+      }
+      if (
+        this.requestObj.sellInformation.currencyValue &&
+        this.requestObj.sellInformation.currencyValue == 0
+      ) {
+        this.requestObj.sellInformation.currencyValue = null;
+      }
+      if (
+        this.requestObj.sellInformation.managementFee &&
+        this.requestObj.sellInformation.managementFee == 0
+      ) {
+        this.requestObj.sellInformation.managementFee = null;
+      }
+      if (
+        this.requestObj.sellInformation.sinkingFund &&
+        this.requestObj.sellInformation.sinkingFund == 0
+      ) {
+        this.requestObj.sellInformation.sinkingFund = null;
+      }
+
+      if (
+        this.requestObj.noOfUnitsOnFloor == 0
+      ) {
+        this.requestObj.noOfUnitsOnFloor = null;
+      }
+      if (this.requestObj.noOfRooms == 0) {
+        this.requestObj.noOfRooms = null;
+      }
+      if (this.requestObj.noOfACs == 0) {
+        this.requestObj.noOfACs = null;
+      }
+      if (this.requestObj.noOfAttachedBathrooms == 0
+      ) {
+        this.requestObj.noOfAttachedBathrooms = null;
+      }
+      if (this.requestObj.noOfCommonBathrooms == 0
+      ) {
+        this.requestObj.noOfCommonBathrooms = null;
+      }
+      if (this.requestObj.unitAreaSqft == 0) {
+        this.requestObj.unitAreaSqft = null;
+      }
+      if (this.requestObj.noOfBalconies == 0) {
+        this.requestObj.noOfBalconies = null;
+      }
+      if (this.requestObj.noOfParkings == 0) {
+        this.requestObj.noOfParkings = null;
+      }
+      if (this.requestObj.managementFee == 0) {
+        this.requestObj.managementFee = null;
+      }
+      if (this.requestObj.age == 0) {
+        this.requestObj.age = null;
+      }
+    },
     save() {
       this.$refs.formApartmentProperty.validate();
       this.scrollIntoErrorField();
+      this.setEmptyToZero();
       if (
         (!this.idValue || /^\d+(?:-\d+)?$/.test(this.idValue)) &&
         this.requestObj.projectId &&
@@ -3748,6 +4080,8 @@ export default {
         options,
         (res) => {
           this.requestObj = res.data;
+          console.log("Got Apartment", this.requestObj);
+          this.setZeroIntToEmpty();
           if (this.id != "x") {
             this.getSeller(this.requestObj.sellerId);
           }
@@ -3841,9 +4175,7 @@ export default {
                   this.requestObj.rentInformation.sinkingFund
                 );
               this.requestObj.rentInformation.invoiceFeeFormatted =
-                this.invoiceformat(
-                  this.requestObj.rentInformation.invoiceFee
-                );
+                this.invoiceformat(this.requestObj.rentInformation.invoiceFee);
               this.getAgent(this.requestObj.rentAgentId, "RENT");
             } else if (this.requestObj.rentOrSell == "BOTH") {
               // this.rentAgent = this.rentAgentsList.find(
@@ -3867,6 +4199,7 @@ export default {
     update() {
       this.$refs.formApartmentProperty.validate();
       this.scrollIntoErrorField();
+      this.setEmptyToZero();
       if (
         /^\d+(?:-\d+)?$/.test(this.idValue) &&
         this.requestObj.projectId &&
@@ -4467,21 +4800,21 @@ export default {
       this.requestObj.rentInformation = {
         paymentStatus: "Balance to be paid",
         onlyForeigners: false,
-        minimumTermMonths: 0,
-        rentInAdvanceMonth: 0,
-        securityDeposit: 0,
+        minimumTermMonths: null,
+        rentInAdvanceMonth: null,
+        securityDeposit: null,
         securityDepositFormatted: "",
-        rentFee: 0,
+        rentFee: null,
         rentFeeFormatted: "",
         includeManagementFee: false,
-        managementFee: 0,
+        managementFee: null,
         managementFeeFormatted: "",
         managementFeeType: null,
         negotiable: false,
         includingSinkingFund: false,
-        sinkingFund: 0,
+        sinkingFund: null,
         sinkingFundFormatted: "",
-        invoiceFee: 0,
+        invoiceFee: null,
         invoiceFeeFormatted: "",
       };
     },
@@ -4489,18 +4822,18 @@ export default {
       this.requestObj.sellInformation = {
         paymentStatus: "Balance to be paid",
         deedStatus: "",
-        price: 0,
+        price: null,
         priceFormatted: "",
         includeManagementFee: false,
         managementFeeType: null,
         currencyType: null,
-        currencyValue: 0,
+        currencyValue: null,
         currencyValueFormatted: "",
-        managementFee: 0,
+        managementFee: null,
         managementFeeFormatted: "",
         negotiable: false,
         includingSinkingFund: false,
-        sinkingFund: 0,
+        sinkingFund: null,
         sinkingFundFormatted: "",
       };
     },
@@ -4536,64 +4869,65 @@ export default {
         this.requestObj[propertyKey] = parseFloat(input) || 0;
       }
     },
- invoiceFeeonInput(event, transactionType, propertyKey) {
-  let rawInput = event.target.value;
+    invoiceFeeonInput(event, transactionType, propertyKey) {
+      let rawInput = event.target.value;
 
-  // Only allow digits and one dot
-  let sanitized = rawInput.replace(/[^0-9.]/g, "");
+      // Only allow digits and one dot
+      let sanitized = rawInput.replace(/[^0-9.]/g, "");
 
-  // Prevent multiple dots
-  const parts = sanitized.split(".");
-  if (parts.length > 2) {
-    sanitized = parts[0] + "." + parts[1];
-  }
+      // Prevent multiple dots
+      const parts = sanitized.split(".");
+      if (parts.length > 2) {
+        sanitized = parts[0] + "." + parts[1];
+      }
 
-  let [integer, decimal] = sanitized.split(".");
+      let [integer, decimal] = sanitized.split(".");
 
-  // Handle empty input
-  if (!integer) integer = "0";
+      // Handle empty input
+      if (!integer) integer = "0";
 
-  // Remove leading zero if not followed by dot
-  if (
-    integer.length > 1 &&
-    integer.startsWith("0") &&
-    !sanitized.startsWith("0.")
-  ) {
-    integer = integer.replace(/^0+/, "");
-  }
+      // Remove leading zero if not followed by dot
+      if (
+        integer.length > 1 &&
+        integer.startsWith("0") &&
+        !sanitized.startsWith("0.")
+      ) {
+        integer = integer.replace(/^0+/, "");
+      }
 
-  // Add comma formatting
-  const formattedInt = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      // Add comma formatting
+      const formattedInt = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
-  // Limit decimal to 3 digits (you can increase or decrease as needed)
- if (decimal) {
+      // Limit decimal to 3 digits (you can increase or decrease as needed)
+      if (decimal) {
         decimal = decimal.substring(0, 2);
       }
 
+      // Final formatted string
+      const formattedValue =
+        decimal !== undefined ? `${formattedInt}.${decimal}` : formattedInt;
 
-  // Final formatted string
-  const formattedValue =
-    decimal !== undefined ? `${formattedInt}.${decimal}` : formattedInt;
+      // Parsed numeric value
+      const numericValue =
+        parseFloat(
+          sanitized.split(".")[0] +
+            "." +
+            (sanitized.split(".")[1] || "").substring(0, 2)
+        ) || 0;
 
-  // Parsed numeric value
- const numericValue = parseFloat(sanitized.split('.')[0] + '.' + (sanitized.split('.')[1] || '').substring(0, 2)) || 0;
-
-
-  // Set values
-  const formattedKey = propertyKey + "Formatted";
-  if (transactionType === "SELL") {
-    this.requestObj.sellInformation[formattedKey] = formattedValue;
-    this.requestObj.sellInformation[propertyKey] = numericValue;
-  } else if (transactionType === "RENT") {
-    this.requestObj.rentInformation[formattedKey] = formattedValue;
-    this.requestObj.rentInformation[propertyKey] = numericValue;
-  } else if (transactionType === "PROMOTIONAL_TARGET_BUDGET") {
-    this.requestObj[formattedKey] = formattedValue;
-    this.requestObj[propertyKey] = numericValue;
-  }
-},
-
-
+      // Set values
+      const formattedKey = propertyKey + "Formatted";
+      if (transactionType === "SELL") {
+        this.requestObj.sellInformation[formattedKey] = formattedValue;
+        this.requestObj.sellInformation[propertyKey] = numericValue;
+      } else if (transactionType === "RENT") {
+        this.requestObj.rentInformation[formattedKey] = formattedValue;
+        this.requestObj.rentInformation[propertyKey] = numericValue;
+      } else if (transactionType === "PROMOTIONAL_TARGET_BUDGET") {
+        this.requestObj[formattedKey] = formattedValue;
+        this.requestObj[propertyKey] = numericValue;
+      }
+    },
 
     blockFirstZero(event, transactionType, propertyKey) {
       if (transactionType == "SELL") {
@@ -4625,12 +4959,12 @@ export default {
       if (value == 0) return "";
       else return Math.round(value).toLocaleString("en-US");
     },
-     invoiceformat(value) {
+    invoiceformat(value) {
       if (value == 0) return "";
       else {
-         const parts = value.toString().split('.');
-  const integerPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  return parts[1] ? `${integerPart}.${parts[1]}` : integerPart;
+        const parts = value.toString().split(".");
+        const integerPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        return parts[1] ? `${integerPart}.${parts[1]}` : integerPart;
       }
     },
     getClosestAgent(pClass, tType, div, dis, prov, price, categories) {
