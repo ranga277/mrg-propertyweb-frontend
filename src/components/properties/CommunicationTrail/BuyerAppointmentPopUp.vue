@@ -316,7 +316,7 @@
                 >
               </div>
 
-              <div class="mr-3 d-flex align-center">
+              <div class="mr-2 d-flex align-center">
                 <input
                   type="radio"
                   id="bimsaraHO"
@@ -328,7 +328,7 @@
                 <label for="bimsaraHO" class="ma-1">Bimsara HO</label>
               </div>
 
-              <div class="mr-3 d-flex align-center">
+              <div class="mr-2 d-flex align-center">
                 <input
                   type="radio"
                   id="setLocation"
@@ -338,6 +338,17 @@
                   v-model="selectedLocation"
                 />
                 <label for="setLocation" class="ma-1">Set The Location</label>
+              </div>
+               <div class="d-flex align-center">
+                <input
+                  type="radio"
+                  id="atThePropertyLocation"
+                  name="location"
+                  value="atThePropertyLocation"
+                  style="accent-color: red; height: 18px; width: 18px"
+                  v-model="selectedLocation"
+                />
+                <label for="setLocation" class="ma-1">At The Property Location</label>
               </div>
             </v-row>
             <v-row class="ma-1 mt-2" v-if="selectedLocation === 'setLocation'">
@@ -729,6 +740,22 @@ export default {
           .filter((line) => line.trim() !== "");
 
         this.eventData.description = updatedLines.join("<br>");
+      } else if(newVal === "atThePropertyLocation"){
+                const locationLinePrefix = this.propertyDetailObj.rentOrSell === 'RENT'? "<b>- Tenant meeting location :</b> " : "<b>- Buyer meeting location :</b> ";
+        const locationLine = `${locationLinePrefix}At The Property Location`;
+
+        const lines = this.eventData.description
+          ? this.eventData.description.split("<br>")
+          : [];
+
+        const updatedLines = lines
+          .filter((line) => !line.startsWith(locationLinePrefix))
+          .filter((line) => line.trim() !== "");
+          
+        updatedLines.push(locationLine);
+
+      this.eventData.description = updatedLines.join("<br>");
+
       }
     },
   },
