@@ -677,38 +677,6 @@
             </v-row>
           </v-col>
         </v-row>
-        <v-row class="rowContainerWrapper" v-if="dataObj.rentOrSell == 'SELL'">
-          <v-col class="pa-0" cols="12" md="5">
-            <v-row class="rowContainerWrapper text-label-style">
-              Price Per Perch
-            </v-row>
-          </v-col>
-          <v-col class="pa-0" cols="12" md="7">
-            <v-row class="rowContainerWrapper text-value-style">
-              :
-              {{
-                dataObj.pricePerPerch
-                  ? getWithCommas(dataObj.pricePerPerch)
-                  : "---"
-              }}
-            </v-row>
-          </v-col>
-        </v-row>
-        <v-row class="rowContainerWrapper" v-if="dataObj.rentOrSell == 'SELL'">
-          <v-col class="pa-0" cols="12" md="5">
-            <v-row class="rowContainerWrapper text-label-style">
-              Total Value
-            </v-row>
-          </v-col>
-          <v-col class="pa-0" cols="12" md="7">
-            <v-row class="rowContainerWrapper text-value-style">
-              :
-              {{
-                dataObj.totalValue ? getWithCommas(dataObj.totalValue) : "---"
-              }}
-            </v-row>
-          </v-col>
-        </v-row>
         <v-row class="rowContainerWrapper">
           <v-col class="pa-0" cols="12" md="5">
             <v-row class="rowContainerWrapper text-label-style"> Shape </v-row>
@@ -1237,7 +1205,7 @@
             <div>Rent in advance</div>
           </v-col>
           <v-col class="pa-0 text-value-style" cols="12" md="10">
-            : {{ dataObj.rentInformation.rentInAdvanceMonth + " months" }}
+            : {{ dataObj.rentInformation.rentInAdvanceMonth ? dataObj.rentInformation.rentInAdvanceMonth + " months" : "---" }}
           </v-col>
         </v-row>
         <v-row
@@ -1248,7 +1216,7 @@
             <div>Security Deposit</div>
           </v-col>
           <v-col class="pa-0 text-value-style" cols="12" md="10">
-            : {{ getWithCommas(dataObj.rentInformation.securityDeposit) }}
+            : {{ dataObj.rentInformation.securityDeposit ? getWithCommas(dataObj.rentInformation.securityDeposit) : "---" }}
           </v-col>
         </v-row>
         <v-row
@@ -1347,6 +1315,38 @@
         v-if="showSellDetails"
         style="display: flex; flex-direction: column; gap: 4px"
       >
+        <v-row class="rowContainerWrapper" v-if="dataObj.rentOrSell == 'SELL'">
+          <v-col class="pa-0" cols="12" md="2">
+            <v-row class="rowContainerWrapper text-label-style">
+              Price Per Perch
+            </v-row>
+          </v-col>
+          <v-col class="pa-0" cols="12" md="10">
+            <v-row class="rowContainerWrapper text-value-style">
+              :
+              {{
+                dataObj.pricePerPerch
+                  ? getWithCommas(dataObj.pricePerPerch)
+                  : "---"
+              }}
+            </v-row>
+          </v-col>
+        </v-row>
+        <v-row class="rowContainerWrapper" v-if="dataObj.rentOrSell == 'SELL'">
+          <v-col class="pa-0" cols="12" md="2">
+            <v-row class="rowContainerWrapper text-label-style">
+              Total Value
+            </v-row>
+          </v-col>
+          <v-col class="pa-0" cols="12" md="10">
+            <v-row class="rowContainerWrapper text-value-style">
+              :
+              {{
+                dataObj.totalValue ? getWithCommas(dataObj.totalValue) : "---"
+              }}
+            </v-row>
+          </v-col>
+        </v-row>
         <v-row
           class="rowContainerWrapper"
           style="display: flex; align-items: center"
