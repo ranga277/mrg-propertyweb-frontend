@@ -465,8 +465,8 @@ export default {
           }
         );
       } else {
-        EventBus.emit("showToast", {
-          type: "error",
+        EventBus.emit("alert", {
+          type: "warning",
           message: "You are not logged into your Gmail account.",
           toastId: "00003",
         });

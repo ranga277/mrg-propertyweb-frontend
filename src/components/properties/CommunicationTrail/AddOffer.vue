@@ -520,8 +520,8 @@ export default {
       let formEmail = this.userEmail;
 
       if (!formEmail) {
-        EventBus.emit("showToast", {
-          type: "error",
+        EventBus.emit("alert", {
+          type: "warning",
           message: "You are not logged into your Gmail account.",
           toastId: "00003",
         });
@@ -606,8 +606,8 @@ export default {
       let formEmail = this.userEmail;
 
       if (!formEmail) {
-        EventBus.emit("showToast", {
-          type: "error",
+        EventBus.emit("alert", {
+          type: "warning",
           message: "You are not logged into your Gmail account.",
           toastId: "00003",
         });
@@ -687,8 +687,8 @@ export default {
         ? sessionStorage.getItem("userEmail")
         : null;
       if (!this.userEmail) {
-        EventBus.emit("showToast", {
-          type: "error",
+        EventBus.emit("alert", {
+          type: "warning",
           message: "You are not logged into your Gmail account.",
           toastId: "00003",
         });

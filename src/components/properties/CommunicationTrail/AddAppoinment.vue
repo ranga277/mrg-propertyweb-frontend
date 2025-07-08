@@ -3,7 +3,7 @@
     <v-dialog max-width="800px" v-model="localDialogVisible" persistent>
       <!-- Activator Button -->
       <template v-slot:activator="{ props: activatorProps }">
-        <v-btn class="ma-1" v-bind="activatorProps">
+        <v-btn class="ma-1" v-bind="activatorProps" @click="checkLogin">
           <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon>
           Appointment
         </v-btn>
@@ -367,6 +367,9 @@
 <script>
 import Service from "@/services/api.service";
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
+import EventBus from "@/commons/EventBus";
+
+
 
 export default {
   data() {
@@ -410,10 +413,14 @@ export default {
       inputEmail: "",
       officerList: [],
       previousFieldOfficerEmail: null,
+      calendarList:[],
       // emailList1: ["madu@gamil", "pasi@gail.com", "tharidu@gamail.com"]
     };
   },
   computed: {
+      backgroundColor() {
+      return this.loggedIn ? "green" : "grey";
+    },
     computedLocation() {
       if (
         this.eventData.requestObj.province &&
@@ -451,7 +458,7 @@ export default {
   props: {
     dialogVisible: Boolean,
     propertyDetailObj: Object,
-    calendarList: Array,
+    // calendarList: Array,
     newEntryUserType: String,
   },
   watch: {
@@ -509,6 +516,91 @@ export default {
       this.eventData.inviteesList = this.eventData.inviteesList?.filter(
         (i) => i.email !== emailToRemove
       );
+    },
+    checkLogin() {
+      this. initializeGapi();
+  
+},
+ initializeGapi() {
+      console.log("Calling initializeGapi>>>>>>>");
+      // Check if the user is already logged in
+      if (sessionStorage.getItem("loggedIn") == "true") {
+          
+  
+         this.$emit("logged-in",'true');
+        console.log("User is already signed in");
+        return this.getCalendarsList();
+      }
+
+      // If GAPI is already initialized, attempt to sign in
+      if (Service.initialized) {
+        this.localDialogVisible = false 
+       
+                EventBus.emit("alert", {
+      type: "warning",
+      message: "You are not logged into your Gmail account.",
+      toastId: "00003",
+    })
+        return Service.signIn(
+          () => {
+      
+    
+            this.$emit("logged-in",'true');// Call your method AFTER successful sign-in
+            this.getCalendarsList(); // Then call getCalendarsList()
+          },
+          (error) => console.error("Sign-in error:", error)
+        );
+      }
+
+      // // Initialize GAPI if not already done
+      // Service.init(
+      //   (user) => {
+      //     console.log("GAPI initialized successfully");
+
+      //     // If no user session exists, prompt for sign-in
+      //     if (!user) {
+      //       return Service.signIn(
+      //         () => {
+      //           this.$emit("logged-in",'true'); // Call your method AFTER successful sign-in
+      //           this.getCalendarsList(); // Then call getCalendarsList()
+      //         },
+      //         (error) => console.error("Sign-in error:", error)
+      //       );
+      //     }
+
+      //     // User is already signed in
+      //     this.$emit("logged-in",'true');
+      //     this.getCalendarsList();
+      //   },
+      //   (error) => console.error("Error initializing GAPI:", error)
+      // );
+    },
+    
+    getCalendarsList() {
+      const options = {};
+      Service.getCalendarList(
+        options,
+        (response) => {
+          console.log("Calendar list loaded>>>>>>");
+          console.log(response.data.items);
+          this.calendarList = response.data.items.filter(
+            (cal) => cal.summary !== "Holidays in Sri Lanka"
+          );
+
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00001",
+          });
+          console.log("error", error);
+        }
+      );
+    },
+    handleGoogleLogin(loggedIn) {
+      this.loggedIn = loggedIn;
+      this.userEmail = sessionStorage.getItem("userEmail");
     },
 
     resetForm() {

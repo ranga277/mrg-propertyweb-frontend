@@ -223,7 +223,7 @@ export default {
     },
     async getNearbyRailwayStations(position) {
       const { lat, lng } = position;
-      const cleanAxios = axios.create(); // No Authorization by default
+     
 
 
       try {
