@@ -2123,7 +2123,7 @@
                             border-bottom: 1px solid black;
                           "
                         >
-                          For Sell
+                          Price To Be Quoted
                         </v-row>
                         <div
                           style="
