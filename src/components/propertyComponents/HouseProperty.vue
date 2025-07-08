@@ -4825,32 +4825,32 @@ export default {
         busStops: [],
         railwayStations: [],
         metroStations: [],
-        houseAreaSqft: 0,
-        landAreaPerch: 0,
+        houseAreaSqft: null,
+        landAreaPerch: null,
         houseDirection: null,
         condition: null,
         accessRoad: null,
-        roadWidth: 0,
+        roadWidth: null,
         application: [],
         views: [],
-        noOfFloors: 0,
+        noOfFloors: null,
         floors: [],
-        noOfBedrooms: 0,
-        noOfACs: 0,
-        noOfAttachedBathrooms: 0,
-        noOfCommonBathrooms: 0,
-        noOfOtherRooms: 0,
+        noOfBedrooms: null,
+        noOfACs: null,
+        noOfAttachedBathrooms: null,
+        noOfCommonBathrooms: null,
+        noOfOtherRooms: null,
         // noOfOtherBathrooms: 0,
         petsAllowed: false,
         petsAllowedCondition: null,
-        noOfCoveredParkings: 0,
-        noOfUnCoveredParkings: 0,
+        noOfCoveredParkings: null,
+        noOfUnCoveredParkings: null,
         furniture: null,
         hotWater: [],
         electricity: "Single Phase",
         solar: false,
         solarType: null,
-        solarPowerValue: 0,
+        solarPowerValue: null,
         livingAndCommonAreas: [],
         bedroomsAndBathrooms: [],
         kitchenAndDining: [],
@@ -4872,7 +4872,7 @@ export default {
         commissionAgreementStatus: "",
         propertyInspectionStatus: null,
         commissionAgreementInformedMethod: null,
-        propertyGrade: 0,
+        propertyGrade: null,
         locationVerified: false,
         uniqueSellingProposition: "",
         technicalBrandedFeatures: "",
@@ -5514,9 +5514,451 @@ export default {
         }
       }, 100);
     },
+    setEmptyToZero() {
+      switch (this.requestObj.rentOrSell) {
+        case "RENT":
+          this.setEmptyIntToZeroRent();
+          break;
+        case "SELL":
+          this.setEmptyIntToZeroSell();
+          break;
+        case "BOTH":
+          this.setEmptyIntToZeroRent();
+          this.setEmptyIntToZeroSell();
+          break;
+        default:
+          break;
+      }
+    },
+    setEmptyIntToZeroRent() {
+      if (
+        this.requestObj.rentInformation.minimumTermMonths &&
+        this.requestObj.rentInformation.minimumTermMonths == null
+      ) {
+        this.requestObj.rentInformation.minimumTermMonths = 0;
+      }
+      if (
+        this.requestObj.rentInformation.rentInAdvanceMonth &&
+        this.requestObj.rentInformation.rentInAdvanceMonth == null
+      ) {
+        this.requestObj.rentInformation.rentInAdvanceMonth = 0;
+      }
+      if (
+        this.requestObj.rentInformation.securityDeposit &&
+        this.requestObj.rentInformation.securityDeposit == null
+      ) {
+        this.requestObj.rentInformation.securityDeposit = 0;
+      }
+      if (
+        this.requestObj.rentInformation.rentFee &&
+        this.requestObj.rentInformation.rentFee == null
+      ) {
+        this.requestObj.rentInformation.rentFee = 0;
+      }
+      if (
+        this.requestObj.rentInformation.managementFee &&
+        this.requestObj.rentInformation.managementFee == null
+      ) {
+        this.requestObj.rentInformation.managementFee = 0;
+      }
+      if (
+        this.requestObj.rentInformation.sinkingFund &&
+        this.requestObj.rentInformation.sinkingFund == null
+      ) {
+        this.requestObj.rentInformation.sinkingFund = 0;
+      }
+      if (
+        this.requestObj.rentInformation.invoiceFee &&
+        this.requestObj.rentInformation.invoiceFee == null
+      ) {
+        this.requestObj.rentInformation.invoiceFee = 0;
+      }
+
+      if (
+        this.requestObj.houseAreaSqft == null
+      ) {
+        this.requestObj.houseAreaSqft = 0;
+      }
+      if (this.requestObj.landAreaPerch == null) {
+        this.requestObj.landAreaPerch = 0;
+      }
+      if (this.requestObj.roadWidth == null) {
+        this.requestObj.roadWidth = 0;
+      }
+      if (
+        this.requestObj.noOfFloors == null
+      ) {
+        this.requestObj.noOfFloors = 0;
+      }
+      if (
+        this.requestObj.noOfBedrooms == null
+      ) {
+        this.requestObj.noOfBedrooms = 0;
+      }
+      if (
+        this.requestObj.noOfACs == null
+      ) {
+        this.requestObj.noOfACs = 0;
+      }
+      if (
+        this.requestObj.noOfAttachedBathrooms == null
+      ) {
+        this.requestObj.noOfAttachedBathrooms = 0;
+      }
+      if (
+        this.requestObj.noOfCommonBathrooms == null
+      ) {
+        this.requestObj.noOfCommonBathrooms = 0;
+      }
+      if (
+        this.requestObj.noOfOtherRooms == null
+      ) {
+        this.requestObj.noOfOtherRooms = 0;
+      }
+      if (this.requestObj.noOfCoveredParkings == null) {
+        this.requestObj.noOfCoveredParkings = 0;
+      }
+      if (
+        this.requestObj.noOfUnCoveredParkings == null
+      ) {
+        this.requestObj.noOfUnCoveredParkings = 0;
+      }
+      if (
+        this.requestObj.solarPowerValue == null
+      ) {
+        this.requestObj.solarPowerValue = 0;
+      }
+      if (this.requestObj.propertyGrade == null) {
+        this.requestObj.propertyGrade = 0;
+      }
+      if (this.requestObj.floors || this.requestObj.floors.length > 0) {
+        this.requestObj.floors.forEach((element) => {
+          if(element.noOfBedRooms == null) {
+            element.noOfBedRooms = 0;
+          }
+          if(element.noOfAttachedBathrooms == null) {
+            element.noOfAttachedBathrooms = 0;
+          }
+          if(element.noOfCommonBathrooms == null) {
+            element.noOfCommonBathrooms = 0;
+          }
+          if(element.noOfACs == null) {
+            element.noOfACs = 0;
+          }
+        });
+      }
+    },
+    setEmptyIntToZeroSell() {
+      if (
+        this.requestObj.sellInformation.price &&
+        this.requestObj.sellInformation.price == null
+      ) {
+        this.requestObj.sellInformation.price = 0;
+      }
+      if (
+        this.requestObj.sellInformation.currencyValue &&
+        this.requestObj.sellInformation.currencyValue == null
+      ) {
+        this.requestObj.sellInformation.currencyValue = 0;
+      }
+      if (
+        this.requestObj.sellInformation.managementFee &&
+        this.requestObj.sellInformation.managementFee == null
+      ) {
+        this.requestObj.sellInformation.managementFee = 0;
+      }
+      if (
+        this.requestObj.sellInformation.sinkingFund &&
+        this.requestObj.sellInformation.sinkingFund == null
+      ) {
+        this.requestObj.sellInformation.sinkingFund = 0;
+      }
+
+      if (
+        this.requestObj.houseAreaSqft == null
+      ) {
+        this.requestObj.houseAreaSqft = 0;
+      }
+      if (this.requestObj.landAreaPerch == null) {
+        this.requestObj.landAreaPerch = 0;
+      }
+      if (this.requestObj.roadWidth == null) {
+        this.requestObj.roadWidth = 0;
+      }
+      if (
+        this.requestObj.noOfFloors == null
+      ) {
+        this.requestObj.noOfFloors = 0;
+      }
+      if (
+        this.requestObj.noOfBedrooms == null
+      ) {
+        this.requestObj.noOfBedrooms = 0;
+      }
+      if (
+        this.requestObj.noOfACs == null
+      ) {
+        this.requestObj.noOfACs = 0;
+      }
+      if (
+        this.requestObj.noOfAttachedBathrooms == null
+      ) {
+        this.requestObj.noOfAttachedBathrooms = 0;
+      }
+      if (
+        this.requestObj.noOfCommonBathrooms == null
+      ) {
+        this.requestObj.noOfCommonBathrooms = 0;
+      }
+      if (
+        this.requestObj.noOfOtherRooms == null
+      ) {
+        this.requestObj.noOfOtherRooms = 0;
+      }
+      if (this.requestObj.noOfCoveredParkings == null) {
+        this.requestObj.noOfCoveredParkings = 0;
+      }
+      if (
+        this.requestObj.noOfUnCoveredParkings == null
+      ) {
+        this.requestObj.noOfUnCoveredParkings = 0;
+      }
+      if (
+        this.requestObj.solarPowerValue == null
+      ) {
+        this.requestObj.solarPowerValue = 0;
+      }
+      if (this.requestObj.propertyGrade == null) {
+        this.requestObj.propertyGrade = 0;
+      }
+      if (this.requestObj.floors || this.requestObj.floors.length > 0) {
+        this.requestObj.floors.forEach((element) => {
+          if(element.noOfBedRooms == null) {
+            element.noOfBedRooms = 0;
+          }
+          if(element.noOfAttachedBathrooms == null) {
+            element.noOfAttachedBathrooms = 0;
+          }
+          if(element.noOfCommonBathrooms == null) {
+            element.noOfCommonBathrooms = 0;
+          }
+          if(element.noOfACs == null) {
+            element.noOfACs = 0;
+          }
+        });
+      }
+    },
+    setZeroIntToEmpty() {
+      console.log("Inside setZeroIntToEmpty", this.requestObj);
+      switch (this.requestObj.rentOrSell) {
+        case "RENT":
+          this.setZeroIntToEmptyRent();
+          break;
+        case "SELL":
+          console.log("Inside SELL", this.requestObj.rentOrSell);
+          this.setZeroIntToEmptySell();
+          break;
+        case "BOTH":
+          this.setZeroIntToEmptyRent();
+          this.setZeroIntToEmptySell();
+          break;
+        default:
+          break;
+      }
+    },
+    setZeroIntToEmptyRent() {
+      console.log("Inside setZeroIntToEmptyRent", this.requestObj.rentOrSell);
+      if (
+        this.requestObj.rentInformation.minimumTermMonths &&
+        this.requestObj.rentInformation.minimumTermMonths == 0
+      ) {
+        this.requestObj.rentInformation.minimumTermMonths = null;
+      }
+      if (
+        this.requestObj.rentInformation.rentInAdvanceMonth &&
+        this.requestObj.rentInformation.rentInAdvanceMonth == 0
+      ) {
+        this.requestObj.rentInformation.rentInAdvanceMonth = null;
+      }
+      if (
+        this.requestObj.rentInformation.securityDeposit &&
+        this.requestObj.rentInformation.securityDeposit == 0
+      ) {
+        this.requestObj.rentInformation.securityDeposit = null;
+      }
+      if (
+        this.requestObj.rentInformation.rentFee &&
+        this.requestObj.rentInformation.rentFee == 0
+      ) {
+        this.requestObj.rentInformation.rentFee = null;
+      }
+      if (
+        this.requestObj.rentInformation.managementFee &&
+        this.requestObj.rentInformation.managementFee == 0
+      ) {
+        this.requestObj.rentInformation.managementFee = null;
+      }
+      if (
+        this.requestObj.rentInformation.sinkingFund &&
+        this.requestObj.rentInformation.sinkingFund == 0
+      ) {
+        this.requestObj.rentInformation.sinkingFund = null;
+      }
+      if (
+        this.requestObj.rentInformation.invoiceFee &&
+        this.requestObj.rentInformation.invoiceFee == 0
+      ) {
+        this.requestObj.rentInformation.invoiceFee = null;
+      }
+
+      if (this.requestObj.houseAreaSqft == 0
+      ) {
+        this.requestObj.houseAreaSqft = null;
+      }
+      if (this.requestObj.landAreaPerch == 0) {
+        this.requestObj.landAreaPerch = null;
+      }
+      if (this.requestObj.roadWidth == 0) {
+        this.requestObj.roadWidth = null;
+      }
+      if (this.requestObj.noOfFloors == 0
+      ) {
+        this.requestObj.noOfFloors = null;
+      }
+      if (this.requestObj.noOfBedrooms == 0
+      ) {
+        this.requestObj.noOfBedrooms = null;
+      }
+      if (this.requestObj.noOfACs == 0) {
+        this.requestObj.noOfACs = null;
+      }
+      if (this.requestObj.noOfAttachedBathrooms == 0) {
+        this.requestObj.noOfAttachedBathrooms = null;
+      }
+      if (this.requestObj.noOfCommonBathrooms == 0) {
+        this.requestObj.noOfCommonBathrooms = null;
+      }
+      if (this.requestObj.noOfOtherRooms == 0) {
+        this.requestObj.noOfOtherRooms = null;
+      }
+      if (this.requestObj.noOfCoveredParkings == 0) {
+        this.requestObj.noOfCoveredParkings = null;
+      }
+      if (this.requestObj.noOfUnCoveredParkings == 0) {
+        this.requestObj.noOfUnCoveredParkings = null;
+      }
+      if (this.requestObj.solarPowerValue == 0) {
+        this.requestObj.solarPowerValue = null;
+      }
+      if (this.requestObj.propertyGrade == 0) {
+        this.requestObj.propertyGrade = null;
+      }
+      if (this.requestObj.floors || this.requestObj.floors.length > 0) {
+        this.requestObj.floors.forEach((element) => {
+          if(element.noOfBedRooms == 0) {
+            element.noOfBedRooms = null;
+          }
+          if(element.noOfAttachedBathrooms == 0) {
+            element.noOfAttachedBathrooms = null;
+          }
+          if(element.noOfCommonBathrooms == 0) {
+            element.noOfCommonBathrooms = null;
+          }
+          if(element.noOfACs == 0) {
+            element.noOfACs = null;
+          }
+        });
+      }
+    },
+    setZeroIntToEmptySell() {
+      if (
+        this.requestObj.sellInformation.price &&
+        this.requestObj.sellInformation.price == 0
+      ) {
+        this.requestObj.sellInformation.price = null;
+      }
+      if (
+        this.requestObj.sellInformation.currencyValue &&
+        this.requestObj.sellInformation.currencyValue == 0
+      ) {
+        this.requestObj.sellInformation.currencyValue = null;
+      }
+      if (
+        this.requestObj.sellInformation.managementFee &&
+        this.requestObj.sellInformation.managementFee == 0
+      ) {
+        this.requestObj.sellInformation.managementFee = null;
+      }
+      if (
+        this.requestObj.sellInformation.sinkingFund &&
+        this.requestObj.sellInformation.sinkingFund == 0
+      ) {
+        this.requestObj.sellInformation.sinkingFund = null;
+      }
+
+      if (this.requestObj.houseAreaSqft == 0
+      ) {
+        this.requestObj.houseAreaSqft = null;
+      }
+      if (this.requestObj.landAreaPerch == 0) {
+        this.requestObj.landAreaPerch = null;
+      }
+      if (this.requestObj.roadWidth == 0) {
+        this.requestObj.roadWidth = null;
+      }
+      if (this.requestObj.noOfFloors == 0
+      ) {
+        this.requestObj.noOfFloors = null;
+      }
+      if (this.requestObj.noOfBedrooms == 0
+      ) {
+        this.requestObj.noOfBedrooms = null;
+      }
+      if (this.requestObj.noOfACs == 0) {
+        this.requestObj.noOfACs = null;
+      }
+      if (this.requestObj.noOfAttachedBathrooms == 0) {
+        this.requestObj.noOfAttachedBathrooms = null;
+      }
+      if (this.requestObj.noOfCommonBathrooms == 0) {
+        this.requestObj.noOfCommonBathrooms = null;
+      }
+      if (this.requestObj.noOfOtherRooms == 0) {
+        this.requestObj.noOfOtherRooms = null;
+      }
+      if (this.requestObj.noOfCoveredParkings == 0) {
+        this.requestObj.noOfCoveredParkings = null;
+      }
+      if (this.requestObj.noOfUnCoveredParkings == 0) {
+        this.requestObj.noOfUnCoveredParkings = null;
+      }
+      if (this.requestObj.solarPowerValue == 0) {
+        this.requestObj.solarPowerValue = null;
+      }
+      if (this.requestObj.propertyGrade == 0) {
+        this.requestObj.propertyGrade = null;
+      }
+      if (this.requestObj.floors || this.requestObj.floors.length > 0) {
+        this.requestObj.floors.forEach((element) => {
+          if(element.noOfBedRooms == 0) {
+            element.noOfBedRooms = null;
+          }
+          if(element.noOfAttachedBathrooms == 0) {
+            element.noOfAttachedBathrooms = null;
+          }
+          if(element.noOfCommonBathrooms == 0) {
+            element.noOfCommonBathrooms = null;
+          }
+          if(element.noOfACs == 0) {
+            element.noOfACs = null;
+          }
+        });
+      }
+    },
     save() {
       this.$refs.formHouseProperty.validate();
       this.scrollIntoErrorField();
+      this.setEmptyToZero();
       if (
         (!this.idValue || /^\d+(?:-\d+)?$/.test(this.idValue)) &&
         this.requestObj.sellerId &&
@@ -5578,6 +6020,7 @@ export default {
         options,
         (res) => {
           this.requestObj = res.data;
+          this.setZeroIntToEmpty();
           this.tempRequestObj = JSON.parse(JSON.stringify(this.requestObj));
           if (this.requestObj.propertyGrade) {
             //Check if propertyGrade is a number. if it is a string, convert it to a number
@@ -5723,6 +6166,7 @@ export default {
       try {
         this.$refs.formHouseProperty.validate();
         this.scrollIntoErrorField();
+        this.setEmptyToZero();
       } catch (error) {
         console.error("Validation error:", error);
       }
@@ -6281,21 +6725,21 @@ export default {
       this.requestObj.rentInformation = {
         paymentStatus: "Fully paid",
         onlyForeigners: false,
-        minimumTermMonths: 0,
-        rentInAdvanceMonth: 0,
-        securityDeposit: 0,
+        minimumTermMonths: null,
+        rentInAdvanceMonth: null,
+        securityDeposit: null,
         securityDepositFormatted: "",
-        rentFee: 0,
+        rentFee: null,
         rentFeeFormatted: "",
         includeManagementFee: false,
-        managementFee: 0,
+        managementFee: null,
         managementFeeFormatted: "",
         managementFeeType: null,
         negotiable: false,
         includingSinkingFund: false,
-        sinkingFund: 0,
+        sinkingFund: null,
         sinkingFundFormatted: "",
-        invoiceFee: 0,
+        invoiceFee: null,
         invoiceFeeFormatted: "",
       };
     },
@@ -6303,18 +6747,18 @@ export default {
       this.requestObj.sellInformation = {
         paymentStatus: "Fully paid",
         deedStatus: "",
-        price: 0,
+        price: null,
         priceFormatted: "",
         includeManagementFee: false,
         managementFeeType: null,
         currencyType: null,
-        currencyValue: 0,
+        currencyValue: null,
         currencyValueFormatted: "",
-        managementFee: 0,
+        managementFee: null,
         managementFeeFormatted: "",
         negotiable: false,
         includingSinkingFund: false,
-        sinkingFund: 0,
+        sinkingFund: null,
         sinkingFundFormatted: "",
       };
     },
@@ -6570,10 +7014,10 @@ export default {
       this.requestObj.floors.push({
         name: name,
         ground: null,
-        noOfBedRooms: 0,
-        noOfAttachedBathrooms: 0,
-        noOfCommonBathrooms: 0,
-        noOfACs: 0,
+        noOfBedRooms: null,
+        noOfAttachedBathrooms: null,
+        noOfCommonBathrooms: null,
+        noOfACs: null,
       });
     },
     addNewItem(
