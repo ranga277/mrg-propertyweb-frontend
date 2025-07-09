@@ -706,7 +706,7 @@ export default {
         (res) => {
           // console.log("script excecuted>>>>>", res)
           this.currentGoogleForms = res;
-          this.fetchSignature();
+         
         },
         (error) => {
           console.log(error);
@@ -892,7 +892,8 @@ export default {
         }
       );
     },
-    getEmailTempalteDetail(title) {
+    async getEmailTempalteDetail(title) {
+      await this.fetchSignature();
       const options = {
         data: {
           type: CommonEnums.OFFER_SHEET_EMAIL_BODY,
@@ -926,11 +927,32 @@ export default {
         }
       );
     },
-    fetchSignature() {
+    // fetchSignature() {
+    //   Service.fetchSignature(
+    //     {},
+    //     (resopnse) => {
+    //       this.signature = resopnse.data.sendAs[0].signature;
+    //     },
+    //     (error) => {
+    //       EventBus.emit("showToast", {
+    //         type: "error",
+    //         message: "Error fetching signature: " + error,
+    //         toastId: "00003",
+    //       });
+    //       console.log("Error fetching signature:", error);
+    //     }
+    //   );
+    // },
+
+    async fetchSignature() {
+  try {
+    const signature = await new Promise((resolve, reject) => {
       Service.fetchSignature(
         {},
-        (resopnse) => {
-          this.signature = resopnse.data.sendAs[0].signature;
+        (response) => {
+          const signatureText = response.data.sendAs[0].signature;
+          this.signature = signatureText;
+          resolve(signatureText);
         },
         (error) => {
           EventBus.emit("showToast", {
@@ -938,10 +960,19 @@ export default {
             message: "Error fetching signature: " + error,
             toastId: "00003",
           });
-          console.log("Error fetching signature:", error);
+          console.error("Error fetching signature:", error);
+          reject(error);
         }
       );
-    },
+    });
+
+    // Optional: do something after it's loaded
+    console.log("Signature loaded:", signature);
+  } catch (error) {
+   console.error("Error fetching signature:", error);
+  }
+}
+
   },
 };
 </script>
