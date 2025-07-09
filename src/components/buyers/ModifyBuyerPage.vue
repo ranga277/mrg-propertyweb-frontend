@@ -915,10 +915,14 @@ export default {
     pid: String,
     pClass: String,
     pTransactionType: String,
+    bName: String,
+    bMobile: String
   },
   created() {
     if (this.isComponent) {
       this.componentMode = this.isComponent;
+      this.fullName = this.bName;
+      this.mobileNumber = this.bMobile;
     }
     if (this.$route.params.id != "x" && !this.componentMode) {
       this.getBuyer(this.$route.params.id);
