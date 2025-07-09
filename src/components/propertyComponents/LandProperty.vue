@@ -18,7 +18,7 @@
                     <v-col class="pa-0" cols="12" md="2">
                       <v-row class="rowContainerWrapper" style="display: flex; align-items: center; gap: 10px">
                         <div style="display: flex; gap: 5px">
-                          Sales Divition
+                          Sales Division
                           <div style="color: red">*</div>
                         </div>
                       </v-row>
@@ -956,46 +956,6 @@
                             v-on:keypress="isFloatNumber($event)" @update:focused="updateTotalValue"></v-text-field>
                         </v-col>
                       </v-row>
-                      <v-row v-if="requestObj.rentOrSell == 'SELL'" class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Price Per Perch</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="2">
-                          <v-text-field v-model="requestObj.pricePerPerchFormatted" label="" variant="outlined"
-                            density="compact" persistent-counter placeholder="" bg-color="white" hide-details
-                            v-on:keypress="
-                              blockFirstZero(
-                                $event,
-                                'PRICE_PER_PERCH',
-                                'pricePerPerch'
-                              )
-                              " @update:focused="updateTotalValue" @input="
-                              onInput(
-                                $event,
-                                'PRICE_PER_PERCH',
-                                'pricePerPerch'
-                              )
-                              "></v-text-field>
-                        </v-col>
-                      </v-row>
-                      <v-row v-if="requestObj.rentOrSell == 'SELL'" class="rowContainerWrapper pt-2">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Total Value</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="2">
-                          <v-text-field v-model="requestObj.totalValueFormatted" label="" variant="outlined"
-                            density="compact" persistent-counter placeholder="" bg-color="white" hide-details
-                            v-on:keypress="
-                              blockFirstZero(
-                                $event,
-                                'TOTAL_VALUE',
-                                'totalValue'
-                              )
-                              " @input="
-                              onInput($event, 'TOTAL_VALUE', 'totalValue')
-                              "></v-text-field>
-                        </v-col>
-                      </v-row>
                       <v-row class="rowContainerWrapper pt-2">
                         <v-col class="pa-0" cols="12" md="2">
                           <div class="pb-2">Shape</div>
@@ -1600,8 +1560,9 @@ item, idx
                                 font-size: 20px;
                                 font-weight: bold;
                                 border-bottom: 1px solid black;
-                              ">
-                              For Sell
+                              "
+                            >
+                              Price To Be Quoted
                             </v-row>
                             <div style="
                                 display: flex;
@@ -1674,7 +1635,76 @@ item, idx
                                   </v-select>
                                 </v-col>
                               </v-row> -->
-                              <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                      <v-row
+                        v-if="requestObj.rentOrSell == 'SELL'"
+                        class="rowContainerWrapper pt-2"
+                      >
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Price Per Perch</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="2">
+                          <v-text-field
+                            v-model="requestObj.pricePerPerchFormatted"
+                            label=""
+                            variant="outlined"
+                            density="compact"
+                            persistent-counter
+                            placeholder=""
+                            bg-color="white"
+                            hide-details
+                            v-on:keypress="
+                              blockFirstZero(
+                                $event,
+                                'PRICE_PER_PERCH',
+                                'pricePerPerch'
+                              )
+                            "
+                            @update:focused="updateTotalValue"
+                            @input="
+                              onInput(
+                                $event,
+                                'PRICE_PER_PERCH',
+                                'pricePerPerch'
+                              )
+                            "
+                          ></v-text-field>
+                        </v-col>
+                      </v-row>
+                      <v-row
+                        v-if="requestObj.rentOrSell == 'SELL'"
+                        class="rowContainerWrapper pt-2"
+                      >
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">Total Value</div>
+                        </v-col>
+                        <v-col class="pa-0" cols="12" md="2">
+                          <v-text-field
+                            readonly
+                            v-model="requestObj.totalValueFormatted"
+                            label=""
+                            variant="outlined"
+                            density="compact"
+                            persistent-counter
+                            placeholder=""
+                            bg-color="white"
+                            hide-details
+                            v-on:keypress="
+                              blockFirstZero(
+                                $event,
+                                'TOTAL_VALUE',
+                                'totalValue'
+                              )
+                            "
+                            @input="
+                              onInput($event, 'TOTAL_VALUE', 'totalValue')
+                            "
+                          ></v-text-field>
+                        </v-col>
+                      </v-row>
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="display: flex; align-items: center"
+                              >
                                 <v-col class="pa-0" cols="12" md="2">
                                   <v-row class="rowContainerWrapper" style="
                                       display: flex;

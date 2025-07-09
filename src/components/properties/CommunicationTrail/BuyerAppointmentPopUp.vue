@@ -5,7 +5,8 @@
       <template v-slot:activator="{ props: activatorProps }">
         <v-btn
           class="ma-1"
-          v-bind="activatorProps"
+           v-bind="activatorProps"
+            :disabled="!canProceed"
           @click="
             async () => {
               await setData();
@@ -13,7 +14,7 @@
           "
         >
           <!-- <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon> -->
-          Create Appoinment
+          Create Appointment
         </v-btn>
       </template>
 
@@ -315,7 +316,7 @@
                 >
               </div>
 
-              <div class="mr-3 d-flex align-center">
+              <div class="mr-2 d-flex align-center">
                 <input
                   type="radio"
                   id="bimsaraHO"
@@ -327,7 +328,7 @@
                 <label for="bimsaraHO" class="ma-1">Bimsara HO</label>
               </div>
 
-              <div class="mr-3 d-flex align-center">
+              <div class="mr-2 d-flex align-center">
                 <input
                   type="radio"
                   id="setLocation"
@@ -337,6 +338,17 @@
                   v-model="selectedLocation"
                 />
                 <label for="setLocation" class="ma-1">Set The Location</label>
+              </div>
+               <div class="d-flex align-center">
+                <input
+                  type="radio"
+                  id="atThePropertyLocation"
+                  name="location"
+                  value="atThePropertyLocation"
+                  style="accent-color: red; height: 18px; width: 18px"
+                  v-model="selectedLocation"
+                />
+                <label for="setLocation" class="ma-1">At The Property Location</label>
               </div>
             </v-row>
             <v-row class="ma-1 mt-2" v-if="selectedLocation === 'setLocation'">
@@ -454,6 +466,7 @@
 import Service from "@/services/api.service";
 import { mapActions } from "vuex";
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
+
 
 export default {
   data() {
@@ -573,6 +586,48 @@ export default {
 
       return title;
     },
+  
+    
+    canProceed() {
+
+    if(this.appointmentDetails.type === "Accompanied"){
+      
+    return (  
+     
+      this.appointmentDetails.isFieldOfficerAvailable &&
+      this.appointmentDetails.isTenantAvailable &&
+      this.appointmentDetails.isLandlordAvaliable &&
+      this.appointmentDetails.date &&
+      this.appointmentDetails.time&&
+      this.appointmentDetails.isDateSet &&
+      this.appointmentDetails.officer
+
+
+    );
+    } else{
+      console.log(this.appointmentDetails);
+          return (     
+      this.appointmentDetails.tenantName &&
+      this.appointmentDetails.isTenantNameChecked &&
+      this.appointmentDetails.tenantNIC&&
+      this.appointmentDetails.isTenantNICChecked&&
+      this.appointmentDetails.vehicleNumber &&
+      this.appointmentDetails.isVehicleNumberChecked &&
+       this.appointmentDetails.isLandlordInformed &&
+      this.appointmentDetails.isTenantInformed&&
+      this.appointmentDetails.tenantInformed&&
+     this.appointmentDetails.date &&
+      this.appointmentDetails.time
+     
+
+
+    );
+
+    }
+
+   
+
+  },
   },
   props: {
     dialogVisible: Boolean,
@@ -685,6 +740,22 @@ export default {
           .filter((line) => line.trim() !== "");
 
         this.eventData.description = updatedLines.join("<br>");
+      } else if(newVal === "atThePropertyLocation"){
+                const locationLinePrefix = this.propertyDetailObj.rentOrSell === 'RENT'? "<b>- Tenant meeting location :</b> " : "<b>- Buyer meeting location :</b> ";
+        const locationLine = `${locationLinePrefix}At The Property Location`;
+
+        const lines = this.eventData.description
+          ? this.eventData.description.split("<br>")
+          : [];
+
+        const updatedLines = lines
+          .filter((line) => !line.startsWith(locationLinePrefix))
+          .filter((line) => line.trim() !== "");
+          
+        updatedLines.push(locationLine);
+
+      this.eventData.description = updatedLines.join("<br>");
+
       }
     },
   },
@@ -696,6 +767,8 @@ export default {
   methods: {
     ...mapActions(["setProcessing"]),
     async setData() {
+
+ 
       this.eventData.startDate = this.appointmentDetails.date;
       this.eventData.startTime = this.appointmentDetails.time;
 
@@ -791,6 +864,7 @@ export default {
       // }
 
       // this.getSeller();
+    
     },
 
     async getProjectAddress(id) {

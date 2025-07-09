@@ -27,7 +27,7 @@
                         style="display: flex; align-items: center; gap: 10px"
                       >
                         <div style="display: flex; gap: 5px">
-                          Sales Divition
+                          Sales Division
                           <div style="color: red">*</div>
                         </div>
                       </v-row>
@@ -2124,7 +2124,7 @@
                             border-bottom: 1px solid black;
                           "
                         >
-                          For Sell
+                          Price To Be Quoted
                         </v-row>
                         <div
                           style="

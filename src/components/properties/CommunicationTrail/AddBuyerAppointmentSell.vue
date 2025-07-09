@@ -809,12 +809,16 @@
                               ref="childRef"
                               :dialogVisible="openBuyerAppointmant"
                               :appointmentDetails="{
-                                date: eventData.startDate,
-                                time: eventData.startTime,
-                                officer: selectedOfficer,
-                                buyer: selectedBuyer,
-                                type: slectedAppinmentType,
-                              }"
+                            date: eventData.startDate,
+                            time: eventData.startTime,
+                            officer: selectedOfficer,
+                            buyer: selectedBuyer,
+                            type: slectedAppinmentType,
+                            isDateSet:isDateSet,
+                            isFieldOfficerAvailable:isFieldOfficerAvailable,
+                            isTenantAvailable:isTenantAvailable,
+                            isLandlordAvaliable:isLandlordAvaliable,
+                                                      }"
                             >
                             </BuyerAppointmentPopUp>
                           </v-col>
@@ -986,6 +990,16 @@
                                 officer: selectedOfficer,
                                 buyer: selectedBuyer,
                                 type: slectedAppinmentType,
+                                tenantInformed:tenantInformed,
+                                isTenantInformed:isTenantInformed,
+                                isLandlordInformed:isLandlordInformed,
+                                vehicleNumber:vehicleNumber,
+                                isVehicleNumberChecked:isVehicleNumberChecked,
+                                tenantNIC:tenantNIC,
+                                isTenantNICChecked:isTenantNICChecked,
+                                tenantName:tenantName,
+                                isTenantNameChecked:isTenantNameChecked
+
                               }"
                             >
                             </BuyerAppointmentPopUp>

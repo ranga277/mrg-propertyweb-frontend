@@ -1080,7 +1080,11 @@
                             officer: selectedOfficer,
                             buyer: selectedBuyer,
                             type: slectedAppinmentType,
-                          }"
+                            isDateSet:isDateSet,
+                            isFieldOfficerAvailable:isFieldOfficerAvailable,
+                            isTenantAvailable:isTenantAvailable,
+                            isLandlordAvaliable:isLandlordAvaliable,
+                                                      }"
                         >
                         </BuyerAppointmentPopUp>
                       </v-col>
@@ -1239,12 +1243,22 @@
                           ref="childRef"
                           :dialogVisible="openBuyerAppointmant"
                           :appointmentDetails="{
-                            date: eventData.startDate,
-                            time: eventData.startTime,
-                            officer: selectedOfficer,
-                            buyer: selectedBuyer,
-                            type: slectedAppinmentType,
-                          }"
+                                date: eventData.startDate,
+                                time: eventData.startTime,
+                                officer: selectedOfficer,
+                                buyer: selectedBuyer,
+                                type: slectedAppinmentType,
+                                tenantInformed:tenantInformed,
+                                isTenantInformed:isTenantInformed,
+                                isLandlordInformed:isLandlordInformed,
+                                vehicleNumber:vehicleNumber,
+                                isVehicleNumberChecked:isVehicleNumberChecked,
+                                tenantNIC:tenantNIC,
+                                isTenantNICChecked:isTenantNICChecked,
+                                tenantName:tenantName,
+                                isTenantNameChecked:isTenantNameChecked
+
+                              }"
                         >
                         </BuyerAppointmentPopUp>
                       </v-col>
@@ -3233,13 +3247,14 @@ export default {
 
       currentPopupType: null,
       tempEntryObject: null,
+      calendarList:[],
 
     };
   },
   props: {
     dialogVisible: Boolean,
     propertyDetailObj: Object,
-    calendarList: Array,
+    // calendarList: Array,
     selectedBuyer: Object,
   },
 
@@ -3284,6 +3299,7 @@ export default {
     selectedBuyer: {
       handler(newValue, oldValue) {
         if (newValue !== oldValue && (oldValue != null || newValue != null)) {
+          this.initializeGapi();
           this.clearDocument();
           this.getWorkFlows("appointment");
           this.getWorkFlows("offerSheet");
@@ -3354,11 +3370,93 @@ export default {
       this.inventoryWorkflowId = inventoryWorkflowId;
     },
     addBuyerAppointment() {
+
+      this.initializeGapi();
+
       this.openPanel = 1;
       this.showEntryPopup( this.entryPopupTypesEnums.APPOINTMENT_POPUP);
       console.log(this.calendarList);
       // this.appointmentCount++;
       this.addAppointmet = true;
+    },
+    
+    initializeGapi() {
+
+      console.log("Calling initializeGapi>>>>>>>");
+      // Check if the user is already logged in
+      if (sessionStorage.getItem("loggedIn") == "true") {
+         this.$emit("logged-in",'true');
+        console.log("User is already signed in");
+        return this.getCalendarsList();
+      }else{
+            EventBus.emit("alert", {
+          type: "warning",
+          message: "You are not logged into your Gmail account.",
+          toastId: "00003",
+        }); 
+
+      }
+
+      // If GAPI is already initialized, attempt to sign in
+      if (Service.initialized) {
+    
+        return Service.signIn(
+          () => {
+             this.$emit("logged-in",'true'); // Call your method AFTER successful sign-in
+            this.getCalendarsList(); // Then call getCalendarsList()
+          },
+          (error) => console.error("Sign-in error:", error)
+        );
+      }
+
+      // // Initialize GAPI if not already done
+      // Service.init(
+      //   (user) => {
+      //     console.log("GAPI initialized successfully");
+
+      //     // If no user session exists, prompt for sign-in
+      //     if (!user) {
+      //       return Service.signIn(
+      //         () => {
+      //           this.$emit("logged-in",'true'); // Call your method AFTER successful sign-in
+      //           this.getCalendarsList(); // Then call getCalendarsList()
+      //         },
+      //         (error) => console.error("Sign-in error:", error)
+      //       );
+      //     }
+
+      //     // User is already signed in
+      //     this.$emit("logged-in",'true');
+      //     this.getCalendarsList();
+      //   },
+      //   (error) => console.error("Error initializing GAPI:", error)
+      // );
+    },
+        handleGoogleLogin(loggedIn) {
+      this.loggedIn = loggedIn;
+      this.userEmail = sessionStorage.getItem("userEmail");
+    },
+       getCalendarsList() {
+      const options = {};
+      Service.getCalendarList(
+        options,
+        (response) => {
+          console.log("Calendar list loaded>>>>>>");
+          console.log(response.data.items);
+          this.calendarList = response.data.items.filter(
+            (cal) => cal.summary !== "Holidays in Sri Lanka"
+          );
+
+        },
+        (error) => {
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00001",
+          });
+          console.log("error", error);
+        }
+      );
     },
     formatedDate(date) {
       return CommonFunctions.getReadableDate(date);

@@ -471,12 +471,13 @@
 
                 <AddAppoinment
                   v-if="newEntryUserType != 'Buyer'"
-                  :calendarList="calendarList"
+                 
                   :dialogVisible="dialogVisible"
                   :propertyDetailObj="propertyDetailObj"
                   :newEntryUserType="newEntryUserType"
                   @appointment-create-clicked="handleCreate"
                   ref="childRef"
+                  @logged-in="handleGoogleLogin"
                 >
                 </AddAppoinment>
 
@@ -485,7 +486,7 @@
                   :calendarList="calendarList"
                   :dialogVisible="dialogVisible"
                   :propertyDetailObj="propertyDetailObj"
-                  :selectedBuyer="selectedBuyerId"
+                  :selectedBuyer="selectedBuyer"
                   ref="childRef"
                   @buyer-appointment-create-clicked="
                     handleCreateBuyerAppointment
@@ -503,6 +504,7 @@
                     selectedCommunicationTrailEntry
                   "
                   EntryAction="UPDATE"
+                  @logged-in="handleGoogleLogin"
                 />
                 <div class="d-flex align-center">
        
@@ -900,17 +902,37 @@
                     >
                       Buyer
                     </v-chip>
-                    <v-combobox
-                      v-model="selectedBuyerId"
-                      :items="buyerList"
-                      style="width: 250px"
-                      item-value="buyerId"
-                      item-title="displayText"
-                      label="Select Buyer"
-                      hide-details
-                      density="compact"
-                      variant="outlined"
-                    ></v-combobox>
+<!--            
+                <v-combobox
+  v-model="selectedBuyer"
+  :items="buyerList"
+  style="width: 250px"
+  item-value="buyerId"
+  item-title="displayText"
+  label="Select Buyer"
+  hide-details
+  density="compact"
+  variant="outlined"
+ 
+></v-combobox> -->
+
+  <v-select
+    v-model="selectedBuyerId"
+    :items="buyerList"
+    style="width: 250px"
+    item-value="buyerId"
+    item-title="displayText"
+    label="Select Buyer"
+    hide-details
+    density="compact"
+    variant="outlined"
+    @mousedown.prevent="handleSelectClick"
+    v-model:menu="selectMenu"
+  />
+
+
+
+
                   </div>
 
                   <div class="d-flex" v-if="newEntryUserType === 'Seller'">
@@ -950,6 +972,7 @@
                 :newEntryUserType="newEntryUserType"
                 @appointment-create-clicked="handleCreate"
                 ref="childRef"
+                @logged-in="handleGoogleLogin"
               >
               </AddAppoinment>
 
@@ -961,12 +984,13 @@
                 :calendarList="calendarList"
                 :dialogVisible="dialogVisible"
                 :propertyDetailObj="propertyDetailObj"
-                :selectedBuyer="selectedBuyerId"
+                :selectedBuyer="selectedBuyer"
                 @buyer-appointment-create-clicked="handleCreateBuyerAppointment"
                 @lease-agreement-appointment-create-clicked="
                   handleCreateLeaseAgreementAppointment
                 "
                 ref="childRef"
+                @logged-in="handleGoogleLogin"
               >
               </AddBuyerAppointment>
 
@@ -978,7 +1002,7 @@
                 :calendarList="calendarList"
                 :dialogVisible="dialogVisible"
                 :propertyDetailObj="propertyDetailObj"
-                :selectedBuyer="selectedBuyerId"
+                :selectedBuyer="selectedBuyer"
                 @buyer-appointment-create-clicked="handleCreateBuyerAppointment"
                 @lease-agreement-appointment-create-clicked="
                   handleCreateLeaseAgreementAppointment
@@ -1306,6 +1330,7 @@ export default {
   data() {
     return {
       selectedCalendar: null,
+       selectMenu :false,
       selectedCalendars: [],
       emailList: ["madu@gamil", "pasi@gail.com", "tharidu@gamail.com"],
       calendarList: [],
@@ -1337,7 +1362,8 @@ export default {
       resetKey: 0,
       updatedOn: false,
       buyerList: [],
-      selectedBuyerId: null,
+      selectedBuyer: null,
+      selectedBuyerId:null,
 
       selectedCommunicationTrailEntry: null,
       newCommunicationTrailEntry: null,
@@ -1348,7 +1374,7 @@ export default {
         { name: "Ravi", phone: "0771234567" },
       ],
 
-      selectedBuyer: "0778866554",
+
       txtComments: "",
       currentDate: new Date().toISOString().slice(0, 10),
       currentTime: new Date().toISOString().slice(11, 16),
@@ -1418,7 +1444,10 @@ export default {
         this.clearDocumnts();
         this.getCommunicationTrailsCount();
       }
+    
     },
+      
+     
 
     activeTab(val) {
       if (
@@ -1430,10 +1459,19 @@ export default {
 
       this.initializeGapi();
     },
+    selectedBuyerId:{
+       handler() {
+        this.selectedBuyer=this.buyerList.find(buyer => buyer.buyerId === this.selectedBuyerId);
+        
+      },
+ 
+    },
 
     newEntryUserType(newValue, oldValue) {
       if (newValue !== oldValue) {
+        this.initializeGapi();
         this.action = null;
+        this.selectedBuyer = null;
         this.selectedBuyerId = null;
       }
     },
@@ -1607,8 +1645,8 @@ export default {
     },
 
     disableAdd() {
-      if (this.newEntryUserType === "Buyer" && !this.selectedBuyerId) {
-        console.log(this.selectedBuyerId);
+      if (this.newEntryUserType === "Buyer" && !this.selectedBuyer) {
+        console.log(this.selectedBuyer);
 
         return true;
       } else {
@@ -1739,6 +1777,24 @@ export default {
     //     console.log("error", error);
     //   }
     // },
+    handleGoogleLogin(loggedIn) {
+      this.$emit("logged-in", loggedIn); 
+    },
+ handleSelectClick() {
+      const loggedIn = sessionStorage.getItem('loggedIn') === 'true'
+      if (!loggedIn) {
+        EventBus.emit("alert", {
+          type: "warning",
+          message: "You are not logged into your Gmail account.",
+          toastId: "00003",
+        })
+        this.initializeGapi();
+        this.selectMenu = false
+      } else {
+        this.selectMenu = true
+      }
+    
+  }, 
     async fetchAppointments() {
       try {
         let allAppointments = [];
@@ -2280,7 +2336,7 @@ export default {
       this.newEntryUserType = CommunicationTrailStateEnums.SELLER;
       this.updatedOn = false;
       this.newCommunicationTrailEntry = null;
-      this.selectedBuyerId = null;
+      this.selectedBuyer = null;
     },
     removeAttachment(index) {
       this.attachments.splice(index, 1);
@@ -2359,13 +2415,13 @@ export default {
             this.newEntryUserType === "Seller"
               ? this.propertyDetailObj.sellerId
               : this.newEntryUserType === "Buyer"
-              ? this.selectedBuyerId.buyerId
+              ? this.selectedBuyer.buyerId
               : this.getUser.id,
           ownerName:
             this.newEntryUserType === "Seller"
               ? this.propertyDetailObj.sellerName
               : this.newEntryUserType === "Buyer"
-              ? this.selectedBuyerId.displayText.split(" - ")[0]
+              ? this.selectedBuyer.displayText.split(" - ")[0]
               : this.user.fullName,
           action: this.action.type,
           comment: this.comment,
