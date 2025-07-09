@@ -2498,7 +2498,7 @@ item, idx
             Selected 'House at Land Value'
           </div>
           <div class="mb-5" style="font-size: 14px; display: flex; text-align: center">
-            This will also create a land property record using the data you
+            This will also create a house property record using the data you
             entered. Would you like to continue?
           </div>
           <v-row class="rowContainerWrapper d-flex align-center justify-center" style="flex: 0">
