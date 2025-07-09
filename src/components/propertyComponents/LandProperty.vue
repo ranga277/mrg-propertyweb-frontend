@@ -1162,7 +1162,7 @@
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-select hide-details placeholder="Select Road Level" variant="outlined" density="compact"
-                            clearable :items="levelList" v-model="requestObj.level" @update:modelValue="levelChanged">
+                            clearable :items="levelList" v-model="requestObj.level" @update:modelValue="levelChanged()">
                           </v-select>
                         </v-col>
                         <v-col md="1"></v-col>
@@ -3041,8 +3041,9 @@ export default {
       );
     },
     levelChanged() {
-      if (this.requestObj.level == "Same as Road Level") {
+      if (this.requestObj.level == "Same as Road level") {
         this.requestObj.levelDifference = 0;
+        console.log('LEVEL DIFF', this.requestObj.levelDifference);
       }
     },
     approvedSurveyChnaged() {
