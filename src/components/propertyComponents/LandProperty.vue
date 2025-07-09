@@ -251,7 +251,7 @@
                     <v-col cols="12" md="3" class="pa-0" style="display: flex; align-items: center; gap: 10px">
                       <v-select class="custom-error-field text-body-2" v-model="requestObj.sourceType"
                         :items="sourceList" placeholder="Select the source" density="compact" variant="outlined"
-                        bg-color="white" hide-details @update:modelValue="sourceChanged" :rules="requiredRule"
+                        bg-color="white" hide-details  :rules="requiredRule"
                         required></v-select>
                     </v-col>
                     <v-icon v-if="checkUserPermissions([UserRoleEnums.CEO])" :color="primaryColor" size="30"
@@ -2544,6 +2544,7 @@ import CommonFunctions from "@/commons/CommonFunctions";
 import { mapGetters } from "vuex";
 import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json";
 import currencyCodes from "currency-codes";
+import PropertyValidation from "@/utils/PropertyValidation.js";
 
 export default {
   data() {
@@ -2828,6 +2829,8 @@ export default {
       prevPropertyGrade: null,
       sellerName: "",
       sellerObj: {},
+
+      tempRequestObj: {},
       // prevPromotionalTargetBudget: 0,
       // prevPromotionDeadline: null,
     };
@@ -2942,6 +2945,7 @@ export default {
     this.getAgentsCount();
     this.getCommon("BOTH", CommonEnums.LAND_ADDRESS_TOWNS);
     if (this.id != "x") {
+      console.log('CREATE ------------------------........',this.id);
       this.getLandDetails(this.id);
     } else {
       if (this.$route.query.id) {
@@ -3000,6 +3004,7 @@ export default {
           this.loadingData = false;
           this.sellerObj = response.data;
           this.sellerName = this.sellerObj.fullName;
+          console.log('SELLER NAME', this.sellerName);
           if (this.requestObj.sourceType == "" && this.sellerObj.sourceType) {
             this.requestObj.sourceType = this.sellerObj.sourceType;
             this.requestObj.sourceData = this.sellerObj.sourceData;
@@ -3226,6 +3231,8 @@ export default {
         options,
         (res) => {
           this.requestObj = res.data;
+          // this.setZeroIntToEmpty();
+          this.tempRequestObj = JSON.parse(JSON.stringify(this.requestObj));
           if (this.id != "x") {
             this.getSeller(this.requestObj.sellerId);
           }
@@ -3344,6 +3351,7 @@ export default {
           }
           this.getCommon("EDIT", CommonEnums.LAND_BOUNDARIES);
           this.getCommon("EDIT", CommonEnums.LAND_UTILITIES_AND_INFRASTRUCTURE);
+          this.tempRequestObj = JSON.parse(JSON.stringify(this.requestObj));
           this.setProcessing(false);
         },
         (err) => {
@@ -3457,6 +3465,7 @@ export default {
               //   const time = Math.floor(new Date().getTime() / 1000);
               //   this.createCommunicationTrail(type, comment, time);
               // }
+              this.validateAllData();
               this.goToBackPage();
               this.setProcessing(false);
             },
@@ -4045,6 +4054,7 @@ export default {
     blockFirstZero(event, transactionType, propertyKey) {
       if (transactionType == "SELL") {
         if (
+          this.requestObj.sellInformation[propertyKey + "Formatted"] &&
           this.requestObj.sellInformation[propertyKey + "Formatted"].length ===
           0 &&
           event.key === "0"
@@ -5035,18 +5045,18 @@ export default {
         this.commissionAgreementInformedMethodError = false;
       }
     },
-    createCommunicationTrail(type, comment, time) {
+    createCommunicationTrail(action, comment, time,{type = "Self"} = {}) {
       this.setProcessing(true);
       const options = {
         data: {
           propertyId: this.requestObj.pid,
-          type: "Self",
+          type: type,
           // ownerId: this.propertyDetailObj.sellerId,
 
           // ownerName: this.propertyDetailObj.sellerName,
           ownerId: this.getUser.id,
           ownerName: this.getUserDetails.fullName,
-          action: type,
+          action: action,
           comment: comment,
           actionAt: time,
           attachments: [],
@@ -5085,6 +5095,78 @@ export default {
       const googleMapsLink = `https://www.google.com/maps?q=${locationLatitude},${locationLongitude}`;
       window.open(googleMapsLink, "_blank");
     },
+
+    validateAllData(){
+      let changedData = [];
+
+      const validation = new PropertyValidation(
+        "LAND",
+      );
+
+      try {
+        changedData = validation.validateLand(
+        this.requestObj,
+        this.tempRequestObj,
+        {
+          filterCategoryList : this.filterCategoryList,
+          applicationList : [],
+          conditionList: [],
+          directionList: [],
+          solarTypeList: [],
+          categoryList: []
+        }
+      );
+
+      this.changedData = changedData;
+
+      // --------------------------
+      let price;
+
+      if(this.requestObj.rentOrSell == 'SELL'){
+        price = this.changedData.filter((e) => e.key === "Price");
+      } else {
+        price = this.changedData.filter((e) => e.key === "Rent Fee");
+      }
+
+      this.changedData = this.changedData.filter((e) => e.key !== "Price" && e.key !== "Rent Fee");
+
+      console.log('price', price,'\n ->', this.changedData);
+
+      if(this.changedData.length > 0){
+        const action = "Property Details Updated";
+        const comment = this.changedData.map(
+          (item) => `${item.key} changed from ${item.oldValue} to ${item.newValue}`
+        ).join(", \n");
+  
+        this.createCommunicationTrail(
+          action,
+          comment,
+          Math.floor(new Date().getTime() / 1000),
+          {type: "System"}
+        );
+      }
+
+    
+      if(price.length > 0) {
+
+        const action = this.requestObj.rentOrSell == 'SELL' ? "Price Changed" : "Rent Fee Changed";
+        const comment = `${ this.requestObj.rentOrSell == 'SELL' ? 'Price' : 'Rent Fee'} changed from ${price[0].oldValue} to ${price[0].newValue}`;
+
+        this.createCommunicationTrail(
+          action,
+          comment,
+          Math.floor(new Date().getTime() / 1000),
+          {type: "System"}
+        );
+
+      }
+
+      } catch (error) {
+        console.error("Validation error:", error);
+        this.Alert.error("Validation failed: " + error.message, true);
+      }
+
+    }
     
   },
 };
