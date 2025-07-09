@@ -367,7 +367,7 @@ export default {
       : "SELL";
     if (this.filters.refNo) {
       this.rentOrSell =
-        this.filters.refNo.slice(0, 1) === "S" ? "SELL" : "SELL";
+        this.filters.refNo.slice(0, 1) === "S" ? "SELL" : "RENT";
       this.refPrefix = this.getPropertyPrefix;
       this.refNo = this.filters.refNo.slice(-5);
     }
