@@ -137,7 +137,7 @@
 
             <v-row justify="center" no-gutters class="ma-2">
               <v-col cols="12" class="d-flex justify-center align-center">
-                <v-btn @click="manageGoogleForm" :disabled="!enableCreate"
+                <v-btn @click="manageGoogleForm" :disabled="!enableCreate || isShareOfferSheetOn"
                   >Share the Offer Sheet</v-btn
                 >
               </v-col>
@@ -180,8 +180,9 @@ export default {
       currentGoogleForms: null,
       ceoEmails: [],
       currentUserEmails: [],
-      signature: null,
+      signature: '',
       emailBody: null,
+      isShareOfferSheetOn:false,
     };
   },
   props: {
@@ -571,6 +572,7 @@ export default {
                 updateTo: "success",
                 autoClose: 5000,
               });
+             
 
               this.createOfferSheet();
               // this.sendNotification();
@@ -714,6 +716,7 @@ export default {
       );
     },
     manageGoogleForm() {
+      this.isShareOfferSheetOn=true;
       console.log("offerSheetTemplates", this.currentGoogleForms);
       const exists = this.offerSheetTemplates.some(
         (template) => template.id === this.selectedTemplate
@@ -801,6 +804,7 @@ export default {
         (response) => {
           this.dialog = false;
           // this.enableCreate = false;
+           this.isShareOfferSheetOn=false;
 
           console.log(response.data);
           this.$emit("get-offers");

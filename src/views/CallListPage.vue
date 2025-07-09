@@ -731,11 +731,13 @@ export default {
   },
   mounted() {
     this.getCallerList();
-    this.getListData(this.propertyClass);
+   
     if (!this.getUser.roles.includes(UserRoleEnums.CEO)) {
       this.transactionType = this.getUserDetails.transactionType;
-      this.propertyClass = this.getUserDetails.propertyClass;
+      this.propertyClass = this.getUserDetails.propertyClass;      
+      
     }
+    this.getListData(this.propertyClass);
   },
   watch: {
     // switchIgnore(newValue, oldValue) {
@@ -751,6 +753,29 @@ export default {
     //     this.selectedCaller = null;
     //   }
     // },
+    transactionType(newValue, oldValue){
+      if(newValue !== oldValue){
+          this.currentPage = 1;
+        this.getListData(this.propertyClass);
+      }
+
+    },
+    propertyClass(newValue, oldValue){
+      if(newValue !== oldValue){
+          this.currentPage = 1;
+        this.getListData(this.propertyClass);
+      }
+
+
+    },
+    searchStr(newValue, oldValue){
+      if(newValue !== oldValue){
+          this.currentPage = 1;
+        this.getListData(this.propertyClass);
+      }
+
+
+    },
 
     tab(newValue, oldValue) {
       if (newValue !== oldValue) {
@@ -1241,44 +1266,36 @@ export default {
     getApartmentsCount() {
       var options = {
         data: {
-          filterData: [
+           filterData: [
             {
-              property: "rentOrSell",
+              property: "p.rentOrSell",
               value: this.transactionType,
               operator: FilteringOperators.STRING_EQUAL,
               group: "rentOrSell",
             },
-            // {
-            //   property: "rentOrSell",
-            //   value: "BOTH",
-            //   operator: FilteringOperators.STRING_EQUAL,
-            //   groupingOperator: "OR",
-            //   group: "rentOrSell",
-            // },
-
+          
             {
-              property: "propertyId",
+              property: "p.propertyId",
               value: this.searchStr,
-              operator: FilteringOperators.CONTAINS,
-              group: "search",
-              groupingOperator: "OR",
+              operator: FilteringOperators.CONTAINS,           
+              groupingOperator: "AND",
             },
             {
-              property: "sellerName",
+              property: "s.sellerName",
               value: this.searchStr,
               operator: FilteringOperators.CONTAINS,
               groupingOperator: "OR",
-              group: "search",
+             
             },
             {
-              property: "projectName",
+              property: "au.projectName",
               value: this.searchStr,
               operator: FilteringOperators.CONTAINS,
               groupingOperator: "OR",
-              group: "search",
+             
             },
             {
-              property: "locationCity",
+              property: "au.addressTown",
               value: this.searchStr,
               operator: FilteringOperators.CONTAINS,
               groupingOperator: "OR",
@@ -1299,6 +1316,7 @@ export default {
         }
       );
     },
+  
 
     getApartmentsList(currentPage, itemsPerPage) {
       FilteringOperators;
@@ -1308,56 +1326,46 @@ export default {
           skip: (currentPage - 1) * itemsPerPage, // 1-> 0-10 , 2-> 10-20
           limit: itemsPerPage,
           descending: false,
-          filterData: [
+           filterData: [
             {
-              property: "rentOrSell",
+              property: "p.rentOrSell",
               value: this.transactionType,
               operator: FilteringOperators.STRING_EQUAL,
               group: "rentOrSell",
             },
-            // {
-            //   property: "rentOrSell",
-            //   value: "BOTH",
-            //   operator: FilteringOperators.STRING_EQUAL,
-            //   groupingOperator: "OR",
-            //   group: "rentOrSell",
-            // },
-            // {
-            //   property: "propertyClass",
-            //   value: this.propertyClass,
-            //   operator: FilteringOperators.STRING_EQUAL,
-            //   group: "propertyClass",
-            // },
+          
             {
-              property: "propertyId",
+              property: "p.propertyId",
               value: this.searchStr,
-              operator: FilteringOperators.CONTAINS,
-              group: "search",
-              groupingOperator: "AND",
+              operator: FilteringOperators.STRING_EQUAL,           
+              groupingOperator: "OR",
+               group: "search",
             },
             {
-              property: "sellerName",
+              property: "s.sellerName",
               value: this.searchStr,
               operator: FilteringOperators.CONTAINS,
               groupingOperator: "OR",
               group: "search",
+             
             },
             {
-              property: "projectName",
+              property: "au.projectName",
               value: this.searchStr,
               operator: FilteringOperators.CONTAINS,
               groupingOperator: "OR",
-              group: "search",
+               group: "search",
+             
             },
             {
-              property: "locationCity",
+              property: "au.addressTown",
               value: this.searchStr,
               operator: FilteringOperators.CONTAINS,
               groupingOperator: "OR",
               group: "search",
             },
           ],
-          orderFields: ["createdAt desc"],
+          // orderFields: ["createdAt desc"],
         },
       };
 
