@@ -1165,9 +1165,20 @@
                             clearable :items="levelList" v-model="requestObj.level" @update:modelValue="levelChanged">
                           </v-select>
                         </v-col>
+                        <v-col md="1"></v-col>
+                        <template v-if="requestObj.level && requestObj.level !== 'Same as Road level' ">
+                          <v-col class="pa-0" cols="12" md="2">
+                            <div class="pb-2">Level Difference(ft)</div>
+                          </v-col>
+                          <v-col class="pa-0" cols="12" md="1">
+                            <v-text-field v-model.number="requestObj.levelDifference" min="0" type="number" label=""
+                              variant="outlined" density="compact" persistent-counter placeholder="" bg-color="white"
+                              hide-details v-on:keypress="isNumberPositive($event)"></v-text-field>
+                          </v-col>
+                        </template>
                       </v-row>
 
-                      <v-row class="rowContainerWrapper pt-2" v-if="requestObj.level">
+                      <!-- <v-row class="rowContainerWrapper pt-2" v-if="requestObj.level">
                         <v-col class="pa-0" cols="12" md="2">
                           <div class="pb-2">Level Difference(ft)</div>
                         </v-col>
@@ -1176,7 +1187,7 @@
                             variant="outlined" density="compact" persistent-counter placeholder="" bg-color="white"
                             hide-details v-on:keypress="isNumberPositive($event)"></v-text-field>
                         </v-col>
-                      </v-row>
+                      </v-row> -->
 
                       <v-row class="rowContainerWrapper pt-2">
                         <v-col class="pa-0" cols="12" md="2">
@@ -2814,7 +2825,7 @@ export default {
       soilConditionList: ["Natural Gravel", "Filled", "Marshy", "Sandy"],
       neighbourhoodList: ["Residential", "Commercial", "Agricultural"],
       noiseAndPopulationList: ["Insignificant", "Medium", "High"],
-      levelList: ["Above", "Below"],
+      levelList: ["Above", "Below","Same as Road level"],
       permittedUseList: ["Residential", "Commercial Properties", "Mixed"],
       isCommissionAgreementSent: false,
       isCommissionAgreementInformed: false,
