@@ -26,7 +26,12 @@
       <v-card-actions
         style="display: flex; justify-content: center; align-items: center"
       >
-        <v-btn :disabled="!buyerMobile" @click="checkBuyer"
+        <v-btn
+          elevation="2"
+          variant="outlined"
+          style="font-weight: bold"
+          :disabled="!buyerMobile"
+          @click="checkBuyer"
           >Submit</v-btn
         >
       </v-card-actions>
@@ -101,7 +106,9 @@ export default {
           this.showDialog = true;
         } else {
           var reqObj = this.propertyClassChanged(exactMatch.buyerId);
-          const reqList = await this.getBuyerRequirementList(exactMatch.buyerId);
+          const reqList = await this.getBuyerRequirementList(
+            exactMatch.buyerId
+          );
           this.createBuyerRequirement(reqObj, reqList.length);
 
           // alert("Buyer already exists!");
@@ -163,8 +170,8 @@ export default {
         Service.getBuyerRequirementList(
           options,
           (response) => {
-              this.setProcessing(false);
-              resolve(response.data);
+            this.setProcessing(false);
+            resolve(response.data);
           },
           (error) => {
             this.setProcessing(false);
@@ -201,7 +208,7 @@ export default {
     createBuyerRequirement(reqObj, number) {
       // console.log("CREATE_BUYER_REQUIREMENT_STARTED");
       this.setProcessing(true);
-      reqObj.name = "RQ " + (number+1);
+      reqObj.name = "RQ " + (number + 1);
       const options = {
         data: reqObj,
       };
@@ -213,7 +220,6 @@ export default {
             // console.log("BUYER_REQUIREMENT_CREATED");
             this.shareProperties(response.data.buyerRequirementId);
             this.setProcessing(false);
-            
           }
         },
         (error) => {
@@ -238,10 +244,7 @@ export default {
         options,
         (response) => {
           if (response) {
-            this.Alert.success(
-                "Buyer requirement shared successfully!",
-              false
-            );
+            this.Alert.success("Buyer requirement shared successfully!", false);
             this.closeBuyerDialog();
             this.setProcessing(false);
           }
