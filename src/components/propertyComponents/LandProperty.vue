@@ -18,7 +18,7 @@
                     <v-col class="pa-0" cols="12" md="2">
                       <v-row class="rowContainerWrapper" style="display: flex; align-items: center; gap: 10px">
                         <div style="display: flex; gap: 5px">
-                          Sales Divition
+                          Sales Division
                           <div style="color: red">*</div>
                         </div>
                       </v-row>
