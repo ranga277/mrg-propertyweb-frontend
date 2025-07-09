@@ -194,3 +194,5 @@ export const RichTextEditorEnums = {
   CLAUSE_AGREEMENT: "CLAUSE_AGREEMENT",
   DOCUMENT_VIEW: "DOCUMENT_VIEW",
 };
+
+export const EMAIL_ATTACHMENT="emailcaatt";
