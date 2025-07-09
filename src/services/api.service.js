@@ -1259,5 +1259,116 @@ script.onerror = function (error) {
         console.error("Error fetching data:", error);
       });
   }
+
+  async searchFilseInFolder(folderName, callback, errorCallback) {
+  const accessToken = sessionStorage.getItem("accessToken");
+  if (!accessToken) return errorCallback("Missing token");
+
+  try {
+    // 1. Get folder ID
+    const folderQuery = `name = '${folderName}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`;
+    const folderUrl = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(folderQuery)}&fields=files(id,name)`;
+
+    const folderRes = await fetch(folderUrl, {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    });
+    const folderData = await folderRes.json();
+    if (!folderData.files.length) return errorCallback("Folder not found");
+
+    const folderId = folderData.files[0].id;
+
+    // 2. List files in folder
+    const fileQuery = `'${folderId}' in parents and trashed = false`;
+    const fileUrl = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(fileQuery)}&fields=files(id,name,mimeType)`;
+
+    const fileRes = await fetch(fileUrl, {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    });
+    const fileData = await fileRes.json();
+
+    const fileBlobs = [];
+
+    // 3. Fetch content (as Blob) for each file
+    for (const file of fileData.files) {
+      const contentUrl = `https://www.googleapis.com/drive/v3/files/${file.id}?alt=media`;
+
+      const res = await fetch(contentUrl, {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      });
+
+      const blob = await res.blob();
+
+      fileBlobs.push({
+        id: file.id,
+        name: file.name,
+        mimeType: file.mimeType,
+        content: blob
+      });
+    }
+
+    callback(fileBlobs);
+  } catch (err) {
+    errorCallback(err);
+  }
+}
+// async searchFilseInFolder(folderName, callback, errorCallback) {
+//   const accessToken = sessionStorage.getItem("accessToken");
+//   if (!accessToken) {
+//     console.error("Access token is missing.");
+//     errorCallback("Missing token");
+//     return;
+//   }
+
+//   try {
+//     // 1. Search for the folder
+//     const folderQuery = `name = '${folderName}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`;
+//     const folderSearchUrl = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(folderQuery)}&fields=files(id,name)`;
+
+//     const folderRes = await fetch(folderSearchUrl, {
+//       headers: { Authorization: `Bearer ${accessToken}` },
+//     });
+//     const folderData = await folderRes.json();
+
+//     if (!folderData.files || folderData.files.length === 0) {
+//       console.log("Folder not found.");
+//       errorCallback("Folder not found");
+//       return;
+//     }
+
+//     const folderId = folderData.files[0].id;
+//     console.log("📁 Folder found:", folderData.files[0]);
+
+//     // 2. List files in the folder
+//     const fileQuery = `'${folderId}' in parents and trashed = false`;
+//     const fileSearchUrl = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(fileQuery)}&fields=files(id,name,mimeType)`;
+
+//     const fileRes = await fetch(fileSearchUrl, {
+//       headers: { Authorization: `Bearer ${accessToken}` },
+//     });
+//     const fileData = await fileRes.json();
+
+//     const files = fileData.files || [];
+
+//     if (files.length === 0) {
+//       console.log("No files found in the folder.");
+//       callback([]);
+//       return;
+//     }
+
+//     console.log(`📄 Found ${files.length} files in folder:`);
+
+//     for (const file of files) {
+//       console.log(`⬇️ Downloading ${file.name}`);
+//       await downloadFile(file.id, file.name, accessToken);
+//     }
+
+//     callback(files);
+//   } catch (err) {
+//     console.error("❌ Error:", err);
+//     errorCallback(err);
+//   }
+// }
+
+
 }
 export default new Service();

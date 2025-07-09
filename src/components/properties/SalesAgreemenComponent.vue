@@ -296,7 +296,7 @@
           </v-col>
         </v-row>
 
-        <v-row no-gutters class="ma-0 pa-0 mt-1">
+        <!-- <v-row no-gutters class="ma-0 pa-0 mt-1">
           <v-col cols="12" md="12">
             <v-row>
               <v-col cols="1" md="1">
@@ -321,7 +321,7 @@
                   style="min-height: 40px; padding: 4px; width: 100%"
                   class="ml-1"
                 >
-                  <!-- Display selected files as chips -->
+                
                   <v-chip
                     v-for="(file, index) in files"
                     :key="index"
@@ -337,7 +337,7 @@
               </v-col>
             </v-row>
           </v-col>
-        </v-row>
+        </v-row> -->
 
         <v-row style="display: flex; flex: 1 0 auto; margin-top: 0">
           <v-col cols="12" md="12">
@@ -375,7 +375,7 @@
             <div class="d-flex justify-center align-center ma-1">
               <v-btn
                 :disabled="
-                  !primaryTo.length || !emailSubject || !emailTempalteDetailBody
+                  !primaryTo.length || !emailSubject || !emailTempalteDetailBody || isEmailSending
                 "
                 @click="sendEmail"
               >
@@ -387,13 +387,26 @@
       </v-col>
     </v-row>
     <!-- </div> -->
+
+    <v-dialog v-model="loading" persistent   class="top-right-dialog" >
+    <v-card color="white" dark width="200">
+      <v-card-text>
+        Please Wait...
+        <v-progress-circular
+          indeterminate
+          color="blue"
+          class="ml-3"
+        ></v-progress-circular>
+      </v-card-text>
+    </v-card>
+  </v-dialog>
   </div>
 </template>
 <script>
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
 import { mapActions, mapGetters } from "vuex";
-import { CommonEnums } from "@/commons/enums";
+import { CommonEnums, EMAIL_ATTACHMENT} from "@/commons/enums";
 export default {
   data() {
     return {
@@ -442,7 +455,7 @@ export default {
         // {name: "blue", color: '#1e88e5'},
         // {name: "None"},
       ],
-
+      isEmailSending:false,
       seller: null,
       emailContent: {
         form: null,
@@ -456,6 +469,7 @@ export default {
       // emailList: ["john@example.com", "jane@example.com", "doe@example.com"],
       isEmailValid: false,
       isEmailValid2: false,
+      loading: false,
 
       emailRules: [
         // v => !!v || "Email is required",
@@ -485,7 +499,8 @@ export default {
     // isBuyerRequirementMode: Boolean
   },
   mounted() {
-    console.log("HIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIi", this.activeTab);
+
+    console.log("active Tab", this.activeTab);
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
@@ -581,6 +596,8 @@ export default {
         );
       }
     },
+
+      
     selectSignature() {
       this.$refs.fileInput.click();
     },
@@ -687,6 +704,8 @@ export default {
     },
 
     async sendEmail() {
+      this.loading=true
+      this.isEmailSending=true;
       console.log("login user Email1", sessionStorage.getItem("userEmail"));
 
       this.userEmail = sessionStorage.getItem("userEmail")
@@ -696,8 +715,33 @@ export default {
       //             const encodedBody = btoa(
       //   new TextEncoder().encode(this.emailTempalteDetailBody).reduce((data, byte) => data + String.fromCharCode(byte), "")
       // );
-
       if (this.userEmail) {
+
+
+         try {
+
+         
+    this.files = await this.searchFilseInFolder();
+    
+    
+    console.log("Files loaded:", this.files);  
+  } catch (error) {
+     this.isEmailSending=false;
+     this.loading=false
+
+    console.error("Failed to load files", error);
+        EventBus.emit("alert", {
+          type: "warning",
+          message: "Attachment are messing!",
+          toastId: "00001",
+          updateTo:"error"
+         
+        
+        });
+  }
+    
+  
+        
         // console.log("hiii")
         //         const email = [
         //           "To: mrana@ou.ac.lk",
@@ -733,7 +777,8 @@ export default {
         if (this.files.length > 0) {
           for (const attachment of this.files) {
             try {
-              const base64Content = await this.fileToBase64(attachment); // Convert file to Base64
+              // const base64Content = await this.fileToBase64(attachment); // Convert file to Base64
+              const base64Content = await this.blobToBase64(attachment.content);//Convert Blob to Base64
               email.push(
                 "--" + boundary,
                 `Content-Type: ${attachment.type}; name="${attachment.name}"`,
@@ -743,6 +788,8 @@ export default {
                 base64Content
               );
             } catch (error) {
+               this.isEmailSending=false;
+               this.loading=false
               console.error("Error converting file to Base64:", error);
               EventBus.emit("showToast", {
                 type: "error",
@@ -754,7 +801,7 @@ export default {
             // Close the email boundary
             // email.push("--boundary_string--");
           }
-        }
+        
         // email.push("--" + boundary + "--");
         // const boundary = "boundary_string";
         // const email = [
@@ -805,28 +852,35 @@ export default {
             raw: base64EncodedEmail,
           }),
         };
-        EventBus.emit("showToast", {
-          type: "loading",
-          message: "Sending email...",
-          toastId: "00001",
-        });
-
+        // EventBus.emit("showToast", {
+        //   type: "loading",
+        //   message: "Sending email...",
+        //   toastId: "00001",
+        // });
+this.loading=true
         Service.sendEmail(
           options,
           (response) => {
-            EventBus.emit("showToast", {
-              type: "update",
-              message: "Email sent! " + response.data.labelIds[0],
-              toastId: "00001",
-              updateTo: "success",
-              autoClose: 5000,
-            });
+            // EventBus.emit("showToast", {
+            //   type: "update",
+            //   message: "Email sent! " + response.data.labelIds[0],
+            //   toastId: "00001",
+            //   updateTo: "success",
+            //   autoClose: 5000,
+            // });
+                EventBus.emit("showToast", {
+            type: "success",
+            message: "Email sent!",
+            toastId: response.data.labelIds[0],
+          });
+            this.loading=false;
             this.emailTempalteDetailBody = "";
             this.selectedEmailType = null;
             this.files = [];
             this.primaryTo = this.primaryToEmails;
             this.ccTo = this.ccToEmails;
             // this.IccTo = null;
+             this.isEmailSending=false;
           },
           (error) => {
             EventBus.emit("showToast", {
@@ -836,17 +890,45 @@ export default {
               updateTo: "error",
               autoClose: 5000,
             });
+             this.isEmailSending=false;
+             this.loading=false
             console.log("Error creating event:", error);
           }
         );
       } else {
+        this.loading=false
+         this.isEmailSending=false;
         EventBus.emit("alert", {
-          type: "warningr",
-          message: "You are not logged into your Gmail account.",
+          type: "warning",
+          message: "Attachment are messing !",
           toastId: "00003",
         });
       }
+    }else{
+      this.loading=false
+       this.isEmailSending=false;
+         EventBus.emit("alert", {
+          type: "warning",
+          message: "You are not logged into your Gmail account.",
+          toastId: "00001",
+        });
+      
+    }
     },
+    
+    blobToBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      // remove `data:*/*;base64,` header
+      const base64 = reader.result.split(',')[1];
+      resolve(base64);
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+},
+
     handlePrimaryToEmailInput(value) {
       this.isEmailValid = /.+@.+\..+/.test(value);
     },
@@ -1135,15 +1217,46 @@ export default {
               .replace("SellerName", sellerName)
               .replace("SenderName", this.signature);
             // const base64Encoded = btoa(unescape(encodeURIComponent(this.emailTempalteDetailBody)));
+           
           } else {
             console.error("emailTempalteDetailBodydata is undefined or null");
           }
+
         },
         (error) => {
           console.log("Error creating event:", error);
         }
       );
     },
+    async searchFilseInFolder() {
+    
+  const folderName = EMAIL_ATTACHMENT;
+  try {
+    const files = await new Promise((resolve, reject) => {
+      Service.searchFilseInFolder(
+        folderName,
+        (res) =>{
+          console.log("files", res);
+          resolve(res);
+
+        }, 
+        (error) =>{
+          console.error(error);
+reject(error);
+        } 
+      );
+    });
+    console.log("files", files);
+  
+    return files;
+  } catch (error) {
+    console.error(error);
+    throw error; // Re-throw if you want calling code to handle the error
+  }
+},
+
+// Usage
+
     restructureQuillLists(htmlString) {
       const parser = new DOMParser();
       const doc = parser.parseFromString(htmlString, "text/html");
@@ -1441,4 +1554,14 @@ wrapped-combobox .v-input__control {
   font-size: 14px;
   font-weight: bold;
 }
+.top-right-dialog {
+  position: fixed;
+ 
+  top: 10px;
+  width: auto;
+  width: 280px;
+}
+
+/* Or if you want global styles (in your main CSS file) */
+
 </style>
