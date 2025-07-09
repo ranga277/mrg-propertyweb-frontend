@@ -1040,7 +1040,7 @@ export default {
         endDate: "",
         orderBy: [],
       },
-      rentOrSell: "RENT",
+      rentOrSell: "SELL",
       nextMonthAvailableCount: 0,
 
       selectedProperty: null,
