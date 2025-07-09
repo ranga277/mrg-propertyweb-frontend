@@ -3041,7 +3041,7 @@ export default {
       );
     },
     levelChanged() {
-      if (this.requestObj.level == "Road Level") {
+      if (this.requestObj.level == "Same as Road Level") {
         this.requestObj.levelDifference = 0;
       }
     },
