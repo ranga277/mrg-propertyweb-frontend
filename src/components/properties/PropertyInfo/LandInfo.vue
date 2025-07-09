@@ -910,7 +910,7 @@
           </v-col>
         </v-row>
 
-        <v-row class="rowContainerWrapper" v-if="dataObj.level != 'Road Level'">
+        <v-row class="rowContainerWrapper" v-if="dataObj.level != 'Same as Road level'">
           <v-col class="pa-0" cols="12" md="4">
             <v-row class="rowContainerWrapper text-label-style">
               Level Diff(ft)
