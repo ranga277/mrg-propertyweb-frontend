@@ -1524,24 +1524,23 @@
                                 </div>
                               </div>
                             </div>
-                            
                           </div>
                           <div style="display: flex; gap: 3%">
-                              <div
-                                class="pb-2 mt-1 mr-4 label-text-style"
-                                style="display: flex; gap: 5px"
-                              >
-                                Other
-                              </div>
-                              <v-textarea
-                                v-model="item.others"
-                                rows="2"
-                                density="compact"
-                                variant="outlined"
-                                bg-color="white"
-                                hide-details
-                              ></v-textarea>
+                            <div
+                              class="pb-2 mt-1 mr-4 label-text-style"
+                              style="display: flex; gap: 5px"
+                            >
+                              Other
                             </div>
+                            <v-textarea
+                              v-model="item.others"
+                              rows="2"
+                              density="compact"
+                              variant="outlined"
+                              bg-color="white"
+                              hide-details
+                            ></v-textarea>
+                          </div>
                         </v-col>
                       </v-row>
                       <v-row
@@ -2218,8 +2217,27 @@
                             <!-- <div style="color: red">*</div> -->
                           </div>
                         </v-col>
-                        <v-col class="pa-0" cols="12" md="1">
-                          <v-text-field
+                        <v-col class="pa-0" cols="12" md="3">
+                          <div class="select-wrapper">
+                            <select
+                              v-model="requestObj.yearOfConstruction"
+                              :rules="[yearRule]"
+                              @keypress="isYearValid"
+                            >
+                              <option value="" disabled selected>
+                                Select a year
+                              </option>
+                              <option
+                                v-for="year in yearList"
+                                :key="year"
+                                :value="year"
+                              >
+                                {{ year }}
+                              </option>
+                            </select>
+                            <span class="arrow-down"></span>
+                          </div>
+                          <!-- <v-text-field
                             class="custom-error-field"
                             v-model.number="requestObj.yearOfConstruction"
                             hide-details
@@ -2227,7 +2245,7 @@
                             density="compact"
                             :rules="[yearRule]"
                             @keypress="isYearValid"
-                          ></v-text-field>
+                          ></v-text-field> -->
                         </v-col>
                       </v-row>
                       <!-- <v-row class="rowContainerWrapper pt-2">
@@ -3589,19 +3607,22 @@
                             "
                           >
                             Landmarks and Other Details
-                              <v-btn class="ml-3"
-            
-            :color="primaryColor"
-            style="color: white"
-            size="small"
-            @click="
-              goToLocation(requestObj.locationLatitude, requestObj.locationLongitude)
-            "
-            outlined
-          >
-            <v-icon left>mdi-map-marker</v-icon>
-            Open in Maps
-          </v-btn>
+                            <v-btn
+                              class="ml-3"
+                              :color="primaryColor"
+                              style="color: white"
+                              size="small"
+                              @click="
+                                goToLocation(
+                                  requestObj.locationLatitude,
+                                  requestObj.locationLongitude
+                                )
+                              "
+                              outlined
+                            >
+                              <v-icon left>mdi-map-marker</v-icon>
+                              Open in Maps
+                            </v-btn>
                           </v-row>
                           <v-row class="rowContainerWrapper pt-2">
                             <v-col
@@ -4714,54 +4735,55 @@
       </v-card>
     </v-dialog>
 
-
     <v-dialog
       v-model="showUpdatedDataDialog"
-      scrollable  
-      persistent :overlay="false"
+      scrollable
+      persistent
+      :overlay="false"
       width="80vw"
       height="80vh"
       transition="dialog-transition"
     >
       <v-card class="pa-2" style="border-radius: 5px">
-        <v-col
-        >
+        <v-col>
           <div
             class="mb-5"
             style="font-size: 18px; display: flex; font-weight: bold"
           >
             Updated Data
           </div>
-            <v-row
-              v-for="(item, index) in changedData"
-              :key="index"
-              style="border-bottom: 1px solid gainsboro;"
+          <v-row
+            v-for="(item, index) in changedData"
+            :key="index"
+            style="border-bottom: 1px solid gainsboro"
+          >
+            <v-col cols="3"
+              ><span style="font-weight: bold">{{ item.key }}:</span></v-col
             >
-              <v-col cols="3"><span style="font-weight: bold;">{{ item.key }}:</span></v-col>
-                    <v-col>
-                      <span>
-                        {{item.oldValue }}
-                      </span>
-                    </v-col>
-                    <v-col cols="1"><span style="color: green; font-weight: bold"> ➔ </span></v-col>
-                    <v-col>
-                      <span style="color: green">
-                      {{item.newValue}}</span>
-                    </v-col>
-            </v-row>
+            <v-col>
+              <span>
+                {{ item.oldValue }}
+              </span>
+            </v-col>
+            <v-col cols="1"
+              ><span style="color: green; font-weight: bold"> ➔ </span></v-col
+            >
+            <v-col>
+              <span style="color: green"> {{ item.newValue }}</span>
+            </v-col>
+          </v-row>
         </v-col>
         <v-card-actions>
           <v-btn
-              color="white"
-              class="active-button pl-8 pr-8 mx-2"
-              @click="closeUpdatedValuesDialog();"
-            >
-              Close and Go back
-            </v-btn>
+            color="white"
+            class="active-button pl-8 pr-8 mx-2"
+            @click="closeUpdatedValuesDialog()"
+          >
+            Close and Go back
+          </v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
-
   </div>
 </template>
 
@@ -5039,6 +5061,9 @@ export default {
 
       showUpdatedDataDialog: false,
       changedData: [],
+      selectedYear: "",
+      startYear: 1925,
+      endYear: new Date().getFullYear(),
     };
   },
   computed: {
@@ -5118,6 +5143,13 @@ export default {
           (v >= 1800 && v <= new Date().getFullYear()) || "Enter a valid year"
         );
       };
+    },
+    yearList() {
+      const years = [];
+      for (let i = this.endYear; i >= this.startYear; i--) {
+        years.push(i);
+      }
+      return years;
     },
   },
   watch: {
@@ -5719,7 +5751,7 @@ export default {
       );
     },
     update() {
-      console.log('UPDATE Called');
+      console.log("UPDATE Called");
       try {
         this.$refs.formHouseProperty.validate();
         this.scrollIntoErrorField();
@@ -5796,7 +5828,9 @@ export default {
               if (this.requestObj.propertyGrade !== this.prevPropertyGrade) {
                 const type = "Property Grade Updated";
                 const comment =
-                  "Property Grade changed to " + this.requestObj.propertyGrade + "* Stars";
+                  "Property Grade changed to " +
+                  this.requestObj.propertyGrade +
+                  "* Stars";
                 const time = Math.floor(new Date().getTime() / 1000);
                 this.createCommunicationTrail(type, comment, time);
               }
@@ -7757,7 +7791,7 @@ export default {
         this.commissionAgreementInformedMethodError = false;
       }
     },
-    createCommunicationTrail(action, comment, time, {type = "Self"} = {}) {
+    createCommunicationTrail(action, comment, time, { type = "Self" } = {}) {
       this.setProcessing(true);
       const options = {
         data: {
@@ -7799,85 +7833,85 @@ export default {
       return CommonFunctions.getReadableDateTime(timestamp);
     },
 
-    validateAllData(){
-
+    validateAllData() {
       try {
         let changedData = [];
-  
-        const validation = new PropertyValidation(
-          "HOUSE",
-        );
-        changedData =  validation.validateHouse(
+
+        const validation = new PropertyValidation("HOUSE");
+        changedData = validation.validateHouse(
           this.requestObj,
           this.tempRequestObj,
           {
-            filterCategoryList : this.filterCategoryList,
-            applicationList : this.applicationList,
-            conditionList : this.conditionList,
-            directionList : this.directionList,
-            solarTypeList : this.solarTypeList,
-            categoryList : this.categoryList,
+            filterCategoryList: this.filterCategoryList,
+            applicationList: this.applicationList,
+            conditionList: this.conditionList,
+            directionList: this.directionList,
+            solarTypeList: this.solarTypeList,
+            categoryList: this.categoryList,
           }
         );
-        
+
         this.changedData = changedData;
         this.showUpdatedDataDialog = true;
-        
       } catch (error) {
         console.error("Validation Error:", error);
         this.Alert.error("Validation failed: " + error.message, true);
         this.showUpdatedDataDialog = false;
         this.goToBackPage();
       }
-      
     },
 
-    closeUpdatedValuesDialog(){
-
+    closeUpdatedValuesDialog() {
       let price;
 
-      if(this.requestObj.rentOrSell == 'SELL'){
+      if (this.requestObj.rentOrSell == "SELL") {
         price = this.changedData.filter((e) => e.key === "Price");
       } else {
         price = this.changedData.filter((e) => e.key === "Rent Fee");
       }
 
-      this.changedData = this.changedData.filter((e) => e.key !== "Price" && e.key !== "Rent Fee");
+      this.changedData = this.changedData.filter(
+        (e) => e.key !== "Price" && e.key !== "Rent Fee"
+      );
 
-      console.log('price', price,'\n ->', this.changedData);
+      console.log("price", price, "\n ->", this.changedData);
 
-      if(this.changedData.length > 0){
+      if (this.changedData.length > 0) {
         const action = "Property Details Updated";
-        const comment = this.changedData.map(
-          (item) => `${item.key} changed from ${item.oldValue} to ${item.newValue}`
-        ).join(", \n");
-  
-        this.createCommunicationTrail(
-          action,
-          comment,
-          Math.floor(new Date().getTime() / 1000),
-          {type: "System"}
-        );
-      }
-
-    
-      if(price.length > 0) {
-
-        const action = this.requestObj.rentOrSell == 'SELL' ? "Price Changed" : "Rent Fee Changed";
-        const comment = `${ this.requestObj.rentOrSell == 'SELL' ? 'Price' : 'Rent Fee'} changed from ${price[0].oldValue} to ${price[0].newValue}`;
+        const comment = this.changedData
+          .map(
+            (item) =>
+              `${item.key} changed from ${item.oldValue} to ${item.newValue}`
+          )
+          .join(", \n");
 
         this.createCommunicationTrail(
           action,
           comment,
           Math.floor(new Date().getTime() / 1000),
-          {type: "System"}
+          { type: "System" }
         );
-
       }
 
-      this.showUpdatedDataDialog = false
+      if (price.length > 0) {
+        const action =
+          this.requestObj.rentOrSell == "SELL"
+            ? "Price Changed"
+            : "Rent Fee Changed";
+        const comment = `${
+          this.requestObj.rentOrSell == "SELL" ? "Price" : "Rent Fee"
+        } changed from ${price[0].oldValue} to ${price[0].newValue}`;
+
+        this.createCommunicationTrail(
+          action,
+          comment,
+          Math.floor(new Date().getTime() / 1000),
+          { type: "System" }
+        );
+      }
+
+      this.showUpdatedDataDialog = false;
       this.goToBackPage();
-
     },
 
     goToLocation(locationLatitude, locationLongitude) {
@@ -7889,7 +7923,6 @@ export default {
       const googleMapsLink = `https://www.google.com/maps?q=${locationLatitude},${locationLongitude}`;
       window.open(googleMapsLink, "_blank");
     },
-
   },
 };
 </script>
@@ -7913,5 +7946,35 @@ export default {
   border-radius: 10px;
   margin: 5px;
   font-weight: bold;
+}
+.select-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.select-wrapper select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 100%;
+  padding: 10px 40px 10px 12px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: white;
+}
+
+.select-wrapper .arrow-down {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  pointer-events: none;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid #555;
 }
 </style>
