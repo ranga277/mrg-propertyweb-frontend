@@ -3868,7 +3868,7 @@ export default {
               ? "l.addressTown"
               : "au.projectName",
           value: this.filters.location,
-          operator: this.FilteringOperators.CONTAINS,
+          operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
         {
@@ -4030,7 +4030,7 @@ export default {
               ? "l.addressTown"
               : "au.projectName",
           value: this.filters.location,
-          operator: this.FilteringOperators.CONTAINS,
+          operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
         },
         {
