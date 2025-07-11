@@ -51,50 +51,100 @@
         <!-- style="height: 120px; border: 1px solid gainsboro; border-radius: 10px; margin-bottom: 3px;" -->
         <div style="margin-bottom: 10px; margin-top: 10px" class="d-flex justify-space-around align-center">
           <div>
-            <v-card width="200px" height="120px"
+            <v-card width="120px" height="100px"
+              style="margin: 0; padding: 0;"
+              density="compact"
               @click="currentSelectedFilter = propertySummeryType.PENDING; setFilters()"
               :color="currentSelectedFilter === propertySummeryType.PENDING ? '#B12721' : '#fcbd8e'">
               <v-card-text>
-                <v-col align-self="center" class="text-center">
-                  <p class="text-h2">{{ propertyStatusSummary.pendingCount }}</p>
+                <div align-self="center" class="text-center">
+                  <p class="text-h4">{{ propertyStatusSummary.pendingCount }}</p>
                   <p>CA Pending</p>
-                </v-col>
+                </div>
               </v-card-text>
             </v-card>
           </div>
           <div>
-            <v-card width="200px" height="120px"
+            <v-card width="120px" height="100px"
+              style="margin: 0; padding: 0;"
+              density="compact"
               @click="currentSelectedFilter = propertySummeryType.CA_SENT; setFilters()"
               :color="currentSelectedFilter === propertySummeryType.CA_SENT ? '#B12721' : '#fcbd8e'">
               <v-card-text>
-                <v-col align-self="center" class="text-center">
-                  <p class="text-h2">{{ propertyStatusSummary.caSentCount }}</p>
+                <div align-self="center" class="text-center">
+                  <p class="text-h4">{{ propertyStatusSummary.caSentCount }}</p>
                   <p>CA Sent</p>
-                </v-col>
+                </div>
               </v-card-text>
             </v-card>
           </div>
           <div>
-            <v-card width="200px" height="120px"
+            <v-card width="120px" height="100px"
+              style="margin: 0; padding: 0;"
+              density="compact"
               @click="currentSelectedFilter = propertySummeryType.CA_INFORM; setFilters()"
               :color="currentSelectedFilter === propertySummeryType.CA_INFORM ? '#B12721' : '#fcbd8e'">
               <v-card-text>
-                <v-col align-self="center" class="text-center">
-                  <p class="text-h2">{{ propertyStatusSummary.caInformCount }}</p>
+                <div align-self="center" class="text-center">
+                  <p class="text-h4">{{ propertyStatusSummary.caInformCount }}</p>
                   <p>CA Inform</p>
-                </v-col>
+                </div>
               </v-card-text>
             </v-card>
           </div>
           <div>
-            <v-card width="200px" height="120px"
+            <v-card width="120px" height="100px"
+              style="margin: 0; padding: 0;"
+              density="compact"
               @click="currentSelectedFilter = propertySummeryType.INSPECTION_REQUIRED; setFilters()"
               :color="currentSelectedFilter === propertySummeryType.INSPECTION_REQUIRED ? '#B12721' : '#fcbd8e'">
               <v-card-text>
-                <v-col align-self="center" class="text-center">
-                  <p class="text-h2">{{ propertyStatusSummary.inspectionRequiredCount }}</p>
+                <div align-self="center" class="text-center">
+                  <p class="text-h4">{{ propertyStatusSummary.inspectionRequiredCount }}</p>
                   <p>Inspection Required</p>
-                </v-col>
+                </div>
+              </v-card-text>
+            </v-card>
+          </div>
+          <div>
+            <v-card width="120px" height="100px"
+              style="margin: 0; padding: 0;"
+              density="compact"
+              @click="currentSelectedFilter = propertySummeryType.PROMOTION_PENDING; setFilters()"
+              :color="currentSelectedFilter === propertySummeryType.PROMOTION_PENDING ? '#B12721' : '#fcbd8e'">
+              <v-card-text>
+                <div align-self="center" class="text-center">
+                  <p class="text-h4">{{ propertyStatusSummary.promotionPendingCount }}</p>
+                  <p>Promotion PENDING</p>
+                </div>
+              </v-card-text>
+            </v-card>
+          </div>
+          <div>
+            <v-card width="120px" height="100px"
+              style="margin: 0; padding: 0;"
+              density="compact"
+              @click="currentSelectedFilter = propertySummeryType.PROMOTION_INPROGRESS; setFilters()"
+              :color="currentSelectedFilter === propertySummeryType.PROMOTION_INPROGRESS ? '#B12721' : '#fcbd8e'">
+              <v-card-text>
+                <div align-self="center" class="text-center" no-gutter>
+                  <p class="text-h4">{{ propertyStatusSummary.promotionInProgressCount }}</p>
+                  <p>Promotion INPROGRESS</p>
+                </div>
+              </v-card-text>
+            </v-card>
+          </div>
+          <div>
+            <v-card width="120px" height="100px"
+              style="margin: 0; padding: 0;"
+              density="compact"
+              @click="currentSelectedFilter = propertySummeryType.PROMOTION_DONE; setFilters()"
+              :color="currentSelectedFilter === propertySummeryType.PROMOTION_DONE ? '#B12721' : '#fcbd8e'">
+              <v-card-text>
+                <div align-self="center" class="text-center">
+                  <p class="text-h4">{{ propertyStatusSummary.promotionDoneCount }}</p>
+                  <p>Promotion DONE</p>
+                </div>
               </v-card-text>
             </v-card>
           </div>
@@ -262,6 +312,9 @@ export default {
         caSentCount: 0,
         caInformCount: 0,
         inspectionRequiredCount: 0,
+        promotionPendingCount: 0,
+        promotionInProgressCount: 0,
+        promotionDoneCount: 0,
       },
       currentSelectedFilter: null,
       currentFilters: [],
@@ -270,6 +323,9 @@ export default {
         CA_SENT: "caSent",
         CA_INFORM: "caInform",
         INSPECTION_REQUIRED: "inspectionRequired",
+        PROMOTION_PENDING: "promotionPending",
+        PROMOTION_INPROGRESS: "promotionInProgress",
+        PROMOTION_DONE: "promotionDone",
       },
     };
   },
@@ -280,6 +336,9 @@ export default {
     this.getPropertySummeries(this.propertySummeryType.CA_SENT);
     this.getPropertySummeries(this.propertySummeryType.CA_INFORM);
     this.getPropertySummeries(this.propertySummeryType.INSPECTION_REQUIRED);
+    this.getPropertySummeries(this.propertySummeryType.PROMOTION_PENDING);
+    this.getPropertySummeries(this.propertySummeryType.PROMOTION_INPROGRESS);
+    this.getPropertySummeries(this.propertySummeryType.PROMOTION_DONE);
   },
   computed: {
     totalPages() {
@@ -439,6 +498,48 @@ export default {
           break;
         }
 
+        case this.propertySummeryType.PROMOTION_PENDING: {
+          const promotionPendingFilter = [
+            {
+              property: "promotionPlanStatus",
+              value: "PENDING",
+              operator: "STRING_EQUAL",
+              groupingOperator: "AND",
+            },
+          ];
+          this.getPropertiesCount(promotionPendingFilter);
+          this.getPropertiesList(this.currentPage, this.itemsPerPage, promotionPendingFilter);
+          break;
+        }
+
+        case this.propertySummeryType.PROMOTION_INPROGRESS: {
+          const promotionInProgressFilter = [
+            {
+              property: "promotionPlanStatus",
+              value: "INPROGRESS",
+              operator: "STRING_EQUAL",
+              groupingOperator: "AND",
+            },
+          ];
+          this.getPropertiesCount(promotionInProgressFilter);
+          this.getPropertiesList(this.currentPage, this.itemsPerPage, promotionInProgressFilter);
+          break;
+        }
+
+        case this.propertySummeryType.PROMOTION_DONE: {
+          const promotionDoneFilter = [
+            {
+              property: "promotionPlanStatus",
+              value: "DONE",
+              operator: "STRING_EQUAL",
+              groupingOperator: "AND",
+            },
+          ];
+          this.getPropertiesCount(promotionDoneFilter);
+          this.getPropertiesList(this.currentPage, this.itemsPerPage, promotionDoneFilter);
+          break;
+        }
+
         default:
           break;
       }
@@ -510,7 +611,34 @@ export default {
                           "groupingOperator": "AND"
                         }
                       ]
-                      : []
+                      : type === this.propertySummeryType.PROMOTION_PENDING
+                        ? [
+                          {
+                            "property": "promotionPlanStatus",
+                            "value": "PENDING",
+                            "operator": "STRING_EQUAL",
+                            "groupingOperator": "AND"
+                          }
+                        ]
+                        : type === this.propertySummeryType.PROMOTION_INPROGRESS
+                          ? [
+                            {
+                              "property": "promotionPlanStatus",
+                              "value": "INPROGRESS",
+                              "operator": "STRING_EQUAL",
+                              "groupingOperator": "AND"
+                            }
+                          ]
+                          : type === this.propertySummeryType.PROMOTION_DONE
+                            ? [
+                              {
+                                "property": "promotionPlanStatus",
+                                "value": "DONE",
+                                "operator": "STRING_EQUAL",
+                                "groupingOperator": "AND"
+                              }
+                            ]
+                          : []
 
             ),
             {
@@ -542,6 +670,15 @@ export default {
               break;
             case this.propertySummeryType.INSPECTION_REQUIRED:
               this.propertyStatusSummary.inspectionRequiredCount = response.data.count;
+              break;
+            case this.propertySummeryType.PROMOTION_PENDING:
+              this.propertyStatusSummary.promotionPendingCount = response.data.count;
+              break;
+            case this.propertySummeryType.PROMOTION_INPROGRESS:
+              this.propertyStatusSummary.promotionInProgressCount = response.data.count;
+              break;
+            case this.propertySummeryType.PROMOTION_DONE:
+              this.propertyStatusSummary.promotionDoneCount = response.data.count;
               break;
             default:
               break;

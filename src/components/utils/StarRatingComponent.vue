@@ -1,20 +1,19 @@
 <template>
-
-    <div class="star-rating">
-        <span
-            v-for="(star, index) in stars"
-            :key="index"
-            class="star"
-            :class="{ filled: star.filled, hovered: index < modelValue }"
-            @click="disabled ? '' : updateRating(index + 1)"
-            @mouseover="disabled ? '' :handleMouseOver(index)"
-            @mouseleave="disabled ? '' :handleMouseLeave"
-        >
-        ★
-        </span>
-    </div>
-
+  <div class="star-rating" :class="{ disabled: disabled }">
+    <span
+      v-for="(star, index) in stars"
+      :key="index"
+      class="star"
+      :class="{ filled: star.filled, hovered: index < modelValue }"
+      @click="disabled ? '' : updateRating(index + 1)"
+      @mouseover="disabled ? '' : handleMouseOver(index)"
+      @mouseleave="disabled ? '' : handleMouseLeave"
+    >
+      ★
+    </span>
+  </div>
 </template>
+
 <script lang="js">
 export default {
   name: 'StarRatingComponent',
@@ -56,28 +55,29 @@ export default {
 </script>
 <style>
 .star-rating {
-    display: flex;
-    cursor: pointer;
+  display: flex;
+  cursor: pointer;
 }
+
 .star {
-    font-size: 24px;
-    color: #ccc;
-    transition: color 0.2s;
-}
-.star.filled {
-    color: #f39c12;
+  font-size: 24px;
+  color: #ccc;
+  transition: color 0.2s;
 }
 
+.star.filled,
 .star.hovered {
-    color: #f39c12;
+  color: #f39c12;
 }
 
-.star:hover {
-    color: #f39c12;
+.star-rating:not(.disabled) .star:hover {
+  color: #f39c12;
 }
 
-
-
-
+/* Disable interactions and override hover when disabled */
+.star-rating.disabled {
+  pointer-events: none;
+  cursor: default;
+}
 
 </style>

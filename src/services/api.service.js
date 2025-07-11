@@ -992,6 +992,11 @@ class Service {
     CALLERS.caller(options, callback, errorCallback);
   }
 
+  updatePromotionPlanStatus(options, callback, errorCallback) {
+    options.url = `/properties/${options.id}/promotion_plan/${options.promotionPlanId}/done`;
+    options.method = Methods.PUT;
+    CALLERS.caller(options, callback, errorCallback);
+  }
 
 
   getEmailTempalte(options, callback, errorCallback) {
@@ -1074,6 +1079,12 @@ class Service {
   cloneProperty(options, callback, errorCallback) {
     options.url = `/properties/${options.id}/clone`;
     options.method = Methods.POST;
+    CALLERS.caller(options, callback, errorCallback);
+  }
+
+  updateRoles(options, callback, errorCallback) {
+    options.url = `/accounts/update_roles`;
+    options.method = Methods.PUT;
     CALLERS.caller(options, callback, errorCallback);
   }
 

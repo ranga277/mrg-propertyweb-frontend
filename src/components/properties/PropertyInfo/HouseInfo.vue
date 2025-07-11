@@ -228,7 +228,7 @@
                 sellerObj.otherContactNumbers[0].contactNumber
               "
             >
-              Other Number 1:
+              Other Phone No 1:
               {{ sellerObj.otherContactNumbers[0].contactNumber }}
             </span>
           </div>
@@ -242,7 +242,7 @@
                 sellerObj.otherContactNumbers[0].contactNumber
               "
             >
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Other Number 2:
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Other Phone No 2:
               {{ sellerObj.otherContactNumbers[1].contactNumber }}
             </span>
           </div>
@@ -263,6 +263,50 @@
           </div>
         </v-col>
       </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0" cols="12" md="2">
+          <div
+            class="text-label-style"
+            v-if="
+              sellerObj.overseasNumber && sellerObj.overseasNumber.contactNumber
+            "
+          >
+            Seller Overseas Phone No
+          </div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="2">
+          <div
+            class="text-value-style"
+            v-if="
+              sellerObj.overseasNumber && sellerObj.overseasNumber.contactNumber
+            "
+          >
+            : +{{ sellerObj.overseasNumber.countryCode
+            }}{{ sellerObj.overseasNumber.contactNumber }}
+          </div>
+        </v-col>
+          <v-col class="pa-0 d-flex" cols="12" md="8">
+          <div
+            class="text-value-style"
+            v-if="
+              sellerObj.overseasNumber && sellerObj.overseasNumber.contactNumber
+            "
+          >
+            Overseas Current Time
+          </div>
+       
+       
+          <div
+            class="text-value-style"
+            v-if="
+              sellerObj.overseasNumber && sellerObj.overseasNumber.contactNumber
+            "
+          >
+            : <strong>{{ getOverseasCurrentTime() }}</strong>
+          </div>
+     </v-col>
+      </v-row>
+
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Seller Status</div>
@@ -582,6 +626,11 @@
         Room/Bathroom Breakdown
       </v-row>
 
+      <v-row no-gutters align="center">
+        <span class="mr-2">Property Grade </span>
+        <StarRatingComponent v-model="dataObj.propertyGrade" :disabled="true" />
+      </v-row>
+
       <div style="display: flex; flex-direction: column; gap: 4px">
         <div v-if="dataObj.floors.length > 0" style="border-radius: 10px">
           <v-col
@@ -868,7 +917,34 @@
               </div>
             </v-col>
           </v-row>
-
+          <v-row
+            class="rowContainerWrapper"
+            style="display: flex; align-items: center"
+            v-if="dataObj.rentOrSell == 'SELL'"
+          >
+            <v-col class="pa-0" cols="12" md="5">
+              <v-row class="rowContainerWrapper text-label-style">
+                Land Available
+              </v-row>
+            </v-col>
+            <v-col class="pa-0" cols="12" md="7">
+              <v-row
+                class="rowContainerWrapper"
+                style="display: flex; align-items: center"
+              >
+                :
+                <v-checkbox
+                  v-model="dataObj.landAvailable"
+                  dense
+                  hide-details
+                  density="compact"
+                  :color="primaryColor"
+                  readonly
+                >
+                </v-checkbox>
+              </v-row>
+            </v-col>
+          </v-row>
           <v-row
             class="rowContainerWrapper"
             style="display: flex; align-items: center"
@@ -1870,7 +1946,12 @@
             <div>Rent in advance</div>
           </v-col>
           <v-col class="pa-0 text-value-style" cols="12" md="10">
-            : {{ dataObj.rentInformation.rentInAdvanceMonth ? dataObj.rentInformation.rentInAdvanceMonth + " months" : "---" }}
+            :
+            {{
+              dataObj.rentInformation.rentInAdvanceMonth
+                ? dataObj.rentInformation.rentInAdvanceMonth + " months"
+                : "---"
+            }}
           </v-col>
         </v-row>
         <v-row
@@ -1881,7 +1962,28 @@
             <div>Security Deposit</div>
           </v-col>
           <v-col class="pa-0 text-value-style" cols="12" md="10">
-            : {{ dataObj.rentInformation.securityDeposit ? getWithCommas(dataObj.rentInformation.securityDeposit) : "---" }}
+            :
+            {{
+              dataObj.rentInformation.securityDeposit
+                ? getWithCommas(dataObj.rentInformation.securityDeposit)
+                : "---"
+            }}
+          </v-col>
+        </v-row>
+        <v-row
+          class="rowContainerWrapper"
+          style="display: flex; align-items: center"
+        >
+          <v-col class="pa-0 text-label-style" cols="12" md="2">
+            <div>Security Deposit Duration</div>
+          </v-col>
+          <v-col class="pa-0 text-value-style" cols="12" md="10">
+            :
+            {{
+              dataObj.rentInformation.securityDepositMonths
+                ? dataObj.rentInformation.securityDepositMonths + " months"
+                : "---"
+            }}
           </v-col>
         </v-row>
         <v-row
@@ -2373,6 +2475,17 @@
           }}
         </v-col>
       </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0 text-label-style" cols="12" md="3">
+          Promotion Plan Status
+        </v-col>
+        <v-col class="pa-0 text-value-style" cols="12" md="9">
+          :
+          {{
+            dataObj.promotionPlanStatus ? dataObj.promotionPlanStatus : "---"
+          }}
+        </v-col>
+      </v-row>
     </div>
 
     <v-row
@@ -2420,7 +2533,8 @@
               {{ item.name }}
             </template>
             <template v-slot:[`item.description`]="{ item }">
-              {{ item.description }}
+              <div v-html="CommonFunctions.getOtherDataLinks(item.description)"></div>
+              <!-- {{ item.description }} -->
             </template>
           </v-data-table>
         </v-card>
@@ -2448,10 +2562,12 @@ import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json"
 import { PropertyTypeEnums } from "@/commons/enums";
 import Service from "@/services/api.service";
 import { mapActions } from "vuex";
+import StarRatingComponent from "@/components/utils/StarRatingComponent.vue";
 
 export default {
   data() {
     return {
+      CommonFunctions,
       primaryColor: ColorVariables.mainTxtColor,
       primaryBtnColor: ColorVariables.mainTxtColor,
       btnColor: ColorVariables.mainBtnColor,
@@ -2521,6 +2637,9 @@ export default {
     isPublic: Boolean,
     isBuyerRequirementMode: Boolean,
     hideContactInfo: Boolean,
+  },
+  components: {
+    StarRatingComponent,
   },
   watch: {
     unitRequestObj: {
@@ -2634,6 +2753,11 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+
+    getOverseasCurrentTime(){
+      return CommonFunctions.getOverseasCurrentTime(this.sellerObj.overseasNumber.timeZone);
+
+    },
     filterCategoryList(list) {
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
@@ -2915,6 +3039,7 @@ export default {
           break;
       }
     },
+
   },
 };
 </script>
