@@ -167,6 +167,7 @@ export default {
     );
     EventBus.on("property-status-change-emitted", this.statusChanged);
     EventBus.on("property-data-edited", this.getProperty);
+    EventBus.on("promotion-status-changed", this.getProperty);
   },
   beforeUnmount() {
     EventBus.off(
@@ -175,6 +176,7 @@ export default {
     );
     EventBus.off("property-status-change-emitted", this.statusChanged);
     EventBus.off("property-data-edited", this.getProperty);
+    EventBus.off("promotion-status-changed", this.getProperty);
   },
 
   methods: {
