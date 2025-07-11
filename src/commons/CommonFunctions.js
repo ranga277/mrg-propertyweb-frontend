@@ -377,5 +377,12 @@ class CommonFunctions {
   getSalutationsList() {
     return ["Mr.", "Ms.", "Mrs.", "Mr. & Mrs.", "Rev.", "Dr.", "Prof."];
   }
+
+  getOtherDataLinks(item) {
+      const regex = /(https?:\/\/[^\s]+)/g;
+      return item.replace(regex, (url) => {
+        return `<a href="${url}" target="_blank">${url}</a>`;
+      });
+    }
 }
 export default new CommonFunctions();

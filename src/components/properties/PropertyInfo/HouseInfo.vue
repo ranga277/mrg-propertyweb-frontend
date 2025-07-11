@@ -2528,7 +2528,8 @@
               {{ item.name }}
             </template>
             <template v-slot:[`item.description`]="{ item }">
-              {{ item.description }}
+              <div v-html="CommonFunctions.getOtherDataLinks(item.description)"></div>
+              <!-- {{ item.description }} -->
             </template>
           </v-data-table>
         </v-card>
@@ -2560,6 +2561,7 @@ import { mapActions } from "vuex";
 export default {
   data() {
     return {
+      CommonFunctions,
       primaryColor: ColorVariables.mainTxtColor,
       primaryBtnColor: ColorVariables.mainTxtColor,
       btnColor: ColorVariables.mainBtnColor,
@@ -3028,6 +3030,7 @@ export default {
           break;
       }
     },
+
   },
 };
 </script>
