@@ -228,7 +228,7 @@
                 sellerObj.otherContactNumbers[0].contactNumber
               "
             >
-              Other Number 1:
+              Other Phone No 1:
               {{ sellerObj.otherContactNumbers[0].contactNumber }}
             </span>
           </div>
@@ -242,7 +242,7 @@
                 sellerObj.otherContactNumbers[0].contactNumber
               "
             >
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Other Number 2:
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Other Phone No 2:
               {{ sellerObj.otherContactNumbers[1].contactNumber }}
             </span>
           </div>
@@ -263,6 +263,50 @@
           </div>
         </v-col>
       </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0" cols="12" md="2">
+          <div
+            class="text-label-style"
+            v-if="
+              sellerObj.overseasNumber && sellerObj.overseasNumber.contactNumber
+            "
+          >
+            Seller Overseas Phone No
+          </div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="2">
+          <div
+            class="text-value-style"
+            v-if="
+              sellerObj.overseasNumber && sellerObj.overseasNumber.contactNumber
+            "
+          >
+            : +{{ sellerObj.overseasNumber.countryCode
+            }}{{ sellerObj.overseasNumber.contactNumber }}
+          </div>
+        </v-col>
+          <v-col class="pa-0 d-flex" cols="12" md="8">
+          <div
+            class="text-value-style"
+            v-if="
+              sellerObj.overseasNumber && sellerObj.overseasNumber.contactNumber
+            "
+          >
+            Overseas Current Time
+          </div>
+       
+       
+          <div
+            class="text-value-style"
+            v-if="
+              sellerObj.overseasNumber && sellerObj.overseasNumber.contactNumber
+            "
+          >
+            : <strong>{{ getOverseasCurrentTime() }}</strong>
+          </div>
+     </v-col>
+      </v-row>
+
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Seller Status</div>
@@ -1897,7 +1941,12 @@
             <div>Rent in advance</div>
           </v-col>
           <v-col class="pa-0 text-value-style" cols="12" md="10">
-            : {{ dataObj.rentInformation.rentInAdvanceMonth ? dataObj.rentInformation.rentInAdvanceMonth + " months" : "---" }}
+            :
+            {{
+              dataObj.rentInformation.rentInAdvanceMonth
+                ? dataObj.rentInformation.rentInAdvanceMonth + " months"
+                : "---"
+            }}
           </v-col>
         </v-row>
         <v-row
@@ -1908,7 +1957,12 @@
             <div>Security Deposit</div>
           </v-col>
           <v-col class="pa-0 text-value-style" cols="12" md="10">
-            : {{ dataObj.rentInformation.securityDeposit ? getWithCommas(dataObj.rentInformation.securityDeposit) : "---" }}
+            :
+            {{
+              dataObj.rentInformation.securityDeposit
+                ? getWithCommas(dataObj.rentInformation.securityDeposit)
+                : "---"
+            }}
           </v-col>
         </v-row>
         <v-row
@@ -1919,7 +1973,12 @@
             <div>Security Deposit Duration</div>
           </v-col>
           <v-col class="pa-0 text-value-style" cols="12" md="10">
-            : {{ dataObj.rentInformation.securityDepositMonths ? dataObj.rentInformation.securityDepositMonths + " months" : "---" }}
+            :
+            {{
+              dataObj.rentInformation.securityDepositMonths
+                ? dataObj.rentInformation.securityDepositMonths + " months"
+                : "---"
+            }}
           </v-col>
         </v-row>
         <v-row
@@ -2411,6 +2470,17 @@
           }}
         </v-col>
       </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0 text-label-style" cols="12" md="3">
+          Promotion Plan Status
+        </v-col>
+        <v-col class="pa-0 text-value-style" cols="12" md="9">
+          :
+          {{
+            dataObj.promotionPlanStatus ? dataObj.promotionPlanStatus : "---"
+          }}
+        </v-col>
+      </v-row>
     </div>
 
     <v-row
@@ -2672,6 +2742,11 @@ export default {
   },
   methods: {
     ...mapActions(["setProcessing"]),
+
+    getOverseasCurrentTime(){
+      return CommonFunctions.getOverseasCurrentTime(this.sellerObj.overseasNumber.timeZone);
+
+    },
     filterCategoryList(list) {
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])

@@ -95,8 +95,35 @@ class CommonFunctions {
 
     return formattedTime;
   }
+  getOverseasCurrentTime(timeZone) {
+    try {
+      const formatter = new Intl.DateTimeFormat("en-US", {
+        timeZone,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        // second: "2-digit",
+        hour12: true,
+      });
 
-  dateToEpochSeconds(dateStr) { 
+      const parts = formatter.formatToParts(new Date());
+      const year = parts.find((part) => part.type === "year").value;
+      const month = parts.find((part) => part.type === "month").value;
+      const day = parts.find((part) => part.type === "day").value;
+      const hour = parts.find((part) => part.type === "hour").value;
+      const minute = parts.find((part) => part.type === "minute").value;
+      // const second = parts.find((part) => part.type === "second").value;
+      const period = parts.find((part) => part.type === "dayPeriod").value;
+
+      // Combine into desired format
+      return `${year}-${month}-${day} ${hour}:${minute} ${period}`;
+    } catch {
+      return "---";
+    }
+  }
+  dateToEpochSeconds(dateStr) {
     const eDate = Math.floor(new Date(dateStr).getTime() / 1000);
     return eDate;
   }

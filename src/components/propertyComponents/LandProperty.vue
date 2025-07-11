@@ -47,10 +47,10 @@
                                   : false
                                 : false)
                             " label="Rent" value="RENT" :readonly="checkUserPermissions([
-                                UserRoleEnums.BDE,
-                                UserRoleEnums.FRANCHISEE,
-                              ])
-                                "></v-radio>
+                              UserRoleEnums.BDE,
+                              UserRoleEnums.FRANCHISEE,
+                            ])
+                              "></v-radio>
                             <v-radio label="Sell" value="SELL" v-if="
                               checkUserPermissions([
                                 UserRoleEnums.CEO,
@@ -67,10 +67,10 @@
                                   : false
                                 : false)
                             " :readonly="checkUserPermissions([
-                                UserRoleEnums.BDE,
-                                UserRoleEnums.FRANCHISEE,
-                              ])
-                                "></v-radio>
+                              UserRoleEnums.BDE,
+                              UserRoleEnums.FRANCHISEE,
+                            ])
+                              "></v-radio>
                           </div>
                         </v-radio-group>
                         <!-- <div style="display: flex; align-items: center">
@@ -251,8 +251,7 @@
                     <v-col cols="12" md="3" class="pa-0" style="display: flex; align-items: center; gap: 10px">
                       <v-select class="custom-error-field text-body-2" v-model="requestObj.sourceType"
                         :items="sourceList" placeholder="Select the source" density="compact" variant="outlined"
-                        bg-color="white" hide-details  :rules="requiredRule"
-                        required></v-select>
+                        bg-color="white" hide-details :rules="requiredRule" required></v-select>
                     </v-col>
                     <v-icon v-if="checkUserPermissions([UserRoleEnums.CEO])" :color="primaryColor" size="30"
                       @click="addNewItem('Source', true)">mdi-plus</v-icon>
@@ -1090,22 +1089,15 @@
                           ></v-checkbox>
                         </v-col> -->
                       </v-row>
-                      <v-row
-                        class="rowContainerWrapper pt-4"
-                        style="display: flex; align-items: center"
-                        v-if="requestObj.rentOrSell == 'SELL'"
-                      >
+                      <v-row class="rowContainerWrapper pt-4" style="display: flex; align-items: center"
+                        v-if="requestObj.rentOrSell == 'SELL'">
                         <v-col class="pa-0" cols="12" md="2">
                           <div class="pb-2">House Available</div>
                         </v-col>
 
                         <v-col class="pa-0" cols="12" md="10">
-                              <v-checkbox
-                                :color="primaryColor"
-                                v-model="requestObj.houseAvailable"
-                                hide-details
-                                density="compact"
-                              ></v-checkbox>
+                          <v-checkbox :color="primaryColor" v-model="requestObj.houseAvailable" hide-details
+                            density="compact"></v-checkbox>
                         </v-col>
                       </v-row>
                       <v-row class="rowContainerWrapper pt-0" v-if="requestObj.rentOrSell == 'SELL'">
@@ -1114,14 +1106,14 @@
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-checkbox :readonly="onGetHouseAtLandValue &&
-                              requestObj.houseAtLandValue
+                            requestObj.houseAtLandValue
+                            ? true
+                            : false &&
+                              $route.query.id != 'x' &&
+                              requestObj.houseAtLandValue &&
+                              requestObj.referencePropertyId
                               ? true
-                              : false &&
-                                $route.query.id != 'x' &&
-                                requestObj.houseAtLandValue &&
-                                requestObj.referencePropertyId
-                                ? true
-                                : false
+                              : false
                             " density="compact" hide-details v-model="requestObj.houseAtLandValue"
                             :color="primaryColor"></v-checkbox>
                         </v-col>
@@ -1184,7 +1176,7 @@
                           </v-select>
                         </v-col>
                         <v-col md="1"></v-col>
-                        <template v-if="requestObj.level && requestObj.level !== 'Same as Road level' ">
+                        <template v-if="requestObj.level && requestObj.level !== 'Same as Road level'">
                           <v-col class="pa-0" cols="12" md="2">
                             <div class="pb-2">Level Difference(ft)</div>
                           </v-col>
@@ -1330,7 +1322,7 @@ item, idx
                                 <v-col class="pa-0" cols="12" md="2">
                                   <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
                                     <v-text-field class="custom-error-field" type="number" min="12" v-model.number="requestObj.rentInformation
-                                        .minimumTermMonths
+                                      .minimumTermMonths
                                       " density="compact" placeholder="Enter Minimum Term" hide-details
                                       variant="outlined" :rules="[
                                         (value) =>
@@ -1372,7 +1364,7 @@ item, idx
                                 <v-col class="pa-0" cols="12" md="2">
                                   <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
                                     <v-text-field v-model="requestObj.rentInformation
-                                        .rentInAdvanceMonth
+                                      .rentInAdvanceMonth
                                       " type="number" min="0" density="compact" placeholder="Enter Rent in Advance"
                                       hide-details variant="outlined" v-on:keypress="isNumberPositive($event)">
                                     </v-text-field>
@@ -1405,7 +1397,7 @@ item, idx
                                 </v-col>
                                 <v-col class="pa-0" cols="12" md="3">
                                   <v-text-field v-model="requestObj.rentInformation
-                                      .securityDepositFormatted
+                                    .securityDepositFormatted
                                     " density="compact" placeholder="Enter Security Deposit Amount" hide-details
                                     variant="outlined" @input="
                                       onInput(
@@ -1414,52 +1406,35 @@ item, idx
                                         'securityDeposit'
                                       )
                                       " v-on:keypress="
-                                      blockFirstZero(
-                                        $event,
-                                        requestObj.rentOrSell,
-                                        'securityDeposit'
-                                      )
-                                      ">
+                                        blockFirstZero(
+                                          $event,
+                                          requestObj.rentOrSell,
+                                          'securityDeposit'
+                                        )
+                                        ">
                                   </v-text-field>
                                 </v-col>
                               </v-row>
-                              <v-row
-                                class="rowContainerWrapper"
-                                style="display: flex; align-items: center"
-                              >
+                              <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
                                 <v-col class="pa-0" cols="12" md="2">
                                   <div>Security Deposit Duration</div>
                                 </v-col>
                                 <v-col class="pa-0" cols="12" md="2">
-                                  <v-row
-                                    class="rowContainerWrapper"
-                                    style="display: flex; align-items: center"
-                                  >
-                                    <v-text-field
-                                      v-model="
-                                        requestObj.rentInformation
-                                          .securityDepositMonths
-                                      "
-                                      type="number"
-                                      min="0"
-                                      density="compact"
-                                      placeholder="Enter Security Deposit Months"
-                                      hide-details
-                                      variant="outlined"
-                                      v-on:keypress="isNumberPositive($event)"
-                                    >
+                                  <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                                    <v-text-field v-model="requestObj.rentInformation
+                                        .securityDepositMonths
+                                      " type="number" min="0" density="compact"
+                                      placeholder="Enter Security Deposit Months" hide-details variant="outlined"
+                                      v-on:keypress="isNumberPositive($event)">
                                     </v-text-field>
                                   </v-row>
                                 </v-col>
                                 <v-col class="pa-0" cols="12" md="1">
-                                  <v-row
-                                    class="rowContainerWrapper"
-                                    style="
+                                  <v-row class="rowContainerWrapper" style="
                                       display: flex;
                                       align-items: center;
                                       justify-content: flex-end;
-                                    "
-                                  >
+                                    ">
                                     <div>Months</div>
                                   </v-row>
                                 </v-col>
@@ -1484,7 +1459,7 @@ item, idx
                                       justify-content: space-between;
                                     ">
                                     <v-text-field class="custom-error-field" v-model="requestObj.rentInformation
-                                        .rentFeeFormatted
+                                      .rentFeeFormatted
                                       " density="compact" hide-details placeholder="Enter Rent Fee Amount"
                                       variant="outlined" @update:focused="
                                         setPropertyPriceUnfocused
@@ -1495,12 +1470,12 @@ item, idx
                                           'rentFee'
                                         )
                                         " v-on:keypress="
-                                        blockFirstZero(
-                                          $event,
-                                          requestObj.rentOrSell,
-                                          'rentFee'
-                                        )
-                                        ">
+                                          blockFirstZero(
+                                            $event,
+                                            requestObj.rentOrSell,
+                                            'rentFee'
+                                          )
+                                          ">
                                     </v-text-field>
                                   </v-row>
                                 </v-col>
@@ -1541,7 +1516,7 @@ item, idx
                                 </v-col>
                                 <v-col class="pa-0" cols="12" md="3">
                                   <v-text-field v-model="requestObj.rentInformation
-                                      .invoiceFeeFormatted
+                                    .invoiceFeeFormatted
                                     " density="compact" hide-details variant="outlined"
                                     placeholder="Enter Invoice Fee Amount" @input="
                                       invoiceFeeonInput(
@@ -1550,12 +1525,12 @@ item, idx
                                         'invoiceFee'
                                       )
                                       " v-on:keypress="
-                                      blockFirstZero(
-                                        $event,
-                                        requestObj.rentOrSell,
-                                        'invoiceFee'
-                                      )
-                                      ">
+                                        blockFirstZero(
+                                          $event,
+                                          requestObj.rentOrSell,
+                                          'invoiceFee'
+                                        )
+                                        ">
                                   </v-text-field>
                                 </v-col>
                               </v-row>
@@ -1630,8 +1605,7 @@ item, idx
                                 font-size: 20px;
                                 font-weight: bold;
                                 border-bottom: 1px solid black;
-                              "
-                            >
+                              ">
                               Price To Be Quoted
                             </v-row>
                             <div style="
@@ -1705,76 +1679,47 @@ item, idx
                                   </v-select>
                                 </v-col>
                               </v-row> -->
-                      <v-row
-                        v-if="requestObj.rentOrSell == 'SELL'"
-                        class="rowContainerWrapper pt-2"
-                      >
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Price Per Perch</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="2">
-                          <v-text-field
-                            v-model="requestObj.pricePerPerchFormatted"
-                            label=""
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                            v-on:keypress="
-                              blockFirstZero(
-                                $event,
-                                'PRICE_PER_PERCH',
-                                'pricePerPerch'
-                              )
-                            "
-                            @update:focused="updateTotalValue"
-                            @input="
+                              <v-row v-if="requestObj.rentOrSell == 'SELL'" class="rowContainerWrapper pt-2">
+                                <v-col class="pa-0" cols="12" md="2">
+                                  <div class="pb-2">Price Per Perch</div>
+                                </v-col>
+                                <v-col class="pa-0" cols="12" md="2">
+                                  <v-text-field v-model="requestObj.pricePerPerchFormatted" label="" variant="outlined"
+                                    density="compact" persistent-counter placeholder="" bg-color="white" hide-details
+                                    v-on:keypress="
+                                      blockFirstZero(
+                                        $event,
+                                        'PRICE_PER_PERCH',
+                                        'pricePerPerch'
+                                      )
+                                      " @update:focused="updateTotalValue" @input="
                               onInput(
                                 $event,
                                 'PRICE_PER_PERCH',
                                 'pricePerPerch'
                               )
-                            "
-                          ></v-text-field>
-                        </v-col>
-                      </v-row>
-                      <v-row
-                        v-if="requestObj.rentOrSell == 'SELL'"
-                        class="rowContainerWrapper pt-2"
-                      >
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Total Value</div>
-                        </v-col>
-                        <v-col class="pa-0" cols="12" md="2">
-                          <v-text-field
-                            readonly
-                            v-model="requestObj.totalValueFormatted"
-                            label=""
-                            variant="outlined"
-                            density="compact"
-                            persistent-counter
-                            placeholder=""
-                            bg-color="white"
-                            hide-details
-                            v-on:keypress="
-                              blockFirstZero(
-                                $event,
-                                'TOTAL_VALUE',
-                                'totalValue'
-                              )
-                            "
-                            @input="
+                              "></v-text-field>
+                                </v-col>
+                              </v-row>
+                              <v-row v-if="requestObj.rentOrSell == 'SELL'" class="rowContainerWrapper pt-2">
+                                <v-col class="pa-0" cols="12" md="2">
+                                  <div class="pb-2">Total Value</div>
+                                </v-col>
+                                <v-col class="pa-0" cols="12" md="2">
+                                  <v-text-field readonly v-model="requestObj.totalValueFormatted" label=""
+                                    variant="outlined" density="compact" persistent-counter placeholder=""
+                                    bg-color="white" hide-details v-on:keypress="
+                                      blockFirstZero(
+                                        $event,
+                                        'TOTAL_VALUE',
+                                        'totalValue'
+                                      )
+                                      " @input="
                               onInput($event, 'TOTAL_VALUE', 'totalValue')
-                            "
-                          ></v-text-field>
-                        </v-col>
-                      </v-row>
-                              <v-row
-                                class="rowContainerWrapper"
-                                style="display: flex; align-items: center"
-                              >
+                              "></v-text-field>
+                                </v-col>
+                              </v-row>
+                              <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
                                 <v-col class="pa-0" cols="12" md="2">
                                   <v-row class="rowContainerWrapper" style="
                                       display: flex;
@@ -1794,7 +1739,7 @@ item, idx
                                       justify-content: space-between;
                                     ">
                                     <v-text-field class="custom-error-field" v-model="requestObj.sellInformation
-                                        .priceFormatted
+                                      .priceFormatted
                                       " density="compact" hide-details placeholder="Enter Price Amount"
                                       variant="outlined" @update:focused="
                                         setPropertyPriceUnfocused
@@ -1805,12 +1750,12 @@ item, idx
                                           'price'
                                         )
                                         " v-on:keypress="
-                                        blockFirstZero(
-                                          $event,
-                                          requestObj.rentOrSell,
-                                          'price'
-                                        )
-                                        ">
+                                          blockFirstZero(
+                                            $event,
+                                            requestObj.rentOrSell,
+                                            'price'
+                                          )
+                                          ">
                                     </v-text-field>
                                   </v-row>
                                 </v-col>
@@ -1836,14 +1781,14 @@ item, idx
                                   <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
                                     <v-col class="py-0 pl-0 pr-2" cols="4">
                                       <v-autocomplete class="custom-error-field" placeholder="Select Currency" v-model="requestObj.sellInformation
-                                          .currencyType
+                                        .currencyType
                                         " :items="currencyList" item-title="code" item-value="code" density="compact"
                                         hide-details variant="outlined" :rules="[currencyValueTypeRule]" required>
                                       </v-autocomplete>
                                     </v-col>
                                     <v-col class="pa-0" cols="8">
                                       <v-text-field class="custom-error-field" v-model="requestObj.sellInformation
-                                          .currencyValueFormatted
+                                        .currencyValueFormatted
                                         " density="compact" hide-details placeholder="Enter Foreign Currency Amount"
                                         variant="outlined" @input="
                                           onInput(
@@ -1852,12 +1797,12 @@ item, idx
                                             'currencyValue'
                                           )
                                           " v-on:keypress="
-                                          blockFirstZero(
-                                            $event,
-                                            requestObj.rentOrSell,
-                                            'currencyValue'
-                                          )
-                                          ">
+                                            blockFirstZero(
+                                              $event,
+                                              requestObj.rentOrSell,
+                                              'currencyValue'
+                                            )
+                                            ">
                                       </v-text-field>
                                     </v-col>
                                   </v-row>
@@ -1884,13 +1829,8 @@ item, idx
                                 density="compact" label="Same as Owner" :color="primaryColor"
                                 @update:modelValue="setContactPerson">
                               </v-checkbox>
-                              <v-checkbox
-                                v-model="requestObj.keyIsAvailable"
-                                hide-details
-                                density="compact"
-                                label="Key is With Us"
-                                :color="primaryColor"
-                              >
+                              <v-checkbox v-model="requestObj.keyIsAvailable" hide-details density="compact"
+                                label="Key is With Us" :color="primaryColor">
                               </v-checkbox>
                               <v-checkbox v-model="requestObj.unaccompaniedViewingPermitted
                                 " hide-details density="compact" label="Unaccompanied Viewing Permitted"
@@ -1942,20 +1882,13 @@ item, idx
                               font-weight: bold;
                               border-bottom: 1px solid black;
                             ">
-                            Landmarks and Other Details 
-                               <v-btn class="ml-3"
-            
-            :color="primaryColor"
-            style="color: white"
-            size="small"
-            @click="
-              goToLocation(requestObj.locationLatitude, requestObj.locationLongitude)
-            "
-            outlined
-          >
-            <v-icon left>mdi-map-marker</v-icon>
-            Open in Maps
-          </v-btn>
+                            Landmarks and Other Details
+                            <v-btn class="ml-3" :color="primaryColor" style="color: white" size="small" @click="
+                              goToLocation(requestObj.locationLatitude, requestObj.locationLongitude)
+                              " outlined>
+                              <v-icon left>mdi-map-marker</v-icon>
+                              Open in Maps
+                            </v-btn>
                           </v-row>
                           <v-row class="rowContainerWrapper pt-2">
                             <v-col class="pa-0" cols="12" md="12" style="
@@ -2261,6 +2194,20 @@ item, idx
                               </v-textarea>
                             </v-col>
                           </v-row>
+                          <v-row class="rowContainerWrapper">
+                            <v-col class="pa-0 " cols="12" md="2">
+                              Promotion Plan Status
+                            </v-col>
+                            <v-col class="pa-0 " cols="12" md="10">
+                              :
+                              {{
+                                requestObj.promotionPlanStatus
+                                  ? requestObj.promotionPlanStatus
+                              : "---"
+                              }}
+                            </v-col>
+                          </v-row>
+
                         </v-col>
                         <v-col class="px-0 pt-0" cols="12">
                           <v-row class="rowContainerWrapper" style="
@@ -2426,8 +2373,8 @@ item, idx
                     sellAgent,
                     true
                   )" :key="idx" :class="item.agentId == tempSelectedAgent.agentId
-                      ? 'selectedAgentRow'
-                      : ''
+                    ? 'selectedAgentRow'
+                    : ''
                     " @click="tempSelectAgent(item)">
                   <v-avatar :image="require('@/assets/placeholder.png')" size="40" color="black"></v-avatar>
                   {{ item.fullName }}
@@ -2449,8 +2396,8 @@ item, idx
                     rentAgent,
                     true
                   )" :key="idx" :class="item.agentId == tempSelectedAgent.agentId
-                      ? 'selectedAgentRow'
-                      : ''
+                    ? 'selectedAgentRow'
+                    : ''
                     " @click="tempSelectAgent(item)">
                   <v-avatar :image="require('@/assets/placeholder.png')" size="40" color="black"></v-avatar>
                   {{ item.fullName }}
@@ -2485,8 +2432,8 @@ item, idx
                     sellAgent,
                     false
                   )" :key="idx" :class="item.agentId == tempSelectedAgent.agentId
-                      ? 'selectedAgentRow'
-                      : ''
+                    ? 'selectedAgentRow'
+                    : ''
                     " @click="tempSelectAgent(item)">
                   <v-avatar :image="require('@/assets/placeholder.png')" size="40" color="black"></v-avatar>
                   {{ item.fullName }}
@@ -2508,8 +2455,8 @@ item, idx
                     rentAgent,
                     false
                   )" :key="idx" :class="item.agentId == tempSelectedAgent.agentId
-                      ? 'selectedAgentRow'
-                      : ''
+                    ? 'selectedAgentRow'
+                    : ''
                     " @click="tempSelectAgent(item)">
                   <v-avatar :image="require('@/assets/placeholder.png')" size="40" color="black"></v-avatar>
                   {{ item.fullName }}
@@ -2884,7 +2831,7 @@ export default {
       soilConditionList: ["Natural Gravel", "Filled", "Marshy", "Sandy"],
       neighbourhoodList: ["Residential", "Commercial", "Agricultural"],
       noiseAndPopulationList: ["Insignificant", "Medium", "High"],
-      levelList: ["Above", "Below","Same as Road level"],
+      levelList: ["Above", "Below", "Same as Road level"],
       permittedUseList: ["Residential", "Commercial Properties", "Mixed"],
       isCommissionAgreementSent: false,
       isCommissionAgreementInformed: false,
@@ -3015,7 +2962,7 @@ export default {
     this.getAgentsCount();
     this.getCommon("BOTH", CommonEnums.LAND_ADDRESS_TOWNS);
     if (this.id != "x") {
-      console.log('CREATE ------------------------........',this.id);
+      console.log('CREATE ------------------------........', this.id);
       this.getLandDetails(this.id);
     } else {
       if (this.$route.query.id) {
@@ -4106,7 +4053,7 @@ export default {
         decimal !== undefined ? `${formattedInt}.${decimal}` : formattedInt;
 
       // Parsed numeric value
-       const numericValue = parseFloat(sanitized.split('.')[0] + '.' + (sanitized.split('.')[1] || '').substring(0, 2)) || 0;
+      const numericValue = parseFloat(sanitized.split('.')[0] + '.' + (sanitized.split('.')[1] || '').substring(0, 2)) || 0;
 
       // Set values
       const formattedKey = propertyKey + "Formatted";
@@ -4167,12 +4114,12 @@ export default {
       if (value == 0) return "";
       else return Math.round(value).toLocaleString("en-US");
     },
-     invoiceformat(value) {
+    invoiceformat(value) {
       if (value == 0) return "";
       else {
-         const parts = value.toString().split('.');
-  const integerPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  return parts[1] ? `${integerPart}.${parts[1]}` : integerPart;
+        const parts = value.toString().split('.');
+        const integerPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        return parts[1] ? `${integerPart}.${parts[1]}` : integerPart;
       }
     },
     getClosestAgent(pClass, tType, div, dis, prov, price, categories) {
@@ -5116,7 +5063,7 @@ export default {
         this.commissionAgreementInformedMethodError = false;
       }
     },
-    createCommunicationTrail(action, comment, time,{type = "Self"} = {}) {
+    createCommunicationTrail(action, comment, time, { type = "Self" } = {}) {
       this.setProcessing(true);
       const options = {
         data: {
@@ -5157,7 +5104,7 @@ export default {
       // const commonFunctions = new CommonFunctions();
       return CommonFunctions.getReadableDateTime(timestamp);
     },
-     goToLocation(locationLatitude, locationLongitude) {
+    goToLocation(locationLatitude, locationLongitude) {
       if (!locationLatitude || !locationLongitude) {
         console.error("Invalid latitude or longitude");
         return;
@@ -5167,7 +5114,7 @@ export default {
       window.open(googleMapsLink, "_blank");
     },
 
-    validateAllData(){
+    validateAllData() {
       let changedData = [];
 
       const validation = new PropertyValidation(
@@ -5176,61 +5123,61 @@ export default {
 
       try {
         changedData = validation.validateLand(
-        this.requestObj,
-        this.tempRequestObj,
-        {
-          filterCategoryList : this.filterCategoryList,
-          applicationList : [],
-          conditionList: [],
-          directionList: [],
-          solarTypeList: [],
-          categoryList: []
+          this.requestObj,
+          this.tempRequestObj,
+          {
+            filterCategoryList: this.filterCategoryList,
+            applicationList: [],
+            conditionList: [],
+            directionList: [],
+            solarTypeList: [],
+            categoryList: []
+          }
+        );
+
+        this.changedData = changedData;
+
+        // --------------------------
+        let price;
+
+        if (this.requestObj.rentOrSell == 'SELL') {
+          price = this.changedData.filter((e) => e.key === "Price");
+        } else {
+          price = this.changedData.filter((e) => e.key === "Rent Fee");
         }
-      );
 
-      this.changedData = changedData;
+        this.changedData = this.changedData.filter((e) => e.key !== "Price" && e.key !== "Rent Fee");
 
-      // --------------------------
-      let price;
+        console.log('price', price, '\n ->', this.changedData);
 
-      if(this.requestObj.rentOrSell == 'SELL'){
-        price = this.changedData.filter((e) => e.key === "Price");
-      } else {
-        price = this.changedData.filter((e) => e.key === "Rent Fee");
-      }
+        if (this.changedData.length > 0) {
+          const action = "Property Details Updated";
+          const comment = this.changedData.map(
+            (item) => `${item.key} changed from ${item.oldValue} to ${item.newValue}`
+          ).join(", \n");
 
-      this.changedData = this.changedData.filter((e) => e.key !== "Price" && e.key !== "Rent Fee");
+          this.createCommunicationTrail(
+            action,
+            comment,
+            Math.floor(new Date().getTime() / 1000),
+            { type: "System" }
+          );
+        }
 
-      console.log('price', price,'\n ->', this.changedData);
 
-      if(this.changedData.length > 0){
-        const action = "Property Details Updated";
-        const comment = this.changedData.map(
-          (item) => `${item.key} changed from ${item.oldValue} to ${item.newValue}`
-        ).join(", \n");
-  
-        this.createCommunicationTrail(
-          action,
-          comment,
-          Math.floor(new Date().getTime() / 1000),
-          {type: "System"}
-        );
-      }
+        if (price.length > 0) {
 
-    
-      if(price.length > 0) {
+          const action = this.requestObj.rentOrSell == 'SELL' ? "Price Changed" : "Rent Fee Changed";
+          const comment = `${this.requestObj.rentOrSell == 'SELL' ? 'Price' : 'Rent Fee'} changed from ${price[0].oldValue} to ${price[0].newValue}`;
 
-        const action = this.requestObj.rentOrSell == 'SELL' ? "Price Changed" : "Rent Fee Changed";
-        const comment = `${ this.requestObj.rentOrSell == 'SELL' ? 'Price' : 'Rent Fee'} changed from ${price[0].oldValue} to ${price[0].newValue}`;
+          this.createCommunicationTrail(
+            action,
+            comment,
+            Math.floor(new Date().getTime() / 1000),
+            { type: "System" }
+          );
 
-        this.createCommunicationTrail(
-          action,
-          comment,
-          Math.floor(new Date().getTime() / 1000),
-          {type: "System"}
-        );
-
-      }
+        }
 
       } catch (error) {
         console.error("Validation error:", error);
@@ -5238,7 +5185,7 @@ export default {
       }
 
     }
-    
+
   },
 };
 </script>
