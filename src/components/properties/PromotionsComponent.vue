@@ -3155,8 +3155,24 @@ export default {
         // console.log("Compair:::::::::", this.isLastPromotionDeadlinePassed);
       }
 
-      if (!this.isLastPromotionDeadlinePassed) {
-        if (this.isLastPromotionCompleted) {
+      console.log('------>>',this.isLastPromotionCompleted, ' ::: > ' , this.isLastPromotionDeadlinePassed);
+      
+      if(!this.isLastPromotionDeadlinePassed){
+        this.selectedPlanTab =
+          this.promotionPlansList[
+            this.promotionPlansList.length - 1
+          ].promotionPlanId;
+        this.Alert.error(
+          "Cannot create a new plan until the current plan deadline is passed !",
+          true
+        );
+        this.isAddButtonDisabled = false;
+      } else if(!this.isLastPromotionCompleted){
+        this.Alert.error(
+            "Cannot create a new plan until the current plan is inprogress !",
+            true
+        );
+      } else {
         this.tempBudget = 0.0;
         this.tempTotalCost = 0.0;
         this.promotionPlansList.push({
@@ -3178,30 +3194,55 @@ export default {
         this.selectedPlanTab = "1";
         this.promotionPlanObj =
           this.promotionPlansList[this.promotionPlansList.length - 1];
-        // this.tempBudget = this.promotionPlanObj.promotionBudget
-        //   .toString()
-        //   .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-        // this.tempTotalCost = this.promotionPlanObj.totalCost
-        //   .toString()
-        //   .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-        // console.log("NEW:::::::::", this.promotionPlanObj);
-        } else {
-          this.Alert.error(
-            "Cannot create a new plan until the current plan is inprogress !",
-            true
-          );
-        }
-      } else {
-        this.selectedPlanTab =
-          this.promotionPlansList[
-            this.promotionPlansList.length - 1
-          ].promotionPlanId;
-        this.Alert.error(
-          "Cannot create a new plan until the current plan deadline is passed !",
-          true
-        );
-        this.isAddButtonDisabled = false;
       }
+
+      // if (!this.isLastPromotionDeadlinePassed) {
+      //   if (this.isLastPromotionCompleted) {
+      //   this.tempBudget = 0.0;
+      //   this.tempTotalCost = 0.0;
+      //   this.promotionPlansList.push({
+      //     promotionPlanId: "1",
+      //     promotionDeadline: null,
+      //     promotionBudget: 0.0,
+      //     totalCost: 0.0,
+      //     promotionTypes: {
+      //       // paperAdvertisement: false,
+      //       // webAdvertisement: false,
+      //       // socialMedia: false,
+      //       // onsiteSignBoard: false,
+      //       // brochure: false,
+      //       // eflyer: false,
+      //       // webAdvertisementPromotions: false,
+      //       // googleAd: false,
+      //     },
+      //   });
+      //   this.selectedPlanTab = "1";
+      //   this.promotionPlanObj =
+      //     this.promotionPlansList[this.promotionPlansList.length - 1];
+      //   // this.tempBudget = this.promotionPlanObj.promotionBudget
+      //   //   .toString()
+      //   //   .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      //   // this.tempTotalCost = this.promotionPlanObj.totalCost
+      //   //   .toString()
+      //   //   .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      //   // console.log("NEW:::::::::", this.promotionPlanObj);
+      //   } else {
+      //     this.Alert.error(
+      //       "Cannot create a new plan until the current plan is inprogress !",
+      //       true
+      //     );
+      //   }
+      // } else {
+      //   this.selectedPlanTab =
+      //     this.promotionPlansList[
+      //       this.promotionPlansList.length - 1
+      //     ].promotionPlanId;
+      //   this.Alert.error(
+      //     "Cannot create a new plan until the current plan deadline is passed !",
+      //     true
+      //   );
+      //   this.isAddButtonDisabled = false;
+      // }
     },
     // getPromotionsList(emittedSelectedTab) {
     //   if (emittedSelectedTab == "DELETE OCCURED") {
