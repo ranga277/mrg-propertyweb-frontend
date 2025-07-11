@@ -3039,7 +3039,7 @@ item, idx
       </v-card>
     </v-dialog>
 
-    <v-dialog v-model="showUpdatedDataDialog" scrollable persistent :overlay="false" width="80vw" height="80vh"
+    <!-- <v-dialog v-model="showUpdatedDataDialog" scrollable persistent :overlay="false" width="80vw" height="80vh"
       transition="dialog-transition">
       <v-card class="pa-2" style="border-radius: 5px">
         <v-col>
@@ -3065,7 +3065,7 @@ item, idx
           </v-btn>
         </v-card-actions>
       </v-card>
-    </v-dialog>
+    </v-dialog> -->
   </div>
 </template>
 
@@ -3341,7 +3341,6 @@ export default {
       // prevPromotionalTargetBudget: 0,
       // prevPromotionDeadline: null,
 
-      showUpdatedDataDialog: false,
       changedData: [],
       selectedYear: "",
       startYear: 1925,
@@ -6134,11 +6133,10 @@ export default {
         );
 
         this.changedData = changedData;
-        this.showUpdatedDataDialog = true;
+        this.closeUpdatedValuesDialog();
       } catch (error) {
         console.error("Validation Error:", error);
         this.Alert.error("Validation failed: " + error.message, true);
-        this.showUpdatedDataDialog = false;
         this.goToBackPage();
       }
     },
@@ -6156,7 +6154,6 @@ export default {
         (e) => e.key !== "Price" && e.key !== "Rent Fee"
       );
 
-      console.log("price", price, "\n ->", this.changedData);
 
       if (this.changedData.length > 0) {
         const action = "Property Details Updated";
@@ -6191,7 +6188,6 @@ export default {
         );
       }
 
-      this.showUpdatedDataDialog = false;
       this.goToBackPage();
     },
 
