@@ -1082,6 +1082,12 @@ class Service {
     CALLERS.caller(options, callback, errorCallback);
   }
 
+  updateRoles(options, callback, errorCallback) {
+    options.url = `/accounts/update_roles`;
+    options.method = Methods.PUT;
+    CALLERS.caller(options, callback, errorCallback);
+  }
+
   //    async createGoogleForm(options, propertyDetailObj, callback, errorCallback) {
 
   //         options.method = Methods.GET;

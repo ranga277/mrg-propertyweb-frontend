@@ -29,6 +29,15 @@
           </div>
           <div style="display: flex; gap: 20px">
             <v-btn
+              class="main-btn-theme-class"
+              variant="outlined"
+              style="font-weight: 600; display: flex; background-color: white"
+              @click="openAddRolesDialog"
+            > 
+              <v-icon class="mr-1">mdi-plus</v-icon>
+              Add Roles
+            </v-btn>
+            <v-btn
               v-if="
                 // checkUserPermissions([UserRoleEnums.CEO, UserRoleEnums.MANAGER])
                 //   ? true
@@ -831,6 +840,49 @@
       </v-btn>
     </v-row>
   </v-navigation-drawer>
+
+  <v-dialog
+    v-model="showAddRolesDialog"
+    max-width="500px"
+    transition="dialog-transition"
+  >
+    <v-card>
+      <v-card-title class="text-h5">
+        Add Roles to Staff Member
+      </v-card-title>
+      <v-card-text>
+        <v-checkbox 
+          v-for="(role, index) in allRoles"
+          :key="index"
+          multiple 
+          :label="role" 
+          v-model="userRoles" 
+          :value="role"
+          hide-details
+          density="compact"
+        />
+      </v-card-text>
+      <v-card-actions>
+        <v-spacer></v-spacer>
+        <v-btn
+          color="primary"
+          @click="updateRoles"
+          :disabled="userRoles.length === 0"
+        >
+          Save
+        </v-btn>
+        <v-btn
+          color="error"
+          @click="showAddRolesDialog = false"
+          class="mr-4"
+        >
+          Close
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+
+
 </template>
 
 <script>
@@ -938,6 +990,18 @@ export default {
           value == this.password || "Passwords Must Match",
       },
       hideAccountBtn: true,
+      
+      showAddRolesDialog: false,
+      userRoles: [],
+      allRoles: [
+        UserRoleEnums.CEO,
+        UserRoleEnums.MANAGER,
+        UserRoleEnums.BDE,
+        UserRoleEnums.DATA_ENTRY,
+        UserRoleEnums.FRANCHISEE,
+        UserRoleEnums.STAFF,
+        UserRoleEnums.TC,
+      ],
     };
   },
 
@@ -1533,6 +1597,37 @@ export default {
         }
       );
     },
+    openAddRolesDialog() {
+      console.log('this.getUser', this.account);
+      this.userRoles = this.account.roles;
+      this.showAddRolesDialog = true;
+    },
+    updateRoles() {
+
+      const options = {
+        data: {
+          id: this.account.id,
+          roles: this.userRoles,
+        },
+      }
+      Service.updateRoles(
+        options,
+        (response) => {
+          response;
+          this.showAddRolesDialog = false;
+          this.setData();
+          this.Alert.success("Roles Updated Successfully !", false);
+        },
+        (error) => {
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      )
+    }
   },
 };
 </script>
