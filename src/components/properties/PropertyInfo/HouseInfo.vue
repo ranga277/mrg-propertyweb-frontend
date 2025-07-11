@@ -868,7 +868,34 @@
               </div>
             </v-col>
           </v-row>
-
+          <v-row
+            class="rowContainerWrapper"
+            style="display: flex; align-items: center"
+            v-if="dataObj.rentOrSell == 'SELL'"
+          >
+            <v-col class="pa-0" cols="12" md="5">
+              <v-row class="rowContainerWrapper text-label-style">
+                Land Available
+              </v-row>
+            </v-col>
+            <v-col class="pa-0" cols="12" md="7">
+              <v-row
+                class="rowContainerWrapper"
+                style="display: flex; align-items: center"
+              >
+                :
+                <v-checkbox
+                  v-model="dataObj.landAvailable"
+                  dense
+                  hide-details
+                  density="compact"
+                  :color="primaryColor"
+                  readonly
+                >
+                </v-checkbox>
+              </v-row>
+            </v-col>
+          </v-row>
           <v-row
             class="rowContainerWrapper"
             style="display: flex; align-items: center"
@@ -1882,6 +1909,17 @@
           </v-col>
           <v-col class="pa-0 text-value-style" cols="12" md="10">
             : {{ dataObj.rentInformation.securityDeposit ? getWithCommas(dataObj.rentInformation.securityDeposit) : "---" }}
+          </v-col>
+        </v-row>
+        <v-row
+          class="rowContainerWrapper"
+          style="display: flex; align-items: center"
+        >
+          <v-col class="pa-0 text-label-style" cols="12" md="2">
+            <div>Security Deposit Duration</div>
+          </v-col>
+          <v-col class="pa-0 text-value-style" cols="12" md="10">
+            : {{ dataObj.rentInformation.securityDepositMonths ? dataObj.rentInformation.securityDepositMonths + " months" : "---" }}
           </v-col>
         </v-row>
         <v-row
