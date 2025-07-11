@@ -511,6 +511,10 @@
 
     <div v-if="showLandDetails" style="display: flex; flex-direction: row" class="pt-2">
       <div style="display: flex; flex-direction: column; width: 35%">
+        <v-row no-gutters>
+          <span class="mr-2 text-label-style">Property Grade : </span>
+          <div class=text-value-style>{{dataObj.propertyGrade ?? '---'}}</div>
+        </v-row>
         <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
           <v-col class="pa-0" cols="12" md="5">
             <v-row class="rowContainerWrapper text-label-style">
