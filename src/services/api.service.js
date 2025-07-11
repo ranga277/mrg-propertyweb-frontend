@@ -992,6 +992,11 @@ class Service {
     CALLERS.caller(options, callback, errorCallback);
   }
 
+  updatePromotionPlanStatus(options, callback, errorCallback) {
+    options.url = `/properties/${options.id}/promotion_plan/${options.promotionPlanId}/done`;
+    options.method = Methods.PUT;
+    CALLERS.caller(options, callback, errorCallback);
+  }
 
 
   getEmailTempalte(options, callback, errorCallback) {

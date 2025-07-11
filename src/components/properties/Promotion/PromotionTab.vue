@@ -7257,6 +7257,7 @@ export default {
                 item.value
               ) {
                 console.log("NotifyAgentDialog:", item.key);
+                this.initializeGapi();
                 this.NotifyAgentDialog = true;
               } else {
                 return;
@@ -7292,6 +7293,28 @@ export default {
             this.setProcessing(false);
             //this.setProcessing(false);
           }
+        );
+      }
+    },
+
+    initializeGapi() {
+      console.log("Calling initializeGapi>>>>>>>");
+      // Check if the user is already logged in
+      if (sessionStorage.getItem("loggedIn") == "true") {
+        this.$emit("logged-in", "true");
+        // console.log("User is already signed in");
+        // return this.getCalendarsList();
+        return;
+      }
+
+      // If GAPI is already initialized, attempt to sign in
+      if (Service.initialized) {
+        return Service.signIn(
+          () => {
+            this.$emit("logged-in", "true"); // Call your method AFTER successful sign-in
+            // this.getCalendarsList(); // Then call getCalendarsList()
+          },
+          (error) => console.error("Sign-in error:", error)
         );
       }
     },
