@@ -2250,7 +2250,7 @@ export default {
 
       // console.log("SALES_AGREEMENT");
 
-      this.initializeGapi();
+      // this.initializeGapi();
     },
     //   selectedPlanTab: {
     //     handler(val) {
