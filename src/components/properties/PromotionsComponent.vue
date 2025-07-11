@@ -128,15 +128,27 @@
                           </v-text-field>
                         </v-col>
                         <v-col>
-                          <v-btn
-                            @click="overlay = true"
-                            variant="text"
-                            class="text-decoration-underline"
-                            style="color: #366bfd; font-size: 14px"
-                          >
-                            View Summary
-                          </v-btn>
-                          <!-- <div>
+                          <v-row class="ma-0 pa-0">
+                            <v-btn
+                              @click="overlay = true"
+                              variant="text"
+                              class="text-decoration-underline"
+                              style="color: #366bfd; font-size: 14px"
+                            >
+                              View Summary
+                            </v-btn>
+                            <v-spacer></v-spacer>
+                            <v-btn
+                              @click="updateStatus(item)"
+                              :color="primaryColor"
+                              variant="outlined"
+                              style="font-weight: bold"
+                              class="mt-0 pa-0"
+                              >{{
+                                item.status == "DONE" ? "Completed" : "Complete"
+                              }}</v-btn
+                            >
+                            <!-- <div>
                             <v-overlay
                               persistent
                               v-model="overlay"
@@ -1179,6 +1191,7 @@
                               </v-card>
                             </v-overlay>
                           </div> -->
+                          </v-row>
                         </v-col>
                       </v-row>
                     </v-col>
@@ -2228,10 +2241,10 @@ export default {
       // const selectedPlan = this.promotionPlansList[newVal];
       // if (selectedPlan) {
       if (newVal != "1") {
-        if(newVal != "") {
+        if (newVal != "") {
           this.getPromotionPlan(newVal);
         }
-        
+
         //  }
         console.log("Changed plan", this.promotionPlanObj);
       }
@@ -3050,6 +3063,42 @@ export default {
         );
       }
     },
+    updateStatus(item) {
+      console.log("Update plan status:::::::::");
+      this.setProcessing(true);
+      var isCompleted = item.status == "DONE" ? false : true;
+      
+      // if (item.status == "DONE") {
+      //   isCompleted = true;
+      // } else isCompleted = false;
+
+      const options = {
+        data: { done: isCompleted },
+        id: this.pid,
+        promotionPlanId: item.promotionPlanId,
+      };
+
+      Service.updatePromotionPlanStatus(
+        options,
+        (response) => {
+          console.log(response.data);
+          this.Alert.success("Promotion plan status updated!", true);
+          this.getPromotionPlansList(item.promotionPlanId);
+          this.isAddButtonDisabled = false;
+          this.setProcessing(false);
+        },
+        (error) => {
+          console.log(error);
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+          this.setProcessing(false);
+        }
+      );
+    },
     getTabValue(item) {
       if (item.promotionType == "Paper Advertisement") {
         return item.paperName;
@@ -3081,16 +3130,16 @@ export default {
     // },
     addNewPromotionPlan() {
       this.isAddButtonDisabled = true;
-      this.isLastPromotionDeadlinePassed = true;
       if (this.promotionPlansList.length != 0) {
         const lastPlan =
           this.promotionPlansList[this.promotionPlansList.length - 1];
-        const promotionDeadlineDate =
-          lastPlan.promotionDeadline.getTime() / 1000;
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        this.isLastPromotionDeadlinePassed =
-          promotionDeadlineDate < today.getTime() / 1000;
+        this.isLastPromotionDeadlinePassed = lastPlan.status == "DONE";
+        // const promotionDeadlineDate =
+        //   lastPlan.promotionDeadline.getTime() / 1000;
+        // const today = new Date();
+        // today.setHours(0, 0, 0, 0);
+        // this.isLastPromotionDeadlinePassed =
+        //   promotionDeadlineDate < today.getTime() / 1000;
 
         // console.log("Today:::::::::", today.getTime() / 1000);
         // console.log("promotionDeadlineDate:::::::::", promotionDeadlineDate);
