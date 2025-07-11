@@ -914,6 +914,16 @@ class PropertyValidation {
         });
       }
 
+      if(requestObj.rentInformation.invoiceFeeFormatted !== tempRequestObj.rentInformation.invoiceFeeFormatted){
+        changedData.push({
+          key: "Invoice Fee",
+          oldValue: tempRequestObj.rentInformation.invoiceFeeFormatted
+            ? tempRequestObj.rentInformation.invoiceFeeFormatted
+            : "<Empty>",
+          newValue: requestObj.rentInformation.invoiceFeeFormatted,
+        });
+      }
+
       if(requestObj.rentInformation.negotiable !== tempRequestObj.rentInformation.negotiable){
         const negotiable = requestObj.rentInformation.negotiable ? "Yes" : "No";
         const tempNegotiable = tempRequestObj.rentInformation.negotiable
