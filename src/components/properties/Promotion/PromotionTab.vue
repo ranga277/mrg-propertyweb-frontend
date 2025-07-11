@@ -5931,7 +5931,7 @@
           variant="flat"
           rounded
           @click="saveChangesEmail"
-          :disabled="!isValidEmail(agentEmail)"
+          :disabled="!isValidEmail(agentEmail) || !isGoogleLoggedIn "
         >
           Add
         </v-btn>
@@ -6471,6 +6471,9 @@ export default {
   },
   computed: {
     ...mapGetters(["getUser"]),
+    isGoogleLoggedIn(){
+      return sessionStorage.getItem('loggedIn') === 'false';
+    },
     isPromotionChanged() {
       if (this.item.promotionId != 1) {
         return (

@@ -626,6 +626,11 @@
         Room/Bathroom Breakdown
       </v-row>
 
+      <v-row no-gutters align="center">
+        <span class="mr-2">Property Grade </span>
+        <StarRatingComponent v-model="dataObj.propertyGrade" :disabled="true" />
+      </v-row>
+
       <div style="display: flex; flex-direction: column; gap: 4px">
         <div v-if="dataObj.floors.length > 0" style="border-radius: 10px">
           <v-col
@@ -2557,6 +2562,7 @@ import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json"
 import { PropertyTypeEnums } from "@/commons/enums";
 import Service from "@/services/api.service";
 import { mapActions } from "vuex";
+import StarRatingComponent from "@/components/utils/StarRatingComponent.vue";
 
 export default {
   data() {
@@ -2631,6 +2637,9 @@ export default {
     isPublic: Boolean,
     isBuyerRequirementMode: Boolean,
     hideContactInfo: Boolean,
+  },
+  components: {
+    StarRatingComponent,
   },
   watch: {
     unitRequestObj: {
