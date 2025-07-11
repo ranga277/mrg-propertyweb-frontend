@@ -24,6 +24,10 @@
     ],
     "HOUSE": [
         {
+            "name": "Normal",
+            "value": "NORMAL"
+        },
+        {
             "name": "Colonial and Heritage",
             "value": "COLONIAL_AND_HERITAGE"
         },
