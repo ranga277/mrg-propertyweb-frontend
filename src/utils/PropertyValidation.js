@@ -59,9 +59,22 @@ class PropertyValidation {
       });
     }
 
+    if(requestObj.sourceType == 'Referral'){
+      if(requestObj.sourceData.name !== tempRequestObj.sourceData.name){
+        changedData.push({
+          key: "Referral Name & Mobile",
+          oldValue: tempRequestObj.sourceData.name
+            ? tempRequestObj.sourceData.name
+            : "<Empty>",
+          newValue: requestObj.sourceData.name,
+        });
+      }
+    }
+
+
     if (requestObj.ownership !== tempRequestObj.ownership) {
       changedData.push({
-        key: "Ownership",
+        key: "Seller Status",
         oldValue: tempRequestObj.ownership,
         newValue: requestObj.ownership,
       });
@@ -95,9 +108,42 @@ class PropertyValidation {
         .join(", ");
 
       changedData.push({
-        key: "Categories",
+        key: "Property Sub Categories",
         oldValue: tempCategories,
         newValue: categories,
+      });
+    }
+
+    if(requestObj.recommended !== tempRequestObj.recommended){
+      const recommended = requestObj.recommended ? "Yes" : "No";
+      const tempRecommended = tempRequestObj.recommended ? "Yes" : "No";
+
+      changedData.push({
+        key: "Recommended",
+        oldValue: tempRecommended,
+        newValue: recommended,
+      });
+    }
+
+    if(requestObj.locationVerified !== tempRequestObj.locationVerified){
+      const locationVerified = requestObj.locationVerified ? "Yes" : "No";
+      const tempLocationVerified = tempRequestObj.locationVerified ? "Yes" : "No";
+
+      changedData.push({
+        key: "Location Verified",
+        oldValue: tempLocationVerified,
+        newValue: locationVerified,
+      });
+    }
+
+    if(requestObj.isLocationCanShare !== tempRequestObj.isLocationCanShare){
+      const isLocationCanShare = requestObj.isLocationCanShare ? "Yes" : "No";
+      const tempIsLocationCanShare = tempRequestObj.isLocationCanShare ? "Yes" : "No";
+
+      changedData.push({
+        key: "Location Can Share",
+        oldValue: tempIsLocationCanShare,
+        newValue: isLocationCanShare,
       });
     }
 
@@ -218,6 +264,66 @@ class PropertyValidation {
         key: "Floors",
         oldValue: tempFloors,
         newValue: floors,
+      });
+    }
+
+    if(requestObj.noOfBedrooms !== tempRequestObj.noOfBedrooms){
+      changedData.push({
+        key: "Total Bedrooms",
+        oldValue: tempRequestObj.noOfBedrooms
+          ? tempRequestObj.noOfBedrooms
+          : "<Empty>",
+        newValue: requestObj.noOfBedrooms,
+      });
+    }
+
+    if(requestObj.noOfACs !== tempRequestObj.noOfACs){
+      changedData.push({
+        key: "Total ACs",
+        oldValue: tempRequestObj.noOfACs
+          ? tempRequestObj.noOfACs
+          : "<Empty>",
+        newValue: requestObj.noOfACs,
+      });
+    }
+
+    if(requestObj.noOfAttachedBathrooms !== tempRequestObj.noOfAttachedBathrooms){
+      changedData.push({
+        key: "Total Attached Bathrooms",
+        oldValue: tempRequestObj.noOfAttachedBathrooms
+          ? tempRequestObj.noOfAttachedBathrooms
+          : "<Empty>",
+        newValue: requestObj.noOfAttachedBathrooms,
+      });
+    }
+
+    if(requestObj.noOfCommonBathrooms !== tempRequestObj.noOfCommonBathrooms){
+      changedData.push({
+        key: "Total Common Bathrooms",
+        oldValue: tempRequestObj.noOfCommonBathrooms
+          ? tempRequestObj.noOfCommonBathrooms
+          : "<Empty>",
+        newValue: requestObj.noOfCommonBathrooms,
+      });
+    }
+
+    if(requestObj.noOfOtherRooms !== tempRequestObj.noOfOtherRooms){
+      changedData.push({
+        key: "Total Other Rooms",
+        oldValue: tempRequestObj.noOfOtherRooms
+          ? tempRequestObj.noOfOtherRooms
+          : "<Empty>",
+        newValue: requestObj.noOfOtherRooms,
+      });
+    }
+
+    if(requestObj.noOfFloors !== tempRequestObj.noOfFloors){
+      changedData.push({
+        key: "Total No. of Floors",
+        oldValue: tempRequestObj.noOfFloors
+          ? tempRequestObj.noOfFloors
+          : "<Empty>",
+        newValue: requestObj.noOfFloors,
       });
     }
 
@@ -805,6 +911,16 @@ class PropertyValidation {
           key: "Include Management Fee",
           oldValue: tempIncludeManagementFee,
           newValue: includeManagementFee,
+        });
+      }
+
+      if(requestObj.rentInformation.invoiceFeeFormatted !== tempRequestObj.rentInformation.invoiceFeeFormatted){
+        changedData.push({
+          key: "Invoice Fee",
+          oldValue: tempRequestObj.rentInformation.invoiceFeeFormatted
+            ? tempRequestObj.rentInformation.invoiceFeeFormatted
+            : "<Empty>",
+          newValue: requestObj.rentInformation.invoiceFeeFormatted,
         });
       }
 
