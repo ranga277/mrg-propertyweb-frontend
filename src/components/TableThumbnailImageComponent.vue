@@ -1,12 +1,12 @@
 <template>
   <v-img
     class="my-3 mx-0 main-v-card-border-color-class"
-    style="border-radius: 15px; position: relative; overflow: hidden"
+    style=" position: relative; overflow: hidden"
     :src="item.imageUrl"
     lazy-src="../assets/placeholder.png"
-    max-height="50"
-    max-width="60"
-    min-width="60"
+    :max-height="maxHeight"
+    :max-width="maxWidth"
+    :min-width="minwidth"
     cover
     @load="load(item)"
     @error="error(item)"
@@ -21,7 +21,7 @@
           color="blue-grey darken-1"
         ></v-progress-circular>
         <span style="text-align: center;">
-          {{ item.imageUrl ? "" : "No Image" }}
+          {{ item.imageUrl ? "" : "Image" }}
         </span>
       </v-row>
     </template>
@@ -74,6 +74,22 @@ export default {
   props: {
     item: Object,
     isSold: Boolean,
+    height: {
+      type: [String, Number],
+      default: "50",
+    },
+    maxHeight: {
+      type: [String, Number],
+      default: "50",
+    },
+    minwidth: {
+      type: [String, Number],
+      default: "60",
+    },
+    maxWidth: {
+      type: [String, Number],
+      default: "60",
+    }
   },
   methods: {
     error(item) {
