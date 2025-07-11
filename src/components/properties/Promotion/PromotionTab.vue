@@ -6710,6 +6710,7 @@ export default {
       if (this.isPromotionChanged) {
         this.$emit("Unsaved-changes", true);
         EventBus.emit("Unsaved-changes", true);
+        EventBus.emit("promotion-unsaved-changes-to-complete-button", true);
       } else {
         this.$emit("Unsaved-changes", false);
         EventBus.emit("Unsaved-changes", false);
@@ -7023,6 +7024,7 @@ export default {
             this.$emit("Unsaved-changes", false);
             EventBus.emit("Unsaved-changes", false);
             EventBus.emit("Unsaved-changes-promo", false);
+            EventBus.emit("promotion-unsaved-changes-to-complete-button", false);
             // this.deletedAttachments.forEach((element) => {
             //   this.deleteDocument(element);
             // });
@@ -7199,6 +7201,7 @@ export default {
             this.$emit("Unsaved-changes", false);
             EventBus.emit("Unsaved-changes", false);
             EventBus.emit("Unsaved-changes-promo", false);
+            EventBus.emit("promotion-unsaved-changes-to-complete-button", false);
 
             //this.selectedTab = this.promotionObj.promotionId
           },
@@ -7282,6 +7285,7 @@ export default {
             this.$emit("Unsaved-changes", false);
             EventBus.emit("Unsaved-changes", false);
             EventBus.emit("Unsaved-changes-promo", false);
+            EventBus.emit("promotion-unsaved-changes-to-complete-button", false);
             //this.finalImage = [];
             //this.selectedTab = this.promotionObj.promotionId
           },
@@ -7788,6 +7792,7 @@ export default {
       this.setProcessing(true);
       EventBus.emit("Unsaved-changes", false);
       EventBus.emit("Unsaved-changes-promo", false);
+      EventBus.emit("promotion-unsaved-changes-to-complete-button", false);
       this.$emit("Unsaved-changes", false);
       this.$emit("addButtonDisable");
       if (this.item.promotionId != "1") {
@@ -7826,6 +7831,7 @@ export default {
             this.$emit("Unsaved-changes", false);
             EventBus.emit("Unsaved-changes", false);
             EventBus.emit("Unsaved-changes-promo", false);
+            EventBus.emit("promotion-unsaved-changes-to-complete-button", false);
             this.$emit("updatePromotionsList", "DELETE OCCURED");
             this.isAdContentTextChanged = false;
             this.isScheduleChanged = false;

@@ -140,6 +140,7 @@
                             <v-spacer></v-spacer>
                             <v-btn
                               @click="updateStatus(item)"
+                              :disabled="!(n == promotionPlansList.length - 1) || isCompletedButtonDisabled"
                               :color="primaryColor"
                               variant="outlined"
                               style="font-weight: bold"
@@ -2205,10 +2206,12 @@ export default {
       tempBudget: 0.0,
       tempTotalCost: 0.0,
       isLastPromotionDeadlinePassed: true,
+      isLastPromotionCompleted: true,
       isOneSelected: true,
       currentPromotionPlanObj: {},
       activatorRef: null,
       isUnsavedPromotion: false,
+      isCompletedButtonDisabled: false,
     };
   },
   components: {
@@ -2324,9 +2327,11 @@ export default {
     }, 1000);
     this.activatorRef = this.$refs.activatorRef;
     EventBus.on("Unsaved-changes-promo", this.unsavedPromotionAlert);
+    EventBus.on("promotion-unsaved-changes-to-complete-button", this.changeCompleteButtonVisibility);
   },
   beforeUnmount() {
     EventBus.off("Unsaved-changes-promo", this.unsavedPromotionAlert);
+    EventBus.off("promotion-unsaved-changes-to-complete-button", this.changeCompleteButtonVisibility);
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -3084,6 +3089,7 @@ export default {
           console.log(response.data);
           this.Alert.success("Promotion plan status updated!", true);
           this.getPromotionPlansList(item.promotionPlanId);
+          EventBus.emit("promotion-status-changed", true);
           this.isAddButtonDisabled = false;
           this.setProcessing(false);
         },
@@ -3133,13 +3139,15 @@ export default {
       if (this.promotionPlansList.length != 0) {
         const lastPlan =
           this.promotionPlansList[this.promotionPlansList.length - 1];
-        this.isLastPromotionDeadlinePassed = lastPlan.status == "DONE";
-        // const promotionDeadlineDate =
-        //   lastPlan.promotionDeadline.getTime() / 1000;
-        // const today = new Date();
-        // today.setHours(0, 0, 0, 0);
-        // this.isLastPromotionDeadlinePassed =
-        //   promotionDeadlineDate < today.getTime() / 1000;
+        this.isLastPromotionCompleted = lastPlan.status == "DONE";
+
+
+        const promotionDeadlineDate =
+          lastPlan.promotionDeadline.getTime() / 1000;
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        this.isLastPromotionDeadlinePassed =
+          promotionDeadlineDate < today.getTime() / 1000;
 
         // console.log("Today:::::::::", today.getTime() / 1000);
         // console.log("promotionDeadlineDate:::::::::", promotionDeadlineDate);
@@ -3147,7 +3155,8 @@ export default {
         // console.log("Compair:::::::::", this.isLastPromotionDeadlinePassed);
       }
 
-      if (this.isLastPromotionDeadlinePassed) {
+      if (!this.isLastPromotionDeadlinePassed) {
+        if (this.isLastPromotionCompleted) {
         this.tempBudget = 0.0;
         this.tempTotalCost = 0.0;
         this.promotionPlansList.push({
@@ -3176,6 +3185,12 @@ export default {
         //   .toString()
         //   .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
         // console.log("NEW:::::::::", this.promotionPlanObj);
+        } else {
+          this.Alert.error(
+            "Cannot create a new plan until the current plan is inprogress !",
+            true
+          );
+        }
       } else {
         this.selectedPlanTab =
           this.promotionPlansList[
@@ -3514,6 +3529,9 @@ export default {
       console.log("unsavedPromotionAlert", value);
       this.isUnsavedPromotion = value;
     },
+    changeCompleteButtonVisibility(value) {
+      this.isCompletedButtonDisabled = value;
+    }
     // refresh(obj) {
     //   if (obj) {
     //     this.getPromotionsList();
