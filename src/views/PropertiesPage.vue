@@ -554,7 +554,21 @@
                 </div>
               </template>
               <template v-slot:[`item.imageUrl`]="{ item }">
-                <TableThumbnailImageComponent :item="item" />
+                <v-tooltip
+                  no-click-animation
+                >
+                <template v-slot:activator="{ props }">
+                  <TableThumbnailImageComponent :item="item" v-bind="props" max-height="30" max-width="30" />
+                </template>
+                <v-img
+                  :width="400"
+                  aspect-ratio="16/9"
+                  cover
+                  lazy-src="../assets/placeholder.png"
+                  :src="item.imageUrl"
+                ></v-img>
+              </v-tooltip>
+                
               </template>
               <template v-slot:[`item.projectName`]="{ item }">
                 {{
@@ -1412,7 +1426,7 @@ export default {
       switch (tabValue) {
         case PropertyTypeEnums.APARTMENT:
           this.headers = [
-            // { title: "Image", key: "imageUrl", width: "120px" },
+            { title: "Image", key: "imageUrl", width: "120px" },
             { title: "ID", key: "propertyId", minWidth: "120px" },
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
             { title: "Seller Phone", key: "sellerMobile", minWidth: "100px" },
@@ -1498,7 +1512,7 @@ export default {
           break;
         case PropertyTypeEnums.LAND:
           this.headers = [
-            // { title: "Image", key: "imageUrl", width: "120px" },
+            { title: "Image", key: "imageUrl", width: "120px" },
             { title: "ID", key: "propertyId", minWidth: "120px" },
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
             { title: "Seller Phone", key: "sellerMobile", minWidth: "100px" },
@@ -1561,7 +1575,7 @@ export default {
           break;
         case PropertyTypeEnums.HOUSE:
           this.headers = [
-            // { title: "Image", key: "imageUrl", width: "120px" },
+            { title: "Image", key: "imageUrl", width: "120px" },
             { title: "ID", key: "propertyId", minWidth: "120px" },
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
             { title: "Seller Phone", key: "sellerMobile", minWidth: "100px" },
