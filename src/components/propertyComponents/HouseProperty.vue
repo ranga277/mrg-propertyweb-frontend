@@ -3723,7 +3723,7 @@ export default {
 
       if(type === "IGNORE"){
         this.requestObj.houseAtLandValue = false;
-        this.requestObj.houseAvailable = true;
+        this.requestObj.landAvailable = true;
       }
 
       if (this.id != "x") {
