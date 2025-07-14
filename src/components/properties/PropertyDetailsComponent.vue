@@ -499,7 +499,11 @@
                     class="rowContainerWrapper"
                     style="display: flex; align-items: center"
                   >
-                    <div class="info-text">
+                    <template v-if="propertyDetailObj.propertyClass === PropertyTypeEnums.HOUSE">
+                      : <StarRatingComponent v-model="propertyDetailObj.propertyGrade" :disabled="true" />
+                    </template>
+
+                    <div class="info-text" v-else>
                       :
                       {{
                         propertyDetailObj.propertyGrade
@@ -905,12 +909,14 @@ import {
 import CommonFunctions from "@/commons/CommonFunctions";
 import { mapGetters } from "vuex";
 import ViewAcceptableLocationDialog from "@/components/ViewAcceptableLocationDialog.vue";
+import StarRatingComponent from "../utils/StarRatingComponent.vue";
 
 export default {
   data() {
     return {
       PropertyStatusEnums,
       RichTextEditorEnums,
+      PropertyTypeEnums,
       propertyDetailObj: {},
       propertyProjectDetailObj: {},
       showDetails: false,
@@ -982,6 +988,7 @@ export default {
     ViewAcceptableLocationDialog,
     SalesAgreemenComponent,
     RichTextEditorPopup,
+    StarRatingComponent
   },
   props: {
     selectedProperty: Object,
