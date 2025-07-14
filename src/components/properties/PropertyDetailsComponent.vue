@@ -811,6 +811,7 @@
           :isBuyerRequirementMode="isBuyerRequirementMode"
           :propertyProjectDetailObj="propertyProjectDetailObj"
           @update-total="updateTotal"
+          @logged-in="handleGoogleLogin"
         />
         <SalesAgreemenComponent
           :activeTab="activeTab"
