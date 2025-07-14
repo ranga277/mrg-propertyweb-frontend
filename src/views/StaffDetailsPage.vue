@@ -29,6 +29,10 @@
           </div>
           <div style="display: flex; gap: 20px">
             <v-btn
+               v-if="(checkUserPermissions([
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                ]))"
               class="main-btn-theme-class"
               variant="outlined"
               style="font-weight: 600; display: flex; background-color: white"

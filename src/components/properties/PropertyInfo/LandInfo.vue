@@ -269,6 +269,125 @@
           </div>
         </v-col>
       </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0" cols="12" md="2">
+          <v-row class="rowContainerWrapper text-label-style">
+            Extent (perches)
+          </v-row>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="10">
+          <v-row class="rowContainerWrapper text-value-style">
+            : {{ dataObj.landAreaPerch ? dataObj.landAreaPerch : "---" }}
+          </v-row>
+        </v-col>
+      </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0" cols="12" md="2">
+          <v-row class="rowContainerWrapper text-label-style">
+            Price Per Perch
+          </v-row>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="2">
+          <v-row class="rowContainerWrapper text-value-style">
+            :
+            {{
+              dataObj.pricePerPerch
+                ? getWithCommas(dataObj.pricePerPerch)
+                : "---"
+            }}
+          </v-row>
+        </v-col>
+        <v-col class="pa-0 d-flex" cols="12" md="8">
+          <div class="text-value-style" >
+            Total Value
+          </div>
+
+
+          <div class="text-value-style">
+            :
+              {{
+                dataObj.totalValue ? getWithCommas(dataObj.totalValue) : "---"
+              }}
+          </div>
+        </v-col>
+      </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0" cols="12" md="2">
+          <div class="text-label-style">Price</div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="10">
+          <div class="text-value-style">
+            :
+                {{
+                  dataObj.sellInformation.price
+                    ? getWithCommas(dataObj.sellInformation.price)
+                    : "---"
+                }}
+          </div>
+        </v-col>
+      </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0" cols="12" md="2">
+          <v-row class="rowContainerWrapper text-label-style"> Address </v-row>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="10" style="display: flex; gap: 10px; align-items: center">
+          <div class="text-value-style">
+            :
+            {{
+              dataObj.addressAssessmentNo &&
+                dataObj.addressStreetName &&
+                dataObj.addressTown 
+                ? "No." + 
+                dataObj.addressAssessmentNo +
+                ", " +
+                dataObj.addressStreetName +
+                " , " +
+                dataObj.addressTown +
+                ". " 
+                : "---"
+            }}
+          </div>
+        </v-col>
+      </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0" cols="12" md="2">
+          <v-row class="rowContainerWrapper text-label-style"> Location </v-row>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="10" style="display: flex; gap: 10px; align-items: center">
+          <div class="text-value-style">
+            :
+            {{
+              dataObj.province &&
+                dataObj.district &&
+                dataObj.locationCity &&
+                dataObj.dsDivision
+                ? dataObj.province +
+                ", " +
+                dataObj.district +
+                " District, " +
+                dataObj.locationCity +
+                " City, " +
+                dataObj.dsDivision +
+                " District Secretory Division"
+                : "---"
+            }}
+          </div>
+          <v-btn v-if="isPublic == false || (isPublic && dataObj.isLocationCanShare)" :color="primaryColor"
+            style="color: white" size="small" @click="
+              copyLocation(dataObj.locationLatitude, dataObj.locationLongitude)
+              " outlined>
+            <v-icon left>mdi-content-copy</v-icon>
+            {{ buttonText }}
+          </v-btn>
+          <v-btn v-if="isPublic == false || (isPublic && dataObj.isLocationCanShare)" :color="primaryColor"
+            style="color: white" size="small" @click="
+              goToLocation(dataObj.locationLatitude, dataObj.locationLongitude)
+              " outlined>
+            <v-icon left>mdi-map-marker</v-icon>
+            Open in Maps
+          </v-btn>
+        </v-col>
+      </v-row>
       <v-row v-if="dataObj.ownership == 'One of Owners'" class="rowContainerWrapper">
         <v-col class="pa-0 text-label-style" cols="12" md="2">
           <div>Owners</div>
@@ -296,6 +415,26 @@
         <v-col class="pa-0" cols="12" md="10">
           <div class="text-value-style">
             : {{ dataObj.exclusive ? "Yes" : "No" }}
+          </div>
+        </v-col>
+      </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0" cols="12" md="2">
+          <div class="text-label-style">Location Verified</div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="10">
+          <div class="text-value-style">
+            : {{ dataObj.locationVerified ? "Yes" : "No" }}
+          </div>
+        </v-col>
+      </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0" cols="12" md="2">
+          <div class="text-label-style">CA Status</div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="10">
+          <div class="text-value-style">
+            : {{ dataObj.commissionAgreementStatus ? dataObj.commissionAgreementStatus : "---" }}
           </div>
         </v-col>
       </v-row>
