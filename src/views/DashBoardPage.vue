@@ -426,6 +426,12 @@ export default {
               groupingOperator: "AND",
             },
             {
+              property: "caRequired",
+              value: true,
+              operator: "EQUAL",
+              groupingOperator: "AND",
+            },
+            {
               property: "commissionAgreementStatus",
               value: "",
               operator: "STRING_EQUAL",
@@ -556,6 +562,12 @@ export default {
                     property: "status",
                     value: PropertyStatusEnums.PENDING,
                     operator: "STRING_EQUAL",
+                    groupingOperator: "AND",
+                  },
+                  {
+                    property: "caRequired",
+                    value: true,
+                    operator: "EQUAL",
                     groupingOperator: "AND",
                   },
                   {

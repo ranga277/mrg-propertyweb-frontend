@@ -513,6 +513,22 @@
                       </v-row>
                     </v-col>
                   </v-row>
+                  <v-row
+                    class="rowContainerWrapper"
+                    style="display: flex; align-items: center"
+                  >
+                    <v-col class="pa-0" cols="12" md="3">
+                      <v-row class="rowContainerWrapper" style="display: flex">
+                        <v-checkbox
+                          hide-details
+                          :color="primaryColor"
+                          v-model="requestObj.caRequired"
+                          density="compact"
+                          label="Commission Agreement Required"
+                        ></v-checkbox>
+                      </v-row>
+                    </v-col>
+                  </v-row>
                 </div>
                 <div v-if="
                   requestObj.status != PropertyStatusEnums.REGISTERED &&
@@ -2511,6 +2527,9 @@ item, idx
             <v-btn color="white" class="warning-button pl-8 pr-8 mx-2" @click="closeApplicationConfirmDialog">
               Cancel
             </v-btn>
+            <v-btn color="white" class="warning-button pl-8 pr-8 mx-2" @click="confirmApplicationConfirmDialog({type: 'IGNORE'})">
+              Ignore
+            </v-btn>
             <v-btn color="white" class="active-button pl-8 pr-8 mx-2" @click="confirmApplicationConfirmDialog">
               Confirm
             </v-btn>
@@ -3381,6 +3400,8 @@ export default {
     update() {
       this.$refs.formLandProperty.validate();
       this.scrollIntoErrorField();
+      console.log('COmmision agreement status', this.requestObj.commissionAgreementStatus);
+
       if (
         /^\d+(?:-\d+)?$/.test(this.idValue) &&
         this.requestObj.sellerId &&
@@ -4880,7 +4901,13 @@ export default {
       this.showApplicationConfirmDialog = false;
       this.setProcessing(false);
     },
-    confirmApplicationConfirmDialog() {
+    confirmApplicationConfirmDialog({type = "CONFIRM"} = {}) {
+
+      if(type === "IGNORE"){
+        this.requestObj.houseAtLandValue = false;
+        this.requestObj.houseAvailable = true;
+      }
+
       var reqObj = JSON.parse(JSON.stringify(this.requestObj));
       if (this.requestObj.approvedDate) {
         const dateEpoch = new Date(this.requestObj.approvedDate).getTime();
@@ -5033,7 +5060,7 @@ export default {
         } else if (this.isCommissionAgreementSent) {
           this.requestObj.commissionAgreementStatus = "Sent";
         } else {
-          this.requestObj.commissionAgreementStatus = null;
+          this.requestObj.commissionAgreementStatus = "";
         }
       }
       if (type === "Informed") {

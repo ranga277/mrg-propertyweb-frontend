@@ -333,6 +333,16 @@
           </div>
         </v-col>
       </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0" cols="12" md="2">
+          <div class="text-label-style">Commission Agreement Required</div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="10">
+          <div class="text-value-style">
+            : {{ dataObj.caRequired ? "Yes" : "No" }}
+          </div>
+        </v-col>
+      </v-row>
     </div>
     <v-row class="rowContainerWrapper" style="
         font-size: 20px;
