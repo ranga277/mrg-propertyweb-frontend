@@ -2527,6 +2527,9 @@ item, idx
             <v-btn color="white" class="warning-button pl-8 pr-8 mx-2" @click="closeApplicationConfirmDialog">
               Cancel
             </v-btn>
+            <v-btn color="white" class="warning-button pl-8 pr-8 mx-2" @click="confirmApplicationConfirmDialog({type: 'IGNORE'})">
+              Ignore
+            </v-btn>
             <v-btn color="white" class="active-button pl-8 pr-8 mx-2" @click="confirmApplicationConfirmDialog">
               Confirm
             </v-btn>
@@ -4896,7 +4899,15 @@ export default {
       this.showApplicationConfirmDialog = false;
       this.setProcessing(false);
     },
-    confirmApplicationConfirmDialog() {
+    confirmApplicationConfirmDialog({type = "CONFIRM"} = {}) {
+      
+      if (type === "CONFIRM") {
+        this.requestObj.houseAtLandValue = true;
+      } else {
+        this.requestObj.houseAtLandValue = false;
+        this.requestObj.houseAvailable = true;
+      }
+
       var reqObj = JSON.parse(JSON.stringify(this.requestObj));
       if (this.requestObj.approvedDate) {
         const dateEpoch = new Date(this.requestObj.approvedDate).getTime();
@@ -5049,7 +5060,7 @@ export default {
         } else if (this.isCommissionAgreementSent) {
           this.requestObj.commissionAgreementStatus = "Sent";
         } else {
-          this.requestObj.commissionAgreementStatus = null;
+          this.requestObj.commissionAgreementStatus = "";
         }
       }
       if (type === "Informed") {
