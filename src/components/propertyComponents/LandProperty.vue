@@ -3400,6 +3400,8 @@ export default {
     update() {
       this.$refs.formLandProperty.validate();
       this.scrollIntoErrorField();
+      console.log('COmmision agreement status', this.requestObj.commissionAgreementStatus);
+
       if (
         /^\d+(?:-\d+)?$/.test(this.idValue) &&
         this.requestObj.sellerId &&
@@ -4900,10 +4902,8 @@ export default {
       this.setProcessing(false);
     },
     confirmApplicationConfirmDialog({type = "CONFIRM"} = {}) {
-      
-      if (type === "CONFIRM") {
-        this.requestObj.houseAtLandValue = true;
-      } else {
+
+      if(type === "IGNORE"){
         this.requestObj.houseAtLandValue = false;
         this.requestObj.houseAvailable = true;
       }
