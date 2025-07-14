@@ -5,6 +5,7 @@
   "categories": [],
   "transactionType": "RENT",
   "acceptableLocations": [],
+  "addressTowns": [],
   "landAreaPerchFilter": false,
   "landAreaPerchMin": 0,
   "landAreaPerchMax": 0,
