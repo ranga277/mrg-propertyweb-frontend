@@ -1279,6 +1279,7 @@
       :isBuyerRequirementMode="isBuyerRequirementMode"
       @updatePromotionsList="getPromotionPlan(promotionPlanObj.promotionPlanId)"
       @Unsaved-changes="unsavedPromotion"
+      @logged-in="handleGoogleLogin"
     />
   </div>
 
@@ -2340,6 +2341,9 @@ export default {
     //   this.selectedTypeTab = item;
     //    this.refreshKey = Math.random();
     // },
+   handleGoogleLogin(loggedIn) {
+      this.$emit("logged-in", loggedIn); 
+    },
     initializeGapi() {
       console.log("Calling initializeGapi>>>>>>>");
       // Check if the user is already logged in

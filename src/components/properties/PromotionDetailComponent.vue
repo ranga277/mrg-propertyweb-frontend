@@ -606,6 +606,7 @@
               @updatePromotionsList="updatePromotionsList"
               ref="childRef"
               @Unsaved-changes="unsavedPromotion"
+              @logged-in="handleGoogleLogin"
             />
           </v-tabs-window-item>
           <div
@@ -837,6 +838,9 @@ export default {
         this.$emit("Unsaved-changes", isUnsavedPromotion);
       }
       
+    },
+    handleGoogleLogin(loggedIn) {
+      this.$emit("logged-in", loggedIn); 
     },
     tabTypeChanged(item) {
       this.selectedTypeTab = item;
