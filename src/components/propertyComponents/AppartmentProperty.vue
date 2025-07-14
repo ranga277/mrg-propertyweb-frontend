@@ -5193,7 +5193,7 @@ export default {
         } else if (this.isCommissionAgreementSent) {
           this.requestObj.commissionAgreementStatus = "Sent";
         } else {
-          this.requestObj.commissionAgreementStatus = null;
+          this.requestObj.commissionAgreementStatus = "";
         }
       }
       if (type === "Informed") {
