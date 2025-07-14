@@ -3720,16 +3720,15 @@ export default {
       this.setProcessing(false);
     },
     confirmApplicationConfirmDialog({type = "CONFIRM"} = {}) {
+
+      if(type === "IGNORE"){
+        this.requestObj.houseAtLandValue = false;
+        this.requestObj.houseAvailable = true;
+      }
+
       if (this.id != "x") {
         EventBus.emit("property-create-valid-action-clicked");
-
-        if (type === "CONFIRM") {
-          this.requestObj.houseAtLandValue = true;
-        } else {
-          this.requestObj.houseAtLandValue = false;
-          this.requestObj.landAvailable = true;
-        }
-
+        
         const options = {
           data: this.requestObj,
         };
