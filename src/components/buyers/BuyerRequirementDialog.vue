@@ -418,7 +418,7 @@
                 </v-btn>
               </div>
 
-              <div class="d-flex align-center">
+              <!-- <div class="d-flex align-center">
                 Items per page:
                 <v-select
                   v-model="itemsPerPage"
@@ -439,7 +439,7 @@
                   style="margin-left: 10px"
                   @update:model-value="reloadList"
                 ></v-select>
-              </div>
+              </div> -->
 
               <div>
                 <div v-if="itemsPerPage != -1" class="pagination">
