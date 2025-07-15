@@ -69,6 +69,10 @@
       </div>
     </div>
   </v-navigation-drawer>
+  <LoadingComponent
+    :loadingText="'Please Wait...'"
+    :loading="circularLoading"
+  />
 </template>
 
 <script>
@@ -79,6 +83,7 @@ import EventBus from "@/commons/EventBus";
 import Service from "@/services/api.service";
 import { mapActions } from "vuex";
 import VideoUploadComponent from "@/components/VideoUploadComponent.vue";
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 
 export default {
   data() {
@@ -97,10 +102,12 @@ export default {
       videos: [],
       step: -1,
       defaultVideoUploaderOpen: false,
+      circularLoading: false,
     };
   },
   components: {
     VideoUploadComponent,
+    LoadingComponent,
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -147,6 +154,7 @@ export default {
       this.step = -1;
     },
     createDocument(file, sortIndex, name, videosLength, index) {
+      this.circularLoading = true;
       const startIndex = this.detailObj.attachedVideos.length;
       let formData = new FormData();
       formData.append("referenceId", this.detailObj.pid);
@@ -176,6 +184,7 @@ export default {
             this.detailObj.attachedVideos.push(response.data);
             this.step = this.step + 1;
             if (videosLength - 1 == this.step) this.successComplete();
+            this.circularLoading = false;
           }
         },
         (error) => {
@@ -186,6 +195,7 @@ export default {
               : "Something went wrong !",
             true
           );
+          this.circularLoading = false;
         }
       );
     },
@@ -298,5 +308,4 @@ export default {
 };
 </script>
 
-<style>
-</style>
+<style></style>
