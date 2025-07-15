@@ -574,8 +574,8 @@ Although the above items have been outlined, whether or not we are able to move 
     methods: {
         ...mapActions(["setProcessing"]),
         addInventoryObject() {
-
-            this.setProcessing(true);
+            this.loading = true;
+            //this.setProcessing(true);
 
             if (this.inventoryItems === undefined) {
                 this.inventoryItems = [];
@@ -597,7 +597,8 @@ Although the above items have been outlined, whether or not we are able to move 
                 () => {
                     this.Alert.error("Failed to upload image", true);
                     this.addEditInventoryItemDialog = false;
-                    this.setProcessing(false);
+                    //this.setProcessing(false);
+                    this.loading = false;
                 }
             );
 
@@ -904,7 +905,7 @@ Although the above items have been outlined, whether or not we are able to move 
                             this.checkInTime = dateTime.split("T")[0];
                         }
 
-                        this.setProcessing(false);
+                        this.loading = false;
 
                         // this.checkInTime = DateTime.fromSeconds(parseInt(response.data.data.checkInTime ? response.data.data.checkInTime : now)).setZone("Asia/Colombo").toISO({ suppressMilliseconds: true, includeOffset: false }).slice(0, 16) ?? '';
                         // this.checkOutTime = DateTime.fromSeconds(parseInt(response.data.data.checkOutTime ?response.data.data.checkOutTime : now)).setZone("Asia/Colombo").toISO({ suppressMilliseconds: true, includeOffset: false }).slice(0, 16) ?? '';
@@ -912,7 +913,7 @@ Although the above items have been outlined, whether or not we are able to move 
                     },
                     (error) => {
                         console.log(error);
-                        this.setProcessing(false);
+                        this.loading = false;
                     }
                 )
 
@@ -921,7 +922,7 @@ Although the above items have been outlined, whether or not we are able to move 
 
         saveInventory() {
             console.log("saveInventory")
-            this.setProcessing(true);
+            this.loading = true;
             if (this.selectedProperty && this.selectedBuyer) {
 
                 this.inventoryItems.forEach((e) => {
@@ -952,7 +953,7 @@ Although the above items have been outlined, whether or not we are able to move 
                 Service.AddAppointmentEvent(
                     options,
                     (res) => {
-                        this.setProcessing(false);
+                        this.loading = false;
                         console.log("saveInventory", res.data);
                         this.inventoryItems = res.data.data.inventoryItems;
                         this.$emit('update-inventoryWorkflowId',res.data.id );
@@ -960,7 +961,7 @@ Although the above items have been outlined, whether or not we are able to move 
                         // this.getDocumentItems(this.inventoryItems);
                     },
                     (err) => {
-                        this.setProcessing(false);
+                        this.loading = false;
                         console.log(err);
                     }
                 )

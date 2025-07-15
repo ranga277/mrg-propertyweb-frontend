@@ -69,6 +69,9 @@
       </div>
     </div>
   </v-navigation-drawer>
+  <LoadingComponent
+        :loadingText="'Please Wait...'"
+        :loading="circularLoading" />
 </template>
 
 <script>
@@ -79,6 +82,7 @@ import EventBus from "@/commons/EventBus";
 import Service from "@/services/api.service";
 import { mapActions } from "vuex";
 import ImageUploadComponent from "@/components/ImageUploadComponent.vue";
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 
 export default {
   data() {
@@ -97,10 +101,12 @@ export default {
       images: [],
       step: -1,
       defaultImageUploaderOpen: false,
+      circularLoading: false,
     };
   },
   components: {
     ImageUploadComponent,
+    LoadingComponent
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -213,6 +219,8 @@ export default {
       return CommonFunctions.getDocumentType(detailObj);
     },
     createDocument(file, sortIndex, name, imagesLength, index) {
+      
+      this.circularLoading = true;
       const startIndex = this.detailObj.attachedPhotos.length;
       let formData = new FormData();
       formData.append("referenceId", this.detailObj.pid);
@@ -243,6 +251,7 @@ export default {
             this.step = this.step + 1;
             if (imagesLength - 1 == this.step) this.successComplete();
           }
+          this.circularLoading = false;
         },
         (error) => {
           this.setProcessing(false);
@@ -252,8 +261,10 @@ export default {
               : "Something went wrong !",
             true
           );
+          this.circularLoading = false;
         }
       );
+      
     },
     successComplete() {
       console.log("success called");
