@@ -5218,7 +5218,10 @@ Tenant's Remarks:
       this.currentPopupType = null;
       this.tempEntryObject = null;
       this.showCloseConfirmationPopup = false;
-    }
+    },
+     resetForm() {
+      this.$refs.childRef.resetForm();
+    },
   },
 };
 </script>
