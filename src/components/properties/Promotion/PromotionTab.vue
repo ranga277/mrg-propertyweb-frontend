@@ -6599,6 +6599,7 @@ export default {
         //Creating NEW
         this.$emit("Unsaved-changes", true);
         EventBus.emit("Unsaved-changes", true);
+        EventBus.emit("promotion-unsaved-changes-to-complete-button", true);
         return true;
         //return this.promotionObj.promotionType != "Paper Advertisement";
       }
@@ -6661,6 +6662,7 @@ export default {
           this.$emit("Unsaved-changes", false);
           EventBus.emit("Unsaved-changes", false);
           EventBus.emit("Unsaved-changes-promo", false);
+          EventBus.emit("promotion-unsaved-changes-to-complete-button", false);
         }
       }
     },
@@ -6716,6 +6718,7 @@ export default {
         this.$emit("Unsaved-changes", false);
         EventBus.emit("Unsaved-changes", false);
         EventBus.emit("Unsaved-changes-promo", false);
+        EventBus.emit("promotion-unsaved-changes-to-complete-button", false);
       }
     },
     //@change:modelValue="promotionTypeChanged(promotionObj.promotionType)"
