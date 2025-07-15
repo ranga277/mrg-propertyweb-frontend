@@ -142,12 +142,12 @@
               </v-col>
             </v-row> -->
             <v-row class="d-flex" v-if="newEntryUserType == 'Seller'">
-              <v-col cols="3" class="d-flex">
+              <v-col cols="2" class="d-flex">
                 <v-chip color="#C8A218" text-color="amber darken-2"
                   >Field Officer</v-chip
                 >
               </v-col>
-              <v-col cols="4">
+              <v-col cols="8">
                 <v-select
                   v-model="eventData.fieldOfficer"
                   :items="officerList"
