@@ -219,13 +219,18 @@
                       </h5>
                     </div>
                   </div>
-                  <div>
+                      <div>
+                    {{
+                      appointment.appointmentType 
+                    }}
+                  </div>
+                  <!-- <div>
                     {{
                       appointment.summary.length > 45
                         ? appointment.summary.slice(0, 42) + "....."
                         : appointment.summary
                     }}
-                  </div>
+                  </div> -->
                 </v-list-item>
               </div>
             </v-list>
@@ -255,48 +260,66 @@
 
 
 
+<div>
+  
+  <div class="ml-3 mt-1" hide-details>
+    <span><strong>Summary :</strong>  {{
+    selectedAppointment.summary
+      ? selectedAppointment.summary.charAt(0).toUpperCase() + selectedAppointment.summary.slice(1)
+      : ''
+  }}</span>
+</div>
 
-            <v-list lines="one" density="comfortable">
-              <v-list-item class="d-flex align-center" style="min-height: auto">
-                <v-list-item-title class="d-inline">Summary :</v-list-item-title>
-                <v-list-item-subtitle class="d-inline ml-1">{{ selectedAppointment.summary }}</v-list-item-subtitle>
-              </v-list-item>
+<div class="ml-3 mt-1" hide-details>
+    <span><strong>Property ID :</strong> {{ selectedAppointment.propertyId }}</span>
+</div>
 
+<div class="ml-3 mt-1">
+    <span>
+      <strong>Location : </strong>
+      <a :href="selectedAppointment.location" target="_blank">{{ selectedAppointment.location }}</a>
+    </span>
+</div>
 
+<div class="ml-3 mt-1">
+    <span><strong>Role Type :</strong> {{ selectedAppointment.roleType }}</span>
+</div>
 
-              <v-list-item class="d-flex align-center" style="min-height: auto">
-                <v-list-item-title class="d-inline">Property ID :</v-list-item-title>
-                <v-list-item-subtitle class="d-inline ml-1">{{ selectedAppointment.propertyId }}</v-list-item-subtitle>
-              </v-list-item>
+<div class="ml-3 mt-1">
+    <span><strong>Appointment Type :</strong> {{ selectedAppointment.appointmentType }}</span>
+</div>
 
-              <v-list-item class="d-flex align-center" style="min-height: auto">
-                <v-list-item-title class="d-inline">Location :</v-list-item-title>
-                <v-list-item-subtitle class="d-inline ml-1">
-                  <a :href="selectedAppointment.location" target="_blank">{{ selectedAppointment.location }}</a>
-                </v-list-item-subtitle>
-              </v-list-item>
+<div class="ml-3 mt-1">
+    <span>
+      <strong>Start Time :</strong>
+      {{ formattedAppointment(selectedAppointment).date }}
+      at
+      {{ formattedAppointment(selectedAppointment).time }}
+    </span>
+</div>
 
-              <v-list-item class="d-flex align-center" style="min-height: auto">
-                <v-list-item-title class="d-inline">Role Type :</v-list-item-title>
-                <v-list-item-subtitle class="d-inline ml-1">{{ selectedAppointment.roleType }}</v-list-item-subtitle>
-              </v-list-item>
+<div class="ml-3 mt-1">
+    <span><strong>Calendar :</strong> {{ calendar.summary }}</span>
+</div>
 
-              <v-list-item class="d-flex align-center" style="min-height: auto">
-                <v-list-item-title class="d-inline">Appointment Type :</v-list-item-title>
-                <v-list-item-subtitle class="d-inline ml-1">{{ selectedAppointment.appointmentType
-                  }}</v-list-item-subtitle>
-              </v-list-item>
-
-              <v-list-item class="d-flex align-center" style="min-height: auto">
-                <v-list-item-title class="d-inline">Start Time :</v-list-item-title>
-                <v-list-item-subtitle class="d-inline ml-1"> <span>{{
-                  formattedAppointment(selectedAppointment).date
-                }}</span>
-                  At
-                  <span>{{
-                    formattedAppointment(selectedAppointment).time
-                  }}</span></v-list-item-subtitle>
-              </v-list-item>
+<div class="ml-3 mt-1">
+    <span><strong>Attendees :</strong></span>
+    <template v-if="selectedAppointment.attendees.length > 0">
+      <v-chip
+        v-for="(attendee, i) in selectedAppointment.attendees"
+        :key="i"
+        class="ma-1"
+        color="blue-darken-4"
+        dark
+        size="small"
+      >
+        {{ attendee.email }}
+      </v-chip>
+    </template>
+    <template v-else>
+      <span class="ml-2">-</span>
+    </template>
+</div>
 
               <!-- <v-list-item class="d-flex align-center" style="min-height: auto">
   <v-list-item-title class="d-inline">End Time :</v-list-item-title>
@@ -308,36 +331,20 @@
                           formattedAppointment(selectedAppointment.endDateTime).time
                         }}</span></v-list-item-subtitle>
 </v-list-item> -->
-              <v-list-item class="d-flex align-center" style="min-height: auto">
-                <v-list-item-title class="d-inline">Organizer :</v-list-item-title>
-                <v-list-item-subtitle class="d-inline ml-1">{{ calendar.summary }}</v-list-item-subtitle>
-              </v-list-item>
 
-              <v-list-item class="d-flex align-center">
-                <v-list-item-title  class="d-inline">Attendees:</v-list-item-title>
-                <v-list-item-subtitle v-if="selectedAppointment.attendees.length>0" class="d-inline ml-1">
-                  <v-chip v-for="(attendee, i) in selectedAppointment.attendees" :key="i" class="ma-1"
-                    color="blue-darken-4" dark>
-                    {{ attendee.email }}
-                  </v-chip>
-                </v-list-item-subtitle>
-                 <v-list-item-subtitle v-else class="d-inline ml-1">
-                 
-                    {{ "-" }}
-                
-                </v-list-item-subtitle>
-              </v-list-item>
-            </v-list>
 
-            <v-list-item class="d-flex align-center" style="min-height: auto">
-              <v-list-item-title class="d-inline">Description :</v-list-item-title>
+              
+            <div class=" align-center ml-3" style="min-height: auto">
+              <div class="d-inline"><strong>Description :</strong></div>
               <!-- <v-list-item-subtitle class="d-inline ml-1">{{ selectedAppointment.description }}</v-list-item-subtitle> -->
               <div v-html="selectedAppointment.description" style="
                         padding: 2px;
                         white-space: normal;
                         background-color: rgba(245, 245, 245);
                       "></div>
-            </v-list-item>
+            </div>
+          </div>
+
 
 
           </div>
@@ -767,8 +774,8 @@ document, index
               " :calendarList="calendarList" :dialogVisible="dialogVisible" :propertyDetailObj="propertyDetailObj"
                 :selectedBuyer="selectedBuyer" @buyer-appointment-create-clicked="handleCreateBuyerAppointment"
                 @lease-agreement-appointment-create-clicked="
-                  handleCreateLeaseAgreementAppointment
-                " ref="childRef" @logged-in="handleGoogleLogin">
+                  handleCreateLeaseAgreementAppointment" 
+                  ref="childRef" @logged-in="handleGoogleLogin">
               </AddBuyerAppointment>
 
               <AddBuyerAppointmentSell v-if="
@@ -2339,8 +2346,8 @@ export default {
     },
     createAppointment(eventData, AppoinmentType) {
       const appointmentTypeMap = {
-        "Buyer-Appointment": "Buyer-Appointment",
-        "Buyer-LeaseAgreement": "Buyer-LeaseAgreement",
+        "Buyer-Appointment": "Buyer Appointment",
+        "Buyer-LeaseAgreement": "Buyer Appointment-LeaseAgreement",
       };
 
       let datetimeStart = `${eventData.startDate}T${eventData.startTime}:00`;
@@ -2400,7 +2407,7 @@ export default {
             AppoinmentType === "Buyer-Appointment"
               ? `${appointmentTypeMap[AppoinmentType]}-${eventData.appointmentType}`
               : appointmentTypeMap[AppoinmentType] ||
-              `${this.newEntryUserType}-Appointment`,
+              `${this.newEntryUserType} Appointment`,
         },
       };
       Service.createAppointment(
@@ -2860,4 +2867,5 @@ background-color: #d5f3fa;
   border-left: 5px solid #1976D2;
   /* Blue accent border */
 }
+
 </style>

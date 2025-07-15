@@ -497,6 +497,7 @@ export default {
     },
 
     resetForm() {
+ 
       this.localDialogVisible = false;
       this.selectedLocation = {};
       this.locationPinValue = null;
