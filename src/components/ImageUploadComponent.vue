@@ -57,6 +57,9 @@
 
     <!-- {{ images }} -->
   </div>
+  <LoadingComponent
+        :loadingText="'Please Wait...'"
+        :loading="loading" />
 </template>
   
 <script>
@@ -64,16 +67,19 @@ import { VueDraggable } from "vue-draggable-plus";
 import CommonFunctions from "@/commons/CommonFunctions";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import EventBus from "@/commons/EventBus";
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 
 export default {
   data() {
     return {
       images: [],
       btnColor: ColorVariables.mainBtnColor,
+      loading: false,
     };
   },
   components: {
     VueDraggable,
+    LoadingComponent
   },
   watch: {
     images: {
@@ -108,6 +114,7 @@ export default {
       this.$refs.fileInputImage.click();
     },
     handleFileChange(event) {
+      this.loading = true;
       const selectedFiles = Array.from(event.target.files);
       var files = [];
       files = [...files, ...selectedFiles];
@@ -144,6 +151,7 @@ export default {
           this.$refs.fileInputImage.value = null;
         }
       }
+      this.loading = false;
     },
     removeImage(index) {
       this.images.splice(index, 1);
