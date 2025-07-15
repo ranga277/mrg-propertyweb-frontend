@@ -2230,7 +2230,7 @@ export default {
     propertyProjectDetailObj: Object,
     scrollNotNeeded: Boolean,
   },
-  emits: ["update-total"],
+  emits: ["update-total",'logged-in'],
   watch: {
     propertyDetailObj: function (val) {
       if (Object.keys(val).length > 0 && !this.isPublic) {

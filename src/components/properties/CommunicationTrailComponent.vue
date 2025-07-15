@@ -1099,6 +1099,9 @@ export default {
     isPublic: Boolean,
     isBuyerRequirementMode: Boolean,
   },
+  emits: [
+    "logged-in",
+  ],
   watch: {
     propertyDetailObj: function (val) {
       if (Object.keys(val).length > 0 && !this.isPublic) {

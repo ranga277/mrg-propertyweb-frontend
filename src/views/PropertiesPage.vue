@@ -330,7 +330,7 @@
                   :disabled="$route.query.type == PropertyTypeEnums.APARTMENT"
                   @click="isAccordionOpen = !isAccordionOpen"
                   class="d-flex align-center font-weight-bold"
-                  variant="solo"
+                  variant="flat"
                   text
                 >
                   <v-icon left style="color: #0b2f74"
@@ -1089,9 +1089,7 @@ export default {
     this.selectedProperty = localStorage.getItem("selectedId");
     EventBus.on("refresh-data-after-defaultImageUploaderOpen", this.reloadList);
     EventBus.on("new-buyer-create-emitted", this.closeBuyerDialog);
-    this.setProcessing(true);
-    // await this.processItems();
-    this.setProcessing(false);
+    this.setupCreated();
   },
 
   beforeUnmount() {
@@ -1102,6 +1100,34 @@ export default {
     EventBus.off("new-buyer-create-emitted", this.closeBuyerDialog);
   },
   created() {
+    this.setupCreated();
+    
+  },
+  watch: {
+    filters: {
+      deep: true,
+      handler(newVal) {
+        console.log(newVal);
+        this.getListData(this.tabValue);
+        this.getnextMonthAvailableCountData(this.tabValue);
+      },
+    },
+    filteredStatus(val) {
+      if (val) {
+        console.log('filteredStatus changed:', val);
+      }
+    },
+    isAccordionOpen(val) {
+      if (val) {
+        this.resetFilter();
+      }
+    },
+  },
+  methods: {
+    ...mapActions(["setProcessing"]),
+
+    setupCreated(){
+
     this.tabValue = this.checkUserPermissions([
       UserRoleEnums.BDE,
       UserRoleEnums.FRANCHISEE,
@@ -1121,6 +1147,7 @@ export default {
     ) {
       this.searchStr = this.$route.query.searchStr;
       this.filteredStatus = this.$route.query.filteredStatus;
+      console.log('====>>>> ',this.$route.query.filteredStatus,this.filteredStatus);
       this.filters.cAStatus = this.$route.query.cAStatus;
       // this.cAStatus = this.$route.query.cAStatus;
       // this.inspectionStatus = this.$route.query.inspectionStatus;
@@ -1211,24 +1238,9 @@ export default {
     this.getListData(this.tabValue);
     this.getnextMonthAvailableCountData(this.tabValue);
     this.getCommon(CommonEnums.HOUSE_ADDRESS_TOWNS);
-  },
-  watch: {
-    filters: {
-      deep: true,
-      handler(newVal) {
-        console.log(newVal);
-        this.getListData(this.tabValue);
-        this.getnextMonthAvailableCountData(this.tabValue);
-      },
+  
     },
-    isAccordionOpen(val) {
-      if (val) {
-        this.resetFilter();
-      }
-    },
-  },
-  methods: {
-    ...mapActions(["setProcessing"]),
+
     clearSearchStr() {
       this.searchStr = "";
     },
@@ -1366,6 +1378,7 @@ export default {
       this.getnextMonthAvailableCountData(this.tabValue);
     },
     filterStatusValueChanged() {
+      console.log('<-------------->');
       this.getListData(this.tabValue);
     },
     // filterCitiesValueChanged() {
@@ -2709,7 +2722,7 @@ export default {
         0
       );
       let endEpoch = Math.floor(oneMonthLater.getTime() / 1000);
-      console.log("startEpoch endEpoch", startEpoch, endEpoch);
+      // console.log("startEpoch endEpoch", startEpoch, endEpoch);
 
       var options = {
         data: {
@@ -3959,7 +3972,6 @@ export default {
           priceFilters.push(...getPriceFilter("ri.rentFee"));
         }
       } else {
-        console.log(">>>>>>>>>>>>", isBDEOrFranchisee, this.rentOrSell);
         // Apply filters based on UI selection
         if (this.rentOrSell === "SELL") {
           priceFilters.push(...getPriceFilter("si.price"));
