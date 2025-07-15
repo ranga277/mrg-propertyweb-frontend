@@ -6244,6 +6244,9 @@
     :readOnlyEditor="true"
     :items="selectedItem"
   /> -->
+  <LoadingComponent
+        :loadingText="'Please Wait...'"
+        :loading="loading" />
 </template>
 
 <script>
@@ -6267,6 +6270,8 @@ import AddToCommunicationTrailDrawer from "./AddToCommunicationTrailDrawer.vue";
 import { mapGetters } from "vuex";
 import { VueDraggable } from "vue-draggable-plus";
 import { PropertyTypeEnums } from "@/commons/enums";
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
+
 //import ImageSortComponent from "@/components/ImageSortComponent.vue";
 // import { UserRoleEnums } from "@/commons/enums";
 //import { ref } from 'vue';
@@ -6457,6 +6462,7 @@ export default {
       isDateTimesChanged: false,
       isCarriersChanged: false,
       onloadDatetimes: [],
+      
     };
   },
   props: {
@@ -6731,6 +6737,7 @@ export default {
   components: {
     PdfViewerDialog,
     ImageViewerDialog,
+    LoadingComponent,
     //RichTextEditorPopup,
     //PropertyInfoComponent,
     // QuillEditor,
@@ -8338,7 +8345,7 @@ export default {
           );
         }
 
-        this.loading = false;
+        //this.loading = false;
       };
       reader.readAsDataURL(element);
       this.$refs.fileInputAddDocument.value = null;
@@ -8362,7 +8369,7 @@ export default {
           );
         }
 
-        this.loading = false;
+        //this.loading = false;
       };
       reader.readAsDataURL(element);
       this.$refs.fileInputAddFinalImage.value = null;
@@ -8407,7 +8414,7 @@ export default {
       this.deletedAttachments.push(item);
     },
     createDocument(file) {
-      this.setProcessing(true);
+      
       let formData = new FormData();
       // formData.append("referenceId", this.detailObj.pid);
       // formData.append("name", this.documentName);
@@ -8435,18 +8442,20 @@ export default {
             console.log("event send", response.data);
             console.log("Got DocumentId", this.documentId);
             EventBus.emit("new-document-upload-data-emitted", response.data);
-            this.setProcessing(false);
+            
             //this.resetData();
+            this.loading = false;
           }
         },
         (error) => {
-          this.setProcessing(false);
+          
           this.Alert.error(
             error.response
               ? error.response.data.fault.description
               : "Something went wrong !",
             true
           );
+          this.loading = false;
         }
       );
     },
@@ -8484,7 +8493,7 @@ export default {
       );
     },
     addFinalImage(file) {
-      this.setProcessing(true);
+      this.loading = true;
       let formData = new FormData();
       // formData.append("referenceId", this.detailObj.pid);
       // formData.append("name", this.documentName);
@@ -8512,18 +8521,19 @@ export default {
             console.log("event send", response.data.documentId);
             console.log("Got DocumentId", this.documentId);
             EventBus.emit("new-document-upload-data-emitted", response.data);
-            this.setProcessing(false);
+            this.loading = false;
             //this.resetData();
           }
         },
         (error) => {
-          this.setProcessing(false);
+          
           this.Alert.error(
             error.response
               ? error.response.data.fault.description
               : "Something went wrong !",
             true
           );
+          this.loading = false;
         }
       );
     },
