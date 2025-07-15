@@ -485,6 +485,21 @@
         </v-col>
       </v-row> -->
     </div>
+    <v-row class="rowContainerWrapper" style="
+        font-weight: bold;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+      " ref="unitDetailsSection">
+      {{ expandAll ? "Collapse All" : "Expand All" }}
+      <v-icon v-if="expandAll" @click.stop="toggleSections('COLLAPSE_ALL')">
+        mdi-chevron-up
+      </v-icon>
+      <v-icon v-else @click.stop="toggleSections('EXPAND_ALL')">
+        mdi-chevron-down
+      </v-icon>
+    </v-row>
 
     <v-row class="rowContainerWrapper my-2" style="
         font-weight: bold;
@@ -1316,6 +1331,7 @@ export default {
       showContactDetails: false,
       showPromotionDetails: false,
       showOtherDetails: false,
+      expandAll: false,
     };
   },
   components: {
@@ -1629,6 +1645,26 @@ export default {
 
         case "OTHER_DETAILS":
           this.showOtherDetails = !this.showOtherDetails;
+          break;
+        
+        case "EXPAND_ALL":
+          this.expandAll = true;
+          this.showUnitDetails = true;
+          this.showRentDetails = true;
+          this.showSellDetails = true;
+          this.showContactDetails = true;
+          this.showPromotionDetails = true;
+          this.showOtherDetails = true;
+          break;
+          
+        case "COLLAPSE_ALL":
+          this.expandAll = false;
+          this.showUnitDetails = false;
+          this.showRentDetails = false;
+          this.showSellDetails = false;
+          this.showContactDetails = false;
+          this.showPromotionDetails = false;
+          this.showOtherDetails = false;
           break;
 
         default:
