@@ -98,7 +98,7 @@
                   ></v-text-field>
                 </div>
               </v-col>
-              <v-col cols="12" md="4" class="pb-0">
+              <v-col cols="12" md="6" class="pb-0">
                 <div style="display: flex; align-items: center; gap: 10px">
                   <div class="pb-2 mr-4 label-text-style" style="display: flex; gap: 5px">
                     Role Type
@@ -120,9 +120,18 @@
                     @update:modelValue="tabValueChanged"
                     :readonly="$route.params.id != 'x'"
                   ></v-select>
+                  <v-checkbox
+                    class="mt-2"
+                    :color="primaryColor"
+                    v-model="fieldOfficer"
+                    hide-details
+                    density="compact"
+                    label="Field Officer"
+                  >
+                  </v-checkbox>
                 </div>
               </v-col>
-
+  
               <v-col cols="12" md="12" class="pb-0">
                 <v-row class="d-flex align-center flex-wrap">
                   <v-col cols="12" md="4">
@@ -1075,6 +1084,7 @@ export default {
           name: "",
         },
       ],
+      fieldOfficer : false,
       whatsAppNumber: "",
       address: "",
       idNumber: "",
@@ -1503,6 +1513,7 @@ export default {
           this.idNumber = res.data.idNumber;
           this.idType = res.data.idType;
           this.categories = res.data.categories;
+          this.fieldOfficer = res.data.fieldOfficer ?? false;
           if (this.propertyClass) {
             this.categoryList = JSON.parse(JSON.stringify(SubCategoriesJson))[
               this.propertyClass
@@ -1753,6 +1764,7 @@ export default {
               propertyClass: this.propertyClass,
               transactionType: this.transactionType,
               categories: this.categories,
+              fieldOfficer: this.fieldOfficer
             },
           };
 
@@ -1836,6 +1848,7 @@ export default {
               propertyClass: this.propertyClass,
               transactionType: this.transactionType,
               categories: this.categories,
+              fieldOfficer: this.fieldOfficer
             },
           };
 
