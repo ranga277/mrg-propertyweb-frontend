@@ -318,9 +318,11 @@
         <v-col class="pa-0" cols="12" md="10">
           <div class="text-value-style">
             :
-                {{
+                {{dataObj.rentOrSell == 'SELL' ?
                   dataObj.sellInformation.price
                     ? getWithCommas(dataObj.sellInformation.price)
+                    : "---" : dataObj.rentInformation.rentFee
+                    ? getWithCommas(dataObj.rentInformation.rentFee)
                     : "---"
                 }}
           </div>
@@ -478,6 +480,25 @@
         </v-col>
       </v-row>
     </div>
+    <v-row
+      class="rowContainerWrapper"
+      style="
+        font-weight: bold;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+      "
+      ref="unitDetailsSection"
+    >
+      {{ expandAll ? "Collapse All" : "Expand All" }}
+      <v-icon v-if="expandAll" @click.stop="toggleSections('COLLAPSE_ALL')">
+        mdi-chevron-up
+      </v-icon>
+      <v-icon v-else @click.stop="toggleSections('EXPAND_ALL')">
+        mdi-chevron-down
+      </v-icon>
+    </v-row>
     <v-row class="rowContainerWrapper" style="
         font-size: 20px;
         border-bottom: 1px solid black;
@@ -1721,6 +1742,7 @@ export default {
       showPromotionDetails: false,
       showLandmarkDetails: false,
       showOtherDetails: false,
+      expandAll: false,
     };
   },
   props: {
@@ -2136,6 +2158,35 @@ export default {
 
         case "OTHER_DETAILS":
           this.showOtherDetails = !this.showOtherDetails;
+          break;
+
+        case "EXPAND_ALL":
+          this.expandAll = true;
+          this.showLocationDetails = true;
+      this.showLandDetails = true;
+      this.showBoundaryDetails = true;
+      this.showUtilityDetails = true;
+      this.showRentDetails = true;
+      this.showSellDetails = true;
+      this.showContactDetails = true;
+      this.showPromotionDetails = true;
+      this.showLandmarkDetails = true;
+      this.showOtherDetails = true;
+
+          break;
+
+        case "COLLAPSE_ALL":
+          this.expandAll = false;
+          this.showLocationDetails = false;
+      this.showLandDetails = false;
+      this.showBoundaryDetails = false;
+      this.showUtilityDetails = false;
+      this.showRentDetails = false;
+      this.showSellDetails = false;
+      this.showContactDetails = false;
+      this.showPromotionDetails = false;
+      this.showLandmarkDetails = false;
+      this.showOtherDetails = false;
           break;
 
         default:

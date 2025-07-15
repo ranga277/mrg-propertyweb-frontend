@@ -676,6 +676,7 @@ export default {
       this.$emit("close-panel");
     },
     resetForm() {
+      
       this.$refs.childRef.resetForm();
     },
     formatDate(epoch) {

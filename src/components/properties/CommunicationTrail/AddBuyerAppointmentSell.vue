@@ -1636,7 +1636,7 @@ export default {
       const options = {
         data: {},
       };
-      Service.getStaffList(
+      Service.getFieldOfficersList(
         options,
 
         (response) => {

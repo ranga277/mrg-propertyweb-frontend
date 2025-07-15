@@ -2801,7 +2801,8 @@
                 @close-panel="closePanal"
                 :sellerId="propertyDetailObj.sellerId"
                 :transactionDetailsObj="transactionDetails"
-                ref="emailContentRef"
+                ref="childRef"
+              
                 @data-loaded="setTempEntryObject"
               />
         </v-card-text>
@@ -3789,7 +3790,7 @@ export default {
       const options = {
         data: {},
       };
-      Service.getStaffList(
+      Service.getFieldOfficersList(
         options,
 
         (response) => {
@@ -5134,7 +5135,7 @@ Tenant's Remarks:
           }
           break;
         case this.entryPopupTypesEnums.EMAIL_CONTENT_POPUP:
-          if(JSON.stringify(this.tempEntryObject) === JSON.stringify(this.$refs.emailContentRef.dataObj)){
+          if(JSON.stringify(this.tempEntryObject) === JSON.stringify(this.$refs.childRef.dataObj)){
             this.showEmailContentPopup = false;
             this.currentPopupType = null;
             this.tempEntryObject = null;
@@ -5218,7 +5219,12 @@ Tenant's Remarks:
       this.currentPopupType = null;
       this.tempEntryObject = null;
       this.showCloseConfirmationPopup = false;
-    }
+    },
+      resetForm() {
+      this.$refs.childRef.resetForm();
+     
+    },
+   
   },
 };
 </script>

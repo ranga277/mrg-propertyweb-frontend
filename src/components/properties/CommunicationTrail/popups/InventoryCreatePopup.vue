@@ -358,7 +358,9 @@
             :documentType="RichTextEditorEnums.DOCUMENT_VIEW" @click="saveAgreementBody" />
 
     </v-dialog>
-
+    <LoadingComponent
+        :loadingText="'Please Wait...'"
+        :loading="loading" />
 
 </template>
 
@@ -372,7 +374,7 @@ import { WorkFlowEnums, RichTextEditorEnums } from "@/commons/enums";
 import { DateTime } from 'luxon';
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import RichTextEditorPopup from "../popups/RichTextEditorPopup.vue";
-
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 
 export const inventoryDialogTypes = {
     ADD: 'ADD',
@@ -382,10 +384,12 @@ export const inventoryDialogTypes = {
 export default {
     components: {
         AddItemDialog,
-        RichTextEditorPopup
+        RichTextEditorPopup,
+        LoadingComponent
     },
     data() {
         return {
+            loading: false,
             inventoryDialogTypes,
             RichTextEditorEnums,
 
@@ -636,11 +640,12 @@ Although the above items have been outlined, whether or not we are able to move 
             this.loadInventory();
         },
 
-        addImage() {
-            this.$refs.fileInputImage.click()
+        async addImage() {
+            await this.$refs.fileInputImage.click();
         },
 
         handleFileChange(event) {
+            this.loading = true;
             const selectedFiles = Array.from(event.target.files);
             var files = [];
             files = [...files, ...selectedFiles];
@@ -681,6 +686,9 @@ Although the above items have been outlined, whether or not we are able to move 
                     this.$refs.fileInputImage.value = null;
                 }
             }
+            
+            this.loading = false;
+            
         },
 
         setEmptyObject() {

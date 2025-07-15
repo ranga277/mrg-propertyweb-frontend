@@ -285,7 +285,7 @@
             }}{{ sellerObj.overseasNumber.contactNumber }}
           </div>
         </v-col>
-          <v-col class="pa-0 d-flex" cols="12" md="8">
+        <v-col class="pa-0 d-flex" cols="12" md="8">
           <div
             class="text-value-style"
             v-if="
@@ -294,8 +294,7 @@
           >
             Overseas Current Time
           </div>
-       
-       
+
           <div
             class="text-value-style"
             v-if="
@@ -304,7 +303,7 @@
           >
             : <strong>{{ getOverseasCurrentTime() }}</strong>
           </div>
-     </v-col>
+        </v-col>
       </v-row>
 
       <v-row class="rowContainerWrapper">
@@ -347,17 +346,27 @@
         <v-col class="pa-0" cols="12" md="2">
           <v-row class="rowContainerWrapper text-label-style"> Address </v-row>
         </v-col>
-        <v-col class="pa-0" cols="12" md="10" style="display: flex; gap: 10px; align-items: center">
+        <v-col
+          class="pa-0"
+          cols="12"
+          md="10"
+          style="display: flex; gap: 10px; align-items: center"
+        >
           <div class="text-value-style">
             :
             {{
-      dataObj.addressAssessmentNo || dataObj.addressStreetName || dataObj.addressTown
-        ? 
-          (dataObj.addressAssessmentNo ? "No." + dataObj.addressAssessmentNo + ", " : "") +
-          (dataObj.addressStreetName ? dataObj.addressStreetName + ", " : "") +
-          (dataObj.addressTown ? dataObj.addressTown + ". " : "")
-        : "---"
-    }}
+              dataObj.addressAssessmentNo &&
+              dataObj.addressStreetName &&
+              dataObj.addressTown
+                ? "No." +
+                  dataObj.addressAssessmentNo +
+                  ", " +
+                  dataObj.addressStreetName +
+                  " , " +
+                  dataObj.addressTown +
+                  ". "
+                : "---"
+            }}
           </div>
         </v-col>
       </v-row>
@@ -365,36 +374,53 @@
         <v-col class="pa-0" cols="12" md="2">
           <v-row class="rowContainerWrapper text-label-style"> Location </v-row>
         </v-col>
-        <v-col class="pa-0" cols="12" md="10" style="display: flex; gap: 10px; align-items: center">
+        <v-col
+          class="pa-0"
+          cols="12"
+          md="10"
+          style="display: flex; gap: 10px; align-items: center"
+        >
           <div class="text-value-style">
             :
             {{
               dataObj.province &&
-                dataObj.district &&
-                dataObj.locationCity &&
-                dataObj.dsDivision
+              dataObj.district &&
+              dataObj.locationCity &&
+              dataObj.dsDivision
                 ? dataObj.province +
-                ", " +
-                dataObj.district +
-                " District, " +
-                dataObj.locationCity +
-                " City, " +
-                dataObj.dsDivision +
-                " District Secretory Division"
+                  ", " +
+                  dataObj.district +
+                  " District, " +
+                  dataObj.locationCity +
+                  " City, " +
+                  dataObj.dsDivision +
+                  " District Secretory Division"
                 : "---"
             }}
           </div>
-          <v-btn v-if="isPublic == false || (isPublic && dataObj.isLocationCanShare)" :color="primaryColor"
-            style="color: white" size="small" @click="
+          <v-btn
+            v-if="isPublic == false || (isPublic && dataObj.isLocationCanShare)"
+            :color="primaryColor"
+            style="color: white"
+            size="small"
+            @click="
               copyLocation(dataObj.locationLatitude, dataObj.locationLongitude)
-              " outlined>
+            "
+            outlined
+          >
             <v-icon left>mdi-content-copy</v-icon>
             {{ buttonText }}
           </v-btn>
-          <v-btn v-if="isPublic == false || (isPublic && dataObj.isLocationCanShare)" :color="primaryColor"
-            style="color: white" size="small" @click="
+          <v-btn
+            v-if="isPublic == false || (isPublic && dataObj.isLocationCanShare)"
+            :color="primaryColor"
+            style="color: white"
+            size="small"
+            @click="
               goToLocation(dataObj.locationLatitude, dataObj.locationLongitude)
-              " outlined>
+            "
+            outlined
+          >
             <v-icon left>mdi-map-marker</v-icon>
             Open in Maps
           </v-btn>
@@ -426,7 +452,12 @@
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
           <div class="text-value-style">
-            : {{ dataObj.commissionAgreementStatus ? dataObj.commissionAgreementStatus : "---" }}
+            :
+            {{
+              dataObj.commissionAgreementStatus
+                ? dataObj.commissionAgreementStatus
+                : "---"
+            }}
           </div>
         </v-col>
       </v-row>
@@ -488,6 +519,25 @@
         </v-col>
       </v-row>
     </div>
+    <v-row
+      class="rowContainerWrapper"
+      style="
+        font-weight: bold;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+      "
+      ref="unitDetailsSection"
+    >
+      {{ expandAll ? "Collapse All" : "Expand All" }}
+      <v-icon v-if="expandAll" @click.stop="toggleSections('COLLAPSE_ALL')">
+        mdi-chevron-up
+      </v-icon>
+      <v-icon v-else @click.stop="toggleSections('EXPAND_ALL')">
+        mdi-chevron-down
+      </v-icon>
+    </v-row>
     <v-row
       class="rowContainerWrapper"
       style="
@@ -2620,7 +2670,9 @@
               {{ item.name }}
             </template>
             <template v-slot:[`item.description`]="{ item }">
-              <div v-html="CommonFunctions.getOtherDataLinks(item.description)"></div>
+              <div
+                v-html="CommonFunctions.getOtherDataLinks(item.description)"
+              ></div>
               <!-- {{ item.description }} -->
             </template>
           </v-data-table>
@@ -2717,6 +2769,7 @@ export default {
       showPromotionDetails: false,
       showLandmarkDetails: false,
       showOtherDetails: false,
+      expandAll: false,
     };
   },
   props: {
@@ -2841,9 +2894,10 @@ export default {
   methods: {
     ...mapActions(["setProcessing"]),
 
-    getOverseasCurrentTime(){
-      return CommonFunctions.getOverseasCurrentTime(this.sellerObj.overseasNumber.timeZone);
-
+    getOverseasCurrentTime() {
+      return CommonFunctions.getOverseasCurrentTime(
+        this.sellerObj.overseasNumber.timeZone
+      );
     },
     filterCategoryList(list) {
       if (
@@ -3122,11 +3176,36 @@ export default {
           this.showOtherDetails = !this.showOtherDetails;
           break;
 
+        case "EXPAND_ALL":
+          this.expandAll = true;
+          this.showLocationDetails = true;
+          this.showHouseDetails = true;
+          this.showIndividualDetails = true;
+          this.showRentDetails = true;
+          this.showSellDetails = true;
+          this.showContactDetails = true;
+          this.showPromotionDetails = true;
+          this.showLandmarkDetails = true;
+          this.showOtherDetails = true;
+          break;
+
+        case "COLLAPSE_ALL":
+          this.expandAll = false;
+          this.showLocationDetails = false;
+          this.showHouseDetails = false;
+          this.showIndividualDetails = false;
+          this.showRentDetails = false;
+          this.showSellDetails = false;
+          this.showContactDetails = false;
+          this.showPromotionDetails = false;
+          this.showLandmarkDetails = false;
+          this.showOtherDetails = false;
+          break;
+
         default:
           break;
       }
     },
-
   },
 };
 </script>

@@ -299,6 +299,12 @@ class Service {
     CALLERS.caller(options, callback, errorCallback);
   }
 
+  getFieldOfficersList(options, callback, errorCallback) {
+    options.url = `/staffs/field_officer/list`;
+    options.method = Methods.POST;
+    CALLERS.caller(options, callback, errorCallback);
+  }
+
   //Apartment Projects
 
   getApartmentProjectCount(options, callback, errorCallback) {
@@ -1078,6 +1084,22 @@ class Service {
   }
   cloneProperty(options, callback, errorCallback) {
     options.url = `/properties/${options.id}/clone`;
+    options.method = Methods.POST;
+    CALLERS.caller(options, callback, errorCallback);
+  }
+    createAppointment(options, callback, errorCallback) {
+    options.url = `/appointments/`;
+    options.method = Methods.POST;
+    CALLERS.caller(options, callback, errorCallback);
+  }
+
+  deleteAppointment(options, callback, errorCallback) {
+    options.url = `/appointments/${options.id}`;
+    options.method = Methods.DELETE;
+    CALLERS.caller(options, callback, errorCallback);
+  }
+   getAppointmentsdb(options, callback, errorCallback) {
+    options.url = `/appointments/list`;
     options.method = Methods.POST;
     CALLERS.caller(options, callback, errorCallback);
   }

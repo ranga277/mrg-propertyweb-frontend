@@ -294,32 +294,57 @@ class CALLERS {
 
     }
 
+    // googleAPICaller(options, callback, errorCallback) {
+    //     const url = globals.GOOGLE_CALENDAR_API_URL + options.url;
+    //     // options.headers = { "Authorization": globals.FIXED_ACCESS_TOKEN, "content-type": "text/plain" }
+    //     // options.params = { key: globals.TEMP_KEY } 
+
+    //     axios(url, options)
+    //         .then(function (response) {
+    //             callback(response);
+    //         })
+    //         .catch(function (error) {
+    //             console.log("[Error]", error, "[URL]", url, "[options]", options);
+    //             try {
+    //                 if (error.response.data.fault.code == 511 || error.response.data.fault.code == 513) {
+    //                     Alert.error("Something went wrong !", true);
+    //                     errorCallback(error);
+    //                 } else {
+    //                     errorCallback(error);
+    //                 }
+    //             } catch (err) {
+    //                 if (err) {
+    //                     errorCallback(error);
+    //                     console.log("Server Access Failed! ", err);
+    //                     Alert.error(`Something went wrong !`, true);
+
+    //                 }
+    //             }
+    //         });
+
+    // }
     googleAPICaller(options, callback, errorCallback) {
-        const url = globals.GOOGLE_CALENDAR_API_URL + options.url;
-        // options.headers = { "Authorization": globals.FIXED_ACCESS_TOKEN, "content-type": "text/plain" }
-        // options.params = { key: globals.TEMP_KEY } 
+  const url = globals.GOOGLE_CALENDAR_API_URL + options.url;
 
-        axios(url, options)
-            .then(function (response) {
-                callback(response);
-            })
-            .catch(function (error) {
-                console.log("[Error]", error, "[URL]", url, "[options]", options);
-                try {
-                    if (error.response.data.fault.code == 511 || error.response.data.fault.code == 513) {
-                        Alert.error("Something went wrong !", true);
-                    } else {
-                        errorCallback(error);
-                    }
-                } catch (err) {
-                    if (err) {
-                        console.log("Server Access Failed! ", err);
-                        Alert.error(`Something went wrong !`, true);
-                    }
-                }
-            });
+  axios(url, options)
+    .then((response) => {
+      callback(response);
+    })
+    .catch((error) => {
+      console.log("[Error]", error, "[URL]", url, "[options]", options);
 
-    }
+      const errorCode = error?.response?.data?.fault?.code;
+
+      if (errorCode === 511 || errorCode === 513) {
+        Alert.error("Something went wrong!", true);
+      } else {
+        console.log("Unhandled error or no fault code in response.");
+      }
+
+      errorCallback(error);
+    });
+}
+
 
     gmailAPICaller(options, callback, errorCallback) {
         const url = globals.GMAIL_API_URL + options.url;
