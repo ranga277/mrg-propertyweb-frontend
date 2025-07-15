@@ -529,6 +529,7 @@ export default {
       console.log("Form cleared!");
     },
     handleClick() {
+      const emailList=[];
       // console.log(this.selectedCalendar);
       if (this.buyer.buyerEmails.length > 0) {
         if (
@@ -539,17 +540,19 @@ export default {
             .filter((email) => email.type === "Primary")
             .forEach((email) => {
               // console.log("buyer email push", email.name);
-              this.eventData.inviteesList.push({ email: email.name });
+              
+              // this.eventData.inviteesList.push({ email: email.name });
+              emailList.push({ email: email.name });
             });
         } else {
-          this.Alert.error("Seller primary email is empty", true);
+          this.Alert.error("The seller's primary email is empty.", true);
           return;
         }
       } else {
         this.Alert.error("Buyer has no emails added", true);
         return;
       }
-      if (this.seller.emails.length > 0) {
+       if (this.seller.emails.length > 0) {
         if (
           this.seller.emails.filter((email) => email.type === "Primary")
             .length > 0
@@ -558,7 +561,8 @@ export default {
             .filter((email) => email.type === "Primary")
             .forEach((email) => {
               // console.log("seller email push", email.name);
-              this.eventData.inviteesList.push({ email: email.name });
+              // this.eventData.inviteesList.push({ email: email.name });
+              emailList.push({ email: email.name });
             });
         } else {
           this.Alert.error("Seller primary email is empty", true);
@@ -568,6 +572,7 @@ export default {
         this.Alert.error("Seller has no emails added", true);
         return;
       }
+     this.eventData.inviteesList = [...this.eventData.inviteesList, ...emailList];
       EventBus.emit("appointment-create-clicked", this.eventData);
       console.log("AAA" );
       this.eventData.inviteesList = this.eventData.inviteesList.filter(
