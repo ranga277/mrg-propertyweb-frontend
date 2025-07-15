@@ -496,7 +496,7 @@ export default {
   },
   mounted() {
     if (this.newEntryUserType == "Seller") {
-      this.getStaffList();
+      this.getFiledOfficersList();
     }
   },
   components: {
@@ -693,11 +693,11 @@ export default {
           item.locations[0].dsDivision;
       }
     },
-    getStaffList() {
+    getFiledOfficersList() {
       const options = {
         data: {},
       };
-      Service.getStaffList(
+      Service.getFieldOfficersList(
         options,
 
         (response) => {

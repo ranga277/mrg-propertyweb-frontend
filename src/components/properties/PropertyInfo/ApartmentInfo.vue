@@ -317,7 +317,7 @@
               copyLocation(dataObj.locationLatitude, dataObj.locationLongitude)
               " outlined>
             <v-icon left>mdi-content-copy</v-icon>
-            {{ buttonText }}
+            {{ urlButtonText }}
           </v-btn>
           <v-btn v-if="isPublic == false || (isPublic && dataObj.isLocationCanShare)" :color="primaryColor"
             style="color: white" size="small" @click="
@@ -1722,6 +1722,17 @@ export default {
           console.error("Failed to copy the link to clipboard:", error);
         });
     },
+    copyLocation(locationLatitude, locationLongitude) {
+      if (!locationLatitude || !locationLongitude) {
+        console.error("Invalid location coordinates");
+        return;
+      }
+
+      const url = `https://www.google.com/maps/search/?api=1&query=${locationLatitude},${locationLongitude}`;
+      this.copyObsoleteURL(url);
+
+    }
+    
   },
 };
 </script>

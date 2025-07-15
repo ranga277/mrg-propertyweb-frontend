@@ -299,6 +299,12 @@ class Service {
     CALLERS.caller(options, callback, errorCallback);
   }
 
+  getFieldOfficersList(options, callback, errorCallback) {
+    options.url = `/staffs/field_officer/list`;
+    options.method = Methods.POST;
+    CALLERS.caller(options, callback, errorCallback);
+  }
+
   //Apartment Projects
 
   getApartmentProjectCount(options, callback, errorCallback) {

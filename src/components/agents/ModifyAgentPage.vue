@@ -77,6 +77,15 @@
                     :rules="requiredRule"
                     required
                   ></v-text-field>
+                  <v-checkbox
+                    class="mt-2"
+                    :color="primaryColor"
+                    v-model="fieldOfficer"
+                    hide-details
+                    density="compact"
+                    label="Field Officer"
+                  >
+                  </v-checkbox>
                 </div>
               </v-col>
               <v-col cols="12" md="12" class="pb-0">
@@ -1031,6 +1040,7 @@ export default {
       showLoactionsDialog: false,
       fullName: "",
       mobileNumber: "",
+      fieldOfficer: false,
       emails: [
         {
           name: "",
@@ -1427,6 +1437,7 @@ export default {
           this.transactionType = res.data.transactionType;
           this.idNumber = res.data.idNumber;
           this.idType = res.data.idType;
+          this.fieldOfficer = res.data.fieldOfficer;
 
           if (res.data.categories.length > 0) {
             this.categories = res.data.categories;
@@ -1646,6 +1657,7 @@ export default {
               propertyClass: this.propertyClass,
               transactionType: this.transactionType,
               categories: this.categories,
+              fieldOfficer: this.fieldOfficer
             },
           };
 
@@ -1730,6 +1742,7 @@ export default {
               propertyClass: this.propertyClass,
               transactionType: this.transactionType,
               categories: this.categories,
+              fieldOfficer: this.fieldOfficer
             },
           };
 

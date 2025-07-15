@@ -208,6 +208,14 @@
                     </div>
                   </v-col>
                   <v-col cols="6" style="padding-top:0px;">
+                    <div style="display: flex; gap: 3%; align-items: center">
+                      <div class="info-header">Field Officer :</div>
+                      <div class="info-text">
+                         {{ staffObj.fieldOfficer ? "Yes" : "No" }}
+                      </div>
+                    </div>
+                  </v-col>
+                  <v-col cols="6" style="padding-top:0px;">
                     <div
                       style="
                         display: flex;
@@ -296,6 +304,7 @@
                       </div>
                     </div>
                   </v-col>
+                  <v-col cols="6" style="padding-top:0px;"></v-col>
                   <v-col cols="6" style="padding-top:0px;">
                     <div
                       style="
