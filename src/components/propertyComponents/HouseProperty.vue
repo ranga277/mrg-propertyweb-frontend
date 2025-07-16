@@ -2739,7 +2739,7 @@ item, idx
                               <v-row class="rowContainerWrapper" style="display: flex; gap: 10px">
                                 <!-- <div style="display: flex">Promotions</div> -->
                                 <div class="rowContainerWrapper" @click="
-                                  addNewItem('Promotion', false, false, true)
+                                  addNewItem('Data', false, false, true)
                                   " style="
                                     display: flex;
                                     align-items: center;

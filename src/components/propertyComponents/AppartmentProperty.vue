@@ -2709,7 +2709,7 @@
                           <!-- <div style="display: flex">Promotions</div> -->
                           <div
                             class="rowContainerWrapper"
-                            @click="addNewItem('Promotion', true)"
+                            @click="addNewItem('Data', true)"
                             style="
                               display: flex;
                               align-items: center;

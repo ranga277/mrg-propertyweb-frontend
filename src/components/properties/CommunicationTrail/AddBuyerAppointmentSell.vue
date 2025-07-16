@@ -1754,6 +1754,7 @@ export default {
       this.openPanel = 1;
       console.log(this.calendarList);
       // this.appointmentCount++;
+      this.showEntryPopup(this.entryPopupTypesEnums.APPOINTMENT_POPUP);
       this.addAppointmet = true;
     },
     formatedDate(date) {
