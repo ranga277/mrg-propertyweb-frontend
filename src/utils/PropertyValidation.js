@@ -2,10 +2,12 @@ import _ from "lodash";
 
 class PropertyValidation {
   propertyType = null;
+  id = null;
   //There can be more depending on the property type
 
-  constructor(propertyType) {
+  constructor(propertyType, id = null) {
     this.propertyType = propertyType;
+    this.id = id;
   }
 
   validateHouse(requestObj, tempRequestObj, validationConfig) {
@@ -1338,7 +1340,7 @@ class PropertyValidation {
 
     if (requestObj.description !== tempRequestObj.description) {
       changedData.push({
-        key: "Description",
+        key: "Comment",
         oldValue: tempRequestObj.description
           ? tempRequestObj.description
           : "<Empty>",
@@ -1350,10 +1352,828 @@ class PropertyValidation {
   }
 
   validateApartment(requestObj, tempRequestObj, validationConfig) {
-    const { categoryList = [] } = validationConfig;
+    const { 
+      filterCategoryList = (categories) => categories,
+      projectsList = [],
+      categoryList = [] 
+    } = validationConfig;
 
     categoryList;
-    requestObj, tempRequestObj;
+
+     const changedData = [];
+
+    if (
+      tempRequestObj.availableAt != 0 &&
+      requestObj.availableAt !== 0 &&
+      requestObj.availableAt !== tempRequestObj.availableAt
+    ) {
+      const date = new Date(tempRequestObj.availableAt);
+      const tempDate = new Date(requestObj.availableAt);
+      changedData.push({
+        key: "Available At",
+        oldValue: `${date.getDate()}/${
+          date.getMonth() + 1
+        }/${date.getFullYear()}`,
+        newValue: `${tempDate.getDate()}/${
+          tempDate.getMonth() + 1
+        }/${tempDate.getFullYear()}`,
+      });
+    }
+
+    if(requestObj.sourceType !== tempRequestObj.sourceType) {
+      const sourceType = requestObj.sourceType
+        ? requestObj.sourceType
+        : "<Empty>";
+      const tempSourceType = tempRequestObj.sourceType
+        ? tempRequestObj.sourceType
+        : "<Empty>";
+
+      changedData.push({
+        key: "Source",
+        oldValue: tempSourceType,
+        newValue: sourceType,
+      });
+    }
+
+    if(requestObj.sourceType == 'Referral'){
+      if(requestObj.sourceData.salutation !== tempRequestObj.sourceData.salutation) {
+        changedData.push({
+          key: "Referral Salutation",
+          oldValue: tempRequestObj.sourceData.salutation
+            ? tempRequestObj.sourceData.salutation
+            : "<Empty>",
+          newValue: requestObj.sourceData.salutation,
+        });
+      }
+
+      if(requestObj.sourceData.name !== tempRequestObj.sourceData.name) {
+        changedData.push({
+          key: "Referral Name",
+          oldValue: tempRequestObj.sourceData.name
+            ? tempRequestObj.sourceData.name
+            : "<Empty>",
+          newValue: requestObj.sourceData.name,
+        });
+      }
+
+      if(requestObj.sourceData.contactNumber !== tempRequestObj.sourceData.contactNumber) {
+        changedData.push({
+          key: "Referral Contact Number",
+          oldValue: tempRequestObj.sourceData.contactNumber
+            ? tempRequestObj.sourceData.contactNumber
+            : "<Empty>",
+          newValue: requestObj.sourceData.contactNumber,
+        });
+      }
+    }
+
+    if(requestObj.ownership !== tempRequestObj.ownership) {
+      changedData.push({
+        key: "Seller Status",
+        oldValue: tempRequestObj.ownership,
+        newValue: requestObj.ownership,
+      });
+    }
+
+    if(requestObj.ownership == 'One of Owners'){
+      if(requestObj.owners !==  tempRequestObj.owners){
+        changedData.push({
+          key: "Owners",
+          oldValue: tempRequestObj.owners ? tempRequestObj.owners : "<Empty>",
+          newValue: requestObj.owners ? requestObj.owners : "<Empty>",
+        })
+      }
+    } else if(requestObj.ownership == 'Power of Attorney'){
+      if(requestObj.note !== tempRequestObj.note) {
+        changedData.push({
+          key: "Note",
+          oldValue: tempRequestObj.note ? tempRequestObj.note : "<Empty>",
+          newValue: requestObj.note ? requestObj.note : "<Empty>",
+        });
+      }
+    }
+
+    if(requestObj.exclusive !== tempRequestObj.exclusive) {
+      const exclusive = requestObj.exclusive ? "Yes" : "No";
+      const tempExclusive = tempRequestObj.exclusive ? "Yes" : "No";
+
+      changedData.push({
+        key: "Exclusive Property",
+        oldValue: tempExclusive,
+        newValue: exclusive,
+      });
+    }
+
+    if(_.isEqual(requestObj.categories, tempRequestObj.categories) === false) {
+      const categoryListData = filterCategoryList(categoryList);
+
+      const categories = requestObj.categories
+        .map((cat) => {
+          const category = categoryListData.find((c) => c.value === cat);
+          return category ? category.name : "Unknown";
+        })
+        .join(", ");
+
+      const tempCategories = tempRequestObj.categories
+        .map((cat) => {
+          const category = categoryListData.find((c) => c.value === cat);
+          return category ? category.name : "Unknown";
+        })
+        .join(", ");
+
+      changedData.push({
+        key: "Property Sub Categories",
+        oldValue: tempCategories,
+        newValue: categories,
+      });
+    }
+
+    if(requestObj.recommended !== tempRequestObj.recommended) {
+      const recommended = requestObj.recommended ? "Yes" : "No";
+      const tempRecommended = tempRequestObj.recommended ? "Yes" : "No";
+
+      changedData.push({
+        key: "Recommended",
+        oldValue: tempRecommended,
+        newValue: recommended,
+      });
+    }
+
+    if(requestObj.projectId !== tempRequestObj.projectId) {
+      const project = projectsList.find((p) => p.id === requestObj.projectId);
+      const tempProject = projectsList.find(
+        (p) => p.id === tempRequestObj.projectId
+      );
+
+      changedData.push({
+        key: "Project",
+        oldValue: tempProject ? tempProject.nameWithId : "<Empty>",
+        newValue: project ? project.nameWithId : "<Empty>",
+      });
+    }
+
+    if(requestObj.towerNoOrName  !== tempRequestObj.towerNoOrName) {
+      changedData.push({
+        key: "Tower No/Name",
+        oldValue: tempRequestObj.towerNoOrName
+          ? tempRequestObj.towerNoOrName
+          : "<Empty>",
+        newValue: requestObj.towerNoOrName
+          ? requestObj.towerNoOrName
+          : "<Empty>",
+      });
+    }
+
+    if(requestObj.isLocationCanShare !== tempRequestObj.isLocationCanShare) {
+      const isLocationCanShare = requestObj.isLocationCanShare ? "Yes" : "No";
+      const tempIsLocationCanShare = tempRequestObj.isLocationCanShare
+        ? "Yes"
+        : "No";
+
+      changedData.push({
+        key: "Is Location Can Share",
+        oldValue: tempIsLocationCanShare,
+        newValue: isLocationCanShare,
+      });
+    }
+
+    if(requestObj.locationVerified !== tempRequestObj.locationVerified) {
+      const locationVerified = requestObj.locationVerified ? "Yes" : "No";
+      const tempLocationVerified = tempRequestObj.locationVerified
+        ? "Yes"
+        : "No";
+
+      changedData.push({
+        key: "Location Verified",
+        oldValue: tempLocationVerified,
+        newValue: locationVerified,
+      });
+    }
+
+    if(requestObj.caRequired !== tempRequestObj.caRequired) {
+      const caRequired = requestObj.caRequired ? "Yes" : "No";
+      const tempCaRequired = tempRequestObj.caRequired ? "Yes" : "No";
+
+      changedData.push({
+        key: "CA Required",
+        oldValue: tempCaRequired,
+        newValue: caRequired,
+      });
+    }
+
+    if(requestObj.propertyInspectionStatus !== tempRequestObj.propertyInspectionStatus) {
+      const inspectionStatus = requestObj.propertyInspectionStatus
+        ? requestObj.propertyInspectionStatus
+        : "<Empty>";
+      const tempInspectionStatus = tempRequestObj.propertyInspectionStatus
+        ? tempRequestObj.propertyInspectionStatus
+        : "<Empty>";
+
+      changedData.push({
+        key: "Property Inspection Status",
+        oldValue: tempInspectionStatus,
+        newValue: inspectionStatus,
+      });
+    }
+
+    if(requestObj.propertyGrade !== tempRequestObj.propertyGrade) {
+      const propertyGrade = requestObj.propertyGrade
+        ? requestObj.propertyGrade
+        : "<Empty>";
+      const tempPropertyGrade = tempRequestObj.propertyGrade
+        ? tempRequestObj.propertyGrade
+        : "<Empty>";
+
+      changedData.push({
+        key: "Property Grade",
+        oldValue: tempPropertyGrade,
+        newValue: propertyGrade,
+      });
+    }
+
+    if(requestObj.unitNo !== tempRequestObj.unitNo) {
+      changedData.push({
+        key: "Unit No",
+        oldValue: tempRequestObj.unitNo
+          ? tempRequestObj.unitNo
+          : "<Empty>",
+        newValue: requestObj.unitNo ? requestObj.unitNo : "<Empty>",
+      });
+    }
+
+    if(requestObj.floorNo !== tempRequestObj.floorNo) {
+      changedData.push({
+        key: "Floor No",
+        oldValue: tempRequestObj.floorNo
+          ? tempRequestObj.floorNo
+          : "<Empty>",
+        newValue: requestObj.floorNo ? requestObj.floorNo : "<Empty>",
+      });
+    }
+
+    if(requestObj.noOfUnitsOnFloor !== tempRequestObj.noOfUnitsOnFloor) {
+      changedData.push({
+        key: "No of Units on Floor",
+        oldValue: tempRequestObj.noOfUnitsOnFloor
+          ? tempRequestObj.noOfUnitsOnFloor
+          : "<Empty>",
+        newValue: requestObj.noOfUnitsOnFloor
+          ? requestObj.noOfUnitsOnFloor
+          : "<Empty>",
+      });
+    }
+
+    if(requestObj.noOfRooms !== tempRequestObj.noOfRooms) {
+      changedData.push({
+        key: "No of Rooms",
+        oldValue: tempRequestObj.noOfRooms
+          ? tempRequestObj.noOfRooms
+          : "<Empty>",
+        newValue: requestObj.noOfRooms ? requestObj.noOfRooms : "<Empty>",
+      });
+    }
+
+    if(requestObj.noOfACs !== tempRequestObj.noOfACs) {
+      changedData.push({
+        key: "No of ACs",
+        oldValue: tempRequestObj.noOfACs
+          ? tempRequestObj.noOfACs
+          : "<Empty>",
+        newValue: requestObj.noOfACs ? requestObj.noOfACs : "<Empty>",
+      });
+    }
+
+    if(requestObj.noOfAttachedBathrooms !== tempRequestObj.noOfAttachedBathrooms) {
+      changedData.push({
+        key: "No of Attached Bathrooms",
+        oldValue: tempRequestObj.noOfAttachedBathrooms
+          ? tempRequestObj.noOfAttachedBathrooms
+          : "<Empty>",
+        newValue: requestObj.noOfAttachedBathrooms
+          ? requestObj.noOfAttachedBathrooms
+          : "<Empty>",
+      });
+    }
+
+    if(requestObj.noOfCommonBathrooms !== tempRequestObj.noOfCommonBathrooms) {
+      changedData.push({
+        key: "No of Common Bathrooms",
+        oldValue: tempRequestObj.noOfCommonBathrooms
+          ? tempRequestObj.noOfCommonBathrooms
+          : "<Empty>",
+        newValue: requestObj.noOfCommonBathrooms
+          ? requestObj.noOfCommonBathrooms
+          : "<Empty>",
+      });
+    }
+
+    if(requestObj.unitAreaSqft !== tempRequestObj.unitAreaSqft) {
+      changedData.push({
+        key: "Unit Area (Sqft)",
+        oldValue: tempRequestObj.unitAreaSqft
+          ? tempRequestObj.unitAreaSqft
+          : "<Empty>",
+        newValue: requestObj.unitAreaSqft ? requestObj.unitAreaSqft : "<Empty>",
+      });
+    }
+
+    if(requestObj.noOfBalconies !== tempRequestObj.noOfBalconies) {
+      changedData.push({
+        key: "No of Balconies",
+        oldValue: tempRequestObj.noOfBalconies
+          ? tempRequestObj.noOfBalconies
+          : "<Empty>",
+        newValue: requestObj.noOfBalconies
+          ? requestObj.noOfBalconies
+          : "<Empty>",
+      });
+    }
+
+    if(requestObj.unitDirection !== tempRequestObj.unitDirection) {
+      const direction = requestObj.unitDirection
+        ? requestObj.unitDirection
+        : "<Empty>";
+      const tempDirection = tempRequestObj.unitDirection
+        ? tempRequestObj.unitDirection
+        : "<Empty>";
+
+      changedData.push({
+        key: "Unit Direction",
+        oldValue: tempDirection,
+        newValue: direction,
+      });
+    }
+
+    if(requestObj.condition !== tempRequestObj.condition) {
+      const condition = requestObj.condition
+        ? requestObj.condition
+        : "<Empty>";
+      const tempCondition = tempRequestObj.condition
+        ? tempRequestObj.condition
+        : "<Empty>";
+
+      changedData.push({
+        key: "Condition",
+        oldValue: tempCondition,
+        newValue: condition,
+      });
+    }
+
+    if(_.isEqual(requestObj.views, tempRequestObj.views) === false) {
+      const views =
+        requestObj.views.length > 0
+          ? requestObj.views.map((view) => view.name).join(", ")
+          : "<Empty>";
+      const tempViews =
+        tempRequestObj.views.length > 0
+          ? tempRequestObj.views.map((view) => view.name).join(", ")
+          : "<Empty>";
+
+      changedData.push({
+        key: "Views",
+        oldValue: tempViews,
+        newValue: views,
+      });
+    }
+
+    if(requestObj.occupation !== tempRequestObj.occupation) {
+      const occupation = requestObj.occupation
+        ? requestObj.occupation
+        : "<Empty>";
+      const tempOccupation = tempRequestObj.occupation
+        ? tempRequestObj.occupation
+        : "<Empty>";
+
+      changedData.push({
+        key: "Occupation",
+        oldValue: tempOccupation,
+        newValue: occupation,
+      });
+    }
+
+    if(requestObj.furniture != tempRequestObj.furniture ){
+      const furniture = requestObj.furniture
+        ? requestObj.furniture
+        : "<Empty>";
+      const tempFurniture = tempRequestObj.furniture
+        ? tempRequestObj.furniture
+        : "<Empty>";
+
+      changedData.push({
+        key: "Furniture",
+        oldValue: tempFurniture,
+        newValue: furniture,
+      });
+    }
+    
+    if(requestObj.maidRoom !== tempRequestObj.maidRoom) {
+      const maidRoom = requestObj.maidRoom ? "Yes" : "No";
+      const tempMaidRoom = tempRequestObj.maidRoom ? "Yes" : "No";
+
+      changedData.push({
+        key: "Maid Room",
+        oldValue: tempMaidRoom,
+        newValue: maidRoom,
+      });
+    }
+
+    if(requestObj.maidToiletAndBathroom !== tempRequestObj.maidToiletAndBathroom) {
+      const maidToiletAndBathroom = requestObj.maidToiletAndBathroom
+        ? "Yes"
+        : "No";
+      const tempMaidToiletAndBathroom = tempRequestObj.maidToiletAndBathroom
+        ? "Yes"
+        : "No";
+
+      changedData.push({
+        key: "Maid Toilet and Bathroom",
+        oldValue: tempMaidToiletAndBathroom,
+        newValue: maidToiletAndBathroom,
+      });
+    }
+
+    if(requestObj.noOfParkings !== tempRequestObj.noOfParkings) {
+      changedData.push({
+        key: "No of Parkings",
+        oldValue: tempRequestObj.noOfParkings
+          ? tempRequestObj.noOfParkings
+          : "<Empty>",
+        newValue: requestObj.noOfParkings
+          ? requestObj.noOfParkings
+          : "<Empty>",
+      });
+    }
+
+    if(_.isEqual(requestObj.parkings, tempRequestObj.parkings) === false) {
+      const parkings =
+        requestObj.parkings.length > 0
+          ? requestObj.parkings.map((parking) => parking.name).join(", ")
+          : "<Empty>";
+      const tempParkings =
+        tempRequestObj.parkings.length > 0
+          ? tempRequestObj.parkings.map((parking) => parking.name).join(", ")
+          : "<Empty>";
+
+      changedData.push({
+        key: "Parkings",
+        oldValue: tempParkings,
+        newValue: parkings,
+      });
+    }
+
+    if(requestObj.rentOrSell == 'RENT'){
+      if(requestObj.rentInformation.onlyForeigners !== tempRequestObj.rentInformation.onlyForeigners) {
+        const onlyForeigners = requestObj.rentInformation.onlyForeigners
+          ? "Yes"
+          : "No";
+        const tempOnlyForeigners = tempRequestObj.rentInformation.onlyForeigners
+          ? "Yes"
+          : "No";
+
+        changedData.push({
+          key: "Only Foreigners",
+          oldValue: tempOnlyForeigners,
+          newValue: onlyForeigners,
+        });
+      }
+
+      if(requestObj.rentInformation.minimumTermMonths !== tempRequestObj.rentInformation.minimumTermMonths) {
+        changedData.push({
+          key: "Minimum Term (Months)",
+          oldValue: tempRequestObj.rentInformation.minimumTermMonths
+            ? tempRequestObj.rentInformation.minimumTermMonths
+            : "<Empty>",
+          newValue: requestObj.rentInformation.minimumTermMonths
+            ? requestObj.rentInformation.minimumTermMonths
+            : "<Empty>",
+        });
+      }
+
+      if(requestObj.rentInformation.rentInAdvanceMonth !== tempRequestObj.rentInformation.rentInAdvanceMonth) {
+        changedData.push({
+          key: "Rent in Advance (Months)",
+          oldValue: tempRequestObj.rentInformation.rentInAdvanceMonth
+            ? tempRequestObj.rentInformation.rentInAdvanceMonth
+            : "<Empty>",
+          newValue: requestObj.rentInformation.rentInAdvanceMonth
+            ? requestObj.rentInformation.rentInAdvanceMonth
+            : "<Empty>",
+        });
+      }
+
+      if(requestObj.rentInformation.securityDepositFormatted !== tempRequestObj.rentInformation.securityDepositFormatted) {
+        changedData.push({
+          key: "Security Deposit",
+          oldValue: tempRequestObj.rentInformation.securityDepositFormatted
+            ? tempRequestObj.rentInformation.securityDepositFormatted
+            : "<Empty>",
+          newValue: requestObj.rentInformation.securityDepositFormatted,
+        });
+      }
+
+      if(requestObj.rentInformation.rentFeeFormatted !== tempRequestObj.rentInformation.rentFeeFormatted) {
+        changedData.push({
+          key: "Monthly Rent",
+          oldValue: tempRequestObj.rentInformation.rentFeeFormatted
+            ? tempRequestObj.rentInformation.rentFeeFormatted
+            : "<Empty>",
+          newValue: requestObj.rentInformation.rentFeeFormatted,
+        });
+      }
+
+      if(requestObj.rentInformation.includeManagementFee !== tempRequestObj.rentInformation.includeManagementFee) {
+        const includeManagementFee = requestObj.rentInformation.includeManagementFee
+          ? "Yes"
+          : "No";
+        const tempIncludeManagementFee = tempRequestObj.rentInformation.includeManagementFee
+          ? "Yes"
+          : "No";
+
+        changedData.push({
+          key: "Include Management Fee",
+          oldValue: tempIncludeManagementFee,
+          newValue: includeManagementFee,
+        });
+      }
+
+      if(requestObj.rentInformation.managementFeeFormatted !== tempRequestObj.rentInformation.managementFeeFormatted) {
+        changedData.push({
+          key: "Management Fee Amount",
+          oldValue: tempRequestObj.rentInformation.managementFeeFormatted
+            ? tempRequestObj.rentInformation.managementFeeFormatted
+            : "<Empty>",
+          newValue: requestObj.rentInformation.managementFeeFormatted,
+        });
+      }
+
+      if(requestObj.rentInformation.managementFeeType !== tempRequestObj.rentInformation.managementFeeType) {
+        const managementFeeType = requestObj.rentInformation.managementFeeType
+          ? requestObj.rentInformation.managementFeeType
+          : "<Empty>";
+        const tempManagementFeeType = tempRequestObj.rentInformation.managementFeeType
+          ? tempRequestObj.rentInformation.managementFeeType
+          : "<Empty>";
+
+        changedData.push({
+          key: "Management Fee Type",
+          oldValue: tempManagementFeeType,
+          newValue: managementFeeType,
+        });
+      }
+
+      if(requestObj.rentInformation.includingSinkingFund !== tempRequestObj.rentInformation.includingSinkingFund) {
+        const includingSinkingFund = requestObj.rentInformation.includingSinkingFund
+          ? "Yes"
+          : "No";
+        const tempIncludingSinkingFund = tempRequestObj.rentInformation.includingSinkingFund
+          ? "Yes"
+          : "No";
+
+        changedData.push({
+          key: "Including Sinking Fund",
+          oldValue: tempIncludingSinkingFund,
+          newValue: includingSinkingFund,
+        });
+      }
+
+      if(requestObj.rentInformation.invoiceFeeFormatted !== tempRequestObj.rentInformation.invoiceFeeFormatted) {
+        changedData.push({
+          key: "Invoice Fee",
+          oldValue: tempRequestObj.rentInformation.invoiceFeeFormatted
+            ? tempRequestObj.rentInformation.invoiceFeeFormatted
+            : "<Empty>",
+          newValue: requestObj.rentInformation.invoiceFeeFormatted,
+        });
+      }
+
+    } else if(requestObj.rentOrSell == 'SELL') {
+
+      if(requestObj.sellInformation.deedStatus !== tempRequestObj.sellInformation.deedStatus) {
+        const deedStatus = requestObj.sellInformation.deedStatus
+          ? requestObj.sellInformation.deedStatus
+          : "<Empty>";
+        const tempDeedStatus = tempRequestObj.sellInformation.deedStatus
+          ? tempRequestObj.sellInformation.deedStatus
+          : "<Empty>";
+
+        changedData.push({
+          key: "Deed Status",
+          oldValue: tempDeedStatus,
+          newValue: deedStatus,
+        });
+      }
+
+      if(requestObj.sellInformation.paymentStatus !== tempRequestObj.sellInformation.paymentStatus) {
+        const paymentStatus = requestObj.sellInformation.paymentStatus
+          ? requestObj.sellInformation.paymentStatus
+          : "<Empty>";
+        const tempPaymentStatus = tempRequestObj.sellInformation.paymentStatus
+          ? tempRequestObj.sellInformation.paymentStatus
+          : "<Empty>";
+
+        changedData.push({
+          key: "Payment Status",
+          oldValue: tempPaymentStatus,
+          newValue: paymentStatus,
+        });
+      }
+
+      if(requestObj.sellInformation.managementFeeFormatted !== tempRequestObj.sellInformation.managementFeeFormatted) {
+        changedData.push({
+          key: "Management Fee",
+          oldValue: tempRequestObj.sellInformation.managementFeeFormatted
+            ? tempRequestObj.sellInformation.managementFeeFormatted
+            : "<Empty>",
+          newValue: requestObj.sellInformation.managementFeeFormatted,
+        });
+      }
+
+      if(requestObj.sellInformation.managementFeeType !== tempRequestObj.sellInformation.managementFeeType) {
+        const managementFeeType = requestObj.sellInformation.managementFeeType
+          ? requestObj.sellInformation.managementFeeType
+          : "<Empty>";
+        const tempManagementFeeType = tempRequestObj.sellInformation.managementFeeType
+          ? tempRequestObj.sellInformation.managementFeeType
+          : "<Empty>";
+
+        changedData.push({
+          key: "Management Fee Type",
+          oldValue: tempManagementFeeType,
+          newValue: managementFeeType,
+        });
+      }
+
+      if(requestObj.sellInformation.sinkingFundFormatted !== tempRequestObj.sellInformation.sinkingFundFormatted) {
+        changedData.push({
+          key: "Sinking Fund",
+          oldValue: tempRequestObj.sellInformation.sinkingFundFormatted
+            ? tempRequestObj.sellInformation.sinkingFundFormatted
+            : "<Empty>",
+          newValue: requestObj.sellInformation.sinkingFundFormatted,
+        });
+      }
+
+      if(requestObj.sellInformation.priceFormatted !== tempRequestObj.sellInformation.priceFormatted) {
+        changedData.push({
+          key: "Price",
+          oldValue: tempRequestObj.sellInformation.priceFormatted
+            ? tempRequestObj.sellInformation.priceFormatted
+            : "<Empty>",
+          newValue: requestObj.sellInformation.priceFormatted,
+        });
+      }
+
+      if(requestObj.sellInformation.negotiable !== tempRequestObj.sellInformation.negotiable) {
+        const negotiable = requestObj.sellInformation.negotiable ? "Yes" : "No";
+        const tempNegotiable = tempRequestObj.sellInformation.negotiable
+          ? "Yes"
+          : "No";
+
+        changedData.push({
+          key: "Negotiable",
+          oldValue: tempNegotiable,
+          newValue: negotiable,
+        });
+      }
+
+      if(requestObj.sellInformation.currencyType !== tempRequestObj.sellInformation.currencyType) {
+        const currencyType = requestObj.sellInformation.currencyType
+          ? requestObj.sellInformation.currencyType
+          : "<Empty>";
+        const tempCurrencyType = tempRequestObj.sellInformation.currencyType
+          ? tempRequestObj.sellInformation.currencyType
+          : "<Empty>";
+
+        changedData.push({
+          key: "Currency Type",
+          oldValue: tempCurrencyType,
+          newValue: currencyType,
+        });
+      }
+
+      if(requestObj.sellInformation.currencyValueFormatted !== tempRequestObj.sellInformation.currencyValueFormatted) {
+        changedData.push({
+          key: "Currency Value",
+          oldValue: tempRequestObj.sellInformation.currencyValueFormatted
+            ? tempRequestObj.sellInformation.currencyValueFormatted
+            : "<Empty>",
+          newValue: requestObj.sellInformation.currencyValueFormatted,
+        });
+      }
+
+    }
+
+    if(requestObj.sameAsOwner !== tempRequestObj.sameAsOwner) {
+        const sameAsOwner = requestObj.sameAsOwner ? "Yes" : "No";
+        const tempSameAsOwner = tempRequestObj.sameAsOwner ? "Yes" : "No";
+
+        changedData.push({
+          key: "Same as Owner",
+          oldValue: tempSameAsOwner,
+          newValue: sameAsOwner,
+        });
+      }
+
+      if(requestObj.unaccompaniedViewingPermitted !== tempRequestObj.unaccompaniedViewingPermitted) {
+        const unaccompaniedViewingPermitted = requestObj.unaccompaniedViewingPermitted
+          ? "Yes"
+          : "No";
+        const tempUnaccompaniedViewingPermitted = tempRequestObj.unaccompaniedViewingPermitted
+          ? "Yes"
+          : "No";
+
+        changedData.push({
+          key: "Unaccompanied Viewing Permitted",
+          oldValue: tempUnaccompaniedViewingPermitted,
+          newValue: unaccompaniedViewingPermitted,
+        });
+      }
+
+      if(requestObj.inspectionPersonContact !== tempRequestObj.inspectionPersonContact) {
+        changedData.push({
+          key: "Inspection Person Contact",
+          oldValue: tempRequestObj.inspectionPersonContact
+            ? tempRequestObj.inspectionPersonContact
+            : "<Empty>",
+          newValue: requestObj.inspectionPersonContact
+            ? requestObj.inspectionPersonContact
+            : "<Empty>",
+        });
+      }
+
+      if(requestObj.inspectionInstruction !== tempRequestObj.inspectionInstruction) {
+        changedData.push({
+          key: "Inspection Instruction",
+          oldValue: tempRequestObj.inspectionInstruction
+            ? tempRequestObj.inspectionInstruction
+            : "<Empty>",
+          newValue: requestObj.inspectionInstruction
+            ? requestObj.inspectionInstruction
+            : "<Empty>",
+        });
+      }
+
+      if(requestObj.uniqueSellingProposition !== tempRequestObj.uniqueSellingProposition) {
+        changedData.push({
+          key: "Unique Selling Proposition",
+          oldValue: tempRequestObj.uniqueSellingProposition
+            ? tempRequestObj.uniqueSellingProposition
+            : "<Empty>",
+          newValue: requestObj.uniqueSellingProposition
+            ? requestObj.uniqueSellingProposition
+            : "<Empty>",
+        });
+      }
+
+    if(requestObj.technicalBrandedFeatures !== tempRequestObj.technicalBrandedFeatures) {
+      changedData.push({
+        key: "Technical Branded Features",
+        oldValue: tempRequestObj.technicalBrandedFeatures
+          ? tempRequestObj.technicalBrandedFeatures
+          : "<Empty>",
+        newValue: requestObj.technicalBrandedFeatures,
+      });
+    }
+
+    if(requestObj.aestheticDesignFeatures !== tempRequestObj.aestheticDesignFeatures) {
+      changedData.push({
+        key: "Aesthetic Design Features",
+        oldValue: tempRequestObj.aestheticDesignFeatures
+          ? tempRequestObj.aestheticDesignFeatures
+          : "<Empty>",
+        newValue: requestObj.aestheticDesignFeatures,
+      });
+    }
+
+    if(requestObj.inspectionArrangements !== tempRequestObj.inspectionArrangements) {
+      changedData.push({
+        key: "Inspection Arrangements",
+        oldValue: tempRequestObj.inspectionArrangements
+          ? tempRequestObj.inspectionArrangements
+          : "<Empty>",
+        newValue: requestObj.inspectionArrangements
+          ? requestObj.inspectionArrangements
+          : "<Empty>",
+      });
+    }
+
+    if(_.isEqual(requestObj.data.promotionItems, tempRequestObj.data.promotionItems) === false) {
+      const promotionItems = requestObj.data.promotionItems
+        ? requestObj.data.promotionItems.map((item) => item.name).join(", ")
+        : "<Empty>";
+      const tempPromotionItems = tempRequestObj.data.promotionItems
+        ? tempRequestObj.data.promotionItems.map((item) => item.name).join(", ")
+        : "<Empty>";
+
+      changedData.push({
+        key: "Promotion Items",
+        oldValue: tempPromotionItems,
+        newValue: promotionItems,
+      });
+    }
+
+    return changedData;
+
   }
 
   validateLand(requestObj, tempRequestObj, validationConfig) {
@@ -1370,245 +2190,539 @@ class PropertyValidation {
 
     categoryList, filterCategoryList, applicationList, conditionList, directionList, solarTypeList;
 
-    // if (
-    //   tempRequestObj.availableAt != 0 &&
-    //   requestObj.availableAt !== 0 &&
-    //   requestObj.availableAt !== tempRequestObj.availableAt
-    // ) {
-    //   const date = new Date(tempRequestObj.availableAt);
-    //   const tempDate = new Date(requestObj.availableAt);
-    //   changedData.push({
-    //     key: "Available At",
-    //     oldValue: `${date.getDate()}/${
-    //       date.getMonth() + 1
-    //     }/${date.getFullYear()}`,
-    //     newValue: `${tempDate.getDate()}/${
-    //       tempDate.getMonth() + 1
-    //     }/${tempDate.getFullYear()}`,
-    //   });
+    if (
+      tempRequestObj.availableAt != 0 &&
+      requestObj.availableAt !== 0 &&
+      requestObj.availableAt !== tempRequestObj.availableAt
+    ) {
+      const date = new Date(tempRequestObj.availableAt);
+      const tempDate = new Date(requestObj.availableAt);
+      changedData.push({
+        key: "Available At",
+        oldValue: `${date.getDate()}/${
+          date.getMonth() + 1
+        }/${date.getFullYear()}`,
+        newValue: `${tempDate.getDate()}/${
+          tempDate.getMonth() + 1
+        }/${tempDate.getFullYear()}`,
+      });
+    }
+
+
+    if (requestObj.sourceType !== tempRequestObj.sourceType) {
+      const sourceType = requestObj.sourceType
+        ? requestObj.sourceType
+        : "<Empty>";
+      const tempSourceType = tempRequestObj.sourceType
+        ? tempRequestObj.sourceType
+        : "<Empty>";
+
+      changedData.push({
+        key: "Source",
+        oldValue: tempSourceType,
+        newValue: sourceType,
+      });
+    }
+
+     if (requestObj.ownership !== tempRequestObj.ownership) {
+      changedData.push({
+        key: "Seller Status",
+        oldValue: tempRequestObj.ownership,
+        newValue: requestObj.ownership,
+      });
+    }
+
+    if(requestObj.ownership == 'One of Owners'){
+      if(requestObj.owners !==  tempRequestObj.owners){
+        changedData.push({
+          key: "Owners",
+          oldValue: tempRequestObj.owners ? tempRequestObj.owners : "<Empty>",
+          newValue: requestObj.owners ? requestObj.owners : "<Empty>",
+        })
+      }
+    } else if (requestObj.ownership == 'Power of Attorney'){
+      if(requestObj.note !== tempRequestObj.note) {
+        changedData.push({
+          key: "Note",
+          oldValue: tempRequestObj.note ? tempRequestObj.note : "<Empty>",
+          newValue: requestObj.note ? requestObj.note : "<Empty>",
+        });
+      }
+    }
+
+    if (requestObj.exclusive !== tempRequestObj.exclusive) {
+      const exclusive = requestObj.exclusive ? "Yes" : "No";
+      const tempExclusive = tempRequestObj.exclusive ? "Yes" : "No";
+
+      changedData.push({
+        key: "Exclusive Property",
+        oldValue: tempExclusive,
+        newValue: exclusive,
+      });
+    }
+
+
+    if (_.isEqual(requestObj.categories, tempRequestObj.categories) === false) {
+      const categoryListData = filterCategoryList(categoryList);
+
+      const categories = requestObj.categories
+        .map((cat) => {
+          const category = categoryListData.find((c) => c.value === cat);
+          return category ? category.name : "Unknown";
+        })
+        .join(", ");
+
+      const tempCategories = tempRequestObj.categories
+        .map((cat) => {
+          const category = categoryListData.find((c) => c.value === cat);
+          return category ? category.name : "Unknown";
+        })
+        .join(", ");
+
+      changedData.push({
+        key: "Property Sub Categories",
+        oldValue: tempCategories,
+        newValue: categories,
+      });
+    }
+
+    if(requestObj.recommended !== tempRequestObj.recommended) {
+      const recommended = requestObj.recommended ? "Yes" : "No";
+      const tempRecommended = tempRequestObj.recommended ? "Yes" : "No";
+
+      changedData.push({
+        key: "Recommended",
+        oldValue: tempRecommended,
+        newValue: recommended,
+      });
+    }
+
+    if(requestObj.caRequired !== tempRequestObj.caRequired) {
+      const caRequired = requestObj.caRequired ? "Yes" : "No";
+      const tempCaRequired = tempRequestObj.caRequired ? "Yes" : "No";
+
+      changedData.push({
+        key: "CA Required",
+        oldValue: tempCaRequired,
+        newValue: caRequired,
+      });
+    }
+    
+    // if(requestObj.status != PropertyStatusEnums.REGISTERED && this.id != 'x'){
+
+    // }
+
+    // if(requestObj.commissionAgreementInformedMethod !== tempRequestObj.commissionAgreementInformedMethod) {
+
     // }
 
 
-    // if (requestObj.sourceType !== tempRequestObj.sourceType) {
-    //   const sourceType = requestObj.sourceType
-    //     ? requestObj.sourceType
-    //     : "<Empty>";
-    //   const tempSourceType = tempRequestObj.sourceType
-    //     ? tempRequestObj.sourceType
-    //     : "<Empty>";
-
-    //   changedData.push({
-    //     key: "SourceType",
-    //     oldValue: tempSourceType,
-    //     newValue: sourceType,
-    //   });
-    // }
-
-    //  if (requestObj.ownership !== tempRequestObj.ownership) {
-    //   changedData.push({
-    //     key: "Seller Status",
-    //     oldValue: tempRequestObj.ownership,
-    //     newValue: requestObj.ownership,
-    //   });
-    // }
-
-    // if (requestObj.exclusive !== tempRequestObj.exclusive) {
-    //   const exclusive = requestObj.exclusive ? "Yes" : "No";
-    //   const tempExclusive = tempRequestObj.exclusive ? "Yes" : "No";
-
-    //   changedData.push({
-    //     key: "Exclusive Property",
-    //     oldValue: tempExclusive,
-    //     newValue: exclusive,
-    //   });
-    // }
 
 
-    // if (_.isEqual(requestObj.categories, tempRequestObj.categories) === false) {
-    //   const categoryListData = filterCategoryList(categoryList);
+    if (
+      requestObj.propertyInspectionStatus !==
+      tempRequestObj.propertyInspectionStatus
+    ) {
+      const inspectionStatus = requestObj.propertyInspectionStatus
+        ? requestObj.propertyInspectionStatus
+        : "<Empty>";
+      const tempInspectionStatus = tempRequestObj.propertyInspectionStatus
+        ? tempRequestObj.propertyInspectionStatus
+        : "<Empty>";
 
-    //   const categories = requestObj.categories
-    //     .map((cat) => {
-    //       const category = categoryListData.find((c) => c.value === cat);
-    //       return category ? category.name : "Unknown";
-    //     })
-    //     .join(", ");
+      changedData.push({
+        key: "Property Inspection Status",
+        oldValue: tempInspectionStatus,
+        newValue: inspectionStatus,
+      });
+    }
 
-    //   const tempCategories = tempRequestObj.categories
-    //     .map((cat) => {
-    //       const category = categoryListData.find((c) => c.value === cat);
-    //       return category ? category.name : "Unknown";
-    //     })
-    //     .join(", ");
+    if (
+      requestObj.propertyGrade !== tempRequestObj.propertyGrade &&
+      requestObj.propertyGrade
+    ) {
+      const propertyGrade = requestObj.propertyGrade
+        ? requestObj.propertyGrade
+        : "<Empty>";
+      const tempPropertyGrade = tempRequestObj.propertyGrade
+        ? tempRequestObj.propertyGrade
+        : "<Empty>";
 
-    //   changedData.push({
-    //     key: "Categories",
-    //     oldValue: tempCategories,
-    //     newValue: categories,
-    //   });
-    // }
+      changedData.push({
+        key: "Property Grade",
+        oldValue: tempPropertyGrade,
+        newValue: propertyGrade,
+      });
+    }
 
-    // if(requestObj.recommended !== tempRequestObj.recommended) {
-    //   const recommended = requestObj.recommended ? "Yes" : "No";
-    //   const tempRecommended = tempRequestObj.recommended ? "Yes" : "No";
+    if(requestObj.addressAssessmentNo !== tempRequestObj.addressAssessmentNo) {
+      changedData.push({
+        key: "Assessment Number",
+        oldValue: tempRequestObj.addressAssessmentNo
+          ? tempRequestObj.addressAssessmentNo
+          : "<Empty>",
+        newValue: requestObj.addressAssessmentNo,
+      });
+    }
 
-    //   changedData.push({
-    //     key: "Recommended",
-    //     oldValue: tempRecommended,
-    //     newValue: recommended,
-    //   });
-    // }
+    if(requestObj.addressStreetName !== tempRequestObj.addressStreetName) {
+      changedData.push({
+        key: "Street Name",
+        oldValue: tempRequestObj.addressStreetName
+          ? tempRequestObj.addressStreetName
+          : "<Empty>",
+        newValue: requestObj.addressStreetName,
+      });
+    }
 
-    // if (
-    //   requestObj.propertyInspectionStatus !==
-    //   tempRequestObj.propertyInspectionStatus
-    // ) {
-    //   const inspectionStatus = requestObj.propertyInspectionStatus
-    //     ? requestObj.propertyInspectionStatus
-    //     : "<Empty>";
-    //   const tempInspectionStatus = tempRequestObj.propertyInspectionStatus
-    //     ? tempRequestObj.propertyInspectionStatus
-    //     : "<Empty>";
+    if(requestObj.addressTown !== tempRequestObj.addressTown) {
+      changedData.push({
+        key: "Town",
+        oldValue: tempRequestObj.addressTown
+          ? tempRequestObj.addressTown
+          : "<Empty>",
+        newValue: requestObj.addressTown,
+      });
+    }
 
-    //   changedData.push({
-    //     key: "Property Inspection Status",
-    //     oldValue: tempInspectionStatus,
-    //     newValue: inspectionStatus,
-    //   });
-    // }
+    if(requestObj.isLocationCanShare !== tempRequestObj.isLocationCanShare) {
+      const isLocationCanShare = requestObj.isLocationCanShare ? "Yes" : "No";
+      const tempIsLocationCanShare = tempRequestObj.isLocationCanShare
+        ? "Yes"
+        : "No";
 
-    // if (
-    //   requestObj.propertyGrade !== tempRequestObj.propertyGrade &&
-    //   requestObj.propertyGrade
-    // ) {
-    //   const propertyGrade = requestObj.propertyGrade
-    //     ? requestObj.propertyGrade
-    //     : "<Empty>";
-    //   const tempPropertyGrade = tempRequestObj.propertyGrade
-    //     ? tempRequestObj.propertyGrade
-    //     : "<Empty>";
+      changedData.push({
+        key: "Location Sharing",
+        oldValue: tempIsLocationCanShare,
+        newValue: isLocationCanShare,
+      });
+    }
 
-    //   changedData.push({
-    //     key: "Property Grade",
-    //     oldValue: tempPropertyGrade,
-    //     newValue: propertyGrade,
-    //   });
-    // }
+    if(requestObj.locationVerified !== tempRequestObj.locationVerified) {
+      const locationVerified = requestObj.locationVerified ? "Yes" : "No";
+      const tempLocationVerified = tempRequestObj.locationVerified
+        ? "Yes"
+        : "No";
 
-    // if(requestObj.addressAssessmentNo !== tempRequestObj.addressAssessmentNo) {
-    //   changedData.push({
-    //     key: "Assessment Number",
-    //     oldValue: tempRequestObj.addressAssessmentNo
-    //       ? tempRequestObj.addressAssessmentNo
-    //       : "<Empty>",
-    //     newValue: requestObj.addressAssessmentNo,
-    //   });
-    // }
+      changedData.push({
+        key: "Location Verified",
+        oldValue: tempLocationVerified,
+        newValue: locationVerified,
+      });
+    }
 
-    // if(requestObj.addressStreetName !== tempRequestObj.addressStreetName) {
-    //   changedData.push({
-    //     key: "Street Name",
-    //     oldValue: tempRequestObj.addressStreetName
-    //       ? tempRequestObj.addressStreetName
-    //       : "<Empty>",
-    //     newValue: requestObj.addressStreetName,
-    //   });
-    // }
+    if(requestObj.dsDivision !== tempRequestObj.dsDivision) {
+      changedData.push({
+        key: "Local Authority Area",
+        oldValue: tempRequestObj.dsDivision
+          ? tempRequestObj.dsDivision
+          : "<Empty>",
+        newValue: requestObj.dsDivision,
+      });
+    }
 
-    // if(requestObj.addressTown !== tempRequestObj.addressTown) {
-    //   changedData.push({
-    //     key: "Town",
-    //     oldValue: tempRequestObj.addressTown
-    //       ? tempRequestObj.addressTown
-    //       : "<Empty>",
-    //     newValue: requestObj.addressTown,
-    //   });
-    // }
+    if(requestObj.approvedSurveyPlan !== tempRequestObj.approvedSurveyPlan) {
+      const approvedSurveyPlan = requestObj.approvedSurveyPlan
+        ? requestObj.approvedSurveyPlan
+        : "<Empty>";
+      const tempApprovedSurveyPlan = tempRequestObj.approvedSurveyPlan
+        ? tempRequestObj.approvedSurveyPlan
+        : "<Empty>";
 
-    // if(requestObj.dsDivision !== tempRequestObj.dsDivision) {
-    //   changedData.push({
-    //     key: "Local Authority Area",
-    //     oldValue: tempRequestObj.dsDivision
-    //       ? tempRequestObj.dsDivision
-    //       : "<Empty>",
-    //     newValue: requestObj.dsDivision,
-    //   });
-    // }
+      changedData.push({
+        key: "Approved Survey Plan",
+        oldValue: tempApprovedSurveyPlan,
+        newValue: approvedSurveyPlan,
+      });
+    }
 
-    // if(requestObj.approvedSurveyPlan !== tempRequestObj.approvedSurveyPlan) {
-    //   const approvedSurveyPlan = requestObj.approvedSurveyPlan
-    //     ? requestObj.approvedSurveyPlan
-    //     : "<Empty>";
-    //   const tempApprovedSurveyPlan = tempRequestObj.approvedSurveyPlan
-    //     ? tempRequestObj.approvedSurveyPlan
-    //     : "<Empty>";
+    if(requestObj.approvedDate !== tempRequestObj.approvedDate) {
+      const date = new Date(tempRequestObj.approvedDate);
+      const tempDate = new Date(requestObj.approvedDate);
+      changedData.push({
+        key: "Approved Date",
+        oldValue: `${date.getDate()}/${
+          date.getMonth() + 1
+        }/${date.getFullYear()}`,
+        newValue: `${tempDate.getDate()}/${
+          tempDate.getMonth() + 1
+        }/${tempDate.getFullYear()}`,
+      });
+    }
 
-    //   changedData.push({
-    //     key: "Approved Survey Plan",
-    //     oldValue: tempApprovedSurveyPlan,
-    //     newValue: approvedSurveyPlan,
-    //   });
-    // }
+    if(requestObj.permittedUse !== tempRequestObj.permittedUse) {
+      const permittedUse = requestObj.permittedUse
+        ? requestObj.permittedUse
+        : "<Empty>";
+      const tempPermittedUse = tempRequestObj.permittedUse
+        ? tempRequestObj.permittedUse
+        : "<Empty>";
 
-    // if(requestObj.approvedDate !== tempRequestObj.approvedDate) {
-    //   const date = new Date(tempRequestObj.approvedDate);
-    //   const tempDate = new Date(requestObj.approvedDate);
-    //   changedData.push({
-    //     key: "Approved Date",
-    //     oldValue: `${date.getDate()}/${
-    //       date.getMonth() + 1
-    //     }/${date.getFullYear()}`,
-    //     newValue: `${tempDate.getDate()}/${
-    //       tempDate.getMonth() + 1
-    //     }/${tempDate.getFullYear()}`,
-    //   });
-    // }
+      changedData.push({
+        key: "Permitted Use",
+        oldValue: tempPermittedUse,
+        newValue: permittedUse,
+      });
+    }
 
-    // if(requestObj.permittedUse !== tempRequestObj.permittedUse) {
-    //   const permittedUse = requestObj.permittedUse
-    //     ? requestObj.permittedUse
-    //     : "<Empty>";
-    //   const tempPermittedUse = tempRequestObj.permittedUse
-    //     ? tempRequestObj.permittedUse
-    //     : "<Empty>";
+    if(requestObj.landAreaPerch !== tempRequestObj.landAreaPerch) {
+      changedData.push({
+        key: "Extent (Perch)",
+        oldValue: tempRequestObj.landAreaPerch
+          ? tempRequestObj.landAreaPerch
+          : "<Empty>",
+        newValue: requestObj.landAreaPerch,
+      });
+    }
 
-    //   changedData.push({
-    //     key: "Permitted Use",
-    //     oldValue: tempPermittedUse,
-    //     newValue: permittedUse,
-    //   });
-    // }
+    // / CHanged
+    if(requestObj.landShape !== tempRequestObj.landShape) {
+      const landShape = requestObj.landShape
+        ? requestObj.landShape
+        : "<Empty>";
+      const tempLandShape = tempRequestObj.landShape
+        ? tempRequestObj.landShape
+        : "<Empty>";
 
-    // if(requestObj.landAreaPerch !== tempRequestObj.landAreaPerch) {
-    //   changedData.push({
-    //     key: "Land Area (Perches)",
-    //     oldValue: tempRequestObj.landAreaPerch
-    //       ? tempRequestObj.landAreaPerch
-    //       : "<Empty>",
-    //     newValue: requestObj.landAreaPerch,
-    //   });
-    // }
+      changedData.push({
+        key: "Land Shape",
+        oldValue: tempLandShape,
+        newValue: landShape,
+      });
+    }
+
+    if(requestObj.direction !== tempRequestObj.direction) {
+      const direction = requestObj.direction
+        ? requestObj.direction
+        : "<Empty>";
+      const tempDirection = tempRequestObj.direction
+        ? tempRequestObj.direction
+        : "<Empty>";
+
+      changedData.push({
+        key: "Direction",
+        oldValue: tempDirection,
+        newValue: direction,
+      });
+    }
+
+    if(requestObj.soilCondition !== tempRequestObj.soilCondition) {
+      const soilCondition = requestObj.soilCondition
+        ? requestObj.soilCondition
+        : "<Empty>";
+      const tempSoilCondition = tempRequestObj.soilCondition
+        ? tempRequestObj.soilCondition
+        : "<Empty>";
+
+      changedData.push({
+        key: "Soil Condition",
+        oldValue: tempSoilCondition,
+        newValue: soilCondition,
+      });
+    }
+
+    if(requestObj.accessRoad !== tempRequestObj.accessRoad) {
+      const accessRoad = requestObj.accessRoad
+        ? requestObj.accessRoad
+        : "<Empty>";
+      const tempAccessRoad = tempRequestObj.accessRoad
+        ? tempRequestObj.accessRoad
+        : "<Empty>";
+
+      changedData.push({
+        key: "Road Condition",
+        oldValue: tempAccessRoad,
+        newValue: accessRoad,
+      });
+    }
+
+    if(requestObj.roadWidth !== tempRequestObj.roadWidth) {
+      changedData.push({
+        key: "Road Width",
+        oldValue: tempRequestObj.roadWidth
+          ? tempRequestObj.roadWidth
+          : "<Empty>",
+        newValue: requestObj.roadWidth,
+      });
+    }
+
+    if(_.isEqual(requestObj.application, tempRequestObj.application) === false) {
+      const application = requestObj.application
+        ? requestObj.application
+        : "<Empty>";
+      const tempApplication = tempRequestObj.application
+        ? tempRequestObj.application
+        : "<Empty>";
+
+      changedData.push({
+        key: "Application",
+        oldValue: tempApplication,
+        newValue: application,
+      });
+    }
 
     if(requestObj.rentOrSell == 'SELL'){
-      // if(requestObj.pricePerPerchFormatted !== tempRequestObj.pricePerPerchFormatted) {
-      //   changedData.push({
-      //     key: "Price Per Perch",
-      //     oldValue: tempRequestObj.pricePerPerchFormatted
-      //       ? tempRequestObj.pricePerPerchFormatted
-      //       : "<Empty>",
-      //     newValue: requestObj.pricePerPerchFormatted,
-      //   });
-      // }
+      if(requestObj.houseAtLandValue !== tempRequestObj.houseAtLandValue) {
+        const houseAtLandValue = requestObj.houseAtLandValue
+          ? requestObj.houseAtLandValue
+          : "<Empty>";
+        const tempHouseAtLandValue = tempRequestObj.houseAtLandValue
+          ? tempRequestObj.houseAtLandValue
+          : "<Empty>";
 
-      // if(requestObj.totalValueFormatted !== tempRequestObj.totalValueFormatted) {
-      //   changedData.push({
-      //     key: "Total Value",
-      //     oldValue: tempRequestObj.totalValueFormatted
-      //       ? tempRequestObj.totalValueFormatted
-      //       : "<Empty>",
-      //     newValue: requestObj.totalValueFormatted,
-      //   });
-      // }
+        changedData.push({
+          key: "House at Land Value",
+          oldValue: tempHouseAtLandValue,
+          newValue: houseAtLandValue,
+        });
+      }
+    }
+
+    if(_.isEqual(requestObj.views, tempRequestObj.views) === false) {
+      const views = requestObj.views.length > 0
+        ? requestObj.views.map((view) => view.name).join(", ")
+        : "<Empty>";
+      const tempViews = tempRequestObj.views.length > 0
+        ? tempRequestObj.views.map((view) => view.name).join(", ")
+        : "<Empty>";
+
+      changedData.push({
+        key: "Views",
+        oldValue: tempViews,
+        newValue: views,
+      });
+    }
+
+
+    if(requestObj.neighbourhood !== tempRequestObj.neighbourhood) {
+      const neighbourhood = requestObj.neighbourhood
+        ? requestObj.neighbourhood
+        : "<Empty>";
+      const tempNeighbourhood = tempRequestObj.neighbourhood
+        ? tempRequestObj.neighbourhood
+        : "<Empty>";
+
+      changedData.push({
+        key: "Neighbourhood",
+        oldValue: tempNeighbourhood,
+        newValue: neighbourhood,
+      });
+    }
+
+    if(requestObj.noiseAndPopulation !== tempRequestObj.noiseAndPopulation) {
+      const noiseAndPopulation = requestObj.noiseAndPopulation
+        ? requestObj.noiseAndPopulation
+        : "<Empty>";
+      const tempNoiseAndPopulation = tempRequestObj.noiseAndPopulation
+        ? tempRequestObj.noiseAndPopulation
+        : "<Empty>";
+
+      changedData.push({
+        key: "Noise and Population",
+        oldValue: tempNoiseAndPopulation,
+        newValue: noiseAndPopulation,
+      });
+    }
+
+    if(requestObj.level !== tempRequestObj.level) {
+      const level = requestObj.level ? requestObj.level : "<Empty>";
+      const tempLevel = tempRequestObj.level ? tempRequestObj.level : "<Empty>";
+
+      changedData.push({
+        key: "Road Level",
+        oldValue: tempLevel,
+        newValue: level,
+      });
+    }
+
+    if(requestObj.level && requestObj.level !== 'Same as Road level'){
+      if(requestObj.levelDifference !== tempRequestObj.levelDifference) {
+        changedData.push({
+          key: "Level Difference",
+          oldValue: tempRequestObj.levelDifference
+            ? tempRequestObj.levelDifference
+            : "<Empty>",
+          newValue: requestObj.levelDifference,
+        });
+      }
+    }
+    
+    if(requestObj.floodRisk !== tempRequestObj.floodRisk) {
+      const floodRisk = requestObj.floodRisk ? "Yes" : "No";
+      const tempFloodRisk = tempRequestObj.floodRisk ? "Yes" : "No";
+
+      changedData.push({
+        key: "Flood Risk",
+        oldValue: tempFloodRisk,
+        newValue: floodRisk,
+      });
+    }
+
+    if(_.isEqual(requestObj.boundaries, tempRequestObj.boundaries) === false) {
+      const boundaries = requestObj.boundaries.length > 0
+        ? requestObj.boundaries.map((boundary) => boundary.name).join(", ")
+        : "<Empty>";
+      const tempBoundaries = tempRequestObj.boundaries.length > 0
+        ? tempRequestObj.boundaries.map((boundary) => boundary.name).join(", ")
+        : "<Empty>";
+
+      changedData.push({
+        key: "Boundaries",
+        oldValue: tempBoundaries,
+        newValue: boundaries,
+      });
+    }
+
+    if(requestObj.comment !== tempRequestObj.comment) {
+      changedData.push({
+        key: "Comment",
+        oldValue: tempRequestObj.comment
+          ? tempRequestObj.comment
+          : "<Empty>",
+        newValue: requestObj.comment,
+      });
+    }
+
+    if(_.isEqual(requestObj.utilitiesAndInfrastructure, tempRequestObj.utilitiesAndInfrastructure) === false) {
+      const utilitiesAndInfrastructure = requestObj.utilitiesAndInfrastructure
+        ? requestObj.utilitiesAndInfrastructure
+            .map((item) => item.name)
+            .join(", ")
+        : "<Empty>";
+      const tempUtilitiesAndInfrastructure =
+        tempRequestObj.utilitiesAndInfrastructure
+          ? tempRequestObj.utilitiesAndInfrastructure
+              .map((item) => item.name)
+              .join(", ")
+          : "<Empty>";
+
+      changedData.push({
+        key: "Utilities & Infrastructure",
+        oldValue: tempUtilitiesAndInfrastructure,
+        newValue: utilitiesAndInfrastructure,
+      });
+    }
+
+    if(requestObj.rentOrSell == 'SELL'){
+      if(requestObj.pricePerPerchFormatted !== tempRequestObj.pricePerPerchFormatted) {
+        changedData.push({
+          key: "Price Per Perch",
+          oldValue: tempRequestObj.pricePerPerchFormatted
+            ? tempRequestObj.pricePerPerchFormatted
+            : "<Empty>",
+          newValue: requestObj.pricePerPerchFormatted,
+        });
+      }
+
+      if(requestObj.totalValueFormatted !== tempRequestObj.totalValueFormatted) {
+        changedData.push({
+          key: "Total Value",
+          oldValue: tempRequestObj.totalValueFormatted
+            ? tempRequestObj.totalValueFormatted
+            : "<Empty>",
+          newValue: requestObj.totalValueFormatted,
+        });
+      }
 
       if(requestObj.sellInformation.priceFormatted !== tempRequestObj.sellInformation.priceFormatted) {
         changedData.push({
@@ -1619,79 +2733,382 @@ class PropertyValidation {
           newValue: requestObj.sellInformation.priceFormatted,
         });
       }
+
+      if(requestObj.sellInformation.negotiable !== tempRequestObj.sellInformation.negotiable) {
+        const negotiable = requestObj.sellInformation.negotiable ? "Yes" : "No";
+        const tempNegotiable = tempRequestObj.sellInformation.negotiable
+          ? "Yes"
+          : "No";
+
+        changedData.push({
+          key: "Price Negotiable",
+          oldValue: tempNegotiable,
+          newValue: negotiable,
+        });
+      }
+
+      if(requestObj.sellInformation.currencyType !== tempRequestObj.sellInformation.currencyType) {
+        const currencyType = requestObj.sellInformation.currencyType
+          ? requestObj.sellInformation.currencyType
+          : "<Empty>";
+        const tempCurrencyType = tempRequestObj.sellInformation.currencyType
+          ? tempRequestObj.sellInformation.currencyType
+          : "<Empty>";
+
+        changedData.push({
+          key: "Currency Type",
+          oldValue: tempCurrencyType,
+          newValue: currencyType,
+        });
+      }
+
+      if(requestObj.sellInformation.currencyValueFormatted !== tempRequestObj.sellInformation.currencyValueFormatted) {
+        changedData.push({
+          key: "Currency Value",
+          oldValue: tempRequestObj.sellInformation.currencyValueFormatted
+            ? tempRequestObj.sellInformation.currencyValueFormatted
+            : "<Empty>",
+          newValue: requestObj.sellInformation.currencyValueFormatted,
+        });
+      }
+
+    } else if(requestObj.rentOrSell == 'RENT') {
+      if(requestObj.rentInformation.onlyForeigners !== tempRequestObj.rentInformation.onlyForeigners) {
+        const onlyForeigners = requestObj.rentInformation.onlyForeigners
+          ? "Yes"
+          : "No";
+        const tempOnlyForeigners = tempRequestObj.rentInformation.onlyForeigners
+          ? "Yes"
+          : "No";
+
+        changedData.push({
+          key: "Only Foreigners",
+          oldValue: tempOnlyForeigners,
+          newValue: onlyForeigners,
+        });
+      }
+
+      if(requestObj.rentInformation.minimumTermMonths !== tempRequestObj.rentInformation.minimumTermMonths) {
+        changedData.push({
+          key: "Minimum Term (Months)",
+          oldValue: tempRequestObj.rentInformation.minimumTermMonths
+            ? tempRequestObj.rentInformation.minimumTermMonths
+            : "<Empty>",
+          newValue: requestObj.rentInformation.minimumTermMonths,
+        });
+      }
+
+      if(requestObj.rentInformation.rentInAdvanceMonth !== tempRequestObj.rentInformation.rentInAdvanceMonth) {
+        changedData.push({
+          key: "Rent in Advance (Months)",
+          oldValue: tempRequestObj.rentInformation.rentInAdvanceMonth
+            ? tempRequestObj.rentInformation.rentInAdvanceMonth
+            : "<Empty>",
+          newValue: requestObj.rentInformation.rentInAdvanceMonth,
+        });
+      }
+
+      if(requestObj.rentInformation.securityDepositFormatted !== tempRequestObj.rentInformation.securityDepositFormatted) {
+        changedData.push({
+          key: "Security Deposit",
+          oldValue: tempRequestObj.rentInformation.securityDepositFormatted
+            ? tempRequestObj.rentInformation.securityDepositFormatted
+            : "<Empty>",
+          newValue: requestObj.rentInformation.securityDepositFormatted,
+        });
+      }
+
+      if(requestObj.rentInformation.securityDepositMonths !== tempRequestObj.rentInformation.securityDepositMonths) {
+        changedData.push({
+          key: "Security Deposit (Months)",
+          oldValue: tempRequestObj.rentInformation.securityDepositMonths
+            ? tempRequestObj.rentInformation.securityDepositMonths
+            : "<Empty>",
+          newValue: requestObj.rentInformation.securityDepositMonths,
+        });
+      }
+
+      if(requestObj.rentInformation.rentFeeFormatted !== tempRequestObj.rentInformation.rentFeeFormatted) {
+        changedData.push({
+          key: "Rent Fee Amount",
+          oldValue: tempRequestObj.rentInformation.rentFeeFormatted
+            ? tempRequestObj.rentInformation.rentFeeFormatted
+            : "<Empty>",
+          newValue: requestObj.rentInformation.rentFeeFormatted,
+        });
+      }
+
+      if(requestObj.rentInformation.negotiable !== tempRequestObj.rentInformation.negotiable) {
+        const negotiable = requestObj.rentInformation.negotiable ? "Yes" : "No";
+        const tempNegotiable = tempRequestObj.rentInformation.negotiable
+          ? "Yes"
+          : "No";
+
+        changedData.push({
+          key: "Rent Fee Negotiable",
+          oldValue: tempNegotiable,
+          newValue: negotiable,
+        });
+      }
+
+      if(requestObj.rentInformation.invoiceFeeFormatted !== tempRequestObj.rentInformation.invoiceFeeFormatted) {
+        changedData.push({
+          key: "Invoice Fee",
+          oldValue: tempRequestObj.rentInformation.invoiceFeeFormatted
+            ? tempRequestObj.rentInformation.invoiceFeeFormatted
+            : "<Empty>",
+          newValue: requestObj.rentInformation.invoiceFeeFormatted,
+        });
+      }
+
     }
 
-    // // CHanged
-    // if(requestObj.landShape !== tempRequestObj.landShape) {
-    //   const landShape = requestObj.landShape
-    //     ? requestObj.landShape
-    //     : "<Empty>";
-    //   const tempLandShape = tempRequestObj.landShape
-    //     ? tempRequestObj.landShape
-    //     : "<Empty>";
+    if(requestObj.sameAsOwner !== tempRequestObj.sameAsOwner) {
+      const sameAsOwner = requestObj.sameAsOwner ? "Yes" : "No";
+      const tempSameAsOwner = tempRequestObj.sameAsOwner ? "Yes" : "No";
 
-    //   changedData.push({
-    //     key: "Land Shape",
-    //     oldValue: tempLandShape,
-    //     newValue: landShape,
-    //   });
-    // }
+      changedData.push({
+        key: "Contact Person Details for Inspection : Same as Owner",
+        oldValue: tempSameAsOwner,
+        newValue: sameAsOwner,
+      });
+    }
 
-    // if(requestObj.direction !== tempRequestObj.direction) {
-    //   const direction = requestObj.direction
-    //     ? requestObj.direction
-    //     : "<Empty>";
-    //   const tempDirection = tempRequestObj.direction
-    //     ? tempRequestObj.direction
-    //     : "<Empty>";
+    if(requestObj.keyIsAvailable !== tempRequestObj.keyIsAvailable) {
+      const requestObjkeyIsAvailable = requestObj.keyIsAvailable
+        ? "Yes"
+        : "<Empty>";
+      const tempRequestObjkeyIsAvailable = tempRequestObj.keyIsAvailable
+        ? "Yes"
+        : "<Empty>";
 
-    //   changedData.push({
-    //     key: "Direction",
-    //     oldValue: tempDirection,
-    //     newValue: direction,
-    //   });
-    // }
+      changedData.push({
+        key: "Contact Person Details for Inspection : Key is With Us",
+        oldValue: tempRequestObjkeyIsAvailable,
+        newValue: requestObjkeyIsAvailable,
+      });
+    }
 
-    // if(requestObj.soilCondition !== tempRequestObj.soilCondition) {
-    //   const soilCondition = requestObj.soilCondition
-    //     ? requestObj.soilCondition
-    //     : "<Empty>";
-    //   const tempSoilCondition = tempRequestObj.soilCondition
-    //     ? tempRequestObj.soilCondition
-    //     : "<Empty>";
+    if(requestObj.unaccompaniedViewingPermitted !== tempRequestObj.unaccompaniedViewingPermitted) {
+      changedData.push({
+        key: "Unaccompanied Viewing Permitted",
+        oldValue: tempRequestObj.unaccompaniedViewingPermitted
+          ? "Yes"
+          : "<Empty>",
+        newValue: requestObj.unaccompaniedViewingPermitted
+          ? "Yes"
+          : "<Empty>",
+      });
+    }
 
-    //   changedData.push({
-    //     key: "Soil Condition",
-    //     oldValue: tempSoilCondition,
-    //     newValue: soilCondition,
-    //   });
-    // }
+    if(requestObj.inspectionPersonName !== tempRequestObj.inspectionPersonName) {
+      changedData.push({
+        key: "Inspection Person Name",
+        oldValue: tempRequestObj.inspectionPersonName
+          ? tempRequestObj.inspectionPersonName
+          : "<Empty>",
+        newValue: requestObj.inspectionPersonName,
+      });
+    }
 
-    // if(requestObj.accessRoad !== tempRequestObj.accessRoad) {
-    //   const accessRoad = requestObj.accessRoad
-    //     ? requestObj.accessRoad
-    //     : "<Empty>";
-    //   const tempAccessRoad = tempRequestObj.accessRoad
-    //     ? tempRequestObj.accessRoad
-    //     : "<Empty>";
+    if(requestObj.inspectionPersonContact !== tempRequestObj.inspectionPersonContact) {
+      changedData.push({
+        key: "Inspection Person Contact",
+        oldValue: tempRequestObj.inspectionPersonContact
+          ? tempRequestObj.inspectionPersonContact
+          : "<Empty>",
+        newValue: requestObj.inspectionPersonContact,
+      });
+    }
 
-    //   changedData.push({
-    //     key: "Road Condition",
-    //     oldValue: tempAccessRoad,
-    //     newValue: accessRoad,
-    //   });
-    // }
+    if(requestObj.inspectionInstruction !== tempRequestObj.inspectionInstruction) {
+      changedData.push({
+        key: "Inspection Person Instruction",
+        oldValue: tempRequestObj.inspectionInstruction
+          ? tempRequestObj.inspectionInstruction
+          : "<Empty>",
+        newValue: requestObj.inspectionInstruction,
+      });
+    }
 
-    // if(requestObj.roadWidth !== tempRequestObj.roadWidth) {
-    //   changedData.push({
-    //     key: "Road Width",
-    //     oldValue: tempRequestObj.roadWidth
-    //       ? tempRequestObj.roadWidth
-    //       : "<Empty>",
-    //     newValue: requestObj.roadWidth,
-    //   });
-    // }
+    if(_.isEqual(requestObj.landmarks, tempRequestObj.landmarks) === false) {
+      const landmarks =
+        requestObj.landmarks.length > 0
+          ? requestObj.landmarks
+              .map((landmark) => `${landmark.name} : ${landmark.distance}`)
+              .join(", ")
+          : "<Empty>";
+      const tempLandmarks =
+        tempRequestObj.landmarks.length > 0
+          ? tempRequestObj.landmarks
+              .map((landmark) => `${landmark.name} : ${landmark.distance}`)
+              .join(", ")
+          : "<Empty>";
 
+      changedData.push({
+        key: "Landmarks",
+        oldValue: tempLandmarks,
+        newValue: landmarks,
+      });
+    }
+
+    if(_.isEqual(requestObj.towns, tempRequestObj.towns) === false) {
+      const towns =
+        requestObj.towns.length > 0
+          ? requestObj.towns
+              .map((town) => `${town.name} : ${town.distance}`)
+              .join(", ")
+          : "<Empty>";
+      const tempTowns =
+        tempRequestObj.towns.length > 0
+          ? tempRequestObj.towns
+              .map((town) => `${town.name} : ${town.distance}`)
+              .join(", ")
+          : "<Empty>";
+
+      changedData.push({
+        key: "Towns",
+        oldValue: tempTowns,
+        newValue: towns,
+      });
+    }
+
+    if(_.isEqual(requestObj.busStops, tempRequestObj.busStops) === false) {
+      const busStops =
+        requestObj.busStops.length > 0
+          ? requestObj.busStops
+              .map((busStop) => `${busStop.name} : ${busStop.distance}`)
+              .join(", ")
+          : "<Empty>";
+      const tempBusStops =
+        tempRequestObj.busStops.length > 0
+          ? tempRequestObj.busStops
+              .map((busStop) => `${busStop.name} : ${busStop.distance}`)
+              .join(", ")
+          : "<Empty>";
+
+      changedData.push({
+        key: "Bus Stops",
+        oldValue: tempBusStops,
+        newValue: busStops,
+      });
+    }
+
+    if (
+      _.isEqual(requestObj.railwayStations, tempRequestObj.railwayStations) ===
+      false
+    ) {
+      const railwayStations =
+        requestObj.railwayStations.length > 0
+          ? requestObj.railwayStations
+              .map((stations) => `${stations.name} : ${stations.distance}`)
+              .join(", ")
+          : "<Empty>";
+      const tempRailwayStations =
+        tempRequestObj.railwayStations.length > 0
+          ? tempRequestObj.railwayStations
+              .map((stations) => `${stations.name} : ${stations.distance}`)
+              .join(", ")
+          : "<Empty>";
+
+      changedData.push({
+        key: "Railway Stations",
+        oldValue: tempRailwayStations,
+        newValue: railwayStations,
+      });
+    }
+
+    if (
+      _.isEqual(requestObj.metroStations, tempRequestObj.metroStations) ===
+      false
+    ) {
+      const metroStations =
+        requestObj.metroStations.length > 0
+          ? requestObj.metroStations
+              .map((stations) => `${stations.name} : ${stations.distance}`)
+              .join(", ")
+          : "<Empty>";
+      const tempMetroStations =
+        tempRequestObj.metroStations.length > 0
+          ? tempRequestObj.metroStations
+              .map((stations) => `${stations.name} : ${stations.distance}`)
+              .join(", ")
+          : "<Empty>";
+
+      changedData.push({
+        key: "Metro Stations",
+        oldValue: tempMetroStations,
+        newValue: metroStations,
+      });
+    }
+
+    if(requestObj.uniqueSellingProposition !== tempRequestObj.uniqueSellingProposition) {
+      changedData.push({
+        key: "Unique Selling Proposition",
+        oldValue: tempRequestObj.uniqueSellingProposition
+          ? tempRequestObj.uniqueSellingProposition
+          : "<Empty>",
+        newValue: requestObj.uniqueSellingProposition,
+      });
+    }
+
+    if(requestObj.technicalBrandedFeatures !== tempRequestObj.technicalBrandedFeatures) {
+      changedData.push({
+        key: "Technical Branded Features",
+        oldValue: tempRequestObj.technicalBrandedFeatures
+          ? tempRequestObj.technicalBrandedFeatures
+          : "<Empty>",
+        newValue: requestObj.technicalBrandedFeatures,
+      });
+    }
+
+    if(requestObj.aestheticDesignFeatures !== tempRequestObj.aestheticDesignFeatures) {
+      changedData.push({
+        key: "Aesthetic Design Features",
+        oldValue: tempRequestObj.aestheticDesignFeatures
+          ? tempRequestObj.aestheticDesignFeatures
+          : "<Empty>",
+        newValue: requestObj.aestheticDesignFeatures,
+      });
+    }
+
+    if(requestObj.inspectionArrangements !== tempRequestObj.inspectionArrangements) {
+      changedData.push({
+        key: "Inspection Arrangements",
+        oldValue: tempRequestObj.inspectionArrangements
+          ? tempRequestObj.inspectionArrangements
+          : "<Empty>",
+        newValue: requestObj.inspectionArrangements,
+      });
+    }
+
+    if(requestObj.data.promotionItems && requestObj.data.tempRequestObj){
+      
+      if(_.isEqual(requestObj.promotionItems, tempRequestObj.promotionItems) === false) {
+        const promotionItems = requestObj.promotionItems
+          .map((item) => item.name)
+          .join(", ");
+        const tempPromotionItems = tempRequestObj.promotionItems
+          .map((item) => item.name)
+          .join(", ");
+  
+        changedData.push({
+          key: "Promotion Items",
+          oldValue: tempPromotionItems,
+          newValue: promotionItems,
+        });
+      }
+    }
+
+    if(requestObj.description !== tempRequestObj.description) {
+      changedData.push({
+        key: "Comment",
+        oldValue: tempRequestObj.description
+          ? tempRequestObj.description
+          : "<Empty>",
+        newValue: requestObj.description,
+      });
+    }
 
 
 

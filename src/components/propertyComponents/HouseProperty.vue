@@ -6186,9 +6186,9 @@ export default {
         const comment = this.changedData
           .map(
             (item) =>
-              `${item.key} changed from ${item.oldValue} to ${item.newValue}`
+              `${item.key} changed from ${item.oldValue ?? '---'} ⟶ ${item.newValue}`
           )
-          .join(", \n");
+          .join(", \n \n");
 
         this.createCommunicationTrail(
           action,
