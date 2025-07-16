@@ -5858,7 +5858,11 @@
                 style="min-height: 200px"
                 :read-only="!canUpdate"
               /> -->
-              <TipTap v-model="editorHtml" :readOnlyEditor="!canUpdate" @update:text="editorText = $event" />
+              <TipTap
+                v-model="editorHtml"
+                :readOnlyEditor="!canUpdate"
+                @update:text="editorText = $event"
+              />
             </div>
           </div>
         </v-form>
@@ -5931,8 +5935,7 @@
           variant="flat"
           rounded
           @click="saveChangesEmail"
-          :disabled="!isValidEmail(agentEmail) || !isGoogleLoggedIn "
-          
+          :disabled="!isValidEmail(agentEmail) || !isGoogleLoggedIn"
         >
           Add
         </v-btn>
@@ -6244,9 +6247,7 @@
     :readOnlyEditor="true"
     :items="selectedItem"
   /> -->
-  <LoadingComponent
-        :loadingText="'Please Wait...'"
-        :loading="loading" />
+  <LoadingComponent :loadingText="'Please Wait...'" :loading="loading" />
 </template>
 
 <script>
@@ -6462,7 +6463,6 @@ export default {
       isDateTimesChanged: false,
       isCarriersChanged: false,
       onloadDatetimes: [],
-      
     };
   },
   props: {
@@ -6478,7 +6478,7 @@ export default {
   },
   computed: {
     ...mapGetters(["getUser"]),
-    isGoogleLoggedIn(){
+    isGoogleLoggedIn() {
       return sessionStorage.getItem("loggedIn") == "true";
     },
     isPromotionChanged() {
@@ -6762,8 +6762,6 @@ export default {
     }
     if (this.propertyDetailObj.attachedPhotos) {
       this.propertyImages = this.propertyDetailObj.attachedPhotos;
-
-      
     }
     //console.log("Pre item publishTime", this.item.publishTime);
     //this.promotionObj = this.item;
@@ -6798,7 +6796,7 @@ export default {
     //   "close-property-detail-navigation-drawer",
     //   this.closeNavigationDrawer
     // );
-    // EventBus.on("refresh-after-share-child-component", this.refresh);
+    EventBus.on("loading-occured", this.handLoading);
   },
   beforeUnmount() {
     window.removeEventListener("resize", this.handleResize);
@@ -7035,7 +7033,10 @@ export default {
             this.$emit("Unsaved-changes", false);
             EventBus.emit("Unsaved-changes", false);
             EventBus.emit("Unsaved-changes-promo", false);
-            EventBus.emit("promotion-unsaved-changes-to-complete-button", false);
+            EventBus.emit(
+              "promotion-unsaved-changes-to-complete-button",
+              false
+            );
             // this.deletedAttachments.forEach((element) => {
             //   this.deleteDocument(element);
             // });
@@ -7212,7 +7213,10 @@ export default {
             this.$emit("Unsaved-changes", false);
             EventBus.emit("Unsaved-changes", false);
             EventBus.emit("Unsaved-changes-promo", false);
-            EventBus.emit("promotion-unsaved-changes-to-complete-button", false);
+            EventBus.emit(
+              "promotion-unsaved-changes-to-complete-button",
+              false
+            );
 
             //this.selectedTab = this.promotionObj.promotionId
           },
@@ -7291,12 +7295,15 @@ export default {
             // });
             //this.finalImage = [];
 
-             //this.getPromotion();
+            //this.getPromotion();
 
             this.$emit("Unsaved-changes", false);
             EventBus.emit("Unsaved-changes", false);
             EventBus.emit("Unsaved-changes-promo", false);
-            EventBus.emit("promotion-unsaved-changes-to-complete-button", false);
+            EventBus.emit(
+              "promotion-unsaved-changes-to-complete-button",
+              false
+            );
             //this.finalImage = [];
             //this.selectedTab = this.promotionObj.promotionId
           },
@@ -7842,7 +7849,10 @@ export default {
             this.$emit("Unsaved-changes", false);
             EventBus.emit("Unsaved-changes", false);
             EventBus.emit("Unsaved-changes-promo", false);
-            EventBus.emit("promotion-unsaved-changes-to-complete-button", false);
+            EventBus.emit(
+              "promotion-unsaved-changes-to-complete-button",
+              false
+            );
             this.$emit("updatePromotionsList", "DELETE OCCURED");
             this.isAdContentTextChanged = false;
             this.isScheduleChanged = false;
@@ -8128,13 +8138,13 @@ export default {
       );
     },
     checkIsPropertyImage() {
-      this.propertyImages.forEach(proImage => {
+      this.propertyImages.forEach((proImage) => {
         const isPropertyImage = this.promotionObj.adContent.attachments.some(
-            (att) => proImage.documentId === att.documentId
-          );
-          if(isPropertyImage) {
-            this.selectedPropertyImages.push(proImage);
-          }
+          (att) => proImage.documentId === att.documentId
+        );
+        if (isPropertyImage) {
+          this.selectedPropertyImages.push(proImage);
+        }
       });
     },
     getReadablePublishTime(timeStamp) {
@@ -8394,14 +8404,14 @@ export default {
       );
       this.deletedAttachments.push(item);
       //this.propertyImages.forEach(proImage => {
-        const isPropertyImage = this.propertyImages.some(
-            (proImage) => proImage.documentId === item.documentId
-          );
-          if(isPropertyImage) {
-            this.selectedPropertyImages = this.selectedPropertyImages.filter(
-      (proImage) => proImage.documentId !== item.documentId
-    );
-          }
+      const isPropertyImage = this.propertyImages.some(
+        (proImage) => proImage.documentId === item.documentId
+      );
+      if (isPropertyImage) {
+        this.selectedPropertyImages = this.selectedPropertyImages.filter(
+          (proImage) => proImage.documentId !== item.documentId
+        );
+      }
       //});
     },
     deleteFinalImageTemp(item) {
@@ -8414,7 +8424,6 @@ export default {
       this.deletedAttachments.push(item);
     },
     createDocument(file) {
-      
       let formData = new FormData();
       // formData.append("referenceId", this.detailObj.pid);
       // formData.append("name", this.documentName);
@@ -8442,13 +8451,12 @@ export default {
             console.log("event send", response.data);
             console.log("Got DocumentId", this.documentId);
             EventBus.emit("new-document-upload-data-emitted", response.data);
-            
+
             //this.resetData();
             this.loading = false;
           }
         },
         (error) => {
-          
           this.Alert.error(
             error.response
               ? error.response.data.fault.description
@@ -8526,7 +8534,6 @@ export default {
           }
         },
         (error) => {
-          
           this.Alert.error(
             error.response
               ? error.response.data.fault.description
@@ -8637,47 +8644,47 @@ export default {
     },
     addPropertyImageToAttchments() {
       // Add selected images if not already in attachments
-  this.selectedPropertyImages.forEach((item) => {
-    const exists = this.attachments.some(
-      (attachment) => attachment.documentId === item.documentId
-    );
+      this.selectedPropertyImages.forEach((item) => {
+        const exists = this.attachments.some(
+          (attachment) => attachment.documentId === item.documentId
+        );
 
-    if (!exists) {
-      console.log("Adding new item:", item);
-      this.attachments.push(item);
-      this.isattachnemt = true;
-    } else {
-      console.log("Item already exists, skipping:", item);
-    }
-  });
+        if (!exists) {
+          console.log("Adding new item:", item);
+          this.attachments.push(item);
+          this.isattachnemt = true;
+        } else {
+          console.log("Item already exists, skipping:", item);
+        }
+      });
 
-  // Remove attachments that:
-  // - Are property images
-  // - BUT not in selectedPropertyImages
-  for (let i = this.attachments.length - 1; i >= 0; i--) {
-    const attachment = this.attachments[i];
+      // Remove attachments that:
+      // - Are property images
+      // - BUT not in selectedPropertyImages
+      for (let i = this.attachments.length - 1; i >= 0; i--) {
+        const attachment = this.attachments[i];
 
-    let isPropertyImage = false;
-    this.propertyImages.forEach((image) => {
-      if (image.documentId === attachment.documentId) {
-        isPropertyImage = true;
+        let isPropertyImage = false;
+        this.propertyImages.forEach((image) => {
+          if (image.documentId === attachment.documentId) {
+            isPropertyImage = true;
+          }
+        });
+
+        let isSelectedPropertyImage = false;
+        this.selectedPropertyImages.forEach((selected) => {
+          if (selected.documentId === attachment.documentId) {
+            isSelectedPropertyImage = true;
+          }
+        });
+
+        if (isPropertyImage && !isSelectedPropertyImage) {
+          console.log("Removing attachment:", attachment);
+          this.attachments.splice(i, 1);
+        }
       }
-    });
 
-    let isSelectedPropertyImage = false;
-    this.selectedPropertyImages.forEach((selected) => {
-      if (selected.documentId === attachment.documentId) {
-        isSelectedPropertyImage = true;
-      }
-    });
-
-    if (isPropertyImage && !isSelectedPropertyImage) {
-      console.log("Removing attachment:", attachment);
-      this.attachments.splice(i, 1);
-    }
-  }
-
-  this.viewPropertyImagesDialog = false;
+      this.viewPropertyImagesDialog = false;
     },
 
     handleSelection(item, isSelected) {
@@ -9795,7 +9802,6 @@ export default {
       } else {
         this.Alert.error("No images found!", true);
       }
-      
     },
 
     getProperty() {
@@ -10020,6 +10026,9 @@ export default {
       }
 
       this.isCarriersChanged = false;
+    },
+    handLoading(value) {
+      this.loading = value;
     },
     // getIsPromotionChanged() {
     //   if (this.isUnsavedPromotion) {
