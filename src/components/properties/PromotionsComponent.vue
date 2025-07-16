@@ -138,7 +138,7 @@
                               View Summary
                             </v-btn>
                             <v-spacer></v-spacer>
-                            <v-btn
+                            <v-btn v-if="item.promotionPlanId != 1 && promotionsList && promotionsList.length != 0"
                               @click="updateStatus(item)"
                               :disabled="!(n == promotionPlansList.length - 1) || isCompletedButtonDisabled"
                               :color="primaryColor"

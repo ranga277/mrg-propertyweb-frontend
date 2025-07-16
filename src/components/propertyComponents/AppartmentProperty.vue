@@ -367,7 +367,6 @@
                         variant="outlined"
                         bg-color="white"
                         hide-details
-                        @update:modelValue="sourceChanged"
                         :rules="requiredRule"
                         required
                       ></v-select>
@@ -3162,6 +3161,7 @@ import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json"
 import ApartmentProjectInfo from "@/components/properties/ProjectInfo/ApartmentProjectInfo.vue";
 import currencyCodes from "currency-codes";
 import AddItemDialog from "@/components/AddItemDialogComponent.vue";
+import PropertyValidation from "@/utils/PropertyValidation.js";
 
 export default {
   data() {
@@ -3325,6 +3325,7 @@ export default {
       sellerObj: {},
       // prevPromotionalTargetBudget: 0,
       // prevPromotionDeadline: null,
+      tempRequestObj: {},
     };
   },
   mounted() {
@@ -3765,6 +3766,7 @@ export default {
         options,
         (res) => {
           this.requestObj = res.data;
+          this.tempRequestObj = JSON.parse(JSON.stringify(this.requestObj));
           if (this.id != "x") {
             this.getSeller(this.requestObj.sellerId);
           }
@@ -3873,6 +3875,7 @@ export default {
               this.getAgent(this.requestObj.rentAgentId, "RENT");
             }
           }
+          this.tempRequestObj = JSON.parse(JSON.stringify(this.requestObj));
           this.setProcessing(false);
         },
         (err) => {
@@ -3984,6 +3987,7 @@ export default {
             //   const time = Math.floor(new Date().getTime() / 1000);
             //   this.createCommunicationTrail(type, comment, time);
             // }
+            this.validateAllData();
             this.goToBackPage();
             this.setProcessing(false);
           },
@@ -5223,18 +5227,18 @@ export default {
         this.commissionAgreementInformedMethodError = false;
       }
     },
-    createCommunicationTrail(type, comment, time) {
+    createCommunicationTrail(action, comment, time, { type = "Self" } = {}) {
       this.setProcessing(true);
       const options = {
         data: {
           propertyId: this.requestObj.pid,
-          type: "Self",
+          type: type,
           // ownerId: this.propertyDetailObj.sellerId,
 
           // ownerName: this.propertyDetailObj.sellerName,
           ownerId: this.getUser.id,
           ownerName: this.getUserDetails.fullName,
-          action: type,
+          action: action,
           comment: comment,
           actionAt: time,
           attachments: [],
@@ -5344,6 +5348,77 @@ export default {
       // const commonFunctions = new CommonFunctions();
       return CommonFunctions.getReadableDateTime(timestamp);
     },
+    validateAllData() {
+      let changedData = [];
+
+      const validation = new PropertyValidation(
+        "APARTMENT",
+      );
+
+      try {
+        changedData = validation.validateApartment(
+          this.requestObj,
+          this.tempRequestObj,
+          {
+            filterCategoryList: this.filterCategoryList,
+            applicationList: [],
+            conditionList: [],
+            directionList: [],
+            solarTypeList: [],
+            categoryList: []
+          }
+        );
+
+        this.changedData = changedData;
+
+        // --------------------------
+        let price;
+
+        if (this.requestObj.rentOrSell == 'SELL') {
+          price = this.changedData.filter((e) => e.key === "Price");
+        } else {
+          price = this.changedData.filter((e) => e.key === "Rent Fee");
+        }
+
+        this.changedData = this.changedData.filter((e) => e.key !== "Price" && e.key !== "Rent Fee");
+
+        console.log('price', price, '\n ->', this.changedData);
+
+        if (this.changedData.length > 0) {
+          const action = "Property Details Updated";
+          const comment = this.changedData.map(
+            (item) => `${item.key} changed from ${item.oldValue ?? '---'} ⟶ ${item.newValue}`
+          ).join(", \n \n");
+
+          this.createCommunicationTrail(
+            action,
+            comment,
+            Math.floor(new Date().getTime() / 1000),
+            { type: "System" }
+          );
+        }
+
+
+        if (price.length > 0) {
+
+          const action = this.requestObj.rentOrSell == 'SELL' ? "Price Changed" : "Rent Fee Changed";
+          const comment = `${this.requestObj.rentOrSell == 'SELL' ? 'Price' : 'Rent Fee'} changed from ${price[0].oldValue} to ${price[0].newValue}`;
+
+          this.createCommunicationTrail(
+            action,
+            comment,
+            Math.floor(new Date().getTime() / 1000),
+            { type: "System" }
+          );
+
+        }
+
+      } catch (error) {
+        console.error("Validation error:", error);
+        this.Alert.error("Validation failed: " + error.message, true);
+      }
+
+    }
   },
 };
 </script>
