@@ -104,7 +104,7 @@
                                 <h3>Inventory Items </h3>
                                 <v-btn variant="outlined" color="primary" class="ml-3"
                                     @click="openAddEditInventoryItemDialog(inventoryDialogTypes.ADD)">
-                                    <v-icon>mdi-plus</v-icon> Image
+                                    <v-icon>mdi-plus</v-icon> Item
                                 </v-btn>
                             </v-row>
                         </v-col>
@@ -284,7 +284,7 @@
 
                                     <v-row>
                                         <v-text-field density="compact" variant="outlined" :rules="rules.required"
-                                            hide-details v-model="selectedInventoryObject.name" label="Name" />
+                                            hide-details v-model="selectedInventoryObject.name" label="Item" />
                                     </v-row>
                                     <v-row class="pt-3" align="center">
                                         <v-autocomplete :items="locationItems"
