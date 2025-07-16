@@ -3373,10 +3373,10 @@ export default {
     addBuyerAppointment() {
 
       this.initializeGapi();
-
+     
       this.openPanel = 1;
       this.showEntryPopup( this.entryPopupTypesEnums.APPOINTMENT_POPUP);
-      console.log(this.calendarList);
+    
       // this.appointmentCount++;
       this.addAppointmet = true;
     },
@@ -5022,6 +5022,7 @@ Tenant's Remarks:
           );
           console.log("tempEntryObject", this.tempEntryObject);
           this.showAppointmentPopup = true;
+           this.getWorkFlows("appointment");
           break;
         case this.entryPopupTypesEnums.OFFER_POPUP:
           this.tempEntryObject = JSON.parse(
