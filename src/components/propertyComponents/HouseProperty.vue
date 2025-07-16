@@ -6186,7 +6186,7 @@ export default {
         const comment = this.changedData
           .map(
             (item) =>
-              `${item.key} changed from ${item.oldValue ?? '---'} ⟶ ${item.newValue}`
+              `${item.key} changed from ${item.oldValue ?? '---'} ⮕ ${item.newValue}`
           )
           .join(", \n \n");
 
