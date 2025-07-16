@@ -5387,7 +5387,7 @@ export default {
         if (this.changedData.length > 0) {
           const action = "Property Details Updated";
           const comment = this.changedData.map(
-            (item) => `${item.key} changed from ${item.oldValue ?? '---'} ⟶ ${item.newValue}`
+            (item) => `${item.key} changed from ${item.oldValue ?? '---'} ⮕ ${item.newValue}`
           ).join(", \n \n");
 
           this.createCommunicationTrail(
