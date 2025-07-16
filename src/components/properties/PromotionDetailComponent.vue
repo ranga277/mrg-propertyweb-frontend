@@ -78,7 +78,7 @@
                               size="x-small"
                               class="mr-0"
                             > -->
-                              <span>{{ getSelectedTypeCount(item.type) }} </span>
+                            <span>{{ getSelectedTypeCount(item.type) }} </span>
                             <!-- </v-chip> -->
                             <v-icon class="ml-2 mr-0">mdi-chevron-right</v-icon>
                           </div>
@@ -572,7 +572,7 @@
           <div>
             <v-btn
               @click="addNewPromotion"
-              :disabled="isAddButtonDisabled || !isLatest"
+              :disabled="isAddButtonDisabled || !isLatest || !isCompletedPlan"
               class="main-txt-color-class"
               variant="outlined"
               style="
@@ -601,6 +601,7 @@
               :isBuyerRequirementMode="isBuyerRequirementMode"
               :isPublic="isPublic"
               :isLatest="isLatest"
+              :isCompletedPlan="isCompletedPlan"
               :promotionPlanId="promotionPlanObj.promotionPlanId"
               @addButtonDisable="isAddButtonDisabled = false"
               @updatePromotionsList="updatePromotionsList"
@@ -786,7 +787,8 @@ export default {
     buyerId: String,
     pid: String,
     isPublic: Boolean,
-    isLatest:Boolean,
+    isLatest: Boolean,
+    isCompletedPlan: Boolean,
     promotionPlanObj: Object,
     scrollNotNeeded: Boolean,
     isBuyerRequirementMode: Boolean,
@@ -834,13 +836,12 @@ export default {
     ...mapActions(["setProcessing"]),
     unsavedPromotion(isUnsavedPromotion) {
       this.isUnsavedPromotion = isUnsavedPromotion;
-      if(isUnsavedPromotion) {
+      if (isUnsavedPromotion) {
         this.$emit("Unsaved-changes", isUnsavedPromotion);
       }
-      
     },
     handleGoogleLogin(loggedIn) {
-      this.$emit("logged-in", loggedIn); 
+      this.$emit("logged-in", loggedIn);
     },
     tabTypeChanged(item) {
       this.selectedTypeTab = item;
