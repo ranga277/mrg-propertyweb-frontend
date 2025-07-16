@@ -300,6 +300,7 @@ export default {
       await this.sendEmail();
     },
     async sendEmail() {
+      EventBus.emit("loading-started", true);
       this.primaryTo.push(this.receiverEmail);
       console.log(
         "login user Email1 to promotion",
@@ -435,6 +436,7 @@ export default {
         Service.sendEmail(
           options,
           (response) => {
+            EventBus.emit("loading-started", false);
             EventBus.emit("showToast", {
               type: "update",
               message: "Email sent! " + response.data.labelIds[0],
@@ -454,6 +456,7 @@ export default {
             this.closeNavigation();
           },
           (error) => {
+            EventBus.emit("loading-started", false);
             EventBus.emit("showToast", {
               type: "update",
               message: error,
@@ -465,6 +468,7 @@ export default {
           }
         );
       } else {
+        EventBus.emit("loading-started", false);
         EventBus.emit("alert", {
           type: "warning",
           message: "You are not logged into your Gmail account.",
@@ -588,7 +592,7 @@ export default {
       return Service.getMedia(options) + "&random=" + Math.random();
     },
     replaceImage(image) {
-      this.setProcessing(true);
+      EventBus.emit("loading-occured", true);
       let formData = new FormData();
       formData.append("name", "sample");
       formData.append("description", "sample description");
@@ -618,12 +622,12 @@ export default {
             if (index != -1) {
               this.documents[index].documentUrl = obj.documentUrl;
             }
-            this.setProcessing(false);
+            EventBus.emit("loading-occured", false);
             obj = {};
           }
         },
         (error) => {
-          this.setProcessing(false);
+          EventBus.emit("loading-occured", false);
           this.Alert.error(
             error.response
               ? error.response.data.fault.description
@@ -634,7 +638,7 @@ export default {
       );
     },
     uploadImage(image, mediaType) {
-      this.setProcessing(true);
+      EventBus.emit("loading-occured", true);
       let formData = new FormData();
       formData.append("name", image.name.slice(0, 17) + "...");
       formData.append("description", "sample description");
@@ -660,12 +664,12 @@ export default {
 
             this.attachments.push(obj);
             console.log(this.attachments);
-            this.setProcessing(false);
+            EventBus.emit("loading-occured", false);
             obj = {};
           }
         },
         (error) => {
-          this.setProcessing(false);
+          EventBus.emit("loading-occured", false);
           this.Alert.error(
             error.response
               ? error.response.data.fault.description
