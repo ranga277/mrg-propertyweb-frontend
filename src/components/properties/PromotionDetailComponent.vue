@@ -572,7 +572,7 @@
           <div>
             <v-btn
               @click="addNewPromotion"
-              :disabled="isAddButtonDisabled || !isLatest || !isCompletedPlan"
+              :disabled="isAddButtonDisabled || !isLatest || isCompletedPlan"
               class="main-txt-color-class"
               variant="outlined"
               style="

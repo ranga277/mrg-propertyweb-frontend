@@ -1574,7 +1574,7 @@
                     v-model="promotionObj.adLink"
                     type="text"
                     density="compact"
-                    :readonly="!isLatest || !isCompletedPlan"
+                    :readonly="!isLatest || isCompletedPlan"
                   >
                   </v-text-field>
                 </v-col>
@@ -1633,7 +1633,7 @@
                       promotionObj.checklist.artworkPrepared ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -1670,7 +1670,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -1707,7 +1707,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -1744,7 +1744,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -1792,7 +1792,7 @@
                         promotionObj.checklist.completed ||
                         isSTAFF ||
                         !isLatest ||
-                        !isCompletedPlan
+                        isCompletedPlan
                       "
                     ></v-checkbox>
                     <div
@@ -1833,7 +1833,7 @@
                       !promotionObj.checklist.advertisedWeeks.every(Boolean) ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -1874,7 +1874,7 @@
                       promotionObj.checklist.contentApproved ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -1913,7 +1913,7 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -1952,7 +1952,7 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -1991,7 +1991,7 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2030,7 +2030,7 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2069,7 +2069,7 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2108,7 +2108,7 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2147,7 +2147,7 @@
                       !promotionObj.checklist.removeRequired ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2198,7 +2198,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2239,7 +2239,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2280,7 +2280,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2321,7 +2321,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2362,7 +2362,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2403,7 +2403,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2444,7 +2444,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2485,7 +2485,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2526,7 +2526,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2567,7 +2567,7 @@
                       !promotionObj.checklist.emailed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2615,7 +2615,7 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2658,7 +2658,7 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2701,7 +2701,7 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2744,7 +2744,7 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2787,7 +2787,7 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2830,7 +2830,7 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2873,7 +2873,7 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2916,7 +2916,7 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -2959,7 +2959,7 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3002,7 +3002,7 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3045,7 +3045,7 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3088,7 +3088,7 @@
                       !promotionObj.checklist.emailed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3141,7 +3141,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3184,7 +3184,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3227,7 +3227,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3270,7 +3270,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3313,7 +3313,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3357,7 +3357,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3400,7 +3400,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3443,7 +3443,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3486,7 +3486,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3529,7 +3529,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3572,7 +3572,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3615,7 +3615,7 @@
                       !promotionObj.checklist.boardsRemoved ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3650,7 +3650,7 @@
                         0
                       )
                     "
-                    :readonly="isSTAFF || !isLatest || !isCompletedPlan"
+                    :readonly="isSTAFF || !isLatest || isCompletedPlan"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Weather Resistant Material Considered
@@ -3678,7 +3678,7 @@
                         0
                       )
                     "
-                    :readonly="isSTAFF || !isLatest || !isCompletedPlan"
+                    :readonly="isSTAFF || !isLatest || isCompletedPlan"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Signage Complies with Local Regulatory Standards
@@ -3706,7 +3706,7 @@
                         0
                       )
                     "
-                    :readonly="isSTAFF || !isLatest || !isCompletedPlan"
+                    :readonly="isSTAFF || !isLatest || isCompletedPlan"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Sight Lines Evaluated for Maximum Efficiency
@@ -3755,7 +3755,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3798,7 +3798,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3841,7 +3841,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3884,7 +3884,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3927,7 +3927,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -3970,7 +3970,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -4013,7 +4013,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -4056,7 +4056,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -4099,7 +4099,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -4142,7 +4142,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -4185,7 +4185,7 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -4228,7 +4228,7 @@
                       !promotionObj.checklist.ownersInformed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -4268,7 +4268,7 @@
                       promotionObj.checklist.quotationCalled ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -4309,7 +4309,7 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -4370,7 +4370,7 @@
                         promotionObj.checklist.paidAndConfirmed ||
                         promotionObj.checklist.emailed ||
                         promotionObj.checklist.campaignEnded ||
-                        isSTAFF || !isLatest || !isCompletedPlan
+                        isSTAFF || !isLatest || isCompletedPlan
                       "
                     ></v-checkbox>
                     <div
@@ -4417,7 +4417,7 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -4458,7 +4458,7 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -4499,7 +4499,7 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -4540,7 +4540,7 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -4581,7 +4581,7 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -4622,7 +4622,7 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -4663,7 +4663,7 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -4704,7 +4704,7 @@
                       !promotionObj.checklist.emailed ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -4753,7 +4753,7 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -4795,7 +4795,7 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -4837,7 +4837,7 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -4879,7 +4879,7 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -4921,7 +4921,7 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -4963,7 +4963,7 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -5005,7 +5005,7 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -5047,7 +5047,7 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -5089,7 +5089,7 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -5131,7 +5131,7 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -5173,7 +5173,7 @@
                       !promotionObj.checklist.googleReviewIncluded ||
                       isSTAFF ||
                       !isLatest ||
-                      !isCompletedPlan
+                      isCompletedPlan
                     "
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
@@ -7120,6 +7120,8 @@ export default {
               "promotion-unsaved-changes-to-complete-button",
               false
             );
+            const time = Math.floor(new Date().getTime() / 1000);
+            this.createCommunicationTrail(res.data.promotionId, res.data.pid, time);
             // this.deletedAttachments.forEach((element) => {
             //   this.deleteDocument(element);
             // });
@@ -8093,7 +8095,7 @@ export default {
               console.log("PROMOTION_WEB_PROMOTION_SITE_NAMES");
               this.canUpdate = false;
             } else {
-              this.canUpdate = this.isLatest && !this.isCompletedPlan
+              this.canUpdate = this.isLatest && !this.isCompletedPlan;
             }
           }
           if (this.promotionObj.promotionType == "Social Media") {
@@ -8333,7 +8335,7 @@ export default {
         (value) => value === true
       );
       this.canUpdate =
-        !anyChecklistTrue && (this.isLatest && !this.isCompletedPlan);
+        !anyChecklistTrue && this.isLatest && !this.isCompletedPlan;
     },
 
     // getImage(documentId){
@@ -9738,20 +9740,20 @@ export default {
       console.log("Inside save changes");
 
       const time = Math.floor(new Date().getTime() / 1000);
-      await this.createCommunicationTrail(this.agentEmail, time);
+      await this.createCommunicationTrail(this.agentEmail, this.promotionObj.pid, time);
       await this.sendEmail();
     },
-    async createCommunicationTrail(type, time) {
+    async createCommunicationTrail(type, pid, time) {
       this.setProcessing(true);
       const options = {
         data: {
-          propertyId: this.promotionObj.pid,
+          propertyId: pid,
           type: "Promotion",
           // ownerId: this.propertyDetailObj.sellerId,
 
           // ownerName: this.propertyDetailObj.sellerName,
           ownerId: this.getUser.id,
-          ownerName: "Request Ready to Publish",
+          ownerName: "Promotion created",
           action: type,
           comment: `${this.promotionObj.promotionType}: ${
             this.promotionObj.paperName ? this.promotionObj.paperName : ""

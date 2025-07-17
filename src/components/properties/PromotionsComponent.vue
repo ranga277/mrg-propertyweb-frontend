@@ -2116,6 +2116,7 @@ import PromotionDetailComponent from "@/components/properties/PromotionDetailCom
 //import PromotionsSideBar from "@/components/properties/Promotion/PromotionsSideBar.vue";
 import CommonFunctions from "@/commons/CommonFunctions";
 import EventBus from "@/commons/EventBus";
+import { mapGetters } from "vuex";
 
 export default {
   data() {
@@ -2295,6 +2296,7 @@ export default {
     //this.getPromotionPlansList();
   },
   computed: {
+    ...mapGetters(["getUser"]),
     formattedTempBudget: {
       get() {
         // Format the numeric value with commas
@@ -2909,6 +2911,12 @@ export default {
             this.Alert.success("Promotion Plan created!", true);
             this.isAddButtonDisabled = false;
             this.getPromotionPlansList("NEW");
+            const time = Math.floor(new Date().getTime() / 1000);
+            this.createCommunicationTrail(
+              res.data,
+              res.data.pid,
+              time
+            );
             //this.selectedPlanTab = this.promotionPlansList[this.promotionPlansList.length - 1].promotionPlanId;
 
             // this.deletedAttachments.forEach((element) => {
@@ -3597,6 +3605,54 @@ export default {
     },
     changeCompleteButtonVisibility(value) {
       this.isCompletedButtonDisabled = value;
+    },
+    async createCommunicationTrail(data, pid, time) {
+      this.setProcessing(true);
+      const promotionDeadlineDate = new Date(data.promotionDeadline * 1000);
+const year = promotionDeadlineDate.getFullYear();
+const month = String(promotionDeadlineDate.getMonth() + 1).padStart(2, '0');
+const day = String(promotionDeadlineDate.getDate()).padStart(2, '0');
+
+const formattedDeadline = `${year}.${month}.${day}`;
+      const options = {
+        data: {
+          propertyId: pid,
+          type: "Promotion",
+          // ownerId: this.propertyDetailObj.sellerId,
+
+          // ownerName: this.propertyDetailObj.sellerName,
+          ownerId: this.getUser.id,
+          ownerName: "Promotion plan created",
+          action: `Promotion Deadline: ${formattedDeadline}`,
+          comment: `Promotion Budget: ${
+            data.promotionBudget ? data.promotionBudget : ""
+          }`,
+          actionAt: time,
+          attachments: [],
+        },
+      };
+      console.log("Promotion communication trail entry data", options.data);
+      this.setProcessing(false);
+
+      Service.createCommunicationTrail(
+        options,
+        (response) => {
+          console.log("Promotion communication trail entry added!", response);
+          this.Alert.success("Entry added to Communication trail!", true);
+          this.showDialog = false;
+          EventBus.emit("promotion-entry-added");
+          this.setProcessing(false);
+        },
+        (error) => {
+          console.log(error);
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error.response.data.fault.description,
+            toastId: "00002",
+          });
+          this.setProcessing(false);
+        }
+      );
     },
     // refresh(obj) {
     //   if (obj) {
