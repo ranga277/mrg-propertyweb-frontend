@@ -184,7 +184,7 @@ export default {
             this.detailObj.attachedVideos.push(response.data);
             this.step = this.step + 1;
             if (videosLength - 1 == this.step) this.successComplete();
-            this.circularLoading = false;
+            
           }
         },
         (error) => {
@@ -235,6 +235,7 @@ export default {
             EventBus.emit("refresh-data-after-defaultVideoUploaderOpen");
             this.defaultVideoUploaderOpen = false;
           }
+          this.circularLoading = false;
         },
         (err) => {
           this.Alert.error(
@@ -243,6 +244,7 @@ export default {
               : "Something went wrong !",
             true
           );
+          this.circularLoading = false;
         }
       );
     },
@@ -258,6 +260,7 @@ export default {
             EventBus.emit("refresh-data-after-defaultVideoUploaderOpen");
             this.defaultVideoUploaderOpen = false;
           }
+          this.circularLoading = false;
         },
         (err) => {
           this.Alert.error(
@@ -266,6 +269,7 @@ export default {
               : "Something went wrong !",
             true
           );
+          this.circularLoading = false;
         }
       );
     },
@@ -281,6 +285,7 @@ export default {
             EventBus.emit("refresh-data-after-defaultVideoUploaderOpen");
             this.defaultVideoUploaderOpen = false;
           }
+          this.circularLoading = false;
         },
         (err) => {
           this.Alert.error(
@@ -289,6 +294,7 @@ export default {
               : "Something went wrong !",
             true
           );
+          this.circularLoading = false;
         }
       );
     },

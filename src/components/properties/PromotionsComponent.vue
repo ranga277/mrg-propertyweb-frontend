@@ -2913,8 +2913,10 @@ export default {
             this.getPromotionPlansList("NEW");
             const time = Math.floor(new Date().getTime() / 1000);
             this.createCommunicationTrail(
-              res.data,
+              res.data.promotionDeadline,
+              res.data.promotionBudget,
               res.data.pid,
+              "Promotion plan created",
               time
             );
             //this.selectedPlanTab = this.promotionPlansList[this.promotionPlansList.length - 1].promotionPlanId;
@@ -3066,6 +3068,12 @@ export default {
         //   `${today}T${this.promotionObj.publishTime}`
         // ).getTime();
         // this.promotionObj.publishTime = timeEpoch;
+        if (item.promotionDeadline == null || item.promotionDeadline == 0) {
+          item.promotionDeadline = 0;
+        } else {
+          const dateEpoch = new Date(item.promotionDeadline).getTime() / 1000;
+          item.promotionDeadline = dateEpoch;
+        }
         const options = {
           data: item,
           id: this.pid,
@@ -3078,6 +3086,15 @@ export default {
             console.log(res.data);
             this.Alert.success("Promotion plan deleted!", true);
             this.getPromotionPlansList();
+            const time = Math.floor(new Date().getTime() / 1000);
+            
+            this.createCommunicationTrail(
+              item.promotionDeadline,
+              item.promotionBudget,
+              this.pid,
+              "Promotion plan deleted",
+              time
+            );
             //this.$emit("updatePromotionsList"), this.setProcessing(false);
             //this.$emit("Unsaved-changes", false);
             //EventBus.emit("Unsaved-changes", false);
@@ -3606,9 +3623,9 @@ export default {
     changeCompleteButtonVisibility(value) {
       this.isCompletedButtonDisabled = value;
     },
-    async createCommunicationTrail(data, pid, time) {
+    async createCommunicationTrail(deadline, promotionBudget, pid, alert, time) {
       this.setProcessing(true);
-      const promotionDeadlineDate = new Date(data.promotionDeadline * 1000);
+      const promotionDeadlineDate = new Date(deadline * 1000);
 const year = promotionDeadlineDate.getFullYear();
 const month = String(promotionDeadlineDate.getMonth() + 1).padStart(2, '0');
 const day = String(promotionDeadlineDate.getDate()).padStart(2, '0');
@@ -3622,10 +3639,10 @@ const formattedDeadline = `${year}.${month}.${day}`;
 
           // ownerName: this.propertyDetailObj.sellerName,
           ownerId: this.getUser.id,
-          ownerName: "Promotion plan created",
+          ownerName: alert,
           action: `Promotion Deadline: ${formattedDeadline}`,
           comment: `Promotion Budget: ${
-            data.promotionBudget ? data.promotionBudget : ""
+            promotionBudget ? promotionBudget : ""
           }`,
           actionAt: time,
           attachments: [],

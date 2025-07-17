@@ -68,6 +68,28 @@
         <v-row class="rowContainerWrapper py-2" style="font-weight: bold">
           Post price agreement transaction coordination on ongoing transactions
         </v-row>
+        <div
+          height="50"
+          width="100"
+          class="d-flex justify-space-between align-center mt-2"
+          style="border: 1px solid #e0e0e0; border-radius: 10px; padding: 5px"
+        >
+          <div>1. Offer Sheets</div>
+
+            <div class="d-flex align-center">
+              <AddOffer
+                  :propertyDetailObj="propertyDetailObj"
+                  :buyer="selectedBuyer"
+                  @get-offers="getWorkFlows('offerSheet')"
+                >
+                </AddOffer>
+  
+              <v-btn class="ml-2" :disabled="!selectedBuyer" variant="elevated" icon @click="showEntryPopup(entryPopupTypesEnums.OFFER_POPUP);" >
+                <v-icon>mdi-open-in-new</v-icon>                
+              </v-btn>
+
+            </div>
+        </div>
       </v-container>
     </v-row>
     <v-dialog
@@ -1398,6 +1420,777 @@
       </v-card>
     </v-dialog>
     <v-dialog
+      v-model="showOfferPopup"
+      scrollable
+      persistent
+      :overlay="false"
+      height="90vh"
+      width="60vw"
+      transition="dialog-transition"
+    >
+      <v-card>
+        <v-card-title class="text-h5">
+          <v-col>
+            <v-row>
+              <span> 1. Offer Sheets and Written Confirmation of Offer Acceptance </span>
+              <v-spacer></v-spacer>
+              <v-btn icon @click="showCloseConfirmation(entryPopupTypesEnums.OFFER_POPUP)">
+                <v-icon>mdi-close</v-icon>
+              </v-btn>
+            </v-row>
+          </v-col>
+        </v-card-title>
+        <v-card-text>
+          <v-expansion-panels>
+            <v-expansion-panel
+              v-for="(offer, index) in buyerOffers"
+              :key="index"
+              class="ma-0"
+            >
+              <v-expansion-panel-title>
+                Offer {{ index + 1 }} - {{ formatedDate(offer.createdAt) }}
+              </v-expansion-panel-title>
+              <v-expansion-panel-text>
+                <v-radio-group
+                  color="red-darken-3"
+                  v-model="offer.data.responseStatus"
+                >
+                  <v-radio
+                    label="Responded"
+                    value="Responded"
+                    class="ma-0 pa-0 mt-n1"
+                  ></v-radio>
+                  <v-radio
+                    label="Declined"
+                    value="Declined"
+                    class="ma-0 pa-0 mt-n3"
+                  ></v-radio>
+                </v-radio-group>
+                <!-- <v-row no-gutters class="ma-0 pa-0 mt-n2">
+                      <v-col cols="12">
+                        <v-checkbox
+                          label="Offer  and info Sheet sent and client responded"
+                          hide-details
+                          v-model="offer.data.offerInfoSheetResponded"
+                          color="red-darken-3"
+                          density="compact"
+                          class="ma-0 pa-0 mt-n3"
+                        ></v-checkbox>
+                      </v-col>
+                    </v-row>
+                    <v-row no-gutters class="ma-0 pa-0 mt-n2">
+                      <v-col cols="12">
+                        <v-checkbox
+                          label="Client declined to submit an offer"
+                          hide-details
+                          color="red-darken-3"
+                          density="compact"
+                          class="ma-0 pa-0 mt-n5"
+                          v-model="offer.data.clientDeclinedOffer"
+                        ></v-checkbox>
+                      </v-col>
+                    </v-row> -->
+                <v-row no-gutters class="ma-0 pa-0 mt-n2">
+                  <v-label>completeness of the offer sheet</v-label>
+
+                  <v-col cols="12">
+                    <v-checkbox
+                      label="Occupation / professional background"
+                      color="red-darken-3"
+                      hide-details
+                      density="compact"
+                      class="ma-0 pa-0 mt-n3"
+                      v-model="offer.data.offerBackground"
+                    ></v-checkbox>
+                    <v-checkbox
+                      label="Referees"
+                      color="red-darken-3"
+                      hide-details
+                      density="compact"
+                      class="ma-0 pa-0 mt-n3"
+                      v-model="offer.data.offerReferees"
+                    ></v-checkbox>
+                    <v-checkbox
+                      label="Current landload"
+                      color="red-darken-3"
+                      hide-details
+                      density="compact"
+                      class="ma-0 pa-0 mt-n3"
+                      v-model="offer.data.offerCurrentLandlord"
+                    ></v-checkbox>
+                    <!-- <v-radio-group
+                          color="red-darken-3"
+                          v-model="offer.data.currentLandlordInfoOfTenant"
+                        >
+                          <v-radio
+                            label="Provided"
+                            value="Provided"
+                            class="ma-0 pa-0 mt-n1"
+                          ></v-radio>
+                          <v-radio
+                            label="Not applicable"
+                            value="Not applicable"
+                            class="ma-0 pa-0 mt-n3"
+                          ></v-radio>
+                        </v-radio-group> -->
+                  </v-col>
+                </v-row>
+                <v-expansion-panels
+                  expand
+                  focusable
+                  style="width: 100%; padding: 0px; margin: 0px"
+                >
+                  <v-expansion-panel>
+                    <v-expansion-panel-title>
+                      Buyer Offer Details:
+                    </v-expansion-panel-title>
+                    <v-expansion-panel-text>
+                      <v-row no-gutters class="ma-0 pa-0">
+                        <v-col cols="12">
+                          <v-checkbox
+                            label="Share Offer with Landlord"
+                            color="red-darken-3"
+                            density="compact"
+                            class="ma-0 pa-0"
+                            v-model="offer.data.shareOfferwithLandlord"
+                          ></v-checkbox>
+                        </v-col>
+                      </v-row>
+
+                      <v-row no-gutters class="ma-0 pa-0">
+                        <v-label>Received Feedback from Landlord </v-label>
+                        <v-col cols="12">
+                          <v-radio-group
+                            color="red-darken-3"
+                            v-model="offer.data.receivedFeedback"
+                            density="compact"
+                            hide-details
+                          >
+                            <v-radio
+                              label="Agreed"
+                              value="Agreed"
+                              class="ma-0 pa-0"
+                              density="compact"
+                              hide-details
+                            ></v-radio>
+                            <v-radio
+                              label="Disagreed"
+                              value="Disagreed"
+                              class="ma-0 pa-0"
+                              density="compact"
+                              hide-details
+                            ></v-radio>
+                          </v-radio-group>
+                        </v-col>
+                      </v-row>
+                      <v-expansion-panels
+                        expand
+                        focusable
+                        v-model="offerRemarksPanal"
+                      >
+                        <v-expansion-panel>
+                          <v-expansion-panel-title>
+                            Negotiate Terms Checklist(Landlord’s Remarks):
+                          </v-expansion-panel-title>
+                          <v-expansion-panel-text>
+                            <p class="ma-1">
+                              Based on the Landlord’s feedback, please check the
+                              items that require nogotiation.
+                            </p>
+                            <v-row no-gutters class="ma-0 pa-0">
+                              <v-col cols="12" md="18" class="d-flex">
+                                <div>
+                                  <v-checkbox
+                                    label="Payment Frequency"
+                                    color="red-darken-3"
+                                    density="compact"
+                                    hide-details
+                                    v-model="offer.data.IsPaymentFrequencyLR"
+                                    class="ma-0 pa-0 mr-2"
+                                  ></v-checkbox>
+                                </div>
+
+                                <div>
+                                  <v-combobox
+                                    v-model="offer.data.paymentFrequencyLR"
+                                    class="pa-0"
+                                    :items="['Monthly', 'Quarterly', 'Yearly']"
+                                    style="width: 150px; height: 30px"
+                                    hide-details
+                                    density="compact"
+                                    variant="outlined"
+                                  ></v-combobox>
+                                </div>
+                              </v-col>
+                            </v-row>
+                            <v-row no-gutters class="ma-0 pa-0">
+                              <v-checkbox
+                                label="Periodic Rent Increment"
+                                color="red-darken-3"
+                                v-model="offer.data.IsperiodicRentIncrementLR"
+                                density="compact"
+                                hide-details
+                                class="ma-0 pa-0"
+                              ></v-checkbox>
+
+                              <v-text-field
+                                v-model="offer.data.precentageValueLR"
+                                type="number"
+                                density="compact"
+                                variant="outlined"
+                                hide-details
+                                :min="0"
+                                :max="100"
+                                max-width="100"
+                                style="
+                                  max-height: 10px !important;
+                                  padding: 0px;
+                                "
+                                @input="
+                                  onDecimalPercentageInput(
+                                    index,
+                                    'precentageValueLR',
+                                    $event
+                                  )
+                                "
+                              />
+                              <p style="color: gray">%</p>
+
+                              <v-text-field
+                                density="compact"
+                                variant="outlined"
+                                style="
+                                  max-height: 10px !important;
+                                  padding: 0px;
+                                "
+                                hide-details
+                                max-width="100"
+                                v-model="
+                                  offer.data.periodicRentIncrementPrecentageLR
+                                "
+                                type="number"
+                                @input="
+                                  offer.data.periodicRentIncrementPrecentageLR =
+                                    offer.data.periodicRentIncrementPrecentageLR
+                                      .replace(/\D/g, '')
+                                      .slice(0, 2)
+                                "
+                              >
+                              </v-text-field>
+                              <p style="color: gray">Yearly</p>
+
+                              <!-- </v-col>
+                                   <v-col cols="12" md="7" class="d-flex ml-10 " > -->
+                              <!-- <div class="d-flex">
+                                      <p style="color: gray" class="ma-3">
+                                        Frequency:
+                                      </p>
+
+                                      <div>
+                                        <v-combobox
+                                          v-model="
+                                            offer.data
+                                              .periodicRentIncrementFrequencyLR
+                                          "
+                                          :items="[
+                                            'Monthly',
+                                            'Quarterly',
+                                            'Yearly',
+                                          ]"
+                                          style="width: 140px"
+                                          hide-details
+                                          density="compact"
+                                          variant="solo"
+                                        ></v-combobox>
+                                      </div>
+                                    </div> -->
+                            </v-row>
+                            <v-row no-gutters class="ma-0 pa-0">
+                              <v-col cols="12" md="12" class="d-flex">
+                                <div>
+                                  <v-checkbox
+                                    label="Rental Term/ Lease Duration"
+                                    color="red-darken-3"
+                                    hide-details
+                                    density="compact"
+                                    variant="outlined"
+                                    class="ma-0 pa-0 mr-2"
+                                    v-model="offer.data.IsRentalTermLR"
+                                  ></v-checkbox>
+                                  <!-- </v-col>
+                                  <v-col cols="12" md="4" class="mt-1 ml-n4"> -->
+                                </div>
+                                <div style="display: flex; align-items: center">
+                                  <v-text-field
+                                    class="mr-1"
+                                    variant="solo"
+                                    auto-grow
+                                    density="compact"
+                                    hide-details
+                                    style="width: 80px"
+                                    v-model="offer.data.rentalTermLR"
+                                    type="number"
+                                    @input="
+                                      offer.data.rentalTermLR =
+                                        offer.data.rentalTermLR
+                                          .replace(/\D/g, '')
+                                          .slice(0, 3)
+                                    "
+                                  >
+                                  </v-text-field>
+                                  <span>Month(s)</span>
+                                </div>
+                              </v-col>
+                            </v-row>
+                            <v-row no-gutters class="ma-0 pa-0">
+                              <v-col cols="12" md="12" class="d-flex">
+                                <div>
+                                  <v-checkbox
+                                    label="Rent in Advance "
+                                    color="red-darken-3"
+                                    type="number"
+                                    hide-details
+                                    density="compact"
+                                    class="ma-0 pa-0"
+                                    v-model="offer.data.IsRentInAdvanceMethodLR"
+                                  ></v-checkbox>
+                                  <!-- </v-col>
+                                  <v-col cols="12" md="6" class="mt-1 "> -->
+                                </div>
+                                <div style="display: flex; align-items: center">
+                                  <v-text-field
+                                    variant="solo"
+                                    auto-grow
+                                    hide-details
+                                    density="compact"
+                                    style="width: 80px"
+                                    class="ml-2 mr-1"
+                                    v-model="offer.data.rentInAdvanceMethodLR"
+                                    type="number"
+                                    @input="
+                                      offer.data.rentInAdvanceMethodLR =
+                                        offer.data.rentInAdvanceMethodLR
+                                          .replace(/\D/g, '')
+                                          .slice(0, 3)
+                                    "
+                                  >
+                                  </v-text-field>
+                                  <span>Month(s)</span>
+                                </div>
+                              </v-col>
+                            </v-row>
+                            <v-row no-gutters class="ma-0 pa-0">
+                              <v-textarea
+                                variant="outlined"
+                                density="compact"
+                                hide-details
+                                placeholder="Comment"
+                                v-model="offer.data.rentInAdvanceCommentLR"
+                                class="ml-2"
+                                auto-grow
+                              >
+                              </v-textarea>
+                            </v-row>
+                            <v-row no-gutters class="ma-0 pa-0">
+                              <v-col cols="12" md="10" class="d-flex">
+                                <div>
+                                  <v-checkbox
+                                    label="Security Deposit Rs."
+                                    color="red-darken-3"
+                                    density="compact"
+                                    hide-details
+                                    v-model="offer.data.IsSecurityDepositLR"
+                                    class="ma-0 pa-0"
+                                  ></v-checkbox>
+                                  <!-- </v-col>
+                                  <v-col cols="12" md="6" class="ml-n6"> -->
+                                </div>
+                                <div>
+                                  <v-text-field
+                                    style="width: 180px"
+                                    class="ma-0 pa-0 pl-2"
+                                    v-model="
+                                      offer.data.securityDepositLRFormatted
+                                    "
+                                    density="compact"
+                                    hide-details
+                                    variant="solo"
+                                    v-on:keypress="
+                                      blockFirstZero(
+                                        $event,
+                                        'securityDepositLR',
+                                        offer
+                                      )
+                                    "
+                                    @input="
+                                      onInput(
+                                        $event,
+                                        'securityDepositLR',
+                                        offer
+                                      )
+                                    "
+                                  >
+                                  </v-text-field>
+                                </div>
+                              </v-col>
+                            </v-row>
+                            <v-row no-gutters class="ma-0 pa-0">
+                              <v-col cols="12" md="12" class="d-flex">
+                                <div>
+                                  <v-checkbox
+                                    label="Date of Commencement"
+                                    color="red-darken-3"
+                                    density="compact"
+                                    hide-details
+                                    v-model="offer.data.IsdateOfCommencementLR"
+                                    class="ma-0 pa-0 mr-2"
+                                  ></v-checkbox>
+                                </div>
+                                <!-- </v-col>
+                                  <v-col cols="12" md="4" class="ml-1"> -->
+                                <div>
+                                  <input
+                                    type="date"
+                                    v-model="offer.data.dateOfCommencementLR"
+                                    class="rounded-lg pa-2"
+                                    style="
+                                      width: 150px;
+                                      height: 50px;
+                                      border: none;
+                                      outline: none;
+                                      box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+                                    "
+                                    density="compact"
+                                  />
+                                </div>
+                              </v-col>
+                              <v-radio-group
+                                color="red-darken-3"
+                                v-model="offer.data.termsStatusLR"
+                                :disabled="isLRDisabled(index)"
+                              >
+                                <v-radio
+                                  label="Terms agreed by Tenant"
+                                  value="Terms agreed by Tenant"
+                                  class="ma-0 pa-0"
+                                ></v-radio>
+                                <v-radio
+                                  label="Offer withdrawn"
+                                  value="Offer withdrawn"
+                                  class="ma-0 pa-0"
+                                ></v-radio>
+                                <v-radio
+                                  label="Forward Counter offer Forwarded to Tenant"
+                                  value="Forward Counter offer Forwarded to Tenant"
+                                  class="ma-0 pa-0"
+                                ></v-radio>
+                              </v-radio-group>
+                            </v-row>
+                          </v-expansion-panel-text>
+                        </v-expansion-panel>
+                        <v-expansion-panel>
+                          <v-expansion-panel-title>
+                            Negotiate Terms Checklist(Tenants Remarks):
+                          </v-expansion-panel-title>
+                          <v-expansion-panel-text>
+                            <p class="ma-1">
+                              Based on the Tenant’s feedback, please check the
+                              items that require nogotiation.
+                            </p>
+                            <v-row no-gutters class="ma-0 pa-0">
+                              <v-col cols="12" md="18" class="d-flex">
+                                <div>
+                                  <v-checkbox
+                                    label="Payment Frequency"
+                                    color="red-darken-3"
+                                    density="compact"
+                                    hide-details
+                                    v-model="offer.data.IsPaymentFrequencyTR"
+                                    class="ma-0 pa-0 mr-2"
+                                  ></v-checkbox>
+                                </div>
+
+                                <div>
+                                  <v-combobox
+                                    v-model="offer.data.paymentFrequencyTR"
+                                    class="pa-0"
+                                    :items="['Monthly', 'Quarterly', 'Yearly']"
+                                    style="width: 150px; height: 30px"
+                                    hide-details
+                                    density="compact"
+                                    variant="outlined"
+                                  ></v-combobox>
+                                </div>
+                              </v-col>
+                            </v-row>
+                            <v-row no-gutters class="ma-0 pa-0">
+                              <v-checkbox
+                                label="Periodic Rent Increment"
+                                color="red-darken-3"
+                                v-model="offer.data.IsperiodicRentIncrementTR"
+                                density="compact"
+                                class="ma-0 pa-0"
+                              ></v-checkbox>
+
+                              <v-text-field
+                                v-model="offer.data.precentageValueTR"
+                                type="number"
+                                density="compact"
+                                variant="outlined"
+                                hide-details
+                                :min="0"
+                                :max="100"
+                                max-width="100"
+                                style="
+                                  padding: 0px;
+                                  max-height: 10px !important;
+                                "
+                                @input="
+                                  onDecimalPercentageInput(
+                                    index,
+                                    'precentageValueTR',
+                                    $event
+                                  )
+                                "
+                              />
+                              <span>%</span>
+
+                              <v-text-field
+                                density="compact"
+                                variant="outlined"
+                                max-width="100"
+                                style="
+                                  padding: 0px;
+                                  max-height: 10px !important;
+                                "
+                                hide-details
+                                v-model="
+                                  offer.data.periodicRentIncrementPrecentageTR
+                                "
+                                type="number"
+                                @input="
+                                  offer.data.periodicRentIncrementPrecentageTR =
+                                    offer.data.periodicRentIncrementPrecentageTR
+                                      .replace(/\D/g, '')
+                                      .slice(0, 2)
+                                "
+                              >
+                              </v-text-field>
+                              <span> Yearly </span>
+                            </v-row>
+                            <v-row no-gutters class="ma-0 pa-0">
+                              <v-col cols="12" md="12" class="d-flex">
+                                <div>
+                                  <v-checkbox
+                                    label="Rental Term/ Lease Duration"
+                                    color="red-darken-3"
+                                    density="compact"
+                                    hide-details
+                                    class="ma-0 pa-0 mr-2"
+                                    v-model="offer.data.IsRentalTermTR"
+                                  ></v-checkbox>
+
+                                  <!-- </v-col>
+                                  <v-col cols="12" md="4" class="mt-1 ml-n4"> -->
+                                </div>
+                                <div style="display: flex; align-items: center">
+                                  <v-text-field
+                                    class="mr-1"
+                                    variant="solo"
+                                    auto-grow
+                                    density="compact"
+                                    hide-details
+                                    style="width: 80px"
+                                    v-model="offer.data.rentalTermTR"
+                                    type="number"
+                                    @input="
+                                      offer.data.rentalTermtR =
+                                        offer.data.rentalTermLR
+                                          .replace(/\D/g, '')
+                                          .slice(0, 3)
+                                    "
+                                  >
+                                  </v-text-field>
+                                  <span>Month(s)</span>
+                                </div>
+                              </v-col>
+                            </v-row>
+                            <v-row no-gutters class="ma-0 pa-0">
+                              <v-col cols="12" md="12" class="d-flex">
+                                <div>
+                                  <v-checkbox
+                                    label="Rent in Advance "
+                                    color="red-darken-3"
+                                    type="number"
+                                    hide-details
+                                    density="compact"
+                                    class="ma-0 pa-0"
+                                    v-model="offer.data.IsRentInAdvanceMethodTR"
+                                  ></v-checkbox>
+                                  <!-- </v-col>
+                                  <v-col cols="12" md="6" class="mt-1 "> -->
+                                </div>
+                                <div style="display: flex; align-items: center">
+                                  <v-text-field
+                                    variant="solo"
+                                    auto-grow
+                                    density="compact"
+                                    hide-details
+                                    style="width: 80px"
+                                    class="ml-2 mr-1"
+                                    v-model="offer.data.rentInAdvanceMethodTR"
+                                    type="number"
+                                    @input="
+                                      offer.data.rentInAdvanceMethodTR =
+                                        offer.data.rentInAdvanceMethodTR
+                                          .replace(/\D/g, '')
+                                          .slice(0, 3)
+                                    "
+                                  >
+                                  </v-text-field>
+                                  <span>Month(s)</span>
+                                </div>
+                              </v-col>
+                            </v-row>
+                            <v-row no-gutters class="ma-0 pa-0">
+                              <v-textarea
+                                variant="outlined"
+                                density="compact"
+                                placeholder="Comment"
+                                hide-details
+                                class="ml-2"
+                                v-model="offer.data.rentInAdvanceCommentTR"
+                                type="text"
+                              >
+                              </v-textarea>
+                            </v-row>
+                            <v-row no-gutters class="ma-0 pa-0">
+                              <v-col cols="12" md="10" class="d-flex">
+                                <div>
+                                  <v-checkbox
+                                    label="Security Deposit Rs."
+                                    color="red-darken-3"
+                                    density="compact"
+                                    hide-details
+                                    v-model="offer.data.IsSecurityDepositTR"
+                                    class="ma-0 pa-0"
+                                  ></v-checkbox>
+                                  <!-- </v-col>
+                                  <v-col cols="12" md="6" class="ml-n6"> -->
+                                </div>
+                                <div>
+                                  <v-text-field
+                                    style="width: 180px"
+                                    class="ma-0 pa-0 pl-2"
+                                    v-model="
+                                      offer.data.securityDepositTRFormatted
+                                    "
+                                    density="compact"
+                                    hide-details
+                                    variant="solo"
+                                    v-on:keypress="
+                                      blockFirstZero(
+                                        $event,
+                                        'securityDepositTR',
+                                        offer
+                                      )
+                                    "
+                                    @input="
+                                      onInput(
+                                        $event,
+                                        'securityDepositTR',
+                                        offer
+                                      )
+                                    "
+                                  >
+                                  </v-text-field>
+                                </div>
+                              </v-col>
+                            </v-row>
+                            <v-row no-gutters class="ma-0 pa-0">
+                              <v-col cols="12" md="12" class="d-flex">
+                                <div>
+                                  <v-checkbox
+                                    label="Date of Commencement"
+                                    color="red-darken-3"
+                                    density="compact"
+                                    hide-details
+                                    v-model="offer.data.IsdateOfCommencementTR"
+                                    class="ma-0 pa-0 mr-2"
+                                  ></v-checkbox>
+                                </div>
+                                <!-- </v-col>
+                                  <v-col cols="12" md="4" class="ml-1"> -->
+                                <div>
+                                  <input
+                                    type="date"
+                                    v-model="offer.data.dateOfCommencementTR"
+                                    class="rounded-lg pa-2"
+                                    style="
+                                      width: 150px;
+                                      height: 50px;
+                                      border: none;
+                                      outline: none;
+                                      box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+                                    "
+                                    density="compact"
+                                  />
+                                </div>
+                              </v-col>
+                              <v-radio-group
+                                color="red-darken-3"
+                                v-model="offer.data.termsStatusTR"
+                                :disabled="isTRDisabled(index)"
+                              >
+                                <v-radio
+                                  label="Terms agreed by LandLord"
+                                  value="Terms agreed by LandLord"
+                                  class="ma-0 pa-0"
+                                ></v-radio>
+                                <v-radio
+                                  label="Offer withdrawn"
+                                  value="Offer withdrawn"
+                                  class="ma-0 pa-0"
+                                ></v-radio>
+                                <v-radio
+                                  label="Forward Counter offer Forwarded to Tenant"
+                                  value="Forward Counter offer Forwarded to Tenant"
+                                  class="ma-0 pa-0"
+                                ></v-radio>
+                              </v-radio-group>
+                            </v-row>
+                          </v-expansion-panel-text>
+                        </v-expansion-panel>
+                      </v-expansion-panels>
+                    </v-expansion-panel-text>
+                  </v-expansion-panel>
+                </v-expansion-panels>
+
+                <v-row
+                  no-gutters
+                  style="display: flex; justify-content: flex-end"
+                >
+                  {{
+                    "Last Updated: " +
+                    formatDate(
+                      offer?.updatedAt !== 0
+                        ? offer?.updatedAt
+                        : offer?.createdAt
+                    )
+                  }}
+                  <v-col cols="12" class="d-flex justify-center">
+                    <v-btn class="ma-1" @click="updateOfferSheet(offer, index)">
+                      Save Changes
+                    </v-btn>
+                  </v-col>
+                </v-row>
+              </v-expansion-panel-text>
+            </v-expansion-panel>
+          </v-expansion-panels>
+        </v-card-text>
+      </v-card>
+    </v-dialog>
+    <v-dialog
       v-model="showCloseConfirmationPopup"
       persistent
       :overlay="false"
@@ -1454,7 +2247,7 @@ import {
   PropertyTypeEnums,
 } from "@/commons/enums";
 import { mapActions, mapGetters } from "vuex";
-// import AddOffer from "./AddOffer.vue";
+import AddOffer from "./AddOffer.vue";
 // import RichTextEditorPopup from "./popups/RichTextEditorPopup.vue";
 
 // import InvoicePopup from "./popups/InvoicePopup.vue";
@@ -1463,7 +2256,7 @@ export default {
   components: {
     BuyerAppointmentPopUp,
     // InventoryCreatePopup,
-    // AddOffer,
+    AddOffer,
     // InventoryViewPopup,
     // RichTextEditorPopup,
     // complianceChecklist,
@@ -1630,12 +2423,14 @@ export default {
 
       showAppointmentPopup: false,
       showPreMarketingPopup: false,
+      showOfferPopup: false,
 
       showCloseConfirmationPopup: false,
 
       entryPopupTypesEnums: Object.freeze({
         APPOINTMENT_POPUP: "APPOINTMENT_POPUP",
         PRE_MARKETING_CHECKLIST: "PRE_MARKETING_CHECKLIST",
+        OFFER_POPUP: "OFFER_POPUP",
       }),
 
       currentPopupType: null,
@@ -2026,6 +2821,9 @@ export default {
             this.offerCount = this.buyerOffers.length
               ? this.buyerOffers.length
               : 0;
+            if (setTempEntryObject) {
+              this.tempEntryObject =  this.buyerOffers;
+            }
           } else if (workFlowType === "preMarketingChecklist") {
             if (response.data.length > 0) {
               this.preMarketingChecklist = response.data[0];
@@ -2889,10 +3687,12 @@ Tenant's Remarks:
             comment = offerName + "\n" + tenantChecklist;
           }
 
+          // This is for confirmation dialog
+
           // Save the comment
           console.log("COM ENTRY", type, offerName, comment, time);
           this.createCommunicationTrail(type, comment, time);
-          this.getWorkFlows("offerSheet");
+          this.getWorkFlows("offerSheet", {setTempEntryObject: true});
         },
         (error) => {
           console.log(error);
@@ -3180,6 +3980,12 @@ Tenant's Remarks:
           console.log("tempEntryObject", this.tempEntryObject);
           this.showPreMarketingPopup = true;
           break;
+        case this.entryPopupTypesEnums.OFFER_POPUP:
+          this.tempEntryObject = JSON.parse(
+            JSON.stringify(this.buyerOffers)
+          );
+          this.showOfferPopup = true;
+          break;
         default:
           break;
       }
@@ -3215,6 +4021,17 @@ Tenant's Remarks:
             this.showCloseConfirmationPopup = true;
           }
           break;
+        
+        case this.entryPopupTypesEnums.OFFER_POPUP:
+          if(JSON.stringify(this.tempEntryObject) === JSON.stringify(this.buyerOffers)){
+            this.showOfferPopup = false;
+            this.currentPopupType = null;
+            this.tempEntryObject = null;
+            return;
+          } else {
+            this.showCloseConfirmationPopup = true;
+          }
+          break;
         default:
           break;
       }
@@ -3234,6 +4051,12 @@ Tenant's Remarks:
           );
           this.preMarketingChecklistData = this.preMarketingChecklist.data;
           this.showPreMarketingPopup = false;
+          break;
+        case this.entryPopupTypesEnums.OFFER_POPUP:
+          this.buyerOffers = JSON.parse(
+              JSON.stringify(this.tempEntryObject)
+            );
+          this.showOfferPopup = false;
           break;
         default:
           break;
