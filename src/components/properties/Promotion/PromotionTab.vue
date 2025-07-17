@@ -7121,7 +7121,7 @@ export default {
               false
             );
             const time = Math.floor(new Date().getTime() / 1000);
-            this.createCommunicationTrail(res.data.promotionId, res.data.pid, time);
+            this.createCommunicationTrail(res.data.promotionId, res.data.pid, "Promotion created", time);
             // this.deletedAttachments.forEach((element) => {
             //   this.deleteDocument(element);
             // });
@@ -7939,6 +7939,8 @@ export default {
               false
             );
             this.$emit("updatePromotionsList", "DELETE OCCURED");
+            const time = Math.floor(new Date().getTime() / 1000);
+            this.createCommunicationTrail(this.item.promotionId, this.pid, "Promotion deleted", time);
             this.isAdContentTextChanged = false;
             this.isScheduleChanged = false;
             (this.isFrequencyChanged = false),
@@ -9743,7 +9745,7 @@ export default {
       await this.createCommunicationTrail(this.agentEmail, this.promotionObj.pid, time);
       await this.sendEmail();
     },
-    async createCommunicationTrail(type, pid, time) {
+    async createCommunicationTrail(type, pid, alert, time) {
       this.setProcessing(true);
       const options = {
         data: {
@@ -9753,7 +9755,7 @@ export default {
 
           // ownerName: this.propertyDetailObj.sellerName,
           ownerId: this.getUser.id,
-          ownerName: "Promotion created",
+          ownerName: alert,
           action: type,
           comment: `${this.promotionObj.promotionType}: ${
             this.promotionObj.paperName ? this.promotionObj.paperName : ""
