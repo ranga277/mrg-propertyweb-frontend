@@ -3136,6 +3136,10 @@
       </v-card>
     </v-dialog> -->
   </div>
+  <LoadingComponent
+    :loadingText="'Please Wait...'"
+    :loading="circularLoading"
+  />
 </template>
 
 <script>
@@ -3159,6 +3163,7 @@ import ApartmentProjectInfo from "@/components/properties/ProjectInfo/ApartmentP
 import currencyCodes from "currency-codes";
 import AddItemDialog from "@/components/AddItemDialogComponent.vue";
 import PropertyValidation from "@/utils/PropertyValidation.js";
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 
 export default {
   data() {
@@ -3323,6 +3328,7 @@ export default {
       // prevPromotionalTargetBudget: 0,
       // prevPromotionDeadline: null,
       tempRequestObj: {},
+      circularLoading: false,
     };
   },
   mounted() {
@@ -3405,6 +3411,7 @@ export default {
     SetAcceptableLocation,
     ApartmentProjectInfo,
     AddItemDialog,
+    LoadingComponent,
   },
   created() {
     this.setType();
@@ -3731,7 +3738,7 @@ export default {
         this.validateRentOrSell() &&
         !this.commissionAgreementInformedMethodError
       ) {
-        this.setProcessing(true);
+        this.circularLoading = true;
         EventBus.emit("property-create-valid-action-clicked");
         this.updateActualValue("Save");
         // var obj = JSON.parse(JSON.stringify(this.requestObj));
@@ -3750,11 +3757,11 @@ export default {
             this.Alert.success("Apartment created!", true);
             //this.showConfirmationDialog(res.data);
             this.goToBackPage();
-            this.setProcessing(false);
+            this.circularLoading = false;
           },
           (err) => {
             this.Alert.error(err.response.data.fault.description, true);
-            this.setProcessing(false);
+            this.circularLoading = false;
           }
         );
       }
@@ -3906,7 +3913,7 @@ export default {
         this.validateRentOrSell() &&
         !this.commissionAgreementInformedMethodError
       ) {
-        this.setProcessing(true);
+        this.circularLoading = true;
         EventBus.emit("property-create-valid-action-clicked");
         this.updateActualValue("Update");
         if (this.requestObj.propertyId?.includes("-")) {
@@ -3990,11 +3997,11 @@ export default {
             // }
             this.validateAllData();
             this.goToBackPage();
-            this.setProcessing(false);
+            this.circularLoading = false;
           },
           (err) => {
             this.Alert.error(err.response.data.fault.description, true);
-            this.setProcessing(false);
+            this.circularLoading = false;
           }
         );
       }
@@ -5230,7 +5237,7 @@ export default {
       }
     },
     createCommunicationTrail(action, comment, time, { type = "Self" } = {}) {
-      this.setProcessing(true);
+      this.circularLoading = true;
       const options = {
         data: {
           propertyId: this.requestObj.pid,
@@ -5253,7 +5260,7 @@ export default {
         options,
         (response) => {
           console.log(response);
-          this.setProcessing(false);
+          this.circularLoading = false;
         },
         (error) => {
           console.log(error);
@@ -5262,7 +5269,7 @@ export default {
             message: error.response.data.fault.description,
             toastId: "00002",
           });
-          this.setProcessing(false);
+          this.circularLoading = false;
         }
       );
     },

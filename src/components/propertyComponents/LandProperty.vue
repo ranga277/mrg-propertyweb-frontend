@@ -3982,6 +3982,10 @@
       </v-card>
     </v-dialog>
   </div>
+  <LoadingComponent
+    :loadingText="'Please Wait...'"
+    :loading="circularLoading"
+  />
 </template>
 
 <script>
@@ -4004,6 +4008,7 @@ import { mapGetters } from "vuex";
 import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json";
 import currencyCodes from "currency-codes";
 import PropertyValidation from "@/utils/PropertyValidation.js";
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 
 export default {
   data() {
@@ -4290,6 +4295,7 @@ export default {
       sellerObj: {},
 
       tempRequestObj: {},
+      circularLoading: false,
       // prevPromotionalTargetBudget: 0,
       // prevPromotionDeadline: null,
     };
@@ -4380,6 +4386,7 @@ export default {
   components: {
     SetAcceptableLocation,
     AddItemDialog,
+    LoadingComponent,
   },
   props: {
     type: String,
@@ -4652,7 +4659,7 @@ export default {
         this.validateRentOrSell() &&
         !this.commissionAgreementInformedMethodError
       ) {
-        this.setProcessing(true);
+        this.circularLoading = true;
         this.updateActualValue("Save");
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
@@ -4677,11 +4684,11 @@ export default {
               this.Alert.success("Land created!", true);
               // this.showConfirmationDialog(res.data);
               this.goToBackPage();
-              this.setProcessing(false);
+              this.circularLoading = false;
             },
             (err) => {
               this.Alert.error(err.response.data.fault.description, true);
-              this.setProcessing(false);
+              this.circularLoading = false;
             }
           );
         }
@@ -4843,7 +4850,7 @@ export default {
         this.validateRentOrSell() &&
         !this.commissionAgreementInformedMethodError
       ) {
-        this.setProcessing(true);
+        this.circularLoading = true;
         this.updateActualValue("Update");
         if (this.requestObj.propertyId?.includes("-")) {
           const availableDateEpoch =
@@ -4935,11 +4942,11 @@ export default {
               // }
               this.validateAllData();
               this.goToBackPage();
-              this.setProcessing(false);
+              this.circularLoading = false;
             },
             (err) => {
               this.Alert.error(err.response.data.fault.description, true);
-              this.setProcessing(false);
+              this.circularLoading = false;
             }
           );
         }
@@ -6524,7 +6531,7 @@ export default {
       }
     },
     createCommunicationTrail(action, comment, time, { type = "Self" } = {}) {
-      this.setProcessing(true);
+      this.circularLoading = true;
       const options = {
         data: {
           propertyId: this.requestObj.pid,
@@ -6541,13 +6548,13 @@ export default {
         },
       };
       console.log(options.data);
-      this.setProcessing(false);
+      this.circularLoading = false;
 
       Service.createCommunicationTrail(
         options,
         (response) => {
           console.log(response);
-          this.setProcessing(false);
+          this.circularLoading = false;
         },
         (error) => {
           console.log(error);
@@ -6556,7 +6563,7 @@ export default {
             message: error.response.data.fault.description,
             toastId: "00002",
           });
-          this.setProcessing(false);
+          this.circularLoading = false;
         }
       );
     },
