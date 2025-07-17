@@ -694,7 +694,7 @@
                         <div style="color: red">*</div>
                       </div>
                     </v-col>
-                    <v-col class="pa-0" cols="12" md="10">
+                    <v-col class="pa-0 custom-error-field" cols="12" md="10">
                       <div
                         style="
                           display: flex;
@@ -995,21 +995,21 @@
                   </v-row> -->
                 </div>
                 <v-row
-                    class="rowContainerWrapper"
-                    style="display: flex; align-items: center"
-                  >
-                    <v-col class="pa-0" cols="12" md="3">
-                      <v-row class="rowContainerWrapper" style="display: flex">
-                        <v-checkbox
-                          hide-details
-                          :color="primaryColor"
-                          v-model="requestObj.caRequired"
-                          density="compact"
-                          label="Commission Agreement Required"
-                        ></v-checkbox>
-                      </v-row>
-                    </v-col>
-                  </v-row>
+                  class="rowContainerWrapper"
+                  style="display: flex; align-items: center"
+                >
+                  <v-col class="pa-0" cols="12" md="3">
+                    <v-row class="rowContainerWrapper" style="display: flex">
+                      <v-checkbox
+                        hide-details
+                        :color="primaryColor"
+                        v-model="requestObj.caRequired"
+                        density="compact"
+                        label="Commission Agreement Required"
+                      ></v-checkbox>
+                    </v-row>
+                  </v-col>
+                </v-row>
                 <div
                   v-if="
                     requestObj.status !== PropertyStatusEnums.REGISTERED &&
@@ -2100,31 +2100,30 @@
                               Invoice Fee
                             </v-col>
                             <v-col class="pa-0" cols="12" md="3">
-                                  <v-text-field
-                                  v-model="
-                                    requestObj.rentInformation
-                                      .invoiceFeeFormatted
-                                  "
-                                  density="compact"
-                                  hide-details
-                                  variant="outlined"
-                                  placeholder="Enter Invoice Fee Amount"
-                                  @input="
-                                    invoiceFeeonInput(
-                                      $event,
-                                      requestObj.rentOrSell,
-                                      'invoiceFee'
-                                    )
-                                  "
-                                  v-on:keypress="
-                                    blockFirstZero(
-                                      $event,
-                                      requestObj.rentOrSell,
-                                      'invoiceFee'
-                                    )
-                                  "
-                                >
-                                </v-text-field>
+                              <v-text-field
+                                v-model="
+                                  requestObj.rentInformation.invoiceFeeFormatted
+                                "
+                                density="compact"
+                                hide-details
+                                variant="outlined"
+                                placeholder="Enter Invoice Fee Amount"
+                                @input="
+                                  invoiceFeeonInput(
+                                    $event,
+                                    requestObj.rentOrSell,
+                                    'invoiceFee'
+                                  )
+                                "
+                                v-on:keypress="
+                                  blockFirstZero(
+                                    $event,
+                                    requestObj.rentOrSell,
+                                    'invoiceFee'
+                                  )
+                                "
+                              >
+                              </v-text-field>
                             </v-col>
                           </v-row>
                         </div>
@@ -2681,7 +2680,6 @@
                         </v-textarea>
                       </v-col>
                     </v-row>
-                                        
                   </v-col>
 
                   <v-col class="px-0 pt-0" cols="12">
@@ -2709,7 +2707,7 @@
                           <!-- <div style="display: flex">Promotions</div> -->
                           <div
                             class="rowContainerWrapper"
-                            @click="addNewItem('Promotion', true)"
+                            @click="addNewItem('Data', true)"
                             style="
                               display: flex;
                               align-items: center;
@@ -3698,9 +3696,15 @@ export default {
     },
     scrollIntoErrorField() {
       setTimeout(() => {
-        const errorField = document.querySelector(
-          ".custom-error-field .v-field--error:not(.v-field--disabled) .v-field__outline"
-        );
+        const errorField =
+          document.querySelector(
+            // Matches text fields, selects, etc.
+            ".custom-error-field .v-field--error:not(.v-field--disabled) .v-field__outline"
+          ) ||
+          document.querySelector(
+            // Matches checkbox group or other v-input-based components with errors
+            ".custom-error-field .v-input--error:not(.v-input--disabled)"
+          );
         if (errorField) {
           // Scroll the element into view smoothly and align it to the center
           errorField.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -3860,9 +3864,7 @@ export default {
                   this.requestObj.rentInformation.sinkingFund
                 );
               this.requestObj.rentInformation.invoiceFeeFormatted =
-                this.invoiceformat(
-                  this.requestObj.rentInformation.invoiceFee
-                );
+                this.invoiceformat(this.requestObj.rentInformation.invoiceFee);
               this.getAgent(this.requestObj.rentAgentId, "RENT");
             } else if (this.requestObj.rentOrSell == "BOTH") {
               // this.rentAgent = this.rentAgentsList.find(
@@ -4557,64 +4559,65 @@ export default {
         this.requestObj[propertyKey] = parseFloat(input) || 0;
       }
     },
- invoiceFeeonInput(event, transactionType, propertyKey) {
-  let rawInput = event.target.value;
+    invoiceFeeonInput(event, transactionType, propertyKey) {
+      let rawInput = event.target.value;
 
-  // Only allow digits and one dot
-  let sanitized = rawInput.replace(/[^0-9.]/g, "");
+      // Only allow digits and one dot
+      let sanitized = rawInput.replace(/[^0-9.]/g, "");
 
-  // Prevent multiple dots
-  const parts = sanitized.split(".");
-  if (parts.length > 2) {
-    sanitized = parts[0] + "." + parts[1];
-  }
+      // Prevent multiple dots
+      const parts = sanitized.split(".");
+      if (parts.length > 2) {
+        sanitized = parts[0] + "." + parts[1];
+      }
 
-  let [integer, decimal] = sanitized.split(".");
+      let [integer, decimal] = sanitized.split(".");
 
-  // Handle empty input
-  if (!integer) integer = "0";
+      // Handle empty input
+      if (!integer) integer = "0";
 
-  // Remove leading zero if not followed by dot
-  if (
-    integer.length > 1 &&
-    integer.startsWith("0") &&
-    !sanitized.startsWith("0.")
-  ) {
-    integer = integer.replace(/^0+/, "");
-  }
+      // Remove leading zero if not followed by dot
+      if (
+        integer.length > 1 &&
+        integer.startsWith("0") &&
+        !sanitized.startsWith("0.")
+      ) {
+        integer = integer.replace(/^0+/, "");
+      }
 
-  // Add comma formatting
-  const formattedInt = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      // Add comma formatting
+      const formattedInt = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
-  // Limit decimal to 3 digits (you can increase or decrease as needed)
- if (decimal) {
+      // Limit decimal to 3 digits (you can increase or decrease as needed)
+      if (decimal) {
         decimal = decimal.substring(0, 2);
       }
 
+      // Final formatted string
+      const formattedValue =
+        decimal !== undefined ? `${formattedInt}.${decimal}` : formattedInt;
 
-  // Final formatted string
-  const formattedValue =
-    decimal !== undefined ? `${formattedInt}.${decimal}` : formattedInt;
+      // Parsed numeric value
+      const numericValue =
+        parseFloat(
+          sanitized.split(".")[0] +
+            "." +
+            (sanitized.split(".")[1] || "").substring(0, 2)
+        ) || 0;
 
-  // Parsed numeric value
- const numericValue = parseFloat(sanitized.split('.')[0] + '.' + (sanitized.split('.')[1] || '').substring(0, 2)) || 0;
-
-
-  // Set values
-  const formattedKey = propertyKey + "Formatted";
-  if (transactionType === "SELL") {
-    this.requestObj.sellInformation[formattedKey] = formattedValue;
-    this.requestObj.sellInformation[propertyKey] = numericValue;
-  } else if (transactionType === "RENT") {
-    this.requestObj.rentInformation[formattedKey] = formattedValue;
-    this.requestObj.rentInformation[propertyKey] = numericValue;
-  } else if (transactionType === "PROMOTIONAL_TARGET_BUDGET") {
-    this.requestObj[formattedKey] = formattedValue;
-    this.requestObj[propertyKey] = numericValue;
-  }
-},
-
-
+      // Set values
+      const formattedKey = propertyKey + "Formatted";
+      if (transactionType === "SELL") {
+        this.requestObj.sellInformation[formattedKey] = formattedValue;
+        this.requestObj.sellInformation[propertyKey] = numericValue;
+      } else if (transactionType === "RENT") {
+        this.requestObj.rentInformation[formattedKey] = formattedValue;
+        this.requestObj.rentInformation[propertyKey] = numericValue;
+      } else if (transactionType === "PROMOTIONAL_TARGET_BUDGET") {
+        this.requestObj[formattedKey] = formattedValue;
+        this.requestObj[propertyKey] = numericValue;
+      }
+    },
 
     blockFirstZero(event, transactionType, propertyKey) {
       if (transactionType == "SELL") {
@@ -4646,12 +4649,12 @@ export default {
       if (value == 0) return "";
       else return Math.round(value).toLocaleString("en-US");
     },
-     invoiceformat(value) {
+    invoiceformat(value) {
       if (value == 0) return "";
       else {
-         const parts = value.toString().split('.');
-  const integerPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  return parts[1] ? `${integerPart}.${parts[1]}` : integerPart;
+        const parts = value.toString().split(".");
+        const integerPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        return parts[1] ? `${integerPart}.${parts[1]}` : integerPart;
       }
     },
     getClosestAgent(pClass, tType, div, dis, prov, price, categories) {
@@ -5351,9 +5354,7 @@ export default {
     validateAllData() {
       let changedData = [];
 
-      const validation = new PropertyValidation(
-        "APARTMENT",
-      );
+      const validation = new PropertyValidation("APARTMENT");
 
       try {
         changedData = validation.validateApartment(
@@ -5365,7 +5366,7 @@ export default {
             conditionList: [],
             directionList: [],
             solarTypeList: [],
-            categoryList: []
+            categoryList: [],
           }
         );
 
@@ -5374,21 +5375,28 @@ export default {
         // --------------------------
         let price;
 
-        if (this.requestObj.rentOrSell == 'SELL') {
+        if (this.requestObj.rentOrSell == "SELL") {
           price = this.changedData.filter((e) => e.key === "Price");
         } else {
           price = this.changedData.filter((e) => e.key === "Rent Fee");
         }
 
-        this.changedData = this.changedData.filter((e) => e.key !== "Price" && e.key !== "Rent Fee");
+        this.changedData = this.changedData.filter(
+          (e) => e.key !== "Price" && e.key !== "Rent Fee"
+        );
 
-        console.log('price', price, '\n ->', this.changedData);
+        console.log("price", price, "\n ->", this.changedData);
 
         if (this.changedData.length > 0) {
           const action = "Property Details Updated";
-          const comment = this.changedData.map(
-            (item) => `${item.key} Updated (  ${item.oldValue ?? '---'} ⮕ ${item.newValue} )`
-          ).join(", \n \n");
+          const comment = this.changedData
+            .map(
+              (item) =>
+                `${item.key} Updated (  ${item.oldValue ?? "---"} ⮕ ${
+                  item.newValue
+                } )`
+            )
+            .join(", \n \n");
 
           this.createCommunicationTrail(
             action,
@@ -5397,12 +5405,15 @@ export default {
             { type: "System" }
           );
         }
-
 
         if (price.length > 0) {
-
-          const action = this.requestObj.rentOrSell == 'SELL' ? "Price Changed" : "Rent Fee Changed";
-          const comment = `${this.requestObj.rentOrSell == 'SELL' ? 'Price' : 'Rent Fee'} changed from ${price[0].oldValue} to ${price[0].newValue}`;
+          const action =
+            this.requestObj.rentOrSell == "SELL"
+              ? "Price Changed"
+              : "Rent Fee Changed";
+          const comment = `${
+            this.requestObj.rentOrSell == "SELL" ? "Price" : "Rent Fee"
+          } changed from ${price[0].oldValue} to ${price[0].newValue}`;
 
           this.createCommunicationTrail(
             action,
@@ -5410,15 +5421,12 @@ export default {
             Math.floor(new Date().getTime() / 1000),
             { type: "System" }
           );
-
         }
-
       } catch (error) {
         console.error("Validation error:", error);
         this.Alert.error("Validation failed: " + error.message, true);
       }
-
-    }
+    },
   },
 };
 </script>

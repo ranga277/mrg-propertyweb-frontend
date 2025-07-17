@@ -6886,6 +6886,7 @@ export default {
       "unsaved-promotion-alert-emitted",
       this.openUnsavedPromotionAlert
     );
+    EventBus.on("loading-occured", this.handLoading);
     // EventBus.off(
     //   "close-property-detail-navigation-drawer",
     //   this.closeNavigationDrawer
