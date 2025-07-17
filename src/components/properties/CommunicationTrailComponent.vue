@@ -1387,6 +1387,7 @@ export default {
         }),
       };
 
+
       Service.sendEmail(
         options,
         (response) => {
@@ -1397,6 +1398,7 @@ export default {
           });
         },
         (error) => {
+
           EventBus.emit("showToast", {
             type: "error",
             message: error,
@@ -1921,17 +1923,25 @@ export default {
     // },
 
     formattedAppointment(appointment) {
-      return {
-        date: appointment.startDateTime
-          ? new Date(appointment.startDateTime).toLocaleDateString("en-CA")
-          : appointment.start.date,
-        time: appointment.startDateTime
-          ? new Date(appointment.startDateTime).toLocaleTimeString([], {
-            hour: "2-digit",
-            minute: "2-digit",
-          })
-          : "All Day",
-      };
+    return {
+  date: appointment.startDateTime
+    ? new Date(
+        appointment.startDateTime < 1e12
+          ? appointment.startDateTime * 1000
+          : appointment.startDateTime
+      ).toLocaleDateString("en-CA")
+    : "-",
+  time: appointment.startDateTime
+    ? new Date(
+        appointment.startDateTime < 1e12
+          ? appointment.startDateTime * 1000
+          : appointment.startDateTime
+      ).toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      })
+    : "All Day",
+};
     },
     statusChanged(status) {
       if (status) {
@@ -2390,8 +2400,8 @@ export default {
           summary: eventData.title,
           description: `${this.propertyDetailObj.propertyId}:${eventData.description}`,
           timeZone: "Asia/Colombo",
-          startDateTime: new Date(datetimeStart).getTime(),
-          endDateTime: new Date(datetimeEnd).getTime(),
+          startDateTime: new Date(datetimeStart).getTime()/1000,
+          endDateTime: new Date(datetimeEnd).getTime()/1000,
           location: `https://maps.google.com/?q=${eventData.requestObj.locationLatitude},${eventData.requestObj.locationLongitude}`,
           attendees: eventData.inviteesList.map((invitee) => ({
             ...invitee,
