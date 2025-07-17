@@ -300,7 +300,7 @@ export default {
       await this.sendEmail();
     },
     async sendEmail() {
-      EventBus.emit("loading-started", true);
+      EventBus.emit("loading-occured", true);
       this.primaryTo.push(this.receiverEmail);
       console.log(
         "login user Email1 to promotion",
@@ -427,16 +427,16 @@ export default {
             raw: base64EncodedEmail,
           }),
         };
-        EventBus.emit("showToast", {
-          type: "loading",
-          message: "Sending email...",
-          toastId: "00001",
-        });
+        // EventBus.emit("showToast", {
+        //   type: "loading",
+        //   message: "Sending email...",
+        //   toastId: "00001",
+        // });
 
         Service.sendEmail(
           options,
           (response) => {
-            EventBus.emit("loading-started", false);
+            EventBus.emit("loading-occured", false);
             EventBus.emit("showToast", {
               type: "update",
               message: "Email sent! " + response.data.labelIds[0],
@@ -456,7 +456,7 @@ export default {
             this.closeNavigation();
           },
           (error) => {
-            EventBus.emit("loading-started", false);
+            EventBus.emit("loading-occured", false);
             EventBus.emit("showToast", {
               type: "update",
               message: error,
@@ -468,7 +468,7 @@ export default {
           }
         );
       } else {
-        EventBus.emit("loading-started", false);
+        EventBus.emit("loading-occured", false);
         EventBus.emit("alert", {
           type: "warning",
           message: "You are not logged into your Gmail account.",
