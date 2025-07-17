@@ -440,8 +440,7 @@
                   <v-row
                     class="rowContainerWrapper"
                     v-if="
-                      !this.$route.query.id &&
-                      !checkUserPermissions([UserRoleEnums.FRANCHISEE])
+                      !this.$route.query.id
                     "
                     style="display: flex; align-items: center"
                   >
