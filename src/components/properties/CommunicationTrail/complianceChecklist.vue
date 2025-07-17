@@ -332,7 +332,7 @@
           ></v-checkbox>
         </v-col>
         <LeaseAgreeementAppoinmentPopup
-          v-if="!hasAppointments"
+          v-if="hasAppointments"
           :calendarList="calendarList"
           class="ma-1 mt-n3 mb-n2 ml-2"
           :buyer="buyer"
