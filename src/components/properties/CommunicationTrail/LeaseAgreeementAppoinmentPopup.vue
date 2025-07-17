@@ -537,6 +537,8 @@ export default {
       this.selectedLocation = {};
       this.locationPinValue = null;
       this.userAddinginviteesList=[],
+      this.isBuyerSelectd=false;
+      this.isSellereSelectd=false;
       (this.inviteesList = []),
         (this.inputEmail = null),
         (this.eventData = {
