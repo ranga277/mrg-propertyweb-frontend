@@ -50,57 +50,39 @@
             <v-row class="align-center justify-left">
               <v-col cols="3">
                 <label class="mr-2"><strong>Start Date</strong></label>
-                <input
-                  type="date"
-                  id="date"
-                  name="date"
-                  v-model="eventData.startDate"
-                  class="mr-3 rounded-lg pa-2"
+                <input type="date" id="date" name="date" v-model="eventData.startDate" class="mr-3 rounded-lg pa-2"
                   style="
                     width: 180px;
                     height: 40px;
                     border: none;
                     outline: none;
                     box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-                  "
-                />
+                  " />
               </v-col>
               <v-col cols="3">
                 <div class="ml-8">
                   <label class="mr-2"><strong>Time</strong></label>
-                  <input
-                    type="time"
-                    id="time"
-                    name="time"
-                    v-model="eventData.startTime"
-                    class="mr-3 rounded-lg pa-2"
+                  <input type="time" id="time" name="time" v-model="eventData.startTime" class="mr-3 rounded-lg pa-2"
                     style="
                       width: 130px;
                       height: 40px;
                       border: none;
                       outline: none;
                       box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-                    "
-                  />
+                    " />
                 </div>
               </v-col>
               <v-col cols="3">
                 <div class="ml-8">
                   <label class="mr-2"><strong>End Time</strong></label>
-                  <input
-                    type="time"
-                    id="time"
-                    name="time"
-                    v-model="eventData.endTime"
-                    class="mr-3 rounded-lg pa-2"
+                  <input type="time" id="time" name="time" v-model="eventData.endTime" class="mr-3 rounded-lg pa-2"
                     style="
                       width: 130px;
                       height: 40px;
                       border: none;
                       outline: none;
                       box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-                    "
-                  />
+                    " />
                 </div>
               </v-col>
             </v-row>
@@ -137,22 +119,24 @@
             </v-row> -->
             <v-row class="d-flex">
               <v-col cols="3" class="d-flex">
-                <v-chip color="#32C818" text-color="amber darken-2"
-                  >Seller/Landlord</v-chip
-                >
+                <v-chip color="#32C818" text-color="amber darken-2">Seller/Landlord</v-chip>
               </v-col>
               <v-col cols="4">
                 <p>{{ propertyDetailObj.sellerName }}</p>
               </v-col>
+              <v-col cols="4">
+                <v-checkbox label="Send Notification" hide-details color="red" v-model="isSellereSelectd"></v-checkbox>
+              </v-col>
             </v-row>
             <v-row class="d-flex">
               <v-col cols="3" class="d-flex">
-                <v-chip color="#1C6BF7" text-color="amber darken-2"
-                  >Buyer/Tenant</v-chip
-                >
+                <v-chip color="#1C6BF7" text-color="amber darken-2">Buyer/Tenant</v-chip>
               </v-col>
               <v-col cols="4">
                 <p>{{ buyer.displayText }}</p>
+              </v-col>
+              <v-col cols="4">
+                <v-checkbox label="Send Notification" hide-details color="red" v-model="isBuyerSelectd" />
               </v-col>
             </v-row>
 
@@ -160,35 +144,18 @@
               <v-col cols="8" class="d-flex align-center">
                 <label class="mr-3"><strong>Notary's Email</strong></label>
 
-                <v-text-field
-                  v-model="inputEmail"
-                  hide-details
-                  density="compact"
-                  label="Enter a Email"
-                  clearable
-                  :rules="emailRules"
-                ></v-text-field>
-                <v-btn
-                  hide-details
-                  density="compact"
-                  color="primary"
-                  @click="addInvitee"
-                  class="ma-2"
-                  :disabled="!isEmailValid"
-                  >Add</v-btn
-                >
+                <v-text-field v-model="inputEmail" hide-details density="compact" label="Enter a Email" clearable
+                  :rules="emailRules"></v-text-field>
+                <v-btn hide-details density="compact" color="primary" @click="addInvitee" class="ma-2"
+                  :disabled="!isEmailValid">Add</v-btn>
               </v-col>
             </v-row>
 
             <v-row class="d-flex mt-1" no-gutters>
               <v-col cols="12" class="d-flex align-center">
                 <v-chip-group>
-                  <v-chip
-                    v-for="(invitee, index) in eventData.inviteesList"
-                    :key="invitee.email"
-                    closable
-                    @click:close="removeInvitee(index)"
-                  >
+                  <v-chip v-for="(invitee, index) in userAddinginviteesList" :key="invitee.email" closable
+                    @click:close="removeInvitee(index)">
                     {{ invitee.email }}
                   </v-chip>
                 </v-chip-group>
@@ -198,49 +165,26 @@
             <!-- Location Selection -->
             <v-row class="d-flex ma-1">
               <div class="mr-3 d-flex align-center">
-                <label class="mr-r"
-                  ><strong
-                    ><span class="mr-1">Location</span>
+                <label class="mr-r"><strong><span class="mr-1">Location</span>
                     <!-- <span style="color: red">*</span> -->
-                  </strong></label
-                >
+                  </strong></label>
               </div>
 
               <div class="mr-3 d-flex align-center">
-                <input
-                  type="radio"
-                  id="propertyLocation"
-                  name="location"
-                  value="propertyLocation"
-                  style="accent-color: red; height: 18px; width: 18px"
-                  v-model="selectedLocation"
-                />
-                <label for="propertyLocation" class="ma-1"
-                  >Property Location</label
-                >
+                <input type="radio" id="propertyLocation" name="location" value="propertyLocation"
+                  style="accent-color: red; height: 18px; width: 18px" v-model="selectedLocation" />
+                <label for="propertyLocation" class="ma-1">Property Location</label>
               </div>
 
               <div class="mr-3 d-flex align-center">
-                <input
-                  type="radio"
-                  id="bimsaraHO"
-                  name="location"
-                  value="bimsaraHO"
-                  style="accent-color: red; height: 18px; width: 18px"
-                  v-model="selectedLocation"
-                />
+                <input type="radio" id="bimsaraHO" name="location" value="bimsaraHO"
+                  style="accent-color: red; height: 18px; width: 18px" v-model="selectedLocation" />
                 <label for="bimsaraHO" class="ma-1">Bimsara HO</label>
               </div>
 
               <div class="mr-3 d-flex align-center">
-                <input
-                  type="radio"
-                  id="setLocation"
-                  name="location"
-                  value="setLocation"
-                  style="accent-color: red; height: 18px; width: 18px"
-                  v-model="selectedLocation"
-                />
+                <input type="radio" id="setLocation" name="location" value="setLocation"
+                  style="accent-color: red; height: 18px; width: 18px" v-model="selectedLocation" />
                 <label for="setLocation" class="ma-1">Set The Location</label>
               </div>
             </v-row>
@@ -253,56 +197,32 @@
                   box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
                 " class="rounded-lg pa-2" /> -->
 
-              <v-textarea
-                class="custom-error-field"
-                hide-details
-                v-model="locationPinValue"
-                placeholder="Location Details"
-                density="compact"
-                variant="solo"
-                bg-color="white"
-                readonly
-                :rules="requiredRule"
-                required
-                rows="2"
-              ></v-textarea>
+              <v-textarea class="custom-error-field" hide-details v-model="locationPinValue"
+                placeholder="Location Details" density="compact" variant="solo" bg-color="white" readonly
+                :rules="requiredRule" required rows="2"></v-textarea>
 
-              <v-icon
-                size="40"
-                style="cursor: pointer"
-                @click="onClickLocationPin"
-                >mdi-map-marker-outline</v-icon
-              >
+              <v-icon size="40" style="cursor: pointer" @click="onClickLocationPin">mdi-map-marker-outline</v-icon>
             </v-row>
 
             <v-row class="ma-1">
               <label class="mb-1 mt-3"><strong> General Note</strong> </label>
               <br />
 
-              <input
-                type="text"
-                v-model="eventData.description"
-                style="
+              <input type="text" v-model="eventData.description" style="
                   width: 750px;
                   outline: none;
                   border: 1px solid gainsboro;
                   min-height: 100px;
                   font-size: 12px;
-                "
-                class="rounded-lg pa-2"
-              />
+                " class="rounded-lg pa-2" />
             </v-row>
             <v-row class="ma-2">
               <v-expansion-panels>
                 <v-expansion-panel title="Shared Calendar List">
                   <v-expansion-panel-text>
                     <v-radio-group v-model="eventData.selectedCalendar">
-                      <v-radio
-                        v-for="(calendar, index) in calendarList"
-                        :key="index"
-                        :label="calendar.summary"
-                        :value="calendar.id"
-                      ></v-radio>
+                      <v-radio v-for="(calendar, index) in calendarList" :key="index" :label="calendar.summary"
+                        :value="calendar.id"></v-radio>
                     </v-radio-group>
                   </v-expansion-panel-text>
                 </v-expansion-panel>
@@ -313,37 +233,22 @@
           <!-- Card Actions -->
           <v-card-actions class="ma-3">
             <v-spacer></v-spacer>
-            <v-btn
-              @click="isActive.value = false"
-              style="color: red; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2)"
-              >Cancel</v-btn
-            >
+            <v-btn @click="isActive.value = false"
+              style="color: red; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2)">Cancel</v-btn>
 
-            <v-btn
-              @click="handleClick"
-              :disabled="
-                eventData.startDate === '' ||
-                eventData.startTime === '' ||
-                eventData.selectedCalendar === ''
-              "
-              style="color: balck; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2)"
-              >Create Appointment</v-btn
-            >
+            <v-btn @click="handleClick" :disabled="eventData.startDate === '' ||
+              eventData.startTime === '' ||
+              eventData.selectedCalendar === ''
+              " style="color: balck; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2)">Create Appointment</v-btn>
           </v-card-actions>
         </v-card>
       </template>
     </v-dialog>
 
-    <SetAcceptableLocation
-      :title="'Set Acceptable Location'"
-      :locationSelectTopic="'Select Location'"
-      :isRadiusInputAvailable="false"
-      :showLoactionsDialog="showLoactionsDialog"
-      :locationPinsLimit="1"
-      :selectedLocationObj="selectedLocationObj"
-      @close-dialog-set-location="closeAddLocationsDialog"
-      @set-locations-emitted="setLocationsTriggered"
-    />
+    <SetAcceptableLocation :title="'Set Acceptable Location'" :locationSelectTopic="'Select Location'"
+      :isRadiusInputAvailable="false" :showLoactionsDialog="showLoactionsDialog" :locationPinsLimit="1"
+      :selectedLocationObj="selectedLocationObj" @close-dialog-set-location="closeAddLocationsDialog"
+      @set-locations-emitted="setLocationsTriggered" />
   </div>
 </template>
 
@@ -386,6 +291,7 @@ export default {
         },
         inviteesList: [],
       },
+      userAddinginviteesList:[],
       localDialogVisible: false,
       showLoactionsDialog: false,
       selectedLocationObj: {},
@@ -393,6 +299,8 @@ export default {
       locationPinValue: "",
       inputEmail: "",
       seller: {},
+      isBuyerSelectd: false,
+      isSellereSelectd: false,
 
       // emailList1: ["madu@gamil", "pasi@gail.com", "tharidu@gamail.com"]
     };
@@ -464,6 +372,131 @@ export default {
         this.eventData.requestObj.locationLongitude = 79.89480650658733;
       }
     },
+    isBuyerSelectd(newValue, oldValue) {
+      if (newValue != oldValue) {
+        if (newValue) {
+          if (this.buyer.buyerEmails.length > 0) {
+            if (
+              this.buyer.buyerEmails.filter((email) => email.type === "Primary")
+                .length > 0
+            ) {
+
+              this.buyer.buyerEmails
+                .filter((email) => email.type === "Primary")
+                .forEach((email) => {
+                
+
+
+                  if (!this.eventData.inviteesList.some((e) => e.email === email.name)) {
+                    this.eventData.inviteesList.push({ email: email.name });
+
+                  }
+
+                });
+            } else {
+              this.Alert.error("The seller's primary email is empty.", true);
+              this.isBuyerSelectd = false;
+              return;
+            }
+          } else {
+            this.Alert.error("Buyer has no emails added", true);
+            this.isBuyerSelectd = false;
+            return;
+          }
+
+        } else {
+          
+          if (this.buyer.buyerEmails.length > 0) {
+            if (
+              this.buyer.buyerEmails.filter((email) => email.type === "Primary")
+                .length > 0
+            ) {
+
+              this.buyer.buyerEmails
+                .filter((email) => email.type === "Primary")
+                .forEach((email) => {
+                 
+
+
+                  this.eventData.inviteesList = this.eventData.inviteesList.filter(
+                    (e) => e.email !== email.name
+                  );
+
+                });
+            }
+          }
+
+
+
+
+        }
+      }
+
+    },
+    isSellereSelectd(newValue, oldValue) {
+      if (newValue != oldValue ) {
+ if (newValue) {
+          if (this.seller.emails.length > 0) {
+            if (
+              this.seller.emails.filter((email) => email.type === "Primary")
+                .length > 0
+            ) {
+
+              this.seller.emails
+                .filter((email) => email.type === "Primary")
+                .forEach((email) => {
+              
+
+
+                  if (!this.eventData.inviteesList.some((e) => e.email === email.name)) {
+                    this.eventData.inviteesList.push({ email: email.name });
+
+                  }
+
+                });
+            } else {
+               this.Alert.error("Seller primary email is empty", true);
+                 this.isSellereSelectd = false;
+              return;
+            }
+          } else {
+          this.Alert.error("Seller has no emails added", true);
+            this.isSellereSelectd = false;
+            return;
+          }
+
+        } else {
+          
+          if (this.seller.emails.length > 0) {
+            if (
+              this.seller.emails.filter((email) => email.type === "Primary")
+                .length > 0
+            ) {
+
+              this.seller.emails
+                .filter((email) => email.type === "Primary")
+                .forEach((email) => {
+                
+
+
+                  this.eventData.inviteesList = this.eventData.inviteesList.filter(
+                    (e) => e.email !== email.name
+                  );
+
+                });
+            }
+          }
+
+
+
+
+        }
+
+       
+
+      }
+
+    }
   },
   components: {
     SetAcceptableLocation,
@@ -486,21 +519,24 @@ export default {
       );
     },
     addInvitee() {
-      this.eventData.inviteesList = this.eventData.inviteesList || [];
+      // this.eventData.inviteesList = this.eventData.inviteesList || [];
       if (this.inputEmail.trim() !== "") {
-        this.eventData.inviteesList.push({ email: this.inputEmail });
+        // this.eventData.inviteesList.push({ email: this.inputEmail });
+         this.userAddinginviteesList.push({ email: this.inputEmail });
         this.inputEmail = ""; // Clear the input field after adding
       }
     },
     removeInvitee(index) {
-      this.eventData.inviteesList.splice(index, 1); // Remove item by index
+      // this.eventData.inviteesList.splice(index, 1); // Remove item by index
+      this.userAddinginviteesList.splice(index, 1);
     },
 
     resetForm() {
- 
+
       this.localDialogVisible = false;
       this.selectedLocation = {};
       this.locationPinValue = null;
+      this.userAddinginviteesList=[],
       (this.inviteesList = []),
         (this.inputEmail = null),
         (this.eventData = {
@@ -510,8 +546,8 @@ export default {
           title: "Lease Agreement Appointment",
           description: "",
           selectedCalendar: "",
-          Invitee: null,
-          requestObj: {
+          inviteesList:[],
+            requestObj: {
             locationLatitude: null,
             locationLongitude: null,
             locationCity: "",
@@ -529,64 +565,86 @@ export default {
       console.log("Form cleared!");
     },
     handleClick() {
-      const emailList=[];
-      // console.log(this.selectedCalendar);
-      if (this.buyer.buyerEmails.length > 0) {
-        if (
-          this.buyer.buyerEmails.filter((email) => email.type === "Primary")
-            .length > 0
-        ) {
-          this.buyer.buyerEmails
-            .filter((email) => email.type === "Primary")
-            .forEach((email) => {
-              // console.log("buyer email push", email.name);
-              
-              // this.eventData.inviteesList.push({ email: email.name });
-              emailList.push({ email: email.name });
-            });
-        } else {
-          this.Alert.error("The seller's primary email is empty.", true);
-          return;
-        }
-      } else {
-        this.Alert.error("Buyer has no emails added", true);
-        return;
-      }
-       if (this.seller.emails.length > 0) {
-        if (
-          this.seller.emails.filter((email) => email.type === "Primary")
-            .length > 0
-        ) {
-          this.seller.emails
-            .filter((email) => email.type === "Primary")
-            .forEach((email) => {
-              // console.log("seller email push", email.name);
-              // this.eventData.inviteesList.push({ email: email.name });
-              emailList.push({ email: email.name });
-            });
-        } else {
-          this.Alert.error("Seller primary email is empty", true);
-          return;
-        }
-      } else {
-        this.Alert.error("Seller has no emails added", true);
-        return;
-      }
-     this.eventData.inviteesList = [...this.eventData.inviteesList, ...emailList];
+      // const emailList = [];
+      // // console.log(this.selectedCalendar);
+      // if (this.buyer.buyerEmails.length > 0) {
+      //   if (
+      //     this.buyer.buyerEmails.filter((email) => email.type === "Primary")
+      //       .length > 0
+      //   ) {
+      //     this.buyer.buyerEmails
+      //       .filter((email) => email.type === "Primary")
+      //       .forEach((email) => {
+      //         // console.log("buyer email push", email.name);
+
+      //         // this.eventData.inviteesList.push({ email: email.name });
+      //         emailList.push({ email: email.name });
+      //       });
+      //   } else {
+      //     this.Alert.error("The seller's primary email is empty.", true);
+      //     return;
+      //   }
+      // } else {
+      //   this.Alert.error("Buyer has no emails added", true);
+      //   return;
+      // }
+      // if (this.seller.emails.length > 0) {
+      //   if (
+      //     this.seller.emails.filter((email) => email.type === "Primary")
+      //       .length > 0
+      //   ) {
+      //     this.seller.emails
+      //       .filter((email) => email.type === "Primary")
+      //       .forEach((email) => {
+      //         // console.log("seller email push", email.name);
+      //         // this.eventData.inviteesList.push({ email: email.name });
+      //         emailList.push({ email: email.name });
+      //       });
+      //   } else {
+      //     this.Alert.error("Seller primary email is empty", true);
+      //     return;
+      //   }
+      // } else {
+      //   this.Alert.error("Seller has no emails added", true);
+      //   return;
+      // }
+      // if (this.buyer.buyerEmails.length > 0) {
+      //   if (
+      //     this.buyer.buyerEmails.filter((email) => email.type === "Primary")
+      //       .length > 0
+      //   ) {
+
+      //     this.buyer.buyerEmails
+      //       .filter((email) => email.type === "Primary")
+      //       .forEach((email) => {
+      //         console.log("buyer email push", email.name);
+      //         console.log("buyer email push", this.eventData.inviteesList);
+
+
+      //         if (!this.eventData.inviteesList.some((e) => e.email === email.name)) {
+      //           this.eventData.inviteesList.push({ email: email.name });
+
+      //         }
+
+      //       });
+      //   } else {
+      //     this.Alert.error("The seller's primary email is empty.", true);
+      //     return;
+      //   }
+      // } else {
+      //   this.Alert.error("Buyer has no emails added", true);
+      //   return;
+      // } console.log("emailList", emailList)
+      // this.eventData.inviteesList = [...this.eventData.inviteesList, ...emailList];
+      // console.log("this.eventData.inviteesList", this.eventData.inviteesList)
+      // EventBus.emit("appointment-create-clicked", this.eventData);
+
+      //remove buyer and seller
+
+      this.eventData.inviteesList = [...this.eventData.inviteesList, ...this.userAddinginviteesList];
       EventBus.emit("appointment-create-clicked", this.eventData);
-      console.log("AAA" );
-      this.eventData.inviteesList = this.eventData.inviteesList.filter(
-        (invitee) =>
-          !this.buyer.buyerEmails.some(
-            (email) => email.type === "Primary" && email.name === invitee.email
-          )
-      );
-      this.eventData.inviteesList = this.eventData.inviteesList.filter(
-        (invitee) =>
-          !this.seller.emails.some(
-            (email) => email.type === "Primary" && email.name === invitee.email
-          )
-      );
+
+
       // this.resetForm();
       // this.$emit("selected-calandar", this.selectedCalendar);
     },
