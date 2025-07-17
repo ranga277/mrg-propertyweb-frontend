@@ -1262,6 +1262,10 @@ export default {
       "offer-sheet-negotiate-terms-updated",
       this.getCommunicationTrailsCount
     );
+    EventBus.off(
+      "promotion-entry-added",
+      this.getCommunicationTrailsCount
+    );
   },
   mounted() {
     this.selfActions = slfAc[this.getUser.roles[0]];
@@ -1276,6 +1280,10 @@ export default {
 
     console.log("USER>>>>>", this.getUser, this.activeTab);
     this.getUserDetails();
+    EventBus.on(
+      "promotion-entry-added",
+      this.getCommunicationTrailsCount
+    );
 
     // if (this.activeTab === this.tabType.COMMUNICATION_TRAIL && !this.isBuyerRequirementMode) {
     //   this.initializeGapi();
