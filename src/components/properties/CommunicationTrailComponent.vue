@@ -275,10 +275,18 @@
 </div>
 
 <div class="ml-3 mt-1">
-    <span>
-      <strong>Location : </strong>
-      <a :href="selectedAppointment.location" target="_blank">{{ selectedAppointment.location }}</a>
-    </span>
+  <strong>Location: </strong>
+  <span v-if="selectedAppointment.location === noLocationMsg">
+    {{ selectedAppointment.location }}
+  </span>
+  <a
+    v-else
+    :href="selectedAppointment.location"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    {{ selectedAppointment.location }}
+  </a>
 </div>
 
 <div class="ml-3 mt-1">
@@ -996,6 +1004,7 @@ export default {
   },
   data() {
     return {
+      noLocationMsg:"<No location selected>",
       selectedAppointment: null,
       selectedCalendar: null,
       selectMenu: false,
@@ -2402,7 +2411,9 @@ export default {
           timeZone: "Asia/Colombo",
           startDateTime: new Date(datetimeStart).getTime()/1000,
           endDateTime: new Date(datetimeEnd).getTime()/1000,
-          location: `https://maps.google.com/?q=${eventData.requestObj.locationLatitude},${eventData.requestObj.locationLongitude}`,
+          location:eventData.requestObj.locationLatitude && eventData.requestObj.locationLongitude  ? `https://maps.google.com/?q=${eventData.requestObj.locationLatitude},${eventData.requestObj.locationLongitude}`
+             :this.noLocationMsg,
+         
           attendees: eventData.inviteesList.map((invitee) => ({
             ...invitee,
             role: invitee.role || "",
