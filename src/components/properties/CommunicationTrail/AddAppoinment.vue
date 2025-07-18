@@ -720,7 +720,7 @@ userAddinginviteesList:[],
       this.localDialogVisible = false;
       this.selectedLocation = {};
       this.locationPinValue = null;
-      this.SellereSelectd=false;
+      this.isSellereSelectd=false;
       this.userAddinginviteesList=[],
       this.previousFieldOfficerEmail=[],
       (this.inviteesList = []),
@@ -733,7 +733,7 @@ userAddinginviteesList:[],
           description: "",
           selectedCalendar: "",
           fieldOfficer: null,
-          Invitee: null,
+          inviteesList:[],
           requestObj: {
             locationLatitude: null,
             locationLongitude: null,

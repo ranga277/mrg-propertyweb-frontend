@@ -18,7 +18,7 @@ class PropertyValidation {
       applicationList = [],
       conditionList = [],
       directionList = [],
-      solarTypeList = [],
+      // solarTypeList = [],
       categoryList = [],
     } = validationConfig;
 
@@ -39,12 +39,10 @@ class PropertyValidation {
       const tempDate = new Date(requestObj.availableAt);
       changedData.push({
         key: "Available At",
-        oldValue: `${date.getDate()}/${
-          date.getMonth() + 1
-        }/${date.getFullYear()}`,
-        newValue: `${tempDate.getDate()}/${
-          tempDate.getMonth() + 1
-        }/${tempDate.getFullYear()}`,
+        oldValue: `${date.getDate()}/${date.getMonth() + 1
+          }/${date.getFullYear()}`,
+        newValue: `${tempDate.getDate()}/${tempDate.getMonth() + 1
+          }/${tempDate.getFullYear()}`,
       });
     }
 
@@ -63,8 +61,8 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.sourceType == 'Referral'){
-      if(requestObj.sourceData.name !== tempRequestObj.sourceData.name){
+    if (requestObj.sourceType == 'Referral') {
+      if (requestObj.sourceData.name !== tempRequestObj.sourceData.name) {
         changedData.push({
           key: "Referral Name & Mobile",
           oldValue: tempRequestObj.sourceData.name
@@ -118,7 +116,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.recommended !== tempRequestObj.recommended){
+    if (requestObj.recommended !== tempRequestObj.recommended) {
       const recommended = requestObj.recommended ? "Yes" : "No";
       const tempRecommended = tempRequestObj.recommended ? "Yes" : "No";
 
@@ -129,7 +127,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.locationVerified !== tempRequestObj.locationVerified){
+    if (requestObj.locationVerified !== tempRequestObj.locationVerified) {
       const locationVerified = requestObj.locationVerified ? "Yes" : "No";
       const tempLocationVerified = tempRequestObj.locationVerified ? "Yes" : "No";
 
@@ -140,7 +138,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.isLocationCanShare !== tempRequestObj.isLocationCanShare){
+    if (requestObj.isLocationCanShare !== tempRequestObj.isLocationCanShare) {
       const isLocationCanShare = requestObj.isLocationCanShare ? "Yes" : "No";
       const tempIsLocationCanShare = tempRequestObj.isLocationCanShare ? "Yes" : "No";
 
@@ -271,7 +269,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.noOfBedrooms !== tempRequestObj.noOfBedrooms){
+    if (requestObj.noOfBedrooms !== tempRequestObj.noOfBedrooms) {
       changedData.push({
         key: "Total Bedrooms",
         oldValue: tempRequestObj.noOfBedrooms
@@ -281,7 +279,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.noOfACs !== tempRequestObj.noOfACs){
+    if (requestObj.noOfACs !== tempRequestObj.noOfACs) {
       changedData.push({
         key: "Total ACs",
         oldValue: tempRequestObj.noOfACs
@@ -291,7 +289,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.noOfAttachedBathrooms !== tempRequestObj.noOfAttachedBathrooms){
+    if (requestObj.noOfAttachedBathrooms !== tempRequestObj.noOfAttachedBathrooms) {
       changedData.push({
         key: "Total Attached Bathrooms",
         oldValue: tempRequestObj.noOfAttachedBathrooms
@@ -301,7 +299,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.noOfCommonBathrooms !== tempRequestObj.noOfCommonBathrooms){
+    if (requestObj.noOfCommonBathrooms !== tempRequestObj.noOfCommonBathrooms) {
       changedData.push({
         key: "Total Common Bathrooms",
         oldValue: tempRequestObj.noOfCommonBathrooms
@@ -311,7 +309,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.noOfOtherRooms !== tempRequestObj.noOfOtherRooms){
+    if (requestObj.noOfOtherRooms !== tempRequestObj.noOfOtherRooms) {
       changedData.push({
         key: "Total Other Rooms",
         oldValue: tempRequestObj.noOfOtherRooms
@@ -321,7 +319,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.noOfFloors !== tempRequestObj.noOfFloors){
+    if (requestObj.noOfFloors !== tempRequestObj.noOfFloors) {
       changedData.push({
         key: "Total No. of Floors",
         oldValue: tempRequestObj.noOfFloors
@@ -337,23 +335,23 @@ class PropertyValidation {
       const application =
         requestObj.application.length !== 0
           ? requestObj.application
-              .map((app) => {
-                return (
-                  applicationList.find((a) => a.value === app)?.name || app
-                );
-              })
-              .join(",")
+            .map((app) => {
+              return (
+                applicationList.find((a) => a.value === app)?.name || app
+              );
+            })
+            .join(",")
           : this.emptyText;
 
       const tempApplication =
         tempRequestObj.application.length !== 0
           ? tempRequestObj.application
-              .map((app) => {
-                return (
-                  applicationList.find((a) => a.value === app)?.name || app
-                );
-              })
-              .join(",")
+            .map((app) => {
+              return (
+                applicationList.find((a) => a.value === app)?.name || app
+              );
+            })
+            .join(",")
           : this.emptyText;
 
       changedData.push({
@@ -540,24 +538,12 @@ class PropertyValidation {
     if (
       requestObj.solarType != null &&
       tempRequestObj.solarType &&
-      _.isEqual(requestObj.solarType, tempRequestObj.solarType) === false
+      requestObj.solarType !== tempRequestObj.solarType
     ) {
-      const solarType = requestObj.solarType
-        ? requestObj.solarType
-            .map(
-              (type) =>
-                solarTypeList.find((t) => t.value === type)?.name || type
-            )
-            .join(", ")
-        : this.emptyText;
-      const tempSolarType = tempRequestObj.solarType
-        ? tempRequestObj.solarType
-        : this.emptyText;
-
       changedData.push({
         key: "Solar Type",
-        oldValue: tempSolarType,
-        newValue: solarType,
+        oldValue: tempRequestObj.solarType || this.emptyText,
+        newValue: requestObj.solarType,
       });
     }
 
@@ -847,8 +833,8 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.rentOrSell == 'RENT'){
-      if(requestObj.rentInformation.rentFeeFormatted !== tempRequestObj.rentInformation.rentFeeFormatted){
+    if (requestObj.rentOrSell == 'RENT') {
+      if (requestObj.rentInformation.rentFeeFormatted !== tempRequestObj.rentInformation.rentFeeFormatted) {
         changedData.push({
           key: "Rent Fee",
           oldValue: tempRequestObj.rentInformation.rentFeeFormatted
@@ -858,7 +844,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.rentInformation.onlyForeigners !== tempRequestObj.rentInformation.onlyForeigners){
+      if (requestObj.rentInformation.onlyForeigners !== tempRequestObj.rentInformation.onlyForeigners) {
         const onlyForeigners = requestObj.rentInformation.onlyForeigners
           ? "Yes"
           : "No";
@@ -873,7 +859,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.rentInformation.minimumTermMonths !== tempRequestObj.rentInformation.minimumTermMonths){
+      if (requestObj.rentInformation.minimumTermMonths !== tempRequestObj.rentInformation.minimumTermMonths) {
         changedData.push({
           key: "Minimum Term (Months)",
           oldValue: tempRequestObj.rentInformation.minimumTermMonths
@@ -883,7 +869,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.rentInformation.rentInAdvanceMonth !== tempRequestObj.rentInformation.rentInAdvanceMonth){
+      if (requestObj.rentInformation.rentInAdvanceMonth !== tempRequestObj.rentInformation.rentInAdvanceMonth) {
         changedData.push({
           key: "Rent in Advance (Months)",
           oldValue: tempRequestObj.rentInformation.rentInAdvanceMonth
@@ -893,7 +879,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.rentInformation.securityDepositFormatted !== tempRequestObj.rentInformation.securityDepositFormatted){
+      if (requestObj.rentInformation.securityDepositFormatted !== tempRequestObj.rentInformation.securityDepositFormatted) {
         changedData.push({
           key: "Security Deposit",
           oldValue: tempRequestObj.rentInformation.securityDepositFormatted
@@ -903,7 +889,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.rentInformation.includeManagementFee !== tempRequestObj.rentInformation.includeManagementFee){
+      if (requestObj.rentInformation.includeManagementFee !== tempRequestObj.rentInformation.includeManagementFee) {
         const includeManagementFee = requestObj.rentInformation.includeManagementFee
           ? "Yes"
           : "No";
@@ -918,7 +904,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.rentInformation.invoiceFeeFormatted !== tempRequestObj.rentInformation.invoiceFeeFormatted){
+      if (requestObj.rentInformation.invoiceFeeFormatted !== tempRequestObj.rentInformation.invoiceFeeFormatted) {
         changedData.push({
           key: "Invoice Fee",
           oldValue: tempRequestObj.rentInformation.invoiceFeeFormatted
@@ -928,7 +914,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.rentInformation.negotiable !== tempRequestObj.rentInformation.negotiable){
+      if (requestObj.rentInformation.negotiable !== tempRequestObj.rentInformation.negotiable) {
         const negotiable = requestObj.rentInformation.negotiable ? "Yes" : "No";
         const tempNegotiable = tempRequestObj.rentInformation.negotiable
           ? "Yes"
@@ -941,8 +927,8 @@ class PropertyValidation {
         });
       }
 
-      if(!requestObj.rentInformation.includeManagementFee && requestObj.outdoorAndInfrastructure && requestObj.outdoorAndInfrastructure.find((e) => e.name == 'Gated Community') && requestObj.outdoorAndInfrastructure.find((e) => e.name == 'Gated Community').selected){
-        if(requestObj.rentInformation.managementFeeFormatted !== tempRequestObj.rentInformation.managementFeeFormatted){
+      if (!requestObj.rentInformation.includeManagementFee && requestObj.outdoorAndInfrastructure && requestObj.outdoorAndInfrastructure.find((e) => e.name == 'Gated Community') && requestObj.outdoorAndInfrastructure.find((e) => e.name == 'Gated Community').selected) {
+        if (requestObj.rentInformation.managementFeeFormatted !== tempRequestObj.rentInformation.managementFeeFormatted) {
           changedData.push({
             key: "Management Fee Amount",
             oldValue: tempRequestObj.rentInformation.managementFeeFormatted
@@ -952,7 +938,7 @@ class PropertyValidation {
           });
         }
 
-        if(requestObj.rentInformation.managementFeeType !== tempRequestObj.rentInformation.managementFeeType){
+        if (requestObj.rentInformation.managementFeeType !== tempRequestObj.rentInformation.managementFeeType) {
           const managementFeeType = requestObj.rentInformation.managementFeeType
             ? requestObj.rentInformation.managementFeeType
             : this.emptyText;
@@ -1145,7 +1131,7 @@ class PropertyValidation {
       requestObj.inspectionInstruction !== tempRequestObj.inspectionInstruction
     ) {
 
-      console.log('\n\n\n------------------->>>>',requestObj.inspectionInstruction,'\n\n\n');
+      console.log('\n\n\n------------------->>>>', requestObj.inspectionInstruction, '\n\n\n');
 
       changedData.push({
         key: "Contact Person Instruction for Inspection",
@@ -1160,14 +1146,14 @@ class PropertyValidation {
       const landmarks =
         requestObj.landmarks.length > 0
           ? requestObj.landmarks
-              .map((landmark) => `${landmark.name} : ${landmark.distance}`)
-              .join(", ")
+            .map((landmark) => `${landmark.name} : ${landmark.distance}`)
+            .join(", ")
           : this.emptyText;
       const tempLandmarks =
         tempRequestObj.landmarks.length > 0
           ? tempRequestObj.landmarks
-              .map((landmark) => `${landmark.name} : ${landmark.distance}`)
-              .join(", ")
+            .map((landmark) => `${landmark.name} : ${landmark.distance}`)
+            .join(", ")
           : this.emptyText;
 
       changedData.push({
@@ -1181,14 +1167,14 @@ class PropertyValidation {
       const towns =
         requestObj.towns.length > 0
           ? requestObj.towns
-              .map((town) => `${town.name} : ${town.distance}`)
-              .join(", ")
+            .map((town) => `${town.name} : ${town.distance}`)
+            .join(", ")
           : this.emptyText;
       const tempTowns =
         tempRequestObj.towns.length > 0
           ? tempRequestObj.towns
-              .map((town) => `${town.name} : ${town.distance}`)
-              .join(", ")
+            .map((town) => `${town.name} : ${town.distance}`)
+            .join(", ")
           : this.emptyText;
 
       changedData.push({
@@ -1202,14 +1188,14 @@ class PropertyValidation {
       const busStops =
         requestObj.busStops.length > 0
           ? requestObj.busStops
-              .map((busStop) => `${busStop.name} : ${busStop.distance}`)
-              .join(", ")
+            .map((busStop) => `${busStop.name} : ${busStop.distance}`)
+            .join(", ")
           : this.emptyText;
       const tempBusStops =
         tempRequestObj.busStops.length > 0
           ? tempRequestObj.busStops
-              .map((busStop) => `${busStop.name} : ${busStop.distance}`)
-              .join(", ")
+            .map((busStop) => `${busStop.name} : ${busStop.distance}`)
+            .join(", ")
           : this.emptyText;
 
       changedData.push({
@@ -1226,14 +1212,14 @@ class PropertyValidation {
       const railwayStations =
         requestObj.railwayStations.length > 0
           ? requestObj.railwayStations
-              .map((stations) => `${stations.name} : ${stations.distance}`)
-              .join(", ")
+            .map((stations) => `${stations.name} : ${stations.distance}`)
+            .join(", ")
           : this.emptyText;
       const tempRailwayStations =
         tempRequestObj.railwayStations.length > 0
           ? tempRequestObj.railwayStations
-              .map((stations) => `${stations.name} : ${stations.distance}`)
-              .join(", ")
+            .map((stations) => `${stations.name} : ${stations.distance}`)
+            .join(", ")
           : this.emptyText;
 
       changedData.push({
@@ -1249,14 +1235,14 @@ class PropertyValidation {
       const metroStations =
         requestObj.metroStations.length > 0
           ? requestObj.metroStations
-              .map((stations) => `${stations.name} : ${stations.distance}`)
-              .join(", ")
+            .map((stations) => `${stations.name} : ${stations.distance}`)
+            .join(", ")
           : this.emptyText;
       const tempMetroStations =
         tempRequestObj.metroStations.length > 0
           ? tempRequestObj.metroStations
-              .map((stations) => `${stations.name} : ${stations.distance}`)
-              .join(", ")
+            .map((stations) => `${stations.name} : ${stations.distance}`)
+            .join(", ")
           : this.emptyText;
 
       changedData.push({
@@ -1357,15 +1343,15 @@ class PropertyValidation {
   }
 
   validateApartment(requestObj, tempRequestObj, validationConfig) {
-    const { 
+    const {
       filterCategoryList = (categories) => categories,
       projectsList = [],
-      categoryList = [] 
+      categoryList = []
     } = validationConfig;
 
     categoryList;
 
-     const changedData = [];
+    const changedData = [];
 
     if (
       tempRequestObj.availableAt != 0 &&
@@ -1376,16 +1362,14 @@ class PropertyValidation {
       const tempDate = new Date(requestObj.availableAt);
       changedData.push({
         key: "Available At",
-        oldValue: `${date.getDate()}/${
-          date.getMonth() + 1
-        }/${date.getFullYear()}`,
-        newValue: `${tempDate.getDate()}/${
-          tempDate.getMonth() + 1
-        }/${tempDate.getFullYear()}`,
+        oldValue: `${date.getDate()}/${date.getMonth() + 1
+          }/${date.getFullYear()}`,
+        newValue: `${tempDate.getDate()}/${tempDate.getMonth() + 1
+          }/${tempDate.getFullYear()}`,
       });
     }
 
-    if(requestObj.sourceType !== tempRequestObj.sourceType) {
+    if (requestObj.sourceType !== tempRequestObj.sourceType) {
       const sourceType = requestObj.sourceType
         ? requestObj.sourceType
         : this.emptyText;
@@ -1400,8 +1384,8 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.sourceType == 'Referral'){
-      if(requestObj.sourceData.salutation !== tempRequestObj.sourceData.salutation) {
+    if (requestObj.sourceType == 'Referral') {
+      if (requestObj.sourceData.salutation !== tempRequestObj.sourceData.salutation) {
         changedData.push({
           key: "Referral Salutation",
           oldValue: tempRequestObj.sourceData.salutation
@@ -1411,7 +1395,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.sourceData.name !== tempRequestObj.sourceData.name) {
+      if (requestObj.sourceData.name !== tempRequestObj.sourceData.name) {
         changedData.push({
           key: "Referral Name",
           oldValue: tempRequestObj.sourceData.name
@@ -1421,7 +1405,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.sourceData.contactNumber !== tempRequestObj.sourceData.contactNumber) {
+      if (requestObj.sourceData.contactNumber !== tempRequestObj.sourceData.contactNumber) {
         changedData.push({
           key: "Referral Contact Number",
           oldValue: tempRequestObj.sourceData.contactNumber
@@ -1432,7 +1416,7 @@ class PropertyValidation {
       }
     }
 
-    if(requestObj.ownership !== tempRequestObj.ownership) {
+    if (requestObj.ownership !== tempRequestObj.ownership) {
       changedData.push({
         key: "Seller Status",
         oldValue: tempRequestObj.ownership,
@@ -1440,16 +1424,16 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.ownership == 'One of Owners'){
-      if(requestObj.owners !==  tempRequestObj.owners){
+    if (requestObj.ownership == 'One of Owners') {
+      if (requestObj.owners !== tempRequestObj.owners) {
         changedData.push({
           key: "Owners",
           oldValue: tempRequestObj.owners ? tempRequestObj.owners : this.emptyText,
           newValue: requestObj.owners ? requestObj.owners : this.emptyText,
         })
       }
-    } else if(requestObj.ownership == 'Power of Attorney'){
-      if(requestObj.note !== tempRequestObj.note) {
+    } else if (requestObj.ownership == 'Power of Attorney') {
+      if (requestObj.note !== tempRequestObj.note) {
         changedData.push({
           key: "Note",
           oldValue: tempRequestObj.note ? tempRequestObj.note : this.emptyText,
@@ -1458,7 +1442,7 @@ class PropertyValidation {
       }
     }
 
-    if(requestObj.exclusive !== tempRequestObj.exclusive) {
+    if (requestObj.exclusive !== tempRequestObj.exclusive) {
       const exclusive = requestObj.exclusive ? "Yes" : "No";
       const tempExclusive = tempRequestObj.exclusive ? "Yes" : "No";
 
@@ -1469,7 +1453,7 @@ class PropertyValidation {
       });
     }
 
-    if(_.isEqual(requestObj.categories, tempRequestObj.categories) === false) {
+    if (_.isEqual(requestObj.categories, tempRequestObj.categories) === false) {
       const categoryListData = filterCategoryList(categoryList);
 
       const categories = requestObj.categories
@@ -1493,7 +1477,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.recommended !== tempRequestObj.recommended) {
+    if (requestObj.recommended !== tempRequestObj.recommended) {
       const recommended = requestObj.recommended ? "Yes" : "No";
       const tempRecommended = tempRequestObj.recommended ? "Yes" : "No";
 
@@ -1504,7 +1488,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.projectId !== tempRequestObj.projectId) {
+    if (requestObj.projectId !== tempRequestObj.projectId) {
       const project = projectsList.find((p) => p.id === requestObj.projectId);
       const tempProject = projectsList.find(
         (p) => p.id === tempRequestObj.projectId
@@ -1517,7 +1501,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.towerNoOrName  !== tempRequestObj.towerNoOrName) {
+    if (requestObj.towerNoOrName !== tempRequestObj.towerNoOrName) {
       changedData.push({
         key: "Tower No/Name",
         oldValue: tempRequestObj.towerNoOrName
@@ -1529,7 +1513,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.isLocationCanShare !== tempRequestObj.isLocationCanShare) {
+    if (requestObj.isLocationCanShare !== tempRequestObj.isLocationCanShare) {
       const isLocationCanShare = requestObj.isLocationCanShare ? "Yes" : "No";
       const tempIsLocationCanShare = tempRequestObj.isLocationCanShare
         ? "Yes"
@@ -1542,7 +1526,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.locationVerified !== tempRequestObj.locationVerified) {
+    if (requestObj.locationVerified !== tempRequestObj.locationVerified) {
       const locationVerified = requestObj.locationVerified ? "Yes" : "No";
       const tempLocationVerified = tempRequestObj.locationVerified
         ? "Yes"
@@ -1555,7 +1539,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.caRequired !== tempRequestObj.caRequired) {
+    if (requestObj.caRequired !== tempRequestObj.caRequired) {
       const caRequired = requestObj.caRequired ? "Yes" : "No";
       const tempCaRequired = tempRequestObj.caRequired ? "Yes" : "No";
 
@@ -1566,7 +1550,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.propertyInspectionStatus !== tempRequestObj.propertyInspectionStatus) {
+    if (requestObj.propertyInspectionStatus !== tempRequestObj.propertyInspectionStatus) {
       const inspectionStatus = requestObj.propertyInspectionStatus
         ? requestObj.propertyInspectionStatus
         : this.emptyText;
@@ -1581,7 +1565,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.propertyGrade !== tempRequestObj.propertyGrade) {
+    if (requestObj.propertyGrade !== tempRequestObj.propertyGrade) {
       const propertyGrade = requestObj.propertyGrade
         ? requestObj.propertyGrade
         : this.emptyText;
@@ -1596,7 +1580,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.unitNo !== tempRequestObj.unitNo) {
+    if (requestObj.unitNo !== tempRequestObj.unitNo) {
       changedData.push({
         key: "Unit No",
         oldValue: tempRequestObj.unitNo
@@ -1606,7 +1590,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.floorNo !== tempRequestObj.floorNo) {
+    if (requestObj.floorNo !== tempRequestObj.floorNo) {
       changedData.push({
         key: "Floor No",
         oldValue: tempRequestObj.floorNo
@@ -1616,7 +1600,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.noOfUnitsOnFloor !== tempRequestObj.noOfUnitsOnFloor) {
+    if (requestObj.noOfUnitsOnFloor !== tempRequestObj.noOfUnitsOnFloor) {
       changedData.push({
         key: "No of Units on Floor",
         oldValue: tempRequestObj.noOfUnitsOnFloor
@@ -1628,7 +1612,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.noOfRooms !== tempRequestObj.noOfRooms) {
+    if (requestObj.noOfRooms !== tempRequestObj.noOfRooms) {
       changedData.push({
         key: "No of Rooms",
         oldValue: tempRequestObj.noOfRooms
@@ -1638,7 +1622,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.noOfACs !== tempRequestObj.noOfACs) {
+    if (requestObj.noOfACs !== tempRequestObj.noOfACs) {
       changedData.push({
         key: "No of ACs",
         oldValue: tempRequestObj.noOfACs
@@ -1648,7 +1632,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.noOfAttachedBathrooms !== tempRequestObj.noOfAttachedBathrooms) {
+    if (requestObj.noOfAttachedBathrooms !== tempRequestObj.noOfAttachedBathrooms) {
       changedData.push({
         key: "No of Attached Bathrooms",
         oldValue: tempRequestObj.noOfAttachedBathrooms
@@ -1660,7 +1644,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.noOfCommonBathrooms !== tempRequestObj.noOfCommonBathrooms) {
+    if (requestObj.noOfCommonBathrooms !== tempRequestObj.noOfCommonBathrooms) {
       changedData.push({
         key: "No of Common Bathrooms",
         oldValue: tempRequestObj.noOfCommonBathrooms
@@ -1672,7 +1656,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.unitAreaSqft !== tempRequestObj.unitAreaSqft) {
+    if (requestObj.unitAreaSqft !== tempRequestObj.unitAreaSqft) {
       changedData.push({
         key: "Unit Area (Sqft)",
         oldValue: tempRequestObj.unitAreaSqft
@@ -1682,7 +1666,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.noOfBalconies !== tempRequestObj.noOfBalconies) {
+    if (requestObj.noOfBalconies !== tempRequestObj.noOfBalconies) {
       changedData.push({
         key: "No of Balconies",
         oldValue: tempRequestObj.noOfBalconies
@@ -1694,7 +1678,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.unitDirection !== tempRequestObj.unitDirection) {
+    if (requestObj.unitDirection !== tempRequestObj.unitDirection) {
       const direction = requestObj.unitDirection
         ? requestObj.unitDirection
         : this.emptyText;
@@ -1709,7 +1693,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.condition !== tempRequestObj.condition) {
+    if (requestObj.condition !== tempRequestObj.condition) {
       const condition = requestObj.condition
         ? requestObj.condition
         : this.emptyText;
@@ -1724,7 +1708,7 @@ class PropertyValidation {
       });
     }
 
-    if(_.isEqual(requestObj.views, tempRequestObj.views) === false) {
+    if (_.isEqual(requestObj.views, tempRequestObj.views) === false) {
       const views =
         requestObj.views.length > 0
           ? requestObj.views.map((view) => view.name).join(", ")
@@ -1741,7 +1725,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.occupation !== tempRequestObj.occupation) {
+    if (requestObj.occupation !== tempRequestObj.occupation) {
       const occupation = requestObj.occupation
         ? requestObj.occupation
         : this.emptyText;
@@ -1756,7 +1740,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.furniture != tempRequestObj.furniture ){
+    if (requestObj.furniture != tempRequestObj.furniture) {
       const furniture = requestObj.furniture
         ? requestObj.furniture
         : this.emptyText;
@@ -1770,8 +1754,8 @@ class PropertyValidation {
         newValue: furniture,
       });
     }
-    
-    if(requestObj.maidRoom !== tempRequestObj.maidRoom) {
+
+    if (requestObj.maidRoom !== tempRequestObj.maidRoom) {
       const maidRoom = requestObj.maidRoom ? "Yes" : "No";
       const tempMaidRoom = tempRequestObj.maidRoom ? "Yes" : "No";
 
@@ -1782,7 +1766,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.maidToiletAndBathroom !== tempRequestObj.maidToiletAndBathroom) {
+    if (requestObj.maidToiletAndBathroom !== tempRequestObj.maidToiletAndBathroom) {
       const maidToiletAndBathroom = requestObj.maidToiletAndBathroom
         ? "Yes"
         : "No";
@@ -1797,7 +1781,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.noOfParkings !== tempRequestObj.noOfParkings) {
+    if (requestObj.noOfParkings !== tempRequestObj.noOfParkings) {
       changedData.push({
         key: "No of Parkings",
         oldValue: tempRequestObj.noOfParkings
@@ -1809,7 +1793,7 @@ class PropertyValidation {
       });
     }
 
-    if(_.isEqual(requestObj.parkings, tempRequestObj.parkings) === false) {
+    if (_.isEqual(requestObj.parkings, tempRequestObj.parkings) === false) {
       const parkings =
         requestObj.parkings.length > 0
           ? requestObj.parkings.map((parking) => parking.name).join(", ")
@@ -1826,8 +1810,8 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.rentOrSell == 'RENT'){
-      if(requestObj.rentInformation.onlyForeigners !== tempRequestObj.rentInformation.onlyForeigners) {
+    if (requestObj.rentOrSell == 'RENT') {
+      if (requestObj.rentInformation.onlyForeigners !== tempRequestObj.rentInformation.onlyForeigners) {
         const onlyForeigners = requestObj.rentInformation.onlyForeigners
           ? "Yes"
           : "No";
@@ -1842,7 +1826,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.rentInformation.minimumTermMonths !== tempRequestObj.rentInformation.minimumTermMonths) {
+      if (requestObj.rentInformation.minimumTermMonths !== tempRequestObj.rentInformation.minimumTermMonths) {
         changedData.push({
           key: "Minimum Term (Months)",
           oldValue: tempRequestObj.rentInformation.minimumTermMonths
@@ -1854,7 +1838,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.rentInformation.rentInAdvanceMonth !== tempRequestObj.rentInformation.rentInAdvanceMonth) {
+      if (requestObj.rentInformation.rentInAdvanceMonth !== tempRequestObj.rentInformation.rentInAdvanceMonth) {
         changedData.push({
           key: "Rent in Advance (Months)",
           oldValue: tempRequestObj.rentInformation.rentInAdvanceMonth
@@ -1866,7 +1850,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.rentInformation.securityDepositFormatted !== tempRequestObj.rentInformation.securityDepositFormatted) {
+      if (requestObj.rentInformation.securityDepositFormatted !== tempRequestObj.rentInformation.securityDepositFormatted) {
         changedData.push({
           key: "Security Deposit",
           oldValue: tempRequestObj.rentInformation.securityDepositFormatted
@@ -1876,7 +1860,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.rentInformation.rentFeeFormatted !== tempRequestObj.rentInformation.rentFeeFormatted) {
+      if (requestObj.rentInformation.rentFeeFormatted !== tempRequestObj.rentInformation.rentFeeFormatted) {
         changedData.push({
           key: "Monthly Rent",
           oldValue: tempRequestObj.rentInformation.rentFeeFormatted
@@ -1886,7 +1870,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.rentInformation.includeManagementFee !== tempRequestObj.rentInformation.includeManagementFee) {
+      if (requestObj.rentInformation.includeManagementFee !== tempRequestObj.rentInformation.includeManagementFee) {
         const includeManagementFee = requestObj.rentInformation.includeManagementFee
           ? "Yes"
           : "No";
@@ -1901,7 +1885,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.rentInformation.managementFeeFormatted !== tempRequestObj.rentInformation.managementFeeFormatted) {
+      if (requestObj.rentInformation.managementFeeFormatted !== tempRequestObj.rentInformation.managementFeeFormatted) {
         changedData.push({
           key: "Management Fee Amount",
           oldValue: tempRequestObj.rentInformation.managementFeeFormatted
@@ -1911,7 +1895,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.rentInformation.managementFeeType !== tempRequestObj.rentInformation.managementFeeType) {
+      if (requestObj.rentInformation.managementFeeType !== tempRequestObj.rentInformation.managementFeeType) {
         const managementFeeType = requestObj.rentInformation.managementFeeType
           ? requestObj.rentInformation.managementFeeType
           : this.emptyText;
@@ -1926,7 +1910,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.rentInformation.includingSinkingFund !== tempRequestObj.rentInformation.includingSinkingFund) {
+      if (requestObj.rentInformation.includingSinkingFund !== tempRequestObj.rentInformation.includingSinkingFund) {
         const includingSinkingFund = requestObj.rentInformation.includingSinkingFund
           ? "Yes"
           : "No";
@@ -1941,7 +1925,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.rentInformation.invoiceFeeFormatted !== tempRequestObj.rentInformation.invoiceFeeFormatted) {
+      if (requestObj.rentInformation.invoiceFeeFormatted !== tempRequestObj.rentInformation.invoiceFeeFormatted) {
         changedData.push({
           key: "Invoice Fee",
           oldValue: tempRequestObj.rentInformation.invoiceFeeFormatted
@@ -1951,9 +1935,9 @@ class PropertyValidation {
         });
       }
 
-    } else if(requestObj.rentOrSell == 'SELL') {
+    } else if (requestObj.rentOrSell == 'SELL') {
 
-      if(requestObj.sellInformation.deedStatus !== tempRequestObj.sellInformation.deedStatus) {
+      if (requestObj.sellInformation.deedStatus !== tempRequestObj.sellInformation.deedStatus) {
         const deedStatus = requestObj.sellInformation.deedStatus
           ? requestObj.sellInformation.deedStatus
           : this.emptyText;
@@ -1968,7 +1952,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.sellInformation.paymentStatus !== tempRequestObj.sellInformation.paymentStatus) {
+      if (requestObj.sellInformation.paymentStatus !== tempRequestObj.sellInformation.paymentStatus) {
         const paymentStatus = requestObj.sellInformation.paymentStatus
           ? requestObj.sellInformation.paymentStatus
           : this.emptyText;
@@ -1983,7 +1967,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.sellInformation.managementFeeFormatted !== tempRequestObj.sellInformation.managementFeeFormatted) {
+      if (requestObj.sellInformation.managementFeeFormatted !== tempRequestObj.sellInformation.managementFeeFormatted) {
         changedData.push({
           key: "Management Fee",
           oldValue: tempRequestObj.sellInformation.managementFeeFormatted
@@ -1993,7 +1977,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.sellInformation.managementFeeType !== tempRequestObj.sellInformation.managementFeeType) {
+      if (requestObj.sellInformation.managementFeeType !== tempRequestObj.sellInformation.managementFeeType) {
         const managementFeeType = requestObj.sellInformation.managementFeeType
           ? requestObj.sellInformation.managementFeeType
           : this.emptyText;
@@ -2008,7 +1992,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.sellInformation.sinkingFundFormatted !== tempRequestObj.sellInformation.sinkingFundFormatted) {
+      if (requestObj.sellInformation.sinkingFundFormatted !== tempRequestObj.sellInformation.sinkingFundFormatted) {
         changedData.push({
           key: "Sinking Fund",
           oldValue: tempRequestObj.sellInformation.sinkingFundFormatted
@@ -2018,7 +2002,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.sellInformation.priceFormatted !== tempRequestObj.sellInformation.priceFormatted) {
+      if (requestObj.sellInformation.priceFormatted !== tempRequestObj.sellInformation.priceFormatted) {
         changedData.push({
           key: "Price",
           oldValue: tempRequestObj.sellInformation.priceFormatted
@@ -2028,7 +2012,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.sellInformation.negotiable !== tempRequestObj.sellInformation.negotiable) {
+      if (requestObj.sellInformation.negotiable !== tempRequestObj.sellInformation.negotiable) {
         const negotiable = requestObj.sellInformation.negotiable ? "Yes" : "No";
         const tempNegotiable = tempRequestObj.sellInformation.negotiable
           ? "Yes"
@@ -2041,7 +2025,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.sellInformation.currencyType !== tempRequestObj.sellInformation.currencyType) {
+      if (requestObj.sellInformation.currencyType !== tempRequestObj.sellInformation.currencyType) {
         const currencyType = requestObj.sellInformation.currencyType
           ? requestObj.sellInformation.currencyType
           : this.emptyText;
@@ -2056,7 +2040,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.sellInformation.currencyValueFormatted !== tempRequestObj.sellInformation.currencyValueFormatted) {
+      if (requestObj.sellInformation.currencyValueFormatted !== tempRequestObj.sellInformation.currencyValueFormatted) {
         changedData.push({
           key: "Currency Value",
           oldValue: tempRequestObj.sellInformation.currencyValueFormatted
@@ -2068,69 +2052,69 @@ class PropertyValidation {
 
     }
 
-    if(requestObj.sameAsOwner !== tempRequestObj.sameAsOwner) {
-        const sameAsOwner = requestObj.sameAsOwner ? "Yes" : "No";
-        const tempSameAsOwner = tempRequestObj.sameAsOwner ? "Yes" : "No";
+    if (requestObj.sameAsOwner !== tempRequestObj.sameAsOwner) {
+      const sameAsOwner = requestObj.sameAsOwner ? "Yes" : "No";
+      const tempSameAsOwner = tempRequestObj.sameAsOwner ? "Yes" : "No";
 
-        changedData.push({
-          key: "Same as Owner",
-          oldValue: tempSameAsOwner,
-          newValue: sameAsOwner,
-        });
-      }
+      changedData.push({
+        key: "Same as Owner",
+        oldValue: tempSameAsOwner,
+        newValue: sameAsOwner,
+      });
+    }
 
-      if(requestObj.unaccompaniedViewingPermitted !== tempRequestObj.unaccompaniedViewingPermitted) {
-        const unaccompaniedViewingPermitted = requestObj.unaccompaniedViewingPermitted
-          ? "Yes"
-          : "No";
-        const tempUnaccompaniedViewingPermitted = tempRequestObj.unaccompaniedViewingPermitted
-          ? "Yes"
-          : "No";
+    if (requestObj.unaccompaniedViewingPermitted !== tempRequestObj.unaccompaniedViewingPermitted) {
+      const unaccompaniedViewingPermitted = requestObj.unaccompaniedViewingPermitted
+        ? "Yes"
+        : "No";
+      const tempUnaccompaniedViewingPermitted = tempRequestObj.unaccompaniedViewingPermitted
+        ? "Yes"
+        : "No";
 
-        changedData.push({
-          key: "Unaccompanied Viewing Permitted",
-          oldValue: tempUnaccompaniedViewingPermitted,
-          newValue: unaccompaniedViewingPermitted,
-        });
-      }
+      changedData.push({
+        key: "Unaccompanied Viewing Permitted",
+        oldValue: tempUnaccompaniedViewingPermitted,
+        newValue: unaccompaniedViewingPermitted,
+      });
+    }
 
-      if(requestObj.inspectionPersonContact !== tempRequestObj.inspectionPersonContact) {
-        changedData.push({
-          key: "Inspection Person Contact",
-          oldValue: tempRequestObj.inspectionPersonContact
-            ? tempRequestObj.inspectionPersonContact
-            : this.emptyText,
-          newValue: requestObj.inspectionPersonContact
-            ? requestObj.inspectionPersonContact
-            : this.emptyText,
-        });
-      }
+    if (requestObj.inspectionPersonContact !== tempRequestObj.inspectionPersonContact) {
+      changedData.push({
+        key: "Inspection Person Contact",
+        oldValue: tempRequestObj.inspectionPersonContact
+          ? tempRequestObj.inspectionPersonContact
+          : this.emptyText,
+        newValue: requestObj.inspectionPersonContact
+          ? requestObj.inspectionPersonContact
+          : this.emptyText,
+      });
+    }
 
-      if(requestObj.inspectionInstruction !== tempRequestObj.inspectionInstruction) {
-        changedData.push({
-          key: "Inspection Instruction",
-          oldValue: tempRequestObj.inspectionInstruction
-            ? tempRequestObj.inspectionInstruction
-            : this.emptyText,
-          newValue: requestObj.inspectionInstruction
-            ? requestObj.inspectionInstruction
-            : this.emptyText,
-        });
-      }
+    if (requestObj.inspectionInstruction !== tempRequestObj.inspectionInstruction) {
+      changedData.push({
+        key: "Inspection Instruction",
+        oldValue: tempRequestObj.inspectionInstruction
+          ? tempRequestObj.inspectionInstruction
+          : this.emptyText,
+        newValue: requestObj.inspectionInstruction
+          ? requestObj.inspectionInstruction
+          : this.emptyText,
+      });
+    }
 
-      if(requestObj.uniqueSellingProposition !== tempRequestObj.uniqueSellingProposition) {
-        changedData.push({
-          key: "Unique Selling Proposition",
-          oldValue: tempRequestObj.uniqueSellingProposition
-            ? tempRequestObj.uniqueSellingProposition
-            : this.emptyText,
-          newValue: requestObj.uniqueSellingProposition
-            ? requestObj.uniqueSellingProposition
-            : this.emptyText,
-        });
-      }
+    if (requestObj.uniqueSellingProposition !== tempRequestObj.uniqueSellingProposition) {
+      changedData.push({
+        key: "Unique Selling Proposition",
+        oldValue: tempRequestObj.uniqueSellingProposition
+          ? tempRequestObj.uniqueSellingProposition
+          : this.emptyText,
+        newValue: requestObj.uniqueSellingProposition
+          ? requestObj.uniqueSellingProposition
+          : this.emptyText,
+      });
+    }
 
-    if(requestObj.technicalBrandedFeatures !== tempRequestObj.technicalBrandedFeatures) {
+    if (requestObj.technicalBrandedFeatures !== tempRequestObj.technicalBrandedFeatures) {
       changedData.push({
         key: "Technical Branded Features",
         oldValue: tempRequestObj.technicalBrandedFeatures
@@ -2140,7 +2124,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.aestheticDesignFeatures !== tempRequestObj.aestheticDesignFeatures) {
+    if (requestObj.aestheticDesignFeatures !== tempRequestObj.aestheticDesignFeatures) {
       changedData.push({
         key: "Aesthetic Design Features",
         oldValue: tempRequestObj.aestheticDesignFeatures
@@ -2150,7 +2134,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.inspectionArrangements !== tempRequestObj.inspectionArrangements) {
+    if (requestObj.inspectionArrangements !== tempRequestObj.inspectionArrangements) {
       changedData.push({
         key: "Inspection Arrangements",
         oldValue: tempRequestObj.inspectionArrangements
@@ -2162,7 +2146,7 @@ class PropertyValidation {
       });
     }
 
-    if(_.isEqual(requestObj.data.promotionItems, tempRequestObj.data.promotionItems) === false) {
+    if (_.isEqual(requestObj.data.promotionItems, tempRequestObj.data.promotionItems) === false) {
       const promotionItems = requestObj.data.promotionItems
         ? requestObj.data.promotionItems.map((item) => item.name).join(", ")
         : this.emptyText;
@@ -2187,13 +2171,13 @@ class PropertyValidation {
       applicationList = [],
       conditionList = [],
       directionList = [],
-      solarTypeList = [],
+      // solarTypeList = [],
       categoryList = [],
     } = validationConfig;
 
     const changedData = [];
 
-    categoryList, filterCategoryList, applicationList, conditionList, directionList, solarTypeList;
+    categoryList, filterCategoryList, applicationList, conditionList, directionList;
 
     if (
       tempRequestObj.availableAt != 0 &&
@@ -2204,12 +2188,10 @@ class PropertyValidation {
       const tempDate = new Date(requestObj.availableAt);
       changedData.push({
         key: "Available At",
-        oldValue: `${date.getDate()}/${
-          date.getMonth() + 1
-        }/${date.getFullYear()}`,
-        newValue: `${tempDate.getDate()}/${
-          tempDate.getMonth() + 1
-        }/${tempDate.getFullYear()}`,
+        oldValue: `${date.getDate()}/${date.getMonth() + 1
+          }/${date.getFullYear()}`,
+        newValue: `${tempDate.getDate()}/${tempDate.getMonth() + 1
+          }/${tempDate.getFullYear()}`,
       });
     }
 
@@ -2229,7 +2211,7 @@ class PropertyValidation {
       });
     }
 
-     if (requestObj.ownership !== tempRequestObj.ownership) {
+    if (requestObj.ownership !== tempRequestObj.ownership) {
       changedData.push({
         key: "Seller Status",
         oldValue: tempRequestObj.ownership,
@@ -2237,16 +2219,16 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.ownership == 'One of Owners'){
-      if(requestObj.owners !==  tempRequestObj.owners){
+    if (requestObj.ownership == 'One of Owners') {
+      if (requestObj.owners !== tempRequestObj.owners) {
         changedData.push({
           key: "Owners",
           oldValue: tempRequestObj.owners ? tempRequestObj.owners : this.emptyText,
           newValue: requestObj.owners ? requestObj.owners : this.emptyText,
         })
       }
-    } else if (requestObj.ownership == 'Power of Attorney'){
-      if(requestObj.note !== tempRequestObj.note) {
+    } else if (requestObj.ownership == 'Power of Attorney') {
+      if (requestObj.note !== tempRequestObj.note) {
         changedData.push({
           key: "Note",
           oldValue: tempRequestObj.note ? tempRequestObj.note : this.emptyText,
@@ -2291,7 +2273,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.recommended !== tempRequestObj.recommended) {
+    if (requestObj.recommended !== tempRequestObj.recommended) {
       const recommended = requestObj.recommended ? "Yes" : "No";
       const tempRecommended = tempRequestObj.recommended ? "Yes" : "No";
 
@@ -2302,7 +2284,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.caRequired !== tempRequestObj.caRequired) {
+    if (requestObj.caRequired !== tempRequestObj.caRequired) {
       const caRequired = requestObj.caRequired ? "Yes" : "No";
       const tempCaRequired = tempRequestObj.caRequired ? "Yes" : "No";
 
@@ -2312,7 +2294,7 @@ class PropertyValidation {
         newValue: caRequired,
       });
     }
-    
+
     // if(requestObj.status != PropertyStatusEnums.REGISTERED && this.id != 'x'){
 
     // }
@@ -2360,7 +2342,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.addressAssessmentNo !== tempRequestObj.addressAssessmentNo) {
+    if (requestObj.addressAssessmentNo !== tempRequestObj.addressAssessmentNo) {
       changedData.push({
         key: "Assessment Number",
         oldValue: tempRequestObj.addressAssessmentNo
@@ -2370,7 +2352,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.addressStreetName !== tempRequestObj.addressStreetName) {
+    if (requestObj.addressStreetName !== tempRequestObj.addressStreetName) {
       changedData.push({
         key: "Street Name",
         oldValue: tempRequestObj.addressStreetName
@@ -2380,7 +2362,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.addressTown !== tempRequestObj.addressTown) {
+    if (requestObj.addressTown !== tempRequestObj.addressTown) {
       changedData.push({
         key: "Town",
         oldValue: tempRequestObj.addressTown
@@ -2390,7 +2372,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.isLocationCanShare !== tempRequestObj.isLocationCanShare) {
+    if (requestObj.isLocationCanShare !== tempRequestObj.isLocationCanShare) {
       const isLocationCanShare = requestObj.isLocationCanShare ? "Yes" : "No";
       const tempIsLocationCanShare = tempRequestObj.isLocationCanShare
         ? "Yes"
@@ -2403,7 +2385,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.locationVerified !== tempRequestObj.locationVerified) {
+    if (requestObj.locationVerified !== tempRequestObj.locationVerified) {
       const locationVerified = requestObj.locationVerified ? "Yes" : "No";
       const tempLocationVerified = tempRequestObj.locationVerified
         ? "Yes"
@@ -2416,7 +2398,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.dsDivision !== tempRequestObj.dsDivision) {
+    if (requestObj.dsDivision !== tempRequestObj.dsDivision) {
       changedData.push({
         key: "Local Authority Area",
         oldValue: tempRequestObj.dsDivision
@@ -2426,7 +2408,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.approvedSurveyPlan !== tempRequestObj.approvedSurveyPlan) {
+    if (requestObj.approvedSurveyPlan !== tempRequestObj.approvedSurveyPlan) {
       const approvedSurveyPlan = requestObj.approvedSurveyPlan
         ? requestObj.approvedSurveyPlan
         : this.emptyText;
@@ -2441,21 +2423,19 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.approvedDate !== tempRequestObj.approvedDate) {
+    if (requestObj.approvedDate !== tempRequestObj.approvedDate) {
       const date = new Date(tempRequestObj.approvedDate);
       const tempDate = new Date(requestObj.approvedDate);
       changedData.push({
         key: "Approved Date",
-        oldValue: `${date.getDate()}/${
-          date.getMonth() + 1
-        }/${date.getFullYear()}`,
-        newValue: `${tempDate.getDate()}/${
-          tempDate.getMonth() + 1
-        }/${tempDate.getFullYear()}`,
+        oldValue: `${date.getDate()}/${date.getMonth() + 1
+          }/${date.getFullYear()}`,
+        newValue: `${tempDate.getDate()}/${tempDate.getMonth() + 1
+          }/${tempDate.getFullYear()}`,
       });
     }
 
-    if(requestObj.permittedUse !== tempRequestObj.permittedUse) {
+    if (requestObj.permittedUse !== tempRequestObj.permittedUse) {
       const permittedUse = requestObj.permittedUse
         ? requestObj.permittedUse
         : this.emptyText;
@@ -2470,7 +2450,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.landAreaPerch !== tempRequestObj.landAreaPerch) {
+    if (requestObj.landAreaPerch !== tempRequestObj.landAreaPerch) {
       changedData.push({
         key: "Extent (Perch)",
         oldValue: tempRequestObj.landAreaPerch
@@ -2481,7 +2461,7 @@ class PropertyValidation {
     }
 
     // / CHanged
-    if(requestObj.landShape !== tempRequestObj.landShape) {
+    if (requestObj.landShape !== tempRequestObj.landShape) {
       const landShape = requestObj.landShape
         ? requestObj.landShape
         : this.emptyText;
@@ -2496,7 +2476,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.direction !== tempRequestObj.direction) {
+    if (requestObj.direction !== tempRequestObj.direction) {
       const direction = requestObj.direction
         ? requestObj.direction
         : this.emptyText;
@@ -2511,7 +2491,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.soilCondition !== tempRequestObj.soilCondition) {
+    if (requestObj.soilCondition !== tempRequestObj.soilCondition) {
       const soilCondition = requestObj.soilCondition
         ? requestObj.soilCondition
         : this.emptyText;
@@ -2526,7 +2506,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.accessRoad !== tempRequestObj.accessRoad) {
+    if (requestObj.accessRoad !== tempRequestObj.accessRoad) {
       const accessRoad = requestObj.accessRoad
         ? requestObj.accessRoad
         : this.emptyText;
@@ -2541,7 +2521,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.roadWidth !== tempRequestObj.roadWidth) {
+    if (requestObj.roadWidth !== tempRequestObj.roadWidth) {
       changedData.push({
         key: "Road Width",
         oldValue: tempRequestObj.roadWidth
@@ -2551,7 +2531,7 @@ class PropertyValidation {
       });
     }
 
-    if(_.isEqual(requestObj.application, tempRequestObj.application) === false) {
+    if (_.isEqual(requestObj.application, tempRequestObj.application) === false) {
       const application = requestObj.application
         ? requestObj.application
         : this.emptyText;
@@ -2566,8 +2546,8 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.rentOrSell == 'SELL'){
-      if(requestObj.houseAtLandValue !== tempRequestObj.houseAtLandValue) {
+    if (requestObj.rentOrSell == 'SELL') {
+      if (requestObj.houseAtLandValue !== tempRequestObj.houseAtLandValue) {
         const houseAtLandValue = requestObj.houseAtLandValue
           ? requestObj.houseAtLandValue
           : this.emptyText;
@@ -2583,7 +2563,7 @@ class PropertyValidation {
       }
     }
 
-    if(_.isEqual(requestObj.views, tempRequestObj.views) === false) {
+    if (_.isEqual(requestObj.views, tempRequestObj.views) === false) {
       const views = requestObj.views.length > 0
         ? requestObj.views.map((view) => view.name).join(", ")
         : this.emptyText;
@@ -2599,7 +2579,7 @@ class PropertyValidation {
     }
 
 
-    if(requestObj.neighbourhood !== tempRequestObj.neighbourhood) {
+    if (requestObj.neighbourhood !== tempRequestObj.neighbourhood) {
       const neighbourhood = requestObj.neighbourhood
         ? requestObj.neighbourhood
         : this.emptyText;
@@ -2614,7 +2594,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.noiseAndPopulation !== tempRequestObj.noiseAndPopulation) {
+    if (requestObj.noiseAndPopulation !== tempRequestObj.noiseAndPopulation) {
       const noiseAndPopulation = requestObj.noiseAndPopulation
         ? requestObj.noiseAndPopulation
         : this.emptyText;
@@ -2629,7 +2609,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.level !== tempRequestObj.level) {
+    if (requestObj.level !== tempRequestObj.level) {
       const level = requestObj.level ? requestObj.level : this.emptyText;
       const tempLevel = tempRequestObj.level ? tempRequestObj.level : this.emptyText;
 
@@ -2640,8 +2620,8 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.level && requestObj.level !== 'Same as Road level'){
-      if(requestObj.levelDifference !== tempRequestObj.levelDifference) {
+    if (requestObj.level && requestObj.level !== 'Same as Road level') {
+      if (requestObj.levelDifference !== tempRequestObj.levelDifference) {
         changedData.push({
           key: "Level Difference",
           oldValue: tempRequestObj.levelDifference
@@ -2651,8 +2631,8 @@ class PropertyValidation {
         });
       }
     }
-    
-    if(requestObj.floodRisk !== tempRequestObj.floodRisk) {
+
+    if (requestObj.floodRisk !== tempRequestObj.floodRisk) {
       const floodRisk = requestObj.floodRisk ? "Yes" : "No";
       const tempFloodRisk = tempRequestObj.floodRisk ? "Yes" : "No";
 
@@ -2663,7 +2643,7 @@ class PropertyValidation {
       });
     }
 
-    if(_.isEqual(requestObj.boundaries, tempRequestObj.boundaries) === false) {
+    if (_.isEqual(requestObj.boundaries, tempRequestObj.boundaries) === false) {
       const boundaries = requestObj.boundaries.length > 0
         ? requestObj.boundaries.map((boundary) => boundary.name).join(", ")
         : this.emptyText;
@@ -2678,7 +2658,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.comment !== tempRequestObj.comment) {
+    if (requestObj.comment !== tempRequestObj.comment) {
       changedData.push({
         key: "Comment",
         oldValue: tempRequestObj.comment
@@ -2688,17 +2668,17 @@ class PropertyValidation {
       });
     }
 
-    if(_.isEqual(requestObj.utilitiesAndInfrastructure, tempRequestObj.utilitiesAndInfrastructure) === false) {
+    if (_.isEqual(requestObj.utilitiesAndInfrastructure, tempRequestObj.utilitiesAndInfrastructure) === false) {
       const utilitiesAndInfrastructure = requestObj.utilitiesAndInfrastructure
         ? requestObj.utilitiesAndInfrastructure
-            .map((item) => item.name)
-            .join(", ")
+          .map((item) => item.name)
+          .join(", ")
         : this.emptyText;
       const tempUtilitiesAndInfrastructure =
         tempRequestObj.utilitiesAndInfrastructure
           ? tempRequestObj.utilitiesAndInfrastructure
-              .map((item) => item.name)
-              .join(", ")
+            .map((item) => item.name)
+            .join(", ")
           : this.emptyText;
 
       changedData.push({
@@ -2708,8 +2688,8 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.rentOrSell == 'SELL'){
-      if(requestObj.pricePerPerchFormatted !== tempRequestObj.pricePerPerchFormatted) {
+    if (requestObj.rentOrSell == 'SELL') {
+      if (requestObj.pricePerPerchFormatted !== tempRequestObj.pricePerPerchFormatted) {
         changedData.push({
           key: "Price Per Perch",
           oldValue: tempRequestObj.pricePerPerchFormatted
@@ -2719,7 +2699,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.totalValueFormatted !== tempRequestObj.totalValueFormatted) {
+      if (requestObj.totalValueFormatted !== tempRequestObj.totalValueFormatted) {
         changedData.push({
           key: "Total Value",
           oldValue: tempRequestObj.totalValueFormatted
@@ -2729,7 +2709,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.sellInformation.priceFormatted !== tempRequestObj.sellInformation.priceFormatted) {
+      if (requestObj.sellInformation.priceFormatted !== tempRequestObj.sellInformation.priceFormatted) {
         changedData.push({
           key: "Price",
           oldValue: tempRequestObj.sellInformation.priceFormatted
@@ -2739,7 +2719,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.sellInformation.negotiable !== tempRequestObj.sellInformation.negotiable) {
+      if (requestObj.sellInformation.negotiable !== tempRequestObj.sellInformation.negotiable) {
         const negotiable = requestObj.sellInformation.negotiable ? "Yes" : "No";
         const tempNegotiable = tempRequestObj.sellInformation.negotiable
           ? "Yes"
@@ -2752,7 +2732,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.sellInformation.currencyType !== tempRequestObj.sellInformation.currencyType) {
+      if (requestObj.sellInformation.currencyType !== tempRequestObj.sellInformation.currencyType) {
         const currencyType = requestObj.sellInformation.currencyType
           ? requestObj.sellInformation.currencyType
           : this.emptyText;
@@ -2767,7 +2747,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.sellInformation.currencyValueFormatted !== tempRequestObj.sellInformation.currencyValueFormatted) {
+      if (requestObj.sellInformation.currencyValueFormatted !== tempRequestObj.sellInformation.currencyValueFormatted) {
         changedData.push({
           key: "Currency Value",
           oldValue: tempRequestObj.sellInformation.currencyValueFormatted
@@ -2777,8 +2757,8 @@ class PropertyValidation {
         });
       }
 
-    } else if(requestObj.rentOrSell == 'RENT') {
-      if(requestObj.rentInformation.onlyForeigners !== tempRequestObj.rentInformation.onlyForeigners) {
+    } else if (requestObj.rentOrSell == 'RENT') {
+      if (requestObj.rentInformation.onlyForeigners !== tempRequestObj.rentInformation.onlyForeigners) {
         const onlyForeigners = requestObj.rentInformation.onlyForeigners
           ? "Yes"
           : "No";
@@ -2793,7 +2773,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.rentInformation.minimumTermMonths !== tempRequestObj.rentInformation.minimumTermMonths) {
+      if (requestObj.rentInformation.minimumTermMonths !== tempRequestObj.rentInformation.minimumTermMonths) {
         changedData.push({
           key: "Minimum Term (Months)",
           oldValue: tempRequestObj.rentInformation.minimumTermMonths
@@ -2803,7 +2783,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.rentInformation.rentInAdvanceMonth !== tempRequestObj.rentInformation.rentInAdvanceMonth) {
+      if (requestObj.rentInformation.rentInAdvanceMonth !== tempRequestObj.rentInformation.rentInAdvanceMonth) {
         changedData.push({
           key: "Rent in Advance (Months)",
           oldValue: tempRequestObj.rentInformation.rentInAdvanceMonth
@@ -2813,7 +2793,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.rentInformation.securityDepositFormatted !== tempRequestObj.rentInformation.securityDepositFormatted) {
+      if (requestObj.rentInformation.securityDepositFormatted !== tempRequestObj.rentInformation.securityDepositFormatted) {
         changedData.push({
           key: "Security Deposit",
           oldValue: tempRequestObj.rentInformation.securityDepositFormatted
@@ -2823,7 +2803,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.rentInformation.securityDepositMonths !== tempRequestObj.rentInformation.securityDepositMonths) {
+      if (requestObj.rentInformation.securityDepositMonths !== tempRequestObj.rentInformation.securityDepositMonths) {
         changedData.push({
           key: "Security Deposit (Months)",
           oldValue: tempRequestObj.rentInformation.securityDepositMonths
@@ -2833,7 +2813,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.rentInformation.rentFeeFormatted !== tempRequestObj.rentInformation.rentFeeFormatted) {
+      if (requestObj.rentInformation.rentFeeFormatted !== tempRequestObj.rentInformation.rentFeeFormatted) {
         changedData.push({
           key: "Rent Fee Amount",
           oldValue: tempRequestObj.rentInformation.rentFeeFormatted
@@ -2843,7 +2823,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.rentInformation.negotiable !== tempRequestObj.rentInformation.negotiable) {
+      if (requestObj.rentInformation.negotiable !== tempRequestObj.rentInformation.negotiable) {
         const negotiable = requestObj.rentInformation.negotiable ? "Yes" : "No";
         const tempNegotiable = tempRequestObj.rentInformation.negotiable
           ? "Yes"
@@ -2856,7 +2836,7 @@ class PropertyValidation {
         });
       }
 
-      if(requestObj.rentInformation.invoiceFeeFormatted !== tempRequestObj.rentInformation.invoiceFeeFormatted) {
+      if (requestObj.rentInformation.invoiceFeeFormatted !== tempRequestObj.rentInformation.invoiceFeeFormatted) {
         changedData.push({
           key: "Invoice Fee",
           oldValue: tempRequestObj.rentInformation.invoiceFeeFormatted
@@ -2868,7 +2848,7 @@ class PropertyValidation {
 
     }
 
-    if(requestObj.sameAsOwner !== tempRequestObj.sameAsOwner) {
+    if (requestObj.sameAsOwner !== tempRequestObj.sameAsOwner) {
       const sameAsOwner = requestObj.sameAsOwner ? "Yes" : "No";
       const tempSameAsOwner = tempRequestObj.sameAsOwner ? "Yes" : "No";
 
@@ -2879,7 +2859,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.keyIsAvailable !== tempRequestObj.keyIsAvailable) {
+    if (requestObj.keyIsAvailable !== tempRequestObj.keyIsAvailable) {
       const requestObjkeyIsAvailable = requestObj.keyIsAvailable
         ? "Yes"
         : this.emptyText;
@@ -2894,7 +2874,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.unaccompaniedViewingPermitted !== tempRequestObj.unaccompaniedViewingPermitted) {
+    if (requestObj.unaccompaniedViewingPermitted !== tempRequestObj.unaccompaniedViewingPermitted) {
       changedData.push({
         key: "Unaccompanied Viewing Permitted",
         oldValue: tempRequestObj.unaccompaniedViewingPermitted
@@ -2906,7 +2886,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.inspectionPersonName !== tempRequestObj.inspectionPersonName) {
+    if (requestObj.inspectionPersonName !== tempRequestObj.inspectionPersonName) {
       changedData.push({
         key: "Inspection Person Name",
         oldValue: tempRequestObj.inspectionPersonName
@@ -2916,7 +2896,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.inspectionPersonContact !== tempRequestObj.inspectionPersonContact) {
+    if (requestObj.inspectionPersonContact !== tempRequestObj.inspectionPersonContact) {
       changedData.push({
         key: "Inspection Person Contact",
         oldValue: tempRequestObj.inspectionPersonContact
@@ -2926,7 +2906,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.inspectionInstruction !== tempRequestObj.inspectionInstruction) {
+    if (requestObj.inspectionInstruction !== tempRequestObj.inspectionInstruction) {
       changedData.push({
         key: "Inspection Person Instruction",
         oldValue: tempRequestObj.inspectionInstruction
@@ -2936,18 +2916,18 @@ class PropertyValidation {
       });
     }
 
-    if(_.isEqual(requestObj.landmarks, tempRequestObj.landmarks) === false) {
+    if (_.isEqual(requestObj.landmarks, tempRequestObj.landmarks) === false) {
       const landmarks =
         requestObj.landmarks.length > 0
           ? requestObj.landmarks
-              .map((landmark) => `${landmark.name} : ${landmark.distance}`)
-              .join(", ")
+            .map((landmark) => `${landmark.name} : ${landmark.distance}`)
+            .join(", ")
           : this.emptyText;
       const tempLandmarks =
         tempRequestObj.landmarks.length > 0
           ? tempRequestObj.landmarks
-              .map((landmark) => `${landmark.name} : ${landmark.distance}`)
-              .join(", ")
+            .map((landmark) => `${landmark.name} : ${landmark.distance}`)
+            .join(", ")
           : this.emptyText;
 
       changedData.push({
@@ -2957,18 +2937,18 @@ class PropertyValidation {
       });
     }
 
-    if(_.isEqual(requestObj.towns, tempRequestObj.towns) === false) {
+    if (_.isEqual(requestObj.towns, tempRequestObj.towns) === false) {
       const towns =
         requestObj.towns.length > 0
           ? requestObj.towns
-              .map((town) => `${town.name} : ${town.distance}`)
-              .join(", ")
+            .map((town) => `${town.name} : ${town.distance}`)
+            .join(", ")
           : this.emptyText;
       const tempTowns =
         tempRequestObj.towns.length > 0
           ? tempRequestObj.towns
-              .map((town) => `${town.name} : ${town.distance}`)
-              .join(", ")
+            .map((town) => `${town.name} : ${town.distance}`)
+            .join(", ")
           : this.emptyText;
 
       changedData.push({
@@ -2978,18 +2958,18 @@ class PropertyValidation {
       });
     }
 
-    if(_.isEqual(requestObj.busStops, tempRequestObj.busStops) === false) {
+    if (_.isEqual(requestObj.busStops, tempRequestObj.busStops) === false) {
       const busStops =
         requestObj.busStops.length > 0
           ? requestObj.busStops
-              .map((busStop) => `${busStop.name} : ${busStop.distance}`)
-              .join(", ")
+            .map((busStop) => `${busStop.name} : ${busStop.distance}`)
+            .join(", ")
           : this.emptyText;
       const tempBusStops =
         tempRequestObj.busStops.length > 0
           ? tempRequestObj.busStops
-              .map((busStop) => `${busStop.name} : ${busStop.distance}`)
-              .join(", ")
+            .map((busStop) => `${busStop.name} : ${busStop.distance}`)
+            .join(", ")
           : this.emptyText;
 
       changedData.push({
@@ -3006,14 +2986,14 @@ class PropertyValidation {
       const railwayStations =
         requestObj.railwayStations.length > 0
           ? requestObj.railwayStations
-              .map((stations) => `${stations.name} : ${stations.distance}`)
-              .join(", ")
+            .map((stations) => `${stations.name} : ${stations.distance}`)
+            .join(", ")
           : this.emptyText;
       const tempRailwayStations =
         tempRequestObj.railwayStations.length > 0
           ? tempRequestObj.railwayStations
-              .map((stations) => `${stations.name} : ${stations.distance}`)
-              .join(", ")
+            .map((stations) => `${stations.name} : ${stations.distance}`)
+            .join(", ")
           : this.emptyText;
 
       changedData.push({
@@ -3030,14 +3010,14 @@ class PropertyValidation {
       const metroStations =
         requestObj.metroStations.length > 0
           ? requestObj.metroStations
-              .map((stations) => `${stations.name} : ${stations.distance}`)
-              .join(", ")
+            .map((stations) => `${stations.name} : ${stations.distance}`)
+            .join(", ")
           : this.emptyText;
       const tempMetroStations =
         tempRequestObj.metroStations.length > 0
           ? tempRequestObj.metroStations
-              .map((stations) => `${stations.name} : ${stations.distance}`)
-              .join(", ")
+            .map((stations) => `${stations.name} : ${stations.distance}`)
+            .join(", ")
           : this.emptyText;
 
       changedData.push({
@@ -3047,7 +3027,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.uniqueSellingProposition !== tempRequestObj.uniqueSellingProposition) {
+    if (requestObj.uniqueSellingProposition !== tempRequestObj.uniqueSellingProposition) {
       changedData.push({
         key: "Unique Selling Proposition",
         oldValue: tempRequestObj.uniqueSellingProposition
@@ -3057,7 +3037,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.technicalBrandedFeatures !== tempRequestObj.technicalBrandedFeatures) {
+    if (requestObj.technicalBrandedFeatures !== tempRequestObj.technicalBrandedFeatures) {
       changedData.push({
         key: "Technical Branded Features",
         oldValue: tempRequestObj.technicalBrandedFeatures
@@ -3067,7 +3047,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.aestheticDesignFeatures !== tempRequestObj.aestheticDesignFeatures) {
+    if (requestObj.aestheticDesignFeatures !== tempRequestObj.aestheticDesignFeatures) {
       changedData.push({
         key: "Aesthetic Design Features",
         oldValue: tempRequestObj.aestheticDesignFeatures
@@ -3077,7 +3057,7 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.inspectionArrangements !== tempRequestObj.inspectionArrangements) {
+    if (requestObj.inspectionArrangements !== tempRequestObj.inspectionArrangements) {
       changedData.push({
         key: "Inspection Arrangements",
         oldValue: tempRequestObj.inspectionArrangements
@@ -3087,16 +3067,16 @@ class PropertyValidation {
       });
     }
 
-    if(requestObj.data.promotionItems && requestObj.data.tempRequestObj){
-      
-      if(_.isEqual(requestObj.promotionItems, tempRequestObj.promotionItems) === false) {
+    if (requestObj.data.promotionItems && requestObj.data.tempRequestObj) {
+
+      if (_.isEqual(requestObj.promotionItems, tempRequestObj.promotionItems) === false) {
         const promotionItems = requestObj.promotionItems
           .map((item) => item.name)
           .join(", ");
         const tempPromotionItems = tempRequestObj.promotionItems
           .map((item) => item.name)
           .join(", ");
-  
+
         changedData.push({
           key: "Promotion Items",
           oldValue: tempPromotionItems,
@@ -3105,7 +3085,7 @@ class PropertyValidation {
       }
     }
 
-    if(requestObj.description !== tempRequestObj.description) {
+    if (requestObj.description !== tempRequestObj.description) {
       changedData.push({
         key: "Comment",
         oldValue: tempRequestObj.description
